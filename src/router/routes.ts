@@ -1,0 +1,113 @@
+const routes = [
+  {
+    path: '/',
+    component: () => import('layouts/MainLayout.vue'),
+    children: [
+      {
+        path: '',
+        name: 'Home',
+        component: () => import('pages/Dashboard.vue'),
+        meta: {
+          breadcrumb: [{ name: '首頁', link: '/' }],
+        },
+      },
+      {
+        path: '/Credit',
+        component: () => import('pages/Credit.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '額度上分審核', link: '/Credit' },
+          ],
+        },
+      },
+      {
+        path: '/Profile',
+        component: () => import('pages/UserProfile.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '個人資料', link: '/Profile' },
+          ],
+        },
+      },
+      {
+        path: '/Tables',
+        component: () => import('pages/Tables.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: 'Table模板', link: '/Tables' },
+          ],
+        },
+      },
+      {
+        path: '/Contact',
+        component: () => import('pages/Contact.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '聯絡人', link: '/Contact' },
+          ],
+        },
+      },
+      {
+        path: '/Checkout',
+        component: () => import('pages/Checkout.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '購物車', link: '/Checkout' },
+          ],
+        },
+      },
+      {
+        path: '/Charts',
+        component: () => import('pages/Charts.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '圖表', link: '/Charts' },
+          ],
+        },
+      },
+      {
+        path: '/Calendar',
+        component: () => import('pages/Calendar.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '行事曆', link: '/Calendar' },
+          ],
+        },
+      },
+    ],
+  },
+
+  // Always leave this as last one,
+  // but you can also remove it
+  {
+    path: '/:catchAll(.*)*',
+    component: () => import('pages/Error404.vue'),
+  },
+  {
+    path: '/Mail',
+    component: () => import('layouts/Mail.vue'),
+  },
+  {
+    path: '/Maintenance',
+    component: () => import('pages/Maintenance.vue'),
+  },
+  {
+    path: '/Login',
+    name: 'Login',
+    component: () => import('pages/Login.vue'),
+  },
+  {
+    path: '/MemberCenter',
+    name: 'MemberCenter',
+    component: () => import('pages/MemberCenter/index.vue'),
+  },
+];
+
+export default routes;
