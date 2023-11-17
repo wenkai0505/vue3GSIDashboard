@@ -17,7 +17,6 @@ export function useSearch(searchFunction: any) {
   const search = async (params: any = {}) => {
     spinShow.value = true;
     await searchFunction(params).then((res: any) => {
-      debugger;
       const resInfo = res.data ? res.data : res; // 暫時
       if (res.code !== 0) {
         spinShow.value = false;

@@ -189,7 +189,19 @@ module.exports = configure(function (/* ctx */) {
 
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/developing-capacitor-apps/configuring-capacitor
     capacitor: {
-      hideSplashscreen: true,
+      version: '1.0.0', // string
+      // 如果不存在，将查找package.json > description
+      description: '安卓手機', // string
+      androidVersionCode: 'code', // string
+
+      /**
+       * 即使考虑到iOS Cordova问题，也要启用Xcode modern build。
+       * 如果你知道你在做什么，你可以启用它，
+       * 例如，如果您想在“build.json”中指定构建类型。
+       *
+       * 默认: false
+       */
+      noIosLegacyBuildFlag: false,
     },
 
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/developing-electron-apps/configuring-electron
