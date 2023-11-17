@@ -2,14 +2,7 @@
   <q-layout view="lHh Lpr lFf">
     <q-header elevated class="bg-color">
       <q-toolbar>
-        <q-btn
-          flat
-          dense
-          round
-          @click="toggleLeftDrawer"
-          icon="menu"
-          aria-label="Menu"
-        />
+        <q-btn flat dense round @click="toggleLeftDrawer" icon="menu" aria-label="Menu" />
         <q-toolbar-title>
           <BreadcrumbBar :list="breadcrumbList"></BreadcrumbBar>
         </q-toolbar-title>
@@ -20,13 +13,7 @@
               <q-list style="min-width: 100px">
                 <!-- <messages></messages> -->
                 <q-card class="text-center no-shadow no-border">
-                  <q-btn
-                    label="View All"
-                    style="max-width: 120px !important"
-                    flat
-                    dense
-                    class="text-indigo-8"
-                  >
+                  <q-btn label="View All" style="max-width: 120px !important" flat dense class="text-indigo-8">
                   </q-btn>
                 </q-card>
               </q-list>
@@ -52,12 +39,7 @@
       </q-toolbar>
     </q-header>
 
-    <q-drawer
-      v-model="leftDrawerOpen"
-      show-if-above
-      bordered
-      class="bg-color-2 text-white"
-    >
+    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-color-2 text-white">
       <q-item>
         <div class="logo-style">
           <img :src="logoImg" />
@@ -82,10 +64,7 @@
                 <q-item-label>修改個人資料</q-item-label>
               </q-item-section>
             </q-item>
-            <q-item
-              to="/Maintenance"
-              active-class="q-item-no-link-highlighting"
-            >
+            <q-item to="/Maintenance" active-class="q-item-no-link-highlighting">
               <q-item-section avatar>
                 <q-icon name="settings" />
               </q-item-section>
@@ -137,6 +116,32 @@
             <q-item-label>行事曆</q-item-label>
           </q-item-section>
         </q-item>
+
+        <q-expansion-item icon="money" label="金流管理">
+          <q-list class="q-pl-lg">
+            <q-item to="/CashFlow" active-class="q-item-no-link-highlighting">
+              <q-item-section avatar>
+                <q-icon name="money" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>金流管理</q-item-label>
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </q-expansion-item>
+
+        <q-expansion-item icon="table_chart" label="公告管理">
+          <q-list class="q-pl-lg">
+            <q-item to="/Announcement" active-class="q-item-no-link-highlighting">
+              <q-item-section avatar>
+                <q-icon name="table_chart" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>公告管理</q-item-label>
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </q-expansion-item>
       </q-list>
     </q-drawer>
 
@@ -214,6 +219,7 @@ export default defineComponent({
 .q-toolbar__title {
   width: 50vw;
 }
+
 /* FONT AWESOME GENERIC BEAT */
 .fa-beat {
   animation: fa-beat 5s ease infinite;
@@ -223,24 +229,31 @@ export default defineComponent({
   0% {
     transform: scale(1);
   }
+
   5% {
     transform: scale(1.25);
   }
+
   20% {
     transform: scale(1);
   }
+
   30% {
     transform: scale(1);
   }
+
   35% {
     transform: scale(1.25);
   }
+
   50% {
     transform: scale(1);
   }
+
   55% {
     transform: scale(1.25);
   }
+
   70% {
     transform: scale(1);
   }
@@ -253,9 +266,11 @@ export default defineComponent({
 .bg-color-2 {
   background: linear-gradient(185deg, #153966 15%, #206a50 70%);
 }
+
 .logo-style {
   display: flex;
   justify-content: center;
+
   img {
     width: 10vw;
   }

@@ -81,6 +81,26 @@ const routes = [
           ],
         },
       },
+      {
+        path: '/CashFlow',
+        component: () => import('pages/CashFlow/index.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '金流管理', link: '/CashFlow' },
+          ],
+        },
+      },
+      {
+        path: '/Announcement',
+        component: () => import('pages/Announcement/index.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '公告管理', link: '/Announcement' },
+          ],
+        },
+      },
     ],
   },
 
