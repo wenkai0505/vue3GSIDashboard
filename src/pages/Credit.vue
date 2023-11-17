@@ -103,7 +103,6 @@ export default defineComponent({
 
     const fetch = () => {
       search(searchBaseData.value);
-      debugger;
     };
 
     onMounted(async () => {

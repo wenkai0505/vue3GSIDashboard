@@ -110,7 +110,6 @@ export default defineComponent({
             loading.value = false;
             router.push({ name: 'Home' });
           } else {
-            debugger;
             $q.notify({
               color: 'red-5',
               textColor: 'white',
