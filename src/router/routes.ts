@@ -141,6 +141,36 @@ const routes = [
           ],
         },
       },
+      {
+        path: '/AccountManagement',
+        component: () => import('pages/AccountCenter/index.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '管理者帳號管理', link: '/AccountManagement' },
+          ],
+        },
+      },
+      {
+        path: '/PermissionSetting',
+        component: () => import('pages/AccountCenter/PermissionSetting.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '權限設定', link: '/PermissionSetting' },
+          ],
+        },
+      },
+      {
+        path: '/OperationrRecord',
+        component: () => import('src/pages/AccountCenter/OperationRecord.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '操作紀錄', link: '/OperationRecord' },
+          ],
+        },
+      },
     ],
   },
 

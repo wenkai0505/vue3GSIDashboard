@@ -1,0 +1,491 @@
+<template>
+  <q-page class="q-pa-sm">
+    <q-card class="no-shadow" bordered>
+      <div class="q-pb-md">
+        <q-form class="q-gutter-md">
+          <div class="row">
+            <div class="flex items-center q-pa-xs">
+              <span class="label">帳號</span>
+              <q-input outlined v-model="form.type" label="帳號" />
+            </div>
+            <div class="flex items-center q-pa-xs">
+              <span class="label">停/啟用</span>
+              <q-select
+                dense
+                outlined
+                style="min-width: 200px"
+                v-model="form.type"
+                :options="['All', '停', '啟用']"
+                label="请选择"
+              />
+            </div>
+            <div class="flex items-center q-pa-xs">
+              <span class="label">狀態</span>
+              <q-select
+                dense
+                outlined
+                style="min-width: 200px"
+                v-model="form.type"
+                :options="['All', '已凍結', '未凍結']"
+                class="float-right"
+                label="请选择"
+              />
+            </div>
+            <div class="flex items-center q-pa-xs">
+              <span class="label">權限等級</span>
+              <q-select
+                dense
+                outlined
+                style="min-width: 200px"
+                v-model="form.type"
+                :options="['All', '1', '2']"
+                class="float-right"
+                label="请选择"
+              />
+            </div>
+            <div class="flex items-center q-pa-xs">
+              <span class="label">名稱</span>
+              <q-input outlined v-model="text" label="名稱" />
+            </div>
+            <div class="flex items-center q-pa-xs">
+              <span class="label">手機</span>
+              <q-input outlined v-model="text" label="手機" />
+            </div>
+            <div class="flex items-center q-pa-xs">
+              <span class="label">E-mail</span>
+              <q-input outlined v-model="text" label="E-mail" />
+            </div>
+
+            <div class="flex items-center q-pa-xs">
+              <q-btn color="primary">查詢</q-btn>
+            </div>
+          </div>
+        </q-form>
+      </div>
+      <q-separator></q-separator>
+
+      <div class="q-pb-md">
+        <q-form class="q-mt-lg">
+          <div class="row justify-end q-mr-xl">
+            <div class="flex">
+              <q-btn
+                color="secondary"
+                label="新增"
+                @click="openEditAccountDialog = true"
+              />
+            </div>
+          </div>
+        </q-form>
+      </div>
+
+      <q-card-section class="q-pa-none">
+        <q-table :rows="data" :columns="columns" hide-bottom class="no-shadow">
+          <template v-slot:body-cell-account="props">
+            <q-td :props="props">
+              <q-item style="max-width: 420px">
+                <q-item-section>
+                  <q-item-label
+                    ><a @click="openEditAccountDialog = true">{{
+                      props.row.account
+                    }}</a></q-item-label
+                  >
+                </q-item-section>
+              </q-item>
+            </q-td>
+          </template>
+          <template v-slot:body-cell-permissionContent="props">
+            <q-td :props="props">
+              <q-btn
+                @click="openPermissionDialog"
+                color="primary"
+                :label="props.row.permissionContent"
+              />
+            </q-td>
+          </template>
+          <template v-slot:body-cell-accountStatus="props">
+            <q-td :props="props">
+              <q-toggle
+                v-model="props.row.accountStatus"
+                color="green"
+                @click="ToggleChangeAccountStatus(props.row)"
+              />
+            </q-td>
+          </template>
+          <template v-slot:body-cell-statue="props">
+            <q-td :props="props">
+              <q-btn
+                v-if="props.row.accountStatus == 0"
+                color="brown-5"
+                label="未凍結"
+              />
+              <q-btn v-else color="deep-orange" glossy label="已凍結" />
+            </q-td>
+          </template>
+          <template v-slot:body-cell-Action="props">
+            <q-td :props="props">
+              <div class="q-pa-md q-gutter-sm">
+                <q-btn
+                  class="bg-gray"
+                  v-if="props.row.authstatue == 0"
+                  label="解除綁定"
+                />
+                <q-btn
+                  v-else
+                  color="primary"
+                  @click="openAuthDialog = true"
+                  label="綁定驗證"
+                />
+
+                <q-btn
+                  color="secondary"
+                  label="編輯"
+                  @click="openEditAccountDialog = true"
+                />
+                <q-btn
+                  color="deep-orange"
+                  glossy
+                  label="刪除"
+                  @click="openConfirmDialog = true"
+                />
+              </div>
+            </q-td>
+          </template>
+        </q-table>
+      </q-card-section>
+    </q-card>
+    <q-dialog v-model="openEditAccountDialog">
+      <q-card class="my-card" style="width: 80%">
+        <q-card-section class="bg-primary text-white">
+          <div class="text-h6">新增/編輯帳號</div>
+        </q-card-section>
+
+        <q-separator />
+        <div class="q-pa-md row">
+          <q-card class="my-card col-5 q-ml-md">
+            <q-card-section class="bg-primary text-white">
+              <div class="text-h6">帳號</div>
+            </q-card-section>
+            <q-separator />
+            <q-card-actions align="left">
+              <q-input outlined v-model="form.type" label="帳號" />
+              <div class="text-red">禁止輸入( ) / ' * #等特殊字元</div>
+            </q-card-actions>
+          </q-card>
+          <q-card class="my-card col-5 q-ml-xl">
+            <q-card-section class="bg-primary text-white">
+              <div class="text-h6">修改密碼</div>
+            </q-card-section>
+            <q-separator />
+            <q-card-actions align="left">
+              <q-input outlined v-model="form.type" label="密碼" />
+              <div class="text-red">禁止輸入( ) / ' * #等特殊字元</div>
+            </q-card-actions>
+          </q-card>
+        </div>
+        <div class="q-pa-md row">
+          <q-card class="my-card col-3 q-ml-md">
+            <q-card-section class="bg-primary text-white">
+              <div class="text-h6">啟/停用</div>
+            </q-card-section>
+            <q-separator />
+            <q-card-actions align="center">
+              <q-toggle v-model="dialogData.accountStatus" color="green" />
+            </q-card-actions>
+          </q-card>
+          <q-card class="my-card col-3 q-ml-xl">
+            <q-card-section class="bg-primary text-white">
+              <div class="text-h6">帳號狀態</div>
+            </q-card-section>
+            <q-separator />
+            <q-card-actions align="center">
+              <q-btn color="blue-5" label="未凍結" padding="4px 4px" outline />
+              <q-btn color="blue-5" glossy label="已凍結" padding="4px 4px" />
+            </q-card-actions>
+          </q-card>
+          <q-card class="my-card col-3 q-ml-xl">
+            <q-card-section class="bg-primary text-white">
+              <div class="text-h6">二次驗證綁定</div>
+            </q-card-section>
+            <q-separator />
+            <q-card-actions align="center">
+              <q-btn color="blue-5" label="綁定" padding="4px 4px" outline />
+              <q-btn color="blue-5" glossy label="解除綁定" padding="4px 4px" />
+            </q-card-actions>
+          </q-card>
+        </div>
+        <div class="q-pa-md row">
+          <q-card class="my-card col-11 q-ml-md">
+            <q-card-section class="bg-primary text-white">
+              <div class="text-h6">權限資訊</div>
+            </q-card-section>
+            <q-separator />
+            <q-card class="my-card col-12 q-ml-md">
+              <div class="flex items-center q-pa-xs">
+                <span class="label">權限等級</span>
+                <q-select
+                  dense
+                  outlined
+                  style="min-width: 200px"
+                  v-model="form.type"
+                  :options="['All', '1', '2']"
+                  class="float-right"
+                  label="请选择"
+                />
+              </div>
+              <div class="col-5"></div>
+            </q-card>
+            <div class="q-pa-md row">
+              <div class="my-card col-6 q-ml-md">
+                <p class="q-mb-sm">帳號管理</p>
+                <div class="q-mb-sm q-pa-xs bg-gray">
+                  總代帳號管理-<a>查看</a>/<a>編輯</a>
+                </div>
+                <div class="q-mb-sm q-pa-xs bg-gray">
+                  權限設定-<a>查看</a>/<a>編輯</a>
+                </div>
+                <div class="q-mb-sm q-pa-xs bg-gray">
+                  操作紀錄-<a>查看</a>/<a>編輯</a>
+                </div>
+              </div>
+              <div class="q-pl-xl">
+                <p class="q-mb-sm">統計報表</p>
+                <div class="q-mb-sm q-pa-xs bg-gray">現金報表-<a>查看</a></div>
+                <div class="q-mb-sm q-pa-xs bg-gray">投注報表-<a>查看</a></div>
+                <div class="q-mb-sm q-pa-xs bg-gray">用戶報表-<a>查看</a></div>
+              </div>
+
+              <div class="my-card col-6 q-ml-md">
+                <p class="q-mb-sm">代理管理</p>
+                <div class="q-mb-sm q-pa-xs bg-gray">
+                  代帳號管理-<a>查看</a>/<a>編輯</a>
+                </div>
+                <div class="q-mb-sm q-pa-xs bg-gray">
+                  權限設定-<a>查看</a>/<a>編輯</a>
+                </div>
+              </div>
+              <div class="q-pl-xl">
+                <p class="q-mb-sm">工單查詢</p>
+                <div class="q-mb-sm q-pa-xs bg-gray">工單查詢-<a>查看</a></div>
+              </div>
+            </div>
+          </q-card>
+        </div>
+      </q-card>
+    </q-dialog>
+
+    <q-dialog v-model="openConfirmDialog" persistent>
+      <q-card>
+        <q-card-section class="row items-center">
+          <!--<q-avatar icon="signal_wifi_off" color="primary" text-color="white" />-->
+          <span class="q-ml-sm">永久刪除帳號是否繼續?</span>
+        </q-card-section>
+
+        <q-card-actions align="right">
+          <q-btn flat label="取消" color="primary" v-close-popup />
+          <q-btn flat label="確定" color="primary" v-close-popup />
+        </q-card-actions>
+      </q-card>
+    </q-dialog>
+
+    <!--綁定Auth-->
+    <q-dialog v-model="openAuthDialog">
+      <q-card>
+        <q-card-section>
+          <div class="text-h6">綁定authenticator</div>
+        </q-card-section>
+
+        <q-separator />
+
+        <q-card-section>
+          <q-form class="q-gutter-md">
+            <div class="flex q-pa-xs">
+              <span class="label">掃描二維碼</span>
+              <q-img
+                src="https://cdn.quasar.dev/img/chicken-salad.jpg"
+                style="width: 67%"
+              />
+            </div>
+            <div class="flex items-center q-pa-xs">
+              <span class="label">輸入動態碼</span>
+              <q-input outlined v-model="form.type" label="帳號" />
+            </div>
+          </q-form>
+        </q-card-section>
+
+        <q-separator />
+
+        <q-card-actions align="right">
+          <q-btn flat label="取消" color="primary" v-close-popup />
+          <q-btn flat label="確定" color="primary" v-close-popup />
+        </q-card-actions>
+      </q-card>
+    </q-dialog>
+    <PermissionDialog v-model="openPermission" />
+  </q-page>
+</template>
+
+<script lang="ts">
+import { defineComponent, ref, reactive } from 'vue';
+import PermissionDialog from '/src/pages/AccountCenter/components/PermissionDialog.vue';
+
+const openEditAccountDialog = ref(false);
+const openConfirmDialog = ref(false);
+const openPermission = ref(false);
+const openAuthDialog = ref(false);
+const text = ref('');
+const form = ref({
+  type: '',
+});
+
+const data = reactive([
+  {
+    no: '1',
+    account: 'test1',
+    username: 'test',
+    regtime: '2023-01-01',
+    level: 'admin',
+    permissionContent: '15',
+    accountStatus: true,
+    statue: 1,
+    authstatue: 1,
+  },
+  {
+    no: '2',
+    account: 'test1',
+    username: 'test',
+    regtime: '2023-01-01',
+    level: 'admin',
+    permissionContent: '15',
+    accountStatus: false,
+    statue: 0,
+    authstatue: 0,
+  },
+]);
+const dialogData = reactive({
+  accountStatus: false,
+});
+
+const columns = [
+  { name: 'no', label: 'No.', field: 'no', sortable: false, align: 'center' },
+  {
+    name: 'account',
+    label: '帳號',
+    field: 'account',
+    sortable: false,
+    align: 'center',
+  },
+  {
+    name: 'username',
+    label: '名稱',
+    field: 'username',
+    sortable: false,
+    align: 'center',
+  },
+  {
+    name: 'regtime',
+    label: '新增時間',
+    field: 'regtime',
+    sortable: false,
+    align: 'center',
+  },
+  {
+    name: 'level',
+    label: '權限等級',
+    field: 'level',
+    sortable: false,
+    align: 'center',
+  },
+  {
+    name: 'permissionContent',
+    label: '權限內容',
+    field: 'permissionContent',
+    sortable: false,
+    align: 'center',
+  },
+  {
+    name: 'accountStatus',
+    label: '啟/停用',
+    field: 'accountStatus',
+    sortable: false,
+    align: 'center',
+  },
+  {
+    name: 'statue',
+    label: '狀態',
+    field: 'statue',
+    sortable: false,
+    align: 'center',
+  },
+  {
+    name: 'Action',
+    label: '功能',
+    field: 'Action',
+    sortable: false,
+    align: 'center',
+  },
+];
+
+const currentPage = ref(1);
+
+export default defineComponent({
+  name: 'AccountPage',
+  components: { PermissionDialog },
+  setup() {
+    const ToggleChangeAccountStatus = (row: any) => {
+      console.log(row.accountStatus);
+      row.accountStatus = !row.accountStatus;
+    };
+    const openPermissionDialog = () => {
+      openPermission.value = true;
+    };
+    return {
+      data,
+      columns,
+      form,
+      text,
+      currentPage,
+      ToggleChangeAccountStatus,
+      openEditAccountDialog,
+      openConfirmDialog,
+      openPermissionDialog,
+      openPermission,
+      openAuthDialog,
+      dialogData,
+    };
+  },
+});
+</script>
+
+<style lang="scss" scoped>
+::v-deep(.q-field__control) {
+  height: 40px;
+}
+
+::v-deep(.q-field__label) {
+  top: 0.7vw;
+  font-size: 14px;
+}
+
+.label {
+  margin-right: 1vw;
+}
+
+.table-pagination {
+  ::v-deep(.q-field__control) {
+    width: 100px;
+  }
+
+  span {
+    margin: 0 1vw;
+  }
+}
+.q_datapick {
+  height: 40px;
+  ::v-deep(.q-field__append) {
+    height: 100% !important;
+  }
+}
+.bg-gray {
+  background-color: lightgray;
+}
+</style>

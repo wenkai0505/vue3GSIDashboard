@@ -136,6 +136,44 @@
           </q-item-section>
         </q-item>
 
+        <q-expansion-item icon="table_chart" label="管理者帳號管理">
+          <q-list class="q-pl-lg">
+            <q-item
+              to="/AccountManagement"
+              active-class="q-item-no-link-highlighting"
+            >
+              <q-item-section avatar>
+                <q-icon name="table_chart" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>管理者帳號管理</q-item-label>
+              </q-item-section>
+            </q-item>
+            <q-item
+              to="/PermissionSetting"
+              active-class="q-item-no-link-highlighting"
+            >
+              <q-item-section avatar>
+                <q-icon name="table_chart" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>權限設定</q-item-label>
+              </q-item-section>
+            </q-item>
+            <q-item
+              to="/OperationrRecord"
+              active-class="q-item-no-link-highlighting"
+            >
+              <q-item-section avatar>
+                <q-icon name="table_chart" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>操作紀錄</q-item-label>
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </q-expansion-item>
+
         <q-expansion-item icon="money" label="金流管理">
           <q-list class="q-pl-lg">
             <q-item to="/CashFlow" active-class="q-item-no-link-highlighting">
