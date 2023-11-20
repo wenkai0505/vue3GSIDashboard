@@ -101,6 +101,46 @@ const routes = [
           ],
         },
       },
+      {
+        path: '/MoneyReport',
+        component: () => import('pages/Reports/money-report.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '現金報表', link: '/MoneyReport' },
+          ],
+        },
+      },
+      {
+        path: '/CustomReport',
+        component: () => import('pages/Reports/custom-report.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '用戶報表', link: '/CustomReport' },
+          ],
+        },
+      },
+      {
+        path: '/DepositRecord',
+        component: () => import('pages/Reports/deposit-record.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '存款紀錄查詢', link: '/DepositRecord' },
+          ],
+        },
+      },
+      {
+        path: '/WithdrawRecord',
+        component: () => import('pages/Reports/withdraw-record.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '出款紀錄查詢', link: '/WithdrawRecord' },
+          ],
+        },
+      },
     ],
   },
 

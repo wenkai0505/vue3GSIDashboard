@@ -2,7 +2,14 @@
   <q-layout view="lHh Lpr lFf">
     <q-header elevated class="bg-color">
       <q-toolbar>
-        <q-btn flat dense round @click="toggleLeftDrawer" icon="menu" aria-label="Menu" />
+        <q-btn
+          flat
+          dense
+          round
+          @click="toggleLeftDrawer"
+          icon="menu"
+          aria-label="Menu"
+        />
         <q-toolbar-title>
           <BreadcrumbBar :list="breadcrumbList"></BreadcrumbBar>
         </q-toolbar-title>
@@ -13,7 +20,13 @@
               <q-list style="min-width: 100px">
                 <!-- <messages></messages> -->
                 <q-card class="text-center no-shadow no-border">
-                  <q-btn label="View All" style="max-width: 120px !important" flat dense class="text-indigo-8">
+                  <q-btn
+                    label="View All"
+                    style="max-width: 120px !important"
+                    flat
+                    dense
+                    class="text-indigo-8"
+                  >
                   </q-btn>
                 </q-card>
               </q-list>
@@ -39,7 +52,12 @@
       </q-toolbar>
     </q-header>
 
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-color-2 text-white">
+    <q-drawer
+      v-model="leftDrawerOpen"
+      show-if-above
+      bordered
+      class="bg-color-2 text-white"
+    >
       <q-item>
         <div class="logo-style">
           <img :src="logoImg" />
@@ -64,7 +82,10 @@
                 <q-item-label>修改個人資料</q-item-label>
               </q-item-section>
             </q-item>
-            <q-item to="/Maintenance" active-class="q-item-no-link-highlighting">
+            <q-item
+              to="/Maintenance"
+              active-class="q-item-no-link-highlighting"
+            >
               <q-item-section avatar>
                 <q-icon name="settings" />
               </q-item-section>
@@ -106,8 +127,6 @@
             <q-item-label>購物車</q-item-label>
           </q-item-section>
         </q-item>
-
-        <!--        not completed-->
         <q-item to="/Calendar" active-class="q-item-no-link-highlighting">
           <q-item-section avatar>
             <q-icon name="date_range" />
@@ -132,12 +151,64 @@
 
         <q-expansion-item icon="table_chart" label="公告管理">
           <q-list class="q-pl-lg">
-            <q-item to="/Announcement" active-class="q-item-no-link-highlighting">
+            <q-item
+              to="/Announcement"
+              active-class="q-item-no-link-highlighting"
+            >
               <q-item-section avatar>
                 <q-icon name="table_chart" />
               </q-item-section>
               <q-item-section>
                 <q-item-label>公告管理</q-item-label>
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </q-expansion-item>
+
+        <q-expansion-item icon="money" label="統計報表">
+          <q-list class="q-pl-lg">
+            <q-item
+              to="/MoneyReport"
+              active-class="q-item-no-link-highlighting"
+            >
+              <q-item-section avatar>
+                <q-icon name="money" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>現金報表</q-item-label>
+              </q-item-section>
+            </q-item>
+            <q-item
+              to="/CustomReport"
+              active-class="q-item-no-link-highlighting"
+            >
+              <q-item-section avatar>
+                <q-icon name="money" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>用戶報表</q-item-label>
+              </q-item-section>
+            </q-item>
+            <q-item
+              to="/DepositRecord"
+              active-class="q-item-no-link-highlighting"
+            >
+              <q-item-section avatar>
+                <q-icon name="money" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>存款紀錄查詢</q-item-label>
+              </q-item-section>
+            </q-item>
+            <q-item
+              to="/WithdrawRecord"
+              active-class="q-item-no-link-highlighting"
+            >
+              <q-item-section avatar>
+                <q-icon name="money" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>出款紀錄查詢</q-item-label>
               </q-item-section>
             </q-item>
           </q-list>

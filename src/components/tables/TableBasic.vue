@@ -1,18 +1,28 @@
 <template>
   <q-card class="no-shadow" bordered>
     <q-card-section>
-      <div class="text-h6 text-grey-8">Basic</div>
+      <div class="text-h6 text-grey-8">
+        <q-form class="q-gutter-md">
+          <slot></slot>
+        </q-form>
+      </div>
     </q-card-section>
     <q-separator></q-separator>
     <q-card-section class="q-pa-none">
       <q-table
         square
+        hide-bottom
+        :pagination="initialPagination"
         separator="cell"
         :rows="props.tableData"
+        :loading="loading"
         :columns="props.tableColumn"
         row-key="name"
         :filter="filter"
       >
+        <template v-slot:loading>
+          <q-inner-loading showing color="primary" />
+        </template>
         <template v-slot:top-right>
           <q-input
             v-if="show_filter"
@@ -44,14 +54,23 @@
 import { defineComponent, ref } from 'vue';
 
 interface Props {
+  loading: boolean;
   tableData: Array<any>;
   tableColumn: Array<any>;
 }
 
 const props = withDefaults(defineProps<Props>(), {
+  loading: () => false,
   tableData: () => [],
   tableColumn: () => [],
 });
+
+const initialPagination = {
+  sortBy: 'desc',
+  descending: false,
+  rowsPerPage: 10,
+  // rowsNumber: xx if getting data from a server
+};
 
 const show_filter = ref(false);
 const filter = ref('');

@@ -30,7 +30,7 @@ export function useSearch(searchFunction: any) {
       tableData.value = resInfo.credit_requisitions
         ? resInfo.credit_requisitions
         : resInfo;
-      totalSize.value = res.pagination.size;
+      totalSize.value = res.pagination.total;
       spinShow.value = false;
     });
   };
