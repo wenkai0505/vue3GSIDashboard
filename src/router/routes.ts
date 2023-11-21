@@ -142,6 +142,16 @@ const routes = [
         },
       },
       {
+        path: '/ProductReport',
+        component: () => import('pages/Reports/product-report.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '產品投注報表', link: '/ProductReport' },
+          ],
+        },
+      },
+      {
         path: '/AccountManagement',
         component: () => import('pages/AccountCenter/index.vue'),
         meta: {

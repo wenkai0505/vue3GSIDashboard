@@ -249,6 +249,17 @@
                 <q-item-label>出款紀錄查詢</q-item-label>
               </q-item-section>
             </q-item>
+            <q-item
+              to="/ProductReport"
+              active-class="q-item-no-link-highlighting"
+            >
+              <q-item-section avatar>
+                <q-icon name="money" />
+              </q-item-section>
+              <q-item-section>
+                <q-item-label>產品投注報表</q-item-label>
+              </q-item-section>
+            </q-item>
           </q-list>
         </q-expansion-item>
       </q-list>
