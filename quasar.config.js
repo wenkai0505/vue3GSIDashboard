@@ -28,10 +28,11 @@ module.exports = configure(function (/* ctx */) {
     // app boot file (/src/boot)
     // --> boot files are part of "main.js"
     // https://v2.quasar.dev/quasar-cli-vite/boot-files
+    // boot: ['i18n', 'axios', 'marquee', 'bootstrap'],
     boot: ['i18n', 'axios'],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#css
-    css: ['app.scss', 'index.scss'],
+    css: ['app.scss'],
 
     // https://github.com/quasarframework/quasar/tree/dev/extras
     extras: [
@@ -49,6 +50,8 @@ module.exports = configure(function (/* ctx */) {
 
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#build
     build: {
+      publicPath: '/whitelabel_gsi_platform/',
+      distDir: 'dist/spa',
       target: {
         browser: ['es2019', 'edge88', 'firefox78', 'chrome87', 'safari13.1'],
         node: 'node16',
@@ -63,7 +66,10 @@ module.exports = configure(function (/* ctx */) {
 
       // publicPath: '/',
       // analyze: true,
-      // env: {},
+      env: {
+        // 根據環境變數設置不同的 .env 檔案
+        VITE_APP_BASE_API: JSON.stringify(process.env.VITE_APP_BASE_API),
+      },
       // rawDefine: {}
       // ignorePublicFolder: true,
       // minify: false,
@@ -93,6 +99,11 @@ module.exports = configure(function (/* ctx */) {
 
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#devServer
     devServer: {
+      env: {
+        // 根據環境變數設置不同的 .env 檔案
+        VITE_APP_BASE_API: JSON.stringify(process.env.VITE_APP_BASE_API),
+        // 其他變數...
+      },
       proxy: {
         // with options
         '/api': {
@@ -189,19 +200,7 @@ module.exports = configure(function (/* ctx */) {
 
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/developing-capacitor-apps/configuring-capacitor
     capacitor: {
-      version: '1.0.0', // string
-      // 如果不存在，将查找package.json > description
-      description: '安卓手機', // string
-      androidVersionCode: 'code', // string
-
-      /**
-       * 即使考虑到iOS Cordova问题，也要启用Xcode modern build。
-       * 如果你知道你在做什么，你可以启用它，
-       * 例如，如果您想在“build.json”中指定构建类型。
-       *
-       * 默认: false
-       */
-      noIosLegacyBuildFlag: false,
+      hideSplashscreen: true,
     },
 
     // Full list of options: https://v2.quasar.dev/quasar-cli-vite/developing-electron-apps/configuring-electron

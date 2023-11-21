@@ -10,14 +10,15 @@
     "format": "prettier --write \"**/*.{js,ts,vue,scss,html,md,json}\" --ignore-path .gitignore",
     "test": "echo \"No test specified\" && exit 0",
     "dev": "quasar dev",
-    "build:prod": "quasar build --mode production",
-    "build:testing": "vue-tsc --noEmit && quasar build --mode testing",
-    "build:staging": "vue-tsc --noEmit && quasar build --mode staging.prod"
+    "build:testing": "cross-env NODE_ENV=testing quasar build",
+    "build:staging": "cross-env NODE_ENV=staging quasar build",
+    "build:prod": "cross-env NODE_ENV=production quasar build"
   },
   "dependencies": {
     "@quasar/extras": "^1.16.4",
     "@quasar/quasar-ui-qcalendar": "^4.0.0-beta.16",
     "axios": "^1.2.1",
+    "cross-env": "^7.0.3",
     "echarts": "^5.4.3",
     "pinia": "^2.0.11",
     "quasar": "^2.6.0",
