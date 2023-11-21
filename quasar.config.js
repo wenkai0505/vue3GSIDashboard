@@ -107,12 +107,12 @@ module.exports = configure(function (/* ctx */) {
       proxy: {
         // with options
         '/api': {
-          target: 'http://18.136.136.118',
+          target: `${process.env.VITE_APP_BASE_API}`,
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, ''),
         },
         'admin/api': {
-          target: 'http://18.136.136.118/admin',
+          target: `${process.env.VITE_APP_BASE_API}/admin`,
           changeOrigin: true,
           rewrite: (path) => path.replace(/^\/api/, ''),
         },
