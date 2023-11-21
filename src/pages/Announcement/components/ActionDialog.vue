@@ -107,20 +107,128 @@
           </div>
         </div>
       </q-card-section>
+      <q-card-section>
+        <div class="row">
+          <div class="col-12 q-pa-xs">
+            <q-card class="my-card">
+              <div class="flex justify-start bg-indigo-8 text-white q-pa-md">內容</div>
+              <div class="flex column items-start q-pa-md">
+                <q-editor v-model="qeditor" :dense="$q.screen.lt.md" :toolbar="tools" :fonts="fonts" />
+              </div>
+            </q-card>
+          </div>
+        </div>
+      </q-card-section>
+      <q-card-section>
+        <div class="row justify-end q-pa-xs">
+          <q-btn color="white" text-color="black" class="q-mr-md">取消</q-btn>
+          <q-btn color="primary">確認</q-btn>
+        </div>
+      </q-card-section>
     </q-card>
   </q-dialog>
 </template>
 
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
+import { useQuasar } from 'quasar'
 const tab = ref('en')
 const toggle = ref(0)
 const form = ref({
   type: ''
 })
+const qeditor = ref(
+  ''
+)
 export default defineComponent({
   name: 'action-dialog',
   setup() {
+    const $q = useQuasar()
+    const tools = ref([
+      [
+        {
+          label: $q.lang.editor.align,
+          icon: $q.iconSet.editor.align,
+          fixedLabel: true,
+          list: 'only-icons',
+          options: ['left', 'center', 'right', 'justify']
+        },
+        {
+          label: $q.lang.editor.align,
+          icon: $q.iconSet.editor.align,
+          fixedLabel: true,
+          options: ['left', 'center', 'right', 'justify']
+        }
+      ],
+      ['bold', 'italic', 'strike', 'underline', 'subscript', 'superscript'],
+      ['token', 'hr', 'link', 'custom_btn'],
+      ['print', 'fullscreen'],
+      [
+        {
+          label: $q.lang.editor.formatting,
+          icon: $q.iconSet.editor.formatting,
+          list: 'no-icons',
+          options: [
+            'p',
+            'h1',
+            'h2',
+            'h3',
+            'h4',
+            'h5',
+            'h6',
+            'code'
+          ]
+        },
+        {
+          label: $q.lang.editor.fontSize,
+          icon: $q.iconSet.editor.fontSize,
+          fixedLabel: true,
+          fixedIcon: true,
+          list: 'no-icons',
+          options: [
+            'size-1',
+            'size-2',
+            'size-3',
+            'size-4',
+            'size-5',
+            'size-6',
+            'size-7'
+          ]
+        },
+        {
+          label: $q.lang.editor.defaultFont,
+          icon: $q.iconSet.editor.font,
+          fixedIcon: true,
+          list: 'no-icons',
+          options: [
+            'default_font',
+            'arial',
+            'arial_black',
+            'comic_sans',
+            'courier_new',
+            'impact',
+            'lucida_grande',
+            'times_new_roman',
+            'verdana'
+          ]
+        },
+        'removeFormat'
+      ],
+      ['quote', 'unordered', 'ordered', 'outdent', 'indent'],
+
+      ['undo', 'redo'],
+      ['viewsource']
+    ])
+    const fonts = ref({
+      arial: 'Arial',
+      arial_black: 'Arial Black',
+      comic_sans: 'Comic Sans MS',
+      courier_new: 'Courier New',
+      impact: 'Impact',
+      lucida_grande: 'Lucida Grande',
+      times_new_roman: 'Times New Roman',
+      verdana: 'Verdana'
+    })
     return {
       tab,
       toggle,
@@ -160,9 +268,12 @@ export default defineComponent({
         },
         {
           value: '6',
-          label: 'Paypal'
+          label: 'Paypal',
         }
-      ]
+      ],
+      qeditor,
+      tools,
+      fonts
     }
   }
 })
@@ -205,5 +316,9 @@ export default defineComponent({
 
 ::v-deep(.q-tab-panel) {
   padding: 0 16px;
+}
+
+.q-editor {
+  width: -webkit-fill-available;
 }
 </style>

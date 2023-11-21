@@ -5,27 +5,27 @@
         <div class="row">
           <div class="flex items-center q-pa-xs">
             <span class="label">類型</span>
-            <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', 'Free', 'Paid']"
-              label="類型" />
+            <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.type"
+              :options="['All', 'Free', 'Paid']" label="類型" />
           </div>
           <div class="flex items-center q-pa-xs">
             <span class="label">公告對象</span>
-            <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', 'Free', 'Paid']"
-              label="公告對象" />
+            <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.object"
+              :options="['All', 'Free', 'Paid']" label="公告對象" />
           </div>
           <div class="flex items-center q-pa-xs">
             <span class="label">支援幣別</span>
-            <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', 'Free', 'Paid']"
-              class="float-right" label="支援幣別" />
+            <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.currency"
+              :options="['All', 'Free', 'Paid']" class="float-right" label="支援幣別" />
           </div>
           <div class="flex items-center q-pa-xs">
             <span class="label">關鍵字</span>
-            <q-input outlined v-model="text" label="關鍵字" />
+            <q-input outlined v-model="searchFormInitData.keyword" label="關鍵字" />
           </div>
           <div class="flex items-center q-pa-xs">
             <span class="label">停/啟用</span>
-            <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', 'Free', 'Paid']"
-              class="float-right" label="停/啟用" />
+            <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.toggle"
+              :options="['All', 'Free', 'Paid']" class="float-right" label="停/啟用" />
           </div>
           <div class="flex items-center q-pa-xs">
             <span class="label">公告時間</span>
@@ -33,7 +33,7 @@
               <template v-slot:prepend>
                 <q-icon name="event" class="cursor-pointer">
                   <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                    <q-date v-model="date" mask="YYYY-MM-DD HH:mm">
+                    <q-date v-model="searchFormInitData.date" mask="YYYY-MM-DD HH:mm">
                       <div class="row items-center justify-center">
                         <q-btn v-close-popup label="Close" color="primary" flat />
                       </div>
@@ -56,19 +56,19 @@
             </q-input>
           </div>
           <div class="flex items-center q-pa-xs">
-            <q-btn color="primary">查詢</q-btn>
+            <q-btn color="primary" @click="search(searchBaseData)">查詢</q-btn>
           </div>
         </div>
       </q-form>
     </div>
     <q-card class="no-shadow" bordered>
       <q-card-section class="q-pa-none">
-        <q-table :rows="data" :columns="columns" hide-bottom class="no-shadow">
-          <template v-slot:body-cell-sort="props">
-            <q-td :draggable="true" @dragstart="dragStart(props.row.sort)" @dragover.prevent="allowDrop"
-              @drop="drop(props.row.sort)" @dragenter="dragEnter(props.row.sort)" @dragleave="dragLeave"
-              :class="{ 'drag-over': isDragOver(props.row.sort) }" style="height: 50px;">
-              {{ props.row.sort }}
+        <q-table v-if="tableData" :rows="tableData" :columns="columns" hide-bottom class="no-shadow">
+          <template v-slot:body-cell-id="props">
+            <q-td :draggable="true" @dragstart="dragStart(props.row.id)" @dragover.prevent="allowDrop"
+              @drop="drop(props.row.id)" @dragenter="dragEnter(props.row.id)" @dragleave="dragLeave"
+              :class="{ 'drag-over': isDragOver(props.row.id) }" style="height: 50px;">
+              {{ props.row.id }}
             </q-td>
           </template>
           <template v-slot:body-cell-Enable_disable="props">
@@ -94,65 +94,28 @@
           </template>
         </q-table>
       </q-card-section>
-      <div class="q-pa-md flex justify-start items-center table-pagination">
-        <span>共 200 条</span>
-        <q-select dense outlined style="min-width: 100px" v-model="form.type" :options="[0, 1, 2]" class="float-right"
-          label="0条/頁" />
-        <q-pagination v-model="currentPage" :max="5" boundary-links />
-        <span>前往</span>
-        <q-input outlined v-model="form.type" label="1" />
-        <span>頁</span>
-      </div>
+      <ListPagination v-model:page="searchBaseData.page" v-model:pageSize="searchBaseData.pageSize"
+        :totalSize="totalSize" />
     </q-card>
     <ActionDialog v-model="openAction" />
   </q-page>
 </template>
 
 <script>
-import { defineComponent, ref } from 'vue';
+import {
+  defineComponent,
+  defineAsyncComponent,
+  ref,
+  watch,
+  onMounted,
+} from 'vue';
 import ActionDialog from '/src/pages/Announcement/components/ActionDialog.vue'
-const form = ref({
-  type: ''
-})
-const date = ref('2019-02-01 12:44')
-const data = [
-  {
-    sort: 1,
-    Type: '遊戲消息',
-    Object: '前端曝光',
-    Tiltle: '08/22 WOW Gaming上線[OOOO]',
-    Content: '08/22 WOW Gaming上線[OOOO]08/22 OW Gaming上線[OOOOW GaminWOW...',
-    Time: '2023-01-01 13:59:11 2023-04-05 00:00:00',
-    Enable_disable: false,
-    Action: '',
-    Remark: 'USDT站專用',
-  },
-  {
-    sort: 2,
-    Type: '活動消息',
-    Object: '指定代理',
-    Tiltle: '08/22 WOW Gaming上線[OOOO]',
-    Content: '08/22 WOW Gaming上線[OOOO]08/22 OW Gaming上線[OOOOW GaminWOW...',
-    Time: '2023-01-01 13:59:11 2023-04-05 00:00:00',
-    Enable_disable: true,
-    Action: '',
-    Remark: 'USDT站專用',
-  },
-  {
-    sort: 3,
-    Payer_name: '遊戲消息',
-    Object: '指定代理',
-    Tiltle: '08/22 WOW Gaming上線[OOOO]',
-    Content: '08/22 WOW Gaming上線[OOOO]08/22 OW Gaming上線[OOOOW GaminWOW...',
-    Time: '2023-01-01 13:59:11 2023-04-05 00:00:00',
-    Enable_disable: true,
-    Action: '',
-    Remark: 'USDT站專用',
-  }
-];
+import { getCreditList } from '../../api/credit.ts';
+import { useSearchCondition } from '../../hook/searchCondition';
+import { useSearch } from '../../hook/useSearch';
 
 const columns = [
-  { name: 'sort', label: '排序', field: 'sort', sortable: true, align: 'left' },
+  { name: 'id', label: '排序', field: 'id', sortable: true, align: 'left' },
   { name: 'Type', label: '類型', field: 'Type', sortable: true, align: 'left' },
   { name: 'Object', label: '公告對像', field: 'Object', sortable: true, align: 'left' },
   { name: 'Tiltle', label: '標題', field: 'Tiltle', sortable: false, align: 'center' },
@@ -162,7 +125,7 @@ const columns = [
   { name: 'Action', label: '功能', field: 'Action', sortable: false, align: 'center' },
 ];
 const openAction = ref(false)
-const currentPage = ref(1)
+const data = ref([])
 const openActionDialog = () => {
   openAction.value = true
 }
@@ -178,10 +141,10 @@ const allowDrop = (event) => {
 }
 const drop = (targetIndex) => {
   console.log(targetIndex, 'drop');
-  const draggedItem = data[draggedIndex.value];
-  data.splice(draggedIndex.value, 1);
-  data.splice(targetIndex, 0, draggedItem);
-  console.log(data, 'data');
+  const draggedItem = data.value[draggedIndex.value];
+  data.value.splice(draggedIndex.value, 1);
+  data.value.splice(targetIndex, 0, draggedItem);
+  console.log(data.value, 'data');
 }
 const isDragOver = (index) => {
   console.log(index, 'index')
@@ -190,22 +153,88 @@ const isDragOver = (index) => {
 export default defineComponent({
   name: 'announcement-page',
   components: {
-    ActionDialog
+    ActionDialog,
+    ListPagination: defineAsyncComponent(() =>
+      import('components/paginations/ListPagination.vue')
+    )
   },
   setup() {
+    let { spinShow, tableData, totalSize, search } = useSearch(getCreditList);
+    // [說明] searchBaseData為全頁面都有的參數 ,  searchFormInitData 為該頁面多出來的搜尋條件(非共用)
+    let { searchBaseData, addSearchCondition } = useSearchCondition();
+    let searchFormInitData = ref({
+      page: 1,
+      pageSize: 10,
+      type: '',
+      object: '',
+      currency: '',
+      keyword: '',
+      toggle: '',
+      date: ''
+    });
+
+    searchBaseData.value.offset =
+      (searchFormInitData.value.page - 1) * searchFormInitData.value.pageSize;
+    searchBaseData.value.size = searchFormInitData.value.pageSize;
+
+    // 初始化資料
+    const init = async () => {
+      await search(searchBaseData.value);
+    };
+
+    const fetch = () => {
+      search(searchBaseData.value);
+    };
+
+    onMounted(async () => {
+      await init();
+    });
+
+    watch(
+      () => searchFormInitData,
+      () => {
+        addSearchCondition(searchFormInitData.value);
+      },
+      {
+        deep: true,
+        immediate: true,
+      }
+    );
+
+    watch(
+      () => searchBaseData.value.page,
+      (newPage) => {
+        searchBaseData.value.offset =
+          (newPage - 1) * searchFormInitData.value.pageSize;
+        search(searchBaseData.value);
+      }
+    );
+
+    watch(
+      () => searchBaseData.value.pageSize,
+      (newSize) => {
+        searchBaseData.value.page = 1;
+        searchBaseData.value.size = newSize;
+        search(searchBaseData.value);
+      }
+    );
     return {
-      data,
       columns,
-      form,
       openAction,
       openActionDialog,
-      currentPage,
-      date,
       draggedIndex,
       dragStart,
       allowDrop,
       drop,
-      isDragOver
+      isDragOver,
+      search,
+      fetch,
+      spinShow,
+      searchBaseData,
+      tableData,
+      totalSize,
+      searchFormInitData,
+      data
     };
   }
 });
