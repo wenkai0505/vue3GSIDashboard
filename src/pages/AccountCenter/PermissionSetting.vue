@@ -38,7 +38,7 @@
               <q-item style="max-width: 420px">
                 <q-item-section>
                   <q-item-label
-                    ><a @click="openEditAccountDialog = true">{{
+                    ><a @click="openEditPerrmissionDialog">{{
                       props.row.account
                     }}</a></q-item-label
                   >
@@ -71,7 +71,7 @@
                 <q-btn
                   color="secondary"
                   label="編輯"
-                  @click="openEditAccountDialog = true"
+                  @click="openEditPerrmissionDialog"
                 />
                 <q-btn
                   color="deep-orange"
@@ -81,7 +81,7 @@
                 />
                 <q-btn
                   color="primary"
-                  @click="openEditAccountDialog = true"
+                  @click="openEditPerrmissionDialog"
                   label="複製"
                 />
               </div>
@@ -120,6 +120,281 @@
         </q-card-actions>
       </q-card>
     </q-dialog>
+
+    <q-dialog v-model="openEditPerrmission">
+      <q-card class="my-card" style="min-width: 700px">
+        <q-card-section class="bg-primary text-white">
+          <div class="text-h6">新增/編輯權限</div>
+        </q-card-section>
+
+        <q-separator />
+        <div class="q-pa-md row">
+          <q-card class="my-card col-5 q-ml-md">
+            <q-card-section class="bg-primary text-white">
+              <div class="text-h6">名稱</div>
+            </q-card-section>
+            <q-separator />
+            <q-card-actions align="left">
+              <q-input outlined v-model="form.type" label="名稱" />
+            </q-card-actions>
+          </q-card>
+          <q-card class="my-card col-5 q-ml-xl">
+            <q-card-section class="bg-primary text-white">
+              <div class="text-h6">備註</div>
+            </q-card-section>
+            <q-separator />
+            <q-card-actions align="left">
+              <q-input outlined v-model="form.type" label="備註" />
+            </q-card-actions>
+          </q-card>
+        </div>
+
+        <div class="q-pa-md row">
+          <q-card class="my-card col-11 q-ml-md">
+            <div class="q-pa-md row">
+              <div class="my-card col-5 q-ml-md">
+                <div class="q-mb-xs bg-gray">
+                  <span class="q-mb-xs q-ma-sm">帳號管理</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+
+                <div class="q-mb-xs">
+                  <span class="q-ma-sm">總代帳號管理</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+                <q-separator />
+                <div class="q-mb-xs">
+                  <span class="q-ma-sm">權限設定</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+                <q-separator />
+                <div class="q-mb-xs">
+                  <span class="q-ma-sm">操作紀錄</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+              </div>
+
+              <div class="my-card col-5 q-ml-xl">
+                <div class="q-mb-xs bg-gray">
+                  <span class="q-mb-xs q-ma-sm">代理管理</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+
+                <div class="q-mb-xs">
+                  <span class="q-ma-sm">代理帳號管理</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+                <q-separator />
+                <div class="q-mb-xs bg-gray">
+                  <span class="q-mb-xs q-ma-sm">公告管理</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+
+                <div class="q-mb-xs">
+                  <span class="q-ma-sm">最新公告</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+              </div>
+              <!--end-->
+
+              <div class="my-card col-5 q-ml-md">
+                <div class="q-mb-xs bg-gray">
+                  <span class="q-mb-xs q-ma-sm">統計報表</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+
+                <div class="q-mb-xs">
+                  <span class="q-ma-sm">現金報表</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+                <q-separator />
+                <div class="q-mb-xs">
+                  <span class="q-ma-sm">投注報表</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+                <q-separator />
+                <div class="q-mb-xs">
+                  <span class="q-ma-sm">用戶報表</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+              </div>
+              <!--end-->
+              <div class="my-card col-5 q-ml-xl">
+                <div class="q-mb-xs bg-gray">
+                  <span class="q-mb-xs q-ma-sm">文檔下載</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+
+                <div class="q-mb-xs">
+                  <span class="q-ma-sm">文檔下載</span>
+                  <q-option-group
+                    v-model="group"
+                    type="checkbox"
+                    :options="options1"
+                    class="flex"
+                  >
+                    <template v-slot:label="opt">
+                      <div class="row items-start">
+                        <span>{{ opt.label }}</span>
+                      </div>
+                    </template>
+                  </q-option-group>
+                </div>
+              </div>
+              <!--end-->
+            </div>
+          </q-card>
+        </div>
+
+        <q-card-actions align="right">
+          <q-btn color="white" text-color="black" class="q-mr-md">取消</q-btn>
+          <q-btn color="primary">確認</q-btn>
+        </q-card-actions>
+      </q-card>
+    </q-dialog>
     <PermissionDialog v-model="openPermission" />
   </q-page>
 </template>
@@ -131,6 +406,7 @@ import PermissionDialog from '/src/pages/AccountCenter/components/PermissionDial
 const openEditAccountDialog = ref(false);
 const openConfirmDialog = ref(false);
 const openPermission = ref(false);
+const openEditPerrmission = ref(false);
 
 const text = ref('');
 const form = ref({
@@ -210,6 +486,9 @@ export default defineComponent({
     const openPermissionDialog = () => {
       openPermission.value = true;
     };
+    const openEditPerrmissionDialog = () => {
+      openEditPerrmission.value = true;
+    };
     return {
       data,
       columns,
@@ -220,9 +499,42 @@ export default defineComponent({
       openEditAccountDialog,
       openConfirmDialog,
       openPermissionDialog,
+      openEditPerrmissionDialog,
+      openEditPerrmission,
       openPermission,
       startDate,
       endDate,
+      group: ref(['1']),
+      options1: [
+        {
+          value: '1',
+          label: '查看',
+        },
+        {
+          value: '2',
+          label: '編輯',
+        },
+        {
+          value: '3',
+          label: '匯出',
+        },
+      ],
+      options2: [
+        {
+          value: '1',
+          label: '查看',
+        },
+        {
+          value: '2',
+          label: '編輯',
+        },
+      ],
+      options3: [
+        {
+          value: '1',
+          label: '查看',
+        },
+      ],
     };
   },
 });
@@ -257,5 +569,8 @@ export default defineComponent({
   ::v-deep(.q-field__append) {
     height: 100% !important;
   }
+}
+.bg-gray {
+  background-color: lightgray;
 }
 </style>

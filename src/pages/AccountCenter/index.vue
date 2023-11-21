@@ -153,8 +153,9 @@
         </q-table>
       </q-card-section>
     </q-card>
+
     <q-dialog v-model="openEditAccountDialog">
-      <q-card class="my-card" style="width: 80%">
+      <q-card class="my-card" style="min-width: 600px">
         <q-card-section class="bg-primary text-white">
           <div class="text-h6">新增/編輯帳號</div>
         </q-card-section>
@@ -189,7 +190,14 @@
             </q-card-section>
             <q-separator />
             <q-card-actions align="center">
-              <q-toggle v-model="dialogData.accountStatus" color="green" />
+              <q-btn-toggle
+                v-model="dialogData.accountStatus"
+                toggle-color="primary"
+                :options="[
+                  { label: '啟用', value: '0' },
+                  { label: '未啟用', value: '1' },
+                ]"
+              />
             </q-card-actions>
           </q-card>
           <q-card class="my-card col-3 q-ml-xl">
@@ -198,18 +206,30 @@
             </q-card-section>
             <q-separator />
             <q-card-actions align="center">
-              <q-btn color="blue-5" label="未凍結" padding="4px 4px" outline />
-              <q-btn color="blue-5" glossy label="已凍結" padding="4px 4px" />
+              <q-btn-toggle
+                v-model="dialogData.accountStatus"
+                toggle-color="primary"
+                :options="[
+                  { label: '未凍結', value: '0' },
+                  { label: '已凍結', value: '1' },
+                ]"
+              />
             </q-card-actions>
           </q-card>
           <q-card class="my-card col-3 q-ml-xl">
             <q-card-section class="bg-primary text-white">
-              <div class="text-h6">二次驗證綁定</div>
+              <div class="text-h6">驗證綁定</div>
             </q-card-section>
             <q-separator />
             <q-card-actions align="center">
-              <q-btn color="blue-5" label="綁定" padding="4px 4px" outline />
-              <q-btn color="blue-5" glossy label="解除綁定" padding="4px 4px" />
+              <q-btn-toggle
+                v-model="dialogData.accountStatus"
+                toggle-color="primary"
+                :options="[
+                  { label: '綁定', value: '0' },
+                  { label: '解除綁定', value: '1' },
+                ]"
+              />
             </q-card-actions>
           </q-card>
         </div>
@@ -220,7 +240,7 @@
             </q-card-section>
             <q-separator />
             <q-card class="my-card col-12 q-ml-md">
-              <div class="flex items-center q-pa-xs">
+              <div class="flex items-center q-pa-md">
                 <span class="label">權限等級</span>
                 <q-select
                   dense
@@ -270,6 +290,52 @@
             </div>
           </q-card>
         </div>
+
+        <div class="q-pa-md row">
+          <q-card class="my-card col-11 q-ml-md">
+            <q-card-section class="bg-primary text-white">
+              <div class="text-h6">帳號資訊</div>
+            </q-card-section>
+            <q-separator />
+            <q-card class="my-card col-11 q-ml-md">
+              <div class="row">
+                <div class="col-4">
+                  <div class="flex items-center q-pa-md">
+                    <div class="label">名稱</div>
+                    <q-input outlined v-model="form.type" label="名稱" />
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="flex items-center q-pa-md">
+                    <div class="label">手機</div>
+                    <q-input outlined v-model="form.type" label="手機" />
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="flex items-center q-pa-md">
+                    <div class="label">E-mail</div>
+                    <q-input outlined v-model="form.type" label="E-mail" />
+                  </div>
+                </div>
+              </div>
+              <div class="row q-pa-md textarea">
+                <div class="col-12">
+                  <div class="label">備註</div>
+                  <q-input
+                    outlined
+                    v-model="form.type"
+                    type="textarea"
+                    label="詳細說明"
+                  />
+                </div>
+              </div>
+            </q-card>
+          </q-card>
+        </div>
+        <q-card-actions align="right">
+          <q-btn color="white" text-color="black" class="q-mr-md">取消</q-btn>
+          <q-btn color="primary">確認</q-btn>
+        </q-card-actions>
       </q-card>
     </q-dialog>
 
@@ -485,6 +551,12 @@ export default defineComponent({
     height: 100% !important;
   }
 }
+.textarea {
+  ::v-deep(.q-field__control) {
+    height: 180px;
+  }
+}
+
 .bg-gray {
   background-color: lightgray;
 }
