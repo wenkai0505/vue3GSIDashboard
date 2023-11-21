@@ -142,12 +142,12 @@ const routes = [
         },
       },
       {
-        path: '/ProductReport',
-        component: () => import('pages/Reports/product-report.vue'),
+        path: '/BetRecord',
+        component: () => import('pages/Reports/bet-record.vue'),
         meta: {
           breadcrumb: [
             { name: '首頁', link: '/' },
-            { name: '產品投注報表', link: '/ProductReport' },
+            { name: '投注紀錄查詢', link: '/BetRecord' },
           ],
         },
       },
