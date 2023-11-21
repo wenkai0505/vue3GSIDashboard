@@ -64,7 +64,7 @@
         </div>
       </q-item>
       <q-list>
-        <q-expansion-item icon="pages" label="預設頁面">
+        <!-- <q-expansion-item icon="pages" label="預設頁面">
           <q-list class="q-pl-lg">
             <q-item to="/Credit" active-class="q-item-no-link-highlighting">
               <q-item-section avatar>
@@ -94,8 +94,8 @@
               </q-item-section>
             </q-item>
           </q-list>
-        </q-expansion-item>
-        <q-item to="/Charts" active-class="q-item-no-link-highlighting">
+        </q-expansion-item> -->
+        <!-- <q-item to="/Charts" active-class="q-item-no-link-highlighting">
           <q-item-section avatar>
             <q-icon name="insert_chart" />
           </q-item-section>
@@ -134,7 +134,7 @@
           <q-item-section>
             <q-item-label>行事曆</q-item-label>
           </q-item-section>
-        </q-item>
+        </q-item> -->
 
         <q-expansion-item icon="table_chart" label="管理者帳號管理">
           <q-list class="q-pl-lg">
@@ -202,7 +202,7 @@
             </q-item>
           </q-list>
         </q-expansion-item>
-        <q-expansion-item icon="table_chart" label="文檔下載">
+        <!-- <q-expansion-item icon="table_chart" label="文檔下載">
           <q-list class="q-pl-lg">
             <q-item
               to="/DocumentDownload"
@@ -216,7 +216,7 @@
               </q-item-section>
             </q-item>
           </q-list>
-        </q-expansion-item>
+        </q-expansion-item> -->
         <q-expansion-item icon="money" label="統計報表">
           <q-list class="q-pl-lg">
             <q-item
