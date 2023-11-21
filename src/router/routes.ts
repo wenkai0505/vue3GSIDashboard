@@ -181,6 +181,16 @@ const routes = [
           ],
         },
       },
+      {
+        path: '/DocumentDownload',
+        component: () => import('pages/DocumentDownload/index.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '文檔下載', link: '/DocumentDownload' },
+          ],
+        },
+      },
     ],
   },
 
