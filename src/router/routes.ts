@@ -152,6 +152,16 @@ const routes = [
         },
       },
       {
+        path: '/ProductBettingreport',
+        component: () => import('pages/Reports/productbet-report.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '產品投注報表', link: '/ProductBettingreport' },
+          ],
+        },
+      },
+      {
         path: '/AccountManagement',
         component: () => import('pages/AccountCenter/index.vue'),
         meta: {

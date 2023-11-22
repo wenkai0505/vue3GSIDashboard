@@ -1,7 +1,7 @@
 <template>
   <q-page class="q-pa-sm">
     <q-card class="no-shadow" bordered>
-      <div class="q-pb-md">
+      <div class="q-pb-md q-ml-md q-pt-md">
         <q-form class="q-gutter-md">
           <div class="row">
             <div class="flex items-center q-pa-xs">
@@ -91,7 +91,7 @@
             </div>
 
             <div class="flex items-center q-pa-xs">
-              <q-btn color="primary">查詢</q-btn>
+              <q-btn class="purple_btn">查詢</q-btn>
             </div>
           </div>
         </q-form>
@@ -99,7 +99,12 @@
       <q-separator></q-separator>
 
       <q-card-section class="q-pa-none">
-        <q-table :rows="data" :columns="columns" hide-bottom class="no-shadow">
+        <q-table
+          :rows="data"
+          :columns="columns"
+          hide-bottom
+          class="no-shadow header-table"
+        >
         </q-table>
       </q-card-section>
     </q-card>
@@ -219,6 +224,26 @@ export default defineComponent({
   height: 40px;
   ::v-deep(.q-field__append) {
     height: 100% !important;
+  }
+}
+.purple_btn {
+  background-color: #642eca;
+  color: white;
+}
+::v-deep(.q-table) {
+  thead {
+    background-color: #0d0df8 !important;
+    color: #fff;
+  }
+  tbody {
+    tr {
+      &:nth-child(even) {
+        background-color: #eaebf0 !important;
+      }
+      &:hover {
+        background-color: #c1caff !important;
+      }
+    }
   }
 }
 </style>

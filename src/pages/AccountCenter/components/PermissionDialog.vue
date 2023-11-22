@@ -1,10 +1,10 @@
 <template>
   <q-dialog>
     <q-card>
-      <q-card-section class="row items-center q-pb-none">
+      <q-card-section class="row items-center blue">
         <div class="text-h6">權限內容</div>
-        <q-space />
-        <q-btn icon="close" flat round dense v-close-popup />
+        <!--<q-space />
+        <q-btn icon="close" flat round dense v-close-popup />-->
       </q-card-section>
 
       <q-separator />
@@ -49,5 +49,9 @@ export default defineComponent({
 <style lang="scss" scoped>
 .bg-gray {
   background-color: lightgray;
+}
+.blue {
+  color: white;
+  background: #5d77e0;
 }
 </style>
