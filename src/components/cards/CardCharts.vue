@@ -106,7 +106,7 @@ export default defineComponent({
           {
             type: 'line',
             lineStyle: {
-              color: '#9c27b0',
+              color: '#444',
               opacity: 0.5,
             },
           },

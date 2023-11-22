@@ -10,6 +10,7 @@
     <q-separator></q-separator>
     <q-card-section class="q-pa-none">
       <q-table
+        class="header-table"
         square
         hide-bottom
         :pagination="initialPagination"
@@ -76,4 +77,11 @@ const show_filter = ref(false);
 const filter = ref('');
 </script>
 
-<style scoped></style>
+<style lang="scss">
+.header-table {
+  thead tr:first-child th {
+    color: #fff;
+    background-color: #0d0df8;
+  }
+}
+</style>

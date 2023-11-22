@@ -56,14 +56,14 @@
       v-model="leftDrawerOpen"
       show-if-above
       bordered
-      class="bg-color-2 text-white"
+      class="bg-color-2 text-purple"
     >
       <q-item>
         <div class="logo-style">
           <img :src="logoImg" />
         </div>
       </q-item>
-      <q-list>
+      <q-list class="menu-style">
         <!-- <q-expansion-item icon="pages" label="預設頁面">
           <q-list class="q-pl-lg">
             <q-item to="/Credit" active-class="q-item-no-link-highlighting">
@@ -347,6 +347,10 @@ export default defineComponent({
 <style lang="scss">
 @import '../css/_variable.sass';
 
+.q-list {
+  background-color: #eaebf8;
+}
+
 .q-toolbar__title {
   width: 50vw;
 }
@@ -390,12 +394,23 @@ export default defineComponent({
   }
 }
 
+.text-purple {
+  color: #553b85;
+}
+
 .bg-color {
-  background: linear-gradient(145deg, #206a50 15%, #153966 70%);
+  background: #0d0df8;
+}
+
+.menu-style {
+  box-shadow: 10px 11px 17px -13px rgba(0, 0, 0, 0.73);
+  -webkit-box-shadow: 10px 11px 17px -13px rgba(0, 0, 0, 0.73);
+  -moz-box-shadow: 10px 11px 17px -13px rgba(0, 0, 0, 0.73);
 }
 
 .bg-color-2 {
-  background: linear-gradient(185deg, #153966 15%, #206a50 70%);
+  background: #fff;
+  // background: linear-gradient(185deg, #153966 15%, #206a50 70%);
 }
 
 .logo-style {

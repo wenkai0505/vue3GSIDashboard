@@ -58,7 +58,7 @@
           />
         </div>
         <div class="flex items-center q-pa-xs">
-          <q-btn color="primary" @click="search(searchBaseData)">查詢</q-btn>
+          <q-btn color="purple" @click="search(searchBaseData)">查詢</q-btn>
         </div>
       </div>
     </tables-basic>
