@@ -202,7 +202,7 @@
             </q-item>
           </q-list>
         </q-expansion-item>
-        <!-- <q-expansion-item icon="table_chart" label="文檔下載">
+        <q-expansion-item icon="table_chart" label="文檔下載">
           <q-list class="q-pl-lg">
             <q-item
               to="/DocumentDownload"
@@ -216,7 +216,7 @@
               </q-item-section>
             </q-item>
           </q-list>
-        </q-expansion-item> -->
+        </q-expansion-item>
         <q-expansion-item icon="money" label="統計報表">
           <q-list class="q-pl-lg">
             <q-item

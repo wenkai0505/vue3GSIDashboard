@@ -37,7 +37,7 @@
               :options="['All', 'Free', 'Paid']" class="float-right" label="啟/停用" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <q-btn color="primary" @click="search(searchBaseData)">查詢</q-btn>
+            <q-btn color="primary" @click="search(searchBaseData)" class="btn-search">查詢</q-btn>
           </div>
         </div>
       </q-form>
@@ -222,6 +222,26 @@ export default defineComponent({
 
   span {
     margin: 0 1vw;
+  }
+}
+.btn-search {
+  background-color: #652DCC !important;
+  border-radius: 10px;
+}
+::v-deep(.q-table) {
+  thead {
+    background-color: #0d0df8 !important;
+    color: #fff;
+  }
+  tbody {
+    tr {
+      &:nth-child(even) {
+        background-color: #EAEBF0 !important;
+      }
+      &:hover {
+        background-color: #c1caff !important;
+      }
+    }
   }
 }
 </style>

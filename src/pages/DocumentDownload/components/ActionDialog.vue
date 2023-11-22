@@ -4,27 +4,27 @@
       <q-form>
         <q-card-section class="flex justify-between items-center">
           <div class="flex justify-start">
-            最新公告</div>
+            新增/編輯文檔</div>
           <q-btn icon="close" color="black" flat round v-close-popup />
         </q-card-section>
       </q-form>
-      <q-card-section class="flex justify-between items-center">
-        <div class="row">
+      <q-card-section>
+        <div class="row q-mt-md">
           <div class="col-6 q-pa-xs">
             <q-card class="my-card">
-              <div class="flex justify-start bg-indigo-8 text-white q-pa-md">類型</div>
+              <div class="flex justify-start title text-white q-pa-md">類型</div>
               <div class="flex column items-start q-pa-md">
-                <q-select class="q-mx-md" dense outlined style="min-width: 200px" v-model="form.type"
-                  :options="['All', 'Free', 'Paid']" label="請輸入內容" />
+                <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', 'Free', 'Paid']"
+                  label="請輸入內容" />
               </div>
             </q-card>
           </div>
           <div class="col-6 q-pa-xs">
             <q-card class="my-card">
-              <div class="flex justify-start bg-indigo-8 text-white q-pa-md">公告對象</div>
+              <div class="flex justify-start title text-white q-pa-md">顯示對象</div>
               <div class="flex column items-start q-pa-md">
-                <q-select class="q-mx-md" dense outlined style="min-width: 200px" v-model="form.type"
-                  :options="['All', 'Free', 'Paid']" label="請選擇" />
+                <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', 'Free', 'Paid']"
+                  label="請選擇" />
               </div>
             </q-card>
           </div>
@@ -34,7 +34,7 @@
         <div class="row">
           <div class="col-8 q-pa-xs">
             <q-card class="my-card">
-              <div class="flex justify-start bg-indigo-8 text-white q-pa-md">公告時間</div>
+              <div class="flex justify-start title text-white q-pa-md">顯示時間</div>
               <div class="flex column items-start q-pa-md">
                 <q-input filled v-model="date">
                   <template v-slot:prepend>
@@ -66,7 +66,7 @@
           </div>
           <div class="col-4 q-pa-xs">
             <q-card class="my-card">
-              <div class="flex justify-start bg-indigo-8 text-white q-pa-md">啟/停用</div>
+              <div class="flex justify-start title text-white q-pa-md">啟/停用</div>
               <div class="flex column items-start q-pa-md">
                 <q-btn-toggle v-model="toggle" toggle-color="primary" :options="[
                   { label: '啟用', value: '0' },
@@ -81,7 +81,7 @@
         <div class="row">
           <div class="col-12 q-pa-xs">
             <q-card class="my-card">
-              <div class="flex justify-start bg-indigo-8 text-white q-pa-md">類型</div>
+              <div class="flex justify-start title text-white q-pa-md">指定顯示對象</div>
               <div class="flex column items-start q-pa-xs">
                 <q-option-group v-model="group2" type="checkbox" :options="cashOptions" class="flex">
                   <template v-slot:label="opt">
@@ -99,9 +99,9 @@
         <div class="row">
           <div class="col-12 q-pa-xs">
             <q-card class="my-card">
-              <div class="flex justify-start bg-indigo-8 text-white q-pa-md">標題</div>
+              <div class="flex justify-start title text-white q-pa-md">標題</div>
               <div class="flex column items-start q-pa-md">
-                <q-input outlined v-model="form.type" label="请输入内容" />
+                <q-input outlined v-model="form.type" label="请输入標題" />
               </div>
             </q-card>
           </div>
@@ -111,7 +111,7 @@
         <div class="row">
           <div class="col-12 q-pa-xs">
             <q-card class="my-card">
-              <div class="flex justify-start bg-indigo-8 text-white q-pa-md">內容</div>
+              <div class="flex justify-start title text-white q-pa-md">內容</div>
               <div class="flex column items-start q-pa-md">
                 <q-editor v-model="qeditor" :dense="$q.screen.lt.md" :toolbar="tools" :fonts="fonts" />
               </div>
@@ -121,7 +121,7 @@
       </q-card-section>
       <q-card-section>
         <div class="row justify-end q-pa-xs">
-          <q-btn color="white" text-color="black" class="q-mr-md">取消</q-btn>
+          <q-btn color="white" text-color="black" class="q-mr-md" v-close-popup>取消</q-btn>
           <q-btn color="primary">確認</q-btn>
         </div>
       </q-card-section>
@@ -296,6 +296,7 @@ export default defineComponent({
 .title {
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
+  background-color: #5D77E0;
 }
 
 .table-pagination {
@@ -320,5 +321,9 @@ export default defineComponent({
 
 .q-editor {
   width: -webkit-fill-available;
+}
+::v-deep(.q-field__prepend), ::v-deep(.q-field__append) {
+  align-items: flex-start;
+  margin-top: 10px;
 }
 </style>
