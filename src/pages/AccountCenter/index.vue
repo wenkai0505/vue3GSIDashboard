@@ -1,7 +1,7 @@
 <template>
   <q-page class="q-pa-sm">
     <q-card class="no-shadow" bordered>
-      <div class="q-pb-md">
+      <div class="q-pb-md q-ml-md q-pt-md">
         <q-form class="q-gutter-md">
           <div class="row">
             <div class="flex items-center q-pa-xs">
@@ -57,7 +57,7 @@
             </div>
 
             <div class="flex items-center q-pa-xs">
-              <q-btn color="primary">查詢</q-btn>
+              <q-btn class="purple_btn">查詢</q-btn>
             </div>
           </div>
         </q-form>
@@ -69,7 +69,7 @@
           <div class="row justify-end q-mr-xl">
             <div class="flex">
               <q-btn
-                color="secondary"
+                class="purple_btn"
                 label="新增"
                 @click="openEditAccountDialog = true"
               />
@@ -79,15 +79,22 @@
       </div>
 
       <q-card-section class="q-pa-none">
-        <q-table :rows="data" :columns="columns" hide-bottom class="no-shadow">
+        <q-table
+          :rows="data"
+          :columns="columns"
+          hide-bottom
+          class="no-shadow header-table"
+        >
           <template v-slot:body-cell-account="props">
             <q-td :props="props">
               <q-item style="max-width: 420px">
                 <q-item-section>
                   <q-item-label
-                    ><a @click="openEditAccountDialog = true">{{
-                      props.row.account
-                    }}</a></q-item-label
+                    ><a
+                      class="nameEdit"
+                      @click="openEditAccountDialog = true"
+                      >{{ props.row.account }}</a
+                    ></q-item-label
                   >
                 </q-item-section>
               </q-item>
@@ -128,6 +135,7 @@
                   class="bg-gray"
                   v-if="props.row.authstatue == 0"
                   label="解除綁定"
+                  @click="openConfirmAuthDialog = true"
                 />
                 <q-btn
                   v-else
@@ -163,30 +171,40 @@
         <q-separator />
         <div class="q-pa-md row">
           <q-card class="my-card col-5 q-ml-md">
-            <q-card-section class="bg-primary text-white">
-              <div class="text-h6">帳號</div>
+            <q-card-section class="bg-primary text-white q-pa-sm">
+              <div>帳號</div>
             </q-card-section>
             <q-separator />
             <q-card-actions align="left">
-              <q-input outlined v-model="form.type" label="帳號" />
+              <q-input
+                outlined
+                v-model="form.type"
+                label="帳號"
+                style="min-width: 100%"
+              />
               <div class="text-red">禁止輸入( ) / ' * #等特殊字元</div>
             </q-card-actions>
           </q-card>
           <q-card class="my-card col-5 q-ml-xl">
-            <q-card-section class="bg-primary text-white">
-              <div class="text-h6">修改密碼</div>
+            <q-card-section class="bg-primary text-white q-pa-sm">
+              <div>修改密碼</div>
             </q-card-section>
             <q-separator />
             <q-card-actions align="left">
-              <q-input outlined v-model="form.type" label="密碼" />
+              <q-input
+                outlined
+                v-model="form.type"
+                label="密碼"
+                style="min-width: 100%"
+              />
               <div class="text-red">禁止輸入( ) / ' * #等特殊字元</div>
             </q-card-actions>
           </q-card>
         </div>
         <div class="q-pa-md row">
           <q-card class="my-card col-3 q-ml-md">
-            <q-card-section class="bg-primary text-white">
-              <div class="text-h6">啟/停用</div>
+            <q-card-section class="bg-primary text-white q-pa-sm">
+              <div>啟/停用</div>
             </q-card-section>
             <q-separator />
             <q-card-actions align="center">
@@ -201,8 +219,8 @@
             </q-card-actions>
           </q-card>
           <q-card class="my-card col-3 q-ml-xl">
-            <q-card-section class="bg-primary text-white">
-              <div class="text-h6">帳號狀態</div>
+            <q-card-section class="bg-primary text-white q-pa-sm">
+              <div>帳號狀態</div>
             </q-card-section>
             <q-separator />
             <q-card-actions align="center">
@@ -217,8 +235,8 @@
             </q-card-actions>
           </q-card>
           <q-card class="my-card col-3 q-ml-xl">
-            <q-card-section class="bg-primary text-white">
-              <div class="text-h6">驗證綁定</div>
+            <q-card-section class="bg-primary text-white q-pa-sm">
+              <div>驗證綁定</div>
             </q-card-section>
             <q-separator />
             <q-card-actions align="center">
@@ -235,8 +253,8 @@
         </div>
         <div class="q-pa-md row">
           <q-card class="my-card col-11 q-ml-md">
-            <q-card-section class="bg-primary text-white">
-              <div class="text-h6">權限資訊</div>
+            <q-card-section class="bg-primary text-white q-pa-sm">
+              <div>權限資訊</div>
             </q-card-section>
             <q-separator />
             <q-card class="my-card col-12 q-ml-md">
@@ -293,8 +311,8 @@
 
         <div class="q-pa-md row">
           <q-card class="my-card col-11 q-ml-md">
-            <q-card-section class="bg-primary text-white">
-              <div class="text-h6">帳號資訊</div>
+            <q-card-section class="bg-primary text-white q-pa-sm">
+              <div>帳號資訊</div>
             </q-card-section>
             <q-separator />
             <q-card class="my-card col-11 q-ml-md">
@@ -352,11 +370,24 @@
         </q-card-actions>
       </q-card>
     </q-dialog>
+    <q-dialog v-model="openConfirmAuthDialog" persistent>
+      <q-card>
+        <q-card-section class="row items-center">
+          <!--<q-avatar icon="signal_wifi_off" color="primary" text-color="white" />-->
+          <span class="q-ml-sm">是否解除綁定?</span>
+        </q-card-section>
+
+        <q-card-actions align="right">
+          <q-btn flat label="取消" color="primary" v-close-popup />
+          <q-btn flat label="確定" color="primary" v-close-popup />
+        </q-card-actions>
+      </q-card>
+    </q-dialog>
 
     <!--綁定Auth-->
     <q-dialog v-model="openAuthDialog">
       <q-card>
-        <q-card-section>
+        <q-card-section class="blue">
           <div class="text-h6">綁定authenticator</div>
         </q-card-section>
 
@@ -396,6 +427,7 @@ import PermissionDialog from '/src/pages/AccountCenter/components/PermissionDial
 
 const openEditAccountDialog = ref(false);
 const openConfirmDialog = ref(false);
+const openConfirmAuthDialog = ref(false);
 const openPermission = ref(false);
 const openAuthDialog = ref(false);
 const text = ref('');
@@ -513,6 +545,7 @@ export default defineComponent({
       ToggleChangeAccountStatus,
       openEditAccountDialog,
       openConfirmDialog,
+      openConfirmAuthDialog,
       openPermissionDialog,
       openPermission,
       openAuthDialog,
@@ -556,8 +589,48 @@ export default defineComponent({
     height: 180px;
   }
 }
+.my-card {
+  .bg-primary {
+    background: #5d77e0 !important;
+  }
+}
+.blue {
+  color: white;
+  background: #5d77e0 !important;
+}
+.nameEdit {
+  cursor: pointer;
+  color: #237bf9;
+}
+.purple_btn {
+  background-color: #642eca;
+  color: white;
+}
 
 .bg-gray {
   background-color: lightgray;
+}
+tr:nth-child(even) {
+  background: #ccc;
+}
+tr:nth-child(odd) {
+  background: #fff;
+}
+
+::v-deep(.q-table) {
+  thead {
+    background-color: #0d0df8 !important;
+    color: #fff;
+  }
+  tbody {
+    tr {
+      &:nth-child(even) {
+        background-color: #eaebf0 !important;
+      }
+      &:hover {
+        background-color: #c1caff !important;
+      }
+    }
+  }
 }
 </style>

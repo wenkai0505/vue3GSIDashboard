@@ -1,7 +1,7 @@
 <template>
   <q-page class="q-pa-sm">
     <q-card class="no-shadow" bordered>
-      <div class="q-pb-md">
+      <div class="q-pb-md q-ml-md q-pt-md">
         <q-form class="q-gutter-md">
           <div class="row">
             <div class="flex items-center q-pa-xs">
@@ -10,7 +10,7 @@
             </div>
 
             <div class="flex items-center q-pa-xs">
-              <q-btn color="primary">查詢</q-btn>
+              <q-btn class="purple_btn">查詢</q-btn>
             </div>
           </div>
         </q-form>
@@ -22,7 +22,7 @@
           <div class="row justify-end q-mr-xl">
             <div class="flex">
               <q-btn
-                color="secondary"
+                class="purple_btn"
                 label="新增"
                 @click="openEditAccountDialog = true"
               />
@@ -32,7 +32,12 @@
       </div>
 
       <q-card-section class="q-pa-none">
-        <q-table :rows="data" :columns="columns" hide-bottom class="no-shadow">
+        <q-table
+          :rows="data"
+          :columns="columns"
+          hide-bottom
+          class="no-shadow header-table"
+        >
           <template v-slot:body-cell-account="props">
             <q-td :props="props">
               <q-item style="max-width: 420px">
@@ -130,21 +135,31 @@
         <q-separator />
         <div class="q-pa-md row">
           <q-card class="my-card col-5 q-ml-md">
-            <q-card-section class="bg-primary text-white">
-              <div class="text-h6">名稱</div>
+            <q-card-section class="bg-primary text-white q-pa-sm">
+              <div>名稱</div>
             </q-card-section>
             <q-separator />
             <q-card-actions align="left">
-              <q-input outlined v-model="form.type" label="名稱" />
+              <q-input
+                outlined
+                v-model="form.type"
+                label="名稱"
+                style="min-width: 100%"
+              />
             </q-card-actions>
           </q-card>
           <q-card class="my-card col-5 q-ml-xl">
-            <q-card-section class="bg-primary text-white">
-              <div class="text-h6">備註</div>
+            <q-card-section class="bg-primary text-white q-pa-sm">
+              <div>備註</div>
             </q-card-section>
             <q-separator />
             <q-card-actions align="left">
-              <q-input outlined v-model="form.type" label="備註" />
+              <q-input
+                outlined
+                v-model="form.type"
+                label="備註"
+                style="min-width: 100%"
+              />
             </q-card-actions>
           </q-card>
         </div>
@@ -153,13 +168,14 @@
           <q-card class="my-card col-11 q-ml-md">
             <div class="q-pa-md row">
               <div class="my-card col-5 q-ml-md">
-                <div class="q-mb-xs bg-gray">
+                <div class="q-mb-xs bg-gray q-pt-sm">
                   <span class="q-mb-xs q-ma-sm">帳號管理</span>
                   <q-option-group
                     v-model="group"
                     type="checkbox"
                     :options="options1"
                     class="flex"
+                    color="cyan"
                   >
                     <template v-slot:label="opt">
                       <div class="row items-start">
@@ -219,13 +235,14 @@
               </div>
 
               <div class="my-card col-5 q-ml-xl">
-                <div class="q-mb-xs bg-gray">
+                <div class="q-mb-xs bg-gray q-pt-sm">
                   <span class="q-mb-xs q-ma-sm">代理管理</span>
                   <q-option-group
                     v-model="group"
                     type="checkbox"
                     :options="options1"
                     class="flex"
+                    color="cyan"
                   >
                     <template v-slot:label="opt">
                       <div class="row items-start">
@@ -251,13 +268,14 @@
                   </q-option-group>
                 </div>
                 <q-separator />
-                <div class="q-mb-xs bg-gray">
+                <div class="q-mb-xs bg-gray q-pt-sm">
                   <span class="q-mb-xs q-ma-sm">公告管理</span>
                   <q-option-group
                     v-model="group"
                     type="checkbox"
                     :options="options1"
                     class="flex"
+                    color="cyan"
                   >
                     <template v-slot:label="opt">
                       <div class="row items-start">
@@ -286,13 +304,14 @@
               <!--end-->
 
               <div class="my-card col-5 q-ml-md">
-                <div class="q-mb-xs bg-gray">
+                <div class="q-mb-xs bg-gray q-pt-sm">
                   <span class="q-mb-xs q-ma-sm">統計報表</span>
                   <q-option-group
                     v-model="group"
                     type="checkbox"
                     :options="options1"
                     class="flex"
+                    color="cyan"
                   >
                     <template v-slot:label="opt">
                       <div class="row items-start">
@@ -352,13 +371,14 @@
               </div>
               <!--end-->
               <div class="my-card col-5 q-ml-xl">
-                <div class="q-mb-xs bg-gray">
+                <div class="q-mb-xs bg-gray q-pt-sm">
                   <span class="q-mb-xs q-ma-sm">文檔下載</span>
                   <q-option-group
                     v-model="group"
                     type="checkbox"
                     :options="options1"
                     class="flex"
+                    color="cyan"
                   >
                     <template v-slot:label="opt">
                       <div class="row items-start">
@@ -571,6 +591,33 @@ export default defineComponent({
   }
 }
 .bg-gray {
-  background-color: lightgray;
+  background-color: #5d77e0;
+  color: white;
+}
+.purple_btn {
+  background-color: #642eca;
+  color: white;
+}
+
+.my-card {
+  .bg-primary {
+    background: #5d77e0 !important;
+  }
+}
+::v-deep(.q-table) {
+  thead {
+    background-color: #0d0df8 !important;
+    color: #fff;
+  }
+  tbody {
+    tr {
+      &:nth-child(even) {
+        background-color: #eaebf0 !important;
+      }
+      &:hover {
+        background-color: #c1caff !important;
+      }
+    }
+  }
 }
 </style>
