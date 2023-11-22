@@ -8,7 +8,7 @@
         </q-card-section>
         <q-tab-panels v-model="tab" animated class="text-dark text-center">
           <q-tab-panel name="en" class="text-dark">
-            <div class="flex justify-start bg-indigo-8 text-white q-pa-md title">前端資訊</div>
+            <div class="flex justify-start text-white q-pa-md title">前端資訊</div>
             <q-card class="my-card">
               <q-card-section class="flex justify-between items-center">
                 <q-tabs v-model="tab" narrow-indicator dense align="justify">
@@ -58,7 +58,7 @@
             <div class="row q-mt-md">
               <div class="col-6 q-pa-xs">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">啟/停用</div>
+                  <div class="flex justify-start text-white title q-pa-md">啟/停用</div>
                   <div class="flex column items-start q-pa-md">
                     <q-btn-toggle v-model="toggle" toggle-color="primary" :options="[
                       { label: '啟用', value: '0' },
@@ -69,7 +69,7 @@
               </div>
               <div class="col-6 q-pa-xs">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">服務</div>
+                  <div class="flex justify-start title text-white q-pa-md">服務</div>
                   <div class="flex column items-start q-pa-md">
                     <q-option-group v-model="group" type="checkbox" :options="options" class="flex">
                       <template v-slot:label="opt">
@@ -85,7 +85,7 @@
             <div class="row q-mt-md">
               <div class="col-12">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">金流類型</div>
+                  <div class="flex justify-start title text-white q-pa-md">金流類型</div>
                   <div class="flex column items-start q-pa-xs">
                     <q-option-group v-model="group2" type="checkbox" :options="cashOptions" class="flex">
                       <template v-slot:label="opt">
@@ -101,11 +101,11 @@
             <div class="row q-mt-md">
               <div class="col-12">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">幣別及限額設定</div>
+                  <div class="flex justify-start title text-white q-pa-md">幣別及限額設定</div>
                   <div class="flex column items-start q-pa-md">
                     <div class="flex items-center q-pa-xs">
                       <span class="label">支援幣別</span>
-                      <q-select class="q-mx-md" dense outlined style="min-width: 200px" v-model="form.type"
+                      <q-select dense outlined style="min-width: 200px" v-model="form.type"
                         :options="['All', 'Free', 'Paid']" label="美金" />
                     </div>
                     <div class="flex items-center q-pa-xs">
@@ -125,7 +125,7 @@
             <div class="row q-mt-md">
               <div class="col-12">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">開放總代</div>
+                  <div class="flex justify-start title text-white q-pa-md">開放總代</div>
                   <div class="flex column items-start q-pa-xs">
                     <q-option-group v-model="group2" type="checkbox" :options="cashOptions" class="flex">
                       <template v-slot:label="opt">
@@ -141,18 +141,18 @@
             <div class="row q-mt-md">
               <div class="col-12">
                 <q-card class="my-card textarea">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">備註</div>
+                  <div class="flex justify-start title text-white q-pa-md">備註</div>
                   <q-input outlined v-model="form.type" type="textarea" label="詳細說明" />
                 </q-card>
               </div>
             </div>
             <div class="row justify-end q-mt-md q-pa-xs">
-              <q-btn color="white" text-color="black" class="q-mr-md">取消</q-btn>
+              <q-btn color="white" text-color="black" class="q-mr-md" v-close-popup>取消</q-btn>
               <q-btn color="primary">確認</q-btn>
             </div>
           </q-tab-panel>
           <q-tab-panel name="tai" class="text-dark">
-            <div class="flex justify-start bg-indigo-8 text-white q-pa-md title">前端資訊</div>
+            <div class="flex justify-start title text-white q-pa-md title">前端資訊</div>
             <q-card class="my-card">
               <q-card-section class="flex flex-center">
                 <q-tabs v-model="tab" narrow-indicator dense align="justify">
@@ -202,7 +202,7 @@
             <div class="row q-mt-md">
               <div class="col-6 q-pa-xs">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">啟/停用</div>
+                  <div class="flex justify-start title text-white q-pa-md">啟/停用</div>
                   <div class="flex column items-start q-pa-md">
                     <q-btn-toggle v-model="toggle" toggle-color="primary" :options="[
                       { label: '啟用', value: '0' },
@@ -213,7 +213,7 @@
               </div>
               <div class="col-6 q-pa-xs">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">服務</div>
+                  <div class="flex justify-start title text-white q-pa-md">服務</div>
                   <div class="flex column items-start q-pa-md">
                     <q-option-group v-model="group" type="checkbox" :options="options" class="flex">
                       <template v-slot:label="opt">
@@ -229,7 +229,7 @@
             <div class="row q-mt-md">
               <div class="col-12">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">金流類型</div>
+                  <div class="flex justify-start title text-white q-pa-md">金流類型</div>
                   <div class="flex column items-start q-pa-xs">
                     <q-option-group v-model="group2" type="checkbox" :options="cashOptions" class="flex">
                       <template v-slot:label="opt">
@@ -245,7 +245,7 @@
             <div class="row q-mt-md">
               <div class="col-12">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">幣別及限額設定</div>
+                  <div class="flex justify-start title text-white q-pa-md">幣別及限額設定</div>
                   <div class="flex column items-start q-pa-md">
                     <div class="flex items-center q-pa-xs">
                       <span class="label">支援幣別</span>
@@ -269,7 +269,7 @@
             <div class="row q-mt-md">
               <div class="col-12">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">開放總代</div>
+                  <div class="flex justify-start title text-white q-pa-md">開放總代</div>
                   <div class="flex column items-start q-pa-xs">
                     <q-option-group v-model="group2" type="checkbox" :options="cashOptions" class="flex">
                       <template v-slot:label="opt">
@@ -285,18 +285,18 @@
             <div class="row q-mt-md">
               <div class="col-12">
                 <q-card class="my-card textarea">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">備註</div>
+                  <div class="flex justify-start title text-white q-pa-md">備註</div>
                   <q-input outlined v-model="form.type" type="textarea" label="詳細說明" />
                 </q-card>
               </div>
             </div>
             <div class="row justify-end q-mt-md q-pa-xs">
-              <q-btn color="white" text-color="black" class="q-mr-md">取消</q-btn>
+              <q-btn color="white" text-color="black" class="q-mr-md" v-close-popup>取消</q-btn>
               <q-btn color="primary">確認</q-btn>
             </div>
           </q-tab-panel>
           <q-tab-panel name="india" class="text-dark">
-            <div class="flex justify-start bg-indigo-8 text-white q-pa-md title">前端資訊</div>
+            <div class="flex justify-start title text-white q-pa-md title">前端資訊</div>
             <q-card class="my-card">
               <q-card-section class="flex flex-center">
                 <q-tabs v-model="tab" narrow-indicator dense align="justify">
@@ -346,7 +346,7 @@
             <div class="row q-mt-md">
               <div class="col-6 q-pa-xs">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">啟/停用</div>
+                  <div class="flex justify-start title text-white q-pa-md">啟/停用</div>
                   <div class="flex column items-start q-pa-md">
                     <q-btn-toggle v-model="toggle" toggle-color="primary" :options="[
                       { label: '啟用', value: '0' },
@@ -357,7 +357,7 @@
               </div>
               <div class="col-6 q-pa-xs">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">服務</div>
+                  <div class="flex justify-start title text-white q-pa-md">服務</div>
                   <div class="flex column items-start q-pa-md">
                     <q-option-group v-model="group" type="checkbox" :options="options" class="flex">
                       <template v-slot:label="opt">
@@ -373,7 +373,7 @@
             <div class="row q-mt-md">
               <div class="col-12">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">金流類型</div>
+                  <div class="flex justify-start title text-white q-pa-md">金流類型</div>
                   <div class="flex column items-start q-pa-xs">
                     <q-option-group v-model="group2" type="checkbox" :options="cashOptions" class="flex">
                       <template v-slot:label="opt">
@@ -389,7 +389,7 @@
             <div class="row q-mt-md">
               <div class="col-12">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">幣別及限額設定</div>
+                  <div class="flex justify-start title text-white q-pa-md">幣別及限額設定</div>
                   <div class="flex column items-start q-pa-md">
                     <div class="flex items-center q-pa-xs">
                       <span class="label">支援幣別</span>
@@ -413,7 +413,7 @@
             <div class="row q-mt-md">
               <div class="col-12">
                 <q-card class="my-card">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">開放總代</div>
+                  <div class="flex justify-start title text-white q-pa-md">開放總代</div>
                   <div class="flex column items-start q-pa-xs">
                     <q-option-group v-model="group2" type="checkbox" :options="cashOptions" class="flex">
                       <template v-slot:label="opt">
@@ -429,13 +429,13 @@
             <div class="row q-mt-md">
               <div class="col-12">
                 <q-card class="my-card textarea">
-                  <div class="flex justify-start bg-indigo-8 text-white q-pa-md">備註</div>
+                  <div class="flex justify-start title text-white q-pa-md">備註</div>
                   <q-input outlined v-model="form.type" type="textarea" label="詳細說明" />
                 </q-card>
               </div>
             </div>
             <div class="row justify-end q-mt-md q-pa-xs">
-              <q-btn color="white" text-color="black" class="q-mr-md">取消</q-btn>
+              <q-btn color="white" text-color="black" class="q-mr-md" v-close-popup>取消</q-btn>
               <q-btn color="primary">確認</q-btn>
             </div>
           </q-tab-panel>
@@ -519,6 +519,7 @@ export default defineComponent({
 .title {
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
+  background-color: #5D77E0;
 }
 
 .table-pagination {

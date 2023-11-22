@@ -9,14 +9,9 @@
               :options="['All', 'Free', 'Paid']" label="類型" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <span class="label">公告對象</span>
+            <span class="label">對象</span>
             <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.object"
-              :options="['All', 'Free', 'Paid']" label="公告對象" />
-          </div>
-          <div class="flex items-center q-pa-xs">
-            <span class="label">支援幣別</span>
-            <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.currency"
-              :options="['All', 'Free', 'Paid']" class="float-right" label="支援幣別" />
+              :options="['All', 'Free', 'Paid']" label="對象" />
           </div>
           <div class="flex items-center q-pa-xs">
             <span class="label">關鍵字</span>
@@ -28,7 +23,7 @@
               :options="['All', 'Free', 'Paid']" class="float-right" label="停/啟用" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <span class="label">公告時間</span>
+            <span class="label">顯示時間</span>
             <q-input filled v-model="date">
               <template v-slot:prepend>
                 <q-icon name="event" class="cursor-pointer">
@@ -56,7 +51,7 @@
             </q-input>
           </div>
           <div class="flex items-center q-pa-xs">
-            <q-btn color="primary" @click="search(searchBaseData)">查詢</q-btn>
+            <q-btn color="primary" @click="search(searchBaseData)" class="btn-search">查詢</q-btn>
           </div>
         </div>
       </q-form>
@@ -80,6 +75,15 @@
               </q-item>
             </q-td>
           </template>
+          <template v-slot:body-cell-Title="props">
+            <q-td :props="props">
+              <q-item>
+                <q-item-section>
+                  {{ props.row.Title }}
+                </q-item-section>
+              </q-item>
+            </q-td>
+          </template>
           <template v-slot:body-cell-Action="props">
             <q-td :props="props">
               <q-item>
@@ -87,7 +91,10 @@
                   <q-btn color="secondary" label="編輯" @click="openActionDialog" />
                 </q-item-section>
                 <q-item-section>
-                  <q-btn color="red" label="刪除" @click="openActionDialog" />
+                  <q-btn color="white" text-color="primary" label="下載" @click="openDownloadDialog" />
+                </q-item-section>
+                <q-item-section>
+                  <q-btn color="red" label="刪除" @click="openDeleteDialog" />
                 </q-item-section>
               </q-item>
             </q-td>
@@ -98,6 +105,8 @@
         :totalSize="totalSize" />
     </q-card>
     <ActionDialog v-model="openAction" />
+    <DownloadDialog v-model="openDownload" />
+    <DeleteDialog v-model="openDelete" />
   </q-page>
 </template>
 
@@ -109,7 +118,9 @@ import {
   watch,
   onMounted,
 } from 'vue';
-import ActionDialog from '/src/pages/Announcement/components/ActionDialog.vue'
+import ActionDialog from '/src/pages/DocumentDownload/components/ActionDialog.vue'
+import DownloadDialog from '/src/pages/DocumentDownload/components/DownloadDialog.vue'
+import DeleteDialog from '/src/pages/DocumentDownload/components/DeleteDialog.vue'
 import { getCreditList } from '../../api/credit.ts';
 import { useSearchCondition } from '../../hook/searchCondition';
 import { useSearch } from '../../hook/useSearch';
@@ -117,17 +128,25 @@ import { useSearch } from '../../hook/useSearch';
 const columns = [
   { name: 'id', label: '排序', field: 'id', sortable: true, align: 'left' },
   { name: 'Type', label: '類型', field: 'Type', sortable: true, align: 'left' },
-  { name: 'Object', label: '公告對像', field: 'Object', sortable: true, align: 'left' },
-  { name: 'Tiltle', label: '標題', field: 'Tiltle', sortable: false, align: 'center' },
-  { name: 'Content', label: '內容', field: 'Content', sortable: false, align: 'center' },
-  { name: 'Time', label: '公告時間', field: 'Time', sortable: false, align: 'center' },
+  { name: 'Object', label: '顯示對象', field: 'Object', sortable: true, align: 'left' },
+  { name: 'Title', label: '標題', field: 'Title', sortable: false, align: 'center' },
+  { name: 'CreatedTime', label: '建立時間', field: 'CreatedTime', sortable: false, align: 'center' },
+  { name: 'Time', label: '顯示時間', field: 'Time', sortable: false, align: 'center' },
   { name: 'Enable_disable', label: '啟/停用', field: 'Enable_disable', sortable: false, align: 'center' },
   { name: 'Action', label: '功能', field: 'Action', sortable: false, align: 'center' },
 ];
 const openAction = ref(false)
+const openDownload = ref(false)
+const openDelete = ref(false)
 const data = ref([])
 const openActionDialog = () => {
   openAction.value = true
+}
+const openDownloadDialog = () => {
+  openDownload.value = true
+}
+const openDeleteDialog = () => {
+  openDelete.value = true
 }
 const draggedIndex = ref(null);
 
@@ -154,6 +173,8 @@ export default defineComponent({
   name: 'announcement-page',
   components: {
     ActionDialog,
+    DownloadDialog,
+    DeleteDialog,
     ListPagination: defineAsyncComponent(() =>
       import('components/paginations/ListPagination.vue')
     )
@@ -234,7 +255,11 @@ export default defineComponent({
       tableData,
       totalSize,
       searchFormInitData,
-      data
+      data,
+      openDownload,
+      openDownloadDialog,
+      openDelete,
+      openDeleteDialog
     };
   }
 });
@@ -262,6 +287,27 @@ export default defineComponent({
 
   span {
     margin: 0 1vw;
+  }
+}
+
+.btn-search {
+  background-color: #652DCC !important;
+  border-radius: 10px;
+}
+::v-deep(.q-table) {
+  thead {
+    background-color: #0d0df8 !important;
+    color: #fff;
+  }
+  tbody {
+    tr {
+      &:nth-child(even) {
+        background-color: #EAEBF0 !important;
+      }
+      &:hover {
+        background-color: #c1caff !important;
+      }
+    }
   }
 }
 </style>
