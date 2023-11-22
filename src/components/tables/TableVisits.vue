@@ -82,33 +82,33 @@ function wrapCsvValue(val, formatFn) {
 const rows = [
   {
     id: 'U0001',
-    name: '/login',
-    date: '12-10-2019',
-    user_name: 'Pratik Patel',
+    name: '12',
+    date: '256',
+    user_name: '46',
   },
   {
     id: 'U0002',
-    name: '/Dashboard',
-    date: '11-02-2019',
-    user_name: 'Razvan Stoenescu',
+    name: '14',
+    date: '55',
+    user_name: '788',
   },
   {
     id: 'U0003',
-    name: '/Map',
-    date: '03-25-2019',
-    user_name: 'Pratik Patel',
+    name: '96',
+    date: '556',
+    user_name: '37',
   },
   {
     id: 'U0004',
-    name: '/Mail',
-    date: '03-18-2019',
-    user_name: 'Jeff Galbraith',
+    name: '85',
+    date: '22',
+    user_name: '177',
   },
   {
     id: 'U0005',
-    name: '/Profile',
-    date: '04-09-2019',
-    user_name: 'Pratik Patel',
+    name: '797',
+    date: '33',
+    user_name: '45',
   },
 ];
 
