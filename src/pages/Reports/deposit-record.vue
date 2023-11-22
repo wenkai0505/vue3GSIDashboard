@@ -8,6 +8,7 @@
     >
       <div class="row">
         <div class="flex items-center q-pa-xs">
+          <span class="label">總代</span>
           <q-select
             dense
             outlined
@@ -18,6 +19,7 @@
           />
         </div>
         <div class="flex items-center q-pa-xs">
+          <span class="label">代理</span>
           <q-select
             dense
             outlined
@@ -28,6 +30,7 @@
           />
         </div>
         <div class="flex items-center q-pa-xs">
+          <span class="label">存款方式</span>
           <q-select
             dense
             outlined
@@ -38,15 +41,19 @@
           />
         </div>
         <div class="flex items-center q-pa-xs">
+          <span class="label">存款編號</span>
           <q-input
             outlined
+            dense
             v-model="searchFormInitData.depositId"
             label="存款編號"
           />
         </div>
         <div class="flex items-center q-pa-xs">
+          <span class="label">會員帳號</span>
           <q-input
             outlined
+            dense
             v-model="searchFormInitData.user_account"
             label="會員帳號"
           />
@@ -238,4 +245,13 @@ export default defineComponent({
 });
 </script>
 
-<style></style>
+<style lang="scss" scoped>
+::v-deep(.q-field__label) {
+  top: 0.7vw;
+  font-size: 14px;
+}
+
+.label {
+  margin-right: 1vw;
+}
+</style>

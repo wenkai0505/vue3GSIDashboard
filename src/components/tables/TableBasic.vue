@@ -1,7 +1,7 @@
 <template>
   <q-card class="no-shadow" bordered>
     <q-card-section>
-      <div class="text-h6 text-grey-8">
+      <div class="text-grey-8">
         <q-form class="q-gutter-md">
           <slot></slot>
         </q-form>

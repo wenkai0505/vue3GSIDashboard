@@ -8,6 +8,7 @@
     >
       <div class="row">
         <div class="flex items-center q-pa-xs">
+          <span class="label">代理</span>
           <q-select
             dense
             outlined
@@ -201,4 +202,13 @@ export default defineComponent({
 });
 </script>
 
-<style></style>
+<style lang="scss" scoped>
+::v-deep(.q-field__label) {
+  top: 0.7vw;
+  font-size: 14px;
+}
+
+.label {
+  margin-right: 1vw;
+}
+</style>
