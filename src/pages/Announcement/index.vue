@@ -94,9 +94,9 @@
           </template>
         </q-table>
       </q-card-section>
-      <ListPagination v-model:page="searchBaseData.page" v-model:pageSize="searchBaseData.pageSize"
-        :totalSize="totalSize" />
     </q-card>
+    <ListPagination v-model:page="searchBaseData.page" v-model:pageSize="searchBaseData.pageSize"
+        :totalSize="totalSize" />
     <ActionDialog v-model="openAction" />
   </q-page>
 </template>

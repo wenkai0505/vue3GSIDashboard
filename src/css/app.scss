@@ -1,4 +1,6 @@
 // app global css in SASS form
+@import './layout.scss';
+
 @import './_variable.sass';
 
 @import './homePage/index.scss';

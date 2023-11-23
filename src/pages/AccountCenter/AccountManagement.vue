@@ -19,7 +19,7 @@
                 <div class="el-input el-input--mini el-input--suffix">
                   <q-input
                     class="select_flex"
-                    outlined
+                    outlined bg-color="white"
                     v-model="text"
                     label="请输入内容"
                   />
@@ -34,7 +34,7 @@
             <label style="margin-right: 8px">帳號</label>
             <q-input
               class="select_flex"
-              outlined
+              outlined bg-color="white"
               v-model="text"
               label="请输入内容"
             />
@@ -43,7 +43,7 @@
             <label style="margin-right: 8px">停/啟用</label>
             <q-select
               class="select_flex"
-              outlined
+              outlined bg-color="white"
               v-model="model"
               :options="options"
               label="请选择"
@@ -53,7 +53,7 @@
             <label style="margin-right: 8px">狀態</label>
             <q-select
               class="select_flex"
-              outlined
+              outlined bg-color="white"
               v-model="model"
               :options="options"
               label="请选择"
@@ -62,10 +62,10 @@
           <q-col class="col-md-2 q-mr-sm flex-container">
             <label style="margin-right: 8px">權限等級</label>
             <q-select
-              outlined
+              outlined bg-color="white"
               v-model="model"
               :options="options"
-              label="Outlined"
+              label="outlined bg-color="white""
               class="select_flex"
             />
           </q-col>
@@ -75,7 +75,7 @@
             <label style="margin-right: 8px">名稱</label>
             <q-input
               class="select_flex"
-              outlined
+              outlined bg-color="white"
               v-model="text"
               label="请输入内容"
             />
@@ -84,7 +84,7 @@
             <label style="margin-right: 8px">手機</label>
             <q-input
               class="select_flex"
-              outlined
+              outlined bg-color="white"
               v-model="text"
               label="请输入内容"
             /> </q-col
@@ -92,7 +92,7 @@
             <label style="margin-right: 8px">E-mail</label>
             <q-input
               class="select_flex"
-              outlined
+              outlined bg-color="white"
               v-model="text"
               label="请输入内容"
             />

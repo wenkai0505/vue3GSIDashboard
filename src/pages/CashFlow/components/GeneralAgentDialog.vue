@@ -1,13 +1,14 @@
 <template>
   <q-dialog>
     <q-card>
-      <q-card-section class="flex flex-center">
-        <div class="text-h6 text-black">開放總代</div>
-        <q-space />
-        <q-btn icon="close" color="black" flat round v-close-popup />
+      <q-card-section class="q-px-md q-mt-md">
+        <q-table :rows="data" :columns="columns" bordered hide-bottom class="no-shadow" />
       </q-card-section>
-      <q-card-section class="q-px-md">
-        <q-table :rows="data" :columns="columns" hide-bottom class="no-shadow" />
+      <q-card-section>
+        <div class="row justify-end">
+          <q-btn class="q-mr-md btn-cancel" v-close-popup>取消</q-btn>
+          <q-btn class="btn-confirm">確認</q-btn>
+        </div>
       </q-card-section>
     </q-card>
   </q-dialog>
@@ -57,8 +58,8 @@ const columns = [
   { name: 'NO.', label: 'NO.', field: 'no', sortable: true, align: 'left' },
   { name: 'General_agent_ID', label: '總代ID', field: 'General_agent_ID', sortable: true, align: 'left' },
   { name: 'General_agent_account', label: '總代帳號', field: 'General_agent_account', sortable: true, align: 'left' },
-  { name: 'General_agent_name', label: '總代名稱', field: 'General_agent_name', sortable: false, align: 'center' },
-  { name: 'contact_person', label: '聯絡人', field: 'contact_person', sortable: false, align: 'center' }
+  { name: 'General_agent_name', label: '總代名稱', field: 'General_agent_name', sortable: false, align: 'left' },
+  { name: 'contact_person', label: '聯絡人', field: 'contact_person', sortable: false, align: 'left' }
 ];
 export default defineComponent({
   name: 'general-agent-dialog',

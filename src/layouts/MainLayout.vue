@@ -395,7 +395,7 @@ export default defineComponent({
 }
 
 .text-purple {
-  color: #553b85;
+  color: #553b85 !important;
 }
 
 .bg-color {

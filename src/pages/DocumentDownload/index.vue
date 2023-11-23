@@ -5,21 +5,21 @@
         <div class="row">
           <div class="flex items-center q-pa-xs">
             <span class="label">類型</span>
-            <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.type"
+            <q-select dense outlined bg-color="white" style="min-width: 200px" v-model="searchFormInitData.type"
               :options="['All', 'Free', 'Paid']" label="類型" />
           </div>
           <div class="flex items-center q-pa-xs">
             <span class="label">對象</span>
-            <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.object"
+            <q-select dense outlined bg-color="white" style="min-width: 200px" v-model="searchFormInitData.object"
               :options="['All', 'Free', 'Paid']" label="對象" />
           </div>
           <div class="flex items-center q-pa-xs">
             <span class="label">關鍵字</span>
-            <q-input outlined v-model="searchFormInitData.keyword" label="關鍵字" />
+            <q-input outlined bg-color="white" v-model="searchFormInitData.keyword" label="關鍵字" />
           </div>
           <div class="flex items-center q-pa-xs">
             <span class="label">停/啟用</span>
-            <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.toggle"
+            <q-select dense outlined bg-color="white" style="min-width: 200px" v-model="searchFormInitData.toggle"
               :options="['All', 'Free', 'Paid']" class="float-right" label="停/啟用" />
           </div>
           <div class="flex items-center q-pa-xs">
@@ -101,9 +101,9 @@
           </template>
         </q-table>
       </q-card-section>
-      <ListPagination v-model:page="searchBaseData.page" v-model:pageSize="searchBaseData.pageSize"
-        :totalSize="totalSize" />
     </q-card>
+    <ListPagination v-model:page="searchBaseData.page" v-model:pageSize="searchBaseData.pageSize"
+        :totalSize="totalSize" />
     <ActionDialog v-model="openAction" />
     <DownloadDialog v-model="openDownload" />
     <DeleteDialog v-model="openDelete" />

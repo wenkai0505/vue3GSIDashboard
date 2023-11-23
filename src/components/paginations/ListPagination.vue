@@ -1,5 +1,5 @@
 <template>
-  <q-card class="bg-transparent no-shadow no-border">
+  <q-card class="no-shadow no-border table-pagination-wrap">
     <q-card-actions align="center">
       <div class="q-pa-md flex justify-start items-center table-pagination">
         <span>{{ `共${props.totalSize}条` }}</span>
@@ -20,7 +20,8 @@
             :min="1"
             :max="Math.ceil(props.totalSize / props.pageSize)"
             :max-pages="6"
-            boundary-links
+            direction-links
+            outline
           />
         </div>
         <!-- <span>前往</span>
