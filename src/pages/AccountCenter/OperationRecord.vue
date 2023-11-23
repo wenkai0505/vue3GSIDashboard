@@ -1,6 +1,6 @@
 <template>
   <q-page class="q-pa-sm">
-    <q-card class="no-shadow" bordered>
+    <q-card class="no-shadow bg-grey-2">
       <div class="q-pb-md q-ml-md q-pt-md">
         <q-form class="q-gutter-md">
           <div class="row">
@@ -103,7 +103,8 @@
           :rows="data"
           :columns="columns"
           hide-bottom
-          class="no-shadow header-table"
+          class="no-shadow"
+          separator="cell"
         >
         </q-table>
       </q-card-section>
@@ -231,9 +232,16 @@ export default defineComponent({
   color: white;
 }
 ::v-deep(.q-table) {
+  thead,
+  tr,
+  th,
+  td {
+    border-color: white;
+  }
   thead {
     background-color: #0d0df8 !important;
     color: #fff;
+    border-color: red;
   }
   tbody {
     tr {

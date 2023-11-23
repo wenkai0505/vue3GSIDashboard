@@ -1,6 +1,6 @@
 <template>
   <q-page class="q-pa-sm">
-    <q-card class="no-shadow" bordered>
+    <q-card class="no-shadow bg-grey-2">
       <div class="q-pb-md q-ml-md q-pt-md">
         <q-form class="q-gutter-md">
           <div class="row">
@@ -36,7 +36,8 @@
           :rows="data"
           :columns="columns"
           hide-bottom
-          class="no-shadow header-table"
+          separator="cell"
+          class="no-shadow"
         >
           <template v-slot:body-cell-account="props">
             <q-td :props="props">
@@ -57,6 +58,7 @@
                 @click="openPermissionDialog"
                 color="primary"
                 :label="props.row.permissionContent"
+                size="12px"
               />
             </q-td>
           </template>
@@ -74,20 +76,22 @@
             <q-td :props="props">
               <div class="q-pa-md q-gutter-sm">
                 <q-btn
-                  color="secondary"
-                  label="編輯"
+                  flat
+                  round
                   @click="openEditPerrmissionDialog"
+                  icon="edit"
                 />
                 <q-btn
-                  color="deep-orange"
-                  glossy
-                  label="刪除"
+                  flat
+                  round
+                  icon="delete"
                   @click="openConfirmDialog = true"
                 />
                 <q-btn
-                  color="primary"
+                  flat
+                  round
+                  icon="content_copy"
                   @click="openEditPerrmissionDialog"
-                  label="複製"
                 />
               </div>
             </q-td>
@@ -95,22 +99,6 @@
         </q-table>
       </q-card-section>
     </q-card>
-    <q-dialog v-model="openEditAccountDialog">
-      <q-card>
-        <q-card-section>
-          <div class="text-h6">新增/編輯帳號</div>
-        </q-card-section>
-
-        <q-card-section class="q-pt-none">
-          <p>TEST</p>
-        </q-card-section>
-
-        <q-card-actions align="right">
-          <q-btn flat label="Decline" color="primary" v-close-popup />
-          <q-btn flat label="Accept" color="primary" v-close-popup />
-        </q-card-actions>
-      </q-card>
-    </q-dialog>
 
     <q-dialog v-model="openConfirmDialog" persistent>
       <q-card>
@@ -120,8 +108,8 @@
         </q-card-section>
 
         <q-card-actions align="right">
-          <q-btn flat label="取消" color="primary" v-close-popup />
-          <q-btn flat label="確定" color="primary" v-close-popup />
+          <q-btn outline label="取消" class="cancel_btn" v-close-popup />
+          <q-btn label="確定" class="sure_btn" v-close-popup />
         </q-card-actions>
       </q-card>
     </q-dialog>
@@ -409,9 +397,9 @@
           </q-card>
         </div>
 
-        <q-card-actions align="right">
-          <q-btn color="white" text-color="black" class="q-mr-md">取消</q-btn>
-          <q-btn color="primary">確認</q-btn>
+        <q-card-actions align="center">
+          <q-btn outline label="取消" class="cancel_btn" v-close-popup />
+          <q-btn label="確定" class="sure_btn" v-close-popup />
         </q-card-actions>
       </q-card>
     </q-dialog>
@@ -598,16 +586,29 @@ export default defineComponent({
   background-color: #642eca;
   color: white;
 }
-
+.cancel_btn {
+  color: #0d0df8;
+}
+.sure_btn {
+  background-color: #0d0df8;
+  color: white;
+}
 .my-card {
   .bg-primary {
     background: #5d77e0 !important;
   }
 }
 ::v-deep(.q-table) {
+  thead,
+  tr,
+  th,
+  td {
+    border-color: white;
+  }
   thead {
     background-color: #0d0df8 !important;
     color: #fff;
+    border-color: red;
   }
   tbody {
     tr {

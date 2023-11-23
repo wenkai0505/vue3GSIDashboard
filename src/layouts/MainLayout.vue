@@ -136,14 +136,14 @@
           </q-item-section>
         </q-item> -->
 
-        <q-expansion-item icon="table_chart" label="管理者帳號管理">
+        <q-expansion-item icon="groups" label="管理者帳號管理">
           <q-list class="q-pl-lg">
             <q-item
               to="/AccountManagement"
               active-class="q-item-no-link-highlighting"
             >
               <q-item-section avatar>
-                <q-icon name="table_chart" />
+                <q-icon name="person" />
               </q-item-section>
               <q-item-section>
                 <q-item-label>管理者帳號管理</q-item-label>
@@ -154,7 +154,7 @@
               active-class="q-item-no-link-highlighting"
             >
               <q-item-section avatar>
-                <q-icon name="table_chart" />
+                <q-icon name="admin_panel_settings" />
               </q-item-section>
               <q-item-section>
                 <q-item-label>權限設定</q-item-label>
@@ -165,7 +165,7 @@
               active-class="q-item-no-link-highlighting"
             >
               <q-item-section avatar>
-                <q-icon name="table_chart" />
+                <q-icon name="manage_accounts" />
               </q-item-section>
               <q-item-section>
                 <q-item-label>操作紀錄</q-item-label>
@@ -174,7 +174,7 @@
           </q-list>
         </q-expansion-item>
 
-        <q-expansion-item icon="money" label="金流管理">
+        <q-expansion-item icon="account_balance" label="金流管理">
           <q-list class="q-pl-lg">
             <q-item to="/CashFlow" active-class="q-item-no-link-highlighting">
               <q-item-section avatar>
@@ -187,14 +187,14 @@
           </q-list>
         </q-expansion-item>
 
-        <q-expansion-item icon="table_chart" label="公告管理">
+        <q-expansion-item icon="announcement" label="公告管理">
           <q-list class="q-pl-lg">
             <q-item
               to="/Announcement"
               active-class="q-item-no-link-highlighting"
             >
               <q-item-section avatar>
-                <q-icon name="table_chart" />
+                <q-icon name="newspaper" />
               </q-item-section>
               <q-item-section>
                 <q-item-label>公告管理</q-item-label>
@@ -202,14 +202,14 @@
             </q-item>
           </q-list>
         </q-expansion-item>
-        <q-expansion-item icon="table_chart" label="文檔下載">
+        <q-expansion-item icon="folder" label="文檔下載">
           <q-list class="q-pl-lg">
             <q-item
               to="/DocumentDownload"
               active-class="q-item-no-link-highlighting"
             >
               <q-item-section avatar>
-                <q-icon name="table_chart" />
+                <q-icon name="download" />
               </q-item-section>
               <q-item-section>
                 <q-item-label>文檔下載</q-item-label>
@@ -217,14 +217,14 @@
             </q-item>
           </q-list>
         </q-expansion-item>
-        <q-expansion-item icon="money" label="統計報表">
+        <q-expansion-item icon="poll" label="統計報表">
           <q-list class="q-pl-lg">
             <q-item
               to="/MoneyReport"
               active-class="q-item-no-link-highlighting"
             >
               <q-item-section avatar>
-                <q-icon name="money" />
+                <q-icon name="article" />
               </q-item-section>
               <q-item-section>
                 <q-item-label>現金報表</q-item-label>
@@ -235,7 +235,7 @@
               active-class="q-item-no-link-highlighting"
             >
               <q-item-section avatar>
-                <q-icon name="money" />
+                <q-icon name="article" />
               </q-item-section>
               <q-item-section>
                 <q-item-label>用戶報表</q-item-label>
@@ -246,7 +246,7 @@
               active-class="q-item-no-link-highlighting"
             >
               <q-item-section avatar>
-                <q-icon name="money" />
+                <q-icon name="article" />
               </q-item-section>
               <q-item-section>
                 <q-item-label>存款紀錄查詢</q-item-label>
@@ -257,7 +257,7 @@
               active-class="q-item-no-link-highlighting"
             >
               <q-item-section avatar>
-                <q-icon name="money" />
+                <q-icon name="article" />
               </q-item-section>
               <q-item-section>
                 <q-item-label>出款紀錄查詢</q-item-label>
@@ -265,7 +265,7 @@
             </q-item>
             <q-item to="/BetRecord" active-class="q-item-no-link-highlighting">
               <q-item-section avatar>
-                <q-icon name="money" />
+                <q-icon name="article" />
               </q-item-section>
               <q-item-section>
                 <q-item-label>投注記錄查詢</q-item-label>

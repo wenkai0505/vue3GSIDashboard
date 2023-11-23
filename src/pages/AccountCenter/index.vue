@@ -1,6 +1,6 @@
 <template>
   <q-page class="q-pa-sm">
-    <q-card class="no-shadow" bordered>
+    <q-card class="no-shadow bg-grey-2">
       <div class="q-pb-md q-ml-md q-pt-md">
         <q-form class="q-gutter-md">
           <div class="row">
@@ -83,7 +83,8 @@
           :rows="data"
           :columns="columns"
           hide-bottom
-          class="no-shadow header-table"
+          separator="cell"
+          class="no-shadow"
         >
           <template v-slot:body-cell-account="props">
             <q-td :props="props">
@@ -106,6 +107,7 @@
                 @click="openPermissionDialog"
                 color="primary"
                 :label="props.row.permissionContent"
+                size="12px"
               />
             </q-td>
           </template>
@@ -122,38 +124,42 @@
             <q-td :props="props">
               <q-btn
                 v-if="props.row.accountStatus == 0"
-                color="brown-5"
+                color="primary"
                 label="未凍結"
+                size="12px"
               />
-              <q-btn v-else color="deep-orange" glossy label="已凍結" />
+              <q-btn size="12px" v-else color="grey" glossy label="已凍結" />
             </q-td>
           </template>
           <template v-slot:body-cell-Action="props">
             <q-td :props="props">
               <div class="q-pa-md q-gutter-sm">
                 <q-btn
-                  class="bg-gray"
+                  flat
+                  round
                   v-if="props.row.authstatue == 0"
-                  label="解除綁定"
                   @click="openConfirmAuthDialog = true"
+                  icon="lock_outline"
                 />
                 <q-btn
                   v-else
-                  color="primary"
+                  flat
+                  round
                   @click="openAuthDialog = true"
-                  label="綁定驗證"
+                  icon="no_encryption"
                 />
 
                 <q-btn
-                  color="secondary"
-                  label="編輯"
+                  flat
+                  round
                   @click="openEditAccountDialog = true"
+                  icon="edit"
                 />
                 <q-btn
-                  color="deep-orange"
-                  glossy
-                  label="刪除"
+                  flat
+                  round
                   @click="openConfirmDialog = true"
+                  icon="delete"
                 />
               </div>
             </q-td>
@@ -163,8 +169,8 @@
     </q-card>
 
     <q-dialog v-model="openEditAccountDialog">
-      <q-card class="my-card" style="min-width: 600px">
-        <q-card-section class="bg-primary text-white">
+      <q-card class="my-card bg-grey-2" style="min-width: 600px">
+        <q-card-section class="bg-primary text-white q-py-sm">
           <div class="text-h6">新增/編輯帳號</div>
         </q-card-section>
 
@@ -350,44 +356,44 @@
             </q-card>
           </q-card>
         </div>
-        <q-card-actions align="right">
-          <q-btn color="white" text-color="black" class="q-mr-md">取消</q-btn>
-          <q-btn color="primary">確認</q-btn>
+        <q-card-actions align="center">
+          <q-btn outline label="取消" class="cancel_btn" v-close-popup />
+          <q-btn label="確定" class="sure_btn" v-close-popup />
         </q-card-actions>
       </q-card>
     </q-dialog>
 
     <q-dialog v-model="openConfirmDialog" persistent>
-      <q-card>
+      <q-card class="bg-grey-2">
         <q-card-section class="row items-center">
           <!--<q-avatar icon="signal_wifi_off" color="primary" text-color="white" />-->
           <span class="q-ml-sm">永久刪除帳號是否繼續?</span>
         </q-card-section>
 
         <q-card-actions align="right">
-          <q-btn flat label="取消" color="primary" v-close-popup />
-          <q-btn flat label="確定" color="primary" v-close-popup />
+          <q-btn outline label="取消" class="cancel_btn" v-close-popup />
+          <q-btn label="確定" class="sure_btn" v-close-popup />
         </q-card-actions>
       </q-card>
     </q-dialog>
     <q-dialog v-model="openConfirmAuthDialog" persistent>
-      <q-card>
+      <q-card class="bg-grey-2">
         <q-card-section class="row items-center">
           <!--<q-avatar icon="signal_wifi_off" color="primary" text-color="white" />-->
           <span class="q-ml-sm">是否解除綁定?</span>
         </q-card-section>
 
         <q-card-actions align="right">
-          <q-btn flat label="取消" color="primary" v-close-popup />
-          <q-btn flat label="確定" color="primary" v-close-popup />
+          <q-btn outline label="取消" class="cancel_btn" v-close-popup />
+          <q-btn label="確定" class="sure_btn" v-close-popup />
         </q-card-actions>
       </q-card>
     </q-dialog>
 
     <!--綁定Auth-->
     <q-dialog v-model="openAuthDialog">
-      <q-card>
-        <q-card-section class="blue">
+      <q-card class="bg-grey-2">
+        <q-card-section class="blue q-py-sm">
           <div class="text-h6">綁定authenticator</div>
         </q-card-section>
 
@@ -412,8 +418,8 @@
         <q-separator />
 
         <q-card-actions align="right">
-          <q-btn flat label="取消" color="primary" v-close-popup />
-          <q-btn flat label="確定" color="primary" v-close-popup />
+          <q-btn outline label="取消" class="cancel_btn" v-close-popup />
+          <q-btn label="確定" class="sure_btn" v-close-popup />
         </q-card-actions>
       </q-card>
     </q-dialog>
@@ -598,6 +604,9 @@ export default defineComponent({
   color: white;
   background: #5d77e0 !important;
 }
+.text-h6 {
+  font-size: 1.01rem;
+}
 .nameEdit {
   cursor: pointer;
   color: #237bf9;
@@ -606,21 +615,27 @@ export default defineComponent({
   background-color: #642eca;
   color: white;
 }
-
+.cancel_btn {
+  color: #0d0df8;
+}
+.sure_btn {
+  background-color: #0d0df8;
+  color: white;
+}
 .bg-gray {
   background-color: lightgray;
 }
-tr:nth-child(even) {
-  background: #ccc;
-}
-tr:nth-child(odd) {
-  background: #fff;
-}
-
 ::v-deep(.q-table) {
+  thead,
+  tr,
+  th,
+  td {
+    border-color: white;
+  }
   thead {
     background-color: #0d0df8 !important;
     color: #fff;
+    border-color: red;
   }
   tbody {
     tr {

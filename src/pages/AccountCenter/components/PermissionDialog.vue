@@ -1,7 +1,7 @@
 <template>
   <q-dialog>
-    <q-card>
-      <q-card-section class="row items-center blue">
+    <q-card class="bg-grey-2">
+      <q-card-section class="row items-center blue q-py-sm">
         <div class="text-h6">權限內容</div>
         <!--<q-space />
         <q-btn icon="close" flat round dense v-close-popup />-->
@@ -53,5 +53,8 @@ export default defineComponent({
 .blue {
   color: white;
   background: #5d77e0;
+}
+.text-h6 {
+  font-size: 1.01rem;
 }
 </style>

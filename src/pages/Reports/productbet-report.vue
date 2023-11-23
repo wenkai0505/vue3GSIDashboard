@@ -1,6 +1,6 @@
 <template>
   <q-page class="q-pa-sm">
-    <q-card class="no-shadow" bordered>
+    <q-card class="no-shadow bg-grey-2">
       <div class="q-pb-md q-ml-md q-pt-md">
         <q-form class="q-gutter-md">
           <div class="row">
@@ -181,6 +181,7 @@
             :rows="tableData"
             :columns="columns"
             hide-bottom
+            separator="cell"
             class="no-shadow"
           >
             <template v-slot:body-cell-productname="props">
@@ -222,13 +223,13 @@
             </template>
           </q-table>
         </q-card-section>
-        <ListPagination
-          v-model:page="searchBaseData.page"
-          v-model:pageSize="searchBaseData.pageSize"
-          :totalSize="totalSize"
-        />
       </q-card>
     </q-card>
+    <ListPagination
+      v-model:page="searchBaseData.page"
+      v-model:pageSize="searchBaseData.pageSize"
+      :totalSize="totalSize"
+    />
   </q-page>
 </template>
 
@@ -426,9 +427,16 @@ export default defineComponent({
   }
 }
 ::v-deep(.q-table) {
+  thead,
+  tr,
+  th,
+  td {
+    border-color: white;
+  }
   thead {
     background-color: #0d0df8 !important;
     color: #fff;
+    border-color: red;
   }
   tbody {
     tr {
