@@ -10,13 +10,15 @@ export function useSearch(searchFunction: any) {
   const spinShow = ref(false);
   const tableData: any = ref([]);
   const totalSize = ref(0);
-
+  const pageSize = ref(0);
   const clearListData = () => (tableData.value = []);
 
   // const params = ref(condition)
   const search = async (params: any = {}) => {
     spinShow.value = true;
+
     await searchFunction(params).then((res: any) => {
+
       const resInfo = res.data ? res.data : res; // 暫時
       if (res.code !== 0) {
         spinShow.value = false;
@@ -31,6 +33,7 @@ export function useSearch(searchFunction: any) {
         ? resInfo.credit_requisitions
         : resInfo;
       totalSize.value = res.pagination.total;
+      pageSize.value = res.pagination.size;
       spinShow.value = false;
     });
   };

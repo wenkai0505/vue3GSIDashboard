@@ -10,38 +10,18 @@
             </div>
             <div class="flex items-center q-pa-xs">
               <span class="label">停/啟用</span>
-              <q-select
-                dense
-                outlined
-                style="min-width: 200px"
-                v-model="form.type"
-                :options="['All', '停', '啟用']"
-                label="请选择"
-              />
+              <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '停', '啟用']"
+                label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
               <span class="label">狀態</span>
-              <q-select
-                dense
-                outlined
-                style="min-width: 200px"
-                v-model="form.type"
-                :options="['All', '已凍結', '未凍結']"
-                class="float-right"
-                label="请选择"
-              />
+              <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '已凍結', '未凍結']"
+                class="float-right" label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
               <span class="label">權限等級</span>
-              <q-select
-                dense
-                outlined
-                style="min-width: 200px"
-                v-model="form.type"
-                :options="['All', '1', '2']"
-                class="float-right"
-                label="请选择"
-              />
+              <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '1', '2']"
+                class="float-right" label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
               <span class="label">名稱</span>
@@ -68,95 +48,49 @@
         <q-form class="q-mt-lg">
           <div class="row justify-end q-mr-xl">
             <div class="flex">
-              <q-btn
-                class="purple_btn"
-                label="新增"
-                @click="openEditAccountDialog = true"
-              />
+              <q-btn class="purple_btn" label="新增" @click="openEditAccountDialog = true" />
             </div>
           </div>
         </q-form>
       </div>
 
       <q-card-section class="q-pa-none">
-        <q-table
-          :rows="data"
-          :columns="columns"
-          hide-bottom
-          class="no-shadow header-table"
-        >
+        <q-table :rows="data" :columns="columns" hide-bottom class="no-shadow header-table">
           <template v-slot:body-cell-account="props">
             <q-td :props="props">
               <q-item style="max-width: 420px">
                 <q-item-section>
-                  <q-item-label
-                    ><a
-                      class="nameEdit"
-                      @click="openEditAccountDialog = true"
-                      >{{ props.row.account }}</a
-                    ></q-item-label
-                  >
+                  <q-item-label><a class="nameEdit" @click="openEditAccountDialog = true">{{ props.row.account
+                  }}</a></q-item-label>
                 </q-item-section>
               </q-item>
             </q-td>
           </template>
           <template v-slot:body-cell-permissionContent="props">
             <q-td :props="props">
-              <q-btn
-                @click="openPermissionDialog"
-                color="primary"
-                :label="props.row.permissionContent"
-              />
+              <q-btn @click="openPermissionDialog" color="primary" :label="props.row.permissionContent" />
             </q-td>
           </template>
           <template v-slot:body-cell-accountStatus="props">
             <q-td :props="props">
-              <q-toggle
-                v-model="props.row.accountStatus"
-                color="green"
-                @click="ToggleChangeAccountStatus(props.row)"
-              />
+              <q-toggle v-model="props.row.accountStatus" color="green" @click="ToggleChangeAccountStatus(props.row)" />
             </q-td>
           </template>
           <template v-slot:body-cell-statue="props">
             <q-td :props="props">
-              <q-btn
-                v-if="props.row.accountStatus == 0"
-                color="brown-5"
-                label="未凍結"
-              />
+              <q-btn v-if="props.row.accountStatus == 0" color="brown-5" label="未凍結" />
               <q-btn v-else color="deep-orange" glossy label="已凍結" />
             </q-td>
           </template>
           <template v-slot:body-cell-Action="props">
             <q-td :props="props">
               <div class="q-pa-md q-gutter-sm">
-                <q-btn
-                  flat
-                  round
-                  v-if="props.row.authstatue == 0"
-                  @click="openConfirmAuthDialog = true"
-                  icon="lock_outline"
-                />
-                <q-btn
-                  v-else
-                  flat
-                  round
-                  @click="openAuthDialog = true"
-                  icon="lock_outline"
-                />
+                <q-btn flat round v-if="props.row.authstatue == 0" @click="openConfirmAuthDialog = true"
+                  icon="lock_outline" />
+                <q-btn v-else flat round @click="openAuthDialog = true" icon="lock_outline" />
 
-                <q-btn
-                  color="secondary"
-                  label="編輯"
-                  @click="openEditAccountDialog = true"
-                />
-                <q-btn
-                  color="deep-orange"
-                  glossy
-                  label="刪除"
-                  @click="openConfirmDialog = true"
-                />
+                <q-btn color="secondary" label="編輯" @click="openEditAccountDialog = true" />
+                <q-btn color="deep-orange" glossy label="刪除" @click="openConfirmDialog = true" />
               </div>
             </q-td>
           </template>
@@ -178,12 +112,7 @@
             </q-card-section>
             <q-separator />
             <q-card-actions align="left">
-              <q-input
-                outlined
-                v-model="form.type"
-                label="帳號"
-                style="min-width: 100%"
-              />
+              <q-input outlined v-model="form.type" label="帳號" style="min-width: 100%" />
               <div class="text-red">禁止輸入( ) / ' * #等特殊字元</div>
             </q-card-actions>
           </q-card>
@@ -193,12 +122,7 @@
             </q-card-section>
             <q-separator />
             <q-card-actions align="left">
-              <q-input
-                outlined
-                v-model="form.type"
-                label="密碼"
-                style="min-width: 100%"
-              />
+              <q-input outlined v-model="form.type" label="密碼" style="min-width: 100%" />
               <div class="text-red">禁止輸入( ) / ' * #等特殊字元</div>
             </q-card-actions>
           </q-card>
@@ -210,14 +134,10 @@
             </q-card-section>
             <q-separator />
             <q-card-actions align="center">
-              <q-btn-toggle
-                v-model="dialogData.accountStatus"
-                toggle-color="primary"
-                :options="[
-                  { label: '啟用', value: '0' },
-                  { label: '未啟用', value: '1' },
-                ]"
-              />
+              <q-btn-toggle v-model="dialogData.accountStatus" toggle-color="primary" :options="[
+                { label: '啟用', value: '0' },
+                { label: '未啟用', value: '1' },
+              ]" />
             </q-card-actions>
           </q-card>
           <q-card class="my-card col-3 q-ml-xl">
@@ -226,14 +146,10 @@
             </q-card-section>
             <q-separator />
             <q-card-actions align="center">
-              <q-btn-toggle
-                v-model="dialogData.accountStatus"
-                toggle-color="primary"
-                :options="[
-                  { label: '未凍結', value: '0' },
-                  { label: '已凍結', value: '1' },
-                ]"
-              />
+              <q-btn-toggle v-model="dialogData.accountStatus" toggle-color="primary" :options="[
+                { label: '未凍結', value: '0' },
+                { label: '已凍結', value: '1' },
+              ]" />
             </q-card-actions>
           </q-card>
           <q-card class="my-card col-3 q-ml-xl">
@@ -242,14 +158,10 @@
             </q-card-section>
             <q-separator />
             <q-card-actions align="center">
-              <q-btn-toggle
-                v-model="dialogData.accountStatus"
-                toggle-color="primary"
-                :options="[
-                  { label: '綁定', value: '0' },
-                  { label: '解除綁定', value: '1' },
-                ]"
-              />
+              <q-btn-toggle v-model="dialogData.accountStatus" toggle-color="primary" :options="[
+                { label: '綁定', value: '0' },
+                { label: '解除綁定', value: '1' },
+              ]" />
             </q-card-actions>
           </q-card>
         </div>
@@ -262,15 +174,8 @@
             <q-card class="my-card col-12 q-ml-md">
               <div class="flex items-center q-pa-md">
                 <span class="label">權限等級</span>
-                <q-select
-                  dense
-                  outlined
-                  style="min-width: 200px"
-                  v-model="form.type"
-                  :options="['All', '1', '2']"
-                  class="float-right"
-                  label="请选择"
-                />
+                <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '1', '2']"
+                  class="float-right" label="请选择" />
               </div>
               <div class="col-5"></div>
             </q-card>
@@ -341,12 +246,7 @@
               <div class="row q-pa-md textarea">
                 <div class="col-12">
                   <div class="label">備註</div>
-                  <q-input
-                    outlined
-                    v-model="form.type"
-                    type="textarea"
-                    label="詳細說明"
-                  />
+                  <q-input outlined v-model="form.type" type="textarea" label="詳細說明" />
                 </div>
               </div>
             </q-card>
@@ -399,10 +299,7 @@
           <q-form class="q-gutter-md">
             <div class="flex q-pa-xs">
               <span class="label">掃描二維碼</span>
-              <q-img
-                src="https://cdn.quasar.dev/img/chicken-salad.jpg"
-                style="width: 67%"
-              />
+              <q-img src="https://cdn.quasar.dev/img/chicken-salad.jpg" style="width: 67%" />
             </div>
             <div class="flex items-center q-pa-xs">
               <span class="label">輸入動態碼</span>
@@ -580,30 +477,37 @@ export default defineComponent({
     margin: 0 1vw;
   }
 }
+
 .q_datapick {
   height: 40px;
+
   ::v-deep(.q-field__append) {
     height: 100% !important;
   }
 }
+
 .textarea {
   ::v-deep(.q-field__control) {
     height: 180px;
   }
 }
+
 .my-card {
   .bg-primary {
     background: #5d77e0 !important;
   }
 }
+
 .blue {
   color: white;
   background: #5d77e0 !important;
 }
+
 .nameEdit {
   cursor: pointer;
   color: #237bf9;
 }
+
 .purple_btn {
   background-color: #642eca;
   color: white;
@@ -612,23 +516,27 @@ export default defineComponent({
 .bg-gray {
   background-color: lightgray;
 }
+
 tr:nth-child(even) {
   background: #ccc;
 }
+
 tr:nth-child(odd) {
   background: #fff;
 }
 
 ::v-deep(.q-table) {
   thead {
-    background-color: #0d0df8 !important;
+    background-color: #000051 !important;
     color: #fff;
   }
+
   tbody {
     tr {
       &:nth-child(even) {
-        background-color: #eaebf0 !important;
+        background-color: #EAEBF0 !important;
       }
+
       &:hover {
         background-color: #c1caff !important;
       }

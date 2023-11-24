@@ -1,14 +1,16 @@
-const routes = [
+
+export const routes = [
   {
     path: '/',
     component: () => import('layouts/MainLayout.vue'),
     children: [
       {
-        path: '',
+        path: '/',
         name: 'Home',
         component: () => import('pages/Dashboard.vue'),
         meta: {
           breadcrumb: [{ name: '首頁', link: '/' }],
+          icon: 'home',
         },
       },
       {
@@ -32,55 +34,66 @@ const routes = [
         },
       },
       {
-        path: '/Tables',
-        component: () => import('pages/Tables.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: 'Table模板', link: '/Tables' },
-          ],
-        },
+        path: '/Product',
+        meta: { breadcrumb: [{ name: '產品', link: '/' },], icon: 'widgets' },
+        children: [
+          {
+            path: '/ProductSwitch',
+            component: () => import('pages/Product/ProductSwitch.vue'),
+            meta: { breadcrumb: [{ name: '產品', link: '/' }, { name: '產品開關', link: '/ProductSwitch' }], icon: 'toggle_on' },
+          }
+        ],
       },
-      {
-        path: '/Contact',
-        component: () => import('pages/Contact.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '聯絡人', link: '/Contact' },
-          ],
-        },
-      },
-      {
-        path: '/Checkout',
-        component: () => import('pages/Checkout.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '購物車', link: '/Checkout' },
-          ],
-        },
-      },
-      {
-        path: '/Charts',
-        component: () => import('pages/Charts.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '圖表', link: '/Charts' },
-          ],
-        },
-      },
-      {
-        path: '/Calendar',
-        component: () => import('pages/Calendar.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '行事曆', link: '/Calendar' },
-          ],
-        },
-      },
+      // {
+      //   path: '/Tables',
+      //   component: () => import('pages/Tables.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: 'Table模板', link: '/Tables' },
+      //     ],
+      //   },
+      // },
+      // {
+      //   path: '/Contact',
+      //   component: () => import('pages/Contact.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: '聯絡人', link: '/Contact' },
+      //     ],
+      //   },
+      // },
+      // {
+      //   path: '/Checkout',
+      //   component: () => import('pages/Checkout.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: '購物車', link: '/Checkout' },
+      //     ],
+      //   },
+      // },
+      // {
+      //   path: '/Charts',
+      //   component: () => import('pages/Charts.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: '圖表', link: '/Charts' },
+      //     ],
+      //   },
+      // },
+      // {
+      //   path: '/Calendar',
+      //   component: () => import('pages/Calendar.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: '行事曆', link: '/Calendar' },
+      //     ],
+      //   },
+      // },
       {
         path: '/CashFlow',
         component: () => import('pages/CashFlow/index.vue'),
@@ -102,64 +115,41 @@ const routes = [
         },
       },
       {
-        path: '/MoneyReport',
-        component: () => import('pages/Reports/money-report.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '現金報表', link: '/MoneyReport' },
-          ],
-        },
-      },
-      {
-        path: '/CustomReport',
-        component: () => import('pages/Reports/custom-report.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '用戶報表', link: '/CustomReport' },
-          ],
-        },
-      },
-      {
-        path: '/DepositRecord',
-        component: () => import('pages/Reports/deposit-record.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '存款紀錄查詢', link: '/DepositRecord' },
-          ],
-        },
-      },
-      {
-        path: '/WithdrawRecord',
-        component: () => import('pages/Reports/withdraw-record.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '出款紀錄查詢', link: '/WithdrawRecord' },
-          ],
-        },
-      },
-      {
-        path: '/BetRecord',
-        component: () => import('pages/Reports/bet-record.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '投注紀錄查詢', link: '/BetRecord' },
-          ],
-        },
-      },
-      {
-        path: '/ProductBettingreport',
-        component: () => import('pages/Reports/productbet-report.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '產品投注報表', link: '/ProductBettingreport' },
-          ],
-        },
+        path: '/Report',
+        meta: { breadcrumb: [{ name: '報表', link: '/' },], icon: 'insert_chart' },
+        children: [
+
+          {
+            path: '/MoneyReport',
+            component: () => import('pages/Reports/money-report.vue'),
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '現金報表', link: '/MoneyReport' }], icon: 'account_balance_wallet' },
+          },
+          {
+            path: '/DepositRecord',
+            component: () => import('pages/Reports/deposit-record.vue'),
+            meta: { breadcrumb: [{ name: '紀錄', link: '/' }, { name: '存款紀錄查詢', link: '/DepositRecord' }], icon: 'monetization_on' },
+          },
+          {
+            path: '/WithdrawRecord',
+            component: () => import('pages/Reports/withdraw-record.vue'),
+            meta: { breadcrumb: [{ name: '紀錄', link: '/' }, { name: '出款紀錄查詢', link: '/WithdrawRecord' }], icon: 'credit_card' },
+          },
+          {
+            path: '/ProductBettingreport',
+            component: () => import('pages/Reports/productbet-report.vue'),
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '產品投注報表', link: '/ProductBettingreport' }], icon: 'inventory' },
+          },
+          {
+            path: '/BetRecord',
+            component: () => import('pages/Reports/bet-record.vue'),
+            meta: { breadcrumb: [{ name: '紀錄', link: '/' }, { name: '投注紀錄查詢', link: '/BetRecord' }], icon: 'attach_money' },
+          },
+          {
+            path: '/CustomReport',
+            component: () => import('pages/Reports/custom-report.vue'),
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '用戶報表', link: '/CustomReport' }], icon: 'people' },
+          },
+        ],
       },
       {
         path: '/AccountManagement',

@@ -1,0 +1,75 @@
+.general-container {
+    padding: 1rem;
+    background-color: #e5e5e517;
+}
+
+
+.q-toolbar.row.no-wrap.items-center {
+    padding: 0.5em !important;
+}
+
+.q-list.custom {
+    background-color: #f3f4ff;
+    margin-left: 1.5rem;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    margin-top: 1em;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 13px;
+}
+
+.logo-custom {
+    padding: 5px 1em !important;
+
+    >img {
+        width: 150px !important;
+    }
+}
+
+html,
+body,
+#q-app {
+    background: #e5e5e517 !important;
+}
+
+i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-item__toggle-icon--rotated {
+    color: #fff !important;
+}
+
+
+.header-table thead tr:first-child th {
+    background-color: #000051 !important;
+    border-right: 0 !important;
+}
+
+
+.custom-table {
+    background: #e5e5e517 !important;
+}
+
+.q-table {
+    width: 100%;
+    max-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: white;
+}
+
+.header-table {
+    padding: 0 10px;
+    box-shadow: unset;
+}
+
+.q-expansion-item--expanded .q-expansion-item__content {
+    color: #000081;
+}
+
+.q-field__control {
+    background: white;
+}
+
+.btn-search {
+    border: unset;
+    border-radius: 5px !important;
+    height: 40px;
+    padding: 0 3vw !important;
+}

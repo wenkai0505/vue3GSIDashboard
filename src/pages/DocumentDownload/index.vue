@@ -103,7 +103,7 @@
       </q-card-section>
     </q-card>
     <ListPagination v-model:page="searchBaseData.page" v-model:pageSize="searchBaseData.pageSize"
-        :totalSize="totalSize" />
+      :totalSize="totalSize" />
     <ActionDialog v-model="openAction" />
     <DownloadDialog v-model="openDownload" />
     <DeleteDialog v-model="openDelete" />
@@ -294,16 +294,19 @@ export default defineComponent({
   background-color: #652DCC !important;
   border-radius: 10px;
 }
+
 ::v-deep(.q-table) {
   thead {
-    background-color: #0d0df8 !important;
+    background-color: #000051 !important;
     color: #fff;
   }
+
   tbody {
     tr {
       &:nth-child(even) {
         background-color: #EAEBF0 !important;
       }
+
       &:hover {
         background-color: #c1caff !important;
       }

@@ -9,42 +9,19 @@
     </q-card-section>
     <q-separator></q-separator>
     <q-card-section class="q-pa-none">
-      <q-table
-        class="header-table"
-        square
-        hide-bottom
-        :pagination="initialPagination"
-        separator="cell"
-        :rows="props.tableData"
-        :loading="loading"
-        :columns="props.tableColumn"
-        row-key="name"
-        :filter="filter"
-      >
+      <q-table class="header-table" square hide-bottom :pagination="initialPagination" separator="cell"
+        :rows="props.tableData" :loading="loading" :columns="props.tableColumn" row-key="name" :filter="filter">
         <template v-slot:loading>
           <q-inner-loading showing color="primary" />
         </template>
         <template v-slot:top-right>
-          <q-input
-            v-if="show_filter"
-            filled
-            borderless
-            dense
-            debounce="300"
-            v-model="filter"
-            placeholder="Search"
-          >
+          <q-input v-if="show_filter" filled borderless dense debounce="300" v-model="filter" placeholder="Search">
             <template v-slot:append>
               <q-icon name="search" />
             </template>
           </q-input>
 
-          <q-btn
-            class="q-ml-sm"
-            icon="filter_list"
-            @click="show_filter = !show_filter"
-            flat
-          />
+          <q-btn class="q-ml-sm" icon="filter_list" @click="show_filter = !show_filter" flat />
         </template>
       </q-table>
     </q-card-section>
@@ -81,7 +58,7 @@ const filter = ref('');
 .header-table {
   thead tr:first-child th {
     color: #fff;
-    background-color: #0d0df8;
+    background-color: #000051;
   }
 }
 </style>

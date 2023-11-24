@@ -15,14 +15,8 @@
 
             <div class="flex items-center q-pa-xs">
               <span class="label">頁面</span>
-              <q-select
-                dense
-                outlined
-                style="min-width: 200px"
-                v-model="form.type"
-                :options="['All', '首頁', '會員頁面']"
-                label="请选择"
-              />
+              <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '首頁', '會員頁面']"
+                label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
               <span class="label">關鍵字</span>
@@ -31,28 +25,13 @@
 
             <div class="flex items-center q-pa-xs" style="height: 40px">
               <span class="label">異動時間</span>
-              <q-input
-                filled
-                v-model="startDate"
-                mask="date"
-                :rules="['date']"
-                class="q_datapick q-pr-sm"
-              >
+              <q-input filled v-model="startDate" mask="date" :rules="['date']" class="q_datapick q-pr-sm">
                 <template v-slot:append>
                   <q-icon name="event" class="cursor-pointer">
-                    <q-popup-proxy
-                      cover
-                      transition-show="scale"
-                      transition-hide="scale"
-                    >
+                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
                       <q-date v-model="startDate">
                         <div class="row items-center justify-end">
-                          <q-btn
-                            v-close-popup
-                            label="Close"
-                            color="primary"
-                            flat
-                          />
+                          <q-btn v-close-popup label="Close" color="primary" flat />
                         </div>
                       </q-date>
                     </q-popup-proxy>
@@ -60,28 +39,13 @@
                 </template>
               </q-input>
               至
-              <q-input
-                filled
-                v-model="endDate"
-                mask="date"
-                :rules="['date']"
-                class="q_datapick q-pl-sm"
-              >
+              <q-input filled v-model="endDate" mask="date" :rules="['date']" class="q_datapick q-pl-sm">
                 <template v-slot:append>
                   <q-icon name="event" class="cursor-pointer">
-                    <q-popup-proxy
-                      cover
-                      transition-show="scale"
-                      transition-hide="scale"
-                    >
+                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
                       <q-date v-model="endDate">
                         <div class="row items-center justify-end">
-                          <q-btn
-                            v-close-popup
-                            label="Close"
-                            color="primary"
-                            flat
-                          />
+                          <q-btn v-close-popup label="Close" color="primary" flat />
                         </div>
                       </q-date>
                     </q-popup-proxy>
@@ -99,13 +63,7 @@
       <q-separator></q-separator>
 
       <q-card-section class="q-pa-none">
-        <q-table
-          :rows="data"
-          :columns="columns"
-          hide-bottom
-          class="no-shadow"
-          separator="cell"
-        >
+        <q-table :rows="data" :columns="columns" hide-bottom class="no-shadow" separator="cell">
         </q-table>
       </q-card-section>
     </q-card>
@@ -218,36 +176,45 @@ export default defineComponent({
     margin: 0 1vw;
   }
 }
+
 .bg-gray {
   background-color: lightgray;
 }
+
 .q_datapick {
   height: 40px;
+
   ::v-deep(.q-field__append) {
     height: 100% !important;
   }
 }
+
 .purple_btn {
   background-color: #642eca;
   color: white;
 }
+
 ::v-deep(.q-table) {
+
   thead,
   tr,
   th,
   td {
     border-color: white;
   }
+
   thead {
-    background-color: #0d0df8 !important;
+    background-color: #000051 !important;
     color: #fff;
     border-color: red;
   }
+
   tbody {
     tr {
       &:nth-child(even) {
-        background-color: #eaebf0 !important;
+        background-color: #EAEBF0 !important;
       }
+
       &:hover {
         background-color: #c1caff !important;
       }

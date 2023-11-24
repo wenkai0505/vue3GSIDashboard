@@ -1,17 +1,17 @@
-.q-page {
-  background-color: #edeffe;
-}
+// .q-page {
+//   background-color: #edeffe;
+// }
 
 .q-toolbar {
   padding: 0.7vw;
 }
 
 .q-expansion-item--expanded {
-  background-color: #0d0df8;
+  background-color: #000051;
   color: #fff;
-  
+
   .q-expansion-item__content {
-    color: #6642cc;
+    color: #9c27b0;
   }
 }
 
@@ -19,13 +19,16 @@
   .q-field__control {
     box-shadow: 0px 1px 0px 0px rgba(0, 0, 0, 0.1);
   }
+
   .q-field__control {
     height: 40px;
   }
+
   .q-field__label {
     top: 0.7vw;
     font-size: 14px;
   }
+
   .label {
     margin-right: 1vw;
   }
@@ -34,16 +37,18 @@
     border-radius: 0.7vw;
     padding: 0.5vw 3vw;
   }
+
   .btn-search {
-    background-color: #6642cc !important;
+    background-color: #9c27b0 !important;
   }
 }
 
-.q-table__container  {
+.q-table__container {
   .q-table {
     thead {
-      background-color: #0d0df8;
+      background-color: #000051;
       color: #fff;
+
       tr {
         th {
           &:not(:last-child) {
@@ -52,14 +57,17 @@
         }
       }
     }
+
     tbody {
       tr {
         &:nth-child(even) {
-          background-color: #EAEBF0;
+          background-color: #eaebf0;
         }
+
         &:hover {
           background-color: #c1caff;
         }
+
         td {
           &:not(:last-child) {
             border-right: 0.1vw solid rgba(#fff, 0.5);
@@ -71,15 +79,18 @@
 }
 
 .table-pagination-wrap {
-  background-color: #edeffe !important;
+
+  // background-color: #edeffe !important;
   .table-pagination {
     .q-btn {
-      color: #6642cc !important;
+      color: #9c27b0 !important;
     }
+
     .q-btn--standard {
-      background-color: #6642cc !important;
+      background-color: #9c27b0 !important;
       color: #fff !important;
     }
+
     .q-field__control {
       box-shadow: 0px 1px 0px 0px rgba(0, 0, 0, 0.1);
     }
@@ -87,15 +98,17 @@
 }
 
 .q-dialog {
-  .q-card--bordered {
-    border: 1px solid #edeffe;
-  }
+
+  // .q-card--bordered {
+  //   border: 1px solid #edeffe;
+  // }
   .btn-confirm {
-    background-color: #6642cc;
+    background-color: #9c27b0;
     color: #fff;
   }
+
   .btn-cancel {
     background-color: #fff;
-    color: #6642cc;
+    color: #9c27b0;
   }
 }

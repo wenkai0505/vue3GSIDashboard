@@ -6,61 +6,28 @@
           <div class="row">
             <div class="flex items-center q-pa-xs">
               <span class="label">總代</span>
-              <q-select
-                dense
-                outlined
-                style="min-width: 200px"
-                v-model="searchFormInitData.agent"
-                :options="['All', 'Free', 'Paid']"
-                label="總代"
-              />
+              <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.agent"
+                :options="['All', 'Free', 'Paid']" label="總代" />
             </div>
             <div class="flex items-center q-pa-xs">
               <span class="label">代理</span>
-              <q-select
-                dense
-                outlined
-                style="min-width: 200px"
-                v-model="searchFormInitData.acting"
-                :options="['All', 'Free', 'Paid']"
-                label="代理"
-              />
+              <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.acting"
+                :options="['All', 'Free', 'Paid']" label="代理" />
             </div>
             <div class="flex items-center q-pa-xs">
               <span class="label">幣別</span>
-              <q-select
-                dense
-                outlined
-                style="min-width: 200px"
-                v-model="searchFormInitData.currency"
-                :options="['All', 'Free', 'Paid']"
-                class="float-right"
-                label="幣別"
-              />
+              <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.currency"
+                :options="['All', 'Free', 'Paid']" class="float-right" label="幣別" />
             </div>
             <div class="flex items-center q-pa-xs">
               <span class="label">產品類型</span>
-              <q-select
-                dense
-                outlined
-                style="min-width: 200px"
-                v-model="searchFormInitData.type"
-                :options="['All', 'Free', 'Paid']"
-                class="float-right"
-                label="產品類型"
-              />
+              <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.type"
+                :options="['All', 'Free', 'Paid']" class="float-right" label="產品類型" />
             </div>
             <div class="flex items-center q-pa-xs">
               <span class="label">產品</span>
-              <q-select
-                dense
-                outlined
-                style="min-width: 200px"
-                v-model="searchFormInitData.productname"
-                :options="['All', 'Free', 'Paid']"
-                class="float-right"
-                label="產品"
-              />
+              <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.productname"
+                :options="['All', 'Free', 'Paid']" class="float-right" label="產品" />
             </div>
 
             <div class="flex items-center q-pa-xs">
@@ -68,22 +35,10 @@
               <q-input filled v-model="date" class="q-pr-sm">
                 <template v-slot:prepend>
                   <q-icon name="event" class="cursor-pointer">
-                    <q-popup-proxy
-                      cover
-                      transition-show="scale"
-                      transition-hide="scale"
-                    >
-                      <q-date
-                        v-model="searchFormInitData.date"
-                        mask="YYYY-MM-DD HH:mm"
-                      >
+                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                      <q-date v-model="searchFormInitData.date" mask="YYYY-MM-DD HH:mm">
                         <div class="row items-center justify-center">
-                          <q-btn
-                            v-close-popup
-                            label="Close"
-                            color="primary"
-                            flat
-                          />
+                          <q-btn v-close-popup label="Close" color="primary" flat />
                         </div>
                       </q-date>
                     </q-popup-proxy>
@@ -92,19 +47,10 @@
 
                 <template v-slot:append>
                   <q-icon name="access_time" class="cursor-pointer">
-                    <q-popup-proxy
-                      cover
-                      transition-show="scale"
-                      transition-hide="scale"
-                    >
+                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
                       <q-time v-model="date" mask="YYYY-MM-DD HH:mm" format24h>
                         <div class="row items-center justify-center">
-                          <q-btn
-                            v-close-popup
-                            label="Close"
-                            color="primary"
-                            flat
-                          />
+                          <q-btn v-close-popup label="Close" color="primary" flat />
                         </div>
                       </q-time>
                     </q-popup-proxy>
@@ -115,22 +61,10 @@
               <q-input filled v-model="date" class="q-pl-sm">
                 <template v-slot:prepend>
                   <q-icon name="event" class="cursor-pointer">
-                    <q-popup-proxy
-                      cover
-                      transition-show="scale"
-                      transition-hide="scale"
-                    >
-                      <q-date
-                        v-model="searchFormInitData.date"
-                        mask="YYYY-MM-DD HH:mm"
-                      >
+                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                      <q-date v-model="searchFormInitData.date" mask="YYYY-MM-DD HH:mm">
                         <div class="row items-center justify-center">
-                          <q-btn
-                            v-close-popup
-                            label="Close"
-                            color="primary"
-                            flat
-                          />
+                          <q-btn v-close-popup label="Close" color="primary" flat />
                         </div>
                       </q-date>
                     </q-popup-proxy>
@@ -139,19 +73,10 @@
 
                 <template v-slot:append>
                   <q-icon name="access_time" class="cursor-pointer">
-                    <q-popup-proxy
-                      cover
-                      transition-show="scale"
-                      transition-hide="scale"
-                    >
+                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
                       <q-time v-model="date" mask="YYYY-MM-DD HH:mm" format24h>
                         <div class="row items-center justify-center">
-                          <q-btn
-                            v-close-popup
-                            label="Close"
-                            color="primary"
-                            flat
-                          />
+                          <q-btn v-close-popup label="Close" color="primary" flat />
                         </div>
                       </q-time>
                     </q-popup-proxy>
@@ -160,9 +85,7 @@
               </q-input>
             </div>
             <div class="flex items-center q-pa-xs">
-              <q-btn class="purple_btn" @click="search(searchBaseData)"
-                >查詢</q-btn
-              >
+              <q-btn class="purple_btn" @click="search(searchBaseData)">查詢</q-btn>
             </div>
           </div>
         </q-form>
@@ -176,21 +99,12 @@
         </div>
 
         <q-card-section class="q-pa-none">
-          <q-table
-            v-if="tableData"
-            :rows="tableData"
-            :columns="columns"
-            hide-bottom
-            separator="cell"
-            class="no-shadow"
-          >
+          <q-table v-if="tableData" :rows="tableData" :columns="columns" hide-bottom separator="cell" class="no-shadow">
             <template v-slot:body-cell-productname="props">
               <q-td :props="props">
                 <q-item style="max-width: 420px">
                   <q-item-section>
-                    <q-item-label
-                      ><a>{{ props.row.productname }}</a></q-item-label
-                    >
+                    <q-item-label><a>{{ props.row.productname }}</a></q-item-label>
                   </q-item-section>
                 </q-item>
               </q-td>
@@ -225,11 +139,8 @@
         </q-card-section>
       </q-card>
     </q-card>
-    <ListPagination
-      v-model:page="searchBaseData.page"
-      v-model:pageSize="searchBaseData.pageSize"
-      :totalSize="totalSize"
-    />
+    <ListPagination v-model:page="searchBaseData.page" v-model:pageSize="searchBaseData.pageSize"
+      :totalSize="totalSize" />
   </q-page>
 </template>
 
@@ -426,29 +337,35 @@ export default defineComponent({
     margin: 0 1vw;
   }
 }
+
 ::v-deep(.q-table) {
+
   thead,
   tr,
   th,
   td {
     border-color: white;
   }
+
   thead {
-    background-color: #0d0df8 !important;
+    background-color: #000051 !important;
     color: #fff;
     border-color: red;
   }
+
   tbody {
     tr {
       &:nth-child(even) {
-        background-color: #eaebf0 !important;
+        background-color: #EAEBF0 !important;
       }
+
       &:hover {
         background-color: #c1caff !important;
       }
     }
   }
 }
+
 .purple_btn {
   background-color: #642eca;
   color: white;
