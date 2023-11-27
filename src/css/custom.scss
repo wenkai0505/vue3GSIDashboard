@@ -10,15 +10,12 @@
 
 .q-list.custom {
     background-color: #f3f4ff;
-    margin-left: 1.5rem;
-    border-top-left-radius: 5px;
+    margin-left: 0.8rem;
     border-bottom-left-radius: 5px;
-    margin-top: 1em;
-    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 13px;
 }
 
 .logo-custom {
-    padding: 5px 1em !important;
+    padding: 5px !important;
 
     >img {
         width: 150px !important;
@@ -60,7 +57,8 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 }
 
 .q-expansion-item--expanded .q-expansion-item__content {
-    color: #000081;
+    color: #000051;
+    font-size: 12px;
 }
 
 .q-field__control {
@@ -72,4 +70,15 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
     border-radius: 5px !important;
     height: 40px;
     padding: 0 3vw !important;
+}
+
+.q-table th,
+.q-table td {
+    padding: 0px 12px !important;
+}
+
+.divLogo {
+    margin-left: 0.8rem;
+    background-color: #f3f4ff;
+    border-top-left-radius: 5px;
 }

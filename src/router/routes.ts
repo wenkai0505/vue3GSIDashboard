@@ -41,6 +41,16 @@ export const routes = [
             path: '/ProductSwitch',
             component: () => import('pages/Product/ProductSwitch.vue'),
             meta: { breadcrumb: [{ name: '產品', link: '/' }, { name: '產品開關', link: '/ProductSwitch' }], icon: 'toggle_on' },
+          },
+          {
+            path: '/GameEntranceSettings',
+            component: () => import('pages/Product/GameEntranceSettings.vue'),
+            meta: { breadcrumb: [{ name: '產品', link: '/' }, { name: '遊戲入口設置', link: '/GameEntranceSettings' }], icon: 'construction' },
+          },
+          {
+            path: '/ProductMaintenanceSettings',
+            component: () => import('pages/Product/ProductMaintenanceSettings.vue'),
+            meta: { breadcrumb: [{ name: '產品', link: '/' }, { name: '產品維護設置', link: '/ProductMaintenanceSettings' }], icon: 'settings' },
           }
         ],
       },

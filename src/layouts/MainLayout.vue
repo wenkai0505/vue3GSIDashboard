@@ -6,7 +6,7 @@
         <q-toolbar-title>
           <BreadcrumbBar :list="breadcrumbList"></BreadcrumbBar>
         </q-toolbar-title>
-        <div class="q-gutter-sm row items-center no-wrap">
+        <div class="q-gutter-sm row items-center no-wrap ">
           <q-btn round dense flat color="white" icon="notifications">
             <q-badge color="red" text-color="white" floating> 5 </q-badge>
             <q-menu>
@@ -39,8 +39,8 @@
       </q-toolbar>
     </q-header>
 
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-color-2 text-purple" :width="250">
-      <q-item>
+    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-color-2 text-purple" :width="220">
+      <q-item class="divLogo">
         <div class="logo-style logo-custom">
           <img :src="logoImg" />
         </div>
