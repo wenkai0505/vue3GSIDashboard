@@ -182,7 +182,7 @@ import { getCreditList } from '/src/api/credit.ts';
 import { useSearchCondition } from '/src/hook/searchCondition';
 import { useSearch } from '/src/hook/useSearch';
 export default defineComponent({
-    name: 'product-switch',
+    name: 'product-maintenance-settings',
     components: {
         ListPagination: defineAsyncComponent(() =>
             import('components/paginations/ListPagination.vue')

@@ -54,6 +54,26 @@ export const routes = [
           }
         ],
       },
+      {
+        path: '/GeneralAgencyManagement',
+        component: () => import('pages/GeneralAgencyManagement/GeneralAgencyManagement.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '總代管理', link: '/GeneralAgencyManagement' },
+          ], icon: 'supervised_user_circle'
+        },
+      },
+      {
+        path: '/AgencyOperationsManagement',
+        component: () => import('pages/AgencyOperationsManagement/AgencyOperationsManagement.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '代理營運管理', link: '/AgencyOperationsManagement' },
+          ], icon: 'manage_accounts'
+        },
+      },
       // {
       //   path: '/Tables',
       //   component: () => import('pages/Tables.vue'),
