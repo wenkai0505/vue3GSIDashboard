@@ -4,22 +4,22 @@
       <q-form class="q-gutter-md">
         <div class="row">
           <div class="flex items-center q-pa-xs">
-            <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.type"
+            <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.type"
               :options="['All', 'Free', 'Paid']" label="類型" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.object"
+            <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.object"
               :options="['All', 'Free', 'Paid']" label="公告對象" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.currency"
+            <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.currency"
               :options="['All', 'Free', 'Paid']" class="float-right" label="支援幣別" />
           </div>
           <div class="flex items-center q-pa-xs">
             <q-input outlined v-model="searchFormInitData.keyword" label="關鍵字" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.toggle"
+            <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.toggle"
               :options="['All', 'Free', 'Paid']" class="float-right" label="停/啟用" />
           </div>
           <div class="flex items-center q-pa-xs">

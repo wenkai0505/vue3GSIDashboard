@@ -6,22 +6,22 @@
 
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.productType"
-                    :options="['CNY', 'USD', 'TNY']" label="產品類型" />
+                <q-select dense outlined style="min-width: 135px;margin-right: 25px;"
+                    v-model="searchFormInitData.productType" :options="['CNY', 'USD', 'TNY']" label="產品類型" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.product"
+                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.product"
                     :options="['Slot', 'Bbin', 'Cq9']" label="產品" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.product"
+                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.product"
                     :options="['Slot', 'Bbin', 'Cq9']" label="遊戲名稱" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.product"
+                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.product"
                     :options="['Slot', 'Bbin', 'Cq9']" label="遊戲名稱" />
             </div>
             <div class="flex items-center q-pa-xs">

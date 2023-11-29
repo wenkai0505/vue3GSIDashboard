@@ -8,16 +8,16 @@
               <q-input outlined v-model="form.type" label="帳號" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '停', '啟用']"
-                label="请选择" />
+              <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
+                :options="['All', '停', '啟用']" label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '已凍結', '未凍結']"
-                class="float-right" label="请选择" />
+              <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
+                :options="['All', '已凍結', '未凍結']" class="float-right" label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '1', '2']"
-                class="float-right" label="请选择" />
+              <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
+                :options="['All', '1', '2']" class="float-right" label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
               <q-input outlined v-model="text" label="名稱" />
@@ -167,8 +167,8 @@
             <q-card class="my-card col-12 q-ml-md">
               <div class="flex items-center q-pa-md">
                 <span class="label">權限等級</span>
-                <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '1', '2']"
-                  class="float-right" label="请选择" />
+                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
+                  :options="['All', '1', '2']" class="float-right" label="请选择" />
               </div>
               <div class="col-5"></div>
             </q-card>

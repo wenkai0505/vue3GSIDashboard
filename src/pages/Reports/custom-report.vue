@@ -3,7 +3,7 @@
     <tables-basic v-if="tableData" :tableColumn="tableColumn" :loading="spinShow" :tableData="tableData">
       <div class="row">
         <div class="flex items-center q-pa-xs">
-          <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.agent_account"
+          <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.agent_account"
             :options="['All', 'Free', 'Paid']" label="代理" />
         </div>
         <div class="flex items-center q-pa-xs">

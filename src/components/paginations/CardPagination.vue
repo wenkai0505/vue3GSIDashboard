@@ -4,9 +4,9 @@
       <q-card-section class="row">
         <div class="col-lg-12 col-sm-12 col-xs-12 col-md-12">
           <!--          <div class="text-h6 float-left q-ml-md q-mt-sm">Pagination With Filters</div>-->
-          <q-space/>
-          <q-select dense outlined style="min-width: 200px" v-model="type" :options="['All','Free','Paid']"
-                    class="float-right" label="Category"/>
+          <q-space />
+          <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="type"
+            :options="['All', 'Free', 'Paid']" class="float-right" label="Category" />
         </div>
       </q-card-section>
       <q-card-section class="q-mx-sm">
@@ -26,17 +26,11 @@
                 <div>{{ data.text }}</div>
               </q-card-section>
               <q-card-actions>
-                <q-btn
-                  color
-                  icon="remove_red_eye"
-                  class="bg-transparent text-capitalize"
-                  flat
-                  label="200 Views"
-                />
+                <q-btn color icon="remove_red_eye" class="bg-transparent text-capitalize" flat label="200 Views" />
 
-                <q-space/>
+                <q-space />
 
-                <q-btn color icon="chat_bubble" class="bg-transparent" flat label="56"/>
+                <q-btn color icon="chat_bubble" class="bg-transparent" flat label="56" />
               </q-card-actions>
 
             </q-card>
@@ -44,13 +38,8 @@
         </div>
       </q-card-section>
       <q-card-actions align="center">
-        <q-pagination
-          v-model="page"
-          :min="currentPage"
-          :max="Math.ceil(getData().length/totalPages)"
-          :input="true"
-          input-class="text-orange-10"
-        >
+        <q-pagination v-model="page" :min="currentPage" :max="Math.ceil(getData().length / totalPages)" :input="true"
+          input-class="text-orange-10">
         </q-pagination>
       </q-card-actions>
     </q-card>
@@ -58,8 +47,8 @@
 </template>
 
 <script>
-import {defineComponent} from 'vue';
-import {ref} from 'vue';
+import { defineComponent } from 'vue';
+import { ref } from 'vue';
 
 
 const cards_data = [
@@ -133,6 +122,4 @@ export default defineComponent({
 })
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

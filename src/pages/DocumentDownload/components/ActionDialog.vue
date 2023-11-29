@@ -14,8 +14,8 @@
             <q-card class="my-card">
               <div class="flex justify-start title text-white q-pa-md">類型</div>
               <div class="flex column items-start q-pa-md">
-                <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', 'Free', 'Paid']"
-                  label="請輸入內容" />
+                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
+                  :options="['All', 'Free', 'Paid']" label="請輸入內容" />
               </div>
             </q-card>
           </div>
@@ -23,8 +23,8 @@
             <q-card class="my-card">
               <div class="flex justify-start title text-white q-pa-md">顯示對象</div>
               <div class="flex column items-start q-pa-md">
-                <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', 'Free', 'Paid']"
-                  label="請選擇" />
+                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
+                  :options="['All', 'Free', 'Paid']" label="請選擇" />
               </div>
             </q-card>
           </div>

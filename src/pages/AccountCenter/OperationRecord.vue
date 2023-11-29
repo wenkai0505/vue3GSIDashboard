@@ -12,8 +12,8 @@
             </div>
 
             <div class="flex items-center q-pa-xs">
-              <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '首頁', '會員頁面']"
-                label="请选择" />
+              <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
+                :options="['All', '首頁', '會員頁面']" label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
               <q-input outlined v-model="form.type" label="關鍵字" />

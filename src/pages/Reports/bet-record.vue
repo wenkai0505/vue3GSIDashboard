@@ -3,23 +3,23 @@
     <tables-basic v-if="tableData" :tableColumn="tableColumn" :loading="spinShow" :tableData="tableData">
       <div class="row">
         <div class="flex items-center q-pa-xs">
-          <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.admin_account"
+          <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.admin_account"
             :options="['All', 'Free', 'Paid']" label="總代" />
         </div>
         <div class="flex items-center q-pa-xs">
-          <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.agent_account"
+          <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.agent_account"
             :options="['All', 'Free', 'Paid']" label="代理" />
         </div>
         <div class="flex items-center q-pa-xs">
-          <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.currency"
+          <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.currency"
             :options="['CNY', 'USD', 'TNY']" label="幣別" />
         </div>
         <div class="flex items-center q-pa-xs">
-          <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.productType"
+          <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.productType"
             :options="['CNY', 'USD', 'TNY']" label="產品類型" />
         </div>
         <div class="flex items-center q-pa-xs">
-          <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.product"
+          <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.product"
             :options="['Slot', 'Bbin', 'Cq9']" label="產品" />
         </div>
         <div class="flex items-center q-pa-xs">
