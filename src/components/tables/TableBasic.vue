@@ -58,7 +58,7 @@ const filter = ref('');
 .header-table {
   thead tr:first-child th {
     color: #fff;
-    background-color: #000051;
+    background-color: #0d0df8;
   }
 }
 </style>

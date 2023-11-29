@@ -5,27 +5,27 @@
         <div class="row">
 
             <div class="flex items-center q-pa-xs">
-                <span class="label">總代</span>
+
                 <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.productType"
                     :options="['CNY', 'USD', 'TNY']" label="產品類型" />
             </div>
             <div class="flex items-center q-pa-xs">
-                <span class="label">代理</span>
+
                 <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.product"
                     :options="['Slot', 'Bbin', 'Cq9']" label="產品" />
             </div>
             <div class="flex items-center q-pa-xs">
-                <span class="label">前端狀態</span>
+
                 <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.product"
                     :options="['Slot', 'Bbin', 'Cq9']" label="遊戲名稱" />
             </div>
             <div class="flex items-center q-pa-xs">
-                <span class="label">代理端狀態</span>
+
                 <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.product"
                     :options="['Slot', 'Bbin', 'Cq9']" label="遊戲名稱" />
             </div>
             <div class="flex items-center q-pa-xs">
-                <span class="label">關鍵字</span>
+
                 <q-input outlined dense v-model="searchFormInitData.keyword" label="關鍵字" />
             </div>
             <div class="flex items-center q-pa-xs">

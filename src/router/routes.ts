@@ -5,34 +5,32 @@ export const routes = [
     component: () => import('layouts/MainLayout.vue'),
     children: [
       {
-        path: '/',
+        path: '/Home',
         name: 'Home',
         component: () => import('pages/Dashboard.vue'),
-        meta: {
-          breadcrumb: [{ name: '首頁', link: '/' }],
-          icon: 'home',
-        },
+        meta: { breadcrumb: [{ name: '首頁', link: '/Home' }], icon: 'home' },
+
       },
-      {
-        path: '/Credit',
-        component: () => import('pages/Credit.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '額度上分審核', link: '/Credit' },
-          ],
-        },
-      },
-      {
-        path: '/Profile',
-        component: () => import('pages/UserProfile.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '個人資料', link: '/Profile' },
-          ],
-        },
-      },
+      // {
+      //   path: '/Credit',
+      //   component: () => import('pages/Credit.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: '額度上分審核', link: '/Credit' },
+      //     ],
+      //   },
+      // },
+      // {
+      //   path: '/Profile',
+      //   component: () => import('pages/UserProfile.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: '個人資料', link: '/Profile' },
+      //     ],
+      //   },
+      // },
       {
         path: '/Product',
         meta: { breadcrumb: [{ name: '產品', link: '/' },], icon: 'widgets' },

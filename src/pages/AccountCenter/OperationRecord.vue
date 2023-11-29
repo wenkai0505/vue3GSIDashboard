@@ -5,26 +5,21 @@
         <q-form class="q-gutter-md">
           <div class="row">
             <div class="flex items-center q-pa-xs">
-              <span class="label">帳號</span>
               <q-input outlined v-model="form.type" label="帳號" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <span class="label">名稱</span>
               <q-input outlined v-model="form.type" label="名稱" />
             </div>
 
             <div class="flex items-center q-pa-xs">
-              <span class="label">頁面</span>
               <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '首頁', '會員頁面']"
                 label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <span class="label">關鍵字</span>
               <q-input outlined v-model="form.type" label="關鍵字" />
             </div>
 
             <div class="flex items-center q-pa-xs" style="height: 40px">
-              <span class="label">異動時間</span>
               <q-input filled v-model="startDate" mask="date" :rules="['date']" class="q_datapick q-pr-sm">
                 <template v-slot:append>
                   <q-icon name="event" class="cursor-pointer">
@@ -204,7 +199,7 @@ export default defineComponent({
   }
 
   thead {
-    background-color: #000051 !important;
+    background-color: #0d0df8 !important;
     color: #fff;
     border-color: red;
   }

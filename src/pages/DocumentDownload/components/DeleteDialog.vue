@@ -51,7 +51,7 @@ export default defineComponent({
 .title {
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
-  background-color: #5D77E0;
+  background-color: #0d0df8;
 }
 
 .table-pagination {

@@ -39,7 +39,7 @@
       </q-toolbar>
     </q-header>
 
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-color-2 text-purple" :width="220">
+    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-color-2 text-custom" :width="250">
       <q-item class="divLogo">
         <div class="logo-style logo-custom">
           <img :src="logoImg" />
@@ -51,6 +51,7 @@
             <q-list class="q-pl-lg">
               <q-item v-for="childItem in menuItem.children" :key="childItem.label" :to="childItem.to" clickable v-ripple
                 active-class="q-item-no-link-highlighting">
+
                 <q-item-section avatar>
                   <q-icon :name="childItem.icon" />
                 </q-item-section>
@@ -221,7 +222,7 @@ export default defineComponent({
 }
 
 .bg-color {
-  background: #000051;
+  background: #0d0df8;
 }
 
 .menu-style {

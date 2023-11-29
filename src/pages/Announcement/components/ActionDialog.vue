@@ -296,7 +296,7 @@ export default defineComponent({
 .title {
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
-  background-color: #5D77E0;
+  background-color: #0d0df8;
 }
 
 .table-pagination {
@@ -322,7 +322,9 @@ export default defineComponent({
 .q-editor {
   width: -webkit-fill-available;
 }
-::v-deep(.q-field__prepend), ::v-deep(.q-field__append) {
+
+::v-deep(.q-field__prepend),
+::v-deep(.q-field__append) {
   align-items: flex-start;
   margin-top: 10px;
 }

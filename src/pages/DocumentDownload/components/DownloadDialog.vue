@@ -3,15 +3,15 @@
     <q-card style="max-width: 2000px;" class="no-shadow" bordered>
       <q-form>
         <q-card-section class="flex justify-end items-center">
-            <q-btn icon="close" color="black" flat round v-close-popup />
+          <q-btn icon="close" color="black" flat round v-close-popup />
         </q-card-section>
       </q-form>
       <q-card-section class="flex justify-between items-center">
         <div class="row">
           <div class="col-12 q-pa-xs flex">
-            <q-btn round flat icon="table_chart"/>
+            <q-btn round flat icon="table_chart" />
             <div class="flex justify-between items-center q-pa-md">
-                <span>food.jpeg</span>
+              <span>food.jpeg</span>
             </div>
           </div>
         </div>
@@ -54,7 +54,7 @@ export default defineComponent({
 .title {
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
-  background-color: #5D77E0;
+  background-color: #0d0df8;
 }
 
 .table-pagination {

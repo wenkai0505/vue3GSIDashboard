@@ -1,5 +1,5 @@
 .general-container {
-    padding: 1rem;
+    padding: 1.5rem 3.5rem;
     background-color: #e5e5e517;
 }
 
@@ -34,7 +34,7 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 
 
 .header-table thead tr:first-child th {
-    background-color: #000051 !important;
+    background-color: #0d0df8 !important;
     border-right: 0 !important;
 }
 
@@ -57,28 +57,88 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 }
 
 .q-expansion-item--expanded .q-expansion-item__content {
-    color: #000051;
+    color: #5e5e60;
     font-size: 12px;
+}
+
+.text-custom {
+    color: #5e5e60;
 }
 
 .q-field__control {
     background: white;
 }
 
+.q-expansion-item--expanded {
+    background-color: #0d0df8;
+}
+
 .btn-search {
     border: unset;
-    border-radius: 5px !important;
     height: 40px;
     padding: 0 3vw !important;
+    background-color: #652DCC !important;
+    border-radius: 10px;
+}
+
+.btn-search {
+    background-color: #652DCC !important;
+    border-radius: 10px;
+    min-width: 250px;
+}
+
+::v-deep(.q-table) {
+    thead {
+        background-color: #0d0df8 !important;
+        color: #fff;
+    }
+
+    tbody {
+        tr {
+            &:nth-child(even) {
+                background-color: #EAEBF0 !important;
+            }
+
+            &:hover {
+                background-color: #c1caff !important;
+            }
+        }
+    }
 }
 
 .q-table th,
 .q-table td {
     padding: 0px 12px !important;
+    text-align: center;
 }
 
 .divLogo {
     margin-left: 0.8rem;
     background-color: #f3f4ff;
     border-top-left-radius: 5px;
+}
+
+.q-field__native.row.items-center {
+    line-height: 26px;
+    font-size: 12px;
+}
+
+.q-item-no-link-highlighting {
+    color: #0d0df8 !important;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    background: #fdfdfd75;
+    border-radius: 5px;
+
+}
+
+
+
+
+.q-item {
+    min-height: 40px;
+    padding: 0px 20px;
+}
+
+a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focusable.q-hoverable {
+    padding: 12px 20px;
 }
