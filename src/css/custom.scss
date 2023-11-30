@@ -114,6 +114,7 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 .q-table td {
     padding: 10px 12px !important;
     text-align: left;
+    border-right: 0.15vw solid rgb(255 255 255 / 71%) !important;
 }
 
 .divLogo {
@@ -134,11 +135,12 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 
 .q-item {
     min-height: 40px;
-    padding: 0px 20px;
+    padding: 15px 20px;
+    box-shadow: rgba(99, 99, 99, 0.07) 0px 1px 0px 0px;
 }
 
 a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focusable.q-hoverable {
-    padding: 12px 20px;
+    padding: 15px 20px;
 }
 
 .q-expansion-item--expanded {
@@ -175,4 +177,11 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
 .q-field__label {
 
     color: #313131 !important;
+}
+
+.q-table--horizontal-separator thead th,
+.q-table--horizontal-separator tbody tr:not(:last-child)>td,
+.q-table--cell-separator thead th,
+.q-table--cell-separator tbody tr:not(:last-child)>td {
+    border-bottom-width: 0px !important;
 }
