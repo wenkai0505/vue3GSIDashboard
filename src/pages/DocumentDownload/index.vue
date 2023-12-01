@@ -12,7 +12,8 @@
               v-model="searchFormInitData.object" :options="['All', 'Free', 'Paid']" label="對象" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <q-input outlined bg-color="white" v-model="searchFormInitData.keyword" label="關鍵字" />
+            <q-input outlined dense style="width: 145px;margin-right: 25px;" v-model="searchFormInitData.keyword"
+              label="關鍵字" />
           </div>
           <div class="flex items-center q-pa-xs">
             <q-select dense outlined bg-color="white" style="min-width: 135px;margin-right: 25px;"

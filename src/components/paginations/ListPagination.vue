@@ -1,6 +1,6 @@
 <template>
-  <q-card class="no-shadow no-border table-pagination-wrap">
-    <q-card-actions align="left">
+  <q-card class="no-shadow no-border table-pagination-wrap bg-unset">
+    <q-card-actions align="right">
       <div class="q-pa-md flex justify-start items-center table-pagination">
         <span>{{ `共${props.totalSize}条` }}</span>
         <q-select dense outlined style="min-width: 100px" :modelValue="props.pageSize"
@@ -72,5 +72,9 @@ const pageSizeOption = [10, 20, 50, 100];
   span {
     margin: 0 1vw;
   }
+}
+
+.bg-unset {
+  background: unset !important;
 }
 </style>

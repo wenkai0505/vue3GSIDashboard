@@ -26,7 +26,8 @@
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-input outlined dense v-model="searchFormInitData.keyword" label="關鍵字" />
+                <q-input outlined dense style="width: 145px;margin-right: 25px;" v-model="searchFormInitData.keyword"
+                    label="關鍵字" />
             </div>
             <div class="flex items-center q-pa-xs">
                 <q-btn class=" btn-search" color="purple" @click="search(searchBaseData)">查詢</q-btn>
@@ -52,9 +53,14 @@
                                 @update:model-value="toggleStatus(props.row, 'route_switch')" color="green" />
                         </q-td>
 
-                        <q-td key="actions" :props="props">
-                            <div class="q-gutter-sm">
-                                <q-btn color="green">轉跳至代理端</q-btn>
+                        <q-td key="actions" :props="props" style="width: 100px;">
+                            <div class="q-gutter-sm transition-button" @mouseover="hoverStates[props.row.id] = true"
+                                @mouseleave="hoverStates[props.row.id] = false">
+                                <q-btn v-if="hoverStates[props.row.id]" color="green">
+                                    轉跳至代理端
+                                </q-btn>
+                                <q-btn v-else color="green" icon="forward">
+                                </q-btn>
                             </div>
                         </q-td>
 
@@ -96,6 +102,20 @@ export default defineComponent({
             productType: '',
             product: '',
             keyword: '',
+        });
+        const hoverStates = ref({});
+
+        // Inside the init function or where you fetch the table data
+        const initHoverStates = (rows) => {
+            hoverStates.value = rows.reduce((acc, row) => {
+                acc[row.id] = false;
+                return acc;
+            }, {});
+        };
+
+        onMounted(async () => {
+            await init();
+            initHoverStates(tableData.value); // Pass the fetched table data
         });
 
         searchBaseData.value.offset =
@@ -171,6 +191,7 @@ export default defineComponent({
 
         return {
             search,
+            hoverStates,
             fetch,
             spinShow,
             searchBaseData,
@@ -183,8 +204,10 @@ export default defineComponent({
     },
 });
 </script>
-  
+
 <style lang="scss" scoped>
+/* ... existing styles ... */
+
 ::v-deep(.q-field--dense .q-field__label) {
     font-size: 14px;
     top: 10px !important;
@@ -199,5 +222,15 @@ export default defineComponent({
     background: unset;
     border: unset;
 }
+
+.q-btn {
+    transition: opacity 1s ease-in-out;
+    opacity: 1;
+    /* Default state with full opacity */
+}
+
+.q-btn:hover {
+    opacity: 0.5;
+    /* Half transparent when hovered */
+}
 </style>
-  
