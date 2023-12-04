@@ -88,7 +88,7 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 .btn-search {
     background-color: #652DCC !important;
     border-radius: 10px;
-    min-width: 200px;
+    min-width: 135px;
     margin-left: 15px;
 }
 
@@ -113,7 +113,7 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 
 .q-table th,
 .q-table td {
-    padding: 10px 12px !important;
+    padding: 5px 12px !important;
     text-align: left;
     border-right: 0.15vw solid rgb(255 255 255 / 71%) !important;
 }
@@ -173,6 +173,11 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
 .q-field--outlined .q-field__control:hover:before {
     border: none !important;
     box-shadow: 0px 6px 12px #4A54605F;
+}
+
+.q-table thead tr,
+.q-table tbody td {
+    height: 40px !important;
 }
 
 .q-field__label {
