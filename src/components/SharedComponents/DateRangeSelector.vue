@@ -3,7 +3,8 @@
         <q-input filled style="min-width: 235px !important;" v-model="dateRangeLabel">
             <template v-slot:prepend>
                 <q-icon name="event" class="cursor-pointer" @click="toggleDatepicker" />
-                <q-popup-proxy ref="qPopupProxy" cover transition-show="scale" transition-hide="scale">
+                <q-popup-proxy ref="qPopupProxy" cover transition-show="scale" transition-hide="scale"
+                    class="custom-parent-menu">
                     <q-date v-model="dateRange" range @input="handleDateInput" />
                     <div class="row  q-mt-md custom-range">
                         <div class="custom-menu">
@@ -46,13 +47,11 @@ export default {
             this.updateDateRangeLabel();
         },
         'dateRange.from': function (newVal, oldVal) {
-            console.log(this.dateRange);
             if (newVal && this.dateRange.to) {
                 this.confirmSelection();
             }
         },
         'dateRange.to': function (newVal, oldVal) {
-            console.log(this.dateRange);
             if (newVal && this.dateRange.from) {
                 this.confirmSelection();
             }
@@ -104,7 +103,6 @@ export default {
                 : '';
         },
         confirmSelection() {
-            console.log(this.dateRange);
             this.updateDateRangeLabel();
             this.$emit('input', this.dateRange); // Emit the selected range
             this.hideDatepicker();
@@ -185,7 +183,6 @@ export default {
 .custom-range {
 
     margin: 1.5em 1em;
-    padding-right: 4em;
 
     >.custom-menu {
         flex-direction: column;
@@ -195,6 +192,7 @@ export default {
         >button {
             padding: 10px 6px;
             box-shadow: rgba(99, 99, 99, 0.07) 0px 1px 0px 0px;
+            padding-right: 2.5em;
 
             >span {
                 text-align: left !important;
@@ -205,7 +203,7 @@ export default {
 
 }
 
-.q-menu.q-position-engine.scroll {
+.custom-parent-menu {
     display: flex !important;
     flex-direction: row-reverse;
 }
