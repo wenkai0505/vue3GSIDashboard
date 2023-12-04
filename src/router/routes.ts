@@ -180,6 +180,11 @@ export const routes = [
             meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '產品投注報表', link: '/ProductBettingreport' }], icon: 'inventory' },
           },
           {
+            path: '/MasterAgentBetReport',
+            component: () => import('pages/Reports/masterAgentBet-report.vue'),
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '總代投注報表', link: '/masterAgentBet-report' }], icon: 'attach_money' },
+          },
+          {
             path: '/BetRecord',
             component: () => import('pages/Reports/bet-record.vue'),
             meta: { breadcrumb: [{ name: '紀錄', link: '/' }, { name: '投注紀錄查詢', link: '/BetRecord' }], icon: 'attach_money' },
