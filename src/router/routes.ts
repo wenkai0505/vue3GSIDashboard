@@ -32,6 +32,18 @@ export const routes = [
       //   },
       // },
       {
+        path: '/TicketManagement',
+        meta: { breadcrumb: [{ name: '工單管理', link: '/' },], icon: 'insert_chart' },
+        children: [
+
+          {
+            path: '/TicketList',
+            component: () => import('pages/TicketManagement/TicketList.vue'),
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '工單列表', link: '/TicketList' }], icon: 'account_balance_wallet' },
+          },
+        ],
+      },
+      {
         path: '/Product',
         meta: { breadcrumb: [{ name: '產品', link: '/' },], icon: 'widgets' },
         children: [
