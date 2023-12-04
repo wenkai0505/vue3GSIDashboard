@@ -6,30 +6,33 @@
 
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 135px;margin-right: 25px;"
+                <q-select dense outlined style="min-width: 135px;margin-right: 15px;"
                     v-model="searchFormInitData.productType" :options="['CNY', 'USD', 'TNY']" label="總代帳號" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.product"
+                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.switch"
                     :options="['Slot', 'Bbin', 'Cq9']" label="停/啟用" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.product"
+                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.status"
                     :options="['Slot', 'Bbin', 'Cq9']" label="帳號狀態" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-input outlined dense v-model="searchFormInitData.keyword" label="總代名稱" />
+                <q-input outlined dense style="width: 145px;margin-right: 15px;" v-model="searchFormInitData.name"
+                    label="總代名稱" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-input outlined dense v-model="searchFormInitData.keyword" label="手機" />
+                <q-input outlined dense style="width: 145px;margin-right: 15px;" v-model="searchFormInitData.phone"
+                    label="手機" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-input outlined dense v-model="searchFormInitData.keyword" label="Email" />
+                <q-input outlined dense style="width: 145px;margin-right: 15px;" v-model="searchFormInitData.email"
+                    label="Email" />
             </div>
             <div class="flex items-center q-pa-xs">
                 <q-btn class=" btn-search" color="purple" @click="search(searchBaseData)">查詢</q-btn>
