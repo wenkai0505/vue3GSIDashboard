@@ -5,33 +5,28 @@
         <q-form class="q-gutter-md">
           <div class="row">
             <div class="flex items-center q-pa-xs">
-              <span class="label">總代</span>
-              <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.agent"
+              <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.agent"
                 :options="['All', 'Free', 'Paid']" label="總代" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <span class="label">代理</span>
-              <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.acting"
+              <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.acting"
                 :options="['All', 'Free', 'Paid']" label="代理" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <span class="label">幣別</span>
-              <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.currency"
+              <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.currency"
                 :options="['All', 'Free', 'Paid']" class="float-right" label="幣別" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <span class="label">產品類型</span>
-              <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.type"
+              <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.type"
                 :options="['All', 'Free', 'Paid']" class="float-right" label="產品類型" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <span class="label">產品</span>
-              <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.productname"
-                :options="['All', 'Free', 'Paid']" class="float-right" label="產品" />
+              <q-select dense outlined style="min-width: 135px;margin-right: 25px;"
+                v-model="searchFormInitData.productname" :options="['All', 'Free', 'Paid']" class="float-right"
+                label="產品" />
             </div>
 
             <div class="flex items-center q-pa-xs">
-              <span class="label">公告時間</span>
               <q-input filled v-model="date" class="q-pr-sm">
                 <template v-slot:prepend>
                   <q-icon name="event" class="cursor-pointer">
@@ -348,7 +343,7 @@ export default defineComponent({
   }
 
   thead {
-    background-color: #000051 !important;
+    background-color: #0d0df8 !important;
     color: #fff;
     border-color: red;
   }

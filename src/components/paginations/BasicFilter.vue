@@ -3,18 +3,16 @@
     <q-card-section class="row">
       <div class="col-lg-12 col-sm-12 col-xs-12 col-md-12">
         <div class="text-h6 float-left q-ml-md q-mt-sm">Filters</div>
-        <q-space/>
-        <q-select dense outlined style="min-width: 200px" v-model="type" :options="['All','Free','Paid']"
-                  class="float-right" label="Category"/>
+        <q-space />
+        <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="type"
+          :options="['All', 'Free', 'Paid']" class="float-right" label="Category" />
       </div>
     </q-card-section>
     <q-card-section class="q-mx-sm">
       <div class="row q-col-gutter-lg">
         <div class="col-lg-3 col-sm-12 col-xs-12 col-md-3" v-for="data in getData">
           <q-card style="background-color: #292845" class="text-white">
-            <q-img
-              :src="data.img"
-            />
+            <q-img :src="data.img" />
             <q-separator></q-separator>
             <q-card-section class="text-h5 text-center">
               {{ data.title }}
@@ -25,9 +23,9 @@
               </div>
             </q-card-section>
             <q-card-actions align="around" class="text-subtitle1">
-              <q-btn color="" icon="remove_red_eye" class="bg-transparent text-capitalize" flat label="200 Views"/>
+              <q-btn color="" icon="remove_red_eye" class="bg-transparent text-capitalize" flat label="200 Views" />
               <div class="float-right">
-                <q-btn color="" icon="chat_bubble" class="bg-transparent" flat label="56"/>
+                <q-btn color="" icon="chat_bubble" class="bg-transparent" flat label="56" />
               </div>
             </q-card-actions>
           </q-card>
@@ -39,8 +37,8 @@
 </template>
 
 <script>
-import {defineComponent} from 'vue';
-import {ref} from 'vue';
+import { defineComponent } from 'vue';
+import { ref } from 'vue';
 
 
 const cards_data = [
@@ -82,7 +80,7 @@ const cards_data = [
   },
 ];
 export default defineComponent({
-  name: "BasicFilter",
+  name: 'BasicFilter',
   setup() {
     return {
       type: ref('All'),
@@ -105,6 +103,4 @@ export default defineComponent({
 })
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

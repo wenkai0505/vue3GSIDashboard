@@ -4,37 +4,30 @@
       <q-form class="q-gutter-md">
         <div class="row">
           <div class="flex items-center q-pa-xs">
-            <span class="label">支付商名稱</span>
             <q-input outlined bg-color="white" v-model="searchFormInitData.name" label="支付商名稱" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <span class="label">金流類型</span>
-            <q-select dense outlined bg-color="white" style="min-width: 200px" v-model="searchFormInitData.type"
-              :options="['All', 'Free', 'Paid']" label="金流類型" />
+            <q-select dense outlined bg-color="white" style="min-width: 135px;margin-right: 25px;"
+              v-model="searchFormInitData.type" :options="['All', 'Free', 'Paid']" label="金流類型" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <span class="label">支援幣別</span>
-            <q-select dense outlined bg-color="white" style="min-width: 200px" v-model="searchFormInitData.currency"
-              :options="['All', 'Free', 'Paid']" class="float-right" label="支援幣別" />
+            <q-select dense outlined bg-color="white" style="min-width: 135px;margin-right: 25px;"
+              v-model="searchFormInitData.currency" :options="['All', 'Free', 'Paid']" class="float-right" label="支援幣別" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <span class="label">服務</span>
-            <q-select dense outlined bg-color="white" style="min-width: 200px" v-model="searchFormInitData.service"
-              :options="['All', 'Free', 'Paid']" class="float-right" label="服務" />
+            <q-select dense outlined bg-color="white" style="min-width: 135px;margin-right: 25px;"
+              v-model="searchFormInitData.service" :options="['All', 'Free', 'Paid']" class="float-right" label="服務" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <span class="label">總代理</span>
             <q-input outlined bg-color="white" v-model="searchFormInitData.mainAgent" label="總代理" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <span class="label">代理</span>
-            <q-select dense outlined bg-color="white" style="min-width: 200px" v-model="searchFormInitData.agent"
-              :options="['All', 'Free', 'Paid']" class="float-right" label="代理" />
+            <q-select dense outlined bg-color="white" style="min-width: 135px;margin-right: 25px;"
+              v-model="searchFormInitData.agent" :options="['All', 'Free', 'Paid']" class="float-right" label="代理" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <span class="label">啟/停用</span>
-            <q-select dense outlined bg-color="white" style="min-width: 200px" v-model="searchFormInitData.toggle"
-              :options="['All', 'Free', 'Paid']" class="float-right" label="啟/停用" />
+            <q-select dense outlined bg-color="white" style="min-width: 135px;margin-right: 25px;"
+              v-model="searchFormInitData.toggle" :options="['All', 'Free', 'Paid']" class="float-right" label="啟/停用" />
           </div>
           <div class="flex items-center q-pa-xs">
             <q-btn color="primary" @click="search(searchBaseData)" class="btn-search">查詢</q-btn>
@@ -76,7 +69,7 @@
       </q-card-section>
     </q-card>
     <ListPagination v-model:page="searchBaseData.page" v-model:pageSize="searchBaseData.pageSize"
-        :totalSize="totalSize" />
+      :totalSize="totalSize" />
     <GeneralAgentDialog v-model="openGeneralAgent" />
     <ActionDialog v-model="openAction" />
   </q-page>

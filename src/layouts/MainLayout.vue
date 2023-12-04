@@ -39,7 +39,7 @@
       </q-toolbar>
     </q-header>
 
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-color-2 text-purple" :width="220">
+    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-color-2 text-custom" :width="230">
       <q-item class="divLogo">
         <div class="logo-style logo-custom">
           <img :src="logoImg" />
@@ -48,9 +48,10 @@
       <q-list class="menu-style custom">
         <template v-for="menuItem in menuItems" :key="menuItem.label">
           <q-expansion-item v-if="menuItem.children.length > 0" :label="menuItem.label" :icon="menuItem.icon">
-            <q-list class="q-pl-lg">
+            <q-list>
               <q-item v-for="childItem in menuItem.children" :key="childItem.label" :to="childItem.to" clickable v-ripple
-                active-class="q-item-no-link-highlighting">
+                active-class="q-item-no-link-highlighting" class="p-20">
+
                 <q-item-section avatar>
                   <q-icon :name="childItem.icon" />
                 </q-item-section>
@@ -221,14 +222,10 @@ export default defineComponent({
 }
 
 .bg-color {
-  background: #000051;
+  background: #0d0df8;
 }
 
-.menu-style {
-  box-shadow: 10px 11px 17px -13px rgba(0, 0, 0, 0.73);
-  -webkit-box-shadow: 10px 11px 17px -13px rgba(0, 0, 0, 0.73);
-  -moz-box-shadow: 10px 11px 17px -13px rgba(0, 0, 0, 0.73);
-}
+
 
 .bg-color-2 {
   background: #fff;

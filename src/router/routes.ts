@@ -5,34 +5,32 @@ export const routes = [
     component: () => import('layouts/MainLayout.vue'),
     children: [
       {
-        path: '/',
+        path: '/Home',
         name: 'Home',
         component: () => import('pages/Dashboard.vue'),
-        meta: {
-          breadcrumb: [{ name: '首頁', link: '/' }],
-          icon: 'home',
-        },
+        meta: { breadcrumb: [{ name: '首頁', link: '/Home' }], icon: 'home' },
+
       },
-      {
-        path: '/Credit',
-        component: () => import('pages/Credit.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '額度上分審核', link: '/Credit' },
-          ],
-        },
-      },
-      {
-        path: '/Profile',
-        component: () => import('pages/UserProfile.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '個人資料', link: '/Profile' },
-          ],
-        },
-      },
+      // {
+      //   path: '/Credit',
+      //   component: () => import('pages/Credit.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: '額度上分審核', link: '/Credit' },
+      //     ],
+      //   },
+      // },
+      // {
+      //   path: '/Profile',
+      //   component: () => import('pages/UserProfile.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: '個人資料', link: '/Profile' },
+      //     ],
+      //   },
+      // },
       {
         path: '/Product',
         meta: { breadcrumb: [{ name: '產品', link: '/' },], icon: 'widgets' },
@@ -53,6 +51,26 @@ export const routes = [
             meta: { breadcrumb: [{ name: '產品', link: '/' }, { name: '產品維護設置', link: '/ProductMaintenanceSettings' }], icon: 'settings' },
           }
         ],
+      },
+      {
+        path: '/GeneralAgencyManagement',
+        component: () => import('pages/GeneralAgencyManagement/GeneralAgencyManagement.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '總代管理', link: '/GeneralAgencyManagement' },
+          ], icon: 'supervised_user_circle'
+        },
+      },
+      {
+        path: '/AgencyOperationsManagement',
+        component: () => import('pages/AgencyOperationsManagement/AgencyOperationsManagement.vue'),
+        meta: {
+          breadcrumb: [
+            { name: '首頁', link: '/' },
+            { name: '代理營運管理', link: '/AgencyOperationsManagement' },
+          ], icon: 'manage_accounts'
+        },
       },
       // {
       //   path: '/Tables',

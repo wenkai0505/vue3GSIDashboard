@@ -1,8 +1,7 @@
 .general-container {
-    padding: 1rem;
-    background-color: #e5e5e517;
+    padding: 2.5rem;
+    background-color: #EDEFFF;
 }
-
 
 .q-toolbar.row.no-wrap.items-center {
     padding: 0.5em !important;
@@ -10,8 +9,7 @@
 
 .q-list.custom {
     background-color: #f3f4ff;
-    margin-left: 0.8rem;
-    border-bottom-left-radius: 5px;
+    box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 1px, rgba(0, 0, 0, 0.07) 0px 2px 2px, rgba(0, 0, 0, 0.07) 0px 4px 4px, rgba(0, 0, 0, 0.07) 0px 8px 8px, rgba(0, 0, 0, 0.07) 0px 16px 16px;
 }
 
 .logo-custom {
@@ -25,7 +23,7 @@
 html,
 body,
 #q-app {
-    background: #e5e5e517 !important;
+    background: #EDEFFF !important;
 }
 
 i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-item__toggle-icon--rotated {
@@ -34,13 +32,13 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 
 
 .header-table thead tr:first-child th {
-    background-color: #000051 !important;
+    background-color: #0d0df8 !important;
     border-right: 0 !important;
 }
 
 
 .custom-table {
-    background: #e5e5e517 !important;
+    background: #EDEFFF !important;
 }
 
 .q-table {
@@ -57,28 +55,145 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 }
 
 .q-expansion-item--expanded .q-expansion-item__content {
-    color: #000051;
+    color: #553B85;
     font-size: 12px;
+}
+
+.q-header {
+    height: 110px;
+    display: flex;
+}
+
+.text-custom {
+    color: #553B85 !important;
 }
 
 .q-field__control {
     background: white;
 }
 
+.q-breadcrumbs {
+    font-size: 20px !important;
+    font-weight: 600;
+}
+
 .btn-search {
     border: unset;
-    border-radius: 5px !important;
     height: 40px;
     padding: 0 3vw !important;
+    background-color: #652DCC !important;
+    border-radius: 10px;
+}
+
+.btn-search {
+    background-color: #652DCC !important;
+    border-radius: 10px;
+    min-width: 200px;
+    margin-left: 15px;
+}
+
+::v-deep(.q-table) {
+    thead {
+        background-color: #0d0df8 !important;
+        color: #fff;
+    }
+
+    tbody {
+        tr {
+            &:nth-child(even) {
+                background-color: #EAEBF0 !important;
+            }
+
+            &:hover {
+                background-color: #c1caff !important;
+            }
+        }
+    }
 }
 
 .q-table th,
 .q-table td {
-    padding: 0px 12px !important;
+    padding: 10px 12px !important;
+    text-align: left;
+    border-right: 0.15vw solid rgb(255 255 255 / 71%) !important;
 }
 
 .divLogo {
     margin-left: 0.8rem;
-    background-color: #f3f4ff;
-    border-top-left-radius: 5px;
+    height: 110px;
+    padding: 20px !important;
+}
+
+.q-field__native.row.items-center {
+    line-height: 26px;
+    font-size: 12px;
+}
+
+.q-item-no-link-highlighting {
+    color: white !important;
+    background: #0d0df8;
+}
+
+.q-item {
+    min-height: 40px;
+    padding: 15px 20px;
+    box-shadow: rgba(99, 99, 99, 0.07) 0px 1px 0px 0px;
+}
+
+a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focusable.q-hoverable {
+    padding: 15px 20px;
+}
+
+.q-expansion-item--expanded {
+    background: #f3f4ff !important;
+    color: #553B85;
+    font-size: 12px;
+}
+
+.p-20 {
+    padding-left: 20% !important;
+}
+
+.q-table__card {
+    border-radius: 0 !important;
+}
+
+.q-field__inner {
+    text-align: left;
+    box-shadow: 0px 3px 6px #4A54605F;
+    border: none !important;
+    border-radius: 10px;
+    opacity: 1;
+}
+
+.q-field--outlined .q-field__control:before {
+    border: unset !important;
+}
+
+.q-field--outlined .q-field__control:hover:before {
+    border: none !important;
+    box-shadow: 0px 6px 12px #4A54605F;
+}
+
+.q-field__label {
+
+    color: #313131 !important;
+}
+
+.q-table--horizontal-separator thead th,
+.q-table--horizontal-separator tbody tr:not(:last-child)>td,
+.q-table--cell-separator thead th,
+.q-table--cell-separator tbody tr:not(:last-child)>td {
+    border-bottom-width: 0px !important;
+}
+
+.q-item__label {
+    font-size: 14px;
+    margin: 5px;
+}
+
+.q-field--filled .q-field__control {
+    padding: 0 12px;
+    background: white;
+    border-radius: 10px;
 }

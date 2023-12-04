@@ -5,34 +5,27 @@
         <q-form class="q-gutter-md">
           <div class="row">
             <div class="flex items-center q-pa-xs">
-              <span class="label">帳號</span>
               <q-input outlined v-model="form.type" label="帳號" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <span class="label">停/啟用</span>
-              <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '停', '啟用']"
-                label="请选择" />
+              <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
+                :options="['All', '停', '啟用']" label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <span class="label">狀態</span>
-              <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '已凍結', '未凍結']"
-                class="float-right" label="请选择" />
+              <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
+                :options="['All', '已凍結', '未凍結']" class="float-right" label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <span class="label">權限等級</span>
-              <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '1', '2']"
-                class="float-right" label="请选择" />
+              <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
+                :options="['All', '1', '2']" class="float-right" label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <span class="label">名稱</span>
               <q-input outlined v-model="text" label="名稱" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <span class="label">手機</span>
               <q-input outlined v-model="text" label="手機" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <span class="label">E-mail</span>
               <q-input outlined v-model="text" label="E-mail" />
             </div>
 
@@ -174,8 +167,8 @@
             <q-card class="my-card col-12 q-ml-md">
               <div class="flex items-center q-pa-md">
                 <span class="label">權限等級</span>
-                <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', '1', '2']"
-                  class="float-right" label="请选择" />
+                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
+                  :options="['All', '1', '2']" class="float-right" label="请选择" />
               </div>
               <div class="col-5"></div>
             </q-card>
@@ -494,13 +487,13 @@ export default defineComponent({
 
 .my-card {
   .bg-primary {
-    background: #5d77e0 !important;
+    background: #0d0df8 !important;
   }
 }
 
 .blue {
   color: white;
-  background: #5d77e0 !important;
+  background: #0d0df8 !important;
 }
 
 .text-h6 {
@@ -518,11 +511,11 @@ export default defineComponent({
 }
 
 .cancel_btn {
-  color: #000051;
+  color: #0d0df8;
 }
 
 .sure_btn {
-  background-color: #000051;
+  background-color: #0d0df8;
   color: white;
 }
 
@@ -540,7 +533,7 @@ export default defineComponent({
   }
 
   thead {
-    background-color: #000051 !important;
+    background-color: #0d0df8 !important;
     color: #fff;
     border-color: red;
   }

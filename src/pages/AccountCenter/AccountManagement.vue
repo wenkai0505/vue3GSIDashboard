@@ -15,7 +15,6 @@
           <div class="top-bar-sub-left el-col el-col-24">
             <div class="row filter-items">
               <div class="filter-item">
-                <span class="label"> 状态 </span>
                 <div class="el-input el-input--mini el-input--suffix">
                   <q-input
                     class="select_flex"
@@ -101,23 +100,14 @@
       </q-card-section>-->
       <q-separator></q-separator>
       <q-card-section class="q-pa-none">
-        <q-table
-          :rows="data"
-          row-key="no"
-          :columns="columns"
-          hide-bottom
-          class="no-shadow"
-          selection="multiple"
-        >
+        <q-table :rows="data" row-key="no" :columns="columns" hide-bottom class="no-shadow" selection="multiple">
           <template v-slot:body-cell-account="props">
             <q-td :props="props">
               <q-item style="max-width: 420px">
                 <q-item-section>
-                  <q-item-label
-                    ><a @click="editAccountDialog = true">{{
-                      props.row.account
-                    }}</a></q-item-label
-                  >
+                  <q-item-label><a @click="editAccountDialog = true">{{
+                    props.row.account
+                  }}</a></q-item-label>
                 </q-item-section>
               </q-item>
             </q-td>
@@ -129,11 +119,7 @@
           </template>
           <template v-slot:body-cell-accountStatus="props">
             <q-td :props="props">
-              <q-toggle
-                v-model="props.row.accountStatus"
-                color="green"
-                @click="ToggleChangeAccountStatus(props.row)"
-              />
+              <q-toggle v-model="props.row.accountStatus" color="green" @click="ToggleChangeAccountStatus(props.row)" />
             </q-td>
           </template>
 
@@ -277,6 +263,7 @@ export default defineComponent({
     align-items: center;
     width: 200px;
   }
+
   .select_flex {
     min-width: '0';
     flex: 1;

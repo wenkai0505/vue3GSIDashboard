@@ -4,26 +4,22 @@
       <q-form class="q-gutter-md">
         <div class="row">
           <div class="flex items-center q-pa-xs">
-            <span class="label">類型</span>
-            <q-select dense outlined bg-color="white" style="min-width: 200px" v-model="searchFormInitData.type"
-              :options="['All', 'Free', 'Paid']" label="類型" />
+            <q-select dense outlined bg-color="white" style="min-width: 135px;margin-right: 25px;"
+              v-model="searchFormInitData.type" :options="['All', 'Free', 'Paid']" label="類型" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <span class="label">對象</span>
-            <q-select dense outlined bg-color="white" style="min-width: 200px" v-model="searchFormInitData.object"
-              :options="['All', 'Free', 'Paid']" label="對象" />
+            <q-select dense outlined bg-color="white" style="min-width: 135px;margin-right: 25px;"
+              v-model="searchFormInitData.object" :options="['All', 'Free', 'Paid']" label="對象" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <span class="label">關鍵字</span>
-            <q-input outlined bg-color="white" v-model="searchFormInitData.keyword" label="關鍵字" />
+            <q-input outlined dense style="width: 145px;margin-right: 25px;" v-model="searchFormInitData.keyword"
+              label="關鍵字" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <span class="label">停/啟用</span>
-            <q-select dense outlined bg-color="white" style="min-width: 200px" v-model="searchFormInitData.toggle"
-              :options="['All', 'Free', 'Paid']" class="float-right" label="停/啟用" />
+            <q-select dense outlined bg-color="white" style="min-width: 135px;margin-right: 25px;"
+              v-model="searchFormInitData.toggle" :options="['All', 'Free', 'Paid']" class="float-right" label="停/啟用" />
           </div>
           <div class="flex items-center q-pa-xs">
-            <span class="label">顯示時間</span>
             <q-input filled v-model="date">
               <template v-slot:prepend>
                 <q-icon name="event" class="cursor-pointer">
@@ -297,7 +293,7 @@ export default defineComponent({
 
 ::v-deep(.q-table) {
   thead {
-    background-color: #000051 !important;
+    background-color: #0d0df8 !important;
     color: #fff;
   }
 

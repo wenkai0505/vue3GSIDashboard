@@ -5,7 +5,6 @@
         <q-form class="q-gutter-md">
           <div class="row">
             <div class="flex items-center q-pa-xs">
-              <span class="label">名稱</span>
               <q-input outlined v-model="text" label="名稱" />
             </div>
 
@@ -460,7 +459,7 @@ export default defineComponent({
 }
 
 .bg-gray {
-  background-color: #5d77e0;
+  background-color: #0d0df8;
   color: white;
 }
 
@@ -470,17 +469,17 @@ export default defineComponent({
 }
 
 .cancel_btn {
-  color: #000051;
+  color: #0d0df8;
 }
 
 .sure_btn {
-  background-color: #000051;
+  background-color: #0d0df8;
   color: white;
 }
 
 .my-card {
   .bg-primary {
-    background: #5d77e0 !important;
+    background: #0d0df8 !important;
   }
 }
 
@@ -494,7 +493,7 @@ export default defineComponent({
   }
 
   thead {
-    background-color: #000051 !important;
+    background-color: #0d0df8 !important;
     color: #fff;
     border-color: red;
   }

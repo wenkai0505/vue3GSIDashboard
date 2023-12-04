@@ -50,10 +50,12 @@ export default defineComponent({
 .bg-gray {
   background-color: lightgray;
 }
+
 .blue {
   color: white;
-  background: #5d77e0;
+  background: #0d0df8;
 }
+
 .text-h6 {
   font-size: 1.01rem;
 }

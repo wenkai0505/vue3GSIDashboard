@@ -3,18 +3,18 @@
         <div class="row">
 
             <div class="flex items-center q-pa-xs">
-                <span class="label">產品類型</span>
-                <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.productType"
-                    :options="['CNY', 'USD', 'TNY']" label="產品類型" />
+
+                <q-select dense outlined style="min-width: 135px;margin-right: 25px;"
+                    v-model="searchFormInitData.productType" :options="['CNY', 'USD', 'TNY']" label="產品類型" />
             </div>
             <div class="flex items-center q-pa-xs">
-                <span class="label">產品</span>
-                <q-select dense outlined style="min-width: 200px" v-model="searchFormInitData.product"
+
+                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.product"
                     :options="['Slot', 'Bbin', 'Cq9']" label="產品" />
             </div>
 
             <div class="flex items-center q-pa-xs">
-                <span class="label">關鍵字</span>
+
                 <q-input outlined dense v-model="searchFormInitData.keyword" label="關鍵字" />
             </div>
             <div class="flex items-center q-pa-xs">
@@ -182,7 +182,7 @@ import { getCreditList } from '/src/api/credit.ts';
 import { useSearchCondition } from '/src/hook/searchCondition';
 import { useSearch } from '/src/hook/useSearch';
 export default defineComponent({
-    name: 'product-switch',
+    name: 'product-maintenance-settings',
     components: {
         ListPagination: defineAsyncComponent(() =>
             import('components/paginations/ListPagination.vue')

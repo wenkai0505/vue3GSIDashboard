@@ -14,8 +14,8 @@
             <q-card class="my-card">
               <div class="flex justify-start title text-white q-pa-md">類型</div>
               <div class="flex column items-start q-pa-md">
-                <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', 'Free', 'Paid']"
-                  label="請輸入內容" />
+                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
+                  :options="['All', 'Free', 'Paid']" label="請輸入內容" />
               </div>
             </q-card>
           </div>
@@ -23,8 +23,8 @@
             <q-card class="my-card">
               <div class="flex justify-start title text-white q-pa-md">顯示對象</div>
               <div class="flex column items-start q-pa-md">
-                <q-select dense outlined style="min-width: 200px" v-model="form.type" :options="['All', 'Free', 'Paid']"
-                  label="請選擇" />
+                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
+                  :options="['All', 'Free', 'Paid']" label="請選擇" />
               </div>
             </q-card>
           </div>
@@ -296,7 +296,7 @@ export default defineComponent({
 .title {
   border-top-left-radius: 5px;
   border-top-right-radius: 5px;
-  background-color: #5D77E0;
+  background-color: #0d0df8;
 }
 
 .table-pagination {
@@ -322,7 +322,9 @@ export default defineComponent({
 .q-editor {
   width: -webkit-fill-available;
 }
-::v-deep(.q-field__prepend), ::v-deep(.q-field__append) {
+
+::v-deep(.q-field__prepend),
+::v-deep(.q-field__append) {
   align-items: flex-start;
   margin-top: 10px;
 }

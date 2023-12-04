@@ -1,33 +1,18 @@
 <template>
   <q-page class="q-pa-sm">
-    <tables-basic
-      v-if="tableData"
-      :tableColumn="tableColumn"
-      :loading="spinShow"
-      :tableData="tableData"
-    >
+    <tables-basic v-if="tableData" :tableColumn="tableColumn" :loading="spinShow" :tableData="tableData">
       <div class="row">
         <div class="flex items-center q-pa-xs">
-          <span class="label">代理</span>
-          <q-select
-            dense
-            outlined
-            style="min-width: 200px"
-            v-model="searchFormInitData.agent_account"
-            :options="['All', 'Free', 'Paid']"
-            label="代理"
-          />
+          <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.agent_account"
+            :options="['All', 'Free', 'Paid']" label="代理" />
         </div>
         <div class="flex items-center q-pa-xs">
           <q-btn color="purple" @click="search(searchBaseData)">查詢</q-btn>
         </div>
       </div>
     </tables-basic>
-    <ListPagination
-      v-model:page="searchBaseData.page"
-      v-model:pageSize="searchBaseData.pageSize"
-      :totalSize="totalSize"
-    />
+    <ListPagination v-model:page="searchBaseData.page" v-model:pageSize="searchBaseData.pageSize"
+      :totalSize="totalSize" />
   </q-page>
 </template>
 
