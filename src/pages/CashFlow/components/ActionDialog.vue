@@ -17,8 +17,7 @@
                   <q-tab class="text-primary" name="india" label="印" />
                 </q-tabs>
                 <span>套用到其他語系</span>
-                <q-select class="q-mx-md" dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
-                  :options="['All', 'Free', 'Paid']" label="英文" />
+                <q-select class="q-mx-md" dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type" :options="['All', 'Free', 'Paid']" label="英文" />
                 <q-btn color="primary">套用</q-btn>
               </q-card-section>
               <div class="row q-pa-md">
@@ -105,8 +104,7 @@
                   <div class="flex column items-start q-pa-md">
                     <div class="flex items-center q-pa-xs">
                       <span class="label">支援幣別</span>
-                      <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
-                        :options="['All', 'Free', 'Paid']" label="美金" />
+                      <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type" :options="['All', 'Free', 'Paid']" label="美金" />
                     </div>
                     <div class="flex items-center q-pa-xs">
                       <span class="label">存款限額</span>
@@ -161,8 +159,7 @@
                   <q-tab class="text-primary" name="india" label="印" />
                 </q-tabs>
                 <span>套用到其他語系</span>
-                <q-select class="q-mx-md" dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
-                  :options="['All', 'Free', 'Paid']" label="英文" />
+                <q-select class="q-mx-md" dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type" :options="['All', 'Free', 'Paid']" label="英文" />
                 <q-btn color="primary">套用</q-btn>
               </q-card-section>
               <div class="row q-pa-md">
@@ -249,8 +246,7 @@
                   <div class="flex column items-start q-pa-md">
                     <div class="flex items-center q-pa-xs">
                       <span class="label">支援幣別</span>
-                      <q-select class="q-mx-md" dense outlined style="min-width: 135px;margin-right: 25px;"
-                        v-model="form.type" :options="['All', 'Free', 'Paid']" label="美金" />
+                      <q-select class="q-mx-md" dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type" :options="['All', 'Free', 'Paid']" label="美金" />
                     </div>
                     <div class="flex items-center q-pa-xs">
                       <span class="label">存款限額</span>
@@ -305,8 +301,7 @@
                   <q-tab class="text-primary" name="india" label="印" />
                 </q-tabs>
                 <span>套用到其他語系</span>
-                <q-select class="q-mx-md" dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
-                  :options="['All', 'Free', 'Paid']" label="英文" />
+                <q-select class="q-mx-md" dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type" :options="['All', 'Free', 'Paid']" label="英文" />
                 <q-btn color="primary">套用</q-btn>
               </q-card-section>
               <div class="row q-pa-md">
@@ -393,8 +388,7 @@
                   <div class="flex column items-start q-pa-md">
                     <div class="flex items-center q-pa-xs">
                       <span class="label">支援幣別</span>
-                      <q-select class="q-mx-md" dense outlined style="min-width: 135px;margin-right: 25px;"
-                        v-model="form.type" :options="['All', 'Free', 'Paid']" label="美金" />
+                      <q-select class="q-mx-md" dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type" :options="['All', 'Free', 'Paid']" label="美金" />
                     </div>
                     <div class="flex items-center q-pa-xs">
                       <span class="label">存款限額</span>

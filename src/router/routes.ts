@@ -33,13 +33,17 @@ export const routes = [
       // },
       {
         path: '/TicketManagement',
-        meta: { breadcrumb: [{ name: '工單管理', link: '/' },], icon: 'insert_chart' },
+        meta: { breadcrumb: [{ name: '工單管理', link: '/' },], icon: 'receipt_long' },
         children: [
-
+          {
+            path: '/RealTimeData',
+            component: () => import('pages/TicketManagement/RealTimeData/Index.vue'),
+            meta: { breadcrumb: [{ name: '工單管理', link: '/' }, { name: '即時數據', link: '/TicketList' }], icon: 'insert_chart' },
+          },
           {
             path: '/TicketList',
-            component: () => import('pages/TicketManagement/TicketList.vue'),
-            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '工單列表', link: '/TicketList' }], icon: 'account_balance_wallet' },
+            component: () => import('pages/TicketManagement/TicketList/Index.vue'),
+            meta: { breadcrumb: [{ name: '工單管理', link: '/' }, { name: '工單列表', link: '/TicketList' }], icon: 'article' },
           },
         ],
       },
