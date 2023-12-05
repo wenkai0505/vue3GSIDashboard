@@ -1,14 +1,14 @@
 <template>
   <q-page padding>
     <q-slide-transition>
-      <div class="search-container" v-if="visible">
+      <div class="search-container q-mb-md" v-if="visible">
         <div class="search-area">
           <q-select class="custom-input" dense outlined :options="['Frontend', 'Backend']" label="類型" />
           <q-input class="custom-input" dense outlined label="工單號碼" />
           <q-input class="custom-input" outlined dense label="標題" />
           <q-input class="custom-input" outlined dense label="總代ID" />
           <q-input class="custom-input" outlined dense label="進度" />
-          <q-btn class="btn-search" color="purple" @click="search(searchBaseData)">查詢</q-btn>
+          <q-btn class="btn-search desktop" color="purple" @click="search(searchBaseData)">查詢</q-btn>
           <q-input class="custom-input" outlined dense label="優先度" />
           <q-input class="custom-input" outlined dense label="代理ID" />
           <q-input class="custom-input" outlined dense label="測試人員" />
@@ -16,6 +16,9 @@
           <q-input class="custom-input" outlined dense label="評估人員" />
           <q-input class="custom-input" outlined dense label="開發人員" />
           <q-input class="custom-input" outlined dense label="日期" />
+          <div></div>
+          <div></div>
+          <q-btn class="btn-search mobile" color="purple" @click="search(searchBaseData)">查詢</q-btn>
         </div>
       </div>
     </q-slide-transition>
@@ -172,15 +175,18 @@ export default defineComponent({
 }
 
 .search-area {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  row-gap: 20px;
+  // display: flex;
+  // flex-wrap: wrap;
+  // justify-content: space-between;
+  // row-gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
 }
 
-.custom-input {
-  width: 15%;
-}
+// .custom-input {
+//   width: 15%;
+// }
 
 .visible-area {
   display: flex;
@@ -214,6 +220,29 @@ export default defineComponent({
 
 :deep(.text-center) {
   text-align: center !important;
+}
+
+.btn-search.mobile {
+  display: none;
+}
+
+.btn-search.desktop {
+  display: flex;
+}
+
+@media screen and (max-width: 600px) {
+  .search-area {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .btn-search.mobile {
+    display: flex;
+  }
+
+  .btn-search.desktop {
+    display: none;
+  }
+
 }
 </style>
   
