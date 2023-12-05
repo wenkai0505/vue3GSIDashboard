@@ -79,12 +79,12 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 }
 
 .btn-search {
+    display: flex;
     background-color: #0d0df8 !important;
     border-radius: 10px;
     border: unset;
     height: 40px;
-    width: 15%;
-    padding: 0 3vw !important;
+    width: 100%;
 }
 
 ::v-deep(.q-table) {
