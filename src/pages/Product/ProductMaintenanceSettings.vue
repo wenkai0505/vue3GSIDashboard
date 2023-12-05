@@ -4,18 +4,19 @@
 
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 135px;margin-right: 25px;"
+                <q-select dense outlined style="min-width: 135px;margin-right: 15px;"
                     v-model="searchFormInitData.productType" :options="['CNY', 'USD', 'TNY']" label="產品類型" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.product"
+                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.product"
                     :options="['Slot', 'Bbin', 'Cq9']" label="產品" />
             </div>
 
             <div class="flex items-center q-pa-xs">
 
-                <q-input outlined dense v-model="searchFormInitData.keyword" label="關鍵字" />
+                <q-input outlined dense style="width: 145px;margin-right: 15px;" v-model="searchFormInitData.keyword"
+                    label="關鍵字" />
             </div>
             <div class="flex items-center q-pa-xs">
                 <q-btn class="btn-search" color="purple" @click="search(searchBaseData)">查詢</q-btn>
@@ -24,65 +25,15 @@
         <div style="margin-top:2em;">
             <div v-if="getSelectedString()">
                 <div class="date-row justify-end">
-                    <div class="q-pa-md">
-                        <q-input filled v-model="maintenanceStart">
-                            <template v-slot:prepend>
-                                <q-icon name="event" class="cursor-pointer">
-                                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                                        <q-date v-model="maintenanceStart" mask="YYYY-MM-DD HH:mm">
-                                            <div class="row items-center justify-end">
-                                                <q-btn v-close-popup label="Close" color="primary" flat />
-                                            </div>
-                                        </q-date>
-                                    </q-popup-proxy>
-                                </q-icon>
-                            </template>
+                    <div style="padding: 10px;">
 
-                            <template v-slot:append>
-                                <q-icon name="access_time" class="cursor-pointer">
-                                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                                        <q-time v-model="maintenanceStart" mask="YYYY-MM-DD HH:mm" format24h>
-                                            <div class="row items-center justify-end">
-                                                <q-btn v-close-popup label="Close" color="primary" flat />
-                                            </div>
-                                        </q-time>
-                                    </q-popup-proxy>
-                                </q-icon>
-                            </template>
-                        </q-input>
-                    </div>
-                    至
-                    <div class="q-pa-md">
-                        <q-input filled v-model="maintenanceEnd">
-                            <template v-slot:prepend>
-                                <q-icon name="event" class="cursor-pointer">
-                                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                                        <q-date v-model="maintenanceEnd" mask="YYYY-MM-DD HH:mm">
-                                            <div class="row items-center justify-end">
-                                                <q-btn v-close-popup label="Close" color="primary" flat />
-                                            </div>
-                                        </q-date>
-                                    </q-popup-proxy>
-                                </q-icon>
-                            </template>
-
-                            <template v-slot:append>
-                                <q-icon name="access_time" class="cursor-pointer">
-                                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                                        <q-time v-model="maintenanceEnd" mask="YYYY-MM-DD HH:mm" format24h>
-                                            <div class="row items-center justify-end">
-                                                <q-btn v-close-popup label="Close" color="primary" flat />
-                                            </div>
-                                        </q-time>
-                                    </q-popup-proxy>
-                                </q-icon>
-                            </template>
-                        </q-input>
+                        <DateRangeSelector v-model="maintenance" />
                     </div>
                     <q-btn class="btn" color="blue">批次儲存</q-btn>
 
                     <q-btn class="btn" color="red">批次維護</q-btn>
                     <q-btn class="btn" color="green">批次撤銷</q-btn>
+
                 </div>
             </div>
 
@@ -92,62 +43,13 @@
                 <template v-slot:body-cell-maintainTime="props">
                     <q-td :props="props">
                         <div class="date-row">
-                            <div class="q-pa-md">
-                                <q-input filled v-model="props.row.maintainTime">
-                                    <template v-slot:prepend>
-                                        <q-icon name="event" class="cursor-pointer">
-                                            <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                                                <q-date v-model="props.row.maintainTime" mask="YYYY-MM-DD HH:mm">
-                                                    <div class="row items-center justify-end">
-                                                        <q-btn v-close-popup label="Close" color="primary" flat />
-                                                    </div>
-                                                </q-date>
-                                            </q-popup-proxy>
-                                        </q-icon>
-                                    </template>
+                            <div style="padding: 5px 10px;">
+                                <DateRangeSelector :value="props.row.maintainTime"
+                                    @input="handleDateRangeInput(props.row, $event)" />
 
-                                    <template v-slot:append>
-                                        <q-icon name="access_time" class="cursor-pointer">
-                                            <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                                                <q-time v-model="props.row.maintainTime" mask="YYYY-MM-DD HH:mm" format24h>
-                                                    <div class="row items-center justify-end">
-                                                        <q-btn v-close-popup label="Close" color="primary" flat />
-                                                    </div>
-                                                </q-time>
-                                            </q-popup-proxy>
-                                        </q-icon>
-                                    </template>
-                                </q-input>
                             </div>
-                            至
-                            <div class="q-pa-md">
-                                <q-input filled v-model="props.row.maintainTime">
-                                    <template v-slot:prepend>
-                                        <q-icon name="event" class="cursor-pointer">
-                                            <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                                                <q-date v-model="props.row.maintainTime" mask="YYYY-MM-DD HH:mm">
-                                                    <div class="row items-center justify-end">
-                                                        <q-btn v-close-popup label="Close" color="primary" flat />
-                                                    </div>
-                                                </q-date>
-                                            </q-popup-proxy>
-                                        </q-icon>
-                                    </template>
 
-                                    <template v-slot:append>
-                                        <q-icon name="access_time" class="cursor-pointer">
-                                            <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                                                <q-time v-model="props.row.maintainTime" mask="YYYY-MM-DD HH:mm" format24h>
-                                                    <div class="row items-center justify-end">
-                                                        <q-btn v-close-popup label="Close" color="primary" flat />
-                                                    </div>
-                                                </q-time>
-                                            </q-popup-proxy>
-                                        </q-icon>
-                                    </template>
-                                </q-input>
-                            </div>
-                            <q-btn color="blue">儲存</q-btn>
+                            <q-btn color="blue" @click="saveMaintainTime(props)">儲存</q-btn>
                         </div>
 
                     </q-td>
@@ -187,6 +89,9 @@ export default defineComponent({
         ListPagination: defineAsyncComponent(() =>
             import('components/paginations/ListPagination.vue')
         ),
+        DateRangeSelector: defineAsyncComponent(() =>
+            import('components/SharedComponents/DateRangeSelector.vue')
+        ),
     },
     setup() {
         let { spinShow, tableData, totalSize, search } = useSearch(getCreditList);
@@ -198,6 +103,11 @@ export default defineComponent({
             productType: '',
             product: '',
             keyword: '',
+        });
+
+        const selectedDateRange = ref({
+            start: '',
+            end: ''
         });
 
         const selected = ref([]);
@@ -227,7 +137,15 @@ export default defineComponent({
             // await getMemberTagDropdownList().then(res => labelListDropdownList.value = res.data)
         };
 
+        const handleDateRangeInput = (row, newDateRange) => {
+            row.maintainTime = newDateRange; // This assumes that row.maintainTime is already reactive
+            // If you need to make it reactive, use Vue.set or this.$set (for Vue 2.x)
+            // this.$set(row, 'maintainTime', newDateRange);
+        }
 
+        const saveMaintainTime = (row) => {
+            console.log(row);
+        }
 
         const toggleStatus = (row, key) => {
             row[key] = !row[key];
@@ -286,7 +204,10 @@ export default defineComponent({
             tableData,
             totalSize,
             searchFormInitData,
+            selectedDateRange,
             toggleStatus,
+            handleDateRangeInput,
+            saveMaintainTime,
             getSelectedString() {
                 return selected.value.length === 0 ? false : true
             }

@@ -88,7 +88,8 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 .btn-search {
     background-color: #652DCC !important;
     border-radius: 10px;
-    min-width: 250px;
+    min-width: 135px;
+    margin-left: 15px;
 }
 
 ::v-deep(.q-table) {
@@ -112,7 +113,7 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 
 .q-table th,
 .q-table td {
-    padding: 10px 12px !important;
+    padding: 5px 12px !important;
     text-align: left;
     border-right: 0.15vw solid rgb(255 255 255 / 71%) !important;
 }
@@ -174,6 +175,11 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
     box-shadow: 0px 6px 12px #4A54605F;
 }
 
+.q-table thead tr,
+.q-table tbody td {
+    height: 40px !important;
+}
+
 .q-field__label {
 
     color: #313131 !important;
@@ -184,4 +190,15 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
 .q-table--cell-separator thead th,
 .q-table--cell-separator tbody tr:not(:last-child)>td {
     border-bottom-width: 0px !important;
+}
+
+.q-item__label {
+    font-size: 14px;
+    margin: 5px;
+}
+
+.q-field--filled .q-field__control {
+    padding: 0 12px;
+    background: white;
+    border-radius: 10px;
 }

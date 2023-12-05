@@ -6,17 +6,17 @@
 
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 135px;margin-right: 25px;"
+                <q-select dense outlined style="min-width: 135px;margin-right: 15px;"
                     v-model="searchFormInitData.productType" :options="['CNY', 'USD', 'TNY']" label="產品類型" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.product"
+                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.product"
                     :options="['Slot', 'Bbin', 'Cq9']" label="產品" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-input outlined dense style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.keyword"
+                <q-input outlined dense style="width: 145px;margin-right: 15px;" v-model="searchFormInitData.keyword"
                     label="關鍵字" />
             </div>
             <div class="flex items-center q-pa-xs">

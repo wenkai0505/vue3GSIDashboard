@@ -16,7 +16,8 @@
                 :options="['All', '首頁', '會員頁面']" label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <q-input outlined v-model="form.type" label="關鍵字" />
+              <q-input outlined dense style="width: 145px;margin-right: 25px;" v-model="searchFormInitData.keyword"
+                label="關鍵字" />
             </div>
 
             <div class="flex items-center q-pa-xs" style="height: 40px">

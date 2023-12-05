@@ -6,30 +6,33 @@
 
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 135px;margin-right: 25px;"
+                <q-select dense outlined style="min-width: 135px;margin-right: 15px;"
                     v-model="searchFormInitData.productType" :options="['CNY', 'USD', 'TNY']" label="總代帳號" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.product"
+                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.switch"
                     :options="['Slot', 'Bbin', 'Cq9']" label="停/啟用" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="searchFormInitData.product"
+                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.status"
                     :options="['Slot', 'Bbin', 'Cq9']" label="帳號狀態" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-input outlined dense v-model="searchFormInitData.keyword" label="總代名稱" />
+                <q-input outlined dense style="width: 145px;margin-right: 15px;" v-model="searchFormInitData.name"
+                    label="總代名稱" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-input outlined dense v-model="searchFormInitData.keyword" label="手機" />
+                <q-input outlined dense style="width: 145px;margin-right: 15px;" v-model="searchFormInitData.phone"
+                    label="手機" />
             </div>
             <div class="flex items-center q-pa-xs">
 
-                <q-input outlined dense v-model="searchFormInitData.keyword" label="Email" />
+                <q-input outlined dense style="width: 145px;margin-right: 15px;" v-model="searchFormInitData.email"
+                    label="Email" />
             </div>
             <div class="flex items-center q-pa-xs">
                 <q-btn class=" btn-search" color="purple" @click="search(searchBaseData)">查詢</q-btn>
@@ -58,8 +61,9 @@
                         </q-td>
                         <q-td key="actions" :props="props">
                             <div class="q-gutter-sm">
-                                <q-btn color="blue">解除綁定</q-btn>
-                                <q-btn color="green">編輯</q-btn>
+                                <q-btn color="blue" @click="openModal2WithRowData(props.row)">解除綁定</q-btn>
+                                <q-btn color="green" @click="openModalWithRowData(props.row)">編輯</q-btn>
+
                             </div>
                         </q-td>
 
@@ -68,7 +72,10 @@
             </q-table>
             <ListPagination v-model:page="searchBaseData.page" v-model:pageSize="searchBaseData.pageSize"
                 :totalSize="totalSize" />
-            <ActionDialog v-model="openAction" />
+
+            <edit-modal-component2 v-model="modal2Open" :row-data="selectedRowData" />
+            <edit-modal-component v-model="modalOpen" :row-data="selectedRowData" />
+
         </div>
     </q-page>
 </template>
@@ -90,10 +97,27 @@ export default defineComponent({
         ListPagination: defineAsyncComponent(() =>
             import('components/paginations/ListPagination.vue')
         ),
+        'edit-modal-component': defineAsyncComponent(() =>
+            import('components/SharedComponents/ModalComponent.vue')
+        ), 'edit-modal-component2': defineAsyncComponent(() =>
+            import('components/SharedComponents/ModalComponent2.vue')
+        ),
     },
     setup() {
         let { spinShow, tableData, totalSize, search } = useSearch(getCreditList);
         let { searchBaseData, addSearchCondition } = useSearchCondition();
+        const modalOpen = ref(false); const modal2Open = ref(false);
+        const selectedRowData = ref({});
+
+        const openModalWithRowData = (rowData) => {
+            selectedRowData.value = rowData;
+            modalOpen.value = true;
+        };
+
+        const openModal2WithRowData = (rowData) => {
+            selectedRowData.value = rowData;
+            modal2Open.value = true;
+        };
 
         const searchFormInitData = ref({
             page: 1,
@@ -176,7 +200,6 @@ export default defineComponent({
                 search(searchBaseData.value);
             }
         );
-
         return {
             search,
             fetch,
@@ -187,6 +210,11 @@ export default defineComponent({
             totalSize,
             searchFormInitData,
             toggleStatus,
+            openModalWithRowData,
+            openModal2WithRowData,
+            modalOpen,
+            modal2Open,
+            selectedRowData
         };
     },
 });
