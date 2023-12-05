@@ -1,20 +1,22 @@
 <template>
   <q-page padding>
     <q-slide-transition>
-      <div class="search-area" v-if="visible">
-        <q-select class="custom-input" dense outlined :options="['Frontend', 'Backend']" label="類型" />
-        <q-input class="custom-input" dense outlined label="工單號碼" />
-        <q-input class="custom-input" outlined dense label="標題" />
-        <q-input class="custom-input" outlined dense label="總代ID" />
-        <q-input class="custom-input" outlined dense label="進度" />
-        <q-input class="custom-input" outlined dense label="優先度" />
-        <q-input class="custom-input" outlined dense label="代理ID" />
-        <q-input class="custom-input" outlined dense label="測試人員" />
-        <q-input class="custom-input" outlined dense label="立單人員" />
-        <q-input class="custom-input" outlined dense label="評估人員" />
-        <q-input class="custom-input" outlined dense label="開發人員" />
-        <q-input class="custom-input" outlined dense label="日期" />
-        <q-btn class="btn-search" color="purple" @click="search(searchBaseData)">查詢</q-btn>
+      <div class="search-container" v-if="visible">
+        <div class="search-area">
+          <q-select class="custom-input" dense outlined :options="['Frontend', 'Backend']" label="類型" />
+          <q-input class="custom-input" dense outlined label="工單號碼" />
+          <q-input class="custom-input" outlined dense label="標題" />
+          <q-input class="custom-input" outlined dense label="總代ID" />
+          <q-input class="custom-input" outlined dense label="進度" />
+          <q-btn class="btn-search" color="purple" @click="search(searchBaseData)">查詢</q-btn>
+          <q-input class="custom-input" outlined dense label="優先度" />
+          <q-input class="custom-input" outlined dense label="代理ID" />
+          <q-input class="custom-input" outlined dense label="測試人員" />
+          <q-input class="custom-input" outlined dense label="立單人員" />
+          <q-input class="custom-input" outlined dense label="評估人員" />
+          <q-input class="custom-input" outlined dense label="開發人員" />
+          <q-input class="custom-input" outlined dense label="日期" />
+        </div>
       </div>
     </q-slide-transition>
     <div class="visible-area q-mb-md">
@@ -165,16 +167,19 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
+.search-container {
+  max-width: 100%;
+}
+
 .search-area {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
+  justify-content: space-between;
+  row-gap: 20px;
 }
 
 .custom-input {
-  min-width: 130px;
-  max-width: 130px;
+  width: 15%;
 }
 
 .visible-area {

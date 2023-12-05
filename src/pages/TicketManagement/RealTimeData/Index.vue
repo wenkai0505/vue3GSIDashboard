@@ -41,7 +41,7 @@ export default defineComponent({
     setup() {
         let columns1: any = ref([
             {
-                name: 'masterAgentName',
+                name: 'masterAgentname',
                 align: 'left',
                 label: '總代名稱',
                 field: 'masterAgentName',
