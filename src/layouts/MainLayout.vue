@@ -41,7 +41,7 @@
           </q-btn>
         </div>
       </q-toolbar>
-      <q-tabs v-model="tabModel">
+      <q-tabs v-model="tabModel" class="tab-header">
         <q-tab v-for="child in childRoutes" :key="child.path" :label="child.meta.breadcrumb[1].name"
           :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
       </q-tabs>
@@ -293,5 +293,14 @@ export default defineComponent({
 .q-tab__label {
   height: 12px !important;
   font-size: 12px;
+}
+
+.tab-header {
+  width: 100% !important;
+
+  >div {
+    justify-content: flex-start !important;
+    margin: 0 10px;
+  }
 }
 </style>
