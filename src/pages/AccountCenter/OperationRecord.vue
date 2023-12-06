@@ -12,12 +12,10 @@
             </div>
 
             <div class="flex items-center q-pa-xs">
-              <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type"
-                :options="['All', '首頁', '會員頁面']" label="请选择" />
+              <q-select dense outlined style="min-width: 135px;margin-right: 25px;" v-model="form.type" :options="['All', '首頁', '會員頁面']" label="请选择" />
             </div>
             <div class="flex items-center q-pa-xs">
-              <q-input outlined dense style="width: 145px;margin-right: 25px;" v-model="searchFormInitData.keyword"
-                label="關鍵字" />
+              <q-input outlined dense style="width: 145px;margin-right: 25px;" v-model="form.keyword" label="關鍵字" />
             </div>
 
             <div class="flex items-center q-pa-xs" style="height: 40px">
@@ -59,7 +57,7 @@
       <q-separator></q-separator>
 
       <q-card-section class="q-pa-none">
-        <q-table :rows="data" :columns="columns" hide-bottom class="no-shadow" separator="cell">
+        <q-table :rows="data" :column="columns" hide-bottom class="no-shadow" separator="cell">
         </q-table>
       </q-card-section>
     </q-card>
@@ -72,6 +70,7 @@ import { defineComponent, ref, reactive } from 'vue';
 const text = ref('');
 const form = ref({
   type: '',
+  keyword: '',
 });
 const startDate = ref('');
 const endDate = ref('');
