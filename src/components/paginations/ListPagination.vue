@@ -1,20 +1,16 @@
 <template>
   <q-card class="no-shadow no-border table-pagination-wrap bg-unset">
-    <q-card-actions align="right">
-      <div class="q-pa-md flex justify-start items-center table-pagination">
-        <span>{{ `共${props.totalSize}条` }}</span>
-        <q-select dense outlined style="min-width: 100px" :modelValue="props.pageSize"
-          @update:modelValue="(num: number) => emits('update:pageSize', num)" :options="pageSizeOption"
-          class="float-right" label="条/頁" />
-        <div class="q-pa-lg flex flex-center">
-          <q-pagination :modelValue="props.page" @update:modelValue="(num: number) => emits('update:page', num)" :min="1"
-            :max="Math.ceil(props.totalSize / props.pageSize)" :max-pages="6" direction-links outline />
-        </div>
-        <!-- <span>前往</span>
+    <div class="q-py-lg flex justify-end items-center table-pagination">
+      <span>{{ `共${props.totalSize}条` }}</span>
+      <q-select dense outlined style="min-width: 100px" :modelValue="props.pageSize" @update:modelValue="(num: number) => emits('update:pageSize', num)" :options="pageSizeOption" class="float-right" label="条/頁" />
+      <div class="q-pl-lg">
+        <q-pagination :modelValue="props.page" @update:modelValue="(num: number) => emits('update:page', num)" :min="1" :max="Math.ceil(props.totalSize / props.pageSize)" :max-pages="6" direction-links outline />
+      </div>
+      <!-- <span>前往</span>
         <q-input outlined v-model="page" label="當前頁數" />
         <span>頁</span> -->
-      </div>
-      <!-- <q-pagination
+    </div>
+    <!-- <q-pagination
         v-model="page"
         :min="currentPage"
         :max="Math.ceil(list_Data.length / totalPages)"
@@ -22,7 +18,6 @@
         input-class="text-orange-10"
       >
       </q-pagination> -->
-    </q-card-actions>
   </q-card>
 </template>
 
