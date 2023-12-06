@@ -3,20 +3,23 @@
     <q-slide-transition>
       <div class="search-container q-mb-md" v-if="visible">
         <div class="search-area">
-          <q-select class="input" dense outlined :options="['Frontend', 'Backend']" label="類型" />
-          <q-input class="input" dense outlined label="工單號碼" />
-          <q-input class="input" outlined dense label="標題" />
-          <q-input class="input" outlined dense label="總代ID" />
-          <q-input class="input" outlined dense label="進度" />
-          <q-btn class="button desktop" color="purple" @click="search(searchBaseData)">查詢</q-btn>
-          <q-input class="input" outlined dense label="優先度" />
-          <q-input class="input" outlined dense label="代理ID" />
-          <q-input class="input" outlined dense label="測試人員" />
-          <q-input class="input" outlined dense label="立單人員" />
-          <q-input class="input" outlined dense label="評估人員" />
-          <q-input class="input" outlined dense label="開發人員" />
-          <q-input class="input" outlined dense label="日期" />
-          <q-btn class="button mobile" color="purple" @click="search(searchBaseData)">查詢</q-btn>
+          <div class="first-item">
+            <q-select class="input" dense outlined :options="['Frontend', 'Backend']" label="類型" />
+            <q-input class="input" dense outlined label="工單號碼" />
+            <q-input class="input" outlined dense label="標題" />
+            <q-input class="input" outlined dense label="總代ID" />
+            <q-input class="input" outlined dense label="進度" />
+            <q-input class="input" outlined dense label="優先度" />
+            <q-input class="input" outlined dense label="代理ID" />
+            <q-input class="input" outlined dense label="測試人員" />
+            <q-input class="input" outlined dense label="立單人員" />
+            <q-input class="input" outlined dense label="評估人員" />
+            <q-input class="input" outlined dense label="開發人員" />
+            <q-input class="input" outlined dense label="日期" />
+          </div>
+          <div class="second-item">
+            <q-btn class="button" color="purple" @click="search(searchBaseData)">查詢</q-btn>
+          </div>
         </div>
       </div>
     </q-slide-transition>
