@@ -1,23 +1,15 @@
 <template>
   <q-card class="no-shadow no-border table-pagination-wrap bg-unset">
-    <div class="q-py-lg flex justify-end items-center table-pagination">
-      <span>{{ `共${props.totalSize}条` }}</span>
-      <q-select dense outlined style="min-width: 100px" :modelValue="props.pageSize" @update:modelValue="(num: number) => emits('update:pageSize', num)" :options="pageSizeOption" class="float-right" label="条/頁" />
-      <div class="q-pl-lg">
+    <q-card-actions>
+      <div class="float-left-pagination">
+        <span>{{ `共${props.totalSize}条` }}</span>
+        <q-select dense outlined style="min-width: 100px" :modelValue="props.pageSize" @update:modelValue="(num: number) => emits('update:pageSize', num)" :options="pageSizeOption" class="float-right" label="条/頁" />
+      </div>
+      <div class="float-right-pagination">
         <q-pagination :modelValue="props.page" @update:modelValue="(num: number) => emits('update:page', num)" :min="1" :max="Math.ceil(props.totalSize / props.pageSize)" :max-pages="6" direction-links outline />
       </div>
-      <!-- <span>前往</span>
-        <q-input outlined v-model="page" label="當前頁數" />
-        <span>頁</span> -->
-    </div>
-    <!-- <q-pagination
-        v-model="page"
-        :min="currentPage"
-        :max="Math.ceil(list_Data.length / totalPages)"
-        :input="true"
-        input-class="text-orange-10"
-      >
-      </q-pagination> -->
+
+    </q-card-actions>
   </q-card>
 </template>
 
@@ -71,5 +63,22 @@ const pageSizeOption = [10, 20, 50, 100];
 
 .bg-unset {
   background: unset !important;
+}
+
+.float-left-pagination {
+  float: left;
+  width: 50%;
+  text-align: left;
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.float-right-pagination {
+  float: right;
+  width: 50%;
+  justify-content: flex-end;
+  display: flex;
+
 }
 </style>
