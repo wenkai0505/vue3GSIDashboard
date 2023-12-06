@@ -283,7 +283,15 @@ export default defineComponent({
 }
 
 .active-tab {
-  border-bottom: 1px solid white;
-  background: #ffffff2e;
+  border-bottom: 4px solid white;
+}
+
+.q-tabs__content--align-justify .q-tab {
+  margin: 0 10px;
+}
+
+.q-tab__label {
+  height: 12px !important;
+  font-size: 12px;
 }
 </style>
