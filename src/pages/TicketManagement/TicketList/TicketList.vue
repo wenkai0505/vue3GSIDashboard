@@ -1,6 +1,45 @@
 <template>
   <q-page padding>
-    <!-- <q-table :rows="rows" :columns="columns" hide-bottom class="no-shadow" separator="cell">
+    <q-slide-transition>
+      <div class="search-container q-mb-md" v-if="visible">
+        <div class="search-area">
+          <div class="first-item">
+            <q-select class="input" dense outlined :options="['Frontend', 'Backend']" label="類型" />
+            <q-input class="input" dense outlined label="工單號碼" />
+            <q-input class="input" outlined dense label="標題" />
+            <q-input class="input" outlined dense label="總代ID" />
+            <q-input class="input" outlined dense label="進度" />
+            <q-input class="input" outlined dense label="優先度" />
+            <q-input class="input" outlined dense label="代理ID" />
+            <q-input class="input" outlined dense label="測試人員" />
+            <q-input class="input" outlined dense label="立單人員" />
+            <q-input class="input" outlined dense label="評估人員" />
+            <q-input class="input" outlined dense label="開發人員" />
+            <q-input class="input" outlined dense label="日期" />
+          </div>
+          <div class="second-item">
+            <q-btn class="button" color="purple">查詢</q-btn>
+          </div>
+        </div>
+      </div>
+    </q-slide-transition>
+    <div class="visible-area q-mb-md">
+      <div @click="toggleVisibility" v-if="visible">
+        隱藏
+        <q-icon class="icon" name="keyboard_arrow_down" />
+      </div>
+      <div @click="toggleVisibility" v-else>
+        顯示
+        <q-icon class="icon" name="keyboard_arrow_down" />
+      </div>
+    </div>
+
+    <div class="button-area">
+      <q-btn icon-right="archive" label="匯出" class="icon" />
+      <q-btn @click="openActionDialog" color="secondary">新增</q-btn>
+    </div>
+
+    <q-table :rows="row" :columns="column" hide-bottom class="no-shadow" separator="cell">
       <template v-slot:body-cell-actions="props">
         <q-td :props="props">
           <div class="action-area">
@@ -9,68 +48,14 @@
           </div>
         </q-td>
       </template>
-    </q-table> -->
-    <tables-basic :tableColumn="tableColumn" :tableData="tableData">
-      <q-slide-transition>
-        <div class="search-container q-mb-md" v-if="visible">
-          <div class="search-area">
-            <div class="first-item">
-              <q-select class="input" v-model="form.type" dense outlined :options="['Frontend', 'Backend']" label="類型" />
-              <q-input class="input" v-model="form.type" dense outlined label="工單號碼" />
-              <q-input class="input" v-model="form.type" outlined dense label="標題" />
-              <q-input class="input" v-model="form.type" outlined dense label="總代ID" />
-              <q-input class="input" v-model="form.type" outlined dense label="進度" />
-              <q-input class="input" v-model="form.type" outlined dense label="優先度" />
-              <q-input class="input" v-model="form.type" outlined dense label="代理ID" />
-              <q-input class="input" v-model="form.type" outlined dense label="測試人員" />
-              <q-input class="input" v-model="form.type" outlined dense label="立單人員" />
-              <q-input class="input" v-model="form.type" outlined dense label="評估人員" />
-              <q-input class="input" v-model="form.type" outlined dense label="開發人員" />
-              <q-input class="input" v-model="form.type" outlined dense label="日期" />
-            </div>
-            <div class="second-item">
-              <q-btn class="button" color="purple">查詢</q-btn>
-            </div>
-          </div>
-        </div>
-      </q-slide-transition>
-      <!-- <template v-slot:body-cell-actions="props">
-        <q-td :props="props">
-          <div class="action-area">
-            <q-btn @click="openActionDialog" icon="edit" size="sm" flat dense />
-            <q-btn icon="content_copy" size="sm" flat dense />
-          </div>
-        </q-td>
-      </template> -->
-      <template v-slot:body-cell-Action="props">
-        <q-td :props="props">
-          <q-btn icon="edit" size="sm" flat dense />
-          <q-btn icon="delete" size="sm" class="q-ml-sm" flat dense />
-        </q-td>
-      </template>
-      <div class="visible-area q-mb-md">
-        <div @click="toggleVisibility" v-if="visible">
-          隱藏
-          <q-icon class="icon" name="keyboard_arrow_down" />
-        </div>
-        <div @click="toggleVisibility" v-else>
-          顯示
-          <q-icon class="icon" name="keyboard_arrow_down" />
-        </div>
-      </div>
-
-      <div class="button-area">
-        <q-btn icon-right="archive" label="匯出" class="icon" />
-        <q-btn @click="openActionDialog" color="secondary">新增</q-btn>
-      </div>
-    </tables-basic>
+    </q-table>
 
     <ListPagination />
     <ActionDialog v-model="show" />
   </q-page>
 </template>
 
-<!-- <script>
+<script>
 import {
   defineComponent,
   defineAsyncComponent,
@@ -105,6 +90,9 @@ export default defineComponent({
     ActionDialog
   },
   setup() {
+    const form = {
+      type: ''
+    }
     const show = ref(false)
     const visible = ref(true)
     const openActionDialog = () => {
@@ -114,7 +102,7 @@ export default defineComponent({
       visible.value = !visible.value
     }
 
-    const tableColumns = [
+    const column = [
       { name: 'center', align: 'center', label: '工單號碼', field: 'ticketNumber', sortable: true },
       { name: 'Group', align: 'left', label: 'Group', field: 'group', sortable: true },
       { name: '總代名稱', align: 'left', label: '總代名稱', field: 'masterAgentName', sortable: true },
@@ -131,7 +119,7 @@ export default defineComponent({
       // ... more columns here
     ]
 
-    const rows = [
+    const row = [
       {
         ticketNumber: '202301020001',
         group: 'Frontend',
@@ -149,9 +137,10 @@ export default defineComponent({
     ];
 
     return {
+      form,
       show,
       openActionDialog, visible, toggleVisibility,
-      columns, rows,
+      column, row,
       exportTable() {
         // naive encoding to csv format
         const content = [columns.map((col) => wrapCsvValue(col.label))]
@@ -184,65 +173,6 @@ export default defineComponent({
     };
   },
 });
-</script> -->
-
-<script lang="ts" setup>
-import { ref } from 'vue';
-import TablesBasic from 'src/components//tables/TableBasic.vue';
-import TablesAction from 'src/components//tables/TableAction.vue';
-import ListPagination from 'src/components/paginations/ListPagination.vue';
-import ActionDialog from './components/ActionDialog.vue';
-
-const tableColumn = [
-  { name: 'center', align: 'center', label: '工單號碼', field: 'ticketNumber', sortable: true },
-  { name: 'Group', align: 'left', label: 'Group', field: 'group', sortable: true },
-  { name: '總代名稱', align: 'left', label: '總代名稱', field: 'masterAgentName', sortable: true },
-  { name: '站點名稱', align: 'left', label: '站點名稱', field: 'operatorName', sortable: true },
-  { name: '標題', align: 'left', label: '標題', field: 'subject', sortable: true },
-  { name: '立單日期', align: 'left', label: '立單日期', field: 'createdDate', sortable: false },
-  { name: '評估人', align: 'left', label: '評估人', field: 'appraiser', sortable: false },
-  { name: '開發', align: 'left', label: '開發', field: 'programmer', sortable: false },
-  { name: '測試', align: 'left', label: '測試', field: 'tester', sortable: false },
-  { name: '進度', align: 'left', label: '進度', field: 'progress', sortable: false },
-  { name: '完成時間', align: 'left', label: '完成時間', field: 'finishedDate', sortable: false },
-  { name: '優先度', align: 'left', label: '優先度', field: 'priority', sortable: false },
-  { name: 'Action', label: '', field: 'Action', sortable: false, align: 'center' }
-  // { name: 'actions', align: 'center', label: '功能', field: 'actions', sortable: false },
-  // { name: 'Action', label: '', field: 'Action', sortable: false, align: 'center', slot: 'CustomSlot', }
-
-  // ... more columns here
-]
-
-const tableData = [
-  {
-    ticketNumber: '202301020001',
-    group: 'Frontend',
-    masterAgentName: '168集團',
-    operatorName: '澳門娛樂城',
-    subject: 'Sample Subject',
-    createdDate: '2023-01-01',
-    appraiser: 'Jack',
-    programmer: 'Jack',
-    tester: 'QA1',
-    progress: 'Evaluated',
-    finishedDate: '2023-01-10',
-    priority: 'High',
-  },
-];
-
-const form = {
-  type: '',
-}
-const show = ref(false);
-const visible = ref(true);
-
-const openActionDialog = () => {
-  show.value = true
-}
-
-const toggleVisibility = () => {
-  visible.value = !visible.value
-}
 </script>
 
 <style lang="scss" scoped>
