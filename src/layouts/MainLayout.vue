@@ -300,6 +300,7 @@ export default defineComponent({
 
   >div {
     justify-content: flex-start !important;
+    margin: 0 10px;
   }
 }
 </style>

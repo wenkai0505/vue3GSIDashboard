@@ -143,7 +143,7 @@ export const routes = [
       // },
       {
         path: '/CashFlow',
-        component: () => import('pages/CashFlow/index.vue'),
+        component: () => import('pages/CashFlow/CashFlow.vue'),
         meta: {
           breadcrumb: [
             { name: '首頁', link: '/' },
@@ -188,7 +188,12 @@ export const routes = [
             meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '產品投注報表', link: '/Report/ProductBettingreport' }], icon: 'inventory' },
           },
           {
-            path: '/Report/BetRecord',
+            path: '/MasterAgentBetReport',
+            component: () => import('pages/Reports/masterAgentBet-report.vue'),
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '總代投注報表', link: '/masterAgentBet-report' }], icon: 'attach_money' },
+          },
+          {
+            path: '/BetRecord',
             component: () => import('pages/Reports/bet-record.vue'),
             meta: { breadcrumb: [{ name: '紀錄', link: '/' }, { name: '投注紀錄查詢', link: '/Report/BetRecord' }], icon: 'attach_money' },
           },
