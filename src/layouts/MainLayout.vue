@@ -284,6 +284,11 @@ export default defineComponent({
 
 .active-tab {
   border-bottom: 4px solid white;
+
+  >div>div {
+    font-weight: bold;
+    color: white !important;
+  }
 }
 
 .q-tabs__content--align-justify .q-tab {
@@ -293,6 +298,7 @@ export default defineComponent({
 .q-tab__label {
   height: 12px !important;
   font-size: 12px;
+  color: #e5e5e5;
 }
 
 .tab-header {
