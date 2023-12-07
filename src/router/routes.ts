@@ -201,7 +201,7 @@ export const routes = [
       },
       {
         path: '/AccountManagement',
-        component: () => import('pages/AccountCenter/index.vue'),
+        component: () => import('pages/AccountCenter/AccountManagement.vue'),
         meta: {
           breadcrumb: [
             { name: '首頁', link: '/' },

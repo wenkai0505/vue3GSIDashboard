@@ -52,10 +52,10 @@
 
           <template v-slot:body-cell-Action="props">
             <q-td :props="props">
-              <div class="q-pa-md q-gutter-sm">
-                <q-btn flat round @click="openEditPerrmissionDialog" icon="edit" />
-                <q-btn flat round icon="delete" @click="openConfirmDialog = true" />
-                <q-btn flat round icon="content_copy" @click="openEditPerrmissionDialog" />
+              <div class="action-area">
+                <q-btn flat round @click="openEditPerrmissionDialog" icon="edit" size="sm" />
+                <q-btn flat round icon="delete" @click="openConfirmDialog = true" size="sm" />
+                <q-btn flat round icon="content_copy" @click="openEditPerrmissionDialog" size="sm" />
               </div>
             </q-td>
           </template>

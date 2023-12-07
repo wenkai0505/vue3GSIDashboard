@@ -110,6 +110,19 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
     white-space: nowrap;
 }
 
+// Hide search button area
+.visible-area {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    color: #555555;
+    cursor: pointer;
+}
+
+.visible-area .icon {
+    font-size: 1.715em;
+}
+
 // Create modal button area
 
 .button-area {

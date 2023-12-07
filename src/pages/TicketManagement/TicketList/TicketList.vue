@@ -34,7 +34,7 @@
       </div>
     </div>
 
-    <div class="button-area">
+    <div class="button-area q-mb-md">
       <q-btn icon-right="archive" label="匯出" class="icon" />
       <q-btn @click="openActionDialog" color="secondary">新增</q-btn>
     </div>
@@ -176,18 +176,6 @@ export default defineComponent({
 </script>
 
 <style lang="scss" scoped>
-.visible-area {
-  display: flex;
-  justify-content: end;
-  align-items: center;
-  color: #555555;
-  cursor: pointer;
-}
-
-.visible-area .icon {
-  font-size: 1.715em;
-}
-
 .action-area {
   display: flex;
   justify-content: center;
