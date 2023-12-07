@@ -30,7 +30,7 @@
     </div>
 
     <div class="button-area q-mb-md">
-      <q-btn icon-right="archive" label="匯出" class="icon" />
+      <!-- <q-btn icon-right="archive" label="匯出" class="icon" /> -->
       <q-btn @click="openActionDialog" color="secondary">新增</q-btn>
     </div>
 

@@ -39,7 +39,7 @@
       <q-btn @click="openActionDialog" color="secondary">新增</q-btn>
     </div>
 
-    <q-table :rows="row" :column="column" hide-bottom class="no-shadow" separator="cell">
+    <q-table :rows="row" :columns="column" hide-bottom class="no-shadow" separator="cell">
       <template v-slot:body-cell-actions="props">
         <q-td :props="props">
           <div class="action-area">
@@ -103,9 +103,9 @@ export default defineComponent({
     }
 
     const column = [
-      { name: 'center', align: 'center', label: '工單號碼', field: '', sortable: true },
+      { name: 'center', align: 'center', label: '工單號碼', field: 'ticketNumber', sortable: true },
       { name: 'Group', align: 'left', label: 'Group', field: 'group', sortable: true },
-      { name: '總代名稱', align: 'left', label: '總代名稱', field: '', sortable: true },
+      { name: '總代名稱', align: 'left', label: '總代名稱', field: 'masterAgentName', sortable: true },
       { name: '站點名稱', align: 'left', label: '站點名稱', field: 'operatorName', sortable: true },
       { name: '標題', align: 'left', label: '標題', field: 'subject', sortable: true },
       { name: '立單日期', align: 'left', label: '立單日期', field: 'createdDate', sortable: false },
