@@ -43,7 +43,7 @@ export const routes = [
           },
           {
             path: '/TicketManagement/TicketList',
-            component: () => import('pages/TicketManagement/TicketList/Index.vue'),
+            component: () => import('pages/TicketManagement/TicketList/TicketList.vue'),
             meta: { breadcrumb: [{ name: '工單管理', link: '/' }, { name: '工單列表', link: '/TicketManagement/TicketList' }], icon: 'article' },
           },
         ],

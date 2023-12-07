@@ -3,8 +3,6 @@
     background-color: #EDEFFF;
 }
 
-
-
 .q-list.custom {
     background-color: #f3f4ff;
     box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 1px, rgba(0, 0, 0, 0.07) 0px 2px 2px, rgba(0, 0, 0, 0.07) 0px 4px 4px, rgba(0, 0, 0, 0.07) 0px 8px 8px, rgba(0, 0, 0, 0.07) 0px 16px 16px;
@@ -109,6 +107,20 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
     border: unset;
     height: 40px;
     width: 100%;
+    white-space: nowrap;
+}
+
+// Create modal button area
+
+.button-area {
+    display: flex;
+    justify-content: end;
+    gap: 8px;
+}
+
+.button-area .icon {
+    background: #EAEBF0 !important;
+    color: black !important;
 }
 
 @media screen and (max-width: 600px) {
@@ -248,4 +260,10 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
     padding: 0 12px;
     background: white;
     border-radius: 10px;
+}
+
+.flex-end {
+    display: flex;
+    justify-content: end;
+    align-items: center;
 }

@@ -305,7 +305,7 @@ export default defineComponent({
 }
 
 :deep(.q-field--outlined .q-field__control) {
-    height: 35px;
+    height: 40px;
 }
 
 .flex-column {
