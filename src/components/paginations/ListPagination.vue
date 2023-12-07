@@ -1,6 +1,6 @@
 <template>
   <q-card class="no-shadow no-border table-pagination-wrap bg-unset">
-    <q-card-actions>
+    <q-card-actions class="q-px-md">
       <div class="float-left-pagination">
         <span>{{ `共${props.totalSize}条` }}</span>
         <q-select dense outlined style="min-width: 100px" :modelValue="props.pageSize" @update:modelValue="(num: number) => emits('update:pageSize', num)" :options="pageSizeOption" class="float-right" label="条/頁" />
@@ -71,6 +71,7 @@ const pageSizeOption = [10, 20, 50, 100];
   text-align: left;
   display: flex;
   justify-content: flex-start;
+  align-items: center;
   gap: 10px;
 }
 
