@@ -143,7 +143,7 @@ export const routes = [
       // },
       {
         path: '/CashFlow',
-        component: () => import('pages/CashFlow/index.vue'),
+        component: () => import('pages/CashFlow/CashFlow.vue'),
         meta: {
           breadcrumb: [
             { name: '首頁', link: '/' },

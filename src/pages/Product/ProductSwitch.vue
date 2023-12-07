@@ -5,9 +5,9 @@
             <div class="search-container q-mb-md" v-if="visible">
                 <div class="search-area">
                     <div class="first-item">
-                        <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="form.productType" :options="['CNY', 'USD', 'TNY']" label="產品類型" />
-                        <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="form.product" :options="['Slot', 'Bbin', 'Cq9']" label="產品" />
-                        <q-input outlined dense style="width: 145px;margin-right: 15px;" v-model="form.keyword" label="關鍵字" />
+                        <q-select dense outlined v-model="form.productType" :options="['CNY', 'USD', 'TNY']" label="產品類型" />
+                        <q-select dense outlined v-model="form.product" :options="['Slot', 'Bbin', 'Cq9']" label="產品" />
+                        <q-input outlined dense v-model="form.keyword" label="關鍵字" />
                     </div>
                     <div class="second-item">
                         <q-btn class="button" color="purple">查詢</q-btn>
