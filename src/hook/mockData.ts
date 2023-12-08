@@ -14,9 +14,15 @@ function getRandomString(length: number) {
     return Array.from({ length }, () => characters.charAt(getRandomInt(0, characters.length - 1))).join('');
 }
 
+function getRandomDecimal(min: number, max: number, precision = 2): string {
+    return (Math.random() * (max - min) + min).toFixed(precision);
+}
+
 function getMockDataByFieldType(field: string | string[]) {
     if (field.includes('count') || field.includes('number') || field.includes('id')) {
         return getRandomInt(1, 100).toString();
+    } else if (field.includes('amount')) {
+        return getRandomDecimal(1, 1000);
     } else if (field.includes('switch') || field.includes('active') || field.includes('enabled')) {
         return getRandomInt(0, 1) === 1;
     } else if (field.includes('date') || field.includes('time')) {

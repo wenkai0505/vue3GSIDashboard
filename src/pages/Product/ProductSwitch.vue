@@ -25,7 +25,7 @@
 </template>
   
 <script lang="ts">
-import { defineComponent, h, ref } from 'vue';
+import { defineComponent, ref } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
