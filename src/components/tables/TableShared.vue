@@ -6,16 +6,16 @@
                     <div class="search-container q-mb-md" v-if="visible">
                         <div class="search-area">
                             <div class="first-item">
-                                <template v-for="column in props.tableColumn" :key="column.name">
+                                <template v-for="column in props.searchColumn" :key="column.name">
                                     <!-- Render q-select if inputType is 'select' -->
-                                    <div v-if="column.searchable">
+                                    <div>
                                         <q-select v-if="column.inputType === 'select'" :key="`${column.field}-select`"
                                             v-model="searchFormInitData[column.field]" :options="column.options"
-                                            :label="column.searchLabel" dense outlined
+                                            :label="column.label" dense outlined
                                             style="min-width: 135px; margin-right: 25px;" />
                                         <!-- Render q-input if inputType is 'text', 'number', or 'date' -->
                                         <q-input v-else :key="`${column.field}-input`"
-                                            v-model="searchFormInitData[column.field]" :label="column.searchLabel"
+                                            v-model="searchFormInitData[column.field]" :label="column.label"
                                             :type="column.inputType" dense outlined
                                             style="min-width: 135px; margin-right: 25px;" />
                                     </div>
@@ -76,13 +76,14 @@
 <script lang="ts" setup>
 import { ref, defineProps, defineEmits, withDefaults, computed } from 'vue';
 
-import { TableColumn } from 'src/interface/common';
+import { TableColumn, SearchColumn } from 'src/interface/common';
 
 const props = withDefaults(defineProps<{
     isAddbutton: boolean;
     loading: boolean;
     tableData: any[];
     tableColumn: TableColumn[];
+    searchColumn: SearchColumn[];
     page: number;
     pageSize: number;
     totalSize: number;
@@ -91,6 +92,7 @@ const props = withDefaults(defineProps<{
     isAddbutton: false,
     tableData: () => [],
     tableColumn: () => [],
+    searchColumn: () => [],
     page: 1,
     pageSize: 5,
     totalSize: 0,
@@ -135,7 +137,7 @@ const updatePage = (num: number) => {
 
 const searchFormInitData: Record<string, string> = {};
 
-props.tableColumn.forEach((column) => {
+props.searchColumn.forEach((column) => {
     if (column.searchable) {
         const initialValue = '';
         searchFormInitData[column.field] = initialValue;

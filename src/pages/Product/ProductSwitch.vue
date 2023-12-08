@@ -1,9 +1,9 @@
 <template>
     <div>
         <!-- Use the TableShared component and pass required props -->
-        <table-shared :isAddbutton="true" :loading="loading" :tableData="tableData" :tableColumn="tableColumn"
-            :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event"
-            @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
+        <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData"
+            :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize"
+            @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
             <!-- Slot content goes here, if needed -->
         </table-shared>
 
@@ -19,7 +19,7 @@ import { defineComponent, ref } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
-import { TableColumn } from 'src/interface/common';
+import { TableColumn, SearchColumn } from 'src/interface/common';
 
 export default defineComponent({
     components: {
@@ -85,6 +85,25 @@ export default defineComponent({
             },
         ];
 
+        const searchColumn: SearchColumn[] = [
+
+            {
+                name: 'category',
+                label: '產品類型',
+                field: 'category',
+                align: 'center',
+                inputType: 'select',
+                options: ['All', 'Free', 'Paid']
+            },
+            {
+                name: 'category',
+                label: '產品類型',
+                field: 'category',
+                align: 'center',
+                inputType: 'text',
+            }
+        ];
+
         // Create a function that fetches data
         const fetchDataFunction = (params: { offset: number; limit: number }) => {
             const data = generateMockData(100, tableColumn);
@@ -112,6 +131,7 @@ export default defineComponent({
             currentPageSize,
             totalSize,
             show,
+            searchColumn,
             fetchTableData,
             openActionDialog
         };

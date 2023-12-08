@@ -10,3 +10,15 @@ export interface TableColumn {
     inputType?: 'text' | 'number' | 'date' | 'select';
     options?: string[];
 }
+
+
+export interface SearchColumn {
+    name: string;
+    required?: boolean;
+    label: string;
+    align?: 'left' | 'right' | 'center';
+    field: string;
+    searchable?: boolean;
+    inputType?: 'text' | 'number' | 'date' | 'select';
+    options?: string[];
+}
