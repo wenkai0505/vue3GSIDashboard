@@ -4,36 +4,55 @@
         <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
             <!-- Slot content goes here, if needed -->
             <template v-slot:body-cell-actions="props">
-                <q-td :props="props">
-                    hello
-                </q-td>
+                <div :props="props" class="action-area">
+                    <q-icon class="icon" name="edit" @click="openActionDialog" />
+                </div>
             </template>
         </table-shared>
 
+        <modal-shared v-model="show">
+            <template #header>
+                <div class="two-col-grid">
+                    <q-card>
+                        <div class="custom-card-title q-pa-sm">帳號</div>
+                        <q-card-section>
+                            <q-input class="custom-input q-pb-sm" outlined />
+                            <div class="text-red">禁止輸入( ) / ' * #等特殊字元</div>
+                        </q-card-section>
+                    </q-card>
+                    <q-card class="col-4">
+                        <div class="custom-card-title q-pa-sm">修改密碼</div>
+                        <q-card-section>
+                            <q-input class="custom-input q-pb-sm" outlined />
+                            <div class="text-red">禁止輸入( ) / ' * #等特殊字元</div>
+                        </q-card-section>
+                    </q-card>
+                </div>
+            </template>
+        </modal-shared>
 
-        <q-dialog v-model="show">
-
-        </q-dialog>
     </div>
 </template>
   
 <script lang="ts">
 import { defineComponent, ref } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
+import ModalShared from 'src/components/modals/ModalShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
 import { TableColumn, SearchColumn } from 'src/interface/common';
 
 export default defineComponent({
     components: {
-        TableShared,
+        TableShared, ModalShared
     },
     setup() {
 
-        const show = ref(false)
+        const show = ref(false);
+
         const openActionDialog = () => {
             show.value = true
-        }
+        };
 
         const tableColumn: TableColumn[] = [
             {
@@ -73,19 +92,11 @@ export default defineComponent({
             },
             {
                 name: 'actions',
-                label: 'Actions',
+                label: '功能',
                 field: 'actions',
                 sortable: false,
                 align: 'center',
-                dataType: 'actions',
-            },
-            {
-                name: 'route_switch',
-                label: '集成開關',
-                field: 'route_switch',
-                sortable: false,
-                align: 'center',
-                dataType: 'switch',
+                dataType: 'custom',
             },
         ];
 
