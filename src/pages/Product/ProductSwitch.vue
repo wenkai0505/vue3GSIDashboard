@@ -1,20 +1,14 @@
 <template>
     <div>
-        <!-- Use the TableShared component and pass required props -->
-        <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData"
-            :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize"
-            @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
-            <!-- Slot content goes here, if needed -->
-
-            <template v-slot:body-cell-actions="props">
+        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
+            <!-- <template v-slot:body-cell-actions="props">
                 <q-td :props="props">
                     <div class="q-gutter-sm">
                         <q-btn color="red">立即維護</q-btn>
                         <q-btn color="green">撤銷</q-btn>
-                        <!-- Add more buttons here if needed -->
                     </div>
                 </q-td>
-            </template>
+            </template> -->
         </table-shared>
 
 
@@ -95,36 +89,43 @@ export default defineComponent({
                 align: 'center',
                 dataType: 'switch',
             },
-            {
-                name: 'actions',
-                label: '功能',
-                field: 'actions',
-                sortable: false,
-                align: 'center',
-                dataType: 'custom',
-                width: '100px'
-            },
+            // {
+            //     name: 'actions',
+            //     label: '功能',
+            //     field: 'actions',
+            //     sortable: false,
+            //     align: 'center',
+            //     dataType: 'custom',
+            //     width: '100px'
+            // },
         ];
 
 
 
         const searchColumn: SearchColumn[] = [
-
             {
-                name: 'category',
+                name: 'product_type',
                 label: '產品類型',
-                field: 'category',
+                field: 'product_type',
                 align: 'center',
                 inputType: 'select',
-                options: ['All', 'Free', 'Paid']
+                options: ['Slot', 'Live Casino', 'Sport', 'Fishing']
             },
             {
-                name: 'category',
+                name: 'product',
                 label: '產品',
-                field: 'game',
+                field: 'product',
                 align: 'center',
-                inputType: 'range',
-            }
+                inputType: 'select',
+                options: ['WOW Gaming', 'Pragmatic Play', 'PG Soft']
+            },
+            {
+                name: 'keyword',
+                label: '关键字',
+                field: 'keyword',
+                align: 'center',
+                inputType: 'text',
+            },
         ];
 
         // Create a function that fetches data
