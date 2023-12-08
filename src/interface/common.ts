@@ -5,6 +5,7 @@ export interface TableColumn {
     align?: 'left' | 'right' | 'center';
     field: string;
     sortable?: boolean;
+    searchLabel?: string;
     searchable?: boolean;
     inputType?: 'text' | 'number' | 'date' | 'select';
     options?: string[];

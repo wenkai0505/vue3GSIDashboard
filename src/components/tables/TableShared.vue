@@ -11,11 +11,11 @@
                                     <div v-if="column.searchable">
                                         <q-select v-if="column.inputType === 'select'" :key="`${column.field}-select`"
                                             v-model="searchFormInitData[column.field]" :options="column.options"
-                                            :label="column.label" dense outlined
+                                            :label="column.searchLabel" dense outlined
                                             style="min-width: 135px; margin-right: 25px;" />
                                         <!-- Render q-input if inputType is 'text', 'number', or 'date' -->
                                         <q-input v-else :key="`${column.field}-input`"
-                                            v-model="searchFormInitData[column.field]" :label="column.label"
+                                            v-model="searchFormInitData[column.field]" :label="column.searchLabel"
                                             :type="column.inputType" dense outlined
                                             style="min-width: 135px; margin-right: 25px;" />
                                     </div>
@@ -49,6 +49,13 @@
                 :columns="props.tableColumn" row-key="name" :filter="filter">
                 <template v-slot:loading>
                     <q-inner-loading showing color="primary" />
+                </template>
+
+                <template v-slot:bottom>
+                    <tr>
+                        <td :colspan="2">Total:</td>
+                        <td>{{ 0 }}</td>
+                    </tr>
                 </template>
             </q-table>
         </q-card-section>

@@ -47,6 +47,7 @@ export default defineComponent({
                 sortable: false,
                 align: 'center',
                 searchable: true,
+                searchLabel: '產品類型',
                 inputType: 'select', // or 'text' for q-input
                 options: ['All', 'Free', 'Paid'] // Options for q-select
             },
@@ -57,6 +58,7 @@ export default defineComponent({
                 sortable: false,
                 align: 'center',
                 searchable: true,
+                searchLabel: '產品',
                 inputType: 'select', // or 'text' for q-input
                 options: ['All', 'Free', 'Paid'] // Options for q-select
             },
