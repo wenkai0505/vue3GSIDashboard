@@ -2,25 +2,43 @@
     <q-card class="no-shadow no-border bg-unset">
         <q-card-section class="q-pb-none">
             <q-form>
-                <div class="row">
-                    <!-- Iterate over columns to create search inputs -->
-                    <template v-for="column in props.tableColumn" :key="column.name">
-                        <div class="flex items-center q-pa-xs" v-if="column.searchable">
-                            <!-- Render q-select if inputType is 'select' -->
-                            <q-select v-if="column.inputType === 'select'" :key="`${column.field}-select`"
-                                v-model="searchFormInitData[column.field]" :options="column.options" :label="column.label"
-                                dense outlined style="min-width: 135px; margin-right: 25px;" />
-                            <!-- Render q-input if inputType is 'text', 'number', or 'date' -->
-                            <q-input v-else :key="`${column.field}-input`" v-model="searchFormInitData[column.field]"
-                                :label="column.label" :type="column.inputType" dense outlined
-                                style="min-width: 135px; margin-right: 25px;" />
-                        </div>
-                    </template>
+                <q-slide-transition>
+                    <div class="search-container q-mb-md" v-if="visible">
+                        <div class="search-area">
+                            <div class="first-item">
+                                <template v-for="column in props.tableColumn" :key="column.name">
+                                    <!-- Render q-select if inputType is 'select' -->
+                                    <div v-if="column.searchable">
+                                        <q-select v-if="column.inputType === 'select'" :key="`${column.field}-select`"
+                                            v-model="searchFormInitData[column.field]" :options="column.options"
+                                            :label="column.label" dense outlined
+                                            style="min-width: 135px; margin-right: 25px;" />
+                                        <!-- Render q-input if inputType is 'text', 'number', or 'date' -->
+                                        <q-input v-else :key="`${column.field}-input`"
+                                            v-model="searchFormInitData[column.field]" :label="column.label"
+                                            :type="column.inputType" dense outlined
+                                            style="min-width: 135px; margin-right: 25px;" />
+                                    </div>
 
-                    <div class="flex items-center q-pa-xs">
-                        <q-btn color="purple">查詢</q-btn>
+                                </template>
+                            </div>
+                            <div class="second-item">
+                                <q-btn class="button" color="purple">查詢</q-btn>
+                            </div>
+                        </div>
+                    </div>
+                </q-slide-transition>
+                <div class="visible-area q-mb-md">
+                    <div @click="toggleVisibility" v-if="visible">
+                        隱藏
+                        <q-icon class="icon" name="keyboard_arrow_down" />
+                    </div>
+                    <div @click="toggleVisibility" v-else>
+                        顯示
+                        <q-icon class="icon" name="keyboard_arrow_down" />
                     </div>
                 </div>
+
             </q-form>
         </q-card-section>
         <q-card-section>
@@ -66,6 +84,10 @@ const props = withDefaults(defineProps<{
     totalSize: 0,
 });
 
+const visible = ref(true)
+const toggleVisibility = () => {
+    visible.value = !visible.value
+}
 
 const emits = defineEmits([
     'update:page',
