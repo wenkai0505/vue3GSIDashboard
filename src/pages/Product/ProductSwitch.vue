@@ -3,14 +3,19 @@
         <!-- Use the TableShared component and pass required props -->
         <table-shared :isAddbutton="true" :loading="loading" :tableData="tableData" :tableColumn="tableColumn"
             :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event"
-            @update:pageSize="currentPageSize = $event">
+            @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
             <!-- Slot content goes here, if needed -->
         </table-shared>
+
+
+        <q-dialog v-model="show">
+
+        </q-dialog>
     </div>
 </template>
   
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent, ref } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
@@ -21,6 +26,11 @@ export default defineComponent({
         TableShared,
     },
     setup() {
+
+        const show = ref(false)
+        const openActionDialog = () => {
+            show.value = true
+        }
 
         const tableColumn: TableColumn[] = [
             {
@@ -99,7 +109,9 @@ export default defineComponent({
             currentPage,
             currentPageSize,
             totalSize,
-            fetchTableData
+            show,
+            fetchTableData,
+            openActionDialog
         };
     },
 });
