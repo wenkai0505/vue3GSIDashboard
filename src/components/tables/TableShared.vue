@@ -9,15 +9,9 @@
                                 <template v-for="column in props.tableColumn" :key="column.name">
                                     <!-- Render q-select if inputType is 'select' -->
                                     <div v-if="column.searchable">
-                                        <q-select v-if="column.inputType === 'select'" :key="`${column.field}-select`"
-                                            v-model="searchFormInitData[column.field]" :options="column.options"
-                                            :label="column.label" dense outlined
-                                            style="min-width: 135px; margin-right: 25px;" />
+                                        <q-select v-if="column.inputType === 'select'" :key="`${column.field}-select`" v-model="searchFormInitData[column.field]" :options="column.options" :label="column.label" dense outlined style="min-width: 135px; margin-right: 25px;" />
                                         <!-- Render q-input if inputType is 'text', 'number', or 'date' -->
-                                        <q-input v-else :key="`${column.field}-input`"
-                                            v-model="searchFormInitData[column.field]" :label="column.label"
-                                            :type="column.inputType" dense outlined
-                                            style="min-width: 135px; margin-right: 25px;" />
+                                        <q-input v-else :key="`${column.field}-input`" v-model="searchFormInitData[column.field]" :label="column.label" :type="column.inputType" dense outlined style="min-width: 135px; margin-right: 25px;" />
                                     </div>
 
                                 </template>
@@ -42,8 +36,7 @@
             </q-form>
         </q-card-section>
         <q-card-section>
-            <q-table square hide-bottom v-model:pagination="initialPagination" :rows="tableData" :loading="loading"
-                :columns="props.tableColumn" row-key="name" :filter="filter">
+            <q-table square hide-bottom v-model:pagination="initialPagination" :rows="tableData" :loading="loading" :columns="props.tableColumn" row-key="name" :filter="filter">
                 <template v-slot:loading>
                     <q-inner-loading showing color="primary" />
                 </template>
@@ -52,12 +45,10 @@
         <q-card-actions class="q-py-md q-px-none table-pagination">
             <div class="float-left-pagination">
                 <span>{{ `共${totalSize}条` }}</span>
-                <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize"
-                    :options="pageSizeOption" class="float-right" label="条/页" />
+                <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize" :options="pageSizeOption" class="float-right" label="条/页" />
             </div>
             <div class="float-right-pagination">
-                <q-pagination :modelValue="page" @update:modelValue="updatePage" :min="1" :max="maxPages" :max-pages="6"
-                    direction-links outline />
+                <q-pagination :modelValue="page" @update:modelValue="updatePage" :min="1" :max="maxPages" :max-pages="6" direction-links outline />
             </div>
         </q-card-actions>
     </q-card>
