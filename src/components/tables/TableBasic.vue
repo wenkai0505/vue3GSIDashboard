@@ -7,7 +7,8 @@
     </q-card-section>
     <!-- <q-separator></q-separator> -->
     <q-card-section>
-      <q-table square hide-bottom :pagination="initialPagination" :rows="props.tableData" :loading="loading" :columns="props.tableColumn" row-key="name" :filter="filter">
+      <q-table square hide-bottom :pagination="initialPagination" :rows="props.tableData" :loading="loading"
+        :columns="props.tableColumn" row-key="name" :filter="filter">
         <template v-slot:loading>
           <q-inner-loading showing color="primary" />
         </template>
@@ -26,7 +27,7 @@
 </template>
 
 <script lang="ts" setup>
-import { defineComponent, ref } from 'vue';
+import { ref } from 'vue';
 
 interface Props {
   loading: boolean;
