@@ -32,6 +32,28 @@ export const routes = [
       //   },
       // },
       {
+        path: '/AccountManagement',
+        redirect: '/AccountManagement/BackofficeAccount',
+        meta: { breadcrumb: [{ name: '帳號管理', link: '/' },], icon: 'person' },
+        children: [
+          {
+            path: '/AccountManagement/BackofficeAccount',
+            component: () => import('pages/AccountManagement/BackofficeAccount/BackofficeAccount.vue'),
+            meta: { breadcrumb: [{ name: '帳號管理', link: '/' }, { name: '後台帳號', link: '/AccountManagement/BackofficeAccount' }], icon: 'insert_chart' },
+          },
+          {
+            path: '/AccountManagement/PermissionSetting',
+            component: () => import('pages/AccountManagement/PermissionSetting/PermissionSetting.vue'),
+            meta: { breadcrumb: [{ name: '帳號管理', link: '/' }, { name: '權限設定', link: '/AccountManagement/PermissionSetting' }], icon: 'article' },
+          },
+                   {
+            path: '/AccountManagement/UserActionLog',
+            component: () => import('pages/AccountManagement/UserActionLog/UserActionLog.vue'),
+            meta: { breadcrumb: [{ name: '帳號管理', link: '/' }, { name: '操作記錄', link: '/AccountManagement/UserActionLog' }], icon: 'article' },
+          },
+        ],
+      },
+      {
         path: '/TicketManagement',
         redirect: '/TicketManagement/RealTimeData',
         meta: { breadcrumb: [{ name: '工單管理', link: '/' },], icon: 'receipt_long' },
@@ -143,7 +165,7 @@ export const routes = [
       // },
       {
         path: '/CashFlow',
-        component: () => import('pages/CashFlow/index.vue'),
+        component: () => import('pages/CashFlow/CashFlow.vue'),
         meta: {
           breadcrumb: [
             { name: '首頁', link: '/' },
@@ -203,36 +225,6 @@ export const routes = [
             meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '用戶報表', link: '/Report/CustomReport' }], icon: 'people' },
           },
         ],
-      },
-      {
-        path: '/AccountManagement',
-        component: () => import('pages/AccountCenter/index.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '管理者帳號管理', link: '/AccountManagement' },
-          ],
-        },
-      },
-      {
-        path: '/PermissionSetting',
-        component: () => import('pages/AccountCenter/PermissionSetting.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '權限設定', link: '/PermissionSetting' },
-          ],
-        },
-      },
-      {
-        path: '/OperationrRecord',
-        component: () => import('src/pages/AccountCenter/OperationRecord.vue'),
-        meta: {
-          breadcrumb: [
-            { name: '首頁', link: '/' },
-            { name: '操作紀錄', link: '/OperationRecord' },
-          ],
-        },
       },
       {
         path: '/DocumentDownload',

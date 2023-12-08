@@ -1,29 +1,89 @@
 <template>
-    <div>
-        <!-- Use the TableShared component and pass required props -->
-        <table-shared :loading="loading" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage"
-            :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event"
-            @update:pageSize="currentPageSize = $event">
-            <!-- Slot content goes here, if needed -->
+    <q-page class="q-pa-sm">
 
-        </table-shared>
-    </div>
+        <div class="row">
+
+            <div class="flex items-center q-pa-xs">
+
+                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.productType" :options="['CNY', 'USD', 'TNY']" label="產品類型" />
+            </div>
+            <div class="flex items-center q-pa-xs">
+
+                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.product" :options="['Slot', 'Bbin', 'Cq9']" label="產品" />
+            </div>
+            <div class="flex items-center q-pa-xs">
+
+                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.product" :options="['Slot', 'Bbin', 'Cq9']" label="遊戲名稱" />
+            </div>
+            <div class="flex items-center q-pa-xs">
+
+                <q-input outlined dense style="width: 145px;margin-right: 15px;" v-model="searchFormInitData.keyword" label="關鍵字" />
+            </div>
+            <div class="flex items-center q-pa-xs">
+                <q-btn class=" btn-search" color="purple" @click="search(searchBaseData)">查詢</q-btn>
+            </div>
+        </div>
+        <div style="margin-top:2em;">
+
+
+            <q-table v-if="tableData" :rows="tableData" :columns="tableColumn" hide-bottom class="no-shadow">
+                <template v-slot:body="props">
+                    <q-tr :props="props">
+                        <q-td key="id" :props="props">{{ props.row.id }}</q-td>
+                        <q-td key="category" :props="props">{{ props.row.category }}</q-td>
+                        <q-td key="game" :props="props">{{ props.row.game }}</q-td>
+                        <q-td key="count" :props="props">{{ props.row.count }}</q-td>
+                        <q-td key="game" :props="props">{{ props.row.game }}</q-td>
+                        <q-td key="count" :props="props">{{ props.row.count }}</q-td>
+
+                        <q-td key="count" :props="props">{{ props.row.count }}</q-td>
+                        <q-td key="route_switch" :props="props">
+                            <q-toggle v-model="props.row.route_switch" @update:model-value="toggleStatus(props.row, 'route_switch')" color="green" />
+                        </q-td>
+                    </q-tr>
+                </template>
+            </q-table>
+            <ListPagination v-model:page="searchBaseData.page" v-model:pageSize="searchBaseData.pageSize" :totalSize="totalSize" />
+            <ActionDialog v-model="openAction" />
+        </div>
+    </q-page>
 </template>
-  
-<script lang="ts">
-import { defineComponent } from 'vue';
-import TableShared from 'src/components/tables/TableShared.vue';
-import useTable from 'src/hook/useTable';
-import { generateMockData } from 'src/hook/mockData';
-import { TableColumn } from 'src/interface/common';
 
+<script>
+import {
+    defineComponent,
+    defineAsyncComponent,
+    ref,
+    watch,
+    onMounted,
+} from 'vue';
+import { getCreditList } from '/src/api/credit.ts';
+import { useSearchCondition } from '/src/hook/searchCondition';
+import { useSearch } from '/src/hook/useSearch';
 export default defineComponent({
+    name: 'game-entrance-settings',
     components: {
-        TableShared,
+        ListPagination: defineAsyncComponent(() =>
+            import('components/paginations/ListPagination.vue')
+        ),
     },
     setup() {
+        let { spinShow, tableData, totalSize, search } = useSearch(getCreditList);
+        let { searchBaseData, addSearchCondition } = useSearchCondition();
 
-        const tableColumn: TableColumn[] = [
+        const searchFormInitData = ref({
+            page: 1,
+            pageSize: 10,
+            productType: '',
+            product: '',
+            keyword: '',
+        });
+
+        searchBaseData.value.offset =
+            (searchFormInitData.value.page - 1) * searchFormInitData.value.pageSize;
+        searchBaseData.value.size = searchFormInitData.value.pageSize;
+
+        const tableColumn = [
             { name: 'id', align: 'center', label: 'NO', field: 'id', sortable: true },
             { name: 'category', align: 'left', label: '產品類型', field: 'category', sortable: true },
             { name: 'game', align: 'left', label: '產品', field: 'game', sortable: true },
@@ -36,36 +96,89 @@ export default defineComponent({
         ];
 
 
-
-        // Create a function that fetches data
-        const fetchDataFunction = (params: { offset: number; limit: number }) => {
-            const data = generateMockData(100, tableColumn);
-            return Promise.resolve({
-                results: data.slice(params.offset, params.offset + params.limit),
-                total: data.length
-            });
+        // 初始化資料
+        const init = async () => {
+            await search(searchBaseData.value);
+            // await getPlatformDropdownList().then(res => platformDropdownList.value = res.data)
+            // await getMemberTagDropdownList().then(res => labelListDropdownList.value = res.data)
         };
 
-        const {
-            loading,
-            tableData,
-            currentPage,
-            currentPageSize,
-            totalSize,
-            fetchTableData
-        } = useTable(fetchDataFunction);
 
+
+        const toggleStatus = (row, key) => {
+            row[key] = !row[key];
+            // After updating the status, you might want to emit an event or call an API to sync with the backend
+            // this.$emit('status-changed', { row, [key]: row[key] });
+            // Or call your API service here
+        };
+
+
+        const fetch = () => {
+            search(searchBaseData.value);
+        };
+
+        onMounted(async () => {
+            await init();
+        });
+
+        watch(
+            () => searchFormInitData,
+            () => {
+                addSearchCondition(searchFormInitData.value);
+            },
+            {
+                deep: true,
+                immediate: true,
+            }
+        );
+
+        watch(
+            () => searchBaseData.value.page,
+            (newPage) => {
+                searchBaseData.value.offset =
+                    (newPage - 1) * searchFormInitData.value.pageSize;
+                search(searchBaseData.value);
+            }
+        );
+
+        watch(
+            () => searchBaseData.value.pageSize,
+            (newSize) => {
+                searchBaseData.value.page = 1;
+                searchBaseData.value.size = newSize;
+                search(searchBaseData.value);
+            }
+        );
 
         return {
-            loading,
-            tableData,
+            search,
+            fetch,
+            spinShow,
+            searchBaseData,
             tableColumn,
-            currentPage,
-            currentPageSize,
+            tableData,
             totalSize,
-            fetchTableData
+            searchFormInitData,
+            toggleStatus,
         };
     },
 });
 </script>
+  
+<style lang="scss" scoped>
+::v-deep(.q-field--dense .q-field__label) {
+    font-size: 14px;
+    top: 10px !important;
+}
+
+
+.label {
+    margin-right: 1vw;
+}
+
+.q-card.q-card--bordered.no-shadow {
+    background: unset;
+    border: unset;
+}
+</style>
   

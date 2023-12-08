@@ -1,13 +1,32 @@
 <template>
-    <div>
-        <!-- Use the TableShared component and pass required props -->
-        <table-shared :loading="loading" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage"
-            :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event"
-            @update:pageSize="currentPageSize = $event">
-            <!-- Slot content goes here, if needed -->
+    <q-page padding>
+        <q-slide-transition>
+            <div class="search-container q-mb-md" v-if="visible">
+                <div class="search-area">
+                    <div class="first-item">
+                        <q-select dense outlined v-model="form.productType" :options="['CNY', 'USD', 'TNY']" label="產品類型" />
+                        <q-select dense outlined v-model="form.product" :options="['Slot', 'Bbin', 'Cq9']" label="產品" />
+                        <q-input outlined dense v-model="form.keyword" label="關鍵字" />
+                    </div>
+                    <div class="second-item">
+                        <q-btn class="button" color="purple">查詢</q-btn>
+                    </div>
+                </div>
+            </div>
+        </q-slide-transition>
+        <div class="visible-area q-mb-md">
+            <div @click="toggleVisibility" v-if="visible">
+                隱藏
+                <q-icon class="icon" name="keyboard_arrow_down" />
+            </div>
+            <div @click="toggleVisibility" v-else>
+                顯示
+                <q-icon class="icon" name="keyboard_arrow_down" />
+            </div>
+        </div>
 
         </table-shared>
-    </div>
+        </div>
 </template>
   
 <script lang="ts">
