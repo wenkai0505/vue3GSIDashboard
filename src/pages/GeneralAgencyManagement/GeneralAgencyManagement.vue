@@ -5,8 +5,10 @@
                 <div class="search-area">
                     <div class="first-item">
                         <q-input class="input" v-model="form.type" label="總代帳號" dense outlined />
-                        <q-select class="input" v-model="form.type" :options="['All', '停', '啟用']" label="停/啟用" dense outlined />
-                        <q-select class="input" v-model="form.type" :options="['All', '停', '啟用']" label="帳號狀態" dense outlined />
+                        <q-select class="input" v-model="form.type" :options="['All', '停', '啟用']" label="停/啟用" dense
+                            outlined />
+                        <q-select class="input" v-model="form.type" :options="['All', '停', '啟用']" label="帳號狀態" dense
+                            outlined />
                         <q-input class="input" v-model="form.type" label="總代名稱" dense outlined />
                         <q-input class="input" v-model="form.type" label="手機" dense outlined />
                         <q-input class="input" v-model="form.type" label="郵箱" dense outlined />
