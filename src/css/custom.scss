@@ -124,7 +124,6 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 }
 
 // Create modal button area
-
 .button-area {
     display: flex;
     justify-content: end;
@@ -279,4 +278,23 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
     display: flex;
     justify-content: end;
     align-items: center;
+}
+
+// Modal area
+.button-submit {
+    background: #0D0DF8;
+    color: #AEAEFD;
+    border-radius: 8px;
+}
+
+.button-cancel {
+    border: 1px solid #0D0DF8;
+    color: #0D0DF8;
+    border-radius: 8px;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
 }
