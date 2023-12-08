@@ -75,6 +75,7 @@ export default defineComponent({
                 field: 'personnel_switch',
                 sortable: false,
                 align: 'center',
+                dataType: 'switch'
             },
             {
                 name: 'route_switch',
@@ -82,6 +83,7 @@ export default defineComponent({
                 field: 'route_switch',
                 sortable: false,
                 align: 'center',
+                dataType: 'switch',
             },
         ];
 
@@ -97,8 +99,8 @@ export default defineComponent({
             },
             {
                 name: 'category',
-                label: '產品類型',
-                field: 'category',
+                label: '產品',
+                field: 'game',
                 align: 'center',
                 inputType: 'text',
             }

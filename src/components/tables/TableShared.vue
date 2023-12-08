@@ -1,3 +1,4 @@
+<!-- eslint-disable vue/no-unused-vars -->
 <template>
     <q-card class="no-shadow no-border bg-unset">
         <q-card-section class="q-pb-none">
@@ -51,6 +52,37 @@
                     <q-inner-loading showing color="primary" />
                 </template>
 
+                <template v-for="(col, index) in props.tableColumn" v-slot:[`body-cell-${col.name}`]="props"
+                    :key="col.name">
+                    <td>
+
+
+                        <template v-if="col.dataType === 'string'">
+                            <!-- Render for string dataType -->
+                            {{ props.row[col.field] }}
+                        </template>
+                        <template v-else-if="col.dataType === 'decimal'">
+                            <!-- Render for decimal dataType -->
+                            {{ new Intl.NumberFormat().format(props.row[col.field]) }}
+                        </template>
+                        <template v-else-if="col.dataType === 'date'">
+                            <!-- Render for date dataType -->
+                            {{ new Date(props.row[col.field]).toLocaleDateString() }}
+                        </template>
+                        <template v-else-if="col.dataType === 'switch'">
+                            <!-- Render for switch dataType -->
+                            <q-toggle v-model="props.row[col.field]" />
+                        </template>
+                        <template v-else-if="col.dataType === 'custom'">
+                            <!-- Render for custom dataType -->
+                            <!-- You can put your custom component or logic here -->
+                        </template>
+                        <template v-else>
+                            <!-- Default render if no dataType matched -->
+                            {{ props.row[col.field] }}
+                        </template>
+                    </td>
+                </template>
                 <template v-slot:bottom>
                     <tr>
                         <td :colspan="2">Total:</td>
@@ -74,9 +106,9 @@
 </template>
   
 <script lang="ts" setup>
-import { ref, defineProps, defineEmits, withDefaults, computed } from 'vue';
+import { ref, defineProps, defineEmits, withDefaults, computed, watch, reactive } from 'vue';
 
-import { TableColumn, SearchColumn } from 'src/interface/common';
+import { TableColumn, SearchColumn, SearchFormData } from 'src/interface/common';
 
 const props = withDefaults(defineProps<{
     isAddbutton: boolean;
@@ -135,15 +167,19 @@ const updatePage = (num: number) => {
 
 
 
-const searchFormInitData: Record<string, string> = {};
+const searchFormInitData: SearchFormData = reactive({});
 
+// Initialize searchFormInitData with default values based on searchColumn
 props.searchColumn.forEach((column) => {
     if (column.searchable) {
-        const initialValue = '';
-        searchFormInitData[column.field] = initialValue;
+        searchFormInitData[column.field] = ''; // Or any default value you prefer
     }
 });
 
+// Watcher to log changes
+watch(searchFormInitData, (newValue) => {
+    console.log(JSON.stringify(newValue, null, 2));
+}, { deep: true });
 
 </script>
   

@@ -9,6 +9,7 @@ export interface TableColumn {
     searchable?: boolean;
     inputType?: 'text' | 'number' | 'date' | 'select';
     options?: string[];
+    dataType?: 'string' | 'decimal' | 'date' | 'switch' | 'custom';
 }
 
 
@@ -21,4 +22,7 @@ export interface SearchColumn {
     searchable?: boolean;
     inputType?: 'text' | 'number' | 'date' | 'select';
     options?: string[];
+}
+export interface SearchFormData {
+    [key: string]: any;
 }
