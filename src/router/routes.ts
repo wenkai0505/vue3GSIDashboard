@@ -46,7 +46,7 @@ export const routes = [
             component: () => import('pages/AccountManagement/PermissionSetting/PermissionSetting.vue'),
             meta: { breadcrumb: [{ name: '帳號管理', link: '/' }, { name: '權限設定', link: '/AccountManagement/PermissionSetting' }], icon: 'article' },
           },
-                   {
+          {
             path: '/AccountManagement/UserActionLog',
             component: () => import('pages/AccountManagement/UserActionLog/UserActionLog.vue'),
             meta: { breadcrumb: [{ name: '帳號管理', link: '/' }, { name: '操作記錄', link: '/AccountManagement/UserActionLog' }], icon: 'article' },
@@ -192,37 +192,37 @@ export const routes = [
           {
             path: '/Report/CashReport',
             component: () => import('pages/Reports/CashReport.vue'),
-            meta: { breadcrumb: [{ name: '現金報表', link: '/' }, { name: '現金報表', link: '/Report/CashReport' }], icon: 'account_balance_wallet' },
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '現金報表', link: '/Report/CashReport' }], icon: 'account_balance_wallet' },
           },
           {
             path: '/Report/DepositReport',
             component: () => import('pages/Reports/DepositReport.vue'),
-            meta: { breadcrumb: [{ name: '存款紀錄查詢', link: '/' }, { name: '存款紀錄查詢', link: '/Reports/DepositReport' }], icon: 'monetization_on' },
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '存款紀錄查詢', link: '/Reports/DepositReport' }], icon: 'monetization_on' },
           },
           {
             path: '/Report/WithdrawalReport',
             component: () => import('pages/Reports/WithdrawalReport.vue'),
-            meta: { breadcrumb: [{ name: '出款紀錄查詢', link: '/' }, { name: '出款紀錄查詢', link: '/Report/WithdrawalReport' }], icon: 'credit_card' },
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '出款紀錄查詢', link: '/Report/WithdrawalReport' }], icon: 'credit_card' },
           },
           {
             path: '/Report/ProductBetReport',
             component: () => import('pages/Reports/ProductBetReport.vue'),
-            meta: { breadcrumb: [{ name: '產品投注報表', link: '/' }, { name: '產品投注報表', link: '/Report/ProductBetReport' }], icon: 'inventory' },
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '產品投注報表', link: '/Report/ProductBetReport' }], icon: 'inventory' },
           },
           {
             path: '/Report/MasterAgentBetReport',
             component: () => import('pages/Reports/MasterAgentBetReport.vue'),
-            meta: { breadcrumb: [{ name: '總代投注報表', link: '/' }, { name: '總代投注報表', link: '/MasterAgentBetReport' }], icon: 'attach_money' },
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '總代投注報表', link: '/MasterAgentBetReport' }], icon: 'attach_money' },
           },
           {
             path: '/Report/BetReport',
             component: () => import('pages/Reports/BetReport.vue'),
-            meta: { breadcrumb: [{ name: '投注紀錄查詢', link: '/' }, { name: '投注紀錄查詢', link: '/Report/BetReport' }], icon: 'attach_money' },
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '投注紀錄查詢', link: '/Report/BetReport' }], icon: 'attach_money' },
           },
           {
             path: '/Report/UserReport',
             component: () => import('pages/Reports/UserReport.vue'),
-            meta: { breadcrumb: [{ name: '用戶報表', link: '/' }, { name: '用戶報表', link: '/Report/UserReport' }], icon: 'people' },
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '用戶報表', link: '/Report/UserReport' }], icon: 'people' },
           },
         ],
       },
