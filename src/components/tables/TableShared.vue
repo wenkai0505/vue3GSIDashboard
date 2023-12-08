@@ -42,9 +42,9 @@
                 </template>
             </q-table>
         </q-card-section>
-        <q-card-actions class="q-py-md q-px-none table-pagination">
+        <q-card-actions class="q-pa-md table-pagination">
             <div class="float-left-pagination">
-                <span>{{ `共${totalSize}条` }}</span>
+                {{ `共${totalSize}条` }}
                 <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize" :options="pageSizeOption" class="float-right" label="条/页" />
             </div>
             <div class="float-right-pagination">
