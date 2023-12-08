@@ -1,11 +1,15 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <q-header elevated class="bg-color">
+    <q-header elevated class="bg-color custom-flex">
       <q-toolbar>
+
+
         <q-btn flat dense round @click="toggleLeftDrawer" icon="menu" aria-label="Menu" />
         <q-toolbar-title>
           <BreadcrumbBar :list="breadcrumbList"></BreadcrumbBar>
+
         </q-toolbar-title>
+
         <div class="q-gutter-sm row items-center no-wrap ">
           <q-btn round dense flat color="white" icon="notifications">
             <q-badge color="red" text-color="white" floating> 5 </q-badge>
@@ -37,6 +41,10 @@
           </q-btn>
         </div>
       </q-toolbar>
+      <q-tabs v-model="tabModel" class="tab-header">
+        <q-tab v-for="child in childRoutes" :key="child.path" :label="child.meta.breadcrumb[1].name"
+          :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
+      </q-tabs>
     </q-header>
 
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-color-2 text-custom" :width="230">
@@ -47,7 +55,7 @@
       </q-item>
       <q-list class="menu-style custom">
         <template v-for="menuItem in menuItems" :key="menuItem.label">
-          <q-expansion-item v-if="menuItem.children.length > 0" :label="menuItem.label" :icon="menuItem.icon">
+          <!-- <q-expansion-item v-if="menuItem.children.length > 0" :label="menuItem.label" :icon="menuItem.icon">
             <q-list>
               <q-item v-for="childItem in menuItem.children" :key="childItem.label" :to="childItem.to" clickable v-ripple
                 active-class="q-item-no-link-highlighting" class="p-20">
@@ -60,8 +68,8 @@
                 </q-item-section>
               </q-item>
             </q-list>
-          </q-expansion-item>
-          <q-item v-else :to="menuItem.to" clickable v-ripple active-class="q-item-no-link-highlighting">
+          </q-expansion-item> -->
+          <q-item :to="menuItem.to" clickable v-ripple active-class="q-item-no-link-highlighting">
             <q-item-section avatar>
               <q-icon :name="menuItem.icon" />
             </q-item-section>
@@ -94,7 +102,7 @@ import { useUserInfoStore } from 'stores/userInfoStore';
 import { useRouterStore } from 'stores/routerStore';
 import { useRouter, useRoute } from 'vue-router';
 import { storeToRefs } from 'pinia'; // 解構成ref
-import { defineComponent, ref, computed } from 'vue';
+import { defineComponent, ref, computed, onMounted, watch } from 'vue';
 import { useQuasar } from 'quasar';
 
 export default defineComponent({
@@ -135,6 +143,32 @@ export default defineComponent({
         };
       });
     });
+
+    const currentParentPath = computed(() => {
+      // Assuming your route paths are always in the format /parent/child
+      const pathSegments = route.path.split('/');
+      return '/' + pathSegments[1]; // This will give you '/Product'
+    });
+
+    const childRoutes = computed(() => {
+      const parentRoute = routes[0].children.find(r => r.path === currentParentPath.value);
+      return parentRoute?.children || [];
+    });
+
+    const tabModel = ref('');
+
+    onMounted(() => {
+      tabModel.value = route.path;
+    });
+
+    watch(() => route.path, (newPath) => {
+      tabModel.value = newPath;
+    });
+
+    const goToRoute = (path) => {
+      router.push(path);
+    };
+
     // const userInfoStore = useUserInfoStore();
     // let { updatedUserInfo } = userInfoStore;
     // 登入後帶入的使用者基本資料, 先塞假資料
@@ -157,7 +191,11 @@ export default defineComponent({
       leftDrawerOpen,
       breadcrumbList,
       menuItems,
+      childRoutes,
+      tabModel,
+      route,
       goLogout,
+      goToRoute,
       toggleLeftDrawer() {
         leftDrawerOpen.value = !leftDrawerOpen.value;
       },
@@ -225,7 +263,10 @@ export default defineComponent({
   background: #0d0df8;
 }
 
-
+.custom-flex {
+  flex-direction: column;
+  align-items: flex-start;
+}
 
 .bg-color-2 {
   background: #fff;
@@ -238,6 +279,28 @@ export default defineComponent({
 
   img {
     width: 10vw;
+  }
+}
+
+.active-tab {
+  border-bottom: 4px solid white;
+}
+
+.q-tabs__content--align-justify .q-tab {
+  margin: 0 10px;
+}
+
+.q-tab__label {
+  height: 12px !important;
+  font-size: 12px;
+}
+
+.tab-header {
+  width: 100% !important;
+
+  >div {
+    justify-content: flex-start !important;
+    margin: 0 10px;
   }
 }
 </style>

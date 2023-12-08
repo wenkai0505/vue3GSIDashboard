@@ -3,10 +3,6 @@
     background-color: #EDEFFF;
 }
 
-.q-toolbar.row.no-wrap.items-center {
-    padding: 0.5em !important;
-}
-
 .q-list.custom {
     background-color: #f3f4ff;
     box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 1px, rgba(0, 0, 0, 0.07) 0px 2px 2px, rgba(0, 0, 0, 0.07) 0px 4px 4px, rgba(0, 0, 0, 0.07) 0px 8px 8px, rgba(0, 0, 0, 0.07) 0px 16px 16px;
@@ -47,6 +43,7 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
     border-collapse: separate;
     border-spacing: 0;
     background: white;
+    border: 0.1vw solid rgba(0, 0, 0, 0.12) !important;
 }
 
 .header-table {
@@ -77,20 +74,87 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
     font-weight: 600;
 }
 
-.btn-search {
-    border: unset;
-    height: 40px;
-    padding: 0 3vw !important;
-    background-color: #652DCC !important;
-    border-radius: 10px;
+// Search button area
+.search-container {
+    width: 100%;
 }
 
-.btn-search {
+.search-area {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.search-area .first-item {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 90%;
+    gap: 20px;
+}
+
+.search-area .second-item {
+    width: 10%
+}
+
+.search-area .first-item .input {
+    width: 100%;
+}
+
+.search-area .button {
+    display: flex;
     background-color: #652DCC !important;
     border-radius: 10px;
-    min-width: 135px;
-    margin-left: 15px;
+    border: unset;
+    height: 40px;
+    width: 100%;
+    white-space: nowrap;
 }
+
+// Hide search button area
+.visible-area {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+    color: #555555;
+    cursor: pointer;
+}
+
+.visible-area .icon {
+    font-size: 1.715em;
+}
+
+// Create modal button area
+.button-area {
+    display: flex;
+    justify-content: end;
+    gap: 8px;
+}
+
+.button-area .icon {
+    background: #EAEBF0 !important;
+    color: black !important;
+}
+
+@media screen and (max-width: 600px) {
+    .search-area {
+        flex-direction: column;
+    }
+
+    .search-area .first-item {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .search-area .first-item,
+    .search-area .second-item {
+        width: 100%;
+    }
+
+    .search-area .first-item .input {
+        width: 100%;
+    }
+}
+
+// Search button area 
 
 ::v-deep(.q-table) {
     thead {
@@ -109,13 +173,6 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
             }
         }
     }
-}
-
-.q-table th,
-.q-table td {
-    padding: 5px 12px !important;
-    text-align: left;
-    border-right: 0.15vw solid rgb(255 255 255 / 71%) !important;
 }
 
 .divLogo {
@@ -155,7 +212,7 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
 }
 
 .q-table__card {
-    border-radius: 0 !important;
+    border-radius: 6px !important;
 }
 
 .q-field__inner {
@@ -175,13 +232,27 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
     box-shadow: 0px 6px 12px #4A54605F;
 }
 
-.q-table thead tr,
+.q-table thead tr {
+    height: 30px !important;
+    padding: 5px 12px !important;
+    text-align: center;
+}
+
 .q-table tbody td {
     height: 40px !important;
+    padding: 5px 12px !important;
+    text-align: center;
+}
+
+.q-table__container .q-table tbody tr td:not(:last-child) {
+    border-right: 0.15vw solid rgb(255 255 255 / 71%) !important;
+}
+
+.q-table thead tr th:not(:last-child) {
+    border-right: 0.15vw solid rgb(255 255 255 / 71%) !important;
 }
 
 .q-field__label {
-
     color: #313131 !important;
 }
 
@@ -201,4 +272,29 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
     padding: 0 12px;
     background: white;
     border-radius: 10px;
+}
+
+.flex-end {
+    display: flex;
+    justify-content: end;
+    align-items: center;
+}
+
+// Modal area
+.button-submit {
+    background: #0D0DF8;
+    color: #AEAEFD;
+    border-radius: 8px;
+}
+
+.button-cancel {
+    border: 1px solid #0D0DF8;
+    color: #0D0DF8;
+    border-radius: 8px;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
 }
