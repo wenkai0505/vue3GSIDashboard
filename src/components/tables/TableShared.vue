@@ -46,19 +46,9 @@
 </template>
   
 <script lang="ts" setup>
-import { ref, defineProps, defineEmits, withDefaults, computed, reactive } from 'vue';
+import { ref, defineProps, defineEmits, withDefaults, computed } from 'vue';
 
-interface TableColumn {
-    name: string;
-    required?: boolean;
-    label: string;
-    align?: 'left' | 'right' | 'center';
-    field: string;
-    sortable?: boolean;
-    searchable?: boolean;
-    inputType?: 'text' | 'number' | 'date' | 'select';
-    options?: string[];
-}
+import { TableColumn } from 'src/interface/common';
 
 const props = withDefaults(defineProps<{
     loading: boolean;
@@ -106,10 +96,9 @@ const updatePage = (num: number) => {
 
 const searchFormInitData: Record<string, string> = {};
 
-// Loop through the table columns and initialize searchFormInitData
 props.tableColumn.forEach((column) => {
     if (column.searchable) {
-        const initialValue = ''; // Initialize with an empty string or appropriate default
+        const initialValue = '';
         searchFormInitData[column.field] = initialValue;
     }
 });
