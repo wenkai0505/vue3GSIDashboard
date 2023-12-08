@@ -14,6 +14,12 @@
                                             v-model="searchFormInitData[column.field]" :options="column.options"
                                             :label="column.label" dense outlined
                                             style="min-width: 135px; margin-right: 25px;" />
+
+
+                                        <date-range-selector v-else-if="column.inputType === 'range'"
+                                            :key="`${column.field}-range`" v-model="searchFormInitData[column.field]"
+                                            @input="handleDateRangeInput($event)"></date-range-selector>
+
                                         <!-- Render q-input if inputType is 'text', 'number', or 'date' -->
                                         <q-input v-else :key="`${column.field}-input`"
                                             v-model="searchFormInitData[column.field]" :label="column.label"
@@ -104,8 +110,8 @@
   
 <script lang="ts" setup>
 import { ref, defineProps, defineEmits, withDefaults, computed, watch, reactive } from 'vue';
-
 import { TableColumn, SearchColumn, SearchFormData } from 'src/interface/common';
+import DateRangeSelector from 'components/SharedComponents/DateRangeSelector.vue';
 
 const props = withDefaults(defineProps<{
     isAddbutton: boolean;
@@ -173,6 +179,13 @@ props.searchColumn.forEach((column) => {
     }
 });
 
+const handleDateRangeInput = (num: any) => {
+
+    searchFormInitData.from = num.from;
+    searchFormInitData.to = num.to;
+
+};
+
 // Watcher to log changes
 watch(searchFormInitData, (newValue) => {
     console.log(JSON.stringify(newValue, null, 2));
@@ -183,6 +196,7 @@ watch(searchFormInitData, (newValue) => {
 <style lang="scss" scoped>
 ::v-deep .q-field__control {
     height: 40px;
+    align-items: center;
 }
 
 ::v-deep .q-field__label {

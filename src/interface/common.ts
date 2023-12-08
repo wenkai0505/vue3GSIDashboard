@@ -24,7 +24,7 @@ export interface SearchColumn {
     align?: 'left' | 'right' | 'center';
     field: string;
     searchable?: boolean;
-    inputType?: 'text' | 'number' | 'date' | 'select';
+    inputType?: 'text' | 'number' | 'date' | 'select' | 'range';
     options?: string[];
 }
 export interface SearchFormData {

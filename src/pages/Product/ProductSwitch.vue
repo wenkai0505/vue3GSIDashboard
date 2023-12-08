@@ -123,7 +123,7 @@ export default defineComponent({
                 label: '產品',
                 field: 'game',
                 align: 'center',
-                inputType: 'text',
+                inputType: 'range',
             }
         ];
 
