@@ -2,9 +2,7 @@
   <q-layout>
     <q-page-container>
       <q-page class="flex bg-image flex-center">
-        <q-card
-          v-bind:style="$q.screen.lt.sm ? { width: '80%' } : { width: '30%' }"
-        >
+        <q-card v-bind:style="$q.screen.lt.sm ? { width: '80%' } : { width: '30%' }">
           <!-- <q-card-section>
             <q-avatar size="103px" class="absolute-center shadow-10">
               <img src="https://cdn.quasar.dev/img/avatar.png" />
@@ -16,45 +14,16 @@
             </div>
           </q-card-section>
           <q-card-section>
-            <q-form
-              @submit.prevent.stop="onSubmit"
-              @reset="onReset"
-              class="q-gutter-md"
-            >
-              <q-input
-                ref="usernameRef"
-                filled
-                v-model="loginData.username"
-                label="帳號"
-                lazy-rules
-                :rules="[(val) => !!val || '不得為空']"
-              />
+            <q-form @submit.prevent.stop="onSubmit" @reset="onReset" class="q-gutter-md">
+              <q-input ref="usernameRef" filled v-model="loginData.username" label="帳號" lazy-rules
+                :rules="[(val) => !!val || '不得為空']" />
 
-              <q-input
-                ref="passwordRef"
-                type="password"
-                filled
-                v-model="loginData.password"
-                label="密碼"
-                lazy-rules
-                :rules="[(val) => !!val || '不得為空']"
-              />
+              <q-input ref="passwordRef" type="password" filled v-model="loginData.password" label="密碼" lazy-rules
+                :rules="[(val) => !!val || '不得為空']" />
               <q-toggle v-model="accept" label="機器人驗證" />
               <div>
-                <q-btn
-                  label="登入"
-                  type="submit"
-                  color="primary"
-                  :disable="!accept"
-                  :loading="loading"
-                />
-                <q-btn
-                  label="取消"
-                  type="reset"
-                  color="primary"
-                  flat
-                  class="q-ml-sm"
-                />
+                <q-btn label="登入" type="submit" color="primary" :disable="!accept" :loading="loading" />
+                <q-btn label="取消" type="reset" color="primary" flat class="q-ml-sm" />
               </div>
             </q-form>
           </q-card-section>
@@ -102,32 +71,9 @@ export default defineComponent({
         });
       }
       loading.value = true;
-      await login(loginData)
-        .then(async (res) => {
-          if (res.code === 0) {
-            const resData = res.data;
-            sessionStorage.setItem('token', resData.token);
-            loading.value = false;
-            router.push({ name: 'Home' });
-          } else {
-            $q.notify({
-              color: 'red-5',
-              textColor: 'white',
-              icon: 'warning',
-              message: res.message,
-            });
-            loading.value = false;
-          }
-        })
-        .catch((err) => {
-          $q.notify({
-            color: 'red-5',
-            textColor: 'white',
-            icon: 'warning',
-            message: err.message,
-          });
-          loading.value = false;
-        });
+      sessionStorage.setItem('token', 'asd');
+      loading.value = false;
+      router.push({ name: 'Home' });
       // 登入後帶入的使用者基本資料, 先塞假資料
       // updatedUserInfo({
       //   username: '代理帳號',

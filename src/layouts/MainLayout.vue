@@ -98,10 +98,10 @@
 
 import { routes } from '../router/routes';
 import BreadcrumbBar from 'components/BreadcrumbBar.vue';
-import { useUserInfoStore } from 'stores/userInfoStore';
-import { useRouterStore } from 'stores/routerStore';
+// import { useUserInfoStore } from 'stores/userInfoStore';
+// import { useRouterStore } from 'stores/routerStore';
 import { useRouter, useRoute } from 'vue-router';
-import { storeToRefs } from 'pinia'; // 解構成ref
+// import { storeToRefs } from 'pinia'; // 解構成ref
 import { defineComponent, ref, computed, onMounted, watch } from 'vue';
 import { useQuasar } from 'quasar';
 
@@ -284,6 +284,11 @@ export default defineComponent({
 
 .active-tab {
   border-bottom: 4px solid white;
+
+  >div>div {
+    font-weight: bold;
+    color: white !important;
+  }
 }
 
 .q-tabs__content--align-justify .q-tab {
@@ -293,6 +298,7 @@ export default defineComponent({
 .q-tab__label {
   height: 12px !important;
   font-size: 12px;
+  color: #e5e5e5;
 }
 
 .tab-header {

@@ -32,6 +32,23 @@ export const routes = [
       //   },
       // },
       {
+        path: '/TicketManagement',
+        redirect: '/TicketManagement/RealTimeData',
+        meta: { breadcrumb: [{ name: '工單管理', link: '/' },], icon: 'receipt_long' },
+        children: [
+          {
+            path: '/TicketManagement/RealTimeData',
+            component: () => import('pages/TicketManagement/RealTimeData/Index.vue'),
+            meta: { breadcrumb: [{ name: '工單管理', link: '/' }, { name: '即時數據', link: '/TicketManagement/RealTimeData' }], icon: 'insert_chart' },
+          },
+          {
+            path: '/TicketManagement/TicketList',
+            component: () => import('pages/TicketManagement/TicketList/TicketList.vue'),
+            meta: { breadcrumb: [{ name: '工單管理', link: '/' }, { name: '工單列表', link: '/TicketManagement/TicketList' }], icon: 'article' },
+          },
+        ],
+      },
+      {
         path: '/Product',
         redirect: '/Product/ProductSwitch',
         meta: { breadcrumb: [{ name: '產品', link: '/' },], icon: 'widgets' },
@@ -169,6 +186,11 @@ export const routes = [
             path: '/Report/ProductBettingreport',
             component: () => import('pages/Reports/productbet-report.vue'),
             meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '產品投注報表', link: '/Report/ProductBettingreport' }], icon: 'inventory' },
+          },
+          {
+            path: '/Report/MasterAgentBetReport',
+            component: () => import('pages/Reports/masterAgentBet-report.vue'),
+            meta: { breadcrumb: [{ name: '報表', link: '/' }, { name: '總代投注報表', link: '/masterAgentBet-report' }], icon: 'attach_money' },
           },
           {
             path: '/Report/BetRecord',
