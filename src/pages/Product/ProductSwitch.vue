@@ -1,7 +1,9 @@
 <template>
     <div>
         <!-- Use the TableShared component and pass required props -->
-        <table-shared :loading="loading" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event">
+        <table-shared :isAddbutton="true" :loading="loading" :tableData="tableData" :tableColumn="tableColumn"
+            :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event"
+            @update:pageSize="currentPageSize = $event">
             <!-- Slot content goes here, if needed -->
         </table-shared>
     </div>
