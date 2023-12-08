@@ -5,6 +5,16 @@
             :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize"
             @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
             <!-- Slot content goes here, if needed -->
+
+            <template v-slot:body-cell-actions="props">
+                <q-td :props="props">
+                    <div class="q-gutter-sm">
+                        <q-btn color="red">立即維護</q-btn>
+                        <q-btn color="green">撤銷</q-btn>
+                        <!-- Add more buttons here if needed -->
+                    </div>
+                </q-td>
+            </template>
         </table-shared>
 
 
@@ -15,7 +25,7 @@
 </template>
   
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { defineComponent, h, ref } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
@@ -85,7 +95,18 @@ export default defineComponent({
                 align: 'center',
                 dataType: 'switch',
             },
+            {
+                name: 'actions',
+                label: '功能',
+                field: 'actions',
+                sortable: false,
+                align: 'center',
+                dataType: 'custom',
+                width: '100px'
+            },
         ];
+
+
 
         const searchColumn: SearchColumn[] = [
 

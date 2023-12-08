@@ -54,8 +54,7 @@
 
                 <template v-for="(col, index) in props.tableColumn" v-slot:[`body-cell-${col.name}`]="props"
                     :key="col.name">
-                    <td>
-
+                    <q-td :style="{ width: col.width }">
 
                         <template v-if="col.dataType === 'string'">
                             <!-- Render for string dataType -->
@@ -73,15 +72,13 @@
                             <!-- Render for switch dataType -->
                             <q-toggle v-model="props.row[col.field]" />
                         </template>
-                        <template v-else-if="col.dataType === 'custom'">
-                            <!-- Render for custom dataType -->
-                            <!-- You can put your custom component or logic here -->
-                        </template>
+
+                        <slot v-else-if="col.dataType === 'custom'" :name="`body-cell-${col.name}`" v-bind="props"></slot>
                         <template v-else>
                             <!-- Default render if no dataType matched -->
                             {{ props.row[col.field] }}
                         </template>
-                    </td>
+                    </q-td>
                 </template>
                 <template v-slot:bottom>
                     <tr>
