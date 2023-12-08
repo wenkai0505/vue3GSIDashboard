@@ -1,184 +1,146 @@
 <template>
-    <q-page class="q-pa-sm">
-
-        <div class="row">
-
-            <div class="flex items-center q-pa-xs">
-
-                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.productType" :options="['CNY', 'USD', 'TNY']" label="產品類型" />
-            </div>
-            <div class="flex items-center q-pa-xs">
-
-                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.product" :options="['Slot', 'Bbin', 'Cq9']" label="產品" />
-            </div>
-            <div class="flex items-center q-pa-xs">
-
-                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.product" :options="['Slot', 'Bbin', 'Cq9']" label="遊戲名稱" />
-            </div>
-            <div class="flex items-center q-pa-xs">
-
-                <q-input outlined dense style="width: 145px;margin-right: 15px;" v-model="searchFormInitData.keyword" label="關鍵字" />
-            </div>
-            <div class="flex items-center q-pa-xs">
-                <q-btn class=" btn-search" color="purple" @click="search(searchBaseData)">查詢</q-btn>
-            </div>
-        </div>
-        <div style="margin-top:2em;">
+    <div>
+        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
+        </table-shared>
 
 
-            <q-table v-if="tableData" :rows="tableData" :columns="tableColumn" hide-bottom class="no-shadow">
-                <template v-slot:body="props">
-                    <q-tr :props="props">
-                        <q-td key="id" :props="props">{{ props.row.id }}</q-td>
-                        <q-td key="category" :props="props">{{ props.row.category }}</q-td>
-                        <q-td key="game" :props="props">{{ props.row.game }}</q-td>
-                        <q-td key="count" :props="props">{{ props.row.count }}</q-td>
-                        <q-td key="game" :props="props">{{ props.row.game }}</q-td>
-                        <q-td key="count" :props="props">{{ props.row.count }}</q-td>
+        <q-dialog v-model="show">
 
-                        <q-td key="count" :props="props">{{ props.row.count }}</q-td>
-                        <q-td key="route_switch" :props="props">
-                            <q-toggle v-model="props.row.route_switch" @update:model-value="toggleStatus(props.row, 'route_switch')" color="green" />
-                        </q-td>
-                    </q-tr>
-                </template>
-            </q-table>
-            <ListPagination v-model:page="searchBaseData.page" v-model:pageSize="searchBaseData.pageSize" :totalSize="totalSize" />
-            <ActionDialog v-model="openAction" />
-        </div>
-    </q-page>
+        </q-dialog>
+    </div>
 </template>
+  
+<script lang="ts">
+import { defineComponent, ref } from 'vue';
+import TableShared from 'src/components/tables/TableShared.vue';
+import useTable from 'src/hook/useTable';
+import { generateMockData } from 'src/hook/mockData';
+import { TableColumn, SearchColumn } from 'src/interface/common';
 
-<script>
-import {
-    defineComponent,
-    defineAsyncComponent,
-    ref,
-    watch,
-    onMounted,
-} from 'vue';
-import { getCreditList } from '/src/api/credit.ts';
-import { useSearchCondition } from '/src/hook/searchCondition';
-import { useSearch } from '/src/hook/useSearch';
 export default defineComponent({
-    name: 'game-entrance-settings',
     components: {
-        ListPagination: defineAsyncComponent(() =>
-            import('components/paginations/ListPagination.vue')
-        ),
+        TableShared,
     },
     setup() {
-        let { spinShow, tableData, totalSize, search } = useSearch(getCreditList);
-        let { searchBaseData, addSearchCondition } = useSearchCondition();
 
-        const searchFormInitData = ref({
-            page: 1,
-            pageSize: 10,
-            productType: '',
-            product: '',
-            keyword: '',
-        });
+        const show = ref(false)
+        const openActionDialog = () => {
+            show.value = true
+        }
 
-        searchBaseData.value.offset =
-            (searchFormInitData.value.page - 1) * searchFormInitData.value.pageSize;
-        searchBaseData.value.size = searchFormInitData.value.pageSize;
-
-        const tableColumn = [
-            { name: 'id', align: 'center', label: 'NO', field: 'id', sortable: true },
-            { name: 'category', align: 'left', label: '產品類型', field: 'category', sortable: true },
-            { name: 'game', align: 'left', label: '產品', field: 'game', sortable: true },
-            { name: 'count', align: 'center', label: '遊戲代碼', field: 'count', sortable: true },
-            { name: 'personnel_switch', align: 'center', label: '簡', field: 'personnel_switch', sortable: false },
-            { name: 'route_switch', align: 'center', label: '繁', field: 'route_switch', sortable: false },
-            { name: 'route_switch', align: 'center', label: '英', field: 'route_switch', sortable: false },
-            { name: 'route_switch', align: 'center', label: '入口開關', field: 'route_switch', sortable: false },
-            // Add additional fields as necessary
+        const tableColumn: TableColumn[] = [
+            {
+                name: 'product_type',
+                label: '產品類型',
+                field: 'product_type',
+                sortable: false,
+                align: 'center',
+            },
+            {
+                name: 'product',
+                label: '產品類型',
+                field: 'product',
+                sortable: false,
+                align: 'center',
+            },
+            {
+                name: 'mandarin',
+                label: '簡',
+                field: 'mandarin',
+                sortable: false,
+                align: 'center',
+            },
+            {
+                name: 'traditional',
+                label: '繁',
+                field: 'traditional',
+                sortable: false,
+                align: 'center',
+            },
+            {
+                name: 'english',
+                label: '英',
+                field: 'english',
+                sortable: false,
+                align: 'center',
+            },
+            {
+                name: 'personnel_switch',
+                label: '入口開關',
+                field: 'personnel_switch',
+                sortable: false,
+                align: 'center',
+                dataType: 'switch'
+            },
         ];
 
 
-        // 初始化資料
-        const init = async () => {
-            await search(searchBaseData.value);
-            // await getPlatformDropdownList().then(res => platformDropdownList.value = res.data)
-            // await getMemberTagDropdownList().then(res => labelListDropdownList.value = res.data)
-        };
 
-
-
-        const toggleStatus = (row, key) => {
-            row[key] = !row[key];
-            // After updating the status, you might want to emit an event or call an API to sync with the backend
-            // this.$emit('status-changed', { row, [key]: row[key] });
-            // Or call your API service here
-        };
-
-
-        const fetch = () => {
-            search(searchBaseData.value);
-        };
-
-        onMounted(async () => {
-            await init();
-        });
-
-        watch(
-            () => searchFormInitData,
-            () => {
-                addSearchCondition(searchFormInitData.value);
+        const searchColumn: SearchColumn[] = [
+            {
+                name: 'product_type',
+                label: '產品類型',
+                field: 'product_type',
+                align: 'center',
+                inputType: 'select',
+                options: ['Slot', 'Live Casino', 'Sport', 'Fishing']
             },
             {
-                deep: true,
-                immediate: true,
-            }
-        );
+                name: 'product',
+                label: '產品',
+                field: 'product',
+                align: 'center',
+                inputType: 'select',
+                options: ['WOW Gaming', 'Pragmatic Play', 'PG Soft']
+            },
+            {
+                name: 'game_name',
+                label: '遊戲名稱',
+                field: 'game_name',
+                align: 'center',
+                inputType: 'text',
+            },
+            {
+                name: 'keyword',
+                label: '关键字',
+                field: 'keyword',
+                align: 'center',
+                inputType: 'text',
+            },
+        ];
 
-        watch(
-            () => searchBaseData.value.page,
-            (newPage) => {
-                searchBaseData.value.offset =
-                    (newPage - 1) * searchFormInitData.value.pageSize;
-                search(searchBaseData.value);
-            }
-        );
+        // Create a function that fetches data
+        const fetchDataFunction = (params: { offset: number; limit: number }) => {
+            const data = generateMockData(100, tableColumn);
+            return Promise.resolve({
+                results: data.slice(params.offset, params.offset + params.limit),
+                total: data.length
+            });
+        };
 
-        watch(
-            () => searchBaseData.value.pageSize,
-            (newSize) => {
-                searchBaseData.value.page = 1;
-                searchBaseData.value.size = newSize;
-                search(searchBaseData.value);
-            }
-        );
+        const {
+            loading,
+            tableData,
+            currentPage,
+            currentPageSize,
+            totalSize,
+            fetchTableData
+        } = useTable(fetchDataFunction);
+
 
         return {
-            search,
-            fetch,
-            spinShow,
-            searchBaseData,
-            tableColumn,
+            loading,
             tableData,
+            tableColumn,
+            currentPage,
+            currentPageSize,
             totalSize,
-            searchFormInitData,
-            toggleStatus,
+            show,
+            searchColumn,
+            fetchTableData,
+            openActionDialog
         };
     },
 });
 </script>
-  
-<style lang="scss" scoped>
-::v-deep(.q-field--dense .q-field__label) {
-    font-size: 14px;
-    top: 10px !important;
-}
-
-
-.label {
-    margin-right: 1vw;
-}
-
-.q-card.q-card--bordered.no-shadow {
-    background: unset;
-    border: unset;
-}
-</style>
   
