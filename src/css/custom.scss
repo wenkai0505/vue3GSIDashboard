@@ -279,22 +279,3 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
     justify-content: end;
     align-items: center;
 }
-
-// Modal area
-.button-submit {
-    background: #0D0DF8;
-    color: #AEAEFD;
-    border-radius: 8px;
-}
-
-.button-cancel {
-    border: 1px solid #0D0DF8;
-    color: #0D0DF8;
-    border-radius: 8px;
-}
-
-.button-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
