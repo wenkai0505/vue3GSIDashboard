@@ -1,5 +1,5 @@
 import axios, { AxiosInstance } from 'axios';
-import { ComponentInternalInstance, getCurrentInstance } from 'vue';
+// import { ComponentInternalInstance, getCurrentInstance } from 'vue';
 // import { Modal } from 'view-ui-plus';
 import Vrouter from '../router'; // 直接從路由引入路由對象
 
@@ -82,7 +82,7 @@ instance.interceptors.response.use(
     return response.data;
   },
   (error) => {
-    const errorData = error.response;
+    //const errorData = error.response;
     // if (errorData) modalOut();
 
     const { status, data } = error.response;

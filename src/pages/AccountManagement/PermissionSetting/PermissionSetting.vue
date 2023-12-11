@@ -169,5 +169,105 @@ export default defineComponent({
         };
     },
 });
+<<<<<<< HEAD
+=======
+
+const tableData = reactive([
+    {
+        no: '1',
+        account: 'test1',
+        username: 'test',
+        permissionContent: '15',
+        accountStatus: true,
+        remark: '一般客服一般客服一般客服',
+    },
+    {
+        no: '2',
+        account: 'test1',
+        username: 'test',
+        permissionContent: '15',
+        accountStatus: false,
+        remark: 'test',
+    },
+]);
+
+const tableColumn: TableColumn[] = [
+    { name: 'no', label: 'No.', field: 'no', sortable: false, align: 'center' },
+    {
+        name: 'account',
+        label: '帳號',
+        field: 'account',
+        sortable: false,
+        align: 'center',
+    },
+
+    {
+        name: 'permissionContent',
+        label: '權限內容',
+        field: 'permissionContent',
+        sortable: false,
+        align: 'center',
+    },
+    {
+        name: 'accountStatus',
+        label: '啟/停用',
+        field: 'accountStatus',
+        sortable: false,
+        align: 'center',
+    },
+    {
+        name: 'Action',
+        label: '功能',
+        field: 'Action',
+        sortable: false,
+        align: 'center',
+    },
+    {
+        name: 'remark',
+        label: '備註',
+        field: 'remark',
+        sortable: false,
+        align: 'center',
+    },
+];
+
+const group = ref(['1'])
+const options1 = ref([
+    { value: '1', label: '查看' },
+    { value: '2', label: '編輯' },
+    { value: '3', label: '匯出' },
+]);
+
+const options2 = ref([
+    { value: '1', label: '查看' },
+    { value: '2', label: '編輯' },
+]);
+
+// const options3 = ref([
+//     { value: '1', label: '查看' },
+// ]);
+
+const visible = ref(true)
+
+const toggleVisibility = () => {
+    visible.value = !visible.value
+}
+
+const openEditAccountDialog = () => {
+    openEdit.value = true;
+}
+
+const openConfirmAuthDialog = () => {
+    openConfirm.value = true;
+}
+
+const openPermissionDialog = () => {
+    openPermission.value = true;
+}
+
+// const openAuthDialog = () => {
+//     openAuthDialog.value = true;
+// }
+>>>>>>> 32a686279cb09daa76098e2757dc9139938e1006
 </script>
   

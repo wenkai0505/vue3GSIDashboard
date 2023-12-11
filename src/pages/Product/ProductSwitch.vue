@@ -1,6 +1,8 @@
 <template>
     <div>
-        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
+        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData"
+            :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize"
+            @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
             <!-- <template v-slot:body-cell-actions="props">
                 <q-td :props="props">
                     <div class="q-gutter-sm">

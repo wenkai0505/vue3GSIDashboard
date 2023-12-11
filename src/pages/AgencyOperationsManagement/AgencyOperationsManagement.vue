@@ -1,219 +1,163 @@
 <!-- eslint-disable vue/no-deprecated-v-bind-sync -->
 <template>
-    <q-page class="q-pa-sm">
-
-        <div class="row">
-
-            <div class="flex items-center q-pa-xs">
-
-                <q-select dense outlined style="min-width: 135px;margin-right: 15px;"
-                    v-model="searchFormInitData.productType" :options="['CNY', 'USD', 'TNY']" label="產品類型" />
-            </div>
-            <div class="flex items-center q-pa-xs">
-
-                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.product"
-                    :options="['Slot', 'Bbin', 'Cq9']" label="產品" />
-            </div>
-            <div class="flex items-center q-pa-xs">
-
-                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.product"
-                    :options="['Slot', 'Bbin', 'Cq9']" label="遊戲名稱" />
-            </div>
-            <div class="flex items-center q-pa-xs">
-
-                <q-select dense outlined style="min-width: 135px;margin-right: 15px;" v-model="searchFormInitData.product"
-                    :options="['Slot', 'Bbin', 'Cq9']" label="遊戲名稱" />
-            </div>
-            <div class="flex items-center q-pa-xs">
-
-                <q-input outlined dense style="width: 145px;margin-right: 15px;" v-model="searchFormInitData.keyword"
-                    label="關鍵字" />
-            </div>
-            <div class="flex items-center q-pa-xs">
-                <q-btn class=" btn-search" color="purple" @click="search(searchBaseData)">查詢</q-btn>
-            </div>
-        </div>
-        <div style="margin-top:2em;">
+    <div>
+        <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData"
+            :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize"
+            :isMultiselect="false" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event"
+            @update:selected="handleSelectedRows" @open:dialog="openActionDialog">
 
 
-            <q-table v-if="tableData" :rows="tableData" :columns="tableColumn" hide-bottom class="no-shadow">
-                <template v-slot:body="props">
-                    <q-tr :props="props">
-                        <q-td key="id" :props="props">{{ props.row.id }}</q-td>
-                        <q-td key="category" :props="props">{{ props.row.category }}</q-td>
-                        <q-td key="game" :props="props">{{ props.row.game }}</q-td>
-                        <q-td key="count" :props="props">{{ props.row.count }}</q-td>
-                        <q-td key="game" :props="props">{{ props.row.game }}</q-td>
-                        <q-td key="route_switch" :props="props">
-                            <q-toggle v-model="props.row.route_switch"
-                                @update:model-value="toggleStatus(props.row, 'route_switch')" color="green" />
-                        </q-td>
-                        <q-td key="route_switch" :props="props">
-                            <q-toggle v-model="props.row.route_switch"
-                                @update:model-value="toggleStatus(props.row, 'route_switch')" color="green" />
-                        </q-td>
 
-                        <q-td key="actions" :props="props" style="width: 100px;">
-                            <div class="q-gutter-sm transition-button" @mouseover="hoverStates[props.row.id] = true"
-                                @mouseleave="hoverStates[props.row.id] = false">
-                                <q-btn v-if="hoverStates[props.row.id]" color="green">
-                                    轉跳至代理端
-                                </q-btn>
-                                <q-btn v-else color="green" icon="forward">
-                                </q-btn>
-                            </div>
-                        </q-td>
+            <template v-slot:body-cell-actions="props">
+                <q-td :props="props">
+                    <div class="q-gutter-sm transition-button" @mouseover="hoverStates[props.row.id] = true"
+                        @mouseleave="hoverStates[props.row.id] = false">
+                        <q-btn v-if="hoverStates[props.row.id]" color="green">
+                            轉跳至代理端
+                        </q-btn>
+                        <q-btn v-else color="green" icon="forward">
+                        </q-btn>
+                    </div>
+                </q-td>
+            </template>
 
-                    </q-tr>
-                </template>
-            </q-table>
-            <ListPagination v-model:page="searchBaseData.page" v-model:pageSize="searchBaseData.pageSize"
-                :totalSize="totalSize" />
-            <ActionDialog v-model="openAction" />
-        </div>
-    </q-page>
+        </table-shared>
+
+
+        <q-dialog v-model="show">
+
+        </q-dialog>
+    </div>
 </template>
+  
+<script lang="ts">
+import { defineComponent, ref } from 'vue';
+import TableShared from 'src/components/tables/TableShared.vue';
+import useTable from 'src/hook/useTable';
+import { generateMockData } from 'src/hook/mockData';
+import { TableColumn, SearchColumn } from 'src/interface/common';
 
-<script>
-import {
-    defineComponent,
-    defineAsyncComponent,
-    ref,
-    watch,
-    onMounted,
-} from 'vue';
-import { getCreditList } from '/src/api/credit.ts';
-import { useSearchCondition } from '/src/hook/searchCondition';
-import { useSearch } from '/src/hook/useSearch';
+
 export default defineComponent({
-    name: 'agency-operations-management',
     components: {
-        ListPagination: defineAsyncComponent(() =>
-            import('components/paginations/ListPagination.vue')
-        )
+        TableShared,
     },
     setup() {
-        let { spinShow, tableData, totalSize, search } = useSearch(getCreditList);
-        let { searchBaseData, addSearchCondition } = useSearchCondition();
 
-        const searchFormInitData = ref({
-            page: 1,
-            pageSize: 10,
-            productType: '',
-            product: '',
-            keyword: '',
-        });
-        const hoverStates = ref({});
+        const show = ref(false)
+        const openActionDialog = () => {
+            show.value = true
+        }
+
+        const handleSelectedRows = (selectedRows: any) => {
+            console.log(selectedRows);
+        }
+
+
+        interface HoverStates {
+            [key: string]: boolean;
+        }
+
+        // Then use the interface to define hoverStates
+        const hoverStates = ref<HoverStates>({});
 
         // Inside the init function or where you fetch the table data
-        const initHoverStates = (rows) => {
-            hoverStates.value = rows.reduce((acc, row) => {
+        const initHoverStates = (rows: any[]) => {
+            hoverStates.value = rows.reduce((acc: { [x: string]: boolean; }, row: { id: string | number; }) => {
                 acc[row.id] = false;
                 return acc;
             }, {});
         };
 
-        onMounted(async () => {
-            await init();
-            initHoverStates(tableData.value); // Pass the fetched table data
-        });
-
-        searchBaseData.value.offset =
-            (searchFormInitData.value.page - 1) * searchFormInitData.value.pageSize;
-        searchBaseData.value.size = searchFormInitData.value.pageSize;
-
-        const tableColumn = [
+        const tableColumn: TableColumn[] = [
             { name: 'id', align: 'center', label: '總代名稱', field: 'id', sortable: true },
             { name: 'category', align: 'left', label: '代理帳號', field: 'category', sortable: true },
             { name: 'game', align: 'left', label: '代理名稱', field: 'game', sortable: true },
             { name: 'count', align: 'center', label: '網站名稱', field: 'count', sortable: true },
-            { name: 'personnel_switch', align: 'center', label: '前端網址', field: 'personnel_switch', sortable: false },
-            { name: 'route_switch', align: 'center', label: '前端啟/停用', field: 'route_switch', sortable: false },
-            { name: 'route_switch', align: 'center', label: '代理端啟/停用', field: 'route_switch', sortable: false },
-            { name: 'actions', align: 'left', label: '功能', field: 'actions', sortable: false },
-            // Add additional fields as necessary
+            { name: 'personnel_switch', align: 'center', label: '前端網址', field: 'personnel_switch', dataType: 'switch', sortable: false },
+            { name: 'route_switch', align: 'center', label: '前端啟/停用', field: 'route_switch', dataType: 'switch', sortable: false },
+            { name: 'route_switch2', align: 'center', label: '代理端啟/停用', field: 'route_switch2', dataType: 'switch', sortable: false },
+            { name: 'actions', align: 'left', label: '功能', field: 'actions', sortable: false, dataType: 'custom', width: '80px' },
         ];
 
 
-        // 初始化資料
-        const init = async () => {
-            await search(searchBaseData.value);
-            // await getPlatformDropdownList().then(res => platformDropdownList.value = res.data)
-            // await getMemberTagDropdownList().then(res => labelListDropdownList.value = res.data)
-        };
-
-
-
-        const toggleStatus = (row, key) => {
-            row[key] = !row[key];
-            // After updating the status, you might want to emit an event or call an API to sync with the backend
-            // this.$emit('status-changed', { row, [key]: row[key] });
-            // Or call your API service here
-        };
-
-
-        const fetch = () => {
-            search(searchBaseData.value);
-        };
-
-        onMounted(async () => {
-            await init();
-        });
-
-        watch(
-            () => searchFormInitData,
-            () => {
-                addSearchCondition(searchFormInitData.value);
+        const searchColumn: SearchColumn[] = [
+            {
+                name: 'product_type',
+                label: '產品類型',
+                field: 'product_type',
+                align: 'center',
+                inputType: 'select',
+                options: ['CNY', 'USD', 'TNY']
             },
             {
-                deep: true,
-                immediate: true,
+                name: 'product',
+                label: '產品',
+                field: 'product',
+                align: 'center',
+                inputType: 'select',
+                options: ['Slot', 'Bbin', 'Cq9']
+            },
+            {
+                name: 'name',
+                label: '遊戲名稱',
+                field: 'keyword',
+                align: 'center',
+                inputType: 'text',
+            },
+            {
+                name: 'contact',
+                label: '關鍵字',
+                field: 'contact',
+                align: 'center',
+                inputType: 'text',
             }
-        );
+        ];
 
-        watch(
-            () => searchBaseData.value.page,
-            (newPage) => {
-                searchBaseData.value.offset =
-                    (newPage - 1) * searchFormInitData.value.pageSize;
-                search(searchBaseData.value);
-            }
-        );
 
-        watch(
-            () => searchBaseData.value.pageSize,
-            (newSize) => {
-                searchBaseData.value.page = 1;
-                searchBaseData.value.size = newSize;
-                search(searchBaseData.value);
-            }
-        );
+        // Create a function that fetches data
+        const fetchDataFunction = (params: { offset: number; limit: number }) => {
+            const data = generateMockData(100, tableColumn);
+            return Promise.resolve({
+                results: data.slice(params.offset, params.offset + params.limit),
+                total: data.length
+            });
+        };
 
-        return {
-            search,
-            hoverStates,
-            fetch,
-            spinShow,
-            searchBaseData,
-            tableColumn,
+
+
+        const {
+            loading,
             tableData,
+            currentPage,
+            currentPageSize,
             totalSize,
-            searchFormInitData,
-            toggleStatus,
+            fetchTableData
+        } = useTable(fetchDataFunction);
+
+        fetchTableData().then(() => {
+            initHoverStates(tableData.value);
+        });
+        return {
+            loading,
+            tableData,
+            tableColumn,
+            currentPage,
+            currentPageSize,
+            totalSize,
+            show,
+            searchColumn,
+            hoverStates,
+            fetchTableData,
+            openActionDialog,
+            handleSelectedRows,
+            initHoverStates
         };
     },
 });
 </script>
-
-<style lang="scss" scoped>
-/* ... existing styles ... */
-
-::v-deep(.q-field--dense .q-field__label) {
-    font-size: 14px;
-    top: 10px !important;
-}
-
-
+  
+<style>
 .label {
     margin-right: 1vw;
 }
@@ -223,14 +167,18 @@ export default defineComponent({
     border: unset;
 }
 
-.q-btn {
-    transition: opacity 1s ease-in-out;
-    opacity: 1;
-    /* Default state with full opacity */
+.date-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.q-btn:hover {
-    opacity: 0.5;
-    /* Half transparent when hovered */
+.justify-end {
+    justify-content: flex-end !important;
+}
+
+.btn {
+    margin: 0px 4px !important;
 }
 </style>
+  

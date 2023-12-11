@@ -10,13 +10,19 @@
                                 <template v-for="column in props.searchColumn" :key="column.name">
                                     <!-- Render q-select if inputType is 'select' -->
                                     <div>
-                                        <q-select v-if="column.inputType === 'select'" :key="`${column.field}-select`" v-model="searchFormInitData[column.field]" :options="column.options" :label="column.label" dense outlined class="input" />
+                                        <q-select v-if="column.inputType === 'select'" :key="`${column.field}-select`"
+                                            v-model="searchFormInitData[column.field]" :options="column.options"
+                                            :label="column.label" dense outlined class="input" />
 
 
-                                        <date-range-selector v-else-if="column.inputType === 'range'" :key="`${column.field}-range`" v-model="searchFormInitData[column.field]" @input="handleDateRangeInput($event)"></date-range-selector>
+                                        <date-range-selector v-else-if="column.inputType === 'range'"
+                                            :key="`${column.field}-range`" v-model="searchFormInitData[column.field]"
+                                            @input="handleDateRangeInput($event)"></date-range-selector>
 
                                         <!-- Render q-input if inputType is 'text', 'number', or 'date' -->
-                                        <q-input v-else :key="`${column.field}-input`" v-model="searchFormInitData[column.field]" :label="column.label" :type="column.inputType" dense outlined class="input" />
+                                        <q-input v-else :key="`${column.field}-input`"
+                                            v-model="searchFormInitData[column.field]" :label="column.label"
+                                            :type="column.inputType" dense outlined class="input" />
                                     </div>
 
                                 </template>
@@ -44,12 +50,15 @@
             </q-form>
         </q-card-section>
         <q-card-section>
-            <q-table square hide-bottom v-model:pagination="initialPagination" :rows="tableData" :loading="loading" :columns="props.tableColumn" row-key="name" :filter="filter">
+            <q-table square hide-bottom v-model:pagination="initialPagination" :rows="tableData" :loading="loading"
+                :columns="props.tableColumn" row-key="name" :filter="filter"
+                :selection="isMultiselect ? 'multiple' : 'none'" v-model:selected="selectedRows">
                 <template v-slot:loading>
                     <q-inner-loading showing color="primary" />
                 </template>
 
-                <template v-for="(col, index) in props.tableColumn" v-slot:[`body-cell-${col.name}`]="props" :key="col.name">
+                <template v-for="(col, index) in props.tableColumn" v-slot:[`body-cell-${col.name}`]="props"
+                    :key="col.name">
                     <q-td :style="{ width: col.width }">
 
                         <template v-if="col.dataType === 'string'">
@@ -87,10 +96,12 @@
         <q-card-actions class="q-pa-md table-pagination">
             <div class="float-left-pagination">
                 {{ `共${totalSize}条` }}
-                <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize" :options="pageSizeOption" class="float-right" label="条/页" />
+                <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize"
+                    :options="pageSizeOption" label="条/页" class="my-custom-select" />
             </div>
             <div class="float-right-pagination">
-                <q-pagination :modelValue="page" @update:modelValue="updatePage" :min="1" :max="maxPages" :max-pages="6" direction-links outline />
+                <q-pagination :modelValue="page" @update:modelValue="updatePage" :min="1" :max="maxPages" :max-pages="6"
+                    direction-links outline />
             </div>
         </q-card-actions>
     </q-card>
@@ -103,6 +114,7 @@ import DateRangeSelector from 'components/SharedComponents/DateRangeSelector.vue
 
 const props = withDefaults(defineProps<{
     isAddbutton: boolean;
+    isMultiselect: boolean;
     loading: boolean;
     tableData: any[];
     tableColumn: TableColumn[];
@@ -113,6 +125,7 @@ const props = withDefaults(defineProps<{
 }>(), {
     loading: false,
     isAddbutton: false,
+    isMultiselect: false,
     tableData: () => [],
     tableColumn: () => [],
     searchColumn: () => [],
@@ -125,6 +138,7 @@ const visible = ref(true)
 const toggleVisibility = () => {
     visible.value = !visible.value
 }
+const selectedRows = ref([]);
 
 const openActionDialog = () => {
     emits('open:dialog');
@@ -134,6 +148,7 @@ const emits = defineEmits([
     'update:page',
     'update:pageSize',
     'open:dialog',
+    'update:selected'
 ]);
 
 const pageSizeOption = [5, 10, 20, 50, 100];
@@ -156,16 +171,15 @@ const updatePage = (num: number) => {
     emits('update:page', num);
 };
 
+watch(selectedRows, (newSelectedRows) => {
+    emits('update:selected', newSelectedRows);
+});
 
 
 const searchFormInitData: SearchFormData = reactive({});
 
 // Initialize searchFormInitData with default values based on searchColumn
-props.searchColumn.forEach((column) => {
-    if (column.searchable) {
-        searchFormInitData[column.field] = ''; // Or any default value you prefer
-    }
-});
+
 
 const handleDateRangeInput = (num: any) => {
 

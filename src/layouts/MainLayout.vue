@@ -41,7 +41,7 @@
           </q-btn>
         </div>
       </q-toolbar>
-      <q-tabs v-model="tabModel" class="tab-header">
+      <q-tabs v-model="tabModel" class="tab-header" style="padding-left: 2.3em;">
         <q-tab v-for="child in childRoutes" :key="child.path" :label="child.meta.breadcrumb[1].name"
           :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
       </q-tabs>
@@ -71,7 +71,7 @@
           </q-expansion-item> -->
           <q-item :to="menuItem.to" clickable v-ripple active-class="q-item-no-link-highlighting">
             <q-item-section avatar>
-              <q-icon :name="menuItem.icon" />
+              <q-icon :name="menuItem.icon" class="side-menu-icon" />
             </q-item-section>
             <q-item-section>
               <q-item-label>{{ menuItem.label }}</q-item-label>
@@ -284,6 +284,7 @@ export default defineComponent({
 
 .active-tab {
   border-bottom: 4px solid white;
+  opacity: 1;
 
   >div>div {
     font-weight: bold;
@@ -296,8 +297,7 @@ export default defineComponent({
 }
 
 .q-tab__label {
-  height: 12px !important;
-  font-size: 12px;
+  height: 20px !important;
   color: #e5e5e5;
 }
 
