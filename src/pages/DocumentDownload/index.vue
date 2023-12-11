@@ -11,20 +11,26 @@
 
       <template v-slot:body-cell-actions="props">
         <q-td :props="props">
-          <div class="q-gutter-sm transition-button">
-            <q-btn color="green">
-              編輯
-            </q-btn>
-          </div>
+          <q-item>
+            <q-item-section>
+              <q-btn color="secondary" label="編輯" @click="openActionDialog" />
+            </q-item-section>
+            <q-item-section>
+              <q-btn color="white" text-color="primary" label="下載" @click="openDownloadDialog" />
+            </q-item-section>
+            <q-item-section>
+              <q-btn color="red" label="刪除" @click="openDeleteDialog" />
+            </q-item-section>
+          </q-item>
         </q-td>
       </template>
 
     </table-shared>
 
+    <ActionDialog v-model="openAction" />
+    <DownloadDialog v-model="openDownload" />
+    <DeleteDialog v-model="openDelete" />
 
-    <q-dialog v-model="show">
-
-    </q-dialog>
   </div>
 </template>
 
@@ -34,24 +40,58 @@ import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
 import { TableColumn, SearchColumn } from 'src/interface/common';
-
+import ActionDialog from '/src/pages/DocumentDownload/components/ActionDialog.vue'
+import DownloadDialog from '/src/pages/DocumentDownload/components/DownloadDialog.vue'
+import DeleteDialog from '/src/pages/DocumentDownload/components/DeleteDialog.vue'
 
 export default defineComponent({
   components: {
     TableShared,
+    ActionDialog,
+    DownloadDialog,
+    DeleteDialog,
   },
   setup() {
 
     const show = ref(false)
-    const openActionDialog = () => {
-      show.value = true
-    }
 
     const handleSelectedRows = (selectedRows: any) => {
       console.log(selectedRows);
     }
+    const openAction = ref(false)
+    const openDownload = ref(false)
+    const openDelete = ref(false)
+    const data = ref([])
+    const openActionDialog = () => {
+      openAction.value = true
+    }
+    const openDownloadDialog = () => {
+      openDownload.value = true
+    }
+    const openDeleteDialog = () => {
+      openDelete.value = true
+    }
+    const draggedIndex = ref(null);
 
-
+    const dragStart = (index: any) => {
+      console.log('dragStart', index);
+      draggedIndex.value = index;
+    }
+    const allowDrop = (event: { preventDefault: () => void; }) => {
+      console.log('allowDrop');
+      event.preventDefault();
+    }
+    const drop = (targetIndex: any) => {
+      console.log(targetIndex, 'drop');
+      // const draggedItem = data.value[draggedIndex.value];
+      // data.value.splice(draggedIndex.value, 1);
+      // data.value.splice(targetIndex, 0, draggedItem);
+      console.log(data.value, 'data');
+    }
+    const isDragOver = (index: null) => {
+      console.log(index, 'index')
+      return draggedIndex.value === index;
+    };
     interface HoverStates {
       [key: string]: boolean;
     }
@@ -75,7 +115,7 @@ export default defineComponent({
       { name: 'CreatedTime', label: '建立時間', field: 'CreatedTime', sortable: false, align: 'center', dataType: 'date' },
       { name: 'Time', label: '顯示時間', field: 'Time', sortable: false, align: 'center', dataType: 'date' },
       { name: 'Enable_disable', label: '啟/停用', field: 'Enable_disable', sortable: false, align: 'center', dataType: 'switch' },
-      { name: 'Action', label: '功能', field: 'Action', sortable: false, align: 'center', dataType: 'custom' },
+      { name: 'actions', label: '功能', field: 'actions', sortable: false, align: 'center', dataType: 'custom' },
     ];
 
     const searchColumn: SearchColumn[] = [
@@ -153,36 +193,71 @@ export default defineComponent({
       show,
       searchColumn,
       hoverStates,
+      draggedIndex,
+      dragStart,
+      allowDrop,
+      drop,
+      isDragOver,
       fetchTableData,
+      openAction,
       openActionDialog,
       handleSelectedRows,
-      initHoverStates
+      initHoverStates,
+      openDownload,
+      openDownloadDialog,
+      openDelete,
+      openDeleteDialog
     };
   },
 });
 </script>
 
-<style>
+<style lang="scss" scoped>
+::v-deep(.q-field__control) {
+  height: 40px;
+  align-items: center;
+}
+
+::v-deep(.q-field__label) {
+  top: 0.7vw;
+  font-size: 14px;
+}
+
 .label {
   margin-right: 1vw;
 }
 
-.q-card.q-card--bordered.no-shadow {
-  background: unset;
-  border: unset;
+.table-pagination {
+  ::v-deep(.q-field__control) {
+    width: 100px;
+  }
+
+  span {
+    margin: 0 1vw;
+  }
 }
 
-.date-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.btn-search {
+  background-color: #652DCC !important;
+  border-radius: 10px;
 }
 
-.justify-end {
-  justify-content: flex-end !important;
-}
+::v-deep(.q-table) {
+  thead {
+    background-color: #0d0df8 !important;
+    color: #fff;
+  }
 
-.btn {
-  margin: 0px 4px !important;
+  tbody {
+    tr {
+      &:nth-child(even) {
+        background-color: #EAEBF0 !important;
+      }
+
+      &:hover {
+        background-color: #c1caff !important;
+      }
+    }
+  }
 }
 </style>
