@@ -87,9 +87,9 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 
 .search-area .first-item {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(8, 1fr);
     width: 90%;
-    gap: 20px;
+    gap: 2rem;
 }
 
 .search-area .second-item {
@@ -113,7 +113,7 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 // Hide search button area
 .visible-area {
     display: flex;
-    justify-content: end;
+    justify-content: flex-end;
     align-items: center;
     color: #555555;
     cursor: pointer;
@@ -126,7 +126,7 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 // Create modal button area
 .button-area {
     display: flex;
-    justify-content: end;
+    justify-content: start;
     gap: 8px;
 }
 
@@ -198,7 +198,7 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 }
 
 a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focusable.q-hoverable {
-    padding: 15px 20px;
+    padding: 12px 20px;
 }
 
 .q-expansion-item--expanded {
@@ -233,7 +233,7 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
 }
 
 .q-table thead tr {
-    height: 30px !important;
+    height: 40px !important;
     padding: 5px 12px !important;
     text-align: center;
 }
@@ -242,6 +242,10 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
     height: 40px !important;
     padding: 5px 12px !important;
     text-align: center;
+}
+
+.q-field--dense .q-field__label {
+    margin-top: -4px !important;
 }
 
 .q-table__container .q-table tbody tr td:not(:last-child) {
@@ -276,7 +280,7 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
 
 .flex-end {
     display: flex;
-    justify-content: end;
+    justify-content: flex-end;
     align-items: center;
 }
 
@@ -297,4 +301,44 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
+}
+
+
+.my-custom-select .q-field__control {
+    display: flex;
+    align-items: center;
+}
+
+.my-custom-select>div>div>div {
+    padding-top: 0px !important;
+
+    >div {
+        font-size: 15px !important;
+    }
+}
+
+.my-custom-select .q-field__label {
+    position: absolute;
+    transform: none !important;
+    padding-left: 20px;
+}
+
+.my-custom-select .q-field__inner {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+}
+
+.my-custom-select .q-select__input,
+.my-custom-select .q-field__native {
+    flex-grow: 1;
+}
+
+.q-date__header {
+    background-color: #652DCC !important;
+}
+
+div:has(.side-menu-icon) {
+    align-content: flex-end !important;
+    margin-right: -0.5em;
 }

@@ -38,7 +38,8 @@
                 </template>
                 <template v-slot:body-cell-permissionContent="props">
                     <q-td :props="props">
-                        <q-btn @click="openPermissionDialog" color="primary" :label="props.row.permissionContent" size="12px" />
+                        <q-btn @click="openPermissionDialog" color="primary" :label="props.row.permissionContent"
+                            size="12px" />
                     </q-td>
                 </template>
                 <template v-slot:body-cell-accountStatus="props">
@@ -55,7 +56,8 @@
                 <template v-slot:body-cell-Action="props">
                     <q-td :props="props">
                         <div class="action-area">
-                            <q-btn flat round v-if="props.row.authstatue == 0" @click="openConfirmAuthDialog" icon="lock_outline" size="sm" />
+                            <q-btn flat round v-if="props.row.authstatue == 0" @click="openConfirmAuthDialog"
+                                icon="lock_outline" size="sm" />
                             <q-btn v-else flat round @click="openConfirmAuthDialog" icon="no_encryption" size="sm" />
                             <q-btn flat round @click="openEditAccountDialog" icon="edit" size="sm" />
                             <q-btn flat round @click="openConfirmAuthDialog" icon="content_copy" size="sm" />
@@ -91,7 +93,8 @@
                                     <div class="flex-column custom-box">
                                         <div class="q-mb-sm header">
                                             <div class="label">帳號管理</div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options1" class="flex" color="cyan">
+                                            <q-option-group v-model="group" type="checkbox" :options="options1" class="flex"
+                                                color="cyan">
                                                 <template v-slot:label="opt">
                                                     <span class="q-gutter-none q-pa-none">{{ opt.label }}</span>
                                                 </template>
@@ -99,7 +102,8 @@
                                         </div>
                                         <div class="q-mb-sm">
                                             <div class="label black">總代帳號管理</div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options1" class="flex">
+                                            <q-option-group v-model="group" type="checkbox" :options="options1"
+                                                class="flex">
                                                 <template v-slot:label="opt">
                                                     <span>{{ opt.label }}</span>
                                                 </template>
@@ -107,7 +111,8 @@
                                         </div>
                                         <div class="q-mb-sm">
                                             <div class="label black">權限設定</div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options1" class="flex">
+                                            <q-option-group v-model="group" type="checkbox" :options="options1"
+                                                class="flex">
                                                 <template v-slot:label="opt">
                                                     <span>{{ opt.label }}</span>
                                                 </template>
@@ -115,7 +120,8 @@
                                         </div>
                                         <div class="q-mb-sm">
                                             <div class="label black">操作紀錄 </div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options1" class="flex">
+                                            <q-option-group v-model="group" type="checkbox" :options="options1"
+                                                class="flex">
                                                 <template v-slot:label="opt">
                                                     <span>{{ opt.label }}</span>
                                                 </template>
@@ -126,7 +132,8 @@
                                     <div class="flex-column custom-box">
                                         <div class="q-mb-sm header">
                                             <div class="label">統計報表</div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options2" class="flex" color="cyan">
+                                            <q-option-group v-model="group" type="checkbox" :options="options2" class="flex"
+                                                color="cyan">
                                                 <template v-slot:label="opt">
                                                     <span class="q-gutter-none q-pa-none">{{ opt.label }}</span>
                                                 </template>
@@ -134,7 +141,8 @@
                                         </div>
                                         <div class="q-mb-sm">
                                             <div class="label black">現金報表</div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options2" class="flex">
+                                            <q-option-group v-model="group" type="checkbox" :options="options2"
+                                                class="flex">
                                                 <template v-slot:label="opt">
                                                     <span>{{ opt.label }}</span>
                                                 </template>
@@ -142,7 +150,8 @@
                                         </div>
                                         <div class="q-mb-sm">
                                             <div class="label black">投注報表</div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options2" class="flex">
+                                            <q-option-group v-model="group" type="checkbox" :options="options2"
+                                                class="flex">
                                                 <template v-slot:label="opt">
                                                     <span>{{ opt.label }}</span>
                                                 </template>
@@ -150,7 +159,8 @@
                                         </div>
                                         <div class="q-mb-sm">
                                             <div class="label black">用戶報表</div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options2" class="flex">
+                                            <q-option-group v-model="group" type="checkbox" :options="options2"
+                                                class="flex">
                                                 <template v-slot:label="opt">
                                                     <span>{{ opt.label }}</span>
                                                 </template>
@@ -163,7 +173,8 @@
                                     <div class="flex-column custom-box">
                                         <div class="q-mb-sm header">
                                             <div class="label">代理管理</div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options1" class="flex" color="cyan">
+                                            <q-option-group v-model="group" type="checkbox" :options="options1" class="flex"
+                                                color="cyan">
                                                 <template v-slot:label="opt">
                                                     <span class="q-gutter-none q-pa-none">{{ opt.label }}</span>
                                                 </template>
@@ -171,7 +182,8 @@
                                         </div>
                                         <div class="q-mb-sm">
                                             <div class="label black">代理帳號管理</div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options1" class="flex">
+                                            <q-option-group v-model="group" type="checkbox" :options="options1"
+                                                class="flex">
                                                 <template v-slot:label="opt">
                                                     <span>{{ opt.label }}</span>
                                                 </template>
@@ -182,7 +194,8 @@
                                     <div class="flex-column custom-box">
                                         <div class="q-mb-sm header">
                                             <div class="label">公告管理</div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options2" class="flex" color="cyan">
+                                            <q-option-group v-model="group" type="checkbox" :options="options2" class="flex"
+                                                color="cyan">
                                                 <template v-slot:label="opt">
                                                     <span class="q-gutter-none q-pa-none">{{ opt.label }}</span>
                                                 </template>
@@ -190,7 +203,8 @@
                                         </div>
                                         <div class="q-mb-sm">
                                             <div class="label black">最新公告</div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options2" class="flex">
+                                            <q-option-group v-model="group" type="checkbox" :options="options2"
+                                                class="flex">
                                                 <template v-slot:label="opt">
                                                     <span>{{ opt.label }}</span>
                                                 </template>
@@ -203,7 +217,8 @@
                                     <div class="flex-column custom-box">
                                         <div class="q-mb-sm header">
                                             <div class="label">文檔下載</div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options1" class="flex" color="cyan">
+                                            <q-option-group v-model="group" type="checkbox" :options="options1" class="flex"
+                                                color="cyan">
                                                 <template v-slot:label="opt">
                                                     <span class="q-gutter-none q-pa-none">{{ opt.label }}</span>
                                                 </template>
@@ -211,7 +226,8 @@
                                         </div>
                                         <div class="q-mb-sm">
                                             <div class="label black">文檔下載</div>
-                                            <q-option-group v-model="group" type="checkbox" :options="options1" class="flex">
+                                            <q-option-group v-model="group" type="checkbox" :options="options1"
+                                                class="flex">
                                                 <template v-slot:label="opt">
                                                     <span>{{ opt.label }}</span>
                                                 </template>
@@ -265,7 +281,8 @@
                 <q-form class="q-px-lg">
                     <div class="q-mb-md">
                         <div class="label q-mb-xs">掃描二維碼</div>
-                        <q-img src="https://cdn.quasar.dev/img/chicken-salad.jpg" style="width: 100%; border-radius: 4px;" />
+                        <q-img src="https://cdn.quasar.dev/img/chicken-salad.jpg"
+                            style="width: 100%; border-radius: 4px;" />
                     </div>
                     <div class="q-mb-md">
                         <div class="label q-mb-xs">輸入動態碼</div>
@@ -289,6 +306,7 @@
 import { ref, reactive } from 'vue';
 import PermissionDialog from './components/PermissionDialog.vue';
 import ListPagination from 'src/components/paginations/ListPagination.vue';
+import { TableColumn } from 'src/interface/common';
 
 const openEdit = ref(false);
 const openConfirm = ref(false);
@@ -318,7 +336,7 @@ const tableData = reactive([
     },
 ]);
 
-const tableColumn = [
+const tableColumn: TableColumn[] = [
     { name: 'no', label: 'No.', field: 'no', sortable: false, align: 'center' },
     {
         name: 'account',
@@ -370,9 +388,9 @@ const options2 = ref([
     { value: '2', label: '編輯' },
 ]);
 
-const options3 = ref([
-    { value: '1', label: '查看' },
-]);
+// const options3 = ref([
+//     { value: '1', label: '查看' },
+// ]);
 
 const visible = ref(true)
 
@@ -392,9 +410,9 @@ const openPermissionDialog = () => {
     openPermission.value = true;
 }
 
-const openAuthDialog = () => {
-    openAuthDialog.value = true;
-}
+// const openAuthDialog = () => {
+//     openAuthDialog.value = true;
+// }
 </script>
 
 <style scoped>
