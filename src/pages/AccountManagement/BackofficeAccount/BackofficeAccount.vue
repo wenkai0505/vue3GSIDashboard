@@ -1,77 +1,38 @@
+<!-- eslint-disable vue/multi-word-component-names -->
+<!-- eslint-disable vue/no-deprecated-v-bind-sync -->
 <template>
-    <q-page padding>
-        <q-slide-transition>
-            <div class="search-container q-mb-md" v-if="visible">
-                <div class="search-area">
-                    <div class="first-item">
-                        <q-input class="input" v-model="form.type" label="帳號" dense outlined />
-                        <q-select class="input" v-model="form.type" :options="['All', '停', '啟用']" label="请选择" dense outlined />
-                        <q-input class="input" v-model="form.type" outlined dense :options="['All', '已凍結', '未凍結']" label="狀態" />
-                        <q-input class="input" v-model="form.type" outlined dense label="權限等級" />
-                        <q-input class="input" v-model="form.type" outlined dense label="名稱" />
-                        <q-input class="input" v-model="form.type" outlined dense label="手機" />
-                        <q-input class="input" v-model="form.type" outlined dense label="Email" />
+    <div>
+        <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData"
+            :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize"
+            :isMultiselect="false" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event"
+            @update:selected="handleSelectedRows" @open:dialog="openEditAccountDialog">
+
+            <template v-slot:body-cell-accountStatus="props">
+                <q-td :props="props">
+                    <q-toggle v-model="props.row.accountStatus" color="green" />
+                </q-td>
+            </template>
+            <template v-slot:body-cell-status="props">
+                <q-td :props="props">
+                    <q-btn v-if="props.row.accountStatus == 0" color="primary" label="未凍結" size="12px" />
+                    <q-btn size="12px" v-else color="grey" glossy label="已凍結" />
+                </q-td>
+            </template>
+
+            <template v-slot:body-cell-actions="props">
+                <q-td :props="props">
+                    <div class="action-area">
+                        <q-btn flat round v-if="props.row.authstatue == 0" @click="openConfirmAuthDialog"
+                            icon="lock_outline" size="sm" />
+                        <q-btn v-else flat round @click="openConfirmAuthDialog" icon="no_encryption" size="sm" />
+                        <q-btn flat round @click="openEditAccountDialog" icon="edit" size="sm" />
+                        <q-btn flat round @click="openConfirmAuthDialog" icon="delete" size="sm" />
                     </div>
-                    <div class="second-item">
-                        <q-btn class="button" color="purple">查詢</q-btn>
-                    </div>
-                </div>
-            </div>
-        </q-slide-transition>
+                </q-td>
+            </template>
 
-        <div class="visible-area q-mb-md">
-            <div @click="toggleVisibility" v-if="visible">
-                隱藏
-                <q-icon class="icon" name="keyboard_arrow_down" />
-            </div>
-            <div @click="toggleVisibility" v-else>
-                顯示
-                <q-icon class="icon" name="keyboard_arrow_down" />
-            </div>
-        </div>
+        </table-shared>
 
-        <div class="button-area q-mb-md">
-            <q-btn @click="openEditAccountDialog" color="secondary">新增</q-btn>
-        </div>
-
-        <q-card-section class="q-pa-none">
-            <q-table :rows="tableData" :columns="tableColumn" hide-bottom separator="cell" class="no-shadow">
-                <template v-slot:body-cell-account="props">
-                    <q-td :props="props">
-                        <a class="nameEdit" @click="openEditAccountDialog">{{ props.row.account
-                        }}</a>
-
-                    </q-td>
-                </template>
-                <template v-slot:body-cell-permissionContent="props">
-                    <q-td :props="props">
-                        <q-btn @click="openPermissionDialog" color="primary" :label="props.row.permissionContent" size="12px" />
-                    </q-td>
-                </template>
-                <template v-slot:body-cell-accountStatus="props">
-                    <q-td :props="props">
-                        <q-toggle v-model="props.row.accountStatus" color="green" />
-                    </q-td>
-                </template>
-                <template v-slot:body-cell-statue="props">
-                    <q-td :props="props">
-                        <q-btn v-if="props.row.accountStatus == 0" color="primary" label="未凍結" size="12px" />
-                        <q-btn size="12px" v-else color="grey" glossy label="已凍結" />
-                    </q-td>
-                </template>
-                <template v-slot:body-cell-Action="props">
-                    <q-td :props="props">
-                        <div class="action-area">
-                            <q-btn flat round v-if="props.row.authstatue == 0" @click="openConfirmAuthDialog" icon="lock_outline" size="sm" />
-                            <q-btn v-else flat round @click="openConfirmAuthDialog" icon="no_encryption" size="sm" />
-                            <q-btn flat round @click="openEditAccountDialog" icon="edit" size="sm" />
-                            <q-btn flat round @click="openConfirmAuthDialog" icon="delete" size="sm" />
-                        </div>
-
-                    </q-td>
-                </template>
-            </q-table>
-        </q-card-section>
 
         <q-dialog v-model="openEdit">
             <q-card class="custom-modal">
@@ -213,155 +174,217 @@
             </q-card>
         </q-dialog>
 
-        <q-dialog v-model="openAuth">
-            <q-card class="custom-modal" style="width: 350px">
-                <div class="title text-h6 q-px-lg q-py-md">新增/編輯帳號</div>
 
-                <q-form class="q-px-lg">
-                    <div class="q-mb-md">
-                        <div class="label q-mb-xs">掃描二維碼</div>
-                        <q-img src="https://cdn.quasar.dev/img/chicken-salad.jpg" style="width: 100%; border-radius: 4px;" />
-                    </div>
-                    <div class="q-mb-md">
-                        <div class="label q-mb-xs">輸入動態碼</div>
-                        <q-input outlined v-model="form.type" label="帳號" />
-                    </div>
-                </q-form>
-
-                <div class="button-grid q-px-lg q-py-md">
-                    <q-btn label="確定" class="button-submit col-5" v-close-popup />
-                    <q-btn outline label="取消" class="button-cancel col-5" v-close-popup />
-                </div>
-            </q-card>
-        </q-dialog>
-        <PermissionDialog v-model="openPermission" />
-        <ListPagination />
-
-    </q-page>
+    </div>
 </template>
+  
+<script lang="ts">
+import { defineComponent, ref } from 'vue';
+import TableShared from 'src/components/tables/TableShared.vue';
+import useTable from 'src/hook/useTable';
+import { generateMockData } from 'src/hook/mockData';
+import { TableColumn, SearchColumn } from 'src/interface/common';
 
-<script lang="ts" setup>
-import { ref, reactive } from 'vue';
-import PermissionDialog from './components/PermissionDialog.vue';
-import ListPagination from 'src/components/paginations/ListPagination.vue';
 
-const openEdit = ref(false);
-const openConfirm = ref(false);
-const openPermission = ref(false);
-const openAuth = ref(false);
+export default defineComponent({
+    components: {
+        TableShared,
+    },
+    setup() {
 
-const form = ref({
-    type: '',
+        const openEdit = ref(false);
+        const openConfirm = ref(false);
+        const openPermission = ref(false);
+
+        const form = ref({
+            type: '',
+        });
+
+        const handleSelectedRows = (selectedRows: any) => {
+            console.log(selectedRows);
+        }
+
+
+        interface HoverStates {
+            [key: string]: boolean;
+        }
+
+        // Then use the interface to define hoverStates
+        const hoverStates = ref<HoverStates>({});
+
+        // Inside the init function or where you fetch the table data
+        const initHoverStates = (rows: any[]) => {
+            hoverStates.value = rows.reduce((acc: { [x: string]: boolean; }, row: { id: string | number; }) => {
+                acc[row.id] = false;
+                return acc;
+            }, {});
+        };
+
+        const tableColumn: TableColumn[] = [
+            { name: 'no', label: 'No.', field: 'no', sortable: false, align: 'center' },
+            {
+                name: 'account',
+                label: '帳號',
+                field: 'account',
+                sortable: false,
+                align: 'center',
+            },
+            {
+                name: 'username',
+                label: '名稱',
+                field: 'username',
+                sortable: false,
+                align: 'center',
+            },
+            {
+                name: 'regtime',
+                label: '新增時間',
+                field: 'regtime',
+                sortable: false,
+                align: 'center',
+            },
+            {
+                name: 'level',
+                label: '權限等級',
+                field: 'level',
+                sortable: false,
+                align: 'center',
+            },
+            {
+                name: 'permissionContent',
+                label: '權限內容',
+                field: 'permissionContent',
+                sortable: false,
+                align: 'center',
+            },
+            {
+                name: 'accountStatus',
+                label: '啟/停用',
+                field: 'accountStatus',
+                sortable: false,
+                align: 'center',
+                dataType: 'custom'
+            },
+            {
+                name: 'status',
+                label: '狀態',
+                field: 'status',
+                sortable: false,
+                align: 'center',
+                dataType: 'custom'
+            },
+            {
+                name: 'actions',
+                label: '功能',
+                field: 'actions',
+                sortable: false,
+                align: 'center',
+                dataType: 'custom'
+            },
+        ];
+
+        const searchColumn: SearchColumn[] = [
+            {
+                name: 'product_type',
+                label: '類型',
+                field: 'product_type',
+                align: 'center',
+                inputType: 'select',
+                options: ['CNY', 'USD', 'TNY']
+            },
+            {
+                name: 'product',
+                label: '對象',
+                field: 'product',
+                align: 'center',
+                inputType: 'text',
+            },
+            {
+                name: 'contact',
+                label: '關鍵字',
+                field: 'contact',
+                align: 'center',
+                inputType: 'text',
+            },
+            {
+                name: 'product',
+                label: '停/啟用',
+                field: 'product',
+                align: 'center',
+                inputType: 'select',
+                options: ['Slot', 'Bbin', 'Cq9']
+            },
+            {
+                name: 'date',
+                label: '日期',
+                field: 'date',
+                align: 'center',
+                inputType: 'range',
+            }
+        ];
+
+
+        // Create a function that fetches data
+        const fetchDataFunction = (params: { offset: number; limit: number }) => {
+            const data = generateMockData(100, tableColumn);
+            return Promise.resolve({
+                results: data.slice(params.offset, params.offset + params.limit),
+                total: data.length
+            });
+        };
+
+
+
+        const {
+            loading,
+            tableData,
+            currentPage,
+            currentPageSize,
+            totalSize,
+            fetchTableData
+        } = useTable(fetchDataFunction);
+
+        fetchTableData().then(() => {
+            initHoverStates(tableData.value);
+        });
+
+
+        const openEditAccountDialog = () => {
+            openEdit.value = true;
+        }
+
+        const openConfirmAuthDialog = () => {
+            openConfirm.value = true;
+        }
+
+        const openPermissionDialog = () => {
+            openPermission.value = true;
+        }
+
+        return {
+            loading,
+            tableData,
+            tableColumn,
+            currentPage,
+            currentPageSize,
+            totalSize,
+            searchColumn,
+            hoverStates,
+            openEdit,
+            openConfirm,
+            openPermission,
+            form,
+            fetchTableData,
+            handleSelectedRows,
+            initHoverStates,
+            openEditAccountDialog,
+            openConfirmAuthDialog,
+            openPermissionDialog
+        };
+    },
 });
-
-const tableData = reactive([
-    {
-        no: '1',
-        account: 'test1',
-        username: 'test',
-        regtime: '2023-01-01',
-        level: 'admin',
-        permissionContent: '15',
-        accountStatus: true,
-        statue: 1,
-        authstatue: 1,
-    },
-    {
-        no: '2',
-        account: 'test1',
-        username: 'test',
-        regtime: '2023-01-01',
-        level: 'admin',
-        permissionContent: '15',
-        accountStatus: false,
-        statue: 0,
-        authstatue: 0,
-    },
-]);
-
-const tableColumn = [
-    { name: 'no', label: 'No.', field: 'no', sortable: false, align: 'center' },
-    {
-        name: 'account',
-        label: '帳號',
-        field: 'account',
-        sortable: false,
-        align: 'center',
-    },
-    {
-        name: 'username',
-        label: '名稱',
-        field: 'username',
-        sortable: false,
-        align: 'center',
-    },
-    {
-        name: 'regtime',
-        label: '新增時間',
-        field: 'regtime',
-        sortable: false,
-        align: 'center',
-    },
-    {
-        name: 'level',
-        label: '權限等級',
-        field: 'level',
-        sortable: false,
-        align: 'center',
-    },
-    {
-        name: 'permissionContent',
-        label: '權限內容',
-        field: 'permissionContent',
-        sortable: false,
-        align: 'center',
-    },
-    {
-        name: 'accountStatus',
-        label: '啟/停用',
-        field: 'accountStatus',
-        sortable: false,
-        align: 'center',
-    },
-    {
-        name: 'statue',
-        label: '狀態',
-        field: 'statue',
-        sortable: false,
-        align: 'center',
-    },
-    {
-        name: 'Action',
-        label: '功能',
-        field: 'Action',
-        sortable: false,
-        align: 'center',
-    },
-];
-
-const visible = ref(true)
-
-const toggleVisibility = () => {
-    visible.value = !visible.value
-}
-
-const openEditAccountDialog = () => {
-    openEdit.value = true;
-}
-
-const openConfirmAuthDialog = () => {
-    openConfirm.value = true;
-}
-
-const openPermissionDialog = () => {
-    openPermission.value = true;
-}
-
-const openAuthDialog = () => {
-    openAuthDialog.value = true;
-}
 </script>
-
+  
 <style scoped>
 .q-dialog__inner>div::-webkit-scrollbar {
     display: none;
@@ -475,3 +498,4 @@ const openAuthDialog = () => {
     color: #0D0DF8;
 }
 </style>
+  

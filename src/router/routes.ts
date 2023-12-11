@@ -170,7 +170,7 @@ export const routes = [
           breadcrumb: [
             { name: '首頁', link: '/' },
             { name: '金流管理', link: '/CashFlow' },
-          ],
+          ], icon: 'payments',
         },
       },
       {
@@ -180,7 +180,7 @@ export const routes = [
           breadcrumb: [
             { name: '首頁', link: '/' },
             { name: '公告管理', link: '/Announcement' },
-          ],
+          ], icon: 'campaign',
         },
       },
       {
@@ -233,7 +233,7 @@ export const routes = [
           breadcrumb: [
             { name: '首頁', link: '/' },
             { name: '文檔下載', link: '/DocumentDownload' },
-          ],
+          ], icon: 'description',
         },
       },
     ],
