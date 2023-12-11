@@ -71,7 +71,7 @@
           </q-expansion-item> -->
           <q-item :to="menuItem.to" clickable v-ripple active-class="q-item-no-link-highlighting">
             <q-item-section avatar>
-              <q-icon :name="menuItem.icon" />
+              <q-icon :name="menuItem.icon" class="side-menu-icon" />
             </q-item-section>
             <q-item-section>
               <q-item-label>{{ menuItem.label }}</q-item-label>
