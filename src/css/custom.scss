@@ -113,7 +113,7 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 // Hide search button area
 .visible-area {
     display: flex;
-    justify-content: end;
+    justify-content: flex-end;
     align-items: center;
     color: #555555;
     cursor: pointer;
@@ -276,7 +276,7 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
 
 .flex-end {
     display: flex;
-    justify-content: end;
+    justify-content: flex-end;
     align-items: center;
 }
 

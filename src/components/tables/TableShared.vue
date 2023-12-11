@@ -51,7 +51,8 @@
         </q-card-section>
         <q-card-section>
             <q-table square hide-bottom v-model:pagination="initialPagination" :rows="tableData" :loading="loading"
-                :columns="props.tableColumn" row-key="name" :filter="filter">
+                :columns="props.tableColumn" row-key="name" :filter="filter"
+                :selection="isMultiselect ? 'multiple' : 'none'" v-model:selected="selectedRows">
                 <template v-slot:loading>
                     <q-inner-loading showing color="primary" />
                 </template>
@@ -113,6 +114,7 @@ import DateRangeSelector from 'components/SharedComponents/DateRangeSelector.vue
 
 const props = withDefaults(defineProps<{
     isAddbutton: boolean;
+    isMultiselect: boolean;
     loading: boolean;
     tableData: any[];
     tableColumn: TableColumn[];
@@ -123,6 +125,7 @@ const props = withDefaults(defineProps<{
 }>(), {
     loading: false,
     isAddbutton: false,
+    isMultiselect: false,
     tableData: () => [],
     tableColumn: () => [],
     searchColumn: () => [],
@@ -135,6 +138,7 @@ const visible = ref(true)
 const toggleVisibility = () => {
     visible.value = !visible.value
 }
+const selectedRows = ref([]);
 
 const openActionDialog = () => {
     emits('open:dialog');
@@ -144,6 +148,7 @@ const emits = defineEmits([
     'update:page',
     'update:pageSize',
     'open:dialog',
+    'update:selected'
 ]);
 
 const pageSizeOption = [5, 10, 20, 50, 100];
@@ -166,16 +171,15 @@ const updatePage = (num: number) => {
     emits('update:page', num);
 };
 
+watch(selectedRows, (newSelectedRows) => {
+    emits('update:selected', newSelectedRows);
+});
 
 
 const searchFormInitData: SearchFormData = reactive({});
 
 // Initialize searchFormInitData with default values based on searchColumn
-props.searchColumn.forEach((column) => {
-    if (column.searchable) {
-        searchFormInitData[column.field] = ''; // Or any default value you prefer
-    }
-});
+
 
 const handleDateRangeInput = (num: any) => {
 

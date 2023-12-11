@@ -178,7 +178,7 @@ export default defineComponent({
 <style lang="scss" scoped>
 .visible-area {
     display: flex;
-    justify-content: end;
+    justify-content: flex-end;
     align-items: center;
     color: #555555;
     cursor: pointer;
