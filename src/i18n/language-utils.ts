@@ -1,0 +1,13 @@
+export type Language = 'en-US' | 'fr-FR' | 'es-ES' | 'zh-CN' | 'zh-TW';
+
+export interface LanguageOption {
+  label: string;
+  value: Language;
+  path: string;
+}
+
+export const availableLanguages = [
+  { label: 'English', value: 'en-US', path: '../assets/images/common/flag-en-big.png' },
+  { label: '中文（简体）', value: 'zh-CN', path: '../assets/images/common/china.png' },
+  { label: '中文（繁體）', value: 'zh-TW', path: '../assets/images/common/taiwan.png' },
+];

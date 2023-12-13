@@ -35,7 +35,7 @@
 
 <script>
 import { defineComponent, ref, reactive } from 'vue';
-import { login } from '../api/login.ts';
+// import { login } from '../api/login.ts';
 import { useQuasar } from 'quasar';
 // import { useUserInfoStore } from 'stores/userInfoStore';
 // import { useRouterStore } from 'stores/routerStore';

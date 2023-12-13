@@ -16,14 +16,12 @@
 </template>
 
 <script>
-import {defineComponent} from 'vue';
+import { defineComponent } from 'vue';
 
 export default defineComponent({
-  name: "ContactItem",
+  name: 'ContactItem',
   props: ['avatar', 'name', 'position']
 })
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

@@ -12,7 +12,8 @@
     "dev": "quasar dev",
     "build:testing": "cross-env NODE_ENV=testing quasar build",
     "build:staging": "cross-env NODE_ENV=staging quasar build",
-    "build:prod": "cross-env NODE_ENV=production quasar build"
+    "build:prod": "cross-env NODE_ENV=production quasar build",
+    "build:i18n": "node tool/i18n-generator/index.js"
   },
   "dependencies": {
     "@quasar/extras": "^1.16.4",
@@ -20,6 +21,7 @@
     "axios": "^1.2.1",
     "cross-env": "^7.0.3",
     "echarts": "^5.4.3",
+    "googleapis": "^129.0.0",
     "pinia": "^2.0.11",
     "quasar": "^2.6.0",
     "vue": "^3.0.0",

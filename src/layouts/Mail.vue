@@ -2,43 +2,21 @@
   <q-layout view="hHh lpR fFf" class="bg-grey-1">
     <q-header class="bg-white text-grey-8">
       <q-toolbar class="GNL__toolbar">
-        <q-btn
-          flat
-          dense
-          round
-          @click="$q.screen.gt.sm ? toogleMiniState() : toggleLeftDrawer()"
-          aria-label="Menu"
-          icon="menu"
-          class="q-mr-sm"
-        />
+        <q-btn flat dense round @click="$q.screen.gt.sm ? toogleMiniState() : toggleLeftDrawer()" aria-label="Menu"
+          icon="menu" class="q-mr-sm" />
 
-        <q-toolbar-title
-          v-if="$q.screen.gt.xs"
-          shrink
-          class="row items-center no-wrap"
-        >
+        <q-toolbar-title v-if="$q.screen.gt.xs" shrink class="row items-center no-wrap">
           <!--          <img src="https://cdn.quasar.dev/img/layout-gallery/logo-google.svg">-->
           Email
         </q-toolbar-title>
 
         <q-space />
 
-        <q-input
-          class="GNL__toolbar-input"
-          outlined
-          dense
-          v-model="search"
-          color="bg-grey-7 shadow-1"
-          placeholder="Search for topics, locations & sources"
-        >
+        <q-input class="GNL__toolbar-input" outlined dense v-model="search" color="bg-grey-7 shadow-1"
+          placeholder="Search for topics, locations & sources">
           <template v-slot:prepend>
             <q-icon v-if="search === ''" name="search" />
-            <q-icon
-              v-else
-              name="clear"
-              class="cursor-pointer"
-              @click="search = ''"
-            />
+            <q-icon v-else name="clear" class="cursor-pointer" @click="search = ''" />
           </template>
           <template v-slot:append>
             <q-btn flat dense round aria-label="Menu" icon="arrow_drop_down">
@@ -49,14 +27,7 @@
         <q-space />
 
         <div class="q-gutter-sm row items-center no-wrap">
-          <q-btn
-            v-if="$q.screen.gt.sm"
-            round
-            dense
-            flat
-            color="text-grey-7"
-            icon="apps"
-          >
+          <q-btn v-if="$q.screen.gt.sm" round dense flat color="text-grey-7" icon="apps">
             <q-tooltip>Google Apps</q-tooltip>
           </q-btn>
           <q-btn round dense flat color="grey-8" icon="notifications">
@@ -73,33 +44,14 @@
       </q-toolbar>
     </q-header>
 
-    <q-drawer
-      v-model="leftDrawerOpen"
-      show-if-above
-      bordered
-      :mini="miniState"
-      class="bg-white"
-      :width="280"
-    >
+    <q-drawer v-model="leftDrawerOpen" show-if-above bordered :mini="miniState" class="bg-white" :width="280">
       <q-scroll-area class="fit">
         <q-list padding class="text-grey-8">
           <q-item>
-            <q-btn
-              :rounded="!miniState"
-              :round="miniState"
-              icon="add"
-              color="white"
-              class="text-grey-8"
-              :label="miniState ? '' : 'Compose'"
-            ></q-btn>
+            <q-btn :rounded="!miniState" :round="miniState" icon="add" color="white" class="text-grey-8"
+              :label="miniState ? '' : 'Compose'"></q-btn>
           </q-item>
-          <q-item
-            class="GNL__drawer-item"
-            v-ripple
-            v-for="link in links1"
-            :key="link.text"
-            clickable
-          >
+          <q-item class="GNL__drawer-item" v-ripple v-for="link in links1" :key="link.text" clickable>
             <q-item-section avatar>
               <q-icon :name="link.icon" />
             </q-item-section>
@@ -110,13 +62,7 @@
 
           <q-separator inset class="q-my-sm" />
 
-          <q-item
-            class="GNL__drawer-item"
-            v-ripple
-            v-for="link in links2"
-            :key="link.text"
-            clickable
-          >
+          <q-item class="GNL__drawer-item" v-ripple v-for="link in links2" :key="link.text" clickable>
             <q-item-section avatar>
               <q-icon :name="link.icon" :class="link.color" />
             </q-item-section>
@@ -130,13 +76,8 @@
 
     <q-page-container>
       <q-list class="q-ma-sm q-mt-md">
-        <q-expansion-item
-          v-for="(mail, index) in mail_data"
-          :key="index"
-          style="border-radius: 10px"
-          popup
-          header-class="bg-white"
-        >
+        <q-expansion-item v-for="(mail, index) in mail_data" :key="index" style="border-radius: 10px" popup
+          header-class="bg-white">
           <template v-slot:header>
             <q-item-section avatar>
               <q-avatar>
@@ -160,22 +101,18 @@
       </q-list>
     </q-page-container>
 
-    <q-page-sticky
-      v-if="$q.screen.lt.sm"
-      position="bottom-right"
-      :offset="[10, 10]"
-    >
+    <q-page-sticky v-if="$q.screen.lt.sm" position="bottom-right" :offset="[10, 10]">
       <q-btn round icon="add" direction="up" color="accent"> </q-btn>
     </q-page-sticky>
   </q-layout>
 </template>
 
 <script>
-import { fasGlobeAmericas, fasFlask } from '@quasar/extras/fontawesome-v5';
+// import { fasGlobeAmericas, fasFlask } from '@quasar/extras/fontawesome-v5';
 
 import { defineComponent } from 'vue';
 import { ref } from 'vue';
-import { useQuasar } from 'quasar';
+// import { useQuasar } from 'quasar';
 
 const links1 = [
   { icon: 'move_to_inbox', text: 'Inbox' },
@@ -193,7 +130,7 @@ const links2 = [
 export default defineComponent({
   name: 'MailPage',
   setup() {
-    const $q = useQuasar();
+    // const $q = useQuasar();
 
     // $q.screen.setSizes({ sm: 300, md: 500, lg: 1000, xl: 2000 })
 

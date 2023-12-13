@@ -27,6 +27,7 @@ export interface SearchColumn {
     inputType?: 'text' | 'number' | 'date' | 'select' | 'range';
     options?: string[];
 }
+
 export interface SearchFormData {
     [key: string]: any;
 }
@@ -38,4 +39,13 @@ export interface DialogForm {
     value: any;
     label: string;
     options?: Array<any>
-}   
+}
+
+// types.d.ts or a similar type definitions file
+
+export interface RouteMeta {
+    breadcrumb?: Array<{
+        name: string;
+        path?: string;
+    }>;
+}
