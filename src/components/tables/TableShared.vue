@@ -15,20 +15,20 @@
                                 <!-- Render q-input if inputType is 'text', 'number', or 'date' -->
                                 <q-input v-else :key="`${column.field}-input`" v-model="searchFormInitData[column.field]" :label="column.label" :type="column.inputType" dense outlined class="input" />
                             </template>
-                            <q-btn class="button" color="purple">查詢</q-btn>
+                            <q-btn class="button" color="purple">{{ t('menu.search') }}</q-btn>
                         </div>
                     </div>
                 </q-slide-transition>
                 <div class="visible-area q-mb-md">
-                    <q-btn v-if="isAddbutton" @click="openActionDialog" color="secondary">新增</q-btn>
+                    <q-btn v-if="isAddbutton" @click="openActionDialog" color="secondary">{{ t('menu.create') }}</q-btn>
                     <div v-else></div>
 
                     <div @click="toggleVisibility" v-if="visible">
-                        隱藏
+                        {{ t('menu.hide') }}
                         <q-icon class="icon" name="keyboard_arrow_down" />
                     </div>
                     <div @click="toggleVisibility" v-else>
-                        顯示
+                        {{ t('menu.show') }}
                         <q-icon class="icon" name="keyboard_arrow_up" />
                     </div>
                 </div>
@@ -89,9 +89,12 @@
 </template>
   
 <script lang="ts" setup>
+import { useI18n } from 'vue-i18n';
 import { ref, defineProps, defineEmits, withDefaults, computed, watch, reactive } from 'vue';
 import { TableColumn, SearchColumn, SearchFormData } from 'src/interface/common';
 import DateRangeSelector from 'components/SharedComponents/DateRangeSelector.vue';
+
+const { t } = useI18n();
 
 const props = withDefaults(defineProps<{
     isAddbutton: boolean;

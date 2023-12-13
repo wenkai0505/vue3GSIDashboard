@@ -5,7 +5,9 @@
             <!-- Slot content goes here, if needed -->
             <template #body-cell-actions="props">
                 <div :props="props" class="action-area">
-                    <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm" />
+                    <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
+                        <q-tooltip class="bg-blue">{{ t('menu.edit') }}</q-tooltip>
+                    </q-btn>
                 </div>
             </template>
         </table-shared>
@@ -19,6 +21,7 @@
 </template>
   
 <script lang="ts">
+import { useI18n } from 'vue-i18n';
 import { ref, defineComponent } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
@@ -33,6 +36,8 @@ export default defineComponent({
         TableShared, DialogShared, FormShared
     },
     setup() {
+        const { t } = useI18n();
+
         const dialogForm = ref<DialogForm[]>([
             {
                 key: 'username',
@@ -82,37 +87,38 @@ export default defineComponent({
         const tableColumn: TableColumn[] = [
             {
                 name: 'username',
-                label: '名稱',
+                label: t('menu.username'),
                 field: 'username',
                 sortable: false,
                 align: 'center',
             },
             {
-                name: 'page',
-                label: '啟/停用',
-                field: 'page',
+                name: 'permission_content',
+                label: t('menu.permission_content'),
+                field: 'permission_content',
                 sortable: false,
                 align: 'center',
             },
             {
-                name: 'record',
-                label: '紀錄',
-                field: 'record',
+                name: 'accountStatus',
+                label: t('menu.active'),
+                field: 'accountStatus',
                 sortable: false,
                 align: 'center',
+                dataType: 'custom'
             },
             {
-                name: 'actions',
-                label: '功能',
-                field: 'actions',
+                name: 'action',
+                label: t('menu.action'),
+                field: 'action',
                 sortable: false,
                 align: 'center',
                 dataType: 'custom',
             },
             {
-                name: 'username',
-                label: '備註',
-                field: 'username',
+                name: 'remark',
+                label: t('menu.remark'),
+                field: 'remark',
                 sortable: false,
                 align: 'center',
             },
@@ -157,6 +163,7 @@ export default defineComponent({
         };
 
         return {
+            t,
             loading,
             tableData,
             tableColumn,

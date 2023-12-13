@@ -12,7 +12,7 @@
             <template v-slot:body-cell-status="props">
                 <q-td :props="props">
                     <q-btn v-if="props.row.accountStatus == 0" color="primary" label="未凍結" size="12px" />
-                    <q-btn size="12px" v-else color="grey" glossy label="已凍結" />
+                    <q-btn size="12px" v-else color="grey" glossy label="凍結" />
                 </q-td>
             </template>
 
@@ -20,15 +20,21 @@
                 <q-td :props="props">
                     <div class="action-area">
                         <q-btn flat round v-if="props.row.authstatue == 0" icon="lock_outline" size="sm" />
-                        <q-btn v-else flat round icon="no_encryption" size="sm" />
-                        <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm" />
-                        <q-btn flat round icon="delete" size="sm" />
+                        <q-btn v-else flat round icon="no_encryption" size="sm">
+                            <q-tooltip class="bg-blue">{{ t('menu.unlock') }}</q-tooltip>
+                        </q-btn>
+                        <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
+                            <q-tooltip class="bg-blue">{{ t('menu.edit') }}</q-tooltip>
+                        </q-btn>
+                        <q-btn flat round icon="delete" size="sm">
+                            <q-tooltip class="bg-blue">{{ t('menu.delete') }}</q-tooltip>
+                        </q-btn>
                     </div>
                 </q-td>
             </template>
         </table-shared>
 
-        <dialog-shared v-model="isOpen" :title="'權限等級'">
+        <dialog-shared v-model="isOpen" :title="'新增/編輯帳號'">
             <template #body>
                 <form-shared :dialogForm="dialogForm">
                     <template #Custom="{ item }">
@@ -44,7 +50,8 @@
 </template>
   
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { defineComponent, ref, computed } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
@@ -58,6 +65,7 @@ export default defineComponent({
         TableShared, DialogShared, FormShared
     },
     setup() {
+        const { t } = useI18n();
 
         const dialogForm = ref<DialogForm[]>([
             {
@@ -119,11 +127,9 @@ export default defineComponent({
             },
         ]);
 
-
         const handleSelectedRows = (selectedRows: any) => {
             console.log(selectedRows);
         }
-
 
         interface HoverStates {
             [key: string]: boolean;
@@ -141,45 +147,51 @@ export default defineComponent({
         };
 
         const tableColumn: TableColumn[] = [
-            { name: 'no', label: 'No.', field: 'no', sortable: false, align: 'center' },
+            {
+                name: 'no',
+                label: 'No.',
+                field: 'no',
+                sortable: false,
+                align: 'center'
+            },
             {
                 name: 'account',
-                label: '帳號',
+                label: t('menu.account'),
                 field: 'account',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'username',
-                label: '名稱',
+                label: t('menu.username'),
                 field: 'username',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'regtime',
-                label: '新增時間',
+                label: t('menu.created_date'),
                 field: 'regtime',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'level',
-                label: '權限等級',
+                label: t('menu.permission_level'),
                 field: 'level',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'permissionContent',
-                label: '權限內容',
+                label: t('menu.permission_content'),
                 field: 'permissionContent',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'accountStatus',
-                label: '啟/停用',
+                label: t('menu.active'),
                 field: 'accountStatus',
                 sortable: false,
                 align: 'center',
@@ -187,7 +199,7 @@ export default defineComponent({
             },
             {
                 name: 'status',
-                label: '狀態',
+                label: t('menu.status'),
                 field: 'status',
                 sortable: false,
                 align: 'center',
@@ -195,7 +207,7 @@ export default defineComponent({
             },
             {
                 name: 'actions',
-                label: '功能',
+                label: t('menu.actions'),
                 field: 'actions',
                 sortable: false,
                 align: 'center',
@@ -203,45 +215,58 @@ export default defineComponent({
             },
         ];
 
-        const searchColumn: SearchColumn[] = [
+        const searchColumn = computed((): SearchColumn[] => [
             {
-                name: 'product_type',
-                label: '類型',
-                field: 'product_type',
-                align: 'center',
-                inputType: 'select',
-                options: ['CNY', 'USD', 'TNY']
-            },
-            {
-                name: 'product',
-                label: '對象',
-                field: 'product',
+                name: 'account',
+                label: t('menu.account'),
+                field: 'account',
                 align: 'center',
                 inputType: 'text',
             },
             {
-                name: 'contact',
-                label: '關鍵字',
-                field: 'contact',
+                name: 'active',
+                label: t('menu.active'),
+                field: 'active',
                 align: 'center',
                 inputType: 'text',
             },
             {
-                name: 'product',
-                label: '停/啟用',
-                field: 'product',
+                name: 'status',
+                label: t('menu.status'),
+                field: 'status',
                 align: 'center',
-                inputType: 'select',
-                options: ['Slot', 'Bbin', 'Cq9']
+                inputType: 'text',
             },
             {
-                name: 'date',
-                label: '日期',
-                field: 'date',
+                name: 'permission_level',
+                label: t('menu.permission_level'),
+                field: 'permission_level',
                 align: 'center',
-                inputType: 'range',
-            }
-        ];
+                inputType: 'select',
+                options: ['Level 1', 'Level 2']
+            },
+            {
+                name: 'username',
+                label: t('menu.username'),
+                field: 'username',
+                align: 'center',
+                inputType: 'text',
+            },
+            {
+                name: 'phone_number',
+                label: t('menu.phone_number'),
+                field: 'phone_number',
+                align: 'center',
+                inputType: 'text',
+            },
+            {
+                name: 'email',
+                label: t('menu.email'),
+                field: 'email',
+                align: 'center',
+                inputType: 'text',
+            },
+        ]);
 
 
         // Create a function that fetches data
@@ -252,8 +277,6 @@ export default defineComponent({
                 total: data.length
             });
         };
-
-
 
         const {
             loading,
@@ -279,6 +302,7 @@ export default defineComponent({
         };
 
         return {
+            t,
             loading,
             tableData,
             tableColumn,

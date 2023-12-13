@@ -1,108 +1,62 @@
 <template>
     <div>
         <!-- Use the TableShared component and pass required props -->
-        <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openDialog">
+        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openDialog">
             <!-- Slot content goes here, if needed -->
-            <template #body-cell-actions="props">
-                <div :props="props" class="action-area">
-                    <q-icon class="icon" name="edit" @click="handleEdit(tableData)" />
-                </div>
-            </template>
         </table-shared>
-
-        <dialog-shared v-model="isOpen" :title="'Custom title'">
-            <template #body>
-                <form-shared :dialogForm="dialogForm">
-                </form-shared>
-            </template>
-        </dialog-shared>
     </div>
 </template>
   
 <script lang="ts">
-import { ref, defineComponent } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { defineComponent } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
 import { TableColumn, SearchColumn, DialogForm } from 'src/interface/common';
-import useDialog from 'src/hook/useDialog';
-import DialogShared from 'src/components/dialogs/DialogShared.vue';
-import FormShared from 'src/components/forms/FormShared.vue';
-
 
 export default defineComponent({
     components: {
-        TableShared, DialogShared, FormShared
+        TableShared
     },
     setup() {
-        const dialogForm = ref<DialogForm[]>([
-            {
-                key: 'username',
-                inputType: 'input',
-                type: 'text',
-                value: '',
-                label: 'Your name'
-            },
-            {
-                key: 'age',
-                inputType: 'select',
-                type: 'text',
-                value: '',
-                label: 'Your age',
-                options: ['Option 1', 'Option 2', 'Option 3']
-            },
-            {
-                key: 'age',
-                inputType: 'input',
-                type: 'password',
-                value: '',
-                label: 'Your age'
-            },
-        ]);
+        const { t } = useI18n();
 
         const tableColumn: TableColumn[] = [
             {
                 name: 'account',
-                label: '帳號',
+                label: t('menu.account'),
                 field: 'account',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'username',
-                label: '名稱',
+                label: t('menu.username'),
                 field: 'username',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'page',
-                label: '頁面',
+                label: t('menu.page'),
                 field: 'page',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'record',
-                label: '紀錄',
+                label: t('menu.record'),
                 field: 'record',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'date',
-                label: '異動時間',
+                label: t('menu.date'),
                 field: 'date',
                 sortable: false,
                 align: 'center',
-            },
-            {
-                name: 'actions',
-                label: '功能',
-                field: 'actions',
-                sortable: false,
-                align: 'center',
-                dataType: 'custom',
             },
         ];
 
@@ -110,35 +64,35 @@ export default defineComponent({
 
             {
                 name: 'account',
-                label: '帳號',
+                label: t('menu.account'),
                 field: 'account',
                 align: 'center',
                 inputType: 'text',
             },
             {
                 name: 'username',
-                label: '名稱',
+                label: t('menu.username'),
                 field: 'username',
                 align: 'center',
                 inputType: 'text',
             },
             {
                 name: 'page',
-                label: '頁面',
+                label: t('menu.page'),
                 field: 'page',
                 align: 'center',
                 inputType: 'text',
             },
             {
                 name: 'date',
-                label: '異動時間',
+                label: t('menu.date'),
                 field: 'date',
                 align: 'center',
                 inputType: 'text',
             },
             {
                 name: 'keyword',
-                label: '關鍵字',
+                label: t('menu.keyword'),
                 field: 'keyword',
                 align: 'center',
                 inputType: 'text',
@@ -163,17 +117,8 @@ export default defineComponent({
             fetchTableData
         } = useTable(fetchDataFunction);
 
-        const { isOpen, openDialog } = useDialog();
-
-        const handleCreate = () => {
-            openDialog();
-        };
-
-        const handleEdit = (tableData: any) => {
-            openDialog(tableData);
-        };
-
         return {
+            t,
             loading,
             tableData,
             tableColumn,
@@ -181,8 +126,7 @@ export default defineComponent({
             currentPageSize,
             totalSize,
             searchColumn,
-            fetchTableData, isOpen,
-            openDialog, dialogForm, handleEdit, handleCreate
+            fetchTableData
         };
     },
 });
