@@ -4,8 +4,7 @@
       <div class="row q-col-gutter-sm">
         <div v-for="(item, index) in items" :key="index" class="col-md-3 col-sm-12 col-xs-12">
           <q-item :style="`background-color: ${item.color1}`" class="q-pa-none">
-            <q-item-section v-if="icon_position === 'left'" side :style="`background-color: ${item.color2}`"
-              class="q-pa-lg q-mr-none text-white">
+            <q-item-section v-if="icon_position === 'left'" side :style="`background-color: ${item.color2}`" class="q-pa-lg q-mr-none text-white">
               <q-icon :name="item.icon" color="white" size="24px"></q-icon>
             </q-item-section>
             <q-item-section class="q-pa-md q-ml-none text-white">
@@ -25,7 +24,8 @@
 </template>
 
 <script>
-import { defineComponent } from 'vue';
+import { defineComponent, computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 
 export default defineComponent({
   name: 'CardSocial',
@@ -37,31 +37,33 @@ export default defineComponent({
   },
   computed: {
     items: function () {
+      const { t } = useI18n();
+
       return this.icon_position === 'left'
         ? [
           {
-            title: '今日投注',
+            title: computed(() => t('menu.today_bet')),
             icon: 'bar_chart',
             value: '200',
             color1: '#5064b5',
             color2: '#3e51b5',
           },
           {
-            title: '今日盈虧',
+            title: computed(() => t('menu.today_winlose')),
             icon: 'bar_chart',
             value: '500',
             color1: '#f37169',
             color2: '#f34636',
           },
           {
-            title: '昨日投注',
+            title: computed(() => t('menu.yesterday_bet')),
             icon: 'bar_chart',
             value: '50',
             color1: '#ea6a7f',
             color2: '#ea4b64',
           },
           {
-            title: '昨日盈虧',
+            title: computed(() => t('menu.yesterday_winlose')),
             icon: 'bar_chart',
             value: '1020',
             color1: '#a270b1',

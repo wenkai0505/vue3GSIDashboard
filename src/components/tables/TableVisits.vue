@@ -3,16 +3,7 @@
     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
       <q-card class="text-grey-8 no-shadow" bordered>
         <q-card-section class="q-pa-none">
-          <q-table
-            class="no-shadow"
-            :rows="rows"
-            :title="tableTitle"
-            :hide-header="mode === 'grid'"
-            :columns="columns"
-            row-key="name"
-            :filter="filter"
-            v-model:pagination="pagination"
-          >
+          <q-table class="no-shadow" :rows="rows" :title="tableTitle" :hide-header="mode === 'grid'" :columns="columns" row-key="name" :filter="filter" v-model:pagination="pagination">
             <template v-slot:top-right>
               <!-- <q-input
                 borderless
@@ -42,13 +33,7 @@
                 </q-tooltip>
               </q-btn> -->
 
-              <q-btn
-                color="primary"
-                icon-right="archive"
-                label="匯出"
-                no-caps
-                @click="exportTable"
-              />
+              <q-btn color="primary" icon-right="archive" label="匯出" no-caps @click="exportTable" />
             </template>
           </q-table>
         </q-card-section>
@@ -60,7 +45,7 @@
 <script>
 import { defineComponent } from 'vue';
 import { exportFile, useQuasar } from 'quasar';
-import { ref } from 'vue';
+import { ref, computed } from 'vue';
 
 function wrapCsvValue(val, formatFn) {
   let formatted = formatFn !== void 0 ? formatFn(val) : val;
@@ -116,7 +101,7 @@ export default defineComponent({
   name: 'TableVisits',
   props: ['title', 'columns'],
   setup(props) {
-    const tableTitle = props.title;
+    const tableTitle = computed(() => props.title);
     // const tableColumn = props.column;
     const $q = useQuasar();
     const filter = ref('');
