@@ -10,7 +10,7 @@
                                 <!-- Render q-select if inputType is 'select' -->
                                 <q-select v-if="column.inputType === 'select'" :key="`${column.field}-select`" v-model="searchFormInitData[column.field]" :options="column.options" :label="column.label" dense outlined class="input" />
 
-                                <date-range-selector v-else-if="column.inputType === 'range'" :key="`${column.field}-range`" v-model="searchFormInitData[column.field]" @input="handleDateRangeInput($event)"></date-range-selector>
+                                <date-range-selector v-else-if="column.inputType === 'range'" :key="`${column.field}-range`" v-model="searchFormInitData[column.field]" @input="handleDateRangeInput($event)" />
 
                                 <!-- Render q-input if inputType is 'text', 'number', or 'date' -->
                                 <q-input v-else :key="`${column.field}-input`" v-model="searchFormInitData[column.field]" :label="column.label" :type="column.inputType" dense outlined class="input" />

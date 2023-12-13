@@ -8,7 +8,7 @@
                         <q-input v-if="item.inputType === 'input'" :type="item.type" v-model="item.value" autocomplete="off" outlined />
                         <q-select v-else-if="item.inputType === 'select'" v-model="item.value" :options="item.options" dense outlined />
                         <q-option-group v-else-if="item.inputType === 'checkbox'" v-model="item.value" :options="item.options" type="checkbox" color="primary" dense />
-                        <slot name="custom" :item="item" v-else-if="item.inputType === 'custom'"></slot>
+                        <slot v-else-if="item.inputType === 'custom'" :name="`${item.key}`" :item="item"></slot>
                     </div>
                 </template>
             </q-scroll-area>

@@ -2,7 +2,7 @@
 <!-- eslint-disable vue/no-deprecated-v-bind-sync -->
 <template>
     <div>
-        <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" :isMultiselect="false" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @update:selected="handleSelectedRows" @open:dialog="openEditAccountDialog">
+        <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" :isMultiselect="false" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @update:selected="handleSelectedRows" @open:dialog="openDialog">
 
             <template v-slot:body-cell-accountStatus="props">
                 <q-td :props="props">
@@ -31,7 +31,10 @@
         <dialog-shared v-model="isOpen" :title="'權限等級'">
             <template #body>
                 <form-shared :dialogForm="dialogForm">
-                    <template #custom="{ item }">
+                    <template #Custom="{ item }">
+                        <q-input :type="item.type" v-model="item.value" autocomplete="off" outlined />
+                    </template>
+                    <template #setting="{ item }">
                         <q-input :type="item.type" v-model="item.value" autocomplete="off" outlined />
                     </template>
                 </form-shared>
@@ -106,6 +109,13 @@ export default defineComponent({
                 type: 'text',
                 value: '',
                 label: 'Custom'
+            },
+            {
+                key: 'setting',
+                inputType: 'custom',
+                type: 'text',
+                value: '',
+                label: 'setting'
             },
         ]);
 
