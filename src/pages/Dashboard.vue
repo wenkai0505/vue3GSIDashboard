@@ -10,16 +10,16 @@
     </div> -->
 
     <div class="q-pb-sm">
-      <table-visits :title="t('menu.today_bet_ranking')" :columns="columns1" />
+      <table-visits :title="t('menu.today_traffic_ranking')" :columns="columns1" />
     </div>
     <div class="q-pb-sm">
-      <table-visits :title="'今日存款排行'" :columns="columns2" />
+      <table-visits :title="t('menu.today_deposit_ranking')" :columns="columns2" />
     </div>
     <div class="q-pb-sm">
-      <table-visits :title="'今日投注排行'" :columns="columns3" />
+      <table-visits :title="t('menu.today_bet_ranking')" :columns="columns3" />
     </div>
     <div class="q-pb-sm">
-      <table-visits :title="'今日熱門產品'" :columns="columns4" />
+      <table-visits :title="t('menu.today_bet_ranking')" :columns="columns4" />
     </div>
   </q-page>
 </template>
