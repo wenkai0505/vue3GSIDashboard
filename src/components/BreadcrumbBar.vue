@@ -1,23 +1,23 @@
 <template>
   <div class="breadcrumb-bar">
     <q-breadcrumbs active-color="white" style="font-size: 13px">
-      <q-breadcrumbs-el v-for="(item, key) in list" :key="key" :to="item.link" :label="item.name" />
+      <q-breadcrumbs-el v-for="(item, index) in list" :key="index" :to="item.link" :label="item.name" />
     </q-breadcrumbs>
   </div>
 </template>
+
 <script lang="ts" setup>
-import { computed } from 'vue';
+import { PropType } from 'vue';
 
-interface Props {
-  list: Array<{ name: string; link: string }>;
-}
-
-const props = withDefaults(defineProps<Props>(), {
-  list: () => [],
+defineProps({
+  list: {
+    type: Array as PropType<Array<{ name: string; link: string }>>,
+    default: () => [] // Default to an empty array if not provided
+  }
 });
 
-const list = computed(() => props.list);
 </script>
+
 <style lang="sass">
 .breadcrumb-bar
   width: 40vw

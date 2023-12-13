@@ -53,23 +53,23 @@ export const routes = [
           },
         ],
       },
-      {
-        path: '/TicketManagement',
-        redirect: '/TicketManagement/RealTimeData',
-        meta: { breadcrumb: [{ name: '工單管理', link: '/' },], icon: 'receipt_long' },
-        children: [
-          {
-            path: '/TicketManagement/RealTimeData',
-            component: () => import('pages/TicketManagement/RealTimeData/Index.vue'),
-            meta: { breadcrumb: [{ name: '工單管理', link: '/' }, { name: '即時數據', link: '/TicketManagement/RealTimeData' }], icon: 'insert_chart' },
-          },
-          {
-            path: '/TicketManagement/TicketList',
-            component: () => import('pages/TicketManagement/TicketList/TicketList.vue'),
-            meta: { breadcrumb: [{ name: '工單管理', link: '/' }, { name: '工單列表', link: '/TicketManagement/TicketList' }], icon: 'article' },
-          },
-        ],
-      },
+      // {
+      //   path: '/TicketManagement',
+      //   redirect: '/TicketManagement/RealTimeData',
+      //   meta: { breadcrumb: [{ name: '工單管理', link: '/' },], icon: 'receipt_long' },
+      //   children: [
+      //     {
+      //       path: '/TicketManagement/RealTimeData',
+      //       component: () => import('pages/TicketManagement/RealTimeData/Index.vue'),
+      //       meta: { breadcrumb: [{ name: '工單管理', link: '/' }, { name: '即時數據', link: '/TicketManagement/RealTimeData' }], icon: 'insert_chart' },
+      //     },
+      //     {
+      //       path: '/TicketManagement/TicketList',
+      //       component: () => import('pages/TicketManagement/TicketList/TicketList.vue'),
+      //       meta: { breadcrumb: [{ name: '工單管理', link: '/' }, { name: '工單列表', link: '/TicketManagement/TicketList' }], icon: 'article' },
+      //     },
+      //   ],
+      // },
       {
         path: '/Product',
         redirect: '/Product/ProductSwitch',
@@ -170,7 +170,7 @@ export const routes = [
           breadcrumb: [
             { name: '首頁', link: '/' },
             { name: '金流管理', link: '/CashFlow' },
-          ],
+          ], icon: 'payments',
         },
       },
       {
@@ -180,7 +180,7 @@ export const routes = [
           breadcrumb: [
             { name: '首頁', link: '/' },
             { name: '公告管理', link: '/Announcement' },
-          ],
+          ], icon: 'campaign',
         },
       },
       {
@@ -233,7 +233,7 @@ export const routes = [
           breadcrumb: [
             { name: '首頁', link: '/' },
             { name: '文檔下載', link: '/DocumentDownload' },
-          ],
+          ], icon: 'description',
         },
       },
     ],

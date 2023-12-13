@@ -1,8 +1,7 @@
 <template>
     <div>
-        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData"
-            :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize"
-            @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
+
+        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
             <!-- <template v-slot:body-cell-actions="props">
                 <q-td :props="props">
                     <div class="q-gutter-sm">
@@ -21,24 +20,26 @@
 </template>
   
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { computed, defineComponent, ref } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
-import { TableColumn, SearchColumn } from 'src/interface/common';
 
+import { useI18n } from 'vue-i18n';
+
+import { TableColumn, SearchColumn } from 'src/interface/common';
 export default defineComponent({
     components: {
         TableShared,
     },
     setup() {
-
+        const { t } = useI18n();
         const show = ref(false)
         const openActionDialog = () => {
             show.value = true
         }
 
-        const tableColumn: TableColumn[] = [
+        const tableColumn = computed((): TableColumn[] => [
             {
                 name: 'id',
                 label: 'NO',
@@ -48,7 +49,7 @@ export default defineComponent({
             },
             {
                 name: 'category',
-                label: '產品類型',
+                label: t('sports'),
                 field: 'category',
                 sortable: false,
                 align: 'center',
@@ -100,14 +101,14 @@ export default defineComponent({
             //     dataType: 'custom',
             //     width: '100px'
             // },
-        ];
+        ]);
 
 
 
-        const searchColumn: SearchColumn[] = [
+        const searchColumn = computed((): SearchColumn[] => [
             {
                 name: 'product_type',
-                label: '產品類型',
+                label: t('product_category'),
                 field: 'product_type',
                 align: 'center',
                 inputType: 'select',
@@ -128,11 +129,11 @@ export default defineComponent({
                 align: 'center',
                 inputType: 'text',
             },
-        ];
+        ]);
 
         // Create a function that fetches data
         const fetchDataFunction = (params: { offset: number; limit: number }) => {
-            const data = generateMockData(100, tableColumn);
+            const data = generateMockData(100, tableColumn.value);
             return Promise.resolve({
                 results: data.slice(params.offset, params.offset + params.limit),
                 total: data.length

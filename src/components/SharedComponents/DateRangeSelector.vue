@@ -1,10 +1,9 @@
 <template>
     <div>
-        <q-input filled style="min-width: 235px !important;" v-model="dateRangeLabel">
+        <q-input v-model="dateRangeLabel" dense outlined>
             <template v-slot:prepend>
                 <q-icon name="event" class="cursor-pointer" @click="toggleDatepicker" />
-                <q-popup-proxy ref="qPopupProxy" cover transition-show="scale" transition-hide="scale"
-                    class="custom-parent-menu">
+                <q-popup-proxy ref="qPopupProxy" cover transition-show="scale" transition-hide="scale" class="custom-parent-menu">
                     <q-date v-model="dateRange" range @input="handleDateInput" />
                     <div class="row  q-mt-md custom-range">
                         <div class="custom-menu">

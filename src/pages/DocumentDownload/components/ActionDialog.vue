@@ -132,7 +132,7 @@
 <script lang="ts">
 import { defineComponent, ref } from 'vue'
 import { useQuasar } from 'quasar'
-const tab = ref('en')
+const tab = ref('en-US')
 const toggle = ref(0)
 const form = ref({
   type: ''

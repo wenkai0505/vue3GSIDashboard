@@ -6,7 +6,7 @@
 
         <q-btn flat dense round @click="toggleLeftDrawer" icon="menu" aria-label="Menu" />
         <q-toolbar-title>
-          <BreadcrumbBar :list="breadcrumbList"></BreadcrumbBar>
+          <BreadcrumbBar v-if="breadcrumbList !== undefined" :list="breadcrumbList" />
 
         </q-toolbar-title>
 
@@ -40,8 +40,27 @@
             </q-menu>
           </q-btn>
         </div>
+        <q-select v-model="selectedLanguage" :options="resolvedLanguageOptions" dark borderless
+          popup-content-class="custom-q-select" options-selected-class="text-deep-orange" :options-html="true"
+          @update:model-value="updateLanguage" class="language-select">
+
+          <template v-slot:option="scope">
+            <div class="flag-item">
+              <q-item v-bind="scope.itemProps">
+                <q-item-section avatar>
+                  <img :src="scope.opt.imageUrl" :alt="scope.opt.label" class="flag" width="35">
+                </q-item-section>
+                <q-item-section>
+                  <q-item-label class="text-purple">{{ scope.opt.label }}</q-item-label>
+                </q-item-section>
+              </q-item>
+            </div>
+          </template>
+        </q-select>
+
+
       </q-toolbar>
-      <q-tabs v-model="tabModel" class="tab-header" style="padding-left: 2.3em;">
+      <q-tabs v-model="tabModel" class="tab-header">
         <q-tab v-for="child in childRoutes" :key="child.path" :label="child.meta.breadcrumb[1].name"
           :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
       </q-tabs>
@@ -55,20 +74,7 @@
       </q-item>
       <q-list class="menu-style custom">
         <template v-for="menuItem in menuItems" :key="menuItem.label">
-          <!-- <q-expansion-item v-if="menuItem.children.length > 0" :label="menuItem.label" :icon="menuItem.icon">
-            <q-list>
-              <q-item v-for="childItem in menuItem.children" :key="childItem.label" :to="childItem.to" clickable v-ripple
-                active-class="q-item-no-link-highlighting" class="p-20">
 
-                <q-item-section avatar>
-                  <q-icon :name="childItem.icon" />
-                </q-item-section>
-                <q-item-section>
-                  <q-item-label>{{ childItem.label }}</q-item-label>
-                </q-item-section>
-              </q-item>
-            </q-list>
-          </q-expansion-item> -->
           <q-item :to="menuItem.to" clickable v-ripple active-class="q-item-no-link-highlighting">
             <q-item-section avatar>
               <q-icon :name="menuItem.icon" class="side-menu-icon" />
@@ -92,19 +98,20 @@
   </q-layout>
 </template>
 
-<script>
+<script lang="ts">
 // import EssentialLink from 'components/EssentialLink.vue'
 // import Messages from './Messages.vue';
-
+import { useI18n } from 'vue-i18n';
 import { routes } from '../router/routes';
 import BreadcrumbBar from 'components/BreadcrumbBar.vue';
 // import { useUserInfoStore } from 'stores/userInfoStore';
 // import { useRouterStore } from 'stores/routerStore';
-import { useRouter, useRoute } from 'vue-router';
+import { useRouter, useRoute, RouteLocationRaw } from 'vue-router';
 // import { storeToRefs } from 'pinia'; // 解構成ref
 import { defineComponent, ref, computed, onMounted, watch } from 'vue';
 import { useQuasar } from 'quasar';
-
+import { useLanguageStore } from 'src/stores/languageStore';
+import { RouteMeta } from 'src/interface/common';
 export default defineComponent({
   name: 'MainLayout',
 
@@ -119,15 +126,57 @@ export default defineComponent({
     // 教學
     // const { name, doubleCount } = store
     // 不起作用，因為破壞了響應, 裡面是reactive結構
-
     let router = useRouter();
     let route = useRoute();
-    const breadcrumbList = computed(() => route.meta.breadcrumb);
+    // In the parent component
+    const breadcrumbList = computed(() => {
+      const meta = route.meta as RouteMeta;
+      return meta.breadcrumb ? meta.breadcrumb.map(item => ({
+        name: item.name,
+        link: item.path || ''
+      })) : [];
+    });
+
     const leftDrawerOpen = ref(false);
     const $q = useQuasar();
 
+    const { t, locale } = useI18n();
+
+    const languageStore = useLanguageStore();
+    const selectedLanguage = ref(languageStore.currentLanguage);
+
+    const resolvedLanguageOptions = computed(() =>
+      languageStore.languageOptions.map((option) => ({
+        ...option,
+        imageUrl: new URL(`${option.path}`, import.meta.url).href,
+      }))
+    );
+
+    const updateLanguage = (newLanguage: any) => {
+      selectedLanguage.value = `<img src="${newLanguage.imageUrl}" class="flag" :alt="${newLanguage.label}" width="35">`;
+      languageStore.setLanguage(newLanguage.value);
+    };
+
+    onMounted(() => {
+
+      const storedLangCode = localStorage.getItem('lang') || 'en-US';
+      const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode);
+
+      if (selectedLangObj) {
+        selectedLanguage.value = `<img src="${selectedLangObj.imageUrl}" class="flag" alt="${selectedLangObj.label}" width="35">`;
+
+        locale.value = storedLangCode;
+      } else {
+        const defaultLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === 'en-US');
+
+        if (defaultLangObj) {
+          selectedLanguage.value = `<img src="${defaultLangObj.imageUrl}" class="flag" alt="${defaultLangObj.label}" width="35">`;
+        }
+      }
+    });
+
     const menuItems = computed(() => {
-      return routes[0].children.map(route => {
+      return routes[0].children?.map(route => {
         const hasChildren = route.children && route.children.length > 0;
         return {
           label: route.meta.breadcrumb[route.meta.breadcrumb.length - 1].name,
@@ -151,7 +200,7 @@ export default defineComponent({
     });
 
     const childRoutes = computed(() => {
-      const parentRoute = routes[0].children.find(r => r.path === currentParentPath.value);
+      const parentRoute = routes[0].children?.find(r => r.path === currentParentPath.value);
       return parentRoute?.children || [];
     });
 
@@ -165,7 +214,7 @@ export default defineComponent({
       tabModel.value = newPath;
     });
 
-    const goToRoute = (path) => {
+    const goToRoute = (path: RouteLocationRaw) => {
       router.push(path);
     };
 
@@ -185,6 +234,7 @@ export default defineComponent({
       router.push({ name: 'Login' });
     };
 
+
     return {
       logoImg,
       $q,
@@ -199,6 +249,10 @@ export default defineComponent({
       toggleLeftDrawer() {
         leftDrawerOpen.value = !leftDrawerOpen.value;
       },
+      t,
+      resolvedLanguageOptions,
+      selectedLanguage,
+      updateLanguage,
     };
   },
 });
@@ -302,11 +356,38 @@ export default defineComponent({
 }
 
 .tab-header {
+  position: absolute;
+  bottom: 0;
+  left: 2.3em;
   width: 100% !important;
 
   >div {
     justify-content: flex-start !important;
     margin: 0 10px;
   }
+}
+
+.language-select>div {
+  box-shadow: none;
+  margin: 1em;
+
+  >div {
+    background: transparent !important;
+  }
+}
+
+.flag {
+  margin-top: 3px;
+  margin-right: -10px;
+}
+
+/* Customize the dropdown menu */
+.custom-q-select {
+  background: #EDEFFF !important;
+  color: #553B85 !important
+}
+
+.flag-item:hover {
+  background-color: #dde1fa !important;
 }
 </style>
