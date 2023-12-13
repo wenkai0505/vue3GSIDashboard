@@ -10,7 +10,7 @@
     </div> -->
 
     <div class="q-pb-sm">
-      <table-visits :title="'今日流量排行'" :columns="columns1" />
+      <table-visits :title="t('menu.today_bet_ranking')" :columns="columns1" />
     </div>
     <div class="q-pb-sm">
       <table-visits :title="'今日存款排行'" :columns="columns2" />
@@ -26,6 +26,7 @@
 
 <script lang="ts">
 import { defineComponent, defineAsyncComponent, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 
 export default defineComponent({
   name: 'PageIndex',
@@ -53,6 +54,8 @@ export default defineComponent({
     ),
   },
   setup() {
+    const { t } = useI18n();
+
     let columns1: any = ref([
       {
         name: 'id',
@@ -169,6 +172,7 @@ export default defineComponent({
       columns2,
       columns3,
       columns4,
+      t,
     };
   },
 });
