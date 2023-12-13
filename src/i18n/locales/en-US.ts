@@ -44,7 +44,7 @@ export default {
     "page": "Page",
     "record": "Record",
     "date": "Date",
-    "action": "Action",
+    "actions": "Actions",
     "keyword": "Keyword"
   }
 };

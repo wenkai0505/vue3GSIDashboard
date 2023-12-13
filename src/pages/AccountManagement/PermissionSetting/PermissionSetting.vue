@@ -105,12 +105,11 @@ export default defineComponent({
                 field: 'accountStatus',
                 sortable: false,
                 align: 'center',
-                dataType: 'custom'
             },
             {
-                name: 'action',
-                label: t('menu.action'),
-                field: 'action',
+                name: 'actions',
+                label: t('menu.actions'),
+                field: 'actions',
                 sortable: false,
                 align: 'center',
                 dataType: 'custom',
