@@ -44,7 +44,7 @@ export default {
     "page": "頁面",
     "record": "記錄",
     "date": "日期",
-    "action": "功能",
+    "actions": "功能",
     "keyword": "關鍵字"
   }
 };
