@@ -40,9 +40,7 @@
             </q-menu>
           </q-btn>
         </div>
-        <q-select v-model="selectedLanguage" :options="resolvedLanguageOptions" dark borderless
-          popup-content-class="custom-q-select" options-selected-class="text-deep-orange" :options-html="true"
-          @update:model-value="updateLanguage" class="language-select">
+        <q-select v-model="selectedLanguage" :options="resolvedLanguageOptions" dark borderless popup-content-class="custom-q-select" options-selected-class="text-deep-orange" :options-html="true" @update:model-value="updateLanguage" class="language-select">
 
           <template v-slot:option="scope">
             <div class="flag-item">
@@ -61,8 +59,7 @@
 
       </q-toolbar>
       <q-tabs v-model="tabModel" class="tab-header">
-        <q-tab v-for="child in childRoutes" :key="child.path" :label="child.meta.breadcrumb[1].name"
-          :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
+        <q-tab v-for="child in childRoutes" :key="child.path" :label="child.meta.breadcrumb[1].name" :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
       </q-tabs>
     </q-header>
 
@@ -122,7 +119,8 @@ export default defineComponent({
   },
 
   setup() {
-    const logoImg = new URL('../assets/logo.png', import.meta.url).href;
+    // const logoImg = new URL('../assets/logo.png', import.meta.url).href;
+    const logoImg = '../assets/logo.png';
     // 教學
     // const { name, doubleCount } = store
     // 不起作用，因為破壞了響應, 裡面是reactive結構
@@ -148,7 +146,8 @@ export default defineComponent({
     const resolvedLanguageOptions = computed(() =>
       languageStore.languageOptions.map((option) => ({
         ...option,
-        imageUrl: new URL(`${option.path}`, import.meta.url).href,
+        // imageUrl: new URL(`${option.path}`, import.meta.url).href,
+        imageUrl: `/${option.path}`,
       }))
     );
 
