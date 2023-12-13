@@ -2,10 +2,7 @@
 <!-- eslint-disable vue/no-deprecated-v-bind-sync -->
 <template>
     <div>
-        <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData"
-            :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize"
-            :isMultiselect="false" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event"
-            @update:selected="handleSelectedRows" @open:dialog="openEditAccountDialog">
+        <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" :isMultiselect="false" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @update:selected="handleSelectedRows" @open:dialog="openEditAccountDialog">
 
             <template v-slot:body-cell-accountStatus="props">
                 <q-td :props="props">
@@ -22,159 +19,24 @@
             <template v-slot:body-cell-actions="props">
                 <q-td :props="props">
                     <div class="action-area">
-                        <q-btn flat round v-if="props.row.authstatue == 0" @click="openConfirmAuthDialog"
-                            icon="lock_outline" size="sm" />
-                        <q-btn v-else flat round @click="openConfirmAuthDialog" icon="no_encryption" size="sm" />
-                        <q-btn flat round @click="openEditAccountDialog" icon="edit" size="sm" />
-                        <q-btn flat round @click="openConfirmAuthDialog" icon="delete" size="sm" />
+                        <q-btn flat round v-if="props.row.authstatue == 0" icon="lock_outline" size="sm" />
+                        <q-btn v-else flat round icon="no_encryption" size="sm" />
+                        <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm" />
+                        <q-btn flat round icon="delete" size="sm" />
                     </div>
                 </q-td>
             </template>
-
         </table-shared>
 
-
-        <q-dialog v-model="openEdit">
-            <q-card class="custom-modal">
-                <div class="title text-h6 q-px-lg q-py-md">新增/編輯帳號</div>
-                <q-scroll-area class="q-px-lg" style="height: 450px; max-height: 450px; margin-right: 2px">
-                    <div class="two-col-grid">
-                        <q-card>
-                            <div class="custom-card-title q-pa-sm">帳號</div>
-                            <q-card-section>
-                                <q-input v-model="form.type" class="custom-input q-pb-sm" outlined />
-                                <div class="text-red">禁止輸入( ) / ' * #等特殊字元</div>
-                            </q-card-section>
-                        </q-card>
-                        <q-card class="col-4">
-                            <div class="custom-card-title q-pa-sm">修改密碼</div>
-                            <q-card-section>
-                                <q-input v-model="form.type" class="custom-input q-pb-sm" outlined />
-                                <div class="text-red">禁止輸入( ) / ' * #等特殊字元</div>
-                            </q-card-section>
-                        </q-card>
-                    </div>
-                    <div class="three-col-grid">
-                        <q-card>
-                            <div class="custom-card-title q-pa-sm">啟/停用</div>
-                            <q-card-section>
-                                <q-btn-toggle v-model="form.type" toggle-color="primary" :options="[
-                                    { label: '啟用', value: '0' },
-                                    { label: '未啟用', value: '1' },
-                                ]" />
-                            </q-card-section>
-                        </q-card>
-                        <q-card>
-                            <div class="custom-card-title q-pa-sm">帳號狀態</div>
-                            <q-card-section>
-                                <q-btn-toggle v-model="form.type" toggle-color="primary" :options="[
-                                    { label: '未凍結', value: '0' },
-                                    { label: '已凍結', value: '1' },
-                                ]" />
-                            </q-card-section>
-                        </q-card>
-                        <q-card>
-                            <div class="custom-card-title q-pa-sm">二次驗證綁定</div>
-                            <q-card-section>
-                                <q-btn-toggle v-model="form.type" toggle-color="primary" :options="[
-                                    { label: '綁定', value: '0' },
-                                    { label: '解除綁定', value: '1' },
-                                ]" />
-                            </q-card-section>
-                        </q-card>
-                    </div>
-
-                    <div class="q-pb-lg">
-                        <q-card class="col-12">
-                            <div class="custom-card-title q-pa-sm">帳號</div>
-                            <q-card-section>
-                                <div class="two-col-grid input-col-grid">
-                                    <div class="flex-column">
-                                        <div class="custom-box-label">帳號管理</div>
-                                        <button class="custom-box">總代帳號管理-查看/編輯</button>
-                                        <button class="custom-box">總代帳號管理-查看/編輯</button>
-                                        <button class="custom-box">總代帳號管理-查看/編輯</button>
-                                    </div>
-                                    <div class="flex-column">
-                                        <div class="custom-box-label">統計報表</div>
-                                        <button class="custom-box">總代帳號管理-查看/編輯</button>
-                                        <button class="custom-box">總代帳號管理-查看/編輯</button>
-                                        <button class="custom-box">總代帳號管理-查看/編輯</button>
-                                    </div>
-                                    <div class="flex-column">
-                                        <div class="custom-box-label">代理管理</div>
-                                        <button class="custom-box">代帳號管理-查看/編輯</button>
-                                        <button class="custom-box">權限設定-查看/編輯</button>
-                                    </div>
-                                    <div class="flex-column">
-                                        <div class="custom-box-label">統計報表</div>
-                                        <button class="custom-box">工單查詢-查看</button>
-                                    </div>
-                                </div>
-                            </q-card-section>
-                        </q-card>
-                    </div>
-
-                    <div class="q-pb-lg">
-                        <q-card>
-                            <div class="custom-card-title q-pa-sm">帳號資訊</div>
-                            <q-card-section>
-                                <div class="three-col-grid input-col-grid">
-                                    <div>
-                                        <div>名稱</div>
-                                        <q-input v-model="form.type" class="custom-input q-pb-sm" outlined />
-                                    </div>
-                                    <div>
-                                        <div>手機</div>
-                                        <q-input v-model="form.type" class="custom-input q-pb-sm" outlined />
-                                    </div>
-                                    <div>
-                                        <div>Email</div>
-                                        <q-input v-model="form.type" class="custom-input q-pb-sm" outlined />
-                                    </div>
-                                </div>
-                                <div>Remark</div>
-                                <q-input v-model="form.type" class="custom-input q-pb-sm" outlined />
-
-                            </q-card-section>
-                        </q-card>
-                    </div>
-                </q-scroll-area>
-
-                <div class="button-grid q-px-lg q-py-md">
-                    <q-btn label="確定" class="button-submit col-5" v-close-popup />
-                    <q-btn outline label="取消" class="button-cancel col-5" v-close-popup />
-                </div>
-            </q-card>
-        </q-dialog>
-
-        <q-dialog v-model="openConfirm" persistent>
-            <q-card class="bg-grey-2">
-                <q-card-section class="row items-center">
-                    <!--<q-avatar icon="signal_wifi_off" color="primary" text-color="white" />-->
-                    <span class="q-ml-sm">永久刪除帳號是否繼續?</span>
-                </q-card-section>
-                <div class="button-grid q-px-lg q-py-md">
-                    <q-btn label="確定" class="button-submit col-5" v-close-popup />
-                    <q-btn outline label="取消" class="button-cancel col-5" v-close-popup />
-                </div>
-            </q-card>
-        </q-dialog>
-        <q-dialog v-model="openConfirm" persistent>
-            <q-card class="bg-grey-2">
-                <q-card-section class="row items-center">
-                    <!--<q-avatar icon="signal_wifi_off" color="primary" text-color="white" />-->
-                    <span class="q-ml-sm">是否解除綁定?</span>
-                </q-card-section>
-
-                <div class="button-grid q-px-lg q-py-md">
-                    <q-btn label="確定" class="button-submit col-5" v-close-popup />
-                    <q-btn outline label="取消" class="button-cancel col-5" v-close-popup />
-                </div>
-            </q-card>
-        </q-dialog>
-
-
+        <dialog-shared v-model="isOpen" :title="'權限等級'">
+            <template #body>
+                <form-shared :dialogForm="dialogForm">
+                    <template #custom="{ item }">
+                        <q-input :type="item.type" v-model="item.value" autocomplete="off" outlined />
+                    </template>
+                </form-shared>
+            </template>
+        </dialog-shared>
     </div>
 </template>
   
@@ -183,22 +45,70 @@ import { defineComponent, ref } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
-import { TableColumn, SearchColumn } from 'src/interface/common';
-
+import { TableColumn, SearchColumn, DialogForm } from 'src/interface/common';
+import useDialog from 'src/hook/useDialog';
+import DialogShared from 'src/components/dialogs/DialogShared.vue';
+import FormShared from 'src/components/forms/FormShared.vue';
 
 export default defineComponent({
     components: {
-        TableShared,
+        TableShared, DialogShared, FormShared
     },
     setup() {
 
-        const openEdit = ref(false);
-        const openConfirm = ref(false);
-        const openPermission = ref(false);
+        const dialogForm = ref<DialogForm[]>([
+            {
+                key: 'username',
+                inputType: 'input',
+                type: 'text',
+                value: '',
+                label: '名稱'
+            },
+            {
+                key: 'remark',
+                inputType: 'input',
+                type: 'text',
+                value: '',
+                label: 'Remark'
+            },
+            {
+                key: 'select',
+                inputType: 'select',
+                type: 'text',
+                value: '',
+                label: 'Status',
+                options: ['Active', 'Inactive',]
+            },
+            {
+                key: 'account_management',
+                inputType: 'checkbox',
+                type: 'text',
+                value: [],
+                label: '帳號管理',
+                options: [
+                    {
+                        label: 'Option 1',
+                        value: 'op1'
+                    },
+                    {
+                        label: 'Option 2',
+                        value: 'op2'
+                    },
+                    {
+                        label: 'Option 3',
+                        value: 'op3'
+                    }
+                ]
+            },
+            {
+                key: 'Custom',
+                inputType: 'custom',
+                type: 'text',
+                value: '',
+                label: 'Custom'
+            },
+        ]);
 
-        const form = ref({
-            type: '',
-        });
 
         const handleSelectedRows = (selectedRows: any) => {
             console.log(selectedRows);
@@ -348,18 +258,15 @@ export default defineComponent({
             initHoverStates(tableData.value);
         });
 
+        const { isOpen, openDialog } = useDialog();
 
-        const openEditAccountDialog = () => {
-            openEdit.value = true;
-        }
+        const handleCreate = () => {
+            openDialog();
+        };
 
-        const openConfirmAuthDialog = () => {
-            openConfirm.value = true;
-        }
-
-        const openPermissionDialog = () => {
-            openPermission.value = true;
-        }
+        const handleEdit = (tableData: any) => {
+            openDialog(tableData);
+        };
 
         return {
             loading,
@@ -370,16 +277,10 @@ export default defineComponent({
             totalSize,
             searchColumn,
             hoverStates,
-            openEdit,
-            openConfirm,
-            openPermission,
-            form,
             fetchTableData,
             handleSelectedRows,
             initHoverStates,
-            openEditAccountDialog,
-            openConfirmAuthDialog,
-            openPermissionDialog
+            isOpen, openDialog, dialogForm, handleEdit, handleCreate
         };
     },
 });

@@ -33,7 +33,7 @@ export interface SearchFormData {
 
 export interface DialogForm {
     key: string;
-    inputType?: 'input' | 'select' | 'number' | 'date' | 'checkbox';
+    inputType?: 'input' | 'select' | 'number' | 'date' | 'checkbox' | 'custom';
     type: "text" | "number" | "password" | "textarea" | "email" | "search" | "tel" | "file" | "url" | "time" | "date" | undefined;
     value: any;
     label: string;
