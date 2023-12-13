@@ -27,6 +27,7 @@ export interface SearchColumn {
     inputType?: 'text' | 'number' | 'date' | 'select' | 'range';
     options?: string[];
 }
+
 export interface SearchFormData {
     [key: string]: any;
 }
@@ -34,8 +35,17 @@ export interface SearchFormData {
 export interface DialogForm {
     key: string;
     inputType?: 'input' | 'select' | 'number' | 'date' | 'checkbox';
-    type: "text" | "number" | "password" | "textarea" | "email" | "search" | "tel" | "file" | "url" | "time" | "date" | undefined;
+    type: 'text' | 'number' | 'password' | 'textarea' | 'email' | 'search' | 'tel' | 'file' | 'url' | 'time' | 'date' | undefined;
     value: any;
     label: string;
     options?: Array<any>
-}   
+}
+
+// types.d.ts or a similar type definitions file
+
+export interface RouteMeta {
+    breadcrumb?: Array<{
+        name: string;
+        path?: string;
+    }>;
+}

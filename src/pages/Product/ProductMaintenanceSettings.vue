@@ -11,12 +11,13 @@
                 <q-td :props="props">
                     <div class="date-row">
                         <div style="padding: 5px 10px;">
-                            <DateRangeSelector :value="props.row.maintainTime"
-                                @input="handleDateRangeInput(props.row, $event)" />
-
+                            <!-- <DateRangeSelector :value="props.row.maintainTime"
+                                @input="handleDateRangeInput(props.row, $event)" /> -->
+                            <DateRangeSelector :value="props.row.maintainTime" />
                         </div>
 
-                        <q-btn color="blue" @click="saveMaintainTime(props)">儲存</q-btn>
+                        <!-- <q-btn color="blue" @click="saveMaintainTime(props)">儲存</q-btn> -->
+                        <q-btn color="blue">儲存</q-btn>
                     </div>
 
                 </q-td>
@@ -42,14 +43,14 @@
 </template>
   
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { computed, defineComponent, ref } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
-import { TableColumn, SearchColumn } from 'src/interface/common';
 
 import DateRangeSelector from 'components/SharedComponents/DateRangeSelector.vue';
 
+import { TableColumn, SearchColumn } from 'src/interface/common';
 export default defineComponent({
     components: {
         TableShared,
@@ -66,7 +67,7 @@ export default defineComponent({
             console.log(selectedRows);
         }
 
-        const tableColumn: TableColumn[] = [
+        const tableColumn = computed((): TableColumn[] => [
             { name: 'category', align: 'left', label: '產品類型', field: 'category', sortable: true },
             { name: 'name', align: 'left', label: '產品', field: 'name', sortable: true },
             { name: 'activatedQuantity', align: 'left', label: '啟用數量', field: 'activatedQuantity', sortable: true },
@@ -74,11 +75,11 @@ export default defineComponent({
             { name: 'maintainTime', align: 'left', label: '維護時間', field: 'maintainTime', sortable: true, width: '120px', inputType: 'date', dataType: 'custom' },
             { name: 'actions', align: 'left', label: '功能', field: 'actions', sortable: false, dataType: 'custom', width: '100px' },
             // ... more columns here
-        ]
+        ]);
 
 
 
-        const searchColumn: SearchColumn[] = [
+        const searchColumn = computed((): SearchColumn[] => [
             {
                 name: 'product_type',
                 label: '產品類型',
@@ -102,11 +103,11 @@ export default defineComponent({
                 align: 'center',
                 inputType: 'text',
             },
-        ];
+        ]);
 
         // Create a function that fetches data
         const fetchDataFunction = (params: { offset: number; limit: number }) => {
-            const data = generateMockData(100, tableColumn);
+            const data = generateMockData(100, tableColumn.value);
             return Promise.resolve({
                 results: data.slice(params.offset, params.offset + params.limit),
                 total: data.length
