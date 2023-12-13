@@ -49,6 +49,8 @@ sheets.spreadsheets.values.get(
 );
 
 const formatJsonData = (json, langKey) => {
+
+    const directoryPath = 'src/i18n/locales';
     let obj = {};
     let currentKey = null;
     let currentSubKey = null;
@@ -100,6 +102,9 @@ const formatJsonData = (json, langKey) => {
     // 将对象转为字符串形式
     const objectAsString = `export default ${JSON.stringify(obj, null, 2)};`;
 
+    if (!fs.existsSync(directoryPath)) {
+        fs.mkdirSync(directoryPath, { recursive: true }); // 'recursive: true' allows creating nested directories
+    }
     // 将字符串写入文件
     const filePath = `src/i18n/locales/${langKey}.ts`; // 替换为你希望保存的文件路径
     fs.writeFileSync(filePath, objectAsString);
