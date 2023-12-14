@@ -38,32 +38,31 @@ export default defineComponent({
   computed: {
     items: function () {
       const { t } = useI18n();
-
       return this.icon_position === 'left'
         ? [
           {
-            title: computed(() => t('menu.today_bet')),
+            title: t('menu.today_bet'),
             icon: 'bar_chart',
             value: '200',
             color1: '#5064b5',
             color2: '#3e51b5',
           },
           {
-            title: computed(() => t('menu.today_winlose')),
+            title: t('menu.today_winlose'),
             icon: 'bar_chart',
             value: '500',
             color1: '#f37169',
             color2: '#f34636',
           },
           {
-            title: computed(() => t('menu.yesterday_bet')),
+            title: t('menu.yesterday_bet'),
             icon: 'bar_chart',
             value: '50',
             color1: '#ea6a7f',
             color2: '#ea4b64',
           },
           {
-            title: computed(() => t('menu.yesterday_winlose')),
+            title: t('menu.yesterday_winlose'),
             icon: 'bar_chart',
             value: '1020',
             color1: '#a270b1',
