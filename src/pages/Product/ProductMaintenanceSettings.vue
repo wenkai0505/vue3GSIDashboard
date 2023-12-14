@@ -2,24 +2,19 @@
   
 <template>
     <div>
-        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData"
-            :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize"
-            :isMultiselect="true" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event"
-            @update:selected="handleSelectedRows" @open:dialog="openActionDialog">
+        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" :isMultiselect="true" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @update:selected="handleSelectedRows">
 
-            <template v-slot:body-cell-maintainTime="props">
+            <template v-slot:body-cell-maintainence_period="props">
                 <q-td :props="props">
                     <div class="date-row">
                         <div style="padding: 5px 10px;">
                             <!-- <DateRangeSelector :value="props.row.maintainTime"
                                 @input="handleDateRangeInput(props.row, $event)" /> -->
-                            <DateRangeSelector :value="props.row.maintainTime" />
+                            <DateRangeSelector :value="props.row.maintainence_period" />
                         </div>
-
                         <!-- <q-btn color="blue" @click="saveMaintainTime(props)">儲存</q-btn> -->
                         <q-btn color="blue">儲存</q-btn>
                     </div>
-
                 </q-td>
             </template>
 
@@ -28,28 +23,21 @@
                     <div class="q-gutter-sm">
                         <q-btn color="red">立即維護</q-btn>
                         <q-btn color="green">撤銷</q-btn>
-                        <!-- Add more buttons here if needed -->
                     </div>
                 </q-td>
             </template>
 
         </table-shared>
-
-
-        <q-dialog v-model="show">
-
-        </q-dialog>
     </div>
 </template>
   
 <script lang="ts">
-import { computed, defineComponent, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { computed, defineComponent } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
-
 import DateRangeSelector from 'components/SharedComponents/DateRangeSelector.vue';
-
 import { TableColumn, SearchColumn } from 'src/interface/common';
 export default defineComponent({
     components: {
@@ -57,23 +45,59 @@ export default defineComponent({
         DateRangeSelector
     },
     setup() {
-
-        const show = ref(false)
-        const openActionDialog = () => {
-            show.value = true
-        }
+        const { t } = useI18n();
 
         const handleSelectedRows = (selectedRows: any) => {
             console.log(selectedRows);
         }
 
         const tableColumn = computed((): TableColumn[] => [
-            { name: 'category', align: 'left', label: '產品類型', field: 'category', sortable: true },
-            { name: 'name', align: 'left', label: '產品', field: 'name', sortable: true },
-            { name: 'activatedQuantity', align: 'left', label: '啟用數量', field: 'activatedQuantity', sortable: true },
-            { name: 'status', align: 'left', label: '狀態', field: 'status', sortable: true },
-            { name: 'maintainTime', align: 'left', label: '維護時間', field: 'maintainTime', sortable: true, width: '120px', inputType: 'date', dataType: 'custom' },
-            { name: 'actions', align: 'left', label: '功能', field: 'actions', sortable: false, dataType: 'custom', width: '100px' },
+            {
+                name: 'category',
+                align: 'center',
+                label: t('menu.product_type'),
+                field: 'category',
+                sortable: true
+            },
+            {
+                name: 'name',
+                align: 'center',
+                label: t('menu.product'),
+                field: 'name',
+                sortable: true
+            },
+            {
+                name: 'activated_quantity',
+                align: 'center',
+                label: t('menu.activated_quantity'),
+                field: 'activated_quantity',
+                sortable: true
+            },
+            {
+                name: 'status',
+                align: 'center',
+                label: t('menu.status'),
+                field: 'status',
+                sortable: true
+            },
+            {
+                name: 'maintainence_period',
+                align: 'center',
+                label: t('menu.maintenance_period'),
+                field: 'maintenance_period',
+                sortable: true,
+                inputType: 'date',
+                dataType: 'custom',
+                width: '120px',
+            },
+            {
+                name: 'actions',
+                align: 'center',
+                label: t('menu.actions'),
+                field: 'actions',
+                sortable: false,
+                dataType: 'custom',
+            },
             // ... more columns here
         ]);
 
@@ -82,7 +106,7 @@ export default defineComponent({
         const searchColumn = computed((): SearchColumn[] => [
             {
                 name: 'product_type',
-                label: '產品類型',
+                label: t('menu.product_type'),
                 field: 'product_type',
                 align: 'center',
                 inputType: 'select',
@@ -90,7 +114,7 @@ export default defineComponent({
             },
             {
                 name: 'product',
-                label: '產品',
+                label: t('menu.product'),
                 field: 'product',
                 align: 'center',
                 inputType: 'select',
@@ -98,7 +122,7 @@ export default defineComponent({
             },
             {
                 name: 'keyword',
-                label: '关键字',
+                label: t('menu.keyword'),
                 field: 'keyword',
                 align: 'center',
                 inputType: 'text',
@@ -125,16 +149,15 @@ export default defineComponent({
 
 
         return {
+            t,
             loading,
             tableData,
             tableColumn,
             currentPage,
             currentPageSize,
             totalSize,
-            show,
             searchColumn,
             fetchTableData,
-            openActionDialog,
             handleSelectedRows
         };
     },
