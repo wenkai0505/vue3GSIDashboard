@@ -231,5 +231,9 @@ watch(searchFormInitData, (newValue) => {
         justify-content: flex-end;
     }
 }
+
+:deep(.q-field--dense.q-field--float .q-field__label) {
+    transform: translateY(-20%) scale(0.75) !important;
+}
 </style>
   
