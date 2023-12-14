@@ -23,7 +23,7 @@
     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
       <q-card class="q-ma-xs no-shadow" bordered style="background-color: #1e88e5">
         <q-card-section class="text-h6 text-white">
-          今日投注詳情
+          {{ t('menu.today_bet_details') }}
         </q-card-section>
         <q-card-section class="q-pa-none">
           <ECharts :option="BarChart" class="q-mt-md" :resizable="true" autoresize style="height: 250px" />
@@ -58,6 +58,7 @@
 import { defineComponent } from 'vue';
 import * as echarts from 'echarts';
 import ECharts from 'vue-echarts';
+import { useI18n } from 'vue-i18n';
 
 export default defineComponent({
   name: 'CardCharts',
@@ -65,6 +66,8 @@ export default defineComponent({
     ECharts,
   },
   setup() {
+    const { t } = useI18n();
+
     return {
       BarChart: {
         tooltip: { show: true },
@@ -274,6 +277,7 @@ export default defineComponent({
         },
         color: ['#45c2c5'],
       },
+      t,
     };
   },
 });

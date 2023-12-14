@@ -143,13 +143,16 @@ export default defineComponent({
     const languageStore = useLanguageStore();
     const selectedLanguage = ref(languageStore.currentLanguage);
 
-    const resolvedLanguageOptions = computed(() =>
-      languageStore.languageOptions.map((option) => ({
-        ...option,
-        // imageUrl: new URL(`${option.path}`, import.meta.url).href,
-        imageUrl: `${option.path}`,
-      }))
-    );
+    const resolvedLanguageOptions = computed(() => {
+      return languageStore.languageOptions.map(option => {
+        let imageUrl = new URL(option.path, import.meta.url).href;
+        return {
+          ...option,
+          imageUrl
+        };
+      });
+    });
+
 
     const updateLanguage = (newLanguage: any) => {
       selectedLanguage.value = `<img src="${newLanguage.imageUrl}" class="flag" :alt="${newLanguage.label}" width="35">`;
@@ -329,10 +332,6 @@ export default defineComponent({
 .logo-style {
   display: flex;
   justify-content: center;
-
-  img {
-    width: 10vw;
-  }
 }
 
 .active-tab {
