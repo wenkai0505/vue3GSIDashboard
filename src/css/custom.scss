@@ -19,12 +19,6 @@
     scrollbar-width: none;
 }
 
-.logo-custom {
-    padding: 5px !important;
-
-
-}
-
 html,
 body,
 #q-app {
@@ -172,10 +166,9 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 }
 
 .divLogo {
-    /* margin-left: 0.8rem; */
     height: 110px;
-    /* padding: 20px !important; */
-    margin-left: -25px;
+    width: 100%;
+    margin-left: -30px;
 }
 
 .q-field__native.row.items-center {

@@ -40,9 +40,7 @@
             </q-menu>
           </q-btn>
         </div>
-        <q-select v-model="selectedLanguage" :options="resolvedLanguageOptions" dark borderless
-          popup-content-class="custom-q-select" options-selected-class="text-deep-orange" :options-html="true"
-          @update:model-value="updateLanguage" class="language-select">
+        <q-select v-model="selectedLanguage" :options="resolvedLanguageOptions" dark borderless popup-content-class="custom-q-select" options-selected-class="text-deep-orange" :options-html="true" @update:model-value="updateLanguage" class="language-select">
 
           <template v-slot:option="scope">
             <div class="flag-item">
@@ -61,8 +59,7 @@
 
       </q-toolbar>
       <q-tabs v-model="tabModel" class="tab-header">
-        <q-tab v-for="child in childRoutes" :key="child.path" :label="child.meta.breadcrumb[1].name"
-          :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
+        <q-tab v-for="child in childRoutes" :key="child.path" :label="child.meta.breadcrumb[1].name" :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
       </q-tabs>
     </q-header>
 
@@ -335,10 +332,6 @@ export default defineComponent({
 .logo-style {
   display: flex;
   justify-content: center;
-
-  img {
-    width: 10vw;
-  }
 }
 
 .active-tab {
