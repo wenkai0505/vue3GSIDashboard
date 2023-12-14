@@ -22,9 +22,7 @@
 .logo-custom {
     padding: 5px !important;
 
-    >img {
-        width: 150px !important;
-    }
+
 }
 
 html,
@@ -174,9 +172,10 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 }
 
 .divLogo {
-    margin-left: 0.8rem;
+    /* margin-left: 0.8rem; */
     height: 110px;
-    padding: 20px !important;
+    /* padding: 20px !important; */
+    margin-left: -25px;
 }
 
 .q-field__native.row.items-center {
