@@ -1,7 +1,7 @@
 <template>
     <div>
 
-        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
+        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event">
             <!-- <template v-slot:body-cell-actions="props">
                 <q-td :props="props">
                     <div class="q-gutter-sm">
@@ -11,33 +11,23 @@
                 </q-td>
             </template> -->
         </table-shared>
-
-
-        <q-dialog v-model="show">
-
-        </q-dialog>
     </div>
 </template>
   
 <script lang="ts">
-import { computed, defineComponent, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { computed, defineComponent } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
-
-import { useI18n } from 'vue-i18n';
-
 import { TableColumn, SearchColumn } from 'src/interface/common';
+
 export default defineComponent({
     components: {
-        TableShared,
+        TableShared
     },
     setup() {
         const { t } = useI18n();
-        const show = ref(false)
-        const openActionDialog = () => {
-            show.value = true
-        }
 
         const tableColumn = computed((): TableColumn[] => [
             {
@@ -48,9 +38,9 @@ export default defineComponent({
                 align: 'center',
             },
             {
-                name: 'category',
-                label: t('sports'),
-                field: 'category',
+                name: 'product_type',
+                label: t('menu.product_type'),
+                field: 'product_type',
                 sortable: false,
                 align: 'center',
                 searchable: true,
@@ -59,9 +49,9 @@ export default defineComponent({
                 options: ['All', 'Free', 'Paid'] // Options for q-select
             },
             {
-                name: 'game',
-                label: '產品',
-                field: 'game',
+                name: 'product',
+                label: t('menu.product'),
+                field: 'product',
                 sortable: false,
                 align: 'center',
                 searchable: true,
@@ -70,15 +60,15 @@ export default defineComponent({
                 options: ['All', 'Free', 'Paid'] // Options for q-select
             },
             {
-                name: 'count',
-                label: '啟用代理',
-                field: 'count',
+                name: 'activated_quantity',
+                label: t('menu.activated_quantity'),
+                field: 'activated_quantity',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'personnel_switch',
-                label: '入口開關',
+                label: t('menu.personnel_switch'),
                 field: 'personnel_switch',
                 sortable: false,
                 align: 'center',
@@ -86,29 +76,18 @@ export default defineComponent({
             },
             {
                 name: 'route_switch',
-                label: '集成開關',
+                label: t('menu.route_switch'),
                 field: 'route_switch',
                 sortable: false,
                 align: 'center',
                 dataType: 'switch',
             },
-            // {
-            //     name: 'actions',
-            //     label: '功能',
-            //     field: 'actions',
-            //     sortable: false,
-            //     align: 'center',
-            //     dataType: 'custom',
-            //     width: '100px'
-            // },
         ]);
-
-
 
         const searchColumn = computed((): SearchColumn[] => [
             {
                 name: 'product_type',
-                label: t('product_category'),
+                label: t('menu.product_type'),
                 field: 'product_type',
                 align: 'center',
                 inputType: 'select',
@@ -116,7 +95,7 @@ export default defineComponent({
             },
             {
                 name: 'product',
-                label: '產品',
+                label: t('menu.product'),
                 field: 'product',
                 align: 'center',
                 inputType: 'select',
@@ -124,7 +103,7 @@ export default defineComponent({
             },
             {
                 name: 'keyword',
-                label: '关键字',
+                label: t('menu.keyword'),
                 field: 'keyword',
                 align: 'center',
                 inputType: 'text',
@@ -151,16 +130,15 @@ export default defineComponent({
 
 
         return {
+            t,
             loading,
             tableData,
             tableColumn,
             currentPage,
             currentPageSize,
             totalSize,
-            show,
             searchColumn,
             fetchTableData,
-            openActionDialog
         };
     },
 });

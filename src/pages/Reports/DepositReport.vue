@@ -1,19 +1,15 @@
 <template>
     <div>
         <!-- Use the TableShared component and pass required props -->
-        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
+        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event">
             <!-- Slot content goes here, if needed -->
         </table-shared>
-
-
-        <q-dialog v-model="show">
-
-        </q-dialog>
     </div>
 </template>
   
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { defineComponent, computed } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
@@ -24,131 +20,127 @@ export default defineComponent({
         TableShared,
     },
     setup() {
+        const { t } = useI18n();
 
-        const show = ref(false)
-        const openActionDialog = () => {
-            show.value = true
-        }
-
-        const tableColumn: TableColumn[] = [
+        const tableColumn = computed((): TableColumn[] => [
             {
                 name: 'deposit_number',
-                label: '存款編號',
+                label: t('menu.deposit_number'),
                 field: 'deposit_number',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'master_agent_account',
-                label: '總代帳號',
+                label: t('menu.master_agent_account'),
                 field: 'master_agent_account',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'master_agent_name',
-                label: '總代名稱',
+                label: t('menu.master_agent_name'),
                 field: 'master_agent_name',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'agent_account',
-                label: '代理帳號',
+                label: t('menu.agent_account'),
                 field: 'agent_account',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'agent_name',
-                label: '代理名稱',
+                label: t('menu.agent_name'),
                 field: 'agent_name',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'member_account',
-                label: '會員帳號',
+                label: t('menu.member_account'),
                 field: 'member_account',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'date',
-                label: '申請時間',
+                label: t('menu.date'),
                 field: 'date',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'currency',
-                label: '幣別',
+                label: t('menu.currency'),
                 field: 'currency',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'payment_provider',
-                label: '支付商',
+                label: t('menu.payment_provider'),
                 field: 'payment_provider',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'payment_method',
-                label: '金流類型',
+                label: t('menu.payment_method'),
                 field: 'payment_method',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'deposit_amount',
-                label: '存款金額',
+                label: t('menu.deposit_method'),
                 field: 'deposit_amount',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'deduct_amount',
-                label: '扣除費用',
+                label: t('menu.deduct_amount'),
                 field: 'deduct_amount',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'total_amount',
-                label: '稽核',
+                label: t('menu.total_amount'),
                 field: 'total_amount',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'real_deposit_amount',
-                label: '實際存入',
+                label: t('menu.real_deposit_amount'),
                 field: 'real_deposit_amount',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'deposit_status',
-                label: '存入狀態',
+                label: t('menu.deposit_status'),
                 field: 'deposit_status',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'date',
-                label: '核准時間',
+                label: t('menu.date'),
                 field: 'date',
                 sortable: false,
                 align: 'center',
             },
-        ];
+        ]);
 
-        const searchColumn: SearchColumn[] = [
+        const searchColumn = computed((): SearchColumn[] => [
             {
                 name: 'masterAgent',
-                label: '總代',
+                label: t('menu.master_agent'),
                 field: 'masterAgent',
                 align: 'center',
                 inputType: 'select',
@@ -156,7 +148,7 @@ export default defineComponent({
             },
             {
                 name: 'agent',
-                label: '代理',
+                label: t('menu.agent'),
                 field: 'agent',
                 align: 'center',
                 inputType: 'select',
@@ -164,7 +156,7 @@ export default defineComponent({
             },
             {
                 name: 'currency',
-                label: '幣別',
+                label: t('menu.currency'),
                 field: 'currency',
                 align: 'center',
                 inputType: 'select',
@@ -172,7 +164,7 @@ export default defineComponent({
             },
             {
                 name: 'depositMethod',
-                label: '存款方式',
+                label: t('menu.deposit_method'),
                 field: 'depositMethod',
                 align: 'center',
                 inputType: 'select',
@@ -180,21 +172,21 @@ export default defineComponent({
             },
             {
                 name: 'depositNumber',
-                label: '存款編號',
+                label: t('menu.deposit_number'),
                 field: 'depositNumber',
                 align: 'center',
                 inputType: 'text',
             },
             {
                 name: 'memberAccount',
-                label: '會員帳號',
+                label: t('menu.member_account'),
                 field: 'memberAccount',
                 align: 'center',
                 inputType: 'text',
             },
             {
                 name: 'approvalStatus',
-                label: '存入狀態',
+                label: t('menu.approval_status'),
                 field: 'approvalStatus',
                 align: 'center',
                 inputType: 'select',
@@ -202,16 +194,16 @@ export default defineComponent({
             },
             {
                 name: 'date',
-                label: '日期',
+                label: t('menu.date'),
                 field: 'date',
                 align: 'center',
                 inputType: 'range',
             },
-        ];
+        ]);
 
         // Create a function that fetches data
         const fetchDataFunction = (params: { offset: number; limit: number }) => {
-            const data = generateMockData(100, tableColumn);
+            const data = generateMockData(100, tableColumn.value);
             return Promise.resolve({
                 results: data.slice(params.offset, params.offset + params.limit),
                 total: data.length
@@ -229,16 +221,15 @@ export default defineComponent({
 
 
         return {
+            t,
             loading,
             tableData,
             tableColumn,
             currentPage,
             currentPageSize,
             totalSize,
-            show,
             searchColumn,
             fetchTableData,
-            openActionDialog
         };
     },
 });

@@ -78,8 +78,9 @@
         </q-card-section>
         <q-card-actions class="q-pa-md table-pagination">
             <div class="float-left-pagination">
-                {{ `共${totalSize}条` }}
-                <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize" :options="pageSizeOption" label="条/页" class="my-custom-select" />
+                {{ t('menu.total') }}{{ `${totalSize}` }}{{ t('menu.page') }}
+
+                <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize" :options="pageSizeOption" :label="t('menu.page')" class="my-custom-select" />
             </div>
             <div class="float-right-pagination">
                 <q-pagination :modelValue="page" @update:modelValue="updatePage" :min="1" :max="maxPages" :max-pages="6" direction-links outline />

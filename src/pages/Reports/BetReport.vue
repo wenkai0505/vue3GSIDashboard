@@ -1,14 +1,9 @@
 <template>
     <div>
         <!-- Use the TableShared component and pass required props -->
-        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
+        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event">
             <!-- Slot content goes here, if needed -->
         </table-shared>
-
-
-        <q-dialog v-model="show">
-
-        </q-dialog>
     </div>
 </template>
   
@@ -25,17 +20,12 @@ export default defineComponent({
         TableShared,
     },
     setup() {
-
         const { t } = useI18n();
-        const show = ref(false)
-        const openActionDialog = () => {
-            show.value = true
-        }
 
         const tableColumn = computed((): TableColumn[] => [
             {
                 name: 'bet_number',
-                label: t('menu.wager_number'),
+                label: t('menu.bet_number'),
                 field: 'bet_number',
                 sortable: false,
                 align: 'center',
@@ -56,7 +46,7 @@ export default defineComponent({
             },
             {
                 name: 'end_date',
-                label: t('menu.settlement_date'),
+                label: t('menu.end_date'),
                 field: 'end_date',
                 sortable: false,
                 align: 'center',
@@ -105,7 +95,7 @@ export default defineComponent({
             },
             {
                 name: 'winlose_amount',
-                label: t('menu.winlose'),
+                label: t('menu.winlose_amount'),
                 field: 'winlose_amount',
                 sortable: false,
                 align: 'center',
@@ -176,7 +166,7 @@ export default defineComponent({
             },
             {
                 name: 'bet_number',
-                label: t('menu.wager_number'),
+                label: t('menu.bet_number'),
                 field: 'bet_number',
                 align: 'center',
                 inputType: 'text',
@@ -210,17 +200,15 @@ export default defineComponent({
 
 
         return {
+            t,
             loading,
             tableData,
             tableColumn,
             currentPage,
             currentPageSize,
             totalSize,
-            show,
             searchColumn,
             fetchTableData,
-            openActionDialog,
-            t,
         };
     },
 });
