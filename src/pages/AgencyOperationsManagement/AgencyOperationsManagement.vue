@@ -1,19 +1,15 @@
 <!-- eslint-disable vue/no-deprecated-v-bind-sync -->
 <template>
     <div>
-        <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData"
-            :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize"
-            :isMultiselect="false" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event"
-            @update:selected="handleSelectedRows" @open:dialog="openActionDialog">
+        <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" :isMultiselect="false" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @update:selected="handleSelectedRows" @open:dialog="openActionDialog">
 
 
 
-            <template v-slot:body-cell-actions="props">
+            <template v-slot:body-cell-action="props">
                 <q-td :props="props">
-                    <div class="q-gutter-sm transition-button" @mouseover="hoverStates[props.row.id] = true"
-                        @mouseleave="hoverStates[props.row.id] = false">
+                    <div class="q-gutter-sm transition-button" @mouseover="hoverStates[props.row.id] = true" @mouseleave="hoverStates[props.row.id] = false">
                         <q-btn v-if="hoverStates[props.row.id]" color="green">
-                            轉跳至代理端
+                            {{ t('menu.access_agent_site') }}
                         </q-btn>
                         <q-btn v-else color="green" icon="forward">
                         </q-btn>
@@ -31,11 +27,12 @@
 </template>
   
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { defineComponent, ref, computed } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
 import { TableColumn, SearchColumn } from 'src/interface/common';
+import { useI18n } from 'vue-i18n';
 
 
 export default defineComponent({
@@ -44,6 +41,7 @@ export default defineComponent({
     },
     setup() {
 
+        const { t } = useI18n();
         const show = ref(false)
         const openActionDialog = () => {
             show.value = true
@@ -69,22 +67,22 @@ export default defineComponent({
             }, {});
         };
 
-        const tableColumn: TableColumn[] = [
-            { name: 'id', align: 'center', label: '總代名稱', field: 'id', sortable: true },
-            { name: 'category', align: 'left', label: '代理帳號', field: 'category', sortable: true },
-            { name: 'game', align: 'left', label: '代理名稱', field: 'game', sortable: true },
-            { name: 'count', align: 'center', label: '網站名稱', field: 'count', sortable: true },
-            { name: 'personnel_switch', align: 'center', label: '前端網址', field: 'personnel_switch', dataType: 'switch', sortable: false },
-            { name: 'route_switch', align: 'center', label: '前端啟/停用', field: 'route_switch', dataType: 'switch', sortable: false },
-            { name: 'route_switch2', align: 'center', label: '代理端啟/停用', field: 'route_switch2', dataType: 'switch', sortable: false },
-            { name: 'actions', align: 'left', label: '功能', field: 'actions', sortable: false, dataType: 'custom', width: '80px' },
-        ];
+        const tableColumn = computed((): TableColumn[] => [
+            { name: 'master_agent_name', align: 'center', label: t('menu.master_agent_name'), field: 'master_agent_name', sortable: true },
+            { name: 'agent_account', align: 'left', label: t('menu.agent_account'), field: 'agent_account', sortable: true },
+            { name: 'agent_name', align: 'left', label: t('menu.agent_name'), field: 'agent_name', sortable: true },
+            { name: 'website_name', align: 'center', label: t('menu.website_name'), field: 'website_name', sortable: true },
+            { name: 'frontend_URL', align: 'center', label: t('menu.frontend_URL'), field: 'frontend_URL', dataType: 'switch', sortable: false },
+            { name: 'frontend_active_disable', align: 'center', label: t('menu.frontend_active_disable'), field: 'frontend_active_disable', dataType: 'switch', sortable: false },
+            { name: 'bo_active_disable', align: 'center', label: t('menu.bo_active_disable'), field: 'bo_active_disable', dataType: 'switch', sortable: false },
+            { name: 'action', align: 'left', label: t('menu.action'), field: 'action', sortable: false, dataType: 'custom', width: '80px' },
+        ]);
 
 
-        const searchColumn: SearchColumn[] = [
+        const searchColumn = computed((): SearchColumn[] => [
             {
                 name: 'product_type',
-                label: '產品類型',
+                label: t('menu.product_type'),
                 field: 'product_type',
                 align: 'center',
                 inputType: 'select',
@@ -92,7 +90,7 @@ export default defineComponent({
             },
             {
                 name: 'product',
-                label: '產品',
+                label: t('menu.product'),
                 field: 'product',
                 align: 'center',
                 inputType: 'select',
@@ -100,24 +98,24 @@ export default defineComponent({
             },
             {
                 name: 'name',
-                label: '遊戲名稱',
+                label: t('menu.game_name'),
                 field: 'keyword',
                 align: 'center',
                 inputType: 'text',
             },
             {
                 name: 'contact',
-                label: '關鍵字',
+                label: t('menu.keyword'),
                 field: 'contact',
                 align: 'center',
                 inputType: 'text',
             }
-        ];
+        ]);
 
 
         // Create a function that fetches data
         const fetchDataFunction = (params: { offset: number; limit: number }) => {
-            const data = generateMockData(100, tableColumn);
+            const data = generateMockData(100, tableColumn.value);
             return Promise.resolve({
                 results: data.slice(params.offset, params.offset + params.limit),
                 total: data.length
@@ -151,7 +149,8 @@ export default defineComponent({
             fetchTableData,
             openActionDialog,
             handleSelectedRows,
-            initHoverStates
+            initHoverStates,
+            t,
         };
     },
 });

@@ -12,7 +12,7 @@
             </template>
         </table-shared>
 
-        <dialog-shared v-model="isOpen" :title="'權限等級'">
+        <dialog-shared v-model="isOpen" :title="t('menu.permission_level')">
             <template #body>
                 <form-shared :dialogForm="dialogForm" />
             </template>
@@ -22,7 +22,7 @@
   
 <script lang="ts">
 import { useI18n } from 'vue-i18n';
-import { ref, defineComponent } from 'vue';
+import { ref, defineComponent, computed } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
@@ -38,35 +38,35 @@ export default defineComponent({
     setup() {
         const { t } = useI18n();
 
-        const dialogForm = ref<DialogForm[]>([
+        const dialogForm = computed((): DialogForm[] => [
             {
                 key: 'username',
                 inputType: 'input',
                 type: 'text',
                 value: '',
-                label: '名稱'
+                label: t('menu.username'),
             },
             {
                 key: 'select',
                 inputType: 'select',
                 type: 'text',
                 value: '',
-                label: 'Status',
-                options: ['Active', 'Inactive',]
+                label: t('menu.status'),
+                options: [t('menu.active'), t('menu.inactive'),],
             },
             {
                 key: 'remark',
                 inputType: 'input',
                 type: 'text',
                 value: '',
-                label: 'Remark'
+                label: t('menu.remark'),
             },
             {
                 key: 'account_management',
                 inputType: 'checkbox',
                 type: 'text',
                 value: [],
-                label: '帳號管理',
+                label: t('menu.account_management'),
                 options: [
                     {
                         label: 'Option 1',
@@ -84,7 +84,7 @@ export default defineComponent({
             },
         ]);
 
-        const tableColumn: TableColumn[] = [
+        const tableColumn = computed((): TableColumn[] => [
             {
                 name: 'username',
                 label: t('menu.username'),
@@ -121,21 +121,21 @@ export default defineComponent({
                 sortable: false,
                 align: 'center',
             },
-        ];
+        ]);
 
-        const searchColumn: SearchColumn[] = [
+        const searchColumn = computed((): SearchColumn[] => [
             {
                 name: 'username',
-                label: '名稱',
+                label: t('menu.username'),
                 field: 'username',
                 align: 'center',
                 inputType: 'text',
             },
-        ];
+        ]);
 
         // Create a function that fetches data
         const fetchDataFunction = (params: { offset: number; limit: number }) => {
-            const data = generateMockData(100, tableColumn);
+            const data = generateMockData(100, tableColumn.value);
             return Promise.resolve({
                 results: data.slice(params.offset, params.offset + params.limit),
                 total: data.length

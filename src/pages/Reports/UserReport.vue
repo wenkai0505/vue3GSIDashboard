@@ -13,11 +13,12 @@
 </template>
   
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { defineComponent, ref, computed } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
 import { TableColumn, SearchColumn } from 'src/interface/common';
+import { useI18n } from 'vue-i18n';
 
 export default defineComponent({
     components: {
@@ -25,74 +26,75 @@ export default defineComponent({
     },
     setup() {
 
+        const { t } = useI18n();
         const show = ref(false)
         const openActionDialog = () => {
             show.value = true
         }
 
-        const tableColumn: TableColumn[] = [
+        const tableColumn = computed((): TableColumn[] => [
             {
                 name: 'date',
-                label: '日期',
+                label: t('menu.date'),
                 field: 'date',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'online_count',
-                label: '瀏覽人數',
+                label: t('menu.browse_quantity'),
                 field: 'online_count',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'register_count',
-                label: '註冊人數',
+                label: t('menu.register_quantity'),
                 field: 'register_count',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'login_count',
-                label: '登入人數',
+                label: t('menu.login_quantity'),
                 field: 'login_count',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'pc_login_count',
-                label: 'PC登入',
+                label: t('menu.pc_login'),
                 field: 'pc_login_count',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'android_login_count',
-                label: 'Android登入',
+                label: t('menu.android_login'),
                 field: 'android_login_count',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'ios_login_count',
-                label: 'IOS登入',
+                label: t('menu.ios_login'),
                 field: 'ios_login_count',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'h5_login_count',
-                label: 'H5登入',
+                label: t('menu.h5_login'),
                 field: 'h5_login_count',
                 sortable: false,
                 align: 'center',
             },
-        ];
+        ]);
 
-        const searchColumn: SearchColumn[] = [
+        const searchColumn = computed((): SearchColumn[] => [
             {
                 name: 'agent',
-                label: '代理',
+                label: t('menu.agent'),
                 field: 'agent',
                 align: 'center',
                 inputType: 'select',
@@ -100,16 +102,16 @@ export default defineComponent({
             },
             {
                 name: 'date',
-                label: '日期',
+                label: t('menu.date'),
                 field: 'date',
                 align: 'center',
                 inputType: 'range',
             },
-        ];
+        ]);
 
         // Create a function that fetches data
         const fetchDataFunction = (params: { offset: number; limit: number }) => {
-            const data = generateMockData(100, tableColumn);
+            const data = generateMockData(100, tableColumn.value);
             return Promise.resolve({
                 results: data.slice(params.offset, params.offset + params.limit),
                 total: data.length
@@ -136,7 +138,8 @@ export default defineComponent({
             show,
             searchColumn,
             fetchTableData,
-            openActionDialog
+            openActionDialog,
+            t,
         };
     },
 });

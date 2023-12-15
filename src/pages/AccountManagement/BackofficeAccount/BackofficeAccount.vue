@@ -11,8 +11,8 @@
             </template>
             <template v-slot:body-cell-status="props">
                 <q-td :props="props">
-                    <q-btn v-if="props.row.accountStatus == 0" color="primary" label="未凍結" size="12px" />
-                    <q-btn size="12px" v-else color="grey" glossy label="凍結" />
+                    <q-btn v-if="props.row.accountStatus == 0" color="primary" :label="t('menu.not_frozen')" size="12px" />
+                    <q-btn size="12px" v-else color="grey" glossy :label="t('menu.frozen')" />
                 </q-td>
             </template>
 
@@ -34,7 +34,7 @@
             </template>
         </table-shared>
 
-        <dialog-shared v-model="isOpen" :title="'新增/編輯帳號'">
+        <dialog-shared v-model="isOpen" :title="t('menu.add_edit_account')">
             <template #body>
                 <form-shared :dialogForm="dialogForm">
                     <template #Custom="{ item }">
@@ -67,35 +67,35 @@ export default defineComponent({
     setup() {
         const { t } = useI18n();
 
-        const dialogForm = ref<DialogForm[]>([
+        const dialogForm = computed((): DialogForm[] => [
             {
                 key: 'username',
                 inputType: 'input',
                 type: 'text',
                 value: '',
-                label: '名稱'
+                label: t('menu.username'),
             },
             {
                 key: 'remark',
                 inputType: 'input',
                 type: 'text',
                 value: '',
-                label: 'Remark'
+                label: t('menu.remark')
             },
             {
                 key: 'select',
                 inputType: 'select',
                 type: 'text',
                 value: '',
-                label: 'Status',
-                options: ['Active', 'Inactive',]
+                label: t('menu.status'),
+                options: [t('menu.active'), t('menu.inactive'),]
             },
             {
                 key: 'account_management',
                 inputType: 'checkbox',
                 type: 'text',
                 value: [],
-                label: '帳號管理',
+                label: t('menu.account_management'),
                 options: [
                     {
                         label: 'Option 1',
@@ -125,7 +125,7 @@ export default defineComponent({
                 value: '',
                 label: 'setting'
             },
-        ]);
+        ])
 
         const handleSelectedRows = (selectedRows: any) => {
             console.log(selectedRows);
@@ -146,7 +146,7 @@ export default defineComponent({
             }, {});
         };
 
-        const tableColumn: TableColumn[] = [
+        const tableColumn = computed((): TableColumn[] => [
             {
                 name: 'no',
                 label: 'No.',
@@ -213,7 +213,7 @@ export default defineComponent({
                 align: 'center',
                 dataType: 'custom'
             },
-        ];
+        ]);
 
         const searchColumn = computed((): SearchColumn[] => [
             {
@@ -271,7 +271,7 @@ export default defineComponent({
 
         // Create a function that fetches data
         const fetchDataFunction = (params: { offset: number; limit: number }) => {
-            const data = generateMockData(100, tableColumn);
+            const data = generateMockData(100, tableColumn.value);
             return Promise.resolve({
                 results: data.slice(params.offset, params.offset + params.limit),
                 total: data.length

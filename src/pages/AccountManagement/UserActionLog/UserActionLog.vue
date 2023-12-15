@@ -1,7 +1,7 @@
 <template>
     <div>
         <!-- Use the TableShared component and pass required props -->
-        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openDialog">
+        <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event">
             <!-- Slot content goes here, if needed -->
         </table-shared>
     </div>
@@ -9,7 +9,7 @@
   
 <script lang="ts">
 import { useI18n } from 'vue-i18n';
-import { defineComponent } from 'vue';
+import { defineComponent, computed } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
@@ -22,7 +22,7 @@ export default defineComponent({
     setup() {
         const { t } = useI18n();
 
-        const tableColumn: TableColumn[] = [
+        const tableColumn = computed((): TableColumn[] => [
             {
                 name: 'account',
                 label: t('menu.account'),
@@ -58,9 +58,9 @@ export default defineComponent({
                 sortable: false,
                 align: 'center',
             },
-        ];
+        ]);
 
-        const searchColumn: SearchColumn[] = [
+        const searchColumn = computed((): SearchColumn[] => [
 
             {
                 name: 'account',
@@ -97,11 +97,11 @@ export default defineComponent({
                 align: 'center',
                 inputType: 'text',
             },
-        ];
+        ]);
 
         // Create a function that fetches data
         const fetchDataFunction = (params: { offset: number; limit: number }) => {
-            const data = generateMockData(100, tableColumn);
+            const data = generateMockData(100, tableColumn.value);
             return Promise.resolve({
                 results: data.slice(params.offset, params.offset + params.limit),
                 total: data.length

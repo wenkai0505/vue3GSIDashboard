@@ -33,7 +33,7 @@
                 </q-tooltip>
               </q-btn> -->
 
-              <q-btn color="primary" icon-right="archive" label="匯出" no-caps @click="exportTable" />
+              <q-btn color="primary" icon-right="archive" :label="t('menu.export')" no-caps @click="exportTable" />
             </template>
           </q-table>
         </q-card-section>
@@ -46,6 +46,7 @@
 import { defineComponent } from 'vue';
 import { exportFile, useQuasar } from 'quasar';
 import { ref, computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 
 function wrapCsvValue(val, formatFn) {
   let formatted = formatFn !== void 0 ? formatFn(val) : val;
@@ -105,6 +106,7 @@ export default defineComponent({
     // const tableColumn = props.column;
     const $q = useQuasar();
     const filter = ref('');
+    const { t } = useI18n();
 
     return {
       tableTitle,
@@ -112,6 +114,7 @@ export default defineComponent({
       mode: 'list',
       // tableColumn,
       rows,
+      t,
       pagination: {
         rowsPerPage: 10,
       },
