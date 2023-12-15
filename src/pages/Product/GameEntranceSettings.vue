@@ -74,7 +74,6 @@ export default defineComponent({
         ]);
 
 
-
         const searchColumn = computed((): SearchColumn[] => [
             {
                 name: 'product_type',
