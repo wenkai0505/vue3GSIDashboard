@@ -2,16 +2,12 @@
     <div>
         <table-shared :isAddbutton="false" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @open:dialog="openActionDialog">
         </table-shared>
-
-
-        <q-dialog v-model="show">
-
-        </q-dialog>
     </div>
 </template>
   
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { defineComponent, computed } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
@@ -22,64 +18,66 @@ export default defineComponent({
         TableShared,
     },
     setup() {
+        const { t } = useI18n();
 
-        const show = ref(false)
-        const openActionDialog = () => {
-            show.value = true
-        }
-
-        const tableColumn: TableColumn[] = [
+        const tableColumn = computed((): TableColumn[] => [
             {
                 name: 'product_type',
-                label: '產品類型',
+                label: t('menu.product_type'),
                 field: 'product_type',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'product',
-                label: '產品類型',
+                label: t('menu.product'),
                 field: 'product',
                 sortable: false,
                 align: 'center',
             },
             {
-                name: 'mandarin',
-                label: '簡',
-                field: 'mandarin',
+                name: 'game_code',
+                label: t('menu.game_code'),
+                field: 'game_code',
                 sortable: false,
                 align: 'center',
             },
             {
-                name: 'traditional',
-                label: '繁',
-                field: 'traditional',
+                name: 'chinese_simplified',
+                label: t('menu.chinese_simplified'),
+                field: 'chinese_simplified',
+                sortable: false,
+                align: 'center',
+            },
+            {
+                name: 'chinese_traditional',
+                label: t('menu.chinese_traditional'),
+                field: 'chinese_traditional',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'english',
-                label: '英',
+                label: t('menu.english'),
                 field: 'english',
                 sortable: false,
                 align: 'center',
             },
             {
                 name: 'personnel_switch',
-                label: '入口開關',
+                label: t('menu.personnel_switch'),
                 field: 'personnel_switch',
                 sortable: false,
                 align: 'center',
                 dataType: 'switch'
             },
-        ];
+        ]);
 
 
-
-        const searchColumn: SearchColumn[] = [
+        const searchColumn = computed((): SearchColumn[] => [
             {
                 name: 'product_type',
-                label: '產品類型',
+                label: t('menu.product_type'),
                 field: 'product_type',
                 align: 'center',
                 inputType: 'select',
@@ -87,7 +85,7 @@ export default defineComponent({
             },
             {
                 name: 'product',
-                label: '產品',
+                label: t('menu.product'),
                 field: 'product',
                 align: 'center',
                 inputType: 'select',
@@ -95,23 +93,23 @@ export default defineComponent({
             },
             {
                 name: 'game_name',
-                label: '遊戲名稱',
+                label: t('menu.game_name'),
                 field: 'game_name',
                 align: 'center',
                 inputType: 'text',
             },
             {
                 name: 'keyword',
-                label: '关键字',
+                label: t('menu.keyword'),
                 field: 'keyword',
                 align: 'center',
                 inputType: 'text',
             },
-        ];
+        ]);
 
         // Create a function that fetches data
         const fetchDataFunction = (params: { offset: number; limit: number }) => {
-            const data = generateMockData(100, tableColumn);
+            const data = generateMockData(100, tableColumn.value);
             return Promise.resolve({
                 results: data.slice(params.offset, params.offset + params.limit),
                 total: data.length
@@ -129,16 +127,15 @@ export default defineComponent({
 
 
         return {
+            t,
             loading,
             tableData,
             tableColumn,
             currentPage,
             currentPageSize,
             totalSize,
-            show,
             searchColumn,
             fetchTableData,
-            openActionDialog
         };
     },
 });

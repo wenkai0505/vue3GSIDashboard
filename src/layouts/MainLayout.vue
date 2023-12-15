@@ -388,4 +388,8 @@ export default defineComponent({
 .flag-item:hover {
   background-color: #dde1fa !important;
 }
+
+.q-drawer__content {
+  overflow: unset !important;
+}
 </style>

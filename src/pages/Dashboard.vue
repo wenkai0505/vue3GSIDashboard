@@ -25,7 +25,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, defineAsyncComponent, ref } from 'vue';
+import { defineComponent, defineAsyncComponent, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 export default defineComponent({
@@ -56,25 +56,25 @@ export default defineComponent({
   setup() {
     const { t } = useI18n();
 
-    let columns1: any = ref([
+    let columns1: any = computed(() => [
       {
         name: 'id',
         align: 'left',
-        label: '站點',
+        label: t('menu.site'),
         field: 'id',
         sortable: true,
       },
       {
         name: 'user_name',
         align: 'left',
-        label: '瀏覽數',
+        label: t('menu.browse_quantity'),
         field: 'user_name',
         sortable: true,
       },
       {
         name: 'desc',
         required: true,
-        label: '登入數',
+        label: t('menu.login_quantity'),
         align: 'left',
         field: (row: any) => row.name,
         sortable: true,
@@ -82,78 +82,78 @@ export default defineComponent({
       {
         name: 'date',
         align: 'left',
-        label: '下注人數',
+        label: t('menu.bet_quantity'),
         field: 'date',
         sortable: true,
       },
     ]);
-    let columns2: any = ref([
+    let columns2: any = computed(() => [
       {
         name: 'id',
         align: 'left',
-        label: '站點',
+        label: t('menu.site'),
         field: 'id',
         sortable: true,
       },
       {
         name: 'user_name',
         align: 'left',
-        label: '存款',
+        label: t('menu.deposit'),
         field: 'user_name',
         sortable: true,
       },
       {
         name: 'desc',
         required: true,
-        label: '淨出入',
+        label: t('menu.net_deposit'),
         align: 'left',
         field: (row: any) => row.name,
         sortable: true,
       },
     ]);
-    let columns3: any = ref([
+    let columns3: any = computed(() => [
       {
         name: 'id',
         align: 'left',
-        label: '站點',
+        label: t('menu.site'),
         field: 'id',
         sortable: true,
       },
       {
         name: 'user_name',
         align: 'left',
-        label: '投注金額',
+        label: t('menu.bet_amount'),
         field: 'user_name',
         sortable: true,
       },
       {
         name: 'desc',
         required: true,
-        label: '盈虧',
+        label: t('menu.winlose'),
         align: 'left',
         field: (row: any) => row.name,
         sortable: true,
       },
     ]);
-    let columns4: any = ref([
+    let columns4: any = computed(() => [
       {
         name: 'id',
         align: 'left',
-        label: '產品',
+        label: t('menu.product'),
         field: 'id',
         sortable: true,
       },
       {
         name: 'user_name',
         align: 'left',
-        label: '投注人數',
+        label: t('menu.bettors_quantity'),
         field: 'user_name',
         sortable: true,
       },
       {
         name: 'desc',
         required: true,
-        label: '有效投注',
+        label: t('menu.valid_bet'),
         align: 'left',
         field: (row: any) => row.name,
         sortable: true,
@@ -161,7 +161,7 @@ export default defineComponent({
       {
         name: 'date',
         align: 'left',
-        label: '盈虧',
+        label: t('menu.winlose'),
         field: 'date',
         sortable: true,
       },

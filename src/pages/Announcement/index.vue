@@ -2,18 +2,12 @@
 <!-- eslint-disable vue/no-deprecated-v-bind-sync -->
 <template>
   <div>
-    <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData"
-      :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize"
-      :isMultiselect="false" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event"
-      @update:selected="handleSelectedRows" @open:dialog="openActionDialog">
-
-
-
-      <template v-slot:body-cell-actions="props">
+    <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" :isMultiselect="false" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @update:selected="handleSelectedRows" @open:dialog="openActionDialog">
+      <template v-slot:body-cell-action="props">
         <q-td :props="props">
-          <div class="q-gutter-sm transition-button">
-            <q-btn color="green">
-              編輯
+          <div class="action-area">
+            <q-btn flat round icon="edit" size="sm" @click="openActionDialog">
+              <q-tooltip class="bg-blue">{{ t('menu.edit') }}</q-tooltip>
             </q-btn>
           </div>
         </q-td>
@@ -29,11 +23,12 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { defineComponent, ref, computed } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
 import { TableColumn, SearchColumn } from 'src/interface/common';
+import { useI18n } from 'vue-i18n';
 
 
 export default defineComponent({
@@ -42,6 +37,7 @@ export default defineComponent({
   },
   setup() {
 
+    const { t } = useI18n();
     const show = ref(false)
     const openActionDialog = () => {
       show.value = true
@@ -67,61 +63,54 @@ export default defineComponent({
       }, {});
     };
 
-    const tableColumn: TableColumn[] = [
-      { name: 'id', label: '排序', field: 'id', sortable: true, align: 'left' },
-      { name: 'Type', label: '類型', field: 'Type', sortable: true, align: 'left' },
-      { name: 'Object', label: '公告對像', field: 'Object', sortable: true, align: 'left' },
-      { name: 'Tiltle', label: '標題', field: 'Tiltle', sortable: false, align: 'center' },
-      { name: 'Content', label: '內容', field: 'Content', sortable: false, align: 'center' },
-      { name: 'Time', label: '公告時間', field: 'Time', sortable: false, align: 'center', dataType: 'date' },
-      { name: 'Enable_disable', label: '啟/停用', field: 'Enable_disable', sortable: false, align: 'center' },
-      { name: 'actions', label: '功能', field: 'actions', sortable: false, align: 'center', dataType: 'custom' },
-    ];
+    const tableColumn = computed((): TableColumn[] => [
+      { name: 'id', label: t('menu.sequence'), field: 'id', sortable: true, align: 'left' },
+      { name: 'Type', label: t('menu.type'), field: 'Type', sortable: true, align: 'left' },
+      { name: 'Object', label: t('menu.announcement_target'), field: 'Object', sortable: true, align: 'left' },
+      { name: 'Title', label: t('menu.title'), field: 'Title', sortable: false, align: 'center' },
+      { name: 'Content', label: t('menu.content'), field: 'Content', sortable: false, align: 'center' },
+      { name: 'Time', label: t('menu.announcement_time'), field: 'Time', sortable: false, align: 'center', dataType: 'date' },
+      { name: 'Enable_disable', label: t('menu.active_disabled'), field: 'Enable_disable', sortable: false, align: 'center' },
+      { name: 'action', label: t('menu.action'), field: 'action', sortable: false, align: 'center', dataType: 'custom' },
+    ]);
 
-    const searchColumn: SearchColumn[] = [
+    const searchColumn = computed((): SearchColumn[] => [
       {
-        name: 'product_type',
-        label: '類型',
-        field: 'product_type',
+        name: 'type',
+        label: t('menu.type'),
+        field: 'type',
         align: 'center',
         inputType: 'select',
         options: ['CNY', 'USD', 'TNY']
       },
       {
-        name: 'product',
-        label: '公告對象',
-        field: 'product',
+        name: 'announcement_target',
+        label: t('menu.announcement_target'),
+        field: 'announcement_target',
         align: 'center',
         inputType: 'select',
         options: ['Slot', 'Bbin', 'Cq9']
       },
       {
-        name: 'name',
-        label: '支援幣別',
+        name: 'keyword',
+        label: t('menu.keyword'),
         field: 'keyword',
         align: 'center',
         inputType: 'text',
       },
       {
-        name: 'contact',
-        label: '關鍵字',
-        field: 'contact',
+        name: 'status',
+        label: t('menu.active_disabled'),
+        field: 'status',
         align: 'center',
         inputType: 'text',
       },
-      {
-        name: 'contact',
-        label: '停/啟用',
-        field: 'contact',
-        align: 'center',
-        inputType: 'text',
-      }
-    ];
+    ]);
 
 
     // Create a function that fetches data
     const fetchDataFunction = (params: { offset: number; limit: number }) => {
-      const data = generateMockData(100, tableColumn);
+      const data = generateMockData(100, tableColumn.value);
       return Promise.resolve({
         results: data.slice(params.offset, params.offset + params.limit),
         total: data.length
@@ -156,7 +145,8 @@ export default defineComponent({
       fetchTableData,
       openActionDialog,
       handleSelectedRows,
-      initHoverStates
+      initHoverStates,
+      t,
     };
   },
 });
