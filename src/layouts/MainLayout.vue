@@ -66,7 +66,7 @@
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-color-2 text-custom" :width="230">
       <q-item class="divLogo">
         <div class="logo-style logo-custom">
-          <img src="../assets/logo.jpg" />
+          <img src="../assets/logo.png" />
         </div>
       </q-item>
       <q-list class="menu-style custom">
