@@ -75,7 +75,7 @@
         </q-card-section>
         <q-card-actions class="q-pa-md table-pagination">
             <div class="float-left-pagination">
-                {{ t('menu.total') }}{{ `${totalSize}` }}{{ t('menu.page') }}
+                {{ t('menu.total') }} {{ `${totalSize}` }} {{ t('menu.page') }}
 
                 <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize" :options="pageSizeOption" :label="t('menu.page')" class="my-custom-select" />
             </div>
