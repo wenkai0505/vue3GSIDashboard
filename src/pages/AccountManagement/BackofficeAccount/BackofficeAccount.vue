@@ -38,10 +38,10 @@
             <template #body>
                 <form-shared :dialogForm="dialogForm">
                     <template #Custom="{ item }">
-                        <q-input :type="item.type" v-model="item.value" autocomplete="off" outlined />
+                        <q-input :type="item.type" v-model="item.value" outlined />
                     </template>
                     <template #setting="{ item }">
-                        <q-input :type="item.type" v-model="item.value" autocomplete="off" outlined />
+                        <q-input :type="item.type" v-model="item.value" outlined />
                     </template>
                 </form-shared>
             </template>
@@ -67,13 +67,15 @@ export default defineComponent({
     setup() {
         const { t } = useI18n();
 
-        const dialogForm = computed((): DialogForm[] => [
+        const dialogForm = ref<DialogForm[]>([
             {
                 key: 'username',
                 inputType: 'input',
                 type: 'text',
                 value: '',
-                label: t('menu.username'),
+                get label() {
+                    return t('menu.username');
+                },
             },
             {
                 key: 'remark',

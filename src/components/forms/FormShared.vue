@@ -1,18 +1,16 @@
 <template>
     <q-form @submit="onSubmit">
         <div class="form-area">
-            <q-scroll-area>
-                <template v-for="item in dialogForm" :key="item.key">
-                    <div class="q-px-lg q-mb-md">
-                        <div class="label q-mb-xs">{{ item.label }}</div>
-                        <q-input v-if="item.inputType === 'input'" :type="item.type" v-model="item.value" autocomplete="off" outlined />
-                        <q-select v-else-if="item.inputType === 'select'" v-model="item.value" :options="item.options" dense outlined />
-                        <q-option-group v-else-if="item.inputType === 'checkbox'" v-model="item.value" :options="item.options" type="checkbox" color="primary" dense />
-                        <slot v-else-if="item.inputType === 'custom'" :name="`${item.key}`" :item="item"></slot>
-                    </div>
-                </template>
-            </q-scroll-area>
-            <div class="footer q-px-lg q-py-md">
+            <template v-for="item in dialogForm" :key="item.key">
+                <div class="item">
+                    <div class="label q-mb-xs">{{ item.label }}</div>
+                    <q-input v-if="item.inputType === 'input'" :type="item.type" v-model="item.value" autocomplete="off" outlined />
+                    <q-select v-else-if="item.inputType === 'select'" v-model="item.value" :options="item.options" dense outlined />
+                    <q-option-group v-else-if="item.inputType === 'checkbox'" v-model="item.value" :options="item.options" type="checkbox" color="primary" dense />
+                    <slot v-else-if="item.inputType === 'custom'" :name="`${item.key}`" :item="item"></slot>
+                </div>
+            </template>
+            <div class="footer">
                 <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
                 <q-btn type="reset" outline label="取消" class="button-cancel col-5" v-close-popup />
             </div>
@@ -51,14 +49,27 @@ export default {
 </script>
 
 <style scoped>
-.form-area .label {
-    color: #505050;
+.form-area {
+    width: 300px;
+    padding: 18px 32px;
 }
 
-.form-area .q-scrollarea {
-    height: 450px;
-    margin-right: 2px;
+@media (min-width: 600px) {
+    .form-area {
+        width: 500px;
+    }
 }
+
+.form-area .item {
+    margin-bottom: 16px;
+    width: 100%;
+}
+
+.form-area .label {
+    color: black;
+    font-weight: 600;
+}
+
 
 .form-area .footer {
     display: grid;
@@ -68,7 +79,7 @@ export default {
 
 .form-area .footer .button-submit {
     background: #0D0DF8;
-    color: #AEAEFD;
+    color: white;
     border-radius: 8px;
 }
 

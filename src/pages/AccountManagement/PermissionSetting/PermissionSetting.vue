@@ -22,7 +22,7 @@
   
 <script lang="ts">
 import { useI18n } from 'vue-i18n';
-import { ref, defineComponent, computed } from 'vue';
+import { defineComponent, computed, ref } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
@@ -38,20 +38,24 @@ export default defineComponent({
     setup() {
         const { t } = useI18n();
 
-        const dialogForm = computed((): DialogForm[] => [
+        const dialogForm = ref<DialogForm[]>([
             {
                 key: 'username',
                 inputType: 'input',
                 type: 'text',
                 value: '',
-                label: t('menu.username'),
+                get label() {
+                    return t('menu.username');
+                },
             },
             {
                 key: 'select',
                 inputType: 'select',
                 type: 'text',
                 value: '',
-                label: t('menu.status'),
+                get label() {
+                    return t('menu.status');
+                },
                 options: [t('menu.active'), t('menu.inactive'),],
             },
             {
@@ -79,7 +83,23 @@ export default defineComponent({
                     {
                         label: 'Option 3',
                         value: 'op3'
-                    }
+                    },
+                    {
+                        label: 'Option 3',
+                        value: 'op3'
+                    },
+                    {
+                        label: 'Option 3',
+                        value: 'op3'
+                    },
+                    {
+                        label: 'Option 3',
+                        value: 'op3'
+                    },
+                    {
+                        label: 'Option 3',
+                        value: 'op3'
+                    },
                 ]
             },
         ]);

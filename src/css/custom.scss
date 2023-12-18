@@ -316,3 +316,8 @@ div:has(.side-menu-icon) {
 .bg-blue {
     background: #0D0DF8 !important;
 }
+
+// Thumb switch at table
+.q-toggle__inner--indet .q-toggle__thumb {
+    left: 0.25em;
+}
