@@ -133,6 +133,25 @@ export default {
     "bet_number": "注單編號",
     "end_date": "結算時間",
     "total": "共",
-    "home": "首頁"
+    "home": "首頁",
+    "backoffice_account": "後台賬號",
+    "permission_setting": "權限設定",
+    "user_action_log": "操作記錄",
+    "product_switch": "產品開關",
+    "game_entrance_settings": "遊戲入口設置",
+    "product_maintenance_settings": "產品維護設置",
+    "general_agency_management": "總代管理",
+    "agency_operations_management": "代理營運管理",
+    "cash_flow": "金流管理",
+    "announcement_management": "公告管理",
+    "report": "報表",
+    "cash_report": "現金報表",
+    "deposit_record_inquiry": "存款記錄查詢",
+    "withdrawal_record_inquiry": "出款記錄查詢",
+    "product_bet_report": "產品投注報表",
+    "master_agent_bet_report": "總代投注報表",
+    "bet_record_inquiry": "投注記錄查詢",
+    "user_report": "用戶報表",
+    "document_download": "文檔下載"
   }
 };

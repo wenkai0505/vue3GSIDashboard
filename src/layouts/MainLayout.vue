@@ -40,9 +40,7 @@
             </q-menu>
           </q-btn>
         </div>
-        <q-select v-model="selectedLanguage" :options="resolvedLanguageOptions" dark borderless
-          popup-content-class="custom-q-select" options-selected-class="text-deep-orange" :options-html="true"
-          @update:model-value="updateLanguage" class="language-select">
+        <q-select v-model="selectedLanguage" :options="resolvedLanguageOptions" dark borderless popup-content-class="custom-q-select" options-selected-class="text-deep-orange" :options-html="true" @update:model-value="updateLanguage" class="language-select">
 
           <template v-slot:option="scope">
             <div class="flag-item">
@@ -61,8 +59,7 @@
 
       </q-toolbar>
       <q-tabs v-model="tabModel" class="tab-header">
-        <q-tab v-for="child in childRoutes" :key="child.path" :label="getChildRouteLabel(child)"
-          :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
+        <q-tab v-for="child in childRoutes" :key="child.path" :label="getChildRouteLabel(child)" :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
       </q-tabs>
     </q-header>
 
@@ -227,7 +224,7 @@ export default defineComponent({
 
     const getChildRouteLabel = (child: any) => {
       // Assuming the child.meta.breadcrumb is an array and the second element has the name or i18nKey
-      const breadcrumb = child.meta.breadcrumb[1];
+      const breadcrumb = child.meta.breadcrumb[0];
       return breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name;
     };
 

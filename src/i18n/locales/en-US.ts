@@ -133,6 +133,25 @@ export default {
     "bet_number": "Bet number",
     "end_date": "End date",
     "total": "Total",
-    "home": "Home"
+    "home": "Home",
+    "backoffice_account": "Backoffice Account",
+    "permission_setting": "Permission Setting",
+    "user_action_log": "User Action Log",
+    "product_switch": "Product Switch",
+    "game_entrance_settings": "Game Entrance Settings",
+    "product_maintenance_settings": "Product Maintenance Settings",
+    "general_agency_management": "General Agency Management",
+    "agency_operations_management": "Agency Operations Management",
+    "cash_flow": "Cash Flow",
+    "announcement_management": "Announcement Management",
+    "report": "Report",
+    "cash_report": "Cash Report",
+    "deposit_record_inquiry": "Deposit Record Inquiry",
+    "withdrawal_record_inquiry": "WIthdrawal Record Inquiry",
+    "product_bet_report": "Product Bet Report",
+    "master_agent_bet_report": "Master Agent Bet Report",
+    "bet_record_inquiry": "Bet Record Inquiry",
+    "user_report": "User Report",
+    "document_download": "Document Download"
   }
 };
