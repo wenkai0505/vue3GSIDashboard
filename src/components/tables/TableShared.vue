@@ -3,36 +3,33 @@
     <q-card class="no-shadow no-border bg-unset">
         <q-card-section class="q-pb-none">
             <q-form>
+                <div class="visible-area q-mb-md">
+                    <q-btn v-if="isAddbutton" @click="openActionDialog" color="secondary">{{ t('menu.create') }}</q-btn>
+                    <div v-else></div>
+                    <div @click="toggleVisibility" v-if="visible">
+                        <q-icon class="icon" name="visibility" />
+                    </div>
+                    <div @click="toggleVisibility" v-else>
+                        <q-icon class="icon" name="visibility_off" />
+                    </div>
+                </div>
                 <q-slide-transition>
-                    <div class="search-container q-mb-md" v-if="visible">
-                        <div class="search-area">
+                    <div class="search-area  q-mb-md" v-if="visible">
+                        <div class="first-item" :style="{ 'grid-template-columns': `repeat(${searchColumnLength}, 1fr)` }">
                             <template v-for="column in props.searchColumn" :key="column.name">
                                 <!-- Render q-select if inputType is 'select' -->
                                 <q-select v-if="column.inputType === 'select'" :key="`${column.field}-select`" v-model="searchFormInitData[column.field]" :options="column.options" :label="column.label" dense outlined class="input" />
 
                                 <date-range-selector v-else-if="column.inputType === 'range'" :key="`${column.field}-range`" v-model="searchFormInitData[column.field]" @input="handleDateRangeInput($event)" />
-
                                 <!-- Render q-input if inputType is 'text', 'number', or 'date' -->
                                 <q-input v-else :key="`${column.field}-input`" v-model="searchFormInitData[column.field]" :label="column.label" :type="column.inputType" dense outlined class="input" />
                             </template>
+                        </div>
+                        <div class="second-item">
                             <q-btn class="button" color="purple">{{ t('menu.search') }}</q-btn>
                         </div>
                     </div>
                 </q-slide-transition>
-                <div class="visible-area q-mb-md">
-                    <q-btn v-if="isAddbutton" @click="openActionDialog" color="secondary">{{ t('menu.create') }}</q-btn>
-                    <div v-else></div>
-
-                    <div @click="toggleVisibility" v-if="visible">
-                        {{ t('menu.hide') }}
-                        <q-icon class="icon" name="keyboard_arrow_down" />
-                    </div>
-                    <div @click="toggleVisibility" v-else>
-                        {{ t('menu.show') }}
-                        <q-icon class="icon" name="keyboard_arrow_up" />
-                    </div>
-                </div>
-
             </q-form>
         </q-card-section>
         <q-card-section>
@@ -123,6 +120,13 @@ const visible = ref(true)
 const toggleVisibility = () => {
     visible.value = !visible.value
 }
+const searchColumnLength = ref(Math.min(props.searchColumn.length, 5));
+
+// Watch the changes in searchColumn and update the length (up to a maximum of 5)
+watch(() => props.searchColumn, () => {
+    searchColumnLength.value = Math.min(props.searchColumn.length, 5);
+}, { deep: true });
+
 const selectedRows = ref([]);
 
 const openActionDialog = () => {

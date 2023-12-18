@@ -1,15 +1,4 @@
-<!-- ModalShared.vue -->
 <template>
-    <!-- <q-dialog>
-        <q-card class="custom-dialog">
-            <div class="title q-pl-lg q-pr-sm q-py-md">{{ title }}
-                <q-space />
-                <q-btn icon="close" flat round dense v-close-popup />
-            </div>
-            <slot name="body"></slot>
-        </q-card>
-    </q-dialog> -->
-
     <q-dialog>
         <q-card>
             <div class="title">{{ title }}</div>
@@ -31,7 +20,7 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
 .q-dialog__inner>div {
     border-radius: 6px;
 }
@@ -62,7 +51,7 @@ export default {
     min-width: 32px;
 }
 
-::-webkit-scrollbar-thumb:hover {
+.dialog-scrollbar::-webkit-scrollbar-thumb:hover {
     background: #5D77E0;
 }
 

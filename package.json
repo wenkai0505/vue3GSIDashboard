@@ -1,8 +1,8 @@
 {
   "name": "wow-core",
   "version": "0.0.1",
-  "description": "A Quasar Project",
-  "productName": "Quasar App",
+  "description": "Backoffice Project",
+  "productName": "Gamingsoft International",
   "author": "Blues <blueschen@jetfuel.com.tw>",
   "private": true,
   "scripts": {
