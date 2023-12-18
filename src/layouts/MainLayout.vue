@@ -40,7 +40,9 @@
             </q-menu>
           </q-btn>
         </div>
-        <q-select v-model="selectedLanguage" :options="resolvedLanguageOptions" dark borderless popup-content-class="custom-q-select" options-selected-class="text-deep-orange" :options-html="true" @update:model-value="updateLanguage" class="language-select">
+        <q-select v-model="selectedLanguage" :options="resolvedLanguageOptions" dark borderless
+          popup-content-class="custom-q-select" options-selected-class="text-deep-orange" :options-html="true"
+          @update:model-value="updateLanguage" class="language-select">
 
           <template v-slot:option="scope">
             <div class="flag-item">
@@ -59,7 +61,8 @@
 
       </q-toolbar>
       <q-tabs v-model="tabModel" class="tab-header">
-        <q-tab v-for="child in childRoutes" :key="child.path" :label="child.meta.breadcrumb[1].name" :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
+        <q-tab v-for="child in childRoutes" :key="child.path" :label="getChildRouteLabel(child)"
+          :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
       </q-tabs>
     </q-header>
 
@@ -127,13 +130,9 @@ export default defineComponent({
     let router = useRouter();
     let route = useRoute();
     // In the parent component
-    const breadcrumbList = computed(() => {
-      const meta = route.meta as RouteMeta;
-      return meta.breadcrumb ? meta.breadcrumb.map(item => ({
-        name: item.name,
-        link: item.path || ''
-      })) : [];
-    });
+
+
+
 
     const leftDrawerOpen = ref(false);
     const $q = useQuasar();
@@ -177,22 +176,42 @@ export default defineComponent({
       }
     });
 
+
+
+
+
     const menuItems = computed(() => {
-      return routes[0].children?.map(route => {
+      return routes[0].children?.map((route: any) => {
         const hasChildren = route.children && route.children.length > 0;
+        const breadcrumb = route.meta.breadcrumb[route.meta.breadcrumb.length - 1];
+        const label = breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name;
+
         return {
-          label: route.meta.breadcrumb[route.meta.breadcrumb.length - 1].name,
-          icon: route.meta.icon || 'default_icon', // Assign a default icon if needed
+          label: label,
+          icon: route.meta.icon || 'default_icon',
           to: route.path,
           children: hasChildren
-            ? route.children.map(child => ({
-              label: child.meta.breadcrumb[child.meta.breadcrumb.length - 1].name,
-              to: child.path,
-              icon: child.meta.icon || 'default_icon'
-            }))
+            ? route.children.map((child: any) => {
+              const childBreadcrumb = child.meta.breadcrumb[child.meta.breadcrumb.length - 1];
+              const childLabel = childBreadcrumb.i18nKey ? t(childBreadcrumb.i18nKey) : childBreadcrumb.name;
+              return {
+                label: childLabel,
+                to: child.path,
+                icon: child.meta.icon || 'default_icon'
+              };
+            })
             : []
         };
       });
+    });
+
+    const breadcrumbList = computed(() => {
+      const meta = route.meta as RouteMeta;
+
+      return meta.breadcrumb ? meta.breadcrumb.map(item => ({
+        name: item.i18nKey ? t(item.i18nKey) : item.name,
+        link: item.path || ''
+      })) : [];
     });
 
     const currentParentPath = computed(() => {
@@ -205,6 +224,12 @@ export default defineComponent({
       const parentRoute = routes[0].children?.find(r => r.path === currentParentPath.value);
       return parentRoute?.children || [];
     });
+
+    const getChildRouteLabel = (child: any) => {
+      // Assuming the child.meta.breadcrumb is an array and the second element has the name or i18nKey
+      const breadcrumb = child.meta.breadcrumb[1];
+      return breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name;
+    };
 
     const tabModel = ref('');
 
@@ -255,6 +280,7 @@ export default defineComponent({
       resolvedLanguageOptions,
       selectedLanguage,
       updateLanguage,
+      getChildRouteLabel
     };
   },
 });

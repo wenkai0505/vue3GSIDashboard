@@ -8,7 +8,7 @@ export const routes = [
         path: '/Home',
         name: 'Home',
         component: () => import('pages/Dashboard.vue'),
-        meta: { breadcrumb: [{ name: '首頁', link: '/Home' }], icon: 'home' },
+        meta: { breadcrumb: [{ name: '首頁', i18nKey: 'menu.access_agent_site', link: '/Home' }], icon: 'home' },
 
       },
       // {
@@ -34,22 +34,22 @@ export const routes = [
       {
         path: '/AccountManagement',
         redirect: '/AccountManagement/BackofficeAccount',
-        meta: { breadcrumb: [{ name: '帳號管理', link: '/' },], icon: 'person' },
+        meta: { breadcrumb: [{ name: '帳號管理', i18nKey: 'menu.access_agent_site', link: '/' },], icon: 'person' },
         children: [
           {
             path: '/AccountManagement/BackofficeAccount',
             component: () => import('pages/AccountManagement/BackofficeAccount/BackofficeAccount.vue'),
-            meta: { breadcrumb: [{ name: '帳號管理', link: '/' }, { name: '後台帳號', link: '/AccountManagement/BackofficeAccount' }], icon: 'insert_chart' },
+            meta: { breadcrumb: [{ name: '帳號管理', i18nKey: 'menu.access_agent_site', link: '/' }, { name: '後台帳號', i18nKey: 'menu.access_agent_site', link: '/AccountManagement/BackofficeAccount' }], icon: 'insert_chart' },
           },
           {
             path: '/AccountManagement/PermissionSetting',
             component: () => import('pages/AccountManagement/PermissionSetting/PermissionSetting.vue'),
-            meta: { breadcrumb: [{ name: '帳號管理', link: '/' }, { name: '權限設定', link: '/AccountManagement/PermissionSetting' }], icon: 'article' },
+            meta: { breadcrumb: [{ name: '帳號管理', i18nKey: 'menu.access_agent_site', link: '/' }, { name: '權限設定', i18nKey: 'menu.access_agent_site', link: '/AccountManagement/PermissionSetting' }], icon: 'article' },
           },
           {
             path: '/AccountManagement/UserActionLog',
             component: () => import('pages/AccountManagement/UserActionLog/UserActionLog.vue'),
-            meta: { breadcrumb: [{ name: '帳號管理', link: '/' }, { name: '操作記錄', link: '/AccountManagement/UserActionLog' }], icon: 'article' },
+            meta: { breadcrumb: [{ name: '帳號管理', i18nKey: 'menu.access_agent_site', link: '/' }, { name: '操作記錄', i18nKey: 'menu.access_agent_site', link: '/AccountManagement/UserActionLog' }], icon: 'article' },
           },
         ],
       },
