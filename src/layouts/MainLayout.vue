@@ -11,6 +11,9 @@
         </q-toolbar-title>
 
         <div class="q-gutter-sm row items-center no-wrap ">
+          <div>
+            {{ formattedDateTime }}
+          </div>
           <q-btn round dense flat color="white" icon="notifications">
             <q-badge color="red" text-color="white" floating> 5 </q-badge>
             <q-menu>
@@ -23,10 +26,13 @@
               </q-list>
             </q-menu>
           </q-btn>
-          <q-btn round flat>
+          <q-btn square flat>
             <q-avatar size="26px">
               <img src="https://cdn.quasar.dev/img/boy-avatar.png" />
             </q-avatar>
+            <div style="padding-left: 5px;">
+              {{ username }}
+            </div>
             <q-menu>
               <q-list dense style="min-width: 100px">
                 <q-item clickable v-close-popup>
@@ -105,7 +111,7 @@ import BreadcrumbBar from 'components/BreadcrumbBar.vue';
 // import { useRouterStore } from 'stores/routerStore';
 import { useRouter, useRoute, RouteLocationRaw } from 'vue-router';
 // import { storeToRefs } from 'pinia'; // 解構成ref
-import { defineComponent, ref, computed, onMounted, watch } from 'vue';
+import { defineComponent, ref, computed, onMounted, watch, onUnmounted } from 'vue';
 import { useQuasar } from 'quasar';
 import { useLanguageStore } from 'src/stores/languageStore';
 import { RouteMeta } from 'src/interface/common';
@@ -128,8 +134,28 @@ export default defineComponent({
     let route = useRoute();
     // In the parent component
 
+    const username = sessionStorage.getItem('username');
 
-
+    // Date Time and Timezone
+    const formattedDateTime = ref('');
+    function updateDateTime() {
+      const now = new Date();
+      const dateOptions: Intl.DateTimeFormatOptions = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      };
+      const timeOptions: Intl.DateTimeFormatOptions = {
+        hour: 'numeric',
+        minute: 'numeric',
+        second: 'numeric',
+      };
+      const datePart = new Intl.DateTimeFormat('en-US', dateOptions).format(now);
+      const timePart = new Intl.DateTimeFormat('en-US', timeOptions).format(now);
+      const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      formattedDateTime.value = `${datePart} ${timePart} [${timeZone}]`;
+    }
 
     const leftDrawerOpen = ref(false);
     const $q = useQuasar();
@@ -155,6 +181,8 @@ export default defineComponent({
       languageStore.setLanguage(newLanguage.value);
     };
 
+    let intervalId: number;
+
     onMounted(() => {
 
       const storedLangCode = localStorage.getItem('lang') || 'en-US';
@@ -171,10 +199,14 @@ export default defineComponent({
           selectedLanguage.value = `<img src="${defaultLangObj.imageUrl}" class="flag" alt="${defaultLangObj.label}" width="35">`;
         }
       }
+
+      updateDateTime();
+      intervalId = window.setInterval(updateDateTime, 1000);
     });
 
-
-
+    onUnmounted(() => {
+      clearInterval(intervalId); // Clear the interval when the component is unmounted
+    });
 
 
     const menuItems = computed(() => {
@@ -277,7 +309,9 @@ export default defineComponent({
       resolvedLanguageOptions,
       selectedLanguage,
       updateLanguage,
-      getChildRouteLabel
+      getChildRouteLabel,
+      username,
+      formattedDateTime,
     };
   },
 });
