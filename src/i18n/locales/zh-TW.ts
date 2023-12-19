@@ -152,6 +152,14 @@ export default {
     "master_agent_bet_report": "總代投注報表",
     "bet_record_inquiry": "投注記錄查詢",
     "user_report": "用戶報表",
-    "document_download": "文檔下載"
+    "document_download": "文檔下載",
+    "delete_account": "刪除帳號",
+    "delete_account_content": "此操作將永久刪除帳號，是否繼續？",
+    "authenticate_account": "綁定帳號",
+    "authenticate_account_content": "此操作將解鎖這帳號的Google Authenticator，是否繼續？",
+    "password": "密碼",
+    "two_factor_auth": "二次驗證綁定",
+    "copy": "複製",
+    "please_select": "請選擇"
   }
 };
