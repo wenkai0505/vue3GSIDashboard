@@ -159,6 +159,7 @@ export default {
     "authenticate_account_content": "此操作將解鎖這帳號的Google Authenticator，是否繼續？",
     "password": "密碼",
     "two_factor_auth": "二次驗證綁定",
-    "copy": "複製"
+    "copy": "複製",
+    "please_select": "請選擇"
   }
 };

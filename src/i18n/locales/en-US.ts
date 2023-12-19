@@ -159,6 +159,7 @@ export default {
     "authenticate_account_content": "Are you sure you want to unlock the Google Authentication of this account?",
     "password": "Password",
     "two_factor_auth": "Two-factor authenticator",
-    "copy": "Copy"
+    "copy": "Copy",
+    "please_select": "Please Select"
   }
 };

@@ -16,9 +16,32 @@
                 <q-slide-transition>
                     <div class="search-area  q-mb-md" v-if="visible">
                         <div class="first-item" :style="{ 'grid-template-columns': `repeat(${searchColumnLength}, 1fr)` }">
-                            <template v-for="column in props.searchColumn" :key="column.name">
+                            <template v-for="column in   props.searchColumn  " :key="column.name">
                                 <!-- Render q-select if inputType is 'select' -->
-                                <q-select v-if="column.inputType === 'select'" :key="`${column.field}-select`" v-model="searchFormInitData[column.field]" :options="column.options" :label="column.label" dense outlined class="input" />
+                                <q-select v-if="column.inputType === 'select'" :key="`${column.field}-select`" v-model="searchFormInitData[column.field]" :options="column.options" :label="column.label" dense outlined class="input">
+                                    <template v-slot:before-options>
+                                        <q-item>
+                                            <!-- <q-item-section>
+                                                <q-input></q-input>
+                                            </q-item-section> -->
+                                            <q-item-section>
+                                                {{ t('menu.please_select') }}
+                                            </q-item-section>
+                                        </q-item>
+                                    </template>
+                                    <template v-slot:option="{ itemProps, opt, selected, toggleOption }">
+                                        <q-item v-bind="itemProps" class="custom-select-options">
+                                            <q-item-section>
+                                                <!-- eslint-disable -->
+                                                <q-item-label v-html="opt" />
+                                                <!-- eslint-enable -->
+                                            </q-item-section>
+                                            <q-item-section side>
+                                                <q-checkbox :model-value="selected" @update:model-value="toggleOption(opt)" />
+                                            </q-item-section>
+                                        </q-item>
+                                    </template>
+                                </q-select>
 
                                 <date-range-selector v-else-if="column.inputType === 'range'" :key="`${column.field}-range`" v-model="searchFormInitData[column.field]" @input="handleDateRangeInput($event)" />
                                 <!-- Render q-input if inputType is 'text', 'number', or 'date' -->
@@ -38,7 +61,7 @@
                     <q-inner-loading showing color="primary" />
                 </template>
 
-                <template v-for="(col, index) in props.tableColumn" v-slot:[`body-cell-${col.name}`]="props" :key="col.name">
+                <template v-for="(  col, index  ) in   props.tableColumn  " v-slot:[`body-cell-${col.name}`]="props" :key="col.name">
                     <q-td :style="{ width: col.width }">
 
                         <template v-if="col.dataType === 'string'">
@@ -75,7 +98,7 @@
         </q-card-section>
         <q-card-actions class="q-pa-md table-pagination">
             <div class="float-left-pagination">
-                {{ t('menu.total') }} {{ `${totalSize}` }} {{ t('menu.page') }}
+                {{ t('menu.total') }} {{ `${totalSize} ` }} {{ t('menu.page') }}
 
                 <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize" :options="pageSizeOption" :label="t('menu.page')" class="my-custom-select" />
             </div>

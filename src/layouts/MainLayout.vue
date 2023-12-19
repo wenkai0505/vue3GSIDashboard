@@ -408,6 +408,7 @@ export default defineComponent({
 .q-tab__label {
   height: 20px !important;
   color: #e5e5e5;
+  font-size: 12px;
 }
 
 .tab-header {
