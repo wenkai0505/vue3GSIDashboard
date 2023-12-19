@@ -152,6 +152,13 @@ export default {
     "master_agent_bet_report": "Master Agent Bet Report",
     "bet_record_inquiry": "Bet Record Inquiry",
     "user_report": "User Report",
-    "document_download": "Document Download"
+    "document_download": "Document Download",
+    "delete_account": "Delete account",
+    "delete_account_content": "Are you sure you want to delete this account permanently?",
+    "authenticate_account": "Account authentication",
+    "authenticate_account_content": "Are you sure you want to unlock the Google Authentication of this account?",
+    "password": "Password",
+    "two_factor_auth": "Two-factor authenticator",
+    "copy": "Copy"
   }
 };

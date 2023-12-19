@@ -323,3 +323,40 @@ div:has(.side-menu-icon) {
 .q-toggle__inner--indet .q-toggle__thumb {
     left: 0.25em;
 }
+
+// Small dialog (Delete etc)
+.popup-area {
+    width: 300px;
+    padding: 18px 32px;
+}
+
+@media (min-width: 600px) {
+    .popup-area {
+        width: 400px;
+    }
+}
+
+.popup-area .body {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.popup-area .footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.popup-area .footer .button-submit {
+    background: #0D0DF8;
+    color: white;
+    border-radius: 8px;
+}
+
+.popup-area .footer .button-cancel {
+    border: 1px solid #0D0DF8;
+    color: #0D0DF8;
+    border-radius: 8px;
+}
