@@ -5,8 +5,14 @@
             <!-- Slot content goes here, if needed -->
             <template #body-cell-actions="props">
                 <div :props="props" class="action-area">
+                    <q-btn flat round icon="content_copy" size="sm">
+                        <q-tooltip class="bg-blue">{{ t('menu.copy') }}</q-tooltip>
+                    </q-btn>
                     <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
                         <q-tooltip class="bg-blue">{{ t('menu.edit') }}</q-tooltip>
+                    </q-btn>
+                    <q-btn flat round @click="handleDelete" icon="delete" size="sm">
+                        <q-tooltip class="bg-blue">{{ t('menu.delete') }}</q-tooltip>
                     </q-btn>
                 </div>
             </template>
@@ -15,6 +21,21 @@
         <dialog-shared v-model="isOpen" :title="t('menu.permission_level')">
             <template #body>
                 <form-shared :dialogForm="dialogForm" />
+            </template>
+        </dialog-shared>
+
+        <dialog-shared v-model="isDelete" :title="t('menu.delete_account')">
+            <template #body>
+                <div class="popup-area">
+                    <div class="body">
+                        <q-avatar icon="warning" color="red" text-color="white" size="lg" />
+                        {{ t('menu.delete_account_content') }}
+                    </div>
+                    <div class="footer">
+                        <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
+                        <q-btn type="reset" outline label="取消" class="button-cancel col-5" v-close-popup />
+                    </div>
+                </div>
             </template>
         </dialog-shared>
     </div>
@@ -49,16 +70,6 @@ export default defineComponent({
                 },
             },
             {
-                key: 'select',
-                inputType: 'select',
-                type: 'text',
-                value: '',
-                get label() {
-                    return t('menu.status');
-                },
-                options: [t('menu.active'), t('menu.inactive'),],
-            },
-            {
                 key: 'remark',
                 inputType: 'input',
                 type: 'text',
@@ -79,22 +90,6 @@ export default defineComponent({
                     {
                         label: 'Option 2',
                         value: 'op2'
-                    },
-                    {
-                        label: 'Option 3',
-                        value: 'op3'
-                    },
-                    {
-                        label: 'Option 3',
-                        value: 'op3'
-                    },
-                    {
-                        label: 'Option 3',
-                        value: 'op3'
-                    },
-                    {
-                        label: 'Option 3',
-                        value: 'op3'
                     },
                     {
                         label: 'Option 3',
@@ -181,6 +176,12 @@ export default defineComponent({
             openDialog(tableData);
         };
 
+        const isDelete = ref(false)
+
+        const handleDelete = () => {
+            isDelete.value = true;
+        }
+
         return {
             t,
             loading,
@@ -191,7 +192,7 @@ export default defineComponent({
             totalSize,
             searchColumn,
             fetchTableData,
-            isOpen, openDialog, dialogForm, handleEdit, handleCreate
+            isOpen, openDialog, dialogForm, handleEdit, handleCreate, isDelete, handleDelete
         };
     },
 });
