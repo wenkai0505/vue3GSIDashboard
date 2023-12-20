@@ -160,6 +160,10 @@ export default {
     "password": "密碼",
     "two_factor_auth": "二次驗證綁定",
     "copy": "複製",
-    "please_select": "請選擇"
+    "please_select": "請選擇",
+    "showing": "顯示",
+    "of": "共",
+    "to": "至",
+    "items": "項"
   }
 };

@@ -160,6 +160,10 @@ export default {
     "password": "Password",
     "two_factor_auth": "Two-factor authenticator",
     "copy": "Copy",
-    "please_select": "Please Select"
+    "please_select": "Please Select",
+    "showing": "Showing",
+    "of": "of",
+    "to": "to",
+    "items": "items"
   }
 };
