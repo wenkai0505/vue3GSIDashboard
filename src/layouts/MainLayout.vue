@@ -11,6 +11,9 @@
         </q-toolbar-title>
 
         <div class="q-gutter-sm row items-center no-wrap ">
+          <div>
+            {{ formattedDateTime }}
+          </div>
           <q-btn round dense flat color="white" icon="notifications">
             <q-badge color="red" text-color="white" floating> 5 </q-badge>
             <q-menu>
@@ -23,10 +26,13 @@
               </q-list>
             </q-menu>
           </q-btn>
-          <q-btn round flat>
+          <q-btn square flat>
             <q-avatar size="26px">
               <img src="https://cdn.quasar.dev/img/boy-avatar.png" />
             </q-avatar>
+            <div style="padding-left: 5px;">
+              {{ username }}
+            </div>
             <q-menu>
               <q-list dense style="min-width: 100px">
                 <q-item clickable v-close-popup>
@@ -59,7 +65,7 @@
 
       </q-toolbar>
       <q-tabs v-model="tabModel" class="tab-header">
-        <q-tab v-for="child in childRoutes" :key="child.path" :label="child.meta.breadcrumb[1].name" :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
+        <q-tab v-for="child in childRoutes" :key="child.path" :label="getChildRouteLabel(child)" :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
       </q-tabs>
     </q-header>
 
@@ -105,7 +111,7 @@ import BreadcrumbBar from 'components/BreadcrumbBar.vue';
 // import { useRouterStore } from 'stores/routerStore';
 import { useRouter, useRoute, RouteLocationRaw } from 'vue-router';
 // import { storeToRefs } from 'pinia'; // 解構成ref
-import { defineComponent, ref, computed, onMounted, watch } from 'vue';
+import { defineComponent, ref, computed, onMounted, watch, onUnmounted } from 'vue';
 import { useQuasar } from 'quasar';
 import { useLanguageStore } from 'src/stores/languageStore';
 import { RouteMeta } from 'src/interface/common';
@@ -127,13 +133,29 @@ export default defineComponent({
     let router = useRouter();
     let route = useRoute();
     // In the parent component
-    const breadcrumbList = computed(() => {
-      const meta = route.meta as RouteMeta;
-      return meta.breadcrumb ? meta.breadcrumb.map(item => ({
-        name: item.name,
-        link: item.path || ''
-      })) : [];
-    });
+
+    const username = sessionStorage.getItem('username');
+
+    // Date Time and Timezone
+    const formattedDateTime = ref('');
+    function updateDateTime() {
+      const now = new Date();
+      const dateOptions: Intl.DateTimeFormatOptions = {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      };
+      const timeOptions: Intl.DateTimeFormatOptions = {
+        hour: 'numeric',
+        minute: 'numeric',
+        second: 'numeric',
+      };
+      const datePart = new Intl.DateTimeFormat('en-US', dateOptions).format(now);
+      const timePart = new Intl.DateTimeFormat('en-US', timeOptions).format(now);
+      const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      formattedDateTime.value = `${datePart} ${timePart} [${timeZone}]`;
+    }
 
     const leftDrawerOpen = ref(false);
     const $q = useQuasar();
@@ -159,6 +181,8 @@ export default defineComponent({
       languageStore.setLanguage(newLanguage.value);
     };
 
+    let intervalId: number;
+
     onMounted(() => {
 
       const storedLangCode = localStorage.getItem('lang') || 'en-US';
@@ -175,24 +199,48 @@ export default defineComponent({
           selectedLanguage.value = `<img src="${defaultLangObj.imageUrl}" class="flag" alt="${defaultLangObj.label}" width="35">`;
         }
       }
+
+      updateDateTime();
+      intervalId = window.setInterval(updateDateTime, 1000);
     });
 
+    onUnmounted(() => {
+      clearInterval(intervalId); // Clear the interval when the component is unmounted
+    });
+
+
     const menuItems = computed(() => {
-      return routes[0].children?.map(route => {
+      return routes[0].children?.map((route: any) => {
         const hasChildren = route.children && route.children.length > 0;
+        const breadcrumb = route.meta.breadcrumb[route.meta.breadcrumb.length - 1];
+        const label = breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name;
+
         return {
-          label: route.meta.breadcrumb[route.meta.breadcrumb.length - 1].name,
-          icon: route.meta.icon || 'default_icon', // Assign a default icon if needed
+          label: label,
+          icon: route.meta.icon || 'default_icon',
           to: route.path,
           children: hasChildren
-            ? route.children.map(child => ({
-              label: child.meta.breadcrumb[child.meta.breadcrumb.length - 1].name,
-              to: child.path,
-              icon: child.meta.icon || 'default_icon'
-            }))
+            ? route.children.map((child: any) => {
+              const childBreadcrumb = child.meta.breadcrumb[child.meta.breadcrumb.length - 1];
+              const childLabel = childBreadcrumb.i18nKey ? t(childBreadcrumb.i18nKey) : childBreadcrumb.name;
+              return {
+                label: childLabel,
+                to: child.path,
+                icon: child.meta.icon || 'default_icon'
+              };
+            })
             : []
         };
       });
+    });
+
+    const breadcrumbList = computed(() => {
+      const meta = route.meta as RouteMeta;
+
+      return meta.breadcrumb ? meta.breadcrumb.map(item => ({
+        name: item.i18nKey ? t(item.i18nKey) : item.name,
+        link: item.path || ''
+      })) : [];
     });
 
     const currentParentPath = computed(() => {
@@ -205,6 +253,12 @@ export default defineComponent({
       const parentRoute = routes[0].children?.find(r => r.path === currentParentPath.value);
       return parentRoute?.children || [];
     });
+
+    const getChildRouteLabel = (child: any) => {
+      // Assuming the child.meta.breadcrumb is an array and the second element has the name or i18nKey
+      const breadcrumb = child.meta.breadcrumb[0];
+      return breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name;
+    };
 
     const tabModel = ref('');
 
@@ -255,6 +309,9 @@ export default defineComponent({
       resolvedLanguageOptions,
       selectedLanguage,
       updateLanguage,
+      getChildRouteLabel,
+      username,
+      formattedDateTime,
     };
   },
 });
@@ -351,6 +408,7 @@ export default defineComponent({
 .q-tab__label {
   height: 20px !important;
   color: #e5e5e5;
+  font-size: 12px;
 }
 
 .tab-header {

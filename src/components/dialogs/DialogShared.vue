@@ -1,12 +1,12 @@
-<!-- ModalShared.vue -->
 <template>
     <q-dialog>
-        <q-card class="custom-dialog">
-            <div class="title q-pl-lg q-pr-sm q-py-md">{{ title }}
-                <q-space />
-                <q-btn icon="close" flat round dense v-close-popup />
+        <q-card>
+            <div class="title">{{ title }}</div>
+
+            <div style="max-height: 70vh;" class="scroll">
+                <slot name="body"></slot>
             </div>
-            <slot name="body"></slot>
+
         </q-card>
     </q-dialog>
 </template>
@@ -20,50 +20,48 @@ export default {
 }
 </script>
 
-<style>
-.q-dialog__inner>div::-webkit-scrollbar {
-    display: none;
+<style scoped>
+.q-dialog__inner>div {
+    border-radius: 6px;
 }
 
-.custom-dialog {
-    width: 700px;
-    background: #F5F6FF;
-    border-radius: 12px;
+.scroll {
+    overflow-x: hidden;
 }
 
-.custom-dialog .title {
+::-webkit-scrollbar {
+    height: 12px;
+    width: 14px;
+    background: transparent;
+    z-index: 12;
+    overflow: visible;
+}
+
+::-webkit-scrollbar-thumb {
+    width: 10px;
+    background: #5D77E0;
+    border-radius: 10px;
+    z-index: 12;
+    border: 4px solid rgba(0, 0, 0, 0);
+    background-clip: padding-box;
+    -webkit-transition: background-color .28s ease-in-out;
+    transition: background-color .28s ease-in-out;
+    margin: 4px;
+    min-height: 32px;
+    min-width: 32px;
+}
+
+.dialog-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #5D77E0;
+}
+
+.title {
     display: flex;
-    color: #553B85;
+    background: #5D77E0;
+    color: white;
     font-size: 1.25rem;
     font-weight: 500;
-    line-height: 2rem;
     letter-spacing: 0.0125em;
-}
-
-.q-dialog__inner--minimized>div {
-    max-height: calc(100vh - 48px) !important;
-}
-
-.two-col-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 24px;
-}
-
-.three-col-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 24px;
-
-}
-
-@media screen and (max-width: 600px) {
-
-    .two-col-grid,
-    .three-col-grid {
-        grid-template-columns: 1fr;
-    }
+    padding: 18px 32px;
 }
 </style>

@@ -6,7 +6,7 @@
       <template v-slot:body-cell-action="props">
         <q-td :props="props">
           <div class="action-area">
-            <q-btn flat round icon="edit" size="sm" @click="openActionDialog">
+            <q-btn flat round icon="edit" size="sm" @click="handleEdit(tableData)">
               <q-tooltip class="bg-blue">{{ t('menu.edit') }}</q-tooltip>
             </q-btn>
           </div>
@@ -15,33 +15,94 @@
 
     </table-shared>
 
-
-    <q-dialog v-model="show">
-
-    </q-dialog>
+    <dialog-shared v-model="isOpen" :title="t('menu.add_edit_account')">
+      <template #body>
+        <form-shared :dialogForm="dialogForm">
+          <template #activeDisabled="{ item }">
+            <q-toggle v-model="item.value" color="green" />
+          </template>
+        </form-shared>
+      </template>
+    </dialog-shared>
   </div>
 </template>
 
 <script lang="ts">
+import { useI18n } from 'vue-i18n';
 import { defineComponent, ref, computed } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
-import { TableColumn, SearchColumn } from 'src/interface/common';
-import { useI18n } from 'vue-i18n';
-
+import { TableColumn, SearchColumn, DialogForm } from 'src/interface/common';
+import useDialog from 'src/hook/useDialog';
+import DialogShared from 'src/components/dialogs/DialogShared.vue';
+import FormShared from 'src/components/forms/FormShared.vue';
 
 export default defineComponent({
   components: {
-    TableShared,
+    TableShared, DialogShared, FormShared
   },
   setup() {
 
     const { t } = useI18n();
-    const show = ref(false)
-    const openActionDialog = () => {
-      show.value = true
-    }
+
+    const dialogForm = ref<DialogForm[]>([
+      {
+        key: 'type',
+        inputType: 'input',
+        type: 'text',
+        value: '',
+        get label() {
+          return t('menu.type');
+        },
+      },
+      {
+        key: 'announcementTarget',
+        inputType: 'select',
+        type: 'text',
+        value: '',
+        get label() {
+          return t('menu.announcement_target');
+        },
+        options: [
+          {
+            label: 'All',
+            value: 'All'
+          },
+          {
+            label: 'Client',
+            value: 'Client'
+          },
+        ]
+      },
+      {
+        key: 'announcementDate',
+        inputType: 'input',
+        type: 'date',
+        value: '',
+        get label() {
+          return t('menu.announcement_date');
+        },
+      },
+      {
+        key: 'activeDisabled',
+        inputType: 'custom',
+        type: 'text',
+        value: '',
+        get label() {
+          return t('menu.active_disabled');
+        },
+      },
+      {
+        key: 'remark',
+        inputType: 'input',
+        type: 'text',
+        value: '',
+        get label() {
+          return t('menu.remark');
+        },
+      },
+    ])
 
     const handleSelectedRows = (selectedRows: any) => {
       console.log(selectedRows);
@@ -117,8 +178,6 @@ export default defineComponent({
       });
     };
 
-
-
     const {
       loading,
       tableData,
@@ -132,21 +191,30 @@ export default defineComponent({
       initHoverStates(tableData.value);
     });
 
+    const { isOpen, openDialog } = useDialog();
+
+    const handleCreate = () => {
+      openDialog();
+    };
+
+    const handleEdit = (tableData: any) => {
+      openDialog(tableData);
+    };
+
     return {
+      t,
       loading,
       tableData,
       tableColumn,
       currentPage,
       currentPageSize,
       totalSize,
-      show,
       searchColumn,
       hoverStates,
       fetchTableData,
-      openActionDialog,
       handleSelectedRows,
       initHoverStates,
-      t,
+      isOpen, openDialog, dialogForm, handleEdit, handleCreate
     };
   },
 });

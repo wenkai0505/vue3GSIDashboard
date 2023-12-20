@@ -35,7 +35,7 @@ export interface SearchFormData {
 export interface DialogForm {
     key: string;
     inputType?: 'input' | 'select' | 'number' | 'date' | 'checkbox' | 'custom';
-    type: "text" | "number" | "password" | "textarea" | "email" | "search" | "tel" | "file" | "url" | "time" | "date" | undefined;
+    type: 'text' | 'number' | 'password' | 'textarea' | 'email' | 'search' | 'tel' | 'file' | 'url' | 'time' | 'date' | undefined;
     value: any;
     label: string;
     options?: Array<any>
@@ -45,6 +45,8 @@ export interface DialogForm {
 
 export interface RouteMeta {
     breadcrumb?: Array<{
+        i18nKey: any;
+        [x: string]: any;
         name: string;
         path?: string;
     }>;

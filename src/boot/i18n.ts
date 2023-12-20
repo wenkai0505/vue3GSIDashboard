@@ -7,7 +7,6 @@ import zhTW from 'src/i18n/locales/zh-TW';
 import { useLanguageStore } from 'src/stores/languageStore'; // import the language store
 import { watch } from 'vue';
 
-
 const messages: any = {
   'en-US': enUS,
   'zh-CN': zhCN,
@@ -42,6 +41,7 @@ export default boot(({ app }) => {
     return messages[locale] || {};
   }
 
+
   const i18n = createI18n({
     locale: languageStore.currentLanguage,
     legacy: false,
@@ -58,9 +58,10 @@ export default boot(({ app }) => {
 
     i18n.global.locale.value = newLanguage;
     i18n.global.setLocaleMessage(newLanguage, localeMessages);
+
+
   }, { immediate: true });
 
   app.use(i18n);
-
 
 });

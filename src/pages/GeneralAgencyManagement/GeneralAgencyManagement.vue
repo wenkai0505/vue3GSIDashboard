@@ -2,24 +2,73 @@
 <template>
     <div>
         <table-shared :isAddbutton="true" :loading="loading" :searchColumn="searchColumn" :tableData="tableData" :tableColumn="tableColumn" :page="currentPage" :pageSize="currentPageSize" :totalSize="totalSize" :isMultiselect="false" @update:page="currentPage = $event" @update:pageSize="currentPageSize = $event" @update:selected="handleSelectedRows" @open:dialog="openActionDialog">
-            <template v-slot:body-cell-action="props">
+            <template v-slot:body-cell-accountStatus="props">
                 <q-td :props="props">
-                    <div class="q-gutter-sm">
-                        <q-btn flat round icon="settings" size="sm">
-                            <q-tooltip class="bg-blue">{{ t('menu.maintenance_now') }}</q-tooltip>
+                    <q-toggle v-model="props.row.accountStatus" color="green" />
+                </q-td>
+            </template>
+            <template v-slot:body-cell-status="props">
+                <q-td :props="props">
+                    <q-btn v-if="props.row.accountStatus == 0" color="primary" :label="t('menu.not_frozen')" size="12px" />
+                    <q-btn size="12px" v-else color="grey" glossy :label="t('menu.frozen')" />
+                </q-td>
+            </template>
+
+
+            <template v-slot:body-cell-actions="props">
+                <q-td :props="props">
+                    <div class="action-area">
+                        <!-- <q-btn flat round v-if="props.row.authstatue == 0" icon="lock_outline" size="sm" /> -->
+                        <q-btn flat round @click="handleAuthenticate" icon="no_encryption" size="sm">
+                            <q-tooltip class="bg-blue">{{ t('menu.unlock') }}</q-tooltip>
                         </q-btn>
-                        <q-btn flat round icon="close" size="sm">
-                            <q-tooltip class="bg-blue">{{ t('menu.cancel') }}</q-tooltip>
+                        <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
+                            <q-tooltip class="bg-blue">{{ t('menu.edit') }}</q-tooltip>
                         </q-btn>
                     </div>
                 </q-td>
             </template>
         </table-shared>
 
+        <dialog-shared v-model="isOpen" :title="t('menu.add_edit_account')">
+            <template #body>
+                <form-shared :dialogForm="dialogForm">
+                    <template #activeDisabled="{ item }">
+                        <q-toggle v-model="item.value" color="green" />
+                    </template>
+                    <template #accountStatus="{ item }">
+                        <q-btn-toggle v-model="item.value" toggle-color="primary" :options="[
+                            { label: t('menu.not_frozen'), value: 'not_frozen' },
+                            { label: t('menu.frozen'), value: 'frozen' },
+                        ]" />
+                    </template>
+                    <template #twoFactorAuth="{ item }">
+                        <q-btn-toggle v-model="item.value" toggle-color="primary" :options="[
+                            { label: t('menu.not_frozen'), value: 'not_frozen' },
+                            { label: t('menu.frozen'), value: 'frozen' },
+                        ]" />
+                    </template>
+                    <!-- <template #setting="{ item }">
+                        <q-input :type="item.type" v-model="item.value" outlined />
+                    </template> -->
+                </form-shared>
+            </template>
+        </dialog-shared>
 
-        <q-dialog v-model="show">
-
-        </q-dialog>
+        <dialog-shared v-model="isAuthenticate" :title="t('menu.authenticate_account')">
+            <template #body>
+                <div class="popup-area">
+                    <div class="body">
+                        <q-avatar icon="lock" color="primary" text-color="white" size="lg" />
+                        {{ t('menu.authenticate_account_content') }}
+                    </div>
+                    <div class="footer">
+                        <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
+                        <q-btn type="reset" outline label="取消" class="button-cancel col-5" v-close-popup />
+                    </div>
+                </div>
+            </template>
+        </dialog-shared>
     </div>
 </template>
   
@@ -29,20 +78,159 @@ import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { useI18n } from 'vue-i18n';
 import { generateMockData } from 'src/hook/mockData';
-import { TableColumn, SearchColumn } from 'src/interface/common';
-
+import { TableColumn, SearchColumn, DialogForm } from 'src/interface/common';
+import useDialog from 'src/hook/useDialog';
+import DialogShared from 'src/components/dialogs/DialogShared.vue';
+import FormShared from 'src/components/forms/FormShared.vue';
 
 export default defineComponent({
     components: {
-        TableShared,
+        TableShared, DialogShared, FormShared
     },
     setup() {
 
         const { t } = useI18n();
-        const show = ref(false)
-        const openActionDialog = () => {
-            show.value = true
-        }
+
+        const dialogForm = ref<DialogForm[]>([
+            {
+                key: 'masterAgentID',
+                inputType: 'input',
+                type: 'text',
+                value: '',
+                get label() {
+                    return t('menu.master_agent_ID');
+                },
+            },
+            {
+                key: 'masterAgentName',
+                inputType: 'input',
+                type: 'text',
+                value: '',
+                get label() {
+                    return t('menu.master_agent_name');
+                },
+            },
+            {
+                key: 'password',
+                inputType: 'input',
+                type: 'password',
+                value: '',
+                get label() {
+                    return t('menu.password');
+                },
+            },
+            {
+                key: 'confirmPassword',
+                inputType: 'input',
+                type: 'password',
+                value: '',
+                get label() {
+                    return t('menu.confirm_password');
+                },
+            },
+
+            {
+                key: 'activeDisabled',
+                inputType: 'custom',
+                type: 'text',
+                value: '',
+                get label() {
+                    return t('menu.active_disabled');
+                },
+            },
+            {
+                key: 'accountStatus',
+                inputType: 'custom',
+                type: 'text',
+                value: '',
+                get label() {
+                    return t('menu.account_status');
+                },
+            },
+            {
+                key: 'twoFactorAuth',
+                inputType: 'custom',
+                type: 'text',
+                value: '',
+                get label() {
+                    return t('menu.two_factor_auth');
+                },
+            },
+            {
+                key: 'masterAgentName',
+                inputType: 'input',
+                type: 'text',
+                value: '',
+                get label() {
+                    return t('menu.master_agent_name');
+                },
+            },
+            {
+                key: 'phoneNumber',
+                inputType: 'input',
+                type: 'text',
+                value: '',
+                get label() {
+                    return t('menu.phone_number');
+                },
+            },
+            {
+                key: 'email',
+                inputType: 'input',
+                type: 'text',
+                value: '',
+                get label() {
+                    return t('menu.email');
+                },
+            },
+            {
+                key: 'remark',
+                inputType: 'input',
+                type: 'text',
+                value: '',
+                get label() {
+                    return t('menu.remark');
+                },
+            },
+            {
+                key: 'currency',
+                inputType: 'checkbox',
+                type: 'text',
+                value: [],
+                get label() {
+                    return t('menu.currency');
+                },
+                options: [
+                    {
+                        label: 'All',
+                        value: 'All'
+                    },
+                    {
+                        label: 'USD',
+                        value: 'USD'
+                    },
+                ]
+            },
+            {
+                key: 'productSetting',
+                inputType: 'checkbox',
+                type: 'text',
+                value: [],
+                get label() {
+                    return t('menu.product_setting');
+                },
+                options: [
+                    {
+                        label: 'WOW',
+                        value: 'WOW'
+                    },
+                    {
+                        label: 'PGSOFT',
+                        value: 'PGSOFT'
+                    },
+                ]
+            },
+        ])
 
         const handleSelectedRows = (selectedRows: any) => {
             console.log(selectedRows);
@@ -85,26 +273,28 @@ export default defineComponent({
                 align: 'center',
             },
             {
+                name: 'accountStatus',
+                label: t('menu.active'),
+                field: 'accountStatus',
+                sortable: false,
+                align: 'center',
+                dataType: 'custom'
+            },
+            {
                 name: 'status',
                 label: t('menu.status'),
                 field: 'status',
                 sortable: false,
                 align: 'center',
+                dataType: 'custom'
             },
             {
-                name: 'accountStatus',
-                label: t('menu.account_status'),
-                field: 'accountStatus',
+                name: 'actions',
+                label: t('menu.actions'),
+                field: 'actions',
                 sortable: false,
                 align: 'center',
-            },
-            {
-                name: 'action',
-                label: t('menu.action'),
-                field: 'action',
-                sortable: false,
-                align: 'center',
-                dataType: 'custom',
+                dataType: 'custom'
             },
         ]);
 
@@ -175,20 +365,34 @@ export default defineComponent({
             fetchTableData
         } = useTable(fetchDataFunction);
 
+        const { isOpen, openDialog } = useDialog();
+
+        const handleCreate = () => {
+            openDialog();
+        };
+
+        const handleEdit = (tableData: any) => {
+            openDialog(tableData);
+        };
+
+        const isAuthenticate = ref(false)
+
+        const handleAuthenticate = () => {
+            isAuthenticate.value = true;
+        }
 
         return {
+            t,
             loading,
             tableData,
             tableColumn,
             currentPage,
             currentPageSize,
             totalSize,
-            show,
             searchColumn,
             fetchTableData,
-            openActionDialog,
             handleSelectedRows,
-            t,
+            isOpen, openDialog, dialogForm, handleEdit, handleCreate, isAuthenticate, handleAuthenticate
         };
     },
 });

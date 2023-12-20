@@ -5,8 +5,14 @@
             <!-- Slot content goes here, if needed -->
             <template #body-cell-actions="props">
                 <div :props="props" class="action-area">
+                    <q-btn flat round icon="content_copy" size="sm">
+                        <q-tooltip class="bg-blue">{{ t('menu.copy') }}</q-tooltip>
+                    </q-btn>
                     <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
                         <q-tooltip class="bg-blue">{{ t('menu.edit') }}</q-tooltip>
+                    </q-btn>
+                    <q-btn flat round @click="handleDelete" icon="delete" size="sm">
+                        <q-tooltip class="bg-blue">{{ t('menu.delete') }}</q-tooltip>
                     </q-btn>
                 </div>
             </template>
@@ -17,12 +23,27 @@
                 <form-shared :dialogForm="dialogForm" />
             </template>
         </dialog-shared>
+
+        <dialog-shared v-model="isDelete" :title="t('menu.delete_account')">
+            <template #body>
+                <div class="popup-area">
+                    <div class="body">
+                        <q-avatar icon="warning" color="red" text-color="white" size="lg" />
+                        {{ t('menu.delete_account_content') }}
+                    </div>
+                    <div class="footer">
+                        <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
+                        <q-btn type="reset" outline label="取消" class="button-cancel col-5" v-close-popup />
+                    </div>
+                </div>
+            </template>
+        </dialog-shared>
     </div>
 </template>
   
 <script lang="ts">
 import { useI18n } from 'vue-i18n';
-import { ref, defineComponent, computed } from 'vue';
+import { defineComponent, computed, ref } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
@@ -38,21 +59,15 @@ export default defineComponent({
     setup() {
         const { t } = useI18n();
 
-        const dialogForm = computed((): DialogForm[] => [
+        const dialogForm = ref<DialogForm[]>([
             {
                 key: 'username',
                 inputType: 'input',
                 type: 'text',
                 value: '',
-                label: t('menu.username'),
-            },
-            {
-                key: 'select',
-                inputType: 'select',
-                type: 'text',
-                value: '',
-                label: t('menu.status'),
-                options: [t('menu.active'), t('menu.inactive'),],
+                get label() {
+                    return t('menu.username');
+                },
             },
             {
                 key: 'remark',
@@ -79,7 +94,7 @@ export default defineComponent({
                     {
                         label: 'Option 3',
                         value: 'op3'
-                    }
+                    },
                 ]
             },
         ]);
@@ -161,6 +176,12 @@ export default defineComponent({
             openDialog(tableData);
         };
 
+        const isDelete = ref(false)
+
+        const handleDelete = () => {
+            isDelete.value = true;
+        }
+
         return {
             t,
             loading,
@@ -171,7 +192,7 @@ export default defineComponent({
             totalSize,
             searchColumn,
             fetchTableData,
-            isOpen, openDialog, dialogForm, handleEdit, handleCreate
+            isOpen, openDialog, dialogForm, handleEdit, handleCreate, isDelete, handleDelete
         };
     },
 });
