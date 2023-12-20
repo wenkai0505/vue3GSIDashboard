@@ -51,9 +51,6 @@
                             { label: t('menu.frozen'), value: 'frozen' },
                         ]" />
                     </template>
-                    <!-- <template #setting="{ item }">
-                        <q-input :type="item.type" v-model="item.value" outlined />
-                    </template> -->
                 </form-shared>
             </template>
         </dialog-shared>

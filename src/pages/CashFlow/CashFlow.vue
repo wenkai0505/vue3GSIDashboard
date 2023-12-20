@@ -6,7 +6,7 @@
       <template v-slot:body-cell-actions="props">
         <q-td :props="props">
           <div class="action-area">
-            <q-btn flat round icon="edit" size="sm" @click="openActionDialog">
+            <q-btn flat round icon="edit" size="sm" @click="handleEdit(tableData)">
               <q-tooltip class="bg-blue">{{ t('menu.edit') }}</q-tooltip>
             </q-btn>
           </div>
@@ -15,33 +15,141 @@
 
     </table-shared>
 
-
-    <q-dialog v-model="show">
-
-    </q-dialog>
+    <dialog-shared v-model="isOpen" :title="t('menu.add_edit_account')">
+      <template #body>
+        <form-shared :dialogForm="dialogForm">
+          <template #activeDisabled="{ item }">
+            <q-toggle v-model="item.value" color="green" />
+          </template>
+        </form-shared>
+      </template>
+    </dialog-shared>
   </div>
 </template>
 
 <script lang="ts">
+import { useI18n } from 'vue-i18n';
 import { defineComponent, ref, computed } from 'vue';
 import TableShared from 'src/components/tables/TableShared.vue';
 import useTable from 'src/hook/useTable';
 import { generateMockData } from 'src/hook/mockData';
-import { TableColumn, SearchColumn } from 'src/interface/common';
-import { useI18n } from 'vue-i18n';
+import { TableColumn, SearchColumn, DialogForm } from 'src/interface/common';
+import useDialog from 'src/hook/useDialog';
+import DialogShared from 'src/components/dialogs/DialogShared.vue';
+import FormShared from 'src/components/forms/FormShared.vue';
 
 
 export default defineComponent({
   components: {
-    TableShared,
+    TableShared, DialogShared, FormShared
   },
   setup() {
 
     const { t } = useI18n();
-    const show = ref(false)
-    const openActionDialog = () => {
-      show.value = true
-    }
+
+    const dialogForm = ref<DialogForm[]>([
+      {
+        key: 'payerName',
+        inputType: 'input',
+        type: 'text',
+        value: '',
+        get label() {
+          return t('menu.payer_name');
+        },
+      },
+      {
+        key: 'password',
+        inputType: 'input',
+        type: 'password',
+        value: '',
+        get label() {
+          return t('menu.password');
+        },
+      },
+      {
+        key: 'activeDisabled',
+        inputType: 'custom',
+        type: 'text',
+        value: '',
+        get label() {
+          return t('menu.active_disabled');
+        },
+      },
+      {
+        key: 'service',
+        inputType: 'checkbox',
+        type: 'text',
+        value: [],
+        get label() {
+          return t('menu.services');
+        },
+        options: [
+          {
+            get label() {
+              return t('menu.deposit');
+            },
+            value: 'deposit'
+          },
+          {
+            get label() {
+              return t('menu.withdrawal');
+            },
+            value: 'withdrawal'
+          },
+        ]
+      },
+      {
+        key: 'fundMethod',
+        inputType: 'checkbox',
+        type: 'text',
+        value: [],
+        get label() {
+          return t('menu.fund_method');
+        },
+        options: [
+          {
+            get label() {
+              return t('menu.deposit');
+            },
+            value: 'deposit'
+          },
+          {
+            get label() {
+              return t('menu.withdrawal');
+            },
+            value: 'withdrawal'
+          },
+        ]
+      },
+      {
+        key: 'select',
+        inputType: 'select',
+        type: 'text',
+        value: '',
+        get label() {
+          return t('menu.currency');
+        },
+        options: [
+          {
+            label: 'All',
+            value: 'All'
+          },
+          {
+            label: 'USD',
+            value: 'USD'
+          },
+        ]
+      },
+      {
+        key: 'remark',
+        inputType: 'input',
+        type: 'text',
+        value: '',
+        get label() {
+          return t('menu.remark');
+        },
+      },
+    ])
 
     const handleSelectedRows = (selectedRows: any) => {
       console.log(selectedRows);
@@ -124,15 +232,6 @@ export default defineComponent({
       },
     ]);
 
-    // <q-input class="input" v-model="form.name" label="支付商名稱" dense outlined />
-    //     <q-select class="input" v-model="form.type" label="金流類型" :options="['All', 'Free', 'Paid']" dense outlined />
-    //     <q-select class="input" v-model="form.currency" label="支援幣別" :options="['All', 'Free', 'Paid']" dense
-    //       outlined />
-    //     <q-select class="input" v-model="form.service" label="服務" :options="['All', 'Free', 'Paid']" dense outlined />
-    //     <q-input class="input" v-model="form.mainAgent" label="總代理" dense outlined />
-    //     <q-input class="input" v-model="form.agent" label="代理" dense outlined />
-    //     <q-select class="input" v-model="form.toggle" label="啟/停用" :options="['All', 'Free', 'Paid']" dense
-    //       outlined />
 
     const searchColumn = computed((): SearchColumn[] => [
       {
@@ -211,21 +310,31 @@ export default defineComponent({
     fetchTableData().then(() => {
       initHoverStates(tableData.value);
     });
+
+    const { isOpen, openDialog } = useDialog();
+
+    const handleCreate = () => {
+      openDialog();
+    };
+
+    const handleEdit = (tableData: any) => {
+      openDialog(tableData);
+    };
+
     return {
+      t,
       loading,
       tableData,
       tableColumn,
       currentPage,
       currentPageSize,
       totalSize,
-      show,
       searchColumn,
       hoverStates,
       fetchTableData,
-      openActionDialog,
       handleSelectedRows,
       initHoverStates,
-      t,
+      isOpen, openDialog, dialogForm, handleEdit, handleCreate
     };
   },
 });
