@@ -100,18 +100,8 @@
             <div class="float-left-pagination">
                 {{ t('menu.showing') }} {{ `${showingStart} ` }} {{ t('menu.to') }} {{ `${showingEnd} ` }} {{ t('menu.of') }} {{ `${totalSize} ` }} {{ t('menu.items') }}
 
-                <!-- <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize" :options="pageSizeOption" :option-label="opt => opt + ' / ' + t('menu.page')" class="my-custom-select" /> -->
-                <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize" :options="pageSizeOption" class="my-custom-select">
-                    <template v-slot:option="{ itemProps, opt }">
-                        <q-item v-bind="itemProps" class="custom-select-options">
-                            <q-item-section>
-                                <!-- eslint-disable -->
-                                <q-item-label>{{ opt }} /{{ t('menu.page') }}</q-item-label>
-                                <!-- eslint-enable -->
-                            </q-item-section>
-                        </q-item>
-                    </template>
-                </q-select>
+                <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize" :options="pageSizeOption" :option-label="opt => opt + ' / ' + t('menu.page')" class="my-custom-select" />
+
             </div>
             <div class="float-right-pagination">
                 <q-pagination :modelValue="page" @update:modelValue="updatePage" :min="1" :max="maxPages" :max-pages="6" direction-links outline />
@@ -257,7 +247,7 @@ onMounted(() => {
     }
 
     ::v-deep .q-field__control {
-        width: 100px;
+        width: 100%;
     }
 
     span {
