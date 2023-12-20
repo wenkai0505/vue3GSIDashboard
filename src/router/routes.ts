@@ -95,7 +95,7 @@ export const routes = [
       {
         path: '/GeneralAgencyManagement',
         component: () => import('pages/GeneralAgencyManagement/GeneralAgencyManagement.vue'),
-        meta: { breadcrumb: [{ name: '總代管理', i18nKey: 'menu.general_agency_management', link: '/GeneralAgencyManagement' }], icon: 'supervised_user_circle' },
+        meta: { breadcrumb: [{ name: '總代管理', i18nKey: 'menu.general_agency_management', link: '/GeneralAgencyManagement' }], icon: 'supervisor_account' },
       },
       {
         path: '/AgencyOperationsManagement',

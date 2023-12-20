@@ -98,9 +98,10 @@
         </q-card-section>
         <q-card-actions class="q-pa-md table-pagination">
             <div class="float-left-pagination">
-                {{ t('menu.total') }} {{ `${totalSize} ` }} {{ t('menu.page') }}
+                {{ t('menu.showing') }} {{ `${showingStart} ` }} {{ t('menu.to') }} {{ `${showingEnd} ` }} {{ t('menu.of') }} {{ `${totalSize} ` }} {{ t('menu.items') }}
 
-                <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize" :options="pageSizeOption" :label="t('menu.page')" class="my-custom-select" />
+                <q-select dense outlined style="min-width: 100px" :modelValue="pageSize" @update:modelValue="updatePageSize" :options="pageSizeOption" :option-label="opt => opt + ' / ' + t('menu.page')" class="my-custom-select" />
+
             </div>
             <div class="float-right-pagination">
                 <q-pagination :modelValue="page" @update:modelValue="updatePage" :min="1" :max="maxPages" :max-pages="6" direction-links outline />
@@ -111,7 +112,7 @@
   
 <script lang="ts" setup>
 import { useI18n } from 'vue-i18n';
-import { ref, defineProps, defineEmits, withDefaults, computed, watch, reactive } from 'vue';
+import { ref, defineProps, defineEmits, withDefaults, computed, watch, reactive, onMounted } from 'vue';
 import { TableColumn, SearchColumn, SearchFormData } from 'src/interface/common';
 import DateRangeSelector from 'components/SharedComponents/DateRangeSelector.vue';
 
@@ -164,6 +165,8 @@ const emits = defineEmits([
 ]);
 
 const pageSizeOption = [5, 10, 20, 50, 100];
+const showingStart = ref(0);
+const showingEnd = ref(0);
 const filter = ref('');
 const initialPagination = ref({
     sortBy: 'desc',
@@ -176,12 +179,22 @@ const maxPages = computed(() => Math.ceil(props.totalSize / props.pageSize));
 const updatePageSize = (num: number) => {
     initialPagination.value.rowsPerPage = num;
     emits('update:pageSize', num);
-
+    updateShowing(props.page, num, props.totalSize);
 };
 
 const updatePage = (num: number) => {
     emits('update:page', num);
+    updateShowing(num, initialPagination.value.rowsPerPage, props.totalSize);
 };
+
+const updateShowing = (currentPage: number, itemsPerPage: number, totalItems: number) => {
+    showingStart.value = (currentPage - 1) * itemsPerPage + 1;
+    showingEnd.value = currentPage * itemsPerPage;
+
+    if (totalItems > 0) {
+        showingEnd.value = showingEnd.value > totalItems ? totalItems : showingEnd.value;
+    }
+}
 
 watch(selectedRows, (newSelectedRows) => {
     emits('update:selected', newSelectedRows);
@@ -205,6 +218,9 @@ watch(searchFormInitData, (newValue) => {
     console.log(JSON.stringify(newValue, null, 2));
 }, { deep: true });
 
+onMounted(() => {
+    updateShowing(1, 5, props.totalSize);
+});
 </script>
   
 <style lang="scss" scoped>
@@ -231,7 +247,7 @@ watch(searchFormInitData, (newValue) => {
     }
 
     ::v-deep .q-field__control {
-        width: 100px;
+        width: 100%;
     }
 
     span {
