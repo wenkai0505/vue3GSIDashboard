@@ -364,3 +364,15 @@ div:has(.side-menu-icon) {
 .custom-select-options {
     padding: 0 20px;
 }
+
+.side-menu-icon {
+    color: #DCDBED;
+    border-radius: 50%;
+    background: #553B85;
+    padding: 5px;
+}
+
+.q-item-no-link-highlighting>.q-item__section--avatar>.side-menu-icon {
+    color: #1717F8;
+    background: #FFFFFF;
+}
