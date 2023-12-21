@@ -51,15 +51,20 @@
           popup-content-class="custom-q-select" :options-html="true" @update:model-value="updateLanguage"
           bg-color="transparent" class="language-select">
 
+          <template v-slot:selected>
+            <img :src="useGetImg(selectedLanguage)" class="flag" width="35">
+          </template>
           <template v-slot:option="scope">
-            <q-item v-bind="scope.itemProps">
-              <q-item-section avatar>
-                <img :src="scope.opt.imageUrl" :alt="scope.opt.label" class="flag" width="35">
-              </q-item-section>
-              <q-item-section>
-                <q-item-label class="text-purple">{{ scope.opt.label }}</q-item-label>
-              </q-item-section>
-            </q-item>
+            <div class="flag-item">
+              <q-item v-bind="scope.itemProps">
+                <q-item-section avatar>
+                  <img :src="useGetImg(scope.opt.imgFile)" :alt="scope.opt.label" class="flag" width="35">
+                </q-item-section>
+                <q-item-section>
+                  <q-item-label class="text-purple">{{ scope.opt.label }}</q-item-label>
+                </q-item-section>
+              </q-item>
+            </div>
           </template>
         </q-select>
       </q-toolbar>
@@ -170,7 +175,7 @@ export default defineComponent({
 
     const resolvedLanguageOptions = computed(() => {
       return languageStore.languageOptions.map(option => {
-        let imageUrl = new URL(option.path, import.meta.url).href;
+        let imageUrl = option.path;
         return {
           ...option,
           imageUrl
@@ -192,14 +197,14 @@ export default defineComponent({
       const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode);
 
       if (selectedLangObj) {
-        selectedLanguage.value = `<img src="${selectedLangObj.imageUrl}" class="flag" alt="${selectedLangObj.label}" width="35">`;
+        selectedLanguage.value = selectedLangObj.imgFile;
 
         locale.value = storedLangCode;
       } else {
-        const defaultLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === 'en-US');
+        const defaultLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === 'en-US')
 
         if (defaultLangObj) {
-          selectedLanguage.value = `<img src="${defaultLangObj.imageUrl}" class="flag" alt="${defaultLangObj.label}" width="35">`;
+          selectedLanguage.value = defaultLangObj.imgFile;
         }
       }
 
@@ -293,6 +298,10 @@ export default defineComponent({
       router.push({ name: 'Login' });
     };
 
+    const useGetImg = (url: string) => {
+      const result = new URL(`/src/assets/images/common/${url}`, import.meta.url).href;
+      return result;
+    }
 
     return {
       logoImg,
@@ -315,6 +324,7 @@ export default defineComponent({
       getChildRouteLabel,
       username,
       formattedDateTime,
+      useGetImg,
     };
   },
 });
