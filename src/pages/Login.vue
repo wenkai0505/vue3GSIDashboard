@@ -10,14 +10,16 @@
           </q-card-section> -->
           <q-card-section>
             <div class="text-center q-pt-lg">
-              <div class="col text-h6 ellipsis">Efinity 後台管理系統</div>
+              <div class="col text-h6 ellipsis">GSI 後台管理系統</div>
             </div>
           </q-card-section>
           <q-card-section>
             <q-form @submit.prevent.stop="onSubmit" @reset="onReset" class="q-gutter-md">
-              <q-input ref="usernameRef" filled v-model="loginData.username" label="帳號" lazy-rules :rules="[(val) => !!val || '不得為空']" />
+              <q-input ref="usernameRef" filled v-model="loginData.username" label="帳號" lazy-rules
+                :rules="[(val) => !!val || '不得為空']" />
 
-              <q-input ref="passwordRef" type="password" filled v-model="loginData.password" label="密碼" lazy-rules :rules="[(val) => !!val || '不得為空']" />
+              <q-input ref="passwordRef" type="password" filled v-model="loginData.password" label="密碼" lazy-rules
+                :rules="[(val) => !!val || '不得為空']" />
               <q-toggle v-model="accept" label="機器人驗證" />
               <div>
                 <q-btn label="登入" type="submit" color="primary" :disable="!accept" :loading="loading" />
