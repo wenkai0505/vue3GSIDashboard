@@ -11,8 +11,7 @@ html {
   font-size: 14px;
   margin: 0 auto;
   color: #ffffff;
-  background: #030f1f url('src/assets/images/common/bg.jpg') no-repeat center
-    top;
+  background: #030f1f url('src/assets/images/common/bg.jpg') no-repeat center top;
 }
 
 a {
@@ -23,6 +22,7 @@ a {
   -o-transition: all 0.3s;
   transition: all 0.3s;
 }
+
 a:hover,
 a:focus,
 button:focus,
@@ -32,9 +32,11 @@ select:focus {
   text-decoration: none;
   outline: none;
 }
+
 img {
   max-width: 100%;
 }
+
 input[type='text'],
 input[type='email'],
 input[type='tel'],
@@ -51,13 +53,16 @@ select {
   width: 5px;
   height: 5px;
 }
+
 ::-webkit-scrollbar-track-piece {
   background-color: rgba(0, 0, 0, 0.2);
   -webkit-border-radius: 6px;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #888;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #555;
 }

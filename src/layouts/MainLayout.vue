@@ -1,20 +1,20 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <q-header elevated class="bg-color custom-flex">
-      <q-toolbar>
-
-
+    <q-header elevated class="bg-color custom-flex page-header">
+      <div class="q-mini-drawer-hide absolute q-px-lg" style="top: calc(0rem + 10px); z-index: 1;">
         <q-btn flat dense round @click="toggleLeftDrawer" icon="menu" aria-label="Menu" />
+      </div>
+      <q-toolbar class="q-px-lg">
         <q-toolbar-title>
           <BreadcrumbBar v-if="breadcrumbList !== undefined" :list="breadcrumbList" />
 
         </q-toolbar-title>
 
-        <div class="q-gutter-sm row items-center no-wrap ">
-          <div>
+        <div class="q-gutter-sm row items-center">
+          <div v-show="!$q.platform.is.mobile" class="col">
             {{ formattedDateTime }}
           </div>
-          <q-btn round dense flat color="white" icon="notifications">
+          <q-btn :ripple="false" round dense flat color="white" icon="notifications">
             <q-badge color="red" text-color="white" floating> 5 </q-badge>
             <q-menu>
               <q-list style="min-width: 100px">
@@ -26,11 +26,11 @@
               </q-list>
             </q-menu>
           </q-btn>
-          <q-btn square flat>
-            <q-avatar size="26px">
+          <q-btn :ripple="false" text square flat>
+            <q-avatar>
               <img src="https://cdn.quasar.dev/img/boy-avatar.png" />
             </q-avatar>
-            <div style="padding-left: 5px;">
+            <div class="q-pl-sm user-name">
               {{ username }}
             </div>
             <q-menu>
@@ -46,13 +46,19 @@
             </q-menu>
           </q-btn>
         </div>
-        <q-select v-model="selectedLanguage" :options="resolvedLanguageOptions" dark borderless popup-content-class="custom-q-select" options-selected-class="text-deep-orange" :options-html="true" @update:model-value="updateLanguage" class="language-select">
 
+        <q-select v-model="selectedLanguage" :options="resolvedLanguageOptions" borderless flat
+          popup-content-class="custom-q-select" :options-html="true" @update:model-value="updateLanguage"
+          bg-color="transparent" class="language-select">
+
+          <template v-slot:selected>
+            <img :src="useGetImg(selectedLanguage)" class="flag" width="35">
+          </template>
           <template v-slot:option="scope">
             <div class="flag-item">
               <q-item v-bind="scope.itemProps">
                 <q-item-section avatar>
-                  <img :src="scope.opt.imageUrl" :alt="scope.opt.label" class="flag" width="35">
+                  <img :src="useGetImg(scope.opt.imgFile)" :alt="scope.opt.label" class="flag" width="35">
                 </q-item-section>
                 <q-item-section>
                   <q-item-label class="text-purple">{{ scope.opt.label }}</q-item-label>
@@ -61,15 +67,18 @@
             </div>
           </template>
         </q-select>
-
-
       </q-toolbar>
-      <q-tabs v-model="tabModel" class="tab-header">
-        <q-tab v-for="child in childRoutes" :key="child.path" :label="getChildRouteLabel(child)" :class="{ 'active-tab': route.path === child.path }" @click="goToRoute(child.path)" />
-      </q-tabs>
+
+      <div class="absolute q-px-lg" style="bottom: 0; width: 100%;">
+        <q-tabs v-model="tabModel" class="text-white sub-menu" inline-label outside-arrows mobile-arrows
+          :align="$q.platform.is.mobile ? 'center' : 'left'">
+          <q-tab v-for="child in childRoutes" :key="child.path" :name="child.path" :label="getChildRouteLabel(child)"
+            class="q-pa-none q-mr-lg" @click="goToRoute(child.path)" :ripple="false" text />
+        </q-tabs>
+      </div>
     </q-header>
 
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-color-2 text-custom" :width="230">
+    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-color-2 text-custom" :width="270">
       <q-item class="divLogo">
         <div class="logo-style logo-custom">
           <img src="../assets/logo.png" />
@@ -77,10 +86,9 @@
       </q-item>
       <q-list class="menu-style custom">
         <template v-for="menuItem in menuItems" :key="menuItem.label">
-
-          <q-item :to="menuItem.to" clickable v-ripple active-class="q-item-no-link-highlighting">
+          <q-item dense :to="menuItem.to" clickable v-ripple active-class="q-item-no-link-highlighting" class="q-py-md">
             <q-item-section avatar>
-              <q-icon :name="menuItem.icon" class="side-menu-icon" />
+              <q-icon :name="menuItem.icon" class="side-menu-icon" size="sm" />
             </q-item-section>
             <q-item-section>
               <q-item-label>{{ menuItem.label }}</q-item-label>
@@ -93,7 +101,7 @@
     </q-drawer>
 
     <q-page-container class="bg-grey-2 custom-bg">
-      <div class="general-container">
+      <div class="q-pa-sm general-container">
         <router-view />
       </div>
 
@@ -167,7 +175,7 @@ export default defineComponent({
 
     const resolvedLanguageOptions = computed(() => {
       return languageStore.languageOptions.map(option => {
-        let imageUrl = new URL(option.path, import.meta.url).href;
+        let imageUrl = option.path;
         return {
           ...option,
           imageUrl
@@ -189,14 +197,14 @@ export default defineComponent({
       const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode);
 
       if (selectedLangObj) {
-        selectedLanguage.value = `<img src="${selectedLangObj.imageUrl}" class="flag" alt="${selectedLangObj.label}" width="35">`;
+        selectedLanguage.value = selectedLangObj.imgFile;
 
         locale.value = storedLangCode;
       } else {
-        const defaultLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === 'en-US');
+        const defaultLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === 'en-US')
 
         if (defaultLangObj) {
-          selectedLanguage.value = `<img src="${defaultLangObj.imageUrl}" class="flag" alt="${defaultLangObj.label}" width="35">`;
+          selectedLanguage.value = defaultLangObj.imgFile;
         }
       }
 
@@ -290,6 +298,10 @@ export default defineComponent({
       router.push({ name: 'Login' });
     };
 
+    const useGetImg = (url: string) => {
+      const result = new URL(`/src/assets/images/common/${url}`, import.meta.url).href;
+      return result;
+    }
 
     return {
       logoImg,
@@ -312,6 +324,7 @@ export default defineComponent({
       getChildRouteLabel,
       username,
       formattedDateTime,
+      useGetImg,
     };
   },
 });
@@ -387,8 +400,14 @@ export default defineComponent({
 }
 
 .logo-style {
+  width: 100%;
   display: flex;
   justify-content: center;
+  align-items: center;
+
+  >img {
+    width: 100%;
+  }
 }
 
 .active-tab {
@@ -401,20 +420,9 @@ export default defineComponent({
   }
 }
 
-.q-tabs__content--align-justify .q-tab {
-  margin: 0 10px;
-}
-
-.q-tab__label {
-  height: 20px !important;
-  color: #e5e5e5;
-  font-size: 12px;
-}
-
 .tab-header {
   position: absolute;
   bottom: 0;
-  left: 2.3em;
   width: 100% !important;
 
   >div {
@@ -425,11 +433,6 @@ export default defineComponent({
 
 .language-select>div {
   box-shadow: none;
-  margin: 1em;
-
-  >div {
-    background: transparent !important;
-  }
 }
 
 .flag {
@@ -449,5 +452,18 @@ export default defineComponent({
 
 .q-drawer__content {
   overflow: unset !important;
+}
+
+.page-header {
+  font-size: 1rem;
+
+  .user-name {
+    font-size: 1rem;
+  }
+
+  .sub-menu .q-tab__label {
+    font-weight: light;
+    font-size: 1.125rem;
+  }
 }
 </style>
