@@ -6,3 +6,23 @@
 @import './homePage/index.scss';
 
 @import './profile/index.scss';
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC&display=swap');
+
+@font-face {
+  font-family: Poligon-Medium;
+  src: url("./fonts/Poligon-Medium.eot");
+  src: url("./fonts/Poligon-Medium.eot?#iefix")format("embedded-opentype"),
+    url("./fonts/Poligon-Medium.woff")format("woff"),
+    url("./fonts/Poligon-Medium.woff2")format("woff2"),
+    url("./fonts/Poligon-Medium.ttf")format("truetype"),
+    url("./fonts/Poligon-Medium.svg#Poligon-Medium")format("svg");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font: normal normal medium;
+  font-family: Poligon-Medium, 'Noto Sans TC', '微軟正黑體', sans-serif;
+}
