@@ -4,7 +4,7 @@
       <div class="title text-h6 q-px-lg q-py-md">權限內容</div>
       <!-- -<q-space />
         <q-btn icon="close" flat round dense v-close-popup /> -->
-      <div class="q-px-lg ">
+      <div class="q-px-lg">
         <div class="one-col-grid input-col-grid">
           <div class="flex-column">
             <div class="custom-box-label">帳號管理</div>
@@ -23,69 +23,68 @@
   </q-dialog>
 </template>
 
-<script lang="ts" setup>
-</script>
+<script lang="ts" setup></script>
 <style lang="scss" scoped>
-.custom-modal {
-  width: 700px;
-  background: #F5F6FF;
-  border-radius: 12px;
-}
+  .custom-modal {
+    width: 700px;
+    background: #f5f6ff;
+    border-radius: 12px;
+  }
 
-.custom-modal .title {
-  color: #553B85;
-}
+  .custom-modal .title {
+    color: #553b85;
+  }
 
-.custom-modal label {
-  color: #505050;
-}
+  .custom-modal label {
+    color: #505050;
+  }
 
-:deep(.q-card) {
-  background: #eaebf8;
-  border-radius: 8px !important;
-}
+  :deep(.q-card) {
+    background: #eaebf8;
+    border-radius: 8px !important;
+  }
 
-.one-col-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
-  margin-bottom: 24px;
-}
+  .one-col-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
 
-.custom-card-title {
-  background: #553B85;
-  color: #F5F6FF;
-}
+  .custom-card-title {
+    background: #553b85;
+    color: #f5f6ff;
+  }
 
-.custom-input {
-  min-width: 100%;
-}
+  .custom-input {
+    min-width: 100%;
+  }
 
-:deep(.q-field--outlined .q-field__control) {
-  height: 40px;
-}
+  :deep(.q-field--outlined .q-field__control) {
+    height: 40px;
+  }
 
-.flex-column {
-  display: flex;
-  flex-direction: column;
-}
+  .flex-column {
+    display: flex;
+    flex-direction: column;
+  }
 
-.custom-label {
-  color: black;
-}
+  .custom-label {
+    color: black;
+  }
 
-.custom-box-label {
-  padding: 2px 8px;
-  color: #553B85;
-}
+  .custom-box-label {
+    padding: 2px 8px;
+    color: #553b85;
+  }
 
-.custom-box {
-  background: #EAEBF0;
-  border: none;
-  border-radius: 4px;
-  margin-bottom: 4px;
-  padding: 2px 8px;
-  text-align: left;
-  cursor: pointer;
-}
+  .custom-box {
+    background: #eaebf0;
+    border: none;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    padding: 2px 8px;
+    text-align: left;
+    cursor: pointer;
+  }
 </style>

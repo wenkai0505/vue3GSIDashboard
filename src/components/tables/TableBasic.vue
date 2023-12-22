@@ -7,8 +7,16 @@
     </q-card-section>
     <!-- <q-separator></q-separator> -->
     <q-card-section>
-      <q-table square hide-bottom :pagination="initialPagination" :rows="props.tableData" :loading="loading"
-        :columns="props.tableColumn" row-key="name" :filter="filter">
+      <q-table
+        square
+        hide-bottom
+        :pagination="initialPagination"
+        :rows="props.tableData"
+        :loading="loading"
+        :columns="props.tableColumn"
+        row-key="name"
+        :filter="filter"
+      >
         <template v-slot:loading>
           <q-inner-loading showing color="primary" />
         </template>
@@ -27,41 +35,41 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue';
+  import { ref } from "vue"
 
-interface Props {
-  loading: boolean;
-  tableData: Array<any>;
-  tableColumn: Array<any>;
-}
+  interface Props {
+    loading: boolean
+    tableData: Array<any>
+    tableColumn: Array<any>
+  }
 
-const props = withDefaults(defineProps<Props>(), {
-  loading: () => false,
-  tableData: () => [],
-  tableColumn: () => [],
-});
+  const props = withDefaults(defineProps<Props>(), {
+    loading: () => false,
+    tableData: () => [],
+    tableColumn: () => []
+  })
 
-const initialPagination = {
-  sortBy: 'desc',
-  descending: false,
-  rowsPerPage: 10,
-  // rowsNumber: xx if getting data from a server
-};
+  const initialPagination = {
+    sortBy: "desc",
+    descending: false,
+    rowsPerPage: 10
+    // rowsNumber: xx if getting data from a server
+  }
 
-const show_filter = ref(false);
-const filter = ref('');
+  const show_filter = ref(false)
+  const filter = ref("")
 </script>
 
 <style lang="scss" scoped>
-// .header-table {
-//   thead tr:first-child th {
-//     color: #fff;
-//     background-color: #0d0df8;
-//   }
-// }
+  // .header-table {
+  //   thead tr:first-child th {
+  //     color: #fff;
+  //     background-color: #0d0df8;
+  //   }
+  // }
 
-.q-card,
-.q-table__card {
-  background: unset !important;
-}
+  .q-card,
+  .q-table__card {
+    background: unset !important;
+  }
 </style>

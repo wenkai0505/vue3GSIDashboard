@@ -1,6 +1,6 @@
 <template>
   <q-dialog>
-    <q-card style="max-width: 2000px;" class="no-shadow" bordered>
+    <q-card style="max-width: 2000px" class="no-shadow" bordered>
       <q-form>
         <q-card-section class="flex justify-end items-center">
           <q-btn icon="close" color="black" flat round v-close-popup />
@@ -27,57 +27,56 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue'
-export default defineComponent({
-  name: 'download-dialog',
-  setup() {
-    return {
+  import { defineComponent, ref } from "vue"
+  export default defineComponent({
+    name: "download-dialog",
+    setup() {
+      return {}
     }
-  }
-})
+  })
 </script>
 
 <style lang="scss" scoped>
-::v-deep(.q-field__control) {
-  height: 40px;
-}
-
-::v-deep(.q-field__label) {
-  top: 0.7vw;
-  font-size: 14px;
-}
-
-.label {
-  margin-right: 1vw;
-}
-
-.title {
-  border-top-left-radius: 5px;
-  border-top-right-radius: 5px;
-  background-color: #0d0df8;
-}
-
-.table-pagination {
   ::v-deep(.q-field__control) {
-    width: 100px;
+    height: 40px;
   }
 
-  span {
-    margin: 0 1vw;
+  ::v-deep(.q-field__label) {
+    top: 0.7vw;
+    font-size: 14px;
   }
-}
 
-.textarea {
-  ::v-deep(.q-field__control) {
-    height: 180px;
+  .label {
+    margin-right: 1vw;
   }
-}
 
-::v-deep(.q-tab-panel) {
-  padding: 0 16px;
-}
+  .title {
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    background-color: #0d0df8;
+  }
 
-.q-editor {
-  width: -webkit-fill-available;
-}
+  .table-pagination {
+    ::v-deep(.q-field__control) {
+      width: 100px;
+    }
+
+    span {
+      margin: 0 1vw;
+    }
+  }
+
+  .textarea {
+    ::v-deep(.q-field__control) {
+      height: 180px;
+    }
+  }
+
+  ::v-deep(.q-tab-panel) {
+    padding: 0 16px;
+  }
+
+  .q-editor {
+    width: -webkit-fill-available;
+  }
 </style>

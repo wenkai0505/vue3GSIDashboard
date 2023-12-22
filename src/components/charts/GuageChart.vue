@@ -8,11 +8,13 @@
         </q-btn>
       </q-card-section>
       <q-card-section>
-        <ECharts :option="options"
-                 class="q-mt-md"
-                 :resizable="true"
-                 autoresize style="height: 285px;"
-                 ref="guagechart"
+        <ECharts
+          :option="options"
+          class="q-mt-md"
+          :resizable="true"
+          autoresize
+          style="height: 285px"
+          ref="guagechart"
         />
       </q-card-section>
     </q-card>
@@ -20,52 +22,55 @@
 </template>
 
 <script>
-import * as echarts from 'echarts'
-import ECharts from 'vue-echarts';
-import {defineComponent} from "vue";
+  import * as echarts from "echarts"
+  import ECharts from "vue-echarts"
+  import { defineComponent } from "vue"
 
-export default defineComponent({
-  name: "GuageChart",
-  data() {
-    return {
-      options: {
-        tooltip: {
-          formatter: '{a} <br/>{b} : {c}%'
-        },
-        series: [{
-          name: 'Pressure',
-          type: 'gauge',
-          progress: {
-            show: true
+  export default defineComponent({
+    name: "GuageChart",
+    data() {
+      return {
+        options: {
+          tooltip: {
+            formatter: "{a} <br/>{b} : {c}%"
           },
-          detail: {
-            valueAnimation: true,
-            formatter: '{value}'
-          },
-          data: [{
-            value: 50,
-            name: 'SCORE'
-          }]
-        }]
+          series: [
+            {
+              name: "Pressure",
+              type: "gauge",
+              progress: {
+                show: true
+              },
+              detail: {
+                valueAnimation: true,
+                formatter: "{value}"
+              },
+              data: [
+                {
+                  value: 50,
+                  name: "SCORE"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    components: {
+      ECharts
+    },
+    methods: {
+      SaveImage() {
+        const linkSource = this.$refs.guagechart.getDataURL()
+        const downloadLink = document.createElement("a")
+        document.body.appendChild(downloadLink)
+        downloadLink.href = linkSource
+        downloadLink.target = "_self"
+        downloadLink.download = "GuageChart.png"
+        downloadLink.click()
       }
     }
-  },
-  components:{
-    ECharts
-  },
-  methods: {
-    SaveImage() {
-      const linkSource = this.$refs.guagechart.getDataURL();
-      const downloadLink = document.createElement('a');
-      document.body.appendChild(downloadLink);
-      downloadLink.href = linkSource;
-      downloadLink.target = '_self';
-      downloadLink.download = 'GuageChart.png';
-      downloadLink.click();
-    }
-  }
-})
+  })
 </script>
 
-<style scoped>
-</style>
+<style scoped></style>

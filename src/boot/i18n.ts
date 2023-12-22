@@ -1,46 +1,43 @@
-import { boot } from 'quasar/wrappers';
-import { createI18n } from 'vue-i18n';
+import { boot } from "quasar/wrappers"
+import { createI18n } from "vue-i18n"
 
-import enUS from 'src/i18n/locales/en-US';
-import zhCN from 'src/i18n/locales/zh-CN';
-import zhTW from 'src/i18n/locales/zh-TW';
-import { useLanguageStore } from 'src/stores/languageStore'; // import the language store
-import { watch } from 'vue';
+import enUS from "src/i18n/locales/en-US"
+import zhCN from "src/i18n/locales/zh-CN"
+import zhTW from "src/i18n/locales/zh-TW"
+import { useLanguageStore } from "src/stores/languageStore" // import the language store
+import { watch } from "vue"
 
 const messages: any = {
-  'en-US': enUS,
-  'zh-CN': zhCN,
-  'zh-TW': zhTW,
+  "en-US": enUS,
+  "zh-CN": zhCN,
+  "zh-TW": zhTW
   // other locales...
-};
+}
 
-
-
-export type MessageLanguages = keyof typeof messages;
+export type MessageLanguages = keyof typeof messages
 // Type-define 'en-US' as the master schema for the resource
-export type MessageSchema = typeof messages['en-US'];
+export type MessageSchema = (typeof messages)["en-US"]
 
 // See https://vue-i18n.intlify.dev/guide/advanced/typescript.html#global-resource-schema-type-definition
 /* eslint-disable @typescript-eslint/no-empty-interface */
-declare module 'vue-i18n' {
+declare module "vue-i18n" {
   // define the locale messages schema
-  export interface DefineLocaleMessage extends MessageSchema { }
+  export interface DefineLocaleMessage extends MessageSchema {}
 
   // define the datetime format schema
-  export interface DefineDateTimeFormat { }
+  export interface DefineDateTimeFormat {}
 
   // define the number format schema
-  export interface DefineNumberFormat { }
+  export interface DefineNumberFormat {}
 }
 /* eslint-enable @typescript-eslint/no-empty-interface */
 
 export default boot(({ app }) => {
-  const languageStore = useLanguageStore();
+  const languageStore = useLanguageStore()
 
   function getAllTranslationsForLocale(locale: string) {
-    return messages[locale] || {};
+    return messages[locale] || {}
   }
-
 
   const i18n = createI18n({
     locale: languageStore.currentLanguage,
@@ -50,18 +47,19 @@ export default boot(({ app }) => {
     silentTranslationWarn: true,
     missingWarn: false,
     silentFallbackWarn: true,
-  });
+    globalInjection: true
+  })
 
+  watch(
+    () => languageStore.currentLanguage,
+    (newLanguage) => {
+      const localeMessages = getAllTranslationsForLocale(newLanguage)
 
-  watch(() => languageStore.currentLanguage, (newLanguage) => {
-    const localeMessages = getAllTranslationsForLocale(newLanguage);
+      i18n.global.locale.value = newLanguage
+      i18n.global.setLocaleMessage(newLanguage, localeMessages)
+    },
+    { immediate: true }
+  )
 
-    i18n.global.locale.value = newLanguage;
-    i18n.global.setLocaleMessage(newLanguage, localeMessages);
-
-
-  }, { immediate: true });
-
-  app.use(i18n);
-
-});
+  app.use(i18n)
+})

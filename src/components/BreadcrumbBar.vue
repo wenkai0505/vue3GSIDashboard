@@ -7,18 +7,18 @@
 </template>
 
 <script lang="ts" setup>
-import { PropType } from 'vue';
+  import { PropType } from "vue"
 
-defineProps({
-  list: {
-    type: Array as PropType<Array<{ name: string; link: string }>>,
-    default: () => [] // Default to an empty array if not provided
-  }
-});
-
+  defineProps({
+    list: {
+      type: Array as PropType<Array<{ name: string; link: string }>>,
+      default: () => [] // Default to an empty array if not provided
+    }
+  })
 </script>
 
-<style lang="sass">
-.breadcrumb-bar
-  width: 40vw
+<style lang="scss" scoped>
+  .breadcrumb-bar {
+    width: 40vw;
+  }
 </style>

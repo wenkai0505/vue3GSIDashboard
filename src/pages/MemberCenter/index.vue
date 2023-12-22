@@ -9,34 +9,19 @@
               <ul>
                 <li>
                   <a href="profile.html" class="active"
-                    ><img src="src/assets/images/common/user.svg" alt="" />
-                    Profile</a
+                    ><img src="src/assets/images/common/user.svg" alt="" /> Profile</a
                   >
                 </li>
                 <li>
-                  <a href="bank.html"
-                    ><img
-                      src="src/assets/images/common/bank-building.svg"
-                      alt=""
-                    />
-                    Bank Detail</a
-                  >
+                  <a href="bank.html"><img src="src/assets/images/common/bank-building.svg" alt="" /> Bank Detail</a>
                 </li>
                 <li>
                   <a href="changepassword.html"
-                    ><img
-                      src="src/assets/images/common/lock.svg"
-                      alt=""
-                    />Change Password</a
+                    ><img src="src/assets/images/common/lock.svg" alt="" />Change Password</a
                   >
                 </li>
                 <li>
-                  <a href="msg.html"
-                    ><img
-                      src="src/assets/images/common/mail-inbox-app.svg"
-                      alt=""
-                    />Inbox</a
-                  >
+                  <a href="msg.html"><img src="src/assets/images/common/mail-inbox-app.svg" alt="" />Inbox</a>
                 </li>
               </ul>
             </div>
@@ -47,12 +32,7 @@
               <div class="form-group">
                 <div class="form-item">
                   <label class="form-style-lb">USERNAME</label>
-                  <input
-                    type="text"
-                    class="form-style-m"
-                    id="t_bank_name"
-                    value="-"
-                  />
+                  <input type="text" class="form-style-m" id="t_bank_name" value="-" />
                 </div>
                 <div class="form-item">
                   <label class="form-style-lb">FULL NAME</label>
@@ -92,22 +72,22 @@
 </template>
 
 <script>
-import { defineComponent, defineAsyncComponent } from 'vue';
-import { useQuasar } from 'quasar';
-import { ref } from 'vue';
+  import { defineComponent, defineAsyncComponent } from "vue"
+  import { useQuasar } from "quasar"
+  import { ref } from "vue"
 
-export default defineComponent({
-  name: 'MemberCenter',
-  components: {
-    TopBar: defineAsyncComponent(() => import('./component/TopBar.vue')),
-  },
-  setup() {
-    return {};
-  },
-  mounted() {
-    console.log('mounted');
-  },
-});
+  export default defineComponent({
+    name: "MemberCenter",
+    components: {
+      TopBar: defineAsyncComponent(() => import("./component/TopBar.vue"))
+    },
+    setup() {
+      return {}
+    },
+    mounted() {
+      console.log("mounted")
+    }
+  })
 </script>
 
 <style lang="scss" scoped></style>

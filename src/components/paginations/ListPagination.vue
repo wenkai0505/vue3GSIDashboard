@@ -3,83 +3,94 @@
     <q-card-actions class="q-py-md q-px-none">
       <div class="float-left-pagination">
         <span>{{ `共${props.totalSize}条` }}</span>
-        <q-select dense outlined style="min-width: 100px" :modelValue="props.pageSize" @update:modelValue="(num: number) => emits('update:pageSize', num)" :options="pageSizeOption" class="float-right" label="条/頁" />
+        <q-select
+          dense
+          outlined
+          style="min-width: 100px"
+          :modelValue="props.pageSize"
+          @update:modelValue="(num: number) => emits('update:pageSize', num)"
+          :options="pageSizeOption"
+          class="float-right"
+          label="条/頁"
+        />
       </div>
       <div class="float-right-pagination">
-        <q-pagination :modelValue="props.page" @update:modelValue="(num: number) => emits('update:page', num)" :min="1" :max="Math.ceil(props.totalSize / props.pageSize)" :max-pages="6" direction-links outline />
+        <q-pagination
+          :modelValue="props.page"
+          @update:modelValue="(num: number) => emits('update:page', num)"
+          :min="1"
+          :max="Math.ceil(props.totalSize / props.pageSize)"
+          :max-pages="6"
+          direction-links
+          outline
+        />
       </div>
-
     </q-card-actions>
   </q-card>
 </template>
 
 <script lang="ts" setup>
-const props = defineProps({
-  page: {
-    type: Number,
-    default: () => 1,
-  },
-  pageSize: {
-    type: Number,
-    default: () => 10,
-  },
-  totalSize: {
-    type: Number,
-    default: () => 0,
-  },
-});
-const emits = defineEmits([
-  'update:page',
-  'update:pageSize',
-  'update:totalSize',
-]);
+  const props = defineProps({
+    page: {
+      type: Number,
+      default: () => 1
+    },
+    pageSize: {
+      type: Number,
+      default: () => 10
+    },
+    totalSize: {
+      type: Number,
+      default: () => 0
+    }
+  })
+  const emits = defineEmits(["update:page", "update:pageSize", "update:totalSize"])
 
-const pageSizeOption = [10, 20, 50, 100];
+  const pageSizeOption = [10, 20, 50, 100]
 </script>
 
 <style lang="scss" scoped>
-::v-deep(.q-field__control) {
-  height: 40px;
-}
-
-::v-deep(.q-field__label) {
-  top: 0.7vw;
-  font-size: 14px;
-}
-
-.label {
-  margin-right: 1vw;
-}
-
-.table-pagination {
   ::v-deep(.q-field__control) {
-    width: 100px;
+    height: 40px;
   }
 
-  span {
-    margin: 0 1vw;
+  ::v-deep(.q-field__label) {
+    top: 0.7vw;
+    font-size: 14px;
   }
-}
 
-.bg-unset {
-  background: unset !important;
-}
+  .label {
+    margin-right: 1vw;
+  }
 
-.float-left-pagination {
-  float: left;
-  width: 50%;
-  text-align: left;
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  gap: 10px;
-}
+  .table-pagination {
+    ::v-deep(.q-field__control) {
+      width: 100px;
+    }
 
-.float-right-pagination {
-  float: right;
-  width: 50%;
-  justify-content: flex-end;
-  display: flex;
+    span {
+      margin: 0 1vw;
+    }
+  }
 
-}
+  .bg-unset {
+    background: unset !important;
+  }
+
+  .float-left-pagination {
+    float: left;
+    width: 50%;
+    text-align: left;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .float-right-pagination {
+    float: right;
+    width: 50%;
+    justify-content: flex-end;
+    display: flex;
+  }
 </style>

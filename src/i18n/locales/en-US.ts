@@ -1,7 +1,9 @@
 export default {
   "common": {
+    "member_settings": "Member Settings",
     "btn": {
       "login": "LOGIN",
+      "logout": "Logout",
       "join": "JOIN NOW"
     }
   },

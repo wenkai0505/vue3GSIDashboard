@@ -12,22 +12,16 @@
 </template>
 
 <script>
-import { defineComponent, defineAsyncComponent } from 'vue';
+  import { defineComponent, defineAsyncComponent } from "vue"
 
-export default defineComponent({
-  name: 'PaginationItem',
-  components: {
-    BasicFilter: defineAsyncComponent(() =>
-      import('components/paginations/BasicFilter.vue')
-    ),
-    ListPagination: defineAsyncComponent(() =>
-      import('components/paginations/ListPagination.vue')
-    ),
-    CardPagination: defineAsyncComponent(() =>
-      import('components/paginations/CardPagination.vue')
-    ),
-  },
-});
+  export default defineComponent({
+    name: "PaginationItem",
+    components: {
+      BasicFilter: defineAsyncComponent(() => import("components/paginations/BasicFilter.vue")),
+      ListPagination: defineAsyncComponent(() => import("components/paginations/ListPagination.vue")),
+      CardPagination: defineAsyncComponent(() => import("components/paginations/CardPagination.vue"))
+    }
+  })
 </script>
 
 <style scoped></style>
