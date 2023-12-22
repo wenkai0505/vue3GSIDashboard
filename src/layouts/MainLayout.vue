@@ -37,11 +37,11 @@
             <q-menu>
               <q-list dense style="min-width: 100px">
                 <q-item clickable v-close-popup>
-                  <q-item-section>會員設定</q-item-section>
+                  <q-item-section>{{ $t("common.member_settings") }}</q-item-section>
                 </q-item>
                 <q-separator />
                 <q-item clickable v-close-popup>
-                  <q-item-section @click="goLogout()">登出</q-item-section>
+                  <q-item-section @click="goLogout()">{{ $t("common.btn.logout") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>

@@ -46,7 +46,8 @@ export default boot(({ app }) => {
     sync: true,
     silentTranslationWarn: true,
     missingWarn: false,
-    silentFallbackWarn: true
+    silentFallbackWarn: true,
+    globalInjection: true
   })
 
   watch(

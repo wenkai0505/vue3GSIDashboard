@@ -1,7 +1,9 @@
 export default {
   "common": {
+    "member_settings": "會員設定",
     "btn": {
       "login": "登入",
+      "logout": "登出",
       "join": "註冊"
     }
   },
