@@ -25,155 +25,149 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, defineAsyncComponent, computed } from 'vue';
-import { useI18n } from 'vue-i18n';
+  import { defineComponent, defineAsyncComponent, computed } from "vue"
+  import { useI18n } from "vue-i18n"
 
-export default defineComponent({
-  name: 'PageIndex',
-  components: {
-    CardSocial: defineAsyncComponent(
-      () => import('components/cards/CardSocial.vue')
-    ),
-    CardCharts: defineAsyncComponent(
-      () => import('components/cards/CardCharts.vue')
-    ),
-    // TabSocial: defineAsyncComponent(() =>
-    //   import('components/tabs/TabSocial.vue')
-    // ),
-    // CardWithImage: defineAsyncComponent(() =>
-    //   import('components/cards/CardWithImage.vue')
-    // ),
-    // CardTimeLine: defineAsyncComponent(() =>
-    //   import('components/cards/CardTimeLine.vue')
-    // ),
-    // TodoList: defineAsyncComponent(() =>
-    //   import('components/list/TodoList.vue')
-    // ),
-    TableVisits: defineAsyncComponent(
-      () => import('components/tables/TableVisits.vue')
-    ),
-  },
-  setup() {
-    const { t } = useI18n();
+  export default defineComponent({
+    name: "PageIndex",
+    components: {
+      CardSocial: defineAsyncComponent(() => import("components/cards/CardSocial.vue")),
+      CardCharts: defineAsyncComponent(() => import("components/cards/CardCharts.vue")),
+      // TabSocial: defineAsyncComponent(() =>
+      //   import('components/tabs/TabSocial.vue')
+      // ),
+      // CardWithImage: defineAsyncComponent(() =>
+      //   import('components/cards/CardWithImage.vue')
+      // ),
+      // CardTimeLine: defineAsyncComponent(() =>
+      //   import('components/cards/CardTimeLine.vue')
+      // ),
+      // TodoList: defineAsyncComponent(() =>
+      //   import('components/list/TodoList.vue')
+      // ),
+      TableVisits: defineAsyncComponent(() => import("components/tables/TableVisits.vue"))
+    },
+    setup() {
+      const { t } = useI18n()
 
-    let columns1: any = computed(() => [
-      {
-        name: 'id',
-        align: 'left',
-        label: t('menu.site'),
-        field: 'id',
-        sortable: true,
-      },
-      {
-        name: 'user_name',
-        align: 'left',
-        label: t('menu.browse_quantity'),
-        field: 'user_name',
-        sortable: true,
-      },
-      {
-        name: 'desc',
-        required: true,
-        label: t('menu.login_quantity'),
-        align: 'left',
-        field: (row: any) => row.name,
-        sortable: true,
-      },
-      {
-        name: 'date',
-        align: 'left',
-        label: t('menu.bet_quantity'),
-        field: 'date',
-        sortable: true,
-      },
-    ]);
-    let columns2: any = computed(() => [
-      {
-        name: 'id',
-        align: 'left',
-        label: t('menu.site'),
-        field: 'id',
-        sortable: true,
-      },
-      {
-        name: 'user_name',
-        align: 'left',
-        label: t('menu.deposit'),
-        field: 'user_name',
-        sortable: true,
-      },
-      {
-        name: 'desc',
-        required: true,
-        label: t('menu.net_deposit'),
-        align: 'left',
-        field: (row: any) => row.name,
-        sortable: true,
-      },
-    ]);
-    let columns3: any = computed(() => [
-      {
-        name: 'id',
-        align: 'left',
-        label: t('menu.site'),
-        field: 'id',
-        sortable: true,
-      },
-      {
-        name: 'user_name',
-        align: 'left',
-        label: t('menu.bet_amount'),
-        field: 'user_name',
-        sortable: true,
-      },
-      {
-        name: 'desc',
-        required: true,
-        label: t('menu.winlose'),
-        align: 'left',
-        field: (row: any) => row.name,
-        sortable: true,
-      },
-    ]);
-    let columns4: any = computed(() => [
-      {
-        name: 'id',
-        align: 'left',
-        label: t('menu.product'),
-        field: 'id',
-        sortable: true,
-      },
-      {
-        name: 'user_name',
-        align: 'left',
-        label: t('menu.bettors_quantity'),
-        field: 'user_name',
-        sortable: true,
-      },
-      {
-        name: 'desc',
-        required: true,
-        label: t('menu.valid_bet'),
-        align: 'left',
-        field: (row: any) => row.name,
-        sortable: true,
-      },
-      {
-        name: 'date',
-        align: 'left',
-        label: t('menu.winlose'),
-        field: 'date',
-        sortable: true,
-      },
-    ]);
-    return {
-      mode: 'list',
-      columns1,
-      columns2,
-      columns3,
-      columns4,
-      t,
-    };
-  },
-});
+      let columns1: any = computed(() => [
+        {
+          name: "id",
+          align: "left",
+          label: t("menu.site"),
+          field: "id",
+          sortable: true
+        },
+        {
+          name: "user_name",
+          align: "left",
+          label: t("menu.browse_quantity"),
+          field: "user_name",
+          sortable: true
+        },
+        {
+          name: "desc",
+          required: true,
+          label: t("menu.login_quantity"),
+          align: "left",
+          field: (row: any) => row.name,
+          sortable: true
+        },
+        {
+          name: "date",
+          align: "left",
+          label: t("menu.bet_quantity"),
+          field: "date",
+          sortable: true
+        }
+      ])
+      let columns2: any = computed(() => [
+        {
+          name: "id",
+          align: "left",
+          label: t("menu.site"),
+          field: "id",
+          sortable: true
+        },
+        {
+          name: "user_name",
+          align: "left",
+          label: t("menu.deposit"),
+          field: "user_name",
+          sortable: true
+        },
+        {
+          name: "desc",
+          required: true,
+          label: t("menu.net_deposit"),
+          align: "left",
+          field: (row: any) => row.name,
+          sortable: true
+        }
+      ])
+      let columns3: any = computed(() => [
+        {
+          name: "id",
+          align: "left",
+          label: t("menu.site"),
+          field: "id",
+          sortable: true
+        },
+        {
+          name: "user_name",
+          align: "left",
+          label: t("menu.bet_amount"),
+          field: "user_name",
+          sortable: true
+        },
+        {
+          name: "desc",
+          required: true,
+          label: t("menu.winlose"),
+          align: "left",
+          field: (row: any) => row.name,
+          sortable: true
+        }
+      ])
+      let columns4: any = computed(() => [
+        {
+          name: "id",
+          align: "left",
+          label: t("menu.product"),
+          field: "id",
+          sortable: true
+        },
+        {
+          name: "user_name",
+          align: "left",
+          label: t("menu.bettors_quantity"),
+          field: "user_name",
+          sortable: true
+        },
+        {
+          name: "desc",
+          required: true,
+          label: t("menu.valid_bet"),
+          align: "left",
+          field: (row: any) => row.name,
+          sortable: true
+        },
+        {
+          name: "date",
+          align: "left",
+          label: t("menu.winlose"),
+          field: "date",
+          sortable: true
+        }
+      ])
+      return {
+        mode: "list",
+        columns1,
+        columns2,
+        columns3,
+        columns4,
+        t
+      }
+    }
+  })
 </script>

@@ -1,5 +1,5 @@
-import { computed, ref, reactive, getCurrentInstance } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
+import { computed, ref, reactive, getCurrentInstance } from "vue"
+import { useRouter, useRoute } from "vue-router"
 
 export function useEdit(dialogFormInitData: any) {
   const router = useRouter()
@@ -15,17 +15,17 @@ export function useEdit(dialogFormInitData: any) {
 
   let changeBoolean = (attr) => {
     switch (attr) {
-      case 'isEnabled':
+      case "isEnabled":
         dialogForm.value[attr] = Number(dialogForm.value[attr])
-        break;
+        break
       default:
-        break;
+        break
     }
   }
 
-  let cloneDialogForm = formData => dialogForm.value = JSON.parse(JSON.stringify(formData))
+  let cloneDialogForm = (formData) => (dialogForm.value = JSON.parse(JSON.stringify(formData)))
 
-  let insertDialogFormItem = (attr, formData) => dialogForm.value[attr] = formData
+  let insertDialogFormItem = (attr, formData) => (dialogForm.value[attr] = formData)
 
   let getInfo = async (row: any, infoFunction: Function | null, fixAttr: Array<string> = []) => {
     if (infoFunction === null) {
@@ -37,17 +37,16 @@ export function useEdit(dialogFormInitData: any) {
       return
     }
     dialogFormLoading.value = true
-    await (infoFunction as Function)({ id: row.id })
-      .then((res: any) => {
-        dialogFormLoading.value = false
-        if (res.data instanceof Array) dialogForm.value.sequenceList = res.data
-        else dialogForm.value = { ...res.data, id: row.id }
+    await (infoFunction as Function)({ id: row.id }).then((res: any) => {
+      dialogFormLoading.value = false
+      if (res.data instanceof Array) dialogForm.value.sequenceList = res.data
+      else dialogForm.value = { ...res.data, id: row.id }
 
-        // 判斷是否有需要特別處理的屬性
-        if (fixAttr.length !== 0) {
-          fixAttr.forEach(attr => dialogForm.value[attr] = Number(dialogForm.value[attr]))
-        }
-      })
+      // 判斷是否有需要特別處理的屬性
+      if (fixAttr.length !== 0) {
+        fixAttr.forEach((attr) => (dialogForm.value[attr] = Number(dialogForm.value[attr])))
+      }
+    })
   }
 
   let updateInfo = async (title: string, updateFunction: Function) => {
@@ -63,7 +62,7 @@ export function useEdit(dialogFormInitData: any) {
     dialogFormLoading.value = status
   }
 
-  return { 
+  return {
     insertDialogFormItem,
     cloneDialogForm,
     changeBoolean,

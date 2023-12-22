@@ -3,7 +3,7 @@
     <q-item>
       <q-item-section avatar>
         <q-avatar size="70px">
-          <img :src="avatar">
+          <img :src="avatar" />
         </q-avatar>
       </q-item-section>
 
@@ -18,20 +18,17 @@
         <q-btn label="add" size="sm" class="bg-indigo-8 text-capitalize text-white"></q-btn>
       </q-item-section>
     </q-item>
-
   </q-card>
 </template>
 
 <script>
-import {defineComponent} from 'vue'
+  import { defineComponent } from "vue"
 
-export default defineComponent({
-  name: "CardItem",
+  export default defineComponent({
+    name: "CardItem",
 
-  props: ['avatar', 'name', 'des']
-})
+    props: ["avatar", "name", "des"]
+  })
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

@@ -1,15 +1,13 @@
-
 export const routes = [
   {
-    path: '/',
-    component: () => import('layouts/MainLayout.vue'),
+    path: "/",
+    component: () => import("layouts/MainLayout.vue"),
     children: [
       {
-        path: '/Home',
-        name: 'Home',
-        component: () => import('pages/Dashboard.vue'),
-        meta: { breadcrumb: [{ name: '首頁', i18nKey: 'menu.home', link: '/Home' }], icon: 'home' },
-
+        path: "/Home",
+        name: "Home",
+        component: () => import("pages/Dashboard.vue"),
+        meta: { breadcrumb: [{ name: "首頁", i18nKey: "menu.home", link: "/Home" }], icon: "home" }
       },
       // {
       //   path: '/Credit',
@@ -32,26 +30,29 @@ export const routes = [
       //   },
       // },
       {
-        path: '/AccountManagement',
-        redirect: '/AccountManagement/BackofficeAccount',
-        meta: { breadcrumb: [{ name: '帳號管理', i18nKey: 'menu.account_management', link: '/' }], icon: 'person' },
+        path: "/AccountManagement",
+        redirect: "/AccountManagement/BackofficeAccount",
+        meta: { breadcrumb: [{ name: "帳號管理", i18nKey: "menu.account_management", link: "/" }], icon: "person" },
         children: [
           {
-            path: '/AccountManagement/BackofficeAccount',
-            component: () => import('pages/AccountManagement/BackofficeAccount/BackofficeAccount.vue'),
-            meta: { breadcrumb: [{ name: '後台賬號', i18nKey: 'menu.backoffice_account', link: '/' }], icon: 'insert_chart' },
+            path: "/AccountManagement/BackofficeAccount",
+            component: () => import("pages/AccountManagement/BackofficeAccount/BackofficeAccount.vue"),
+            meta: {
+              breadcrumb: [{ name: "後台賬號", i18nKey: "menu.backoffice_account", link: "/" }],
+              icon: "insert_chart"
+            }
           },
           {
-            path: '/AccountManagement/PermissionSetting',
-            component: () => import('pages/AccountManagement/PermissionSetting/PermissionSetting.vue'),
-            meta: { breadcrumb: [{ name: '權限設定', i18nKey: 'menu.permission_setting', link: '/' }], icon: 'article' },
+            path: "/AccountManagement/PermissionSetting",
+            component: () => import("pages/AccountManagement/PermissionSetting/PermissionSetting.vue"),
+            meta: { breadcrumb: [{ name: "權限設定", i18nKey: "menu.permission_setting", link: "/" }], icon: "article" }
           },
           {
-            path: '/AccountManagement/UserActionLog',
-            component: () => import('pages/AccountManagement/UserActionLog/UserActionLog.vue'),
-            meta: { breadcrumb: [{ name: '操作記錄', i18nKey: 'menu.user_action_log', link: '/' }], icon: 'article' },
-          },
-        ],
+            path: "/AccountManagement/UserActionLog",
+            component: () => import("pages/AccountManagement/UserActionLog/UserActionLog.vue"),
+            meta: { breadcrumb: [{ name: "操作記錄", i18nKey: "menu.user_action_log", link: "/" }], icon: "article" }
+          }
+        ]
       },
       // {
       //   path: '/TicketManagement',
@@ -71,36 +72,63 @@ export const routes = [
       //   ],
       // },
       {
-        path: '/Product',
-        redirect: '/Product/ProductSwitch',
-        meta: { breadcrumb: [{ name: '產品', i18nKey: 'menu.product', link: '/' }], icon: 'widgets' },
+        path: "/Product",
+        redirect: "/Product/ProductSwitch",
+        meta: { breadcrumb: [{ name: "產品", i18nKey: "menu.product", link: "/" }], icon: "widgets" },
         children: [
           {
-            path: '/Product/ProductSwitch',
-            component: () => import('pages/Product/ProductSwitch.vue'),
-            meta: { breadcrumb: [{ name: '產品開關', i18nKey: 'menu.product_switch', link: '/Product/ProductSwitch' }], icon: 'toggle_on' },
+            path: "/Product/ProductSwitch",
+            component: () => import("pages/Product/ProductSwitch.vue"),
+            meta: {
+              breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
+              icon: "toggle_on"
+            }
           },
           {
-            path: '/Product/GameEntranceSettings',
-            component: () => import('pages/Product/GameEntranceSettings.vue'),
-            meta: { breadcrumb: [{ name: '遊戲入口設置', i18nKey: 'menu.game_entrance_settings', link: '/Product/GameEntranceSettings' }], icon: 'construction' },
+            path: "/Product/GameEntranceSettings",
+            component: () => import("pages/Product/GameEntranceSettings.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "遊戲入口設置", i18nKey: "menu.game_entrance_settings", link: "/Product/GameEntranceSettings" }
+              ],
+              icon: "construction"
+            }
           },
           {
-            path: '/Product/ProductMaintenanceSettings',
-            component: () => import('pages/Product/ProductMaintenanceSettings.vue'),
-            meta: { breadcrumb: [{ name: '產品維護設置', i18nKey: 'menu.product_maintenance_settings', link: '/Product/ProductMaintenanceSettings' }], icon: 'settings' },
+            path: "/Product/ProductMaintenanceSettings",
+            component: () => import("pages/Product/ProductMaintenanceSettings.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "產品維護設置",
+                  i18nKey: "menu.product_maintenance_settings",
+                  link: "/Product/ProductMaintenanceSettings"
+                }
+              ],
+              icon: "settings"
+            }
           }
-        ],
+        ]
       },
       {
-        path: '/GeneralAgencyManagement',
-        component: () => import('pages/GeneralAgencyManagement/GeneralAgencyManagement.vue'),
-        meta: { breadcrumb: [{ name: '總代管理', i18nKey: 'menu.general_agency_management', link: '/GeneralAgencyManagement' }], icon: 'supervisor_account' },
+        path: "/GeneralAgencyManagement",
+        component: () => import("pages/GeneralAgencyManagement/GeneralAgencyManagement.vue"),
+        meta: {
+          breadcrumb: [
+            { name: "總代管理", i18nKey: "menu.general_agency_management", link: "/GeneralAgencyManagement" }
+          ],
+          icon: "supervisor_account"
+        }
       },
       {
-        path: '/AgencyOperationsManagement',
-        component: () => import('pages/AgencyOperationsManagement/AgencyOperationsManagement.vue'),
-        meta: { breadcrumb: [{ name: '代理營運管理', i18nKey: 'menu.agency_operations_management', link: '/AgencyOperationsManagement' }], icon: 'manage_accounts' },
+        path: "/AgencyOperationsManagement",
+        component: () => import("pages/AgencyOperationsManagement/AgencyOperationsManagement.vue"),
+        meta: {
+          breadcrumb: [
+            { name: "代理營運管理", i18nKey: "menu.agency_operations_management", link: "/AgencyOperationsManagement" }
+          ],
+          icon: "manage_accounts"
+        }
       },
       // {
       //   path: '/Tables',
@@ -153,91 +181,124 @@ export const routes = [
       //   },
       // },
       {
-        path: '/CashFlow',
-        component: () => import('pages/CashFlow/CashFlow.vue'),
-        meta: { breadcrumb: [{ name: '金流管理', i18nKey: 'menu.cash_flow', link: '/CashFlow' }], icon: 'payments'},
+        path: "/CashFlow",
+        component: () => import("pages/CashFlow/CashFlow.vue"),
+        meta: { breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }], icon: "payments" }
       },
       {
-        path: '/Announcement',
-        component: () => import('pages/Announcement/index.vue'),
-        meta: { breadcrumb: [{ name: '公告管理', i18nKey: 'menu.announcement_management', link: '/Announcement' }], icon: 'campaign', },
+        path: "/Announcement",
+        component: () => import("pages/Announcement/index.vue"),
+        meta: {
+          breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/Announcement" }],
+          icon: "campaign"
+        }
       },
       {
-        path: '/Report',
-        redirect: '/Report/CashReport',
-        meta: { breadcrumb: [{ name: '報表', i18nKey: 'menu.report', link: '/Report' },], icon: 'insert_chart' },
+        path: "/Report",
+        redirect: "/Report/CashReport",
+        meta: { breadcrumb: [{ name: "報表", i18nKey: "menu.report", link: "/Report" }], icon: "insert_chart" },
         children: [
-
           {
-            path: '/Report/CashReport',
-            component: () => import('pages/Reports/CashReport.vue'),
-            meta: { breadcrumb: [{ name: '現金報表', i18nKey: 'menu.cash_report', link: '/Report/CashReport' }], icon: 'account_balance_wallet' },
+            path: "/Report/CashReport",
+            component: () => import("pages/Reports/CashReport.vue"),
+            meta: {
+              breadcrumb: [{ name: "現金報表", i18nKey: "menu.cash_report", link: "/Report/CashReport" }],
+              icon: "account_balance_wallet"
+            }
           },
           {
-            path: '/Report/DepositReport',
-            component: () => import('pages/Reports/DepositReport.vue'),
-            meta: { breadcrumb: [{ name: '存款紀錄查詢', i18nKey: 'menu.deposit_record_inquiry', link: '/Reports/DepositReport' }], icon: 'monetization_on' },
+            path: "/Report/DepositReport",
+            component: () => import("pages/Reports/DepositReport.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "存款紀錄查詢", i18nKey: "menu.deposit_record_inquiry", link: "/Reports/DepositReport" }
+              ],
+              icon: "monetization_on"
+            }
           },
           {
-            path: '/Report/WithdrawalReport',
-            component: () => import('pages/Reports/WithdrawalReport.vue'),
-            meta: { breadcrumb: [{ name: '出款紀錄查詢', i18nKey: 'menu.withdrawal_record_inquiry', link: '/Report/WithdrawalReport' }], icon: 'credit_card' },
+            path: "/Report/WithdrawalReport",
+            component: () => import("pages/Reports/WithdrawalReport.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "出款紀錄查詢", i18nKey: "menu.withdrawal_record_inquiry", link: "/Report/WithdrawalReport" }
+              ],
+              icon: "credit_card"
+            }
           },
           {
-            path: '/Report/ProductBetReport',
-            component: () => import('pages/Reports/ProductBetReport.vue'),
-            meta: { breadcrumb: [{ name: '產品投注報表', i18nKey: 'menu.product_bet_report', link: '/Report/ProductBetReport' }], icon: 'inventory' },
+            path: "/Report/ProductBetReport",
+            component: () => import("pages/Reports/ProductBetReport.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "產品投注報表", i18nKey: "menu.product_bet_report", link: "/Report/ProductBetReport" }
+              ],
+              icon: "inventory"
+            }
           },
           {
-            path: '/Report/MasterAgentBetReport',
-            component: () => import('pages/Reports/MasterAgentBetReport.vue'),
-            meta: { breadcrumb: [{ name: '總代投注報表', i18nKey: 'menu.master_agent_bet_report', link: '/MasterAgentBetReport' }], icon: 'attach_money' },
+            path: "/Report/MasterAgentBetReport",
+            component: () => import("pages/Reports/MasterAgentBetReport.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "總代投注報表", i18nKey: "menu.master_agent_bet_report", link: "/MasterAgentBetReport" }
+              ],
+              icon: "attach_money"
+            }
           },
           {
-            path: '/Report/BetReport',
-            component: () => import('pages/Reports/BetReport.vue'),
-            meta: { breadcrumb: [{ name: '投注紀錄查詢', i18nKey: 'menu.bet_record_inquiry', link: '/Report/BetReport' }], icon: 'attach_money' },
+            path: "/Report/BetReport",
+            component: () => import("pages/Reports/BetReport.vue"),
+            meta: {
+              breadcrumb: [{ name: "投注紀錄查詢", i18nKey: "menu.bet_record_inquiry", link: "/Report/BetReport" }],
+              icon: "attach_money"
+            }
           },
           {
-            path: '/Report/UserReport',
-            component: () => import('pages/Reports/UserReport.vue'),
-            meta: { breadcrumb: [{ name: '用戶報表', i18nKey: 'menu.user_report', link: '/Report/UserReport' }], icon: 'people' },
-          },
-        ],
+            path: "/Report/UserReport",
+            component: () => import("pages/Reports/UserReport.vue"),
+            meta: {
+              breadcrumb: [{ name: "用戶報表", i18nKey: "menu.user_report", link: "/Report/UserReport" }],
+              icon: "people"
+            }
+          }
+        ]
       },
       {
-        path: '/DocumentDownload',
-        component: () => import('pages/DocumentDownload/index.vue'),
-        meta: { breadcrumb: [{ name: '文檔下載', i18nKey: 'menu.document_download', link: '/DocumentDownload' }], icon: 'description',
-        },
-      },
-    ],
+        path: "/DocumentDownload",
+        component: () => import("pages/DocumentDownload/index.vue"),
+        meta: {
+          breadcrumb: [{ name: "文檔下載", i18nKey: "menu.document_download", link: "/DocumentDownload" }],
+          icon: "description"
+        }
+      }
+    ]
   },
 
   // Always leave this as last one,
   // but you can also remove it
   {
-    path: '/:catchAll(.*)*',
-    component: () => import('pages/Error404.vue'),
+    path: "/:catchAll(.*)*",
+    component: () => import("pages/Error404.vue")
   },
   {
-    path: '/Mail',
-    component: () => import('layouts/Mail.vue'),
+    path: "/Mail",
+    component: () => import("layouts/Mail.vue")
   },
   {
-    path: '/Maintenance',
-    component: () => import('pages/Maintenance.vue'),
+    path: "/Maintenance",
+    component: () => import("pages/Maintenance.vue")
   },
   {
-    path: '/Login',
-    name: 'Login',
-    component: () => import('pages/Login.vue'),
+    path: "/Login",
+    name: "Login",
+    component: () => import("pages/Login.vue")
   },
   {
-    path: '/MemberCenter',
-    name: 'MemberCenter',
-    component: () => import('pages/MemberCenter/index.vue'),
-  },
-];
+    path: "/MemberCenter",
+    name: "MemberCenter",
+    component: () => import("pages/MemberCenter/index.vue")
+  }
+]
 
-export default routes;
+export default routes

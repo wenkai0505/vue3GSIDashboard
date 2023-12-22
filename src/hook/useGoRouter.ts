@@ -1,8 +1,8 @@
-import { reactive, getCurrentInstance, computed } from 'vue'
-import { useStore } from '@/store';
-import { logout } from '@/api/login'
-import { useRouter } from 'vue-router'
-import { tabLabelFormatter } from '@/utils/site'
+import { reactive, getCurrentInstance, computed } from "vue"
+import { useStore } from "@/store"
+import { logout } from "@/api/login"
+import { useRouter } from "vue-router"
+import { tabLabelFormatter } from "@/utils/site"
 
 export function useGoRouter() {
   // 使用Vue.config.globalProperties實例上的方法在proxy裡面可以找到
@@ -14,31 +14,31 @@ export function useGoRouter() {
 
   const addTab = (event: Event, item: any) => {
     const tabInfo = item
-    store.commit('SET_ACTIVE_TAB', tabInfo.name)
-    if (!tabInfo.isMenu) store.commit('SET_ACTIVE_TABINFO', item.params ? item.params : {})
+    store.commit("SET_ACTIVE_TAB", tabInfo.name)
+    if (!tabInfo.isMenu) store.commit("SET_ACTIVE_TABINFO", item.params ? item.params : {})
     if (tabData.find((tab: any) => tab.name === tabInfo.name)) return
-  
-    store.commit('SET_TAB', {
+
+    store.commit("SET_TAB", {
       name: tabInfo.name,
       params: tabInfo.params,
       status: true,
       tabCmp: tabInfo.link
     })
 
-    localStorage.setItem('tabData', JSON.stringify(store.state.tabData))
+    localStorage.setItem("tabData", JSON.stringify(store.state.tabData))
   }
 
-  const goInit = (path = 'Index') => {
+  const goInit = (path = "Index") => {
     let routerName = path
     switch (path) {
-      case 'CustomDetail':
-        routerName = 'MemberList'
+      case "CustomDetail":
+        routerName = "MemberList"
         break
-      case 'EventDetail':
-        routerName = 'EventList'
+      case "EventDetail":
+        routerName = "EventList"
         break
-      case 'SopEventDetail':
-        routerName = 'SopEventList'
+      case "SopEventDetail":
+        routerName = "SopEventList"
         break
     }
     goRouter(null, {
@@ -55,14 +55,14 @@ export function useGoRouter() {
   }
 
   const goLogin = async () => {
-    await logout().then(res => {
-      localStorage.removeItem('publicToken')
-      localStorage.removeItem('tabData')
-      localStorage.removeItem('userData')
-      router.push({ name: 'Login' })
-      proxy.$Message['success']({
+    await logout().then((res) => {
+      localStorage.removeItem("publicToken")
+      localStorage.removeItem("tabData")
+      localStorage.removeItem("userData")
+      router.push({ name: "Login" })
+      proxy.$Message["success"]({
         background: true,
-        content: '登出成功'
+        content: "登出成功"
       })
     })
   }
