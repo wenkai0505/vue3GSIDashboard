@@ -35,7 +35,7 @@
                 v-if="mode === 'list'"
                 class="q-px-sm"
               >
-                <q-tooltip :disable="$q.platform.is.mobile" v-close-popup
+                <q-tooltip :disable="$q.platform.is.mobile" v-close-popup anchor="top middle" self="bottom middle"
                   >{{
                     props.inFullscreen ? 'Exit Fullscreen' : 'Toggle Fullscreen'
                   }}

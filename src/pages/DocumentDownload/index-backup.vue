@@ -30,13 +30,13 @@
               <q-btn color="red" label="刪除" @click="openDeleteDialog" />
             </q-item-section> -->
             <q-btn flat round icon="edit" size="sm" @click="openActionDialog">
-              <q-tooltip class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
             </q-btn>
             <q-btn flat round icon="download" size="sm" @click="openDownloadDialog">
-              <q-tooltip class="bg-blue">{{ t("menu.download") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.download") }}</q-tooltip>
             </q-btn>
             <q-btn flat round icon="delete" size="sm" @click="openDeleteDialog">
-              <q-tooltip class="bg-blue">{{ t("menu.delete") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.delete") }}</q-tooltip>
             </q-btn>
           </div>
         </q-td>

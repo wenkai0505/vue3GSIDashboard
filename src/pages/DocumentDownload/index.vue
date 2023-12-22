@@ -21,13 +21,13 @@
         <q-td :props="props">
           <div class="action-area">
             <q-btn flat round icon="edit" size="sm" @click="handleEdit(tableData)">
-              <q-tooltip class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
             </q-btn>
             <q-btn flat round icon="download" size="sm">
-              <q-tooltip class="bg-blue">{{ t("menu.download") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.download") }}</q-tooltip>
             </q-btn>
             <q-btn flat round @click="handleDelete" icon="delete" size="sm">
-              <q-tooltip class="bg-blue">{{ t("menu.delete") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.delete") }}</q-tooltip>
             </q-btn>
           </div>
         </q-td>

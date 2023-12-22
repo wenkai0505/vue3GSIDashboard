@@ -18,13 +18,13 @@
       <template #body-cell-actions="props">
         <div :props="props" class="action-area">
           <q-btn flat round icon="content_copy" size="sm">
-            <q-tooltip class="bg-blue">{{ t("menu.copy") }}</q-tooltip>
+            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.copy") }}</q-tooltip>
           </q-btn>
           <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
-            <q-tooltip class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
+            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
           </q-btn>
           <q-btn flat round @click="handleDelete" icon="delete" size="sm">
-            <q-tooltip class="bg-blue">{{ t("menu.delete") }}</q-tooltip>
+            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.delete") }}</q-tooltip>
           </q-btn>
         </div>
       </template>

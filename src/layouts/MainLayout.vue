@@ -471,10 +471,6 @@
     background-color: #dde1fa !important;
   }
 
-  .q-drawer__content {
-    overflow: unset !important;
-  }
-
   .page-header {
     font-size: 1rem;
 

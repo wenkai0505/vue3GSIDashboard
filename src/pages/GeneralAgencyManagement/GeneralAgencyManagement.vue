@@ -32,10 +32,10 @@
           <div class="action-area">
             <!-- <q-btn flat round v-if="props.row.authstatue == 0" icon="lock_outline" size="sm" /> -->
             <q-btn flat round @click="handleAuthenticate" icon="no_encryption" size="sm">
-              <q-tooltip class="bg-blue">{{ t("menu.unlock") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.unlock") }}</q-tooltip>
             </q-btn>
             <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
-              <q-tooltip class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
             </q-btn>
           </div>
         </q-td>
@@ -395,6 +395,10 @@
         isAuthenticate.value = true
       }
 
+      const openActionDialog = () => {
+        console.log("openActionDialog")
+      }
+
       return {
         t,
         loading,
@@ -412,7 +416,8 @@
         handleEdit,
         handleCreate,
         isAuthenticate,
-        handleAuthenticate
+        handleAuthenticate,
+        openActionDialog
       }
     }
   })

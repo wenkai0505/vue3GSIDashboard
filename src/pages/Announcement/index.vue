@@ -21,7 +21,7 @@
         <q-td :props="props">
           <div class="action-area">
             <q-btn flat round icon="edit" size="sm" @click="handleEdit(tableData)">
-              <q-tooltip class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
             </q-btn>
           </div>
         </q-td>
@@ -227,6 +227,10 @@
         openDialog(tableData)
       }
 
+      const openActionDialog = () => {
+        console.log("openActionDialog")
+      }
+
       return {
         t,
         loading,
@@ -244,7 +248,8 @@
         openDialog,
         dialogForm,
         handleEdit,
-        handleCreate
+        handleCreate,
+        openActionDialog
       }
     }
   })

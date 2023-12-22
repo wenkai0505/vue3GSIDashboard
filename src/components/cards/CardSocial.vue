@@ -2,8 +2,13 @@
   <q-card class="bg-transparent no-shadow no-border" bordered>
     <q-card-section class="q-pa-none">
       <div class="row q-col-gutter-sm">
-        <div v-for="(item, index) in items" :key="index" class="col-md-3 col-sm-12 col-xs-12">
-          <q-item :style="`background-color: ${item.color1}`" class="q-pa-none">
+        <div
+          v-for="(item, index) in items"
+          :key="index"
+          class="col-md-3 col-sm-12 col-xs-12 flex"
+          style="align-items: stretch"
+        >
+          <q-item :style="`background-color: ${item.color1}`" class="q-pa-none" style="flex: 1">
             <q-item-section
               v-if="icon_position === 'left'"
               side
