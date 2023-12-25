@@ -84,12 +84,12 @@
         },
         {
           name: "agent_account",
-          align: "left",
+          align: "center",
           label: t("menu.agent_account"),
           field: "agent_account",
           sortable: true
         },
-        { name: "agent_name", align: "left", label: t("menu.agent_name"), field: "agent_name", sortable: true },
+        { name: "agent_name", align: "center", label: t("menu.agent_name"), field: "agent_name", sortable: true },
         { name: "website_name", align: "center", label: t("menu.website_name"), field: "website_name", sortable: true },
         {
           name: "frontend_URL",
