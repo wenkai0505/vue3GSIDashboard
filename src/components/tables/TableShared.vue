@@ -195,13 +195,13 @@
   const toggleVisibility = () => {
     visible.value = !visible.value
   }
-  const searchColumnLength = ref(Math.max(props.searchColumn.length, 8))
+  const searchColumnLength = ref(Math.max(props.searchColumn.length, 9))
 
   // Watch the changes in searchColumn and update the length (up to a maximum of 6)
   watch(
     () => props.searchColumn,
     () => {
-      searchColumnLength.value = Math.max(props.searchColumn.length, 8)
+      searchColumnLength.value = Math.max(props.searchColumn.length, 9)
     },
     { deep: true }
   )
