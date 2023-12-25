@@ -35,3 +35,6 @@ yarn-error.log*
 
 # local .env files
 .env.local*
+
+# sftp uploader config files
+*/sftp-uploader/config.js
