@@ -1,0 +1,166 @@
+<template>
+  <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <template v-slot:mainContent>
+      <q-table
+        square
+        hide-pagination
+        :rows-per-page-options="[0]"
+        :rows="tableData"
+        :columns="tableColumn"
+        row-key="id"
+      >
+        <template #body="props">
+          <q-tr>
+            <!-- 會員帳號 -->
+            <q-td key="account" :props="props">
+              {{ props.row.account }}
+            </q-td>
+
+            <!-- 推薦人 -->
+            <q-td key="recommender" :props="props">
+              {{ props.row.recommender }}
+            </q-td>
+
+            <!-- 最後登入 -->
+            <q-td key="last_login_time" :props="props">
+              {{ props.row.last_login_time }}
+            </q-td>
+
+            <!-- 註冊時間 -->
+            <q-td key="registration_time" :props="props">
+              {{ props.row.registration_time }}
+            </q-td>
+
+            <!-- 會員層級 -->
+            <q-td key="member_level" :props="props">
+              {{ props.row.member_level }}
+            </q-td>
+
+            <!-- 會員標籤 -->
+            <q-td key="member_tag" :props="props">
+              {{ props.row.member_tag }}
+            </q-td>
+
+            <!-- 啟/停用 -->
+            <q-td key="enable_or_disable" :props="props">
+              {{ props.row.enable_or_disable }}
+            </q-td>
+
+            <!-- 帳號凍結 -->
+            <q-td key="account_frozen" :props="props">
+              {{ props.row.account_frozen }}
+            </q-td>
+
+            <!-- 編輯 -->
+            <q-td key="actions" :props="props">
+              <q-btn flat color="positive" @click="onAction(props.row)">{{ $t("btn.edit") }}</q-btn>
+            </q-td>
+          </q-tr>
+        </template>
+
+        <!-- 查無資料 -->
+        <template #no-data>
+          <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+        </template>
+      </q-table>
+    </template>
+  </query>
+</template>
+
+<script lang="ts" setup>
+  import { reactive } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { QTableProps } from "quasar"
+
+  import { SORTBY_ENUM } from "@/utils/enums"
+  import { useSearch } from "@/hook/useSearch"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { getMemberList } from "@/api/member"
+  import type { GetMemberList } from "@/api/request.type"
+  import type { MemberItem } from "@/api/response.type"
+
+  const { t } = useI18n()
+
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    useMemberAccount: true,
+    usePagination: true
+  })
+
+  let { search, tableData, totalSize } = useSearch(getMemberList)
+
+  async function onSubmit(queryForm: GetMemberList) {
+    await search(queryForm)
+  }
+
+  const tableColumn: QTableProps["columns"] = [
+    {
+      name: "account",
+      label: t("table_header.member_account"),
+      field: "account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "recommender",
+      label: t("table_header.recommender"),
+      field: "recommender",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "last_login_time",
+      label: t("table_header.last_login_time"),
+      field: "last_login_time",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "registration_time",
+      label: t("table_header.registration_time"),
+      field: "registration_time",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "member_level",
+      label: t("table_header.member_level"),
+      field: "member_level",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "member_tag",
+      label: t("table_header.member_tag"),
+      field: "member_tag",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "enable_or_disable",
+      label: t("table_header.enable_or_disable"),
+      field: "enable_or_disable",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "account_frozen",
+      label: t("table_header.account_frozen"),
+      field: "account_frozen",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actions",
+      label: t("table_header.function"),
+      field: "actions",
+      sortable: false,
+      align: "center"
+    }
+  ]
+
+  const onAction = (row: MemberItem) => {
+    console.log(row)
+  }
+</script>

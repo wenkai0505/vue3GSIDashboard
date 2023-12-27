@@ -54,6 +54,29 @@ export const routes = [
           }
         ]
       },
+      {
+        path: "/MemberManagement",
+        redirect: "/MemberManagement/List",
+        meta: {
+          breadcrumb: [{ name: "會員管理", i18nKey: "menu.member_management", link: "/" }],
+          icon: "sports_esports"
+        },
+        children: [
+          {
+            path: "/MemberManagement/List",
+            component: () => import("pages/MemberManagement/List.vue"),
+            meta: {
+              breadcrumb: [{ name: "會員列表", i18nKey: "menu.member_list", link: "/" }],
+              icon: "insert_chart"
+            }
+          },
+          {
+            path: "/MemberManagement/Level",
+            component: () => import("pages/AccountManagement/PermissionSetting/PermissionSetting.vue"),
+            meta: { breadcrumb: [{ name: "會員層級", i18nKey: "menu.member_level", link: "/" }], icon: "article" }
+          }
+        ]
+      },
       // {
       //   path: '/TicketManagement',
       //   redirect: '/TicketManagement/RealTimeData',

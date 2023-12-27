@@ -1,7 +1,7 @@
 <template>
   <div class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
     <q-card class="fit no-shadow" bordered>
-      <q-card-section class="text-h6 q-pb-none">
+      <q-card-section class="text-h6">
         <q-item>
           <q-item-section avatar class="">
             <q-icon color="blue" name="access_time" style="font-size: 2em" />

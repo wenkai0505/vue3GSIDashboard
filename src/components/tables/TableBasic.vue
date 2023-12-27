@@ -1,6 +1,6 @@
 <template>
   <q-card class="no-shadow">
-    <q-card-section class="q-pb-none">
+    <q-card-section class="">
       <q-form>
         <slot></slot>
       </q-form>

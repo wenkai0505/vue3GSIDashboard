@@ -1,11 +1,7 @@
 export default {
   "common": {
     "member_settings": "會員設定",
-    "btn": {
-      "login": "登入",
-      "logout": "登出",
-      "join": "註冊"
-    }
+    "no_data": "查無資料"
   },
   "menu": {
     "sports": "體育賽事",
@@ -170,6 +166,33 @@ export default {
     "confirm_password": "確認密碼",
     "product_setting": "產品設定",
     "withdrawal": "出款",
-    "announcement_date": "公考時間"
+    "announcement_date": "公考時間",
+    "member_management": "会员管理",
+    "member_list": "会员列表",
+    "member_level": "会员层级",
+    "member_quota": "会员额度调整",
+    "member_tag_management": "会员标签管理"
+  },
+  "btn": {
+    "search": "查詢",
+    "reset": "重設",
+    "edit": "編輯",
+    "login": "登入",
+    "logout": "登出",
+    "join": "註冊"
+  },
+  "query_params": {
+    "member_account": "會員帳號"
+  },
+  "table_header": {
+    "member_account": "會員帳號",
+    "recommender": "推薦人",
+    "last_login_time": "最近登入",
+    "registration_time": "註冊時間",
+    "member_level": "會員層級",
+    "member_tag": "會員標籤",
+    "enable_or_disable": "啟/停用",
+    "account_frozen": "帳號凍結",
+    "function": "功能"
   }
 };

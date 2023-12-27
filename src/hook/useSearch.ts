@@ -1,8 +1,8 @@
 import { ref } from "vue"
-// import { useRouter } from 'vue-router'
+import { useRouter } from "vue-router"
 import { getCurrentInstance } from "vue"
 
-export function useSearch(searchFunction: any) {
+export function useSearch(searchFunction?: any) {
   // const router = useRouter()
   // 使用Vue.config.globalProperties實例上的方法在proxy裡面可以找到
   // 因此可以解決this.$Message 諸如此類問題
@@ -15,6 +15,11 @@ export function useSearch(searchFunction: any) {
 
   // const params = ref(condition)
   const search = async (params: any = {}) => {
+    if (!searchFunction) {
+      console.warn("search function not available")
+      return
+    }
+
     spinShow.value = true
 
     await searchFunction(params).then((res: any) => {

@@ -1,11 +1,7 @@
 export default {
   "common": {
     "member_settings": "Member Settings",
-    "btn": {
-      "login": "LOGIN",
-      "logout": "Logout",
-      "join": "JOIN NOW"
-    }
+    "no_data": "No Data"
   },
   "menu": {
     "sports": "SPORTS",
@@ -170,6 +166,33 @@ export default {
     "confirm_password": "Confirm password",
     "product_setting": "Product setting",
     "withdrawal": "Withdrawal",
-    "announcement_date": "Announcement Date"
+    "announcement_date": "Announcement Date",
+    "member_management": "Member management",
+    "member_list": "Member list",
+    "member_level": "Member level",
+    "member_quota": "Member quota",
+    "member_tag_management": "Member tags"
+  },
+  "btn": {
+    "search": "Search",
+    "reset": "Reset",
+    "edit": "Edit",
+    "login": "LOGIN",
+    "logout": "Logout",
+    "join": "JOIN NOW"
+  },
+  "query_params": {
+    "member_account": "Member account"
+  },
+  "table_header": {
+    "member_account": "Member Account",
+    "recommender": "recommender",
+    "last_login_time": "Recently logged in",
+    "registration_time": "Registration time",
+    "member_level": "Membership level",
+    "member_tag": "member tag",
+    "enable_or_disable": "Enable/disable",
+    "account_frozen": "Account frozen",
+    "function": "Function"
   }
 };

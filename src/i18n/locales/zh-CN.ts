@@ -1,11 +1,7 @@
 export default {
   "common": {
     "member_settings": "会员设定",
-    "btn": {
-      "login": "登入",
-      "logout": "登出",
-      "join": "注册"
-    }
+    "no_data": "查无资料"
   },
   "menu": {
     "sports": "体育赛事",
@@ -170,6 +166,33 @@ export default {
     "confirm_password": "确认密码",
     "product_setting": "产品设定",
     "withdrawal": "出款",
-    "announcement_date": "公考时间"
+    "announcement_date": "公考时间",
+    "member_management": "會員管理",
+    "member_list": "會員列表",
+    "member_level": "會員層級",
+    "member_quota": "會員額度調整",
+    "member_tag_management": "會員標籤管理"
+  },
+  "btn": {
+    "search": "查询",
+    "reset": "重設",
+    "edit": "编辑",
+    "login": "登入",
+    "logout": "登出",
+    "join": "注册"
+  },
+  "query_params": {
+    "member_account": "会员帐号"
+  },
+  "table_header": {
+    "member_account": "会员帐号",
+    "recommender": "推荐人",
+    "last_login_time": "最近登入",
+    "registration_time": "注册时间",
+    "member_level": "会员层级",
+    "member_tag": "会员标签",
+    "enable_or_disable": "启/停用",
+    "account_frozen": "帐号冻结",
+    "function": "功能"
   }
 };

@@ -41,7 +41,7 @@
                 </q-item>
                 <q-separator />
                 <q-item clickable v-close-popup>
-                  <q-item-section @click="goLogout()">{{ $t("common.btn.logout") }}</q-item-section>
+                  <q-item-section @click="goLogout()">{{ $t("btn.logout") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>
@@ -121,7 +121,7 @@
     </q-drawer>
 
     <q-page-container class="bg-grey-2 custom-bg">
-      <div class="q-pa-sm general-container">
+      <div class="q-pa-md general-container">
         <router-view />
       </div>
     </q-page-container>

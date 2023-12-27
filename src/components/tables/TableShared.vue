@@ -1,7 +1,7 @@
 <!-- eslint-disable vue/no-unused-vars -->
 <template>
   <q-card class="no-shadow no-border bg-unset">
-    <q-card-section class="q-pb-none">
+    <q-card-section class="">
       <q-form>
         <div class="visible-area q-mb-md">
           <q-btn v-if="isAddbutton" @click="openActionDialog" color="secondary">{{ t("menu.create") }}</q-btn>
