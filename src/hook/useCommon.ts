@@ -1,4 +1,4 @@
-export function commonFunc() {
+export function useCommon() {
   function arrMove(arr: any, oldIndex: number, newIndex: number) {
     if (newIndex >= arr.length) {
       let i = newIndex - arr.length + 1
@@ -10,5 +10,11 @@ export function commonFunc() {
     return arr
   }
 
-  return { arrMove }
+  function enumToArray<T>(currentEnum: any): T[] {
+    return Object.keys(currentEnum)
+      .filter((item) => !isNaN(Number(item)))
+      .map((key) => currentEnum[key])
+  }
+
+  return { arrMove, enumToArray }
 }

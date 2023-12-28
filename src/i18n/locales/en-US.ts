@@ -1,7 +1,13 @@
 export default {
   "common": {
     "member_settings": "Member Settings",
-    "no_data": "No Data"
+    "no_data": "No Data",
+    "unknow": "Unknow",
+    "all": "All",
+    "enable": "Enable",
+    "disable": "Disable",
+    "frozen": "Frozen",
+    "un_frozen": "Not frozen"
   },
   "menu": {
     "sports": "SPORTS",
@@ -182,7 +188,12 @@ export default {
     "join": "JOIN NOW"
   },
   "query_params": {
-    "member_account": "Member account"
+    "member_account": "Member account",
+    "member_status": "Enable/Disable",
+    "member_frozen_status": "Status",
+    "recommender": "Recommender",
+    "email": "Email",
+    "member_tag": "Member tag"
   },
   "table_header": {
     "member_account": "Member Account",

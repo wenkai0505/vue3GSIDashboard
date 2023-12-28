@@ -2,21 +2,102 @@
   <div class="q-pa-md">
     <q-form class="q-mb-md queryForm">
       <div class="row q-gutter-md">
-        <div class="col-12 col-sm-3 col-md-1">
+        <!-- 會員帳號 -->
+        <div v-if="configs.useMemberAccount" class="col-12 col-sm-3 col-md-1">
           <q-input
-            v-model="queryForm.member_account"
+            v-model.trim="queryForm.member_account"
             type="text"
-            dense
-            borderless
-            rounded
-            clearable
-            standout="bg-white text-black"
-            :label="$t('query_params.member_account')"
             class="queryInput"
+            borderless
+            clearable
+            dense
+            :label="$t('query_params.member_account')"
+            standout="bg-white text-black"
+            rounded
           />
         </div>
+
+        <!-- 啟/停用 -->
+        <div v-if="configs.useMemberStatus" class="col-12 col-sm-3 col-md-1">
+          <q-select
+            v-model="queryForm.member_status"
+            :options="dropdownData.memberStatusList"
+            class="queryInput"
+            borderless
+            dense
+            emit-value
+            :label="$t('query_params.member_status')"
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
+        <!-- 凍結狀態 -->
+        <div v-if="configs.useMemberFrozenStatus" class="col-12 col-sm-3 col-md-1">
+          <q-select
+            v-model="queryForm.member_frozen_status"
+            :options="dropdownData.frozenStatusList"
+            class="queryInput"
+            borderless
+            dense
+            emit-value
+            :label="$t('query_params.member_frozen_status')"
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
+        <!-- 推薦人 -->
+        <div v-if="configs.useRecommender" class="col-12 col-sm-3 col-md-1">
+          <q-input
+            v-model.trim="queryForm.recommender"
+            type="text"
+            class="queryInput"
+            borderless
+            clearable
+            dense
+            :label="$t('query_params.recommender')"
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
+        <!-- 會員標籤 -->
+        <div v-if="configs.useMemberTag" class="col-12 col-sm-3 col-md-1">
+          <q-select
+            v-model="queryForm.member_tag"
+            :options="dropdownData.memberTagList"
+            class="queryInput"
+            borderless
+            clearable
+            dense
+            emit-value
+            :label="$t('query_params.member_tag')"
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
+        <!-- Email -->
+        <div v-if="configs.useEMail" class="col-12 col-sm-3 col-md-1">
+          <q-input
+            v-model.trim="queryForm.email"
+            type="email"
+            class="queryInput"
+            borderless
+            clearable
+            dense
+            :label="$t('query_params.email')"
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
         <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-1">
-          <q-btn @click="onReset()" color="success" class="full-width full-height">{{ $t("btnreset") }}</q-btn>
+          <q-btn @click="onReset()" color="grey" class="full-width full-height">{{ $t("btn.reset") }}</q-btn>
         </div>
         <div class="col-6 col-sm-3 col-md-1">
           <q-btn @click="onSubmit()" color="success" class="full-width full-height">{{ $t("btn.search") }}</q-btn>
@@ -46,16 +127,19 @@
   } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import { equals } from "ramda"
+  import { useI18n } from "vue-i18n"
+  import { useQueryStore } from "@/stores/queryStore"
 
   import Pagination, {
     IPaginationSettings,
     IPaginationResults,
     allowPerPageList
   } from "@/components/query/pagination.vue"
-  import { SORTBY_ENUM } from "@/utils/enums"
+  import { SORT_BY, MEMBER_STATUS, FROZEN_STATUS } from "@/utils/constants"
 
   const route = useRoute()
   const router = useRouter()
+  const { t } = useI18n()
 
   export interface IQueryConfig {
     /** 首次進入頁面時是否自動查詢一次 */
@@ -67,20 +151,45 @@
     /** 是否啟用「重設」按鈕 */
     useReset?: boolean
 
+    /** 是否啟用「頁碼」 */
+    usePagination?: boolean
+
     /** 是否啟用「會員帳號」 */
     useMemberAccount?: boolean
 
-    /** 是否啟用「頁碼」 */
-    usePagination?: boolean
+    /** 是否啟用「狀態」 */
+    useMemberStatus?: boolean
+
+    /** 是否啟用「凍結狀態」 */
+    useMemberFrozenStatus?: boolean
+
+    /** 是否啟用「推薦人」 */
+    useRecommender?: boolean
+
+    /** 是否啟用「會員標籤」 */
+    useMemberTag?: boolean
+
+    /** 是否啟用「Email」 */
+    useEMail?: boolean
   }
 
   export interface IQueryParams {
     sort: string
-    sort_by: SORTBY_ENUM
+    sort_by: SORT_BY.Enums
     member_account?: string
+    member_status?: MEMBER_STATUS.Enums
+    member_frozen_status?: FROZEN_STATUS.Enums
+    recommender?: string
+    member_tag?: number
+    email?: string
     start?: number
     end?: number
     types?: number[]
+  }
+
+  interface IDropdownItem<T> {
+    label: string
+    value: T
   }
 
   const props = defineProps({
@@ -101,10 +210,22 @@
 
   const queryForm = reactive<IQueryParams>({
     sort: "",
-    sort_by: SORTBY_ENUM.ASC,
+    sort_by: SORT_BY.Enums.ASC,
     member_account: undefined,
+    member_status: undefined,
+    member_frozen_status: undefined,
+    recommender: undefined,
+    member_tag: undefined,
+    email: undefined,
     start: undefined,
     end: undefined
+  })
+
+  // 下拉選單資料
+  let dropdownData = reactive({
+    memberStatusList: [] as IDropdownItem<MEMBER_STATUS.Enums>[],
+    frozenStatusList: [] as IDropdownItem<FROZEN_STATUS.Enums>[],
+    memberTagList: [] as IDropdownItem<number>[]
   })
 
   // 分頁資料
@@ -138,6 +259,7 @@
         (!!queryForm[key as keyof typeof queryForm] &&
           queryForm[key as keyof typeof queryForm] !== undefined &&
           queryForm[key as keyof typeof queryForm] !== "" &&
+          queryForm[key as keyof typeof queryForm] !== "0" &&
           queryForm[key as keyof typeof queryForm] !== 0 &&
           queryForm[key as keyof typeof queryForm] !== null &&
           !Array.isArray(queryForm[key as keyof typeof queryForm])) ||
@@ -178,13 +300,28 @@
   }
 
   function onReset() {
-    if (props.configs.usePagination) {
-      // 重新搜尋時，預設頁碼回到第1頁
-      pagination.page = 1
-    }
-
     if (props.configs.useMemberAccount) {
       queryForm.member_account = undefined
+    }
+
+    if (props.configs.useMemberStatus) {
+      queryForm.member_status = dropdownData.memberStatusList[0].value
+    }
+
+    if (props.configs.useMemberFrozenStatus) {
+      queryForm.member_frozen_status = dropdownData.frozenStatusList[0].value
+    }
+
+    if (props.configs.useRecommender) {
+      queryForm.recommender = undefined
+    }
+
+    if (props.configs.useMemberTag) {
+      queryForm.member_tag = undefined
+    }
+
+    if (props.configs.useEMail) {
+      queryForm.email = undefined
     }
   }
 
@@ -223,10 +360,83 @@
           ? parseInt(perPage)
           : allowPerPageList[0]
     }
+
     if (props.configs.useMemberAccount && !!route.query.member_account) {
       const { member_account } = route.query
       if (typeof member_account === "string") {
         queryForm.member_account = member_account
+      }
+    }
+
+    if (props.configs.useMemberStatus) {
+      for (const id in MEMBER_STATUS.I18nKeys) {
+        dropdownData.memberStatusList.push({
+          label: t((MEMBER_STATUS.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.member_status = dropdownData.memberStatusList[0].value
+      const { member_status } = route.query
+
+      if (
+        typeof member_status === "string" &&
+        dropdownData.memberStatusList.find((item) => item.value === (member_status as any))
+      ) {
+        queryForm.member_status = member_status as any
+      }
+    }
+
+    if (props.configs.useMemberFrozenStatus) {
+      for (const id in FROZEN_STATUS.I18nKeys) {
+        dropdownData.frozenStatusList.push({
+          label: t((FROZEN_STATUS.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.member_frozen_status = dropdownData.frozenStatusList[0].value
+      const { member_frozen_status } = route.query
+
+      if (
+        typeof member_frozen_status === "string" &&
+        dropdownData.frozenStatusList.find((item) => item.value === (member_frozen_status as any))
+      ) {
+        queryForm.member_frozen_status = member_frozen_status as any
+      }
+    }
+
+    if (props.configs.useRecommender && !!route.query.recommender) {
+      const { recommender } = route.query
+      if (typeof recommender === "string") {
+        queryForm.recommender = recommender
+      }
+    }
+
+    if (props.configs.useMemberTag) {
+      const { memberTag, getMemberTag } = useQueryStore()
+
+      await getMemberTag()
+      memberTag.list.forEach((tag) => {
+        dropdownData.memberTagList.push({
+          label: tag.toString(),
+          value: tag as any
+        })
+      })
+
+      const { member_tag } = route.query
+      if (
+        typeof member_tag === "string" &&
+        dropdownData.memberTagList.find((item) => item.value === (member_tag as any))
+      ) {
+        queryForm.member_tag = member_tag as any
+      }
+    }
+
+    if (props.configs.useEMail && !!route.query.email) {
+      const { email } = route.query
+      if (typeof email === "string") {
+        queryForm.email = email
       }
     }
 

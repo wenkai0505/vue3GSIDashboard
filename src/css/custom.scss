@@ -385,6 +385,7 @@ div:has(.side-menu-icon) {
   .q-field {
 
     .q-field__label,
+    .q-field__native,
     &.queryInput input {
       padding-left: 0.625rem;
       padding-right: 0.625rem;

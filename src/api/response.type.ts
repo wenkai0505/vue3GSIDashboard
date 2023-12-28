@@ -16,7 +16,7 @@ export type MemberItem = {
   last_login_time: number
   registration_time: number
   member_level: number
-  member_tag: string
+  member_tag: number
   enable_or_disable: number
   account_frozen: boolean
 }

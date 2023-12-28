@@ -43,17 +43,29 @@
 
             <!-- 啟/停用 -->
             <q-td key="enable_or_disable" :props="props">
-              {{ props.row.enable_or_disable }}
+              <q-toggle
+                v-model="props.row.enable_or_disable"
+                color="green"
+                disable
+                :false-value="0"
+                :true-value="1"
+                keep-color
+              />
             </q-td>
 
             <!-- 帳號凍結 -->
             <q-td key="account_frozen" :props="props">
-              {{ props.row.account_frozen }}
+              <template v-if="props.row.account_frozen">
+                <q-btn flat text :ripple="false" color="red" :label="$t('common.frozen')" />
+              </template>
+              <template v-else>
+                <q-btn flat text :ripple="false" color="green" :label="$t('common.un_frozen')" />
+              </template>
             </q-td>
 
             <!-- 編輯 -->
             <q-td key="actions" :props="props">
-              <q-btn flat color="positive" @click="onAction(props.row)">{{ $t("btn.edit") }}</q-btn>
+              <q-btn flat fab-mini icon="settings" color="dark" @click="onAction(props.row)"></q-btn>
             </q-td>
           </q-tr>
         </template>
@@ -72,7 +84,7 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
-  import { SORTBY_ENUM } from "@/utils/enums"
+  import { SORT_BY } from "@/utils/constants"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getMemberList } from "@/api/member"
@@ -84,8 +96,14 @@
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
+    usePagination: true,
     useMemberAccount: true,
-    usePagination: true
+    useMemberStatus: true,
+    useMemberFrozenStatus: true,
+    useMemberTag: true,
+    useRecommender: true,
+    useEMail: true,
+    useReset: true
   })
 
   let { search, tableData, totalSize } = useSearch(getMemberList)

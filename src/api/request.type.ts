@@ -1,8 +1,8 @@
-import { SORTBY_ENUM } from "@/utils/enums"
+import { SORT_BY } from "@/utils/constants"
 
 export type BaseRequest = {
   sort: string
-  sort_by: SORTBY_ENUM
+  sort_by: SORT_BY.Enums
 }
 
 export type GetMemberList = BaseRequest & {
