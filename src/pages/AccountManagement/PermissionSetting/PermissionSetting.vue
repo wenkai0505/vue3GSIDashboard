@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="q-pa-md">
     <!-- Use the TableShared component and pass required props -->
     <table-shared
       :isAddbutton="true"
@@ -60,7 +60,7 @@
   import useTable from "src/hook/useTable"
   import { generateMockData } from "src/hook/mockData"
   import { TableColumn, SearchColumn, DialogForm } from "src/interface/common"
-  import useDialog from "src/hook/useDialog"
+  import { useDialog } from "src/hook/useDialog"
   import DialogShared from "src/components/dialogs/DialogShared.vue"
   import FormShared from "src/components/forms/FormShared.vue"
 

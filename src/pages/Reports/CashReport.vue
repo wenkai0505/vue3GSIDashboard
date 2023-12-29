@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="q-pa-md">
     <!-- Use the TableShared component and pass required props -->
     <table-shared
       :isAddbutton="false"

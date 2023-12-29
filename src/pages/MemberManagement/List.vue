@@ -1,80 +1,85 @@
 <template>
-  <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-    <template v-slot:mainContent>
-      <q-table
-        square
-        hide-pagination
-        :rows-per-page-options="[0]"
-        :rows="tableData"
-        :columns="tableColumn"
-        row-key="id"
-      >
-        <template #body="props">
-          <q-tr>
-            <!-- 會員帳號 -->
-            <q-td key="account" :props="props">
-              {{ props.row.account }}
-            </q-td>
+  <div class="q-pa-md">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+      <template v-slot:mainContent>
+        <div class="row q-mb-md justify-end">
+          <q-btn color="primary" @click="onAdd">{{ $t("btn.add") }}</q-btn>
+        </div>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          row-key="id"
+        >
+          <template #body="props">
+            <q-tr>
+              <!-- 會員帳號 -->
+              <q-td key="account" :props="props">
+                {{ props.row.account }}
+              </q-td>
 
-            <!-- 推薦人 -->
-            <q-td key="recommender" :props="props">
-              {{ props.row.recommender }}
-            </q-td>
+              <!-- 推薦人 -->
+              <q-td key="recommender" :props="props">
+                {{ props.row.recommender }}
+              </q-td>
 
-            <!-- 最後登入 -->
-            <q-td key="last_login_time" :props="props">
-              {{ genTimeFormat(props.row.last_login_time) }}
-            </q-td>
+              <!-- 最後登入 -->
+              <q-td key="last_login_time" :props="props">
+                {{ genTimeFormat(props.row.last_login_time) }}
+              </q-td>
 
-            <!-- 註冊時間 -->
-            <q-td key="registration_time" :props="props">
-              {{ genTimeFormat(props.row.registration_time) }}
-            </q-td>
+              <!-- 註冊時間 -->
+              <q-td key="registration_time" :props="props">
+                {{ genTimeFormat(props.row.registration_time) }}
+              </q-td>
 
-            <!-- 會員層級 -->
-            <q-td key="member_level" :props="props"> VIP {{ props.row.member_level }} </q-td>
+              <!-- 會員層級 -->
+              <q-td key="member_level" :props="props"> VIP {{ props.row.member_level }} </q-td>
 
-            <!-- 會員標籤 -->
-            <q-td key="member_tag" :props="props">
-              {{ props.row.member_tag }}
-            </q-td>
+              <!-- 會員標籤 -->
+              <q-td key="member_tag" :props="props">
+                {{ props.row.member_tag }}
+              </q-td>
 
-            <!-- 啟/停用 -->
-            <q-td key="enable_or_disable" :props="props">
-              <q-toggle
-                v-model="props.row.enable_or_disable"
-                color="green"
-                disable
-                :false-value="0"
-                :true-value="1"
-                keep-color
-              />
-            </q-td>
+              <!-- 啟/停用 -->
+              <q-td key="enable_or_disable" :props="props">
+                <q-toggle
+                  v-model="props.row.enable_or_disable"
+                  color="green"
+                  disable
+                  :false-value="0"
+                  :true-value="1"
+                  keep-color
+                />
+              </q-td>
 
-            <!-- 帳號凍結 -->
-            <q-td key="account_frozen" :props="props">
-              <template v-if="props.row.account_frozen">
-                <q-btn flat text :ripple="false" color="red" :label="$t('common.frozen')" />
-              </template>
-              <template v-else>
-                <q-btn flat text :ripple="false" color="green" :label="$t('common.un_frozen')" />
-              </template>
-            </q-td>
+              <!-- 帳號凍結 -->
+              <q-td key="account_frozen" :props="props">
+                <template v-if="props.row.account_frozen">
+                  <q-btn flat text :ripple="false" color="red" :label="$t('common.frozen')" />
+                </template>
+                <template v-else>
+                  <q-btn flat text :ripple="false" color="green" :label="$t('common.un_frozen')" />
+                </template>
+              </q-td>
 
-            <!-- 編輯 -->
-            <q-td key="actions" :props="props">
-              <q-btn flat fab-mini icon="settings" color="dark" @click="onAction(props.row)"></q-btn>
-            </q-td>
-          </q-tr>
-        </template>
+              <!-- 編輯 -->
+              <q-td key="actions" :props="props">
+                <q-btn flat fab-mini icon="settings" color="dark" @click="onAction(props.row)"></q-btn>
+              </q-td>
+            </q-tr>
+          </template>
 
-        <!-- 查無資料 -->
-        <template #no-data>
-          <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-        </template>
-      </q-table>
-    </template>
-  </query>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
+      </template>
+    </query>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -85,6 +90,7 @@
   import { SORT_BY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+  import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getMemberList } from "@/api/member"
   import type { GetMemberList } from "@/api/request.type"
@@ -178,7 +184,12 @@
     }
   ]
 
+  const { isOpen } = useDialog()
   const onAction = (row: MemberItem) => {
     console.log(row)
+  }
+
+  function onAdd() {
+    isOpen.value = true
   }
 </script>

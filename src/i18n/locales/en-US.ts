@@ -179,7 +179,11 @@ export default {
     "member_list": "Member list",
     "member_level": "Member level",
     "member_quota": "Member quota",
-    "member_tag_management": "Member tags"
+    "member_tag_management": "Member tags",
+    "member_level_settings": "Level settings",
+    "member_level_modify": "Level modify",
+    "member_level_modify_report": "Modify history",
+    "send_rewards_list": "Rewards list"
   },
   "btn": {
     "search": "Search",
@@ -187,7 +191,8 @@ export default {
     "edit": "Edit",
     "login": "LOGIN",
     "logout": "Logout",
-    "join": "JOIN NOW"
+    "join": "JOIN NOW",
+    "add": "Add"
   },
   "query_params": {
     "member_account": "Member account",

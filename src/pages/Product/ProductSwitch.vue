@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="q-pa-md">
     <table-shared
       :isAddbutton="false"
       :loading="loading"

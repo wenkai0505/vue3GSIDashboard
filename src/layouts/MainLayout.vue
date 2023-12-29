@@ -121,9 +121,9 @@
     </q-drawer>
 
     <q-page-container class="bg-grey-2 custom-bg">
-      <div class="q-pa-md general-container">
+      <q-page class="general-container">
         <router-view />
-      </div>
+      </q-page>
     </q-page-container>
   </q-layout>
 </template>

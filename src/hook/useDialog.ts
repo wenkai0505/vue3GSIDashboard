@@ -1,7 +1,7 @@
 // useDialog.ts
 import { ref } from "vue"
 
-export default function useDialog() {
+export function useDialog() {
   const isOpen = ref(false)
 
   const openDialog = (tableData?: any) => {

@@ -179,7 +179,11 @@ export default {
     "member_list": "会员列表",
     "member_level": "会员层级",
     "member_quota": "会员额度调整",
-    "member_tag_management": "会员标签管理"
+    "member_tag_management": "会员标签管理",
+    "member_level_settings": "层级设定",
+    "member_level_modify": "层级异动",
+    "member_level_modify_report": "异动纪录",
+    "send_rewards_list": "派发清单"
   },
   "btn": {
     "search": "查询",
@@ -187,7 +191,8 @@ export default {
     "edit": "编辑",
     "login": "登入",
     "logout": "登出",
-    "join": "注册"
+    "join": "注册",
+    "add": "新增"
   },
   "query_params": {
     "member_account": "会员帐号",

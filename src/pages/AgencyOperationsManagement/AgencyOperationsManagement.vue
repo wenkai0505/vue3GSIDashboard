@@ -1,6 +1,6 @@
 <!-- eslint-disable vue/no-deprecated-v-bind-sync -->
 <template>
-  <div>
+  <div class="q-pa-md">
     <table-shared
       :isAddbutton="true"
       :loading="loading"

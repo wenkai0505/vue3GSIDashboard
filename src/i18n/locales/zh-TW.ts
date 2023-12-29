@@ -179,7 +179,11 @@ export default {
     "member_list": "會員列表",
     "member_level": "會員層級",
     "member_quota": "會員額度調整",
-    "member_tag_management": "會員標籤管理"
+    "member_tag_management": "會員標籤管理",
+    "member_level_settings": "層級設定",
+    "member_level_modify": "層級異動",
+    "member_level_modify_report": "異動紀錄",
+    "send_rewards_list": "派發清單"
   },
   "btn": {
     "search": "查詢",
@@ -187,7 +191,8 @@ export default {
     "edit": "編輯",
     "login": "登入",
     "logout": "登出",
-    "join": "註冊"
+    "join": "註冊",
+    "add": "新增"
   },
   "query_params": {
     "member_account": "會員帳號",

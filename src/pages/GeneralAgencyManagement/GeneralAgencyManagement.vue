@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="q-pa-md">
     <table-shared
       :isAddbutton="true"
       :loading="loading"
@@ -99,7 +99,7 @@
   import { useI18n } from "vue-i18n"
   import { generateMockData } from "src/hook/mockData"
   import { TableColumn, SearchColumn, DialogForm } from "src/interface/common"
-  import useDialog from "src/hook/useDialog"
+  import { useDialog } from "src/hook/useDialog"
   import DialogShared from "src/components/dialogs/DialogShared.vue"
   import FormShared from "src/components/forms/FormShared.vue"
 
