@@ -1,23 +1,33 @@
 <template>
-  <q-card class="no-shadow no-border table-pagination-wrap bg-unset">
-    <q-card-actions class="q-py-md q-px-none">
-      <div class="float-left-pagination">
-        <span>{{ `共${total}条` }}</span>
-        <q-select
-          v-model="perPageModel"
-          :options="perPageList"
-          dense
-          outlined
-          style="min-width: 100px"
-          class="float-right"
-          label="条/頁"
-        />
+  <div class="q-py-md">
+    <div class="row items-center">
+      <div class="col">
+        <div class="row items-center">
+          {{
+            $t("common.first_last_and_total", {
+              first: (pageModel - 1) * perPageModel + 1,
+              last: pageModel * perPageModel,
+              total: total
+            })
+          }}
+          <q-select
+            v-model="perPageModel"
+            :options="perPageList"
+            dense
+            outlined
+            style="min-width: 100px"
+            class="q-pl-md"
+            :display-value="`${$t('common.perpage_and_page', { perPage: perPageModel })}`"
+          />
+        </div>
       </div>
-      <div class="float-right-pagination">
-        <q-pagination v-model="pageModel" :min="1" :max="totalPage" :max-pages="6" direction-links outline />
+      <div>
+        <div class="row justify-end">
+          <q-pagination v-model="pageModel" :min="1" :max="totalPage" :max-pages="6" direction-links outline />
+        </div>
       </div>
-    </q-card-actions>
-  </q-card>
+    </div>
+  </div>
 </template>
 
 <script lang="ts">

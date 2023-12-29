@@ -7,7 +7,9 @@ export default {
     "enable": "启用",
     "disable": "停用",
     "frozen": "冻结",
-    "un_frozen": "未冻结"
+    "un_frozen": "未冻结",
+    "first_last_and_total": "显示 {first} 至 {last} 共 {total} 项",
+    "perpage_and_page": "{perPage} 条 / 页"
   },
   "menu": {
     "sports": "体育赛事",

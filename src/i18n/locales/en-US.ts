@@ -7,7 +7,9 @@ export default {
     "enable": "Enable",
     "disable": "Disable",
     "frozen": "Frozen",
-    "un_frozen": "Not frozen"
+    "un_frozen": "Not frozen",
+    "first_last_and_total": "Showing {first} - {last} of {total} items",
+    "perpage_and_page": "{perPage} item / page"
   },
   "menu": {
     "sports": "SPORTS",

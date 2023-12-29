@@ -1,3 +1,5 @@
+import { format } from "date-fns"
+
 export function useCommon() {
   function arrMove(arr: any, oldIndex: number, newIndex: number) {
     if (newIndex >= arr.length) {
@@ -10,11 +12,98 @@ export function useCommon() {
     return arr
   }
 
+  /**
+   * 大小駝峰轉換
+   * @params str: 欲轉換的字符串
+   * @params type: lower(轉小駝峰) / upper(轉大駝峰)
+   */
+  function camelCaseConversion(str: string | null | undefined, type: "lower" | "upper" = "upper") {
+    if (!str) {
+      return ""
+    }
+    if (type === "upper") {
+      return str.toString().substr(0, 1).toUpperCase() + str.toString().substr(1)
+    }
+
+    if (type === "lower") {
+      return str.toString().substr(0, 1).toLowerCase() + str.toString().substr(1)
+    }
+
+    return str
+  }
+
+  /**
+   * 防抖函數，用法: debounce(function)
+   * @param {function} func 要執行的函數
+   * @param {Number} waitFor 延遲執行時間
+   */
+  function debounce<F extends (...args: any[]) => any>(func: F, waitFor = 300) {
+    let timeout: ReturnType<typeof setTimeout> | null = null
+    const debounced = (...args: Parameters<F>) => {
+      if (timeout !== null) {
+        clearTimeout(timeout)
+        timeout = null
+      }
+      timeout = setTimeout(() => func(...args), waitFor)
+    }
+    return debounced as (...args: Parameters<F>) => ReturnType<F>
+  }
+
+  /**
+   * 轉換千分位金錢
+   * @params money: 欲轉換的金額
+   * @params roundingOff: 四捨五入到小數點下第幾位，0: 原值直接顯示
+   */
+  function moneyFormat(money: string | number | undefined, roundingOff = 0): string | number {
+    if (!money) {
+      return 0
+    }
+    let tempData = 0
+    if (typeof money === "string") {
+      try {
+        tempData = Number(money)
+      } catch (e) {
+        return 0
+      }
+    } else {
+      tempData = money
+    }
+
+    if (roundingOff > 0) {
+      // 四捨五入到小數點下第 roundingOff 位
+      tempData = Math.round(tempData * Math.pow(10, roundingOff)) / Math.pow(10, roundingOff)
+    }
+
+    const returnData = tempData.toString().split(".")
+    returnData[0] = returnData[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+    return returnData.join(".")
+  }
+
+  /**
+   * 將 Enum 轉為 Array
+   * @param currentEnum 欲使用的 Enum
+   * @returns Enum List
+   */
   function enumToArray<T>(currentEnum: any): T[] {
     return Object.keys(currentEnum)
       .filter((item) => !isNaN(Number(item)))
       .map((key) => currentEnum[key])
   }
 
-  return { arrMove, enumToArray }
+  /**
+   * 時間轉換成格式
+   * @params date: 欲轉換的時間戳或時間
+   * @params syntax: 轉換的格式
+   */
+  function genTimeFormat(date: number | Date, syntax = "yyyy-MM-dd HH:mm:ss"): string | undefined {
+    let returnValue: string | undefined = undefined
+    try {
+      returnValue = format(date, syntax)
+    } catch (e: any) {
+      console.warn(`genTimeFormat error, date: ${date}, message: ${e.message}`)
+    }
+    return returnValue
+  }
+
+  return { arrMove, enumToArray, genTimeFormat, camelCaseConversion, debounce, moneyFormat }
 }

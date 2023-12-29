@@ -23,18 +23,16 @@
 
             <!-- 最後登入 -->
             <q-td key="last_login_time" :props="props">
-              {{ props.row.last_login_time }}
+              {{ genTimeFormat(props.row.last_login_time) }}
             </q-td>
 
             <!-- 註冊時間 -->
             <q-td key="registration_time" :props="props">
-              {{ props.row.registration_time }}
+              {{ genTimeFormat(props.row.registration_time) }}
             </q-td>
 
             <!-- 會員層級 -->
-            <q-td key="member_level" :props="props">
-              {{ props.row.member_level }}
-            </q-td>
+            <q-td key="member_level" :props="props"> VIP {{ props.row.member_level }} </q-td>
 
             <!-- 會員標籤 -->
             <q-td key="member_tag" :props="props">
@@ -85,6 +83,7 @@
   import { QTableProps } from "quasar"
 
   import { SORT_BY } from "@/utils/constants"
+  import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getMemberList } from "@/api/member"
@@ -107,6 +106,7 @@
   })
 
   let { search, tableData, totalSize } = useSearch(getMemberList)
+  const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetMemberList) {
     await search(queryForm)

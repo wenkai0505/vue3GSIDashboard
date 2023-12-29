@@ -1,9 +1,9 @@
 <template>
   <div class="q-pa-md">
     <q-form class="q-mb-md queryForm">
-      <div class="row q-gutter-md">
+      <div class="row q-col-gutter-md">
         <!-- 會員帳號 -->
-        <div v-if="configs.useMemberAccount" class="col-12 col-sm-3 col-md-1">
+        <div v-if="configs.useMemberAccount" class="col-12 col-sm-3 col-md-3 col-lg-1">
           <q-input
             v-model.trim="queryForm.member_account"
             type="text"
@@ -18,7 +18,7 @@
         </div>
 
         <!-- 啟/停用 -->
-        <div v-if="configs.useMemberStatus" class="col-12 col-sm-3 col-md-1">
+        <div v-if="configs.useMemberStatus" class="col-12 col-sm-3 col-md-3 col-lg-1">
           <q-select
             v-model="queryForm.member_status"
             :options="dropdownData.memberStatusList"
@@ -34,7 +34,7 @@
         </div>
 
         <!-- 凍結狀態 -->
-        <div v-if="configs.useMemberFrozenStatus" class="col-12 col-sm-3 col-md-1">
+        <div v-if="configs.useMemberFrozenStatus" class="col-12 col-sm-3 col-md-3 col-lg-1">
           <q-select
             v-model="queryForm.member_frozen_status"
             :options="dropdownData.frozenStatusList"
@@ -50,7 +50,7 @@
         </div>
 
         <!-- 推薦人 -->
-        <div v-if="configs.useRecommender" class="col-12 col-sm-3 col-md-1">
+        <div v-if="configs.useRecommender" class="col-12 col-sm-3 col-md-3 col-lg-1">
           <q-input
             v-model.trim="queryForm.recommender"
             type="text"
@@ -65,7 +65,7 @@
         </div>
 
         <!-- 會員標籤 -->
-        <div v-if="configs.useMemberTag" class="col-12 col-sm-3 col-md-1">
+        <div v-if="configs.useMemberTag" class="col-12 col-sm-3 col-md-3 col-lg-1">
           <q-select
             v-model="queryForm.member_tag"
             :options="dropdownData.memberTagList"
@@ -82,7 +82,7 @@
         </div>
 
         <!-- Email -->
-        <div v-if="configs.useEMail" class="col-12 col-sm-3 col-md-1">
+        <div v-if="configs.useEMail" class="col-12 col-sm-3 col-md-3 col-lg-1">
           <q-input
             v-model.trim="queryForm.email"
             type="email"
@@ -96,10 +96,13 @@
           />
         </div>
 
-        <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-1">
+        <!-- 重設 -->
+        <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
           <q-btn @click="onReset()" color="grey" class="full-width full-height">{{ $t("btn.reset") }}</q-btn>
         </div>
-        <div class="col-6 col-sm-3 col-md-1">
+
+        <!-- 查詢 -->
+        <div class="col-6 col-sm-3 col-md-3 col-lg-1">
           <q-btn @click="onSubmit()" color="success" class="full-width full-height">{{ $t("btn.search") }}</q-btn>
         </div>
       </div>
