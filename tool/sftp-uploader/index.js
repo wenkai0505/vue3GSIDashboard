@@ -5,7 +5,7 @@ const SftpUpload = require("sftp-upload")
 const ProgressBar = require("progress")
 
 const configFileName = "config.js"
-const configFile = path.join(__dirname, `${configFileName}`)
+const configFile = path.join(__dirname, `./${configFileName}`)
 
 function fileExists(filePath) {
   try {
@@ -18,6 +18,7 @@ function fileExists(filePath) {
 
 class SftpUploader {
   isLegal = false
+  sftp
 
   constructor(config, options = {}) {
     if (!this.checkConfig(config)) {
@@ -28,7 +29,7 @@ class SftpUploader {
     this.isLegal = true
     const progressBar = new ProgressBar('[:bar] :percent', { total: 100 })
 
-    return new SftpUpload({
+    this.sftp = new SftpUpload({
       host: config.host,
       port: config.port,
       username: config.username,
@@ -51,6 +52,10 @@ class SftpUploader {
   checkConfig(env) {
     const requiredKeys = ["host", "port", "username", "password", "localDirectory", "remoteDirectory"]
     return requiredKeys.every((key) => env.hasOwnProperty(key) && !!env[key])
+  }
+
+  upload() {
+    this.sftp.upload()
   }
 }
 
