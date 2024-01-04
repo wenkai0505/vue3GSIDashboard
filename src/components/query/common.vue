@@ -162,7 +162,7 @@
   const { t } = useI18n()
 
   export interface IQueryConfig {
-    /** 每個篩選器欲佔的尺寸 (預設為: "col-12 col-sm-3 col-md-3 col-lg-1") */
+    /** 每個篩選器的class，便於設定欲佔的尺寸 (預設為: "col-12 col-sm-3 col-md-3 col-lg-1") */
     everyColumnsClass?: string
 
     /** 首次進入頁面時是否自動查詢一次 */
