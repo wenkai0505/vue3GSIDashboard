@@ -200,7 +200,12 @@ export default {
     "export": "匯出",
     "tag_settings": "標籤設定",
     "pass": "通過",
-    "reject": "拒絕"
+    "reject": "拒絕",
+    "remove": "刪除",
+    "copy": "複製",
+    "add_level": "新增層級",
+    "batch_edit": "批次異動",
+    "edit_level": "調整層級"
   },
   "query_params": {
     "member_account": "會員帳號",
@@ -208,7 +213,8 @@ export default {
     "member_frozen_status": "狀態",
     "recommender": "推薦人",
     "email": "Email",
-    "member_tag": "會員標籤"
+    "member_tag": "會員標籤",
+    "member_level": "會員層級"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -242,6 +248,17 @@ export default {
     "withdrawal_currency": "出款金額",
     "actual_withdrawal": "實際出款",
     "first_withdrawal": "首出",
-    "save_withdrawal_status": "出款狀態"
+    "save_withdrawal_status": "出款狀態",
+    "level_name": "層級名稱",
+    "level_up_condition": "晉級條件",
+    "validate_bet": "有效投注",
+    "deposit_amount": "存款金額",
+    "level_up_offer": "晉級優惠",
+    "level_up_reward": "晉級禮金",
+    "birthday_reward": "生日禮金",
+    "withdraw_limit_by_day": "每日取款限制",
+    "withdraw_limit_amount": "取款限額",
+    "withdraw_count": "取款次數",
+    "birthday": "生日"
   }
 };

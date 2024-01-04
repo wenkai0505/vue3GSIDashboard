@@ -3,7 +3,7 @@
     <q-form class="q-mb-md queryForm">
       <div class="row q-col-gutter-md">
         <!-- 會員帳號 -->
-        <div v-if="configs.useMemberAccount" class="col-12 col-sm-3 col-md-3 col-lg-1">
+        <div v-if="configs.useMemberAccount" :class="initialEveryColumnClass">
           <q-input
             v-model.trim="queryForm.member_account"
             type="text"
@@ -18,7 +18,7 @@
         </div>
 
         <!-- 啟/停用 -->
-        <div v-if="configs.useMemberStatus" class="col-12 col-sm-3 col-md-3 col-lg-1">
+        <div v-if="configs.useMemberStatus" :class="initialEveryColumnClass">
           <q-select
             v-model="queryForm.member_status"
             :options="dropdownData.memberStatusList"
@@ -34,7 +34,7 @@
         </div>
 
         <!-- 凍結狀態 -->
-        <div v-if="configs.useMemberFrozenStatus" class="col-12 col-sm-3 col-md-3 col-lg-1">
+        <div v-if="configs.useMemberFrozenStatus" :class="initialEveryColumnClass">
           <q-select
             v-model="queryForm.member_frozen_status"
             :options="dropdownData.frozenStatusList"
@@ -50,7 +50,7 @@
         </div>
 
         <!-- 推薦人 -->
-        <div v-if="configs.useRecommender" class="col-12 col-sm-3 col-md-3 col-lg-1">
+        <div v-if="configs.useRecommender" :class="initialEveryColumnClass">
           <q-input
             v-model.trim="queryForm.recommender"
             type="text"
@@ -64,8 +64,25 @@
           />
         </div>
 
+        <!-- 會員層級 -->
+        <div v-if="configs.useMemberLevel" :class="initialEveryColumnClass">
+          <q-select
+            v-model="queryForm.member_level"
+            :options="dropdownData.memberLevelList"
+            class="queryInput"
+            borderless
+            clearable
+            dense
+            emit-value
+            :label="$t('query_params.member_level')"
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
         <!-- 會員標籤 -->
-        <div v-if="configs.useMemberTag" class="col-12 col-sm-3 col-md-3 col-lg-1">
+        <div v-if="configs.useMemberTag" :class="initialEveryColumnClass">
           <q-select
             v-model="queryForm.member_tag"
             :options="dropdownData.memberTagList"
@@ -82,7 +99,7 @@
         </div>
 
         <!-- Email -->
-        <div v-if="configs.useEMail" class="col-12 col-sm-3 col-md-3 col-lg-1">
+        <div v-if="configs.useEMail" :class="initialEveryColumnClass">
           <q-input
             v-model.trim="queryForm.email"
             type="email"
@@ -145,6 +162,9 @@
   const { t } = useI18n()
 
   export interface IQueryConfig {
+    /** 每個篩選器欲佔的尺寸 (預設為: "col-12 col-sm-3 col-md-3 col-lg-1") */
+    everyColumnsClass?: string
+
     /** 首次進入頁面時是否自動查詢一次 */
     submitOnLoaded?: boolean
 
@@ -174,6 +194,9 @@
 
     /** 是否啟用「Email」 */
     useEMail?: boolean
+
+    /** 是否啟用「會員層級」 */
+    useMemberLevel?: boolean
   }
 
   export interface IQueryParams {
@@ -185,6 +208,7 @@
     recommender?: string
     member_tag?: number
     email?: string
+    member_level?: number
     start?: number
     end?: number
     types?: number[]
@@ -220,6 +244,7 @@
     recommender: undefined,
     member_tag: undefined,
     email: undefined,
+    member_level: undefined,
     start: undefined,
     end: undefined
   })
@@ -228,7 +253,8 @@
   let dropdownData = reactive({
     memberStatusList: [] as IDropdownItem<MEMBER_STATUS.Enums>[],
     frozenStatusList: [] as IDropdownItem<FROZEN_STATUS.Enums>[],
-    memberTagList: [] as IDropdownItem<number>[]
+    memberTagList: [] as IDropdownItem<number>[],
+    memberLevelList: [] as IDropdownItem<number>[]
   })
 
   // 分頁資料
@@ -326,6 +352,10 @@
     if (props.configs.useEMail) {
       queryForm.email = undefined
     }
+
+    if (props.configs.useMemberLevel) {
+      queryForm.member_level = undefined
+    }
   }
 
   // 變更頁碼
@@ -350,8 +380,14 @@
     })
   }
 
+  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-1")
+
   // 初始化元件
   onMounted(async () => {
+    if (props.configs.everyColumnsClass) {
+      initialEveryColumnClass.value = props.configs.everyColumnsClass
+    }
+
     if (props.configs.usePagination && !!route.query.page && !!route.query.perPage) {
       const { page, perPage } = route.query
       if (typeof page === "string" && typeof perPage === "string") {
@@ -423,16 +459,16 @@
       memberTag.list.forEach((tag) => {
         dropdownData.memberTagList.push({
           label: tag.toString(),
-          value: tag as any
+          value: tag
         })
       })
 
       const { member_tag } = route.query
       if (
         typeof member_tag === "string" &&
-        dropdownData.memberTagList.find((item) => item.value === (member_tag as any))
+        dropdownData.memberTagList.find((item) => item.value === parseInt(member_tag))
       ) {
-        queryForm.member_tag = member_tag as any
+        queryForm.member_tag = parseInt(member_tag)
       }
     }
 
@@ -440,6 +476,26 @@
       const { email } = route.query
       if (typeof email === "string") {
         queryForm.email = email
+      }
+    }
+
+    if (props.configs.useMemberLevel) {
+      const { memberLevel, getMemberLevel } = useQueryStore()
+
+      await getMemberLevel()
+      memberLevel.list.forEach((level) => {
+        dropdownData.memberLevelList.push({
+          label: level.toString(),
+          value: level
+        })
+      })
+
+      const { member_level } = route.query
+      if (
+        typeof member_level === "string" &&
+        dropdownData.memberLevelList.find((item) => item.value === parseInt(member_level))
+      ) {
+        queryForm.member_level = parseInt(member_level)
       }
     }
 

@@ -86,15 +86,14 @@
           mobile-arrows
           :align="$q.platform.is.mobile ? 'center' : 'left'"
         >
-          <q-tab
+          <q-route-tab
             v-for="child in childRoutes"
             :key="child.path"
             :name="child.path"
             :label="getChildRouteLabel(child)"
             class="q-pa-none q-mr-lg"
-            @click="goToRoute(child.path)"
+            :to="{ path: child.path }"
             :ripple="false"
-            text
           />
         </q-tabs>
       </div>
@@ -300,6 +299,7 @@
       )
 
       const goToRoute = (path: RouteLocationRaw) => {
+        console.log(path)
         router.push(path)
       }
 

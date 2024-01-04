@@ -21,6 +21,8 @@ export type MemberItem = {
   account_frozen: boolean
 }
 
+export type GetMemberList = MemberItem[]
+
 export type DepositAndWithdrawalItem = {
   id: number
   account: string
@@ -44,5 +46,30 @@ export type DepositAndWithdrawalItem = {
   operator: string
 }
 
-export type GetMemberList = MemberItem[]
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
+
+export type MemberLevelSettings = {
+  type: number
+  level_name: string
+  validate_bet: number
+  deposit_amount: number
+  level_up_reward: number
+  birthday_reward: number
+  withdraw_limit_min: number
+  withdraw_limit_max: number
+  withdraw_count: number
+  remark: string
+}
+export type GetMemberLevelSetings = MemberLevelSettings[]
+
+export type MemberLevelHistoryItem = {
+  id: number
+  member_account: string
+  recommender: string
+  member_level: number
+  birthday: string
+  member_tag: number
+  member_status: number
+}
+
+export type GetMemberLevelHistory = MemberLevelHistoryItem[]

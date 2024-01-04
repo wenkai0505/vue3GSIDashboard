@@ -200,7 +200,12 @@ export default {
     "export": "export",
     "tag_settings": "Tag Settings",
     "pass": "Pass",
-    "reject": "Reject"
+    "reject": "Reject",
+    "remove": "Remove",
+    "copy": "Copy",
+    "add_level": "Add level",
+    "batch_edit": "Batch modify",
+    "edit_level": "Modify level"
   },
   "query_params": {
     "member_account": "Member account",
@@ -208,7 +213,8 @@ export default {
     "member_frozen_status": "Status",
     "recommender": "Recommender",
     "email": "Email",
-    "member_tag": "Member tag"
+    "member_tag": "Member tag",
+    "member_level": "Member level"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -242,6 +248,17 @@ export default {
     "withdrawal_currency": "Withdrawal Currency",
     "actual_withdrawal": "Actual Withdrawal",
     "first_withdrawal": "First Withdrawal",
-    "save_withdrawal_status": "Save Withdrawal Status"
+    "save_withdrawal_status": "Save Withdrawal Status",
+    "level_name": "Level name",
+    "level_up_condition": "Condition",
+    "validate_bet": "Validate bet",
+    "deposit_amount": "Deposit amount",
+    "level_up_offer": "Offer",
+    "level_up_reward": "Reward",
+    "birthday_reward": "Birthday reward",
+    "withdraw_limit_by_day": "Withdraw limit",
+    "withdraw_limit_amount": "Amount limit",
+    "withdraw_count": "Frequency",
+    "birthday": "Birthday"
   }
 };
