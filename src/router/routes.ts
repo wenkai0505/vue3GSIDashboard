@@ -118,6 +118,34 @@ export const routes = [
       //   ],
       // },
       {
+        path: "/DepositAndwithdrawalManagement",
+        redirect: "/DepositAndwithdrawalManagement/DepositList",
+        meta: {
+          breadcrumb: [{ name: "出入款審核", i18nKey: "menu.deposit_withdrawal_list", link: "/" }],
+          icon: "description"
+        },
+        children: [
+          {
+            path: "/DepositAndwithdrawalManagement/DepositList",
+            name: "DepositAndwithdrawalManagementDepositList",
+            component: () => import("pages/DepositAndwithdrawalManagement/DepositList.vue"),
+            meta: {
+              breadcrumb: [{ name: "會員存款", i18nKey: "menu.member_deposit", link: "/" }],
+              icon: "description"
+            }
+          },
+          {
+            path: "/DepositAndwithdrawalManagement/List",
+            name: "DepositAndwithdrawalManagementList",
+            component: () => import("pages/DepositAndwithdrawalManagement/WithdrawalList.vue"),
+            meta: {
+              breadcrumb: [{ name: "會員出款", i18nKey: "menu.member_withdrawal", link: "/" }],
+              icon: "description"
+            }
+          }
+        ]
+      },
+      {
         path: "/Product",
         redirect: "/Product/ProductSwitch",
         meta: { breadcrumb: [{ name: "產品", i18nKey: "menu.product", link: "/" }], icon: "widgets" },

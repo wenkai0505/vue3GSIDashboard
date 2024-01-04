@@ -21,20 +21,20 @@
         <q-td :props="props">
           <div class="action-area">
             <q-btn flat round icon="edit" size="sm" @click="handleEdit(tableData)">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.edit") }}</q-tooltip>
             </q-btn>
             <q-btn flat round icon="download" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.download") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.download") }}</q-tooltip>
             </q-btn>
             <q-btn flat round @click="handleDelete" icon="delete" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.delete") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.delete") }}</q-tooltip>
             </q-btn>
           </div>
         </q-td>
       </template>
     </table-shared>
 
-    <dialog-shared v-model="isOpen" :title="t('menu.add_edit_account')">
+    <dialog-shared v-model="isOpen" :title="$t('menu.add_edit_account')">
       <template #body>
         <form-shared :dialogForm="dialogForm">
           <template #activeDisabled="{ item }">
@@ -44,12 +44,12 @@
       </template>
     </dialog-shared>
 
-    <dialog-shared v-model="isDelete" :title="t('menu.delete_account')">
+    <dialog-shared v-model="isDelete" :title="$t('menu.delete_account')">
       <template #body>
         <div class="popup-area">
           <div class="body">
             <q-avatar icon="warning" color="red" text-color="white" size="lg" />
-            {{ t("menu.delete_account_content") }}
+            {{ $t("menu.delete_account_content") }}
           </div>
           <div class="footer">
             <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />

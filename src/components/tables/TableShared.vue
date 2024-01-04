@@ -4,7 +4,7 @@
     <q-card-section class="">
       <q-form>
         <div class="visible-area q-mb-md">
-          <q-btn v-if="isAddbutton" @click="openActionDialog" color="secondary">{{ t("menu.create") }}</q-btn>
+          <q-btn v-if="isAddbutton" @click="openActionDialog" color="secondary">{{ $t("btn.add") }}</q-btn>
           <div v-else></div>
           <div @click="toggleVisibility" v-if="visible">
             <q-icon class="icon" name="visibility" />
@@ -34,7 +34,7 @@
                                                 <q-input></q-input>
                                             </q-item-section> -->
                       <q-item-section>
-                        {{ t("menu.please_select") }}
+                        {{ $t("menu.please_select") }}
                       </q-item-section>
                     </q-item>
                   </template>
@@ -70,7 +70,7 @@
                   class="input"
                 />
               </template>
-              <q-btn class="button q-px-xl" color="purple">{{ t("menu.search") }}</q-btn>
+              <q-btn class="button q-px-xl" color="purple">{{ $t("btn.search") }}</q-btn>
             </div>
           </div>
         </q-slide-transition>
@@ -129,8 +129,8 @@
     </q-card-section>
     <q-card-actions class="q-pa-md table-pagination">
       <div class="float-left-pagination">
-        {{ t("menu.showing") }} {{ `${showingStart} ` }} {{ t("menu.to") }} {{ `${showingEnd} ` }} {{ t("menu.of") }}
-        {{ `${totalSize} ` }} {{ t("menu.items") }}
+        {{ $t("pagination.showing") }} {{ `${showingStart} ` }} {{ $t("pagination.to") }} {{ `${showingEnd} ` }} {{ $t("pagination.of") }}
+        {{ `${totalSize} ` }} {{ $t("pagination.items") }}
 
         <q-select
           dense
@@ -139,7 +139,7 @@
           :modelValue="pageSize"
           @update:modelValue="updatePageSize"
           :options="pageSizeOption"
-          :option-label="(opt) => opt + ' / ' + t('menu.page')"
+          :option-label="(opt) => opt + ' / ' + $t('pagination.page')"
           class="my-custom-select"
         />
       </div>
@@ -159,12 +159,9 @@
 </template>
 
 <script lang="ts" setup>
-  import { useI18n } from "vue-i18n"
   import { ref, defineProps, defineEmits, withDefaults, computed, watch, reactive, onMounted } from "vue"
   import { TableColumn, SearchColumn, SearchFormData } from "src/interface/common"
   import DateRangeSelector from "components/SharedComponents/DateRangeSelector.vue"
-
-  const { t } = useI18n()
 
   const props = withDefaults(
     defineProps<{

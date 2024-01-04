@@ -18,30 +18,30 @@
       <template #body-cell-actions="props">
         <div :props="props" class="action-area">
           <q-btn flat round icon="content_copy" size="sm">
-            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.copy") }}</q-tooltip>
+            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.copy") }}</q-tooltip>
           </q-btn>
           <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
-            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
+            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.edit") }}</q-tooltip>
           </q-btn>
           <q-btn flat round @click="handleDelete" icon="delete" size="sm">
-            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.delete") }}</q-tooltip>
+            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.delete") }}</q-tooltip>
           </q-btn>
         </div>
       </template>
     </table-shared>
 
-    <dialog-shared v-model="isOpen" :title="t('menu.permission_level')">
+    <dialog-shared v-model="isOpen" :title="$t('menu.permission_level')">
       <template #body>
         <form-shared :dialogForm="dialogForm" />
       </template>
     </dialog-shared>
 
-    <dialog-shared v-model="isDelete" :title="t('menu.delete_account')">
+    <dialog-shared v-model="isDelete" :title="$t('menu.delete_account')">
       <template #body>
         <div class="popup-area">
           <div class="body">
             <q-avatar icon="warning" color="red" text-color="white" size="lg" />
-            {{ t("menu.delete_account_content") }}
+            {{ $t("menu.delete_account_content") }}
           </div>
           <div class="footer">
             <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
@@ -80,7 +80,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.username")
+            return t("dialog.username")
           }
         },
         {
@@ -116,7 +116,7 @@
       const tableColumn = computed((): TableColumn[] => [
         {
           name: "username",
-          label: t("menu.username"),
+          label: t("dialog.username"),
           field: "username",
           sortable: false,
           align: "center"
@@ -155,7 +155,7 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "username",
-          label: t("menu.username"),
+          label: t("dialog.username"),
           field: "username",
           align: "center",
           inputType: "text"

@@ -10,3 +10,9 @@ export type GetMemberList = BaseRequest & {
   page: number
   perPage: number
 }
+
+export type GetDepositAndWithdrawalList = BaseRequest & {
+  member_account?: string
+  page: number
+  perPage: number
+}

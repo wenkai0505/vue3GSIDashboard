@@ -42,7 +42,7 @@
                 </q-tooltip>
               </q-btn> -->
 
-              <q-btn color="primary" icon-right="archive" :label="t('menu.export')" no-caps @click="exportTable" />
+              <q-btn color="primary" icon-right="archive" :label="t('btn.export')" no-caps @click="exportTable" />
             </template>
           </q-table>
         </q-card-section>

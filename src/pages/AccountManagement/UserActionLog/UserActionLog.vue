@@ -36,14 +36,14 @@
       const tableColumn = computed((): TableColumn[] => [
         {
           name: "account",
-          label: t("menu.account"),
+          label: t("dialog.account"),
           field: "account",
           sortable: false,
           align: "center"
         },
         {
           name: "username",
-          label: t("menu.username"),
+          label: t("dialog.username"),
           field: "username",
           sortable: false,
           align: "center"
@@ -74,14 +74,14 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "account",
-          label: t("menu.account"),
+          label: t("dialog.account"),
           field: "account",
           align: "center",
           inputType: "text"
         },
         {
           name: "username",
-          label: t("menu.username"),
+          label: t("dialog.username"),
           field: "username",
           align: "center",
           inputType: "text"

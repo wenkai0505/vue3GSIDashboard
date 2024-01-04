@@ -32,10 +32,10 @@
           <div class="action-area">
             <!-- <q-btn flat round v-if="props.row.authstatue == 0" icon="lock_outline" size="sm" /> -->
             <q-btn flat round @click="handleAuthenticate" icon="no_encryption" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.unlock") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.unlock") }}</q-tooltip>
             </q-btn>
             <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.edit") }}</q-tooltip>
             </q-btn>
           </div>
         </q-td>
@@ -53,8 +53,8 @@
               v-model="item.value"
               toggle-color="primary"
               :options="[
-                { label: t('menu.not_frozen'), value: 'not_frozen' },
-                { label: t('menu.frozen'), value: 'frozen' }
+                { label: $t('menu.not_frozen'), value: 'not_frozen' },
+                { label: $t('menu.frozen'), value: 'frozen' }
               ]"
             />
           </template>
@@ -63,8 +63,8 @@
               v-model="item.value"
               toggle-color="primary"
               :options="[
-                { label: t('menu.not_frozen'), value: 'not_frozen' },
-                { label: t('menu.frozen'), value: 'frozen' }
+                { label: $t('menu.not_frozen'), value: 'not_frozen' },
+                { label: $t('menu.frozen'), value: 'frozen' }
               ]"
             />
           </template>
@@ -75,12 +75,12 @@
       </template>
     </dialog-shared>
 
-    <dialog-shared v-model="isAuthenticate" :title="t('menu.authenticate_account')">
+    <dialog-shared v-model="isAuthenticate" :title="$t('menu.authenticate_account')">
       <template #body>
         <div class="popup-area">
           <div class="body">
             <q-avatar icon="lock" color="primary" text-color="white" size="lg" />
-            {{ t("menu.authenticate_account_content") }}
+            {{ $t("menu.authenticate_account_content") }}
           </div>
           <div class="footer">
             <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
