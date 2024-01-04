@@ -1,0 +1,306 @@
+import AdminRequest from "../utils/adminRequest"
+import type * as Request from "@/api/request.type"
+import type * as Response from "@/api/response.type"
+
+export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndWithdrawalList) => {
+  console.log("get member list payload:")
+  console.log(params)
+
+  const { member_account, page, perPage } = params
+
+  let fakeList: Response.GetDepositAndWithdrawalList = [
+    {
+      id: 10,
+      account: 'andy00123',
+      number: 2023081100123,
+      name: "andy",
+      tier_when_depositing: "黃金 VIP",
+      fund_method: 1,
+      payment_provider: "Bigpayz Internet Banking",
+      currency: "PHP",
+      deposit_currency: "50,00.00",
+      expense_deductions: "10",
+      discount: "存款10%大放送 50.00",
+      audit: "5,500",
+      actual_deposit: "5,040",
+      first_deposit: false,
+      save_status: 0,
+      member_tag: 5,
+      actions: 0,
+      review_date: "2023-08-02 13:55:12",
+      date_of_application: "2023-08-02 13:55:12",
+      operator: "cs00001"
+    },
+    {
+      id: 12,
+      account: 'andy00123',
+      number: 202308110011,
+      name: "andy",
+      tier_when_depositing: "黃金 VIP",
+      fund_method: 3,
+      payment_provider: "A+pay",
+      currency: "PHP",
+      deposit_currency: "50,00.00",
+      expense_deductions: "10",
+      discount: "存款10%大放送 50.00",
+      audit: "5,500",
+      actual_deposit: "5,040",
+      first_deposit: false,
+      save_status: 0,
+      member_tag: 5,
+      actions: 0,
+      review_date: "2023-08-02 13:55:12",
+      date_of_application: "2023-08-02 13:55:12",
+      operator: "cs00001"
+    },
+    {
+      id: 13,
+      account: 'andy00123',
+      number: 2023081100123,
+      name: "andy",
+      tier_when_depositing: "黃金 VIP",
+      fund_method: 1,
+      payment_provider: "Help2Pay",
+      currency: "MYR",
+      deposit_currency: "20,00.00",
+      expense_deductions: "10",
+      discount: "存款10%大放送 50.00",
+      audit: "5,500",
+      actual_deposit: "5,040",
+      first_deposit: false,
+      save_status: 0,
+      member_tag: 5,
+      actions: 0,
+      review_date: "2023-08-02 13:55:12",
+      date_of_application: "2023-08-02 13:55:12",
+      operator: "cs00001"
+    },
+    {
+      id: 14,
+      account: 'andy00123',
+      number: 2023081100120,
+      name: "andy",
+      tier_when_depositing: "黃金 VIP",
+      fund_method: 1,
+      payment_provider: "Bigpayz Internet Banking",
+      currency: "PHP",
+      deposit_currency: "50,00.00",
+      expense_deductions: "10",
+      discount: "存款10%大放送 50.00",
+      audit: "5,500",
+      actual_deposit: "5,040",
+      first_deposit: false,
+      save_status: 0,
+      member_tag: 5,
+      actions: 0,
+      review_date: "2023-08-02 13:55:12",
+      date_of_application: "2023-08-02 13:55:12",
+      operator: "cs00001"
+    },
+    {
+      id: 15,
+      account: 'andy00123',
+      number: 2023081100120,
+      name: "andy",
+      tier_when_depositing: "黃金 VIP",
+      fund_method: 1,
+      payment_provider: "GSPAY",
+      currency: "PHP",
+      deposit_currency: "50,00.00",
+      expense_deductions: "10",
+      discount: "存款10%大放送 50.00",
+      audit: "5,500",
+      actual_deposit: "5,040",
+      first_deposit: false,
+      save_status: 0,
+      member_tag: 5,
+      actions: 0,
+      review_date: "2023-08-02 13:55:12",
+      date_of_application: "2023-08-02 13:55:12",
+      operator: "cs00001"
+    },
+    {
+      id: 16,
+      account: 'andy00123',
+      number: 2023081100120,
+      name: "andy",
+      tier_when_depositing: "黃金 VIP",
+      fund_method: 1,
+      payment_provider: "Bigpayz Internet Banking",
+      currency: "MYR",
+      deposit_currency: "50,00.00",
+      expense_deductions: "10",
+      discount: "存款10%大放送 50.00",
+      audit: "5,500",
+      actual_deposit: "5,040",
+      first_deposit: false,
+      save_status: 0,
+      member_tag: 5,
+      actions: 0,
+      review_date: "2023-08-02 13:55:12",
+      date_of_application: "2023-08-02 13:55:12",
+      operator: "系統自動"
+    },
+    {
+      id: 17,
+      account: 'andy00123',
+      number: 2023081100120,
+      name: "andy",
+      tier_when_depositing: "黃金 VIP",
+      fund_method: 1,
+      payment_provider: "GSPAY THB",
+      currency: "PHP",
+      deposit_currency: "50,00.00",
+      expense_deductions: "10",
+      discount: "存款10%大放送 50.00",
+      audit: "5,500",
+      actual_deposit: "5,040",
+      first_deposit: false,
+      save_status: 0,
+      member_tag: 5,
+      actions: 0,
+      review_date: "2023-08-02 13:55:12",
+      date_of_application: "2023-08-02 13:55:12",
+      operator: "cs00001"
+    },
+    {
+      id: 18,
+      account: 'andy00123',
+      number: 2023081100120,
+      name: "andy",
+      tier_when_depositing: "黃金 VIP",
+      fund_method: 1,
+      payment_provider: "GSPAY",
+      currency: "MYR",
+      deposit_currency: "50,00.00",
+      expense_deductions: "10",
+      discount: "存款10%大放送 50.00",
+      audit: "5,500",
+      actual_deposit: "5,040",
+      first_deposit: false,
+      save_status: 0,
+      member_tag: 5,
+      actions: 0,
+      review_date: "2023-08-02 13:55:12",
+      date_of_application: "2023-08-02 13:55:12",
+      operator: "cs00001"
+    },
+    {
+      id: 19,
+      account: 'andy00123',
+      number: 2023081100120,
+      name: "andy",
+      tier_when_depositing: "黃金 VIP",
+      fund_method: 1,
+      payment_provider: "GSPAY THB",
+      currency: "PHP",
+      deposit_currency: "50,00.00",
+      expense_deductions: "10",
+      discount: "存款10%大放送 50.00",
+      audit: "5,500",
+      actual_deposit: "5,040",
+      first_deposit: false,
+      save_status: 0,
+      member_tag: 5,
+      actions: 0,
+      review_date: "2023-08-02 13:55:12",
+      date_of_application: "2023-08-02 13:55:12",
+      operator: "系統自動"
+    },
+    {
+      id: 20,
+      account: 'andy00123',
+      number: 2023081100120,
+      name: "andy",
+      tier_when_depositing: "黃金 VIP",
+      fund_method: 1,
+      payment_provider: "Bigpayz Internet Banking",
+      currency: "PHP",
+      deposit_currency: "50,00.00",
+      expense_deductions: "10",
+      discount: "存款10%大放送 50.00",
+      audit: "5,500",
+      actual_deposit: "5,040",
+      first_deposit: false,
+      save_status: 0,
+      member_tag: 5,
+      actions: 0,
+      review_date: "2023-08-02 13:55:12",
+      date_of_application: "2023-08-02 13:55:12",
+      operator: "cs00001"
+    },
+    {
+      id: 21,
+      account: 'andy00123',
+      number: 2023081100120,
+      name: "andy",
+      tier_when_depositing: "黃金 VIP",
+      fund_method: 1,
+      payment_provider: "Bigpayz Internet Banking",
+      currency: "PHP",
+      deposit_currency: "50,00.00",
+      expense_deductions: "10",
+      discount: "存款10%大放送 50.00",
+      audit: "5,500",
+      actual_deposit: "5,040",
+      first_deposit: false,
+      save_status: 0,
+      member_tag: 5,
+      actions: 0,
+      review_date: "2023-08-02 13:55:12",
+      date_of_application: "2023-08-02 13:55:12",
+      operator: "cs00001"
+    },
+    {
+      id: 22,
+      account: 'andy00123',
+      number: 2023081100120,
+      name: "andy",
+      tier_when_depositing: "黃金 VIP",
+      fund_method: 1,
+      payment_provider: "Bigpayz Internet Banking",
+      currency: "PHP",
+      deposit_currency: "50,00.00",
+      expense_deductions: "10",
+      discount: "存款10%大放送 50.00",
+      audit: "5,500",
+      actual_deposit: "5,040",
+      first_deposit: false,
+      save_status: 0,
+      member_tag: 5,
+      actions: 0,
+      review_date: "2023-08-02 13:55:12",
+      date_of_application: "2023-08-02 13:55:12",
+      operator: "cs00001"
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetDepositAndWithdrawalList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (member_account) {
+    fakeList = fakeList.filter((item) => item.account.includes(member_account))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+
+  // return AdminRequest({
+  //   url: "/v1/credit-requisitions",
+  //   method: "get",
+  //   params: filterParams
+  // })
+}

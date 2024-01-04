@@ -24,8 +24,8 @@
       </template>
       <template v-slot:body-cell-status="props">
         <q-td :props="props">
-          <q-btn v-if="props.row.accountStatus == 0" color="primary" :label="t('menu.not_frozen')" size="12px" />
-          <q-btn size="12px" v-else color="grey" glossy :label="t('menu.frozen')" />
+          <q-btn v-if="props.row.accountStatus == 0" color="primary" :label="$t('menu.not_frozen')" size="12px" />
+          <q-btn size="12px" v-else color="grey" glossy :label="$t('menu.frozen')" />
         </q-td>
       </template>
 
@@ -34,20 +34,20 @@
           <div class="action-area">
             <!-- <q-btn flat round v-if="props.row.authstatue == 0" icon="lock_outline" size="sm" /> -->
             <q-btn flat round @click="handleAuthenticate" icon="no_encryption" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.unlock") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.unlock") }}</q-tooltip>
             </q-btn>
             <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.edit") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.edit") }}</q-tooltip>
             </q-btn>
             <q-btn flat round @click="handleDelete" icon="delete" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.delete") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.delete") }}</q-tooltip>
             </q-btn>
           </div>
         </q-td>
       </template>
     </table-shared>
 
-    <dialog-shared v-model="isOpen" :title="t('menu.add_edit_account')">
+    <dialog-shared v-model="isOpen" :title="$t('menu.add_edit_account')">
       <template #body>
         <form-shared :dialogForm="dialogForm">
           <template #activeDisabled="{ item }">
@@ -58,8 +58,8 @@
               v-model="item.value"
               toggle-color="primary"
               :options="[
-                { label: t('menu.not_frozen'), value: 'not_frozen' },
-                { label: t('menu.frozen'), value: 'frozen' }
+                { label: $t('menu.not_frozen'), value: 'not_frozen' },
+                { label: $t('menu.frozen'), value: 'frozen' }
               ]"
             />
           </template>
@@ -68,8 +68,8 @@
               v-model="item.value"
               toggle-color="primary"
               :options="[
-                { label: t('menu.not_frozen'), value: 'not_frozen' },
-                { label: t('menu.frozen'), value: 'frozen' }
+                { label: $t('menu.not_frozen'), value: 'not_frozen' },
+                { label: $t('menu.frozen'), value: 'frozen' }
               ]"
             />
           </template>
@@ -77,12 +77,12 @@
       </template>
     </dialog-shared>
 
-    <dialog-shared v-model="isDelete" :title="t('menu.delete_account')">
+    <dialog-shared v-model="isDelete" :title="$t('menu.delete_account')">
       <template #body>
         <div class="popup-area">
           <div class="body">
             <q-avatar icon="warning" color="red" text-color="white" size="lg" />
-            {{ t("menu.delete_account_content") }}
+            {{ $t("menu.delete_account_content") }}
           </div>
           <div class="footer">
             <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
@@ -92,12 +92,12 @@
       </template>
     </dialog-shared>
 
-    <dialog-shared v-model="isAuthenticate" :title="t('menu.authenticate_account')">
+    <dialog-shared v-model="isAuthenticate" :title="$t('menu.authenticate_account')">
       <template #body>
         <div class="popup-area">
           <div class="body">
             <q-avatar icon="lock" color="primary" text-color="white" size="lg" />
-            {{ t("menu.authenticate_account_content") }}
+            {{ $t("menu.authenticate_account_content") }}
           </div>
           <div class="footer">
             <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
@@ -136,7 +136,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.account")
+            return t("dialog.account")
           }
         },
         {
@@ -210,7 +210,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.username")
+            return t("dialog.username")
           }
         },
         {
@@ -271,14 +271,14 @@
         },
         {
           name: "account",
-          label: t("menu.account"),
+          label: t("dialog.account"),
           field: "account",
           sortable: false,
           align: "center"
         },
         {
           name: "username",
-          label: t("menu.username"),
+          label: t("dialog.username"),
           field: "username",
           sortable: false,
           align: "center"
@@ -333,7 +333,7 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "account",
-          label: t("menu.account"),
+          label: t("dialog.account"),
           field: "account",
           align: "center",
           inputType: "text"
@@ -362,7 +362,7 @@
         },
         {
           name: "username",
-          label: t("menu.username"),
+          label: t("dialog.username"),
           field: "username",
           align: "center",
           inputType: "text"

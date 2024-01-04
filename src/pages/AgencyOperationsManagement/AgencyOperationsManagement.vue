@@ -24,7 +24,7 @@
             @mouseleave="hoverStates[props.row.id] = false"
           >
             <q-btn v-if="hoverStates[props.row.id]" color="green">
-              {{ t("menu.access_agent_site") }}
+              {{ $t("menu.access_agent_site") }}
             </q-btn>
             <q-btn v-else color="green" icon="forward"> </q-btn>
           </div>

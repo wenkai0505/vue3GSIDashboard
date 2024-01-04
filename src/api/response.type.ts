@@ -21,4 +21,28 @@ export type MemberItem = {
   account_frozen: boolean
 }
 
+export type DepositAndWithdrawalItem = {
+  id: number
+  account: string
+  number: number
+  name: string
+  tier_when_depositing: string
+  fund_method: number
+  payment_provider: string
+  currency: string
+  deposit_currency: string
+  expense_deductions: string
+  discount: string
+  audit: string
+  actual_deposit: string
+  first_deposit: boolean
+  save_status: number
+  member_tag: number
+  actions: number
+  review_date: string
+  date_of_application: string
+  operator: string
+}
+
 export type GetMemberList = MemberItem[]
+export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
