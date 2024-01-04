@@ -62,7 +62,7 @@ export type MemberLevelSettings = {
 }
 export type GetMemberLevelSetings = MemberLevelSettings[]
 
-export type MemberLevelHistoryItem = {
+export type MemberLevelModifyItem = {
   id: number
   member_account: string
   recommender: string
@@ -72,4 +72,4 @@ export type MemberLevelHistoryItem = {
   member_status: number
 }
 
-export type GetMemberLevelHistory = MemberLevelHistoryItem[]
+export type GetMemberLevelModify = MemberLevelModifyItem[]

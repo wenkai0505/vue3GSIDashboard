@@ -77,7 +77,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getMemberLevelHistory } from "@/api/member"
+  import { getMemberLevelModify } from "@/api/member"
   import type { GetMemberList } from "@/api/request.type"
   import type { MemberItem } from "@/api/response.type"
 
@@ -95,7 +95,7 @@
     everyColumnsClass: "col-12 col-sm-6 col-md-6 col-lg-2"
   })
 
-  let { search, tableData, totalSize } = useSearch(getMemberLevelHistory)
+  let { search, tableData, totalSize } = useSearch(getMemberLevelModify)
 
   async function onSubmit(queryForm: GetMemberList) {
     await search(queryForm)

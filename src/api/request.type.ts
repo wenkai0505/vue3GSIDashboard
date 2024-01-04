@@ -17,7 +17,7 @@ export type GetDepositAndWithdrawalList = BaseRequest & {
   perPage: number
 }
 
-export type GetMemberLevelHistory = BaseRequest & {
+export type GetMemberLevelModify = BaseRequest & {
   member_account?: string
   recommender?: string
   member_level?: number

@@ -266,10 +266,10 @@ export const getMemberLevelSettings = async () => {
   // })
 }
 
-export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistory) => {
+export const getMemberLevelModify = async (params: Request.GetMemberLevelModify) => {
   const { member_account, page, perPage } = params
 
-  let fakeList: Response.GetMemberLevelHistory = [
+  let fakeList: Response.GetMemberLevelModify = [
     {
       id: 10,
       member_account: "Jack001",
@@ -326,7 +326,7 @@ export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistor
     }
   ]
 
-  const fakeRes: Response.BaseResponse<Response.GetMemberLevelHistory> = {
+  const fakeRes: Response.BaseResponse<Response.GetMemberLevelModify> = {
     code: 0,
     message: "",
     data: [],
