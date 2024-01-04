@@ -45,11 +45,11 @@
         i18nKey: "menu.member_level_modify"
       },
       {
-        routerName: "MemberLevelModifyReport",
-        i18nKey: "menu.member_level_modify_report"
+        routerName: "MemberLevelHistory",
+        i18nKey: "menu.member_level_history"
       },
       {
-        routerName: "RewardsList",
+        routerName: "MemberLevelRewardDetail",
         i18nKey: "menu.send_rewards_list"
       }
     ],

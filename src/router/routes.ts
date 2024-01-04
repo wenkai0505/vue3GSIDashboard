@@ -95,6 +95,24 @@ export const routes = [
                   breadcrumb: [{ name: "層級異動", i18nKey: "menu.member_level_modify", link: "/" }],
                   icon: "article"
                 }
+              },
+              {
+                path: "/MemberManagement/Level/History",
+                name: "MemberLevelHistory",
+                component: () => import("pages/MemberManagement/MemberLevel/History.vue"),
+                meta: {
+                  breadcrumb: [{ name: "異動紀錄", i18nKey: "menu.member_level_history", link: "/" }],
+                  icon: "article"
+                }
+              },
+              {
+                path: "/MemberManagement/Level/RewardDetail",
+                name: "MemberLevelRewardDetail",
+                component: () => import("pages/MemberManagement/MemberLevel/RewardDetail.vue"),
+                meta: {
+                  breadcrumb: [{ name: "派發清單", i18nKey: "menu.send_rewards_list", link: "/" }],
+                  icon: "article"
+                }
               }
             ]
           }

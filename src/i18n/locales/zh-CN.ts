@@ -9,7 +9,10 @@ export default {
     "frozen": "冻结",
     "un_frozen": "未冻结",
     "first_last_and_total": "显示 {first} 至 {last} 共 {total} 项",
-    "perpage_and_page": "{perPage} 条 / 页"
+    "perpage_and_page": "{perPage} 条 / 页",
+    "modify_date": "异动日期",
+    "reward_range": "派发周期",
+    "detail": "明细"
   },
   "pagination": {
     "show": "显示",
@@ -183,7 +186,7 @@ export default {
     "member_tag_management": "会员标签管理",
     "member_level_settings": "层级设定",
     "member_level_modify": "层级异动",
-    "member_level_modify_report": "异动纪录",
+    "member_level_history": "异动纪录",
     "send_rewards_list": "派发清单",
     "deposit_withdrawal_list": "出入款审核",
     "member_deposit": "会员存款",
@@ -205,7 +208,8 @@ export default {
     "copy": "复制",
     "add_level": "新增层级",
     "batch_edit": "批次异动",
-    "edit_level": "调整层级"
+    "edit_level": "调整层级",
+    "modify_detail": "异动明细"
   },
   "query_params": {
     "member_account": "会员帐号",
@@ -214,7 +218,9 @@ export default {
     "recommender": "推荐人",
     "email": "Email",
     "member_tag": "会员标签",
-    "member_level": "会员层级"
+    "member_level": "会员层级",
+    "date_time_range": "时间区间",
+    "currency": "币别"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -259,6 +265,24 @@ export default {
     "withdraw_limit_by_day": "每日取款限制",
     "withdraw_limit_amount": "取款限额",
     "withdraw_count": "取款次数",
-    "birthday": "生日"
+    "birthday": "生日",
+    "modify_date": "异动日期",
+    "operator": "操作人",
+    "modify_type": "异动方式",
+    "modify_reason": "异动原因",
+    "settle_cycle": "结算周期",
+    "level_up_count": "晋级礼金人数",
+    "birthday_count": "生日礼金人数",
+    "block_reward_count": "阻挡派发人数",
+    "reward_type": "派发方式"
+  },
+  "member_level": {
+    "modify_by_single": "单笔异动",
+    "modify_by_multi": "批次异动",
+    "modify_by_file_import": "档案汇入"
+  },
+  "reward_type": {
+    "auto": "自动派发",
+    "manual": "手动派发"
   }
 };

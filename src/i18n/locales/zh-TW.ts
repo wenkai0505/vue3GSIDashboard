@@ -9,7 +9,10 @@ export default {
     "frozen": "凍結",
     "un_frozen": "未凍結",
     "first_last_and_total": "顯示 {first} 至 {last} 共 {total} 項",
-    "perpage_and_page": "{perPage} 條 / 頁"
+    "perpage_and_page": "{perPage} 條 / 頁",
+    "modify_date": "異動日期",
+    "reward_range": "派發週期",
+    "detail": "明細"
   },
   "pagination": {
     "show": "顯示",
@@ -183,7 +186,7 @@ export default {
     "member_tag_management": "會員標籤管理",
     "member_level_settings": "層級設定",
     "member_level_modify": "層級異動",
-    "member_level_modify_report": "異動紀錄",
+    "member_level_history": "異動紀錄",
     "send_rewards_list": "派發清單",
     "deposit_withdrawal_list": "出入款審核",
     "member_deposit": "會員存款",
@@ -205,7 +208,8 @@ export default {
     "copy": "複製",
     "add_level": "新增層級",
     "batch_edit": "批次異動",
-    "edit_level": "調整層級"
+    "edit_level": "調整層級",
+    "modify_detail": "異動明細"
   },
   "query_params": {
     "member_account": "會員帳號",
@@ -214,7 +218,9 @@ export default {
     "recommender": "推薦人",
     "email": "Email",
     "member_tag": "會員標籤",
-    "member_level": "會員層級"
+    "member_level": "會員層級",
+    "date_time_range": "時間區間",
+    "currency": "幣別"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -259,6 +265,24 @@ export default {
     "withdraw_limit_by_day": "每日取款限制",
     "withdraw_limit_amount": "取款限額",
     "withdraw_count": "取款次數",
-    "birthday": "生日"
+    "birthday": "生日",
+    "modify_date": "異動日期",
+    "operator": "操作人",
+    "modify_type": "異動方式",
+    "modify_reason": "異動原因",
+    "settle_cycle": "結算週期",
+    "level_up_count": "晉級禮金人數",
+    "birthday_count": "生日禮金人數",
+    "block_reward_count": "阻擋派發人數",
+    "reward_type": "派發方式"
+  },
+  "member_level": {
+    "modify_by_single": "單筆異動",
+    "modify_by_multi": "批次異動",
+    "modify_by_file_import": "檔案匯入"
+  },
+  "reward_type": {
+    "auto": "自動派發",
+    "manual": "手動派發"
   }
 };

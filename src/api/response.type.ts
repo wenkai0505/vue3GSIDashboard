@@ -73,3 +73,27 @@ export type MemberLevelModifyItem = {
 }
 
 export type GetMemberLevelModify = MemberLevelModifyItem[]
+
+export type MemberLevelHistoryItem = {
+  id: number
+  modify_date: number
+  operator: string
+  member_level: number
+  modify_type: number
+  modify_reason: string
+}
+
+export type GetMemberLevelHistory = MemberLevelHistoryItem[]
+
+export type MemberLevelRewardDetailItem = {
+  id: number
+  settle_cycle_start: number
+  settle_cycle_end: number
+  level_name: string
+  level_up_count: number
+  birthday_count: number
+  block_count: number
+  distribute_type: number
+}
+
+export type GetMemberLevelRewardDetail = MemberLevelRewardDetailItem[]

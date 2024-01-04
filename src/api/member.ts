@@ -1,7 +1,7 @@
 import AdminRequest from "../utils/adminRequest"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { MEMBER_LEVEL } from "@/utils/constants"
+import { MEMBER_LEVEL, MEMBER_LEVEL_MODIFY_TYPE, REWARD_TYPE } from "@/utils/constants"
 
 export const getMemberList = async (params: Request.GetMemberList) => {
   console.log("get member list payload:")
@@ -343,6 +343,154 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
   if (member_account) {
     fakeList = fakeList.filter((item) => item.member_account.includes(member_account))
   }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistory) => {
+  const { page, perPage } = params
+
+  let fakeList: Response.GetMemberLevelHistory = [
+    {
+      id: 10,
+      modify_date: 1692417720000,
+      operator: "apple001",
+      member_level: 1,
+      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Single,
+      modify_reason: "客服調整"
+    },
+    {
+      id: 11,
+      modify_date: 1692417720000,
+      operator: "apple001",
+      member_level: 1,
+      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.FileImport,
+      modify_reason: "客服調整"
+    },
+    {
+      id: 12,
+      modify_date: 1692417720000,
+      operator: "apple001",
+      member_level: 1,
+      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.FileImport,
+      modify_reason: "客服調整"
+    },
+    {
+      id: 13,
+      modify_date: 1692417720000,
+      operator: "apple001",
+      member_level: 1,
+      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Multi,
+      modify_reason: "客服調整"
+    },
+    {
+      id: 14,
+      modify_date: 1692417720000,
+      operator: "apple001",
+      member_level: 1,
+      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Multi,
+      modify_reason: "客服調整"
+    },
+    {
+      id: 15,
+      modify_date: 1692417720000,
+      operator: "apple001",
+      member_level: 1,
+      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Multi,
+      modify_reason: "客服調整"
+    },
+    {
+      id: 16,
+      modify_date: 1692417720000,
+      operator: "apple001",
+      member_level: 1,
+      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Multi,
+      modify_reason: "客服調整"
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberLevelHistory> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getMemberLevelRewardDetail = async (params: Request.GetMemberLevelRewardDetail) => {
+  const { page, perPage } = params
+
+  let fakeList: Response.GetMemberLevelRewardDetail = [
+    {
+      id: 10,
+      settle_cycle_start: 1685548800000,
+      settle_cycle_end: 0,
+      level_name: "黃金VIP",
+      level_up_count: 1036,
+      birthday_count: 132,
+      block_count: 7,
+      distribute_type: REWARD_TYPE.Enums.Auto
+    },
+    {
+      id: 11,
+      settle_cycle_start: 1692316800000,
+      settle_cycle_end: 0,
+      level_name: "黃金VIP",
+      level_up_count: 1036,
+      birthday_count: 132,
+      block_count: 7,
+      distribute_type: REWARD_TYPE.Enums.Auto
+    },
+    {
+      id: 12,
+      settle_cycle_start: 1692230400000,
+      settle_cycle_end: 1692287999000,
+      level_name: "黃金VIP",
+      level_up_count: 1036,
+      birthday_count: 132,
+      block_count: 7,
+      distribute_type: REWARD_TYPE.Enums.Auto
+    },
+    {
+      id: 13,
+      settle_cycle_start: 1692374400000,
+      settle_cycle_end: 1692460799000,
+      level_name: "一般會員",
+      level_up_count: 1036,
+      birthday_count: 132,
+      block_count: 7,
+      distribute_type: REWARD_TYPE.Enums.Manual
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberLevelRewardDetail> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
 
   fakeRes.pagination!.total = fakeList.length
 

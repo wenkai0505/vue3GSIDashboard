@@ -26,3 +26,21 @@ export type GetMemberLevelModify = BaseRequest & {
   page: number
   perPage: number
 }
+
+export type GetMemberLevelHistory = BaseRequest & {
+  member_account?: string
+  member_level?: number
+  start?: number
+  end?: number
+  page: number
+  perPage: number
+}
+
+export type GetMemberLevelRewardDetail = BaseRequest & {
+  member_account?: string
+  currency?: string
+  start?: number
+  end?: number
+  page: number
+  perPage: number
+}

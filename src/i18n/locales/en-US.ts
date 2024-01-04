@@ -9,7 +9,10 @@ export default {
     "frozen": "Frozen",
     "un_frozen": "Not frozen",
     "first_last_and_total": "Showing {first} - {last} of {total} items",
-    "perpage_and_page": "{perPage} item / page"
+    "perpage_and_page": "{perPage} item / page",
+    "modify_date": "Modified date",
+    "reward_range": "Distribution cycle",
+    "detail": "Detail"
   },
   "pagination": {
     "page": "Page",
@@ -183,7 +186,7 @@ export default {
     "member_tag_management": "Member tags",
     "member_level_settings": "Level settings",
     "member_level_modify": "Level modify",
-    "member_level_modify_report": "Modify history",
+    "member_level_history": "Modify history",
     "send_rewards_list": "Rewards list",
     "deposit_withdrawal_list": "Deposit And Withdrawal List",
     "member_deposit": "Member Deposit",
@@ -205,7 +208,8 @@ export default {
     "copy": "Copy",
     "add_level": "Add level",
     "batch_edit": "Batch modify",
-    "edit_level": "Modify level"
+    "edit_level": "Modify level",
+    "modify_detail": "Modified Detail"
   },
   "query_params": {
     "member_account": "Member account",
@@ -214,7 +218,9 @@ export default {
     "recommender": "Recommender",
     "email": "Email",
     "member_tag": "Member tag",
-    "member_level": "Member level"
+    "member_level": "Member level",
+    "date_time_range": "Datetime range",
+    "currency": "Currency"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -259,6 +265,24 @@ export default {
     "withdraw_limit_by_day": "Withdraw limit",
     "withdraw_limit_amount": "Amount limit",
     "withdraw_count": "Frequency",
-    "birthday": "Birthday"
+    "birthday": "Birthday",
+    "modify_date": "Modified date",
+    "operator": "Operator",
+    "modify_type": "Operation way",
+    "modify_reason": "Operation reason",
+    "settle_cycle": "Settle cycle",
+    "level_up_count": "Number of Level up",
+    "birthday_count": "Number of birthday",
+    "block_reward_count": "Number of blocked",
+    "reward_type": "Reward type"
+  },
+  "member_level": {
+    "modify_by_single": "Single change",
+    "modify_by_multi": "Batch changes",
+    "modify_by_file_import": "File import"
+  },
+  "reward_type": {
+    "auto": "Auto",
+    "manual": "Manual"
   }
 };

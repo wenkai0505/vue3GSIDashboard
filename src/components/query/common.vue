@@ -2,6 +2,15 @@
   <div class="q-pa-md">
     <q-form class="q-mb-md queryForm">
       <div class="row q-col-gutter-md">
+        <!-- 開始時間至結束時間 -->
+        <div v-if="configs.useDatePicker" class="col-12 col-sm-12 col-md-12 col-lg-3">
+          <DateTimePicker
+            :label="configs.customDateTimeLabelI18nKey"
+            :date-time-model="dateTimeSelector"
+            :onUpdateDateTime="onUpdateDateTime"
+          />
+        </div>
+
         <!-- 會員帳號 -->
         <div v-if="configs.useMemberAccount" :class="initialEveryColumnClass">
           <q-input
@@ -113,6 +122,23 @@
           />
         </div>
 
+        <!-- 幣別 -->
+        <div v-if="configs.useCurrency" :class="initialEveryColumnClass">
+          <q-select
+            v-model="queryForm.currency"
+            :options="dropdownData.currencyList"
+            class="queryInput"
+            borderless
+            clearable
+            dense
+            emit-value
+            :label="$t('query_params.currency')"
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
         <!-- 重設 -->
         <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
           <q-btn @click="onReset()" color="grey" class="full-width full-height">{{ $t("btn.reset") }}</q-btn>
@@ -149,20 +175,24 @@
   import { equals } from "ramda"
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useCommon } from "@/hook/useCommon"
 
   import Pagination, {
     IPaginationSettings,
     IPaginationResults,
     allowPerPageList
   } from "@/components/query/pagination.vue"
+  import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import DateRangeSelector from "components/SharedComponents/DateRangeSelector.vue"
   import { SORT_BY, MEMBER_STATUS, FROZEN_STATUS } from "@/utils/constants"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
+  const { genTimeFormat } = useCommon()
 
   export interface IQueryConfig {
-    /** 每個篩選器的class，便於設定欲佔的尺寸 (預設為: "col-12 col-sm-3 col-md-3 col-lg-1") */
+    /** 每個篩選器的class，便於設定欲佔的尺寸 (預設為: "col-12 col-sm-3 col-md-3 col-lg-2") */
     everyColumnsClass?: string
 
     /** 首次進入頁面時是否自動查詢一次 */
@@ -176,6 +206,12 @@
 
     /** 是否啟用「頁碼」 */
     usePagination?: boolean
+
+    /** 是否啟用「日期時間選擇器」 */
+    useDatePicker?: boolean
+
+    /** 日期時間選擇器的 label 名稱(i18n key) */
+    customDateTimeLabelI18nKey?: string
 
     /** 是否啟用「會員帳號」 */
     useMemberAccount?: boolean
@@ -197,6 +233,9 @@
 
     /** 是否啟用「會員層級」 */
     useMemberLevel?: boolean
+
+    /** 是否啟用「幣別」 */
+    useCurrency?: boolean
   }
 
   export interface IQueryParams {
@@ -212,6 +251,7 @@
     start?: number
     end?: number
     types?: number[]
+    currency?: string
   }
 
   interface IDropdownItem<T> {
@@ -246,7 +286,8 @@
     email: undefined,
     member_level: undefined,
     start: undefined,
-    end: undefined
+    end: undefined,
+    currency: undefined
   })
 
   // 下拉選單資料
@@ -254,7 +295,8 @@
     memberStatusList: [] as IDropdownItem<MEMBER_STATUS.Enums>[],
     frozenStatusList: [] as IDropdownItem<FROZEN_STATUS.Enums>[],
     memberTagList: [] as IDropdownItem<number>[],
-    memberLevelList: [] as IDropdownItem<number>[]
+    memberLevelList: [] as IDropdownItem<number>[],
+    currencyList: [] as IDropdownItem<string>[]
   })
 
   // 分頁資料
@@ -264,6 +306,8 @@
     total: 0,
     onPagination
   })
+
+  const startRef = ref(null)
 
   watchEffect(() => {
     pagination.total = props.total
@@ -281,6 +325,14 @@
   }
 
   async function handleSubmit() {
+    if (props.configs.useDatePicker) {
+      if (!dateTimeSelector.from || !dateTimeSelector.to) {
+        return
+      }
+      queryForm.start = new Date(`${dateTimeSelector.from} 00:00:00.000`).valueOf()
+      queryForm.end = new Date(`${dateTimeSelector.to} 23:59:59.999`).valueOf()
+    }
+
     // 過濾掉 undefined、空字串、0、null，或是空陣列 的參數
     const filterQueryForm = Object.keys(queryForm).reduce((queryItem: any, key: any) => {
       const _queryItem = queryItem
@@ -328,7 +380,27 @@
     })
   }
 
+  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
+    from: undefined,
+    to: undefined
+  })
+  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
+    if (!newValue) {
+      dateTimeSelector.from = undefined
+      dateTimeSelector.to = undefined
+      return
+    }
+    dateTimeSelector.from = newValue.from
+    dateTimeSelector.to = newValue.to
+  }
+
   function onReset() {
+    if (props.configs.useDatePicker) {
+      let nowDate = genTimeFormat(new Date(), "yyyy-MM-dd")
+      dateTimeSelector.from = nowDate
+      dateTimeSelector.to = nowDate
+    }
+
     if (props.configs.useMemberAccount) {
       queryForm.member_account = undefined
     }
@@ -356,6 +428,10 @@
     if (props.configs.useMemberLevel) {
       queryForm.member_level = undefined
     }
+
+    if (props.configs.useCurrency) {
+      queryForm.currency = undefined
+    }
   }
 
   // 變更頁碼
@@ -380,7 +456,7 @@
     })
   }
 
-  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-1")
+  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-2")
 
   // 初始化元件
   onMounted(async () => {
@@ -398,6 +474,33 @@
         typeof perPage === "string" && allowPerPageList.includes(parseInt(perPage))
           ? parseInt(perPage)
           : allowPerPageList[0]
+    }
+
+    if (props.configs.useDatePicker) {
+      const now = new Date()
+      if (!!route.query.start) {
+        try {
+          const startDate = genTimeFormat(parseInt(route.query.start as string), "yyyy-MM-dd")
+          console.log(`startDate: ${startDate}`)
+          dateTimeSelector.from = startDate
+        } catch (e: any) {
+          dateTimeSelector.from = genTimeFormat(now, "yyyy-MM-dd")
+        }
+      } else {
+        dateTimeSelector.from = genTimeFormat(now, "yyyy-MM-dd")
+      }
+
+      if (!!route.query.end) {
+        try {
+          const endDate = genTimeFormat(parseInt(route.query.end as string), "yyyy-MM-dd")
+          console.log(`endDate: ${endDate}`)
+          dateTimeSelector.to = endDate
+        } catch (e: any) {
+          dateTimeSelector.to = genTimeFormat(now, "yyyy-MM-dd")
+        }
+      } else {
+        dateTimeSelector.to = genTimeFormat(now, "yyyy-MM-dd")
+      }
     }
 
     if (props.configs.useMemberAccount && !!route.query.member_account) {
@@ -499,6 +602,23 @@
       }
     }
 
+    if (props.configs.useCurrency) {
+      const { currencyList, getCurrencyList } = useQueryStore()
+
+      await getCurrencyList()
+      currencyList.list.forEach((currency) => {
+        dropdownData.currencyList.push({
+          label: currency,
+          value: currency
+        })
+      })
+
+      const { currency } = route.query
+      if (typeof currency === "string" && dropdownData.currencyList.find((item) => item.value === currency)) {
+        queryForm.currency = currency
+      }
+    }
+
     if (props.configs.submitOnLoaded) {
       nextTick(() => {
         handleSubmit()
@@ -506,3 +626,10 @@
     }
   })
 </script>
+
+<style lang="scss" scoped>
+  ::v-deep(.q-field__control),
+  ::v-deep(.q-field__marginal) {
+    height: unset !important;
+  }
+</style>
