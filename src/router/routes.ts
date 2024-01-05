@@ -65,7 +65,7 @@ export const routes = [
           {
             path: "/MemberManagement/List",
             name: "MemberList",
-            component: () => import("pages/MemberManagement/List.vue"),
+            component: () => import("pages/MemberManagement/MemberList/Index.vue"),
             meta: {
               breadcrumb: [{ name: "會員列表", i18nKey: "menu.member_list", link: "/" }],
               icon: "insert_chart"
@@ -115,6 +115,15 @@ export const routes = [
                 }
               }
             ]
+          },
+          {
+            path: "/MemberManagement/Quota",
+            name: "MemberQuota",
+            component: () => import("pages/MemberManagement/MemberQuota/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "會員額度調整", i18nKey: "menu.member_quota", link: "/" }],
+              icon: "insert_chart"
+            }
           }
         ]
       },

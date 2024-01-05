@@ -122,6 +122,39 @@
           />
         </div>
 
+        <!-- 調整類型 -->
+        <div v-if="configs.useQuotaType" :class="initialEveryColumnClass">
+          <q-select
+            v-model="queryForm.quotaType"
+            :options="dropdownData.quotaTypeList"
+            class="queryInput"
+            borderless
+            dense
+            emit-value
+            :label="$t('query_params.quota_type')"
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
+        <!-- 異動原因 -->
+        <div v-if="configs.useQuotaModifyReason" :class="initialEveryColumnClass">
+          <q-select
+            v-model="queryForm.quotaModifyReason"
+            :options="dropdownData.quotaModifyReasonList"
+            class="queryInput"
+            borderless
+            clearable
+            dense
+            emit-value
+            :label="$t('query_params.modify_reason')"
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
         <!-- 幣別 -->
         <div v-if="configs.useCurrency" :class="initialEveryColumnClass">
           <q-select
@@ -134,6 +167,21 @@
             emit-value
             :label="$t('query_params.currency')"
             map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
+        <!-- 單號 -->
+        <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
+          <q-input
+            v-model.trim="queryForm.orderNumber"
+            type="text"
+            class="queryInput"
+            borderless
+            clearable
+            dense
+            :label="$t('query_params.order_number')"
             standout="bg-white text-black"
             rounded
           />
@@ -184,7 +232,7 @@
   } from "@/components/query/pagination.vue"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import DateRangeSelector from "components/SharedComponents/DateRangeSelector.vue"
-  import { SORT_BY, MEMBER_STATUS, FROZEN_STATUS } from "@/utils/constants"
+  import { SORT_BY, MEMBER_STATUS, FROZEN_STATUS, QUOTA_TYPE, QUOTA_MODIFY_REASON } from "@/utils/constants"
 
   const route = useRoute()
   const router = useRouter()
@@ -236,6 +284,15 @@
 
     /** 是否啟用「幣別」 */
     useCurrency?: boolean
+
+    /** 是否啟用「調整類型」 */
+    useQuotaType?: boolean
+
+    /** 是否啟用「單號」 */
+    useOrderNumber?: boolean
+
+    /** 是否啟用「異動原因」 */
+    useQuotaModifyReason?: boolean
   }
 
   export interface IQueryParams {
@@ -252,6 +309,9 @@
     end?: number
     types?: number[]
     currency?: string
+    quotaType?: QUOTA_TYPE.Enums
+    orderNumber?: string
+    quotaModifyReason?: QUOTA_MODIFY_REASON.Enums
   }
 
   interface IDropdownItem<T> {
@@ -287,7 +347,10 @@
     member_level: undefined,
     start: undefined,
     end: undefined,
-    currency: undefined
+    currency: undefined,
+    quotaType: undefined,
+    orderNumber: undefined,
+    quotaModifyReason: undefined
   })
 
   // 下拉選單資料
@@ -296,7 +359,9 @@
     frozenStatusList: [] as IDropdownItem<FROZEN_STATUS.Enums>[],
     memberTagList: [] as IDropdownItem<number>[],
     memberLevelList: [] as IDropdownItem<number>[],
-    currencyList: [] as IDropdownItem<string>[]
+    currencyList: [] as IDropdownItem<string>[],
+    quotaTypeList: [] as IDropdownItem<number>[],
+    quotaModifyReasonList: [] as IDropdownItem<number>[]
   })
 
   // 分頁資料
@@ -431,6 +496,18 @@
 
     if (props.configs.useCurrency) {
       queryForm.currency = undefined
+    }
+
+    if (props.configs.useQuotaType) {
+      queryForm.quotaType = dropdownData.quotaTypeList[0].value
+    }
+
+    if (props.configs.useOrderNumber) {
+      queryForm.orderNumber = undefined
+    }
+
+    if (props.configs.useQuotaModifyReason) {
+      queryForm.quotaModifyReason = undefined
     }
   }
 
@@ -616,6 +693,55 @@
       const { currency } = route.query
       if (typeof currency === "string" && dropdownData.currencyList.find((item) => item.value === currency)) {
         queryForm.currency = currency
+      }
+    }
+
+    if (props.configs.useQuotaType) {
+      const { quotaTypeList, getQuotaTypeList } = useQueryStore()
+
+      await getQuotaTypeList()
+      quotaTypeList.list.forEach((quotaType) => {
+        dropdownData.quotaTypeList.push({
+          label: t((QUOTA_TYPE.I18nKeys as any)[quotaType] || "common.unknow"),
+          value: quotaType
+        })
+      })
+
+      const { quotaType } = route.query
+      if (
+        typeof quotaType === "string" &&
+        dropdownData.quotaTypeList.find((item) => item.value === parseInt(quotaType))
+      ) {
+        queryForm.quotaType = parseInt(quotaType)
+      } else {
+        queryForm.quotaType = dropdownData.quotaTypeList[0].value
+      }
+    }
+
+    if (props.configs.useOrderNumber && !!route.query.orderNumber) {
+      const { orderNumber } = route.query
+      if (typeof orderNumber === "string") {
+        queryForm.orderNumber = orderNumber
+      }
+    }
+
+    if (props.configs.useQuotaModifyReason) {
+      const { quotaModifyReasonList, getQuotaModifyReasonList } = useQueryStore()
+
+      await getQuotaModifyReasonList()
+      quotaModifyReasonList.list.forEach((quotaModifyReason) => {
+        dropdownData.quotaModifyReasonList.push({
+          label: t((QUOTA_MODIFY_REASON.I18nKeys as any)[quotaModifyReason] || "common.unknow"),
+          value: quotaModifyReason
+        })
+      })
+
+      const { quotaModifyReason } = route.query
+      if (
+        typeof quotaModifyReason === "string" &&
+        dropdownData.quotaModifyReasonList.find((item) => item.value === parseInt(quotaModifyReason))
+      ) {
+        queryForm.quotaModifyReason = parseInt(quotaModifyReason)
       }
     }
 

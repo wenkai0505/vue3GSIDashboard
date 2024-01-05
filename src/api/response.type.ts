@@ -97,3 +97,19 @@ export type MemberLevelRewardDetailItem = {
 }
 
 export type GetMemberLevelRewardDetail = MemberLevelRewardDetailItem[]
+
+export type MemberQuotaItem = {
+  id: number
+  order_number: string
+  update_time: number
+  member_account: string
+  modify_type: number
+  currency: string
+  modify_reason: number
+  modify_amount: number
+  check_amount: number
+  operator: string
+  remark: string
+}
+
+export type GetMemberQuota = MemberQuotaItem[]

@@ -44,3 +44,15 @@ export type GetMemberLevelRewardDetail = BaseRequest & {
   page: number
   perPage: number
 }
+
+export type GetMemberQuota = BaseRequest & {
+  member_account?: string
+  start?: number
+  end?: number
+  modify_type?: number
+  modify_reason?: number
+  currency?: string
+  order_number?: string
+  page: number
+  perPage: number
+}

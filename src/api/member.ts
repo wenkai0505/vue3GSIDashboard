@@ -1,7 +1,7 @@
 import AdminRequest from "../utils/adminRequest"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { MEMBER_LEVEL, MEMBER_LEVEL_MODIFY_TYPE, REWARD_TYPE } from "@/utils/constants"
+import { MEMBER_LEVEL, MEMBER_LEVEL_MODIFY_TYPE, REWARD_TYPE, QUOTA_TYPE, QUOTA_MODIFY_REASON } from "@/utils/constants"
 
 export const getMemberList = async (params: Request.GetMemberList) => {
   console.log("get member list payload:")
@@ -479,6 +479,84 @@ export const getMemberLevelRewardDetail = async (params: Request.GetMemberLevelR
   ]
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelRewardDetail> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getMemberQuota = async (params: Request.GetMemberQuota) => {
+  const { page, perPage } = params
+
+  let fakeList: Response.GetMemberQuota = [
+    {
+      id: 10,
+      order_number: "2023080810052",
+      update_time: 1685548800000,
+      member_account: "Jack001",
+      modify_type: QUOTA_TYPE.Enums.ManualDeposit,
+      currency: "USD",
+      modify_reason: QUOTA_MODIFY_REASON.Enums.AbnormalCompensation,
+      modify_amount: 1200,
+      check_amount: 1200,
+      operator: "客服A",
+      remark: "進電反應額度異常"
+    },
+    {
+      id: 11,
+      order_number: "2023080810053",
+      update_time: 1685548800000,
+      member_account: "mick01",
+      modify_type: QUOTA_TYPE.Enums.ManualDeposit,
+      currency: "PHP",
+      modify_reason: QUOTA_MODIFY_REASON.Enums.Promotion,
+      modify_amount: 1200,
+      check_amount: 1200,
+      operator: "客服A",
+      remark: "進電反應額度異常"
+    },
+    {
+      id: 12,
+      order_number: "2023080810054",
+      update_time: 1685548800000,
+      member_account: "andy001",
+      modify_type: QUOTA_TYPE.Enums.ManualDeposit,
+      currency: "CNY",
+      modify_reason: QUOTA_MODIFY_REASON.Enums.Rebate,
+      modify_amount: 1200,
+      check_amount: 1200,
+      operator: "客服A",
+      remark: "進電反應額度異常"
+    },
+    {
+      id: 13,
+      order_number: "2023080810055",
+      update_time: 1685548800000,
+      member_account: "ccaaf001",
+      modify_type: QUOTA_TYPE.Enums.ManualWithdraw,
+      currency: "MYR",
+      modify_reason: QUOTA_MODIFY_REASON.Enums.AbnormalCompensation,
+      modify_amount: 1200,
+      check_amount: 1200,
+      operator: "客服A",
+      remark: "進電反應額度異常"
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberQuota> = {
     code: 0,
     message: "",
     data: [],
