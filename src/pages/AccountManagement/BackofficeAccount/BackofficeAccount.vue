@@ -24,8 +24,8 @@
       </template>
       <template v-slot:body-cell-status="props">
         <q-td :props="props">
-          <q-btn v-if="props.row.accountStatus == 0" color="primary" :label="$t('menu.not_frozen')" size="12px" />
-          <q-btn size="12px" v-else color="grey" glossy :label="$t('menu.frozen')" />
+          <q-btn v-if="props.row.accountStatus == 0" color="primary" :label="$t('common.un_frozen')" size="12px" />
+          <q-btn size="12px" v-else color="grey" glossy :label="$t('common.un_frozen')" />
         </q-td>
       </template>
 
@@ -34,20 +34,21 @@
           <div class="action-area">
             <!-- <q-btn flat round v-if="props.row.authstatue == 0" icon="lock_outline" size="sm" /> -->
             <q-btn flat round @click="handleAuthenticate" icon="no_encryption" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.unlock") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.unlock") }}</q-tooltip>
             </q-btn>
             <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.edit") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.edit") }}</q-tooltip>
             </q-btn>
             <q-btn flat round @click="handleDelete" icon="delete" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.delete") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.delete") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.delete") }}</q-tooltip>
             </q-btn>
           </div>
         </q-td>
       </template>
     </table-shared>
 
-    <dialog-shared v-model="isOpen" :title="$t('menu.add_edit_account')">
+    <dialog-shared v-model="isOpen" :title="$t('table_header.add_edit_account')">
       <template #body>
         <form-shared :dialogForm="dialogForm">
           <template #activeDisabled="{ item }">
@@ -58,8 +59,8 @@
               v-model="item.value"
               toggle-color="primary"
               :options="[
-                { label: $t('menu.not_frozen'), value: 'not_frozen' },
-                { label: $t('menu.frozen'), value: 'frozen' }
+                { label: $t('common.un_frozen'), value: 'not_frozen' },
+                { label: $t('common.un_frozen'), value: 'frozen' }
               ]"
             />
           </template>
@@ -68,8 +69,8 @@
               v-model="item.value"
               toggle-color="primary"
               :options="[
-                { label: $t('menu.not_frozen'), value: 'not_frozen' },
-                { label: $t('menu.frozen'), value: 'frozen' }
+                { label: $t('common.un_frozen'), value: 'not_frozen' },
+                { label: $t('common.un_frozen'), value: 'frozen' }
               ]"
             />
           </template>
@@ -77,12 +78,12 @@
       </template>
     </dialog-shared>
 
-    <dialog-shared v-model="isDelete" :title="$t('menu.delete_account')">
+    <dialog-shared v-model="isDelete" :title="$t('table_header.delete_account')">
       <template #body>
         <div class="popup-area">
           <div class="body">
             <q-avatar icon="warning" color="red" text-color="white" size="lg" />
-            {{ $t("menu.delete_account_content") }}
+            {{ $t("table_header.delete_account_content") }}
           </div>
           <div class="footer">
             <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
@@ -92,12 +93,12 @@
       </template>
     </dialog-shared>
 
-    <dialog-shared v-model="isAuthenticate" :title="$t('menu.authenticate_account')">
+    <dialog-shared v-model="isAuthenticate" :title="$t('table_header.delete_account_content')">
       <template #body>
         <div class="popup-area">
           <div class="body">
             <q-avatar icon="lock" color="primary" text-color="white" size="lg" />
-            {{ $t("menu.authenticate_account_content") }}
+            {{ $t("table_header.delete_account_content_content") }}
           </div>
           <div class="footer">
             <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
@@ -145,7 +146,7 @@
           type: "password",
           value: "",
           get label() {
-            return t("menu.password")
+            return t("table_header.password")
           }
         },
         // {
@@ -153,8 +154,8 @@
         //     inputType: 'select',
         //     type: 'text',
         //     value: '',
-        //     label: t('menu.status'),
-        //     options: [t('menu.active'), t('menu.inactive'),]
+        //     label: t('table_header.status'),
+        //     options: [t('table_header.active'), t('table_header.inactive'),]
         // },
         // {
         //     key: 'account_management',
@@ -183,7 +184,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.active_disabled")
+            return t("table_header.active_disabled")
           }
         },
         {
@@ -192,7 +193,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.account_status")
+            return t("table_header.account_status")
           }
         },
         {
@@ -201,7 +202,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.two_factor_auth")
+            return t("table_header.two_factor_auth")
           }
         },
         {
@@ -219,7 +220,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.phone_number")
+            return t("table_header.phone_number")
           }
         },
         {
@@ -228,7 +229,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.email")
+            return t("table_header.email")
           }
         },
         {
@@ -237,7 +238,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.remark")
+            return t("dialog.remark")
           }
         }
       ])
@@ -285,7 +286,7 @@
         },
         {
           name: "regtime",
-          label: t("menu.created_date"),
+          label: t("table_header.created_date"),
           field: "regtime",
           sortable: false,
           align: "center"
@@ -299,14 +300,14 @@
         },
         {
           name: "permissionContent",
-          label: t("menu.permission_content"),
+          label: t("table_header.permission_content"),
           field: "permissionContent",
           sortable: false,
           align: "center"
         },
         {
           name: "accountStatus",
-          label: t("menu.active"),
+          label: t("table_header.active"),
           field: "accountStatus",
           sortable: false,
           align: "center",
@@ -314,7 +315,7 @@
         },
         {
           name: "status",
-          label: t("menu.status"),
+          label: t("table_header.status"),
           field: "status",
           sortable: false,
           align: "center",
@@ -322,7 +323,7 @@
         },
         {
           name: "actions",
-          label: t("menu.actions"),
+          label: t("table_header.actions"),
           field: "actions",
           sortable: false,
           align: "center",
@@ -340,14 +341,14 @@
         },
         {
           name: "active",
-          label: t("menu.active"),
+          label: t("table_header.active"),
           field: "active",
           align: "center",
           inputType: "text"
         },
         {
           name: "status",
-          label: t("menu.status"),
+          label: t("table_header.status"),
           field: "status",
           align: "center",
           inputType: "text"
@@ -369,14 +370,14 @@
         },
         {
           name: "phone_number",
-          label: t("menu.phone_number"),
+          label: t("table_header.phone_number"),
           field: "phone_number",
           align: "center",
           inputType: "text"
         },
         {
           name: "email",
-          label: t("menu.email"),
+          label: t("table_header.email"),
           field: "email",
           align: "center",
           inputType: "text"

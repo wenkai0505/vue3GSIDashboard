@@ -10,16 +10,16 @@
     </div> -->
 
     <div class="q-pb-sm">
-      <table-visits :title="t('menu.today_traffic_ranking')" :columns="columns1" />
+      <table-visits :title="t('table_header.today_traffic_ranking')" :columns="columns1" />
     </div>
     <div class="q-pb-sm">
-      <table-visits :title="t('menu.today_deposit_ranking')" :columns="columns2" />
+      <table-visits :title="t('table_header.today_deposit_ranking')" :columns="columns2" />
     </div>
     <div class="q-pb-sm">
-      <table-visits :title="t('menu.today_bet_ranking')" :columns="columns3" />
+      <table-visits :title="t('table_header.today_bet_ranking')" :columns="columns3" />
     </div>
     <div class="q-pb-sm">
-      <table-visits :title="t('menu.today_bet_ranking')" :columns="columns4" />
+      <table-visits :title="t('table_header.today_bet_ranking')" :columns="columns4" />
     </div>
   </q-page>
 </template>
@@ -54,21 +54,21 @@
         {
           name: "id",
           align: "left",
-          label: t("menu.site"),
+          label: t("table_header.site"),
           field: "id",
           sortable: true
         },
         {
           name: "user_name",
           align: "left",
-          label: t("menu.browse_quantity"),
+          label: t("table_header.browse_quantity"),
           field: "user_name",
           sortable: true
         },
         {
           name: "desc",
           required: true,
-          label: t("menu.login_quantity"),
+          label: t("table_header.login_quantity"),
           align: "left",
           field: (row: any) => row.name,
           sortable: true
@@ -76,7 +76,7 @@
         {
           name: "date",
           align: "left",
-          label: t("menu.bet_quantity"),
+          label: t("table_header.bet_quantity"),
           field: "date",
           sortable: true
         }
@@ -85,21 +85,21 @@
         {
           name: "id",
           align: "left",
-          label: t("menu.site"),
+          label: t("table_header.site"),
           field: "id",
           sortable: true
         },
         {
           name: "user_name",
           align: "left",
-          label: t("menu.deposit"),
+          label: t("table_header.deposit"),
           field: "user_name",
           sortable: true
         },
         {
           name: "desc",
           required: true,
-          label: t("menu.net_deposit"),
+          label: t("table_header.deposit"),
           align: "left",
           field: (row: any) => row.name,
           sortable: true
@@ -109,21 +109,21 @@
         {
           name: "id",
           align: "left",
-          label: t("menu.site"),
+          label: t("table_header.site"),
           field: "id",
           sortable: true
         },
         {
           name: "user_name",
           align: "left",
-          label: t("menu.bet_amount"),
+          label: t("table_header.bet_amount"),
           field: "user_name",
           sortable: true
         },
         {
           name: "desc",
           required: true,
-          label: t("menu.winlose"),
+          label: t("table_header.winlose"),
           align: "left",
           field: (row: any) => row.name,
           sortable: true
@@ -133,21 +133,21 @@
         {
           name: "id",
           align: "left",
-          label: t("menu.product"),
+          label: t("table_header.product"),
           field: "id",
           sortable: true
         },
         {
           name: "user_name",
           align: "left",
-          label: t("menu.bettors_quantity"),
+          label: t("table_header.bettors_quantity"),
           field: "user_name",
           sortable: true
         },
         {
           name: "desc",
           required: true,
-          label: t("menu.valid_bet"),
+          label: t("table_header.valid_bet"),
           align: "left",
           field: (row: any) => row.name,
           sortable: true
@@ -155,7 +155,7 @@
         {
           name: "date",
           align: "left",
-          label: t("menu.winlose"),
+          label: t("table_header.winlose"),
           field: "date",
           sortable: true
         }

@@ -34,7 +34,7 @@
                                                 <q-input></q-input>
                                             </q-item-section> -->
                       <q-item-section>
-                        {{ $t("menu.please_select") }}
+                        {{ $t("table_header.please_select") }}
                       </q-item-section>
                     </q-item>
                   </template>

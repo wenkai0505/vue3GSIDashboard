@@ -35,49 +35,49 @@
       const tableColumn = computed((): TableColumn[] => [
         {
           name: "product_type",
-          label: t("menu.product_type"),
+          label: t("table_header.product_type"),
           field: "product_type",
           sortable: false,
           align: "center"
         },
         {
           name: "product",
-          label: t("menu.product"),
+          label: t("table_header.product"),
           field: "product",
           sortable: false,
           align: "center"
         },
         {
           name: "game_code",
-          label: t("menu.game_code"),
+          label: t("table_header.game_code"),
           field: "game_code",
           sortable: false,
           align: "center"
         },
         {
           name: "chinese_simplified",
-          label: t("menu.chinese_simplified"),
+          label: t("table_header.chinese_simplified"),
           field: "chinese_simplified",
           sortable: false,
           align: "center"
         },
         {
           name: "chinese_traditional",
-          label: t("menu.chinese_traditional"),
+          label: t("table_header.chinese_traditional"),
           field: "chinese_traditional",
           sortable: false,
           align: "center"
         },
         {
           name: "english",
-          label: t("menu.english"),
+          label: t("table_header.english"),
           field: "english",
           sortable: false,
           align: "center"
         },
         {
           name: "personnel_switch",
-          label: t("menu.personnel_switch"),
+          label: t("table_header.personnel_switch"),
           field: "personnel_switch",
           sortable: false,
           align: "center",
@@ -88,7 +88,7 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "product_type",
-          label: t("menu.product_type"),
+          label: t("table_header.product_type"),
           field: "product_type",
           align: "center",
           inputType: "select",
@@ -96,7 +96,7 @@
         },
         {
           name: "product",
-          label: t("menu.product"),
+          label: t("table_header.product"),
           field: "product",
           align: "center",
           inputType: "select",
@@ -104,14 +104,14 @@
         },
         {
           name: "game_name",
-          label: t("menu.game_name"),
+          label: t("table_header.game_name"),
           field: "game_name",
           align: "center",
           inputType: "text"
         },
         {
           name: "keyword",
-          label: t("menu.keyword"),
+          label: t("table_header.keyword"),
           field: "keyword",
           align: "center",
           inputType: "text"

@@ -57,14 +57,14 @@
         },
         {
           name: "record",
-          label: t("menu.record"),
+          label: t("table_header.record"),
           field: "record",
           sortable: false,
           align: "center"
         },
         {
           name: "date",
-          label: t("menu.date"),
+          label: t("table_header.date"),
           field: "date",
           sortable: false,
           align: "center"
@@ -95,14 +95,14 @@
         },
         {
           name: "date",
-          label: t("menu.date"),
+          label: t("table_header.date"),
           field: "date",
           align: "center",
           inputType: "text"
         },
         {
           name: "keyword",
-          label: t("menu.keyword"),
+          label: t("table_header.keyword"),
           field: "keyword",
           align: "center",
           inputType: "text"

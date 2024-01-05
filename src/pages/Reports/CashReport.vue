@@ -36,35 +36,35 @@
       const tableColumn = computed((): TableColumn[] => [
         {
           name: "date",
-          label: t("menu.date"),
+          label: t("table_header.date"),
           field: "date",
           sortable: false,
           align: "center"
         },
         {
           name: "currency",
-          label: t("menu.currency"),
+          label: t("table_header.currency"),
           field: "currency",
           sortable: false,
           align: "center"
         },
         {
           name: "deposit_amount",
-          label: t("menu.deposit_amount"),
+          label: t("table_header.deposit_amount"),
           field: "deposit_amount",
           sortable: false,
           align: "center"
         },
         {
           name: "withdrawal_amount",
-          label: t("menu.withdrawal_amount"),
+          label: t("table_header.withdrawal_amount"),
           field: "withdrawal_amount",
           sortable: false,
           align: "center"
         },
         {
           name: "total_amount",
-          label: t("menu.total_amount"),
+          label: t("table_header.total_amount"),
           field: "total_amount",
           sortable: false,
           align: "center"
@@ -74,7 +74,7 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "masterAgent",
-          label: t("menu.master_agent"),
+          label: t("table_header.master_agent"),
           field: "masterAgent",
           align: "center",
           inputType: "select",
@@ -82,7 +82,7 @@
         },
         {
           name: "agent",
-          label: t("menu.agent"),
+          label: t("table_header.agent"),
           field: "agent",
           align: "center",
           inputType: "select",
@@ -90,7 +90,7 @@
         },
         {
           name: "currency",
-          label: t("menu.currency"),
+          label: t("table_header.currency"),
           field: "currency",
           align: "center",
           inputType: "select",
@@ -98,7 +98,7 @@
         },
         {
           name: "date",
-          label: t("menu.date"),
+          label: t("table_header.date"),
           field: "date",
           align: "center",
           inputType: "range"

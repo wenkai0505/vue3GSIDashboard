@@ -18,13 +18,13 @@
       <template #body-cell-actions="props">
         <div :props="props" class="action-area">
           <q-btn flat round icon="content_copy" size="sm">
-            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.copy") }}</q-tooltip>
+            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("table_header.copy") }}</q-tooltip>
           </q-btn>
           <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
-            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.edit") }}</q-tooltip>
+            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.edit") }}</q-tooltip>
           </q-btn>
           <q-btn flat round @click="handleDelete" icon="delete" size="sm">
-            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.delete") }}</q-tooltip>
+            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.delete") }}</q-tooltip>
           </q-btn>
         </div>
       </template>
@@ -36,12 +36,12 @@
       </template>
     </dialog-shared>
 
-    <dialog-shared v-model="isDelete" :title="$t('menu.delete_account')">
+    <dialog-shared v-model="isDelete" :title="$t('table_header.delete_account')">
       <template #body>
         <div class="popup-area">
           <div class="body">
             <q-avatar icon="warning" color="red" text-color="white" size="lg" />
-            {{ $t("menu.delete_account_content") }}
+            {{ $t("table_header.delete_account_content") }}
           </div>
           <div class="footer">
             <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
@@ -88,7 +88,7 @@
           inputType: "input",
           type: "text",
           value: "",
-          label: t("menu.remark")
+          label: t("dialog.remark")
         },
         {
           key: "account_management",
@@ -123,21 +123,21 @@
         },
         {
           name: "permission_content",
-          label: t("menu.permission_content"),
+          label: t("table_header.permission_content"),
           field: "permission_content",
           sortable: false,
           align: "center"
         },
         {
           name: "accountStatus",
-          label: t("menu.active"),
+          label: t("table_header.active"),
           field: "accountStatus",
           sortable: false,
           align: "center"
         },
         {
           name: "actions",
-          label: t("menu.actions"),
+          label: t("table_header.actions"),
           field: "actions",
           sortable: false,
           align: "center",
@@ -145,7 +145,7 @@
         },
         {
           name: "remark",
-          label: t("menu.remark"),
+          label: t("dialog.remark"),
           field: "remark",
           sortable: false,
           align: "center"

@@ -22,8 +22,8 @@
       </template>
       <template v-slot:body-cell-status="props">
         <q-td :props="props">
-          <q-btn v-if="props.row.accountStatus == 0" color="primary" :label="t('menu.not_frozen')" size="12px" />
-          <q-btn size="12px" v-else color="grey" glossy :label="t('menu.frozen')" />
+          <q-btn v-if="props.row.accountStatus == 0" color="primary" :label="t('common.un_frozen')" size="12px" />
+          <q-btn size="12px" v-else color="grey" glossy :label="t('common.un_frozen')" />
         </q-td>
       </template>
 
@@ -32,17 +32,17 @@
           <div class="action-area">
             <!-- <q-btn flat round v-if="props.row.authstatue == 0" icon="lock_outline" size="sm" /> -->
             <q-btn flat round @click="handleAuthenticate" icon="no_encryption" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.unlock") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.unlock") }}</q-tooltip>
             </q-btn>
             <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.edit") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.edit") }}</q-tooltip>
             </q-btn>
           </div>
         </q-td>
       </template>
     </table-shared>
 
-    <dialog-shared v-model="isOpen" :title="t('menu.add_edit_account')">
+    <dialog-shared v-model="isOpen" :title="t('table_header.add_edit_account')">
       <template #body>
         <form-shared :dialogForm="dialogForm">
           <template #activeDisabled="{ item }">
@@ -53,8 +53,8 @@
               v-model="item.value"
               toggle-color="primary"
               :options="[
-                { label: $t('menu.not_frozen'), value: 'not_frozen' },
-                { label: $t('menu.frozen'), value: 'frozen' }
+                { label: $t('common.un_frozen'), value: 'not_frozen' },
+                { label: $t('common.un_frozen'), value: 'frozen' }
               ]"
             />
           </template>
@@ -63,8 +63,8 @@
               v-model="item.value"
               toggle-color="primary"
               :options="[
-                { label: $t('menu.not_frozen'), value: 'not_frozen' },
-                { label: $t('menu.frozen'), value: 'frozen' }
+                { label: $t('common.un_frozen'), value: 'not_frozen' },
+                { label: $t('common.un_frozen'), value: 'frozen' }
               ]"
             />
           </template>
@@ -75,12 +75,12 @@
       </template>
     </dialog-shared>
 
-    <dialog-shared v-model="isAuthenticate" :title="$t('menu.authenticate_account')">
+    <dialog-shared v-model="isAuthenticate" :title="$t('table_header.delete_account_content')">
       <template #body>
         <div class="popup-area">
           <div class="body">
             <q-avatar icon="lock" color="primary" text-color="white" size="lg" />
-            {{ $t("menu.authenticate_account_content") }}
+            {{ $t("table_header.delete_account_content_content") }}
           </div>
           <div class="footer">
             <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
@@ -119,7 +119,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.master_agent_ID")
+            return t("table_header.master_agent_ID")
           }
         },
         {
@@ -128,7 +128,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.master_agent_name")
+            return t("table_header.master_agent_name")
           }
         },
         {
@@ -137,7 +137,7 @@
           type: "password",
           value: "",
           get label() {
-            return t("menu.password")
+            return t("table_header.password")
           }
         },
         {
@@ -146,7 +146,7 @@
           type: "password",
           value: "",
           get label() {
-            return t("menu.confirm_password")
+            return t("table_header.confirm_password")
           }
         },
 
@@ -156,7 +156,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.active_disabled")
+            return t("table_header.active_disabled")
           }
         },
         {
@@ -165,7 +165,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.account_status")
+            return t("table_header.account_status")
           }
         },
         {
@@ -174,7 +174,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.two_factor_auth")
+            return t("table_header.two_factor_auth")
           }
         },
         {
@@ -183,7 +183,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.master_agent_name")
+            return t("table_header.master_agent_name")
           }
         },
         {
@@ -192,7 +192,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.phone_number")
+            return t("table_header.phone_number")
           }
         },
         {
@@ -201,7 +201,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.email")
+            return t("table_header.email")
           }
         },
         {
@@ -210,7 +210,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.remark")
+            return t("dialog.remark")
           }
         },
         {
@@ -219,7 +219,7 @@
           type: "text",
           value: [],
           get label() {
-            return t("menu.currency")
+            return t("table_header.currency")
           },
           options: [
             {
@@ -238,7 +238,7 @@
           type: "text",
           value: [],
           get label() {
-            return t("menu.product_setting")
+            return t("table_header.product_setting")
           },
           options: [
             {
@@ -260,42 +260,42 @@
       const tableColumn = computed((): TableColumn[] => [
         {
           name: "masterAgentID",
-          label: t("menu.master_agent_ID"),
+          label: t("table_header.master_agent_ID"),
           field: "masterAgentID",
           sortable: false,
           align: "center"
         },
         {
           name: "masterAgentAccount",
-          label: t("menu.master_agent_account"),
+          label: t("table_header.master_agent_account"),
           field: "masterAgentAccount",
           sortable: false,
           align: "center"
         },
         {
           name: "masterAgentName",
-          label: t("menu.master_agent_name"),
+          label: t("table_header.master_agent_name"),
           field: "masterAgentName",
           sortable: false,
           align: "center"
         },
         {
           name: "contact",
-          label: t("menu.contact"),
+          label: t("table_header.contact"),
           field: "contact",
           sortable: false,
           align: "center"
         },
         {
           name: "date",
-          label: t("menu.created_on"),
+          label: t("table_header.created_on"),
           field: "date",
           sortable: false,
           align: "center"
         },
         {
           name: "accountStatus",
-          label: t("menu.active"),
+          label: t("table_header.active"),
           field: "accountStatus",
           sortable: false,
           align: "center",
@@ -303,7 +303,7 @@
         },
         {
           name: "status",
-          label: t("menu.status"),
+          label: t("table_header.status"),
           field: "status",
           sortable: false,
           align: "center",
@@ -311,7 +311,7 @@
         },
         {
           name: "actions",
-          label: t("menu.actions"),
+          label: t("table_header.actions"),
           field: "actions",
           sortable: false,
           align: "center",
@@ -322,7 +322,7 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "master_agent_account",
-          label: t("menu.master_agent_account"),
+          label: t("table_header.master_agent_account"),
           field: "master_agent_account",
           align: "center",
           inputType: "select",
@@ -330,7 +330,7 @@
         },
         {
           name: "status",
-          label: t("menu.active_disabled"),
+          label: t("table_header.active_disabled"),
           field: "status",
           align: "center",
           inputType: "select",
@@ -338,7 +338,7 @@
         },
         {
           name: "account_status",
-          label: t("menu.account_status"),
+          label: t("table_header.account_status"),
           field: "account_status",
           align: "center",
           inputType: "select",
@@ -346,21 +346,21 @@
         },
         {
           name: "master_agent_name",
-          label: t("menu.master_agent_name"),
+          label: t("table_header.master_agent_name"),
           field: "master_agent_name",
           align: "center",
           inputType: "text"
         },
         {
           name: "contact",
-          label: t("menu.contact"),
+          label: t("table_header.contact"),
           field: "contact",
           align: "center",
           inputType: "text"
         },
         {
           name: "email",
-          label: t("menu.email"),
+          label: t("table_header.email"),
           field: "email",
           align: "center",
           inputType: "text"
