@@ -124,6 +124,15 @@ export const routes = [
               breadcrumb: [{ name: "會員額度調整", i18nKey: "menu.member_quota", link: "/" }],
               icon: "insert_chart"
             }
+          },
+          {
+            path: "/MemberManagement/Tag",
+            name: "MemberTag",
+            component: () => import("pages/MemberManagement/MemberTag/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "會員標籤管理", i18nKey: "menu.member_tag_management", link: "/" }],
+              icon: "insert_chart"
+            }
           }
         ]
       },

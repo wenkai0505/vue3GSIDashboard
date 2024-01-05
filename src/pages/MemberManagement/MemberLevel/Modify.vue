@@ -88,7 +88,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useMemberAccount: true,
-    useMemberStatus: true,
+    useStatus: true,
     useMemberTag: true,
     useMemberLevel: true,
     useRecommender: true,

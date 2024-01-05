@@ -113,3 +113,13 @@ export type MemberQuotaItem = {
 }
 
 export type GetMemberQuota = MemberQuotaItem[]
+
+export type MemberTagItem = {
+  id: number
+  member_tag_type: number
+  name: string
+  status: number
+  remark: string
+}
+
+export type GetMemberTagList = MemberTagItem[]

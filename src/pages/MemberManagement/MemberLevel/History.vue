@@ -23,9 +23,7 @@
               </q-td>
 
               <!-- 會員層級 -->
-              <q-td key="member_level" :props="props">
-                {{ props.row.member_level }}
-              </q-td>
+              <q-td key="member_level" :props="props"> VIP {{ props.row.member_level }} </q-td>
 
               <!-- 異動方式 -->
               <q-td key="modify_type" :props="props">

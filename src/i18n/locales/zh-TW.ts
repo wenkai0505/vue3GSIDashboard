@@ -99,7 +99,7 @@ export default {
   },
   "query_params": {
     "member_account": "會員帳號",
-    "member_status": "啟/停用",
+    "status": "啟/停用",
     "member_frozen_status": "狀態",
     "recommender": "推薦人",
     "email": "Email",
@@ -110,7 +110,9 @@ export default {
     "quota_type": "調整類型",
     "order_number": "單號",
     "modify_time": "異動時間",
-    "modify_reason": "異動原因"
+    "modify_reason": "異動原因",
+    "name": "名稱",
+    "member_tag_type": "標籤類型"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -163,6 +165,9 @@ export default {
     "modify_amount": "異動金額",
     "check_amount": "稽核",
     "remark": "備註",
+    "id": "NO.",
+    "tag_type": "標籤類型",
+    "tag_name": "標籤名稱",
     "settle_cycle": "結算週期",
     "level_up_count": "晉級禮金人數",
     "birthday_count": "生日禮金人數",
@@ -283,5 +288,12 @@ export default {
   "reward_type": {
     "auto": "自動派發",
     "manual": "手動派發"
+  },
+  "member_tag_type": {
+    "deposit": "入款標籤",
+    "withdraw": "出款標籤",
+    "betting": "投注標籤",
+    "promotion": "優惠標籤",
+    "other": "其他"
   }
 };

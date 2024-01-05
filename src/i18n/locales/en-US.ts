@@ -99,7 +99,7 @@ export default {
   },
   "query_params": {
     "member_account": "Member account",
-    "member_status": "Enable/Disable",
+    "status": "Enable/Disable",
     "member_frozen_status": "Status",
     "recommender": "Recommender",
     "email": "Email",
@@ -110,7 +110,9 @@ export default {
     "quota_type": "Type",
     "order_number": "Order number",
     "modify_time": "Update time",
-    "modify_reason": "Update reason"
+    "modify_reason": "Update reason",
+    "name": "Name",
+    "member_tag_type": "Tag type"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -163,6 +165,9 @@ export default {
     "modify_amount": "Modified amont",
     "check_amount": "Check",
     "remark": "Remark",
+    "id": "NO.",
+    "tag_type": "Tag type",
+    "tag_name": "Tag name",
     "settle_cycle": "Settle cycle",
     "level_up_count": "Number of Level up",
     "birthday_count": "Number of birthday",
@@ -283,5 +288,12 @@ export default {
   "reward_type": {
     "auto": "Auto",
     "manual": "Manual"
+  },
+  "member_tag_type": {
+    "deposit": "deposit tag",
+    "withdraw": "withdraw tag",
+    "betting": "betting tag",
+    "promotion": "promotion tag",
+    "other": "other tag"
   }
 };

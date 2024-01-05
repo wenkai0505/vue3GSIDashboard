@@ -56,3 +56,11 @@ export type GetMemberQuota = BaseRequest & {
   page: number
   perPage: number
 }
+
+export type GetMemberTagList = BaseRequest & {
+  member_tag_type?: number
+  status?: number
+  name?: string
+  page: number
+  perPage: number
+}

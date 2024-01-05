@@ -1,7 +1,17 @@
 import { defineStore } from "pinia"
 import { reactive } from "vue"
+import * as Constants from "@/utils/constants"
 
 export const useQueryStore = defineStore("queryStore", () => {
+  /**
+   * 暫時用來產假 enum 資料
+   * @param enums
+   * @returns <enums>[]
+   */
+  function genEnumToArray(enums) {
+    return Object.values(enums).filter((v) => !isNaN(Number(v)))
+  }
+
   const memberTag = reactive<{ list: number[] }>({
     list: []
   })
@@ -10,9 +20,23 @@ export const useQueryStore = defineStore("queryStore", () => {
     // 先重置清單
     memberTag.list.length = 0
 
-    // 之後改成撈api取得標籤列表
+    // 之後改成撈api取得會員標籤列表
     ;[1, 2, 3, 4, 5, 6].forEach((i) => {
       memberTag.list.push(i)
+    })
+  }
+
+  const memberTagType = reactive<{ list: number[] }>({
+    list: []
+  })
+
+  const getMemberTagType = () => {
+    // 先重置清單
+    memberTagType.list.length = 0
+
+    // 之後改成撈api取得會員標籤類型列表
+    genEnumToArray(Constants.MEMBER_TAG_TYPE.Enums).forEach((i) => {
+      memberTagType.list.push(i)
     })
   }
 
@@ -25,7 +49,7 @@ export const useQueryStore = defineStore("queryStore", () => {
     memberLevel.list.length = 0
 
     // 之後改成撈api取得會員層級列表
-    ;[1, 2, 3, 4, 5, 6].forEach((i) => {
+    genEnumToArray(Constants.MEMBER_LEVEL.Enums).forEach((i) => {
       memberLevel.list.push(i)
     })
   }
@@ -53,7 +77,7 @@ export const useQueryStore = defineStore("queryStore", () => {
     quotaTypeList.list.length = 0
 
     // 之後改成撈api取得額度調整類型的清單
-    ;[0, 1, 2, 3, 4].forEach((i) => {
+    genEnumToArray(Constants.QUOTA_TYPE.Enums).forEach((i) => {
       quotaTypeList.list.push(i)
     })
   }
@@ -67,7 +91,7 @@ export const useQueryStore = defineStore("queryStore", () => {
     quotaModifyReasonList.list.length = 0
 
     // 之後改成撈api取得額度調整類型的清單
-    ;[1, 2, 3, 4].forEach((i) => {
+    genEnumToArray(Constants.QUOTA_MODIFY_REASON.Enums).forEach((i) => {
       quotaModifyReasonList.list.push(i)
     })
   }
@@ -75,6 +99,8 @@ export const useQueryStore = defineStore("queryStore", () => {
   return {
     memberTag,
     getMemberTag,
+    memberTagType,
+    getMemberTagType,
     memberLevel,
     getMemberLevel,
     currencyList,

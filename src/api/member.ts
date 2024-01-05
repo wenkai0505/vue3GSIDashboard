@@ -1,7 +1,15 @@
 import AdminRequest from "../utils/adminRequest"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { MEMBER_LEVEL, MEMBER_LEVEL_MODIFY_TYPE, REWARD_TYPE, QUOTA_TYPE, QUOTA_MODIFY_REASON } from "@/utils/constants"
+import {
+  STATUS,
+  MEMBER_LEVEL,
+  MEMBER_LEVEL_MODIFY_TYPE,
+  REWARD_TYPE,
+  QUOTA_TYPE,
+  QUOTA_MODIFY_REASON,
+  MEMBER_TAG_TYPE
+} from "@/utils/constants"
 
 export const getMemberList = async (params: Request.GetMemberList) => {
   console.log("get member list payload:")
@@ -557,6 +565,74 @@ export const getMemberQuota = async (params: Request.GetMemberQuota) => {
   ]
 
   const fakeRes: Response.BaseResponse<Response.GetMemberQuota> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getMemberTagList = async (params: Request.GetMemberTagList) => {
+  const { page, perPage } = params
+
+  let fakeList: Response.GetMemberTagList = [
+    {
+      id: 1,
+      member_tag_type: MEMBER_TAG_TYPE.Enums.Deposit,
+      name: "禁止入款",
+      status: STATUS.Enums.Enable,
+      remark: "系統預設"
+    },
+    {
+      id: 2,
+      member_tag_type: MEMBER_TAG_TYPE.Enums.Withdraw,
+      name: "禁止出款",
+      status: STATUS.Enums.Disable,
+      remark: "系統預設"
+    },
+    {
+      id: 3,
+      member_tag_type: MEMBER_TAG_TYPE.Enums.Promotion,
+      name: "禁止派發優惠",
+      status: STATUS.Enums.Enable,
+      remark: "系統預設"
+    },
+    {
+      id: 4,
+      member_tag_type: MEMBER_TAG_TYPE.Enums.Betting,
+      name: "疑似惡意玩家",
+      status: STATUS.Enums.Enable,
+      remark: "系統預設"
+    },
+    {
+      id: 5,
+      member_tag_type: MEMBER_TAG_TYPE.Enums.Other,
+      name: "自訂內容",
+      status: STATUS.Enums.Disable,
+      remark: "自訂內容"
+    },
+    {
+      id: 6,
+      member_tag_type: MEMBER_TAG_TYPE.Enums.Other,
+      name: "自訂內容",
+      status: STATUS.Enums.Enable,
+      remark: "自訂內容"
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberTagList> = {
     code: 0,
     message: "",
     data: [],

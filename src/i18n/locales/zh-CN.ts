@@ -99,7 +99,7 @@ export default {
   },
   "query_params": {
     "member_account": "会员帐号",
-    "member_status": "启/停用",
+    "status": "启/停用",
     "member_frozen_status": "状态",
     "recommender": "推荐人",
     "email": "Email",
@@ -110,7 +110,9 @@ export default {
     "quota_type": "调整类型",
     "order_number": "单号",
     "modify_time": "异动时间",
-    "modify_reason": "异动原因"
+    "modify_reason": "异动原因",
+    "name": "名称",
+    "member_tag_type": "标签类型"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -163,6 +165,9 @@ export default {
     "modify_amount": "异动金额",
     "check_amount": "稽核",
     "remark": "备注",
+    "id": "NO.",
+    "tag_type": "标签类型",
+    "tag_name": "标签名称",
     "settle_cycle": "结算周期",
     "level_up_count": "晋级礼金人数",
     "birthday_count": "生日礼金人数",
@@ -283,5 +288,12 @@ export default {
   "reward_type": {
     "auto": "自动派发",
     "manual": "手动派发"
+  },
+  "member_tag_type": {
+    "deposit": "入款标签",
+    "withdraw": "出款标签",
+    "betting": "投注标签",
+    "promotion": "优惠标签",
+    "other": "其他"
   }
 };
