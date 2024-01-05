@@ -49,21 +49,21 @@
         return this.icon_position === "left"
           ? [
               {
-                title: t("menu.today_bet"),
+                title: t("table_header.today_bet"),
                 icon: "bar_chart",
                 value: "200",
                 color1: "#5064b5",
                 color2: "#3e51b5"
               },
               {
-                title: t("menu.today_winlose"),
+                title: t("table_header.today_winlose"),
                 icon: "bar_chart",
                 value: "500",
                 color1: "#f37169",
                 color2: "#f34636"
               },
               {
-                title: t("menu.yesterday_bet"),
+                title: t("table_header.yesterday_bet"),
                 icon: "bar_chart",
                 value: "50",
                 color1: "#ea6a7f",

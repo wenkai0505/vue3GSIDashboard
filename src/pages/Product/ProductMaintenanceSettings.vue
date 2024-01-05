@@ -64,35 +64,35 @@
         {
           name: "category",
           align: "center",
-          label: t("menu.product_type"),
+          label: t("table_header.product_type"),
           field: "category",
           sortable: true
         },
         {
           name: "name",
           align: "center",
-          label: t("menu.product"),
+          label: t("table_header.product"),
           field: "name",
           sortable: true
         },
         {
           name: "activated_quantity",
           align: "center",
-          label: t("menu.activated_quantity"),
+          label: t("table_header.activated_quantity"),
           field: "activated_quantity",
           sortable: true
         },
         {
           name: "status",
           align: "center",
-          label: t("menu.status"),
+          label: t("table_header.status"),
           field: "status",
           sortable: true
         },
         {
           name: "maintainence_period",
           align: "center",
-          label: t("menu.maintenance_period"),
+          label: t("table_header.maintenance_period"),
           field: "maintenance_period",
           sortable: true,
           inputType: "date",
@@ -102,7 +102,7 @@
         {
           name: "actions",
           align: "center",
-          label: t("menu.actions"),
+          label: t("table_header.actions"),
           field: "actions",
           sortable: false,
           dataType: "custom"
@@ -113,7 +113,7 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "product_type",
-          label: t("menu.product_type"),
+          label: t("table_header.product_type"),
           field: "product_type",
           align: "center",
           inputType: "select",
@@ -121,7 +121,7 @@
         },
         {
           name: "product",
-          label: t("menu.product"),
+          label: t("table_header.product"),
           field: "product",
           align: "center",
           inputType: "select",
@@ -129,7 +129,7 @@
         },
         {
           name: "keyword",
-          label: t("menu.keyword"),
+          label: t("table_header.keyword"),
           field: "keyword",
           align: "center",
           inputType: "text"

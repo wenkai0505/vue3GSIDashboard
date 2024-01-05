@@ -21,14 +21,14 @@
         <q-td :props="props">
           <div class="action-area">
             <q-btn flat round icon="edit" size="sm" @click="handleEdit(tableData)">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.edit") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.edit") }}</q-tooltip>
             </q-btn>
           </div>
         </q-td>
       </template>
     </table-shared>
 
-    <dialog-shared v-model="isOpen" :title="$t('menu.add_edit_account')">
+    <dialog-shared v-model="isOpen" :title="$t('table_header.add_edit_account')">
       <template #body>
         <form-shared :dialogForm="dialogForm">
           <template #activeDisabled="{ item }">
@@ -67,7 +67,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.type")
+            return t("table_header.type")
           }
         },
         {
@@ -76,7 +76,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.announcement_target")
+            return t("table_header.announcement_target")
           },
           options: [
             {
@@ -95,7 +95,7 @@
           type: "date",
           value: "",
           get label() {
-            return t("menu.announcement_date")
+            return t("table_header.announcement_date")
           }
         },
         {
@@ -104,7 +104,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.active_disabled")
+            return t("table_header.active_disabled")
           }
         },
         {
@@ -113,7 +113,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.remark")
+            return t("dialog.remark")
           }
         }
       ])
@@ -138,14 +138,14 @@
       }
 
       const tableColumn = computed((): TableColumn[] => [
-        { name: "id", label: t("menu.sequence"), field: "id", sortable: true, align: "left" },
-        { name: "Type", label: t("menu.type"), field: "Type", sortable: true, align: "left" },
-        { name: "Object", label: t("menu.announcement_target"), field: "Object", sortable: true, align: "left" },
-        { name: "Title", label: t("menu.title"), field: "Title", sortable: false, align: "center" },
-        { name: "Content", label: t("menu.content"), field: "Content", sortable: false, align: "center" },
+        { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
+        { name: "Type", label: t("table_header.type"), field: "Type", sortable: true, align: "left" },
+        { name: "Object", label: t("table_header.announcement_target"), field: "Object", sortable: true, align: "left" },
+        { name: "Title", label: t("table_header.title"), field: "Title", sortable: false, align: "center" },
+        { name: "Content", label: t("table_header.content"), field: "Content", sortable: false, align: "center" },
         {
           name: "Time",
-          label: t("menu.announcement_time"),
+          label: t("table_header.announcement_time"),
           field: "Time",
           sortable: false,
           align: "center",
@@ -153,14 +153,14 @@
         },
         {
           name: "Enable_disable",
-          label: t("menu.active_disabled"),
+          label: t("table_header.active_disabled"),
           field: "Enable_disable",
           sortable: false,
           align: "center"
         },
         {
           name: "action",
-          label: t("menu.action"),
+          label: t("table_header.action"),
           field: "action",
           sortable: false,
           align: "center",
@@ -171,7 +171,7 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "type",
-          label: t("menu.type"),
+          label: t("table_header.type"),
           field: "type",
           align: "center",
           inputType: "select",
@@ -179,7 +179,7 @@
         },
         {
           name: "announcement_target",
-          label: t("menu.announcement_target"),
+          label: t("table_header.announcement_target"),
           field: "announcement_target",
           align: "center",
           inputType: "select",
@@ -187,14 +187,14 @@
         },
         {
           name: "keyword",
-          label: t("menu.keyword"),
+          label: t("table_header.keyword"),
           field: "keyword",
           align: "center",
           inputType: "text"
         },
         {
           name: "status",
-          label: t("menu.active_disabled"),
+          label: t("table_header.active_disabled"),
           field: "status",
           align: "center",
           inputType: "text"

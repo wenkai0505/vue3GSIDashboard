@@ -20,14 +20,14 @@
         <q-td :props="props">
           <div class="action-area">
             <q-btn flat round icon="edit" size="sm" @click="handleEdit(tableData)">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("menu.edit") }}</q-tooltip>
+              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.edit") }}</q-tooltip>
             </q-btn>
           </div>
         </q-td>
       </template>
     </table-shared>
 
-    <dialog-shared v-model="isOpen" :title="$t('menu.add_edit_account')">
+    <dialog-shared v-model="isOpen" :title="$t('table_header.add_edit_account')">
       <template #body>
         <form-shared :dialogForm="dialogForm">
           <template #activeDisabled="{ item }">
@@ -66,7 +66,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.payer_name")
+            return t("table_header.payer_name")
           }
         },
         {
@@ -75,7 +75,7 @@
           type: "password",
           value: "",
           get label() {
-            return t("menu.password")
+            return t("table_header.password")
           }
         },
         {
@@ -84,7 +84,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.active_disabled")
+            return t("table_header.active_disabled")
           }
         },
         {
@@ -93,18 +93,18 @@
           type: "text",
           value: [],
           get label() {
-            return t("menu.services")
+            return t("table_header.services")
           },
           options: [
             {
               get label() {
-                return t("menu.deposit")
+                return t("table_header.deposit")
               },
               value: "deposit"
             },
             {
               get label() {
-                return t("menu.withdrawal")
+                return t("table_header.withdrawal")
               },
               value: "withdrawal"
             }
@@ -116,18 +116,18 @@
           type: "text",
           value: [],
           get label() {
-            return t("menu.fund_method")
+            return t("table_header.deposit_number")
           },
           options: [
             {
               get label() {
-                return t("menu.deposit")
+                return t("table_header.deposit")
               },
               value: "deposit"
             },
             {
               get label() {
-                return t("menu.withdrawal")
+                return t("table_header.withdrawal")
               },
               value: "withdrawal"
             }
@@ -139,7 +139,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.currency")
+            return t("table_header.currency")
           },
           options: [
             {
@@ -158,7 +158,7 @@
           type: "text",
           value: "",
           get label() {
-            return t("menu.remark")
+            return t("dialog.remark")
           }
         }
       ])
@@ -192,49 +192,49 @@
         },
         {
           name: "name",
-          label: t("menu.payer_name"),
+          label: t("table_header.payer_name"),
           field: "name",
           sortable: false,
           align: "center"
         },
         {
           name: "method",
-          label: t("menu.fund_method"),
+          label: t("table_header.deposit_number"),
           field: "method",
           sortable: false,
           align: "center"
         },
         {
           name: "currency",
-          label: t("menu.currency"),
+          label: t("table_header.currency"),
           field: "currency",
           sortable: false,
           align: "center"
         },
         {
           name: "service",
-          label: t("menu.services"),
+          label: t("table_header.services"),
           field: "service",
           sortable: false,
           align: "center"
         },
         {
           name: "count",
-          label: t("menu.activate_master_agent"),
+          label: t("table_header.activate_master_agent"),
           field: "count",
           sortable: false,
           align: "center"
         },
         {
           name: "status",
-          label: t("menu.active_disabled"),
+          label: t("table_header.active_disabled"),
           field: "status",
           sortable: false,
           align: "center"
         },
         {
           name: "actions",
-          label: t("menu.action"),
+          label: t("table_header.action"),
           field: "actions",
           sortable: false,
           align: "center",
@@ -246,14 +246,14 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "payer_name",
-          label: t("menu.payer_name"),
+          label: t("table_header.payer_name"),
           field: "payer_name",
           align: "center",
           inputType: "text"
         },
         {
           name: "fund_method",
-          label: t("menu.fund_method"),
+          label: t("table_header.deposit_number"),
           field: "fund_method",
           align: "center",
           inputType: "select",
@@ -261,35 +261,35 @@
         },
         {
           name: "name",
-          label: t("menu.currency"),
+          label: t("table_header.currency"),
           field: "keyword",
           align: "center",
           inputType: "text"
         },
         {
           name: "contact",
-          label: t("menu.services"),
+          label: t("table_header.services"),
           field: "contact",
           align: "center",
           inputType: "text"
         },
         {
           name: "contact",
-          label: t("menu.master_agent"),
+          label: t("table_header.master_agent"),
           field: "contact",
           align: "center",
           inputType: "text"
         },
         {
           name: "contact",
-          label: t("menu.agent"),
+          label: t("table_header.agent"),
           field: "contact",
           align: "center",
           inputType: "text"
         },
         {
           name: "contact",
-          label: t("menu.active_disabled"),
+          label: t("table_header.active_disabled"),
           field: "contact",
           align: "center",
           inputType: "text"

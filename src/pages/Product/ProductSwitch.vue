@@ -49,7 +49,7 @@
         },
         {
           name: "product_type",
-          label: t("menu.product_type"),
+          label: t("table_header.product_type"),
           field: "product_type",
           sortable: false,
           align: "center",
@@ -60,7 +60,7 @@
         },
         {
           name: "product",
-          label: t("menu.product"),
+          label: t("table_header.product"),
           field: "product",
           sortable: false,
           align: "center",
@@ -71,14 +71,14 @@
         },
         {
           name: "activated_quantity",
-          label: t("menu.activated_quantity"),
+          label: t("table_header.activated_quantity"),
           field: "activated_quantity",
           sortable: false,
           align: "center"
         },
         {
           name: "personnel_switch",
-          label: t("menu.personnel_switch"),
+          label: t("table_header.personnel_switch"),
           field: "personnel_switch",
           sortable: false,
           align: "center",
@@ -86,7 +86,7 @@
         },
         {
           name: "route_switch",
-          label: t("menu.route_switch"),
+          label: t("table_header.route_switch"),
           field: "route_switch",
           sortable: false,
           align: "center",
@@ -97,7 +97,7 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "product_type",
-          label: t("menu.product_type"),
+          label: t("table_header.product_type"),
           field: "product_type",
           align: "center",
           inputType: "select",
@@ -105,7 +105,7 @@
         },
         {
           name: "product",
-          label: t("menu.product"),
+          label: t("table_header.product"),
           field: "product",
           align: "center",
           inputType: "select",
@@ -113,7 +113,7 @@
         },
         {
           name: "keyword",
-          label: t("menu.keyword"),
+          label: t("table_header.keyword"),
           field: "keyword",
           align: "center",
           inputType: "text"

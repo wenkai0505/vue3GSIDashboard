@@ -36,112 +36,112 @@
       const tableColumn = computed((): TableColumn[] => [
         {
           name: "withdrawal_number",
-          label: t("menu.withdrawal_number"),
+          label: t("table_header.withdrawal_number"),
           field: "withdrawal_number",
           sortable: false,
           align: "center"
         },
         {
           name: "master_agent_account",
-          label: t("menu.master_agent_account"),
+          label: t("table_header.master_agent_account"),
           field: "master_agent_account",
           sortable: false,
           align: "center"
         },
         {
           name: "master_agent_name",
-          label: t("menu.master_agent_name"),
+          label: t("table_header.master_agent_name"),
           field: "master_agent_name",
           sortable: false,
           align: "center"
         },
         {
           name: "agent_account",
-          label: t("menu.agent_account"),
+          label: t("table_header.agent_account"),
           field: "agent_account",
           sortable: false,
           align: "center"
         },
         {
           name: "agent_name",
-          label: t("menu.agent_name"),
+          label: t("table_header.agent_name"),
           field: "agent_name",
           sortable: false,
           align: "center"
         },
         {
           name: "member_account",
-          label: t("menu.member_account"),
+          label: t("table_header.member_account"),
           field: "member_account",
           sortable: false,
           align: "center"
         },
         {
           name: "date",
-          label: t("menu.date"),
+          label: t("table_header.date"),
           field: "date",
           sortable: false,
           align: "center"
         },
         {
           name: "currency",
-          label: t("menu.currency"),
+          label: t("table_header.currency"),
           field: "currency",
           sortable: false,
           align: "center"
         },
         {
           name: "payment_provider",
-          label: t("menu.payment_provider"),
+          label: t("table_header.payment_provider"),
           field: "payment_provider",
           sortable: false,
           align: "center"
         },
         {
           name: "payment_method",
-          label: t("menu.payment_method"),
+          label: t("table_header.payment_method"),
           field: "payment_method",
           sortable: false,
           align: "center"
         },
         {
           name: "withdrawal_amount",
-          label: t("menu.withdrawal_amount"),
+          label: t("table_header.withdrawal_amount"),
           field: "withdrawal_amount",
           sortable: false,
           align: "center"
         },
         {
           name: "deduct_amount",
-          label: t("menu.deduct_amount"),
+          label: t("table_header.deduct_amount"),
           field: "deduct_amount",
           sortable: false,
           align: "center"
         },
         {
           name: "total_amount",
-          label: t("menu.total_amount"),
+          label: t("table_header.total_amount"),
           field: "total_amount",
           sortable: false,
           align: "center"
         },
         {
           name: "real_withdrawal_amount",
-          label: t("menu.withdrawal_amount"),
+          label: t("table_header.withdrawal_amount"),
           field: "real_withdrawal_amount",
           sortable: false,
           align: "center"
         },
         {
           name: "withdrawal_status",
-          label: t("menu.withdrawal_status"),
+          label: t("table_header.withdrawal_status"),
           field: "withdrawal_status",
           sortable: false,
           align: "center"
         },
         {
           name: "date",
-          label: t("menu.date"),
+          label: t("table_header.date"),
           field: "date",
           sortable: false,
           align: "center"
@@ -151,7 +151,7 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "masterAgent",
-          label: t("menu.master_agent"),
+          label: t("table_header.master_agent"),
           field: "masterAgent",
           align: "center",
           inputType: "select",
@@ -159,7 +159,7 @@
         },
         {
           name: "agent",
-          label: t("menu.agent"),
+          label: t("table_header.agent"),
           field: "agent",
           align: "center",
           inputType: "select",
@@ -167,7 +167,7 @@
         },
         {
           name: "currency",
-          label: t("menu.currency"),
+          label: t("table_header.currency"),
           field: "currency",
           align: "center",
           inputType: "select",
@@ -175,7 +175,7 @@
         },
         {
           name: "withdrawalMethod",
-          label: t("menu.withdrawal_method"),
+          label: t("table_header.withdrawal_method"),
           field: "withdrawalMethod",
           align: "center",
           inputType: "select",
@@ -183,21 +183,21 @@
         },
         {
           name: "withdrawalNumber",
-          label: t("menu.withdrawal_number"),
+          label: t("table_header.withdrawal_number"),
           field: "withdrawalNumber",
           align: "center",
           inputType: "text"
         },
         {
           name: "memberAccount",
-          label: t("menu.member_account"),
+          label: t("table_header.member_account"),
           field: "memberAccount",
           align: "center",
           inputType: "text"
         },
         {
           name: "approvalStatus",
-          label: t("menu.approval_status"),
+          label: t("table_header.approval_status"),
           field: "approvalStatus",
           align: "center",
           inputType: "select",
@@ -205,7 +205,7 @@
         },
         {
           name: "date",
-          label: t("menu.date"),
+          label: t("table_header.date"),
           field: "date",
           align: "center",
           inputType: "range"

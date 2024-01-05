@@ -43,56 +43,56 @@
       const tableColumn = computed((): TableColumn[] => [
         {
           name: "date",
-          label: t("menu.date"),
+          label: t("table_header.date"),
           field: "date",
           sortable: false,
           align: "center"
         },
         {
           name: "online_count",
-          label: t("menu.browse_quantity"),
+          label: t("table_header.browse_quantity"),
           field: "online_count",
           sortable: false,
           align: "center"
         },
         {
           name: "register_count",
-          label: t("menu.register_quantity"),
+          label: t("table_header.register_quantity"),
           field: "register_count",
           sortable: false,
           align: "center"
         },
         {
           name: "login_count",
-          label: t("menu.login_quantity"),
+          label: t("table_header.login_quantity"),
           field: "login_count",
           sortable: false,
           align: "center"
         },
         {
           name: "pc_login_count",
-          label: t("menu.pc_login"),
+          label: t("table_header.pc_login"),
           field: "pc_login_count",
           sortable: false,
           align: "center"
         },
         {
           name: "android_login_count",
-          label: t("menu.android_login"),
+          label: t("table_header.android_login"),
           field: "android_login_count",
           sortable: false,
           align: "center"
         },
         {
           name: "ios_login_count",
-          label: t("menu.ios_login"),
+          label: t("table_header.ios_login"),
           field: "ios_login_count",
           sortable: false,
           align: "center"
         },
         {
           name: "h5_login_count",
-          label: t("menu.h5_login"),
+          label: t("table_header.h5_login"),
           field: "h5_login_count",
           sortable: false,
           align: "center"
@@ -102,7 +102,7 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "agent",
-          label: t("menu.agent"),
+          label: t("table_header.agent"),
           field: "agent",
           align: "center",
           inputType: "select",
@@ -110,7 +110,7 @@
         },
         {
           name: "date",
-          label: t("menu.date"),
+          label: t("table_header.date"),
           field: "date",
           align: "center",
           inputType: "range"

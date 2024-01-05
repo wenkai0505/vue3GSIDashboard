@@ -36,70 +36,70 @@
       const tableColumn = computed((): TableColumn[] => [
         {
           name: "product",
-          label: t("menu.product"),
+          label: t("table_header.product"),
           field: "product",
           sortable: false,
           align: "center"
         },
         {
           name: "currency",
-          label: t("menu.currency"),
+          label: t("table_header.currency"),
           field: "currency",
           sortable: false,
           align: "center"
         },
         {
           name: "bet_people_count",
-          label: t("menu.bet_quantity"),
+          label: t("table_header.bet_quantity"),
           field: "bet_people_count",
           sortable: false,
           align: "center"
         },
         {
           name: "order_amount",
-          label: t("menu.order_amount"),
+          label: t("table_header.order_amount"),
           field: "order_amount",
           sortable: false,
           align: "center"
         },
         {
           name: "jackpot_amount",
-          label: t("menu.jackpot_amount"),
+          label: t("table_header.jackpot_amount"),
           field: "jackpot_count",
           sortable: false,
           align: "center"
         },
         {
           name: "bet_amount",
-          label: t("menu.bet_amount"),
+          label: t("table_header.bet_amount"),
           field: "bet_amount",
           sortable: false,
           align: "center"
         },
         {
           name: "valid_bet_amount",
-          label: t("menu.valid_bet"),
+          label: t("table_header.valid_bet"),
           field: "valid_bet_amount",
           sortable: false,
           align: "center"
         },
         {
           name: "winlose_amount",
-          label: t("menu.winlose_amount"),
+          label: t("table_header.winlose_amount"),
           field: "winlose_amount",
           sortable: false,
           align: "center"
         },
         {
           name: "winrate_count",
-          label: t("menu.winrate_count"),
+          label: t("table_header.winrate_count"),
           field: "winrate_count",
           sortable: false,
           align: "center"
         },
         {
           name: "event_amount",
-          label: t("menu.event_amount"),
+          label: t("table_header.event_amount"),
           field: "event_amount",
           sortable: false,
           align: "center"
@@ -109,7 +109,7 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "masterAgent",
-          label: t("menu.master_agent"),
+          label: t("table_header.master_agent"),
           field: "masterAgent",
           align: "center",
           inputType: "select",
@@ -117,7 +117,7 @@
         },
         {
           name: "agent",
-          label: t("menu.agent"),
+          label: t("table_header.agent"),
           field: "agent",
           align: "center",
           inputType: "select",
@@ -125,7 +125,7 @@
         },
         {
           name: "currency",
-          label: t("menu.currency"),
+          label: t("table_header.currency"),
           field: "currency",
           align: "center",
           inputType: "select",
@@ -133,7 +133,7 @@
         },
         {
           name: "product_type",
-          label: t("menu.product_type"),
+          label: t("table_header.product_type"),
           field: "product_type",
           align: "center",
           inputType: "select",
@@ -141,7 +141,7 @@
         },
         {
           name: "product",
-          label: t("menu.product"),
+          label: t("table_header.product"),
           field: "product",
           align: "center",
           inputType: "select",
@@ -149,7 +149,7 @@
         },
         {
           name: "date",
-          label: t("menu.date"),
+          label: t("table_header.date"),
           field: "date",
           align: "center",
           inputType: "range"

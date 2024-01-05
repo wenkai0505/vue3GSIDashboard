@@ -24,7 +24,7 @@
             @mouseleave="hoverStates[props.row.id] = false"
           >
             <q-btn v-if="hoverStates[props.row.id]" color="green">
-              {{ $t("menu.access_agent_site") }}
+              {{ $t("table_header.access_agent_site") }}
             </q-btn>
             <q-btn v-else color="green" icon="forward"> </q-btn>
           </div>
@@ -78,23 +78,23 @@
         {
           name: "master_agent_name",
           align: "center",
-          label: t("menu.master_agent_name"),
+          label: t("table_header.master_agent_name"),
           field: "master_agent_name",
           sortable: true
         },
         {
           name: "agent_account",
           align: "center",
-          label: t("menu.agent_account"),
+          label: t("table_header.agent_account"),
           field: "agent_account",
           sortable: true
         },
-        { name: "agent_name", align: "center", label: t("menu.agent_name"), field: "agent_name", sortable: true },
-        { name: "website_name", align: "center", label: t("menu.website_name"), field: "website_name", sortable: true },
+        { name: "agent_name", align: "center", label: t("table_header.agent_name"), field: "agent_name", sortable: true },
+        { name: "website_name", align: "center", label: t("table_header.website_name"), field: "website_name", sortable: true },
         {
           name: "frontend_URL",
           align: "center",
-          label: t("menu.frontend_URL"),
+          label: t("table_header.frontend_URL"),
           field: "frontend_URL",
           dataType: "switch",
           sortable: false
@@ -102,7 +102,7 @@
         {
           name: "frontend_active_disable",
           align: "center",
-          label: t("menu.frontend_active_disable"),
+          label: t("table_header.frontend_active_disable"),
           field: "frontend_active_disable",
           dataType: "switch",
           sortable: false
@@ -110,7 +110,7 @@
         {
           name: "bo_active_disable",
           align: "center",
-          label: t("menu.bo_active_disable"),
+          label: t("table_header.bo_active_disable"),
           field: "bo_active_disable",
           dataType: "switch",
           sortable: false
@@ -118,7 +118,7 @@
         {
           name: "action",
           align: "left",
-          label: t("menu.action"),
+          label: t("table_header.action"),
           field: "action",
           sortable: false,
           dataType: "custom",
@@ -129,7 +129,7 @@
       const searchColumn = computed((): SearchColumn[] => [
         {
           name: "product_type",
-          label: t("menu.product_type"),
+          label: t("table_header.product_type"),
           field: "product_type",
           align: "center",
           inputType: "select",
@@ -137,7 +137,7 @@
         },
         {
           name: "product",
-          label: t("menu.product"),
+          label: t("table_header.product"),
           field: "product",
           align: "center",
           inputType: "select",
@@ -145,14 +145,14 @@
         },
         {
           name: "name",
-          label: t("menu.game_name"),
+          label: t("table_header.game_name"),
           field: "keyword",
           align: "center",
           inputType: "text"
         },
         {
           name: "contact",
-          label: t("menu.keyword"),
+          label: t("table_header.keyword"),
           field: "contact",
           align: "center",
           inputType: "text"
