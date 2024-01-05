@@ -2,8 +2,17 @@
   <div class="q-pa-md">
     <q-form class="q-mb-md queryForm">
       <div class="row q-col-gutter-md">
+        <!-- 開始時間至結束時間 -->
+        <div v-if="configs.useDatePicker" class="col-12 col-sm-12 col-md-12 col-lg-3">
+          <DateTimePicker
+            :label="configs.customDateTimeLabelI18nKey"
+            :date-time-model="dateTimeSelector"
+            :onUpdateDateTime="onUpdateDateTime"
+          />
+        </div>
+
         <!-- 會員帳號 -->
-        <div v-if="configs.useMemberAccount" class="col-12 col-sm-3 col-md-3 col-lg-1">
+        <div v-if="configs.useMemberAccount" :class="initialEveryColumnClass">
           <q-input
             v-model.trim="queryForm.member_account"
             type="text"
@@ -17,24 +26,56 @@
           />
         </div>
 
-        <!-- 啟/停用 -->
-        <div v-if="configs.useMemberStatus" class="col-12 col-sm-3 col-md-3 col-lg-1">
+        <!-- 標籤類型 -->
+        <div v-if="configs.useMemberTagType" :class="initialEveryColumnClass">
           <q-select
-            v-model="queryForm.member_status"
-            :options="dropdownData.memberStatusList"
+            v-model="queryForm.member_tag_type"
+            :options="dropdownData.memberTagTypeList"
             class="queryInput"
             borderless
+            clearable
             dense
             emit-value
-            :label="$t('query_params.member_status')"
+            :label="$t('query_params.member_tag_type')"
             map-options
             standout="bg-white text-black"
             rounded
           />
         </div>
 
+        <!-- 啟/停用 -->
+        <div v-if="configs.useStatus" :class="initialEveryColumnClass">
+          <q-select
+            v-model="queryForm.status"
+            :options="dropdownData.statusList"
+            class="queryInput"
+            borderless
+            dense
+            emit-value
+            :label="$t('query_params.status')"
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
+        <!-- 名稱 -->
+        <div v-if="configs.useName" :class="initialEveryColumnClass">
+          <q-input
+            v-model.trim="queryForm.name"
+            type="text"
+            class="queryInput"
+            borderless
+            clearable
+            dense
+            :label="$t('query_params.name')"
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
         <!-- 凍結狀態 -->
-        <div v-if="configs.useMemberFrozenStatus" class="col-12 col-sm-3 col-md-3 col-lg-1">
+        <div v-if="configs.useMemberFrozenStatus" :class="initialEveryColumnClass">
           <q-select
             v-model="queryForm.member_frozen_status"
             :options="dropdownData.frozenStatusList"
@@ -50,7 +91,7 @@
         </div>
 
         <!-- 推薦人 -->
-        <div v-if="configs.useRecommender" class="col-12 col-sm-3 col-md-3 col-lg-1">
+        <div v-if="configs.useRecommender" :class="initialEveryColumnClass">
           <q-input
             v-model.trim="queryForm.recommender"
             type="text"
@@ -64,8 +105,25 @@
           />
         </div>
 
+        <!-- 會員層級 -->
+        <div v-if="configs.useMemberLevel" :class="initialEveryColumnClass">
+          <q-select
+            v-model="queryForm.member_level"
+            :options="dropdownData.memberLevelList"
+            class="queryInput"
+            borderless
+            clearable
+            dense
+            emit-value
+            :label="$t('query_params.member_level')"
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
         <!-- 會員標籤 -->
-        <div v-if="configs.useMemberTag" class="col-12 col-sm-3 col-md-3 col-lg-1">
+        <div v-if="configs.useMemberTag" :class="initialEveryColumnClass">
           <q-select
             v-model="queryForm.member_tag"
             :options="dropdownData.memberTagList"
@@ -82,7 +140,7 @@
         </div>
 
         <!-- Email -->
-        <div v-if="configs.useEMail" class="col-12 col-sm-3 col-md-3 col-lg-1">
+        <div v-if="configs.useEMail" :class="initialEveryColumnClass">
           <q-input
             v-model.trim="queryForm.email"
             type="email"
@@ -91,6 +149,71 @@
             clearable
             dense
             :label="$t('query_params.email')"
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
+        <!-- 調整類型 -->
+        <div v-if="configs.useQuotaType" :class="initialEveryColumnClass">
+          <q-select
+            v-model="queryForm.quotaType"
+            :options="dropdownData.quotaTypeList"
+            class="queryInput"
+            borderless
+            dense
+            emit-value
+            :label="$t('query_params.quota_type')"
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
+        <!-- 異動原因 -->
+        <div v-if="configs.useQuotaModifyReason" :class="initialEveryColumnClass">
+          <q-select
+            v-model="queryForm.quotaModifyReason"
+            :options="dropdownData.quotaModifyReasonList"
+            class="queryInput"
+            borderless
+            clearable
+            dense
+            emit-value
+            :label="$t('query_params.modify_reason')"
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
+        <!-- 幣別 -->
+        <div v-if="configs.useCurrency" :class="initialEveryColumnClass">
+          <q-select
+            v-model="queryForm.currency"
+            :options="dropdownData.currencyList"
+            class="queryInput"
+            borderless
+            clearable
+            dense
+            emit-value
+            :label="$t('query_params.currency')"
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
+
+        <!-- 單號 -->
+        <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
+          <q-input
+            v-model.trim="queryForm.orderNumber"
+            type="text"
+            class="queryInput"
+            borderless
+            clearable
+            dense
+            :label="$t('query_params.order_number')"
             standout="bg-white text-black"
             rounded
           />
@@ -132,19 +255,26 @@
   import { equals } from "ramda"
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useCommon } from "@/hook/useCommon"
 
   import Pagination, {
     IPaginationSettings,
     IPaginationResults,
     allowPerPageList
   } from "@/components/query/pagination.vue"
-  import { SORT_BY, MEMBER_STATUS, FROZEN_STATUS } from "@/utils/constants"
+  import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import DateRangeSelector from "components/SharedComponents/DateRangeSelector.vue"
+  import { SORT_BY, STATUS, FROZEN_STATUS, QUOTA_TYPE, QUOTA_MODIFY_REASON, MEMBER_TAG_TYPE } from "@/utils/constants"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
+  const { genTimeFormat } = useCommon()
 
   export interface IQueryConfig {
+    /** 每個篩選器的class，便於設定欲佔的尺寸 (預設為: "col-12 col-sm-3 col-md-3 col-lg-2") */
+    everyColumnsClass?: string
+
     /** 首次進入頁面時是否自動查詢一次 */
     submitOnLoaded?: boolean
 
@@ -157,11 +287,17 @@
     /** 是否啟用「頁碼」 */
     usePagination?: boolean
 
+    /** 是否啟用「日期時間選擇器」 */
+    useDatePicker?: boolean
+
+    /** 日期時間選擇器的 label 名稱(i18n key) */
+    customDateTimeLabelI18nKey?: string
+
     /** 是否啟用「會員帳號」 */
     useMemberAccount?: boolean
 
     /** 是否啟用「狀態」 */
-    useMemberStatus?: boolean
+    useStatus?: boolean
 
     /** 是否啟用「凍結狀態」 */
     useMemberFrozenStatus?: boolean
@@ -172,22 +308,50 @@
     /** 是否啟用「會員標籤」 */
     useMemberTag?: boolean
 
+    /** 是否啟用「會員標籤類型」 */
+    useMemberTagType?: boolean
+
     /** 是否啟用「Email」 */
     useEMail?: boolean
+
+    /** 是否啟用「會員層級」 */
+    useMemberLevel?: boolean
+
+    /** 是否啟用「幣別」 */
+    useCurrency?: boolean
+
+    /** 是否啟用「調整類型」 */
+    useQuotaType?: boolean
+
+    /** 是否啟用「單號」 */
+    useOrderNumber?: boolean
+
+    /** 是否啟用「異動原因」 */
+    useQuotaModifyReason?: boolean
+
+    /** 是否啟用「名稱」 */
+    useName?: boolean
   }
 
   export interface IQueryParams {
     sort: string
     sort_by: SORT_BY.Enums
     member_account?: string
-    member_status?: MEMBER_STATUS.Enums
+    status?: STATUS.Enums
     member_frozen_status?: FROZEN_STATUS.Enums
     recommender?: string
     member_tag?: number
+    member_tag_type?: number
     email?: string
+    member_level?: number
     start?: number
     end?: number
     types?: number[]
+    currency?: string
+    quotaType?: QUOTA_TYPE.Enums
+    orderNumber?: string
+    quotaModifyReason?: QUOTA_MODIFY_REASON.Enums
+    name?: string
   }
 
   interface IDropdownItem<T> {
@@ -215,20 +379,32 @@
     sort: "",
     sort_by: SORT_BY.Enums.ASC,
     member_account: undefined,
-    member_status: undefined,
+    status: undefined,
     member_frozen_status: undefined,
     recommender: undefined,
     member_tag: undefined,
+    member_tag_type: undefined,
     email: undefined,
+    member_level: undefined,
     start: undefined,
-    end: undefined
+    end: undefined,
+    currency: undefined,
+    quotaType: undefined,
+    orderNumber: undefined,
+    quotaModifyReason: undefined,
+    name: undefined
   })
 
   // 下拉選單資料
   let dropdownData = reactive({
-    memberStatusList: [] as IDropdownItem<MEMBER_STATUS.Enums>[],
+    statusList: [] as IDropdownItem<STATUS.Enums>[],
     frozenStatusList: [] as IDropdownItem<FROZEN_STATUS.Enums>[],
-    memberTagList: [] as IDropdownItem<number>[]
+    memberTagList: [] as IDropdownItem<number>[],
+    memberLevelList: [] as IDropdownItem<number>[],
+    currencyList: [] as IDropdownItem<string>[],
+    quotaTypeList: [] as IDropdownItem<number>[],
+    quotaModifyReasonList: [] as IDropdownItem<number>[],
+    memberTagTypeList: [] as IDropdownItem<number>[]
   })
 
   // 分頁資料
@@ -238,6 +414,8 @@
     total: 0,
     onPagination
   })
+
+  const startRef = ref(null)
 
   watchEffect(() => {
     pagination.total = props.total
@@ -255,6 +433,14 @@
   }
 
   async function handleSubmit() {
+    if (props.configs.useDatePicker) {
+      if (!dateTimeSelector.from || !dateTimeSelector.to) {
+        return
+      }
+      queryForm.start = new Date(`${dateTimeSelector.from} 00:00:00.000`).valueOf()
+      queryForm.end = new Date(`${dateTimeSelector.to} 23:59:59.999`).valueOf()
+    }
+
     // 過濾掉 undefined、空字串、0、null，或是空陣列 的參數
     const filterQueryForm = Object.keys(queryForm).reduce((queryItem: any, key: any) => {
       const _queryItem = queryItem
@@ -302,13 +488,33 @@
     })
   }
 
+  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
+    from: undefined,
+    to: undefined
+  })
+  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
+    if (!newValue) {
+      dateTimeSelector.from = undefined
+      dateTimeSelector.to = undefined
+      return
+    }
+    dateTimeSelector.from = newValue.from
+    dateTimeSelector.to = newValue.to
+  }
+
   function onReset() {
+    if (props.configs.useDatePicker) {
+      let nowDate = genTimeFormat(new Date(), "yyyy-MM-dd")
+      dateTimeSelector.from = nowDate
+      dateTimeSelector.to = nowDate
+    }
+
     if (props.configs.useMemberAccount) {
       queryForm.member_account = undefined
     }
 
-    if (props.configs.useMemberStatus) {
-      queryForm.member_status = dropdownData.memberStatusList[0].value
+    if (props.configs.useStatus) {
+      queryForm.status = dropdownData.statusList[0].value
     }
 
     if (props.configs.useMemberFrozenStatus) {
@@ -323,8 +529,36 @@
       queryForm.member_tag = undefined
     }
 
+    if (props.configs.useMemberTagType) {
+      queryForm.member_tag_type = undefined
+    }
+
     if (props.configs.useEMail) {
       queryForm.email = undefined
+    }
+
+    if (props.configs.useMemberLevel) {
+      queryForm.member_level = undefined
+    }
+
+    if (props.configs.useCurrency) {
+      queryForm.currency = undefined
+    }
+
+    if (props.configs.useQuotaType) {
+      queryForm.quotaType = dropdownData.quotaTypeList[0].value
+    }
+
+    if (props.configs.useOrderNumber) {
+      queryForm.orderNumber = undefined
+    }
+
+    if (props.configs.useQuotaModifyReason) {
+      queryForm.quotaModifyReason = undefined
+    }
+
+    if (props.configs.useName) {
+      queryForm.name = undefined
     }
   }
 
@@ -350,8 +584,14 @@
     })
   }
 
+  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-2")
+
   // 初始化元件
   onMounted(async () => {
+    if (props.configs.everyColumnsClass) {
+      initialEveryColumnClass.value = props.configs.everyColumnsClass
+    }
+
     if (props.configs.usePagination && !!route.query.page && !!route.query.perPage) {
       const { page, perPage } = route.query
       if (typeof page === "string" && typeof perPage === "string") {
@@ -364,6 +604,33 @@
           : allowPerPageList[0]
     }
 
+    if (props.configs.useDatePicker) {
+      const now = new Date()
+      if (!!route.query.start) {
+        try {
+          const startDate = genTimeFormat(parseInt(route.query.start as string), "yyyy-MM-dd")
+          console.log(`startDate: ${startDate}`)
+          dateTimeSelector.from = startDate
+        } catch (e: any) {
+          dateTimeSelector.from = genTimeFormat(now, "yyyy-MM-dd")
+        }
+      } else {
+        dateTimeSelector.from = genTimeFormat(now, "yyyy-MM-dd")
+      }
+
+      if (!!route.query.end) {
+        try {
+          const endDate = genTimeFormat(parseInt(route.query.end as string), "yyyy-MM-dd")
+          console.log(`endDate: ${endDate}`)
+          dateTimeSelector.to = endDate
+        } catch (e: any) {
+          dateTimeSelector.to = genTimeFormat(now, "yyyy-MM-dd")
+        }
+      } else {
+        dateTimeSelector.to = genTimeFormat(now, "yyyy-MM-dd")
+      }
+    }
+
     if (props.configs.useMemberAccount && !!route.query.member_account) {
       const { member_account } = route.query
       if (typeof member_account === "string") {
@@ -371,22 +638,19 @@
       }
     }
 
-    if (props.configs.useMemberStatus) {
-      for (const id in MEMBER_STATUS.I18nKeys) {
-        dropdownData.memberStatusList.push({
-          label: t((MEMBER_STATUS.I18nKeys as any)[id] || "common.unknow"),
+    if (props.configs.useStatus) {
+      for (const id in STATUS.I18nKeys) {
+        dropdownData.statusList.push({
+          label: t((STATUS.I18nKeys as any)[id] || "common.unknow"),
           value: id as any
         })
       }
 
-      queryForm.member_status = dropdownData.memberStatusList[0].value
-      const { member_status } = route.query
+      queryForm.status = dropdownData.statusList[0].value
+      const { status } = route.query
 
-      if (
-        typeof member_status === "string" &&
-        dropdownData.memberStatusList.find((item) => item.value === (member_status as any))
-      ) {
-        queryForm.member_status = member_status as any
+      if (typeof status === "string" && dropdownData.statusList.find((item) => item.value === (status as any))) {
+        queryForm.status = status as any
       }
     }
 
@@ -423,16 +687,36 @@
       memberTag.list.forEach((tag) => {
         dropdownData.memberTagList.push({
           label: tag.toString(),
-          value: tag as any
+          value: tag
         })
       })
 
       const { member_tag } = route.query
       if (
         typeof member_tag === "string" &&
-        dropdownData.memberTagList.find((item) => item.value === (member_tag as any))
+        dropdownData.memberTagList.find((item) => item.value === parseInt(member_tag))
       ) {
-        queryForm.member_tag = member_tag as any
+        queryForm.member_tag = parseInt(member_tag)
+      }
+    }
+
+    if (props.configs.useMemberTagType) {
+      const { memberTagType, getMemberTagType } = useQueryStore()
+
+      await getMemberTagType()
+      memberTagType.list.forEach((tagType) => {
+        dropdownData.memberTagTypeList.push({
+          label: t((MEMBER_TAG_TYPE.I18nKeys as any)[tagType] || "common.unknow"),
+          value: tagType
+        })
+      })
+
+      const { member_tag_type } = route.query
+      if (
+        typeof member_tag_type === "string" &&
+        dropdownData.memberTagTypeList.find((item) => item.value === parseInt(member_tag_type))
+      ) {
+        queryForm.member_tag_type = parseInt(member_tag_type)
       }
     }
 
@@ -443,6 +727,99 @@
       }
     }
 
+    if (props.configs.useMemberLevel) {
+      const { memberLevel, getMemberLevel } = useQueryStore()
+
+      await getMemberLevel()
+      memberLevel.list.forEach((level) => {
+        dropdownData.memberLevelList.push({
+          label: level.toString(),
+          value: level
+        })
+      })
+
+      const { member_level } = route.query
+      if (
+        typeof member_level === "string" &&
+        dropdownData.memberLevelList.find((item) => item.value === parseInt(member_level))
+      ) {
+        queryForm.member_level = parseInt(member_level)
+      }
+    }
+
+    if (props.configs.useCurrency) {
+      const { currencyList, getCurrencyList } = useQueryStore()
+
+      await getCurrencyList()
+      currencyList.list.forEach((currency) => {
+        dropdownData.currencyList.push({
+          label: currency,
+          value: currency
+        })
+      })
+
+      const { currency } = route.query
+      if (typeof currency === "string" && dropdownData.currencyList.find((item) => item.value === currency)) {
+        queryForm.currency = currency
+      }
+    }
+
+    if (props.configs.useQuotaType) {
+      const { quotaTypeList, getQuotaTypeList } = useQueryStore()
+
+      await getQuotaTypeList()
+      quotaTypeList.list.forEach((quotaType) => {
+        dropdownData.quotaTypeList.push({
+          label: t((QUOTA_TYPE.I18nKeys as any)[quotaType] || "common.unknow"),
+          value: quotaType
+        })
+      })
+
+      const { quotaType } = route.query
+      if (
+        typeof quotaType === "string" &&
+        dropdownData.quotaTypeList.find((item) => item.value === parseInt(quotaType))
+      ) {
+        queryForm.quotaType = parseInt(quotaType)
+      } else {
+        queryForm.quotaType = dropdownData.quotaTypeList[0].value
+      }
+    }
+
+    if (props.configs.useOrderNumber && !!route.query.orderNumber) {
+      const { orderNumber } = route.query
+      if (typeof orderNumber === "string") {
+        queryForm.orderNumber = orderNumber
+      }
+    }
+
+    if (props.configs.useQuotaModifyReason) {
+      const { quotaModifyReasonList, getQuotaModifyReasonList } = useQueryStore()
+
+      await getQuotaModifyReasonList()
+      quotaModifyReasonList.list.forEach((quotaModifyReason) => {
+        dropdownData.quotaModifyReasonList.push({
+          label: t((QUOTA_MODIFY_REASON.I18nKeys as any)[quotaModifyReason] || "common.unknow"),
+          value: quotaModifyReason
+        })
+      })
+
+      const { quotaModifyReason } = route.query
+      if (
+        typeof quotaModifyReason === "string" &&
+        dropdownData.quotaModifyReasonList.find((item) => item.value === parseInt(quotaModifyReason))
+      ) {
+        queryForm.quotaModifyReason = parseInt(quotaModifyReason)
+      }
+    }
+
+    if (props.configs.useName && !!route.query.name) {
+      const { name } = route.query
+      if (typeof name === "string") {
+        queryForm.name = name
+      }
+    }
+
     if (props.configs.submitOnLoaded) {
       nextTick(() => {
         handleSubmit()
@@ -450,3 +827,10 @@
     }
   })
 </script>
+
+<style lang="scss" scoped>
+  ::v-deep(.q-field__control),
+  ::v-deep(.q-field__marginal) {
+    height: unset !important;
+  }
+</style>

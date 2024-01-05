@@ -16,3 +16,51 @@ export type GetDepositAndWithdrawalList = BaseRequest & {
   page: number
   perPage: number
 }
+
+export type GetMemberLevelModify = BaseRequest & {
+  member_account?: string
+  recommender?: string
+  member_level?: number
+  member_tag?: number
+  member_status?: number
+  page: number
+  perPage: number
+}
+
+export type GetMemberLevelHistory = BaseRequest & {
+  member_account?: string
+  member_level?: number
+  start?: number
+  end?: number
+  page: number
+  perPage: number
+}
+
+export type GetMemberLevelRewardDetail = BaseRequest & {
+  member_account?: string
+  currency?: string
+  start?: number
+  end?: number
+  page: number
+  perPage: number
+}
+
+export type GetMemberQuota = BaseRequest & {
+  member_account?: string
+  start?: number
+  end?: number
+  modify_type?: number
+  modify_reason?: number
+  currency?: string
+  order_number?: string
+  page: number
+  perPage: number
+}
+
+export type GetMemberTagList = BaseRequest & {
+  member_tag_type?: number
+  status?: number
+  name?: string
+  page: number
+  perPage: number
+}

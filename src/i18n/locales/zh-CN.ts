@@ -10,6 +10,17 @@ export default {
     "un_frozen": "未冻结",
     "first_last_and_total": "显示 {first} 至 {last} 共 {total} 项",
     "perpage_and_page": "{perPage} 条 / 页",
+    "modify_date": "异动日期",
+    "reward_range": "派发周期",
+    "detail": "明细",
+    "manual_deposit": "人工存款",
+    "manual_withdraw": "人工提现",
+    "auto_deposit": "自动存款",
+    "auto_withdraw": "自动提现",
+    "promotion": "优惠活动",
+    "rebate": "返水",
+    "abnormal_deduct": "额度异常扣除",
+    "abnormal_compensation": "额度异常补存",
     "delete": "删除",
     "unlock": "解锁",
     "lock": "锁",
@@ -59,6 +70,7 @@ export default {
     "member_level_settings": "层级设定",
     "member_level_modify": "层级异动",
     "member_level_modify_report": "异动纪录",
+    "member_level_history": "异动纪录",
     "send_rewards_list": "派发清单",
     "deposit_withdrawal_list": "出入款审核",
     "member_deposit": "会员存款",
@@ -82,15 +94,26 @@ export default {
     "batch_edit": "批次异动",
     "edit_level": "调整层级",
     "modify_detail": "异动明细",
-    "download": "下载"
+    "download": "下载",
+    "manual_deposit": "人工存款",
+    "manual_withdraw": "人工扣款"
   },
   "query_params": {
     "member_account": "会员帐号",
-    "member_status": "启/停用",
+    "status": "启/停用",
     "member_frozen_status": "状态",
     "recommender": "推荐人",
     "email": "Email",
-    "member_tag": "会员标签"
+    "member_tag": "会员标签",
+    "member_level": "会员层级",
+    "date_time_range": "时间区间",
+    "currency": "币别",
+    "quota_type": "调整类型",
+    "order_number": "单号",
+    "modify_time": "异动时间",
+    "modify_reason": "异动原因",
+    "name": "名称",
+    "member_tag_type": "标签类型"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -137,8 +160,15 @@ export default {
     "withdraw_count": "取款次数",
     "birthday": "生日",
     "modify_date": "异动日期",
+    "modify_time": "异动时间",
     "modify_type": "异动方式",
     "modify_reason": "异动原因",
+    "modify_amount": "异动金额",
+    "check_amount": "稽核",
+    "remark": "备注",
+    "id": "NO.",
+    "tag_type": "标签类型",
+    "tag_name": "标签名称",
     "settle_cycle": "结算周期",
     "level_up_count": "晋级礼金人数",
     "birthday_count": "生日礼金人数",
@@ -151,6 +181,7 @@ export default {
     "active_disabled": "启/停用",
     "status": "状态",
     "type": "类型",
+    "order_number": "单号",
     "email": "电子邮件",
     "phone_number": "手机",
     "record": "记录",
@@ -248,7 +279,7 @@ export default {
     "confirm_password": "确认密码",
     "product_setting": "产品设定",
     "withdrawal": "出款",
-    "announcement_date": "公考时间",
+    "announcement_date": "公考时间"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -267,5 +298,12 @@ export default {
     "today_deposit_ranking": "今日存款排行",
     "today_bet_ranking": "今日投注排行",
     "today_hot_product": "今日热门产品"
+  },
+  "member_tag_type": {
+    "deposit": "入款标签",
+    "withdraw": "出款标签",
+    "betting": "投注标签",
+    "promotion": "优惠标签",
+    "other": "其他"
   }
 };

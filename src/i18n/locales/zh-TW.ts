@@ -13,6 +13,14 @@ export default {
     "modify_date": "異動日期",
     "reward_range": "派發週期",
     "detail": "明細",
+    "manual_deposit": "人工存款",
+    "manual_withdraw": "人工提現",
+    "auto_deposit": "自動存款",
+    "auto_withdraw": "自動提現",
+    "promotion": "優惠活動",
+    "rebate": "返水",
+    "abnormal_deduct": "額度異常扣除",
+    "abnormal_compensation": "額度異常補存",
     "delete": "刪除",
     "unlock": "解鎖",
     "lock": "鎖",
@@ -62,6 +70,7 @@ export default {
     "member_level_settings": "層級設定",
     "member_level_modify": "層級異動",
     "member_level_modify_report": "異動紀錄",
+    "member_level_history": "異動紀錄",
     "send_rewards_list": "派發清單",
     "deposit_withdrawal_list": "出入款審核",
     "member_deposit": "會員存款",
@@ -85,15 +94,26 @@ export default {
     "batch_edit": "批次異動",
     "edit_level": "調整層級",
     "modify_detail": "異動明細",
-    "download": "下載"
+    "download": "下載",
+    "manual_deposit": "人工存款",
+    "manual_withdraw": "人工扣款"
   },
   "query_params": {
     "member_account": "會員帳號",
-    "member_status": "啟/停用",
+    "status": "啟/停用",
     "member_frozen_status": "狀態",
     "recommender": "推薦人",
     "email": "Email",
-    "member_tag": "會員標籤"
+    "member_tag": "會員標籤",
+    "member_level": "會員層級",
+    "date_time_range": "時間區間",
+    "currency": "幣別",
+    "quota_type": "調整類型",
+    "order_number": "單號",
+    "modify_time": "異動時間",
+    "modify_reason": "異動原因",
+    "name": "名稱",
+    "member_tag_type": "標籤類型"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -140,8 +160,15 @@ export default {
     "withdraw_count": "取款次數",
     "birthday": "生日",
     "modify_date": "異動日期",
+    "modify_time": "異動時間",
     "modify_type": "異動方式",
     "modify_reason": "異動原因",
+    "modify_amount": "異動金額",
+    "check_amount": "稽核",
+    "remark": "備註",
+    "id": "NO.",
+    "tag_type": "標籤類型",
+    "tag_name": "標籤名稱",
     "settle_cycle": "結算週期",
     "level_up_count": "晉級禮金人數",
     "birthday_count": "生日禮金人數",
@@ -154,6 +181,7 @@ export default {
     "active_disabled": "啟/停用",
     "status": "狀態",
     "type": "類型",
+    "order_number": "單號",
     "email": "電子郵件",
     "phone_number": "手機",
     "record": "記錄",
@@ -251,7 +279,7 @@ export default {
     "confirm_password": "確認密碼",
     "product_setting": "產品設定",
     "withdrawal": "出款",
-    "announcement_date": "公考時間",
+    "announcement_date": "公考時間"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -270,5 +298,12 @@ export default {
     "today_deposit_ranking": "今日存款排行",
     "today_bet_ranking": "今日投注排行",
     "today_hot_product": "今日熱門產品"
+  },
+  "member_tag_type": {
+    "deposit": "入款標籤",
+    "withdraw": "出款標籤",
+    "betting": "投注標籤",
+    "promotion": "優惠標籤",
+    "other": "其他"
   }
 };

@@ -8,10 +8,11 @@
         indicator-color="transparent"
         :style="{ width: `${$q.platform.is.mobile ? '100%' : '323px'}` }"
       >
-        <q-tab
+        <q-route-tab
           v-for="tab in tabs.list"
-          :name="tab.routerName"
+          :to="{ name: tab.routerName }"
           :label="$t(tab.i18nKey || 'common.unknow')"
+          :name="tab.routerName"
           content-class=""
           :ripple="false"
         />
@@ -19,18 +20,7 @@
     </template>
 
     <template v-slot:after>
-      <q-tab-panels
-        v-model="tabs.selector"
-        animated
-        swipeable
-        vertical
-        transition-prev="jump-up"
-        transition-next="jump-up"
-      >
-        <q-tab-panel name="mails">
-          <router-view />
-        </q-tab-panel>
-      </q-tab-panels>
+      <router-view />
     </template>
   </q-splitter>
 </template>
@@ -55,11 +45,11 @@
         i18nKey: "menu.member_level_modify"
       },
       {
-        routerName: "MemberLevelModifyReport",
-        i18nKey: "menu.member_level_modify_report"
+        routerName: "MemberLevelHistory",
+        i18nKey: "menu.member_level_history"
       },
       {
-        routerName: "RewardsList",
+        routerName: "MemberLevelRewardDetail",
         i18nKey: "menu.send_rewards_list"
       }
     ],

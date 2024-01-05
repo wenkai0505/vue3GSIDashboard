@@ -110,7 +110,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useMemberAccount: true,
-    useMemberStatus: true,
+    useStatus: true,
     useMemberFrozenStatus: true,
     useMemberTag: true,
     useRecommender: true,
@@ -253,7 +253,7 @@
   }
 
   function onExport() {
-    console.log('onExport')
+    console.log("onExport")
   }
   function onTagSetting() {
     isOpen.value = true

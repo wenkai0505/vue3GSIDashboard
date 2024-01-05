@@ -65,39 +65,75 @@ export const routes = [
           {
             path: "/MemberManagement/List",
             name: "MemberList",
-            component: () => import("pages/MemberManagement/List.vue"),
+            component: () => import("pages/MemberManagement/MemberList/Index.vue"),
             meta: {
               breadcrumb: [{ name: "會員列表", i18nKey: "menu.member_list", link: "/" }],
               icon: "insert_chart"
             }
+          },
+          {
+            path: "/MemberManagement/Level",
+            name: "MemberLevel",
+            component: () => import("pages/MemberManagement/MemberLevel/Index.vue"),
+            redirect: "/MemberManagement/Level/Settings",
+            meta: { breadcrumb: [{ name: "會員層級", i18nKey: "menu.member_level", link: "/" }], icon: "article" },
+            children: [
+              {
+                path: "/MemberManagement/Level/Settings",
+                name: "MemberLevelSetting",
+                component: () => import("pages/MemberManagement/MemberLevel/Settings.vue"),
+                meta: {
+                  breadcrumb: [{ name: "層級設定", i18nKey: "menu.member_level_settings", link: "/" }],
+                  icon: "insert_chart"
+                }
+              },
+              {
+                path: "/MemberManagement/Level/Modify",
+                name: "MemberLevelModify",
+                component: () => import("pages/MemberManagement/MemberLevel/Modify.vue"),
+                meta: {
+                  breadcrumb: [{ name: "層級異動", i18nKey: "menu.member_level_modify", link: "/" }],
+                  icon: "article"
+                }
+              },
+              {
+                path: "/MemberManagement/Level/History",
+                name: "MemberLevelHistory",
+                component: () => import("pages/MemberManagement/MemberLevel/History.vue"),
+                meta: {
+                  breadcrumb: [{ name: "異動紀錄", i18nKey: "menu.member_level_history", link: "/" }],
+                  icon: "article"
+                }
+              },
+              {
+                path: "/MemberManagement/Level/RewardDetail",
+                name: "MemberLevelRewardDetail",
+                component: () => import("pages/MemberManagement/MemberLevel/RewardDetail.vue"),
+                meta: {
+                  breadcrumb: [{ name: "派發清單", i18nKey: "menu.send_rewards_list", link: "/" }],
+                  icon: "article"
+                }
+              }
+            ]
+          },
+          {
+            path: "/MemberManagement/Quota",
+            name: "MemberQuota",
+            component: () => import("pages/MemberManagement/MemberQuota/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "會員額度調整", i18nKey: "menu.member_quota", link: "/" }],
+              icon: "insert_chart"
+            }
+          },
+          {
+            path: "/MemberManagement/Tag",
+            name: "MemberTag",
+            component: () => import("pages/MemberManagement/MemberTag/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "會員標籤管理", i18nKey: "menu.member_tag_management", link: "/" }],
+              icon: "insert_chart"
+            }
           }
-          // {
-          //   path: "/MemberManagement/Level",
-          //   name: "MemberLevel",
-          //   component: () => import("pages/MemberManagement/MemberLevel/Index.vue"),
-          //   redirect: "/MemberManagement/Level/Settings",
-          //   meta: { breadcrumb: [{ name: "會員層級", i18nKey: "menu.member_level", link: "/" }], icon: "article" },
-          //   children: [
-          //     {
-          //       path: "/MemberManagement/Level/Settings",
-          //       name: "MemberLevelSetting",
-          //       component: () => import("pages/MemberManagement/MemberLevel/Settings.vue"),
-          //       meta: {
-          //         breadcrumb: [{ name: "層級設定", i18nKey: "menu.member_level_settings", link: "/" }],
-          //         icon: "insert_chart"
-          //       }
-          //     },
-          //     {
-          //       path: "/MemberManagement/Level/Modify",
-          //       name: "MemberLevelModify",
-          //       component: () => import("pages/MemberManagement/MemberLevel/Modify.vue"),
-          //       meta: {
-          //         breadcrumb: [{ name: "層級異動", i18nKey: "menu.member_level_modify", link: "/" }],
-          //         icon: "article"
-          //       }
-          //     }
-          //   ]
-          // }
         ]
       },
       // {

@@ -100,7 +100,7 @@
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getDepositAndWithdrawalList } from "@/api/depositAndwithdrawal"
-  import type { DepositAndWithdrawalList } from "@/api/request.type"
+  import type { GetDepositAndWithdrawalList } from "@/api/request.type"
   import type { DepositAndWithdrawalItem } from "@/api/response.type"
 
   const { t } = useI18n()
@@ -110,7 +110,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useMemberAccount: true,
-    useMemberStatus: true,
+    useStatus: true,
     useMemberFrozenStatus: true,
     useMemberTag: true,
     useRecommender: true,
@@ -121,7 +121,7 @@
   let { search, tableData, totalSize } = useSearch(getDepositAndWithdrawalList)
   const { genTimeFormat } = useCommon()
 
-  async function onSubmit(queryForm: DepositAndWithdrawalList) {
+  async function onSubmit(queryForm: GetDepositAndWithdrawalList) {
     await search(queryForm)
   }
 
@@ -267,7 +267,7 @@
   }
 
   function onExport() {
-    console.log('onExport')
+    console.log("onExport")
   }
   function onTagSetting() {
     isOpen.value = true
