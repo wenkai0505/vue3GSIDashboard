@@ -519,7 +519,7 @@
 
   function onReset() {
     if (props.configs.useDatePicker) {
-      let nowDate = genTimeFormat(new Date(), "yyyy-MM-dd")
+      let nowDate = genTimeFormat(new Date(), "yyyy/MM/dd")
       dateTimeSelector.from = nowDate
       dateTimeSelector.to = nowDate
     }
@@ -623,26 +623,26 @@
       const now = new Date()
       if (!!route.query.start) {
         try {
-          const startDate = genTimeFormat(parseInt(route.query.start as string), "yyyy-MM-dd")
+          const startDate = genTimeFormat(parseInt(route.query.start as string), "yyyy/MM/dd")
           console.log(`startDate: ${startDate}`)
           dateTimeSelector.from = startDate
         } catch (e: any) {
-          dateTimeSelector.from = genTimeFormat(now, "yyyy-MM-dd")
+          dateTimeSelector.from = genTimeFormat(now, "yyyy/MM/dd")
         }
       } else {
-        dateTimeSelector.from = genTimeFormat(now, "yyyy-MM-dd")
+        dateTimeSelector.from = genTimeFormat(now, "yyyy/MM/dd")
       }
 
       if (!!route.query.end) {
         try {
-          const endDate = genTimeFormat(parseInt(route.query.end as string), "yyyy-MM-dd")
+          const endDate = genTimeFormat(parseInt(route.query.end as string), "yyyy/MM/dd")
           console.log(`endDate: ${endDate}`)
           dateTimeSelector.to = endDate
         } catch (e: any) {
-          dateTimeSelector.to = genTimeFormat(now, "yyyy-MM-dd")
+          dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd")
         }
       } else {
-        dateTimeSelector.to = genTimeFormat(now, "yyyy-MM-dd")
+        dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd")
       }
     }
 

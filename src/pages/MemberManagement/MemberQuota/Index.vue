@@ -1,8 +1,7 @@
 <template>
   <div class="q-pa-md">
-    <div class="row q-mb-md justify-between">
-      <q-btn color="secondary" @click="onExport">{{ $t("btn.export") }}</q-btn>
-      <div class="spacer" />
+    <div class="row q-mb-md justify-start">
+      <q-btn class="q-mr-md" color="secondary" @click="onExport">{{ $t("btn.export") }}</q-btn>
       <q-btn class="q-mr-md" color="positive" @click="onDeposit">{{ $t("btn.manual_deposit") }}</q-btn>
       <q-btn color="negative" @click="onWithdraw">{{ $t("btn.manual_withdraw") }}</q-btn>
     </div>
