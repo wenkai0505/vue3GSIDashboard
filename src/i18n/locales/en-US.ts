@@ -45,7 +45,7 @@ export default {
     "backoffice_account": "Backoffice Account",
     "permission_setting": "Permission Setting",
     "user_action_log": "User Action Log",
-    "product": "Product",
+    "product": "product",
     "product_switch": "Product Switch",
     "game_entrance_settings": "Game Entrance Settings",
     "product_maintenance_settings": "Product Maintenance Settings",
@@ -69,7 +69,6 @@ export default {
     "member_tag_management": "Member tags",
     "member_level_settings": "Level settings",
     "member_level_modify": "Level modify",
-    "member_level_modify_report": "Modify history",
     "member_level_history": "Modify history",
     "send_rewards_list": "Rewards list",
     "deposit_withdrawal_list": "Deposit And Withdrawal List",
@@ -288,16 +287,7 @@ export default {
   },
   "reward_type": {
     "auto": "Auto",
-    "manual": "Manual",
-    "today_bet": "Today Bet",
-    "today_winlose": "Today Win / Lose",
-    "yesterday_bet": "Yesterday Bet",
-    "yesterday_winlose": "Yesterday Win / Lose",
-    "today_bet_details": "Today Bet Details",
-    "today_traffic_ranking": "Today Traffic Ranking",
-    "today_deposit_ranking": "Today Deposit Ranking",
-    "today_bet_ranking": "Today Bet Ranking",
-    "today_hot_product": "Today Hot Product"
+    "manual": "Manual"
   },
   "member_tag_type": {
     "deposit": "deposit tag",

@@ -23,7 +23,7 @@
     <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
       <q-card class="q-ma-xs no-shadow" bordered style="background-color: #1e88e5">
         <q-card-section class="text-h6 text-white">
-          {{ $t("table_header.today_bet_details") }}
+          {{ $t("reward_type.today_bet_details") }}
         </q-card-section>
         <q-card-section class="q-pa-none">
           <ECharts :option="BarChart" class="q-mt-md" :resizable="true" autoresize style="height: 250px" />

@@ -6,7 +6,7 @@ export default {
     "all": "全部",
     "enable": "启用",
     "disable": "停用",
-    "frozen": "已冻结",
+    "frozen": "冻结",
     "un_frozen": "未冻结",
     "first_last_and_total": "显示 {first} 至 {last} 共 {total} 项",
     "perpage_and_page": "{perPage} 条 / 页",
@@ -28,11 +28,11 @@ export default {
     "edit": "编辑"
   },
   "pagination": {
-    "show": "显示",
-    "of": "共",
-    "to": "至",
-    "items": "项",
-    "page": "页"
+    "page": "显示",
+    "show": "共",
+    "of": "至",
+    "to": "项",
+    "items": "页"
   },
   "dialog": {
     "account": "帐号",
@@ -69,7 +69,6 @@ export default {
     "member_tag_management": "会员标签管理",
     "member_level_settings": "层级设定",
     "member_level_modify": "层级异动",
-    "member_level_modify_report": "异动纪录",
     "member_level_history": "异动纪录",
     "send_rewards_list": "派发清单",
     "deposit_withdrawal_list": "出入款审核",
@@ -288,16 +287,7 @@ export default {
   },
   "reward_type": {
     "auto": "自动派发",
-    "manual": "手动派发",
-    "today_bet": "今日投注",
-    "today_winlose": "今日盈亏",
-    "yesterday_bet": "昨日投注",
-    "yesterday_winlose": "昨日盈亏",
-    "today_bet_details": "今日投注详情",
-    "today_traffic_ranking": "今日流量排行",
-    "today_deposit_ranking": "今日存款排行",
-    "today_bet_ranking": "今日投注排行",
-    "today_hot_product": "今日热门产品"
+    "manual": "手动派发"
   },
   "member_tag_type": {
     "deposit": "入款标签",

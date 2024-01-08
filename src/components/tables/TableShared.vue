@@ -129,7 +129,7 @@
     </q-card-section>
     <q-card-actions class="q-pa-md table-pagination">
       <div class="float-left-pagination">
-        {{ $t("pagination.showing") }} {{ `${showingStart} ` }} {{ $t("pagination.to") }} {{ `${showingEnd} ` }} {{ $t("pagination.of") }}
+        {{ $t("pagination.show") }} {{ `${showingStart} ` }} {{ $t("pagination.to") }} {{ `${showingEnd} ` }} {{ $t("pagination.of") }}
         {{ `${totalSize} ` }} {{ $t("pagination.items") }}
 
         <q-select

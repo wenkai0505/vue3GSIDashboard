@@ -293,7 +293,7 @@
         },
         {
           name: "level",
-          label: t("menu.permission_level"),
+          label: t("table_header.permission_level"),
           field: "level",
           sortable: false,
           align: "center"
@@ -355,7 +355,7 @@
         },
         {
           name: "permission_level",
-          label: t("menu.permission_level"),
+          label: t("table_header.permission_level"),
           field: "permission_level",
           align: "center",
           inputType: "select",
