@@ -7,7 +7,7 @@
       <q-btn color="negative" @click="onWithdraw">{{ $t("btn.manual_withdraw") }}</q-btn>
     </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
+      <template #mainContent>
         <q-table
           square
           hide-pagination
