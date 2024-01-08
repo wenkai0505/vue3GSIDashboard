@@ -1,28 +1,30 @@
 <template>
-  <q-splitter style="height: calc(100vh - 136px)">
-    <template v-slot:before>
-      <q-tabs
-        v-model="tabs.selector"
-        :vertical="!$q.platform.is.mobile"
-        class="q-py-md text-white bg-purple"
-        indicator-color="transparent"
-        :style="{ width: `${$q.platform.is.mobile ? '100%' : '323px'}` }"
-      >
-        <q-route-tab
-          v-for="tab in tabs.list"
-          :to="{ name: tab.routerName }"
-          :label="$t(tab.i18nKey || 'common.unknow')"
-          :name="tab.routerName"
-          content-class=""
-          :ripple="false"
-        />
-      </q-tabs>
-    </template>
+  <div style="height: calc(100vh - 136px)">
+    <q-splitter>
+      <template #before>
+        <q-tabs
+          v-model="tabs.selector"
+          :vertical="!$q.platform.is.mobile"
+          class="q-py-md text-white bg-purple"
+          indicator-color="transparent"
+          :style="{ width: `${$q.platform.is.mobile ? '100%' : '323px'}` }"
+        >
+          <q-route-tab
+            v-for="tab in tabs.list"
+            :to="{ name: tab.routerName }"
+            :label="$t(tab.i18nKey || 'common.unknow')"
+            :name="tab.routerName"
+            content-class=""
+            :ripple="false"
+          />
+        </q-tabs>
+      </template>
 
-    <template v-slot:after>
-      <router-view />
-    </template>
-  </q-splitter>
+      <template #after>
+        <router-view />
+      </template>
+    </q-splitter>
+  </div>
 </template>
 
 <script lang="ts" setup>
