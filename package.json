@@ -11,6 +11,8 @@
     "test": "echo \"No test specified\" && exit 0",
     "dev": "quasar dev",
     "build:testing": "cross-env NODE_ENV=testing quasar build",
+    "build:agnet": "cross-env NODE_ENV=agnet quasar build",
+    "build:generalAgent": "cross-env NODE_ENV=generalAgent quasar build",
     "build:staging": "cross-env NODE_ENV=staging quasar build",
     "build:prod": "cross-env NODE_ENV=production quasar build",
     "build:i18n": "node tool/i18n-generator/index.js",
