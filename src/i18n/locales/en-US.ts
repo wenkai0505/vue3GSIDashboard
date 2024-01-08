@@ -45,7 +45,7 @@ export default {
     "backoffice_account": "Backoffice Account",
     "permission_setting": "Permission Setting",
     "user_action_log": "User Action Log",
-    "product": "product",
+    "product": "Product",
     "product_switch": "Product Switch",
     "game_entrance_settings": "Game Entrance Settings",
     "product_maintenance_settings": "Product Maintenance Settings",
@@ -305,5 +305,12 @@ export default {
     "betting": "betting tag",
     "promotion": "promotion tag",
     "other": "other tag"
+  },
+  "download_type": {
+    "website_opening": "Website Opening",
+    "general_agent_application": "General Agent Application",
+    "technology_teaching": "Technology Teaching",
+    "customer_service": "Customer Service",
+    "api_file": "API File"
   }
 };

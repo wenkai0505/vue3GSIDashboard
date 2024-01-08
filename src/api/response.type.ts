@@ -123,3 +123,13 @@ export type MemberTagItem = {
 }
 
 export type GetMemberTagList = MemberTagItem[]
+
+export type documentDownloadItem = {
+  id: number
+  type: number
+  title: string
+  announcement_time: number
+  actions: number
+}
+
+export type GetdocumentDownloadList = documentDownloadItem[]

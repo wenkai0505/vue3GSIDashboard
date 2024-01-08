@@ -28,11 +28,11 @@ export default {
     "edit": "编辑"
   },
   "pagination": {
-    "page": "显示",
-    "show": "共",
-    "of": "至",
-    "to": "项",
-    "items": "页"
+    "page": "页",
+    "show": "显示",
+    "of": "共",
+    "to": "至",
+    "items": "项"
   },
   "dialog": {
     "account": "帐号",
@@ -305,5 +305,12 @@ export default {
     "betting": "投注标签",
     "promotion": "优惠标签",
     "other": "其他"
+  },
+  "download_type": {
+    "website_opening": "開站相關",
+    "general_agent_application": "總代申請",
+    "technology_teaching": "技術教學",
+    "customer_service": "客服指導",
+    "api_file": "API文件相關"
   }
 };
