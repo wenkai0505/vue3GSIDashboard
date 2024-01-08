@@ -1,12 +1,12 @@
 <template>
-  <q-splitter class="splitterWrapper">
+  <q-splitter v-model="splitterModel" :horizontal="isMobile" class="splitterWrapper" :class="{ isMobile: isMobile }">
     <template #before>
       <q-tabs
         v-model="tabs.selector"
-        :vertical="!$q.platform.is.mobile"
+        :vertical="!isMobile"
         class="q-py-md text-white bg-purple"
         indicator-color="transparent"
-        :style="{ width: `${$q.platform.is.mobile ? '100%' : '323px'}` }"
+        active-color="deep-purple-3"
       >
         <q-route-tab
           v-for="tab in tabs.list"
@@ -26,13 +26,16 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, onMounted } from "vue"
+  import { reactive, computed, onMounted } from "vue"
   import { useQuasar } from "quasar"
   import { useRoute, useRouter } from "vue-router"
   import { useI18n } from "vue-i18n"
 
   const $q = useQuasar()
   const { t } = useI18n()
+
+  const isMobile = $q.platform.is.mobile
+  const splitterModel = computed(() => (isMobile ? 100 : 18))
 
   const tabs = reactive({
     list: [
@@ -74,5 +77,9 @@
 <style lang="scss" scoped>
   .splitterWrapper {
     height: calc(100vh - 136px);
+
+    &.isMobile {
+      height: auto;
+    }
   }
 </style>
