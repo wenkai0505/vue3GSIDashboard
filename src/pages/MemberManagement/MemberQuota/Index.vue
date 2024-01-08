@@ -1,13 +1,13 @@
 <template>
   <div class="q-pa-md">
+    <div class="row q-mb-md justify-between">
+      <q-btn color="secondary" @click="onExport">{{ $t("btn.export") }}</q-btn>
+      <div class="spacer" />
+      <q-btn class="q-mr-md" color="positive" @click="onDeposit">{{ $t("btn.manual_deposit") }}</q-btn>
+      <q-btn color="negative" @click="onWithdraw">{{ $t("btn.manual_withdraw") }}</q-btn>
+    </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template v-slot:mainContent>
-        <div class="row q-mb-md justify-between">
-          <q-btn color="primary" @click="onExport">{{ $t("btn.export") }}</q-btn>
-          <q-spacer />
-          <q-btn class="q-mr-md" color="positive" @click="onDeposit">{{ $t("btn.manual_deposit") }}</q-btn>
-          <q-btn color="negative" @click="onWithdraw">{{ $t("btn.manual_withdraw") }}</q-btn>
-        </div>
         <q-table
           square
           hide-pagination

@@ -76,6 +76,7 @@ export default {
     "member_withdrawal": "Member Withdrawal"
   },
   "btn": {
+    "query": "params",
     "search": "Search",
     "reset": "Reset",
     "edit": "Edit",

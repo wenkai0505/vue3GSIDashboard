@@ -76,6 +76,7 @@ export default {
     "member_withdrawal": "会员出款"
   },
   "btn": {
+    "query": "筛选",
     "search": "查询",
     "reset": "重設",
     "edit": "编辑",

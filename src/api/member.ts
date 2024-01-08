@@ -171,7 +171,9 @@ export const getMemberList = async (params: Request.GetMemberList) => {
   // })
 }
 
-export const getMemberLevelSettings = async () => {
+export const getMemberLevelSettings = async (params: Request.GetMemberLevelSettings) => {
+  const { page, perPage } = params
+
   let fakeList: Response.GetMemberLevelSetings = [
     {
       type: MEMBER_LEVEL.Enums.Initial,
@@ -262,7 +264,12 @@ export const getMemberLevelSettings = async () => {
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelSetings> = {
     code: 0,
     message: "",
-    data: fakeList
+    data: fakeList,
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: fakeList.length
+    }
   }
 
   return await fakeRes

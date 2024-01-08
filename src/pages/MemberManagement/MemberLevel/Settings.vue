@@ -1,7 +1,7 @@
 <template>
-  <q-card class="bg-transparent no-shadow no-border q-px-xl q-py-lg">
-    <div class="row q-mb-md justify-end">
-      <q-btn color="primary" @click="onAdd">{{ $t("btn.add_level") }}</q-btn>
+  <div class="q-pa-md">
+    <div class="row q-mb-md justify-start">
+      <q-btn color="secondary" @click="onAdd">{{ $t("btn.add_level") }}</q-btn>
     </div>
     <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" row-key="id">
       <template #header="props">
@@ -85,7 +85,7 @@
         <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
       </template>
     </q-table>
-  </q-card>
+  </div>
 </template>
 
 <script lang="ts" setup>

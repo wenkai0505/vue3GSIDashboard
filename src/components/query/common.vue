@@ -1,234 +1,247 @@
 <template>
-  <div class="q-pa-md">
-    <q-form class="q-mb-md queryForm">
-      <div class="row q-col-gutter-md">
-        <!-- 開始時間至結束時間 -->
-        <div v-if="configs.useDatePicker" class="col-12 col-sm-12 col-md-12 col-lg-3">
-          <DateTimePicker
-            :label="configs.customDateTimeLabelI18nKey"
-            :date-time-model="dateTimeSelector"
-            :onUpdateDateTime="onUpdateDateTime"
-          />
-        </div>
+  <div>
+    <div class="absolute-right q-pa-md">
+      <q-btn
+        push
+        fab-mini
+        :icon="visible ? 'visibility' : 'visibility_off'"
+        :outline="!visible"
+        :color="visible ? 'secondary' : 'grey'"
+        size="xs"
+        @click="store.toggleVisible"
+      />
+    </div>
+    <q-form class="relative q-mb-md queryForm">
+      <q-slide-transition>
+        <div v-if="visible" class="row q-col-gutter-md">
+          <!-- 開始時間至結束時間 -->
+          <div v-if="configs.useDatePicker" class="col-12 col-sm-12 col-md-12 col-lg-2">
+            <DateTimePicker
+              :label="configs.customDateTimeLabelI18nKey"
+              :date-time-model="dateTimeSelector"
+              :onUpdateDateTime="onUpdateDateTime"
+            />
+          </div>
 
-        <!-- 會員帳號 -->
-        <div v-if="configs.useMemberAccount" :class="initialEveryColumnClass">
-          <q-input
-            v-model.trim="queryForm.member_account"
-            type="text"
-            class="queryInput"
-            borderless
-            clearable
-            dense
-            :label="$t('query_params.member_account')"
-            standout="bg-white text-black"
-            rounded
-          />
-        </div>
+          <!-- 會員帳號 -->
+          <div v-if="configs.useMemberAccount" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.member_account"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.member_account')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
-        <!-- 標籤類型 -->
-        <div v-if="configs.useMemberTagType" :class="initialEveryColumnClass">
-          <q-select
-            v-model="queryForm.member_tag_type"
-            :options="dropdownData.memberTagTypeList"
-            class="queryInput"
-            borderless
-            clearable
-            dense
-            emit-value
-            :label="$t('query_params.member_tag_type')"
-            map-options
-            standout="bg-white text-black"
-            rounded
-          />
-        </div>
+          <!-- 標籤類型 -->
+          <div v-if="configs.useMemberTagType" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.member_tag_type"
+              :options="dropdownData.memberTagTypeList"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              emit-value
+              :label="$t('query_params.member_tag_type')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
-        <!-- 啟/停用 -->
-        <div v-if="configs.useStatus" :class="initialEveryColumnClass">
-          <q-select
-            v-model="queryForm.status"
-            :options="dropdownData.statusList"
-            class="queryInput"
-            borderless
-            dense
-            emit-value
-            :label="$t('query_params.status')"
-            map-options
-            standout="bg-white text-black"
-            rounded
-          />
-        </div>
+          <!-- 啟/停用 -->
+          <div v-if="configs.useStatus" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.status"
+              :options="dropdownData.statusList"
+              class="queryInput"
+              borderless
+              dense
+              emit-value
+              :label="$t('query_params.status')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
-        <!-- 名稱 -->
-        <div v-if="configs.useName" :class="initialEveryColumnClass">
-          <q-input
-            v-model.trim="queryForm.name"
-            type="text"
-            class="queryInput"
-            borderless
-            clearable
-            dense
-            :label="$t('query_params.name')"
-            standout="bg-white text-black"
-            rounded
-          />
-        </div>
+          <!-- 名稱 -->
+          <div v-if="configs.useName" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.name"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.name')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
-        <!-- 凍結狀態 -->
-        <div v-if="configs.useMemberFrozenStatus" :class="initialEveryColumnClass">
-          <q-select
-            v-model="queryForm.member_frozen_status"
-            :options="dropdownData.frozenStatusList"
-            class="queryInput"
-            borderless
-            dense
-            emit-value
-            :label="$t('query_params.member_frozen_status')"
-            map-options
-            standout="bg-white text-black"
-            rounded
-          />
-        </div>
+          <!-- 凍結狀態 -->
+          <div v-if="configs.useMemberFrozenStatus" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.member_frozen_status"
+              :options="dropdownData.frozenStatusList"
+              class="queryInput"
+              borderless
+              dense
+              emit-value
+              :label="$t('query_params.member_frozen_status')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
-        <!-- 推薦人 -->
-        <div v-if="configs.useRecommender" :class="initialEveryColumnClass">
-          <q-input
-            v-model.trim="queryForm.recommender"
-            type="text"
-            class="queryInput"
-            borderless
-            clearable
-            dense
-            :label="$t('query_params.recommender')"
-            standout="bg-white text-black"
-            rounded
-          />
-        </div>
+          <!-- 推薦人 -->
+          <div v-if="configs.useRecommender" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.recommender"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.recommender')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
-        <!-- 會員層級 -->
-        <div v-if="configs.useMemberLevel" :class="initialEveryColumnClass">
-          <q-select
-            v-model="queryForm.member_level"
-            :options="dropdownData.memberLevelList"
-            class="queryInput"
-            borderless
-            clearable
-            dense
-            emit-value
-            :label="$t('query_params.member_level')"
-            map-options
-            standout="bg-white text-black"
-            rounded
-          />
-        </div>
+          <!-- 會員層級 -->
+          <div v-if="configs.useMemberLevel" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.member_level"
+              :options="dropdownData.memberLevelList"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              emit-value
+              :label="$t('query_params.member_level')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
-        <!-- 會員標籤 -->
-        <div v-if="configs.useMemberTag" :class="initialEveryColumnClass">
-          <q-select
-            v-model="queryForm.member_tag"
-            :options="dropdownData.memberTagList"
-            class="queryInput"
-            borderless
-            clearable
-            dense
-            emit-value
-            :label="$t('query_params.member_tag')"
-            map-options
-            standout="bg-white text-black"
-            rounded
-          />
-        </div>
+          <!-- 會員標籤 -->
+          <div v-if="configs.useMemberTag" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.member_tag"
+              :options="dropdownData.memberTagList"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              emit-value
+              :label="$t('query_params.member_tag')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
-        <!-- Email -->
-        <div v-if="configs.useEMail" :class="initialEveryColumnClass">
-          <q-input
-            v-model.trim="queryForm.email"
-            type="email"
-            class="queryInput"
-            borderless
-            clearable
-            dense
-            :label="$t('query_params.email')"
-            standout="bg-white text-black"
-            rounded
-          />
-        </div>
+          <!-- Email -->
+          <div v-if="configs.useEMail" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.email"
+              type="email"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.email')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
-        <!-- 調整類型 -->
-        <div v-if="configs.useQuotaType" :class="initialEveryColumnClass">
-          <q-select
-            v-model="queryForm.quotaType"
-            :options="dropdownData.quotaTypeList"
-            class="queryInput"
-            borderless
-            dense
-            emit-value
-            :label="$t('query_params.quota_type')"
-            map-options
-            standout="bg-white text-black"
-            rounded
-          />
-        </div>
+          <!-- 調整類型 -->
+          <div v-if="configs.useQuotaType" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.quotaType"
+              :options="dropdownData.quotaTypeList"
+              class="queryInput"
+              borderless
+              dense
+              emit-value
+              :label="$t('query_params.quota_type')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
-        <!-- 異動原因 -->
-        <div v-if="configs.useQuotaModifyReason" :class="initialEveryColumnClass">
-          <q-select
-            v-model="queryForm.quotaModifyReason"
-            :options="dropdownData.quotaModifyReasonList"
-            class="queryInput"
-            borderless
-            clearable
-            dense
-            emit-value
-            :label="$t('query_params.modify_reason')"
-            map-options
-            standout="bg-white text-black"
-            rounded
-          />
-        </div>
+          <!-- 異動原因 -->
+          <div v-if="configs.useQuotaModifyReason" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.quotaModifyReason"
+              :options="dropdownData.quotaModifyReasonList"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              emit-value
+              :label="$t('query_params.modify_reason')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
-        <!-- 幣別 -->
-        <div v-if="configs.useCurrency" :class="initialEveryColumnClass">
-          <q-select
-            v-model="queryForm.currency"
-            :options="dropdownData.currencyList"
-            class="queryInput"
-            borderless
-            clearable
-            dense
-            emit-value
-            :label="$t('query_params.currency')"
-            map-options
-            standout="bg-white text-black"
-            rounded
-          />
-        </div>
+          <!-- 幣別 -->
+          <div v-if="configs.useCurrency" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.currency"
+              :options="dropdownData.currencyList"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              emit-value
+              :label="$t('query_params.currency')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
-        <!-- 單號 -->
-        <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
-          <q-input
-            v-model.trim="queryForm.orderNumber"
-            type="text"
-            class="queryInput"
-            borderless
-            clearable
-            dense
-            :label="$t('query_params.order_number')"
-            standout="bg-white text-black"
-            rounded
-          />
-        </div>
+          <!-- 單號 -->
+          <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.orderNumber"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.order_number')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
-        <!-- 重設 -->
-        <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
-          <q-btn @click="onReset()" color="grey" class="full-width full-height">{{ $t("btn.reset") }}</q-btn>
-        </div>
+          <!-- 重設 -->
+          <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
+            <q-btn @click="onReset()" color="grey" class="full-width full-height">{{ $t("btn.reset") }}</q-btn>
+          </div>
 
-        <!-- 查詢 -->
-        <div class="col-6 col-sm-3 col-md-3 col-lg-1">
-          <q-btn @click="onSubmit()" color="success" class="full-width full-height">{{ $t("btn.search") }}</q-btn>
+          <!-- 查詢 -->
+          <div class="col-6 col-sm-3 col-md-3 col-lg-1">
+            <q-btn @click="onSubmit()" color="success" class="full-width full-height">{{ $t("btn.search") }}</q-btn>
+          </div>
         </div>
-      </div>
+      </q-slide-transition>
     </q-form>
 
     <slot name="mainContent" />
@@ -254,7 +267,8 @@
   import { useRoute, useRouter } from "vue-router"
   import { equals } from "ramda"
   import { useI18n } from "vue-i18n"
-  import { useQueryStore } from "@/stores/queryStore"
+  import { storeToRefs } from "pinia"
+  import { useQueryStore } from "@/stores"
   import { useCommon } from "@/hook/useCommon"
 
   import Pagination, {
@@ -270,6 +284,7 @@
   const router = useRouter()
   const { t } = useI18n()
   const { genTimeFormat } = useCommon()
+  const store = useQueryStore()
 
   export interface IQueryConfig {
     /** 每個篩選器的class，便於設定欲佔的尺寸 (預設為: "col-12 col-sm-3 col-md-3 col-lg-2") */
@@ -584,7 +599,7 @@
     })
   }
 
-  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-2")
+  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-1")
 
   // 初始化元件
   onMounted(async () => {
@@ -681,10 +696,10 @@
     }
 
     if (props.configs.useMemberTag) {
-      const { memberTag, getMemberTag } = useQueryStore()
+      const { memberTag, getMemberTag } = store
 
-      await getMemberTag()
-      memberTag.list.forEach((tag) => {
+      await store.getMemberTag()
+      store.memberTag.forEach((tag) => {
         dropdownData.memberTagList.push({
           label: tag.toString(),
           value: tag
@@ -701,10 +716,8 @@
     }
 
     if (props.configs.useMemberTagType) {
-      const { memberTagType, getMemberTagType } = useQueryStore()
-
-      await getMemberTagType()
-      memberTagType.list.forEach((tagType) => {
+      await store.getMemberTagType()
+      store.memberTagType.forEach((tagType) => {
         dropdownData.memberTagTypeList.push({
           label: t((MEMBER_TAG_TYPE.I18nKeys as any)[tagType] || "common.unknow"),
           value: tagType
@@ -728,10 +741,8 @@
     }
 
     if (props.configs.useMemberLevel) {
-      const { memberLevel, getMemberLevel } = useQueryStore()
-
-      await getMemberLevel()
-      memberLevel.list.forEach((level) => {
+      await store.getMemberLevel()
+      store.memberLevel.forEach((level) => {
         dropdownData.memberLevelList.push({
           label: level.toString(),
           value: level
@@ -748,10 +759,8 @@
     }
 
     if (props.configs.useCurrency) {
-      const { currencyList, getCurrencyList } = useQueryStore()
-
-      await getCurrencyList()
-      currencyList.list.forEach((currency) => {
+      await store.getCurrencyList()
+      store.currencyList.forEach((currency) => {
         dropdownData.currencyList.push({
           label: currency,
           value: currency
@@ -765,10 +774,8 @@
     }
 
     if (props.configs.useQuotaType) {
-      const { quotaTypeList, getQuotaTypeList } = useQueryStore()
-
-      await getQuotaTypeList()
-      quotaTypeList.list.forEach((quotaType) => {
+      await store.getQuotaTypeList()
+      store.quotaTypeList.forEach((quotaType) => {
         dropdownData.quotaTypeList.push({
           label: t((QUOTA_TYPE.I18nKeys as any)[quotaType] || "common.unknow"),
           value: quotaType
@@ -794,10 +801,8 @@
     }
 
     if (props.configs.useQuotaModifyReason) {
-      const { quotaModifyReasonList, getQuotaModifyReasonList } = useQueryStore()
-
-      await getQuotaModifyReasonList()
-      quotaModifyReasonList.list.forEach((quotaModifyReason) => {
+      await store.getQuotaModifyReasonList()
+      store.quotaModifyReasonList.forEach((quotaModifyReason) => {
         dropdownData.quotaModifyReasonList.push({
           label: t((QUOTA_MODIFY_REASON.I18nKeys as any)[quotaModifyReason] || "common.unknow"),
           value: quotaModifyReason
@@ -826,6 +831,8 @@
       })
     }
   })
+
+  const { visible } = storeToRefs(store)
 </script>
 
 <style lang="scss" scoped>
