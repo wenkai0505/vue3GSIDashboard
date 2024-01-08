@@ -69,7 +69,6 @@ export default {
     "member_tag_management": "Member tags",
     "member_level_settings": "Level settings",
     "member_level_modify": "Level modify",
-    "member_level_modify_report": "Modify history",
     "member_level_history": "Modify history",
     "send_rewards_list": "Rewards list",
     "deposit_withdrawal_list": "Deposit And Withdrawal List",
@@ -77,6 +76,7 @@ export default {
     "member_withdrawal": "Member Withdrawal"
   },
   "btn": {
+    "query": "params",
     "search": "Search",
     "reset": "Reset",
     "edit": "Edit",
@@ -305,5 +305,12 @@ export default {
     "betting": "betting tag",
     "promotion": "promotion tag",
     "other": "other tag"
+  },
+  "download_type": {
+    "website_opening": "Website Opening",
+    "general_agent_application": "General Agent Application",
+    "technology_teaching": "Technology Teaching",
+    "customer_service": "Customer Service",
+    "api_file": "API File"
   }
 };

@@ -1,300 +1,124 @@
-<!-- eslint-disable vue/multi-word-component-names -->
-<!-- eslint-disable vue/no-deprecated-v-bind-sync -->
 <template>
   <div class="q-pa-md">
-    <table-shared
-      :isAddbutton="true"
-      :loading="loading"
-      :searchColumn="searchColumn"
-      :tableData="tableData"
-      :tableColumn="tableColumn"
-      :page="currentPage"
-      :pageSize="currentPageSize"
-      :totalSize="totalSize"
-      :isMultiselect="false"
-      @update:page="currentPage = $event"
-      @update:pageSize="currentPageSize = $event"
-      @update:selected="handleSelectedRows"
-      @open:dialog="openActionDialog"
-    >
-      <template v-slot:body-cell-action="props">
-        <q-td :props="props">
-          <div class="action-area">
-            <q-btn flat round icon="edit" size="sm" @click="handleEdit(tableData)">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.edit") }}</q-tooltip>
-            </q-btn>
-            <q-btn flat round icon="download" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("btn.download") }}</q-tooltip>
-            </q-btn>
-            <q-btn flat round @click="handleDelete" icon="delete" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.delete") }}</q-tooltip>
-            </q-btn>
-          </div>
-        </q-td>
-      </template>
-    </table-shared>
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+      <template v-slot:mainContent>
+        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
+          row-key="id">
+          <template #body="props">
+            <q-tr>
+              <!-- NO. -->
+              <q-td key="id" :props="props">
+                {{ props.row.id }}
+              </q-td>
 
-    <dialog-shared v-model="isOpen" :title="$t('table_header.add_edit_account')">
-      <template #body>
-        <form-shared :dialogForm="dialogForm">
-          <template #activeDisabled="{ item }">
-            <q-toggle v-model="item.value" color="green" />
+              <!-- 類型 -->
+              <q-td key="type" :props="props">
+                {{ $t(DOCUMENTDOWNLOAD_TYPE.I18nKeys[props.row.type] || "common.unknow") }}
+              </q-td>
+
+              <!-- 標題 -->
+              <q-td key="title" :props="props" @click="handleOpenDialog()">
+                {{ props.row.title }}
+              </q-td>
+
+              <!-- 公告時間 -->
+              <q-td key="time" :props="props">
+                {{ genTimeFormat(props.row.announcement_time) }}
+              </q-td>
+
+              <!-- 功能 -->
+              <q-td key="actions" :props="props">
+                <q-btn flat round icon="download" size="sm" @click="onDownload(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("btn.download") }}</q-tooltip>
+                </q-btn>
+              </q-td>
+            </q-tr>
           </template>
-        </form-shared>
-      </template>
-    </dialog-shared>
 
-    <dialog-shared v-model="isDelete" :title="$t('table_header.delete_account')">
-      <template #body>
-        <div class="popup-area">
-          <div class="body">
-            <q-avatar icon="warning" color="red" text-color="white" size="lg" />
-            {{ $t("table_header.delete_account_content") }}
-          </div>
-          <div class="footer">
-            <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
-            <q-btn type="reset" outline label="取消" class="button-cancel col-5" v-close-popup />
-          </div>
-        </div>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
       </template>
-    </dialog-shared>
+    </query>
   </div>
 </template>
 
-<script lang="ts">
-  import { useI18n } from "vue-i18n"
-  import { defineComponent, ref, computed } from "vue"
-  import TableShared from "src/components/tables/TableShared.vue"
-  import useTable from "src/hook/useTable"
-  import { generateMockData } from "src/hook/mockData"
-  import { TableColumn, SearchColumn, DialogForm } from "src/interface/common"
-  import { useDialog } from "src/hook/useDialog"
-  import DialogShared from "src/components/dialogs/DialogShared.vue"
-  import FormShared from "src/components/forms/FormShared.vue"
+<script lang="ts" setup>
+import { reactive } from "vue"
+import { useI18n } from "vue-i18n"
+import { QTableProps } from "quasar"
 
-  export default defineComponent({
-    components: {
-      TableShared,
-      DialogShared,
-      FormShared
-    },
-    setup() {
-      const { t } = useI18n()
+import { useCommon } from "@/hook/useCommon"
+import { useSearch } from "@/hook/useSearch"
+import { useDialog } from "src/hook/useDialog"
+import query, { IQueryConfig } from "@/components/query/common.vue"
+import { DOCUMENTDOWNLOAD_TYPE } from "@/utils/constants"
+import { getdocumentDownloadList } from "@/api/documentDownload"
+import type { GetdocumentDownloadList } from "@/api/request.type"
+const { isOpen, openDialog } = useDialog()
+const { t } = useI18n()
 
-      const dialogForm = ref<DialogForm[]>([
-        {
-          key: "type",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.type")
-          }
-        },
-        {
-          key: "announcementTarget",
-          inputType: "select",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.announcement_target")
-          },
-          options: [
-            {
-              label: "All",
-              value: "All"
-            },
-            {
-              label: "Client",
-              value: "Client"
-            }
-          ]
-        },
-        {
-          key: "announcementDate",
-          inputType: "input",
-          type: "date",
-          value: "",
-          get label() {
-            return t("table_header.announcement_date")
-          }
-        },
-        {
-          key: "activeDisabled",
-          inputType: "custom",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.active_disabled")
-          }
-        },
-        {
-          key: "remark",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("dialog.remark")
-          }
-        }
-      ])
+const queryConfigs = reactive<IQueryConfig>({
+  submitOnLoaded: true,
+  allowSameSubmit: true,
+  usePagination: true,
+  useStatus: true,
+  useName: true,
+  useMemberTagType: true
+})
 
-      const handleSelectedRows = (selectedRows: any) => {
-        console.log(selectedRows)
-      }
+let { search, tableData, totalSize } = useSearch(getdocumentDownloadList)
+const { genTimeFormat } = useCommon()
 
-      interface HoverStates {
-        [key: string]: boolean
-      }
+async function onSubmit(queryForm: GetdocumentDownloadList) {
+  await search(queryForm)
+}
 
-      // Then use the interface to define hoverStates
-      const hoverStates = ref<HoverStates>({})
+const tableColumn: QTableProps["columns"] = [
+  {
+    name: "id",
+    label: t("table_header.id"),
+    field: "id",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "type",
+    label: t("table_header.type"),
+    field: "type",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "title",
+    label: t("table_header.title"),
+    field: "title",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "time",
+    label: t("table_header.announcement_time"),
+    field: "time",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "actions",
+    label: t("table_header.function"),
+    field: "actions",
+    sortable: false,
+    align: "center"
+  }
+]
+function handleOpenDialog() {
+  console.log('handleOpenDialog')
+  isOpen.value = true
+}
 
-      // Inside the init function or where you fetch the table data
-      const initHoverStates = (rows: any[]) => {
-        hoverStates.value = rows.reduce((acc: { [x: string]: boolean }, row: { id: string | number }) => {
-          acc[row.id] = false
-          return acc
-        }, {})
-      }
-
-      const tableColumn = computed((): TableColumn[] => [
-        { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
-        { name: "Type", label: t("table_header.type"), field: "Type", sortable: true, align: "left" },
-        { name: "Object", label: t("table_header.display_target"), field: "Object", sortable: true, align: "left" },
-        { name: "Title", label: t("table_header.title"), field: "Title", sortable: false, align: "center" },
-        {
-          name: "CreatedTime",
-          label: t("table_header.created_on"),
-          field: "CreatedTime",
-          sortable: false,
-          align: "center",
-          dataType: "date"
-        },
-        {
-          name: "Time",
-          label: t("table_header.display_time"),
-          field: "Time",
-          sortable: false,
-          align: "center",
-          dataType: "date"
-        },
-        {
-          name: "Enable_disable",
-          label: t("table_header.active_disabled"),
-          field: "Enable_disable",
-          sortable: false,
-          align: "center",
-          dataType: "switch"
-        },
-        {
-          name: "action",
-          label: t("table_header.action"),
-          field: "action",
-          sortable: false,
-          align: "center",
-          dataType: "custom"
-        }
-      ])
-
-      const searchColumn = computed((): SearchColumn[] => [
-        {
-          name: "type",
-          label: t("table_header.type"),
-          field: "type",
-          align: "center",
-          inputType: "select",
-          options: ["CNY", "USD", "TNY"]
-        },
-        {
-          name: "product",
-          label: t("table_header.display_target"),
-          field: "product",
-          align: "center",
-          inputType: "text"
-        },
-        {
-          name: "contact",
-          label: t("table_header.keyword"),
-          field: "contact",
-          align: "center",
-          inputType: "text"
-        },
-        {
-          name: "product",
-          label: t("table_header.active_disabled"),
-          field: "product",
-          align: "center",
-          inputType: "select",
-          options: [t("table_header.active"), t("table_header.inactive")]
-        },
-        {
-          name: "date",
-          label: t("table_header.date"),
-          field: "date",
-          align: "center",
-          inputType: "range"
-        }
-      ])
-
-      // Create a function that fetches data
-      const fetchDataFunction = (params: { offset: number; limit: number }) => {
-        const data = generateMockData(100, tableColumn.value)
-        return Promise.resolve({
-          results: data.slice(params.offset, params.offset + params.limit),
-          total: data.length
-        })
-      }
-
-      const { loading, tableData, currentPage, currentPageSize, totalSize, fetchTableData } =
-        useTable(fetchDataFunction)
-
-      fetchTableData().then(() => {
-        initHoverStates(tableData.value)
-      })
-
-      const { isOpen, openDialog } = useDialog()
-
-      const handleCreate = () => {
-        openDialog()
-      }
-
-      const handleEdit = (tableData: any) => {
-        openDialog(tableData)
-      }
-
-      const isDelete = ref(false)
-
-      const handleDelete = () => {
-        isDelete.value = true
-      }
-
-      const openActionDialog = () => {
-        console.log("open:dialog")
-      }
-
-      return {
-        t,
-        loading,
-        tableData,
-        tableColumn,
-        currentPage,
-        currentPageSize,
-        totalSize,
-        searchColumn,
-        hoverStates,
-        fetchTableData,
-        handleSelectedRows,
-        initHoverStates,
-        isOpen,
-        openDialog,
-        dialogForm,
-        handleEdit,
-        handleCreate,
-        isDelete,
-        handleDelete,
-        openActionDialog
-      }
-    }
-  })
+function onDownload(row: GetdocumentDownloadList) {
+  console.log(row)
+}
 </script>

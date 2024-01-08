@@ -1,10 +1,10 @@
 <template>
   <div class="q-pa-md">
+    <div class="row q-mb-md justify-start">
+      <q-btn color="secondary" @click="onAdd">{{ $t("btn.add") }}</q-btn>
+    </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
-        <div class="row q-mb-md justify-end">
-          <q-btn color="primary" @click="onAdd">{{ $t("btn.add") }}</q-btn>
-        </div>
+      <template #mainContent>
         <q-table
           square
           hide-pagination

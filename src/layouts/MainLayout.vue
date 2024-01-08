@@ -22,7 +22,7 @@
               <q-list style="min-width: 100px">
                 <!-- <messages></messages> -->
                 <q-card class="text-center no-shadow no-border">
-                  <q-btn label="View All" style="max-width: 120px !important" flat dense class="text-indigo-8"> </q-btn>
+                  <q-btn label="View All" style="max-width: 120px !important" flat dense class="text-indigo-8" />
                 </q-card>
               </q-list>
             </q-menu>

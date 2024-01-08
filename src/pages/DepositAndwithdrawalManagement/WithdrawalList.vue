@@ -1,7 +1,7 @@
 <template>
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
+      <template #mainContent>
         <div class="row q-mb-md justify-start q-gutter-xs">
           <q-btn color="white" text-color="primary" @click="onExport">{{ $t("btn.export") }}</q-btn>
           <q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>

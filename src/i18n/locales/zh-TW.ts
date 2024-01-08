@@ -6,7 +6,7 @@ export default {
     "all": "全部",
     "enable": "啟用",
     "disable": "停用",
-    "frozen": "已凍結",
+    "frozen": "凍結",
     "un_frozen": "未凍結",
     "first_last_and_total": "顯示 {first} 至 {last} 共 {total} 項",
     "perpage_and_page": "{perPage} 條 / 頁",
@@ -28,11 +28,11 @@ export default {
     "edit": "編輯"
   },
   "pagination": {
+    "page": "頁",
     "show": "顯示",
     "of": "共",
     "to": "至",
-    "items": "項",
-    "page": "頁"
+    "items": "項"
   },
   "dialog": {
     "account": "帳號",
@@ -69,7 +69,6 @@ export default {
     "member_tag_management": "會員標籤管理",
     "member_level_settings": "層級設定",
     "member_level_modify": "層級異動",
-    "member_level_modify_report": "異動紀錄",
     "member_level_history": "異動紀錄",
     "send_rewards_list": "派發清單",
     "deposit_withdrawal_list": "出入款審核",
@@ -77,6 +76,7 @@ export default {
     "member_withdrawal": "會員出款"
   },
   "btn": {
+    "query": "篩選",
     "search": "查詢",
     "reset": "重設",
     "edit": "編輯",
@@ -305,5 +305,12 @@ export default {
     "betting": "投注標籤",
     "promotion": "優惠標籤",
     "other": "其他"
+  },
+  "download_type": {
+    "website_opening": "開站相關",
+    "general_agent_application": "總代申請",
+    "technology_teaching": "技術教學",
+    "customer_service": "客服指導",
+    "api_file": "API文件相關"
   }
 };

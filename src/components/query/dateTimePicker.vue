@@ -4,7 +4,7 @@
       <template #prepend>
         <q-icon name="event" class="cursor-pointer" />
         <q-popup-proxy ref="qPopupProxy" cover transition-show="scale" transition-hide="scale">
-          <q-date v-model="dateRange" range />
+          <q-date v-model="dateRange" range mask="YYYY/MM/DD" minimal />
         </q-popup-proxy>
       </template>
     </q-input>

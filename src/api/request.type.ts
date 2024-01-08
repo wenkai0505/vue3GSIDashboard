@@ -11,6 +11,8 @@ export type GetMemberList = BaseRequest & {
   perPage: number
 }
 
+export type GetMemberLevelSettings = BaseRequest & {}
+
 export type GetDepositAndWithdrawalList = BaseRequest & {
   member_account?: string
   page: number
@@ -64,3 +66,14 @@ export type GetMemberTagList = BaseRequest & {
   page: number
   perPage: number
 }
+
+export type GetdocumentDownloadList = BaseRequest & {
+  id?: number
+  type?: number
+  title?: string
+  announcement_time: number
+  actions: number
+  page: number
+  perPage: number
+}
+

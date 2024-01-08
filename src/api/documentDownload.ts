@@ -1,0 +1,71 @@
+import AdminRequest from "../utils/adminRequest"
+import type * as Request from "@/api/request.type"
+import type * as Response from "@/api/response.type"
+
+export const getdocumentDownloadList = async (params: Request.GetdocumentDownloadList) => {
+  console.log("get member list payload:")
+  console.log(params)
+
+  const { id, page, perPage } = params
+
+  let fakeList: Response.GetdocumentDownloadList = [
+    {
+      id: 10,
+      type: 1,
+      title: '開站相關開站相關開站相關',
+      announcement_time: 1693295184381,
+      actions: 0
+    },
+    {
+      id: 12,
+      type: 2,
+      title: '總代申請總代申請總代申請',
+      announcement_time: 1693295184281,
+      actions: 0
+    },
+    {
+      id: 15,
+      type: 3,
+      title: '技術教學技術教學技術教學',
+      announcement_time: 1673295184281,
+      actions: 0
+    },
+    {
+      id: 18,
+      type: 4,
+      title: '客服指導客服指導客服指導',
+      announcement_time: 1677295184281,
+      actions: 0
+    },
+    {
+      id: 20,
+      type: 5,
+      title: 'API文件相關API文件相關',
+      announcement_time: 1677295184281,
+      actions: 0
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetdocumentDownloadList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id.includes(id))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}

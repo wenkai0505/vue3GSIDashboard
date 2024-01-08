@@ -1,113 +1,86 @@
 import { defineStore } from "pinia"
-import { reactive } from "vue"
 import * as Constants from "@/utils/constants"
 
-export const useQueryStore = defineStore("queryStore", () => {
-  /**
-   * 暫時用來產假 enum 資料
-   * @param enums
-   * @returns <enums>[]
-   */
-  function genEnumToArray(enums) {
-    return Object.values(enums).filter((v) => !isNaN(Number(v)))
-  }
+/**
+ * 暫時用來產假 enum 資料
+ * @param enums
+ * @returns <enums>[]
+ */
+function genEnumToArray(enums: Record<string, number | string>): (number | string)[] {
+  return Object.values(enums).filter((v) => !isNaN(Number(v)))
+}
 
-  const memberTag = reactive<{ list: number[] }>({
-    list: []
-  })
+export const useQueryStore = defineStore("queryStore", {
+  state: () => {
+    return {
+      visible: true,
+      memberTag: [] as number[],
+      memberTagType: [] as Constants.MEMBER_TAG_TYPE.Enums[],
+      memberLevel: [] as Constants.MEMBER_LEVEL.Enums[],
+      currencyList: [] as string[],
+      quotaTypeList: [] as Constants.QUOTA_TYPE.Enums[],
+      quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[]
+    }
+  },
+  actions: {
+    toggleVisible() {
+      this.visible = !this.visible
+    },
+    getMemberTag() {
+      // 先重置清單
+      console.log(this.memberTag)
+      this.memberTag.length = 0
 
-  const getMemberTag = () => {
-    // 先重置清單
-    memberTag.list.length = 0
+      // 之後改成撈api取得會員標籤列表
+      ;[1, 2, 3, 4, 5, 6].forEach((i) => {
+        this.memberTag.push(i)
+      })
+    },
+    getMemberTagType() {
+      // 先重置清單
+      this.memberTagType.length = 0
 
-    // 之後改成撈api取得會員標籤列表
-    ;[1, 2, 3, 4, 5, 6].forEach((i) => {
-      memberTag.list.push(i)
-    })
-  }
+      // 之後改成撈api取得會員標籤類型列表
+      genEnumToArray(Constants.MEMBER_TAG_TYPE.Enums).forEach((i) => {
+        this.memberTagType.push(i as Constants.MEMBER_TAG_TYPE.Enums)
+      })
+    },
+    getMemberLevel() {
+      // 先重置清單
+      this.memberLevel.length = 0
 
-  const memberTagType = reactive<{ list: number[] }>({
-    list: []
-  })
+      // 之後改成撈api取得會員層級列表
+      genEnumToArray(Constants.MEMBER_LEVEL.Enums).forEach((i) => {
+        this.memberLevel.push(i as Constants.MEMBER_LEVEL.Enums)
+      })
+    },
+    getCurrencyList() {
+      // 先重置清單
+      this.currencyList.length = 0
 
-  const getMemberTagType = () => {
-    // 先重置清單
-    memberTagType.list.length = 0
+      // 之後改成撈api取得幣別清單
+      ;["TWD", "CNY", "JPY", "HKD"].forEach((i) => {
+        this.currencyList.push(i)
+      })
+    },
+    getQuotaTypeList() {
+      // 先重置清單
+      this.quotaTypeList.length = 0
 
-    // 之後改成撈api取得會員標籤類型列表
-    genEnumToArray(Constants.MEMBER_TAG_TYPE.Enums).forEach((i) => {
-      memberTagType.list.push(i)
-    })
-  }
+      // 之後改成撈api取得額度調整類型的清單
+      genEnumToArray(Constants.QUOTA_TYPE.Enums).forEach((i) => {
+        this.quotaTypeList.push(i as Constants.QUOTA_TYPE.Enums)
+      })
+    },
+    getQuotaModifyReasonList() {
+      // 先重置清單
+      this.quotaModifyReasonList.length = 0
 
-  const memberLevel = reactive<{ list: number[] }>({
-    list: []
-  })
-
-  const getMemberLevel = () => {
-    // 先重置清單
-    memberLevel.list.length = 0
-
-    // 之後改成撈api取得會員層級列表
-    genEnumToArray(Constants.MEMBER_LEVEL.Enums).forEach((i) => {
-      memberLevel.list.push(i)
-    })
-  }
-
-  const currencyList = reactive<{ list: string[] }>({
-    list: []
-  })
-
-  const getCurrencyList = () => {
-    // 先重置清單
-    currencyList.list.length = 0
-
-    // 之後改成撈api取得幣別清單
-    ;["TWD", "CNY", "JPY", "HKD"].forEach((i) => {
-      currencyList.list.push(i)
-    })
-  }
-
-  const quotaTypeList = reactive<{ list: number[] }>({
-    list: []
-  })
-
-  const getQuotaTypeList = () => {
-    // 先重置清單
-    quotaTypeList.list.length = 0
-
-    // 之後改成撈api取得額度調整類型的清單
-    genEnumToArray(Constants.QUOTA_TYPE.Enums).forEach((i) => {
-      quotaTypeList.list.push(i)
-    })
-  }
-
-  const quotaModifyReasonList = reactive<{ list: number[] }>({
-    list: []
-  })
-
-  const getQuotaModifyReasonList = () => {
-    // 先重置清單
-    quotaModifyReasonList.list.length = 0
-
-    // 之後改成撈api取得額度調整類型的清單
-    genEnumToArray(Constants.QUOTA_MODIFY_REASON.Enums).forEach((i) => {
-      quotaModifyReasonList.list.push(i)
-    })
-  }
-
-  return {
-    memberTag,
-    getMemberTag,
-    memberTagType,
-    getMemberTagType,
-    memberLevel,
-    getMemberLevel,
-    currencyList,
-    getCurrencyList,
-    quotaTypeList,
-    getQuotaTypeList,
-    quotaModifyReasonList,
-    getQuotaModifyReasonList
-  }
+      // 之後改成撈api取得額度調整類型的清單
+      genEnumToArray(Constants.QUOTA_MODIFY_REASON.Enums).forEach((i) => {
+        this.quotaModifyReasonList.push(i as Constants.QUOTA_MODIFY_REASON.Enums)
+      })
+    }
+  },
+  persist: true
 })

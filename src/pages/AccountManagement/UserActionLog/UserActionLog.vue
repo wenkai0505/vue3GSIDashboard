@@ -50,7 +50,7 @@
         },
         {
           name: "page",
-          label: t("menu.page"),
+          label: t("pagination.page"),
           field: "page",
           sortable: false,
           align: "center"
@@ -88,7 +88,7 @@
         },
         {
           name: "page",
-          label: t("menu.page"),
+          label: t("pagination.page"),
           field: "page",
           align: "center",
           inputType: "text"

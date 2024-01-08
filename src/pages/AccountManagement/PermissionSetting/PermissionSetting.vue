@@ -30,7 +30,7 @@
       </template>
     </table-shared>
 
-    <dialog-shared v-model="isOpen" :title="$t('menu.permission_level')">
+    <dialog-shared v-model="isOpen" :title="$t('table_header.permission_level')">
       <template #body>
         <form-shared :dialogForm="dialogForm" />
       </template>

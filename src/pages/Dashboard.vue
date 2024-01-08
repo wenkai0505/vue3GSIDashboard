@@ -10,16 +10,16 @@
     </div> -->
 
     <div class="q-pb-sm">
-      <table-visits :title="t('table_header.today_traffic_ranking')" :columns="columns1" />
+      <table-visits :title="t('reward_type.today_traffic_ranking')" :columns="columns1" />
     </div>
     <div class="q-pb-sm">
-      <table-visits :title="t('table_header.today_deposit_ranking')" :columns="columns2" />
+      <table-visits :title="t('reward_type.today_deposit_ranking')" :columns="columns2" />
     </div>
     <div class="q-pb-sm">
-      <table-visits :title="t('table_header.today_bet_ranking')" :columns="columns3" />
+      <table-visits :title="t('reward_type.today_bet_ranking')" :columns="columns3" />
     </div>
     <div class="q-pb-sm">
-      <table-visits :title="t('table_header.today_bet_ranking')" :columns="columns4" />
+      <table-visits :title="t('reward_type.today_bet_ranking')" :columns="columns4" />
     </div>
   </q-page>
 </template>
