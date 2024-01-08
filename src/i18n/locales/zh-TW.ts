@@ -287,7 +287,16 @@ export default {
   },
   "reward_type": {
     "auto": "自動派發",
-    "manual": "手動派發"
+    "manual": "手動派發",
+    "today_bet": "今日投注",
+    "today_winlose": "今日盈虧",
+    "yesterday_bet": "昨日投注",
+    "yesterday_winlose": "昨日盈虧",
+    "today_bet_details": "今日投注詳情",
+    "today_traffic_ranking": "今日流量排行",
+    "today_deposit_ranking": "今日存款排行",
+    "today_bet_ranking": "今日投注排行",
+    "today_hot_product": "今日熱門產品"
   },
   "member_tag_type": {
     "deposit": "入款標籤",

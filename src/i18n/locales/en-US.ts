@@ -287,7 +287,16 @@ export default {
   },
   "reward_type": {
     "auto": "Auto",
-    "manual": "Manual"
+    "manual": "Manual",
+    "today_bet": "Today Bet",
+    "today_winlose": "Today Win / Lose",
+    "yesterday_bet": "Yesterday Bet",
+    "yesterday_winlose": "Yesterday Win / Lose",
+    "today_bet_details": "Today Bet Details",
+    "today_traffic_ranking": "Today Traffic Ranking",
+    "today_deposit_ranking": "Today Deposit Ranking",
+    "today_bet_ranking": "Today Bet Ranking",
+    "today_hot_product": "Today Hot Product"
   },
   "member_tag_type": {
     "deposit": "deposit tag",
