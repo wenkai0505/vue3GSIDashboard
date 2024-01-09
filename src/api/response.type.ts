@@ -127,8 +127,10 @@ export type GetMemberTagList = MemberTagItem[]
 export type documentDownloadItem = {
   id: number
   type: number
+  display_target: string
   title: string
   announcement_time: number
+  enable_or_disable: number
   actions: number
 }
 

@@ -7,7 +7,11 @@ export const routes = [
         path: "/Home",
         name: "Home",
         component: () => import("pages/Dashboard.vue"),
-        meta: { breadcrumb: [{ name: "首頁", i18nKey: "menu.home", link: "/Home" }], icon: "home" }
+        meta: {
+          breadcrumb: [{ name: "首頁", i18nKey: "menu.home", link: "/Home" }],
+          icon: "home",
+          menuShow: ["admin", "agent", "generalAgent"]
+        }
       },
       // {
       //   path: '/Credit',
@@ -32,25 +36,38 @@ export const routes = [
       {
         path: "/AccountManagement",
         redirect: "/AccountManagement/BackofficeAccount",
-        meta: { breadcrumb: [{ name: "帳號管理", i18nKey: "menu.account_management", link: "/" }], icon: "person" },
+        meta: {
+          breadcrumb: [{ name: "帳號管理", i18nKey: "menu.account_management", link: "/" }],
+          icon: "person",
+          menuShow: ["admin", "agent", "generalAgent"]
+        },
         children: [
           {
             path: "/AccountManagement/BackofficeAccount",
             component: () => import("pages/AccountManagement/BackofficeAccount/BackofficeAccount.vue"),
             meta: {
               breadcrumb: [{ name: "後台賬號", i18nKey: "menu.backoffice_account", link: "/" }],
-              icon: "insert_chart"
+              icon: "insert_chart",
+              menuShow: ["admin", "agent", "generalAgent"]
             }
           },
           {
             path: "/AccountManagement/PermissionSetting",
             component: () => import("pages/AccountManagement/PermissionSetting/PermissionSetting.vue"),
-            meta: { breadcrumb: [{ name: "權限設定", i18nKey: "menu.permission_setting", link: "/" }], icon: "article" }
+            meta: {
+              breadcrumb: [{ name: "權限設定", i18nKey: "menu.permission_setting", link: "/" }],
+              icon: "article",
+              menuShow: ["admin", "agent", "generalAgent"]
+            }
           },
           {
             path: "/AccountManagement/UserActionLog",
             component: () => import("pages/AccountManagement/UserActionLog/UserActionLog.vue"),
-            meta: { breadcrumb: [{ name: "操作記錄", i18nKey: "menu.user_action_log", link: "/" }], icon: "article" }
+            meta: {
+              breadcrumb: [{ name: "操作記錄", i18nKey: "menu.user_action_log", link: "/" }],
+              icon: "article",
+              menuShow: ["admin", "agent", "generalAgent"]
+            }
           }
         ]
       },
@@ -59,7 +76,8 @@ export const routes = [
         redirect: "/MemberManagement/List",
         meta: {
           breadcrumb: [{ name: "會員管理", i18nKey: "menu.member_management", link: "/" }],
-          icon: "sports_esports"
+          icon: "sports_esports",
+          menuShow: ["generalAgent"]
         },
         children: [
           {
@@ -68,7 +86,8 @@ export const routes = [
             component: () => import("pages/MemberManagement/MemberList/Index.vue"),
             meta: {
               breadcrumb: [{ name: "會員列表", i18nKey: "menu.member_list", link: "/" }],
-              icon: "insert_chart"
+              icon: "insert_chart",
+              menuShow: ["generalAgent"]
             }
           },
           {
@@ -84,7 +103,8 @@ export const routes = [
                 component: () => import("pages/MemberManagement/MemberLevel/Settings.vue"),
                 meta: {
                   breadcrumb: [{ name: "層級設定", i18nKey: "menu.member_level_settings", link: "/" }],
-                  icon: "insert_chart"
+                  icon: "insert_chart",
+                  menuShow: ["generalAgent"]
                 }
               },
               {
@@ -93,7 +113,8 @@ export const routes = [
                 component: () => import("pages/MemberManagement/MemberLevel/Modify.vue"),
                 meta: {
                   breadcrumb: [{ name: "層級異動", i18nKey: "menu.member_level_modify", link: "/" }],
-                  icon: "article"
+                  icon: "article",
+                  menuShow: ["generalAgent"]
                 }
               },
               {
@@ -102,7 +123,8 @@ export const routes = [
                 component: () => import("pages/MemberManagement/MemberLevel/History.vue"),
                 meta: {
                   breadcrumb: [{ name: "異動紀錄", i18nKey: "menu.member_level_history", link: "/" }],
-                  icon: "article"
+                  icon: "article",
+                  menuShow: ["generalAgent"]
                 }
               },
               {
@@ -111,7 +133,8 @@ export const routes = [
                 component: () => import("pages/MemberManagement/MemberLevel/RewardDetail.vue"),
                 meta: {
                   breadcrumb: [{ name: "派發清單", i18nKey: "menu.send_rewards_list", link: "/" }],
-                  icon: "article"
+                  icon: "article",
+                  menuShow: ["generalAgent"]
                 }
               }
             ]
@@ -122,7 +145,8 @@ export const routes = [
             component: () => import("pages/MemberManagement/MemberQuota/Index.vue"),
             meta: {
               breadcrumb: [{ name: "會員額度調整", i18nKey: "menu.member_quota", link: "/" }],
-              icon: "insert_chart"
+              icon: "insert_chart",
+              menuShow: ["generalAgent"]
             }
           },
           {
@@ -131,7 +155,8 @@ export const routes = [
             component: () => import("pages/MemberManagement/MemberTag/Index.vue"),
             meta: {
               breadcrumb: [{ name: "會員標籤管理", i18nKey: "menu.member_tag_management", link: "/" }],
-              icon: "insert_chart"
+              icon: "insert_chart",
+              menuShow: ["generalAgent"]
             }
           }
         ]
@@ -158,7 +183,8 @@ export const routes = [
         redirect: "/DepositAndwithdrawalManagement/DepositList",
         meta: {
           breadcrumb: [{ name: "出入款審核", i18nKey: "menu.deposit_withdrawal_list", link: "/" }],
-          icon: "description"
+          icon: "description",
+          menuShow: ["generalAgent"]
         },
         children: [
           {
@@ -167,7 +193,8 @@ export const routes = [
             component: () => import("pages/DepositAndwithdrawalManagement/DepositList.vue"),
             meta: {
               breadcrumb: [{ name: "會員存款", i18nKey: "menu.member_deposit", link: "/" }],
-              icon: "description"
+              icon: "description",
+              menuShow: ["generalAgent"]
             }
           },
           {
@@ -176,7 +203,8 @@ export const routes = [
             component: () => import("pages/DepositAndwithdrawalManagement/WithdrawalList.vue"),
             meta: {
               breadcrumb: [{ name: "會員出款", i18nKey: "menu.member_withdrawal", link: "/" }],
-              icon: "description"
+              icon: "description",
+              menuShow: ["generalAgent"]
             }
           }
         ]
@@ -184,14 +212,19 @@ export const routes = [
       {
         path: "/Product",
         redirect: "/Product/ProductSwitch",
-        meta: { breadcrumb: [{ name: "產品", i18nKey: "menu.product", link: "/" }], icon: "widgets" },
+        meta: {
+          breadcrumb: [{ name: "產品", i18nKey: "menu.product", link: "/" }],
+          icon: "widgets",
+          menuShow: ["admin", "agent", "generalAgent"]
+        },
         children: [
           {
             path: "/Product/ProductSwitch",
             component: () => import("pages/Product/ProductSwitch.vue"),
             meta: {
               breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
-              icon: "toggle_on"
+              icon: "toggle_on",
+              menuShow: ["admin", "agent", "generalAgent"]
             }
           },
           {
@@ -201,7 +234,8 @@ export const routes = [
               breadcrumb: [
                 { name: "遊戲入口設置", i18nKey: "menu.game_entrance_settings", link: "/Product/GameEntranceSettings" }
               ],
-              icon: "construction"
+              icon: "construction",
+              menuShow: ["admin"]
             }
           },
           {
@@ -215,7 +249,8 @@ export const routes = [
                   link: "/Product/ProductMaintenanceSettings"
                 }
               ],
-              icon: "settings"
+              icon: "settings",
+              menuShow: ["admin"]
             }
           }
         ]
@@ -225,9 +260,14 @@ export const routes = [
         component: () => import("pages/GeneralAgencyManagement/GeneralAgencyManagement.vue"),
         meta: {
           breadcrumb: [
-            { name: "總代管理", i18nKey: "menu.general_agency_management", link: "/GeneralAgencyManagement" }
+            {
+              name: "總代管理",
+              i18nKey: "menu.general_agency_management",
+              link: "/GeneralAgencyManagement"
+            }
           ],
-          icon: "supervisor_account"
+          icon: "supervisor_account",
+          menuShow: ["admin"]
         }
       },
       {
@@ -235,11 +275,17 @@ export const routes = [
         component: () => import("pages/AgencyOperationsManagement/AgencyOperationsManagement.vue"),
         meta: {
           breadcrumb: [
-            { name: "代理營運管理", i18nKey: "menu.agency_operations_management", link: "/AgencyOperationsManagement" }
+            {
+              name: "代理營運管理",
+              i18nKey: "menu.agency_operations_management",
+              link: "/AgencyOperationsManagement"
+            }
           ],
-          icon: "manage_accounts"
+          icon: "manage_accounts",
+          menuShow: ["admin", "agent"]
         }
       },
+
       // {
       //   path: '/Tables',
       //   component: () => import('pages/Tables.vue'),
@@ -293,27 +339,37 @@ export const routes = [
       {
         path: "/CashFlow",
         component: () => import("pages/CashFlow/CashFlow.vue"),
-        meta: { breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }], icon: "payments" }
+        meta: {
+          breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
+          icon: "payments",
+          menuShow: ["admin", "agent", "generalAgent"]
+        }
       },
       {
         path: "/Announcement",
         component: () => import("pages/Announcement/index.vue"),
         meta: {
           breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/Announcement" }],
-          icon: "campaign"
+          icon: "campaign",
+          menuShow: ["admin", "agent", "generalAgent"]
         }
       },
       {
         path: "/Report",
         redirect: "/Report/CashReport",
-        meta: { breadcrumb: [{ name: "報表", i18nKey: "menu.report", link: "/Report" }], icon: "insert_chart" },
+        meta: {
+          breadcrumb: [{ name: "報表", i18nKey: "menu.report", link: "/Report" }],
+          icon: "insert_chart",
+          menuShow: ["admin", "agent", "generalAgent"]
+        },
         children: [
           {
             path: "/Report/CashReport",
             component: () => import("pages/Reports/CashReport.vue"),
             meta: {
               breadcrumb: [{ name: "現金報表", i18nKey: "menu.cash_report", link: "/Report/CashReport" }],
-              icon: "account_balance_wallet"
+              icon: "account_balance_wallet",
+              menuShow: ["admin", "agent", "generalAgent"]
             }
           },
           {
@@ -323,7 +379,8 @@ export const routes = [
               breadcrumb: [
                 { name: "存款紀錄查詢", i18nKey: "menu.deposit_record_inquiry", link: "/Reports/DepositReport" }
               ],
-              icon: "monetization_on"
+              icon: "monetization_on",
+              menuShow: ["admin", "agent", "generalAgent"]
             }
           },
           {
@@ -333,7 +390,8 @@ export const routes = [
               breadcrumb: [
                 { name: "出款紀錄查詢", i18nKey: "menu.withdrawal_record_inquiry", link: "/Report/WithdrawalReport" }
               ],
-              icon: "credit_card"
+              icon: "credit_card",
+              menuShow: ["admin", "agent", "generalAgent"]
             }
           },
           {
@@ -343,7 +401,8 @@ export const routes = [
               breadcrumb: [
                 { name: "產品投注報表", i18nKey: "menu.product_bet_report", link: "/Report/ProductBetReport" }
               ],
-              icon: "inventory"
+              icon: "inventory",
+              menuShow: ["admin", "agent", "generalAgent"]
             }
           },
           {
@@ -353,7 +412,8 @@ export const routes = [
               breadcrumb: [
                 { name: "總代投注報表", i18nKey: "menu.master_agent_bet_report", link: "/MasterAgentBetReport" }
               ],
-              icon: "attach_money"
+              icon: "attach_money",
+              menuShow: ["admin"]
             }
           },
           {
@@ -361,7 +421,8 @@ export const routes = [
             component: () => import("pages/Reports/BetReport.vue"),
             meta: {
               breadcrumb: [{ name: "投注紀錄查詢", i18nKey: "menu.bet_record_inquiry", link: "/Report/BetReport" }],
-              icon: "attach_money"
+              icon: "attach_money",
+              menuShow: ["admin", "agent", "generalAgent"]
             }
           },
           {
@@ -369,7 +430,8 @@ export const routes = [
             component: () => import("pages/Reports/UserReport.vue"),
             meta: {
               breadcrumb: [{ name: "用戶報表", i18nKey: "menu.user_report", link: "/Report/UserReport" }],
-              icon: "people"
+              icon: "people",
+              menuShow: ["admin", "agent", "generalAgent"]
             }
           }
         ]
@@ -379,7 +441,8 @@ export const routes = [
         component: () => import("pages/DocumentDownload/index.vue"),
         meta: {
           breadcrumb: [{ name: "文檔下載", i18nKey: "menu.document_download", link: "/DocumentDownload" }],
-          icon: "description"
+          icon: "description",
+          menuShow: ["admin", "agent", "generalAgent"]
         }
       }
     ]
