@@ -27,7 +27,7 @@
 <script lang="ts">
   import TableShared from "src/components/tables/TableShared.vue"
 import { generateMockData } from "src/hook/mockData"
-import { useEnv } from "src/hook/useEnv"
+// import { useEnv } from "src/hook/useEnv" 測試環境用, 先不刪除
 import useTable from "src/hook/useTable"
 import { SearchColumn, TableColumn } from "src/interface/common"
 import { computed, defineComponent } from "vue"
@@ -39,9 +39,8 @@ import { useI18n } from "vue-i18n"
     },
     setup() {
       const { t } = useI18n()
-      let { envData } = useEnv()
-      console.log(import.meta.env)
-      console.log(process.env)
+      // let { envData } = useEnv()
+      // console.log(envData())
 
       const tableColumn = computed((): TableColumn[] => [
         {

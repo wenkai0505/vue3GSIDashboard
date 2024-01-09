@@ -12,7 +12,6 @@ const { configure } = require("quasar/wrappers")
 const path = require("path")
 
 module.exports = configure(function (ctx) {
-  require('dotenv').config({ override: true })
 
   return {
     eslint: {
