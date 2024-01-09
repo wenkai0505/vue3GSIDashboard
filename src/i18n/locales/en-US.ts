@@ -279,7 +279,9 @@ export default {
     "confirm_password": "Confirm password",
     "product_setting": "Product setting",
     "withdrawal": "Withdrawal",
-    "announcement_date": "Announcement Date"
+    "announcement_date": "Announcement Date",
+    "application_time": "Application Time",
+    "approval_time": "Approval Time"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -312,5 +314,14 @@ export default {
     "technology_teaching": "Technology Teaching",
     "customer_service": "Customer Service",
     "api_file": "API File"
+  },
+  "report_type": {
+    "usd": "USD",
+    "sgd": "SGD",
+    "myr": "MYR",
+    "idr": "IDR",
+    "electronic_wallet": "Electronic Wallet",
+    "apple_pay": "Apple Pay",
+    "money_transfer": "Money Transfer"
   }
 };

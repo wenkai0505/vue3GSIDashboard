@@ -77,3 +77,102 @@ export type GetdocumentDownloadList = BaseRequest & {
   perPage: number
 }
 
+export type GetCashReportList = BaseRequest & {
+  id?: number
+  date?: number
+  currency?: string
+  deposit_amount: number
+  withdrawal_amount: number
+  total_amount: number
+  page: number
+  perPage: number
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}
+
+export type GetDepositReportList = BaseRequest & {
+  id: number
+  deposit_number: number
+  agent_account: string
+  agent_name: string
+  member_account: string
+  date: string
+  currency: number
+  payment_provider: number
+  fund_method: number
+  deposit_amount: string
+  deposit_currency: string
+  expense_deductions: number
+  discount: string
+  audit: string
+  actual_deposit: string
+  save_status: string
+  approval_time: string
+  page: number
+  perPage: number
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}
+
+export type GetWithdrawalReportList = BaseRequest & {
+  id: number
+  withdrawal_number: string
+  master_agent_account: string
+  master_agent_name: string
+  agent_account: string
+  agent_name: string
+  member_account: string
+  application_time: number
+  currency: number
+  payment_provider: string
+  fund_method: string
+  withdrawal_currency: string
+  deduct_amount: string
+  discount: string
+  actual_withdrawal: string
+  save_withdrawal_status: string
+  approval_time: number
+  page: number
+  perPage: number
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}
+
+
+export type GetProductBetReportList = BaseRequest & {
+  id: number
+  product: string
+  currency: number
+  bet_people_count: number
+  order_amount: string
+  jackpot_amount: string
+  bet_amount: string
+  valid_bet_amount: string
+  winlose_amount: string
+  winrate_count: string
+  event_amount: string
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}
+
+export type GetMasterAgentBetReportList = BaseRequest & {
+  id: number
+  master_agent_account: string
+  master_agent_name: string
+  currency: number
+  bet_people_count: string
+  quantity_count: string
+  jackpot_count: string
+  bet_amount: string
+  valid_bet_amount: string
+  winlose_amount: string
+  winrate_count: string
+  event_amount: string
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}

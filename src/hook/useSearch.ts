@@ -9,6 +9,7 @@ export function useSearch(searchFunction?: any) {
   const { proxy }: any = getCurrentInstance()
   const spinShow = ref(false)
   const tableData: any = ref([])
+  const tableTotal: any = ref({})
   const totalSize = ref(0)
   const pageSize = ref(0)
   const clearListData = () => (tableData.value = [])
@@ -37,6 +38,7 @@ export function useSearch(searchFunction?: any) {
       totalSize.value = res.pagination.total
       pageSize.value = res.pagination.size
       spinShow.value = false
+      tableTotal.value = res.total
     })
   }
 
@@ -51,6 +53,7 @@ export function useSearch(searchFunction?: any) {
     tableData,
     clearListData,
     changeLoading,
-    search
+    search,
+    tableTotal
   }
 }

@@ -1,184 +1,173 @@
 <template>
   <div class="q-pa-md">
-    <!-- Use the TableShared component and pass required props -->
-    <table-shared
-      :isAddbutton="false"
-      :loading="loading"
-      :searchColumn="searchColumn"
-      :tableData="tableData"
-      :tableColumn="tableColumn"
-      :page="currentPage"
-      :pageSize="currentPageSize"
-      :totalSize="totalSize"
-      @update:page="currentPage = $event"
-      @update:pageSize="currentPageSize = $event"
-    >
-      <!-- Slot content goes here, if needed -->
-    </table-shared>
+    <div class="row q-mb-md justify-start button-area">
+      <q-btn icon-right="archive" class="icon" @click="onExport">
+        <span>{{ $t("btn.export") }}</span>
+      </q-btn>
+    </div>
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+      <template v-slot:mainContent>
+        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
+          row-key="id">
+          <template #body="props">
+            <q-tr>
+              <q-td key="product" :props="props">
+                {{ props.row.product }}
+              </q-td>
+              <q-td key="currency" :props="props">
+                {{ $t(REPORT_TYPE.CurrencyKeys[props.row.currency] || "common.unknow") }}
+              </q-td>
+              <q-td key="bet_people_count" :props="props">
+                {{ props.row.bet_people_count }}
+              </q-td>
+              <q-td key="order_amount" :props="props">
+                {{ props.row.order_amount }}
+              </q-td>
+              <q-td key="jackpot_amount" :props="props">
+                {{ props.row.jackpot_amount }}
+              </q-td>
+              <q-td key="bet_amount" :props="props">
+                {{ props.row.bet_amount }}
+              </q-td>
+              <q-td key="valid_bet_amount" :props="props">
+                {{ props.row.valid_bet_amount }}
+              </q-td>
+              <q-td key="winlose_amount" :props="props">
+                {{ props.row.winlose_amount }}
+              </q-td>
+              <q-td key="winrate_count" :props="props">
+                {{ props.row.winrate_count }}
+              </q-td>
+              <q-td key="event_amount" :props="props">
+                {{ props.row.event_amount }}
+              </q-td>
+            </q-tr>
+          </template>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
+      </template>
+    </query>
   </div>
 </template>
 
-<script lang="ts">
-  import { useI18n } from "vue-i18n"
-  import { defineComponent, computed } from "vue"
-  import TableShared from "src/components/tables/TableShared.vue"
-  import useTable from "src/hook/useTable"
-  import { generateMockData } from "src/hook/mockData"
-  import { TableColumn, SearchColumn } from "src/interface/common"
+<script lang="ts" setup>
+import { reactive } from "vue"
+import { useI18n } from "vue-i18n"
+import { QTableProps } from "quasar"
 
-  export default defineComponent({
-    components: {
-      TableShared
-    },
-    setup() {
-      const { t } = useI18n()
+import { useCommon } from "@/hook/useCommon"
+import { useSearch } from "@/hook/useSearch"
+import { useDialog } from "src/hook/useDialog"
+import query, { IQueryConfig } from "@/components/query/common.vue"
+import { REPORT_TYPE } from "@/utils/constants"
+import { getProductBetReportList } from "@/api/report"
+import type { GetProductBetReportList } from "@/api/request.type"
+const { isOpen, openDialog } = useDialog()
+const { t } = useI18n()
 
-      const tableColumn = computed((): TableColumn[] => [
-        {
-          name: "product",
-          label: t("table_header.product"),
-          field: "product",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "currency",
-          label: t("table_header.currency"),
-          field: "currency",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "bet_people_count",
-          label: t("table_header.bet_quantity"),
-          field: "bet_people_count",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "order_amount",
-          label: t("table_header.order_amount"),
-          field: "order_amount",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "jackpot_amount",
-          label: t("table_header.jackpot_amount"),
-          field: "jackpot_count",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "bet_amount",
-          label: t("table_header.bet_amount"),
-          field: "bet_amount",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "valid_bet_amount",
-          label: t("table_header.valid_bet"),
-          field: "valid_bet_amount",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "winlose_amount",
-          label: t("table_header.winlose_amount"),
-          field: "winlose_amount",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "winrate_count",
-          label: t("table_header.winrate_count"),
-          field: "winrate_count",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "event_amount",
-          label: t("table_header.event_amount"),
-          field: "event_amount",
-          sortable: false,
-          align: "center"
-        }
-      ])
 
-      const searchColumn = computed((): SearchColumn[] => [
-        {
-          name: "masterAgent",
-          label: t("table_header.master_agent"),
-          field: "masterAgent",
-          align: "center",
-          inputType: "select",
-          options: ["Mtest1", "Mtest2", "Mtest3"]
-        },
-        {
-          name: "agent",
-          label: t("table_header.agent"),
-          field: "agent",
-          align: "center",
-          inputType: "select",
-          options: ["Atest1", "Atest2", "Atest3"]
-        },
-        {
-          name: "currency",
-          label: t("table_header.currency"),
-          field: "currency",
-          align: "center",
-          inputType: "select",
-          options: ["IDR", "MYR", "SGD", "USD"]
-        },
-        {
-          name: "product_type",
-          label: t("table_header.product_type"),
-          field: "product_type",
-          align: "center",
-          inputType: "select",
-          options: ["Slot", "Live Casino", "Sport", "Fishing"]
-        },
-        {
-          name: "product",
-          label: t("table_header.product"),
-          field: "product",
-          align: "center",
-          inputType: "select",
-          options: ["WOW Gaming", "Pragmatic Play", "PG Soft"]
-        },
-        {
-          name: "date",
-          label: t("table_header.date"),
-          field: "date",
-          align: "center",
-          inputType: "range"
-        }
-      ])
+const queryConfigs = reactive<IQueryConfig>({
+  submitOnLoaded: true,
+  allowSameSubmit: true,
+  usePagination: true,
+  useStatus: true,
+  useName: true,
+  useMemberTagType: true
+})
 
-      // Create a function that fetches data
-      const fetchDataFunction = (params: { offset: number; limit: number }) => {
-        const data = generateMockData(100, tableColumn.value)
-        return Promise.resolve({
-          results: data.slice(params.offset, params.offset + params.limit),
-          total: data.length
-        })
-      }
+let { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportList)
 
-      const { loading, tableData, currentPage, currentPageSize, totalSize, fetchTableData } =
-        useTable(fetchDataFunction)
+const { genTimeFormat } = useCommon()
 
-      return {
-        t,
-        loading,
-        tableData,
-        tableColumn,
-        currentPage,
-        currentPageSize,
-        totalSize,
-        searchColumn,
-        fetchTableData
-      }
-    }
-  })
+async function onSubmit(queryForm: GetProductBetReportList) {
+  await search(queryForm)
+}
+
+const tableColumn: QTableProps["columns"] = [
+  {
+    name: "product",
+    label: t("table_header.product"),
+    field: "product",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "currency",
+    label: t("table_header.currency"),
+    field: "currency",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "bet_people_count",
+    label: t("table_header.bet_quantity"),
+    field: "bet_people_count",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "order_amount",
+    label: t("table_header.order_amount"),
+    field: "order_amount",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "jackpot_amount",
+    label: t("table_header.jackpot_amount"),
+    field: "jackpot_count",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "bet_amount",
+    label: t("table_header.bet_amount"),
+    field: "bet_amount",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "valid_bet_amount",
+    label: t("table_header.valid_bet"),
+    field: "valid_bet_amount",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "winlose_amount",
+    label: t("table_header.winlose_amount"),
+    field: "winlose_amount",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "winrate_count",
+    label: t("table_header.winrate_count"),
+    field: "winrate_count",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "event_amount",
+    label: t("table_header.event_amount"),
+    field: "event_amount",
+    sortable: false,
+    align: "center"
+  }
+]
+
+function onExport() {
+  console.log("onExport")
+}
 </script>
+
+<style lang="scss" scoped>
+.button-area {
+  span {
+    padding-top: 0.2rem;
+  }
+}
+</style>

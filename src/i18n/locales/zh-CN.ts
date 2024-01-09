@@ -279,7 +279,9 @@ export default {
     "confirm_password": "确认密码",
     "product_setting": "产品设定",
     "withdrawal": "出款",
-    "announcement_date": "公考时间"
+    "announcement_date": "公考时间",
+    "application_time": "申请时间",
+    "approval_time": "核准时间"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -312,5 +314,14 @@ export default {
     "technology_teaching": "技術教學",
     "customer_service": "客服指導",
     "api_file": "API文件相關"
+  },
+  "report_type": {
+    "usd": "美元",
+    "sgd": "新加坡幣",
+    "myr": "令吉",
+    "idr": "印尼盾",
+    "electronic_wallet": "电子钱包",
+    "apple_pay": "Apple Pay",
+    "money_transfer": "银行转帐"
   }
 };

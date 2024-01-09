@@ -7,6 +7,7 @@ export type BaseResponse<T> = {
     offset: number
     total: number
   }
+  total?: {}
 }
 
 export type MemberItem = {
@@ -135,3 +136,91 @@ export type documentDownloadItem = {
 }
 
 export type GetdocumentDownloadList = documentDownloadItem[]
+
+export type cashReportItem = {
+  id: number
+  date: number
+  currency: number
+  deposit_amount: string
+  withdrawal_amount: string
+  total_amount: string
+}
+
+export type GetCashReportList = cashReportItem[]
+
+export type depositReportItem = {
+  id: number
+  deposit_number: string
+  agent_account: string
+  agent_name: string
+  member_account: string
+  date: number
+  currency: number
+  payment_provider: string
+  fund_method: number
+  deposit_amount: string
+  deposit_currency: string
+  expense_deductions: string
+  discount: string
+  audit: string
+  actual_deposit: string
+  save_status: string
+  approval_time: number
+}
+
+export type GetDepositReportList = depositReportItem[]
+
+export type withdrawalReportItem = {
+  id: number
+  withdrawal_number: string
+  master_agent_account: string
+  master_agent_name: string
+  agent_account: string
+  agent_name: string
+  member_account: string
+  application_time: number
+  currency: number
+  payment_provider: string
+  fund_method: number
+  withdrawal_currency: string
+  deduct_amount: string
+  actual_withdrawal: string
+  discount: string
+  save_withdrawal_status: string
+  approval_time: number
+}
+
+export type GetWithdrawalReportList = withdrawalReportItem[]
+
+export type productBetReportItem = {
+  id: number
+  product: string
+  currency: number
+  bet_people_count: number
+  order_amount: string
+  jackpot_amount: string
+  bet_amount: string
+  valid_bet_amount: string
+  winlose_amount: string
+  winrate_count: string
+  event_amount: string
+}
+
+export type GetproductBetReportList = productBetReportItem[]
+
+export type masterAgentBetReportItem = {
+  id: number
+  master_agent_account: string
+  master_agent_name: string
+  currency: number
+  bet_people_count: string
+  quantity_count: string
+  jackpot_count: string
+  bet_amount: string
+  valid_bet_amount: string
+  winlose_amount: string
+  winrate_count: string
+  event_amount: string
+}
+
+export type GetMasterAgentBetReportList = masterAgentBetReportItem[]
