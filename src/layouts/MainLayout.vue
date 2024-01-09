@@ -107,7 +107,15 @@
       </q-item>
       <q-list class="menu-style custom">
         <template v-for="menuItem in menuItems" :key="menuItem.label">
-          <q-item dense :to="menuItem.to" clickable v-ripple active-class="q-item-no-link-highlighting" class="q-py-md">
+          <q-item
+            dense
+            :to="menuItem.to"
+            clickable
+            v-ripple
+            active-class="q-item-no-link-highlighting"
+            class="q-py-md"
+            v-if="menuItem.menuShow"
+          >
             <q-item-section avatar>
               <q-icon :name="menuItem.icon" class="side-menu-icon" size="sm" />
             </q-item-section>
@@ -141,6 +149,7 @@
   import { useQuasar } from "quasar"
   import { useLanguageStore } from "src/stores/languageStore"
   import { RouteMeta } from "src/interface/common"
+  import { useEnv } from "src/hook/useEnv"
   export default defineComponent({
     name: "MainLayout",
 
@@ -190,6 +199,7 @@
 
       const languageStore = useLanguageStore()
       const selectedLanguage = ref(languageStore.currentLanguage)
+      const { envData } = useEnv()
 
       const resolvedLanguageOptions = computed(() => {
         return languageStore.languageOptions.map((option) => {
@@ -237,11 +247,12 @@
           const hasChildren = route.children && route.children.length > 0
           const breadcrumb = route.meta.breadcrumb[route.meta.breadcrumb.length - 1]
           const label = breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name
-
+          const appMode = envData().VITE_APP_MODE
           return {
             label: label,
             icon: route.meta.icon || "default_icon",
             to: route.path,
+            menuShow: route.meta.menuShow.includes(appMode),
             children: hasChildren
               ? route.children.map((child: any) => {
                   const childBreadcrumb = child.meta.breadcrumb[child.meta.breadcrumb.length - 1]
@@ -276,7 +287,15 @@
 
       const childRoutes = computed(() => {
         const parentRoute = routes[0].children?.find((r) => r.path === currentParentPath.value)
-        return parentRoute?.children || []
+        const appMode = envData().VITE_APP_MODE
+        const filteredChildren = parentRoute?.children?.filter((child) => {
+          if (child.meta.menuShow) {
+            return child.meta.menuShow.includes(appMode)
+          }
+          // 如果 menuShow 不存在，也返回 false
+          return false
+        })
+        return filteredChildren || []
       })
 
       const getChildRouteLabel = (child: any) => {
