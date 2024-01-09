@@ -2404,19 +2404,6 @@ a.msg-saw:focus {
   align-items: center;
 }
 
-.user-name h4 {
-  color: #ffffff;
-  font-size: 14px;
-  display: flex;
-  margin: 0px;
-}
-
-.user-name h4 span {
-  color: #ffcd00;
-  font-weight: bold;
-  margin-left: 5px;
-}
-
 .drop-in ul li {
   display: flex;
   cursor: pointer;
@@ -2499,11 +2486,6 @@ a.msg-saw:focus {
 
 .btn-afbtn:hover {
   color: #fff;
-}
-
-.user-name {
-  font-weight: bold;
-  margin-right: 10px;
 }
 
 span.msg-dot {
@@ -3661,10 +3643,6 @@ button.btn-dt {
 
   .af-tab-dwn-mn ul li a img {
     margin: 0px;
-  }
-
-  .user-name {
-    display: none;
   }
 
   .deposit_btn {

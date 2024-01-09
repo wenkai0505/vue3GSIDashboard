@@ -323,5 +323,11 @@ export default {
     "electronic_wallet": "Electronic Wallet",
     "apple_pay": "Apple Pay",
     "money_transfer": "Money Transfer"
+  },
+  "statistics_label": {
+    "today_betting": "Betting today",
+    "today_winloss": "Win/loss today",
+    "yesterday_betting": "Yesterday's betting",
+    "yesterday_winloss": "Yesterday's win/loss"
   }
 };

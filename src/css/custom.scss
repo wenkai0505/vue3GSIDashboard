@@ -11,20 +11,12 @@
   /* Firefox */
 }
 
-.general-container {
-  background-color: #EDEFFF;
-}
-
-.q-list.custom {
-  background-color: #f3f4ff;
-  box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 1px, rgba(0, 0, 0, 0.07) 0px 2px 2px, rgba(0, 0, 0, 0.07) 0px 4px 4px, rgba(0, 0, 0, 0.07) 0px 8px 8px, rgba(0, 0, 0, 0.07) 0px 16px 16px;
+.q-list.menu-list {
+  background-color: transparent;
   overflow-y: scroll !important;
-  overflow-x: hidden !important;
   height: calc(100vh - 136px);
-}
-
-.q-list.custom::-webkit-scrollbar {
-  display: none;
+  max-width: 13.875rem;
+  margin: 0 auto;
 }
 
 html,
@@ -76,10 +68,6 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
   height: 136px;
   display: flex;
   justify-content: center;
-}
-
-.text-custom {
-  color: #553B85 !important;
 }
 
 .q-field__control {
@@ -189,8 +177,7 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 }
 
 .q-item-no-link-highlighting {
-  color: white !important;
-  background: #0d0df8;
+  background: $mainColor;
 }
 
 a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focusable.q-hoverable {}
@@ -354,18 +341,6 @@ div:has(.side-menu-icon) {
   padding: 0 20px;
 }
 
-.side-menu-icon {
-  color: #DCDBED;
-  border-radius: 50%;
-  background: #553B85;
-  padding: 2px;
-}
-
-.q-item-no-link-highlighting>.q-item__section--avatar>.side-menu-icon {
-  color: #1717F8;
-  background: #FFFFFF;
-}
-
 .q-tab {
   text-transform: initial;
 }
@@ -383,22 +358,6 @@ div:has(.side-menu-icon) {
   .q-btn--outline:before {
     background: #fff !important;
   }
-}
-
-.text-success {
-  color: #652DCC !important;
-}
-
-.bg-success {
-  background: #652DCC !important;
-}
-
-.text-purple {
-  color: #553B85 !important;
-}
-
-.bg-purple {
-  background: #553B85 !important;
 }
 
 .queryForm {
@@ -425,4 +384,66 @@ div:has(.side-menu-icon) {
 
 .spacer {
   flex: 1;
+}
+
+.main-radius {
+  border-radius: $mainBorderRadius;
+}
+
+//========== replace color ==========
+
+.text-success {
+  color: #652DCC !important;
+}
+
+.bg-success {
+  background: #652DCC !important;
+}
+
+.text-purple {
+  color: #553B85 !important;
+}
+
+.bg-purple {
+  background: #553B85 !important;
+}
+
+.bg-main-color {
+  background: $mainColor;
+}
+
+.text-main-color {
+  color: $mainColor;
+}
+
+.bg-main-deep-color {
+  background: $mainDeepColor;
+}
+
+.text-main-deep-color {
+  color: $mainDeepColor;
+}
+
+.bg-main-light-color {
+  background: $mainLightColor;
+}
+
+.text-main-light-color {
+  color: $mainLightColor;
+}
+
+.bg-main-grey-color {
+  background: $mainGreyColor;
+}
+
+.text-main-grey-color {
+  color: $mainGreyColor;
+}
+
+.text-deep-pink {
+  color: #F32B57;
+}
+
+.bg-deep-pink {
+  color: #F32B57;
 }
