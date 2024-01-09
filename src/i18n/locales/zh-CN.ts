@@ -323,5 +323,11 @@ export default {
     "electronic_wallet": "电子钱包",
     "apple_pay": "Apple Pay",
     "money_transfer": "银行转帐"
+  },
+  "statistics_label": {
+    "today_betting": "今日投注",
+    "today_winloss": "今日盈亏",
+    "yesterday_betting": "昨日投注",
+    "yesterday_winloss": "昨日盈亏"
   }
 };

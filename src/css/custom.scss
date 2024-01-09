@@ -17,10 +17,6 @@
   height: calc(100vh - 136px);
   max-width: 13.875rem;
   margin: 0 auto;
-
-  .rounded-borders {
-    border-radius: 0.75rem;
-  }
 }
 
 html,
@@ -390,6 +386,10 @@ div:has(.side-menu-icon) {
   flex: 1;
 }
 
+.main-radius {
+  border-radius: $mainBorderRadius;
+}
+
 //========== replace color ==========
 
 .text-success {
@@ -438,4 +438,12 @@ div:has(.side-menu-icon) {
 
 .text-main-grey-color {
   color: $mainGreyColor;
+}
+
+.text-deep-pink {
+  color: #F32B57;
+}
+
+.bg-deep-pink {
+  color: #F32B57;
 }

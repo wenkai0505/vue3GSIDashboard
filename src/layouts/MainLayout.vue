@@ -122,7 +122,7 @@
             clickable
             v-ripple
             active-class="q-item-no-link-highlighting text-white"
-            class="q-py-md text-main-deep-color text-bold rounded-borders"
+            class="q-py-md text-main-deep-color text-bold main-radius"
           >
             <q-item-section avatar>
               <q-icon :name="menuItem.icon" class="side-menu-icon" size="sm" />
