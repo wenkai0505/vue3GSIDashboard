@@ -1,0 +1,333 @@
+import AdminRequest from "../utils/adminRequest"
+import type * as Request from "@/api/request.type"
+import type * as Response from "@/api/response.type"
+
+export const getCashReportList = async (params: Request.GetCashReportList) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit} = params
+
+  let fakeList: Response.GetCashReportList = [
+    {
+      id: 10,
+      date: 1693295184381,
+      currency: 0,
+      deposit_amount: '3725.64',
+      withdrawal_amount: '2188.2',
+      total_amount: '1537.44'
+    },
+    {
+      id: 12,
+      date: 1693495184381,
+      currency: 0,
+      deposit_amount: '685.00',
+      withdrawal_amount: '305.64',
+      total_amount: '384.36'
+    },
+    {
+      id: 14,
+      date: 1693495184381,
+      currency: 0,
+      deposit_amount: '685.00',
+      withdrawal_amount: '300.64',
+      total_amount: '384.36'
+    },
+    {
+      id: 15,
+      date: 1693495184381,
+      currency: 0,
+      deposit_amount: '685.00',
+      withdrawal_amount: '300.64',
+      total_amount: '384.36'
+    },
+    {
+      id: 17,
+      date: 1693495184381,
+      currency: 0,
+      deposit_amount: '685.00',
+      withdrawal_amount: '300.64',
+      total_amount: '384.36'
+    },
+    {
+      id: 20,
+      date: 1693495184381,
+      currency: 0,
+      deposit_amount: '685.00',
+      withdrawal_amount: '300.64',
+      total_amount: '384.36'
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetCashReportList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit: total_deposit,
+      total_withdrawal_amount: total_withdrawal_amount,
+      total_entry_exit: total_entry_exit
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id.includes(id))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getDepositReportList = async (params: Request.GetDepositReportList) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+  let fakeList: Response.GetDepositReportList = [
+    {
+      id: 10,
+      deposit_number: 'B2023082800001',
+      agent_account: 'a001',
+      agent_name: '澳門銀河娛樂城',
+      member_account: 'Jack001',
+      date: 1693295184381,
+      currency: 0,
+      payment_provider: 'Bigpayz Internet Banking',
+      fund_method: 0,
+      deposit_amount: '300',
+      deposit_currency: '5',
+      expense_deductions: '10',
+      discount: '1537.44',
+      audit: '1537.44',
+      actual_deposit: '1537.44',
+      save_status: '1537.44',
+      approval_time: 1693295184381
+    },
+    {
+      id: 12,
+      deposit_number: 'B2023082800002',
+      agent_account: 'a001',
+      agent_name: '澳門銀河娛樂城',
+      member_account: 'Jack001',
+      date: 1693295184381,
+      currency: 0,
+      payment_provider: 'A+pay',
+      fund_method: 0,
+      deposit_amount: '300',
+      deposit_currency: '5',
+      expense_deductions: '10',
+      discount: '1537.44',
+      audit: '1537.44',
+      actual_deposit: '1537.44',
+      save_status: '1537.44',
+      approval_time: 1693295184381
+    },
+    {
+      id: 10,
+      deposit_number: 'B2023082800003',
+      agent_account: 'a001',
+      agent_name: '澳門銀河娛樂城',
+      member_account: 'Jack001',
+      date: 1693295184381,
+      currency: 0,
+      payment_provider: 'Help2Pay',
+      fund_method: 1,
+      deposit_amount: '300',
+      deposit_currency: '5',
+      expense_deductions: '10',
+      discount: '1537.44',
+      audit: '1537.44',
+      actual_deposit: '1537.44',
+      save_status: '1537.44',
+      approval_time: 1693295184381
+    },
+    {
+      id: 10,
+      deposit_number: 'B2023082800004',
+      agent_account: 'a001',
+      agent_name: '澳門銀河娛樂城',
+      member_account: 'Jack001',
+      date: 1693295184381,
+      currency: 0,
+      payment_provider: 'Bigpayz Internet Banking',
+      fund_method: 2,
+      deposit_amount: '300',
+      deposit_currency: '5',
+      expense_deductions: '10',
+      discount: '1537.44',
+      audit: '1537.44',
+      actual_deposit: '1537.44',
+      save_status: '1537.44',
+      approval_time: 1693295184381
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetCashReportList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit: total_deposit,
+      total_withdrawal_amount: total_withdrawal_amount,
+      total_entry_exit: total_entry_exit
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id.includes(id))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getWithdrawalReportList = async (params: Request.GetWithdrawalReportList) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+  let fakeList: Response.GetWithdrawalReportList = [
+    {
+      id: 10,
+      withdrawal_number: 'B2023082800001',
+      master_agent_account: 'a168',
+      master_agent_name: '168集團',
+      agent_account: 'a001',
+      agent_name: '澳門銀河娛樂城',
+      member_account: 'Jack001',
+      application_time: 1693295184381,
+      currency: 0,
+      payment_provider: 'Bigpayz Internet Banking',
+      fund_method: 0,
+      withdrawal_currency: '300',
+      deduct_amount: '5',
+      discount: '10',
+      actual_withdrawal: '305',
+      save_withdrawal_status: '1537.44',
+      approval_time: 1693295184381
+    },
+    {
+      id: 12,
+      withdrawal_number: 'B2023082800001',
+      master_agent_account: 'a168',
+      master_agent_name: '168集團',
+      agent_account: 'a001',
+      agent_name: '澳門銀河娛樂城',
+      member_account: 'Jack001',
+      application_time: 1693295184381,
+      currency: 0,
+      payment_provider: 'Bigpayz Internet Banking',
+      fund_method: 1,
+      withdrawal_currency: '300',
+      deduct_amount: '5',
+      discount: '10',
+      actual_withdrawal: '305',
+      save_withdrawal_status: '1537.44',
+      approval_time: 1693295184381
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetWithdrawalReportList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit: total_deposit,
+      total_withdrawal_amount: total_withdrawal_amount,
+      total_entry_exit: total_entry_exit
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id.includes(id))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getProductBetReportList = async (params: Request.GetMasterAgentBetReportList) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+  let fakeList: Response.GetMasterAgentBetReportList = [
+    {
+      id: 10,
+      master_agent_account: 'a168',
+      master_agent_name: '168集團',
+      currency: 0,
+      bet_people_count: '623',
+      quantity_count: '1,623',
+      jackpot_count: '105',
+      bet_amount: '27,126,985.64',
+      valid_bet_amount: '2,352,464.10',
+      winlose_amount: '9.49%',
+      winrate_count: '0.00',
+      event_amount: '0.00'
+    },
+    {
+      id: 12,
+      master_agent_account: 'a168',
+      master_agent_name: '168集團',
+      currency: 1,
+      bet_people_count: '623',
+      quantity_count: '1,623',
+      jackpot_count: '105',
+      bet_amount: '27,126,985.64',
+      valid_bet_amount: '2,352,464.10',
+      winlose_amount: '9.49%',
+      winrate_count: '0.00',
+      event_amount: '0.00'
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMasterAgentBetReportList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit: total_deposit,
+      total_withdrawal_amount: total_withdrawal_amount,
+      total_entry_exit: total_entry_exit
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id.includes(id))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}

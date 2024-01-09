@@ -1,133 +1,123 @@
 <template>
   <div class="q-pa-md">
-    <!-- Use the TableShared component and pass required props -->
-    <table-shared
-      :isAddbutton="false"
-      :loading="loading"
-      :searchColumn="searchColumn"
-      :tableData="tableData"
-      :tableColumn="tableColumn"
-      :page="currentPage"
-      :pageSize="currentPageSize"
-      :totalSize="totalSize"
-      @update:page="currentPage = $event"
-      @update:pageSize="currentPageSize = $event"
-    >
-      <!-- Slot content goes here, if needed -->
-    </table-shared>
+    <div class="row q-mb-md justify-start button-area">
+      <q-btn icon-right="archive" class="icon" @click="onExport">
+        <span>{{ $t("btn.export") }}</span>
+      </q-btn>
+    </div>
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+      <template v-slot:mainContent>
+        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
+          row-key="id">
+          <template #body="props">
+            <q-tr>
+              <q-td key="date" :props="props">
+                {{ genTimeFormat(props.row.date) }}
+              </q-td>
+              <q-td key="currency" :props="props">
+                {{ $t(REPORT_TYPE.CurrencyKeys[props.row.currency] || "common.unknow") }}
+              </q-td>
+              <q-td key="deposit_amount" :props="props">
+                {{ props.row.deposit_amount }}
+              </q-td>
+              <q-td key="withdrawal_amount" :props="props">
+                {{ props.row.withdrawal_amount }}
+              </q-td>
+              <q-td key="total_amount" :props="props">
+                {{ props.row.total_amount }}
+              </q-td>
+            </q-tr>
+          </template>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
+      </template>
+    </query>
   </div>
 </template>
 
-<script lang="ts">
-  import { useI18n } from "vue-i18n"
-  import { defineComponent, computed } from "vue"
-  import TableShared from "src/components/tables/TableShared.vue"
-  import useTable from "src/hook/useTable"
-  import { generateMockData } from "src/hook/mockData"
-  import { TableColumn, SearchColumn } from "src/interface/common"
+<script lang="ts" setup>
+import { reactive } from "vue"
+import { useI18n } from "vue-i18n"
+import { QTableProps } from "quasar"
 
-  export default defineComponent({
-    components: {
-      TableShared
-    },
-    setup() {
-      const { t } = useI18n()
+import { useCommon } from "@/hook/useCommon"
+import { useSearch } from "@/hook/useSearch"
+import { useDialog } from "src/hook/useDialog"
+import query, { IQueryConfig } from "@/components/query/common.vue"
+import { REPORT_TYPE } from "@/utils/constants"
+import { getCashReportList } from "@/api/report"
+import type { GetCashReportList } from "@/api/request.type"
+const { isOpen, openDialog } = useDialog()
+const { t } = useI18n()
 
-      const tableColumn = computed((): TableColumn[] => [
-        {
-          name: "date",
-          label: t("table_header.date"),
-          field: "date",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "currency",
-          label: t("table_header.currency"),
-          field: "currency",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "deposit_amount",
-          label: t("table_header.deposit_amount"),
-          field: "deposit_amount",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "withdrawal_amount",
-          label: t("table_header.withdrawal_amount"),
-          field: "withdrawal_amount",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "total_amount",
-          label: t("table_header.total_amount"),
-          field: "total_amount",
-          sortable: false,
-          align: "center"
-        }
-      ])
 
-      const searchColumn = computed((): SearchColumn[] => [
-        {
-          name: "masterAgent",
-          label: t("table_header.master_agent"),
-          field: "masterAgent",
-          align: "center",
-          inputType: "select",
-          options: ["Mtest1", "Mtest2", "Mtest3"]
-        },
-        {
-          name: "agent",
-          label: t("table_header.agent"),
-          field: "agent",
-          align: "center",
-          inputType: "select",
-          options: ["Atest1", "Atest2", "Atest3"]
-        },
-        {
-          name: "currency",
-          label: t("table_header.currency"),
-          field: "currency",
-          align: "center",
-          inputType: "select",
-          options: ["IDR", "MYR", "SGD", "USD"]
-        },
-        {
-          name: "date",
-          label: t("table_header.date"),
-          field: "date",
-          align: "center",
-          inputType: "range"
-        }
-      ])
+const queryConfigs = reactive<IQueryConfig>({
+  submitOnLoaded: true,
+  allowSameSubmit: true,
+  usePagination: true,
+  useStatus: true,
+  useName: true,
+  useMemberTagType: true
+})
 
-      // Create a function that fetches data
-      const fetchDataFunction = (params: { offset: number; limit: number }) => {
-        const data = generateMockData(100, tableColumn.value)
-        return Promise.resolve({
-          results: data.slice(params.offset, params.offset + params.limit),
-          total: data.length
-        })
-      }
+let { search, tableData, totalSize, tableTotal } = useSearch(getCashReportList)
 
-      const { loading, tableData, currentPage, currentPageSize, totalSize, fetchTableData } =
-        useTable(fetchDataFunction)
+const { genTimeFormat } = useCommon()
 
-      return {
-        t,
-        loading,
-        tableData,
-        tableColumn,
-        currentPage,
-        currentPageSize,
-        totalSize,
-        searchColumn,
-        fetchTableData
-      }
-    }
-  })
+async function onSubmit(queryForm: GetCashReportList) {
+  await search(queryForm)
+}
+
+const tableColumn: QTableProps["columns"] = [
+  {
+    name: "date",
+    label: t("table_header.date"),
+    field: "date",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "currency",
+    label: t("table_header.currency"),
+    field: "currency",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "deposit_amount",
+    label: t("table_header.deposit_amount"),
+    field: "deposit_amount",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "withdrawal_amount",
+    label: t("table_header.withdrawal_amount"),
+    field: "withdrawal_amount",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "total_amount",
+    label: t("table_header.total_amount"),
+    field: "total_amount",
+    sortable: false,
+    align: "center"
+  }
+]
+
+function onExport() {
+  console.log("onExport")
+}
 </script>
+
+<style lang="scss" scoped>
+.button-area {
+  span {
+    padding-top: 0.2rem;
+  }
+}
+</style>
