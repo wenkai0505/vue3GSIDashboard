@@ -1,6 +1,6 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <q-header elevated class="bg-color custom-flex page-header">
+    <q-header elevated class="custom-flex page-header">
       <div
         class="q-mini-drawer-hide absolute q-px-lg"
         style="top: calc(0rem + 10px); left: calc(0rem - 5px); z-index: 1"
@@ -8,15 +8,24 @@
         <q-btn flat dense round icon="menu" @click="toggleLeftDrawer" aria-label="Menu" />
       </div>
       <q-toolbar class="q-px-lg">
-        <q-toolbar-title>
+        <q-toolbar-title class="text-bold">
           <BreadcrumbBar v-if="breadcrumbList !== undefined" :list="breadcrumbList" />
         </q-toolbar-title>
 
-        <div class="q-gutter-sm row items-center">
-          <div v-show="!$q.platform.is.mobile" class="col">
-            {{ formattedDateTime }}
-          </div>
-          <q-btn :ripple="false" round dense flat color="white" icon="notifications">
+        <div class="q-gutter-md row items-center">
+          <!-- user info -->
+          <q-btn :ripple="false" text square flat>
+            <q-avatar>
+              <img src="https://cdn.quasar.dev/img/boy-avatar.png" />
+            </q-avatar>
+            <div class="q-pl-sm column items-start">
+              <span class="text-left text-bold text-black user-name">{{ username }}</span>
+              <span v-show="!$q.platform.is.mobile" class="text-grey timer">{{ formattedDateTime }}</span>
+            </div>
+          </q-btn>
+
+          <!-- notification(alert) -->
+          <q-btn :ripple="false" round flat color="grey" icon="notifications">
             <q-badge color="red" text-color="white" floating> 5 </q-badge>
             <q-menu>
               <q-list style="min-width: 100px">
@@ -27,13 +36,9 @@
               </q-list>
             </q-menu>
           </q-btn>
-          <q-btn :ripple="false" text square flat>
-            <q-avatar>
-              <img src="https://cdn.quasar.dev/img/boy-avatar.png" />
-            </q-avatar>
-            <div class="q-pl-sm user-name">
-              {{ username }}
-            </div>
+
+          <!-- settings -->
+          <q-btn :ripple="false" round flat color="grey" icon="settings">
             <q-menu>
               <q-list dense style="min-width: 100px">
                 <q-item clickable v-close-popup>
@@ -46,35 +51,37 @@
               </q-list>
             </q-menu>
           </q-btn>
-        </div>
 
-        <q-select
-          v-model="selectedLanguage"
-          :options="resolvedLanguageOptions"
-          borderless
-          flat
-          popup-content-class="custom-q-select"
-          :options-html="true"
-          @update:model-value="updateLanguage"
-          bg-color="transparent"
-          class="language-select"
-        >
-          <template v-slot:selected>
-            <img :src="useGetImg(selectedLanguage)" class="flag" width="35" />
-          </template>
-          <template v-slot:option="scope">
-            <div class="flag-item">
-              <q-item v-bind="scope.itemProps">
-                <q-item-section avatar>
-                  <img :src="useGetImg(scope.opt.imgFile)" :alt="scope.opt.label" class="flag" width="35" />
-                </q-item-section>
-                <q-item-section>
-                  <q-item-label class="text-purple">{{ scope.opt.label }}</q-item-label>
-                </q-item-section>
-              </q-item>
-            </div>
-          </template>
-        </q-select>
+          <!-- language selector -->
+          <q-select
+            v-model="selectedLanguage"
+            :options="resolvedLanguageOptions"
+            borderless
+            flat
+            dense
+            popup-content-class="custom-q-select"
+            :options-html="true"
+            @update:model-value="updateLanguage"
+            bg-color="transparent"
+            class="language-select"
+          >
+            <template v-slot:selected>
+              <img :src="useGetImg(selectedLanguage)" class="flag" width="24" />
+            </template>
+            <template v-slot:option="scope">
+              <div class="flag-item">
+                <q-item v-bind="scope.itemProps">
+                  <q-item-section avatar>
+                    <img :src="useGetImg(scope.opt.imgFile)" :alt="scope.opt.label" class="flag" width="35" />
+                  </q-item-section>
+                  <q-item-section>
+                    <q-item-label class="text-purple">{{ scope.opt.label }}</q-item-label>
+                  </q-item-section>
+                </q-item>
+              </div>
+            </template>
+          </q-select>
+        </div>
       </q-toolbar>
 
       <div class="absolute q-px-lg" style="bottom: 0; width: 100%">
@@ -99,22 +106,23 @@
       </div>
     </q-header>
 
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-color-2 text-custom" :width="270">
+    <!-- menu -->
+    <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-main-light-color" :width="270">
       <q-item class="divLogo">
         <div class="logo-style logo-custom">
           <img src="../assets/logo.png" />
         </div>
       </q-item>
-      <q-list class="menu-style custom">
+      <q-list class="menu-style menu-list">
         <template v-for="menuItem in menuItems" :key="menuItem.label">
           <q-item
+            v-if="menuItem.menuShow"
             dense
             :to="menuItem.to"
             clickable
             v-ripple
-            active-class="q-item-no-link-highlighting"
-            class="q-py-md"
-            v-if="menuItem.menuShow"
+            active-class="q-item-no-link-highlighting text-white"
+            class="q-py-md text-main-deep-color text-bold rounded-borders"
           >
             <q-item-section avatar>
               <q-icon :name="menuItem.icon" class="side-menu-icon" size="sm" />
@@ -127,8 +135,8 @@
       </q-list>
     </q-drawer>
 
-    <q-page-container class="bg-grey-2 custom-bg">
-      <q-page class="general-container">
+    <q-page-container class="bg-main-grey-color custom-bg">
+      <q-page>
         <router-view />
       </q-page>
     </q-page-container>
@@ -425,18 +433,9 @@
     color: #553b85 !important;
   }
 
-  .bg-color {
-    background: #0d0df8;
-  }
-
   .custom-flex {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .bg-color-2 {
-    background: #fff;
-    // background: linear-gradient(185deg, #153966 15%, #206a50 70%);
   }
 
   .logo-style {
@@ -475,11 +474,6 @@
     box-shadow: none;
   }
 
-  .flag {
-    margin-top: 3px;
-    margin-right: -10px;
-  }
-
   /* Customize the dropdown menu */
   .custom-q-select {
     background: #edefff !important;
@@ -491,10 +485,18 @@
   }
 
   .page-header {
+    background: $headerMainColor;
+    color: $mainColor;
     font-size: 1rem;
 
     .user-name {
       font-size: 1rem;
+      line-height: 1.375rem;
+    }
+
+    .timer {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
     }
 
     .sub-menu .q-tab__label {
