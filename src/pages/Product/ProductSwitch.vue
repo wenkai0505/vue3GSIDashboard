@@ -25,12 +25,13 @@
 </template>
 
 <script lang="ts">
-  import { useI18n } from "vue-i18n"
-  import { computed, defineComponent } from "vue"
   import TableShared from "src/components/tables/TableShared.vue"
-  import useTable from "src/hook/useTable"
-  import { generateMockData } from "src/hook/mockData"
-  import { TableColumn, SearchColumn } from "src/interface/common"
+import { generateMockData } from "src/hook/mockData"
+import { useEnv } from "src/hook/useEnv"
+import useTable from "src/hook/useTable"
+import { SearchColumn, TableColumn } from "src/interface/common"
+import { computed, defineComponent } from "vue"
+import { useI18n } from "vue-i18n"
 
   export default defineComponent({
     components: {
@@ -38,6 +39,9 @@
     },
     setup() {
       const { t } = useI18n()
+      let { envData } = useEnv()
+      console.log(import.meta.env)
+      console.log(process.env)
 
       const tableColumn = computed((): TableColumn[] => [
         {

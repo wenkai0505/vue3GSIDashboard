@@ -5,11 +5,46 @@ export function useEnv() {
     總代: .env.agent => Agent
     代理: .env.generalAgent => GeneralAgent
   */
-  const isMode = () => process.env.VUE_APP_MODE
-  const version = () => process.env.VUE_APP_SITE_VERSION
+  const getModeEnv = () => {
+    console.log(import.meta.env)
+    switch (import.meta.env.VITE_MODE) {
+      case 'agent':
+        return {
+          VITE_APP_TITLE: 'Quasar Core',
+          VITE_APP_BASE_API: 'https://staging.gsimw.com/api',
+          VITE_APP_MODE: 'agent',
+          VITE_APP_SITE_VERSION: '0.0.0'
+        }
+      case 'generalAgent':
+        return {
+          VITE_APP_TITLE: 'Quasar Core',
+          VITE_APP_BASE_API: 'https://staging.gsimw.com/api',
+          VITE_APP_MODE: 'generalAgent',
+          VITE_APP_SITE_VERSION: '0.0.0'
+        }
+      case 'admin':
+        return {
+          VITE_APP_TITLE: 'Quasar Core',
+          VITE_APP_BASE_API: 'https://staging.gsimw.com/api',
+          VITE_APP_MODE: 'admin',
+          VITE_APP_SITE_VERSION: '0.0.0'
+        }
+
+      default:
+        return {
+          VITE_APP_TITLE: 'Quasar Core',
+          VITE_APP_BASE_API: 'https://localhost:8080/api',
+          VITE_APP_MODE: 'admin',
+          VITE_APP_SITE_VERSION: '0.0.0'
+        }
+    }
+  }
+  const envData = () => getModeEnv()
+  // const version = () => process.env.VUE_APP_SITE_VERSION
 
   return {
-    isMode,
-    version
+    envData,
+    // isMode,
+    // version
   }
 }
