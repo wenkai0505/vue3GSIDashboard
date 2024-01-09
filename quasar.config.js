@@ -7,11 +7,12 @@
 
 // Configuration for your app
 // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js
-
+// const Dotenv = require('dotenv');
 const { configure } = require("quasar/wrappers")
 const path = require("path")
 
-module.exports = configure(function (/* ctx */) {
+module.exports = configure(function (ctx) {
+
   return {
     eslint: {
       // fix: true,
@@ -56,6 +57,16 @@ module.exports = configure(function (/* ctx */) {
         browser: ["es2019", "edge88", "firefox78", "chrome87", "safari13.1"],
         node: "node16"
       },
+      // 根據環境變數設置不同的 .env 檔案
+      // extendWebpack(cfg) {
+      //   console.log(ctx)
+      //   // 根据需要加载不同的环境文件
+      //   if (ctx.dev) {
+      //     cfg.plugins.push(new Dotenv({ path: './.env.agent' }));
+      //   } else {
+      //     cfg.plugins.push(new Dotenv({ path: './.env.generalAgent' }));
+      //   }
+      // },
 
       vueRouterMode: "hash", // available values: 'hash', 'history'
       // vueRouterBase,
@@ -67,8 +78,7 @@ module.exports = configure(function (/* ctx */) {
       // publicPath: '/',
       // analyze: true,
       env: {
-        // 根據環境變數設置不同的 .env 檔案
-        VITE_APP_BASE_API: JSON.stringify(process.env.VITE_APP_BASE_API)
+        VITE_MODE: process.env.VITE_MODE,
       },
       // rawDefine: {}
       // ignorePublicFolder: true,
