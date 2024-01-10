@@ -37,6 +37,20 @@
               rounded
             />
           </div>
+          <!-- 總代帳號 -->
+          <div v-if="configs.useGeneralAgentAccount" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.general_agent_account"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.general_member_account')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
 
           <!-- 標籤類型 -->
           <div v-if="configs.useMemberTagType" :class="initialEveryColumnClass">
@@ -65,6 +79,22 @@
               dense
               emit-value
               :label="$t('query_params.status')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+
+          <!-- 存款方式 -->
+          <div v-if="configs.useDepositStatus" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.depositStatus"
+              :options="dropdownData.depositStatusList"
+              class="queryInput"
+              borderless
+              dense
+              emit-value
+              :label="$t('query_params.deposit_status')"
               map-options
               standout="bg-white text-black"
               rounded
@@ -112,6 +142,21 @@
               clearable
               dense
               :label="$t('query_params.recommender')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+
+          <!-- 交易編號 -->
+          <div v-if="configs.useTradeNumber" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.trade_number"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.trade_number')"
               standout="bg-white text-black"
               rounded
             />
@@ -309,34 +354,29 @@
 </template>
 
 <script lang="ts" setup>
-  import {
-    defineComponent,
-    defineAsyncComponent,
-    defineProps,
-    PropType,
-    ref,
-    reactive,
-    computed,
-    onMounted,
-    watch,
-    watchEffect,
-    nextTick
-  } from "vue"
-  import { useRoute, useRouter } from "vue-router"
-  import { equals } from "ramda"
-  import { useI18n } from "vue-i18n"
-  import { storeToRefs } from "pinia"
-  import { useQueryStore } from "@/stores"
   import { useCommon } from "@/hook/useCommon"
+import { useQueryStore } from "@/stores"
+import { storeToRefs } from "pinia"
+import { equals } from "ramda"
+import {
+PropType,
+defineProps,
+nextTick,
+onMounted,
+reactive,
+ref,
+watchEffect
+} from "vue"
+import { useI18n } from "vue-i18n"
+import { useRoute, useRouter } from "vue-router"
 
-  import Pagination, {
-    IPaginationSettings,
-    IPaginationResults,
-    allowPerPageList
-  } from "@/components/query/pagination.vue"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
-  import DateRangeSelector from "components/SharedComponents/DateRangeSelector.vue"
-  import { SORT_BY, STATUS, FROZEN_STATUS, QUOTA_TYPE, QUOTA_MODIFY_REASON, MEMBER_TAG_TYPE } from "@/utils/constants"
+import Pagination, {
+IPaginationResults,
+IPaginationSettings,
+allowPerPageList
+} from "@/components/query/pagination.vue"
+import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QUOTA_TYPE, SORT_BY, STATUS } from "@/utils/constants"
 
   const route = useRoute()
   const router = useRouter()
@@ -369,8 +409,14 @@
     /** 是否啟用「會員帳號」 */
     useMemberAccount?: boolean
 
+    /** 是否啟用「總代帳號」 */
+    useGeneralAgentAccount?: boolean
+
     /** 是否啟用「狀態」 */
     useStatus?: boolean
+
+    /** 是否啟用「存款方式」 */
+    useDepositStatus?: boolean
 
     /** 是否啟用「凍結狀態」 */
     useMemberFrozenStatus?: boolean
@@ -389,6 +435,9 @@
 
     /** 是否啟用「會員層級」 */
     useMemberLevel?: boolean
+
+    /** 是否啟用「交易編號」 */
+    useTradeNumber?: boolean
 
     /** 是否啟用「幣別」 */
     useCurrency?: boolean
@@ -422,13 +471,16 @@
     sort: string
     sort_by: SORT_BY.Enums
     member_account?: string
+    general_agent_account?: string
     status?: STATUS.Enums
+    depositStatus?: DEPOSIT_STATUS.Enums
     member_frozen_status?: FROZEN_STATUS.Enums
     recommender?: string
     member_tag?: number
     member_tag_type?: number
     email?: string
     member_level?: number
+    trade_number?: string
     start?: number
     end?: number
     types?: number[]
@@ -468,13 +520,16 @@
     sort: "",
     sort_by: SORT_BY.Enums.ASC,
     member_account: undefined,
+    general_agent_account: undefined,
     status: undefined,
+    depositStatus: undefined,
     member_frozen_status: undefined,
     recommender: undefined,
     member_tag: undefined,
     member_tag_type: undefined,
     email: undefined,
     member_level: undefined,
+    trade_number: undefined,
     start: undefined,
     end: undefined,
     currency: undefined,
@@ -491,6 +546,7 @@
   // 下拉選單資料
   let dropdownData = reactive({
     statusList: [] as IDropdownItem<STATUS.Enums>[],
+    depositStatusList: [] as IDropdownItem<DEPOSIT_STATUS.Enums>[],
     frozenStatusList: [] as IDropdownItem<FROZEN_STATUS.Enums>[],
     memberTagList: [] as IDropdownItem<number>[],
     memberLevelList: [] as IDropdownItem<number>[],
@@ -612,6 +668,10 @@
       queryForm.status = dropdownData.statusList[0].value
     }
 
+    if (props.configs.useDepositStatus) {
+      queryForm.depositStatus = dropdownData.depositStatusList[0].value
+    }
+
     if (props.configs.useMemberFrozenStatus) {
       queryForm.member_frozen_status = dropdownData.frozenStatusList[0].value
     }
@@ -634,6 +694,10 @@
 
     if (props.configs.useMemberLevel) {
       queryForm.member_level = undefined
+    }
+
+    if (props.configs.useTradeNumber) {
+      queryForm.trade_number = undefined
     }
 
     if (props.configs.useCurrency) {
@@ -745,6 +809,13 @@
       }
     }
 
+    if (props.configs.useTradeNumber && !!route.query.trade_number) {
+      const { trade_number } = route.query
+      if (typeof trade_number === "string") {
+        queryForm.trade_number = trade_number
+      }
+    }
+
     if (props.configs.useStatus) {
       for (const id in STATUS.I18nKeys) {
         dropdownData.statusList.push({
@@ -835,6 +906,24 @@
       const { phone } = route.query
       if (typeof phone === "string") {
         queryForm.phone = phone
+      }
+    }
+
+    if (props.configs.useDepositStatus) {
+      await store.getDepositStatus()
+      store.depositStatus.forEach((status) => {
+        dropdownData.depositStatusList.push({
+          label: t((DEPOSIT_STATUS.I18nKeys as any)[status] || "common.unknow"),
+          value: status
+        })
+      })
+
+      const { member_level } = route.query
+      if (
+        typeof member_level === "string" &&
+        dropdownData.memberLevelList.find((item) => item.value === parseInt(member_level))
+      ) {
+        queryForm.member_level = parseInt(member_level)
       }
     }
 

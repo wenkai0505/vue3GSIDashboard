@@ -87,7 +87,7 @@
       <div class="absolute q-px-lg" style="bottom: 0; width: 100%">
         <q-tabs
           v-model="tabModel"
-          class="text-white sub-menu"
+          class="text-purple sub-menu"
           inline-label
           outside-arrows
           mobile-arrows
@@ -146,18 +146,18 @@
 <script lang="ts">
   // import EssentialLink from 'components/EssentialLink.vue'
   // import Messages from './Messages.vue';
-  import { useI18n } from "vue-i18n"
-  import { routes } from "../router/routes"
   import BreadcrumbBar from "components/BreadcrumbBar.vue"
+import { useI18n } from "vue-i18n"
+import { routes } from "../router/routes"
   // import { useUserInfoStore } from 'stores/userInfoStore';
   // import { useRouterStore } from 'stores/routerStore';
-  import { useRouter, useRoute, RouteLocationRaw } from "vue-router"
+  import { RouteLocationRaw, useRoute, useRouter } from "vue-router"
   // import { storeToRefs } from 'pinia'; // 解構成ref
-  import { defineComponent, ref, computed, onMounted, watch, onUnmounted } from "vue"
   import { useQuasar } from "quasar"
-  import { useLanguageStore } from "src/stores/languageStore"
-  import { RouteMeta } from "src/interface/common"
-  import { useEnv } from "src/hook/useEnv"
+import { useEnv } from "src/hook/useEnv"
+import { RouteMeta } from "src/interface/common"
+import { useLanguageStore } from "src/stores/languageStore"
+import { computed, defineComponent, onMounted, onUnmounted, ref, watch } from "vue"
   export default defineComponent({
     name: "MainLayout",
 
