@@ -4,6 +4,8 @@ export default {
     "no_data": "查無資料",
     "unknow": "未知",
     "all": "全部",
+    "normal_deposit": "一般入款",
+    "fast_deposit": "快速入款",
     "enable": "啟用",
     "disable": "停用",
     "frozen": "凍結",
@@ -100,7 +102,9 @@ export default {
   },
   "query_params": {
     "member_account": "會員帳號",
+    "general_agent_account": "總代帳號",
     "status": "啟/停用",
+    "deposit_status": "存款方式",
     "member_frozen_status": "狀態",
     "recommender": "推薦人",
     "email": "Email",
@@ -110,10 +114,16 @@ export default {
     "currency": "幣別",
     "quota_type": "調整類型",
     "order_number": "單號",
+    "trade_number": "交易編號",
     "modify_time": "異動時間",
     "modify_reason": "異動原因",
     "name": "名稱",
-    "member_tag_type": "標籤類型"
+    "member_tag_type": "標籤類型",
+    "account_status": "帳號狀態",
+    "phone": "手機",
+    "permission_level": "權限等級",
+    "page": "頁",
+    "keyword": "關鍵字"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -265,6 +275,7 @@ export default {
     "settlement_date": "結算時間",
     "game": "遊戲",
     "bet_number": "注單編號",
+    "trade_number": "交易編號",
     "end_date": "結算時間",
     "total": "共",
     "delete_account": "刪除帳號",
@@ -281,7 +292,10 @@ export default {
     "withdrawal": "出款",
     "announcement_date": "公考時間",
     "application_time": "申請時間",
-    "approval_time": "核准時間"
+    "approval_time": "核准時間",
+    "account": "帳號",
+    "name": "名稱",
+    "page": "頁"
   },
   "member_level": {
     "modify_by_single": "單筆異動",

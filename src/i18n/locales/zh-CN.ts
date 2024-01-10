@@ -4,6 +4,8 @@ export default {
     "no_data": "查无资料",
     "unknow": "未知",
     "all": "全部",
+    "normal_deposit": "一般入款",
+    "fast_deposit": "快速入款",
     "enable": "启用",
     "disable": "停用",
     "frozen": "冻结",
@@ -100,7 +102,9 @@ export default {
   },
   "query_params": {
     "member_account": "会员帐号",
+    "general_agent_account": "总代帐号",
     "status": "启/停用",
+    "deposit_status": "存款方式",
     "member_frozen_status": "状态",
     "recommender": "推荐人",
     "email": "Email",
@@ -110,10 +114,16 @@ export default {
     "currency": "币别",
     "quota_type": "调整类型",
     "order_number": "单号",
+    "trade_number": "交易編號",
     "modify_time": "异动时间",
     "modify_reason": "异动原因",
     "name": "名称",
-    "member_tag_type": "标签类型"
+    "member_tag_type": "标签类型",
+    "account_status": "帐号状态",
+    "phone": "手机",
+    "permission_level": "权限等级",
+    "page": "页",
+    "keyword": "关键字"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -265,6 +275,7 @@ export default {
     "settlement_date": "结算时间",
     "game": "游戏",
     "bet_number": "注单编号",
+    "trade_number": "交易編號",
     "end_date": "结算时间",
     "total": "共",
     "delete_account": "删除帐号",
@@ -281,7 +292,10 @@ export default {
     "withdrawal": "出款",
     "announcement_date": "公考时间",
     "application_time": "申请时间",
-    "approval_time": "核准时间"
+    "approval_time": "核准时间",
+    "account": "帐号",
+    "name": "名称",
+    "page": "页"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
