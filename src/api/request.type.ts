@@ -141,7 +141,6 @@ export type GetWithdrawalReportList = BaseRequest & {
   total_entry_exit: string
 }
 
-
 export type GetProductBetReportList = BaseRequest & {
   id: number
   product: string
@@ -175,4 +174,73 @@ export type GetMasterAgentBetReportList = BaseRequest & {
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
+}
+export type GetAdminAccount = BaseRequest & {
+  id?: number
+  account?: string
+  name?: string
+  update_time?: number
+  permission_level?: string
+  permission_content?: number
+  enable_or_disable?: number
+  status?: number
+  actions?: number
+  page: number
+  perPage: number
+}
+
+export type GetAdminAccountPermission = BaseRequest & {
+  id?: number
+  name?: string
+  permission_content?: number
+  enable_or_disable?: number
+  actions?: number
+  remark?: string
+  page: number
+  perPage: number
+}
+
+export type GetUserActionLog = BaseRequest & {
+  id?: number
+  account?: string
+  name?: string
+  pageLog?: string
+  operation?: string
+  update_time?: number
+  actions?: number
+  page: number
+  perPage: number
+}
+export type GetProductSwitch = BaseRequest & {
+  id?: number
+  product_type?: string
+  product?: string
+  route_switch?: number
+  activated_quantity?: number
+  personnel_switch?: number
+  page: number
+  perPage: number
+}
+
+export type GetProductGameSetting = BaseRequest & {
+  id?: number
+  product_type?: string
+  product?: string
+  route_switch?: number
+  activated_quantity?: number
+  personnel_switch?: number
+  page: number
+  perPage: number
+}
+
+export type GetProductMaintenSetting = BaseRequest & {
+  id?: number
+  product_type?: string
+  product?: string
+  activated_quantity?: number
+  status?: number
+  maintainence_period?: number
+  action?: number
+  page: number
+  perPage: number
 }

@@ -224,3 +224,76 @@ export type masterAgentBetReportItem = {
 }
 
 export type GetMasterAgentBetReportList = masterAgentBetReportItem[]
+
+export type adminAccountItem = {
+  id: number
+  account: string
+  name: string
+  update_time: number
+  permission_level: string
+  permission_content: number
+  enable_or_disable: number
+  status: number
+  actions: number
+}
+
+export type GetAdminAccount = adminAccountItem[]
+
+export type adminAccountPermissionItem = {
+  id: number
+  name: string
+  permission_content: number
+  enable_or_disable: number
+  actions: number
+  remark: string
+}
+
+export type GetAdminAccountPermission = adminAccountPermissionItem[]
+
+export type adminUserActionLogItem = {
+  id: number
+  account: string
+  name: string
+  pageLog: string
+  operation: string
+  update_time: number
+  actions: number
+}
+
+export type GetUserActionLog = adminUserActionLogItem[]
+
+export type productSwitchItem = {
+  id: number
+  product_type: string
+  product: string
+  route_switch: number
+  activated_quantity: number
+  personnel_switch: number
+}
+
+export type GetProductSwitch = productSwitchItem[]
+
+export type productGameSettingItem = {
+  id: number
+  product_type: string
+  product: string
+  game_code: string
+  chinese_simplified: string
+  chinese_traditional: string
+  english: string
+  personnel_switch: number
+}
+
+export type GetProductGameSetting = productGameSettingItem[]
+
+export type productMaintenSettingItem = {
+  id: number
+  product_type: string
+  product: string
+  activated_quantity: number
+  status: number
+  maintainence_period: number
+  actions: number
+}
+
+export type GetProductMaintenSetting = productMaintenSettingItem[]

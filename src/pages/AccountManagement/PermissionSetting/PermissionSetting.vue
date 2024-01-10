@@ -1,213 +1,166 @@
 <template>
   <div class="q-pa-md">
-    <!-- Use the TableShared component and pass required props -->
-    <table-shared
-      :isAddbutton="true"
-      :loading="loading"
-      :searchColumn="searchColumn"
-      :tableData="tableData"
-      :tableColumn="tableColumn"
-      :page="currentPage"
-      :pageSize="currentPageSize"
-      :totalSize="totalSize"
-      @update:page="currentPage = $event"
-      @update:pageSize="currentPageSize = $event"
-      @open:dialog="openDialog"
-    >
-      <!-- Slot content goes here, if needed -->
-      <template #body-cell-actions="props">
-        <div :props="props" class="action-area">
-          <q-btn flat round icon="content_copy" size="sm">
-            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("table_header.copy") }}</q-tooltip>
-          </q-btn>
-          <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
-            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.edit") }}</q-tooltip>
-          </q-btn>
-          <q-btn flat round @click="handleDelete" icon="delete" size="sm">
-            <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.delete") }}</q-tooltip>
-          </q-btn>
-        </div>
-      </template>
-    </table-shared>
+    <div class="row q-mb-md justify-start">
+      <q-btn color="secondary" @click="onAdd">{{ $t("btn.add") }}</q-btn>
+    </div>
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          row-key="id"
+          table-header-class="bg-success"
+        >
+          <template #body="props">
+            <q-tr>
+              <!--名稱-->
+              <q-td key="name" :props="props">
+                {{ props.row.name }}
+              </q-td>
 
-    <dialog-shared v-model="isOpen" :title="$t('table_header.permission_level')">
-      <template #body>
-        <form-shared :dialogForm="dialogForm" />
-      </template>
-    </dialog-shared>
+              <!--權限內容-->
+              <q-td key="permission_content" :props="props">
+                <q-btn color="green" @click="onAction(props.row)" class="q-mr-xs">{{
+                  props.row.permission_content
+                }}</q-btn>
+              </q-td>
+              <!-- 啟/停用 -->
+              <q-td key="enable_or_disable" :props="props">
+                <q-toggle
+                  v-model="props.row.enable_or_disable"
+                  color="green"
+                  disable
+                  :false-value="0"
+                  :true-value="1"
+                  keep-color
+                />
+              </q-td>
+              <!--狀態-->
+              <q-td key="status" :props="props">
+                <q-btn v-if="props.row.status == 0" color="primary" :label="$t('common.un_frozen')" size="12px" />
+                <q-btn size="12px" v-else color="grey" glossy :label="$t('common.un_frozen')" />
+              </q-td>
+              <!-- 功能 -->
+              <q-td key="actions" :props="props">
+                <q-btn flat fab-mini icon="download" color="secondary" @click="onAction(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.download") }}</q-tooltip>
+                </q-btn>
+                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                </q-btn>
+                <q-btn flat fab-mini icon="delete" color="grey" @click="onAction(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                </q-btn>
+              </q-td>
+              <!--權限等級-->
+              <q-td key="remark" :props="props">
+                {{ props.row.remark }}
+              </q-td>
+            </q-tr>
+          </template>
 
-    <dialog-shared v-model="isDelete" :title="$t('table_header.delete_account')">
-      <template #body>
-        <div class="popup-area">
-          <div class="body">
-            <q-avatar icon="warning" color="red" text-color="white" size="lg" />
-            {{ $t("table_header.delete_account_content") }}
-          </div>
-          <div class="footer">
-            <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
-            <q-btn type="reset" outline label="取消" class="button-cancel col-5" v-close-popup />
-          </div>
-        </div>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
       </template>
-    </dialog-shared>
+    </query>
   </div>
 </template>
 
-<script lang="ts">
+<script lang="ts" setup>
+  import { reactive } from "vue"
   import { useI18n } from "vue-i18n"
-  import { defineComponent, computed, ref } from "vue"
-  import TableShared from "src/components/tables/TableShared.vue"
-  import useTable from "src/hook/useTable"
-  import { generateMockData } from "src/hook/mockData"
-  import { TableColumn, SearchColumn, DialogForm } from "src/interface/common"
+  import { QTableProps } from "quasar"
+
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "src/hook/useDialog"
-  import DialogShared from "src/components/dialogs/DialogShared.vue"
-  import FormShared from "src/components/forms/FormShared.vue"
 
-  export default defineComponent({
-    components: {
-      TableShared,
-      DialogShared,
-      FormShared
-    },
-    setup() {
-      const { t } = useI18n()
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { getAdminAccountPermission } from "@/api/adminAccount"
+  import type { GetAdminAccountPermission } from "@/api/request.type"
+  import { useEnv } from "src/hook/useEnv"
 
-      const dialogForm = ref<DialogForm[]>([
-        {
-          key: "username",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("dialog.username")
-          }
-        },
-        {
-          key: "remark",
-          inputType: "input",
-          type: "text",
-          value: "",
-          label: t("dialog.remark")
-        },
-        {
-          key: "account_management",
-          inputType: "checkbox",
-          type: "text",
-          value: [],
-          label: t("menu.account_management"),
-          options: [
-            {
-              label: "Option 1",
-              value: "op1"
-            },
-            {
-              label: "Option 2",
-              value: "op2"
-            },
-            {
-              label: "Option 3",
-              value: "op3"
-            }
-          ]
-        }
-      ])
+  const { isOpen, openDialog } = useDialog()
+  const { t } = useI18n()
 
-      const tableColumn = computed((): TableColumn[] => [
-        {
-          name: "username",
-          label: t("dialog.username"),
-          field: "username",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "permission_content",
-          label: t("table_header.permission_content"),
-          field: "permission_content",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "accountStatus",
-          label: t("table_header.active"),
-          field: "accountStatus",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "actions",
-          label: t("table_header.actions"),
-          field: "actions",
-          sortable: false,
-          align: "center",
-          dataType: "custom"
-        },
-        {
-          name: "remark",
-          label: t("dialog.remark"),
-          field: "remark",
-          sortable: false,
-          align: "center"
-        }
-      ])
+  let { envData } = useEnv()
+  const appMode = envData().VITE_APP_MODE
 
-      const searchColumn = computed((): SearchColumn[] => [
-        {
-          name: "username",
-          label: t("dialog.username"),
-          field: "username",
-          align: "center",
-          inputType: "text"
-        }
-      ])
-
-      // Create a function that fetches data
-      const fetchDataFunction = (params: { offset: number; limit: number }) => {
-        const data = generateMockData(100, tableColumn.value)
-        return Promise.resolve({
-          results: data.slice(params.offset, params.offset + params.limit),
-          total: data.length
-        })
-      }
-
-      const { loading, tableData, currentPage, currentPageSize, totalSize, fetchTableData } =
-        useTable(fetchDataFunction)
-
-      const { isOpen, openDialog } = useDialog()
-
-      const handleCreate = () => {
-        openDialog()
-      }
-
-      const handleEdit = (tableData: any) => {
-        openDialog(tableData)
-      }
-
-      const isDelete = ref(false)
-
-      const handleDelete = () => {
-        isDelete.value = true
-      }
-
-      return {
-        t,
-        loading,
-        tableData,
-        tableColumn,
-        currentPage,
-        currentPageSize,
-        totalSize,
-        searchColumn,
-        fetchTableData,
-        isOpen,
-        openDialog,
-        dialogForm,
-        handleEdit,
-        handleCreate,
-        isDelete,
-        handleDelete
-      }
-    }
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useName: true
   })
+
+  let { search, tableData, totalSize } = useSearch(getAdminAccountPermission)
+  const { genTimeFormat } = useCommon()
+
+  async function onSubmit(queryForm: GetAdminAccountPermission) {
+    await search(queryForm)
+  }
+
+  let tableColumn: QTableProps["columns"] = [
+    {
+      name: "name",
+      label: t("table_header.name"),
+      field: "name",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "permission_content",
+      label: t("table_header.permission_content"),
+      field: "permission_content",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "enable_or_disable",
+      label: t("table_header.active_disabled"),
+      field: "enable_or_disable",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actions",
+      label: t("table_header.function"),
+      field: "actions",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "remark",
+      label: t("table_header.remark"),
+      field: "remark",
+      sortable: false,
+      align: "center"
+    }
+  ]
+  //判斷不同appMode哪些欄位顯示跟隱藏
+  /*if (appMode != "admin") {
+    queryConfigs.useStatus = false
+    queryConfigs.useDatePicker = false
+    tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
+  }*/
+  function handleOpenDialog() {
+    console.log("handleOpenDialog")
+    isOpen.value = true
+  }
+
+  function onDownload(row: GetAdminAccount) {
+    console.log(row)
+  }
+  function onAction(item: GetAdminAccount) {
+    console.log(item)
+  }
+  function onAdd() {
+    isOpen.value = true
+  }
 </script>

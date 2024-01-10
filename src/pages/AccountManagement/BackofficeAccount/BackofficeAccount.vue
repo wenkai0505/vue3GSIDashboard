@@ -1,450 +1,212 @@
-<!-- eslint-disable vue/multi-word-component-names -->
-<!-- eslint-disable vue/no-deprecated-v-bind-sync -->
 <template>
   <div class="q-pa-md">
-    <table-shared
-      :isAddbutton="true"
-      :loading="loading"
-      :searchColumn="searchColumn"
-      :tableData="tableData"
-      :tableColumn="tableColumn"
-      :page="currentPage"
-      :pageSize="currentPageSize"
-      :totalSize="totalSize"
-      :isMultiselect="false"
-      @update:page="currentPage = $event"
-      @update:pageSize="currentPageSize = $event"
-      @update:selected="handleSelectedRows"
-      @open:dialog="openDialog"
-    >
-      <template v-slot:body-cell-accountStatus="props">
-        <q-td :props="props">
-          <q-toggle v-model="props.row.accountStatus" color="green" />
-        </q-td>
-      </template>
-      <template v-slot:body-cell-status="props">
-        <q-td :props="props">
-          <q-btn v-if="props.row.accountStatus == 0" color="primary" :label="$t('common.un_frozen')" size="12px" />
-          <q-btn size="12px" v-else color="grey" glossy :label="$t('common.un_frozen')" />
-        </q-td>
-      </template>
-
-      <template v-slot:body-cell-actions="props">
-        <q-td :props="props">
-          <div class="action-area">
-            <!-- <q-btn flat round v-if="props.row.authstatue == 0" icon="lock_outline" size="sm" /> -->
-            <q-btn flat round @click="handleAuthenticate" icon="no_encryption" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.unlock") }}</q-tooltip>
-            </q-btn>
-            <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.edit") }}</q-tooltip>
-            </q-btn>
-            <q-btn flat round @click="handleDelete" icon="delete" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ t("menu.delete") }}</q-tooltip>
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.delete") }}</q-tooltip>
-            </q-btn>
-          </div>
-        </q-td>
-      </template>
-    </table-shared>
-
-    <dialog-shared v-model="isOpen" :title="$t('table_header.add_edit_account')">
-      <template #body>
-        <form-shared :dialogForm="dialogForm">
-          <template #activeDisabled="{ item }">
-            <q-toggle v-model="item.value" color="green" />
+    <div class="row q-mb-md justify-start">
+      <q-btn color="secondary" @click="onAdd">{{ $t("btn.add") }}</q-btn>
+    </div>
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          row-key="id"
+          table-header-class="bg-success"
+        >
+          <template #body="props">
+            <q-tr>
+              <!-- NO. -->
+              <q-td key="id" :props="props">
+                {{ props.row.id }}
+              </q-td>
+              <!--帳號-->
+              <q-td key="account" :props="props">
+                {{ props.row.account }}
+              </q-td>
+              <!--名稱-->
+              <q-td key="name" :props="props">
+                {{ props.row.name }}
+              </q-td>
+              <!--建立時間-->
+              <q-td key="update_time" :props="props">
+                {{ genTimeFormat(props.row.update_time, "yyyy-MM-dd HH:mm") }}
+              </q-td>
+              <!--權限等級-->
+              <q-td key="permission_level" :props="props">
+                {{ props.row.permission_level }}
+              </q-td>
+              <!--權限內容-->
+              <q-td key="permission_content" :props="props">
+                <q-btn color="green" @click="onAction(props.row)" class="q-mr-xs">{{
+                  props.row.permission_content
+                }}</q-btn>
+              </q-td>
+              <!-- 啟/停用 -->
+              <q-td key="enable_or_disable" :props="props">
+                <q-toggle
+                  v-model="props.row.enable_or_disable"
+                  color="green"
+                  disable
+                  :false-value="0"
+                  :true-value="1"
+                  keep-color
+                />
+              </q-td>
+              <!--狀態-->
+              <q-td key="status" :props="props">
+                <q-btn v-if="props.row.status == 0" color="primary" :label="$t('common.un_frozen')" size="12px" />
+                <q-btn size="12px" v-else color="grey" glossy :label="$t('common.un_frozen')" />
+              </q-td>
+              <!-- 功能 -->
+              <q-td key="actions" :props="props">
+                <q-btn flat fab-mini icon="download" color="secondary" @click="onAction(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.download") }}</q-tooltip>
+                </q-btn>
+                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                </q-btn>
+                <q-btn flat fab-mini icon="delete" color="grey" @click="onAction(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                </q-btn>
+              </q-td>
+            </q-tr>
           </template>
-          <template #accountStatus="{ item }">
-            <q-btn-toggle
-              v-model="item.value"
-              toggle-color="primary"
-              :options="[
-                { label: $t('common.un_frozen'), value: 'not_frozen' },
-                { label: $t('common.un_frozen'), value: 'frozen' }
-              ]"
-            />
-          </template>
-          <template #twoFactorAuth="{ item }">
-            <q-btn-toggle
-              v-model="item.value"
-              toggle-color="primary"
-              :options="[
-                { label: $t('common.un_frozen'), value: 'not_frozen' },
-                { label: $t('common.un_frozen'), value: 'frozen' }
-              ]"
-            />
-          </template>
-        </form-shared>
-      </template>
-    </dialog-shared>
 
-    <dialog-shared v-model="isDelete" :title="$t('table_header.delete_account')">
-      <template #body>
-        <div class="popup-area">
-          <div class="body">
-            <q-avatar icon="warning" color="red" text-color="white" size="lg" />
-            {{ $t("table_header.delete_account_content") }}
-          </div>
-          <div class="footer">
-            <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
-            <q-btn type="reset" outline label="取消" class="button-cancel col-5" v-close-popup />
-          </div>
-        </div>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
       </template>
-    </dialog-shared>
-
-    <dialog-shared v-model="isAuthenticate" :title="$t('table_header.delete_account_content')">
-      <template #body>
-        <div class="popup-area">
-          <div class="body">
-            <q-avatar icon="lock" color="primary" text-color="white" size="lg" />
-            {{ $t("table_header.delete_account_content_content") }}
-          </div>
-          <div class="footer">
-            <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
-            <q-btn type="reset" outline label="取消" class="button-cancel col-5" v-close-popup />
-          </div>
-        </div>
-      </template>
-    </dialog-shared>
+    </query>
   </div>
 </template>
 
-<script lang="ts">
+<script lang="ts" setup>
+  import { reactive } from "vue"
   import { useI18n } from "vue-i18n"
-  import { defineComponent, ref, computed } from "vue"
-  import TableShared from "src/components/tables/TableShared.vue"
-  import useTable from "src/hook/useTable"
-  import { generateMockData } from "src/hook/mockData"
-  import { TableColumn, SearchColumn, DialogForm } from "src/interface/common"
+  import { QTableProps } from "quasar"
+
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "src/hook/useDialog"
-  import DialogShared from "src/components/dialogs/DialogShared.vue"
-  import FormShared from "src/components/forms/FormShared.vue"
 
-  export default defineComponent({
-    components: {
-      TableShared,
-      DialogShared,
-      FormShared
-    },
-    setup() {
-      const { t } = useI18n()
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { getAdminAccount } from "@/api/adminAccount"
+  import type { GetAdminAccount } from "@/api/request.type"
+  import { useEnv } from "src/hook/useEnv"
 
-      const dialogForm = ref<DialogForm[]>([
-        {
-          key: "account",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("dialog.account")
-          }
-        },
-        {
-          key: "password",
-          inputType: "input",
-          type: "password",
-          value: "",
-          get label() {
-            return t("table_header.password")
-          }
-        },
-        // {
-        //     key: 'select',
-        //     inputType: 'select',
-        //     type: 'text',
-        //     value: '',
-        //     label: t('table_header.status'),
-        //     options: [t('table_header.active'), t('table_header.inactive'),]
-        // },
-        // {
-        //     key: 'account_management',
-        //     inputType: 'checkbox',
-        //     type: 'text',
-        //     value: [],
-        //     label: t('menu.account_management'),
-        //     options: [
-        //         {
-        //             label: 'Option 1',
-        //             value: 'op1'
-        //         },
-        //         {
-        //             label: 'Option 2',
-        //             value: 'op2'
-        //         },
-        //         {
-        //             label: 'Option 3',
-        //             value: 'op3'
-        //         }
-        //     ]
-        // },
-        {
-          key: "activeDisabled",
-          inputType: "custom",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.active_disabled")
-          }
-        },
-        {
-          key: "accountStatus",
-          inputType: "custom",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.account_status")
-          }
-        },
-        {
-          key: "twoFactorAuth",
-          inputType: "custom",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.two_factor_auth")
-          }
-        },
-        {
-          key: "username",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("dialog.username")
-          }
-        },
-        {
-          key: "phoneNumber",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.phone_number")
-          }
-        },
-        {
-          key: "email",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.email")
-          }
-        },
-        {
-          key: "remark",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("dialog.remark")
-          }
-        }
-      ])
+  const { isOpen, openDialog } = useDialog()
+  const { t } = useI18n()
 
-      const handleSelectedRows = (selectedRows: any) => {
-        console.log(selectedRows)
-      }
+  let { envData } = useEnv()
+  const appMode = envData().VITE_APP_MODE
 
-      interface HoverStates {
-        [key: string]: boolean
-      }
-
-      // Then use the interface to define hoverStates
-      const hoverStates = ref<HoverStates>({})
-
-      // Inside the init function or where you fetch the table data
-      const initHoverStates = (rows: any[]) => {
-        hoverStates.value = rows.reduce((acc: { [x: string]: boolean }, row: { id: string | number }) => {
-          acc[row.id] = false
-          return acc
-        }, {})
-      }
-
-      const tableColumn = computed((): TableColumn[] => [
-        {
-          name: "no",
-          label: "No.",
-          field: "no",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "account",
-          label: t("dialog.account"),
-          field: "account",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "username",
-          label: t("dialog.username"),
-          field: "username",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "regtime",
-          label: t("table_header.created_date"),
-          field: "regtime",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "level",
-          label: t("table_header.permission_level"),
-          field: "level",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "permissionContent",
-          label: t("table_header.permission_content"),
-          field: "permissionContent",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "accountStatus",
-          label: t("table_header.active"),
-          field: "accountStatus",
-          sortable: false,
-          align: "center",
-          dataType: "custom"
-        },
-        {
-          name: "status",
-          label: t("table_header.status"),
-          field: "status",
-          sortable: false,
-          align: "center",
-          dataType: "custom"
-        },
-        {
-          name: "actions",
-          label: t("table_header.actions"),
-          field: "actions",
-          sortable: false,
-          align: "center",
-          dataType: "custom"
-        }
-      ])
-
-      const searchColumn = computed((): SearchColumn[] => [
-        {
-          name: "account",
-          label: t("dialog.account"),
-          field: "account",
-          align: "center",
-          inputType: "text"
-        },
-        {
-          name: "active",
-          label: t("table_header.active"),
-          field: "active",
-          align: "center",
-          inputType: "text"
-        },
-        {
-          name: "status",
-          label: t("table_header.status"),
-          field: "status",
-          align: "center",
-          inputType: "text"
-        },
-        {
-          name: "permission_level",
-          label: t("table_header.permission_level"),
-          field: "permission_level",
-          align: "center",
-          inputType: "select",
-          options: ["Level 1", "Level 2"]
-        },
-        {
-          name: "username",
-          label: t("dialog.username"),
-          field: "username",
-          align: "center",
-          inputType: "text"
-        },
-        {
-          name: "phone_number",
-          label: t("table_header.phone_number"),
-          field: "phone_number",
-          align: "center",
-          inputType: "text"
-        },
-        {
-          name: "email",
-          label: t("table_header.email"),
-          field: "email",
-          align: "center",
-          inputType: "text"
-        }
-      ])
-
-      // Create a function that fetches data
-      const fetchDataFunction = (params: { offset: number; limit: number }) => {
-        const data = generateMockData(100, tableColumn.value)
-        return Promise.resolve({
-          results: data.slice(params.offset, params.offset + params.limit),
-          total: data.length
-        })
-      }
-
-      const { loading, tableData, currentPage, currentPageSize, totalSize, fetchTableData } =
-        useTable(fetchDataFunction)
-
-      fetchTableData().then(() => {
-        initHoverStates(tableData.value)
-      })
-
-      const { isOpen, openDialog } = useDialog()
-
-      const handleCreate = () => {
-        openDialog()
-      }
-
-      const handleEdit = (tableData: any) => {
-        openDialog(tableData)
-      }
-
-      const isDelete = ref(false)
-
-      const handleDelete = () => {
-        isDelete.value = true
-      }
-
-      const isAuthenticate = ref(false)
-
-      const handleAuthenticate = () => {
-        isAuthenticate.value = true
-      }
-
-      return {
-        t,
-        loading,
-        tableData,
-        tableColumn,
-        currentPage,
-        currentPageSize,
-        totalSize,
-        searchColumn,
-        hoverStates,
-        fetchTableData,
-        handleSelectedRows,
-        initHoverStates,
-        isOpen,
-        openDialog,
-        dialogForm,
-        handleEdit,
-        handleCreate,
-        isDelete,
-        handleDelete,
-        isAuthenticate,
-        handleAuthenticate
-      }
-    }
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useStatus: true,
+    useName: true,
+    useDatePicker: true,
+    useEMail: true,
+    useMemberAccount: true,
+    useMemberFrozenStatus: true,
+    customDateTimeLabelI18nKey: "query_params.date_time_range",
+    usePermissionLevel: true
   })
+
+  let { search, tableData, totalSize } = useSearch(getAdminAccount)
+  const { genTimeFormat } = useCommon()
+
+  async function onSubmit(queryForm: GetAdminAccount) {
+    await search(queryForm)
+  }
+
+  let tableColumn: QTableProps["columns"] = [
+    {
+      name: "id",
+      label: t("table_header.id"),
+      field: "id",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "account",
+      label: t("table_header.account"),
+      field: "account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "name",
+      label: t("table_header.member_name"),
+      field: "name",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "update_time",
+      label: t("table_header.created_date"),
+      field: "update_time",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "permission_level",
+      label: t("table_header.permission_level"),
+      field: "permission_level",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "permission_content",
+      label: t("table_header.permission_content"),
+      field: "permission_content",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "enable_or_disable",
+      label: t("table_header.active_disabled"),
+      field: "enable_or_disable",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "status",
+      label: t("table_header.status"),
+      field: "status",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actions",
+      label: t("table_header.function"),
+      field: "actions",
+      sortable: false,
+      align: "center"
+    }
+  ]
+  //判斷不同appMode哪些欄位顯示跟隱藏
+  /*if (appMode != "admin") {
+    queryConfigs.useStatus = false
+    queryConfigs.useDatePicker = false
+    tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
+  }*/
+  function handleOpenDialog() {
+    console.log("handleOpenDialog")
+    isOpen.value = true
+  }
+
+  function onDownload(row: GetAdminAccount) {
+    console.log(row)
+  }
+  function onAction(item: GetAdminAccount) {
+    console.log(item)
+  }
+  function onAdd() {
+    isOpen.value = true
+  }
 </script>

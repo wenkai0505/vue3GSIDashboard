@@ -150,7 +150,6 @@
               rounded
             />
           </div>
-
           <!-- Email -->
           <div v-if="configs.useEMail" :class="initialEveryColumnClass">
             <q-input
@@ -226,6 +225,65 @@
               clearable
               dense
               :label="$t('query_params.order_number')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+
+          <!-- phone -->
+          <div v-if="configs.usePhone" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.phone"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.phone')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 關鍵字 -->
+          <div v-if="configs.usekeyWord" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.keyWord"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.keyword')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!--頁 -->
+          <div v-if="configs.usePagelog" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.page_log_list"
+              :options="dropdownData.pageLogList"
+              class="queryInput"
+              borderless
+              dense
+              emit-value
+              :label="$t('query_params.page')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 權限等級 -->
+          <div v-if="configs.usePermissionLevel" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.permission_level"
+              :options="dropdownData.permissionLevelList"
+              class="queryInput"
+              borderless
+              dense
+              emit-value
+              :label="$t('query_params.permission_level')"
+              map-options
               standout="bg-white text-black"
               rounded
             />
@@ -346,6 +404,18 @@
 
     /** 是否啟用「名稱」 */
     useName?: boolean
+
+    /** 是否啟用「手機」 */
+    usePhone?: boolean
+
+    /** 是否啟用「權限等級」 */
+    usePermissionLevel?: boolean
+
+    /** 是否啟用「頁面」 */
+    usePagelog?: boolean
+
+    /** 是否啟用「關鍵字」 */
+    usekeyWord?: boolean
   }
 
   export interface IQueryParams {
@@ -367,6 +437,10 @@
     orderNumber?: string
     quotaModifyReason?: QUOTA_MODIFY_REASON.Enums
     name?: string
+    phone?: string
+    permission_level?: number
+    page_log_list?: string
+    keyWord?: string
   }
 
   interface IDropdownItem<T> {
@@ -407,7 +481,11 @@
     quotaType: undefined,
     orderNumber: undefined,
     quotaModifyReason: undefined,
-    name: undefined
+    name: undefined,
+    phone: undefined,
+    permission_level: undefined,
+    page_log_list: undefined,
+    keyWord: undefined
   })
 
   // 下拉選單資料
@@ -419,7 +497,9 @@
     currencyList: [] as IDropdownItem<string>[],
     quotaTypeList: [] as IDropdownItem<number>[],
     quotaModifyReasonList: [] as IDropdownItem<number>[],
-    memberTagTypeList: [] as IDropdownItem<number>[]
+    memberTagTypeList: [] as IDropdownItem<number>[],
+    permissionLevelList: [] as IDropdownItem<number>[],
+    pageLogList: [] as IDropdownItem<string>[]
   })
 
   // 分頁資料
@@ -574,6 +654,18 @@
 
     if (props.configs.useName) {
       queryForm.name = undefined
+    }
+    if (props.configs.usePhone) {
+      queryForm.phone = undefined
+    }
+    if (props.configs.usePermissionLevel) {
+      queryForm.permission_level = undefined
+    }
+    if (props.configs.usePagelog) {
+      queryForm.page_log_list = undefined
+    }
+    if (props.configs.usekeyWord) {
+      queryForm.keyWord = undefined
     }
   }
 
@@ -739,6 +831,12 @@
         queryForm.email = email
       }
     }
+    if (props.configs.usePhone && !!route.query.phone) {
+      const { phone } = route.query
+      if (typeof phone === "string") {
+        queryForm.phone = phone
+      }
+    }
 
     if (props.configs.useMemberLevel) {
       await store.getMemberLevel()
@@ -757,7 +855,50 @@
         queryForm.member_level = parseInt(member_level)
       }
     }
+    if (props.configs.usePermissionLevel) {
+      await store.getPermissionLevel()
+      store.permissionLevel.forEach((level) => {
+        dropdownData.permissionLevelList.push({
+          label: level.toString(),
+          value: level
+        })
+      })
 
+      queryForm.permission_level = dropdownData.permissionLevelList[0].value
+      const { permission_level } = route.query
+      if (
+        typeof permission_level === "string" &&
+        dropdownData.permissionLevelList.find((item) => item.value === parseInt(permission_level))
+      ) {
+        queryForm.permission_level = parseInt(permission_level)
+      }
+
+      /*
+      if (
+        typeof member_frozen_status === "string" &&
+        dropdownData.frozenStatusList.find((item) => item.value === (member_frozen_status as any))
+      ) {
+        queryForm.member_frozen_status = member_frozen_status as any
+      }*/
+    }
+    if (props.configs.usePagelog) {
+      await store.getPageLogList()
+      store.pageLogList.forEach((level) => {
+        dropdownData.pageLogList.push({
+          label: level,
+          value: level
+        })
+      })
+      queryForm.page_log_list = dropdownData.pageLogList[0].value
+
+      const { page_log_list } = route.query
+      if (
+        typeof page_log_list === "string" &&
+        dropdownData.pageLogList.find((item) => item.value === parseInt(page_log_list))
+      ) {
+        queryForm.page_log_list = parseInt(page_log_list)
+      }
+    }
     if (props.configs.useCurrency) {
       await store.getCurrencyList()
       store.currencyList.forEach((currency) => {
@@ -839,5 +980,9 @@
   ::v-deep(.q-field__control),
   ::v-deep(.q-field__marginal) {
     height: unset !important;
+  }
+  ::v-deep(.q-field__control-container) {
+    white-space: nowrap;
+    overflow: hidden;
   }
 </style>
