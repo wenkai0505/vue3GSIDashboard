@@ -1,5 +1,5 @@
-import { defineStore } from "pinia"
 import * as Constants from "@/utils/constants"
+import { defineStore } from "pinia"
 
 /**
  * 暫時用來產假 enum 資料
@@ -15,6 +15,7 @@ export const useQueryStore = defineStore("queryStore", {
     return {
       visible: true,
       memberTag: [] as number[],
+      depositStatus: [] as Constants.DEPOSIT_STATUS.Enums[],
       memberTagType: [] as Constants.MEMBER_TAG_TYPE.Enums[],
       memberLevel: [] as Constants.MEMBER_LEVEL.Enums[],
       currencyList: [] as string[],
@@ -52,6 +53,16 @@ export const useQueryStore = defineStore("queryStore", {
       // 之後改成撈api取得會員層級列表
       genEnumToArray(Constants.MEMBER_LEVEL.Enums).forEach((i) => {
         this.memberLevel.push(i as Constants.MEMBER_LEVEL.Enums)
+      })
+    },
+    getDepositStatus() {
+      // 先重置清單
+      this.depositStatus.length = 0
+
+      // 之後改成撈api取得存款方式列表
+      debugger
+      genEnumToArray(Constants.DEPOSIT_STATUS.Enums).forEach((i) => {
+        this.depositStatus.push(i as Constants.DEPOSIT_STATUS.Enums)
       })
     },
     getCurrencyList() {

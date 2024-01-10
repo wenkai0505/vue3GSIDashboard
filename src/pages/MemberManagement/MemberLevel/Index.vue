@@ -26,10 +26,10 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed, onMounted } from "vue"
-  import { useQuasar } from "quasar"
-  import { useRoute, useRouter } from "vue-router"
-  import { useI18n } from "vue-i18n"
+  import { useQuasar } from "quasar";
+import { computed, onMounted, reactive } from "vue";
+import { useI18n } from "vue-i18n";
+import { useRoute, useRouter } from "vue-router";
 
   const $q = useQuasar()
   const { t } = useI18n()

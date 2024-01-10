@@ -4,6 +4,8 @@ export default {
     "no_data": "No Data",
     "unknow": "Unknow",
     "all": "All",
+    "normal_deposit": "General deposit",
+    "fast_deposit": "Quick deposit",
     "enable": "Enable",
     "disable": "Disable",
     "frozen": "Frozen",
@@ -100,7 +102,9 @@ export default {
   },
   "query_params": {
     "member_account": "Member account",
+    "general_agent_account": "General agent account",
     "status": "Enable/Disable",
+    "deposit_status": "Deposit status",
     "member_frozen_status": "Status",
     "recommender": "Recommender",
     "email": "Email",
@@ -110,10 +114,16 @@ export default {
     "currency": "Currency",
     "quota_type": "Type",
     "order_number": "Order number",
+    "trade_number": "Trade number",
     "modify_time": "Update time",
     "modify_reason": "Update reason",
     "name": "Name",
-    "member_tag_type": "Tag type"
+    "member_tag_type": "Tag type",
+    "account_status": "Account Status",
+    "phone": "Phone",
+    "permission_level": "Permission level",
+    "page": "Page",
+    "keyword": "Keyword"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -265,6 +275,7 @@ export default {
     "settlement_date": "Settlement Date",
     "game": "Game",
     "bet_number": "Bet number",
+    "trade_number": "Trade number",
     "end_date": "End date",
     "total": "Total",
     "delete_account": "Delete account",
@@ -281,7 +292,10 @@ export default {
     "withdrawal": "Withdrawal",
     "announcement_date": "Announcement Date",
     "application_time": "Application Time",
-    "approval_time": "Approval Time"
+    "approval_time": "Approval Time",
+    "account": "Account",
+    "name": "Name",
+    "page": "Page"
   },
   "member_level": {
     "modify_by_single": "Single change",
