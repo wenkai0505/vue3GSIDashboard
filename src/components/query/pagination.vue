@@ -23,7 +23,7 @@
       </div>
       <div>
         <div class="row justify-end">
-          <q-pagination v-model="pageModel" :min="1" :max="totalPage" :max-pages="6" direction-links outline />
+          <q-pagination v-model="pageModel" :min="1" :max="totalPage" :max-pages="6" direction-links outline color="success" />
         </div>
       </div>
     </div>

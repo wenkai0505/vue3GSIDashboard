@@ -123,7 +123,11 @@ export default {
     "phone": "Phone",
     "permission_level": "Permission level",
     "page": "Page",
-    "keyword": "Keyword"
+    "keyword": "Keyword",
+    "general_agent": "General Agent",
+    "agent": "Agent",
+    "frontend_status": "Frontend Status",
+    "agent_status": "Agent Status"
   },
   "table_header": {
     "member_account": "Member Account",
