@@ -123,7 +123,11 @@ export default {
     "phone": "手機",
     "permission_level": "權限等級",
     "page": "頁",
-    "keyword": "關鍵字"
+    "keyword": "關鍵字",
+    "general_agent": "總代",
+    "agent": "代理",
+    "frontend_status": "前端狀態",
+    "agent_status": "代理端狀態"
   },
   "table_header": {
     "member_account": "會員帳號",

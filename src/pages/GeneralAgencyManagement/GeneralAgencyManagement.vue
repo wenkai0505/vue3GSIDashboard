@@ -1,449 +1,154 @@
 <template>
   <div class="q-pa-md">
-    <table-shared
-      :isAddbutton="true"
-      :loading="loading"
-      :searchColumn="searchColumn"
-      :tableData="tableData"
-      :tableColumn="tableColumn"
-      :page="currentPage"
-      :pageSize="currentPageSize"
-      :totalSize="totalSize"
-      :isMultiselect="false"
-      @update:page="currentPage = $event"
-      @update:pageSize="currentPageSize = $event"
-      @update:selected="handleSelectedRows"
-      @open:dialog="openActionDialog"
-    >
-      <template v-slot:body-cell-accountStatus="props">
-        <q-td :props="props">
-          <q-toggle v-model="props.row.accountStatus" color="green" />
-        </q-td>
-      </template>
-      <template v-slot:body-cell-status="props">
-        <q-td :props="props">
-          <q-btn v-if="props.row.accountStatus == 0" color="primary" :label="t('common.un_frozen')" size="12px" />
-          <q-btn size="12px" v-else color="grey" glossy :label="t('common.un_frozen')" />
-        </q-td>
-      </template>
-
-      <template v-slot:body-cell-actions="props">
-        <q-td :props="props">
-          <div class="action-area">
-            <!-- <q-btn flat round v-if="props.row.authstatue == 0" icon="lock_outline" size="sm" /> -->
-            <q-btn flat round @click="handleAuthenticate" icon="no_encryption" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.unlock") }}</q-tooltip>
-            </q-btn>
-            <q-btn flat round @click="handleEdit(tableData)" icon="edit" size="sm">
-              <q-tooltip anchor="top middle" self="bottom middle" class="bg-blue">{{ $t("common.edit") }}</q-tooltip>
-            </q-btn>
-          </div>
-        </q-td>
-      </template>
-    </table-shared>
-
-    <dialog-shared v-model="isOpen" :title="t('table_header.add_edit_account')">
-      <template #body>
-        <form-shared :dialogForm="dialogForm">
-          <template #activeDisabled="{ item }">
-            <q-toggle v-model="item.value" color="green" />
-          </template>
-          <template #accountStatus="{ item }">
-            <q-btn-toggle
-              v-model="item.value"
-              toggle-color="primary"
-              :options="[
-                { label: $t('common.un_frozen'), value: 'not_frozen' },
-                { label: $t('common.un_frozen'), value: 'frozen' }
-              ]"
-            />
-          </template>
-          <template #twoFactorAuth="{ item }">
-            <q-btn-toggle
-              v-model="item.value"
-              toggle-color="primary"
-              :options="[
-                { label: $t('common.un_frozen'), value: 'not_frozen' },
-                { label: $t('common.un_frozen'), value: 'frozen' }
-              ]"
-            />
-          </template>
-          <!-- <template #setting="{ item }">
-                        <q-input :type="item.type" v-model="item.value" outlined />
-                    </template> -->
-        </form-shared>
-      </template>
-    </dialog-shared>
-
-    <dialog-shared v-model="isAuthenticate" :title="$t('table_header.delete_account_content')">
-      <template #body>
-        <div class="popup-area">
-          <div class="body">
-            <q-avatar icon="lock" color="primary" text-color="white" size="lg" />
-            {{ $t("table_header.delete_account_content_content") }}
-          </div>
-          <div class="footer">
-            <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
-            <q-btn type="reset" outline label="取消" class="button-cancel col-5" v-close-popup />
-          </div>
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+      <template #mainContent>
+        <div class="row q-mb-md justify-start q-gutter-xs">
+          <q-btn color="secondary" @click="onExport">{{ $t("btn.add") }}</q-btn>
         </div>
+        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
+          table-header-class="bg-success" row-key="id">
+          <template #body="props">
+            <q-tr>
+              <q-td key="master_agent_ID" :props="props">
+                {{ props.row.master_agent_ID }}
+              </q-td>
+              <q-td key="master_agent_account" :props="props">
+                {{ props.row.master_agent_account }}
+              </q-td>
+              <q-td key="master_agent_name" :props="props">
+                {{ props.row.master_agent_name }}
+              </q-td>
+              <q-td key="contact" :props="props">
+                {{ props.row.contact }}
+              </q-td>
+              <q-td key="created_on" :props="props">
+                {{ genTimeFormat(props.row.created_on) }}
+              </q-td>
+              <q-td key="active" :props="props">
+                <q-toggle v-model="props.row.active" color="green" />
+              </q-td>
+              <q-td key="status" :props="props">
+                <q-btn v-if="props.row.active == 1" color="primary" :label="t('common.un_frozen')" size="12px" />
+                <q-btn size="12px" v-else color="grey" glossy :label="t('common.un_frozen')" />
+              </q-td>
+              <!-- 編輯 -->
+              <q-td key="actions" :props="props">
+                <q-btn color="green" @click="onAction(props.row)" class="q-mr-xs">{{ $t("btn.edit") }}</q-btn>
+                <q-btn color="red" @click="onTagSetting">{{ $t("common.delete") }}</q-btn>
+              </q-td>
+            </q-tr>
+          </template>
+        </q-table>
       </template>
-    </dialog-shared>
+    </query>
   </div>
 </template>
 
-<script lang="ts">
-  import { defineComponent, ref, computed } from "vue"
-  import TableShared from "src/components/tables/TableShared.vue"
-  import useTable from "src/hook/useTable"
-  import { useI18n } from "vue-i18n"
-  import { generateMockData } from "src/hook/mockData"
-  import { TableColumn, SearchColumn, DialogForm } from "src/interface/common"
-  import { useDialog } from "src/hook/useDialog"
-  import DialogShared from "src/components/dialogs/DialogShared.vue"
-  import FormShared from "src/components/forms/FormShared.vue"
 
-  export default defineComponent({
-    components: {
-      TableShared,
-      DialogShared,
-      FormShared
-    },
-    setup() {
-      const { t } = useI18n()
+<script lang="ts" setup>
+import { reactive } from "vue"
+import { useI18n } from "vue-i18n"
+import { QTableProps } from "quasar"
 
-      const dialogForm = ref<DialogForm[]>([
-        {
-          key: "masterAgentID",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.master_agent_ID")
-          }
-        },
-        {
-          key: "masterAgentName",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.master_agent_name")
-          }
-        },
-        {
-          key: "password",
-          inputType: "input",
-          type: "password",
-          value: "",
-          get label() {
-            return t("table_header.password")
-          }
-        },
-        {
-          key: "confirmPassword",
-          inputType: "input",
-          type: "password",
-          value: "",
-          get label() {
-            return t("table_header.confirm_password")
-          }
-        },
+import { SORT_BY } from "@/utils/constants"
+import { useCommon } from "@/hook/useCommon"
+import { useSearch } from "@/hook/useSearch"
+import { useDialog } from "@/hook/useDialog"
+import query, { IQueryConfig } from "@/components/query/common.vue"
+import { getGeneralAgencyManagementList } from "@/api/generalAgencyManagement"
+import type { GetGeneralAgencyManagementList } from "@/api/request.type"
+import type { generalAgencyManagementListItem } from "@/api/response.type"
 
-        {
-          key: "activeDisabled",
-          inputType: "custom",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.active_disabled")
-          }
-        },
-        {
-          key: "accountStatus",
-          inputType: "custom",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.account_status")
-          }
-        },
-        {
-          key: "twoFactorAuth",
-          inputType: "custom",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.two_factor_auth")
-          }
-        },
-        {
-          key: "masterAgentName",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.master_agent_name")
-          }
-        },
-        {
-          key: "phoneNumber",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.phone_number")
-          }
-        },
-        {
-          key: "email",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("table_header.email")
-          }
-        },
-        {
-          key: "remark",
-          inputType: "input",
-          type: "text",
-          value: "",
-          get label() {
-            return t("dialog.remark")
-          }
-        },
-        {
-          key: "currency",
-          inputType: "checkbox",
-          type: "text",
-          value: [],
-          get label() {
-            return t("table_header.currency")
-          },
-          options: [
-            {
-              label: "All",
-              value: "All"
-            },
-            {
-              label: "USD",
-              value: "USD"
-            }
-          ]
-        },
-        {
-          key: "productSetting",
-          inputType: "checkbox",
-          type: "text",
-          value: [],
-          get label() {
-            return t("table_header.product_setting")
-          },
-          options: [
-            {
-              label: "WOW",
-              value: "WOW"
-            },
-            {
-              label: "PGSOFT",
-              value: "PGSOFT"
-            }
-          ]
-        }
-      ])
+const { t } = useI18n()
 
-      const handleSelectedRows = (selectedRows: any) => {
-        console.log(selectedRows)
-      }
+const queryConfigs = reactive<IQueryConfig>({
+  submitOnLoaded: true,
+  allowSameSubmit: true,
+  usePagination: true,
+  useMemberAccount: true,
+  useStatus: true,
+  useMemberFrozenStatus: true,
+  useMemberTag: true,
+  useRecommender: true,
+  useEMail: true,
+  useReset: true
+})
 
-      const tableColumn = computed((): TableColumn[] => [
-        {
-          name: "masterAgentID",
-          label: t("table_header.master_agent_ID"),
-          field: "masterAgentID",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "masterAgentAccount",
-          label: t("table_header.master_agent_account"),
-          field: "masterAgentAccount",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "masterAgentName",
-          label: t("table_header.master_agent_name"),
-          field: "masterAgentName",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "contact",
-          label: t("table_header.contact"),
-          field: "contact",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "date",
-          label: t("table_header.created_on"),
-          field: "date",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "accountStatus",
-          label: t("table_header.active"),
-          field: "accountStatus",
-          sortable: false,
-          align: "center",
-          dataType: "custom"
-        },
-        {
-          name: "status",
-          label: t("table_header.status"),
-          field: "status",
-          sortable: false,
-          align: "center",
-          dataType: "custom"
-        },
-        {
-          name: "actions",
-          label: t("table_header.actions"),
-          field: "actions",
-          sortable: false,
-          align: "center",
-          dataType: "custom"
-        }
-      ])
+let { search, tableData, totalSize } = useSearch(getGeneralAgencyManagementList)
+const { genTimeFormat } = useCommon()
 
-      const searchColumn = computed((): SearchColumn[] => [
-        {
-          name: "master_agent_account",
-          label: t("table_header.master_agent_account"),
-          field: "master_agent_account",
-          align: "center",
-          inputType: "select",
-          options: ["Mtest1", "Mtest2", "Mtest3"]
-        },
-        {
-          name: "status",
-          label: t("table_header.active_disabled"),
-          field: "status",
-          align: "center",
-          inputType: "select",
-          options: ["All", "停", "啟用"]
-        },
-        {
-          name: "account_status",
-          label: t("table_header.account_status"),
-          field: "account_status",
-          align: "center",
-          inputType: "select",
-          options: ["All", "停", "啟用"]
-        },
-        {
-          name: "master_agent_name",
-          label: t("table_header.master_agent_name"),
-          field: "master_agent_name",
-          align: "center",
-          inputType: "text"
-        },
-        {
-          name: "contact",
-          label: t("table_header.contact"),
-          field: "contact",
-          align: "center",
-          inputType: "text"
-        },
-        {
-          name: "email",
-          label: t("table_header.email"),
-          field: "email",
-          align: "center",
-          inputType: "text"
-        }
-      ])
+async function onSubmit(queryForm: GetGeneralAgencyManagementList) {
+  await search(queryForm)
+}
 
-      // Create a function that fetches data
-      const fetchDataFunction = (params: { offset: number; limit: number }) => {
-        const data = generateMockData(100, tableColumn.value)
-        return Promise.resolve({
-          results: data.slice(params.offset, params.offset + params.limit),
-          total: data.length
-        })
-      }
+const tableColumn: QTableProps["columns"] = [
+  {
+    name: "master_agent_ID",
+    label: t("table_header.master_agent_ID"),
+    field: "master_agent_ID",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "master_agent_account",
+    label: t("table_header.master_agent_account"),
+    field: "master_agent_account",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "master_agent_name",
+    label: t("table_header.master_agent_name"),
+    field: "master_agent_name",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "contact",
+    label: t("table_header.contact"),
+    field: "contact",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "created_on",
+    label: t("table_header.created_on"),
+    field: "created_on",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "active",
+    label: t("table_header.active"),
+    field: "active",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "status",
+    label: t("table_header.status"),
+    field: "status",
+    sortable: false,
+    align: "center"
+  },
+  {
+    name: "actions",
+    label: t("table_header.actions"),
+    field: "actions",
+    sortable: false,
+    align: "center"
+  }
+]
 
-      const { loading, tableData, currentPage, currentPageSize, totalSize, fetchTableData } =
-        useTable(fetchDataFunction)
+const { isOpen } = useDialog()
+const onAction = (row: generalAgencyManagementListItem) => {
+  console.log(row)
+}
 
-      const { isOpen, openDialog } = useDialog()
-
-      const handleCreate = () => {
-        openDialog()
-      }
-
-      const handleEdit = (tableData: any) => {
-        openDialog(tableData)
-      }
-
-      const isAuthenticate = ref(false)
-
-      const handleAuthenticate = () => {
-        isAuthenticate.value = true
-      }
-
-      const openActionDialog = () => {
-        console.log("openActionDialog")
-      }
-
-      return {
-        t,
-        loading,
-        tableData,
-        tableColumn,
-        currentPage,
-        currentPageSize,
-        totalSize,
-        searchColumn,
-        fetchTableData,
-        handleSelectedRows,
-        isOpen,
-        openDialog,
-        dialogForm,
-        handleEdit,
-        handleCreate,
-        isAuthenticate,
-        handleAuthenticate,
-        openActionDialog
-      }
-    }
-  })
+function onExport() {
+  console.log("onExport")
+}
+function onTagSetting() {
+  isOpen.value = true
+}
 </script>
-
-<style>
-  .label {
-    margin-right: 1vw;
-  }
-
-  .q-card.q-card--bordered.no-shadow {
-    background: unset;
-    border: unset;
-  }
-
-  .date-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .justify-end {
-    justify-content: flex-end !important;
-  }
-
-  .btn {
-    margin: 0px 4px !important;
-  }
-</style>

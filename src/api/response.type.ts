@@ -297,3 +297,28 @@ export type productMaintenSettingItem = {
 }
 
 export type GetProductMaintenSetting = productMaintenSettingItem[]
+export type generalAgencyManagementListItem = {
+  id: number
+  master_agent_ID: string
+  master_agent_account: string
+  master_agent_name: string
+  contact: string
+  created_on: number
+  active: number
+}
+
+export type GetGeneralAgencyManagementList = generalAgencyManagementListItem[]
+
+
+export type agencyOperationsManagementListItem = {
+  id: number
+  master_agent_name: string
+  agent_account: string
+  agent_name: string
+  website_name: string
+  frontend_URL: string
+  frontend_active_disable: number
+  bo_active_disable: number
+}
+
+export type GetAgencyOperationsManagementList = agencyOperationsManagementListItem[]

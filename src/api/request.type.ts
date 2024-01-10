@@ -244,3 +244,23 @@ export type GetProductMaintenSetting = BaseRequest & {
   page: number
   perPage: number
 }
+
+export type GetGeneralAgencyManagementList = BaseRequest & {
+  id: number
+  master_agent_ID: string
+  master_agent_account: string
+  master_agent_name: string
+  contact: string
+  created_on: number
+  active: number
+}
+export type GetAgencyOperationsManagementList = BaseRequest & {
+  id: number
+  master_agent_name: string
+  agent_account: string
+  agent_name: string
+  website_name: string
+  frontend_URL: string
+  frontend_active_disable: number
+  bo_active_disable: number
+}

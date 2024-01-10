@@ -123,7 +123,11 @@ export default {
     "phone": "手机",
     "permission_level": "权限等级",
     "page": "页",
-    "keyword": "关键字"
+    "keyword": "关键字",
+    "general_agent": "总代",
+    "agent": "代理",
+    "frontend_status": "前端状态",
+    "agent_status": "代理端状态"
   },
   "table_header": {
     "member_account": "会员帐号",
