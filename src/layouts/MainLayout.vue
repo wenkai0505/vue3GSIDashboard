@@ -147,17 +147,17 @@
   // import EssentialLink from 'components/EssentialLink.vue'
   // import Messages from './Messages.vue';
   import BreadcrumbBar from "components/BreadcrumbBar.vue"
-import { useI18n } from "vue-i18n"
-import { routes } from "../router/routes"
+  import { useI18n } from "vue-i18n"
+  import { routes } from "../router/routes"
   // import { useUserInfoStore } from 'stores/userInfoStore';
   // import { useRouterStore } from 'stores/routerStore';
   import { RouteLocationRaw, useRoute, useRouter } from "vue-router"
   // import { storeToRefs } from 'pinia'; // 解構成ref
   import { useQuasar } from "quasar"
-import { useEnv } from "src/hook/useEnv"
-import { RouteMeta } from "src/interface/common"
-import { useLanguageStore } from "src/stores/languageStore"
-import { computed, defineComponent, onMounted, onUnmounted, ref, watch } from "vue"
+  import { useEnv } from "src/hook/useEnv"
+  import { RouteMeta } from "src/interface/common"
+  import { useLanguageStore } from "src/stores/languageStore"
+  import { computed, defineComponent, onMounted, onUnmounted, ref, watch } from "vue"
   export default defineComponent({
     name: "MainLayout",
 

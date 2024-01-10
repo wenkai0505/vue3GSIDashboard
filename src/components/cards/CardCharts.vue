@@ -65,7 +65,6 @@
       ECharts
     },
     setup() {
-
       return {
         BarChart: {
           tooltip: { show: true },

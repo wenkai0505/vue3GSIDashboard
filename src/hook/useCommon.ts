@@ -105,5 +105,14 @@ export function useCommon() {
     return returnValue
   }
 
-  return { arrMove, enumToArray, genTimeFormat, camelCaseConversion, debounce, moneyFormat }
+  /**
+   * 產生一個隨機數字
+   * @params min: 最小值
+   * @params max: 最大值
+   */
+  function generateRandom(min: number, max: number) {
+    return Math.floor(Math.random() * (max - min + 1) + min)
+  }
+
+  return { arrMove, enumToArray, genTimeFormat, camelCaseConversion, debounce, moneyFormat, generateRandom }
 }
