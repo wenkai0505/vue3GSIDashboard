@@ -112,6 +112,9 @@ export default {
     "general_agent_account": "General agent account",
     "status": "Enable/Disable",
     "deposit_status": "Deposit status",
+    "withdraw_status": "Withdraw status",
+    "product_name": "Product",
+    "product_type": "Product Type",
     "deposit_number": "Deposit Number",
     "withdraw_number": "Withdraw Number",
     "member_frozen_status": "Status",
@@ -137,8 +140,8 @@ export default {
     "agent": "Agent",
     "frontend_status": "Frontend Status",
     "agent_status": "Agent Status",
-    "product_type": "Product Type",
-    "product": "Product"
+    "product": "Product",
+    "game_name": "Game Name"
   },
   "table_header": {
     "member_account": "Member Account",

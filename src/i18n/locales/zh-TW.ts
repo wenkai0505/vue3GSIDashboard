@@ -112,6 +112,9 @@ export default {
     "general_agent_account": "總代帳號",
     "status": "啟/停用",
     "deposit_status": "存款方式",
+    "withdraw_status": "取款方式",
+    "product_name": "產品",
+    "product_type": "產品類型",
     "deposit_number": "存款編號",
     "withdraw_number": "取款編號",
     "member_frozen_status": "狀態",
@@ -137,8 +140,8 @@ export default {
     "agent": "代理",
     "frontend_status": "前端狀態",
     "agent_status": "代理端狀態",
-    "product_type": "產品類型",
-    "product": "產品"
+    "product": "產品",
+    "game_name": "遊戲名稱"
   },
   "table_header": {
     "member_account": "會員帳號",

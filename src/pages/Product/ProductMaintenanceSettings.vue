@@ -1,190 +1,169 @@
 <template>
   <div class="q-pa-md">
-    <table-shared
-      :isAddbutton="false"
-      :loading="loading"
-      :searchColumn="searchColumn"
-      :tableData="tableData"
-      :tableColumn="tableColumn"
-      :page="currentPage"
-      :pageSize="currentPageSize"
-      :totalSize="totalSize"
-      :isMultiselect="true"
-      @update:page="currentPage = $event"
-      @update:pageSize="currentPageSize = $event"
-      @update:selected="handleSelectedRows"
-    >
-      <template v-slot:body-cell-maintainence_period="props">
-        <q-td :props="props">
-          <div class="date-row">
-            <div style="padding: 5px 10px">
-              <!-- <DateRangeSelector :value="props.row.maintainTime"
+    <div class="row q-mb-md justify-start" style="height: 30px"></div>
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          row-key="id"
+          table-header-class="bg-success"
+          selection="multiple"
+          v-model:selected="selected"
+        >
+          <template v-slot:body-cell-status="props">
+            <q-td :props="props">
+              <span v-if="props.row.status == 1">{{ $t("common.normal") }}</span>
+              <span v-else>{{ $t("common.maintenance") }}</span>
+            </q-td>
+          </template>
+          <template v-slot:body-cell-maintainence_period="props">
+            <q-td :props="props">
+              <div class="date-row">
+                <div style="padding: 5px 10px">
+                  <!-- <DateRangeSelector :value="props.row.maintainTime"
                                 @input="handleDateRangeInput(props.row, $event)" /> -->
-              <DateRangeSelector :value="props.row.maintainence_period" />
-            </div>
-            <!-- <q-btn color="blue" @click="saveMaintainTime(props)">儲存</q-btn> -->
-            <q-btn color="blue">儲存</q-btn>
-          </div>
-        </q-td>
-      </template>
+                  <DateRangeSelector :value="props.row.maintainence_period" />
+                </div>
+                <!-- <q-btn color="blue" @click="saveMaintainTime(props)">儲存</q-btn> -->
+                <q-btn color="blue">{{ $t("common.save") }}</q-btn>
+              </div>
+            </q-td>
+          </template>
 
-      <template v-slot:body-cell-actions="props">
-        <q-td :props="props">
-          <div class="q-gutter-sm">
-            <q-btn color="red">立即維護</q-btn>
-            <q-btn color="green">撤銷</q-btn>
-          </div>
-        </q-td>
+          <template v-slot:body-cell-actions="props">
+            <q-td :props="props">
+              <div class="q-gutter-sm">
+                <q-btn color="red">{{ $t("table_header.maintenance_now") }}</q-btn>
+                <q-btn color="green" class="q-ml-md">{{ $t("table_header.cancel") }}</q-btn>
+              </div>
+            </q-td>
+          </template>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
       </template>
-    </table-shared>
+    </query>
   </div>
 </template>
 
-<script lang="ts">
+<script lang="ts" setup>
+  import { reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
-  import { computed, defineComponent } from "vue"
-  import TableShared from "src/components/tables/TableShared.vue"
-  import useTable from "src/hook/useTable"
-  import { generateMockData } from "src/hook/mockData"
+  import { QTableProps } from "quasar"
+
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { useDialog } from "src/hook/useDialog"
+
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { getProductMaintenSetting } from "@/api/product"
+  import type { GetProductMaintenSetting } from "@/api/request.type"
+  import { useEnv } from "src/hook/useEnv"
   import DateRangeSelector from "components/SharedComponents/DateRangeSelector.vue"
-  import { TableColumn, SearchColumn } from "src/interface/common"
-  export default defineComponent({
-    components: {
-      TableShared,
-      DateRangeSelector
-    },
-    setup() {
-      const { t } = useI18n()
 
-      const handleSelectedRows = (selectedRows: any) => {
-        console.log(selectedRows)
-      }
+  const { isOpen, openDialog } = useDialog()
+  const { t } = useI18n()
 
-      const tableColumn = computed((): TableColumn[] => [
-        {
-          name: "category",
-          align: "center",
-          label: t("table_header.product_type"),
-          field: "category",
-          sortable: true
-        },
-        {
-          name: "name",
-          align: "center",
-          label: t("table_header.product"),
-          field: "name",
-          sortable: true
-        },
-        {
-          name: "activated_quantity",
-          align: "center",
-          label: t("table_header.activated_quantity"),
-          field: "activated_quantity",
-          sortable: true
-        },
-        {
-          name: "status",
-          align: "center",
-          label: t("table_header.status"),
-          field: "status",
-          sortable: true
-        },
-        {
-          name: "maintainence_period",
-          align: "center",
-          label: t("table_header.maintenance_period"),
-          field: "maintenance_period",
-          sortable: true,
-          inputType: "date",
-          dataType: "custom",
-          width: "120px"
-        },
-        {
-          name: "actions",
-          align: "center",
-          label: t("table_header.actions"),
-          field: "actions",
-          sortable: false,
-          dataType: "custom"
-        }
-        // ... more columns here
-      ])
-
-      const searchColumn = computed((): SearchColumn[] => [
-        {
-          name: "product_type",
-          label: t("table_header.product_type"),
-          field: "product_type",
-          align: "center",
-          inputType: "select",
-          options: ["Slot", "Live Casino", "Sport", "Fishing"]
-        },
-        {
-          name: "product",
-          label: t("table_header.product"),
-          field: "product",
-          align: "center",
-          inputType: "select",
-          options: ["WOW Gaming", "Pragmatic Play", "PG Soft"]
-        },
-        {
-          name: "keyword",
-          label: t("table_header.keyword"),
-          field: "keyword",
-          align: "center",
-          inputType: "text"
-        }
-      ])
-
-      // Create a function that fetches data
-      const fetchDataFunction = (params: { offset: number; limit: number }) => {
-        const data = generateMockData(100, tableColumn.value)
-        return Promise.resolve({
-          results: data.slice(params.offset, params.offset + params.limit),
-          total: data.length
-        })
-      }
-
-      const { loading, tableData, currentPage, currentPageSize, totalSize, fetchTableData } =
-        useTable(fetchDataFunction)
-
-      return {
-        t,
-        loading,
-        tableData,
-        tableColumn,
-        currentPage,
-        currentPageSize,
-        totalSize,
-        searchColumn,
-        fetchTableData,
-        handleSelectedRows
-      }
-    }
+  let { envData } = useEnv()
+  const appMode = envData().VITE_APP_MODE
+  const selected = ref([])
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    usekeyWord: true,
+    useProductType: true,
+    useProduct: true
   })
+
+  let { search, tableData, totalSize } = useSearch(getProductMaintenSetting)
+  const { genTimeFormat } = useCommon()
+
+  async function onSubmit(queryForm: GetProductMaintenSetting) {
+    await search(queryForm)
+  }
+
+  let tableColumn: QTableProps["columns"] = [
+    {
+      name: "product_type",
+      label: t("table_header.product_type"),
+      field: "product_type",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "product",
+      label: t("table_header.product"),
+      field: "product",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "activated_quantity",
+      label: t("table_header.activated_quantity"),
+      field: "activated_quantity",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "status",
+      label: t("table_header.status"),
+      field: "status",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "maintainence_period",
+      label: t("table_header.maintenance_period"),
+      field: "maintainence_period",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actions",
+      label: t("table_header.actions"),
+      field: "actions",
+      sortable: false,
+      align: "center"
+    }
+  ]
+  //判斷不同appMode哪些欄位顯示跟隱藏
+  /*if (appMode != "admin") {
+    queryConfigs.useStatus = false
+    queryConfigs.useDatePicker = false
+    tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
+  }*/
+  function handleOpenDialog() {
+    console.log("handleOpenDialog")
+    isOpen.value = true
+  }
+
+  function onDownload(row: GetAdminAccount) {
+    console.log(row)
+  }
+  function onAction(item: GetAdminAccount) {
+    console.log(item)
+  }
+  function onAdd() {
+    isOpen.value = true
+  }
+  function getSelectedString() {
+    return selected.value.length === 0
+      ? ""
+      : `${selected.value.length} record${selected.value.length > 1 ? "s" : ""} selected of ${rows.length}`
+  }
 </script>
 
 <style>
-  .label {
-    margin-right: 1vw;
-  }
-
-  .q-card.q-card--bordered.no-shadow {
-    background: unset;
-    border: unset;
-  }
-
   .date-row {
     display: flex;
     align-items: center;
     justify-content: center;
-  }
-
-  .justify-end {
-    justify-content: flex-end !important;
-  }
-
-  .btn {
-    margin: 0px 4px !important;
   }
 </style>

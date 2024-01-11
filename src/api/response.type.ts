@@ -266,9 +266,9 @@ export type productSwitchItem = {
   id: number
   product_type: string
   product: string
-  route_switch: number
   activated_quantity: number
   personnel_switch: number
+  route_switch: number
 }
 
 export type GetProductSwitch = productSwitchItem[]
@@ -308,7 +308,6 @@ export type generalAgencyManagementListItem = {
 }
 
 export type GetGeneralAgencyManagementList = generalAgencyManagementListItem[]
-
 
 export type agencyOperationsManagementListItem = {
   id: number

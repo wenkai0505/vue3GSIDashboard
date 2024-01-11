@@ -215,9 +215,9 @@ export type GetProductSwitch = BaseRequest & {
   id?: number
   product_type?: string
   product?: string
-  route_switch?: number
   activated_quantity?: number
   personnel_switch?: number
+  route_switch?: number
   page: number
   perPage: number
 }
