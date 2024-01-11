@@ -77,7 +77,7 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    usekeyWord: true,
+    useKeyword: true,
     useProductType: true,
     useProduct: true
   })

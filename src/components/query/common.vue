@@ -409,7 +409,7 @@
           <!-- 關鍵字 -->
           <div v-if="configs.useKeyword" :class="initialEveryColumnClass">
             <q-input
-              v-model.trim="queryForm.keyWord"
+              v-model.trim="queryForm.keyword"
               type="text"
               class="queryInput"
               borderless
@@ -707,7 +707,7 @@
     phone?: string
     permission_level?: number
     page_log_list?: string
-    keyWord?: string
+    keyword?: string
     stop_or_enable?: number
     account_status?: string
     master_agent_name?: string
@@ -765,7 +765,7 @@
     phone: undefined,
     permission_level: undefined,
     page_log_list: undefined,
-    keyWord: undefined,
+    keyword: undefined,
     product_type: undefined,
     product: undefined,
     gameName: undefined
@@ -959,7 +959,7 @@
       queryForm.page_log_list = undefined
     }
     if (props.configs.useKeyword) {
-      queryForm.keyWord = undefined
+      queryForm.keyword = undefined
     }
     if (props.configs.useProductType) {
       queryForm.product_type = dropdownData.productTypeList[0].value
