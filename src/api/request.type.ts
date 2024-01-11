@@ -254,6 +254,7 @@ export type GetGeneralAgencyManagementList = BaseRequest & {
   created_on: number
   active: number
 }
+
 export type GetAgencyOperationsManagementList = BaseRequest & {
   id: number
   master_agent_name: string
@@ -263,4 +264,43 @@ export type GetAgencyOperationsManagementList = BaseRequest & {
   frontend_URL: string
   frontend_active_disable: number
   bo_active_disable: number
+}
+
+export type GetBetReportList = BaseRequest & {
+  id: number
+  bet_number: string
+  member_account: string
+  bet_date: number
+  end_date: number
+  status: number
+  currency: number
+  product: string
+  games: string
+  bet_amount: string
+  valid_bet_amount: string
+  winrate_count: string
+  winlose_amount: string
+  event_amount: string
+  page: number
+  perPage: number
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}
+
+export type GetUserReportList = BaseRequest & {
+  id: number
+  date: number
+  online_count: string
+  register_count: string
+  login_count: string
+  pc_login_count: string
+  android_login_count: string
+  ios_login_count: string
+  h5_login_count: string
+  page: number
+  perPage: number
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
 }
