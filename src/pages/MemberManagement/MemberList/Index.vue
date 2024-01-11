@@ -110,7 +110,7 @@
     useMemberFrozenStatus: true,
     useMemberTag: true,
     useRecommender: true,
-    useEMail: true,
+    useEmail: true,
     useReset: true
   })
 

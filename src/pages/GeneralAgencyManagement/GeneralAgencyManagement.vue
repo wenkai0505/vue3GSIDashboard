@@ -70,7 +70,7 @@ const queryConfigs = reactive<IQueryConfig>({
   useAccountStatus: true,
   useMasterAgentName: true,
   usePhone: true,
-  useEMail: true
+  useEmail: true
 })
 
 let { search, tableData, totalSize } = useSearch(getGeneralAgencyManagementList)

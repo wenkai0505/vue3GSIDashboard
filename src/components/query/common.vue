@@ -196,7 +196,7 @@
             />
           </div>
           <!-- Email -->
-          <div v-if="configs.useEMail" :class="initialEveryColumnClass">
+          <div v-if="configs.useEmail" :class="initialEveryColumnClass">
             <q-input
               v-model.trim="queryForm.email"
               type="email"
@@ -290,7 +290,7 @@
             />
           </div>
           <!-- 關鍵字 -->
-          <div v-if="configs.usekeyWord" :class="initialEveryColumnClass">
+          <div v-if="configs.usekeyword" :class="initialEveryColumnClass">
             <q-input
               v-model.trim="queryForm.keyWord"
               type="text"
@@ -529,7 +529,7 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
     useMemberTagType?: boolean
 
     /** 是否啟用「Email」 */
-    useEMail?: boolean
+    useEmail?: boolean
 
     /** 是否啟用「會員層級」 */
     useMemberLevel?: boolean
@@ -562,7 +562,7 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
     usePagelog?: boolean
 
     /** 是否啟用「關鍵字」 */
-    usekeyWord?: boolean
+    usekeyword?: boolean
 
     /** 是否啟用「停/啟用」 */
     useStopOrEnable?: boolean
@@ -814,7 +814,7 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
       queryForm.member_tag_type = undefined
     }
 
-    if (props.configs.useEMail) {
+    if (props.configs.useEmail) {
       queryForm.email = undefined
     }
 
@@ -854,7 +854,7 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
     if (props.configs.usePagelog) {
       queryForm.page_log_list = undefined
     }
-    if (props.configs.usekeyWord) {
+    if (props.configs.usekeyword) {
       queryForm.keyWord = undefined
     }
   }
@@ -1022,7 +1022,7 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
       }
     }
 
-    if (props.configs.useEMail && !!route.query.email) {
+    if (props.configs.useEmail && !!route.query.email) {
       const { email } = route.query
       if (typeof email === "string") {
         queryForm.email = email

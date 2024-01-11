@@ -71,7 +71,7 @@ const queryConfigs = reactive<IQueryConfig>({
   useAgent: true,
   useFrontendStatus: true,
   useAgentStatus: true,
-  usekeyWord: true
+  usekeyword: true
 })
 
 let { search, tableData, totalSize } = useSearch(getAgencyOperationsManagement)
