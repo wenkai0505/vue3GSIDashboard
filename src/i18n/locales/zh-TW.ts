@@ -143,9 +143,7 @@ export default {
     "frontend_status": "前端狀態",
     "agent_status": "代理端狀態",
     "product": "產品",
-    "game_name": "遊戲名稱",
-    "stop_or_enable": "停/啟用",
-    "master_agent_name": "總代名稱"
+    "game_name": "遊戲名稱"
   },
   "table_header": {
     "member_account": "會員帳號",
