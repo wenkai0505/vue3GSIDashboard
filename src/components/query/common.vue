@@ -260,7 +260,6 @@
               rounded
             />
           </div>
-
           <!-- 產品類型 -->
           <div v-if="configs.useProductType" :class="initialEveryColumnClass">
             <q-select
@@ -379,7 +378,62 @@
               rounded
             />
           </div>
-
+          <!-- 單號 -->
+          <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.orderNumber"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.order_number')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 手機 -->
+          <div v-if="configs.usePhone" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.phone"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.phone')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 遊戲名稱 -->
+          <div v-if="configs.useGameName" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.gameName"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.game_name')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 關鍵字 -->
+          <div v-if="configs.useKeyword" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.keyWord"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.keyword')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
           <!-- 重設 -->
           <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
             <q-btn @click="onReset()" color="grey" class="full-width full-height">{{ $t("btn.reset") }}</q-btn>
@@ -519,6 +573,27 @@
     /** 是否啟用「產品」 */
     useProduct?: boolean
 
+    /** 是否啟用「總代名稱」 */
+    useMasterAgentName?: boolean
+
+    /** 是否啟用「總代」 */
+    useGeneralAgent?: boolean
+
+    /** 是否啟用「代理」 */
+    useAgent?: boolean
+
+    /** 是否啟用「前端狀態」 */
+    useFrontendStatus?: boolean
+
+    /** 是否啟用「代理端狀態」 */
+    useAgentStatus?: boolean
+
+    /** 是否啟用「產品類別」 */
+    useProductType?: boolean
+
+    /** 是否啟用「產品」 */
+    useProduct?: boolean
+
     /** 是否啟用「遊戲名稱」 */
     useGameName?: boolean
   }
@@ -549,6 +624,13 @@
     permission_level?: number
     page_log_list?: string
     keyWord?: string
+    stop_or_enable?: number
+    account_status?: string
+    master_agent_name?: string
+    general_agent?: string
+    agent?: string
+    frontend_status?: number
+    agent_status?: number
     product_type?: PRODUCT_TYPE.Enums
     product?: string
     gameName?: string
