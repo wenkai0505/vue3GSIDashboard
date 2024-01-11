@@ -12,7 +12,6 @@ const { configure } = require("quasar/wrappers")
 const path = require("path")
 
 module.exports = configure(function (ctx) {
-
   return {
     eslint: {
       // fix: true,
@@ -30,7 +29,7 @@ module.exports = configure(function (ctx) {
     // --> boot files are part of "main.js"
     // https://v2.quasar.dev/quasar-cli-vite/boot-files
     // boot: ['i18n', 'axios', 'marquee', 'bootstrap'],
-    boot: ["i18n", "axios"],
+    boot: ["i18n", "axios", "number-animation"],
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#css
     css: ["app.scss"],
@@ -78,7 +77,7 @@ module.exports = configure(function (ctx) {
       // publicPath: '/',
       // analyze: true,
       env: {
-        VITE_MODE: process.env.VITE_MODE,
+        VITE_MODE: process.env.VITE_MODE
       },
       // rawDefine: {}
       // ignorePublicFolder: true,
