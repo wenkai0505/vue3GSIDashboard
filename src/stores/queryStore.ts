@@ -15,6 +15,7 @@ export const useQueryStore = defineStore("queryStore", {
     return {
       visible: true,
       memberTag: [] as number[],
+      dateType: [] as Constants.DATE_TYPE.Enums[],
       depositStatus: [] as Constants.DEPOSIT_STATUS.Enums[],
       withdrawStatus: [] as Constants.WITHDRAW_STATUS.Enums[],
       memberTagType: [] as Constants.MEMBER_TAG_TYPE.Enums[],
@@ -69,6 +70,15 @@ export const useQueryStore = defineStore("queryStore", {
       // 之後改成撈api取得存款方式列表
       genEnumToArray(Constants.DEPOSIT_STATUS.Enums).forEach((i) => {
         this.depositStatus.push(i as Constants.DEPOSIT_STATUS.Enums)
+      })
+    },
+    getDateType() {
+      // 先重置清單
+      this.dateType.length = 0
+
+      // 之後改成撈api取得存款方式列表
+      genEnumToArray(Constants.DATE_TYPE.Enums).forEach((i) => {
+        this.dateType.push(i as Constants.DATE_TYPE.Enums)
       })
     },
     getWithdrawStatus() {

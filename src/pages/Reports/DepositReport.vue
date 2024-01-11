@@ -107,11 +107,12 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useDatePicker: true,
     useMemberAccount: true,
     useCurrency: true,
     useDepositNumber: true,
-    useDepositStatus: true
+    useDepositStatus: true,
+    useDatePicker: true,
+    useDateType: true
   })
 
   const { search, tableData, totalSize, tableTotal } = useSearch(getDepositReportList)

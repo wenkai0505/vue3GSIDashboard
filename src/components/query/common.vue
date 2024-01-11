@@ -386,6 +386,18 @@
             />
           </div>
 
+          <!-- 日期類型(申請日期/核准日期) -->
+          <div v-if="configs.useDateType" class="col-12 col-sm-12 col-md-12 col-lg-3">
+            <q-option-group
+              name="accepted_genres"
+              v-model="queryForm.date_type"
+              :options="dropdownData.dateTypeList"
+              type="checkbox"
+              color="primary"
+              inline
+            />
+          </div>
+
           <!-- 單號 -->
           <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
             <q-input
@@ -618,6 +630,7 @@
     allowPerPageList
   } from "@/components/query/pagination.vue"
   import {
+    DATE_TYPE,
     DEPOSIT_STATUS,
     WITHDRAW_STATUS,
     FROZEN_STATUS,
@@ -705,6 +718,9 @@
     /** 是否啟用「產品類型」 */
     useProductType?: boolean
 
+    /** 是否啟用「日期類型」 */
+    useDateType?: boolean
+
     /** 是否啟用「調整類型」 */
     useQuotaType?: boolean
 
@@ -765,6 +781,7 @@
     sort_by: SORT_BY.Enums
     product_name?: string,
     product_type?: string,
+    date_type: number[],
     member_account?: string
     general_agent_account?: string
     status?: STATUS.Enums
@@ -828,6 +845,7 @@
     sort_by: SORT_BY.Enums.ASC,
     product_name: undefined,
     product_type: undefined,
+    date_type: [DATE_TYPE.Enums.Apply], // 必填, 至少填一個
     member_account: undefined,
     general_agent_account: undefined,
     status: undefined,
@@ -860,6 +878,7 @@
   // 下拉選單資料
   let dropdownData = reactive({
     statusList: [] as IDropdownItem<STATUS.Enums>[],
+    dateTypeList: [] as IDropdownItem<DATE_TYPE.Enums>[],
     depositStatusList: [] as IDropdownItem<DEPOSIT_STATUS.Enums>[],
     withdrawStatusList: [] as IDropdownItem<WITHDRAW_STATUS.Enums>[],
     frozenStatusList: [] as IDropdownItem<FROZEN_STATUS.Enums>[],
@@ -1257,6 +1276,24 @@
       const { phone } = route.query
       if (typeof phone === "string") {
         queryForm.phone = phone
+      }
+    }
+
+    if (props.configs.useDateType) {
+      await store.getDateType()
+      store.dateType.forEach((status) => {
+        dropdownData.dateTypeList.push({
+          label: t((DATE_TYPE.I18nKeys as any)[status] || "common.unknow"),
+          value: status
+        })
+      })
+
+      const { deposit_status } = route.query
+      if (
+        typeof deposit_status === "string" &&
+        dropdownData.depositStatusList.find((item) => item.value === parseInt(deposit_status))
+      ) {
+        queryForm.deposit_status = parseInt(deposit_status)
       }
     }
 

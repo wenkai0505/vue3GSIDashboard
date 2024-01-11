@@ -92,17 +92,17 @@
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useDatePicker: true,
-    useMemberAccount: true,
-    useCurrency: true,
-    useWithdrawNumber: true,
-    useWithdrawStatus: true
-  })
-
+const queryConfigs = reactive<IQueryConfig>({
+  submitOnLoaded: true,
+  allowSameSubmit: true,
+  usePagination: true,
+  useMemberAccount: true,
+  useCurrency: true,
+  useWithdrawNumber: true,
+  useWithdrawStatus: true,
+  useDatePicker: true,
+  useDateType: true
+})
   const { search, tableData, totalSize, tableTotal } = useSearch(getWithdrawalReportList)
 
   const { genTimeFormat } = useCommon()
