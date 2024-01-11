@@ -96,9 +96,11 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useStatus: true,
-    useName: true,
-    useMemberTagType: true
+    useDatePicker: true,
+    useMemberAccount: true,
+    useCurrency: true,
+    useWithdrawNumber: true,
+    useWithdrawStatus: true
   })
 
   const { search, tableData, totalSize, tableTotal } = useSearch(getWithdrawalReportList)

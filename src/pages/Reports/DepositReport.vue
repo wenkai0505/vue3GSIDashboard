@@ -103,6 +103,17 @@
     useDepositStatus: true
   })
 
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useDatePicker: true,
+    useMemberAccount: true,
+    useCurrency: true,
+    useDepositNumber: true,
+    useDepositStatus: true
+  })
+
   const { search, tableData, totalSize, tableTotal } = useSearch(getDepositReportList)
 
   const { genTimeFormat } = useCommon()
