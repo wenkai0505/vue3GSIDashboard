@@ -14,11 +14,16 @@
                 <q-img class="q-mb-sm" :src="useGetImg(statistics.icon)" width="1.875rem" ratio="1" />
                 <div class="text-subtitle2 text-bold">{{ $t(statistics.label || "common.unknow") }}</div>
                 <div class="text-h6 row" :class="`text-${statistics.color}`">
-                  {{ statistics.quota >= 0 ? "+" : "-" }}${{ moneyFormat(statistics.quota) }}
-                  <div class="spacer" />
-                  <span class="q-px-xs percentageWrapper">
-                    {{ statistics.percentage >= 0 ? "+" : "" }}{{ moneyFormat(statistics.percentage) }}%
+                  {{ statistics.quota >= 0 ? "+" : "-" }}$
+                  <span v-number-animation>
+                    {{ moneyFormat(statistics.quota) }}
                   </span>
+                  <div class="spacer" />
+                  <div class="q-px-xs percentageWrapper">
+                    {{ statistics.percentage >= 0 ? "+" : "" }}
+                    <span v-number-animation>{{ moneyFormat(statistics.percentage) }}</span>
+                    %
+                  </div>
                 </div>
               </q-card-section>
             </q-card>
