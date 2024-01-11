@@ -10,4 +10,5 @@ export * as REPORT_TYPE from "@/utils/constants/report"
 export * as REWARD_TYPE from "@/utils/constants/rewardType"
 export * as SORT_BY from "@/utils/constants/sortBy"
 export * as STATUS from "@/utils/constants/status"
+export * as SETTLEMENT_TYPE from "@/utils/constants/settlementType"
 

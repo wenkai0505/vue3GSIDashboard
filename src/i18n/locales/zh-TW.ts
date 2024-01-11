@@ -27,7 +27,14 @@ export default {
     "unlock": "解鎖",
     "lock": "鎖",
     "hide": "隱藏",
-    "edit": "編輯"
+    "edit": "編輯",
+    "normal": "正常",
+    "maintenance": "維護中",
+    "save": "儲存",
+    "slot": "老虎機",
+    "casino": "真人視訊",
+    "sport": "體育",
+    "fishing": "捕魚"
   },
   "pagination": {
     "page": "頁",
@@ -105,6 +112,8 @@ export default {
     "general_agent_account": "總代帳號",
     "status": "啟/停用",
     "deposit_status": "存款方式",
+    "deposit_number": "存款編號",
+    "withdraw_number": "取款編號",
     "member_frozen_status": "狀態",
     "recommender": "推薦人",
     "email": "Email",
@@ -127,7 +136,9 @@ export default {
     "general_agent": "總代",
     "agent": "代理",
     "frontend_status": "前端狀態",
-    "agent_status": "代理端狀態"
+    "agent_status": "代理端狀態",
+    "product_type": "產品類型",
+    "product": "產品"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -279,7 +290,6 @@ export default {
     "settlement_date": "結算時間",
     "game": "遊戲",
     "bet_number": "注單編號",
-    "trade_number": "交易編號",
     "end_date": "結算時間",
     "total": "共",
     "delete_account": "刪除帳號",
@@ -299,7 +309,8 @@ export default {
     "approval_time": "核准時間",
     "account": "帳號",
     "name": "名稱",
-    "page": "頁"
+    "page": "頁",
+    "detail": "詳細資訊"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -347,5 +358,9 @@ export default {
     "today_winloss": "今日盈虧",
     "yesterday_betting": "昨日投注",
     "yesterday_winloss": "昨日盈虧"
+  },
+  "settlement_type": {
+    "un_settlement": "未結算",
+    "settled": "已結算"
   }
 };

@@ -27,7 +27,14 @@ export default {
     "unlock": "Unlock",
     "lock": "Lock",
     "hide": "Hide",
-    "edit": "Edit"
+    "edit": "Edit",
+    "normal": "Normal",
+    "maintenance": "Maintenance",
+    "save": "Save",
+    "slot": "Slot",
+    "casino": "Live Casino",
+    "sport": "Sport",
+    "fishing": "Fishing"
   },
   "pagination": {
     "page": "Page",
@@ -105,6 +112,8 @@ export default {
     "general_agent_account": "General agent account",
     "status": "Enable/Disable",
     "deposit_status": "Deposit status",
+    "deposit_number": "Deposit Number",
+    "withdraw_number": "Withdraw Number",
     "member_frozen_status": "Status",
     "recommender": "Recommender",
     "email": "Email",
@@ -127,7 +136,9 @@ export default {
     "general_agent": "General Agent",
     "agent": "Agent",
     "frontend_status": "Frontend Status",
-    "agent_status": "Agent Status"
+    "agent_status": "Agent Status",
+    "product_type": "Product Type",
+    "product": "Product"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -279,7 +290,6 @@ export default {
     "settlement_date": "Settlement Date",
     "game": "Game",
     "bet_number": "Bet number",
-    "trade_number": "Trade number",
     "end_date": "End date",
     "total": "Total",
     "delete_account": "Delete account",
@@ -299,7 +309,8 @@ export default {
     "approval_time": "Approval Time",
     "account": "Account",
     "name": "Name",
-    "page": "Page"
+    "page": "Page",
+    "detail": "Detail"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -347,5 +358,9 @@ export default {
     "today_winloss": "Win/loss today",
     "yesterday_betting": "Yesterday's betting",
     "yesterday_winloss": "Yesterday's win/loss"
+  },
+  "settlement_type": {
+    "un_settlement": "Un Settlement",
+    "settled": "Settled"
   }
 };

@@ -322,3 +322,36 @@ export type agencyOperationsManagementListItem = {
 }
 
 export type GetAgencyOperationsManagementList = agencyOperationsManagementListItem[]
+
+export type betReportItem = {
+  id: number
+  bet_number: string
+  member_account: string
+  bet_date: number
+  end_date: number
+  status: number
+  currency: number
+  product: string
+  games: string
+  bet_amount: string
+  valid_bet_amount: string
+  winrate_count: string
+  winlose_amount: string
+  event_amount: string
+}
+
+export type GetBetReportList = betReportItem[]
+
+export type userReportItem = {
+  id: number
+  date: number
+  online_count: string
+  register_count: string
+  login_count: string
+  pc_login_count: string
+  android_login_count: string
+  ios_login_count: string
+  h5_login_count: string
+}
+
+export type GetUserReportList = userReportItem[]

@@ -27,7 +27,14 @@ export default {
     "unlock": "解锁",
     "lock": "锁",
     "hide": "隐藏",
-    "edit": "编辑"
+    "edit": "编辑",
+    "normal": "正常",
+    "maintenance": "维护中",
+    "save": "储存",
+    "slot": "老虎机",
+    "casino": "真人视讯",
+    "sport": "体育",
+    "fishing": "捕鱼"
   },
   "pagination": {
     "page": "页",
@@ -105,6 +112,8 @@ export default {
     "general_agent_account": "总代帐号",
     "status": "启/停用",
     "deposit_status": "存款方式",
+    "deposit_number": "存款编号",
+    "withdraw_number": "取款编号",
     "member_frozen_status": "状态",
     "recommender": "推荐人",
     "email": "Email",
@@ -127,7 +136,9 @@ export default {
     "general_agent": "总代",
     "agent": "代理",
     "frontend_status": "前端状态",
-    "agent_status": "代理端状态"
+    "agent_status": "代理端状态",
+    "product_type": "产品类型",
+    "product": "产品"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -279,7 +290,6 @@ export default {
     "settlement_date": "结算时间",
     "game": "游戏",
     "bet_number": "注单编号",
-    "trade_number": "交易編號",
     "end_date": "结算时间",
     "total": "共",
     "delete_account": "删除帐号",
@@ -299,7 +309,8 @@ export default {
     "approval_time": "核准时间",
     "account": "帐号",
     "name": "名称",
-    "page": "页"
+    "page": "页",
+    "detail": "详细资讯"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -347,5 +358,9 @@ export default {
     "today_winloss": "今日盈亏",
     "yesterday_betting": "昨日投注",
     "yesterday_winloss": "昨日盈亏"
+  },
+  "settlement_type": {
+    "un_settlement": "未结算",
+    "settled": "已结算"
   }
 };

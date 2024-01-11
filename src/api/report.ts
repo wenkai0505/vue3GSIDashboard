@@ -331,3 +331,154 @@ export const getProductBetReportList = async (params: Request.GetMasterAgentBetR
   fakeRes.data = fakeList.slice(startCount, endCount)
   return await fakeRes
 }
+
+export const getBetReportList = async (params: Request.GetBetReportList) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+  let fakeList: Response.GetBetReportList = [
+    {
+      id: 10,
+      bet_number: '202308125213501011',
+      member_account: 'mike16888',
+      bet_date: 1693495184381,
+      end_date: 1693495184381,
+      status: 0,
+      currency: 0,
+      product: 'WOW',
+      games: '狂暴野牛',
+      bet_amount: '27,126,985.64',
+      valid_bet_amount: '24,774,521.54',
+      winrate_count: '2,352,464.10',
+      winlose_amount: '9.49%',
+      event_amount: '0.00'
+    },
+    {
+      id: 11,
+      bet_number: '202308125213501011',
+      member_account: 'mike16888',
+      bet_date: 1693495184381,
+      end_date: 1693495184381,
+      status: 1,
+      currency: 0,
+      product: 'WOW',
+      games: '狂暴野牛',
+      bet_amount: '27,126,985.64',
+      valid_bet_amount: '24,774,521.54',
+      winrate_count: '2,352,464.10',
+      winlose_amount: '9.49%',
+      event_amount: '0.00'
+    },
+    {
+      id: 12,
+      bet_number: '202308125213501011',
+      member_account: 'mike16888',
+      bet_date: 1693495184381,
+      end_date: 1693495184381,
+      status: 0,
+      currency: 0,
+      product: 'WOW',
+      games: '奧林匹斯之鍊',
+      bet_amount: '27,126,985.64',
+      valid_bet_amount: '24,774,521.54',
+      winrate_count: '2,352,464.10',
+      winlose_amount: '9.49%',
+      event_amount: '0.00'
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetBetReportList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit: total_deposit,
+      total_withdrawal_amount: total_withdrawal_amount,
+      total_entry_exit: total_entry_exit
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id.includes(id))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getUserReportList = async (params: Request.GetUserReportList) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+  let fakeList: Response.GetUserReportList = [
+    {
+      id: 10,
+      date: 1693495184381,
+      online_count: '252,123',
+      register_count: '685.00',
+      login_count: '300.00',
+      pc_login_count: '300.00',
+      android_login_count: '300.00',
+      ios_login_count: '300.00',
+      h5_login_count: '300.00'
+    },
+    {
+      id: 11,
+      date: 1693445184381,
+      online_count: '252,123',
+      register_count: '685.00',
+      login_count: '300.00',
+      pc_login_count: '300.00',
+      android_login_count: '300.00',
+      ios_login_count: '300.00',
+      h5_login_count: '300.00'
+    },
+    {
+      id: 12,
+      date: 1642495184381,
+      online_count: '252,123',
+      register_count: '685.00',
+      login_count: '300.00',
+      pc_login_count: '300.00',
+      android_login_count: '300.00',
+      ios_login_count: '300.00',
+      h5_login_count: '300.00'
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetUserReportList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit: total_deposit,
+      total_withdrawal_amount: total_withdrawal_amount,
+      total_entry_exit: total_entry_exit
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id.includes(id))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
