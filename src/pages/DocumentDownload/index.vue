@@ -9,6 +9,7 @@
           :rows="tableData"
           :columns="tableColumn"
           row-key="id"
+          table-header-class="bg-success"
         >
           <template #body="props">
             <q-tr>

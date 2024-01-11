@@ -17,6 +17,8 @@ export default {
     "detail": "明細",
     "manual_deposit": "人工存款",
     "manual_withdraw": "人工提現",
+    "apply_date": "申請日期",
+    "review_date": "核准日期",
     "auto_deposit": "自動存款",
     "auto_withdraw": "自動提現",
     "promotion": "優惠活動",
@@ -112,6 +114,9 @@ export default {
     "general_agent_account": "總代帳號",
     "status": "啟/停用",
     "deposit_status": "存款方式",
+    "withdraw_status": "取款方式",
+    "product_name": "產品",
+    "product_type": "產品類型",
     "deposit_number": "存款編號",
     "withdraw_number": "取款編號",
     "member_frozen_status": "狀態",
@@ -137,8 +142,10 @@ export default {
     "agent": "代理",
     "frontend_status": "前端狀態",
     "agent_status": "代理端狀態",
-    "product_type": "產品類型",
-    "product": "產品"
+    "product": "產品",
+    "game_name": "遊戲名稱",
+    "stop_or_enable": "停/啟用",
+    "master_agent_name": "總代名稱"
   },
   "table_header": {
     "member_account": "會員帳號",

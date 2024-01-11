@@ -17,6 +17,8 @@ export default {
     "detail": "Detail",
     "manual_deposit": "Manual deposit",
     "manual_withdraw": "Manual withdrawal",
+    "apply_date": "Apply Date",
+    "review_date": "Review Date",
     "auto_deposit": "Automatic deposit",
     "auto_withdraw": "Automatic withdrawal",
     "promotion": "Promotions",
@@ -112,6 +114,9 @@ export default {
     "general_agent_account": "General agent account",
     "status": "Enable/Disable",
     "deposit_status": "Deposit status",
+    "withdraw_status": "Withdraw status",
+    "product_name": "Product",
+    "product_type": "Product Type",
     "deposit_number": "Deposit Number",
     "withdraw_number": "Withdraw Number",
     "member_frozen_status": "Status",
@@ -137,8 +142,10 @@ export default {
     "agent": "Agent",
     "frontend_status": "Frontend Status",
     "agent_status": "Agent Status",
-    "product_type": "Product Type",
-    "product": "Product"
+    "product": "Product",
+    "game_name": "Game Name",
+    "stop_or_enable": "Stop/Enable",
+    "master_agent_name": "Master Agent Name"
   },
   "table_header": {
     "member_account": "Member Account",

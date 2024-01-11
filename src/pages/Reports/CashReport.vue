@@ -8,6 +8,7 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template v-slot:mainContent>
         <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
+        table-header-class="bg-success"
           row-key="id">
           <template #body="props">
             <q-tr>

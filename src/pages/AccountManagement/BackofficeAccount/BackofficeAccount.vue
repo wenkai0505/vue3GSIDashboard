@@ -110,7 +110,7 @@
     useStatus: true,
     useName: true,
     useDatePicker: true,
-    useEMail: true,
+    useEmail: true,
     useMemberAccount: true,
     useMemberFrozenStatus: true,
     customDateTimeLabelI18nKey: "query_params.date_time_range",

@@ -46,7 +46,7 @@
               borderless
               clearable
               dense
-              :label="$t('query_params.general_member_account')"
+              :label="$t('query_params.general_agent_account')"
               standout="bg-white text-black"
               rounded
             />
@@ -196,7 +196,7 @@
             />
           </div>
           <!-- Email -->
-          <div v-if="configs.useEMail" :class="initialEveryColumnClass">
+          <div v-if="configs.useEmail" :class="initialEveryColumnClass">
             <q-input
               v-model.trim="queryForm.email"
               type="email"
@@ -290,7 +290,7 @@
             />
           </div>
           <!-- 關鍵字 -->
-          <div v-if="configs.usekeyWord" :class="initialEveryColumnClass">
+          <div v-if="configs.useKeyword" :class="initialEveryColumnClass">
             <q-input
               v-model.trim="queryForm.keyWord"
               type="text"
@@ -334,6 +334,104 @@
             />
           </div>
 
+          <!-- 停/啟用 -->
+          <div v-if="configs.useStopOrEnable" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.stop_or_enable"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.stop_or_enable')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 帳號狀態 -->
+          <div v-if="configs.useAccountStatus" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.account_status"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.account_status')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 總代名稱 -->
+          <div v-if="configs.useMasterAgentName" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.master_agent_name"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.master_agent_name')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 總代 -->
+          <div v-if="configs.useGeneralAgent" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.general_agent"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.general_agent')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 代理 -->
+          <div v-if="configs.useAgent" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.agent"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.agent')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 前端狀態 -->
+          <div v-if="configs.useFrontendStatus" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.frontend_status"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.frontend_status')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 代理端狀態 -->
+          <div v-if="configs.useAgentStatus" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.agent_status"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.agent_status')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
           <!-- 重設 -->
           <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
             <q-btn @click="onReset()" color="grey" class="full-width full-height">{{ $t("btn.reset") }}</q-btn>
@@ -431,7 +529,7 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
     useMemberTagType?: boolean
 
     /** 是否啟用「Email」 */
-    useEMail?: boolean
+    useEmail?: boolean
 
     /** 是否啟用「會員層級」 */
     useMemberLevel?: boolean
@@ -464,7 +562,28 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
     usePagelog?: boolean
 
     /** 是否啟用「關鍵字」 */
-    usekeyWord?: boolean
+    useKeyword?: boolean
+
+    /** 是否啟用「停/啟用」 */
+    useStopOrEnable?: boolean
+
+    /** 是否啟用「帳號狀態」 */
+    useAccountStatus?: boolean
+
+    /** 是否啟用「總代名稱」 */
+    useMasterAgentName?: boolean
+
+    /** 是否啟用「總代」 */
+    useGeneralAgent?: boolean
+
+    /** 是否啟用「代理」 */
+    useAgent?: boolean
+
+    /** 是否啟用「前端狀態」 */
+    useFrontendStatus?: boolean
+
+    /** 是否啟用「代理端狀態」 */
+    useAgentStatus?: boolean
   }
 
   export interface IQueryParams {
@@ -493,6 +612,13 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
     permission_level?: number
     page_log_list?: string
     keyWord?: string
+    stop_or_enable?: number
+    account_status?: string
+    master_agent_name?: string
+    general_agent?: string
+    agent?: string
+    frontend_status?: number
+    agent_status?: number
   }
 
   interface IDropdownItem<T> {
@@ -688,7 +814,7 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
       queryForm.member_tag_type = undefined
     }
 
-    if (props.configs.useEMail) {
+    if (props.configs.useEmail) {
       queryForm.email = undefined
     }
 
@@ -728,7 +854,7 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
     if (props.configs.usePagelog) {
       queryForm.page_log_list = undefined
     }
-    if (props.configs.usekeyWord) {
+    if (props.configs.useKeyword) {
       queryForm.keyWord = undefined
     }
   }
@@ -896,7 +1022,7 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
       }
     }
 
-    if (props.configs.useEMail && !!route.query.email) {
+    if (props.configs.useEmail && !!route.query.email) {
       const { email } = route.query
       if (typeof email === "string") {
         queryForm.email = email

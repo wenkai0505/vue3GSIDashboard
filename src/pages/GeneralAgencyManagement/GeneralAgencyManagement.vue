@@ -65,13 +65,12 @@ const queryConfigs = reactive<IQueryConfig>({
   submitOnLoaded: true,
   allowSameSubmit: true,
   usePagination: true,
-  useMemberAccount: true,
-  useStatus: true,
-  useMemberFrozenStatus: true,
-  useMemberTag: true,
-  useRecommender: true,
-  useEMail: true,
-  useReset: true
+  useGeneralAgentAccount: true,
+  useStopOrEnable: true,
+  useAccountStatus: true,
+  useMasterAgentName: true,
+  usePhone: true,
+  useEmail: true
 })
 
 let { search, tableData, totalSize } = useSearch(getGeneralAgencyManagementList)
