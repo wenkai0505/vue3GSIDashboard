@@ -1281,7 +1281,6 @@
     if (props.configs.useWithdrawStatus) {
       await store.getWithdrawStatus()
       store.withdrawStatus.forEach((status) => {
-        debugger
         dropdownData.withdrawStatusList.push({
           label: t((WITHDRAW_STATUS.I18nKeys as any)[status] || "common.unknow"),
           value: status
