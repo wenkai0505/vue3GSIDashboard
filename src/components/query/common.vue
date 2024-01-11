@@ -38,6 +38,7 @@
               rounded
             />
           </div>
+
           <!-- 總代帳號 -->
           <div v-if="configs.useGeneralAgentAccount" :class="initialEveryColumnClass">
             <q-input
@@ -227,6 +228,7 @@
               rounded
             />
           </div>
+
           <!-- Email -->
           <div v-if="configs.useEmail" :class="initialEveryColumnClass">
             <q-input
@@ -387,10 +389,9 @@
           </div>
 
           <!-- 日期類型(申請日期/核准日期) -->
-          <div v-if="configs.useDateType" class="col-12 col-sm-12 col-md-12 col-lg-3">
+          <div v-if="configs.useDateType" class="col-12 col-sm-12 col-md-12 col-lg-auto">
             <q-option-group
-              name="accepted_genres"
-              v-model="queryForm.date_type"
+              v-model="queryForm.dateType"
               :options="dropdownData.dateTypeList"
               type="checkbox"
               color="primary"
@@ -497,6 +498,21 @@
               rounded
             />
           </div>
+
+          <!-- 頁 -->
+          <div v-if="configs.usePagelog" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.page_log_list"
+              :options="dropdownData.pageLogList"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.stop_or_enable')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
           <!-- 停/啟用 -->
           <div v-if="configs.useStopOrEnable" :class="initialEveryColumnClass">
             <q-input
@@ -507,6 +523,21 @@
               clearable
               dense
               :label="$t('query_params.stop_or_enable')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+
+          <!-- 權限等級 -->
+          <div v-if="configs.usePermissionLevel" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.permission_level"
+              :options="dropdownData.permissionLevelList"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.account_status')"
               standout="bg-white text-black"
               rounded
             />
@@ -615,6 +646,7 @@
 </template>
 
 <script lang="ts" setup>
+  import { useQuasar } from "quasar"
   import { useCommon } from "@/hook/useCommon"
   import { useQueryStore } from "@/stores"
   import { storeToRefs } from "pinia"
@@ -624,6 +656,7 @@
   import { useRoute, useRouter } from "vue-router"
 
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
+
   import Pagination, {
     IPaginationResults,
     IPaginationSettings,
@@ -642,6 +675,7 @@
     PRODUCT_TYPE
   } from "@/utils/constants"
 
+  const $q = useQuasar()
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
@@ -779,9 +813,9 @@
   export interface IQueryParams {
     sort: string
     sort_by: SORT_BY.Enums
-    product_name?: string,
-    product_type?: string,
-    date_type: number[],
+    product_name?: string
+    product_type?: string
+    dateType: DATE_TYPE.Enums[]
     member_account?: string
     general_agent_account?: string
     status?: STATUS.Enums
@@ -845,7 +879,7 @@
     sort_by: SORT_BY.Enums.ASC,
     product_name: undefined,
     product_type: undefined,
-    date_type: [DATE_TYPE.Enums.Apply], // 必填, 至少填一個
+    dateType: [],
     member_account: undefined,
     general_agent_account: undefined,
     status: undefined,
@@ -928,6 +962,16 @@
       }
       queryForm.start = new Date(`${dateTimeSelector.from} 00:00:00.000`).valueOf()
       queryForm.end = new Date(`${dateTimeSelector.to} 23:59:59.999`).valueOf()
+    }
+
+    if (props.configs.useDateType && !queryForm.dateType.length) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.date_type_is_required"),
+        position: "top",
+        timeout: 300
+      })
+      return
     }
 
     // 過濾掉 undefined、空字串、0、null，或是空陣列 的參數
@@ -1288,12 +1332,21 @@
         })
       })
 
-      const { deposit_status } = route.query
-      if (
-        typeof deposit_status === "string" &&
-        dropdownData.depositStatusList.find((item) => item.value === parseInt(deposit_status))
+      const { dateType } = route.query
+      if (Array.isArray(dateType)) {
+        dateType.forEach((queryItem) => {
+          if (dropdownData.dateTypeList.find((dateTypeItem) => dateTypeItem.value === parseInt(queryItem as any))) {
+            queryForm.dateType.push(parseInt(queryItem as any))
+          }
+        })
+      } else if (
+        typeof dateType === "string" &&
+        dropdownData.dateTypeList.find((dateTypeItem) => dateTypeItem.value === parseInt(dateType))
       ) {
-        queryForm.deposit_status = parseInt(deposit_status)
+        queryForm.dateType.push(parseInt(dateType))
+      } else {
+        // 必填，初始時預設帶入第一個
+        queryForm.dateType.push(dropdownData.dateTypeList[0].value)
       }
     }
 
@@ -1452,7 +1505,10 @@
       })
 
       const { product_name } = route.query
-      if (typeof product_name === "string" && dropdownData.productNameList.find((item) => item.value === product_name)) {
+      if (
+        typeof product_name === "string" &&
+        dropdownData.productNameList.find((item) => item.value === product_name)
+      ) {
         queryForm.product_name = product_name
       }
     }
@@ -1467,7 +1523,10 @@
       })
 
       const { product_type } = route.query
-      if (typeof product_type === "string" && dropdownData.productTypeList.find((item) => item.value === product_type)) {
+      if (
+        typeof product_type === "string" &&
+        dropdownData.productTypeList.find((item) => item.value === product_type)
+      ) {
         queryForm.product_type = product_type
       }
     }

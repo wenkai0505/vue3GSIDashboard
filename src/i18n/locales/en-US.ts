@@ -143,7 +143,9 @@ export default {
     "frontend_status": "Frontend Status",
     "agent_status": "Agent Status",
     "product": "Product",
-    "game_name": "Game Name"
+    "game_name": "Game Name",
+    "stop_or_enable": "Stop/Enable",
+    "master_agent_name": "Master Agent Name"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -367,5 +369,8 @@ export default {
   "settlement_type": {
     "un_settlement": "Un Settlement",
     "settled": "Settled"
+  },
+  "error_msg": {
+    "date_type_is_required": "Please select at least one time type"
   }
 };

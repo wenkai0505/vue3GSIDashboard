@@ -143,7 +143,9 @@ export default {
     "frontend_status": "前端状态",
     "agent_status": "代理端状态",
     "product": "产品",
-    "game_name": "游戏名称"
+    "game_name": "游戏名称",
+    "stop_or_enable": "停/启用",
+    "master_agent_name": "总代名称"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -367,5 +369,8 @@ export default {
   "settlement_type": {
     "un_settlement": "未结算",
     "settled": "已结算"
+  },
+  "error_msg": {
+    "date_type_is_required": "请至少选择一个时间类型"
   }
 };
