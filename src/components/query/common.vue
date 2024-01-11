@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="absolute-right q-pa-md">
+    <div class="absolute-right q-pa-md" style="z-index: 2">
       <q-btn
         push
         fab-mini
@@ -11,6 +11,7 @@
         @click="store.toggleVisible"
       />
     </div>
+
     <q-form class="relative q-mb-md queryForm">
       <q-slide-transition>
         <div v-if="visible" class="row q-col-gutter-md">
@@ -259,46 +260,32 @@
               rounded
             />
           </div>
-
-          <!-- 單號 -->
-          <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.orderNumber"
-              type="text"
+          <!-- 產品類型 -->
+          <div v-if="configs.useProductType" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.product_type"
+              :options="dropdownData.productTypeList"
               class="queryInput"
               borderless
-              clearable
               dense
-              :label="$t('query_params.order_number')"
+              emit-value
+              :label="$t('query_params.product_type')"
+              map-options
               standout="bg-white text-black"
               rounded
             />
           </div>
-
-          <!-- phone -->
-          <div v-if="configs.usePhone" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.phone"
-              type="text"
+          <!-- 產品 -->
+          <div v-if="configs.useProduct" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.product"
+              :options="dropdownData.productList"
               class="queryInput"
               borderless
-              clearable
               dense
-              :label="$t('query_params.phone')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 關鍵字 -->
-          <div v-if="configs.useKeyword" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.keyWord"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.keyword')"
+              emit-value
+              :label="$t('query_params.product')"
+              map-options
               standout="bg-white text-black"
               rounded
             />
@@ -334,6 +321,105 @@
             />
           </div>
 
+          <!-- 單號 -->
+          <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.orderNumber"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.order_number')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+
+          <!-- phone -->
+          <div v-if="configs.usePhone" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.phone"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.phone')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 遊戲名稱 -->
+          <div v-if="configs.useGameName" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.gameName"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.game_name')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 單號 -->
+          <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.orderNumber"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.order_number')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 手機 -->
+          <div v-if="configs.usePhone" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.phone"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.phone')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 遊戲名稱 -->
+          <div v-if="configs.useGameName" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.gameName"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.game_name')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 關鍵字 -->
+          <div v-if="configs.useKeyword" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.keyWord"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.keyword')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
           <!-- 停/啟用 -->
           <div v-if="configs.useStopOrEnable" :class="initialEveryColumnClass">
             <q-input
@@ -453,28 +539,29 @@
 
 <script lang="ts" setup>
   import { useCommon } from "@/hook/useCommon"
-import { useQueryStore } from "@/stores"
-import { storeToRefs } from "pinia"
-import { equals } from "ramda"
-import {
-PropType,
-defineProps,
-nextTick,
-onMounted,
-reactive,
-ref,
-watchEffect
-} from "vue"
-import { useI18n } from "vue-i18n"
-import { useRoute, useRouter } from "vue-router"
+  import { useQueryStore } from "@/stores"
+  import { storeToRefs } from "pinia"
+  import { equals } from "ramda"
+  import { PropType, defineProps, nextTick, onMounted, reactive, ref, watchEffect } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRoute, useRouter } from "vue-router"
 
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
-import Pagination, {
-IPaginationResults,
-IPaginationSettings,
-allowPerPageList
-} from "@/components/query/pagination.vue"
-import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QUOTA_TYPE, SORT_BY, STATUS } from "@/utils/constants"
+  import Pagination, {
+    IPaginationResults,
+    IPaginationSettings,
+    allowPerPageList
+  } from "@/components/query/pagination.vue"
+  import {
+    DEPOSIT_STATUS,
+    FROZEN_STATUS,
+    MEMBER_TAG_TYPE,
+    QUOTA_MODIFY_REASON,
+    QUOTA_TYPE,
+    SORT_BY,
+    STATUS,
+    PRODUCT_TYPE
+  } from "@/utils/constants"
 
   const route = useRoute()
   const router = useRouter()
@@ -584,6 +671,15 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
 
     /** 是否啟用「代理端狀態」 */
     useAgentStatus?: boolean
+
+    /** 是否啟用「產品類別」 */
+    useProductType?: boolean
+
+    /** 是否啟用「產品」 */
+    useProduct?: boolean
+
+    /** 是否啟用「遊戲名稱」 */
+    useGameName?: boolean
   }
 
   export interface IQueryParams {
@@ -619,6 +715,9 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
     agent?: string
     frontend_status?: number
     agent_status?: number
+    product_type?: PRODUCT_TYPE.Enums
+    product?: string
+    gameName?: string
   }
 
   interface IDropdownItem<T> {
@@ -666,7 +765,10 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
     phone: undefined,
     permission_level: undefined,
     page_log_list: undefined,
-    keyWord: undefined
+    keyWord: undefined,
+    product_type: undefined,
+    product: undefined,
+    gameName: undefined
   })
 
   // 下拉選單資料
@@ -681,7 +783,9 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
     quotaModifyReasonList: [] as IDropdownItem<number>[],
     memberTagTypeList: [] as IDropdownItem<number>[],
     permissionLevelList: [] as IDropdownItem<number>[],
-    pageLogList: [] as IDropdownItem<string>[]
+    pageLogList: [] as IDropdownItem<string>[],
+    productTypeList: [] as IDropdownItem<PRODUCT_TYPE.Enums>[],
+    productList: [] as IDropdownItem<string>[]
   })
 
   // 分頁資料
@@ -856,6 +960,15 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
     }
     if (props.configs.useKeyword) {
       queryForm.keyWord = undefined
+    }
+    if (props.configs.useProductType) {
+      queryForm.product_type = dropdownData.productTypeList[0].value
+    }
+    if (props.configs.useProduct) {
+      queryForm.product = dropdownData.productList[0].value
+    }
+    if (props.configs.useGameName) {
+      queryForm.gameName = undefined
     }
   }
 
@@ -1074,7 +1187,7 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
       await store.getPermissionLevel()
       store.permissionLevel.forEach((level) => {
         dropdownData.permissionLevelList.push({
-          label: level.toString(),
+          label: level == "All" ? t("common.all") : level,
           value: level
         })
       })
@@ -1087,15 +1200,48 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
       ) {
         queryForm.permission_level = parseInt(permission_level)
       }
-
-      /*
-      if (
-        typeof member_frozen_status === "string" &&
-        dropdownData.frozenStatusList.find((item) => item.value === (member_frozen_status as any))
-      ) {
-        queryForm.member_frozen_status = member_frozen_status as any
-      }*/
     }
+    if (props.configs.useProduct) {
+      await store.getProduct()
+      store.productList.forEach((pt) => {
+        dropdownData.productList.push({
+          label: pt == "All" ? t("common.all") : pt,
+          value: pt
+        })
+      })
+
+      queryForm.product = dropdownData.productList[0].value
+      const { product } = route.query
+      if (typeof product === "string" && dropdownData.productList.find((item) => item.value === parseInt(product))) {
+        queryForm.product = parseInt(product)
+      }
+    }
+
+    if (props.configs.useProductType) {
+      for (const id in PRODUCT_TYPE.I18nKeys) {
+        dropdownData.productTypeList.push({
+          label: t((PRODUCT_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.product_type = dropdownData.productTypeList[0].value
+      const { product_type } = route.query
+
+      if (
+        typeof product_type === "string" &&
+        dropdownData.productTypeList.find((item) => item.value === (product_type as any))
+      ) {
+        queryForm.product_type = product_type as any
+      }
+    }
+    if (props.configs.useGameName && !!route.query.gameName) {
+      const { gameName } = route.query
+      if (typeof gameName === "string") {
+        queryForm.gameName = gameName
+      }
+    }
+
     if (props.configs.usePagelog) {
       await store.getPageLogList()
       store.pageLogList.forEach((level) => {

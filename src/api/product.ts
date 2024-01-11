@@ -156,7 +156,7 @@ export const getProductMaintenSetting = async (params: Request.GetProductMainten
       product_type: "Slot",
       product: "game1",
       activated_quantity: 20,
-      status: 1,
+      status: 2,
       maintainence_period: 1,
       actions: 1
     },
@@ -165,7 +165,7 @@ export const getProductMaintenSetting = async (params: Request.GetProductMainten
       product_type: "Slot",
       product: "game1",
       activated_quantity: 20,
-      status: 1,
+      status: 2,
       maintainence_period: 1,
       actions: 1
     },
