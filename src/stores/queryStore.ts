@@ -22,11 +22,13 @@ export const useQueryStore = defineStore("queryStore", {
       quotaTypeList: [] as Constants.QUOTA_TYPE.Enums[],
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
-      pageLogList: [] as string[]
+      pageLogList: [] as string[],
+      productList: [] as any[]
     }
   },
   actions: {
     toggleVisible() {
+      console.log(this.visible)
       this.visible = !this.visible
     },
     getMemberTag() {
@@ -98,7 +100,7 @@ export const useQueryStore = defineStore("queryStore", {
       this.permissionLevel.length = 0
 
       // 之後改成撈api取得列表
-      ;["全部", 1, 2, 3, 4, 5, 6].forEach((i) => {
+      ;["All", 1, 2, 3, 4, 5, 6].forEach((i) => {
         this.permissionLevel.push(i)
       })
     },
@@ -109,6 +111,13 @@ export const useQueryStore = defineStore("queryStore", {
       // 之後改成撈api取得清單
       ;["總代帳號管理", "代理帳號管理", "現金報表", "會員管理"].forEach((i) => {
         this.pageLogList.push(i)
+      })
+    },
+    getProduct() {
+      // 先重置清單
+      this.productList.length = 0
+      ;["All", "SABA", "AG", "PT", "OB"].forEach((i) => {
+        this.productList.push(i)
       })
     }
   },

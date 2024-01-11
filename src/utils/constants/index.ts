@@ -11,4 +11,4 @@ export * as REWARD_TYPE from "@/utils/constants/rewardType"
 export * as SORT_BY from "@/utils/constants/sortBy"
 export * as STATUS from "@/utils/constants/status"
 export * as SETTLEMENT_TYPE from "@/utils/constants/settlementType"
-
+export * as PRODUCT_TYPE from "@/utils/constants/productType"
