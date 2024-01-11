@@ -290,7 +290,7 @@
             />
           </div>
           <!-- 關鍵字 -->
-          <div v-if="configs.usekeyword" :class="initialEveryColumnClass">
+          <div v-if="configs.useKeyword" :class="initialEveryColumnClass">
             <q-input
               v-model.trim="queryForm.keyWord"
               type="text"
@@ -562,7 +562,7 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
     usePagelog?: boolean
 
     /** 是否啟用「關鍵字」 */
-    usekeyword?: boolean
+    useKeyword?: boolean
 
     /** 是否啟用「停/啟用」 */
     useStopOrEnable?: boolean
@@ -854,7 +854,7 @@ import { DEPOSIT_STATUS, FROZEN_STATUS, MEMBER_TAG_TYPE, QUOTA_MODIFY_REASON, QU
     if (props.configs.usePagelog) {
       queryForm.page_log_list = undefined
     }
-    if (props.configs.usekeyword) {
+    if (props.configs.useKeyword) {
       queryForm.keyWord = undefined
     }
   }

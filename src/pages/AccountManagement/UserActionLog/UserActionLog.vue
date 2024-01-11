@@ -74,7 +74,7 @@
     useDatePicker: true,
     useMemberAccount: true,
     usePagelog: true,
-    usekeyword: true,
+    useKeyword: true,
     customDateTimeLabelI18nKey: "query_params.date_time_range"
   })
 
