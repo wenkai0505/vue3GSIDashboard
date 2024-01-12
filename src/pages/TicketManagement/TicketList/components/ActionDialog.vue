@@ -133,8 +133,8 @@
         </div> -->
 
       <div class="button-grid q-px-lg q-py-md">
-        <q-btn outline label="取消" class="button-cancel col-5" v-close-popup />
-        <q-btn label="確定" class="button-submit col-5" v-close-popup />
+        <q-btn v-close-popup outline label="取消" class="button-cancel col-5" />
+        <q-btn v-close-popup label="確定" class="button-submit col-5" />
       </div>
     </q-card>
   </q-dialog>
@@ -145,7 +145,7 @@
   import { useQuasar } from "quasar"
   const qeditor = ref("")
   export default defineComponent({
-    name: "action-dialog",
+    name: "ActionDialog",
     setup() {
       const $q = useQuasar()
       const tools = ref([

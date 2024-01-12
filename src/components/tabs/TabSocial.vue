@@ -21,7 +21,7 @@
       <q-tab-panels v-model="tab" animated>
         <q-tab-panel name="contact" class="q-pa-sm">
           <q-list class="rounded-borders" separator>
-            <q-item v-for="(contact, index) in contacts" :key="index" clickable v-ripple>
+            <q-item v-for="(contact, index) in contacts" :key="index" v-ripple clickable>
               <q-item-section avatar>
                 <q-avatar>
                   <img :src="contact.avatar" />
@@ -47,7 +47,7 @@
         </q-tab-panel>
 
         <q-tab-panel name="message" class="q-pa-sm">
-          <q-item v-for="msg in messages" :key="msg.id" clickable v-ripple>
+          <q-item v-for="msg in messages" :key="msg.id" v-ripple clickable>
             <q-item-section avatar>
               <q-avatar>
                 <img :src="msg.avatar" />
@@ -67,21 +67,21 @@
 
         <q-tab-panel name="notification" class="q-pa-sm">
           <q-list>
-            <q-item clickable v-ripple>
+            <q-item v-ripple clickable>
               <q-item-section avatar>
                 <q-avatar color="teal" text-color="white" icon="info" />
               </q-item-section>
 
               <q-item-section>Avatar-type icon</q-item-section>
             </q-item>
-            <q-item clickable v-ripple>
+            <q-item v-ripple clickable>
               <q-item-section avatar>
                 <q-avatar color="teal" text-color="white" icon="report" />
               </q-item-section>
 
               <q-item-section>Avatar-type icon</q-item-section>
             </q-item>
-            <q-item clickable v-ripple>
+            <q-item v-ripple clickable>
               <q-item-section avatar>
                 <q-avatar color="teal" text-color="white" icon="remove" />
               </q-item-section>
@@ -89,7 +89,7 @@
               <q-item-section>Avatar-type icon</q-item-section>
             </q-item>
 
-            <q-item clickable v-ripple>
+            <q-item v-ripple clickable>
               <q-item-section avatar>
                 <q-avatar color="teal" text-color="white" icon="remove_circle_outline" />
               </q-item-section>

@@ -10,7 +10,7 @@
         >
           <q-item :style="`background-color: ${item.color1}`" class="q-pa-none" style="flex: 1">
             <q-item-section
-              v-if="icon_position === 'left'"
+              v-if="iconPosition === 'left'"
               side
               :style="`background-color: ${item.color2}`"
               class="q-pa-lg q-mr-none text-white"
@@ -21,7 +21,7 @@
               <q-item-label class="text-white text-h6 text-weight-bolder">{{ item.value }}</q-item-label>
               <q-item-label>{{ item.title }}</q-item-label>
             </q-item-section>
-            <q-item-section v-if="icon_position === 'right'" side class="q-mr-md text-white">
+            <q-item-section v-if="iconPosition === 'right'" side class="q-mr-md text-white">
               <q-icon :name="item.icon" color="white" size="44px" />
             </q-item-section>
           </q-item>
@@ -38,7 +38,7 @@
   export default defineComponent({
     name: "CardSocial",
     props: {
-      icon_position: {
+      iconPosition: {
         required: false,
         default: "left"
       }
@@ -46,7 +46,7 @@
     computed: {
       items: function () {
         const { t } = useI18n()
-        return this.icon_position === "left"
+        return this.iconPosition === "left"
           ? [
               {
                 title: t("reward_type.today_bet"),

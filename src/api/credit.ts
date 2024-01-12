@@ -15,8 +15,12 @@ export const getCreditList = (params: SystemSettingInfo) => {
     size
   }
 
-  if (search_type !== "") filterParams.search_type = search_type
-  if (status !== "") filterParams.status = status
+  if (search_type !== "") {
+    filterParams.search_type = search_type
+  }
+  if (status !== "") {
+    filterParams.status = status
+  }
 
   return AdminRequest({
     url: "/v1/credit-requisitions",

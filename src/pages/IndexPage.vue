@@ -1,6 +1,6 @@
 <template>
   <q-page class="row items-center justify-evenly">
-    <example-component title="Example component" active :todos="todos" :meta="meta"></example-component>
+    <example-component title="Example component" active :todos="todos" :meta="meta" />
   </q-page>
 </template>
 

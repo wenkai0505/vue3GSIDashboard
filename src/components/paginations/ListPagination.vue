@@ -7,22 +7,22 @@
           dense
           outlined
           style="min-width: 100px"
-          :modelValue="props.pageSize"
-          @update:modelValue="(num: number) => emits('update:pageSize', num)"
+          :model-value="props.pageSize"
           :options="pageSizeOption"
           class="float-right"
           label="条/頁"
+          @update:modelValue="(num: number) => emits('update:pageSize', num)"
         />
       </div>
       <div class="float-right-pagination">
         <q-pagination
-          :modelValue="props.page"
-          @update:modelValue="(num: number) => emits('update:page', num)"
+          :model-value="props.page"
           :min="1"
           :max="Math.ceil(props.totalSize / props.pageSize)"
           :max-pages="6"
           direction-links
           outline
+          @update:modelValue="(num: number) => emits('update:page', num)"
         />
       </div>
     </q-card-actions>

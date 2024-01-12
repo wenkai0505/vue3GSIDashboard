@@ -10,13 +10,16 @@
     "format": "prettier --write \"**/*.{js,ts,vue,scss,html,md,json}\" --ignore-path .gitignore",
     "test": "echo \"No test specified\" && exit 0",
     "dev": "set VITE_MODE=generalAgent&& quasar dev",
+    "lint:eslint": "eslint src/**/*.{ts,js,vue} --max-warnings=0",
+    "ts-check": "vue-tsc --noEmit --skipLibCheck > ts-check-error.txt",
     "build:testing": "set VITE_MODE=admin&& quasar build",
     "build:agent": "set VITE_MODE=agent&& quasar build",
     "build:generalAgent": "set VITE_MODE=generalAgent&& quasar build",
     "build:staging": "set VITE_MODE=staging&& quasar build",
     "build:prod": "NODE_ENV=production quasar build",
     "build:i18n": "node tool/i18n-generator/index.js",
-    "deploy": "node tool/sftp-uploader"
+    "deploy": "node tool/sftp-uploader",
+    "prepare": "husky install"
   },
   "dependencies": {
     "@quasar/extras": "^1.16.4",
@@ -50,11 +53,14 @@
     "eslint-plugin-prettier": "4.0.0",
     "eslint-plugin-quasar": "^1.1.0",
     "eslint-plugin-vue": "^9.0.0",
+    "husky": "^8.0.0",
     "inquirer": "^8.0.0",
+    "lint-staged": "13.0.3",
     "prettier": "^2.5.1",
     "progress": "^2.0.3",
     "sftp-upload": "^1.0.4",
-    "typescript": "^4.5.4"
+    "typescript": "^4.5.4",
+    "vue-tsc": "1.0.9"
   },
   "engines": {
     "node": "^18 || ^16 || ^14.19",

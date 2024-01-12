@@ -134,7 +134,17 @@ module.exports = {
     "vue/prefer-import-from-vue": 0,
     "vue/valid-attribute-name": 0,
     "vue/require-explicit-emits": 0,
-    "no-async-promise-executor": 0
+    "no-async-promise-executor": 0,
+    "vue/require-prop-types": 0,
+    "vue/no-mutating-props": 0,
+    "vue/max-attributes-per-line": 0,
+    "no-irregular-whitespace": 0,
+    "@typescript-eslint/no-this-alias": 0,
+    "vue/no-template-shadow": 0,
+    "vue/v-on-event-hyphenation": 0,
+    "@typescript-eslint/no-non-null-assertion": 0,
+    "prefer-const": "off",
+    "@typescript-eslint/ban-types": 0
   },
   overrides: [
     {

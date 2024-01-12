@@ -3,11 +3,11 @@
     <div class="text-h6 q-ma-md">Pagination and Filters</div>
     <q-separator />
 
-    <CardPagination></CardPagination>
+    <CardPagination />
 
-    <list-pagination></list-pagination>
+    <list-pagination />
 
-    <basic-filter></basic-filter>
+    <basic-filter />
   </q-page>
 </template>
 

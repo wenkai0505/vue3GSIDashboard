@@ -108,7 +108,7 @@
     customDateTimeLabelI18nKey: "query_params.modify_time"
   })
 
-  let { search, tableData, totalSize } = useSearch(getMemberQuota)
+  const { search, tableData, totalSize } = useSearch(getMemberQuota)
   const { genTimeFormat, moneyFormat } = useCommon()
 
   async function onSubmit(queryForm: GetMemberQuota) {

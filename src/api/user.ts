@@ -38,8 +38,12 @@ export const getUserList = (params: getUserInfo) => {
     isEnabled
   }
 
-  if (roleId !== "") filterParams.roleId = roleId
-  if (accountOrName !== "") filterParams.accountOrName = accountOrName
+  if (roleId !== "") {
+    filterParams.roleId = roleId
+  }
+  if (accountOrName !== "") {
+    filterParams.accountOrName = accountOrName
+  }
 
   return Request({
     url: "/v1/user",

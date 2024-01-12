@@ -22,9 +22,8 @@ function getMockDataByFieldType(field: string | string[]) {
     return getRandomInt(0, 1) === 1
   } else if (field.includes("date") || field.includes("time")) {
     return new Date().toISOString()
-  } else {
-    return getRandomString(10)
   }
+  return getRandomString(10)
 }
 function generateMockData(recordCount: number, tableColumns: TableColumn[]): RecordType[] {
   const mockData: RecordType[] = []

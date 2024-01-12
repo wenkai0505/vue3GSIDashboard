@@ -24,11 +24,11 @@
             </q-item-section>
           </q-item>
           <q-scroll-area
+            ref="first"
             :thumb-style="thumbStyle"
             :bar-style="barStyle"
             :style="{ height: getHeight }"
             class="col"
-            ref="first"
           >
             <draggable
               class="list-group"
@@ -40,7 +40,7 @@
             >
               <q-card
                 v-for="(item, index) in planned_task"
-                v-bind:key="index"
+                :key="index"
                 class="rounded-borders q-my-sm"
                 @mouseover="$set(task_selected_index, 'planned', index)"
                 @mouseleave="task_selected_index.planned = null"
@@ -48,21 +48,27 @@
                 <q-card-section class="row q-pa-sm">
                   <div class="col-12">
                     <span class="text-weight-bold text-h6 q-ml-sm">{{ item.title }}</span>
-                    <span class="float-right text-grey-8 q-mt-sm"
-                      >{{ item.label }}
+                    <span class="float-right text-grey-8 q-mt-sm">
+                      {{ item.label }}
                       <q-icon
+                        v-if="index == task_selected_index.planned"
                         filled
                         size="xs"
                         name="close"
                         class="absolute-top-right q-mr-md q-mt-xs text-red"
-                        v-if="index == task_selected_index.planned"
                         @click="deleteTask('panned', task_selected_index.planned)"
                       />
                     </span>
                   </div>
                 </q-card-section>
                 <q-card-section class="q-pa-sm">
-                  <q-chip dense v-for="(tag, index) in item.tags" :key="index" :color="tag.color" text-color="white">
+                  <q-chip
+                    v-for="(tag, tagIndex) in item.tags"
+                    :key="tagIndex"
+                    dense
+                    :color="tag.color"
+                    text-color="white"
+                  >
                     {{ tag.name }}
                   </q-chip>
                 </q-card-section>
@@ -72,23 +78,18 @@
               </q-card>
             </draggable>
 
-            <q-card class="full-width" v-if="add_model.planned">
+            <q-card v-if="add_model.planned" class="full-width">
               <q-card-section>
                 <div class="text-h6">Add Task</div>
               </q-card-section>
               <q-card-section class="q-pa-sm">
-                <q-input dense v-model="add_data.planned.title" label="Title" outlined />
-                <q-input dense class="q-mt-sm" v-model="add_data.planned.label" label="Label" outlined />
-                <q-input dense class="q-mt-sm" v-model="add_data.planned.description" label="Description" outlined />
+                <q-input v-model="add_data.planned.title" dense label="Title" outlined />
+                <q-input v-model="add_data.planned.label" dense class="q-mt-sm" label="Label" outlined />
+                <q-input v-model="add_data.planned.description" dense class="q-mt-sm" label="Description" outlined />
               </q-card-section>
               <q-card-actions align="right" class="q-pa-sm text-grey-8">
-                <q-btn label="Add" color="indigo-5" class="text-capitalize"></q-btn>
-                <q-btn
-                  label="Cancel"
-                  color="primary"
-                  class="text-capitalize"
-                  @click="add_model.planned = false"
-                ></q-btn>
+                <q-btn label="Add" color="indigo-5" class="text-capitalize" />
+                <q-btn label="Cancel" color="primary" class="text-capitalize" @click="add_model.planned = false" />
               </q-card-actions>
             </q-card>
             <q-item v-else>
@@ -121,11 +122,11 @@
             </q-item-section>
           </q-item>
           <q-scroll-area
+            ref="first"
             :thumb-style="thumbStyle"
             :bar-style="barStyle"
             :style="{ height: getHeight }"
             class="col"
-            ref="first"
           >
             <draggable
               class="list-group"
@@ -137,7 +138,7 @@
             >
               <q-card
                 v-for="(item, index) in wip_task"
-                v-bind:key="index"
+                :key="index"
                 class="rounded-borders q-my-sm"
                 @mouseover="task_selected_index.wip = index"
                 @mouseleave="task_selected_index.wip = null"
@@ -145,21 +146,27 @@
                 <q-card-section class="row q-pa-sm">
                   <div class="col-12">
                     <span class="text-weight-bold text-h6 q-ml-sm">{{ item.title }}</span>
-                    <span class="float-right text-grey-8 q-mt-sm"
-                      >{{ item.label }}
+                    <span class="float-right text-grey-8 q-mt-sm">
+                      {{ item.label }}
                       <q-icon
+                        v-if="index == task_selected_index.wip"
                         filled
                         size="xs"
                         name="close"
                         class="absolute-top-right q-mr-md q-mt-xs text-red"
-                        v-if="index == task_selected_index.wip"
                         @click="deleteTask('wip', task_selected_index.wip)"
                       />
                     </span>
                   </div>
                 </q-card-section>
                 <q-card-section class="q-pa-sm">
-                  <q-chip dense v-for="(tag, index) in item.tags" :key="index" :color="tag.color" text-color="white">
+                  <q-chip
+                    v-for="(tag, tagIndex) in item.tags"
+                    :key="tagIndex"
+                    dense
+                    :color="tag.color"
+                    text-color="white"
+                  >
                     {{ tag.name }}
                   </q-chip>
                 </q-card-section>
@@ -169,18 +176,18 @@
               </q-card>
             </draggable>
 
-            <q-card class="full-width" v-if="add_model.wip">
+            <q-card v-if="add_model.wip" class="full-width">
               <q-card-section>
                 <div class="text-h6">Add Task</div>
               </q-card-section>
               <q-card-section class="q-pa-sm">
-                <q-input dense v-model="add_data.wip.title" label="Title" outlined />
-                <q-input dense class="q-mt-sm" v-model="add_data.wip.label" label="Label" outlined />
-                <q-input dense class="q-mt-sm" v-model="add_data.wip.description" label="Description" outlined />
+                <q-input v-model="add_data.wip.title" dense label="Title" outlined />
+                <q-input v-model="add_data.wip.label" dense class="q-mt-sm" label="Label" outlined />
+                <q-input v-model="add_data.wip.description" dense class="q-mt-sm" label="Description" outlined />
               </q-card-section>
               <q-card-actions align="right" class="q-pa-sm text-grey-8">
-                <q-btn label="Add" color="indigo-5" class="text-capitalize"></q-btn>
-                <q-btn label="Cancel" color="primary" class="text-capitalize" @click="add_model.wip = false"></q-btn>
+                <q-btn label="Add" color="indigo-5" class="text-capitalize" />
+                <q-btn label="Cancel" color="primary" class="text-capitalize" @click="add_model.wip = false" />
               </q-card-actions>
             </q-card>
             <q-item v-else>
@@ -214,11 +221,11 @@
           </q-item>
 
           <q-scroll-area
+            ref="first"
             :thumb-style="thumbStyle"
             :bar-style="barStyle"
             :style="{ height: getHeight }"
             class="col"
-            ref="first"
           >
             <draggable
               class="list-group"
@@ -230,7 +237,7 @@
             >
               <q-card
                 v-for="(item, index) in blocked_task"
-                v-bind:key="index"
+                :key="index"
                 class="rounded-borders q-my-sm"
                 @mouseover="task_selected_index.blocked = index"
                 @mouseleave="task_selected_index.blocked = null"
@@ -238,22 +245,28 @@
                 <q-card-section class="row q-pa-sm">
                   <div class="col-12">
                     <span class="text-weight-bold text-h6 q-ml-sm">{{ item.title }}</span>
-                    <span class="float-right text-grey-8 q-mt-sm"
-                      >{{ item.label }}
+                    <span class="float-right text-grey-8 q-mt-sm">
+                      {{ item.label }}
 
                       <q-icon
+                        v-if="index == task_selected_index.blocked"
                         filled
                         size="xs"
                         name="close"
                         class="absolute-top-right q-mr-md q-mt-xs text-red"
-                        v-if="index == task_selected_index.blocked"
                         @click="deleteTask('blocked', task_selected_index.blocked)"
                       />
                     </span>
                   </div>
                 </q-card-section>
                 <q-card-section class="q-pa-sm">
-                  <q-chip dense v-for="(tag, index) in item.tags" :key="index" :color="tag.color" text-color="white">
+                  <q-chip
+                    v-for="(tag, tagIndex) in item.tags"
+                    :key="tagIndex"
+                    dense
+                    :color="tag.color"
+                    text-color="white"
+                  >
                     {{ tag.name }}
                   </q-chip>
                 </q-card-section>
@@ -262,23 +275,18 @@
                 </q-card-section>
               </q-card>
             </draggable>
-            <q-card class="full-width" v-if="add_model.blocked">
+            <q-card v-if="add_model.blocked" class="full-width">
               <q-card-section>
                 <div class="text-h6">Add Task</div>
               </q-card-section>
               <q-card-section class="q-pa-sm">
-                <q-input dense v-model="add_data.blocked.title" label="Title" outlined />
-                <q-input dense class="q-mt-sm" v-model="add_data.blocked.label" label="Label" outlined />
-                <q-input dense class="q-mt-sm" v-model="add_data.blocked.description" label="Description" outlined />
+                <q-input v-model="add_data.blocked.title" dense label="Title" outlined />
+                <q-input v-model="add_data.blocked.label" dense class="q-mt-sm" label="Label" outlined />
+                <q-input v-model="add_data.blocked.description" dense class="q-mt-sm" label="Description" outlined />
               </q-card-section>
               <q-card-actions align="right" class="q-pa-sm text-grey-8">
-                <q-btn label="Add" color="indigo-5" class="text-capitalize"></q-btn>
-                <q-btn
-                  label="Cancel"
-                  color="primary"
-                  class="text-capitalize"
-                  @click="add_model.blocked = false"
-                ></q-btn>
+                <q-btn label="Add" color="indigo-5" class="text-capitalize" />
+                <q-btn label="Cancel" color="primary" class="text-capitalize" @click="add_model.blocked = false" />
               </q-card-actions>
             </q-card>
             <q-item v-else>
@@ -312,11 +320,11 @@
           </q-item>
 
           <q-scroll-area
+            ref="first"
             :thumb-style="thumbStyle"
             :bar-style="barStyle"
             :style="{ height: getHeight }"
             class="col"
-            ref="first"
           >
             <draggable
               class="list-group"
@@ -328,7 +336,7 @@
             >
               <q-card
                 v-for="(item, index) in completed_task"
-                v-bind:key="index"
+                :key="index"
                 class="rounded-borders q-my-sm"
                 @mouseover="task_selected_index.completed = index"
                 @mouseleave="task_selected_index.completed = null"
@@ -336,21 +344,27 @@
                 <q-card-section class="row q-pa-sm">
                   <div class="col-12">
                     <span class="text-weight-bold text-h6 q-ml-sm">{{ item.title }}</span>
-                    <span class="float-right text-grey-8 q-mt-sm"
-                      >{{ item.label }}
+                    <span class="float-right text-grey-8 q-mt-sm">
+                      {{ item.label }}
                       <q-icon
+                        v-if="index == task_selected_index.completed"
                         filled
                         size="xs"
                         name="close"
                         class="absolute-top-right q-mr-md q-mt-xs text-red"
-                        v-if="index == task_selected_index.completed"
                         @click="deleteTask('completed', task_selected_index.completed)"
                       />
                     </span>
                   </div>
                 </q-card-section>
                 <q-card-section class="q-pa-sm">
-                  <q-chip dense v-for="(tag, index) in item.tags" :key="index" :color="tag.color" text-color="white">
+                  <q-chip
+                    v-for="(tag, tagIndex) in item.tags"
+                    :key="tagIndex"
+                    dense
+                    :color="tag.color"
+                    text-color="white"
+                  >
                     {{ tag.name }}
                   </q-chip>
                 </q-card-section>
@@ -359,23 +373,18 @@
                 </q-card-section>
               </q-card>
             </draggable>
-            <q-card class="full-width" v-if="add_model.completed">
+            <q-card v-if="add_model.completed" class="full-width">
               <q-card-section>
                 <div class="text-h6">Add Task</div>
               </q-card-section>
               <q-card-section class="q-pa-sm">
-                <q-input dense v-model="add_data.completed.title" label="Title" outlined />
-                <q-input dense class="q-mt-sm" v-model="add_data.completed.label" label="Label" outlined />
-                <q-input dense class="q-mt-sm" v-model="add_data.completed.description" label="Description" outlined />
+                <q-input v-model="add_data.completed.title" dense label="Title" outlined />
+                <q-input v-model="add_data.completed.label" dense class="q-mt-sm" label="Label" outlined />
+                <q-input v-model="add_data.completed.description" dense class="q-mt-sm" label="Description" outlined />
               </q-card-section>
               <q-card-actions align="right" class="q-pa-sm text-grey-8">
-                <q-btn label="Add" color="indigo-5" class="text-capitalize"></q-btn>
-                <q-btn
-                  label="Cancel"
-                  color="primary"
-                  class="text-capitalize"
-                  @click="add_model.completed = false"
-                ></q-btn>
+                <q-btn label="Add" color="indigo-5" class="text-capitalize" />
+                <q-btn label="Cancel" color="primary" class="text-capitalize" @click="add_model.completed = false" />
               </q-card-actions>
             </q-card>
             <q-item v-else>
@@ -396,7 +405,7 @@
 
   import { defineComponent } from "vue"
 
-  let planned_task = [
+  const planned_task = [
     {
       title: "Buy milk",
       label: "15 mins",
@@ -435,7 +444,7 @@
       description: "Transfer to bank account"
     }
   ]
-  let wip_task = [
+  const wip_task = [
     {
       title: "Clean House",
       label: "30 mins",
@@ -465,7 +474,7 @@
       description: "Completed 10km on cycle"
     }
   ]
-  let blocked_task = [
+  const blocked_task = [
     {
       title: "Morning Jog",
       label: "30 mins",
@@ -473,7 +482,7 @@
       description: "Track using fitbit"
     }
   ]
-  let completed_task = [
+  const completed_task = [
     {
       title: "Practice Meditation",
       label: "15 mins",
@@ -545,16 +554,16 @@
         completed_task,
 
         deleteTask(name, index) {
-          if (name == "panned") {
+          if (name === "panned") {
             this.planned_task.splice(index, 1)
           }
-          if (name == "wip") {
+          if (name === "wip") {
             this.wip_task.splice(index, 1)
           }
-          if (name == "completed") {
+          if (name === "completed") {
             this.completed_task.splice(index, 1)
           }
-          if (name == "blocked") {
+          if (name === "blocked") {
             this.blocked_task.splice(index, 1)
           }
         },

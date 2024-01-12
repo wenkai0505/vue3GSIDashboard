@@ -1,12 +1,12 @@
 <template>
-  <q-card class="text-white no-shadow" :style="{ 'background-image': background_image }">
+  <q-card class="text-white no-shadow" :style="{ 'background-image': backgroundImage }">
     <q-card-section>
       <div class="text-h6 text-center">Extended</div>
     </q-card-section>
     <q-separator />
     <q-card-section>
       <div class="text-h3 text-weight-bolder text-center">
-        <q-icon name="apartment"></q-icon>
+        <q-icon name="apartment" />
       </div>
     </q-card-section>
     <q-card-section class="q-pa-none">
@@ -31,7 +31,7 @@
   export default defineComponent({
     name: "CardCompany",
 
-    props: ["background_image"]
+    props: ["backgroundImage"]
   })
 </script>
 

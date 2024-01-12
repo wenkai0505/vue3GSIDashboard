@@ -6,10 +6,10 @@
         <q-btn label="Export" class="float-right text-capitalize text-indigo-8 shadow-3" icon="person" />
       </div>
     </q-card-section>
-    <q-separator></q-separator>
+    <q-separator />
     <q-card-section class="q-pa-none">
       <q-table :rows="data" :columns="columns" hide-bottom class="no-shadow">
-        <template v-slot:body-cell-Name="props">
+        <template #body-cell-Name="props">
           <q-td :props="props">
             <q-item style="max-width: 420px">
               <q-item-section avatar>
@@ -24,7 +24,7 @@
             </q-item>
           </q-td>
         </template>
-        <template v-slot:body-cell-Action="props">
+        <template #body-cell-Action="props">
           <q-td :props="props">
             <q-btn icon="edit" size="sm" flat dense />
             <q-btn icon="delete" size="sm" class="q-ml-sm" flat dense />

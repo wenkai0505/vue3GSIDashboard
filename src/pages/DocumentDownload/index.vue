@@ -1,7 +1,7 @@
 <template>
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
+      <template #mainContent>
         <q-table
           square
           hide-pagination
@@ -54,16 +54,16 @@
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.download") }}</q-tooltip>
                 </q-btn>
                 <q-btn
+                  v-if="appMode == 'admin'"
                   flat
                   fab-mini
                   icon="settings"
                   color="secondary"
                   @click="onAction(props.row)"
-                  v-if="appMode == 'admin'"
                 >
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onAction(props.row)" v-if="appMode == 'admin'">
+                <q-btn v-if="appMode == 'admin'" flat fab-mini icon="delete" color="grey" @click="onAction(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
                 </q-btn>
               </q-td>
@@ -171,7 +171,7 @@
     }
   ]
   //判斷不同appMode哪些欄位顯示跟隱藏
-  if (appMode != "admin") {
+  if (appMode !== "admin") {
     queryConfigs.useStatus = false
     queryConfigs.useDatePicker = false
     tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")

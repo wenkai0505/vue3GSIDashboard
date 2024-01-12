@@ -4,7 +4,7 @@
       <q-form>
         <q-card-section class="flex justify-between items-center">
           <div class="flex justify-start">提示</div>
-          <q-btn icon="close" color="black" flat round v-close-popup />
+          <q-btn v-close-popup="-1" icon="close" color="black" flat round />
         </q-card-section>
       </q-form>
       <q-card-section class="flex justify-between items-center">
@@ -15,7 +15,7 @@
       </q-card-section>
       <q-card-section>
         <div class="row justify-end q-pa-xs">
-          <q-btn color="white" text-color="black" class="q-mr-md" v-close-popup>取消</q-btn>
+          <q-btn v-close-popup color="white" text-color="black" class="q-mr-md">取消</q-btn>
           <q-btn color="primary">確認</q-btn>
         </div>
       </q-card-section>
@@ -26,7 +26,7 @@
 <script lang="ts">
   import { defineComponent, ref } from "vue"
   export default defineComponent({
-    name: "delete-dialog",
+    name: "DeleteDialog",
     setup() {
       return {}
     }

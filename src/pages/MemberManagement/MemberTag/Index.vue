@@ -94,7 +94,7 @@
     useMemberTagType: true
   })
 
-  let { search, tableData, totalSize } = useSearch(getMemberTagList)
+  const { search, tableData, totalSize } = useSearch(getMemberTagList)
   const { genTimeFormat, moneyFormat } = useCommon()
 
   async function onSubmit(queryForm: GetMemberTagList) {

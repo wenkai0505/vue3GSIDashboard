@@ -1,6 +1,6 @@
 <template>
   <q-page class="q-pa-sm">
-    <tables-basic v-if="tableData" :tableColumn="tableColumn" :loading="spinShow" :tableData="tableData"></tables-basic>
+    <tables-basic v-if="tableData" :table-column="tableColumn" :loading="spinShow" :table-data="tableData" />
   </q-page>
 </template>
 
@@ -11,7 +11,7 @@
   import { useSearch } from "../hook/useSearch"
 
   export default defineComponent({
-    name: "tables-page",
+    name: "TablesPage",
     components: {
       TablesBasic: defineAsyncComponent(() => import("components/tables/TableBasic.vue"))
     },

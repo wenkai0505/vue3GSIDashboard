@@ -6,9 +6,16 @@
       </q-btn>
     </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
-        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
-          table-header-class="bg-success" row-key="id">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          table-header-class="bg-success"
+          row-key="id"
+        >
           <template #body="props">
             <q-tr>
               <q-td key="bet_number" :props="props">
@@ -68,140 +75,139 @@
 </template>
 
 <script lang="ts" setup>
-import { QTableProps } from "quasar"
-import { reactive } from "vue"
-import { useI18n } from "vue-i18n"
+  import { QTableProps } from "quasar"
+  import { reactive } from "vue"
+  import { useI18n } from "vue-i18n"
 
-import { getBetReportList } from "@/api/report"
-import type { GetBetReportList } from "@/api/request.type"
-import query, { IQueryConfig } from "@/components/query/common.vue"
-import { useCommon } from "@/hook/useCommon"
-import { useSearch } from "@/hook/useSearch"
-import { SETTLEMENT_TYPE, REPORT_TYPE } from "@/utils/constants"
-import { useDialog } from "src/hook/useDialog"
-const { isOpen, openDialog } = useDialog()
-const { t } = useI18n()
+  import { getBetReportList } from "@/api/report"
+  import type { GetBetReportList } from "@/api/request.type"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { SETTLEMENT_TYPE, REPORT_TYPE } from "@/utils/constants"
+  import { useDialog } from "src/hook/useDialog"
+  const { isOpen, openDialog } = useDialog()
+  const { t } = useI18n()
 
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useDatePicker: true,
+    useCurrency: true
+  })
 
-const queryConfigs = reactive<IQueryConfig>({
-  submitOnLoaded: true,
-  allowSameSubmit: true,
-  usePagination: true,
-  useDatePicker: true,
-  useCurrency: true,
-})
+  const { search, tableData, totalSize, tableTotal } = useSearch(getBetReportList)
 
-let { search, tableData, totalSize, tableTotal } = useSearch(getBetReportList)
+  const { genTimeFormat } = useCommon()
 
-const { genTimeFormat } = useCommon()
-
-async function onSubmit(queryForm: GetBetReportList) {
-  await search(queryForm)
-}
-
-const tableColumn: QTableProps["columns"] = [
-  {
-    name: "bet_number",
-    label: t("table_header.bet_number"),
-    field: "bet_number",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "member_account",
-    label: t("table_header.member_account"),
-    field: "member_account",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "bet_date",
-    label: t("table_header.bet_date"),
-    field: "bet_date",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "end_date",
-    label: t("table_header.end_date"),
-    field: "end_date",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "status",
-    label: t("table_header.status"),
-    field: "status",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "currency",
-    label: t("table_header.currency"),
-    field: "currency",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "product",
-    label: t("table_header.product"),
-    field: "product",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "games",
-    label: t("table_header.game"),
-    field: "games",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "bet_amount",
-    label: t("table_header.bet_amount"),
-    field: "bet_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "valid_bet_amount",
-    label: t("table_header.valid_bet"),
-    field: "valid_bet_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "winlose_amount",
-    label: t("table_header.winlose_amount"),
-    field: "winlose_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "winrate_count",
-    label: t("table_header.winrate_count"),
-    field: "winrate_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "event_amount",
-    label: t("table_header.event_amount"),
-    field: "event_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "detail",
-    label: t("table_header.detail"),
-    field: "detail",
-    sortable: false,
-    align: "center"
+  async function onSubmit(queryForm: GetBetReportList) {
+    await search(queryForm)
   }
-]
-function handleOpenDialog() {
-  console.log("handleOpenDialog")
-  isOpen.value = true
-}
-</script>
 
+  const tableColumn: QTableProps["columns"] = [
+    {
+      name: "bet_number",
+      label: t("table_header.bet_number"),
+      field: "bet_number",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "member_account",
+      label: t("table_header.member_account"),
+      field: "member_account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "bet_date",
+      label: t("table_header.bet_date"),
+      field: "bet_date",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "end_date",
+      label: t("table_header.end_date"),
+      field: "end_date",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "status",
+      label: t("table_header.status"),
+      field: "status",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "currency",
+      label: t("table_header.currency"),
+      field: "currency",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "product",
+      label: t("table_header.product"),
+      field: "product",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "games",
+      label: t("table_header.game"),
+      field: "games",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "bet_amount",
+      label: t("table_header.bet_amount"),
+      field: "bet_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "valid_bet_amount",
+      label: t("table_header.valid_bet"),
+      field: "valid_bet_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "winlose_amount",
+      label: t("table_header.winlose_amount"),
+      field: "winlose_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "winrate_count",
+      label: t("table_header.winrate_count"),
+      field: "winrate_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "event_amount",
+      label: t("table_header.event_amount"),
+      field: "event_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "detail",
+      label: t("table_header.detail"),
+      field: "detail",
+      sortable: false,
+      align: "center"
+    }
+  ]
+  function handleOpenDialog() {
+    console.log("handleOpenDialog")
+    isOpen.value = true
+  }
+  function onExport() {}
+</script>

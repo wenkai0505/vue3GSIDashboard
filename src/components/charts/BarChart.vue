@@ -3,7 +3,7 @@
     <q-card class="no-shadow" bordered>
       <q-card-section class="text-h6">
         Bar Chart
-        <q-btn icon="fa fa-download" class="float-right" @click="SaveImage" flat dense>
+        <q-btn icon="fa fa-download" class="float-right" flat dense @click="SaveImage">
           <q-tooltip>Download PNG</q-tooltip>
         </q-btn>
       </q-card-section>
@@ -21,6 +21,9 @@
 
   export default defineComponent({
     name: "BarChart",
+    components: {
+      ECharts
+    },
     setup() {
       return {
         options: {
@@ -51,9 +54,6 @@
           series: [{ type: "bar" }, { type: "bar" }, { type: "bar" }]
         }
       }
-    },
-    components: {
-      ECharts
     },
     methods: {
       SaveImage() {

@@ -6,9 +6,15 @@
       </q-btn>
     </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
-        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
-          row-key="id">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          row-key="id"
+        >
           <template #body="props">
             <q-tr>
               <q-td key="withdrawal_number" :props="props">
@@ -72,162 +78,160 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive } from "vue"
-import { useI18n } from "vue-i18n"
-import { QTableProps } from "quasar"
+  import { reactive } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { QTableProps } from "quasar"
 
-import { useCommon } from "@/hook/useCommon"
-import { useSearch } from "@/hook/useSearch"
-import { useDialog } from "src/hook/useDialog"
-import query, { IQueryConfig } from "@/components/query/common.vue"
-import { REPORT_TYPE } from "@/utils/constants"
-import { getWithdrawalReportList } from "@/api/report"
-import type { GetWithdrawalReportList } from "@/api/request.type"
-const { isOpen, openDialog } = useDialog()
-const { t } = useI18n()
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { useDialog } from "src/hook/useDialog"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { REPORT_TYPE } from "@/utils/constants"
+  import { getWithdrawalReportList } from "@/api/report"
+  import type { GetWithdrawalReportList } from "@/api/request.type"
+  const { isOpen, openDialog } = useDialog()
+  const { t } = useI18n()
 
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useStatus: true,
+    useName: true,
+    useMemberTagType: true
+  })
 
-const queryConfigs = reactive<IQueryConfig>({
-  submitOnLoaded: true,
-  allowSameSubmit: true,
-  usePagination: true,
-  useStatus: true,
-  useName: true,
-  useMemberTagType: true
-})
+  const { search, tableData, totalSize, tableTotal } = useSearch(getWithdrawalReportList)
 
-let { search, tableData, totalSize, tableTotal } = useSearch(getWithdrawalReportList)
+  const { genTimeFormat } = useCommon()
 
-const { genTimeFormat } = useCommon()
-
-async function onSubmit(queryForm: GetWithdrawalReportList) {
-  await search(queryForm)
-}
-
-const tableColumn: QTableProps["columns"] = [
-  {
-    name: "withdrawal_number",
-    label: t("table_header.withdrawal_number"),
-    field: "withdrawal_number",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "master_agent_account",
-    label: t("table_header.master_agent_account"),
-    field: "master_agent_account",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "master_agent_name",
-    label: t("table_header.master_agent_name"),
-    field: "master_agent_name",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "agent_account",
-    label: t("table_header.agent_account"),
-    field: "agent_account",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "agent_name",
-    label: t("table_header.agent_name"),
-    field: "agent_name",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "member_account",
-    label: t("table_header.member_account"),
-    field: "member_account",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "application_time",
-    label: t("table_header.application_time"),
-    field: "application_time",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "currency",
-    label: t("table_header.currency"),
-    field: "currency",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "payment_provider",
-    label: t("table_header.payment_provider"),
-    field: "payment_provider",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "fund_method",
-    label: t("table_header.fund_method"),
-    field: "fund_method",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "withdrawal_currency",
-    label: t("table_header.withdrawal_currency"),
-    field: "withdrawal_currency",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "deduct_amount",
-    label: t("table_header.deduct_amount"),
-    field: "deduct_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "discount",
-    label: t("table_header.discount"),
-    field: "discount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "actual_withdrawal",
-    label: t("table_header.actual_withdrawal"),
-    field: "actual_withdrawal",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "save_withdrawal_status",
-    label: t("table_header.save_withdrawal_status"),
-    field: "save_withdrawal_status",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "approval_time",
-    label: t("table_header.approval_time"),
-    field: "approval_time",
-    sortable: false,
-    align: "center"
+  async function onSubmit(queryForm: GetWithdrawalReportList) {
+    await search(queryForm)
   }
-]
-function onExport() {
-  console.log("onExport")
-}
+
+  const tableColumn: QTableProps["columns"] = [
+    {
+      name: "withdrawal_number",
+      label: t("table_header.withdrawal_number"),
+      field: "withdrawal_number",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "master_agent_account",
+      label: t("table_header.master_agent_account"),
+      field: "master_agent_account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "master_agent_name",
+      label: t("table_header.master_agent_name"),
+      field: "master_agent_name",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "agent_account",
+      label: t("table_header.agent_account"),
+      field: "agent_account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "agent_name",
+      label: t("table_header.agent_name"),
+      field: "agent_name",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "member_account",
+      label: t("table_header.member_account"),
+      field: "member_account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "application_time",
+      label: t("table_header.application_time"),
+      field: "application_time",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "currency",
+      label: t("table_header.currency"),
+      field: "currency",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "payment_provider",
+      label: t("table_header.payment_provider"),
+      field: "payment_provider",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "fund_method",
+      label: t("table_header.fund_method"),
+      field: "fund_method",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "withdrawal_currency",
+      label: t("table_header.withdrawal_currency"),
+      field: "withdrawal_currency",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "deduct_amount",
+      label: t("table_header.deduct_amount"),
+      field: "deduct_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "discount",
+      label: t("table_header.discount"),
+      field: "discount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actual_withdrawal",
+      label: t("table_header.actual_withdrawal"),
+      field: "actual_withdrawal",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "save_withdrawal_status",
+      label: t("table_header.save_withdrawal_status"),
+      field: "save_withdrawal_status",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "approval_time",
+      label: t("table_header.approval_time"),
+      field: "approval_time",
+      sortable: false,
+      align: "center"
+    }
+  ]
+  function onExport() {
+    console.log("onExport")
+  }
 </script>
 
 <style lang="scss" scoped>
-.button-area {
-  span {
-    padding-top: 0.2rem;
+  .button-area {
+    span {
+      padding-top: 0.2rem;
+    }
   }
-}
 </style>
-

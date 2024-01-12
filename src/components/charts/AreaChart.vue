@@ -3,7 +3,7 @@
     <q-card class="no-shadow" bordered>
       <q-card-section class="text-h6"> Stacked Area Chart </q-card-section>
       <q-card-section>
-        <ECharts :option="options" class="q-mt-md" ref="myChart" :resizable="true" autoresize style="height: 285px" />
+        <ECharts ref="myChart" :option="options" class="q-mt-md" :resizable="true" autoresize style="height: 285px" />
       </q-card-section>
     </q-card>
   </div>
@@ -16,6 +16,9 @@
 
   export default defineComponent({
     name: "AreaChart",
+    components: {
+      ECharts
+    },
     setup() {
       const myChart = ref(null)
       setTimeout(() => {
@@ -115,9 +118,6 @@
           ]
         }
       }
-    },
-    components: {
-      ECharts
     }
   })
 </script>

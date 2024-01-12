@@ -102,7 +102,7 @@
   const { t } = useI18n()
   const { moneyFormat } = useCommon()
 
-  let { search, tableData, totalSize } = useSearch(getMemberLevelSettings)
+  const { search, tableData, totalSize } = useSearch(getMemberLevelSettings)
 
   onMounted(async () => {
     console.log("on settings")

@@ -34,7 +34,7 @@
       CardCharts: defineAsyncComponent(() => import("components/cards/CardCharts.vue"))
     },
     setup() {
-      let columns1: any = ref([
+      const columns1: any = ref([
         {
           name: "masterAgentname",
           align: "left",

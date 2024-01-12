@@ -5,7 +5,7 @@
         class="q-mini-drawer-hide absolute q-px-lg"
         style="top: calc(0rem + 10px); left: calc(0rem - 5px); z-index: 1"
       >
-        <q-btn flat dense round icon="menu" @click="toggleLeftDrawer" aria-label="Menu" />
+        <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
       </div>
       <q-toolbar class="q-px-lg">
         <q-toolbar-title class="text-bold">
@@ -41,11 +41,11 @@
           <q-btn :ripple="false" round flat color="grey" icon="settings">
             <q-menu>
               <q-list dense style="min-width: 100px">
-                <q-item clickable v-close-popup>
+                <q-item v-close-popup clickable>
                   <q-item-section>{{ $t("common.member_settings") }}</q-item-section>
                 </q-item>
                 <q-separator />
-                <q-item clickable v-close-popup>
+                <q-item v-close-popup clickable>
                   <q-item-section @click="goLogout()">{{ $t("btn.logout") }}</q-item-section>
                 </q-item>
               </q-list>
@@ -61,14 +61,14 @@
             dense
             popup-content-class="custom-q-select"
             :options-html="true"
-            @update:model-value="updateLanguage"
             bg-color="transparent"
             class="language-select"
+            @update:model-value="updateLanguage"
           >
-            <template v-slot:selected>
+            <template #selected>
               <img :src="useGetImg(selectedLanguage)" class="flag" width="24" />
             </template>
-            <template v-slot:option="scope">
+            <template #option="scope">
               <div class="flag-item">
                 <q-item v-bind="scope.itemProps">
                   <q-item-section avatar>
@@ -117,10 +117,10 @@
         <template v-for="menuItem in menuItems" :key="menuItem.label">
           <q-item
             v-if="menuItem.menuShow"
+            v-ripple
             dense
             :to="menuItem.to"
             clickable
-            v-ripple
             active-class="q-item-no-link-highlighting text-white"
             class="q-py-md text-main-deep-color text-bold main-radius"
           >

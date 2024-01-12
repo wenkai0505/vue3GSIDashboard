@@ -132,14 +132,4 @@
     console.log("handleOpenDialog")
     isOpen.value = true
   }
-
-  function onDownload(row: GetAdminAccount) {
-    console.log(row)
-  }
-  function onAction(item: GetAdminAccount) {
-    console.log(item)
-  }
-  function onAdd() {
-    isOpen.value = true
-  }
 </script>

@@ -11,7 +11,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
   let fakeList: Response.GetDepositAndWithdrawalList = [
     {
       id: 10,
-      account: 'andy00123',
+      account: "andy00123",
       number: 2023081100123,
       name: "andy",
       tier_when_depositing: "黃金 VIP",
@@ -33,7 +33,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
     },
     {
       id: 12,
-      account: 'andy00123',
+      account: "andy00123",
       number: 202308110011,
       name: "andy",
       tier_when_depositing: "黃金 VIP",
@@ -55,7 +55,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
     },
     {
       id: 13,
-      account: 'andy00123',
+      account: "andy00123",
       number: 2023081100123,
       name: "andy",
       tier_when_depositing: "黃金 VIP",
@@ -77,7 +77,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
     },
     {
       id: 14,
-      account: 'andy00123',
+      account: "andy00123",
       number: 2023081100120,
       name: "andy",
       tier_when_depositing: "黃金 VIP",
@@ -99,7 +99,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
     },
     {
       id: 15,
-      account: 'andy00123',
+      account: "andy00123",
       number: 2023081100120,
       name: "andy",
       tier_when_depositing: "黃金 VIP",
@@ -121,7 +121,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
     },
     {
       id: 16,
-      account: 'andy00123',
+      account: "andy00123",
       number: 2023081100120,
       name: "andy",
       tier_when_depositing: "黃金 VIP",
@@ -143,7 +143,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
     },
     {
       id: 17,
-      account: 'andy00123',
+      account: "andy00123",
       number: 2023081100120,
       name: "andy",
       tier_when_depositing: "黃金 VIP",
@@ -165,7 +165,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
     },
     {
       id: 18,
-      account: 'andy00123',
+      account: "andy00123",
       number: 2023081100120,
       name: "andy",
       tier_when_depositing: "黃金 VIP",
@@ -187,7 +187,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
     },
     {
       id: 19,
-      account: 'andy00123',
+      account: "andy00123",
       number: 2023081100120,
       name: "andy",
       tier_when_depositing: "黃金 VIP",
@@ -209,7 +209,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
     },
     {
       id: 20,
-      account: 'andy00123',
+      account: "andy00123",
       number: 2023081100120,
       name: "andy",
       tier_when_depositing: "黃金 VIP",
@@ -231,7 +231,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
     },
     {
       id: 21,
-      account: 'andy00123',
+      account: "andy00123",
       number: 2023081100120,
       name: "andy",
       tier_when_depositing: "黃金 VIP",
@@ -253,7 +253,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
     },
     {
       id: 22,
-      account: 'andy00123',
+      account: "andy00123",
       number: 2023081100120,
       name: "andy",
       tier_when_depositing: "黃金 VIP",

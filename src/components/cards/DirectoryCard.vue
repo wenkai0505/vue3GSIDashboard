@@ -27,7 +27,7 @@
       </q-item-section>
     </q-item>
 
-    <q-separator></q-separator>
+    <q-separator />
     <q-card-section>
       <div class="q-pa-sm text-grey-8">
         Intro : At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis atque corrupti quos dolores

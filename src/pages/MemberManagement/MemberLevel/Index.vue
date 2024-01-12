@@ -9,7 +9,8 @@
         active-color="deep-purple-3"
       >
         <q-route-tab
-          v-for="tab in tabs.list"
+          v-for="(tab, key) in tabs.list"
+          :key="key"
           :to="{ name: tab.routerName }"
           :label="$t(tab.i18nKey || 'common.unknow')"
           :name="tab.routerName"
@@ -26,10 +27,10 @@
 </template>
 
 <script lang="ts" setup>
-  import { useQuasar } from "quasar";
-import { computed, onMounted, reactive } from "vue";
-import { useI18n } from "vue-i18n";
-import { useRoute, useRouter } from "vue-router";
+  import { useQuasar } from "quasar"
+  import { computed, onMounted, reactive } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRoute, useRouter } from "vue-router"
 
   const $q = useQuasar()
   const { t } = useI18n()

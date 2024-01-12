@@ -92,7 +92,7 @@
     customDateTimeLabelI18nKey: "common.reward_range"
   })
 
-  let { search, tableData, totalSize } = useSearch(getMemberLevelRewardDetail)
+  const { search, tableData, totalSize } = useSearch(getMemberLevelRewardDetail)
 
   async function onSubmit(queryForm: GetMemberLevelRewardDetail) {
     await search(queryForm)

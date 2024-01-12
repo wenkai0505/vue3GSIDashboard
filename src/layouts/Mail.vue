@@ -6,10 +6,10 @@
           flat
           dense
           round
-          @click="$q.screen.gt.sm ? toogleMiniState() : toggleLeftDrawer()"
           aria-label="Menu"
           icon="menu"
           class="q-mr-sm"
+          @click="$q.screen.gt.sm ? toogleMiniState() : toggleLeftDrawer()"
         />
 
         <q-toolbar-title v-if="$q.screen.gt.xs" shrink class="row items-center no-wrap">
@@ -20,19 +20,19 @@
         <q-space />
 
         <q-input
+          v-model="search"
           class="GNL__toolbar-input"
           outlined
           dense
-          v-model="search"
           color="bg-grey-7 shadow-1"
           placeholder="Search for topics, locations & sources"
         >
-          <template v-slot:prepend>
+          <template #prepend>
             <q-icon v-if="search === ''" name="search" />
             <q-icon v-else name="clear" class="cursor-pointer" @click="search = ''" />
           </template>
-          <template v-slot:append>
-            <q-btn flat dense round aria-label="Menu" icon="arrow_drop_down"> </q-btn>
+          <template #append>
+            <q-btn flat dense round aria-label="Menu" icon="arrow_drop_down" />
           </template>
         </q-input>
 
@@ -67,9 +67,9 @@
               color="white"
               class="text-grey-8"
               :label="miniState ? '' : 'Compose'"
-            ></q-btn>
+            />
           </q-item>
-          <q-item class="GNL__drawer-item" v-ripple v-for="link in links1" :key="link.text" clickable>
+          <q-item v-for="link in links1" :key="link.text" v-ripple class="GNL__drawer-item" clickable>
             <q-item-section avatar>
               <q-icon :name="link.icon" />
             </q-item-section>
@@ -80,7 +80,7 @@
 
           <q-separator inset class="q-my-sm" />
 
-          <q-item class="GNL__drawer-item" v-ripple v-for="link in links2" :key="link.text" clickable>
+          <q-item v-for="link in links2" :key="link.text" v-ripple class="GNL__drawer-item" clickable>
             <q-item-section avatar>
               <q-icon :name="link.icon" :class="link.color" />
             </q-item-section>
@@ -101,7 +101,7 @@
           popup
           header-class="bg-white"
         >
-          <template v-slot:header>
+          <template #header>
             <q-item-section avatar>
               <q-avatar>
                 <img :src="mail.avatar" />
@@ -125,7 +125,7 @@
     </q-page-container>
 
     <q-page-sticky v-if="$q.screen.lt.sm" position="bottom-right" :offset="[10, 10]">
-      <q-btn round icon="add" direction="up" color="accent"> </q-btn>
+      <q-btn round icon="add" direction="up" color="accent" />
     </q-page-sticky>
   </q-layout>
 </template>
@@ -235,7 +235,7 @@
     },
     mounted() {
       this.mail_data = this.mail_data.map(function (item) {
-        item["msg"] =
+        item.msg =
           "Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quidem, eius reprehenderit eos corrupti\n" +
           "              commodi magni quaerat ex numquam, dolorum officiis modi facere maiores architecto suscipit iste\n" +
           "              eveniet doloribus ullam aliquid."

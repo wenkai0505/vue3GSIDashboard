@@ -114,7 +114,7 @@
     useReset: true
   })
 
-  let { search, tableData, totalSize } = useSearch(getMemberList)
+  const { search, tableData, totalSize } = useSearch(getMemberList)
   const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetMemberList) {

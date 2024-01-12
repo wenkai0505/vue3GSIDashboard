@@ -10,7 +10,7 @@
           <q-item-label caption class="text-grey-8">{{ todo.todo_desc }}</q-item-label>
         </q-item-section>
         <q-item-section side>
-          <q-btn icon="chat" round flat></q-btn>
+          <q-btn icon="chat" round flat />
         </q-item-section>
       </q-item>
     </q-list>
@@ -66,7 +66,7 @@
     }
   ])
   export default defineComponent({
-    name: "to-do",
+    name: "ToDo",
     setup() {
       return {
         todos

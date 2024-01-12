@@ -6,10 +6,10 @@
           <!--          <div class="text-h6 float-left q-ml-md q-mt-sm">Pagination With Filters</div>-->
           <q-space />
           <q-select
+            v-model="type"
             dense
             outlined
             style="min-width: 135px; margin-right: 25px"
-            v-model="type"
             :options="['All', 'Free', 'Paid']"
             class="float-right"
             label="Category"
@@ -18,14 +18,14 @@
       </q-card-section>
       <q-card-section class="q-mx-sm">
         <div class="row q-col-gutter-lg">
-          <div class="col-lg-3 col-sm-12 col-xs-12 col-md-3" v-for="data in getData2">
+          <div v-for="(data, key) in getData2" :key="key" class="col-lg-3 col-sm-12 col-xs-12 col-md-3">
             <q-card style="background-color: #292845" class="text-white">
               <q-img :src="data.img">
-                <template v-slot:loading>
+                <template #loading>
                   <div class="text-subtitle1 text-white">Loading...</div>
                 </template>
               </q-img>
-              <q-separator></q-separator>
+              <q-separator />
               <q-card-section class="text-h5 text-center">{{ data.title }}</q-card-section>
               <q-card-section class="text-justify">
                 <div>{{ data.text }}</div>
@@ -48,8 +48,7 @@
           :max="Math.ceil(getData().length / totalPages)"
           :input="true"
           input-class="text-orange-10"
-        >
-        </q-pagination>
+        />
       </q-card-actions>
     </q-card>
   </q-page>
@@ -110,24 +109,23 @@
         totalPages: ref(4)
       }
     },
-    methods: {
-      getData() {
-        if (this.type == "All") {
-          return cards_data
-        } else {
-          let self = this
-          return this.cards_data.filter(function (item) {
-            return item.type.toLowerCase() == self.type.toLowerCase()
-          })
-        }
-      }
-    },
     computed: {
       getData2() {
         return this.getData().slice(
           (this.page - 1) * this.totalPages,
           (this.page - 1) * this.totalPages + this.totalPages
         )
+      }
+    },
+    methods: {
+      getData() {
+        if (this.type === "All") {
+          return cards_data
+        }
+        let self = this
+        return this.cards_data.filter(function (item) {
+          return item.type.toLowerCase() === self.type.toLowerCase()
+        })
       }
     }
   })

@@ -1,11 +1,11 @@
 <template>
-  <q-layout class="bg-image" v-cloak>
+  <q-layout v-cloak class="bg-image">
     <q-page-container>
       <q-page class="flex flex-center">
         <q-card class="bg-transparent no-border no-shadow">
           <div class="row items-center full-width justify-center q-col-gutter-lg">
-            <q-icon name="settings" color="bg-grey-2 text-white" size="5rem"></q-icon>
-            <q-icon name="warnings" class="q-ml-lg" color="bg-grey-2 text-white" size="5rem"></q-icon>
+            <q-icon name="settings" color="bg-grey-2 text-white" size="5rem" />
+            <q-icon name="warnings" class="q-ml-lg" color="bg-grey-2 text-white" size="5rem" />
           </div>
           <div class="row full-width">
             <div class="col-lg-12 col-md-12 cl-sm-12 col-xs-12">
@@ -25,7 +25,7 @@
   import { defineComponent } from "vue"
 
   export default defineComponent({
-    name: "maintenance-page"
+    name: "MaintenancePage"
   })
 </script>
 

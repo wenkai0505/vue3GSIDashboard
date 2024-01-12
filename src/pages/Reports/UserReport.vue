@@ -6,9 +6,16 @@
       </q-btn>
     </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
-        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
-          table-header-class="bg-success" row-key="id">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          table-header-class="bg-success"
+          row-key="id"
+        >
           <template #body="props">
             <q-tr>
               <q-td key="date" :props="props" @click="handleOpenDialog()">
@@ -48,97 +55,96 @@
 </template>
 
 <script lang="ts" setup>
-import { QTableProps } from "quasar"
-import { reactive } from "vue"
-import { useI18n } from "vue-i18n"
+  import { QTableProps } from "quasar"
+  import { reactive } from "vue"
+  import { useI18n } from "vue-i18n"
 
-import { getUserReportList } from "@/api/report"
-import type { GetUserReportList } from "@/api/request.type"
-import query, { IQueryConfig } from "@/components/query/common.vue"
-import { useCommon } from "@/hook/useCommon"
-import { useSearch } from "@/hook/useSearch"
-import { useDialog } from "src/hook/useDialog"
-const { isOpen, openDialog } = useDialog()
-const { t } = useI18n()
+  import { getUserReportList } from "@/api/report"
+  import type { GetUserReportList } from "@/api/request.type"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { useDialog } from "src/hook/useDialog"
+  const { isOpen, openDialog } = useDialog()
+  const { t } = useI18n()
 
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useDatePicker: true,
+    useCurrency: true
+  })
 
-const queryConfigs = reactive<IQueryConfig>({
-  submitOnLoaded: true,
-  allowSameSubmit: true,
-  usePagination: true,
-  useDatePicker: true,
-  useCurrency: true,
-})
+  let { search, tableData, totalSize, tableTotal } = useSearch(getUserReportList)
 
-let { search, tableData, totalSize, tableTotal } = useSearch(getUserReportList)
+  const { genTimeFormat } = useCommon()
 
-const { genTimeFormat } = useCommon()
-
-async function onSubmit(queryForm: GetUserReportList) {
-  await search(queryForm)
-}
-
-const tableColumn: QTableProps["columns"] = [
-  {
-    name: "date",
-    label: t("table_header.date"),
-    field: "date",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "online_count",
-    label: t("table_header.browse_quantity"),
-    field: "online_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "register_count",
-    label: t("table_header.register_quantity"),
-    field: "register_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "login_count",
-    label: t("table_header.login_quantity"),
-    field: "login_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "pc_login_count",
-    label: t("table_header.pc_login"),
-    field: "pc_login_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "android_login_count",
-    label: t("table_header.android_login"),
-    field: "android_login_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "ios_login_count",
-    label: t("table_header.ios_login"),
-    field: "ios_login_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "h5_login_count",
-    label: t("table_header.h5_login"),
-    field: "h5_login_count",
-    sortable: false,
-    align: "center"
+  async function onSubmit(queryForm: GetUserReportList) {
+    await search(queryForm)
   }
-]
-function handleOpenDialog() {
+
+  const tableColumn: QTableProps["columns"] = [
+    {
+      name: "date",
+      label: t("table_header.date"),
+      field: "date",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "online_count",
+      label: t("table_header.browse_quantity"),
+      field: "online_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "register_count",
+      label: t("table_header.register_quantity"),
+      field: "register_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "login_count",
+      label: t("table_header.login_quantity"),
+      field: "login_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "pc_login_count",
+      label: t("table_header.pc_login"),
+      field: "pc_login_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "android_login_count",
+      label: t("table_header.android_login"),
+      field: "android_login_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "ios_login_count",
+      label: t("table_header.ios_login"),
+      field: "ios_login_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "h5_login_count",
+      label: t("table_header.h5_login"),
+      field: "h5_login_count",
+      sortable: false,
+      align: "center"
+    }
+  ]
+  function handleOpenDialog() {
     console.log("handleOpenDialog")
     isOpen.value = true
   }
-
+  function onExport() {}
 </script>

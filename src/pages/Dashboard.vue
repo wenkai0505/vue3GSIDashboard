@@ -8,7 +8,7 @@
       <!-- 投注詳情統計 -->
       <q-card-section class="q-pa-md">
         <div class="row q-col-gutter-md">
-          <div class="col-3 col-xs-6 col-md-3 statisticsWrapper" v-for="statistics in statisticsData">
+          <div v-for="(statistics, key) in statisticsData" :key="key" class="col-3 col-xs-6 col-md-3 statisticsWrapper">
             <q-card round class="no-shadow main-radius" :class="`bg-${statistics.bgColor}`">
               <q-card-section>
                 <q-img class="q-mb-sm" :src="useGetImg(statistics.icon)" width="1.875rem" ratio="1" />
@@ -18,7 +18,7 @@
                   <span v-number-animation>
                     {{ moneyFormat(statistics.quota) }}
                   </span>
-                  <div class="spacer" />
+                  <div class="spacer"></div>
                   <div class="q-px-xs percentageWrapper">
                     {{ statistics.percentage >= 0 ? "+" : "" }}
                     <span v-number-animation>{{ moneyFormat(statistics.percentage) }}</span>
@@ -36,18 +36,18 @@
 
       <!-- 圖表 e-chart -->
       <q-card-section class="q-pa-md">
-        <div ref="chartRef" class="q-mt-md" :resizable="true" autoresize style="height: 450px" />
+        <div ref="chartRef" class="q-mt-md" :resizable="true" autoresize style="height: 450px"></div>
       </q-card-section>
     </q-card>
 
     <!-- 排行榜 -->
     <div class="row q-col-gutter-md">
-      <div class="col-12 col-md-6" v-for="item in rankBoardList">
+      <div v-for="(item, key) in rankBoardList" :key="key" class="col-12 col-md-6">
         <q-card>
           <q-card-section class="q-pb-none">
             <div class="text-h5 text-grey-8 text-bold row">
               {{ $t(rankBoardData[item].label || "common.unknow") }}
-              <div class="spacer" />
+              <div class="spacer"></div>
               <q-btn outline color="success" :loading="exportLoading.loading === item" @click="onExport(item)">
                 {{ $t("btn.export") }}
                 <q-icon class="q-ml-sm" size="xs" name="ios_share" />

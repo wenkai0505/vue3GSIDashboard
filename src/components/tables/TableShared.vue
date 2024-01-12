@@ -4,17 +4,17 @@
     <q-card-section class="">
       <q-form>
         <div class="visible-area q-mb-md">
-          <q-btn v-if="isAddbutton" @click="openActionDialog" color="secondary">{{ $t("btn.add") }}</q-btn>
+          <q-btn v-if="isAddbutton" color="secondary" @click="openActionDialog">{{ $t("btn.add") }}</q-btn>
           <div v-else></div>
-          <div @click="toggleVisibility" v-if="visible">
+          <div v-if="visible" @click="toggleVisibility">
             <q-icon class="icon" name="visibility" />
           </div>
-          <div @click="toggleVisibility" v-else>
+          <div v-else @click="toggleVisibility">
             <q-icon class="icon" name="visibility_off" />
           </div>
         </div>
         <q-slide-transition>
-          <div class="search-area" v-if="visible">
+          <div v-if="visible" class="search-area">
             <div class="first-item" :style="{ 'grid-template-columns': `repeat(${searchColumnLength}, 1fr)` }">
               <template v-for="column in props.searchColumn" :key="column.name">
                 <!-- Render q-select if inputType is 'select' -->
@@ -28,7 +28,7 @@
                   outlined
                   class="input"
                 >
-                  <template v-slot:before-options>
+                  <template #before-options>
                     <q-item>
                       <!-- <q-item-section>
                                                 <q-input></q-input>
@@ -38,7 +38,7 @@
                       </q-item-section>
                     </q-item>
                   </template>
-                  <template v-slot:option="{ itemProps, opt, selected, toggleOption }">
+                  <template #option="{ itemProps, opt, selected, toggleOption }">
                     <q-item v-bind="itemProps" class="custom-select-options">
                       <q-item-section>
                         <!-- eslint-disable -->
@@ -78,22 +78,22 @@
     </q-card-section>
     <q-card-section>
       <q-table
+        v-model:pagination="initialPagination"
+        v-model:selected="selectedRows"
         square
         hide-bottom
-        v-model:pagination="initialPagination"
         :rows="tableData"
         :loading="loading"
         :columns="props.tableColumn"
         row-key="name"
         :filter="filter"
         :selection="isMultiselect ? 'multiple' : 'none'"
-        v-model:selected="selectedRows"
       >
-        <template v-slot:loading>
+        <template #loading>
           <q-inner-loading showing color="primary" />
         </template>
 
-        <template v-for="(col, index) in props.tableColumn" v-slot:[`body-cell-${col.name}`]="props" :key="col.name">
+        <template v-for="(col, index) in props.tableColumn" #[`body-cell-${col.name}`]="props" :key="col.name">
           <q-td :style="{ width: col.width }">
             <template v-if="col.dataType === 'string'">
               <!-- Render for string dataType -->
@@ -119,7 +119,7 @@
             </template>
           </q-td>
         </template>
-        <template v-slot:bottom>
+        <template #bottom>
           <tr>
             <td :colspan="2">Total:</td>
             <td>{{ 0 }}</td>
@@ -129,29 +129,29 @@
     </q-card-section>
     <q-card-actions class="q-pa-md table-pagination">
       <div class="float-left-pagination">
-        {{ $t("pagination.show") }} {{ `${showingStart} ` }} {{ $t("pagination.to") }} {{ `${showingEnd} ` }} {{ $t("pagination.of") }}
-        {{ `${totalSize} ` }} {{ $t("pagination.items") }}
+        {{ $t("pagination.show") }} {{ `${showingStart} ` }} {{ $t("pagination.to") }} {{ `${showingEnd} ` }}
+        {{ $t("pagination.of") }} {{ `${totalSize} ` }} {{ $t("pagination.items") }}
 
         <q-select
           dense
           outlined
           style="min-width: 100px"
-          :modelValue="pageSize"
-          @update:modelValue="updatePageSize"
+          :model-value="pageSize"
           :options="pageSizeOption"
           :option-label="(opt) => opt + ' / ' + $t('pagination.page')"
           class="my-custom-select"
+          @update:modelValue="updatePageSize"
         />
       </div>
       <div class="float-right-pagination">
         <q-pagination
-          :modelValue="page"
-          @update:modelValue="updatePage"
+          :model-value="page"
           :min="1"
           :max="maxPages"
           :max-pages="6"
           direction-links
           outline
+          @update:modelValue="updatePage"
         />
       </div>
     </q-card-actions>
@@ -209,7 +209,7 @@
     emits("open:dialog")
   }
 
-  const emits = defineEmits(["update:page", "update:pageSize", "open:dialog", "update:selected"])
+  const emits = defineEmits(["update:page", "update:page-size", "open:dialog", "update:selected"])
 
   const pageSizeOption = [5, 10, 20, 50, 100]
   const showingStart = ref(0)
@@ -225,7 +225,7 @@
 
   const updatePageSize = (num: number) => {
     initialPagination.value.rowsPerPage = num
-    emits("update:pageSize", num)
+    emits("update:page-size", num)
     updateShowing(props.page, num, props.totalSize)
   }
 

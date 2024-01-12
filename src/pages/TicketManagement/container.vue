@@ -1,7 +1,7 @@
 <template>
   <q-page padding>
     <q-slide-transition>
-      <div class="search-container q-mb-md" v-if="visible">
+      <div v-if="visible" class="search-container q-mb-md">
         <div class="search-area">
           <div class="first-item">
             <q-select class="input" dense outlined :options="['Frontend', 'Backend']" label="類型" />
@@ -24,11 +24,11 @@
       </div>
     </q-slide-transition>
     <div class="visible-area q-mb-md">
-      <div @click="toggleVisibility" v-if="visible">
+      <div v-if="visible" @click="toggleVisibility">
         隱藏
         <q-icon class="icon" name="keyboard_arrow_down" />
       </div>
-      <div @click="toggleVisibility" v-else>
+      <div v-else @click="toggleVisibility">
         顯示
         <q-icon class="icon" name="keyboard_arrow_down" />
       </div>
@@ -36,14 +36,14 @@
 
     <div class="button-area">
       <q-btn icon-right="archive" label="匯出" class="icon" />
-      <q-btn @click="openActionDialog" color="secondary">新增</q-btn>
+      <q-btn color="secondary" @click="openActionDialog">新增</q-btn>
     </div>
 
     <q-table :rows="row" :column="column" hide-bottom class="no-shadow" separator="cell">
-      <template v-slot:body-cell-actions="props">
+      <template #body-cell-actions="props">
         <q-td :props="props">
           <div class="action-area">
-            <q-btn @click="openActionDialog" icon="edit" size="sm" flat dense />
+            <q-btn icon="edit" size="sm" flat dense @click="openActionDialog" />
             <q-btn icon="content_copy" size="sm" flat dense />
           </div>
         </q-td>
