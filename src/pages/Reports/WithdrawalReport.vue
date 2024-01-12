@@ -46,8 +46,7 @@
                 {{ props.row.payment_provider }}
               </q-td>
               <q-td key="fund_method" :props="props">
-                {{ t(REPORT_TYPE.WalletKeys[props.row.fu
-                nd_method] || "common.unknow") }}
+                {{ t(REPORT_TYPE.WalletKeys[props.row.fund_method] || "common.unknow") }}
               </q-td>
               <q-td key="withdrawal_currency" :props="props">
                 {{ props.row.withdrawal_currency }}
