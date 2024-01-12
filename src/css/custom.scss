@@ -443,3 +443,41 @@ div:has(.side-menu-icon) {
 .bg-deep-pink {
   color: #F32B57;
 }
+
+.btn-yellow {
+  background: #ff9900;
+  height: 36px;
+}
+
+.btn-pink {
+  background: #ff4343;
+  height: 36px;
+}
+
+.btn-purple {
+  color: #6e39cb;
+}
+
+.bg-success .q-checkbox__bg {
+  border: 2px solid white;
+}
+
+.q-checkbox__bg {
+  border-radius: 4px;
+}
+
+.status_label {
+  padding: 0px 8px 0px 8px;
+  border-radius: 50px;
+
+}
+
+.status_frozen {
+  background: #E9F8FC;
+  color: #1673D0;
+}
+
+.status_unfrozen {
+  background: #3F3C440D;
+  color: #3F3C44;
+}
