@@ -3,6 +3,16 @@
     <div class="row q-mb-md justify-start" style="height: 30px"></div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-end q-gutter-xs">
+          <div class="date-row">
+            <div class="date">
+              <DateRangeSelector />
+            </div>
+            <q-btn icon-right="save" outline class="btn-purple" :label="$t('btn.save')" />
+          </div>
+          <q-btn class="btn-yellow q-ml-sm q-mt-sm" text-color="white">{{ $t("btn.batch_maintenance") }}</q-btn>
+          <q-btn class="btn-pink q-ml-sm q-mt-sm" text-color="white">{{ $t("btn.batch_withdrawal") }}</q-btn>
+        </div>
         <q-table
           v-model:selected="selected"
           square
@@ -21,15 +31,15 @@
             </q-td>
           </template>
           <template #body-cell-maintainence_period="props">
-            <q-td :props="props">
+            <q-td :props="props" width="33%">
               <div class="date-row">
-                <div style="padding: 5px 10px">
+                <div class="date">
                   <!-- <DateRangeSelector :value="props.row.maintainTime"
                                 @input="handleDateRangeInput(props.row, $event)" /> -->
                   <DateRangeSelector :value="props.row.maintainence_period" />
                 </div>
                 <!-- <q-btn color="blue" @click="saveMaintainTime(props)">儲存</q-btn> -->
-                <q-btn color="blue">{{ $t("common.save") }}</q-btn>
+                <q-btn icon-right="save" outline class="btn-purple" :label="$t('btn.save')" />
               </div>
             </q-td>
           </template>
@@ -37,8 +47,8 @@
           <template #body-cell-actions="props">
             <q-td :props="props">
               <div class="q-gutter-sm">
-                <q-btn color="red">{{ $t("table_header.maintenance_now") }}</q-btn>
-                <q-btn color="green" class="q-ml-md">{{ $t("table_header.cancel") }}</q-btn>
+                <q-btn class="btn-yellow" text-color="white">{{ $t("table_header.maintenance_now") }}</q-btn>
+                <q-btn class="q-ml-md btn-pink" text-color="white">{{ $t("table_header.cancel") }}</q-btn>
               </div>
             </q-td>
           </template>
@@ -145,10 +155,19 @@
   }
 </script>
 
-<style>
+<style lang="scss">
   .date-row {
     display: flex;
     align-items: center;
     justify-content: center;
+    .q-btn {
+      padding: 7px 5px 5px 7px;
+    }
+    .on-right {
+      margin-left: 5px;
+    }
+    .date {
+      padding: 5px 10px;
+    }
   }
 </style>

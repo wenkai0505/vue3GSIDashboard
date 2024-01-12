@@ -1,8 +1,8 @@
 <template>
   <div>
-    <q-input v-model="dateRangeLabel" dense outlined>
+    <q-input v-model="dateRangeLabel" dense outlined :label="$t('common.select_date')" @click="toggleDatepicker">
       <template #prepend>
-        <q-icon name="event" class="cursor-pointer" @click="toggleDatepicker" />
+        <q-icon name="calendar_today" class="cursor-pointer" @click="toggleDatepicker" />
         <q-popup-proxy
           ref="qPopupProxy"
           cover
@@ -13,14 +13,14 @@
           <q-date v-model="dateRange" range @input="handleDateInput" />
           <div class="row q-mt-md custom-range">
             <div class="custom-menu">
-              <q-btn flat label="昨天" @click="setYesterday" />
-              <q-btn flat label="今天" @click="setToday" />
-              <q-btn flat label="这两日" @click="set2daysAgo" />
-              <q-btn flat label="这三日" @click="set3daysAgo" />
-              <q-btn flat label="本周" @click="setThisWeek" />
-              <q-btn flat label="上周" @click="setLastWeek" />
-              <q-btn flat label="本月" @click="setThisMonth" />
-              <q-btn flat label="上月" @click="setLastMonth" />
+              <q-btn flat :label="$t('common.yesterday')" @click="setYesterday" />
+              <q-btn flat :label="$t('common.today')" @click="setToday" />
+              <q-btn flat :label="$t('common.these_two_days')" @click="set2daysAgo" />
+              <q-btn flat :label="$t('common.these_three_days')" @click="set3daysAgo" />
+              <q-btn flat :label="$t('common.this_week')" @click="setThisWeek" />
+              <q-btn flat :label="$t('common.last_week')" @click="setLastWeek" />
+              <q-btn flat :label="$t('common.this_month')" @click="setThisMonth" />
+              <q-btn flat :label="$t('common.last_month')" @click="setLastMonth" />
             </div>
           </div>
         </q-popup-proxy>
@@ -216,5 +216,19 @@
   ::v-deep(.q-field__control),
   ::v-deep(.q-field__marginal) {
     height: unset !important;
+  }
+  ::v-deep(.q-field__control) {
+    border: 1px solid #c2c2ca;
+    border-radius: 6px;
+    padding: 0;
+  }
+  ::v-deep(.q-field__prepend) {
+    padding-right: 10px;
+    padding-left: 8px;
+    color: #6e39cb;
+    opacity: 0.5;
+  }
+  ::v-deep(.q-field--labeled.q-field--dense .q-field__native) {
+    padding-top: 9px;
   }
 </style>

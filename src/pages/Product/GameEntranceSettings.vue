@@ -3,7 +3,13 @@
     <div class="row q-mb-md justify-start" style="height: 30px"></div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-end q-gutter-xs top_control_bar">
+          <q-checkbox v-model="selectAll" :label="$t('btn.select_all')" />
+          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline>{{ $t("btn.batch_open") }}</q-btn>
+          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline>{{ $t("btn.batch_close") }}</q-btn>
+        </div>
         <q-table
+          v-model:selected="selected"
           square
           hide-pagination
           :rows-per-page-options="[0]"
@@ -11,45 +17,18 @@
           :columns="tableColumn"
           row-key="id"
           table-header-class="bg-success"
+          selection="multiple"
         >
-          <template #body="props">
-            <q-tr>
-              <!--產品類型-->
-              <q-td key="product_type" :props="props">
-                {{ props.row.product_type }}
-              </q-td>
-              <!--產品 -->
-              <q-td key="product" :props="props">
-                {{ props.row.product }}
-              </q-td>
-              <!--遊戲代碼 -->
-              <q-td key="game_code" :props="props">
-                {{ props.row.game_code }}
-              </q-td>
-              <!--簡體-->
-              <q-td key="chinese_simplified" :props="props">
-                {{ props.row.chinese_simplified }}
-              </q-td>
-              <!--繁體-->
-              <q-td key="chinese_traditional" :props="props">
-                {{ props.row.chinese_traditional }}
-              </q-td>
-              <!--英語-->
-              <q-td key="english" :props="props">
-                {{ props.row.english }}
-              </q-td>
-              <!--入口開關 -->
-              <q-td key="personnel_switch" :props="props">
-                <q-toggle
-                  v-model="props.row.personnel_switch"
-                  color="green"
-                  disable
-                  :false-value="0"
-                  :true-value="1"
-                  keep-color
-                />
-              </q-td>
-            </q-tr>
+          <template #body-cell-personnel_switch="props">
+            <q-td :props="props">
+              <q-toggle
+                v-model="props.row.personnel_switch"
+                color="green"
+                :false-value="0"
+                :true-value="1"
+                keep-color
+              />
+            </q-td>
           </template>
 
           <!-- 查無資料 -->
@@ -63,7 +42,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive } from "vue"
+  import { reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
@@ -78,7 +57,8 @@
 
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
-
+  const selectAll = ref(false)
+  const selected = ref([])
   let { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
 
@@ -161,3 +141,8 @@
     isOpen.value = true
   }
 </script>
+<style>
+  .top_control_bar .q-checkbox__inner--truthy {
+    color: #6e39cb;
+  }
+</style>
