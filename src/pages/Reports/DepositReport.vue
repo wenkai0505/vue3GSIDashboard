@@ -96,17 +96,6 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useDatePicker: true,
-    useMemberAccount: true,
-    useCurrency: true,
-    useTradeNumber: true,
-    useDepositStatus: true
-  })
-
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
     useMemberAccount: true,
     useCurrency: true,
     useDepositNumber: true,
