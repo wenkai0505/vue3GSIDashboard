@@ -84,7 +84,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { SETTLEMENT_TYPE, REPORT_TYPE } from "@/utils/constants"
+  import { REPORT_TYPE, SETTLEMENT_TYPE } from "@/utils/constants"
   import { useDialog } from "src/hook/useDialog"
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
@@ -94,7 +94,9 @@
     allowSameSubmit: true,
     usePagination: true,
     useDatePicker: true,
-    useCurrency: true
+    useCurrency: true,
+    useProduct: true,
+    useProductType: true
   })
 
   const { search, tableData, totalSize, tableTotal } = useSearch(getBetReportList)

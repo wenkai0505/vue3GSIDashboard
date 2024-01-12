@@ -60,17 +60,17 @@
 </template>
 
 <script lang="ts" setup>
+  import { QTableProps } from "quasar"
   import { reactive } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
 
-  import { useCommon } from "@/hook/useCommon"
-  import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "src/hook/useDialog"
-  import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { REPORT_TYPE } from "@/utils/constants"
   import { getProductBetReportList } from "@/api/report"
   import type { GetProductBetReportList } from "@/api/request.type"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { REPORT_TYPE } from "@/utils/constants"
+  import { useDialog } from "src/hook/useDialog"
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
@@ -78,9 +78,10 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useStatus: true,
-    useName: true,
-    useMemberTagType: true
+    useDatePicker: true,
+    useCurrency: true,
+    useProduct: true,
+    useProductType: true
   })
 
   const { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportList)

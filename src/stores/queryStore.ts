@@ -15,14 +15,18 @@ export const useQueryStore = defineStore("queryStore", {
     return {
       visible: true,
       memberTag: [] as number[],
+      dateType: [] as Constants.DATE_TYPE.Enums[],
       depositStatus: [] as Constants.DEPOSIT_STATUS.Enums[],
+      withdrawStatus: [] as Constants.WITHDRAW_STATUS.Enums[],
       memberTagType: [] as Constants.MEMBER_TAG_TYPE.Enums[],
       memberLevel: [] as Constants.MEMBER_LEVEL.Enums[],
       currencyList: [] as string[],
+      productNameList: [] as string[],
+      productTypeList: [] as string[],
       quotaTypeList: [] as Constants.QUOTA_TYPE.Enums[],
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
-      pageLogList: [] as string[],
+      pageLogList: [] as Constants.PAGE_LOG_LIST.Enums[],
       productList: [] as any[]
     }
   },
@@ -64,9 +68,26 @@ export const useQueryStore = defineStore("queryStore", {
       this.depositStatus.length = 0
 
       // 之後改成撈api取得存款方式列表
-      debugger
       genEnumToArray(Constants.DEPOSIT_STATUS.Enums).forEach((i) => {
         this.depositStatus.push(i as Constants.DEPOSIT_STATUS.Enums)
+      })
+    },
+    getDateType() {
+      // 先重置清單
+      this.dateType.length = 0
+
+      // 之後改成撈api取得存款方式列表
+      genEnumToArray(Constants.DATE_TYPE.Enums).forEach((i) => {
+        this.dateType.push(i as Constants.DATE_TYPE.Enums)
+      })
+    },
+    getWithdrawStatus() {
+      // 先重置清單
+      this.withdrawStatus.length = 0
+
+      // 之後改成撈api取得存款方式列表
+      genEnumToArray(Constants.WITHDRAW_STATUS.Enums).forEach((i) => {
+        this.withdrawStatus.push(i as Constants.WITHDRAW_STATUS.Enums)
       })
     },
     getCurrencyList() {
@@ -76,6 +97,24 @@ export const useQueryStore = defineStore("queryStore", {
       // 之後改成撈api取得幣別清單
       ;["TWD", "CNY", "JPY", "HKD"].forEach((i) => {
         this.currencyList.push(i)
+      })
+    },
+    getProductNameList() {
+      // 先重置清單
+      this.productNameList.length = 0
+
+      // 之後改成撈api取得幣別清單
+      ;["slot", "casino", "sport", "porker"].forEach((i) => {
+        this.productNameList.push(i)
+      })
+    },
+    getProductTypeList() {
+      // 先重置清單
+      this.productTypeList.length = 0
+
+      // 之後改成撈api取得幣別清單
+      ;["BBIN", "MG", "PT", "CQ9"].forEach((i) => {
+        this.productTypeList.push(i)
       })
     },
     getQuotaTypeList() {
@@ -109,8 +148,8 @@ export const useQueryStore = defineStore("queryStore", {
       this.pageLogList.length = 0
 
       // 之後改成撈api取得清單
-      ;["總代帳號管理", "代理帳號管理", "現金報表", "會員管理"].forEach((i) => {
-        this.pageLogList.push(i)
+      genEnumToArray(Constants.PAGE_LOG_LIST.Enums).forEach((i) => {
+        this.pageLogList.push(i as Constants.PAGE_LOG_LIST.Enums)
       })
     },
     getProduct() {

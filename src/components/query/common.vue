@@ -38,6 +38,7 @@
               rounded
             />
           </div>
+
           <!-- 總代帳號 -->
           <div v-if="configs.useGeneralAgentAccount" :class="initialEveryColumnClass">
             <q-input
@@ -89,13 +90,29 @@
           <!-- 存款方式 -->
           <div v-if="configs.useDepositStatus" :class="initialEveryColumnClass">
             <q-select
-              v-model="queryForm.depositStatus"
+              v-model="queryForm.deposit_status"
               :options="dropdownData.depositStatusList"
               class="queryInput"
               borderless
               dense
               emit-value
               :label="$t('query_params.deposit_status')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+
+          <!-- 取款方式 -->
+          <div v-if="configs.useWithdrawStatus" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.withdraw_status"
+              :options="dropdownData.withdrawStatusList"
+              class="queryInput"
+              borderless
+              dense
+              emit-value
+              :label="$t('query_params.withdraw_status')"
               map-options
               standout="bg-white text-black"
               rounded
@@ -148,16 +165,31 @@
             />
           </div>
 
-          <!-- 交易編號 -->
-          <div v-if="configs.useTradeNumber" :class="initialEveryColumnClass">
+          <!-- 存款編號 -->
+          <div v-if="configs.useDepositNumber" :class="initialEveryColumnClass">
             <q-input
-              v-model.trim="queryForm.trade_number"
+              v-model.trim="queryForm.deposit_number"
               type="text"
               class="queryInput"
               borderless
               clearable
               dense
-              :label="$t('query_params.trade_number')"
+              :label="$t('query_params.deposit_number')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+
+          <!-- 取款編號 -->
+          <div v-if="configs.useWithdrawNumber" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.withdraw_number"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.withdraw_number')"
               standout="bg-white text-black"
               rounded
             />
@@ -196,6 +228,7 @@
               rounded
             />
           </div>
+
           <!-- Email -->
           <div v-if="configs.useEmail" :class="initialEveryColumnClass">
             <q-input
@@ -297,6 +330,7 @@
               :options="dropdownData.pageLogList"
               class="queryInput"
               borderless
+              clearable
               dense
               emit-value
               :label="$t('query_params.page')"
@@ -318,6 +352,17 @@
               map-options
               standout="bg-white text-black"
               rounded
+            />
+          </div>
+
+          <!-- 日期類型(申請日期/核准日期) -->
+          <div v-if="configs.useDateType" class="col-12 col-sm-12 col-md-12 col-lg-auto">
+            <q-option-group
+              v-model="queryForm.dateType"
+              :options="dropdownData.dateTypeList"
+              type="checkbox"
+              color="primary"
+              inline
             />
           </div>
 
@@ -420,6 +465,7 @@
               rounded
             />
           </div>
+
           <!-- 停/啟用 -->
           <div v-if="configs.useStopOrEnable" :class="initialEveryColumnClass">
             <q-input
@@ -430,6 +476,21 @@
               clearable
               dense
               :label="$t('query_params.stop_or_enable')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+
+          <!-- 權限等級 -->
+          <div v-if="configs.usePermissionLevel" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.permission_level"
+              :options="dropdownData.permissionLevelList"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.account_status')"
               standout="bg-white text-black"
               rounded
             />
@@ -539,30 +600,36 @@
 
 <script lang="ts" setup>
   import { useCommon } from "@/hook/useCommon"
-  import { useQueryStore } from "@/stores"
-  import { storeToRefs } from "pinia"
-  import { equals } from "ramda"
-  import { PropType, defineProps, nextTick, onMounted, reactive, ref, watchEffect } from "vue"
-  import { useI18n } from "vue-i18n"
-  import { useRoute, useRouter } from "vue-router"
+import { useQueryStore } from "@/stores"
+import { storeToRefs } from "pinia"
+import { useQuasar } from "quasar"
+import { equals } from "ramda"
+import { PropType, defineProps, nextTick, onMounted, reactive, ref, watchEffect } from "vue"
+import { useI18n } from "vue-i18n"
+import { useRoute, useRouter } from "vue-router"
 
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
-  import Pagination, {
-    IPaginationResults,
-    IPaginationSettings,
-    allowPerPageList
-  } from "@/components/query/pagination.vue"
-  import {
-    DEPOSIT_STATUS,
-    FROZEN_STATUS,
-    MEMBER_TAG_TYPE,
-    QUOTA_MODIFY_REASON,
-    QUOTA_TYPE,
-    SORT_BY,
-    STATUS,
-    PRODUCT_TYPE
-  } from "@/utils/constants"
 
+  import Pagination, {
+IPaginationResults,
+IPaginationSettings,
+allowPerPageList
+} from "@/components/query/pagination.vue"
+import {
+DATE_TYPE,
+DEPOSIT_STATUS,
+FROZEN_STATUS,
+MEMBER_TAG_TYPE,
+PAGE_LOG_LIST,
+PRODUCT_TYPE,
+QUOTA_MODIFY_REASON,
+QUOTA_TYPE,
+SORT_BY,
+STATUS,
+WITHDRAW_STATUS
+} from "@/utils/constants"
+
+  const $q = useQuasar()
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
@@ -603,6 +670,9 @@
     /** 是否啟用「存款方式」 */
     useDepositStatus?: boolean
 
+    /** 是否啟用「取款方式」 */
+    useWithdrawStatus?: boolean
+
     /** 是否啟用「凍結狀態」 */
     useMemberFrozenStatus?: boolean
 
@@ -621,11 +691,23 @@
     /** 是否啟用「會員層級」 */
     useMemberLevel?: boolean
 
-    /** 是否啟用「交易編號」 */
-    useTradeNumber?: boolean
+    /** 是否啟用「存款編號」 */
+    useDepositNumber?: boolean
+
+    /** 是否啟用「取款編號」 */
+    useWithdrawNumber?: boolean
 
     /** 是否啟用「幣別」 */
     useCurrency?: boolean
+
+    /** 是否啟用「產品」 */
+    useProduct?: boolean
+
+    /** 是否啟用「產品類型」 */
+    useProductType?: boolean
+
+    /** 是否啟用「日期類型」 */
+    useDateType?: boolean
 
     /** 是否啟用「調整類型」 */
     useQuotaType?: boolean
@@ -672,12 +754,6 @@
     /** 是否啟用「代理端狀態」 */
     useAgentStatus?: boolean
 
-    /** 是否啟用「產品類別」 */
-    useProductType?: boolean
-
-    /** 是否啟用「產品」 */
-    useProduct?: boolean
-
     /** 是否啟用「遊戲名稱」 */
     useGameName?: boolean
   }
@@ -685,17 +761,22 @@
   export interface IQueryParams {
     sort: string
     sort_by: SORT_BY.Enums
+    product_name?: string
+    product_type?: string
+    dateType: DATE_TYPE.Enums[]
     member_account?: string
     general_agent_account?: string
     status?: STATUS.Enums
-    depositStatus?: DEPOSIT_STATUS.Enums
+    deposit_status?: DEPOSIT_STATUS.Enums
+    withdraw_status?: WITHDRAW_STATUS.Enums
     member_frozen_status?: FROZEN_STATUS.Enums
     recommender?: string
     member_tag?: number
     member_tag_type?: number
     email?: string
     member_level?: number
-    trade_number?: string
+    deposit_number?: string
+    withdraw_number?: string
     start?: number
     end?: number
     types?: number[]
@@ -706,7 +787,7 @@
     name?: string
     phone?: string
     permission_level?: number
-    page_log_list?: string
+    page_log_list?: PAGE_LOG_LIST.Enums
     keyword?: string
     stop_or_enable?: number
     account_status?: string
@@ -715,8 +796,7 @@
     agent?: string
     frontend_status?: number
     agent_status?: number
-    product_type?: PRODUCT_TYPE.Enums
-    product?: string
+    product?: number
     gameName?: string
   }
 
@@ -744,17 +824,21 @@
   const queryForm = reactive<IQueryParams>({
     sort: "",
     sort_by: SORT_BY.Enums.ASC,
+    product_type: undefined,
+    dateType: [],
     member_account: undefined,
     general_agent_account: undefined,
     status: undefined,
-    depositStatus: undefined,
+    deposit_status: undefined,
+    withdraw_status: undefined,
     member_frozen_status: undefined,
     recommender: undefined,
     member_tag: undefined,
     member_tag_type: undefined,
     email: undefined,
     member_level: undefined,
-    trade_number: undefined,
+    deposit_number: undefined,
+    withdraw_number: undefined,
     start: undefined,
     end: undefined,
     currency: undefined,
@@ -766,7 +850,6 @@
     permission_level: undefined,
     page_log_list: undefined,
     keyword: undefined,
-    product_type: undefined,
     product: undefined,
     gameName: undefined
   })
@@ -774,18 +857,21 @@
   // 下拉選單資料
   let dropdownData = reactive({
     statusList: [] as IDropdownItem<STATUS.Enums>[],
+    dateTypeList: [] as IDropdownItem<DATE_TYPE.Enums>[],
     depositStatusList: [] as IDropdownItem<DEPOSIT_STATUS.Enums>[],
+    withdrawStatusList: [] as IDropdownItem<WITHDRAW_STATUS.Enums>[],
     frozenStatusList: [] as IDropdownItem<FROZEN_STATUS.Enums>[],
     memberTagList: [] as IDropdownItem<number>[],
     memberLevelList: [] as IDropdownItem<number>[],
     currencyList: [] as IDropdownItem<string>[],
+    productNameList: [] as IDropdownItem<string>[],
     quotaTypeList: [] as IDropdownItem<number>[],
     quotaModifyReasonList: [] as IDropdownItem<number>[],
     memberTagTypeList: [] as IDropdownItem<number>[],
     permissionLevelList: [] as IDropdownItem<number>[],
-    pageLogList: [] as IDropdownItem<string>[],
-    productTypeList: [] as IDropdownItem<PRODUCT_TYPE.Enums>[],
-    productList: [] as IDropdownItem<string>[]
+    pageLogList: [] as IDropdownItem<PAGE_LOG_LIST.Enums>[],
+    productTypeList: [] as IDropdownItem<string>[],
+    productList: [] as IDropdownItem<number>[]
   })
 
   // 分頁資料
@@ -820,6 +906,16 @@
       }
       queryForm.start = new Date(`${dateTimeSelector.from} 00:00:00.000`).valueOf()
       queryForm.end = new Date(`${dateTimeSelector.to} 23:59:59.999`).valueOf()
+    }
+
+    if (props.configs.useDateType && !queryForm.dateType.length) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.date_type_is_required"),
+        position: "top",
+        timeout: 300
+      })
+      return
     }
 
     // 過濾掉 undefined、空字串、0、null，或是空陣列 的參數
@@ -899,7 +995,11 @@
     }
 
     if (props.configs.useDepositStatus) {
-      queryForm.depositStatus = dropdownData.depositStatusList[0].value
+      queryForm.deposit_status = dropdownData.depositStatusList[0].value
+    }
+
+    if (props.configs.useWithdrawStatus) {
+      queryForm.withdraw_status = dropdownData.withdrawStatusList[0].value
     }
 
     if (props.configs.useMemberFrozenStatus) {
@@ -926,12 +1026,20 @@
       queryForm.member_level = undefined
     }
 
-    if (props.configs.useTradeNumber) {
-      queryForm.trade_number = undefined
+    if (props.configs.useDepositNumber) {
+      queryForm.deposit_number = undefined
+    }
+
+    if (props.configs.useWithdrawNumber) {
+      queryForm.withdraw_number = undefined
     }
 
     if (props.configs.useCurrency) {
       queryForm.currency = undefined
+    }
+
+    if (props.configs.useProduct) {
+      queryForm.product = undefined
     }
 
     if (props.configs.useQuotaType) {
@@ -1048,10 +1156,17 @@
       }
     }
 
-    if (props.configs.useTradeNumber && !!route.query.trade_number) {
-      const { trade_number } = route.query
-      if (typeof trade_number === "string") {
-        queryForm.trade_number = trade_number
+    if (props.configs.useDepositNumber && !!route.query.deposit_number) {
+      const { deposit_number } = route.query
+      if (typeof deposit_number === "string") {
+        queryForm.deposit_number = deposit_number
+      }
+    }
+
+    if (props.configs.useWithdrawNumber && !!route.query.withdraw_number) {
+      const { withdraw_number } = route.query
+      if (typeof withdraw_number === "string") {
+        queryForm.withdraw_number = withdraw_number
       }
     }
 
@@ -1148,6 +1263,33 @@
       }
     }
 
+    if (props.configs.useDateType) {
+      await store.getDateType()
+      store.dateType.forEach((status) => {
+        dropdownData.dateTypeList.push({
+          label: t((DATE_TYPE.I18nKeys as any)[status] || "common.unknow"),
+          value: status
+        })
+      })
+
+      const { dateType } = route.query
+      if (Array.isArray(dateType)) {
+        dateType.forEach((queryItem) => {
+          if (dropdownData.dateTypeList.find((dateTypeItem) => dateTypeItem.value === parseInt(queryItem as any))) {
+            queryForm.dateType.push(parseInt(queryItem as any))
+          }
+        })
+      } else if (
+        typeof dateType === "string" &&
+        dropdownData.dateTypeList.find((dateTypeItem) => dateTypeItem.value === parseInt(dateType))
+      ) {
+        queryForm.dateType.push(parseInt(dateType))
+      } else {
+        // 必填，初始時預設帶入第一個
+        queryForm.dateType.push(dropdownData.dateTypeList[0].value)
+      }
+    }
+
     if (props.configs.useDepositStatus) {
       await store.getDepositStatus()
       store.depositStatus.forEach((status) => {
@@ -1157,12 +1299,30 @@
         })
       })
 
-      const { member_level } = route.query
+      const { deposit_status } = route.query
       if (
-        typeof member_level === "string" &&
-        dropdownData.memberLevelList.find((item) => item.value === parseInt(member_level))
+        typeof deposit_status === "string" &&
+        dropdownData.depositStatusList.find((item) => item.value === parseInt(deposit_status))
       ) {
-        queryForm.member_level = parseInt(member_level)
+        queryForm.deposit_status = parseInt(deposit_status)
+      }
+    }
+
+    if (props.configs.useWithdrawStatus) {
+      await store.getWithdrawStatus()
+      store.withdrawStatus.forEach((status) => {
+        dropdownData.withdrawStatusList.push({
+          label: t((WITHDRAW_STATUS.I18nKeys as any)[status] || "common.unknow"),
+          value: status
+        })
+      })
+
+      const { withdraw_status } = route.query
+      if (
+        typeof withdraw_status === "string" &&
+        dropdownData.withdrawStatusList.find((item) => item.value === parseInt(withdraw_status))
+      ) {
+        queryForm.withdraw_status = parseInt(withdraw_status)
       }
     }
 
@@ -1244,10 +1404,10 @@
 
     if (props.configs.usePagelog) {
       await store.getPageLogList()
-      store.pageLogList.forEach((level) => {
+      store.pageLogList.forEach((id) => {
         dropdownData.pageLogList.push({
-          label: level,
-          value: level
+          label: t((PAGE_LOG_LIST.I18nKeys as any)[id] || "common.unknow"),
+          value: id
         })
       })
       queryForm.page_log_list = dropdownData.pageLogList[0].value

@@ -1,5 +1,9 @@
 export default {
   "common": {
+    "agent": "Agent Account",
+    "general_agent": "General Agent Account",
+    "money_report": "Money Report",
+    "user_report": "User Report",
     "member_settings": "Member Settings",
     "no_data": "No Data",
     "unknow": "Unknow",
@@ -32,11 +36,19 @@ export default {
     "edit": "Edit",
     "normal": "Normal",
     "maintenance": "Maintenance",
-    "save": "Save",
     "slot": "Slot",
     "casino": "Live Casino",
     "sport": "Sport",
-    "fishing": "Fishing"
+    "fishing": "Fishing",
+    "select_date": "Select date",
+    "yesterday": "Yesterday",
+    "today": "Today",
+    "these_two_days": "These Two Days",
+    "these_three_days": "These Three Days",
+    "this_week": "This Week",
+    "last_week": "Last Week",
+    "this_month": "This Month",
+    "last_month": "Last Month"
   },
   "pagination": {
     "page": "Page",
@@ -107,7 +119,13 @@ export default {
     "modify_detail": "Modified Detail",
     "download": "Download",
     "manual_deposit": "Manual deposit",
-    "manual_withdraw": "Manual withdrawal"
+    "manual_withdraw": "Manual withdrawal",
+    "batch_maintenance": "Batch Maintenance",
+    "batch_withdrawal": "Batch Withdrawal",
+    "save": "Save",
+    "batch_open": "Batch Open",
+    "batch_close": "Batch Close",
+    "select_all": "Select All"
   },
   "query_params": {
     "member_account": "Member account",
@@ -143,7 +161,9 @@ export default {
     "frontend_status": "Frontend Status",
     "agent_status": "Agent Status",
     "product": "Product",
-    "game_name": "Game Name"
+    "game_name": "Game Name",
+    "stop_or_enable": "Stop/Enable",
+    "master_agent_name": "Master Agent Name"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -367,5 +387,27 @@ export default {
   "settlement_type": {
     "un_settlement": "Un Settlement",
     "settled": "Settled"
+  },
+  "error_msg": {
+    "date_type_is_required": "Please select at least one time type"
+  },
+  "page_log_type": {
+    "general_agent_management": "General agent account management",
+    "agent_management": "Agent account management",
+    "cash_report": "cash statement",
+    "member_management": "Member management"
+  },
+  "permission_level": {
+    "admin": "admin",
+    "custom_service": "customer service",
+    "technical": "Technical Specialist",
+    "custom_service_leader": "Customer service supervisor"
+  },
+  "announcement_type": {
+    "game_news": "Game News",
+    "event_news": "Event News",
+    "system_line_class": "System Line Class",
+    "feature_updates": "Feature Updates",
+    "latest_news_from_general_agent": "Latest News From General Agent"
   }
 };
