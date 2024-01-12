@@ -330,6 +330,7 @@
               :options="dropdownData.pageLogList"
               class="queryInput"
               borderless
+              clearable
               dense
               emit-value
               :label="$t('query_params.page')"
@@ -348,40 +349,6 @@
               dense
               emit-value
               :label="$t('query_params.permission_level')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 產品清單 -->
-          <div v-if="configs.useProductName" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.product_name"
-              :options="dropdownData.productNameList"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              emit-value
-              :label="$t('query_params.product_name')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 產品類型 -->
-          <div v-if="configs.useProductType" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.product_type"
-              :options="dropdownData.productTypeList"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              emit-value
-              :label="$t('query_params.product_type')"
               map-options
               standout="bg-white text-black"
               rounded
@@ -499,20 +466,6 @@
             />
           </div>
 
-          <!-- 頁 -->
-          <div v-if="configs.usePagelog" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.page_log_list"
-              :options="dropdownData.pageLogList"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.stop_or_enable')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
           <!-- 停/啟用 -->
           <div v-if="configs.useStopOrEnable" :class="initialEveryColumnClass">
             <q-input
@@ -646,34 +599,35 @@
 </template>
 
 <script lang="ts" setup>
-  import { useQuasar } from "quasar"
   import { useCommon } from "@/hook/useCommon"
-  import { useQueryStore } from "@/stores"
-  import { storeToRefs } from "pinia"
-  import { equals } from "ramda"
-  import { PropType, defineProps, nextTick, onMounted, reactive, ref, watchEffect } from "vue"
-  import { useI18n } from "vue-i18n"
-  import { useRoute, useRouter } from "vue-router"
+import { useQueryStore } from "@/stores"
+import { storeToRefs } from "pinia"
+import { useQuasar } from "quasar"
+import { equals } from "ramda"
+import { PropType, defineProps, nextTick, onMounted, reactive, ref, watchEffect } from "vue"
+import { useI18n } from "vue-i18n"
+import { useRoute, useRouter } from "vue-router"
 
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
 
   import Pagination, {
-    IPaginationResults,
-    IPaginationSettings,
-    allowPerPageList
-  } from "@/components/query/pagination.vue"
-  import {
-    DATE_TYPE,
-    DEPOSIT_STATUS,
-    WITHDRAW_STATUS,
-    FROZEN_STATUS,
-    MEMBER_TAG_TYPE,
-    QUOTA_MODIFY_REASON,
-    QUOTA_TYPE,
-    SORT_BY,
-    STATUS,
-    PRODUCT_TYPE
-  } from "@/utils/constants"
+IPaginationResults,
+IPaginationSettings,
+allowPerPageList
+} from "@/components/query/pagination.vue"
+import {
+DATE_TYPE,
+DEPOSIT_STATUS,
+FROZEN_STATUS,
+MEMBER_TAG_TYPE,
+PAGE_LOG_LIST,
+PRODUCT_TYPE,
+QUOTA_MODIFY_REASON,
+QUOTA_TYPE,
+SORT_BY,
+STATUS,
+WITHDRAW_STATUS
+} from "@/utils/constants"
 
   const $q = useQuasar()
   const route = useRoute()
@@ -747,7 +701,7 @@
     useCurrency?: boolean
 
     /** 是否啟用「產品」 */
-    useProductName?: boolean
+    useProduct?: boolean
 
     /** 是否啟用「產品類型」 */
     useProductType?: boolean
@@ -800,12 +754,6 @@
     /** 是否啟用「代理端狀態」 */
     useAgentStatus?: boolean
 
-    /** 是否啟用「產品類別」 */
-    useProductType?: boolean
-
-    /** 是否啟用「產品」 */
-    useProduct?: boolean
-
     /** 是否啟用「遊戲名稱」 */
     useGameName?: boolean
   }
@@ -839,7 +787,7 @@
     name?: string
     phone?: string
     permission_level?: number
-    page_log_list?: string
+    page_log_list?: PAGE_LOG_LIST.Enums
     keyword?: string
     stop_or_enable?: number
     account_status?: string
@@ -848,8 +796,7 @@
     agent?: string
     frontend_status?: number
     agent_status?: number
-    product_type?: PRODUCT_TYPE.Enums
-    product?: string
+    product?: number
     gameName?: string
   }
 
@@ -877,7 +824,6 @@
   const queryForm = reactive<IQueryParams>({
     sort: "",
     sort_by: SORT_BY.Enums.ASC,
-    product_name: undefined,
     product_type: undefined,
     dateType: [],
     member_account: undefined,
@@ -904,7 +850,6 @@
     permission_level: undefined,
     page_log_list: undefined,
     keyword: undefined,
-    product_type: undefined,
     product: undefined,
     gameName: undefined
   })
@@ -920,14 +865,13 @@
     memberLevelList: [] as IDropdownItem<number>[],
     currencyList: [] as IDropdownItem<string>[],
     productNameList: [] as IDropdownItem<string>[],
-    productTypeList: [] as IDropdownItem<string>[],
     quotaTypeList: [] as IDropdownItem<number>[],
     quotaModifyReasonList: [] as IDropdownItem<number>[],
     memberTagTypeList: [] as IDropdownItem<number>[],
     permissionLevelList: [] as IDropdownItem<number>[],
-    pageLogList: [] as IDropdownItem<string>[],
-    productTypeList: [] as IDropdownItem<PRODUCT_TYPE.Enums>[],
-    productList: [] as IDropdownItem<string>[]
+    pageLogList: [] as IDropdownItem<PAGE_LOG_LIST.Enums>[],
+    productTypeList: [] as IDropdownItem<string>[],
+    productList: [] as IDropdownItem<number>[]
   })
 
   // 分頁資料
@@ -1094,12 +1038,8 @@
       queryForm.currency = undefined
     }
 
-    if (props.configs.useProductName) {
-      queryForm.product_name = undefined
-    }
-
-    if (props.configs.useProductType) {
-      queryForm.product_type = undefined
+    if (props.configs.useProduct) {
+      queryForm.product = undefined
     }
 
     if (props.configs.useQuotaType) {
@@ -1464,10 +1404,10 @@
 
     if (props.configs.usePagelog) {
       await store.getPageLogList()
-      store.pageLogList.forEach((level) => {
+      store.pageLogList.forEach((id) => {
         dropdownData.pageLogList.push({
-          label: level,
-          value: level
+          label: t((PAGE_LOG_LIST.I18nKeys as any)[id] || "common.unknow"),
+          value: id
         })
       })
       queryForm.page_log_list = dropdownData.pageLogList[0].value
@@ -1492,42 +1432,6 @@
       const { currency } = route.query
       if (typeof currency === "string" && dropdownData.currencyList.find((item) => item.value === currency)) {
         queryForm.currency = currency
-      }
-    }
-
-    if (props.configs.useProductName) {
-      await store.getProductNameList()
-      store.productNameList.forEach((label) => {
-        dropdownData.productNameList.push({
-          label: label,
-          value: label
-        })
-      })
-
-      const { product_name } = route.query
-      if (
-        typeof product_name === "string" &&
-        dropdownData.productNameList.find((item) => item.value === product_name)
-      ) {
-        queryForm.product_name = product_name
-      }
-    }
-
-    if (props.configs.useProductType) {
-      await store.getProductTypeList()
-      store.productTypeList.forEach((type) => {
-        dropdownData.productTypeList.push({
-          label: type,
-          value: type
-        })
-      })
-
-      const { product_type } = route.query
-      if (
-        typeof product_type === "string" &&
-        dropdownData.productTypeList.find((item) => item.value === product_type)
-      ) {
-        queryForm.product_type = product_type
       }
     }
 

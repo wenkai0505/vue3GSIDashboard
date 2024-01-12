@@ -74,16 +74,15 @@
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useDatePicker: true,
-    useCurrency: true,
-    useProductName: true,
-    useProductType: true,
-  })
-
+const queryConfigs = reactive<IQueryConfig>({
+  submitOnLoaded: true,
+  allowSameSubmit: true,
+  usePagination: true,
+  useDatePicker: true,
+  useCurrency: true,
+  useProduct: true,
+  useProductType: true,
+})
   const { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportList)
 
   const { genTimeFormat } = useCommon()
