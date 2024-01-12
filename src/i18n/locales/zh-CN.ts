@@ -1,5 +1,9 @@
 export default {
   "common": {
+    "agent": "代理帐号管理",
+    "general_agent": "总代帐号管理",
+    "money_report": "现金报表",
+    "user_report": "会员管理",
     "member_settings": "会员设定",
     "no_data": "查无资料",
     "unknow": "未知",
@@ -32,11 +36,19 @@ export default {
     "edit": "编辑",
     "normal": "正常",
     "maintenance": "维护中",
-    "save": "储存",
     "slot": "老虎机",
     "casino": "真人视讯",
     "sport": "体育",
-    "fishing": "捕鱼"
+    "fishing": "捕鱼",
+    "select_date": "选择日期",
+    "yesterday": "昨天",
+    "today": "今天",
+    "these_two_days": "这两日",
+    "these_three_days": "这三日",
+    "this_week": "本周",
+    "last_week": "上周",
+    "this_month": "本月",
+    "last_month": "上月"
   },
   "pagination": {
     "page": "页",
@@ -107,7 +119,13 @@ export default {
     "modify_detail": "异动明细",
     "download": "下载",
     "manual_deposit": "人工存款",
-    "manual_withdraw": "人工扣款"
+    "manual_withdraw": "人工扣款",
+    "batch_maintenance": "批次维护",
+    "batch_withdrawal": "批次撤销",
+    "save": "储存",
+    "batch_open": "批次开启",
+    "batch_close": "批次关闭",
+    "select_all": "全选"
   },
   "query_params": {
     "member_account": "会员帐号",
@@ -143,7 +161,9 @@ export default {
     "frontend_status": "前端状态",
     "agent_status": "代理端状态",
     "product": "产品",
-    "game_name": "游戏名称"
+    "game_name": "游戏名称",
+    "stop_or_enable": "停/启用",
+    "master_agent_name": "总代名称"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -367,5 +387,27 @@ export default {
   "settlement_type": {
     "un_settlement": "未结算",
     "settled": "已结算"
+  },
+  "error_msg": {
+    "date_type_is_required": "请至少选择一个时间类型"
+  },
+  "page_log_type": {
+    "general_agent_management": "总代帐号管理",
+    "agent_management": "代理帐号管理",
+    "cash_report": "现金报表",
+    "member_management": "会员管理"
+  },
+  "permission_level": {
+    "admin": "admin",
+    "custom_service": "客服",
+    "technical": "技術專員",
+    "custom_service_leader": "客服主管"
+  },
+  "announcement_type": {
+    "game_news": "游戏消息",
+    "event_news": "活动消息",
+    "system_line_class": "系统线路类",
+    "feature_updates": "功能更新",
+    "latest_news_from_general_agent": "总代最新消息"
   }
 };

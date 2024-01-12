@@ -1,5 +1,9 @@
 export default {
   "common": {
+    "agent": "代理帳號管理",
+    "general_agent": "總代帳號管理",
+    "money_report": "現金報表",
+    "user_report": "會員管理",
     "member_settings": "會員設定",
     "no_data": "查無資料",
     "unknow": "未知",
@@ -32,11 +36,19 @@ export default {
     "edit": "編輯",
     "normal": "正常",
     "maintenance": "維護中",
-    "save": "儲存",
     "slot": "老虎機",
     "casino": "真人視訊",
     "sport": "體育",
-    "fishing": "捕魚"
+    "fishing": "捕魚",
+    "select_date": "選擇日期",
+    "yesterday": "昨天",
+    "today": "今天",
+    "these_two_days": "這兩日",
+    "these_three_days": "這三日",
+    "this_week": "本周",
+    "last_week": "上周",
+    "this_month": "本月",
+    "last_month": "上月"
   },
   "pagination": {
     "page": "頁",
@@ -107,7 +119,13 @@ export default {
     "modify_detail": "異動明細",
     "download": "下載",
     "manual_deposit": "人工存款",
-    "manual_withdraw": "人工扣款"
+    "manual_withdraw": "人工扣款",
+    "batch_maintenance": "批次維護",
+    "batch_withdrawal": "批次撤銷",
+    "save": "儲存",
+    "batch_open": "批次開啟",
+    "batch_close": "批次關閉",
+    "select_all": "全選"
   },
   "query_params": {
     "member_account": "會員帳號",
@@ -143,7 +161,9 @@ export default {
     "frontend_status": "前端狀態",
     "agent_status": "代理端狀態",
     "product": "產品",
-    "game_name": "遊戲名稱"
+    "game_name": "遊戲名稱",
+    "stop_or_enable": "停/啟用",
+    "master_agent_name": "總代名稱"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -367,5 +387,27 @@ export default {
   "settlement_type": {
     "un_settlement": "未結算",
     "settled": "已結算"
+  },
+  "error_msg": {
+    "date_type_is_required": "請至少選擇一個時間類型"
+  },
+  "page_log_type": {
+    "general_agent_management": "總代帳號管理",
+    "agent_management": "代理帳號管理",
+    "cash_report": "現金報表",
+    "member_management": "會員管理"
+  },
+  "permission_level": {
+    "admin": "admin",
+    "custom_service": "客服",
+    "technical": "技術專員",
+    "custom_service_leader": "客服主管"
+  },
+  "announcement_type": {
+    "game_news": "遊戲消息",
+    "event_news": "活動消息",
+    "system_line_class": "系統線路類",
+    "feature_updates": "功能更新",
+    "latest_news_from_general_agent": "總代最新消息"
   }
 };

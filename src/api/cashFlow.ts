@@ -1,0 +1,51 @@
+import AdminRequest from "../utils/adminRequest"
+import type * as Request from "@/api/request.type"
+import type * as Response from "@/api/response.type"
+
+export const getCashFlowList = async (params: Request.GetCashFlowList) => {
+  const { id, page, perPage } = params
+
+  let fakeList: Response.GetCashFlowList = [
+    {
+      id: 10,
+      name: 'Bigpayz Internet Banking',
+      method: 1,
+      currency: 0,
+      service: '存款/出款',
+      count: 0,
+      status: 0
+    },
+    {
+      id: 10,
+      name: 'A+pay',
+      method: 1,
+      currency: 0,
+      service: '存款/出款',
+      count: 10,
+      status: 1
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetCashFlowList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id.includes(id))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
