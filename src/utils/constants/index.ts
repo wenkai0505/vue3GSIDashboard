@@ -15,4 +15,5 @@ export * as SETTLEMENT_TYPE from "@/utils/constants/settlementType"
 export * as SORT_BY from "@/utils/constants/sortBy"
 export * as STATUS from "@/utils/constants/status"
 export * as WITHDRAW_STATUS from "@/utils/constants/withdrawStatus"
+export * as ANNOUNCEMENT_TYPE from "@/utils/constants/announcementType"
 

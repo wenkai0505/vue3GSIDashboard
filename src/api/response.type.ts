@@ -354,3 +354,27 @@ export type userReportItem = {
 }
 
 export type GetUserReportList = userReportItem[]
+
+export type announcementItem = {
+  id: number
+  type: number
+  object: string
+  title: string
+  content: string
+  time: number
+  enable_disable: number
+}
+
+export type GetAnnouncementList = announcementItem[]
+
+export type cashFlowItem = {
+  id: number
+  name: string
+  method: number
+  currency: number
+  service: string
+  count: number
+  status: number
+}
+
+export type GetCashFlowList = cashFlowItem[]

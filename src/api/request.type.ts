@@ -304,3 +304,29 @@ export type GetUserReportList = BaseRequest & {
   total_withdrawal_amount: string
   total_entry_exit: string
 }
+
+export type GetAnnouncementList = BaseRequest & {
+  id: number
+  type: number
+  object: string
+  title: string
+  content: string
+  time: number
+  enable_disable: number
+  page: number
+  perPage: number
+}
+
+export type cashFlowItem = {
+  id: number
+  name: string
+  method: number
+  currency: number
+  service: string
+  count: number
+  status: number
+  page: number
+  perPage: number
+}
+
+export type GetCashFlowList = cashFlowItem[]
