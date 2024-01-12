@@ -16,12 +16,12 @@
         mapData: ref(""),
 
         initMap() {
-          this.mapData = new google.maps.Map(document.getElementById("myMap"), {
+          this.mapData = new google!.maps.Map(document.getElementById("myMap"), {
             center: { lat: 42.345573, lng: -71.098326 },
             zoom: 7
           })
 
-          let pano = new google.maps.StreetViewPanorama(document.getElementById("pano"), {
+          let pano = new google!.maps.StreetViewPanorama(document.getElementById("pano"), {
             position: { lat: 42.345573, lng: -71.098326 },
             pov: {
               heading: 34,

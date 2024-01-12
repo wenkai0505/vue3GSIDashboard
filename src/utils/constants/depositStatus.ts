@@ -4,7 +4,6 @@ export enum Enums {
 
   /** 一般入款 */
   Normal = 1
-
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {

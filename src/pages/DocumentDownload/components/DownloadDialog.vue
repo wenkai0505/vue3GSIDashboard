@@ -3,7 +3,7 @@
     <q-card style="max-width: 2000px" class="no-shadow" bordered>
       <q-form>
         <q-card-section class="flex justify-end items-center">
-          <q-btn v-close-popup icon="close" color="black" flat round />
+          <q-btn v-close-popup="-1" icon="close" color="black" flat round />
         </q-card-section>
       </q-form>
       <q-card-section class="flex justify-between items-center">

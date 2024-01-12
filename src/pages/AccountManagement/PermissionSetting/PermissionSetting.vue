@@ -154,10 +154,10 @@
     isOpen.value = true
   }
 
-  function onDownload(row: GetAdminAccount) {
+  function onDownload(row: GetAdminAccountPermission) {
     console.log(row)
   }
-  function onAction(item: GetAdminAccount) {
+  function onAction(item: GetAdminAccountPermission) {
     console.log(item)
   }
   function onAdd() {

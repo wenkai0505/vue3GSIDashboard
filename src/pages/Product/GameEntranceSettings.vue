@@ -92,14 +92,14 @@
     useGameName: true
   })
 
-  let { search, tableData, totalSize } = useSearch(getProductGameSetting)
+  const { search, tableData, totalSize } = useSearch(getProductGameSetting)
   const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetProductGameSetting) {
     await search(queryForm)
   }
 
-  let tableColumn: QTableProps["columns"] = [
+  const tableColumn: QTableProps["columns"] = [
     {
       name: "product_type",
       label: t("table_header.product_type"),
@@ -158,16 +158,6 @@
   }*/
   function handleOpenDialog() {
     console.log("handleOpenDialog")
-    isOpen.value = true
-  }
-
-  function onDownload(row: GetAdminAccount) {
-    console.log(row)
-  }
-  function onAction(item: GetAdminAccount) {
-    console.log(item)
-  }
-  function onAdd() {
     isOpen.value = true
   }
 </script>

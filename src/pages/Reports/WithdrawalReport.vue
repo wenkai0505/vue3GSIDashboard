@@ -101,7 +101,7 @@
     useMemberTagType: true
   })
 
-  let { search, tableData, totalSize, tableTotal } = useSearch(getWithdrawalReportList)
+  const { search, tableData, totalSize, tableTotal } = useSearch(getWithdrawalReportList)
 
   const { genTimeFormat } = useCommon()
 

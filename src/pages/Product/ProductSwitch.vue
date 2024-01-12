@@ -94,7 +94,7 @@
     useProduct: true
   })
 
-  let { search, tableData, totalSize } = useSearch(getProductSwitch)
+  const { search, tableData, totalSize } = useSearch(getProductSwitch)
   const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetProductSwitch) {

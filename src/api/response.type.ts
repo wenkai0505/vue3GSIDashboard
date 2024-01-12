@@ -7,7 +7,7 @@ export type BaseResponse<T> = {
     offset: number
     total: number
   }
-  total?: {}
+  total?: unknown
 }
 
 export type MemberItem = {

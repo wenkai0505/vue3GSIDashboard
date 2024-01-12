@@ -97,7 +97,7 @@
     useCurrency: true
   })
 
-  let { search, tableData, totalSize, tableTotal } = useSearch(getBetReportList)
+  const { search, tableData, totalSize, tableTotal } = useSearch(getBetReportList)
 
   const { genTimeFormat } = useCommon()
 

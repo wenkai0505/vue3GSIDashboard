@@ -174,7 +174,7 @@ export const getMemberList = async (params: Request.GetMemberList) => {
 export const getMemberLevelSettings = async (params: Request.GetMemberLevelSettings) => {
   const { page, perPage } = params
 
-  let fakeList: Response.GetMemberLevelSetings = [
+  const fakeList: Response.GetMemberLevelSetings = [
     {
       type: MEMBER_LEVEL.Enums.Initial,
       level_name: "一般會員",
@@ -368,7 +368,7 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
 export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistory) => {
   const { page, perPage } = params
 
-  let fakeList: Response.GetMemberLevelHistory = [
+  const fakeList: Response.GetMemberLevelHistory = [
     {
       id: 10,
       modify_date: 1692417720000,
@@ -450,7 +450,7 @@ export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistor
 export const getMemberLevelRewardDetail = async (params: Request.GetMemberLevelRewardDetail) => {
   const { page, perPage } = params
 
-  let fakeList: Response.GetMemberLevelRewardDetail = [
+  const fakeList: Response.GetMemberLevelRewardDetail = [
     {
       id: 10,
       settle_cycle_start: 1685548800000,
@@ -516,7 +516,7 @@ export const getMemberLevelRewardDetail = async (params: Request.GetMemberLevelR
 export const getMemberQuota = async (params: Request.GetMemberQuota) => {
   const { page, perPage } = params
 
-  let fakeList: Response.GetMemberQuota = [
+  const fakeList: Response.GetMemberQuota = [
     {
       id: 10,
       order_number: "2023080810052",
@@ -594,7 +594,7 @@ export const getMemberQuota = async (params: Request.GetMemberQuota) => {
 export const getMemberTagList = async (params: Request.GetMemberTagList) => {
   const { page, perPage } = params
 
-  let fakeList: Response.GetMemberTagList = [
+  const fakeList: Response.GetMemberTagList = [
     {
       id: 1,
       member_tag_type: MEMBER_TAG_TYPE.Enums.Deposit,

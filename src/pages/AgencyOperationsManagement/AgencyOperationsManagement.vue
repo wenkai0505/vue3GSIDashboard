@@ -145,7 +145,7 @@
   ]
 
   // Then use the interface to define hoverStates
-  const hoverStates = ref<HoverStates>({})
+  const hoverStates = ref({})
 
   // Inside the init function or where you fetch the table data
   const initHoverStates = (rows: any[]) => {

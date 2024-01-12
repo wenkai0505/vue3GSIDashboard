@@ -82,7 +82,7 @@
     customDateTimeLabelI18nKey: "common.modify_date"
   })
 
-  let { search, tableData, totalSize } = useSearch(getMemberLevelHistory)
+  const { search, tableData, totalSize } = useSearch(getMemberLevelHistory)
 
   async function onSubmit(queryForm: GetMemberLevelHistory) {
     await search(queryForm)

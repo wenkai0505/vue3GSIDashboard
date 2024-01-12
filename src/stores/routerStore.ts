@@ -1,6 +1,6 @@
-import { defineStore } from 'pinia';
-import { useRouter } from 'vue-router';
-import { reactive } from 'vue'
+import { defineStore } from "pinia"
+import { useRouter } from "vue-router"
+import { reactive } from "vue"
 
 const router = useRouter()
 
@@ -11,10 +11,10 @@ interface stateType {
   name: string
 }
 
-export const useRouterStore = defineStore('routerData', () => {
+export const useRouterStore = defineStore("routerData", () => {
   const routeData: stateType = reactive({
-    path: '/',
-    name: '首頁'
+    path: "/",
+    name: "首頁"
   })
 
   const go = () => {

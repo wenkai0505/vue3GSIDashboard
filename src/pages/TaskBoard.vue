@@ -405,7 +405,7 @@
 
   import { defineComponent } from "vue"
 
-  let planned_task = [
+  const planned_task = [
     {
       title: "Buy milk",
       label: "15 mins",
@@ -444,7 +444,7 @@
       description: "Transfer to bank account"
     }
   ]
-  let wip_task = [
+  const wip_task = [
     {
       title: "Clean House",
       label: "30 mins",
@@ -474,7 +474,7 @@
       description: "Completed 10km on cycle"
     }
   ]
-  let blocked_task = [
+  const blocked_task = [
     {
       title: "Morning Jog",
       label: "30 mins",
@@ -482,7 +482,7 @@
       description: "Track using fitbit"
     }
   ]
-  let completed_task = [
+  const completed_task = [
     {
       title: "Practice Meditation",
       label: "15 mins",

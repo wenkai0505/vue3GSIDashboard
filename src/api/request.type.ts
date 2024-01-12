@@ -11,7 +11,7 @@ export type GetMemberList = BaseRequest & {
   perPage: number
 }
 
-export type GetMemberLevelSettings = BaseRequest & {}
+export type GetMemberLevelSettings = BaseRequest
 
 export type GetDepositAndWithdrawalList = BaseRequest & {
   member_account?: string

@@ -3,7 +3,7 @@ import { io } from "socket.io-client"
 import { useStore } from "@/store"
 
 export function useSocket() {
-  let store = useStore()
+  const store = useStore()
   const userData = (store.state as any).userModule.userData
 
   const state = reactive({

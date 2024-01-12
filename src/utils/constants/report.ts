@@ -20,5 +20,5 @@ export const CurrencyKeys: Record<Currency_Enums, string> = {
 export const WalletKeys: Record<Wallet_Enums, string> = {
   [Wallet_Enums.ELECTRONUC_WALLET]: "report_type.electronic_wallet",
   [Wallet_Enums.APPLE_PAY]: "report_type.apple_pay",
-  [Wallet_Enums.MONEY_TRANSFER]: "report_type.money_transfer",
+  [Wallet_Enums.MONEY_TRANSFER]: "report_type.money_transfer"
 }

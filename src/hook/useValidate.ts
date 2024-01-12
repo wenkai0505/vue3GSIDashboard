@@ -38,7 +38,7 @@ export function useValidate() {
     }
   }
 
-  let v$: any = useVuelidate()
+  const v$: any = useVuelidate()
 
   return {
     rules,

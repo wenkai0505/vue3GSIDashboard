@@ -85,7 +85,7 @@
     useMemberTagType: true
   })
 
-  let { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportList)
+  const { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportList)
 
   const { genTimeFormat } = useCommon()
 

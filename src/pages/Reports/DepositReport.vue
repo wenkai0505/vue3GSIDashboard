@@ -103,7 +103,7 @@
     useDepositStatus: true
   })
 
-  let { search, tableData, totalSize, tableTotal } = useSearch(getDepositReportList)
+  const { search, tableData, totalSize, tableTotal } = useSearch(getDepositReportList)
 
   const { genTimeFormat } = useCommon()
 

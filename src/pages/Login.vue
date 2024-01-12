@@ -62,9 +62,9 @@
       const usernameRef = ref(null)
       const passwordRef = ref(null)
 
-      let router = useRouter()
-      let loading = ref(false)
-      let loginData = reactive({
+      const router = useRouter()
+      const loading = ref(false)
+      const loginData = reactive({
         agent_code: "admin",
         username: "",
         password: ""

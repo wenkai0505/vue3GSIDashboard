@@ -10,7 +10,7 @@
     "format": "prettier --write \"**/*.{js,ts,vue,scss,html,md,json}\" --ignore-path .gitignore",
     "test": "echo \"No test specified\" && exit 0",
     "dev": "set VITE_MODE=generalAgent&& quasar dev",
-    "lint:eslint": "eslint {library,mock,src}/**/*.{js,vue} --max-warnings=0",
+    "lint:eslint": "eslint src/**/*.{ts,js,vue} --max-warnings=0",
     "ts-check": "vue-tsc --noEmit --skipLibCheck > ts-check-error.txt",
     "build:testing": "set VITE_MODE=admin&& quasar build",
     "build:agent": "set VITE_MODE=agent&& quasar build",

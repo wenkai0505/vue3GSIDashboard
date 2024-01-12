@@ -7,16 +7,20 @@ import { tabLabelFormatter } from "@/utils/site"
 export function useGoRouter() {
   // 使用Vue.config.globalProperties實例上的方法在proxy裡面可以找到
   // 因此可以解決this.$Message 諸如此類問題
-  let { proxy }: any = getCurrentInstance()
-  let store = useStore()
-  let router = useRouter()
-  let tabData = reactive(store.state.tabData)
+  const { proxy }: any = getCurrentInstance()
+  const store = useStore()
+  const router = useRouter()
+  const tabData = reactive(store.state.tabData)
 
   const addTab = (event: Event, item: any) => {
     const tabInfo = item
     store.commit("SET_ACTIVE_TAB", tabInfo.name)
-    if (!tabInfo.isMenu) store.commit("SET_ACTIVE_TABINFO", item.params ? item.params : {})
-    if (tabData.find((tab: any) => tab.name === tabInfo.name)) return
+    if (!tabInfo.isMenu) {
+      store.commit("SET_ACTIVE_TABINFO", item.params ? item.params : {})
+    }
+    if (tabData.find((tab: any) => tab.name === tabInfo.name)) {
+      return
+    }
 
     store.commit("SET_TAB", {
       name: tabInfo.name,
@@ -50,8 +54,11 @@ export function useGoRouter() {
 
   const goRouter = (e: any = null, item: any) => {
     addTab(e, item)
-    if (item.isMenu) router.push({ name: item.link })
-    else router.push({ name: item.link, params: item.params })
+    if (item.isMenu) {
+      router.push({ name: item.link })
+    } else {
+      router.push({ name: item.link, params: item.params })
+    }
   }
 
   const goLogin = async () => {
@@ -60,7 +67,7 @@ export function useGoRouter() {
       localStorage.removeItem("tabData")
       localStorage.removeItem("userData")
       router.push({ name: "Login" })
-      proxy.$Message["success"]({
+      proxy.$Message.success({
         background: true,
         content: "登出成功"
       })
