@@ -3,21 +3,21 @@
 <template>
   <div class="q-pa-md">
     <table-shared
-      :isAddbutton="true"
+      :is-addbutton="true"
       :loading="loading"
-      :searchColumn="searchColumn"
-      :tableData="tableData"
-      :tableColumn="tableColumn"
+      :search-column="searchColumn"
+      :table-data="tableData"
+      :table-column="tableColumn"
       :page="currentPage"
-      :pageSize="currentPageSize"
-      :totalSize="totalSize"
-      :isMultiselect="false"
+      :page-size="currentPageSize"
+      :total-size="totalSize"
+      :is-multiselect="false"
       @update:page="currentPage = $event"
-      @update:pageSize="currentPageSize = $event"
+      @update:page-size="currentPageSize = $event"
       @update:selected="handleSelectedRows"
       @open:dialog="openActionDialog"
     >
-      <template v-slot:body-cell-action="props">
+      <template #body-cell-action="props">
         <q-td :props="props">
           <div class="action-area">
             <q-btn flat round icon="edit" size="sm" @click="handleEdit(tableData)">
@@ -30,7 +30,7 @@
 
     <dialog-shared v-model="isOpen" :title="$t('table_header.add_edit_account')">
       <template #body>
-        <form-shared :dialogForm="dialogForm">
+        <form-shared :dialog-form="dialogForm">
           <template #activeDisabled="{ item }">
             <q-toggle v-model="item.value" color="green" />
           </template>
@@ -140,7 +140,13 @@
       const tableColumn = computed((): TableColumn[] => [
         { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
         { name: "Type", label: t("table_header.type"), field: "Type", sortable: true, align: "left" },
-        { name: "Object", label: t("table_header.announcement_target"), field: "Object", sortable: true, align: "left" },
+        {
+          name: "Object",
+          label: t("table_header.announcement_target"),
+          field: "Object",
+          sortable: true,
+          align: "left"
+        },
         { name: "Title", label: t("table_header.title"), field: "Title", sortable: false, align: "center" },
         { name: "Content", label: t("table_header.content"), field: "Content", sortable: false, align: "center" },
         {

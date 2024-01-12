@@ -2,7 +2,7 @@
   <q-page class="q-pa-sm bg-white">
     <q-resize-observer @resize="onResize" />
 
-    <div class="row" v-if="!$q.screen.lt.sm">
+    <div v-if="!$q.screen.lt.sm" class="row">
       <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
         <q-card class="no-shadow" bordered>
           <q-tab-panels v-model="tab" animated class="bg-white">
@@ -13,8 +13,8 @@
             >
               <q-list class="">
                 <q-item-label class="text-center q-pa-sm">
-                  <q-input dense rounded outlined v-model="search">
-                    <template v-slot:append>
+                  <q-input v-model="search" dense rounded outlined>
+                    <template #append>
                       <q-icon name="search" />
                     </template>
                   </q-input>
@@ -22,11 +22,7 @@
                 <q-item-label header class="text-center">{{ contacts_list.length }} CONTACTS</q-item-label>
 
                 <span v-for="(contact, index) in contacts_list" :key="index" @click="selected_contact = contact">
-                  <contact-item
-                    :avatar="contact.avatar"
-                    :name="contact.name"
-                    :position="contact.position"
-                  ></contact-item>
+                  <contact-item :avatar="contact.avatar" :name="contact.name" :position="contact.position" />
                 </span>
               </q-list>
             </q-tab-panel>
@@ -34,8 +30,8 @@
             <q-tab-panel name="favorites" class="q-pa-none" :style="{ height: size['height'] - 80 + 'px !important' }">
               <q-list class="">
                 <q-item-label class="text-center q-pa-sm">
-                  <q-input dense rounded outlined v-model="search">
-                    <template v-slot:append>
+                  <q-input v-model="search" dense rounded outlined>
+                    <template #append>
                       <q-icon name="search" />
                     </template>
                   </q-input>
@@ -43,19 +39,15 @@
                 <q-item-label header class="text-center">{{ favorites_list.length }} Favorites</q-item-label>
 
                 <span v-for="(favorite, index) in favorites_list" :key="index" @click="selected_contact = favorite">
-                  <contact-item
-                    :avatar="favorite.avatar"
-                    :name="favorite.name"
-                    :position="favorite.position"
-                  ></contact-item>
+                  <contact-item :avatar="favorite.avatar" :name="favorite.name" :position="favorite.position" />
                 </span>
               </q-list>
             </q-tab-panel>
           </q-tab-panels>
 
           <q-tabs v-model="tab" dense class="bg-grey-3" align="justify">
-            <q-tab name="all" icon="person" class="text-capitalize" label="All"></q-tab>
-            <q-tab name="favorites" icon="star" class="text-capitalize" label="Favorites"></q-tab>
+            <q-tab name="all" icon="person" class="text-capitalize" label="All" />
+            <q-tab name="favorites" icon="star" class="text-capitalize" label="Favorites" />
           </q-tabs>
         </q-card>
       </div>
@@ -79,20 +71,20 @@
 
             <q-space />
 
-            <q-btn round flat icon="star_outline" color="yellow"> </q-btn>
+            <q-btn round flat icon="star_outline" color="yellow" />
             <q-btn round flat icon="edit" />
           </q-toolbar>
-          <q-separator></q-separator>
+          <q-separator />
 
           <div v-for="(detail, detail_index) in detail_list" :key="detail_index">
             <contact-detail-item
               :icon="detail.icon"
-              :text_color="detail.text_color"
+              :text-color="detail.text_color"
               :value="selected_contact[detail['field']]"
               :label="detail.label"
-            ></contact-detail-item>
+            />
 
-            <q-separator inset="item" v-if="detail_index != detail_list.length - 1"></q-separator>
+            <q-separator v-if="detail_index != detail_list.length - 1" inset="item" />
           </div>
         </q-card>
       </div>
@@ -108,8 +100,8 @@
           >
             <q-list class="">
               <q-item-label class="text-center q-pa-sm">
-                <q-input dense rounded outlined v-model="search">
-                  <template v-slot:append>
+                <q-input v-model="search" dense rounded outlined>
+                  <template #append>
                     <q-icon name="search" />
                   </template>
                 </q-input>
@@ -117,7 +109,7 @@
               <q-item-label header class="text-center">{{ contacts_list.length }} CONTACTS</q-item-label>
 
               <span v-for="(contact, index) in contacts_list" :key="index" @click="selected_contact = contact">
-                <contact-item :avatar="contact.avatar" :name="contact.name" :position="contact.position"></contact-item>
+                <contact-item :avatar="contact.avatar" :name="contact.name" :position="contact.position" />
               </span>
             </q-list>
           </q-tab-panel>
@@ -125,8 +117,8 @@
           <q-tab-panel name="favorites" class="q-pa-none" :style="{ height: size['height'] - 80 + 'px !important' }">
             <q-list class="">
               <q-item-label class="text-center q-pa-sm">
-                <q-input dense rounded outlined v-model="search">
-                  <template v-slot:append>
+                <q-input v-model="search" dense rounded outlined>
+                  <template #append>
                     <q-icon name="search" />
                   </template>
                 </q-input>
@@ -134,18 +126,14 @@
               <q-item-label header class="text-center">{{ favorites_list.length }} Favorites</q-item-label>
 
               <span v-for="(favorite, index) in favorites_list" :key="index" @click="selected_contact = favorite">
-                <contact-item
-                  :avatar="favorite.avatar"
-                  :name="favorite.name"
-                  :position="favorite.position"
-                ></contact-item>
+                <contact-item :avatar="favorite.avatar" :name="favorite.name" :position="favorite.position" />
               </span>
             </q-list>
           </q-tab-panel>
         </q-tab-panels>
         <q-tabs v-model="tab" dense class="bg-grey-3" align="justify">
-          <q-tab name="all" icon="person" class="text-capitalize" label="All"></q-tab>
-          <q-tab name="favorites" icon="star" class="text-capitalize" label="Favorites"></q-tab>
+          <q-tab name="all" icon="person" class="text-capitalize" label="All" />
+          <q-tab name="favorites" icon="star" class="text-capitalize" label="Favorites" />
         </q-tabs>
       </div>
       <transition v-else appear enter-active-class="animated bounceInRight">
@@ -168,21 +156,21 @@
 
             <q-space />
 
-            <q-btn round flat icon="star_outline" color="yellow"> </q-btn>
+            <q-btn round flat icon="star_outline" color="yellow" />
             <q-btn round flat icon="edit" />
             <q-btn round flat icon="keyboard_backspace" @click="selected_contact = {}" />
           </q-toolbar>
-          <q-separator></q-separator>
+          <q-separator />
 
           <div v-for="(detail, detail_index) in detail_list" :key="detail_index">
             <contact-detail-item
               :icon="detail.icon"
-              :text_color="detail.text_color"
+              :text-color="detail.text_color"
               :value="selected_contact[detail['field']]"
               :label="detail.label"
-            ></contact-detail-item>
+            />
 
-            <q-separator inset="item" v-if="detail_index != detail_list.length - 1"></q-separator>
+            <q-separator v-if="detail_index != detail_list.length - 1" inset="item" />
           </div>
         </q-card>
       </transition>
@@ -329,7 +317,7 @@
   ]
 
   export default defineComponent({
-    name: "contact-page",
+    name: "ContactPage",
     components: {
       ContactDetailItem: defineAsyncComponent(() => import("components/ContactDetailItem.vue")),
       ContactItem: defineAsyncComponent(() => import("components/ContactItem.vue"))

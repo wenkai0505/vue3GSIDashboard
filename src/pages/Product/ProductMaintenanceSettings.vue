@@ -4,6 +4,7 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <q-table
+          v-model:selected="selected"
           square
           hide-pagination
           :rows-per-page-options="[0]"
@@ -12,15 +13,14 @@
           row-key="id"
           table-header-class="bg-success"
           selection="multiple"
-          v-model:selected="selected"
         >
-          <template v-slot:body-cell-status="props">
+          <template #body-cell-status="props">
             <q-td :props="props">
               <span v-if="props.row.status == 1">{{ $t("common.normal") }}</span>
               <span v-else>{{ $t("common.maintenance") }}</span>
             </q-td>
           </template>
-          <template v-slot:body-cell-maintainence_period="props">
+          <template #body-cell-maintainence_period="props">
             <q-td :props="props">
               <div class="date-row">
                 <div style="padding: 5px 10px">
@@ -34,7 +34,7 @@
             </q-td>
           </template>
 
-          <template v-slot:body-cell-actions="props">
+          <template #body-cell-actions="props">
             <q-td :props="props">
               <div class="q-gutter-sm">
                 <q-btn color="red">{{ $t("table_header.maintenance_now") }}</q-btn>

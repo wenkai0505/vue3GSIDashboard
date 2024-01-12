@@ -6,9 +6,15 @@
       </q-btn>
     </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
-        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
-          row-key="id">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          row-key="id"
+        >
           <template #body="props">
             <q-tr>
               <q-td key="deposit_number" :props="props">
@@ -72,157 +78,156 @@
 </template>
 
 <script lang="ts" setup>
-import { QTableProps } from "quasar"
-import { reactive } from "vue"
-import { useI18n } from "vue-i18n"
+  import { QTableProps } from "quasar"
+  import { reactive } from "vue"
+  import { useI18n } from "vue-i18n"
 
-import { getDepositReportList } from "@/api/report"
-import type { GetDepositReportList } from "@/api/request.type"
-import query, { IQueryConfig } from "@/components/query/common.vue"
-import { useCommon } from "@/hook/useCommon"
-import { useSearch } from "@/hook/useSearch"
-import { REPORT_TYPE } from "@/utils/constants"
-import { useDialog } from "src/hook/useDialog"
-const { isOpen, openDialog } = useDialog()
-const { t } = useI18n()
+  import { getDepositReportList } from "@/api/report"
+  import type { GetDepositReportList } from "@/api/request.type"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { REPORT_TYPE } from "@/utils/constants"
+  import { useDialog } from "src/hook/useDialog"
+  const { isOpen, openDialog } = useDialog()
+  const { t } = useI18n()
 
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useDatePicker: true,
+    useMemberAccount: true,
+    useCurrency: true,
+    useTradeNumber: true,
+    useDepositStatus: true
+  })
 
-const queryConfigs = reactive<IQueryConfig>({
-  submitOnLoaded: true,
-  allowSameSubmit: true,
-  usePagination: true,
-  useDatePicker: true,
-  useMemberAccount: true,
-  useCurrency: true,
-  useTradeNumber: true,
-  useDepositStatus: true
-})
+  let { search, tableData, totalSize, tableTotal } = useSearch(getDepositReportList)
 
-let { search, tableData, totalSize, tableTotal } = useSearch(getDepositReportList)
+  const { genTimeFormat } = useCommon()
 
-const { genTimeFormat } = useCommon()
-
-async function onSubmit(queryForm: GetDepositReportList) {
-  await search(queryForm)
-}
-
-const tableColumn: QTableProps["columns"] = [
-  {
-    name: "deposit_number",
-    label: t("table_header.deposit_number"),
-    field: "deposit_number",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "agent_account",
-    label: t("table_header.agent_account"),
-    field: "agent_account",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "agent_name",
-    label: t("table_header.agent_name"),
-    field: "agent_name",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "member_account",
-    label: t("table_header.member_account"),
-    field: "member_account",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "date",
-    label: t("table_header.application_time"),
-    field: "date",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "currency",
-    label: t("table_header.currency"),
-    field: "currency",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "payment_provider",
-    label: t("table_header.payment_provider"),
-    field: "payment_provider",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "fund_method",
-    label: t("table_header.fund_method"),
-    field: "fund_method",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "deposit_currency",
-    label: t("table_header.deposit_currency"),
-    field: "deposit_currency",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "expense_deductions",
-    label: t("table_header.expense_deductions"),
-    field: "expense_deductions",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "discount",
-    label: t("table_header.discount"),
-    field: "discount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "audit",
-    label: t("table_header.audit"),
-    field: "audit",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "actual_deposit",
-    label: t("table_header.actual_deposit"),
-    field: "actual_deposit",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "save_status",
-    label: t("table_header.save_status"),
-    field: "save_status",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "approval_time",
-    label: t("table_header.approval_time"),
-    field: "approval_time",
-    sortable: false,
-    align: "center"
+  async function onSubmit(queryForm: GetDepositReportList) {
+    await search(queryForm)
   }
-]
 
-function onExport() {
-  console.log("onExport")
-}
+  const tableColumn: QTableProps["columns"] = [
+    {
+      name: "deposit_number",
+      label: t("table_header.deposit_number"),
+      field: "deposit_number",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "agent_account",
+      label: t("table_header.agent_account"),
+      field: "agent_account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "agent_name",
+      label: t("table_header.agent_name"),
+      field: "agent_name",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "member_account",
+      label: t("table_header.member_account"),
+      field: "member_account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "date",
+      label: t("table_header.application_time"),
+      field: "date",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "currency",
+      label: t("table_header.currency"),
+      field: "currency",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "payment_provider",
+      label: t("table_header.payment_provider"),
+      field: "payment_provider",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "fund_method",
+      label: t("table_header.fund_method"),
+      field: "fund_method",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "deposit_currency",
+      label: t("table_header.deposit_currency"),
+      field: "deposit_currency",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "expense_deductions",
+      label: t("table_header.expense_deductions"),
+      field: "expense_deductions",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "discount",
+      label: t("table_header.discount"),
+      field: "discount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "audit",
+      label: t("table_header.audit"),
+      field: "audit",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actual_deposit",
+      label: t("table_header.actual_deposit"),
+      field: "actual_deposit",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "save_status",
+      label: t("table_header.save_status"),
+      field: "save_status",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "approval_time",
+      label: t("table_header.approval_time"),
+      field: "approval_time",
+      sortable: false,
+      align: "center"
+    }
+  ]
+
+  function onExport() {
+    console.log("onExport")
+  }
 </script>
 
 <style lang="scss" scoped>
-.button-area {
-  span {
-    padding-top: 0.2rem;
+  .button-area {
+    span {
+      padding-top: 0.2rem;
+    }
   }
-}
 </style>

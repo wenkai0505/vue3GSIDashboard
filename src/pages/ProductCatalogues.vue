@@ -3,8 +3,8 @@
     <div>
       <q-card class="no-border no-shadow bg-transparent">
         <q-card-section class="q-pa-sm">
-          <q-input rounded v-model="search" outlined placeholder="Search Product">
-            <template v-slot:append>
+          <q-input v-model="search" rounded outlined placeholder="Search Product">
+            <template #append>
               <q-icon v-if="search === ''" name="search" />
               <q-icon v-else name="clear" class="cursor-pointer" @click="search = ''" />
             </template>
@@ -13,8 +13,8 @@
       </q-card>
     </div>
     <div class="row q-col-gutter-sm">
-      <div class="col-md-4 col-lg-4 col-sm-12 col-xs-12" v-for="(item, item_index) in data">
-        <card-product :data="item"></card-product>
+      <div v-for="(item, key) in data" :key="key" class="col-md-4 col-lg-4 col-sm-12 col-xs-12">
+        <card-product :data="item" />
       </div>
     </div>
   </q-page>

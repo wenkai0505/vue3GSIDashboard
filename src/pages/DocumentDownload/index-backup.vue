@@ -3,21 +3,21 @@
 <template>
   <div>
     <table-shared
-      :isAddbutton="true"
+      :is-addbutton="true"
       :loading="loading"
-      :searchColumn="searchColumn"
-      :tableData="tableData"
-      :tableColumn="tableColumn"
+      :search-column="searchColumn"
+      :table-data="tableData"
+      :table-column="tableColumn"
       :page="currentPage"
-      :pageSize="currentPageSize"
-      :totalSize="totalSize"
-      :isMultiselect="false"
+      :page-size="currentPageSize"
+      :total-size="totalSize"
+      :is-multiselect="false"
       @update:page="currentPage = $event"
-      @update:pageSize="currentPageSize = $event"
+      @update:page-size="currentPageSize = $event"
       @update:selected="handleSelectedRows"
       @open:dialog="openActionDialog"
     >
-      <template v-slot:body-cell-action="props">
+      <template #body-cell-action="props">
         <q-td :props="props">
           <div class="action-area">
             <!-- <q-item-section>

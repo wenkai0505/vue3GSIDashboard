@@ -6,8 +6,8 @@
           <div class="label q-mb-xs">{{ item.label }}</div>
           <q-input
             v-if="item.inputType === 'input'"
-            :type="item.type"
             v-model="item.value"
+            :type="item.type"
             autocomplete="off"
             outlined
           />
@@ -30,8 +30,8 @@
         </div>
       </template>
       <div class="footer">
-        <q-btn type="submit" label="確定" class="button-submit col-5" v-close-popup />
-        <q-btn type="reset" outline label="取消" class="button-cancel col-5" v-close-popup />
+        <q-btn v-close-popup type="submit" label="確定" class="button-submit col-5" />
+        <q-btn v-close-popup type="reset" outline label="取消" class="button-cancel col-5" />
       </div>
     </div>
   </q-form>

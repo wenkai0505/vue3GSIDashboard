@@ -2,21 +2,21 @@
 <template>
   <div class="q-pa-md">
     <table-shared
-      :isAddbutton="true"
+      :is-addbutton="true"
       :loading="loading"
-      :searchColumn="searchColumn"
-      :tableData="tableData"
-      :tableColumn="tableColumn"
+      :search-column="searchColumn"
+      :table-data="tableData"
+      :table-column="tableColumn"
       :page="currentPage"
-      :pageSize="currentPageSize"
-      :totalSize="totalSize"
-      :isMultiselect="false"
+      :page-size="currentPageSize"
+      :total-size="totalSize"
+      :is-multiselect="false"
       @update:page="currentPage = $event"
-      @update:pageSize="currentPageSize = $event"
+      @update:page-size="currentPageSize = $event"
       @update:selected="handleSelectedRows"
       @open:dialog="openActionDialog"
     >
-      <template v-slot:body-cell-actions="props">
+      <template #body-cell-actions="props">
         <q-td :props="props">
           <div class="action-area">
             <q-btn flat round icon="edit" size="sm" @click="handleEdit(tableData)">
@@ -29,7 +29,7 @@
 
     <dialog-shared v-model="isOpen" :title="$t('table_header.add_edit_account')">
       <template #body>
-        <form-shared :dialogForm="dialogForm">
+        <form-shared :dialog-form="dialogForm">
           <template #activeDisabled="{ item }">
             <q-toggle v-model="item.value" color="green" />
           </template>

@@ -10,8 +10,8 @@
             </a>
           </li>
           <li>
-            <a href="voucher.html"
-              ><img src="src/assets/images/common/icon-rewards.svg" alt="" />
+            <a href="voucher.html">
+              <img src="src/assets/images/common/icon-rewards.svg" alt="" />
               <p>Voucher</p>
             </a>
           </li>
@@ -22,8 +22,8 @@
             </a>
           </li>
           <li>
-            <a href="history.html"
-              ><img src="src/assets/images/common/icon-history.svg" alt="" />
+            <a href="history.html">
+              <img src="src/assets/images/common/icon-history.svg" alt="" />
               <p>HISTORY</p>
             </a>
           </li>

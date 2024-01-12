@@ -8,20 +8,28 @@
             <div class="af-tab-dwn-mn">
               <ul>
                 <li>
-                  <a href="profile.html" class="active"
-                    ><img src="src/assets/images/common/user.svg" alt="" /> Profile</a
-                  >
+                  <a href="profile.html" class="active">
+                    <img src="src/assets/images/common/user.svg" alt="" />
+                    Profile
+                  </a>
                 </li>
                 <li>
-                  <a href="bank.html"><img src="src/assets/images/common/bank-building.svg" alt="" /> Bank Detail</a>
+                  <a href="bank.html">
+                    <img src="src/assets/images/common/bank-building.svg" alt="" />
+                    Bank Detail
+                  </a>
                 </li>
                 <li>
-                  <a href="changepassword.html"
-                    ><img src="src/assets/images/common/lock.svg" alt="" />Change Password</a
-                  >
+                  <a href="changepassword.html">
+                    <img src="src/assets/images/common/lock.svg" alt="" />
+                    Change Password
+                  </a>
                 </li>
                 <li>
-                  <a href="msg.html"><img src="src/assets/images/common/mail-inbox-app.svg" alt="" />Inbox</a>
+                  <a href="msg.html">
+                    <img src="src/assets/images/common/mail-inbox-app.svg" alt="" />
+                    Inbox
+                  </a>
                 </li>
               </ul>
             </div>
@@ -32,7 +40,7 @@
               <div class="form-group">
                 <div class="form-item">
                   <label class="form-style-lb">USERNAME</label>
-                  <input type="text" class="form-style-m" id="t_bank_name" value="-" />
+                  <input id="t_bank_name" type="text" class="form-style-m" value="-" />
                 </div>
                 <div class="form-item">
                   <label class="form-style-lb">FULL NAME</label>

@@ -5,10 +5,10 @@
         <div class="text-h6 float-left q-ml-md q-mt-sm">Filters</div>
         <q-space />
         <q-select
+          v-model="type"
           dense
           outlined
           style="min-width: 135px; margin-right: 25px"
-          v-model="type"
           :options="['All', 'Free', 'Paid']"
           class="float-right"
           label="Category"
@@ -17,10 +17,10 @@
     </q-card-section>
     <q-card-section class="q-mx-sm">
       <div class="row q-col-gutter-lg">
-        <div class="col-lg-3 col-sm-12 col-xs-12 col-md-3" v-for="data in getData">
+        <div v-for="(data, key) in getData" :key="key" class="col-lg-3 col-sm-12 col-xs-12 col-md-3">
           <q-card style="background-color: #292845" class="text-white">
             <q-img :src="data.img" />
-            <q-separator></q-separator>
+            <q-separator />
             <q-card-section class="text-h5 text-center">
               {{ data.title }}
             </q-card-section>
@@ -95,14 +95,13 @@
     },
     computed: {
       getData() {
-        if (this.type == "All") {
+        if (this.type === "All") {
           return cards_data
-        } else {
-          let self = this
-          return cards_data.filter(function (item) {
-            return item.type.toLowerCase() == self.type.toLowerCase()
-          })
         }
+        let self = this
+        return cards_data.filter(function (item) {
+          return item.type.toLowerCase() === self.type.toLowerCase()
+        })
       }
     }
   })

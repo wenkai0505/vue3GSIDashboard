@@ -5,8 +5,15 @@
         <div class="row q-mb-md justify-start q-gutter-xs">
           <q-btn color="secondary" @click="onExport">{{ $t("btn.add") }}</q-btn>
         </div>
-        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
-          table-header-class="bg-success" row-key="id">
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          table-header-class="bg-success"
+          row-key="id"
+        >
           <template #body="props">
             <q-tr>
               <q-td key="master_agent_name" :props="props">
@@ -31,12 +38,15 @@
                 <q-toggle v-model="props.row.bo_active_disable" color="green" />
               </q-td>
               <q-td key="action" :props="props">
-                <div class="q-gutter-sm transition-button" @mouseover="hoverStates[props.row.id] = true"
-                  @mouseleave="hoverStates[props.row.id] = false">
+                <div
+                  class="q-gutter-sm transition-button"
+                  @mouseover="hoverStates[props.row.id] = true"
+                  @mouseleave="hoverStates[props.row.id] = false"
+                >
                   <q-btn v-if="hoverStates[props.row.id]" color="green">
                     {{ $t("table_header.access_agent_site") }}
                   </q-btn>
-                  <q-btn v-else color="green" icon="forward"> </q-btn>
+                  <q-btn v-else color="green" icon="forward" />
                 </div>
               </q-td>
             </q-tr>
@@ -48,132 +58,137 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive, ref } from "vue"
-import { useI18n } from "vue-i18n"
-import { QTableProps } from "quasar"
+  import { reactive, ref } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { QTableProps } from "quasar"
 
-import { SORT_BY } from "@/utils/constants"
-import { useCommon } from "@/hook/useCommon"
-import { useSearch } from "@/hook/useSearch"
-import { useDialog } from "@/hook/useDialog"
-import query, { IQueryConfig } from "@/components/query/common.vue"
-import { getAgencyOperationsManagement } from "@/api/agencyOperationsManagement"
-import type { GetAgencyOperationsManagementList } from "@/api/request.type"
-import type { agencyOperationsManagementListItem } from "@/api/response.type"
+  import { SORT_BY } from "@/utils/constants"
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { useDialog } from "@/hook/useDialog"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { getAgencyOperationsManagement } from "@/api/agencyOperationsManagement"
+  import type { GetAgencyOperationsManagementList } from "@/api/request.type"
+  import type { agencyOperationsManagementListItem } from "@/api/response.type"
 
-const { t } = useI18n()
+  const { t } = useI18n()
 
-const queryConfigs = reactive<IQueryConfig>({
-  submitOnLoaded: true,
-  allowSameSubmit: true,
-  usePagination: true,
-  useGeneralAgent: true,
-  useAgent: true,
-  useFrontendStatus: true,
-  useAgentStatus: true,
-  useKeyword: true
-})
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useGeneralAgent: true,
+    useAgent: true,
+    useFrontendStatus: true,
+    useAgentStatus: true,
+    useKeyword: true
+  })
 
-let { search, tableData, totalSize } = useSearch(getAgencyOperationsManagement)
-const { genTimeFormat } = useCommon()
+  let { search, tableData, totalSize } = useSearch(getAgencyOperationsManagement)
+  const { genTimeFormat } = useCommon()
 
-async function onSubmit(queryForm: GetAgencyOperationsManagementList) {
-  await search(queryForm)
-}
-
-const tableColumn: QTableProps["columns"] = [
-  {
-    name: "master_agent_name",
-    align: "center",
-    label: t("table_header.master_agent_name"),
-    field: "master_agent_name",
-    sortable: true
-  },
-  {
-    name: "agent_account",
-    align: "center",
-    label: t("table_header.agent_account"),
-    field: "agent_account",
-    sortable: true
-  },
-  { name: "agent_name", align: "center", label: t("table_header.agent_name"), field: "agent_name", sortable: true },
-  { name: "website_name", align: "center", label: t("table_header.website_name"), field: "website_name", sortable: true },
-  {
-    name: "frontend_URL",
-    align: "center",
-    label: t("table_header.frontend_URL"),
-    field: "frontend_URL",
-    sortable: false
-  },
-  {
-    name: "frontend_active_disable",
-    align: "center",
-    label: t("table_header.frontend_active_disable"),
-    field: "frontend_active_disable",
-    sortable: false
-  },
-  {
-    name: "bo_active_disable",
-    align: "center",
-    label: t("table_header.bo_active_disable"),
-    field: "bo_active_disable",
-    sortable: false
-  },
-  {
-    name: "action",
-    align: "left",
-    label: t("table_header.action"),
-    field: "action",
-    sortable: false
+  async function onSubmit(queryForm: GetAgencyOperationsManagementList) {
+    await search(queryForm)
   }
-]
 
-// Then use the interface to define hoverStates
-const hoverStates = ref<HoverStates>({})
+  const tableColumn: QTableProps["columns"] = [
+    {
+      name: "master_agent_name",
+      align: "center",
+      label: t("table_header.master_agent_name"),
+      field: "master_agent_name",
+      sortable: true
+    },
+    {
+      name: "agent_account",
+      align: "center",
+      label: t("table_header.agent_account"),
+      field: "agent_account",
+      sortable: true
+    },
+    { name: "agent_name", align: "center", label: t("table_header.agent_name"), field: "agent_name", sortable: true },
+    {
+      name: "website_name",
+      align: "center",
+      label: t("table_header.website_name"),
+      field: "website_name",
+      sortable: true
+    },
+    {
+      name: "frontend_URL",
+      align: "center",
+      label: t("table_header.frontend_URL"),
+      field: "frontend_URL",
+      sortable: false
+    },
+    {
+      name: "frontend_active_disable",
+      align: "center",
+      label: t("table_header.frontend_active_disable"),
+      field: "frontend_active_disable",
+      sortable: false
+    },
+    {
+      name: "bo_active_disable",
+      align: "center",
+      label: t("table_header.bo_active_disable"),
+      field: "bo_active_disable",
+      sortable: false
+    },
+    {
+      name: "action",
+      align: "left",
+      label: t("table_header.action"),
+      field: "action",
+      sortable: false
+    }
+  ]
 
-// Inside the init function or where you fetch the table data
-const initHoverStates = (rows: any[]) => {
-  hoverStates.value = rows.reduce((acc: { [x: string]: boolean }, row: { id: string | number }) => {
-    acc[row.id] = false
-    return acc
-  }, {})
-}
+  // Then use the interface to define hoverStates
+  const hoverStates = ref<HoverStates>({})
 
+  // Inside the init function or where you fetch the table data
+  const initHoverStates = (rows: any[]) => {
+    hoverStates.value = rows.reduce((acc: { [x: string]: boolean }, row: { id: string | number }) => {
+      acc[row.id] = false
+      return acc
+    }, {})
+  }
 
-const { isOpen } = useDialog()
-const onAction = (row: agencyOperationsManagementListItem) => {
-  console.log(row)
-}
+  const { isOpen } = useDialog()
+  const onAction = (row: agencyOperationsManagementListItem) => {
+    console.log(row)
+  }
 
-function onExport() {
-  console.log("onExport")
-}
-function onTagSetting() {
-  isOpen.value = true
-}
+  function onExport() {
+    console.log("onExport")
+  }
+  function onTagSetting() {
+    isOpen.value = true
+  }
 </script>
 
 <style>
-.label {
-  margin-right: 1vw;
-}
+  .label {
+    margin-right: 1vw;
+  }
 
-.q-card.q-card--bordered.no-shadow {
-  background: unset;
-  border: unset;
-}
+  .q-card.q-card--bordered.no-shadow {
+    background: unset;
+    border: unset;
+  }
 
-.date-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+  .date-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
-.justify-end {
-  justify-content: flex-end !important;
-}
+  .justify-end {
+    justify-content: flex-end !important;
+  }
 
-.btn {
-  margin: 0px 4px !important;
-}
+  .btn {
+    margin: 0px 4px !important;
+  }
 </style>

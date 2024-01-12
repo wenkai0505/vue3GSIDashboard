@@ -6,9 +6,15 @@
       </q-btn>
     </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
-        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
-          row-key="id">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          row-key="id"
+        >
           <template #body="props">
             <q-tr>
               <q-td key="master_agent_account" :props="props">
@@ -57,127 +63,125 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive } from "vue"
-import { useI18n } from "vue-i18n"
-import { QTableProps } from "quasar"
-import { REPORT_TYPE } from "@/utils/constants"
-import { useCommon } from "@/hook/useCommon"
-import { useSearch } from "@/hook/useSearch"
-import { useDialog } from "src/hook/useDialog"
-import query, { IQueryConfig } from "@/components/query/common.vue"
-import { getProductBetReportList } from "@/api/report"
-import type { GetMasterAgentBetReportList } from "@/api/request.type"
-const { isOpen, openDialog } = useDialog()
-const { t } = useI18n()
+  import { reactive } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { QTableProps } from "quasar"
+  import { REPORT_TYPE } from "@/utils/constants"
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { useDialog } from "src/hook/useDialog"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { getProductBetReportList } from "@/api/report"
+  import type { GetMasterAgentBetReportList } from "@/api/request.type"
+  const { isOpen, openDialog } = useDialog()
+  const { t } = useI18n()
 
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useStatus: true,
+    useName: true,
+    useMemberTagType: true
+  })
 
-const queryConfigs = reactive<IQueryConfig>({
-  submitOnLoaded: true,
-  allowSameSubmit: true,
-  usePagination: true,
-  useStatus: true,
-  useName: true,
-  useMemberTagType: true
-})
+  let { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportList)
 
-let { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportList)
+  const { genTimeFormat } = useCommon()
 
-const { genTimeFormat } = useCommon()
-
-async function onSubmit(queryForm: GetMasterAgentBetReportList) {
-  await search(queryForm)
-}
-
-const tableColumn: QTableProps["columns"] = [
-  {
-    name: "master_agent_account",
-    label: "總代帳號",
-    field: "master_agent_account",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "master_agent_name",
-    label: "總代名稱",
-    field: "master_agent_name",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "currency",
-    label: "幣別",
-    field: "currency",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "bet_people_count",
-    label: "下注人數",
-    field: "bet_people_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "quantity_count",
-    label: "單量",
-    field: "quantity_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "jackpot_count",
-    label: "中獎數",
-    field: "jackpot_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "bet_amount",
-    label: "投注金額",
-    field: "bet_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "valid_bet_amount",
-    label: "有效投注",
-    field: "valid_bet_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "winlose_amount",
-    label: "盈虧",
-    field: "winlose_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "winrate_count",
-    label: "盈虧比",
-    field: "winrate_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "event_amount",
-    label: "活動獎金",
-    field: "event_amount",
-    sortable: false,
-    align: "center"
+  async function onSubmit(queryForm: GetMasterAgentBetReportList) {
+    await search(queryForm)
   }
-]
 
-function onExport() {
-  console.log("onExport")
-}
+  const tableColumn: QTableProps["columns"] = [
+    {
+      name: "master_agent_account",
+      label: "總代帳號",
+      field: "master_agent_account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "master_agent_name",
+      label: "總代名稱",
+      field: "master_agent_name",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "currency",
+      label: "幣別",
+      field: "currency",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "bet_people_count",
+      label: "下注人數",
+      field: "bet_people_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "quantity_count",
+      label: "單量",
+      field: "quantity_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "jackpot_count",
+      label: "中獎數",
+      field: "jackpot_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "bet_amount",
+      label: "投注金額",
+      field: "bet_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "valid_bet_amount",
+      label: "有效投注",
+      field: "valid_bet_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "winlose_amount",
+      label: "盈虧",
+      field: "winlose_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "winrate_count",
+      label: "盈虧比",
+      field: "winrate_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "event_amount",
+      label: "活動獎金",
+      field: "event_amount",
+      sortable: false,
+      align: "center"
+    }
+  ]
+
+  function onExport() {
+    console.log("onExport")
+  }
 </script>
 
 <style lang="scss" scoped>
-.button-area {
-  span {
-    padding-top: 0.2rem;
+  .button-area {
+    span {
+      padding-top: 0.2rem;
+    }
   }
-}
 </style>
-

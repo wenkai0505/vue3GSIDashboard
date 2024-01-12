@@ -1,6 +1,6 @@
 <template>
   <div>
-    <q-item style="max-width: 420px" v-for="msg in messages" :key="msg.id" clickable v-ripple>
+    <q-item v-for="msg in messages" :key="msg.id" v-ripple style="max-width: 420px" clickable>
       <q-item-section avatar>
         <q-avatar>
           <img :src="msg.avatar" />

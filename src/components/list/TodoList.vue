@@ -14,7 +14,7 @@
         </q-item>
       </q-card-section>
       <q-card-section class="">
-        <todo></todo>
+        <todo />
       </q-card-section>
     </q-card>
   </div>

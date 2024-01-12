@@ -23,7 +23,7 @@
 
               <!--權限內容-->
               <q-td key="permission_content" :props="props">
-                <q-btn color="green" @click="onAction(props.row)" class="q-mr-xs">{{
+                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{
                   props.row.permission_content
                 }}</q-btn>
               </q-td>
@@ -41,7 +41,7 @@
               <!--狀態-->
               <q-td key="status" :props="props">
                 <q-btn v-if="props.row.status == 0" color="primary" :label="$t('common.un_frozen')" size="12px" />
-                <q-btn size="12px" v-else color="grey" glossy :label="$t('common.un_frozen')" />
+                <q-btn v-else size="12px" color="grey" glossy :label="$t('common.un_frozen')" />
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">

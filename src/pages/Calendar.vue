@@ -48,7 +48,7 @@
   }
 
   export default defineComponent({
-    name: "calendar-page",
+    name: "CalendarPage",
     components: {
       QCalendarMonth
     },

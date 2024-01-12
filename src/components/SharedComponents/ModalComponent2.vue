@@ -12,39 +12,39 @@
           <div class="grid-2fr">
             <div class="custom-form-container">
               <q-item-label class="form-label">總代ID</q-item-label>
-              <q-input class="custom-form-control" filled v-model="agentName" />
+              <q-input v-model="agentName" class="custom-form-control" filled />
             </div>
 
             <div class="custom-form-container">
               <q-item-label class="form-label">*總代帳號</q-item-label>
-              <q-input class="custom-form-control" filled v-model="agentName" />
+              <q-input v-model="agentName" class="custom-form-control" filled />
             </div>
 
             <div class="custom-form-container">
               <q-item-label class="form-label">*密碼</q-item-label>
-              <q-input class="custom-form-control" filled v-model="agentName" />
+              <q-input v-model="agentName" class="custom-form-control" filled />
             </div>
 
             <div class="custom-form-container">
               <q-item-label class="form-label">*確認密碼</q-item-label>
-              <q-input class="custom-form-control" filled v-model="agentName" />
+              <q-input v-model="agentName" class="custom-form-control" filled />
             </div>
           </div>
 
           <div class="grid-3fr">
             <div class="custom-form-container">
               <q-item-label class="form-label">啟/停用</q-item-label>
-              <q-input class="custom-form-control" filled v-model="agentName" />
+              <q-input v-model="agentName" class="custom-form-control" filled />
             </div>
 
             <div class="custom-form-container">
               <q-item-label class="form-label">*帳號狀態</q-item-label>
-              <q-input class="custom-form-control" filled v-model="agentName" />
+              <q-input v-model="agentName" class="custom-form-control" filled />
             </div>
 
             <div class="custom-form-container">
               <q-item-label class="form-label">*二次驗證綁定</q-item-label>
-              <q-input class="custom-form-control" filled v-model="agentName" />
+              <q-input v-model="agentName" class="custom-form-control" filled />
             </div>
           </div>
           <div class="custom-form-container">
@@ -52,27 +52,27 @@
             <div class="grid-2fr" style="padding: 15px">
               <div>
                 <q-item-label>總代名稱</q-item-label>
-                <q-input filled v-model="agentName" />
+                <q-input v-model="agentName" filled />
               </div>
 
               <div>
                 <q-item-label>聯絡人</q-item-label>
-                <q-input filled v-model="agentName" />
+                <q-input v-model="agentName" filled />
               </div>
 
               <div>
                 <q-item-label>手機</q-item-label>
-                <q-input filled v-model="agentName" />
+                <q-input v-model="agentName" filled />
               </div>
 
               <div>
                 <q-item-label>Email</q-item-label>
-                <q-input filled v-model="agentName" />
+                <q-input v-model="agentName" filled />
               </div>
 
               <div>
                 <q-item-label>Remark</q-item-label>
-                <q-input filled v-model="agentName" />
+                <q-input v-model="agentName" filled />
               </div>
             </div>
           </div>
@@ -80,9 +80,9 @@
           <div class="custom-form-container">
             <q-item-label class="form-label">可開幣別</q-item-label>
             <q-select
+              v-model="selectedCurrency"
               dense
               outlined
-              v-model="selectedCurrency"
               :options="currencies"
               class="custom-form-control"
               multiple
@@ -93,9 +93,9 @@
           <div class="custom-form-container">
             <q-item-label class="form-label">產品設定</q-item-label>
             <q-select
+              v-model="selectedCurrency"
               dense
               outlined
-              v-model="selectedCurrency"
               :options="currencies"
               class="custom-form-control"
               multiple

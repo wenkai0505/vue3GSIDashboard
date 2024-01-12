@@ -1,7 +1,7 @@
 <template>
   <q-card class="no-shadow" bordered>
     <q-img :src="data.img" height="220px">
-      <q-chip v-if="data.chip" :class="data.chip_class" :color="data.chip_color" :label="data.chip"></q-chip>
+      <q-chip v-if="data.chip" :class="data.chip_class" :color="data.chip_color" :label="data.chip" />
     </q-img>
 
     <q-card-section>
@@ -40,7 +40,7 @@
       <div class="col-12">
         <span class="text-h6">{{ data.amount }}</span>
         <span class="text-h6 float-right">
-          <q-btn label="See Details" rounded color="secondary" outline></q-btn>
+          <q-btn label="See Details" rounded color="secondary" outline />
         </span>
       </div>
     </q-card-section>

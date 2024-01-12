@@ -1,7 +1,7 @@
 <template>
-  <q-item clickable v-ripple>
+  <q-item v-ripple clickable>
     <q-item-section avatar top>
-      <q-avatar :icon="icon" color="grey-2" :text-color="text_color" />
+      <q-avatar :icon="icon" color="grey-2" :text-color="textColor" />
     </q-item-section>
 
     <q-item-section>
@@ -16,7 +16,7 @@
 
   export default defineComponent({
     name: "ContactDetailItem",
-    props: ["icon", "text_color", "value", "label"]
+    props: ["icon", "textColor", "value", "label"]
   })
 </script>
 

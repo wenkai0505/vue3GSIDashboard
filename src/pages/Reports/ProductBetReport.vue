@@ -6,9 +6,15 @@
       </q-btn>
     </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
-        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
-          row-key="id">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          row-key="id"
+        >
           <template #body="props">
             <q-tr>
               <q-td key="product" :props="props">
@@ -54,120 +60,119 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive } from "vue"
-import { useI18n } from "vue-i18n"
-import { QTableProps } from "quasar"
+  import { reactive } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { QTableProps } from "quasar"
 
-import { useCommon } from "@/hook/useCommon"
-import { useSearch } from "@/hook/useSearch"
-import { useDialog } from "src/hook/useDialog"
-import query, { IQueryConfig } from "@/components/query/common.vue"
-import { REPORT_TYPE } from "@/utils/constants"
-import { getProductBetReportList } from "@/api/report"
-import type { GetProductBetReportList } from "@/api/request.type"
-const { isOpen, openDialog } = useDialog()
-const { t } = useI18n()
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { useDialog } from "src/hook/useDialog"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { REPORT_TYPE } from "@/utils/constants"
+  import { getProductBetReportList } from "@/api/report"
+  import type { GetProductBetReportList } from "@/api/request.type"
+  const { isOpen, openDialog } = useDialog()
+  const { t } = useI18n()
 
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useStatus: true,
+    useName: true,
+    useMemberTagType: true
+  })
 
-const queryConfigs = reactive<IQueryConfig>({
-  submitOnLoaded: true,
-  allowSameSubmit: true,
-  usePagination: true,
-  useStatus: true,
-  useName: true,
-  useMemberTagType: true
-})
+  let { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportList)
 
-let { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportList)
+  const { genTimeFormat } = useCommon()
 
-const { genTimeFormat } = useCommon()
-
-async function onSubmit(queryForm: GetProductBetReportList) {
-  await search(queryForm)
-}
-
-const tableColumn: QTableProps["columns"] = [
-  {
-    name: "product",
-    label: t("table_header.product"),
-    field: "product",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "currency",
-    label: t("table_header.currency"),
-    field: "currency",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "bet_people_count",
-    label: t("table_header.bet_quantity"),
-    field: "bet_people_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "order_amount",
-    label: t("table_header.order_amount"),
-    field: "order_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "jackpot_amount",
-    label: t("table_header.jackpot_amount"),
-    field: "jackpot_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "bet_amount",
-    label: t("table_header.bet_amount"),
-    field: "bet_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "valid_bet_amount",
-    label: t("table_header.valid_bet"),
-    field: "valid_bet_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "winlose_amount",
-    label: t("table_header.winlose_amount"),
-    field: "winlose_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "winrate_count",
-    label: t("table_header.winrate_count"),
-    field: "winrate_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "event_amount",
-    label: t("table_header.event_amount"),
-    field: "event_amount",
-    sortable: false,
-    align: "center"
+  async function onSubmit(queryForm: GetProductBetReportList) {
+    await search(queryForm)
   }
-]
 
-function onExport() {
-  console.log("onExport")
-}
+  const tableColumn: QTableProps["columns"] = [
+    {
+      name: "product",
+      label: t("table_header.product"),
+      field: "product",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "currency",
+      label: t("table_header.currency"),
+      field: "currency",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "bet_people_count",
+      label: t("table_header.bet_quantity"),
+      field: "bet_people_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "order_amount",
+      label: t("table_header.order_amount"),
+      field: "order_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "jackpot_amount",
+      label: t("table_header.jackpot_amount"),
+      field: "jackpot_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "bet_amount",
+      label: t("table_header.bet_amount"),
+      field: "bet_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "valid_bet_amount",
+      label: t("table_header.valid_bet"),
+      field: "valid_bet_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "winlose_amount",
+      label: t("table_header.winlose_amount"),
+      field: "winlose_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "winrate_count",
+      label: t("table_header.winrate_count"),
+      field: "winrate_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "event_amount",
+      label: t("table_header.event_amount"),
+      field: "event_amount",
+      sortable: false,
+      align: "center"
+    }
+  ]
+
+  function onExport() {
+    console.log("onExport")
+  }
 </script>
 
 <style lang="scss" scoped>
-.button-area {
-  span {
-    padding-top: 0.2rem;
+  .button-area {
+    span {
+      padding-top: 0.2rem;
+    }
   }
-}
 </style>

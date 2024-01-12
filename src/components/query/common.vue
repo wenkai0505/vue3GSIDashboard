@@ -20,7 +20,7 @@
             <DateTimePicker
               :label="configs.customDateTimeLabelI18nKey"
               :date-time-model="dateTimeSelector"
-              :onUpdateDateTime="onUpdateDateTime"
+              :on-update-date-time="onUpdateDateTime"
             />
           </div>
 
@@ -520,18 +520,18 @@
           </div>
           <!-- 重設 -->
           <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
-            <q-btn @click="onReset()" color="grey" class="full-width full-height">{{ $t("btn.reset") }}</q-btn>
+            <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
           </div>
 
           <!-- 查詢 -->
           <div class="col-6 col-sm-3 col-md-3 col-lg-1">
-            <q-btn @click="onSubmit()" color="success" class="full-width full-height">{{ $t("btn.search") }}</q-btn>
+            <q-btn color="success" class="full-width full-height" @click="onSubmit()">{{ $t("btn.search") }}</q-btn>
           </div>
         </div>
       </q-slide-transition>
     </q-form>
 
-    <slot name="mainContent" />
+    <slot name="mainContent"></slot>
 
     <Pagination v-if="configs.usePagination" v-bind="pagination" />
   </div>
@@ -729,7 +729,7 @@
     configs: {
       type: Object as PropType<IQueryConfig>,
       required: true,
-      default: {}
+      default: () => {}
     },
     /** 總筆數 */
     total: {
@@ -1016,7 +1016,7 @@
 
     if (props.configs.useDatePicker) {
       const now = new Date()
-      if (!!route.query.start) {
+      if (route.query.start) {
         try {
           const startDate = genTimeFormat(parseInt(route.query.start as string), "yyyy/MM/dd")
           console.log(`startDate: ${startDate}`)
@@ -1028,7 +1028,7 @@
         dateTimeSelector.from = genTimeFormat(now, "yyyy/MM/dd")
       }
 
-      if (!!route.query.end) {
+      if (route.query.end) {
         try {
           const endDate = genTimeFormat(parseInt(route.query.end as string), "yyyy/MM/dd")
           console.log(`endDate: ${endDate}`)
@@ -1187,7 +1187,7 @@
       await store.getPermissionLevel()
       store.permissionLevel.forEach((level) => {
         dropdownData.permissionLevelList.push({
-          label: level == "All" ? t("common.all") : level,
+          label: level === "All" ? t("common.all") : level,
           value: level
         })
       })
@@ -1205,7 +1205,7 @@
       await store.getProduct()
       store.productList.forEach((pt) => {
         dropdownData.productList.push({
-          label: pt == "All" ? t("common.all") : pt,
+          label: pt === "All" ? t("common.all") : pt,
           value: pt
         })
       })

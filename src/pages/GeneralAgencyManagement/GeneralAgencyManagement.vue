@@ -5,8 +5,15 @@
         <div class="row q-mb-md justify-start q-gutter-xs">
           <q-btn color="secondary" @click="onExport">{{ $t("btn.add") }}</q-btn>
         </div>
-        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
-          table-header-class="bg-success" row-key="id">
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          table-header-class="bg-success"
+          row-key="id"
+        >
           <template #body="props">
             <q-tr>
               <q-td key="master_agent_ID" :props="props">
@@ -29,11 +36,11 @@
               </q-td>
               <q-td key="status" :props="props">
                 <q-btn v-if="props.row.active == 1" color="primary" :label="t('common.un_frozen')" size="12px" />
-                <q-btn size="12px" v-else color="grey" glossy :label="t('common.un_frozen')" />
+                <q-btn v-else size="12px" color="grey" glossy :label="t('common.un_frozen')" />
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props">
-                <q-btn color="green" @click="onAction(props.row)" class="q-mr-xs">{{ $t("btn.edit") }}</q-btn>
+                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.edit") }}</q-btn>
                 <q-btn color="red" @click="onTagSetting">{{ $t("common.delete") }}</q-btn>
               </q-td>
             </q-tr>
@@ -44,110 +51,109 @@
   </div>
 </template>
 
-
 <script lang="ts" setup>
-import { reactive } from "vue"
-import { useI18n } from "vue-i18n"
-import { QTableProps } from "quasar"
+  import { reactive } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { QTableProps } from "quasar"
 
-import { SORT_BY } from "@/utils/constants"
-import { useCommon } from "@/hook/useCommon"
-import { useSearch } from "@/hook/useSearch"
-import { useDialog } from "@/hook/useDialog"
-import query, { IQueryConfig } from "@/components/query/common.vue"
-import { getGeneralAgencyManagementList } from "@/api/generalAgencyManagement"
-import type { GetGeneralAgencyManagementList } from "@/api/request.type"
-import type { generalAgencyManagementListItem } from "@/api/response.type"
+  import { SORT_BY } from "@/utils/constants"
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { useDialog } from "@/hook/useDialog"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { getGeneralAgencyManagementList } from "@/api/generalAgencyManagement"
+  import type { GetGeneralAgencyManagementList } from "@/api/request.type"
+  import type { generalAgencyManagementListItem } from "@/api/response.type"
 
-const { t } = useI18n()
+  const { t } = useI18n()
 
-const queryConfigs = reactive<IQueryConfig>({
-  submitOnLoaded: true,
-  allowSameSubmit: true,
-  usePagination: true,
-  useGeneralAgentAccount: true,
-  useStopOrEnable: true,
-  useAccountStatus: true,
-  useMasterAgentName: true,
-  usePhone: true,
-  useEmail: true
-})
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useGeneralAgentAccount: true,
+    useStopOrEnable: true,
+    useAccountStatus: true,
+    useMasterAgentName: true,
+    usePhone: true,
+    useEmail: true
+  })
 
-let { search, tableData, totalSize } = useSearch(getGeneralAgencyManagementList)
-const { genTimeFormat } = useCommon()
+  let { search, tableData, totalSize } = useSearch(getGeneralAgencyManagementList)
+  const { genTimeFormat } = useCommon()
 
-async function onSubmit(queryForm: GetGeneralAgencyManagementList) {
-  await search(queryForm)
-}
-
-const tableColumn: QTableProps["columns"] = [
-  {
-    name: "master_agent_ID",
-    label: t("table_header.master_agent_ID"),
-    field: "master_agent_ID",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "master_agent_account",
-    label: t("table_header.master_agent_account"),
-    field: "master_agent_account",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "master_agent_name",
-    label: t("table_header.master_agent_name"),
-    field: "master_agent_name",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "contact",
-    label: t("table_header.contact"),
-    field: "contact",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "created_on",
-    label: t("table_header.created_on"),
-    field: "created_on",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "active",
-    label: t("table_header.active"),
-    field: "active",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "status",
-    label: t("table_header.status"),
-    field: "status",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "actions",
-    label: t("table_header.actions"),
-    field: "actions",
-    sortable: false,
-    align: "center"
+  async function onSubmit(queryForm: GetGeneralAgencyManagementList) {
+    await search(queryForm)
   }
-]
 
-const { isOpen } = useDialog()
-const onAction = (row: generalAgencyManagementListItem) => {
-  console.log(row)
-}
+  const tableColumn: QTableProps["columns"] = [
+    {
+      name: "master_agent_ID",
+      label: t("table_header.master_agent_ID"),
+      field: "master_agent_ID",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "master_agent_account",
+      label: t("table_header.master_agent_account"),
+      field: "master_agent_account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "master_agent_name",
+      label: t("table_header.master_agent_name"),
+      field: "master_agent_name",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "contact",
+      label: t("table_header.contact"),
+      field: "contact",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "created_on",
+      label: t("table_header.created_on"),
+      field: "created_on",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "active",
+      label: t("table_header.active"),
+      field: "active",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "status",
+      label: t("table_header.status"),
+      field: "status",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actions",
+      label: t("table_header.actions"),
+      field: "actions",
+      sortable: false,
+      align: "center"
+    }
+  ]
 
-function onExport() {
-  console.log("onExport")
-}
-function onTagSetting() {
-  isOpen.value = true
-}
+  const { isOpen } = useDialog()
+  const onAction = (row: generalAgencyManagementListItem) => {
+    console.log(row)
+  }
+
+  function onExport() {
+    console.log("onExport")
+  }
+  function onTagSetting() {
+    isOpen.value = true
+  }
 </script>

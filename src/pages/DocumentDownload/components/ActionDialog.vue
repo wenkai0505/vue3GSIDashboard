@@ -4,7 +4,7 @@
       <q-form>
         <q-card-section class="flex justify-between items-center">
           <div class="flex justify-start">新增/編輯文檔</div>
-          <q-btn icon="close" color="black" flat round v-close-popup />
+          <q-btn v-close-popup icon="close" color="black" flat round />
         </q-card-section>
       </q-form>
       <q-card-section>
@@ -14,10 +14,10 @@
               <div class="flex justify-start title text-white q-pa-md">類型</div>
               <div class="flex column items-start q-pa-md">
                 <q-select
+                  v-model="form.type"
                   dense
                   outlined
                   style="min-width: 135px; margin-right: 25px"
-                  v-model="form.type"
                   :options="['All', 'Free', 'Paid']"
                   label="請輸入內容"
                 />
@@ -29,10 +29,10 @@
               <div class="flex justify-start title text-white q-pa-md">顯示對象</div>
               <div class="flex column items-start q-pa-md">
                 <q-select
+                  v-model="form.type"
                   dense
                   outlined
                   style="min-width: 135px; margin-right: 25px"
-                  v-model="form.type"
                   :options="['All', 'Free', 'Paid']"
                   label="請選擇"
                 />
@@ -47,8 +47,8 @@
             <q-card class="my-card">
               <div class="flex justify-start title text-white q-pa-md">顯示時間</div>
               <div class="flex column items-start q-pa-md">
-                <q-input filled v-model="date">
-                  <template v-slot:prepend>
+                <q-input v-model="date" filled>
+                  <template #prepend>
                     <q-icon name="event" class="cursor-pointer">
                       <q-popup-proxy cover transition-show="scale" transition-hide="scale">
                         <q-date v-model="date" mask="YYYY-MM-DD HH:mm">
@@ -60,7 +60,7 @@
                     </q-icon>
                   </template>
 
-                  <template v-slot:append>
+                  <template #append>
                     <q-icon name="access_time" class="cursor-pointer">
                       <q-popup-proxy cover transition-show="scale" transition-hide="scale">
                         <q-time v-model="date" mask="YYYY-MM-DD HH:mm" format24h>
@@ -99,7 +99,7 @@
               <div class="flex justify-start title text-white q-pa-md">指定顯示對象</div>
               <div class="flex column items-start q-pa-xs">
                 <q-option-group v-model="group2" type="checkbox" :options="cashOptions" class="flex">
-                  <template v-slot:label="opt">
+                  <template #label="opt">
                     <div class="row items-start">
                       <span>{{ opt.label }}</span>
                     </div>
@@ -116,7 +116,7 @@
             <q-card class="my-card">
               <div class="flex justify-start title text-white q-pa-md">標題</div>
               <div class="flex column items-start q-pa-md">
-                <q-input outlined v-model="form.type" label="请输入標題" />
+                <q-input v-model="form.type" outlined label="请输入標題" />
               </div>
             </q-card>
           </div>
@@ -136,7 +136,7 @@
       </q-card-section>
       <q-card-section>
         <div class="row justify-end q-pa-xs">
-          <q-btn color="white" text-color="black" class="q-mr-md" v-close-popup>取消</q-btn>
+          <q-btn v-close-popup color="white" text-color="black" class="q-mr-md">取消</q-btn>
           <q-btn color="primary">確認</q-btn>
         </div>
       </q-card-section>
@@ -154,7 +154,7 @@
   })
   const qeditor = ref("")
   export default defineComponent({
-    name: "action-dialog",
+    name: "ActionDialog",
     setup() {
       const $q = useQuasar()
       const tools = ref([

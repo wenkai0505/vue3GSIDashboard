@@ -17,7 +17,7 @@
         row-key="name"
         :filter="filter"
       >
-        <template v-slot:loading>
+        <template #loading>
           <q-inner-loading showing color="primary" />
         </template>
         <!-- <template v-slot:top-right>

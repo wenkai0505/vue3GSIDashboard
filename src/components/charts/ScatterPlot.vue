@@ -12,7 +12,7 @@
 <script>
   import { defineComponent } from "vue"
 
-  var data = [
+  let data = [
     [
       [28604, 77, 17096869, "Australia", 1990],
       [31163, 77.4, 27662440, "Canada", 1990],

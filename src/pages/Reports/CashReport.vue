@@ -6,10 +6,16 @@
       </q-btn>
     </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
-        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
-        table-header-class="bg-success"
-          row-key="id">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          table-header-class="bg-success"
+          row-key="id"
+        >
           <template #body="props">
             <q-tr>
               <q-td key="date" :props="props">
@@ -40,84 +46,83 @@
 </template>
 
 <script lang="ts" setup>
-import { QTableProps } from "quasar"
-import { reactive } from "vue"
-import { useI18n } from "vue-i18n"
+  import { QTableProps } from "quasar"
+  import { reactive } from "vue"
+  import { useI18n } from "vue-i18n"
 
-import { getCashReportList } from "@/api/report"
-import type { GetCashReportList } from "@/api/request.type"
-import query, { IQueryConfig } from "@/components/query/common.vue"
-import { useCommon } from "@/hook/useCommon"
-import { useSearch } from "@/hook/useSearch"
-import { REPORT_TYPE } from "@/utils/constants"
-import { useDialog } from "src/hook/useDialog"
-const { isOpen, openDialog } = useDialog()
-const { t } = useI18n()
+  import { getCashReportList } from "@/api/report"
+  import type { GetCashReportList } from "@/api/request.type"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { REPORT_TYPE } from "@/utils/constants"
+  import { useDialog } from "src/hook/useDialog"
+  const { isOpen, openDialog } = useDialog()
+  const { t } = useI18n()
 
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useDatePicker: true,
+    useCurrency: true
+  })
 
-const queryConfigs = reactive<IQueryConfig>({
-  submitOnLoaded: true,
-  allowSameSubmit: true,
-  usePagination: true,
-  useDatePicker: true,
-  useCurrency: true,
-})
+  let { search, tableData, totalSize, tableTotal } = useSearch(getCashReportList)
 
-let { search, tableData, totalSize, tableTotal } = useSearch(getCashReportList)
+  const { genTimeFormat } = useCommon()
 
-const { genTimeFormat } = useCommon()
-
-async function onSubmit(queryForm: GetCashReportList) {
-  await search(queryForm)
-}
-
-const tableColumn: QTableProps["columns"] = [
-  {
-    name: "date",
-    label: t("table_header.date"),
-    field: "date",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "currency",
-    label: t("table_header.currency"),
-    field: "currency",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "deposit_amount",
-    label: t("table_header.deposit_amount"),
-    field: "deposit_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "withdrawal_amount",
-    label: t("table_header.withdrawal_amount"),
-    field: "withdrawal_amount",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "total_amount",
-    label: t("table_header.total_amount"),
-    field: "total_amount",
-    sortable: false,
-    align: "center"
+  async function onSubmit(queryForm: GetCashReportList) {
+    await search(queryForm)
   }
-]
 
-function onExport() {
-  console.log("onExport")
-}
+  const tableColumn: QTableProps["columns"] = [
+    {
+      name: "date",
+      label: t("table_header.date"),
+      field: "date",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "currency",
+      label: t("table_header.currency"),
+      field: "currency",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "deposit_amount",
+      label: t("table_header.deposit_amount"),
+      field: "deposit_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "withdrawal_amount",
+      label: t("table_header.withdrawal_amount"),
+      field: "withdrawal_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "total_amount",
+      label: t("table_header.total_amount"),
+      field: "total_amount",
+      sortable: false,
+      align: "center"
+    }
+  ]
+
+  function onExport() {
+    console.log("onExport")
+  }
 </script>
 
 <style lang="scss" scoped>
-.button-area {
-  span {
-    padding-top: 0.2rem;
+  .button-area {
+    span {
+      padding-top: 0.2rem;
+    }
   }
-}
 </style>

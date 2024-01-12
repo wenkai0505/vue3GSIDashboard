@@ -38,3 +38,6 @@ yarn-error.log*
 
 # sftp uploader config files
 */sftp-uploader/config.js
+
+# Custom files
+ts-check-error.txt

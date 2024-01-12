@@ -3,18 +3,18 @@
     <q-card class="no-shadow" bordered>
       <q-card-section class="text-h6">
         Guage Chart
-        <q-btn icon="fa fa-download" class="float-right" @click="SaveImage" flat dense>
+        <q-btn icon="fa fa-download" class="float-right" flat dense @click="SaveImage">
           <q-tooltip>Download PNG</q-tooltip>
         </q-btn>
       </q-card-section>
       <q-card-section>
         <ECharts
+          ref="guagechart"
           :option="options"
           class="q-mt-md"
           :resizable="true"
           autoresize
           style="height: 285px"
-          ref="guagechart"
         />
       </q-card-section>
     </q-card>
@@ -28,6 +28,9 @@
 
   export default defineComponent({
     name: "GuageChart",
+    components: {
+      ECharts
+    },
     data() {
       return {
         options: {
@@ -55,9 +58,6 @@
           ]
         }
       }
-    },
-    components: {
-      ECharts
     },
     methods: {
       SaveImage() {

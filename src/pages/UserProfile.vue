@@ -23,27 +23,27 @@
 
               <q-item class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <q-item-section>
-                  <q-input dark color="white" dense v-model="user_details.user_name" label="會員名稱" />
+                  <q-input v-model="user_details.user_name" dark color="white" dense label="會員名稱" />
                 </q-item-section>
               </q-item>
               <q-item class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <q-item-section>
-                  <q-input dark color="white" dense v-model="user_details.email" label="會員代碼" />
+                  <q-input v-model="user_details.email" dark color="white" dense label="會員代碼" />
                 </q-item-section>
               </q-item>
               <q-item class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <q-item-section>
-                  <q-input dark color="white" dense v-model="user_details.first_name" label="信箱" />
+                  <q-input v-model="user_details.first_name" dark color="white" dense label="信箱" />
                 </q-item-section>
               </q-item>
               <q-item class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <q-item-section>
-                  <q-input dark color="white" dense v-model="user_details.city" label="城市" />
+                  <q-input v-model="user_details.city" dark color="white" dense label="城市" />
                 </q-item-section>
               </q-item>
               <q-item class="col-lg-6 col-md-6 col-sm-12 col-xs-12">
                 <q-item-section>
-                  <q-input dark color="white" dense v-model="user_details.post_code" label="代理代碼" />
+                  <q-input v-model="user_details.post_code" dark color="white" dense label="代理代碼" />
                 </q-item-section>
               </q-item>
             </q-list>
@@ -62,13 +62,13 @@
             <q-item class="col-lg-8 col-md-8 col-sm-12 col-xs-12">
               <q-item-section>
                 <q-input
+                  v-model="password_dict.current_password"
                   type="password"
                   dark
                   dense
                   outlined
                   color="white"
                   round
-                  v-model="password_dict.current_password"
                   label="當前密碼"
                 />
               </q-item-section>
@@ -76,13 +76,13 @@
             <q-item class="col-lg-8 col-md-8 col-sm-12 col-xs-12">
               <q-item-section>
                 <q-input
+                  v-model="password_dict.new_password"
                   type="password"
                   dark
                   dense
                   outlined
                   color="white"
                   round
-                  v-model="password_dict.new_password"
                   label="新密碼"
                 />
               </q-item-section>
@@ -90,13 +90,13 @@
             <q-item class="col-lg-8 col-md-8 col-sm-12 col-xs-12">
               <q-item-section>
                 <q-input
+                  v-model="password_dict.confirm_new_password"
                   type="password"
                   dark
                   dense
                   outlined
                   round
                   color="white"
-                  v-model="password_dict.confirm_new_password"
                   label="確認密碼"
                 />
               </q-item-section>
@@ -115,7 +115,7 @@
   import { defineComponent } from "vue"
 
   export default defineComponent({
-    name: "user-profile",
+    name: "UserProfile",
     setup() {
       return {
         user_details: {},

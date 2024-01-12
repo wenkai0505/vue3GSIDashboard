@@ -6,7 +6,7 @@
     <q-separator />
     <q-card-section class="q-pa-none">
       <q-table class="no-shadow" :rows="data3" :columns="column" hide-bottom>
-        <template v-slot:body-cell-Name="props">
+        <template #body-cell-Name="props">
           <q-td :props="props" style="max-width: 100px">
             <q-item>
               <q-item-section avatar>
@@ -22,42 +22,42 @@
             </q-item>
           </q-td>
         </template>
-        <template v-slot:body-cell-Task="props">
+        <template #body-cell-Task="props">
           <q-td :props="props">
             <q-item>
               <q-item-section>
                 <q-item-label>
                   <span class="text-blue">
-                    <q-icon name="bug_report" color="blue" size="20px" v-if="props.row.type == 'error'"></q-icon>
-                    <q-icon name="settings" color="blue" size="20px" v-if="props.row.type == 'info'"></q-icon>
-                    <q-icon name="flag" color="blue" size="20px" v-if="props.row.type == 'success'"></q-icon>
-                    <q-icon name="fireplace" color="blue" size="20px" v-if="props.row.type == 'warning'"></q-icon>
+                    <q-icon v-if="props.row.type == 'error'" name="bug_report" color="blue" size="20px" />
+                    <q-icon v-if="props.row.type == 'info'" name="settings" color="blue" size="20px" />
+                    <q-icon v-if="props.row.type == 'success'" name="flag" color="blue" size="20px" />
+                    <q-icon v-if="props.row.type == 'warning'" name="fireplace" color="blue" size="20px" />
                     {{ props.row.issue }}
                   </span>
                   <q-chip
+                    v-if="props.row.type == 'success'"
                     class="float-right text-white text-capitalize"
                     :label="props.row.type"
                     color="positive"
-                    v-if="props.row.type == 'success'"
-                  ></q-chip>
+                  />
                   <q-chip
+                    v-if="props.row.type == 'info'"
                     class="float-right text-white text-capitalize"
                     :label="props.row.type"
                     color="info"
-                    v-if="props.row.type == 'info'"
-                  ></q-chip>
+                  />
                   <q-chip
+                    v-if="props.row.type == 'warning'"
                     class="float-right text-white text-capitalize"
                     :label="props.row.type"
                     color="warning"
-                    v-if="props.row.type == 'warning'"
-                  ></q-chip>
+                  />
                   <q-chip
+                    v-if="props.row.type == 'error'"
                     class="float-right text-white text-capitalize"
                     :label="props.row.type"
                     color="negative"
-                    v-if="props.row.type == 'error'"
-                  ></q-chip>
+                  />
                 </q-item-label>
                 <q-item-label caption class="">
                   <q-linear-progress dark :color="getColor(props.row.Progress)" :value="props.row.Progress / 100" />
