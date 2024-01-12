@@ -13,6 +13,7 @@
           :rows-per-page-options="[0]"
           :rows="tableData"
           :columns="tableColumn"
+          table-header-class="bg-success"
           row-key="id"
         >
           <template #body="props">
