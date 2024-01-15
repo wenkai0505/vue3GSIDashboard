@@ -48,7 +48,14 @@ export default {
     "this_week": "This Week",
     "last_week": "Last Week",
     "this_month": "This Month",
-    "last_month": "Last Month"
+    "last_month": "Last Month",
+    "available_to_view": "Available To View",
+    "not_viewable": "Not Viewable",
+    "editable": "Editable",
+    "not_editable": "Not Editable",
+    "edit_member_account": "Edit member account",
+    "member_info": "Member infos",
+    "account_info": "Account infos"
   },
   "pagination": {
     "page": "Page",
@@ -84,6 +91,7 @@ export default {
     "master_agent_bet_report": "Master Agent Bet Report",
     "bet_record_inquiry": "Bet Record Inquiry",
     "user_report": "User Report",
+    "day_report": "Day Report",
     "document_download": "Document Download",
     "member_management": "Member management",
     "member_list": "Member list",
@@ -96,7 +104,15 @@ export default {
     "send_rewards_list": "Rewards list",
     "deposit_withdrawal_list": "Deposit And Withdrawal List",
     "member_deposit": "Member Deposit",
-    "member_withdrawal": "Member Withdrawal"
+    "member_withdrawal": "Member Withdrawal",
+    "commission_management": "Commission Management",
+    "commission_setup": "Commission Setup",
+    "commission_detail": "Commission Detail",
+    "promotion": "Promotions",
+    "promotion_setting": "Promotions Setting",
+    "promotion_review": "Promotions Review",
+    "message_center": "Message Center",
+    "newest_announcement": "Newest Announcement"
   },
   "btn": {
     "query": "params",
@@ -125,7 +141,10 @@ export default {
     "save": "Save",
     "batch_open": "Batch Open",
     "batch_close": "Batch Close",
-    "select_all": "Select All"
+    "select_all": "Select All",
+    "back_page": "Go back",
+    "cancel": "Cancel",
+    "check": "Submit"
   },
   "query_params": {
     "member_account": "Member account",
@@ -163,11 +182,17 @@ export default {
     "product": "Product",
     "game_name": "Game Name",
     "stop_or_enable": "Stop/Enable",
-    "master_agent_name": "Master Agent Name"
+    "master_agent_name": "Master Agent Name",
+    "event_name": "Event Name",
+    "event_type": "Event Type",
+    "distribution_type": "Distribution Method",
+    "event_time": "Event Time"
   },
   "table_header": {
     "member_account": "Member Account",
     "recommender": "recommender",
+    "new_rigister": "New Rigister",
+    "active_player": "Active Player",
     "last_login_time": "Recently logged in",
     "registration_time": "Registration time",
     "member_level": "Membership level",
@@ -222,6 +247,7 @@ export default {
     "settle_cycle": "Settle cycle",
     "level_up_count": "Number of Level up",
     "birthday_count": "Number of birthday",
+    "reward_count": "Number of people",
     "block_reward_count": "Number of blocked",
     "reward_type": "Reward type",
     "permission_level": "Permission Level",
@@ -335,7 +361,12 @@ export default {
     "account": "Account",
     "name": "Name",
     "page": "Page",
-    "detail": "Detail"
+    "detail": "Detail",
+    "commission_group": "Commission Group",
+    "real_name": "actual name",
+    "nick_name": "Nick name",
+    "gender": "gender",
+    "communication_software": "Communication software"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -409,5 +440,15 @@ export default {
     "system_line_class": "System Line Class",
     "feature_updates": "Feature Updates",
     "latest_news_from_general_agent": "Latest News From General Agent"
+  },
+  "event_type": {
+    "deposit_bonus": "Deposit Bonus",
+    "register_bonus": "Register Bonus",
+    "customize_bonus": "Customize Bonus",
+    "rescue_bonus": "Rescue Bonus"
+  },
+  "distribution_type": {
+    "auto_distribution": "Auto Distribution",
+    "manual_distribution": "Manual Distribution"
   }
 };

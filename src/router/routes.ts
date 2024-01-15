@@ -437,6 +437,35 @@ export const routes = [
         ]
       },
       {
+        path: "/Promotion",
+        redirect: "/Promotion/Setting",
+        meta: {
+          breadcrumb: [{ name: "優惠活動", i18nKey: "menu.promotion", link: "/" }],
+          icon: "person",
+          menuShow: ["admin", "agent"] // TODO: remove admin
+        },
+        children: [
+          {
+            path: "/Promotion/Setting",
+            component: () => import("pages/Promotion/PromotionSetting.vue"),
+            meta: {
+              breadcrumb: [{ name: "優惠設定", i18nKey: "menu.promotion_setting", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["admin", "agent"] // TODO: remove admin
+            }
+          },
+          {
+            path: "/Promotion/Review",
+            component: () => import("pages/Promotion/PromotionReview.vue"),
+            meta: {
+              breadcrumb: [{ name: "優惠審核", i18nKey: "menu.promotion_review", link: "/" }],
+              icon: "article",
+              menuShow: ["admin", "agent"] // TODO: remove admin
+            }
+          }
+        ]
+      },
+      {
         path: "/DocumentDownload",
         component: () => import("pages/DocumentDownload/index.vue"),
         meta: {

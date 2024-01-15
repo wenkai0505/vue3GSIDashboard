@@ -378,3 +378,16 @@ export type cashFlowItem = {
 }
 
 export type GetCashFlowList = cashFlowItem[]
+
+export type generalPromotionListItem = {
+  id: number
+  event_name: string
+  event_type: string
+  distribution_type: string
+  event_start: number
+  event_end: number
+  currency: string[]
+  active: number
+}
+
+export type GetPromotionList = generalPromotionListItem[]

@@ -330,3 +330,16 @@ export type cashFlowItem = {
 }
 
 export type GetCashFlowList = cashFlowItem[]
+
+// TODO:
+export type GetPromotionList = BaseRequest & {
+  id: number
+  event_name: string
+  event_type: string
+  distribution_type: string
+  event_time: string
+  currency: string[]
+  active: number
+  page: number
+  perPage: number
+}

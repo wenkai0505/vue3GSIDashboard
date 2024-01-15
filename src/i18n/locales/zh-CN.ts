@@ -48,7 +48,14 @@ export default {
     "this_week": "本周",
     "last_week": "上周",
     "this_month": "本月",
-    "last_month": "上月"
+    "last_month": "上月",
+    "available_to_view": "可查看",
+    "not_viewable": "不可查看",
+    "editable": "可编辑",
+    "not_editable": "不可编辑",
+    "edit_member_account": "编辑会员帐号",
+    "member_info": "会员讯息",
+    "account_info": "帐号讯息"
   },
   "pagination": {
     "page": "页",
@@ -84,6 +91,7 @@ export default {
     "master_agent_bet_report": "总代投注报表",
     "bet_record_inquiry": "投注记录查询",
     "user_report": "用户报表",
+    "day_report": "每日报表",
     "document_download": "文档下载",
     "member_management": "会员管理",
     "member_list": "会员列表",
@@ -96,7 +104,15 @@ export default {
     "send_rewards_list": "派发清单",
     "deposit_withdrawal_list": "出入款审核",
     "member_deposit": "会员存款",
-    "member_withdrawal": "会员出款"
+    "member_withdrawal": "会员出款",
+    "commission_management": "佣金管理",
+    "commission_setup": "佣金設定",
+    "commission_detail": "佣金明細",
+    "promotion": "优惠活动",
+    "promotion_setting": "优惠设定",
+    "promotion_review": "优惠审核",
+    "message_center": "讯息中心",
+    "newest_announcement": "最新公告"
   },
   "btn": {
     "query": "筛选",
@@ -125,7 +141,10 @@ export default {
     "save": "储存",
     "batch_open": "批次开启",
     "batch_close": "批次关闭",
-    "select_all": "全选"
+    "select_all": "全选",
+    "back_page": "回上一页",
+    "cancel": "取消",
+    "check": "确认"
   },
   "query_params": {
     "member_account": "会员帐号",
@@ -163,11 +182,17 @@ export default {
     "product": "产品",
     "game_name": "游戏名称",
     "stop_or_enable": "停/启用",
-    "master_agent_name": "总代名称"
+    "master_agent_name": "总代名称",
+    "event_name": "活动名称",
+    "event_type": "活动类型",
+    "distribution_type": "派发方式",
+    "event_time": "活动时间"
   },
   "table_header": {
     "member_account": "会员帐号",
     "recommender": "推荐人",
+    "new_rigister": "新注册",
+    "active_player": "活跃玩家",
     "last_login_time": "最近登入",
     "registration_time": "注册时间",
     "member_level": "会员层级",
@@ -222,6 +247,7 @@ export default {
     "settle_cycle": "结算周期",
     "level_up_count": "晋级礼金人数",
     "birthday_count": "生日礼金人数",
+    "reward_count": "派发人数",
     "block_reward_count": "阻挡派发人数",
     "reward_type": "派发方式",
     "permission_level": "权限等级",
@@ -335,7 +361,12 @@ export default {
     "account": "帐号",
     "name": "名称",
     "page": "页",
-    "detail": "详细资讯"
+    "detail": "详细资讯",
+    "commission_group": "佣金群組",
+    "real_name": "真实姓名",
+    "nick_name": "昵称",
+    "gender": "性别",
+    "communication_software": "通讯软体"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -409,5 +440,15 @@ export default {
     "system_line_class": "系统线路类",
     "feature_updates": "功能更新",
     "latest_news_from_general_agent": "总代最新消息"
+  },
+  "event_type": {
+    "deposit_bonus": "存款优惠",
+    "register_bonus": "注册奖金",
+    "customize_bonus": "自订优惠",
+    "rescue_bonus": "救援金"
+  },
+  "distribution_type": {
+    "auto_distribution": "自动派发",
+    "manual_distribution": "人工派发"
   }
 };

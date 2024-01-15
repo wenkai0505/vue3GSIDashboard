@@ -27,7 +27,9 @@ export const useQueryStore = defineStore("queryStore", {
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
       pageLogList: [] as Constants.PAGE_LOG_LIST.Enums[],
-      productList: [] as any[]
+      productList: [] as any[],
+      eventTypeList: [] as Constants.EVENT_TYPE.Enums[],
+      distributionTypeList: [] as Constants.DISTRIBUTION_TYPE.Enums[]
     }
   },
   actions: {
@@ -157,6 +159,23 @@ export const useQueryStore = defineStore("queryStore", {
       this.productList.length = 0
       ;["All", "SABA", "AG", "PT", "OB"].forEach((i) => {
         this.productList.push(i)
+      })
+    },
+    getEventTypeList() {
+      // 先重置清單
+      this.eventTypeList.length = 0
+      // 之後改成撈api取得額度調整類型的清單
+      genEnumToArray(Constants.EVENT_TYPE.Enums).forEach((i) => {
+        this.eventTypeList.push(i as Constants.EVENT_TYPE.Enums)
+      })
+    },
+    getDistributionTypeList() {
+      // 先重置清單
+      this.distributionTypeList.length = 0
+
+      // 之後改成撈api取得額度調整類型的清單
+      genEnumToArray(Constants.DISTRIBUTION_TYPE.Enums).forEach((i) => {
+        this.distributionTypeList.push(i as Constants.DISTRIBUTION_TYPE.Enums)
       })
     }
   },

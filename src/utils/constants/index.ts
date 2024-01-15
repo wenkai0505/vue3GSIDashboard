@@ -16,4 +16,5 @@ export * as SORT_BY from "@/utils/constants/sortBy"
 export * as STATUS from "@/utils/constants/status"
 export * as WITHDRAW_STATUS from "@/utils/constants/withdrawStatus"
 export * as ANNOUNCEMENT_TYPE from "@/utils/constants/announcementType"
-
+export * as EVENT_TYPE from "@/utils/constants/eventType"
+export * as DISTRIBUTION_TYPE from "@/utils/constants/distributionType"

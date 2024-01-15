@@ -564,6 +564,52 @@
               rounded
             />
           </div>
+          <!-- 活動名稱 -->
+          <div v-if="configs.useEventName" :class="initialEveryColumnClass">
+            <q-input
+              v-model.trim="queryForm.eventName"
+              type="text"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              :label="$t('query_params.event_name')"
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 活動類型 -->
+          <div v-if="configs.useEventType" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.eventType"
+              :options="dropdownData.eventTypeList"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              emit-value
+              :label="$t('query_params.event_type')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+          <!-- 派發方式 -->
+          <div v-if="configs.useDistributionType" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.distributionType"
+              :options="dropdownData.distributionTypeList"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              emit-value
+              :label="$t('query_params.distribution_type')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
           <!-- 重設 -->
           <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
             <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
@@ -611,7 +657,9 @@
     QUOTA_TYPE,
     SORT_BY,
     STATUS,
-    WITHDRAW_STATUS
+    WITHDRAW_STATUS,
+    EVENT_TYPE,
+    DISTRIBUTION_TYPE
   } from "@/utils/constants"
 
   const $q = useQuasar()
@@ -738,6 +786,15 @@
 
     /** 是否啟用「遊戲名稱」 */
     useGameName?: boolean
+
+    /** 是否啟用「活動名稱」 */
+    useEventName?: boolean
+
+    /** 是否啟用「活動類型」 */
+    useEventType?: boolean
+
+    /** 是否啟用「派發方式」 */
+    useDistributionType?: boolean
   }
 
   export interface IQueryParams {
@@ -780,6 +837,9 @@
     agent_status?: number
     product?: number
     gameName?: string
+    eventName?: string
+    eventType?: EVENT_TYPE.Enums
+    distributionType?: DISTRIBUTION_TYPE.Enums
   }
 
   interface IDropdownItem<T> {
@@ -833,7 +893,9 @@
     page_log_list: undefined,
     keyword: undefined,
     product: undefined,
-    gameName: undefined
+    gameName: undefined,
+    eventType: undefined,
+    distributionType: undefined
   })
 
   // 下拉選單資料
@@ -853,7 +915,9 @@
     permissionLevelList: [] as IDropdownItem<number>[],
     pageLogList: [] as IDropdownItem<PAGE_LOG_LIST.Enums>[],
     productTypeList: [] as IDropdownItem<string>[],
-    productList: [] as IDropdownItem<number>[]
+    productList: [] as IDropdownItem<number>[],
+    eventTypeList: [] as IDropdownItem<EVENT_TYPE.Enums>[],
+    distributionTypeList: [] as IDropdownItem<DISTRIBUTION_TYPE.Enums>[]
   })
 
   // 分頁資料
@@ -1025,6 +1089,7 @@
     }
 
     if (props.configs.useQuotaType) {
+      console.log("aaa")
       queryForm.quotaType = dropdownData.quotaTypeList[0].value
     }
 
@@ -1059,6 +1124,12 @@
     }
     if (props.configs.useGameName) {
       queryForm.gameName = undefined
+    }
+    if (props.configs.useEventType) {
+      queryForm.eventType = dropdownData.eventTypeList[0].value
+    }
+    if (props.configs.useDistributionType) {
+      queryForm.distributionType = dropdownData.distributionTypeList[0].value
     }
   }
 
@@ -1473,6 +1544,53 @@
       nextTick(() => {
         handleSubmit()
       })
+    }
+
+    if (props.configs.useEventName && !!route.query.eventName) {
+      const { eventName } = route.query
+      if (typeof eventName === "string") {
+        queryForm.eventName = eventName
+      }
+    }
+
+    if (props.configs.useEventType) {
+      await store.getEventTypeList()
+      store.eventTypeList.forEach((eventType) => {
+        dropdownData.eventTypeList.push({
+          label: t((EVENT_TYPE.I18nKeys as any)[eventType] || "common.unknow"),
+          value: eventType
+        })
+      })
+
+      const { eventType } = route.query
+      if (
+        typeof eventType === "string" &&
+        dropdownData.eventTypeList.find((item) => item.value === parseInt(eventType))
+      ) {
+        queryForm.eventType = parseInt(eventType)
+      } else {
+        queryForm.eventType = dropdownData.eventTypeList[0].value
+      }
+    }
+
+    if (props.configs.useDistributionType) {
+      await store.getDistributionTypeList()
+      store.distributionTypeList.forEach((distributionType) => {
+        dropdownData.distributionTypeList.push({
+          label: t((DISTRIBUTION_TYPE.I18nKeys as any)[distributionType] || "common.unknow"),
+          value: distributionType
+        })
+      })
+
+      const { distributionType } = route.query
+      if (
+        typeof distributionType === "string" &&
+        dropdownData.distributionTypeList.find((item) => item.value === parseInt(distributionType))
+      ) {
+        queryForm.distributionType = parseInt(distributionType)
+      } else {
+        queryForm.distributionType = dropdownData.distributionTypeList[0].value
+      }
     }
   })
 

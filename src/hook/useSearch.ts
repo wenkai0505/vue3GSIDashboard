@@ -16,6 +16,7 @@ export function useSearch(searchFunction?: any) {
 
   // const params = ref(condition)
   const search = async (params: any = {}) => {
+    console.error("aaa")
     if (!searchFunction) {
       console.warn("search function not available")
       return
@@ -33,6 +34,7 @@ export function useSearch(searchFunction?: any) {
         // });
         return
       }
+      console.log("resInfo", resInfo)
       // 這部分需要協商一下是否要統一叫做list, 不要每個api 陣列名稱都不同, 很難統一
       tableData.value = resInfo.credit_requisitions ? resInfo.credit_requisitions : resInfo
       totalSize.value = res.pagination.total
