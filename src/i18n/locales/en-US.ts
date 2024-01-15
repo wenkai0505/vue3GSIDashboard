@@ -48,7 +48,11 @@ export default {
     "this_week": "This Week",
     "last_week": "Last Week",
     "this_month": "This Month",
-    "last_month": "Last Month"
+    "last_month": "Last Month",
+    "available_to_view": "Available To View",
+    "not_viewable": "Not Viewable",
+    "editable": "Editable",
+    "not_editable": "Not Editable"
   },
   "pagination": {
     "page": "Page",
