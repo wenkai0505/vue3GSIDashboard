@@ -409,20 +409,6 @@
               rounded
             />
           </div>
-          <!-- 單號 -->
-          <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.orderNumber"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.order_number')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
           <!-- 手機 -->
           <div v-if="configs.usePhone" :class="initialEveryColumnClass">
             <q-input
@@ -600,34 +586,34 @@
 
 <script lang="ts" setup>
   import { useCommon } from "@/hook/useCommon"
-import { useQueryStore } from "@/stores"
-import { storeToRefs } from "pinia"
-import { useQuasar } from "quasar"
-import { equals } from "ramda"
-import { PropType, defineProps, nextTick, onMounted, reactive, ref, watchEffect } from "vue"
-import { useI18n } from "vue-i18n"
-import { useRoute, useRouter } from "vue-router"
+  import { useQueryStore } from "@/stores"
+  import { storeToRefs } from "pinia"
+  import { useQuasar } from "quasar"
+  import { equals } from "ramda"
+  import { PropType, defineProps, nextTick, onMounted, reactive, ref, watchEffect } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRoute, useRouter } from "vue-router"
 
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
 
   import Pagination, {
-IPaginationResults,
-IPaginationSettings,
-allowPerPageList
-} from "@/components/query/pagination.vue"
-import {
-DATE_TYPE,
-DEPOSIT_STATUS,
-FROZEN_STATUS,
-MEMBER_TAG_TYPE,
-PAGE_LOG_LIST,
-PRODUCT_TYPE,
-QUOTA_MODIFY_REASON,
-QUOTA_TYPE,
-SORT_BY,
-STATUS,
-WITHDRAW_STATUS
-} from "@/utils/constants"
+    IPaginationResults,
+    IPaginationSettings,
+    allowPerPageList
+  } from "@/components/query/pagination.vue"
+  import {
+    DATE_TYPE,
+    DEPOSIT_STATUS,
+    FROZEN_STATUS,
+    MEMBER_TAG_TYPE,
+    PAGE_LOG_LIST,
+    PRODUCT_TYPE,
+    QUOTA_MODIFY_REASON,
+    QUOTA_TYPE,
+    SORT_BY,
+    STATUS,
+    WITHDRAW_STATUS
+  } from "@/utils/constants"
 
   const $q = useQuasar()
   const route = useRoute()

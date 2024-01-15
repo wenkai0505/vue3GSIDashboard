@@ -433,6 +433,15 @@ export const routes = [
               icon: "people",
               menuShow: ["admin", "agent", "generalAgent"]
             }
+          },
+          {
+            path: "/Report/DayReport",
+            component: () => import("pages/Reports/DayReport.vue"),
+            meta: {
+              breadcrumb: [{ name: "每日報表", i18nKey: "menu.day_report", link: "/Report/DayReport" }],
+              icon: "people",
+              menuShow: ["admin", "agent", "generalAgent"]
+            }
           }
         ]
       },
