@@ -40,13 +40,13 @@
                 {{ genTimeFormat(props.row.application_time) }}
               </q-td>
               <q-td key="fund_method" :props="props">
-                {{ t(REPORT_TYPE.WalletKeys[props.row.fund_method] || "common.unknow") }}
+                {{ t(WALLET_TYPE.I18nKeys[props.row.fund_method] || "common.unknow") }}
               </q-td>
               <q-td key="payment_provider" :props="props">
                 {{ props.row.payment_provider }}
               </q-td>
               <q-td key="fund_method" :props="props">
-                {{ t(REPORT_TYPE.WalletKeys[props.row.fund_method] || "common.unknow") }}
+                {{ t(WALLET_TYPE.I18nKeys[props.row.fund_method] || "common.unknow") }}
               </q-td>
               <q-td key="withdrawal_currency" :props="props">
                 {{ props.row.withdrawal_currency }}
@@ -88,7 +88,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { REPORT_TYPE } from "@/utils/constants"
+  import { WALLET_TYPE } from "@/utils/constants"
   import { useDialog } from "src/hook/useDialog"
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
