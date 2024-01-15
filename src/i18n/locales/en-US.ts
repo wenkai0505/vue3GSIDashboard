@@ -84,6 +84,7 @@ export default {
     "master_agent_bet_report": "Master Agent Bet Report",
     "bet_record_inquiry": "Bet Record Inquiry",
     "user_report": "User Report",
+    "day_report": "Day Report",
     "document_download": "Document Download",
     "member_management": "Member management",
     "member_list": "Member list",
@@ -96,7 +97,10 @@ export default {
     "send_rewards_list": "Rewards list",
     "deposit_withdrawal_list": "Deposit And Withdrawal List",
     "member_deposit": "Member Deposit",
-    "member_withdrawal": "Member Withdrawal"
+    "member_withdrawal": "Member Withdrawal",
+    "commission_management": "Commission Management",
+    "commission_setup": "Commission Setup",
+    "commission_detail": "Commission Detail"
   },
   "btn": {
     "query": "params",
@@ -125,7 +129,8 @@ export default {
     "save": "Save",
     "batch_open": "Batch Open",
     "batch_close": "Batch Close",
-    "select_all": "Select All"
+    "select_all": "Select All",
+    "back_page": "Go back"
   },
   "query_params": {
     "member_account": "Member account",
@@ -168,6 +173,8 @@ export default {
   "table_header": {
     "member_account": "Member Account",
     "recommender": "recommender",
+    "new_rigister": "New Rigister",
+    "active_player": "Active Player",
     "last_login_time": "Recently logged in",
     "registration_time": "Registration time",
     "member_level": "Membership level",
@@ -222,6 +229,7 @@ export default {
     "settle_cycle": "Settle cycle",
     "level_up_count": "Number of Level up",
     "birthday_count": "Number of birthday",
+    "reward_count": "Number of people",
     "block_reward_count": "Number of blocked",
     "reward_type": "Reward type",
     "permission_level": "Permission Level",
@@ -335,7 +343,8 @@ export default {
     "account": "Account",
     "name": "Name",
     "page": "Page",
-    "detail": "Detail"
+    "detail": "Detail",
+    "commission_group": "Commission Group"
   },
   "member_level": {
     "modify_by_single": "Single change",

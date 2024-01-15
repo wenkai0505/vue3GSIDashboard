@@ -323,6 +323,23 @@
               rounded
             />
           </div>
+
+          <!-- 派發方式 -->
+          <div v-if="configs.useRewardType" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.reward_type"
+              :options="dropdownData.rewardTypeList"
+              class="queryInput"
+              borderless
+              dense
+              emit-value
+              :label="$t('table_header.reward_type')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+
           <!--頁 -->
           <div v-if="configs.usePagelog" :class="initialEveryColumnClass">
             <q-select
@@ -600,34 +617,35 @@
 
 <script lang="ts" setup>
   import { useCommon } from "@/hook/useCommon"
-import { useQueryStore } from "@/stores"
-import { storeToRefs } from "pinia"
-import { useQuasar } from "quasar"
-import { equals } from "ramda"
-import { PropType, defineProps, nextTick, onMounted, reactive, ref, watchEffect } from "vue"
-import { useI18n } from "vue-i18n"
-import { useRoute, useRouter } from "vue-router"
+  import { useQueryStore } from "@/stores"
+  import { storeToRefs } from "pinia"
+  import { useQuasar } from "quasar"
+  import { equals } from "ramda"
+  import { PropType, defineProps, nextTick, onMounted, reactive, ref, watchEffect } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRoute, useRouter } from "vue-router"
 
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
 
   import Pagination, {
-IPaginationResults,
-IPaginationSettings,
-allowPerPageList
-} from "@/components/query/pagination.vue"
-import {
-DATE_TYPE,
-DEPOSIT_STATUS,
-FROZEN_STATUS,
-MEMBER_TAG_TYPE,
-PAGE_LOG_LIST,
-PRODUCT_TYPE,
-QUOTA_MODIFY_REASON,
-QUOTA_TYPE,
-SORT_BY,
-STATUS,
-WITHDRAW_STATUS
-} from "@/utils/constants"
+    IPaginationResults,
+    IPaginationSettings,
+    allowPerPageList
+  } from "@/components/query/pagination.vue"
+  import {
+    DATE_TYPE,
+    DEPOSIT_STATUS,
+    FROZEN_STATUS,
+    MEMBER_TAG_TYPE,
+    PAGE_LOG_LIST,
+    PRODUCT_TYPE,
+    QUOTA_MODIFY_REASON,
+    QUOTA_TYPE,
+    REWARD_TYPE,
+    SORT_BY,
+    STATUS,
+    WITHDRAW_STATUS
+  } from "@/utils/constants"
 
   const $q = useQuasar()
   const route = useRoute()
@@ -756,6 +774,12 @@ WITHDRAW_STATUS
 
     /** 是否啟用「遊戲名稱」 */
     useGameName?: boolean
+
+    /** 是否啟用「佣金群組」 */
+    useCommissionGroup?: boolean
+
+    /** 是否啟用「派發方式」 */
+    useRewardType?: boolean
   }
 
   export interface IQueryParams {
@@ -798,6 +822,8 @@ WITHDRAW_STATUS
     agent_status?: number
     product?: number
     gameName?: string
+
+    reward_type?: number
   }
 
   interface IDropdownItem<T> {
@@ -871,7 +897,8 @@ WITHDRAW_STATUS
     permissionLevelList: [] as IDropdownItem<number>[],
     pageLogList: [] as IDropdownItem<PAGE_LOG_LIST.Enums>[],
     productTypeList: [] as IDropdownItem<string>[],
-    productList: [] as IDropdownItem<number>[]
+    productList: [] as IDropdownItem<number>[],
+    rewardTypeList: [] as IDropdownItem<REWARD_TYPE.Enums>[]
   })
 
   // 分頁資料

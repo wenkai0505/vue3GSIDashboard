@@ -84,6 +84,7 @@ export default {
     "master_agent_bet_report": "总代投注报表",
     "bet_record_inquiry": "投注记录查询",
     "user_report": "用户报表",
+    "day_report": "每日报表",
     "document_download": "文档下载",
     "member_management": "会员管理",
     "member_list": "会员列表",
@@ -96,7 +97,10 @@ export default {
     "send_rewards_list": "派发清单",
     "deposit_withdrawal_list": "出入款审核",
     "member_deposit": "会员存款",
-    "member_withdrawal": "会员出款"
+    "member_withdrawal": "会员出款",
+    "commission_management": "佣金管理",
+    "commission_setup": "佣金設定",
+    "commission_detail": "佣金明細"
   },
   "btn": {
     "query": "筛选",
@@ -125,7 +129,8 @@ export default {
     "save": "储存",
     "batch_open": "批次开启",
     "batch_close": "批次关闭",
-    "select_all": "全选"
+    "select_all": "全选",
+    "back_page": "回上一页"
   },
   "query_params": {
     "member_account": "会员帐号",
@@ -168,6 +173,8 @@ export default {
   "table_header": {
     "member_account": "会员帐号",
     "recommender": "推荐人",
+    "new_rigister": "新注册",
+    "active_player": "活跃玩家",
     "last_login_time": "最近登入",
     "registration_time": "注册时间",
     "member_level": "会员层级",
@@ -222,6 +229,7 @@ export default {
     "settle_cycle": "结算周期",
     "level_up_count": "晋级礼金人数",
     "birthday_count": "生日礼金人数",
+    "reward_count": "派发人数",
     "block_reward_count": "阻挡派发人数",
     "reward_type": "派发方式",
     "permission_level": "权限等级",
@@ -335,7 +343,8 @@ export default {
     "account": "帐号",
     "name": "名称",
     "page": "页",
-    "detail": "详细资讯"
+    "detail": "详细资讯",
+    "commission_group": "佣金群組"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
