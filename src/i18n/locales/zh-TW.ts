@@ -48,7 +48,13 @@ export default {
     "this_week": "本周",
     "last_week": "上周",
     "this_month": "本月",
-    "last_month": "上月"
+    "last_month": "上月",
+    "available_to_view": "可查看",
+    "not_viewable": "不可查看",
+    "editable": "可編輯",
+    "not_editable": "不可編輯",
+    "edit_member_account": "編輯會員帳號",
+    "member_info": "會員訊息"
   },
   "pagination": {
     "page": "頁",
@@ -84,6 +90,7 @@ export default {
     "master_agent_bet_report": "總代投注報表",
     "bet_record_inquiry": "投注記錄查詢",
     "user_report": "用戶報表",
+    "day_report": "每日報表",
     "document_download": "文檔下載",
     "member_management": "會員管理",
     "member_list": "會員列表",
@@ -96,7 +103,15 @@ export default {
     "send_rewards_list": "派發清單",
     "deposit_withdrawal_list": "出入款審核",
     "member_deposit": "會員存款",
-    "member_withdrawal": "會員出款"
+    "member_withdrawal": "會員出款",
+    "commission_management": "佣金管理",
+    "commission_setup": "佣金設定",
+    "commission_detail": "佣金明細",
+    "promotion": "優惠活動",
+    "promotion_setting": "優惠設定",
+    "promotion_review": "優惠審核",
+    "message_center": "訊息中心",
+    "newest_announcement": "最新公告"
   },
   "btn": {
     "query": "篩選",
@@ -125,7 +140,8 @@ export default {
     "save": "儲存",
     "batch_open": "批次開啟",
     "batch_close": "批次關閉",
-    "select_all": "全選"
+    "select_all": "全選",
+    "back_page": "回上一頁"
   },
   "query_params": {
     "member_account": "會員帳號",
@@ -163,11 +179,17 @@ export default {
     "product": "產品",
     "game_name": "遊戲名稱",
     "stop_or_enable": "停/啟用",
-    "master_agent_name": "總代名稱"
+    "master_agent_name": "總代名稱",
+    "event_name": "活動名稱",
+    "event_type": "活動類型",
+    "distribution_method": "派發方式",
+    "event_time": "活動時間"
   },
   "table_header": {
     "member_account": "會員帳號",
     "recommender": "推薦人",
+    "new_rigister": "新註冊",
+    "active_player": "活躍玩家",
     "last_login_time": "最近登入",
     "registration_time": "註冊時間",
     "member_level": "會員層級",
@@ -222,6 +244,7 @@ export default {
     "settle_cycle": "結算週期",
     "level_up_count": "晉級禮金人數",
     "birthday_count": "生日禮金人數",
+    "reward_count": "派發人數",
     "block_reward_count": "阻擋派發人數",
     "reward_type": "派發方式",
     "permission_level": "權限等級",
@@ -335,7 +358,8 @@ export default {
     "account": "帳號",
     "name": "名稱",
     "page": "頁",
-    "detail": "詳細資訊"
+    "detail": "詳細資訊",
+    "commission_group": "佣金群組"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -409,5 +433,11 @@ export default {
     "system_line_class": "系統線路類",
     "feature_updates": "功能更新",
     "latest_news_from_general_agent": "總代最新消息"
+  },
+  "event_type": {
+    "deposit_bonus": "存款優惠",
+    "register_bonus": "註冊獎金",
+    "customize_bonus": "自訂優惠",
+    "rescue_bonus": "救援金"
   }
 };
