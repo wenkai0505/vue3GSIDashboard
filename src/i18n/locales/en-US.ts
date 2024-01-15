@@ -54,7 +54,8 @@ export default {
     "editable": "Editable",
     "not_editable": "Not Editable",
     "edit_member_account": "Edit member account",
-    "member_info": "Member infos"
+    "member_info": "Member infos",
+    "account_info": "Account infos"
   },
   "pagination": {
     "page": "Page",
@@ -141,7 +142,8 @@ export default {
     "batch_open": "Batch Open",
     "batch_close": "Batch Close",
     "select_all": "Select All",
-    "back_page": "Go back"
+    "back_page": "Go back",
+    "cancel": "Cancel"
   },
   "query_params": {
     "member_account": "Member account",
@@ -182,7 +184,7 @@ export default {
     "master_agent_name": "Master Agent Name",
     "event_name": "Event Name",
     "event_type": "Event Type",
-    "distribution_method": "Distribution Method",
+    "distribution_type": "Distribution Method",
     "event_time": "Event Time"
   },
   "table_header": {
@@ -359,7 +361,11 @@ export default {
     "name": "Name",
     "page": "Page",
     "detail": "Detail",
-    "commission_group": "Commission Group"
+    "commission_group": "Commission Group",
+    "real_name": "actual name",
+    "nick_name": "Nick name",
+    "gender": "gender",
+    "communication_software": "Communication software"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -439,5 +445,9 @@ export default {
     "register_bonus": "Register Bonus",
     "customize_bonus": "Customize Bonus",
     "rescue_bonus": "Rescue Bonus"
+  },
+  "distribution_type": {
+    "auto_distribution": "Auto Distribution",
+    "manual_distribution": "Manual Distribution"
   }
 };

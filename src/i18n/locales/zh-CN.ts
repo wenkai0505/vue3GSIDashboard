@@ -54,7 +54,8 @@ export default {
     "editable": "可编辑",
     "not_editable": "不可编辑",
     "edit_member_account": "编辑会员帐号",
-    "member_info": "会员讯息"
+    "member_info": "会员讯息",
+    "account_info": "帐号讯息"
   },
   "pagination": {
     "page": "页",
@@ -141,7 +142,8 @@ export default {
     "batch_open": "批次开启",
     "batch_close": "批次关闭",
     "select_all": "全选",
-    "back_page": "回上一页"
+    "back_page": "回上一页",
+    "cancel": "取消"
   },
   "query_params": {
     "member_account": "会员帐号",
@@ -182,7 +184,7 @@ export default {
     "master_agent_name": "总代名称",
     "event_name": "活动名称",
     "event_type": "活动类型",
-    "distribution_method": "派发方式",
+    "distribution_type": "派发方式",
     "event_time": "活动时间"
   },
   "table_header": {
@@ -359,7 +361,11 @@ export default {
     "name": "名称",
     "page": "页",
     "detail": "详细资讯",
-    "commission_group": "佣金群組"
+    "commission_group": "佣金群組",
+    "real_name": "真实姓名",
+    "nick_name": "昵称",
+    "gender": "性别",
+    "communication_software": "通讯软体"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -439,5 +445,9 @@ export default {
     "register_bonus": "注册奖金",
     "customize_bonus": "自订优惠",
     "rescue_bonus": "救援金"
+  },
+  "distribution_type": {
+    "auto_distribution": "自动派发",
+    "manual_distribution": "人工派发"
   }
 };

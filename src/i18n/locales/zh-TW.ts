@@ -54,7 +54,8 @@ export default {
     "editable": "可編輯",
     "not_editable": "不可編輯",
     "edit_member_account": "編輯會員帳號",
-    "member_info": "會員訊息"
+    "member_info": "會員訊息",
+    "account_info": "帳號訊息"
   },
   "pagination": {
     "page": "頁",
@@ -141,7 +142,8 @@ export default {
     "batch_open": "批次開啟",
     "batch_close": "批次關閉",
     "select_all": "全選",
-    "back_page": "回上一頁"
+    "back_page": "回上一頁",
+    "cancel": "取消"
   },
   "query_params": {
     "member_account": "會員帳號",
@@ -182,7 +184,7 @@ export default {
     "master_agent_name": "總代名稱",
     "event_name": "活動名稱",
     "event_type": "活動類型",
-    "distribution_method": "派發方式",
+    "distribution_type": "派發方式",
     "event_time": "活動時間"
   },
   "table_header": {
@@ -359,7 +361,11 @@ export default {
     "name": "名稱",
     "page": "頁",
     "detail": "詳細資訊",
-    "commission_group": "佣金群組"
+    "commission_group": "佣金群組",
+    "real_name": "真實姓名",
+    "nick_name": "暱稱",
+    "gender": "性別",
+    "communication_software": "通訊軟體"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -439,5 +445,9 @@ export default {
     "register_bonus": "註冊獎金",
     "customize_bonus": "自訂優惠",
     "rescue_bonus": "救援金"
+  },
+  "distribution_type": {
+    "auto_distribution": "自動派發",
+    "manual_distribution": "人工派發"
   }
 };
