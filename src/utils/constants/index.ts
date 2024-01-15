@@ -1,3 +1,5 @@
+export * as ERROR_CODE from "@/utils/constants/errorCode"
+export * as GENDER from "@/utils/constants/gender"
 export * as DATE_TYPE from "@/utils/constants/dateType"
 export * as DEPOSIT_STATUS from "@/utils/constants/depositStatus"
 export * as DOCUMENTDOWNLOAD_TYPE from "@/utils/constants/documentDownload"

@@ -11,138 +11,19 @@ import {
   MEMBER_TAG_TYPE
 } from "@/utils/constants"
 
+import { ERROR_CODE } from "@/utils/constants"
+import * as fakeData from "@/api/fakeData/member"
+
 export const getMemberList = async (params: Request.GetMemberList) => {
   console.log("get member list payload:")
   console.log(params)
 
   const { member_account, page, perPage } = params
 
-  let fakeList: Response.GetMemberList = [
-    {
-      id: 10,
-      account: "s0293",
-      recommender: "efnf",
-      member_level: 1,
-      member_tag: 5,
-      enable_or_disable: 1,
-      last_login_time: 1693295184381,
-      registration_time: 1693295184381,
-      account_frozen: false
-    },
-    {
-      id: 12,
-      account: "s0293",
-      recommender: "jhow",
-      member_level: 1,
-      member_tag: 4,
-      enable_or_disable: 1,
-      last_login_time: 1694431921753,
-      registration_time: 1694431921753,
-      account_frozen: true
-    },
-    {
-      id: 13,
-      account: "s0350",
-      recommender: "efnf",
-      member_level: 1,
-      member_tag: 2,
-      enable_or_disable: 0,
-      last_login_time: 1694664563769,
-      registration_time: 1694664563769,
-      account_frozen: false
-    },
-    {
-      id: 14,
-      account: "CMS",
-      recommender: "test",
-      member_level: 1,
-      member_tag: 1,
-      enable_or_disable: 0,
-      last_login_time: 1694877581363,
-      registration_time: 1694877581363,
-      account_frozen: false
-    },
-    {
-      id: 15,
-      account: "CMS1",
-      recommender: "test",
-      member_level: 1,
-      member_tag: 1,
-      enable_or_disable: 1,
-      last_login_time: 1694877821327,
-      registration_time: 1694877821327,
-      account_frozen: false
-    },
-    {
-      id: 16,
-      account: "CMS2",
-      recommender: "test",
-      member_level: 1,
-      member_tag: 2,
-      enable_or_disable: 1,
-      last_login_time: 1694877889263,
-      registration_time: 1694877889263,
-      account_frozen: false
-    },
-    {
-      id: 17,
-      account: "CMS3",
-      recommender: "test",
-      member_level: 1,
-      member_tag: 1,
-      enable_or_disable: 1,
-      last_login_time: 1694878037101,
-      registration_time: 1694878037101,
-      account_frozen: true
-    },
-    {
-      id: 18,
-      account: "s0351",
-      recommender: "efnf",
-      member_level: 1,
-      member_tag: 2,
-      enable_or_disable: 1,
-      last_login_time: 1695042264655,
-      registration_time: 1695042264655,
-      account_frozen: false
-    },
-    {
-      id: 19,
-      account: "s0352",
-      recommender: "efnf",
-      member_level: 1,
-      member_tag: 2,
-      enable_or_disable: 1,
-      last_login_time: 1695043219136,
-      registration_time: 1695043219136,
-      account_frozen: false
-    },
-    {
-      id: 20,
-      account: "s0355",
-      recommender: "efnf",
-      member_level: 1,
-      member_tag: 1,
-      enable_or_disable: 1,
-      last_login_time: 1695043325175,
-      registration_time: 1695043325175,
-      account_frozen: false
-    },
-    {
-      id: 21,
-      account: "s0250",
-      recommender: "efnf",
-      member_level: 1,
-      member_tag: 1,
-      enable_or_disable: 1,
-      last_login_time: 1695107290236,
-      registration_time: 1695107290236,
-      account_frozen: true
-    }
-  ]
+  let fakeList = fakeData.memberList
 
   const fakeRes: Response.BaseResponse<Response.GetMemberList> = {
-    code: 0,
+    code: ERROR_CODE.Enums.Success,
     message: "",
     data: [],
     pagination: {
@@ -262,7 +143,7 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
   ]
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelSetings> = {
-    code: 0,
+    code: ERROR_CODE.Enums.Success,
     message: "",
     data: fakeList,
     pagination: {
@@ -342,7 +223,7 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
   ]
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelModify> = {
-    code: 0,
+    code: ERROR_CODE.Enums.Success,
     message: "",
     data: [],
     pagination: {
@@ -428,7 +309,7 @@ export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistor
   ]
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelHistory> = {
-    code: 0,
+    code: ERROR_CODE.Enums.Success,
     message: "",
     data: [],
     pagination: {
@@ -494,7 +375,7 @@ export const getMemberLevelRewardDetail = async (params: Request.GetMemberLevelR
   ]
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelRewardDetail> = {
-    code: 0,
+    code: ERROR_CODE.Enums.Success,
     message: "",
     data: [],
     pagination: {
@@ -572,7 +453,7 @@ export const getMemberQuota = async (params: Request.GetMemberQuota) => {
   ]
 
   const fakeRes: Response.BaseResponse<Response.GetMemberQuota> = {
-    code: 0,
+    code: ERROR_CODE.Enums.Success,
     message: "",
     data: [],
     pagination: {
@@ -640,7 +521,7 @@ export const getMemberTagList = async (params: Request.GetMemberTagList) => {
   ]
 
   const fakeRes: Response.BaseResponse<Response.GetMemberTagList> = {
-    code: 0,
+    code: ERROR_CODE.Enums.Success,
     message: "",
     data: [],
     pagination: {
@@ -656,5 +537,20 @@ export const getMemberTagList = async (params: Request.GetMemberTagList) => {
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getMemberDetail = async (params: Request.GetMemberDetail) => {
+  const { id } = params
+
+  const fakeList = fakeData.memberList
+  const selectItem = fakeList.filter((item) => item.id === id)
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberDetail> = {
+    code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
+    message: selectItem.length ? "" : "member not exist",
+    data: selectItem.length ? selectItem[0] : undefined
+  }
+
   return await fakeRes
 }

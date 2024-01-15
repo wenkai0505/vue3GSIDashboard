@@ -52,7 +52,10 @@ export default {
     "available_to_view": "Available To View",
     "not_viewable": "Not Viewable",
     "editable": "Editable",
-    "not_editable": "Not Editable"
+    "not_editable": "Not Editable",
+    "edit_member_account": "Edit member account",
+    "member_info": "Member infos",
+    "account_info": "Account infos"
   },
   "pagination": {
     "page": "Page",
@@ -104,7 +107,12 @@ export default {
     "member_withdrawal": "Member Withdrawal",
     "commission_management": "Commission Management",
     "commission_setup": "Commission Setup",
-    "commission_detail": "Commission Detail"
+    "commission_detail": "Commission Detail",
+    "promotion": "Promotions",
+    "promotion_setting": "Promotions Setting",
+    "promotion_review": "Promotions Review",
+    "message_center": "Message Center",
+    "newest_announcement": "Newest Announcement"
   },
   "btn": {
     "query": "params",
@@ -134,7 +142,9 @@ export default {
     "batch_open": "Batch Open",
     "batch_close": "Batch Close",
     "select_all": "Select All",
-    "back_page": "Go back"
+    "back_page": "Go back",
+    "cancel": "Cancel",
+    "check": "Submit"
   },
   "query_params": {
     "member_account": "Member account",
@@ -172,7 +182,11 @@ export default {
     "product": "Product",
     "game_name": "Game Name",
     "stop_or_enable": "Stop/Enable",
-    "master_agent_name": "Master Agent Name"
+    "master_agent_name": "Master Agent Name",
+    "event_name": "Event Name",
+    "event_type": "Event Type",
+    "distribution_type": "Distribution Method",
+    "event_time": "Event Time"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -348,7 +362,15 @@ export default {
     "name": "Name",
     "page": "Page",
     "detail": "Detail",
-    "commission_group": "Commission Group"
+    "commission_group": "Commission Group",
+    "real_name": "actual name",
+    "nick_name": "Nick name",
+    "gender": "gender",
+    "communication_software": "Communication software"
+  },
+  "message": {
+    "success": "Success",
+    "edit_success": "Edit success"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -422,5 +444,15 @@ export default {
     "system_line_class": "System Line Class",
     "feature_updates": "Feature Updates",
     "latest_news_from_general_agent": "Latest News From General Agent"
+  },
+  "event_type": {
+    "deposit_bonus": "Deposit Bonus",
+    "register_bonus": "Register Bonus",
+    "customize_bonus": "Customize Bonus",
+    "rescue_bonus": "Rescue Bonus"
+  },
+  "distribution_type": {
+    "auto_distribution": "Auto Distribution",
+    "manual_distribution": "Manual Distribution"
   }
 };
