@@ -52,7 +52,10 @@ export default {
     "available_to_view": "可查看",
     "not_viewable": "不可查看",
     "editable": "可编辑",
-    "not_editable": "不可编辑"
+    "not_editable": "不可编辑",
+    "edit_member_account": "编辑会员帐号",
+    "member_info": "会员讯息",
+    "account_info": "帐号讯息"
   },
   "pagination": {
     "page": "页",
@@ -104,7 +107,12 @@ export default {
     "member_withdrawal": "会员出款",
     "commission_management": "佣金管理",
     "commission_setup": "佣金設定",
-    "commission_detail": "佣金明細"
+    "commission_detail": "佣金明細",
+    "promotion": "优惠活动",
+    "promotion_setting": "优惠设定",
+    "promotion_review": "优惠审核",
+    "message_center": "讯息中心",
+    "newest_announcement": "最新公告"
   },
   "btn": {
     "query": "筛选",
@@ -134,7 +142,9 @@ export default {
     "batch_open": "批次开启",
     "batch_close": "批次关闭",
     "select_all": "全选",
-    "back_page": "回上一页"
+    "back_page": "回上一页",
+    "cancel": "取消",
+    "check": "确认"
   },
   "query_params": {
     "member_account": "会员帐号",
@@ -172,7 +182,11 @@ export default {
     "product": "产品",
     "game_name": "游戏名称",
     "stop_or_enable": "停/启用",
-    "master_agent_name": "总代名称"
+    "master_agent_name": "总代名称",
+    "event_name": "活动名称",
+    "event_type": "活动类型",
+    "distribution_type": "派发方式",
+    "event_time": "活动时间"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -348,7 +362,15 @@ export default {
     "name": "名称",
     "page": "页",
     "detail": "详细资讯",
-    "commission_group": "佣金群組"
+    "commission_group": "佣金群組",
+    "real_name": "真实姓名",
+    "nick_name": "昵称",
+    "gender": "性别",
+    "communication_software": "通讯软体"
+  },
+  "message": {
+    "success": "成功",
+    "edit_success": "修改成功"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -422,5 +444,15 @@ export default {
     "system_line_class": "系统线路类",
     "feature_updates": "功能更新",
     "latest_news_from_general_agent": "总代最新消息"
+  },
+  "event_type": {
+    "deposit_bonus": "存款优惠",
+    "register_bonus": "注册奖金",
+    "customize_bonus": "自订优惠",
+    "rescue_bonus": "救援金"
+  },
+  "distribution_type": {
+    "auto_distribution": "自动派发",
+    "manual_distribution": "人工派发"
   }
 };

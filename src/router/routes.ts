@@ -73,7 +73,7 @@ export const routes = [
       },
       {
         path: "/MemberManagement",
-        redirect: "/MemberManagement/List",
+        redirect: "/MemberManagement/List/",
         meta: {
           breadcrumb: [{ name: "會員管理", i18nKey: "menu.member_management", link: "/" }],
           icon: "sports_esports",
@@ -81,14 +81,30 @@ export const routes = [
         },
         children: [
           {
-            path: "/MemberManagement/List",
-            name: "MemberList",
+            path: "/MemberManagement/List/",
             component: () => import("pages/MemberManagement/MemberList/Index.vue"),
             meta: {
               breadcrumb: [{ name: "會員列表", i18nKey: "menu.member_list", link: "/" }],
               icon: "insert_chart",
               menuShow: ["generalAgent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "MemberList",
+                component: () => import("pages/MemberManagement/MemberList/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "MemberListEdit",
+                components: {
+                  layout: () => import("layouts/Edit/Index.vue"),
+                  default: () => import("pages/MemberManagement/MemberList/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
           },
           {
             path: "/MemberManagement/Level",

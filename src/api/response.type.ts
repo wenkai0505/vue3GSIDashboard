@@ -1,7 +1,9 @@
+import { GENDER } from "@/utils/constants"
+
 export type BaseResponse<T> = {
   code: number
   message: string
-  data: T
+  data?: T
   pagination?: {
     size: number
     offset: number
@@ -23,6 +25,17 @@ export type MemberItem = {
 }
 
 export type GetMemberList = MemberItem[]
+
+export type GetMemberDetail = MemberItem & {
+  realName?: string
+  nickName?: string
+  birthDay?: number
+  gender?: GENDER.Enums
+  phone?: string
+  email?: string
+  communicationSoftware1?: string
+  communicationSoftware2?: string
+}
 
 export type DepositAndWithdrawalItem = {
   id: number
@@ -96,7 +109,6 @@ export type MemberLevelRewardDetailItem = {
   block_count: number
   distribute_type: number
 }
-
 export type GetMemberLevelRewardDetail = MemberLevelRewardDetailItem[]
 
 export type MemberQuotaItem = {
