@@ -48,7 +48,11 @@ export default {
     "this_week": "本周",
     "last_week": "上周",
     "this_month": "本月",
-    "last_month": "上月"
+    "last_month": "上月",
+    "available_to_view": "可查看",
+    "not_viewable": "不可查看",
+    "editable": "可编辑",
+    "not_editable": "不可编辑"
   },
   "pagination": {
     "page": "页",

@@ -426,20 +426,6 @@
               rounded
             />
           </div>
-          <!-- 單號 -->
-          <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.orderNumber"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.order_number')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
           <!-- 手機 -->
           <div v-if="configs.usePhone" :class="initialEveryColumnClass">
             <q-input

@@ -72,8 +72,7 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useDatePicker: true,
-    useCurrency: true
+    useDatePicker: true
   })
 
   let { search, tableData, totalSize, tableTotal } = useSearch(getUserReportList)

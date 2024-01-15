@@ -355,6 +355,15 @@ export type userReportItem = {
 
 export type GetUserReportList = userReportItem[]
 
+export type dayReportItem = {
+  id: number
+  date: number
+  active_player: string
+  new_rigister: string
+}
+
+export type GetDayReportList = dayReportItem[]
+
 export type announcementItem = {
   id: number
   type: number
