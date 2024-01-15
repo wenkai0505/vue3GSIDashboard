@@ -466,21 +466,6 @@
             />
           </div>
 
-          <!-- 停/啟用 -->
-          <div v-if="configs.useStopOrEnable" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.stop_or_enable"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.stop_or_enable')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
           <!-- 權限等級 -->
           <div v-if="configs.usePermissionLevel" :class="initialEveryColumnClass">
             <q-select
@@ -600,34 +585,34 @@
 
 <script lang="ts" setup>
   import { useCommon } from "@/hook/useCommon"
-import { useQueryStore } from "@/stores"
-import { storeToRefs } from "pinia"
-import { useQuasar } from "quasar"
-import { equals } from "ramda"
-import { PropType, defineProps, nextTick, onMounted, reactive, ref, watchEffect } from "vue"
-import { useI18n } from "vue-i18n"
-import { useRoute, useRouter } from "vue-router"
+  import { useQueryStore } from "@/stores"
+  import { storeToRefs } from "pinia"
+  import { useQuasar } from "quasar"
+  import { equals } from "ramda"
+  import { PropType, defineProps, nextTick, onMounted, reactive, ref, watchEffect } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRoute, useRouter } from "vue-router"
 
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
 
   import Pagination, {
-IPaginationResults,
-IPaginationSettings,
-allowPerPageList
-} from "@/components/query/pagination.vue"
-import {
-DATE_TYPE,
-DEPOSIT_STATUS,
-FROZEN_STATUS,
-MEMBER_TAG_TYPE,
-PAGE_LOG_LIST,
-PRODUCT_TYPE,
-QUOTA_MODIFY_REASON,
-QUOTA_TYPE,
-SORT_BY,
-STATUS,
-WITHDRAW_STATUS
-} from "@/utils/constants"
+    IPaginationResults,
+    IPaginationSettings,
+    allowPerPageList
+  } from "@/components/query/pagination.vue"
+  import {
+    DATE_TYPE,
+    DEPOSIT_STATUS,
+    FROZEN_STATUS,
+    MEMBER_TAG_TYPE,
+    PAGE_LOG_LIST,
+    PRODUCT_TYPE,
+    QUOTA_MODIFY_REASON,
+    QUOTA_TYPE,
+    SORT_BY,
+    STATUS,
+    WITHDRAW_STATUS
+  } from "@/utils/constants"
 
   const $q = useQuasar()
   const route = useRoute()
@@ -732,9 +717,6 @@ WITHDRAW_STATUS
 
     /** 是否啟用「關鍵字」 */
     useKeyword?: boolean
-
-    /** 是否啟用「停/啟用」 */
-    useStopOrEnable?: boolean
 
     /** 是否啟用「帳號狀態」 */
     useAccountStatus?: boolean
