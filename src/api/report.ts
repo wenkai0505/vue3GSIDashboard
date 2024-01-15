@@ -1,4 +1,3 @@
-import AdminRequest from "../utils/adminRequest"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 
@@ -451,6 +450,59 @@ export const getUserReportList = async (params: Request.GetUserReportList) => {
       android_login_count: "300.00",
       ios_login_count: "300.00",
       h5_login_count: "300.00"
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetUserReportList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit: total_deposit,
+      total_withdrawal_amount: total_withdrawal_amount,
+      total_entry_exit: total_entry_exit
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id.includes(id))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getDayReportList = async (params: Request.GetDayReportList) => {
+  const { id, date, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+  let fakeList: Response.GetDayReportList = [
+    {
+      id: 10,
+      date: 1693495184381,
+      active_player: "252,123",
+      new_rigister: "685"
+    },
+    {
+      id: 11,
+      date: 1693495184381,
+      active_player: "244",
+      new_rigister: "456"
+    },
+    {
+      id: 12,
+      date: 1642495184381,
+      active_player: "252,123",
+      new_rigister: "685.00"
     }
   ]
 

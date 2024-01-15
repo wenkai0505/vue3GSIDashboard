@@ -84,6 +84,7 @@ export default {
     "master_agent_bet_report": "總代投注報表",
     "bet_record_inquiry": "投注記錄查詢",
     "user_report": "用戶報表",
+    "day_report": "每日報表",
     "document_download": "文檔下載",
     "member_management": "會員管理",
     "member_list": "會員列表",
@@ -125,7 +126,8 @@ export default {
     "save": "儲存",
     "batch_open": "批次開啟",
     "batch_close": "批次關閉",
-    "select_all": "全選"
+    "select_all": "全選",
+    "back_page": "回上一頁"
   },
   "query_params": {
     "member_account": "會員帳號",
@@ -168,6 +170,8 @@ export default {
   "table_header": {
     "member_account": "會員帳號",
     "recommender": "推薦人",
+    "new_rigister": "新註冊",
+    "active_player": "活躍玩家",
     "last_login_time": "最近登入",
     "registration_time": "註冊時間",
     "member_level": "會員層級",
