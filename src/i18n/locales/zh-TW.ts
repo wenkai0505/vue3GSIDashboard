@@ -101,7 +101,10 @@ export default {
     "send_rewards_list": "派發清單",
     "deposit_withdrawal_list": "出入款審核",
     "member_deposit": "會員存款",
-    "member_withdrawal": "會員出款"
+    "member_withdrawal": "會員出款",
+    "commission_management": "佣金管理",
+    "commission_setup": "佣金設定",
+    "commission_detail": "佣金明細"
   },
   "btn": {
     "query": "篩選",
@@ -230,6 +233,7 @@ export default {
     "settle_cycle": "結算週期",
     "level_up_count": "晉級禮金人數",
     "birthday_count": "生日禮金人數",
+    "reward_count": "派發人數",
     "block_reward_count": "阻擋派發人數",
     "reward_type": "派發方式",
     "permission_level": "權限等級",
@@ -343,7 +347,8 @@ export default {
     "account": "帳號",
     "name": "名稱",
     "page": "頁",
-    "detail": "詳細資訊"
+    "detail": "詳細資訊",
+    "commission_group": "佣金群組"
   },
   "member_level": {
     "modify_by_single": "單筆異動",

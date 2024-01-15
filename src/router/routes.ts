@@ -210,6 +210,35 @@ export const routes = [
         ]
       },
       {
+        path: "/CommissionManagement",
+        redirect: "/CommissionManagement/CommissionSetup",
+        meta: {
+          breadcrumb: [{ name: "佣金管理", i18nKey: "menu.commission_management", link: "/" }],
+          icon: "money",
+          menuShow: ["generalAgent"]
+        },
+        children: [
+          {
+            path: "/CommissionManagement/CommissionSetup",
+            component: () => import("pages/CommissionManagement/CommissionDetail.vue"),
+            meta: {
+              breadcrumb: [{ name: "佣金設定", i18nKey: "menu.commission_setup", link: "/" }],
+              icon: "money",
+              menuShow: ["generalAgent"]
+            }
+          },
+          {
+            path: "/CommissionManagement/CommissionDetail",
+            component: () => import("pages/CommissionManagement/CommissionDetail.vue"),
+            meta: {
+              breadcrumb: [{ name: "佣金明細", i18nKey: "menu.commission_detail", link: "/" }],
+              icon: "money",
+              menuShow: ["generalAgent"]
+            }
+          }
+        ]
+      },
+      {
         path: "/Product",
         redirect: "/Product/ProductSwitch",
         meta: {

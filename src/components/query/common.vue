@@ -323,6 +323,23 @@
               rounded
             />
           </div>
+
+          <!-- 派發方式 -->
+          <div v-if="configs.useRewardType" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.reward_type"
+              :options="dropdownData.rewardTypeList"
+              class="queryInput"
+              borderless
+              dense
+              emit-value
+              :label="$t('table_header.reward_type')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+
           <!--頁 -->
           <div v-if="configs.usePagelog" :class="initialEveryColumnClass">
             <q-select
@@ -610,6 +627,7 @@
     PRODUCT_TYPE,
     QUOTA_MODIFY_REASON,
     QUOTA_TYPE,
+    REWARD_TYPE,
     SORT_BY,
     STATUS,
     WITHDRAW_STATUS
@@ -742,6 +760,12 @@
 
     /** 是否啟用「遊戲名稱」 */
     useGameName?: boolean
+
+    /** 是否啟用「佣金群組」 */
+    useCommissionGroup?: boolean
+
+    /** 是否啟用「派發方式」 */
+    useRewardType?: boolean
   }
 
   export interface IQueryParams {
@@ -784,6 +808,8 @@
     agent_status?: number
     product?: number
     gameName?: string
+
+    reward_type?: number
   }
 
   interface IDropdownItem<T> {
@@ -857,7 +883,8 @@
     permissionLevelList: [] as IDropdownItem<number>[],
     pageLogList: [] as IDropdownItem<PAGE_LOG_LIST.Enums>[],
     productTypeList: [] as IDropdownItem<string>[],
-    productList: [] as IDropdownItem<number>[]
+    productList: [] as IDropdownItem<number>[],
+    rewardTypeList: [] as IDropdownItem<REWARD_TYPE.Enums>[]
   })
 
   // 分頁資料

@@ -101,7 +101,10 @@ export default {
     "send_rewards_list": "派发清单",
     "deposit_withdrawal_list": "出入款审核",
     "member_deposit": "会员存款",
-    "member_withdrawal": "会员出款"
+    "member_withdrawal": "会员出款",
+    "commission_management": "佣金管理",
+    "commission_setup": "佣金設定",
+    "commission_detail": "佣金明細"
   },
   "btn": {
     "query": "筛选",
@@ -230,6 +233,7 @@ export default {
     "settle_cycle": "结算周期",
     "level_up_count": "晋级礼金人数",
     "birthday_count": "生日礼金人数",
+    "reward_count": "派发人数",
     "block_reward_count": "阻挡派发人数",
     "reward_type": "派发方式",
     "permission_level": "权限等级",
@@ -343,7 +347,8 @@ export default {
     "account": "帐号",
     "name": "名称",
     "page": "页",
-    "detail": "详细资讯"
+    "detail": "详细资讯",
+    "commission_group": "佣金群組"
   },
   "member_level": {
     "modify_by_single": "单笔异动",

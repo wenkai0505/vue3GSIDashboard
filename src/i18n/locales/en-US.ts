@@ -101,7 +101,10 @@ export default {
     "send_rewards_list": "Rewards list",
     "deposit_withdrawal_list": "Deposit And Withdrawal List",
     "member_deposit": "Member Deposit",
-    "member_withdrawal": "Member Withdrawal"
+    "member_withdrawal": "Member Withdrawal",
+    "commission_management": "Commission Management",
+    "commission_setup": "Commission Setup",
+    "commission_detail": "Commission Detail"
   },
   "btn": {
     "query": "params",
@@ -230,6 +233,7 @@ export default {
     "settle_cycle": "Settle cycle",
     "level_up_count": "Number of Level up",
     "birthday_count": "Number of birthday",
+    "reward_count": "Number of people",
     "block_reward_count": "Number of blocked",
     "reward_type": "Reward type",
     "permission_level": "Permission Level",
@@ -343,7 +347,8 @@ export default {
     "account": "Account",
     "name": "Name",
     "page": "Page",
-    "detail": "Detail"
+    "detail": "Detail",
+    "commission_group": "Commission Group"
   },
   "member_level": {
     "modify_by_single": "Single change",
