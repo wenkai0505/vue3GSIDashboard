@@ -491,6 +491,26 @@ export const routes = [
         ]
       },
       {
+        path: "/MessageCenter",
+        redirect: "/MessageCenter/NewestAnnouncement",
+        meta: {
+          breadcrumb: [{ name: "訊息中心", i18nKey: "menu.message_center", link: "/MessageCenter" }],
+          icon: "campaign",
+          menuShow: ["admin", "agent", "generalAgent"]
+        },
+        children: [
+          {
+            path: "/MessageCenter/NewestAnnouncement",
+            component: () => import("pages//MessageCenter/NewestAnnouncement/NewestAnnouncement.vue"),
+            meta: {
+              breadcrumb: [{ name: "最新公告", i18nKey: "menu.newest_announcement", link: "/MessageCenter/NewestAnnouncement" }],
+              icon: "toggle_on",
+              menuShow: ["admin", "agent", "generalAgent"]
+            }
+          },
+        ]
+      },
+      {
         path: "/DocumentDownload",
         component: () => import("pages/DocumentDownload/index.vue"),
         meta: {
