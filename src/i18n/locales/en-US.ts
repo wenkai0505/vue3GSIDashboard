@@ -143,7 +143,8 @@ export default {
     "batch_close": "Batch Close",
     "select_all": "Select All",
     "back_page": "Go back",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "check": "Submit"
   },
   "query_params": {
     "member_account": "Member account",
@@ -366,6 +367,10 @@ export default {
     "nick_name": "Nick name",
     "gender": "gender",
     "communication_software": "Communication software"
+  },
+  "message": {
+    "success": "Success",
+    "edit_success": "Edit success"
   },
   "member_level": {
     "modify_by_single": "Single change",

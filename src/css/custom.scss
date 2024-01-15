@@ -11,6 +11,10 @@
   /* Firefox */
 }
 
+input:read-only {
+  cursor: not-allowed !important;
+}
+
 .q-list.menu-list {
   background-color: transparent;
   overflow-y: scroll !important;
@@ -480,4 +484,9 @@ div:has(.side-menu-icon) {
 .status_unfrozen {
   background: #3F3C440D;
   color: #3F3C44;
+}
+
+.btnCancel,
+.btnSubmit {
+  min-width: 12rem;
 }

@@ -4,7 +4,6 @@ export enum Enums {
 
   /** 人工入款 */
   Manual = 1
-
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {

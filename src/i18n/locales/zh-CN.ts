@@ -143,7 +143,8 @@ export default {
     "batch_close": "批次关闭",
     "select_all": "全选",
     "back_page": "回上一页",
-    "cancel": "取消"
+    "cancel": "取消",
+    "check": "确认"
   },
   "query_params": {
     "member_account": "会员帐号",
@@ -366,6 +367,10 @@ export default {
     "nick_name": "昵称",
     "gender": "性别",
     "communication_software": "通讯软体"
+  },
+  "message": {
+    "success": "成功",
+    "edit_success": "修改成功"
   },
   "member_level": {
     "modify_by_single": "单笔异动",

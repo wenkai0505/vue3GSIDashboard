@@ -73,7 +73,7 @@ export const routes = [
       },
       {
         path: "/MemberManagement",
-        redirect: "/MemberManagement/List",
+        redirect: "/MemberManagement/List/",
         meta: {
           breadcrumb: [{ name: "會員管理", i18nKey: "menu.member_management", link: "/" }],
           icon: "sports_esports",
@@ -81,14 +81,30 @@ export const routes = [
         },
         children: [
           {
-            path: "/MemberManagement/List",
-            name: "MemberList",
+            path: "/MemberManagement/List/",
             component: () => import("pages/MemberManagement/MemberList/Index.vue"),
             meta: {
               breadcrumb: [{ name: "會員列表", i18nKey: "menu.member_list", link: "/" }],
               icon: "insert_chart",
               menuShow: ["generalAgent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "MemberList",
+                component: () => import("pages/MemberManagement/MemberList/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "MemberListEdit",
+                components: {
+                  layout: () => import("layouts/Edit/Index.vue"),
+                  default: () => import("pages/MemberManagement/MemberList/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
           },
           {
             path: "/MemberManagement/Level",
@@ -204,6 +220,35 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "會員出款", i18nKey: "menu.member_withdrawal", link: "/" }],
               icon: "description",
+              menuShow: ["generalAgent"]
+            }
+          }
+        ]
+      },
+      {
+        path: "/CommissionManagement",
+        redirect: "/CommissionManagement/CommissionSetup",
+        meta: {
+          breadcrumb: [{ name: "佣金管理", i18nKey: "menu.commission_management", link: "/" }],
+          icon: "money",
+          menuShow: ["generalAgent"]
+        },
+        children: [
+          {
+            path: "/CommissionManagement/CommissionSetup",
+            component: () => import("pages/CommissionManagement/CommissionDetail.vue"),
+            meta: {
+              breadcrumb: [{ name: "佣金設定", i18nKey: "menu.commission_setup", link: "/" }],
+              icon: "money",
+              menuShow: ["generalAgent"]
+            }
+          },
+          {
+            path: "/CommissionManagement/CommissionDetail",
+            component: () => import("pages/CommissionManagement/CommissionDetail.vue"),
+            meta: {
+              breadcrumb: [{ name: "佣金明細", i18nKey: "menu.commission_detail", link: "/" }],
+              icon: "money",
               menuShow: ["generalAgent"]
             }
           }
@@ -430,6 +475,15 @@ export const routes = [
             component: () => import("pages/Reports/UserReport.vue"),
             meta: {
               breadcrumb: [{ name: "用戶報表", i18nKey: "menu.user_report", link: "/Report/UserReport" }],
+              icon: "people",
+              menuShow: ["admin", "agent", "generalAgent"]
+            }
+          },
+          {
+            path: "/Report/DayReport",
+            component: () => import("pages/Reports/DayReport.vue"),
+            meta: {
+              breadcrumb: [{ name: "每日報表", i18nKey: "menu.day_report", link: "/Report/DayReport" }],
               icon: "people",
               menuShow: ["admin", "agent", "generalAgent"]
             }
