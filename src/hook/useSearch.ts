@@ -18,7 +18,6 @@ export function useSearch(searchFunction?: any) {
 
   // const params = ref(condition)
   const search = async (params: any = {}) => {
-    console.error("aaa")
     if (!searchFunction) {
       console.warn("search function not available")
       return

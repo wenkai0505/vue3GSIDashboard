@@ -2,54 +2,54 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="promotion_id" :props="props">
-                {{ props.row.id }}
-              </q-td>
-              <q-td key="event_name" :props="props">
-                {{ props.row.event_name }}
-              </q-td>
-              <q-td key="event_type" :props="props">
-                {{ props.row.event_type }}
-              </q-td>
-              <q-td key="distribution_type" :props="props">
-                {{ props.row.distribution_type }}
-              </q-td>
-              <q-td key="event_time" :props="props">
-                {{ genTimeFormat(props.row.event_start, "yyyy-MM-dd") }} -
-                {{ genTimeFormat(props.row.event_end, "yyyy-MM-dd") }}
-              </q-td>
-              <q-td key="currency" :props="props">
-                {{ props.row.currency.join("、") }}
-              </q-td>
-              <q-td key="active" :props="props">
-                <q-toggle v-model="props.row.active" color="green" />
-              </q-td>
-              <!-- 編輯 -->
-              <q-td key="actions" :props="props">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.edit") }}</q-btn>
+        <q-markup-table square>
+          <thead class="bg-success">
+            <tr>
+              <th v-for="item in tableColumn">{{ item.label }}</th>
+            </tr>
+          </thead>
+          <VueDraggableNext
+            class="drag-container"
+            :list="tableData"
+            tag="tbody"
+            :disabled="disabledDrag"
+            @end="onDragEnd"
+          >
+            <tr v-for="item in tableData">
+              <td>
+                {{ item.id }}
+                <q-icon
+                  name="menu"
+                  class="drag-icon"
+                  @mouseenter="disabledDrag = false"
+                  @mouseleave="disabledDrag = true"
+                  @touchstart="disabledDrag = false"
+                  @touchend="disabledDrag = true"
+                />
+              </td>
+              <td>{{ item.event_name }}</td>
+              <td>{{ item.event_type }}</td>
+              <td>{{ item.distribution_type }}</td>
+              <td>
+                {{ genTimeFormat(item.event_start, "yyyy-MM-dd") }} -
+                {{ genTimeFormat(item.event_end, "yyyy-MM-dd") }}
+              </td>
+              <td>{{ item.currency.join("、") }}</td>
+              <td><q-toggle v-model="item.active" color="green" /></td>
+              <td>
+                <q-btn color="green" class="q-mr-xs" @click="onAction(item)">{{ $t("btn.edit") }}</q-btn>
                 <q-btn color="red" @click="onTagSetting">{{ $t("common.delete") }}</q-btn>
-              </q-td>
-            </q-tr>
-          </template>
-        </q-table>
+              </td>
+            </tr>
+          </VueDraggableNext>
+        </q-markup-table>
       </template>
     </query>
   </div>
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed } from "vue"
+  import { reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
@@ -61,6 +61,7 @@
   import { getPromotionList } from "@/api/generalPromotion"
   import type { GetPromotionList } from "@/api/request.type"
   import type { generalPromotionListItem } from "@/api/response.type"
+  import { VueDraggableNext } from "vue-draggable-next"
 
   const { t } = useI18n()
 
@@ -84,7 +85,8 @@
     await search(queryForm)
   }
 
-  // TODO: 調整顯示名稱、參數
+  const disabledDrag = ref(true)
+
   const tableColumn: QTableProps["columns"] = [
     {
       name: "promotion_id",
@@ -149,11 +151,23 @@
   const onAction = (row: generalPromotionListItem) => {
     console.log(row)
   }
-
-  function onExport() {
-    console.log("onExport")
-  }
   function onTagSetting() {
     isOpen.value = true
   }
+  function onDragEnd() {
+    console.log("drag end call api", tableData.value)
+  }
 </script>
+
+<style lang="scss" scoped>
+  .drag-container {
+    opacity: 1 !important;
+    .drag-icon {
+      font-size: 30px;
+      cursor: pointer !important;
+    }
+  }
+  ::v-deep([disabled]) * {
+    cursor: default !important;
+  }
+</style>

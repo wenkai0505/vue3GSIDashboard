@@ -1617,4 +1617,7 @@
     white-space: nowrap;
     overflow: hidden;
   }
+  .absolute-right {
+    bottom: auto;
+  }
 </style>
