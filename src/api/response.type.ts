@@ -387,7 +387,7 @@ export type generalPromotionListItem = {
   event_start: number
   event_end: number
   currency: string[]
-  active: number
+  active: boolean
 }
 
 export type GetPromotionList = generalPromotionListItem[]

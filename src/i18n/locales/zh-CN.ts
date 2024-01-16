@@ -55,7 +55,13 @@ export default {
     "not_editable": "不可编辑",
     "edit_member_account": "编辑会员帐号",
     "member_info": "会员讯息",
-    "account_info": "帐号讯息"
+    "account_info": "帐号讯息",
+    "edit_account": "编辑帐号",
+    "change_password": "修改密码",
+    "verify_binding": "验证绑定",
+    "unbind": "解除绑定",
+    "binding": "绑定",
+    "permission_information": "权限资讯"
   },
   "pagination": {
     "page": "页",
@@ -366,7 +372,12 @@ export default {
     "real_name": "真实姓名",
     "nick_name": "昵称",
     "gender": "性别",
-    "communication_software": "通讯软体"
+    "communication_software": "通讯软体",
+    "order": "排序"
+  },
+  "message": {
+    "success": "成功",
+    "edit_success": "修改成功"
   },
   "member_level": {
     "modify_by_single": "单笔异动",

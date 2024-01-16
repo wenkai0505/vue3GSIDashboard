@@ -55,7 +55,13 @@ export default {
     "not_editable": "不可編輯",
     "edit_member_account": "編輯會員帳號",
     "member_info": "會員訊息",
-    "account_info": "帳號訊息"
+    "account_info": "帳號訊息",
+    "edit_account": "編輯帳號",
+    "change_password": "修改密碼",
+    "verify_binding": "驗證綁定",
+    "unbind": "解除綁定",
+    "binding": "绑定",
+    "permission_information": "權限資訊"
   },
   "pagination": {
     "page": "頁",
@@ -366,7 +372,12 @@ export default {
     "real_name": "真實姓名",
     "nick_name": "暱稱",
     "gender": "性別",
-    "communication_software": "通訊軟體"
+    "communication_software": "通訊軟體",
+    "order": "排序"
+  },
+  "message": {
+    "success": "成功",
+    "edit_success": "修改成功"
   },
   "member_level": {
     "modify_by_single": "單筆異動",

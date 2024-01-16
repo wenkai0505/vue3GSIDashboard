@@ -55,7 +55,13 @@ export default {
     "not_editable": "Not Editable",
     "edit_member_account": "Edit member account",
     "member_info": "Member infos",
-    "account_info": "Account infos"
+    "account_info": "Account infos",
+    "edit_account": "Edit Account",
+    "change_password": "Change Password",
+    "verify_binding": "Verify Binding",
+    "unbind": "Unbind",
+    "binding": "Binding",
+    "permission_information": "Permission Information"
   },
   "pagination": {
     "page": "Page",
@@ -366,7 +372,12 @@ export default {
     "real_name": "actual name",
     "nick_name": "Nick name",
     "gender": "gender",
-    "communication_software": "Communication software"
+    "communication_software": "Communication software",
+    "order": "Order"
+  },
+  "message": {
+    "success": "Success",
+    "edit_success": "Edit success"
   },
   "member_level": {
     "modify_by_single": "Single change",

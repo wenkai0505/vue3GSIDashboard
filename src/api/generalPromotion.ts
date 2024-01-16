@@ -14,7 +14,7 @@ export const getPromotionList = async (params: Request.GetPromotionList) => {
       event_start: 1693295184381,
       event_end: 1693295284381,
       currency: ["USD", "CNY"],
-      active: 1
+      active: true
     },
     {
       id: 11,
@@ -24,7 +24,7 @@ export const getPromotionList = async (params: Request.GetPromotionList) => {
       event_start: 1693295184381,
       event_end: 1693295284381,
       currency: ["CNY"],
-      active: 1
+      active: true
     },
     {
       id: 12,
@@ -34,7 +34,7 @@ export const getPromotionList = async (params: Request.GetPromotionList) => {
       event_start: 1693295184381,
       event_end: 1693295284381,
       currency: ["USD"],
-      active: 1
+      active: true
     },
     {
       id: 13,
@@ -44,7 +44,7 @@ export const getPromotionList = async (params: Request.GetPromotionList) => {
       event_start: 1693295184381,
       event_end: 1693295284381,
       currency: ["USD", "CNY"],
-      active: 0
+      active: false
     }
   ]
 
