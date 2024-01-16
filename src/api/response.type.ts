@@ -399,3 +399,13 @@ export type cashFlowItem = {
 }
 
 export type GetCashFlowList = cashFlowItem[]
+
+export type monitoringSettingItem = {
+  id: number
+  monitoring_type: string
+  monitoring_cycle: string
+  time: string
+  enable_disable: number
+}
+
+export type GetMonitoringSettingList = monitoringSettingItem[]

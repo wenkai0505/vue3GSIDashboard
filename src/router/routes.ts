@@ -508,6 +508,15 @@ export const routes = [
               menuShow: ["admin", "agent", "generalAgent"]
             }
           },
+          {
+            path: "/MessageCenter/MonitoringSettings",
+            component: () => import("pages//MessageCenter/MonitoringSettings/MonitoringSettings.vue"),
+            meta: {
+              breadcrumb: [{ name: "監控設定", i18nKey: "menu.monitoring_settings", link: "/MessageCenter/MonitoringSettings" }],
+              icon: "toggle_on",
+              menuShow: ["admin", "agent", "generalAgent"]
+            }
+          },
         ]
       },
       {

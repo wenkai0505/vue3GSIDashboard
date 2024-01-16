@@ -55,7 +55,19 @@ export default {
     "not_editable": "不可編輯",
     "edit_member_account": "編輯會員帳號",
     "member_info": "會員訊息",
-    "account_info": "帳號訊息"
+    "account_info": "帳號訊息",
+    "edit_account": "編輯帳號",
+    "change_password": "修改密碼",
+    "verify_binding": "驗證綁定",
+    "unbind": "解除綁定",
+    "binding": "绑定",
+    "permission_information": "權限資訊",
+    "check": "查看",
+    "edit_general_agency_management": "編輯總代",
+    "general_agent_information": "總代資訊",
+    "contact_person": "聯絡人",
+    "not_bound": "未綁定",
+    "available_currencies": "可開幣別"
   },
   "pagination": {
     "page": "頁",
@@ -67,7 +79,8 @@ export default {
   "dialog": {
     "account": "帳號",
     "username": "名稱",
-    "remark": "備註"
+    "remark": "備註",
+    "file_download": "檔案下載"
   },
   "menu": {
     "home": "首頁",
@@ -112,13 +125,15 @@ export default {
     "promotion_setting": "優惠設定",
     "promotion_review": "優惠審核",
     "message_center": "訊息中心",
-    "newest_announcement": "最新公告"
+    "newest_announcement": "最新公告",
+    "monitoring_settings": "監控設定"
   },
   "btn": {
     "query": "篩選",
     "search": "查詢",
     "reset": "重設",
     "edit": "編輯",
+    "detail": "檢視",
     "login": "登入",
     "logout": "登出",
     "join": "註冊",
@@ -366,7 +381,10 @@ export default {
     "real_name": "真實姓名",
     "nick_name": "暱稱",
     "gender": "性別",
-    "communication_software": "通訊軟體"
+    "communication_software": "通訊軟體",
+    "order": "排序",
+    "monitoring_type": "監控類型",
+    "monitoring_cycle": "偵測週期"
   },
   "message": {
     "success": "成功",
