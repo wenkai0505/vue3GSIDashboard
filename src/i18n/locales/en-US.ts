@@ -55,7 +55,19 @@ export default {
     "not_editable": "Not Editable",
     "edit_member_account": "Edit member account",
     "member_info": "Member infos",
-    "account_info": "Account infos"
+    "account_info": "Account infos",
+    "edit_account": "Edit Account",
+    "change_password": "Change Password",
+    "verify_binding": "Verify Binding",
+    "unbind": "Unbind",
+    "binding": "Binding",
+    "permission_information": "Permission Information",
+    "check": "Check",
+    "edit_general_agency_management": "Edit General Agency",
+    "general_agent_information": "General Agent Information",
+    "contact_person": "Contact Person",
+    "not_bound": "Not bound",
+    "available_currencies": "Available Currencies"
   },
   "pagination": {
     "page": "Page",
@@ -67,7 +79,8 @@ export default {
   "dialog": {
     "account": "Account",
     "username": "Username",
-    "remark": "Remark"
+    "remark": "Remark",
+    "file_download": "File download"
   },
   "menu": {
     "home": "Home",
@@ -112,13 +125,15 @@ export default {
     "promotion_setting": "Promotions Setting",
     "promotion_review": "Promotions Review",
     "message_center": "Message Center",
-    "newest_announcement": "Newest Announcement"
+    "newest_announcement": "Newest Announcement",
+    "monitoring_settings": "Monitoring Settings"
   },
   "btn": {
     "query": "params",
     "search": "Search",
     "reset": "Reset",
     "edit": "Edit",
+    "detail": "Detail",
     "login": "LOGIN",
     "logout": "Logout",
     "join": "JOIN NOW",
@@ -366,7 +381,10 @@ export default {
     "real_name": "actual name",
     "nick_name": "Nick name",
     "gender": "gender",
-    "communication_software": "Communication software"
+    "communication_software": "Communication software",
+    "order": "Order",
+    "monitoring_type": "Monitoring Type",
+    "monitoring_cycle": "Monitoring Cycle"
   },
   "message": {
     "success": "Success",

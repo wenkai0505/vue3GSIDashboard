@@ -44,12 +44,29 @@ export const routes = [
         children: [
           {
             path: "/AccountManagement/BackofficeAccount",
-            component: () => import("pages/AccountManagement/BackofficeAccount/BackofficeAccount.vue"),
+            component: () => import("pages/AccountManagement/BackofficeAccount/Index.vue"),
             meta: {
               breadcrumb: [{ name: "後台賬號", i18nKey: "menu.backoffice_account", link: "/" }],
               icon: "insert_chart",
               menuShow: ["admin", "agent", "generalAgent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "BackofficeAccountList",
+                component: () => import("pages/AccountManagement/BackofficeAccount/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "BackofficeAccountListEdit",
+                components: {
+                  layout: () => import("layouts/Edit/Index.vue"),
+                  default: () => import("pages/AccountManagement/BackofficeAccount/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
           },
           {
             path: "/AccountManagement/PermissionSetting",
