@@ -83,10 +83,12 @@
       </template>
     </query>
   </div>
+
+  <PermissionDialog v-model="openPermission" />
 </template>
 
 <script lang="ts" setup>
-  import { reactive } from "vue"
+  import { reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
@@ -98,12 +100,14 @@
   import { getAdminAccount } from "@/api/adminAccount"
   import type { GetAdminAccount } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
+  import PermissionDialog from "components/dialogs/PermissionDialog.vue"
 
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
   let { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
+  const openPermission = ref(false)
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -206,7 +210,7 @@
     console.log(row)
   }
   function onAction(item: GetAdminAccount) {
-    console.log(item)
+    openPermission.value = true
   }
   function onAdd() {
     isOpen.value = true

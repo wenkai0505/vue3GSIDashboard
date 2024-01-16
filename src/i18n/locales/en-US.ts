@@ -373,7 +373,7 @@ export default {
     "nick_name": "Nick name",
     "gender": "gender",
     "communication_software": "Communication software",
-    "order": "Order"
+    "order": "Order",
   },
   "message": {
     "success": "Success",

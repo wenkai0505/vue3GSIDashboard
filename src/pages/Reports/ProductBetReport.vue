@@ -22,7 +22,7 @@
                 {{ props.row.product }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ $t(REPORT_TYPE.CurrencyKeys[props.row.currency] || "common.unknow") }}
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
               </q-td>
               <q-td key="bet_people_count" :props="props">
                 {{ props.row.bet_people_count }}
@@ -70,7 +70,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { REPORT_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE } from "@/utils/constants"
   import { useDialog } from "src/hook/useDialog"
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()

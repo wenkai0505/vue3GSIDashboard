@@ -1,13 +1,11 @@
 export enum Enums {
-
   Agent = 1,
 
   GeneralAgent = 2,
 
   UserReport = 3,
 
-  MoneyReport = 4,
-
+  MoneyReport = 4
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {

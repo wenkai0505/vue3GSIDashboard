@@ -23,7 +23,7 @@
                 {{ props.row.method }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ $t(REPORT_TYPE.CurrencyKeys[props.row.currency]) }}
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency]) }}
               </q-td>
               <q-td key="service" :props="props">
                 {{ props.row.service }}
@@ -55,7 +55,7 @@
   import { QTableProps } from "quasar"
   import { reactive } from "vue"
   import { useI18n } from "vue-i18n"
-  import { REPORT_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE } from "@/utils/constants"
   import { getCashFlowList } from "@/api/cashFlow"
   import type { GetCashFlowList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"

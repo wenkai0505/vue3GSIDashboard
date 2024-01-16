@@ -323,6 +323,23 @@
               rounded
             />
           </div>
+
+          <!-- 派發方式 -->
+          <div v-if="configs.useRewardType" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.reward_type"
+              :options="dropdownData.rewardTypeList"
+              class="queryInput"
+              borderless
+              dense
+              emit-value
+              :label="$t('table_header.reward_type')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+
           <!--頁 -->
           <div v-if="configs.usePagelog" :class="initialEveryColumnClass">
             <q-select
@@ -405,20 +422,6 @@
               clearable
               dense
               :label="$t('query_params.game_name')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 單號 -->
-          <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.orderNumber"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.order_number')"
               standout="bg-white text-black"
               rounded
             />
@@ -659,7 +662,8 @@
     STATUS,
     WITHDRAW_STATUS,
     EVENT_TYPE,
-    DISTRIBUTION_TYPE
+    DISTRIBUTION_TYPE,
+    REWARD_TYPE
   } from "@/utils/constants"
 
   const $q = useQuasar()
@@ -795,6 +799,11 @@
 
     /** 是否啟用「派發方式」 */
     useDistributionType?: boolean
+    /** 是否啟用「佣金群組」 */
+    useCommissionGroup?: boolean
+
+    /** 是否啟用「派發方式」 */
+    useRewardType?: boolean
   }
 
   export interface IQueryParams {
@@ -840,6 +849,7 @@
     eventName?: string
     eventType?: EVENT_TYPE.Enums
     distributionType?: DISTRIBUTION_TYPE.Enums
+    reward_type?: number
   }
 
   interface IDropdownItem<T> {
@@ -917,7 +927,8 @@
     productTypeList: [] as IDropdownItem<string>[],
     productList: [] as IDropdownItem<number>[],
     eventTypeList: [] as IDropdownItem<EVENT_TYPE.Enums>[],
-    distributionTypeList: [] as IDropdownItem<DISTRIBUTION_TYPE.Enums>[]
+    distributionTypeList: [] as IDropdownItem<DISTRIBUTION_TYPE.Enums>[],
+    rewardTypeList: [] as IDropdownItem<REWARD_TYPE.Enums>[]
   })
 
   // 分頁資料

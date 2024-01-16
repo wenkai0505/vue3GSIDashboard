@@ -16,7 +16,7 @@
       TablesBasic: defineAsyncComponent(() => import("components/tables/TableBasic.vue"))
     },
     setup() {
-      let { spinShow, tableData, search } = useSearch(getCreditList)
+      let { spinShow, data: tableData, search } = useSearch(getCreditList)
       // [說明] searchBaseData為全頁面都有的參數 ,  searchFormInitData 為該頁面多出來的搜尋條件(非共用)
       let { searchBaseData, addSearchCondition } = useSearchCondition()
       let searchFormInitData = ref({

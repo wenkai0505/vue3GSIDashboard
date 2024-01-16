@@ -1,6 +1,7 @@
 import { ref } from "vue"
 import { useRouter } from "vue-router"
 import { getCurrentInstance } from "vue"
+import { ERROR_CODE } from "@/utils/constants"
 
 export function useSearch(searchFunction?: any) {
   // const router = useRouter()
@@ -13,6 +14,7 @@ export function useSearch(searchFunction?: any) {
   const totalSize = ref(0)
   const pageSize = ref(0)
   const clearListData = () => (tableData.value = [])
+  const isSuccess = ref<boolean>()
 
   // const params = ref(condition)
   const search = async (params: any = {}) => {
@@ -28,17 +30,18 @@ export function useSearch(searchFunction?: any) {
       const resInfo = res.data ? res.data : res // 暫時
       if (res.code !== 0) {
         spinShow.value = false
+        isSuccess.value = false
         // proxy.$Message['error']({
         //   background: true,
         //   content: `${resInfo.message}`,
         // });
         return
       }
-      console.log("resInfo", resInfo)
+      isSuccess.value = true
       // 這部分需要協商一下是否要統一叫做list, 不要每個api 陣列名稱都不同, 很難統一
       tableData.value = resInfo.credit_requisitions ? resInfo.credit_requisitions : resInfo
-      totalSize.value = res.pagination.total
-      pageSize.value = res.pagination.size
+      totalSize.value = res.pagination?.total ?? undefined
+      pageSize.value = res.pagination?.size ?? undefined
       spinShow.value = false
       tableTotal.value = res.total
     })
@@ -51,6 +54,7 @@ export function useSearch(searchFunction?: any) {
 
   return {
     spinShow,
+    isSuccess,
     totalSize,
     tableData,
     clearListData,

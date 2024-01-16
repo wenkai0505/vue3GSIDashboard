@@ -23,7 +23,7 @@
 
               <!--權限內容-->
               <q-td key="permission_content" :props="props">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{
+                <q-btn class="q-mr-xs btn-purple" outline @click="onAction(props.row)">{{
                   props.row.permission_content
                 }}</q-btn>
               </q-td>
@@ -70,10 +70,11 @@
       </template>
     </query>
   </div>
+  <PermissionDialog v-model="openPermission" />
 </template>
 
 <script lang="ts" setup>
-  import { reactive } from "vue"
+  import { reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
@@ -85,12 +86,14 @@
   import { getAdminAccountPermission } from "@/api/adminAccount"
   import type { GetAdminAccountPermission } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
+  import PermissionDialog from "components/dialogs/PermissionDialog.vue"
 
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
   let { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
+  const openPermission = ref(false)
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -158,7 +161,7 @@
     console.log(row)
   }
   function onAction(item: GetAdminAccountPermission) {
-    console.log(item)
+    openPermission.value = true
   }
   function onAdd() {
     isOpen.value = true
