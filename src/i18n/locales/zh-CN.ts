@@ -159,7 +159,10 @@ export default {
     "select_all": "全选",
     "back_page": "回上一页",
     "cancel": "取消",
-    "check": "确认"
+    "check": "确认",
+    "distribute": "派发",
+    "show": "显示",
+    "hide": "隐藏"
   },
   "query_params": {
     "member_account": "会员帐号",
@@ -201,7 +204,9 @@ export default {
     "event_name": "活动名称",
     "event_type": "活动类型",
     "distribution_type": "派发方式",
-    "event_time": "活动时间"
+    "event_time": "活动时间",
+    "query_scope": "查询范围",
+    "state": "状态"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -384,7 +389,10 @@ export default {
     "communication_software": "通讯软体",
     "order": "排序",
     "monitoring_type": "监控类型",
-    "monitoring_cycle": "侦测周期"
+    "monitoring_cycle": "侦测周期",
+    "reward_amount": "奖励金额",
+    "tag": "标签",
+    "operate": "操作"
   },
   "message": {
     "success": "成功",
@@ -471,6 +479,8 @@ export default {
   },
   "distribution_type": {
     "auto_distribution": "自动派发",
-    "manual_distribution": "人工派发"
+    "manual_distribution": "人工派发",
+    "distributed": "已派发",
+    "not_distributed": "未派发"
   }
 };

@@ -159,7 +159,10 @@ export default {
     "select_all": "Select All",
     "back_page": "Go back",
     "cancel": "Cancel",
-    "check": "Submit"
+    "check": "Submit",
+    "distribute": "distribute",
+    "show": "Show",
+    "hide": "Hide"
   },
   "query_params": {
     "member_account": "Member account",
@@ -201,7 +204,9 @@ export default {
     "event_name": "Event Name",
     "event_type": "Event Type",
     "distribution_type": "Distribution Method",
-    "event_time": "Event Time"
+    "event_time": "Event Time",
+    "query_scope": "Query Scope",
+    "state": "Status"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -384,7 +389,10 @@ export default {
     "communication_software": "Communication software",
     "order": "Order",
     "monitoring_type": "Monitoring Type",
-    "monitoring_cycle": "Monitoring Cycle"
+    "monitoring_cycle": "Monitoring Cycle",
+    "reward_amount": "Reward Amount",
+    "tag": "Tag",
+    "operate": "Operate"
   },
   "message": {
     "success": "Success",
@@ -471,6 +479,8 @@ export default {
   },
   "distribution_type": {
     "auto_distribution": "Auto Distribution",
-    "manual_distribution": "Manual Distribution"
+    "manual_distribution": "Manual Distribution",
+    "distributed": "Distributed",
+    "not_distributed": "Not Distributed"
   }
 };

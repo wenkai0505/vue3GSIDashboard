@@ -1,12 +1,24 @@
 <template>
   <div class="q-pa-md">
-    <div class="row q-mb-md justify-start">
-      <q-btn class="q-mr-md" color="secondary" @click="onExport">{{ $t("btn.export") }}</q-btn>
-      <q-btn class="q-mr-md" color="positive" @click="onDeposit">{{ $t("btn.manual_deposit") }}</q-btn>
-      <q-btn color="negative" @click="onWithdraw">{{ $t("btn.manual_withdraw") }}</q-btn>
-    </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-btn outline color="main-color" @click="onExport">
+            {{ $t("btn.export") }}
+            <q-icon class="q-ml-xs" size="xs" name="file_upload" />
+          </q-btn>
+
+          <q-btn outline color="amber-9" class="q-ml-md" @click="onDeposit">
+            {{ $t("btn.manual_deposit") }}
+            <q-icon class="q-ml-xs" size="xs" name="savings" />
+          </q-btn>
+
+          <q-btn outline color="pink-6" class="q-ml-md" @click="onWithdraw">
+            {{ $t("btn.manual_withdraw") }}
+            <q-icon class="q-ml-xs" size="xs" name="money_off" />
+          </q-btn>
+        </div>
+
         <q-table
           square
           hide-pagination
@@ -14,6 +26,7 @@
           :rows="tableData"
           :columns="tableColumn"
           row-key="id"
+          table-header-class="bg-success"
         >
           <template #body="props">
             <q-tr>

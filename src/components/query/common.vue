@@ -1,599 +1,603 @@
 <template>
   <div>
-    <div class="absolute-right q-pa-md" style="z-index: 2">
-      <q-btn
-        push
-        fab-mini
-        :icon="visible ? 'visibility' : 'visibility_off'"
-        :outline="!visible"
-        :color="visible ? 'secondary' : 'grey'"
-        size="xs"
-        @click="store.toggleVisible"
-      />
+    <div class="row q-mb-md">
+      <q-form class="col queryForm">
+        <q-slide-transition>
+          <div v-if="visible" class="row q-col-gutter-md">
+            <!-- 開始時間至結束時間 -->
+            <div v-if="configs.useDatePicker" class="col-12 col-sm-12 col-md-12 col-lg-2">
+              <DateTimePicker
+                :label="configs.customDateTimeLabelI18nKey"
+                :date-time-model="dateTimeSelector"
+                :on-update-date-time="onUpdateDateTime"
+              />
+            </div>
+
+            <!-- 會員帳號 -->
+            <div v-if="configs.useMemberAccount" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.member_account"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.member_account')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 總代帳號 -->
+            <div v-if="configs.useGeneralAgentAccount" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.general_agent_account"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.general_agent_account')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 標籤類型 -->
+            <div v-if="configs.useMemberTagType" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.member_tag_type"
+                :options="dropdownData.memberTagTypeList"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                emit-value
+                :label="$t('query_params.member_tag_type')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 啟/停用 -->
+            <div v-if="configs.useStatus" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.status"
+                :options="dropdownData.statusList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.status')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 存款方式 -->
+            <div v-if="configs.useDepositStatus" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.deposit_status"
+                :options="dropdownData.depositStatusList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.deposit_status')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 取款方式 -->
+            <div v-if="configs.useWithdrawStatus" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.withdraw_status"
+                :options="dropdownData.withdrawStatusList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.withdraw_status')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 名稱 -->
+            <div v-if="configs.useName" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.name"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.name')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 凍結狀態 -->
+            <div v-if="configs.useMemberFrozenStatus" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.member_frozen_status"
+                :options="dropdownData.frozenStatusList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.member_frozen_status')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 推薦人 -->
+            <div v-if="configs.useRecommender" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.recommender"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.recommender')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 存款編號 -->
+            <div v-if="configs.useDepositNumber" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.deposit_number"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.deposit_number')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 取款編號 -->
+            <div v-if="configs.useWithdrawNumber" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.withdraw_number"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.withdraw_number')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 會員層級 -->
+            <div v-if="configs.useMemberLevel" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.member_level"
+                :options="dropdownData.memberLevelList"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                emit-value
+                :label="$t('query_params.member_level')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 會員標籤 -->
+            <div v-if="configs.useMemberTag" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.member_tag"
+                :options="dropdownData.memberTagList"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                emit-value
+                :label="$t('query_params.member_tag')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- Email -->
+            <div v-if="configs.useEmail" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.email"
+                type="email"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.email')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 調整類型 -->
+            <div v-if="configs.useQuotaType" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.quotaType"
+                :options="dropdownData.quotaTypeList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.quota_type')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 異動原因 -->
+            <div v-if="configs.useQuotaModifyReason" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.quotaModifyReason"
+                :options="dropdownData.quotaModifyReasonList"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                emit-value
+                :label="$t('query_params.modify_reason')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 幣別 -->
+            <div v-if="configs.useCurrency" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.currency"
+                :options="dropdownData.currencyList"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                emit-value
+                :label="$t('query_params.currency')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 產品類型 -->
+            <div v-if="configs.useProductType" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.product_type"
+                :options="dropdownData.productTypeList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.product_type')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 產品 -->
+            <div v-if="configs.useProduct" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.product"
+                :options="dropdownData.productList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.product')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 派發方式 -->
+            <div v-if="configs.useRewardType" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.reward_type"
+                :options="dropdownData.rewardTypeList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('table_header.reward_type')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!--頁 -->
+            <div v-if="configs.usePagelog" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.page_log_list"
+                :options="dropdownData.pageLogList"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                emit-value
+                :label="$t('query_params.page')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 權限等級 -->
+            <div v-if="configs.usePermissionLevel" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.permission_level"
+                :options="dropdownData.permissionLevelList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.permission_level')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 日期類型(申請日期/核准日期) -->
+            <div v-if="configs.useDateType" class="col-12 col-sm-12 col-md-12 col-lg-auto">
+              <q-option-group
+                v-model="queryForm.dateType"
+                :options="dropdownData.dateTypeList"
+                type="checkbox"
+                color="primary"
+                inline
+              />
+            </div>
+
+            <!-- 單號 -->
+            <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.orderNumber"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.order_number')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- phone -->
+            <div v-if="configs.usePhone" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.phone"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.phone')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 遊戲名稱 -->
+            <div v-if="configs.useGameName" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.gameName"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.game_name')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 手機 -->
+            <div v-if="configs.usePhone" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.phone"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.phone')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 遊戲名稱 -->
+            <div v-if="configs.useGameName" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.gameName"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.game_name')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 關鍵字 -->
+            <div v-if="configs.useKeyword" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.keyword"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.keyword')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 停/啟用 -->
+            <div v-if="configs.useStopOrEnable" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.stop_or_enable"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.stop_or_enable')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 權限等級 -->
+            <div v-if="configs.usePermissionLevel" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.permission_level"
+                :options="dropdownData.permissionLevelList"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.account_status')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 帳號狀態 -->
+            <div v-if="configs.useAccountStatus" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.account_status"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.account_status')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 總代名稱 -->
+            <div v-if="configs.useMasterAgentName" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.master_agent_name"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.master_agent_name')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 總代 -->
+            <div v-if="configs.useGeneralAgent" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.general_agent"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.general_agent')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 代理 -->
+            <div v-if="configs.useAgent" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.agent"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.agent')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 前端狀態 -->
+            <div v-if="configs.useFrontendStatus" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.frontend_status"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.frontend_status')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 代理端狀態 -->
+            <div v-if="configs.useAgentStatus" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.agent_status"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.agent_status')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
+            <!-- 重設 -->
+            <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
+              <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
+            </div>
+
+            <!-- 查詢 -->
+            <div class="col-6 col-sm-3 col-md-3 col-lg-1">
+              <q-btn color="success" class="full-width full-height" @click="onSubmit()">{{ $t("btn.search") }}</q-btn>
+            </div>
+          </div>
+        </q-slide-transition>
+      </q-form>
+
+      <div class="col-auto" style="z-index: 2">
+        <q-btn fab-mini flat color="dark" size="xs" class="q-px-md" @click="store.toggleVisible">
+          {{ $t(`btn.${visible ? "hide" : "show"}`) }}
+          <q-icon :name="visible ? 'expand_less' : 'expand_more'" class="q-ml-xs" />
+        </q-btn>
+      </div>
     </div>
-
-    <q-form class="relative q-mb-md queryForm">
-      <q-slide-transition>
-        <div v-if="visible" class="row q-col-gutter-md">
-          <!-- 開始時間至結束時間 -->
-          <div v-if="configs.useDatePicker" class="col-12 col-sm-12 col-md-12 col-lg-2">
-            <DateTimePicker
-              :label="configs.customDateTimeLabelI18nKey"
-              :date-time-model="dateTimeSelector"
-              :on-update-date-time="onUpdateDateTime"
-            />
-          </div>
-
-          <!-- 會員帳號 -->
-          <div v-if="configs.useMemberAccount" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.member_account"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.member_account')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 總代帳號 -->
-          <div v-if="configs.useGeneralAgentAccount" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.general_agent_account"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.general_agent_account')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 標籤類型 -->
-          <div v-if="configs.useMemberTagType" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.member_tag_type"
-              :options="dropdownData.memberTagTypeList"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              emit-value
-              :label="$t('query_params.member_tag_type')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 啟/停用 -->
-          <div v-if="configs.useStatus" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.status"
-              :options="dropdownData.statusList"
-              class="queryInput"
-              borderless
-              dense
-              emit-value
-              :label="$t('query_params.status')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 存款方式 -->
-          <div v-if="configs.useDepositStatus" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.deposit_status"
-              :options="dropdownData.depositStatusList"
-              class="queryInput"
-              borderless
-              dense
-              emit-value
-              :label="$t('query_params.deposit_status')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 取款方式 -->
-          <div v-if="configs.useWithdrawStatus" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.withdraw_status"
-              :options="dropdownData.withdrawStatusList"
-              class="queryInput"
-              borderless
-              dense
-              emit-value
-              :label="$t('query_params.withdraw_status')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 名稱 -->
-          <div v-if="configs.useName" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.name"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.name')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 凍結狀態 -->
-          <div v-if="configs.useMemberFrozenStatus" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.member_frozen_status"
-              :options="dropdownData.frozenStatusList"
-              class="queryInput"
-              borderless
-              dense
-              emit-value
-              :label="$t('query_params.member_frozen_status')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 推薦人 -->
-          <div v-if="configs.useRecommender" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.recommender"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.recommender')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 存款編號 -->
-          <div v-if="configs.useDepositNumber" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.deposit_number"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.deposit_number')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 取款編號 -->
-          <div v-if="configs.useWithdrawNumber" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.withdraw_number"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.withdraw_number')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 會員層級 -->
-          <div v-if="configs.useMemberLevel" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.member_level"
-              :options="dropdownData.memberLevelList"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              emit-value
-              :label="$t('query_params.member_level')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 會員標籤 -->
-          <div v-if="configs.useMemberTag" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.member_tag"
-              :options="dropdownData.memberTagList"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              emit-value
-              :label="$t('query_params.member_tag')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- Email -->
-          <div v-if="configs.useEmail" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.email"
-              type="email"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.email')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 調整類型 -->
-          <div v-if="configs.useQuotaType" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.quotaType"
-              :options="dropdownData.quotaTypeList"
-              class="queryInput"
-              borderless
-              dense
-              emit-value
-              :label="$t('query_params.quota_type')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 異動原因 -->
-          <div v-if="configs.useQuotaModifyReason" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.quotaModifyReason"
-              :options="dropdownData.quotaModifyReasonList"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              emit-value
-              :label="$t('query_params.modify_reason')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 幣別 -->
-          <div v-if="configs.useCurrency" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.currency"
-              :options="dropdownData.currencyList"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              emit-value
-              :label="$t('query_params.currency')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 產品類型 -->
-          <div v-if="configs.useProductType" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.product_type"
-              :options="dropdownData.productTypeList"
-              class="queryInput"
-              borderless
-              dense
-              emit-value
-              :label="$t('query_params.product_type')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 產品 -->
-          <div v-if="configs.useProduct" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.product"
-              :options="dropdownData.productList"
-              class="queryInput"
-              borderless
-              dense
-              emit-value
-              :label="$t('query_params.product')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 派發方式 -->
-          <div v-if="configs.useRewardType" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.reward_type"
-              :options="dropdownData.rewardTypeList"
-              class="queryInput"
-              borderless
-              dense
-              emit-value
-              :label="$t('table_header.reward_type')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!--頁 -->
-          <div v-if="configs.usePagelog" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.page_log_list"
-              :options="dropdownData.pageLogList"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              emit-value
-              :label="$t('query_params.page')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 權限等級 -->
-          <div v-if="configs.usePermissionLevel" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.permission_level"
-              :options="dropdownData.permissionLevelList"
-              class="queryInput"
-              borderless
-              dense
-              emit-value
-              :label="$t('query_params.permission_level')"
-              map-options
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 日期類型(申請日期/核准日期) -->
-          <div v-if="configs.useDateType" class="col-12 col-sm-12 col-md-12 col-lg-auto">
-            <q-option-group
-              v-model="queryForm.dateType"
-              :options="dropdownData.dateTypeList"
-              type="checkbox"
-              color="primary"
-              inline
-            />
-          </div>
-
-          <!-- 單號 -->
-          <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.orderNumber"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.order_number')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- phone -->
-          <div v-if="configs.usePhone" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.phone"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.phone')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 遊戲名稱 -->
-          <div v-if="configs.useGameName" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.gameName"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.game_name')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 手機 -->
-          <div v-if="configs.usePhone" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.phone"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.phone')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 遊戲名稱 -->
-          <div v-if="configs.useGameName" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.gameName"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.game_name')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 關鍵字 -->
-          <div v-if="configs.useKeyword" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.keyword"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.keyword')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 停/啟用 -->
-          <div v-if="configs.useStopOrEnable" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.stop_or_enable"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.stop_or_enable')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-
-          <!-- 權限等級 -->
-          <div v-if="configs.usePermissionLevel" :class="initialEveryColumnClass">
-            <q-select
-              v-model="queryForm.permission_level"
-              :options="dropdownData.permissionLevelList"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.account_status')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 帳號狀態 -->
-          <div v-if="configs.useAccountStatus" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.account_status"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.account_status')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 總代名稱 -->
-          <div v-if="configs.useMasterAgentName" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.master_agent_name"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.master_agent_name')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 總代 -->
-          <div v-if="configs.useGeneralAgent" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.general_agent"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.general_agent')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 代理 -->
-          <div v-if="configs.useAgent" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.agent"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.agent')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 前端狀態 -->
-          <div v-if="configs.useFrontendStatus" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.frontend_status"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.frontend_status')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 代理端狀態 -->
-          <div v-if="configs.useAgentStatus" :class="initialEveryColumnClass">
-            <q-input
-              v-model.trim="queryForm.agent_status"
-              type="text"
-              class="queryInput"
-              borderless
-              clearable
-              dense
-              :label="$t('query_params.agent_status')"
-              standout="bg-white text-black"
-              rounded
-            />
-          </div>
-          <!-- 重設 -->
-          <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
-            <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
-          </div>
-
-          <!-- 查詢 -->
-          <div class="col-6 col-sm-3 col-md-3 col-lg-1">
-            <q-btn color="success" class="full-width full-height" @click="onSubmit()">{{ $t("btn.search") }}</q-btn>
-          </div>
-        </div>
-      </q-slide-transition>
-    </q-form>
 
     <slot name="mainContent"></slot>
 
@@ -607,12 +611,14 @@
   import { storeToRefs } from "pinia"
   import { useQuasar } from "quasar"
   import { equals } from "ramda"
-  import { PropType, defineProps, nextTick, onMounted, reactive, ref, watchEffect } from "vue"
+  import { PropType, defineProps, nextTick, inject, onMounted, reactive, ref, watchEffect } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
 
-  import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import { injectStrict } from "@/utils/injectTyped"
+  import { EventBusKey } from "@/symbols"
 
+  import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import Pagination, {
     IPaginationResults,
     IPaginationSettings,
@@ -639,6 +645,7 @@
   const { t } = useI18n()
   const { genTimeFormat } = useCommon()
   const store = useQueryStore()
+  const eventbus = injectStrict(EventBusKey)
 
   export interface IQueryConfig {
     /** 每個篩選器的class，便於設定欲佔的尺寸 (預設為: "col-12 col-sm-3 col-md-3 col-lg-2") */
@@ -895,8 +902,6 @@
     onPagination
   })
 
-  const startRef = ref(null)
-
   watchEffect(() => {
     pagination.total = props.total
   })
@@ -1116,9 +1121,14 @@
   }
 
   const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-1")
+  const { visible } = storeToRefs(store)
 
   // 初始化元件
   onMounted(async () => {
+    eventbus.on("toggleVisibles", () => {
+      store.toggleVisible()
+    })
+
     if (props.configs.everyColumnsClass) {
       initialEveryColumnClass.value = props.configs.everyColumnsClass
     }
@@ -1506,8 +1516,6 @@
       })
     }
   })
-
-  const { visible } = storeToRefs(store)
 </script>
 
 <style lang="scss" scoped>
