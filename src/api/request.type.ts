@@ -195,7 +195,9 @@ export type GetAdminAccount = BaseRequest & {
   page: number
   perPage: number
 }
-
+export type GetAdminAccountDetail = {
+  id: number
+}
 export type GetAdminAccountPermission = BaseRequest & {
   id?: number
   name?: string

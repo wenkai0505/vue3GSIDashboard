@@ -262,6 +262,14 @@ export type adminAccountPermissionItem = {
 
 export type GetAdminAccountPermission = adminAccountPermissionItem[]
 
+export type GetAdminAccountDetail = adminAccountItem & {
+  phone?: string
+  email?: string
+  password?: string
+  remark?: string
+  verify_binding?: number
+}
+
 export type adminUserActionLogItem = {
   id: number
   account: string
