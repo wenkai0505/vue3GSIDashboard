@@ -55,7 +55,19 @@ export default {
     "not_editable": "不可编辑",
     "edit_member_account": "编辑会员帐号",
     "member_info": "会员讯息",
-    "account_info": "帐号讯息"
+    "account_info": "帐号讯息",
+    "edit_account": "编辑帐号",
+    "change_password": "修改密码",
+    "verify_binding": "验证绑定",
+    "unbind": "解除绑定",
+    "binding": "绑定",
+    "permission_information": "权限资讯",
+    "check": "查看",
+    "edit_general_agency_management": "编辑总代",
+    "general_agent_information": "总代资讯",
+    "contact_person": "联络人",
+    "not_bound": "未绑定",
+    "available_currencies": "可开币别"
   },
   "pagination": {
     "page": "页",
@@ -67,7 +79,8 @@ export default {
   "dialog": {
     "account": "帐号",
     "username": "名称",
-    "remark": "备注"
+    "remark": "备注",
+    "file_download": "档案下载"
   },
   "menu": {
     "home": "首页",
@@ -112,13 +125,15 @@ export default {
     "promotion_setting": "优惠设定",
     "promotion_review": "优惠审核",
     "message_center": "讯息中心",
-    "newest_announcement": "最新公告"
+    "newest_announcement": "最新公告",
+    "monitoring_settings": "监控设定"
   },
   "btn": {
     "query": "筛选",
     "search": "查询",
     "reset": "重設",
     "edit": "编辑",
+    "detail": "检视",
     "login": "登入",
     "logout": "登出",
     "join": "注册",
@@ -366,7 +381,10 @@ export default {
     "real_name": "真实姓名",
     "nick_name": "昵称",
     "gender": "性别",
-    "communication_software": "通讯软体"
+    "communication_software": "通讯软体",
+    "order": "排序",
+    "monitoring_type": "监控类型",
+    "monitoring_cycle": "侦测周期"
   },
   "message": {
     "success": "成功",

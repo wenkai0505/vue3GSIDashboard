@@ -19,8 +19,10 @@
               <q-td key="master_agent_ID" :props="props">
                 {{ props.row.master_agent_ID }}
               </q-td>
-              <q-td key="master_agent_account" :props="props">
-                {{ props.row.master_agent_account }}
+              <q-td key="master_agent_account" :props="props" @click="onAction(props.row)">
+                <q-btn flat fab-mini color="blue">
+                  {{ props.row.master_agent_account }}
+                </q-btn>
               </q-td>
               <q-td key="master_agent_name" :props="props">
                 {{ props.row.master_agent_name }}
@@ -40,8 +42,12 @@
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.edit") }}</q-btn>
-                <q-btn color="red" @click="onTagSetting">{{ $t("common.delete") }}</q-btn>
+                <q-btn flat fab-mini icon="settings" color="secondary">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                </q-btn>
+                <q-btn flat fab-mini icon="delete" color="grey">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                </q-btn>
               </q-td>
             </q-tr>
           </template>
@@ -60,13 +66,14 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
+  import { useRouter } from "vue-router"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getGeneralAgencyManagementList } from "@/api/generalAgencyManagement"
   import type { GetGeneralAgencyManagementList } from "@/api/request.type"
   import type { generalAgencyManagementListItem } from "@/api/response.type"
 
   const { t } = useI18n()
-
+  const router = useRouter()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -146,14 +153,17 @@
   ]
 
   const { isOpen } = useDialog()
-  const onAction = (row: generalAgencyManagementListItem) => {
-    console.log(row)
-  }
 
   function onExport() {
     console.log("onExport")
   }
-  function onTagSetting() {
-    isOpen.value = true
+  const onAction = (row: generalAgencyManagementListItem) => {
+    console.log(row)
+    router.push({
+      name: "GeneralAgencyManagementListEdit",
+      params: {
+        id: row.id
+      }
+    })
   }
 </script>
