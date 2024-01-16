@@ -159,7 +159,10 @@ export default {
     "select_all": "全選",
     "back_page": "回上一頁",
     "cancel": "取消",
-    "check": "確認"
+    "check": "確認",
+    "distribute": "派發",
+    "show": "顯示",
+    "hide": "隱藏"
   },
   "query_params": {
     "member_account": "會員帳號",
@@ -201,7 +204,9 @@ export default {
     "event_name": "活動名稱",
     "event_type": "活動類型",
     "distribution_type": "派發方式",
-    "event_time": "活動時間"
+    "event_time": "活動時間",
+    "query_scope": "查詢範圍",
+    "state": "狀態"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -384,7 +389,10 @@ export default {
     "communication_software": "通訊軟體",
     "order": "排序",
     "monitoring_type": "監控類型",
-    "monitoring_cycle": "偵測週期"
+    "monitoring_cycle": "偵測週期",
+    "reward_amount": "獎勵金額",
+    "tag": "標籤",
+    "operate": "操作"
   },
   "message": {
     "success": "成功",
@@ -471,6 +479,8 @@ export default {
   },
   "distribution_type": {
     "auto_distribution": "自動派發",
-    "manual_distribution": "人工派發"
+    "manual_distribution": "人工派發",
+    "distributed": "已派發",
+    "not_distributed": "未派發"
   }
 };

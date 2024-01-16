@@ -32,7 +32,6 @@ export const useQueryStore = defineStore("queryStore", {
   },
   actions: {
     toggleVisible() {
-      console.log(this.visible)
       this.visible = !this.visible
     },
     getMemberTag() {
