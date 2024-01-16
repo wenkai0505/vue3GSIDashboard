@@ -376,6 +376,28 @@ export type dayReportItem = {
 
 export type GetDayReportList = dayReportItem[]
 
+export type dayReportDateDetailItem = {
+  id: number
+  currency: string
+  deposit_amount: string
+  withdrawal_amount: string
+  bet_amount: string
+  valid_bet: string
+  winlose_amount: string
+  event_amount: string
+  net_deposit: string
+}
+
+export type dayReportRegistDetailItem = {
+  id: number
+  member_account: string
+  member_name: string
+  created_on: number
+}
+
+export type GetDayReportDateDetailList = dayReportDateDetailItem[]
+export type GetDayReportRegistDetailList = dayReportRegistDetailItem[]
+
 export type announcementItem = {
   id: number
   type: number

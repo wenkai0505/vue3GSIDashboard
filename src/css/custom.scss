@@ -306,6 +306,10 @@ div:has(.side-menu-icon) {
   padding: 18px 32px;
 }
 
+.link-style {
+  cursor: pointer;
+}
+
 @media (min-width: 600px) {
   .popup-area {
     width: 400px;
