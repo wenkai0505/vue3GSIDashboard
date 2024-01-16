@@ -302,7 +302,8 @@ export const routes = [
       },
       {
         path: "/GeneralAgencyManagement",
-        component: () => import("pages/GeneralAgencyManagement/GeneralAgencyManagement.vue"),
+        redirect: "/GeneralAgencyManagement/List/",
+        component: () => import("pages/GeneralAgencyManagement/Index.vue"),
         meta: {
           breadcrumb: [
             {
@@ -313,7 +314,35 @@ export const routes = [
           ],
           icon: "supervisor_account",
           menuShow: ["admin"]
-        }
+        },
+        children: [
+          {
+            path: "/GeneralAgencyManagement/List/",
+            component: () => import("pages/GeneralAgencyManagement/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "會員列表", i18nKey: "menu.general_agency_management", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["generalAgent"]
+            },
+            children: [
+              {
+                path: "",
+                name: "GeneralAgencyManagementList",
+                component: () => import("pages/GeneralAgencyManagement/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "GeneralAgencyManagementListEdit",
+                components: {
+                  layout: () => import("layouts/Edit/Index.vue"),
+                  default: () => import("pages/GeneralAgencyManagement/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
+          }
+        ]
       },
       {
         path: "/AgencyOperationsManagement",

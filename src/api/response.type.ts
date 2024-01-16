@@ -421,3 +421,21 @@ export type cashFlowItem = {
 }
 
 export type GetCashFlowList = cashFlowItem[]
+
+export type generalAgencyManagementItem = {
+  id: number
+  master_agent_ID: string
+  master_agent_account: string
+  password: string
+  master_agent_name: string
+  confirm_password: string
+  contact_person: string
+  phone: string
+  email: string
+  remark: string
+  enable_or_disable: number
+  account_frozen: number
+  binding: number
+}
+
+export type generalAgencyItem = generalAgencyManagementItem[]
