@@ -480,13 +480,39 @@ export const routes = [
             }
           },
           {
-            path: "/Report/DayReport",
-            component: () => import("pages/Reports/DayReport.vue"),
+            path: "/Report/DayReport/list",
+            component: () => import("pages/Reports/DayReport/index.vue"),
             meta: {
               breadcrumb: [{ name: "每日報表", i18nKey: "menu.day_report", link: "/Report/DayReport" }],
               icon: "people",
               menuShow: ["admin", "agent", "generalAgent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "DayReport",
+                component: () => import("pages/Reports/DayReport/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Detail/Date/:id",
+                name: "DayReportDateDetail",
+                components: {
+                  layout: () => import("layouts/Detail/Index.vue"),
+                  default: () => import("pages/Reports/DayReport/DateDetail.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "Detail/Regist/:id",
+                name: "DayReportRegistDetail",
+                components: {
+                  layout: () => import("layouts/Detail/Index.vue"),
+                  default: () => import("pages/Reports/DayReport/RegistDetail.vue")
+                },
+                meta: {}
+              }
+            ]
           }
         ]
       },
@@ -503,11 +529,13 @@ export const routes = [
             path: "/MessageCenter/NewestAnnouncement",
             component: () => import("pages//MessageCenter/NewestAnnouncement/NewestAnnouncement.vue"),
             meta: {
-              breadcrumb: [{ name: "最新公告", i18nKey: "menu.newest_announcement", link: "/MessageCenter/NewestAnnouncement" }],
+              breadcrumb: [
+                { name: "最新公告", i18nKey: "menu.newest_announcement", link: "/MessageCenter/NewestAnnouncement" }
+              ],
               icon: "toggle_on",
               menuShow: ["admin", "agent", "generalAgent"]
             }
-          },
+          }
         ]
       },
       {

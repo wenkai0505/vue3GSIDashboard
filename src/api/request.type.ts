@@ -322,6 +322,16 @@ export type GetDayReportList = BaseRequest & {
   total_entry_exit: string
 }
 
+export type GetDayReportDetail = BaseRequest & {
+  id: number
+  date: number
+  page: number
+  perPage: number
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}
+
 export type GetAnnouncementList = BaseRequest & {
   id: number
   type: number
