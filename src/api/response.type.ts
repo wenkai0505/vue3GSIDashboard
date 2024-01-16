@@ -412,3 +412,20 @@ export type generalPromotionListItem = {
 }
 
 export type GetPromotionList = generalPromotionListItem[]
+
+export type generalPromotionReviewListItem = {
+  id: number
+  settle_start: number
+  settle_end: number
+  event_type: string
+  event_name: string
+  member_account: string
+  currency: string
+  reward_amount: number
+  distribution_type: string
+  tag: number
+  remark: string
+  status: string
+}
+
+export type GetPromotionReviewList = generalPromotionReviewListItem[]

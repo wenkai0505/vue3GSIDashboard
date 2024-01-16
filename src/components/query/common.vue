@@ -613,6 +613,22 @@
               rounded
             />
           </div>
+          <!-- 派發狀態 -->
+          <div v-if="configs.useDistributionStatus" :class="initialEveryColumnClass">
+            <q-select
+              v-model="queryForm.distributionStatus"
+              :options="dropdownData.distributionStatusList"
+              class="queryInput"
+              borderless
+              clearable
+              dense
+              emit-value
+              :label="$t('query_params.state')"
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
           <!-- 重設 -->
           <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
             <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
@@ -663,6 +679,7 @@
     WITHDRAW_STATUS,
     EVENT_TYPE,
     DISTRIBUTION_TYPE,
+    DISTRIBUTION_STATUS,
     REWARD_TYPE
   } from "@/utils/constants"
 
@@ -799,6 +816,10 @@
 
     /** 是否啟用「派發方式」 */
     useDistributionType?: boolean
+
+    /** 是否啟用「派發狀態」 */
+    useDistributionStatus?: boolean
+
     /** 是否啟用「佣金群組」 */
     useCommissionGroup?: boolean
 
@@ -849,6 +870,7 @@
     eventName?: string
     eventType?: EVENT_TYPE.Enums
     distributionType?: DISTRIBUTION_TYPE.Enums
+    distributionStatus?: DISTRIBUTION_STATUS.Enums
     reward_type?: number
   }
 
@@ -905,7 +927,8 @@
     product: undefined,
     gameName: undefined,
     eventType: undefined,
-    distributionType: undefined
+    distributionType: undefined,
+    distributionStatus: undefined
   })
 
   // 下拉選單資料
@@ -928,6 +951,7 @@
     productList: [] as IDropdownItem<number>[],
     eventTypeList: [] as IDropdownItem<EVENT_TYPE.Enums>[],
     distributionTypeList: [] as IDropdownItem<DISTRIBUTION_TYPE.Enums>[],
+    distributionStatusList: [] as IDropdownItem<DISTRIBUTION_STATUS.Enums>[],
     rewardTypeList: [] as IDropdownItem<REWARD_TYPE.Enums>[]
   })
 
@@ -1141,6 +1165,9 @@
     }
     if (props.configs.useDistributionType) {
       queryForm.distributionType = dropdownData.distributionTypeList[0].value
+    }
+    if (props.configs.useDistributionStatus) {
+      queryForm.distributionStatus = dropdownData.distributionStatusList[0].value
     }
   }
 
@@ -1601,6 +1628,26 @@
         queryForm.distributionType = parseInt(distributionType)
       } else {
         queryForm.distributionType = dropdownData.distributionTypeList[0].value
+      }
+    }
+
+    if (props.configs.useDistributionStatus) {
+      await store.getDistributionStatusList()
+      store.distributionStatusList.forEach((distributionStatus) => {
+        dropdownData.distributionStatusList.push({
+          label: t((DISTRIBUTION_STATUS.I18nKeys as any)[distributionStatus] || "common.unknow"),
+          value: distributionStatus
+        })
+      })
+
+      const { distributionStatus } = route.query
+      if (
+        typeof distributionStatus === "string" &&
+        dropdownData.distributionStatusList.find((item) => item.value === parseInt(distributionStatus))
+      ) {
+        queryForm.distributionStatus = parseInt(distributionStatus)
+      } else {
+        queryForm.distributionStatus = dropdownData.distributionStatusList[0].value
       }
     }
   })

@@ -29,7 +29,8 @@ export const useQueryStore = defineStore("queryStore", {
       pageLogList: [] as Constants.PAGE_LOG_LIST.Enums[],
       productList: [] as any[],
       eventTypeList: [] as Constants.EVENT_TYPE.Enums[],
-      distributionTypeList: [] as Constants.DISTRIBUTION_TYPE.Enums[]
+      distributionTypeList: [] as Constants.DISTRIBUTION_TYPE.Enums[],
+      distributionStatusList: [] as Constants.DISTRIBUTION_STATUS.Enums[]
     }
   },
   actions: {
@@ -176,6 +177,15 @@ export const useQueryStore = defineStore("queryStore", {
       // 之後改成撈api取得額度調整類型的清單
       genEnumToArray(Constants.DISTRIBUTION_TYPE.Enums).forEach((i) => {
         this.distributionTypeList.push(i as Constants.DISTRIBUTION_TYPE.Enums)
+      })
+    },
+    getDistributionStatusList() {
+      // 先重置清單
+      this.distributionStatusList.length = 0
+
+      // 之後改成撈api取得額度調整類型的清單
+      genEnumToArray(Constants.DISTRIBUTION_STATUS.Enums).forEach((i) => {
+        this.distributionStatusList.push(i as Constants.DISTRIBUTION_STATUS.Enums)
       })
     }
   },

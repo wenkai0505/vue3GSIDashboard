@@ -1,8 +1,5 @@
 <template>
   <div class="q-pa-md">
-    <div class="row q-mb-md justify-start q-gutter-xs">
-      <q-btn color="secondary" @click="onExport">{{ $t("btn.add") }}</q-btn>
-    </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <q-table
@@ -16,32 +13,50 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="master_agent_ID" :props="props">
-                {{ props.row.master_agent_ID }}
+              <q-td key="settle_cycle" :props="props">
+                {{ genTimeFormat(props.row.settle_start, "yyyy-MM-dd") }} -
+                {{ genTimeFormat(props.row.settle_end, "yyyy-MM-dd") }}
               </q-td>
-              <q-td key="master_agent_account" :props="props">
-                {{ props.row.master_agent_account }}
+              <q-td key="event_type" :props="props">
+                {{ props.row.event_type }}
               </q-td>
-              <q-td key="master_agent_name" :props="props">
-                {{ props.row.master_agent_name }}
+              <q-td key="event_name" :props="props">
+                {{ props.row.event_name }}
               </q-td>
-              <q-td key="contact" :props="props">
-                {{ props.row.contact }}
+              <q-td key="member_account" :props="props">
+                {{ props.row.member_account }}
               </q-td>
-              <q-td key="created_on" :props="props">
-                {{ genTimeFormat(props.row.created_on) }}
+              <q-td key="currency" :props="props">
+                {{ props.row.currency }}
               </q-td>
-              <q-td key="active" :props="props">
-                <q-toggle v-model="props.row.active" color="green" />
+              <q-td key="reward_amount" :props="props">
+                {{ props.row.reward_amount }}
+              </q-td>
+              <q-td key="distribution_type" :props="props">
+                {{ props.row.distribution_type }}
+              </q-td>
+              <q-td key="tag" :props="props">
+                {{ props.row.tag }}
+              </q-td>
+              <q-td key="remark" :props="props">
+                {{ props.row.remark }}
               </q-td>
               <q-td key="status" :props="props">
-                <q-btn v-if="props.row.active == 1" color="primary" :label="t('common.un_frozen')" size="12px" />
-                <q-btn v-else size="12px" color="grey" glossy :label="t('common.un_frozen')" />
+                {{ props.row.status }}
               </q-td>
+
               <!-- 編輯 -->
-              <q-td key="actions" :props="props">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.edit") }}</q-btn>
-                <q-btn color="red" @click="onTagSetting">{{ $t("common.delete") }}</q-btn>
+              <q-td key="operate" :props="props">
+                <q-btn
+                  color="green"
+                  class="q-mr-xs"
+                  @click="onAction(props.row)"
+                  :disable="props.row.status === '已派發'"
+                  >{{ $t("btn.distribute") }}</q-btn
+                >
+                <q-btn color="red" @click="onTagSetting" :disable="props.row.status === '已派發'">{{
+                  $t("btn.reject")
+                }}</q-btn>
               </q-td>
             </q-tr>
           </template>
@@ -52,7 +67,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive } from "vue"
+  import { reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
@@ -61,9 +76,10 @@
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getGeneralAgencyManagementList } from "@/api/generalAgencyManagement"
-  import type { GetGeneralAgencyManagementList } from "@/api/request.type"
-  import type { generalAgencyManagementListItem } from "@/api/response.type"
+  import { getPromotionReviewList } from "@/api/generalPromotionReview"
+  import type { GetPromotionList } from "@/api/request.type"
+  import type { generalPromotionListItem } from "@/api/response.type"
+  import { VueDraggableNext } from "vue-draggable-next"
 
   const { t } = useI18n()
 
@@ -71,61 +87,84 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useGeneralAgentAccount: true,
-    useStatus: true,
-    useAccountStatus: true,
-    useMasterAgentName: true,
-    usePhone: true,
-    useEmail: true
+    useDatePicker: true,
+    useCurrency: true,
+    useEventName: true,
+    useEventType: true,
+    useDistributionStatus: true,
+    customDateTimeLabelI18nKey: "query_params.query_scope"
   })
 
-  let { search, tableData, totalSize } = useSearch(getGeneralAgencyManagementList)
+  let { search, tableData, totalSize } = useSearch(getPromotionReviewList)
   const { genTimeFormat } = useCommon()
 
-  async function onSubmit(queryForm: GetGeneralAgencyManagementList) {
+  async function onSubmit(queryForm: GetPromotionList) {
     await search(queryForm)
   }
 
+  const disabledDrag = ref(true)
+
   const tableColumn: QTableProps["columns"] = [
     {
-      name: "master_agent_ID",
-      label: t("table_header.master_agent_ID"),
-      field: "master_agent_ID",
+      name: "settle_cycle",
+      label: t("table_header.settle_cycle"),
+      field: "settle_cycle",
       sortable: false,
       align: "center"
     },
     {
-      name: "master_agent_account",
-      label: t("table_header.master_agent_account"),
-      field: "master_agent_account",
+      name: "event_type",
+      label: t("query_params.event_type"),
+      field: "event_type",
       sortable: false,
       align: "center"
     },
     {
-      name: "master_agent_name",
-      label: t("table_header.master_agent_name"),
-      field: "master_agent_name",
+      name: "event_name",
+      label: t("query_params.event_name"),
+      field: "event_name",
       sortable: false,
       align: "center"
     },
     {
-      name: "contact",
-      label: t("table_header.contact"),
-      field: "contact",
+      name: "member_account",
+      label: t("table_header.member_account"),
+      field: "member_account",
       sortable: false,
       align: "center"
     },
     {
-      name: "created_on",
-      label: t("table_header.created_on"),
-      field: "created_on",
+      name: "currency",
+      label: t("table_header.currency"),
+      field: "currency",
       sortable: false,
       align: "center"
     },
     {
-      name: "active",
-      label: t("table_header.active"),
-      field: "active",
+      name: "reward_amount",
+      label: t("table_header.reward_amount"),
+      field: "reward_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "distribution_type",
+      label: t("query_params.distribution_type"),
+      field: "distribution_type",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "tag",
+      label: t("table_header.tag"),
+      field: "tag",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "remark",
+      label: t("table_header.remark"),
+      field: "remark",
       sortable: false,
       align: "center"
     },
@@ -137,23 +176,35 @@
       align: "center"
     },
     {
-      name: "actions",
-      label: t("table_header.actions"),
-      field: "actions",
+      name: "operate",
+      label: t("table_header.operate"),
+      field: "operate",
       sortable: false,
       align: "center"
     }
   ]
 
   const { isOpen } = useDialog()
-  const onAction = (row: generalAgencyManagementListItem) => {
+  const onAction = (row: generalPromotionListItem) => {
     console.log(row)
-  }
-
-  function onExport() {
-    console.log("onExport")
   }
   function onTagSetting() {
     isOpen.value = true
   }
+  function onDragEnd() {
+    console.log("drag end call api", tableData.value)
+  }
 </script>
+
+<style lang="scss" scoped>
+  .drag-container {
+    opacity: 1 !important;
+    .drag-icon {
+      font-size: 30px;
+      cursor: pointer !important;
+    }
+  }
+  ::v-deep([disabled]) * {
+    cursor: default !important;
+  }
+</style>

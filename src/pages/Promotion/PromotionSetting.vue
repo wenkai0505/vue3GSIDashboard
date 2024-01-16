@@ -8,6 +8,7 @@
               <th v-for="item in tableColumn">{{ item.label }}</th>
             </tr>
           </thead>
+          <!-- disabled => 讓整行不能拉取 -->
           <VueDraggableNext
             class="drag-container"
             :list="tableData"
@@ -18,6 +19,7 @@
             <tr v-for="item in tableData">
               <td>
                 {{ item.id }}
+                <!-- 事件判斷drag status -->
                 <q-icon
                   name="menu"
                   class="drag-icon"
@@ -160,6 +162,7 @@
 </script>
 
 <style lang="scss" scoped>
+  // 調整disable樣式
   .drag-container {
     opacity: 1 !important;
     .drag-icon {

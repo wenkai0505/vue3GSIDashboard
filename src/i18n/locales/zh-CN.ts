@@ -61,7 +61,13 @@ export default {
     "verify_binding": "验证绑定",
     "unbind": "解除绑定",
     "binding": "绑定",
-    "permission_information": "权限资讯"
+    "permission_information": "权限资讯",
+    "check": "查看",
+    "edit_general_agency_management": "编辑总代",
+    "general_agent_information": "总代资讯",
+    "contact_person": "联络人",
+    "not_bound": "未绑定",
+    "available_currencies": "可开币别"
   },
   "pagination": {
     "page": "页",
@@ -73,7 +79,8 @@ export default {
   "dialog": {
     "account": "帐号",
     "username": "名称",
-    "remark": "备注"
+    "remark": "备注",
+    "file_download": "档案下载"
   },
   "menu": {
     "home": "首页",
@@ -118,13 +125,15 @@ export default {
     "promotion_setting": "优惠设定",
     "promotion_review": "优惠审核",
     "message_center": "讯息中心",
-    "newest_announcement": "最新公告"
+    "newest_announcement": "最新公告",
+    "monitoring_settings": "监控设定"
   },
   "btn": {
     "query": "筛选",
     "search": "查询",
     "reset": "重設",
     "edit": "编辑",
+    "detail": "检视",
     "login": "登入",
     "logout": "登出",
     "join": "注册",
@@ -150,7 +159,8 @@ export default {
     "select_all": "全选",
     "back_page": "回上一页",
     "cancel": "取消",
-    "check": "确认"
+    "check": "确认",
+    "distribute": "派发"
   },
   "query_params": {
     "member_account": "会员帐号",
@@ -192,7 +202,9 @@ export default {
     "event_name": "活动名称",
     "event_type": "活动类型",
     "distribution_type": "派发方式",
-    "event_time": "活动时间"
+    "event_time": "活动时间",
+    "query_scope": "查询范围",
+    "state": "状态"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -373,7 +385,12 @@ export default {
     "nick_name": "昵称",
     "gender": "性别",
     "communication_software": "通讯软体",
-    "order": "排序"
+    "order": "排序",
+    "monitoring_type": "监控类型",
+    "monitoring_cycle": "侦测周期",
+    "reward_amount": "奖励金额",
+    "tag": "标签",
+    "operate": "操作"
   },
   "message": {
     "success": "成功",
@@ -460,6 +477,8 @@ export default {
   },
   "distribution_type": {
     "auto_distribution": "自动派发",
-    "manual_distribution": "人工派发"
+    "manual_distribution": "人工派发",
+    "distributed": "已派发",
+    "not_distributed": "未派发"
   }
 };

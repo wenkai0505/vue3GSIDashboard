@@ -61,7 +61,13 @@ export default {
     "verify_binding": "Verify Binding",
     "unbind": "Unbind",
     "binding": "Binding",
-    "permission_information": "Permission Information"
+    "permission_information": "Permission Information",
+    "check": "Check",
+    "edit_general_agency_management": "Edit General Agency",
+    "general_agent_information": "General Agent Information",
+    "contact_person": "Contact Person",
+    "not_bound": "Not bound",
+    "available_currencies": "Available Currencies"
   },
   "pagination": {
     "page": "Page",
@@ -73,7 +79,8 @@ export default {
   "dialog": {
     "account": "Account",
     "username": "Username",
-    "remark": "Remark"
+    "remark": "Remark",
+    "file_download": "File download"
   },
   "menu": {
     "home": "Home",
@@ -118,13 +125,15 @@ export default {
     "promotion_setting": "Promotions Setting",
     "promotion_review": "Promotions Review",
     "message_center": "Message Center",
-    "newest_announcement": "Newest Announcement"
+    "newest_announcement": "Newest Announcement",
+    "monitoring_settings": "Monitoring Settings"
   },
   "btn": {
     "query": "params",
     "search": "Search",
     "reset": "Reset",
     "edit": "Edit",
+    "detail": "Detail",
     "login": "LOGIN",
     "logout": "Logout",
     "join": "JOIN NOW",
@@ -150,7 +159,8 @@ export default {
     "select_all": "Select All",
     "back_page": "Go back",
     "cancel": "Cancel",
-    "check": "Submit"
+    "check": "Submit",
+    "distribute": "distribute"
   },
   "query_params": {
     "member_account": "Member account",
@@ -192,7 +202,9 @@ export default {
     "event_name": "Event Name",
     "event_type": "Event Type",
     "distribution_type": "Distribution Method",
-    "event_time": "Event Time"
+    "event_time": "Event Time",
+    "query_scope": "Query Scope",
+    "state": "Status"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -374,6 +386,11 @@ export default {
     "gender": "gender",
     "communication_software": "Communication software",
     "order": "Order",
+    "monitoring_type": "Monitoring Type",
+    "monitoring_cycle": "Monitoring Cycle",
+    "reward_amount": "Reward Amount",
+    "tag": "Tag",
+    "operate": "Operate"
   },
   "message": {
     "success": "Success",
@@ -460,6 +477,8 @@ export default {
   },
   "distribution_type": {
     "auto_distribution": "Auto Distribution",
-    "manual_distribution": "Manual Distribution"
+    "manual_distribution": "Manual Distribution",
+    "distributed": "Distributed",
+    "not_distributed": "Not Distributed"
   }
 };
