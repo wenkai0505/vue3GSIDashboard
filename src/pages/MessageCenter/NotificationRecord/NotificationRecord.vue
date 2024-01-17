@@ -1,5 +1,10 @@
 <template>
     <div class="q-pa-md">
+      <div class="row q-mb-md justify-start button-area">
+        <q-btn icon-right="archive" class="icon" @click="onExport">
+          <span>{{ $t("btn.export") }}</span>
+        </q-btn>
+      </div>
       <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
         <template v-slot:mainContent>
           <q-table
@@ -77,5 +82,8 @@
     function onAction() {
       console.log("onAction")
       isOpen.value = true
+    }
+    function onExport() {
+      console.log("onExport")
     }
   </script>
