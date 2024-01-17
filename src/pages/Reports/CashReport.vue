@@ -35,9 +35,15 @@
               </q-td>
             </q-tr>
           </template>
+
           <!-- 查無資料 -->
           <template #no-data>
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+
+          <!-- 本頁總計/搜尋結果總計 -->
+          <template #bottom-row="props">
+            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
           </template>
         </q-table>
       </template>
@@ -46,13 +52,14 @@
 </template>
 
 <script lang="ts" setup>
-  import { QTableProps } from "quasar"
+  import { CustomQTableProps, QTableProps } from "quasar"
   import { reactive } from "vue"
   import { useI18n } from "vue-i18n"
 
   import { getCashReportList } from "@/api/report"
   import type { GetCashReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
+  import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { CURRENCY_TYPE } from "@/utils/constants"
@@ -76,7 +83,7 @@
     await search(queryForm)
   }
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn: CustomQTableProps["columns"] = [
     {
       name: "date",
       label: t("table_header.date"),
@@ -96,21 +103,27 @@
       label: t("table_header.deposit_amount"),
       field: "deposit_amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "total_deposit"
     },
     {
       name: "withdrawal_amount",
       label: t("table_header.withdrawal_amount"),
       field: "withdrawal_amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "total_withdrawal_amount"
     },
     {
       name: "total_amount",
       label: t("table_header.total_amount"),
       field: "total_amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "total_entry_exit"
     }
   ]
 

@@ -67,7 +67,15 @@ export default {
     "general_agent_information": "General Agent Information",
     "contact_person": "Contact Person",
     "not_bound": "Not bound",
-    "available_currencies": "Available Currencies"
+    "available_currencies": "Available Currencies",
+    "member_profit_abnormality": "Member Profit Abnormality",
+    "member_history_profit_abnormality": "Member History Profit Abnormality",
+    "product_winlose_abnormality": "Product Winlose Abnormality",
+    "product_history_winlose_abnormality": "Product History Winlose Abnormality",
+    "product_insufficient_balance": "Product Insufficient Balance",
+    "withdrawal_warning": "Withdrawal Warning",
+    "total_for_this_page": "Total for this page",
+    "total_for_search_results": "Total search results"
   },
   "pagination": {
     "page": "Page",
@@ -126,7 +134,8 @@ export default {
     "promotion_review": "Promotions Review",
     "message_center": "Message Center",
     "newest_announcement": "Newest Announcement",
-    "monitoring_settings": "Monitoring Settings"
+    "monitoring_settings": "Monitoring Settings",
+    "notification_record": "Notification Record"
   },
   "btn": {
     "query": "params",
@@ -206,7 +215,8 @@ export default {
     "distribution_type": "Distribution Method",
     "event_time": "Event Time",
     "query_scope": "Query Scope",
-    "state": "Status"
+    "state": "Status",
+    "monitoring_type": "Monitoring Type"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -392,7 +402,10 @@ export default {
     "monitoring_cycle": "Monitoring Cycle",
     "reward_amount": "Reward Amount",
     "tag": "Tag",
-    "operate": "Operate"
+    "operate": "Operate",
+    "event_id": "Event ID",
+    "warning_message": "Warning Message",
+    "notification_time": "Notification Time"
   },
   "message": {
     "success": "Success",

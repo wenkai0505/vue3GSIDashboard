@@ -157,18 +157,18 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
 
 ::v-deep(.q-table) {
   thead {
-    background-color: #0d0df8 !important;
+    background-color: #0d0df8;
     color: #fff;
   }
 
   tbody {
     tr {
       &:nth-child(even) {
-        background-color: #EAEBF0 !important;
+        background-color: #EAEBF0;
       }
 
       &:hover {
-        background-color: #c1caff !important;
+        background-color: #c1caff;
       }
     }
   }
@@ -434,6 +434,14 @@ div:has(.side-menu-icon) {
 
 .text-main-light-color {
   color: $mainLightColor;
+}
+
+.bg-main-light-color-2 {
+  background: $mainLightColor2 !important;
+}
+
+.text-main-light-color-2 {
+  color: $mainLightColor2 !important;
 }
 
 .bg-main-grey-color {
