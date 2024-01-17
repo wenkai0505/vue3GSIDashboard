@@ -153,9 +153,9 @@ export type cashReportItem = {
   id: number
   date: number
   currency: number
-  deposit_amount: string
-  withdrawal_amount: string
-  total_amount: string
+  deposit_amount: number
+  withdrawal_amount: number
+  total_amount: number
 }
 
 export type GetCashReportList = cashReportItem[]

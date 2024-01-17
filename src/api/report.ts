@@ -11,49 +11,49 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
       id: 10,
       date: 1693295184381,
       currency: 0,
-      deposit_amount: "3725.64",
-      withdrawal_amount: "2188.2",
-      total_amount: "1537.44"
+      deposit_amount: 3725.64,
+      withdrawal_amount: 2188.2,
+      total_amount: 1537.44
     },
     {
       id: 12,
       date: 1693495184381,
       currency: 0,
-      deposit_amount: "685.00",
-      withdrawal_amount: "305.64",
-      total_amount: "384.36"
+      deposit_amount: 685,
+      withdrawal_amount: 305.64,
+      total_amount: 384.36
     },
     {
       id: 14,
       date: 1693495184381,
       currency: 0,
-      deposit_amount: "685.00",
-      withdrawal_amount: "300.64",
-      total_amount: "384.36"
+      deposit_amount: 685,
+      withdrawal_amount: 300.64,
+      total_amount: 384.36
     },
     {
       id: 15,
       date: 1693495184381,
       currency: 0,
-      deposit_amount: "685.00",
-      withdrawal_amount: "300.64",
-      total_amount: "384.36"
+      deposit_amount: 685,
+      withdrawal_amount: 300.64,
+      total_amount: 384.36
     },
     {
       id: 17,
       date: 1693495184381,
       currency: 0,
-      deposit_amount: "685.00",
-      withdrawal_amount: "300.64",
-      total_amount: "384.36"
+      deposit_amount: 685,
+      withdrawal_amount: 300.64,
+      total_amount: 384.36
     },
     {
       id: 20,
       date: 1693495184381,
       currency: 0,
-      deposit_amount: "685.00",
-      withdrawal_amount: "300.64",
-      total_amount: "384.36"
+      deposit_amount: 685,
+      withdrawal_amount: 300.64,
+      total_amount: 384.36
     }
   ]
 
@@ -67,9 +67,9 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
       total: 0
     },
     total: {
-      total_deposit: total_deposit,
-      total_withdrawal_amount: total_withdrawal_amount,
-      total_entry_exit: total_entry_exit
+      total_deposit: 3725.64,
+      total_withdrawal_amount: 2188.2,
+      total_entry_exit: 1537.44
     }
   }
 
@@ -77,7 +77,7 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
   const endCount = page * perPage
 
   if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
+    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
   }
 
   fakeRes.pagination!.total = fakeList.length
