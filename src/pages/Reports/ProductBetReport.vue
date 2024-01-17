@@ -61,7 +61,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { QTableProps } from "quasar"
+  import { QTableProps, computed } from "quasar"
   import { reactive } from "vue"
   import { useI18n } from "vue-i18n"
 
@@ -93,7 +93,7 @@
     await search(queryForm)
   }
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "product",
       label: t("table_header.product"),
@@ -164,7 +164,7 @@
       sortable: false,
       align: "center"
     }
-  ]
+  ])
 
   function onExport() {
     console.log("onExport")

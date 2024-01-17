@@ -619,7 +619,7 @@
     }
   })
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "siteName",
       label: t("table_header.site"),
@@ -648,7 +648,7 @@
       sortable: false,
       align: "center"
     }
-  ]
+  ])
 
   const exportLoading = reactive<{
     loading?: RankEnum

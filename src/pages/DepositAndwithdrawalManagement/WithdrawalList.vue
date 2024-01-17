@@ -90,7 +90,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive } from "vue"
+  import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
@@ -125,7 +125,7 @@
     await search(queryForm)
   }
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "number",
       label: t("table_header.withdrawal_number"),
@@ -245,7 +245,7 @@
       sortable: false,
       align: "center"
     }
-  ]
+  ])
 
   const { isOpen } = useDialog()
   const onAction = (row: DepositAndWithdrawalItem) => {

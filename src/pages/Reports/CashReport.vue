@@ -53,7 +53,7 @@
 
 <script lang="ts" setup>
   import { CustomQTableProps, QTableProps } from "quasar"
-  import { reactive } from "vue"
+  import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
 
   import { getCashReportList } from "@/api/report"
@@ -83,7 +83,7 @@
     await search(queryForm)
   }
 
-  const tableColumn: CustomQTableProps["columns"] = [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "date",
       label: t("table_header.date"),
@@ -125,7 +125,7 @@
       useSubTotalColumn: true,
       totalColumn: "total_entry_exit"
     }
-  ]
+  ])
 
   function onExport() {
     console.log("onExport")

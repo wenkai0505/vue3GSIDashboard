@@ -60,7 +60,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref } from "vue"
+  import { reactive, ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
@@ -93,7 +93,7 @@
     await search(queryForm)
   }
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "master_agent_name",
       align: "center",
@@ -144,7 +144,7 @@
       field: "action",
       sortable: false
     }
-  ]
+  ])
 
   // Then use the interface to define hoverStates
   const hoverStates = ref({})

@@ -64,7 +64,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { QTableProps } from "quasar"
-  import { onMounted, reactive, ref } from "vue"
+  import { onMounted, reactive, ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
 
@@ -95,7 +95,7 @@
     debugger
   }
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "currency",
       label: t("table_header.currency"),
@@ -152,7 +152,7 @@
       sortable: false,
       align: "center"
     }
-  ]
+  ])
 
   onMounted(() => {
     const id = route.params.id as string

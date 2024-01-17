@@ -53,7 +53,7 @@
 
 <script lang="ts" setup>
   import { QTableProps } from "quasar"
-  import { reactive } from "vue"
+  import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { CURRENCY_TYPE } from "@/utils/constants"
   import { getCashFlowList } from "@/api/cashFlow"
@@ -85,7 +85,7 @@
     await search(queryForm)
   }
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "id",
       label: "NO.",
@@ -142,7 +142,8 @@
       sortable: false,
       align: "center"
     }
-  ]
+  ])
+
   function onAction() {
     console.log("onAction")
     isOpen.value = true
