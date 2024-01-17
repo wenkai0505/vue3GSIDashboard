@@ -98,3 +98,38 @@ export const AdminAccountList: Response.GetAdminAccount = [
     verify_binding: 0
   }
 ]
+
+export const AdminAccountPermissionList: Response.GetAdminAccountPermission = [
+  {
+    id: 1,
+    name: "admin",
+    permission_content: 1,
+    enable_or_disable: 1,
+    actions: 1,
+    remark: "測試"
+  },
+  {
+    id: 2,
+    name: "admin",
+    permission_content: 1,
+    enable_or_disable: 1,
+    actions: 1,
+    remark: ""
+  },
+  {
+    id: 3,
+    name: "admin",
+    permission_content: 1,
+    enable_or_disable: 1,
+    actions: 1,
+    remark: ""
+  },
+  {
+    id: 4,
+    name: "admin",
+    permission_content: 1,
+    enable_or_disable: 1,
+    actions: 1,
+    remark: ""
+  }
+]

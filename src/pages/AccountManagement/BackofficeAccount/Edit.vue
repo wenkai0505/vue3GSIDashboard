@@ -152,55 +152,15 @@
 
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
-            <div class="col-6">
-              <div class="custom-box-label">{{ $t("menu.account_management") }}</div>
+            <div class="col-6" v-for="(item, index) in form.permission_list" :key="index">
+              <div class="custom-box-label">{{ $t("menu." + item.main) }}</div>
 
               <div class="flex-column">
-                <div class="custom-box">
-                  {{ $t("menu.backoffice_account") }}
+                <div class="custom-box" v-for="(menu, menuIndex) in item.menus" :key="menuIndex">
+                  {{ $t("menu." + menu.name) }}
                   <div class="custom-edit">
-                    <q-checkbox v-model="checkBox" :label="$t('common.edit')" color="main-color" />
-                    <q-checkbox v-model="checkBox" :label="$t('common.check')" color="main-color" />
-                  </div>
-                </div>
-                <div class="custom-box">
-                  {{ $t("menu.permission_setting") }}
-                  <div class="custom-edit">
-                    <q-checkbox v-model="checkBox" :label="$t('common.edit')" color="main-color" />
-                    <q-checkbox v-model="checkBox" :label="$t('common.check')" color="main-color" />
-                  </div>
-                </div>
-                <div class="custom-box">
-                  {{ $t("menu.user_action_log") }}
-                  <div class="custom-edit">
-                    <q-checkbox v-model="checkBox" :label="$t('common.edit')" color="main-color" />
-                    <q-checkbox v-model="checkBox" :label="$t('common.check')" color="main-color" />
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-6">
-              <div class="custom-box-label">{{ $t("menu.product") }}</div>
-              <div class="flex-column">
-                <div class="custom-box">
-                  {{ $t("menu.product_switch") }}
-                  <div class="custom-edit">
-                    <q-checkbox v-model="checkBox" :label="$t('common.edit')" color="main-color" />
-                    <q-checkbox v-model="checkBox" :label="$t('common.check')" color="main-color" />
-                  </div>
-                </div>
-                <div class="custom-box">
-                  {{ $t("menu.game_entrance_settings") }}
-                  <div class="custom-edit">
-                    <q-checkbox v-model="checkBox" :label="$t('common.edit')" color="main-color" />
-                    <q-checkbox v-model="checkBox" :label="$t('common.check')" color="main-color" />
-                  </div>
-                </div>
-                <div class="custom-box">
-                  {{ $t("menu.product_maintenance_settings") }}
-                  <div class="custom-edit">
-                    <q-checkbox v-model="checkBox" :label="$t('common.edit')" color="main-color" />
-                    <q-checkbox v-model="checkBox" :label="$t('common.check')" color="main-color" />
+                    <q-checkbox v-model="menu.edit" :label="$t('common.edit')" color="main-color" />
+                    <q-checkbox v-model="menu.check" :label="$t('common.check')" color="main-color" />
                   </div>
                 </div>
               </div>
@@ -240,6 +200,12 @@
     label: string
     value: T
   }
+  interface Permission {
+    main: string
+    editAll: boolean
+    checkAll: boolean
+    menus: { name: string; edit: boolean; check: boolean }[]
+  }
   let dropdownData = reactive({
     permissionLevelList: [] as IDropdownItem<number>[]
   })
@@ -251,6 +217,7 @@
       password?: string
       remark?: string
       verify_binding?: number
+      permission_list?: Permission[]
     }
   >({
     id: 0,
@@ -266,7 +233,29 @@
     email: "",
     password: "",
     remark: "",
-    verify_binding: 0
+    verify_binding: 0,
+    permission_list: [
+      {
+        main: "account_management",
+        editAll: false,
+        checkAll: false,
+        menus: [
+          { name: "backoffice_account", edit: false, check: false },
+          { name: "permission_setting", edit: false, check: false },
+          { name: "user_action_log", edit: false, check: false }
+        ]
+      },
+      {
+        main: "product",
+        editAll: false,
+        checkAll: false,
+        menus: [
+          { name: "product_switch", edit: false, check: false },
+          { name: "game_entrance_settings", edit: false, check: false },
+          { name: "product_maintenance_settings", edit: false, check: false }
+        ]
+      }
+    ] as Permission[]
   })
 
   function goBack() {

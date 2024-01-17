@@ -39,43 +39,10 @@ export const getAdminAccount = async (params: Request.GetAdminAccount) => {
 export const getAdminAccountPermission = async (params: Request.GetAdminAccountPermission) => {
   const { id, page, perPage } = params
 
-  let fakeList: Response.GetAdminAccountPermission = [
-    {
-      id: 1,
-      name: "admin",
-      permission_content: 1,
-      enable_or_disable: 1,
-      actions: 1,
-      remark: ""
-    },
-    {
-      id: 2,
-      name: "admin",
-      permission_content: 1,
-      enable_or_disable: 1,
-      actions: 1,
-      remark: ""
-    },
-    {
-      id: 3,
-      name: "admin",
-      permission_content: 1,
-      enable_or_disable: 1,
-      actions: 1,
-      remark: ""
-    },
-    {
-      id: 4,
-      name: "admin",
-      permission_content: 1,
-      enable_or_disable: 1,
-      actions: 1,
-      remark: ""
-    }
-  ]
+  let fakeList = fakeData.AdminAccountPermissionList
 
   const fakeRes: Response.BaseResponse<Response.GetAdminAccountPermission> = {
-    code: 0,
+    code: ERROR_CODE.Enums.Success,
     message: "",
     data: [],
     pagination: {
@@ -180,6 +147,21 @@ export const getAccountDetail = async (params: Request.GetAdminAccountDetail) =>
   const selectItem = fakeList.filter((item) => item.id === id)
 
   const fakeRes: Response.BaseResponse<Response.GetAdminAccountDetail> = {
+    code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
+    message: selectItem.length ? "" : "member not exist",
+    data: selectItem.length ? selectItem[0] : undefined
+  }
+
+  return await fakeRes
+}
+
+export const GetAdminAccountPermissionDetail = async (params: Request.GetAdminAccountPermissionDetail) => {
+  const { id } = params
+
+  const fakeList = fakeData.AdminAccountPermissionList
+  const selectItem = fakeList.filter((item) => item.id === id)
+
+  const fakeRes: Response.BaseResponse<Response.GetAdminAccountPermissionDetail> = {
     code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
     message: selectItem.length ? "" : "member not exist",
     data: selectItem.length ? selectItem[0] : undefined

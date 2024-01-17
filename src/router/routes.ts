@@ -70,12 +70,29 @@ export const routes = [
           },
           {
             path: "/AccountManagement/PermissionSetting",
-            component: () => import("pages/AccountManagement/PermissionSetting/PermissionSetting.vue"),
+            component: () => import("pages/AccountManagement/PermissionSetting/Index.vue"),
             meta: {
               breadcrumb: [{ name: "權限設定", i18nKey: "menu.permission_setting", link: "/" }],
               icon: "article",
               menuShow: ["admin", "agent", "generalAgent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "PermissionSettingList",
+                component: () => import("pages/AccountManagement/PermissionSetting/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "PermissionSettingListEdit",
+                components: {
+                  layout: () => import("layouts/Edit/Index.vue"),
+                  default: () => import("pages/AccountManagement/PermissionSetting/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
           },
           {
             path: "/AccountManagement/UserActionLog",

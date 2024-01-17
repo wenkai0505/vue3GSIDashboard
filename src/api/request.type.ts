@@ -205,8 +205,12 @@ export type GetAdminAccountPermission = BaseRequest & {
   enable_or_disable?: number
   actions?: number
   remark?: string
+  permission_list?: object
   page: number
   perPage: number
+}
+export type GetAdminAccountPermissionDetail = {
+  id: number
 }
 
 export type GetUserActionLog = BaseRequest & {
