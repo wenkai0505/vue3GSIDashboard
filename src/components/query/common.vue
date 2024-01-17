@@ -297,6 +297,21 @@
                 rounded
               />
             </div>
+            <!-- 產品類型 -->
+            <div v-if="configs.useMonitoringType" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.monitoring_type"
+                :options="dropdownData.monitoringTypeList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.monitoring_type')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
             <!-- 產品 -->
             <div v-if="configs.useProduct" :class="initialEveryColumnClass">
               <q-select
@@ -636,7 +651,8 @@
     REWARD_TYPE,
     SORT_BY,
     STATUS,
-    WITHDRAW_STATUS
+    WITHDRAW_STATUS,
+    MONITORING_TYPE
   } from "@/utils/constants"
 
   const $q = useQuasar()
@@ -773,6 +789,9 @@
 
     /** 是否啟用「派發方式」 */
     useRewardType?: boolean
+
+    /** 是否啟用「偵查類型」 */
+    useMonitoringType?: boolean
   }
 
   export interface IQueryParams {
@@ -815,6 +834,7 @@
     agent_status?: number
     product?: number
     gameName?: string
+    monitoring_type?: string
 
     reward_type?: number
   }
@@ -870,7 +890,8 @@
     page_log_list: undefined,
     keyword: undefined,
     product: undefined,
-    gameName: undefined
+    gameName: undefined,
+    monitoring_type: undefined
   })
 
   // 下拉選單資料
@@ -891,7 +912,8 @@
     pageLogList: [] as IDropdownItem<PAGE_LOG_LIST.Enums>[],
     productTypeList: [] as IDropdownItem<string>[],
     productList: [] as IDropdownItem<number>[],
-    rewardTypeList: [] as IDropdownItem<REWARD_TYPE.Enums>[]
+    rewardTypeList: [] as IDropdownItem<REWARD_TYPE.Enums>[],
+    monitoringTypeList: [] as IDropdownItem<string>[],
   })
 
   // 分頁資料
@@ -1096,6 +1118,9 @@
     if (props.configs.useGameName) {
       queryForm.gameName = undefined
     }
+    if (props.configs.useMonitoringType) {
+      queryForm.monitoring_type = dropdownData.monitoringTypeList[0].value
+    }
   }
 
   // 變更頁碼
@@ -1150,7 +1175,7 @@
       if (route.query.start) {
         try {
           const startDate = genTimeFormat(parseInt(route.query.start as string), "yyyy/MM/dd")
-          console.log(`startDate: ${startDate}`)
+          // console.log(`startDate: ${startDate}`)
           dateTimeSelector.from = startDate
         } catch (e: any) {
           dateTimeSelector.from = genTimeFormat(now, "yyyy/MM/dd")
@@ -1162,7 +1187,7 @@
       if (route.query.end) {
         try {
           const endDate = genTimeFormat(parseInt(route.query.end as string), "yyyy/MM/dd")
-          console.log(`endDate: ${endDate}`)
+          // console.log(`endDate: ${endDate}`)
           dateTimeSelector.to = endDate
         } catch (e: any) {
           dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd")
@@ -1418,6 +1443,26 @@
         queryForm.product_type = product_type as any
       }
     }
+
+    if (props.configs.useMonitoringType) {
+      for (const id in MONITORING_TYPE.I18nKeys) {
+        dropdownData.monitoringTypeList.push({
+          label: t((MONITORING_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.monitoring_type = dropdownData.monitoringTypeList[0].value
+      const { monitoring_type } = route.query
+
+      if (
+        typeof monitoring_type === "string" &&
+        dropdownData.monitoringTypeList.find((item) => item.value === (monitoring_type as any))
+      ) {
+        queryForm.product_type = monitoring_type as any
+      }
+    }
+
     if (props.configs.useGameName && !!route.query.gameName) {
       const { gameName } = route.query
       if (typeof gameName === "string") {

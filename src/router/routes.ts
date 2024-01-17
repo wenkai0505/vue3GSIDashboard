@@ -578,10 +578,25 @@ export const routes = [
               breadcrumb: [
                 { name: "最新公告", i18nKey: "menu.newest_announcement", link: "/MessageCenter/NewestAnnouncement" }
               ],
-              icon: "toggle_on",
               menuShow: ["admin", "agent", "generalAgent"]
             }
-          }
+          },
+          {
+            path: "/MessageCenter/MonitoringSettings",
+            component: () => import("pages//MessageCenter/MonitoringSettings/MonitoringSettings.vue"),
+            meta: {
+              breadcrumb: [{ name: "監控設定", i18nKey: "menu.monitoring_settings", link: "/MessageCenter/MonitoringSettings" }],
+              menuShow: ["admin", "agent", "generalAgent"]
+            }
+          },
+          {
+            path: "/MessageCenter/NotificationRecord",
+            component: () => import("pages//MessageCenter/NotificationRecord/NotificationRecord.vue"),
+            meta: {
+              breadcrumb: [{ name: "通知記錄", i18nKey: "menu.notification_record", link: "/MessageCenter/NotificationRecord" }],
+              menuShow: ["admin", "agent", "generalAgent"]
+            }
+          },
         ]
       },
       {

@@ -359,3 +359,17 @@ export type cashFlowItem = {
 }
 
 export type GetCashFlowList = cashFlowItem[]
+
+export type GetMonitoringSettingList = BaseRequest & {
+  id: number
+  page: number
+  perPage: number
+}
+
+export type GetNotificationRecordList = BaseRequest & {
+  monitoring_type: number
+  notification_time: string
+  keyword: string
+  page: number
+  perPage: number
+}
