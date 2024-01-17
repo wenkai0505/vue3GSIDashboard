@@ -80,7 +80,7 @@
 
 <script lang="ts" setup>
   import { QTableProps } from "quasar"
-  import { reactive } from "vue"
+  import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
 
   import { getDepositReportList } from "@/api/report"
@@ -113,7 +113,7 @@
     await search(queryForm)
   }
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "deposit_number",
       label: t("table_header.deposit_number"),
@@ -219,7 +219,7 @@
       sortable: false,
       align: "center"
     }
-  ]
+  ])
 
   function onExport() {
     console.log("onExport")

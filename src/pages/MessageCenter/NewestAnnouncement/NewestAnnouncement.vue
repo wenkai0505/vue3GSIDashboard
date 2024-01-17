@@ -41,7 +41,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { QTableProps } from "quasar"
+  import { QTableProps, computed } from "quasar"
   import { reactive } from "vue"
   import { useI18n } from "vue-i18n"
 
@@ -72,13 +72,14 @@
     await search(queryForm)
   }
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
     { name: "type", label: t("table_header.type"), field: "type", sortable: true, align: "left" },
     { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
     { name: "content", label: t("table_header.content"), field: "content", sortable: false, align: "center" },
     { name: "time", label: t("table_header.announcement_time"), field: "Time", sortable: false, align: "center" }
-  ]
+  ])
+
   function onAction() {
     console.log("onAction")
     isOpen.value = true
