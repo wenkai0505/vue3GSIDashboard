@@ -87,13 +87,13 @@
   })
 
   const tableColumn: QTableProps["columns"] = [
-    { name: "sequence", label: t("table_header.sequence"), field: "sequence", sortable: true, align: "left" },
+    { name: "sequence", label: t("table_header.sequence"), field: "sequence", sortable: true, align: "center" },
     {
       name: "monitoring_type",
       label: t("table_header.monitoring_type"),
       field: "monitoring_type",
       sortable: false,
-      align: "left"
+      align: "center"
     },
     {
       name: "monitoring_cycle",
@@ -107,3 +107,9 @@
     { name: "function", label: t("table_header.function"), field: "function", sortable: false, align: "center" }
   ]
 </script>
+
+<style scoped>
+:deep(.row.q-mb-md:not(.justify-start)) {
+  display: none;
+}
+</style>

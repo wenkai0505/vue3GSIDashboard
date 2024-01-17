@@ -74,8 +74,8 @@
     }
 
     const tableColumn: QTableProps["columns"] = [
-      { name: "id", label: t("table_header.event_id"), field: "id", sortable: true, align: "left" },
-      { name: "monitoring_type", label: t("table_header.monitoring_type"), field: "monitoring_type", sortable: true, align: "left" },
+      { name: "id", label: t("table_header.event_id"), field: "id", sortable: true, align: "center" },
+      { name: "monitoring_type", label: t("table_header.monitoring_type"), field: "monitoring_type", sortable: true, align: "center" },
       { name: "warning_message", label: t("table_header.warning_message"), field: "warning_message", sortable: false, align: "center" },
       { name: "time", label: t("table_header.notification_time"), field: "time", sortable: false, align: "center" },
     ]
