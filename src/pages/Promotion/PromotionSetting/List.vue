@@ -1,5 +1,8 @@
 <template>
   <div class="q-pa-md">
+    <div class="row q-mb-md justify-start">
+      <q-btn color="secondary" @click="onAdd">{{ $t("btn.add") }}</q-btn>
+    </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <q-markup-table square>
@@ -30,8 +33,8 @@
                 />
               </td>
               <td>{{ item.event_name }}</td>
-              <td>{{ item.event_type }}</td>
-              <td>{{ item.distribution_type }}</td>
+              <td>{{ $t(EVENT_TYPE.I18nKeys[item.event_type as EVENT_TYPE.Enums]) }}</td>
+              <td>{{ $t(DISTRIBUTION_TYPE.I18nKeys[item.distribution_type as DISTRIBUTION_TYPE.Enums]) }}</td>
               <td>
                 {{ genTimeFormat(item.event_start, "yyyy-MM-dd") }} -
                 {{ genTimeFormat(item.event_end, "yyyy-MM-dd") }}
@@ -54,16 +57,17 @@
   import { reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
-
+  import { useRouter } from "vue-router"
   import { SORT_BY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getPromotionList } from "@/api/generalPromotion"
+  import { getPromotionList } from "@/api/promotion"
   import type { GetPromotionList } from "@/api/request.type"
   import type { generalPromotionListItem } from "@/api/response.type"
   import { VueDraggableNext } from "vue-draggable-next"
+  import { EVENT_TYPE, DISTRIBUTION_TYPE } from "@/utils/constants"
 
   const { t } = useI18n()
 
@@ -150,10 +154,19 @@
   ]
 
   const { isOpen } = useDialog()
+  const router = useRouter()
   const onAction = (row: generalPromotionListItem) => {
-    console.log(row)
+    router.push({
+      name: "PromotionSettingEdit",
+      params: {
+        id: row.id
+      }
+    })
   }
   function onTagSetting() {
+    isOpen.value = true
+  }
+  function onAdd() {
     isOpen.value = true
   }
   function onDragEnd() {
@@ -174,3 +187,4 @@
     cursor: default !important;
   }
 </style>
+@/api/promotion

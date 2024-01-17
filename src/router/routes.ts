@@ -523,12 +523,29 @@ export const routes = [
         children: [
           {
             path: "/Promotion/Setting",
-            component: () => import("pages/Promotion/PromotionSetting.vue"),
+            component: () => import("pages/Promotion/PromotionSetting/Index.vue"),
             meta: {
               breadcrumb: [{ name: "優惠設定", i18nKey: "menu.promotion_setting", link: "/" }],
               icon: "insert_chart",
               menuShow: ["admin", "agent"] // TODO: remove admin
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "PromotionSettingList",
+                component: () => import("pages/Promotion/PromotionSetting/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "PromotionSettingEdit",
+                components: {
+                  layout: () => import("layouts/Edit/Index.vue"),
+                  default: () => import("pages/Promotion/PromotionSetting/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
           },
           {
             path: "/Promotion/Review",

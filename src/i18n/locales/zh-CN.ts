@@ -67,7 +67,15 @@ export default {
     "general_agent_information": "总代资讯",
     "contact_person": "联络人",
     "not_bound": "未绑定",
-    "available_currencies": "可开币别"
+    "available_currencies": "可开币别",
+    "member_profit_abnormality": "会员盈利异常",
+    "member_history_profit_abnormality": "会员历史盈利异常",
+    "product_winlose_abnormality": "产品亏损异常",
+    "product_history_winlose_abnormality": "产品历史亏损异常",
+    "product_insufficient_balance": "产品额度不足",
+    "withdrawal_warning": "出款警示",
+    "total_for_this_page": "本页总计",
+    "total_for_search_results": "搜寻结果总计"
   },
   "pagination": {
     "page": "页",
@@ -126,7 +134,8 @@ export default {
     "promotion_review": "优惠审核",
     "message_center": "讯息中心",
     "newest_announcement": "最新公告",
-    "monitoring_settings": "监控设定"
+    "monitoring_settings": "监控设定",
+    "notification_record": "通知记录"
   },
   "btn": {
     "query": "筛选",
@@ -160,7 +169,16 @@ export default {
     "back_page": "回上一页",
     "cancel": "取消",
     "check": "确认",
-    "distribute": "派发"
+    "distribute": "派发",
+    "show": "显示",
+    "hide": "隐藏",
+    "apply": "套用",
+    "preview": "预览"
+  },
+  "language": {
+    "en_US": "英",
+    "zh_CN": "简",
+    "zh_TW": "繁"
   },
   "query_params": {
     "member_account": "会员帐号",
@@ -204,7 +222,8 @@ export default {
     "distribution_type": "派发方式",
     "event_time": "活动时间",
     "query_scope": "查询范围",
-    "state": "状态"
+    "state": "状态",
+    "monitoring_type": "侦查类型"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -390,7 +409,10 @@ export default {
     "monitoring_cycle": "侦测周期",
     "reward_amount": "奖励金额",
     "tag": "标签",
-    "operate": "操作"
+    "operate": "操作",
+    "event_id": "事件ID",
+    "warning_message": "警示讯息",
+    "notification_time": "通知时间"
   },
   "message": {
     "success": "成功",
@@ -480,5 +502,17 @@ export default {
     "manual_distribution": "人工派发",
     "distributed": "已派发",
     "not_distributed": "未派发"
+  },
+  "edit_form": {
+    "front_end_type": "会员端分类",
+    "front_end_display": "前端显示",
+    "event_date": "活动日期",
+    "promotion_edit_title": "新增/编辑活动",
+    "inherit_settings": "沿用设定",
+    "front_end_information": "前端资讯",
+    "apply_to_other_languages": "套用到其他语系",
+    "detailed_description_page": "详细说明页面",
+    "show": "显示",
+    "do_not_show": "不显示"
   }
 };

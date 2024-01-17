@@ -6,8 +6,19 @@ import { defineStore } from "pinia"
  * @param enums
  * @returns <enums>[]
  */
-function genEnumToArray(enums: Record<string, number | string>): (number | string)[] {
+export function genEnumToArray(enums: Record<string, number | string>): (number | string)[] {
   return Object.values(enums).filter((v) => !isNaN(Number(v)))
+}
+
+export function genEnumToDropdown(enums: Record<string, number | string>, i18nKeys: typeof enums) {
+  return genEnumToArray(enums).map((e) => {
+    const value = e
+    const label = i18nKeys[value]
+    return {
+      label,
+      value
+    }
+  })
 }
 
 export const useQueryStore = defineStore("queryStore", {

@@ -1,4 +1,4 @@
-import { GENDER } from "@/utils/constants"
+import { GENDER, EVENT_TYPE, DISTRIBUTION_TYPE } from "@/utils/constants"
 
 export type BaseResponse<T> = {
   code: number
@@ -403,8 +403,8 @@ export type GetCashFlowList = cashFlowItem[]
 export type generalPromotionListItem = {
   id: number
   event_name: string
-  event_type: string
-  distribution_type: string
+  event_type: EVENT_TYPE.Enums
+  distribution_type: DISTRIBUTION_TYPE.Enums
   event_start: number
   event_end: number
   currency: string[]
@@ -417,12 +417,12 @@ export type generalPromotionReviewListItem = {
   id: number
   settle_start: number
   settle_end: number
-  event_type: string
+  event_type: EVENT_TYPE.Enums
   event_name: string
   member_account: string
   currency: string
   reward_amount: number
-  distribution_type: string
+  distribution_type: DISTRIBUTION_TYPE.Enums
   tag: number
   remark: string
   status: string

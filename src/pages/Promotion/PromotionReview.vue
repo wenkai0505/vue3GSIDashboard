@@ -18,7 +18,7 @@
                 {{ genTimeFormat(props.row.settle_end, "yyyy-MM-dd") }}
               </q-td>
               <q-td key="event_type" :props="props">
-                {{ props.row.event_type }}
+                {{ $t(EVENT_TYPE.I18nKeys[props.row.event_type as EVENT_TYPE.Enums]) }}
               </q-td>
               <q-td key="event_name" :props="props">
                 {{ props.row.event_name }}
@@ -33,7 +33,7 @@
                 {{ props.row.reward_amount }}
               </q-td>
               <q-td key="distribution_type" :props="props">
-                {{ props.row.distribution_type }}
+                {{ $t(DISTRIBUTION_TYPE.I18nKeys[props.row.distribution_type as DISTRIBUTION_TYPE.Enums]) }}
               </q-td>
               <q-td key="tag" :props="props">
                 {{ props.row.tag }}
@@ -76,10 +76,11 @@
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getPromotionReviewList } from "@/api/generalPromotionReview"
+  import { getPromotionReviewList } from "@/api/promotion"
   import type { GetPromotionList } from "@/api/request.type"
   import type { generalPromotionListItem } from "@/api/response.type"
   import { VueDraggableNext } from "vue-draggable-next"
+  import { EVENT_TYPE, DISTRIBUTION_TYPE } from "@/utils/constants"
 
   const { t } = useI18n()
 
@@ -196,15 +197,4 @@
   }
 </script>
 
-<style lang="scss" scoped>
-  .drag-container {
-    opacity: 1 !important;
-    .drag-icon {
-      font-size: 30px;
-      cursor: pointer !important;
-    }
-  }
-  ::v-deep([disabled]) * {
-    cursor: default !important;
-  }
-</style>
+<style lang="scss" scoped></style>

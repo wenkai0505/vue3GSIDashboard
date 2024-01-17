@@ -67,7 +67,15 @@ export default {
     "general_agent_information": "General Agent Information",
     "contact_person": "Contact Person",
     "not_bound": "Not bound",
-    "available_currencies": "Available Currencies"
+    "available_currencies": "Available Currencies",
+    "member_profit_abnormality": "Member Profit Abnormality",
+    "member_history_profit_abnormality": "Member History Profit Abnormality",
+    "product_winlose_abnormality": "Product Winlose Abnormality",
+    "product_history_winlose_abnormality": "Product History Winlose Abnormality",
+    "product_insufficient_balance": "Product Insufficient Balance",
+    "withdrawal_warning": "Withdrawal Warning",
+    "total_for_this_page": "Total for this page",
+    "total_for_search_results": "Total search results"
   },
   "pagination": {
     "page": "Page",
@@ -126,7 +134,8 @@ export default {
     "promotion_review": "Promotions Review",
     "message_center": "Message Center",
     "newest_announcement": "Newest Announcement",
-    "monitoring_settings": "Monitoring Settings"
+    "monitoring_settings": "Monitoring Settings",
+    "notification_record": "Notification Record"
   },
   "btn": {
     "query": "params",
@@ -160,7 +169,16 @@ export default {
     "back_page": "Go back",
     "cancel": "Cancel",
     "check": "Submit",
-    "distribute": "distribute"
+    "distribute": "distribute",
+    "show": "Show",
+    "hide": "Hide",
+    "apply": "Apply",
+    "preview": "Preview"
+  },
+  "language": {
+    "en_US": "English",
+    "zh_CN": "Simplified Chinese",
+    "zh_TW": "Traditional Chinese"
   },
   "query_params": {
     "member_account": "Member account",
@@ -204,7 +222,8 @@ export default {
     "distribution_type": "Distribution Method",
     "event_time": "Event Time",
     "query_scope": "Query Scope",
-    "state": "Status"
+    "state": "Status",
+    "monitoring_type": "Monitoring Type"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -390,7 +409,10 @@ export default {
     "monitoring_cycle": "Monitoring Cycle",
     "reward_amount": "Reward Amount",
     "tag": "Tag",
-    "operate": "Operate"
+    "operate": "Operate",
+    "event_id": "Event ID",
+    "warning_message": "Warning Message",
+    "notification_time": "Notification Time"
   },
   "message": {
     "success": "Success",
@@ -480,5 +502,17 @@ export default {
     "manual_distribution": "Manual Distribution",
     "distributed": "Distributed",
     "not_distributed": "Not Distributed"
+  },
+  "edit_form": {
+    "front_end_type": "Front End Type",
+    "front_end_display": "Front End Display",
+    "event_date": "Event date",
+    "promotion_edit_title": "Add / Edit event",
+    "inherit_settings": "Inherit Settings",
+    "front_end_information": "Front End Information",
+    "apply_to_other_languages": "Apply To Other Languages",
+    "detailed_description_page": "Detailed Description Page",
+    "show": "Show",
+    "do_not_show": "Do Not Show"
   }
 };
