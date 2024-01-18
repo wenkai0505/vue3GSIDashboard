@@ -86,6 +86,9 @@ module.exports = configure(function (ctx) {
       // distDir
 
       extendViteConf(viteConf, { isServer, isClient }) {
+        // vite 的 base 改為相對路徑
+        viteConf.base = "./"
+
         Object.assign(viteConf.resolve.alias, {
           "@": path.join(__dirname, "./src")
         })
