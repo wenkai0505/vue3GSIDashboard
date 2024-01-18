@@ -54,7 +54,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref } from "vue"
+  import { reactive, ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
   import { useRouter } from "vue-router"
@@ -93,7 +93,7 @@
 
   const disabledDrag = ref(true)
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "promotion_id",
       label: t("table_header.order"),
@@ -151,7 +151,7 @@
       sortable: false,
       align: "center"
     }
-  ]
+  ])
 
   const { isOpen } = useDialog()
   const router = useRouter()
