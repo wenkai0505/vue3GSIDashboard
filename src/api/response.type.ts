@@ -10,6 +10,7 @@ export type BaseResponse<T> = {
     total: number
   }
   total?: unknown
+  sub_total?: unknown
 }
 
 export type MemberItem = {

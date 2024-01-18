@@ -1,6 +1,6 @@
 <template>
-  <!-- 本頁總計 -->
-  <q-tr v-if="showSubTotal" class="bg-main-light-color-2 text-bold table-total">
+  <!-- 本頁總計(小計資料由前端自行計算的版本) -->
+  <q-tr v-if="showSubTotal && !subTotalFromApi" class="bg-main-light-color-2 text-bold table-total">
     <q-td>{{ $t("common.total_for_this_page") }}</q-td>
     <q-td v-for="(column, key) in genColumns" :key="key">
       <span v-if="column.useSubTotalColumn">
@@ -10,11 +10,22 @@
     </q-td>
   </q-tr>
 
+  <!-- 本頁總計(小計資料從API來的版本) -->
+  <q-tr v-if="subTotalFromApi" class="bg-main-light-color-2 text-bold table-total">
+    <q-td>{{ $t("common.total_for_this_page") }}{{ "小計資料從API來的版本" }}</q-td>
+    <q-td v-for="(column, key) in genColumns" :key="key">
+      <span v-if="column.subTotalColumn && subTotalData && subTotalData[column.subTotalColumn]">
+        {{ moneyFormat(subTotalData[column.subTotalColumn]) }}
+      </span>
+      <span v-else>-</span>
+    </q-td>
+  </q-tr>
+
   <!-- 搜尋結果總計 -->
   <q-tr v-if="showTotal" class="bg-main-light-color-2 text-bold table-total">
     <q-td>{{ $t("common.total_for_search_results") }}</q-td>
     <q-td v-for="(column, key) in genColumns" :key="key">
-      <span v-if="column.totalColumn && totalData[column.totalColumn]">
+      <span v-if="column.totalColumn && totalData && totalData[column.totalColumn]">
         {{ moneyFormat(totalData[column.totalColumn]) }}
       </span>
       <span v-else>-</span>
@@ -41,6 +52,15 @@
       default: () => []
     },
 
+    /** 小計資料 */
+    subTotalData: {
+      type: Object as PropType<{
+        [key: string]: number
+      }>,
+      required: false,
+      default: () => {}
+    },
+
     /** 總計資料 */
     totalData: {
       type: Object as PropType<{
@@ -59,6 +79,12 @@
     }
 
     const columnData: (CustomColumn & Partial<{ subTotal: number }>)[] = props.columns.slice(1)
+
+    // 若帶入小計資料，則小計資料不由前端自行計算
+    if (props.subTotalData) {
+      return columnData
+    }
+
     columnData.forEach((item) => {
       if (item.useSubTotalColumn && props.tableData && props.tableData.length) {
         const countValue = props.tableData.reduce((sum: number, obj: any) => {
@@ -90,5 +116,9 @@
       props.tableData &&
       props.tableData.length
   )
+  const subTotalFromApi = computed(
+    () => genColumns.value.length && genColumns.value.some((item) => item.subTotalColumn)
+  )
+
   const showTotal = computed(() => genColumns.value.length && genColumns.value.some((item) => item.totalColumn))
 </script>

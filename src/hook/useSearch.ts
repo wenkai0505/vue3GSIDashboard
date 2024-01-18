@@ -11,6 +11,7 @@ export function useSearch(searchFunction?: any) {
   const spinShow = ref(false)
   const tableData: any = ref([])
   const tableTotal: any = ref({})
+  const tableSubTotal: any = ref({})
   const totalSize = ref(0)
   const pageSize = ref(0)
   const clearListData = () => (tableData.value = [])
@@ -43,6 +44,7 @@ export function useSearch(searchFunction?: any) {
       pageSize.value = res.pagination?.size ?? undefined
       spinShow.value = false
       tableTotal.value = res.total
+      tableSubTotal.value = res.sub_total
     })
   }
 
@@ -59,6 +61,7 @@ export function useSearch(searchFunction?: any) {
     clearListData,
     changeLoading,
     search,
-    tableTotal
+    tableTotal,
+    tableSubTotal
   }
 }
