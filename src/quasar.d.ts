@@ -34,6 +34,9 @@ declare module "quasar" {
     /** 此欄位是否需要計算本頁小計 */
     useSubTotalColumn?: boolean
 
+    /** 此欄位對應的小計欄位名 (若小計資料由API來時使用，各個小計欄位將不進行運算) */
+    subTotalColumn?: string
+
     /** 此欄位對應的總計欄位名 */
     totalColumn?: string
   }
