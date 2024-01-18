@@ -14,38 +14,46 @@
 
         <div class="q-gutter-md row items-center">
           <!-- user info -->
-          <q-btn :ripple="false" text square flat>
+          <q-btn v-show="!$q.platform.is.mobile" :ripple="false" text square flat>
             <q-avatar>
               <img src="https://cdn.quasar.dev/img/boy-avatar.png" />
             </q-avatar>
             <div class="q-pl-sm column items-start">
               <span class="text-left text-bold text-black user-name">{{ username }}</span>
-              <span v-show="!$q.platform.is.mobile" class="text-grey timer">{{ formattedDateTime }}</span>
+              <Clock />
             </div>
           </q-btn>
 
           <!-- notification(alert) -->
           <q-btn :ripple="false" round flat color="grey" icon="notifications">
             <q-badge color="red" text-color="white" floating> 5 </q-badge>
-            <q-menu>
-              <q-list style="min-width: 100px">
-                <!-- <messages></messages> -->
-                <q-card class="text-center no-shadow no-border">
-                  <q-btn label="View All" style="max-width: 120px !important" flat dense class="text-indigo-8" />
-                </q-card>
+            <q-menu class="dropdownWrapper">
+              <q-list>
+                <q-item v-close-popup clickable>
+                  <q-item-section avatar>
+                    <q-icon size="md" name="read_more" />
+                  </q-item-section>
+                  <q-item-section @click="">{{ "View All" }}</q-item-section>
+                </q-item>
               </q-list>
             </q-menu>
           </q-btn>
 
           <!-- settings -->
           <q-btn :ripple="false" round flat color="grey" icon="settings">
-            <q-menu>
-              <q-list dense style="min-width: 100px">
+            <q-menu class="dropdownWrapper">
+              <q-list>
                 <q-item v-close-popup clickable>
+                  <q-item-section avatar>
+                    <q-icon size="md" name="manage_accounts" />
+                  </q-item-section>
                   <q-item-section>{{ $t("common.member_settings") }}</q-item-section>
                 </q-item>
                 <q-separator />
                 <q-item v-close-popup clickable>
+                  <q-item-section avatar>
+                    <q-icon size="md" name="logout" />
+                  </q-item-section>
                   <q-item-section @click="goLogout()">{{ $t("btn.logout") }}</q-item-section>
                 </q-item>
               </q-list>
@@ -148,6 +156,7 @@
   // import EssentialLink from 'components/EssentialLink.vue'
   // import Messages from './Messages.vue';
   import BreadcrumbBar from "components/BreadcrumbBar.vue"
+  import Clock from "@/components/clocks/Index.vue"
   import { useI18n } from "vue-i18n"
   import { routes } from "../router/routes"
   // import { useUserInfoStore } from 'stores/userInfoStore';
@@ -158,12 +167,13 @@
   import { useEnv } from "src/hook/useEnv"
   import { RouteMeta } from "src/interface/common"
   import { useLanguageStore } from "src/stores/languageStore"
-  import { computed, defineComponent, onMounted, onUnmounted, ref, watch } from "vue"
+  import { computed, defineComponent, onMounted, ref, watch } from "vue"
   export default defineComponent({
     name: "MainLayout",
 
     components: {
-      BreadcrumbBar
+      BreadcrumbBar,
+      Clock
       // EssentialLink,
       // Messages
     },
@@ -179,27 +189,6 @@
       // In the parent component
 
       const username = sessionStorage.getItem("username")
-
-      // Date Time and Timezone
-      const formattedDateTime = ref("")
-      function updateDateTime() {
-        const now = new Date()
-        const dateOptions: Intl.DateTimeFormatOptions = {
-          weekday: "long",
-          year: "numeric",
-          month: "long",
-          day: "numeric"
-        }
-        const timeOptions: Intl.DateTimeFormatOptions = {
-          hour: "numeric",
-          minute: "numeric",
-          second: "numeric"
-        }
-        const datePart = new Intl.DateTimeFormat("en-US", dateOptions).format(now)
-        const timePart = new Intl.DateTimeFormat("en-US", timeOptions).format(now)
-        const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
-        formattedDateTime.value = `${datePart} ${timePart} [${timeZone}]`
-      }
 
       const leftDrawerOpen = ref(false)
       const $q = useQuasar()
@@ -225,8 +214,6 @@
         languageStore.setLanguage(newLanguage.value)
       }
 
-      let intervalId: number
-
       onMounted(() => {
         const storedLangCode = localStorage.getItem("lang") || "en-US"
         const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode)
@@ -242,13 +229,6 @@
             selectedLanguage.value = defaultLangObj.imgFile
           }
         }
-
-        updateDateTime()
-        intervalId = window.setInterval(updateDateTime, 1000)
-      })
-
-      onUnmounted(() => {
-        clearInterval(intervalId) // Clear the interval when the component is unmounted
       })
 
       const menuItems = computed(() => {
@@ -372,7 +352,6 @@
         updateLanguage,
         getChildRouteLabel,
         username,
-        formattedDateTime,
         useGetImg
       }
     }
@@ -471,6 +450,14 @@
     }
   }
 
+  .dropdownWrapper {
+    background: #edefff;
+    color: #553b85;
+
+    .q-list {
+    }
+  }
+
   .language-select > div {
     box-shadow: none;
   }
@@ -493,11 +480,6 @@
     .user-name {
       font-size: 1rem;
       line-height: 1.375rem;
-    }
-
-    .timer {
-      font-size: 0.875rem;
-      line-height: 1.25rem;
     }
 
     .sub-menu .q-tab__label {
