@@ -103,7 +103,9 @@
       },
       updateDateRangeLabel() {
         this.dateRangeLabel =
-          this.dateRange.from && this.dateRange.to ? `${this.dateRange.from} 至 ${this.dateRange.to}` : ""
+          this.dateRange.from && this.dateRange.to
+            ? `${this.dateRange.from} ${this.$t("pagination.to")} ${this.dateRange.to}`
+            : ""
       },
       confirmSelection() {
         this.updateDateRangeLabel()
@@ -112,10 +114,9 @@
       },
       // Add methods for 'This Week', 'Last Week', 'This Month', 'Last Month'...
       toggleDatepicker() {
-        this.showDatepicker = !this.showDatepicker
+        this.$refs.qPopupProxy.show()
       },
       hideDatepicker() {
-        this.showDatepicker = false
         this.$refs.qPopupProxy.hide() // Explicitly hide the popup
       },
       handleDateInput(value) {
@@ -184,19 +185,19 @@
 <style lang="scss" scoped>
   .custom-range {
     margin: 1.5em 1em;
-
+    width: 260px;
     & > .custom-menu {
-      flex-direction: column;
+      /* flex-direction: column;
       align-items: flex-start;
       display: flex;
-
+*/
       & > button {
         padding: 10px 6px;
         box-shadow: rgba(99, 99, 99, 0.07) 0px 1px 0px 0px;
-        padding-right: 2.5em;
+        //padding-right: 2.5em;
 
         & > span {
-          text-align: left !important;
+          text-align: center !important;
           font-size: 13px;
         }
       }

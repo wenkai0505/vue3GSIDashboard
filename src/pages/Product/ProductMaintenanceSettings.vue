@@ -1,6 +1,5 @@
 <template>
   <div class="q-pa-md">
-    <div class="row q-mb-md justify-start" style="height: 30px"></div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-end q-gutter-xs">
