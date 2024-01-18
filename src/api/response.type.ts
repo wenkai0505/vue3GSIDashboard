@@ -451,3 +451,22 @@ export type generalAgencyManagementItem = {
 }
 
 export type generalAgencyItem = generalAgencyManagementItem[]
+
+export type monitoringSettingItem = {
+  id: number
+  monitoring_type: string
+  monitoring_cycle: string
+  time: string
+  enable_disable: number
+}
+
+export type GetMonitoringSettingList = monitoringSettingItem[]
+
+export type notificationRecordItem = {
+  id: number
+  monitoring_type: string
+  warning_message: string
+  time: string
+}
+
+export type GetNotificationRecordList = notificationRecordItem[]

@@ -73,8 +73,8 @@
   }
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
-    { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
-    { name: "type", label: t("table_header.type"), field: "type", sortable: true, align: "left" },
+    { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "center" },
+    { name: "type", label: t("table_header.type"), field: "type", sortable: true, align: "center" },
     { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
     { name: "content", label: t("table_header.content"), field: "content", sortable: false, align: "center" },
     { name: "time", label: t("table_header.announcement_time"), field: "Time", sortable: false, align: "center" }
