@@ -64,7 +64,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { QTableProps } from "quasar"
-  import { onMounted, reactive, ref, computed } from "vue"
+  import { computed, onMounted, reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
 
@@ -92,7 +92,6 @@
   async function onSubmit(queryForm: any) {
     await search(queryForm)
     console.log(tableData)
-    debugger
   }
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
@@ -159,7 +158,6 @@
 
     Promise.all([search({ id: parseInt(id) })])
       .then(() => {
-        debugger
         // 查無資料則踢回上一頁
         if (!isSuccess.value) {
           goBack()
