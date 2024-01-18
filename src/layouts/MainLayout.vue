@@ -157,6 +157,7 @@
   import { useQuasar } from "quasar"
   import { useEnv } from "src/hook/useEnv"
   import { RouteMeta } from "src/interface/common"
+  import { useEnvInfoStore } from "src/stores/envStore"
   import { useLanguageStore } from "src/stores/languageStore"
   import { computed, defineComponent, onMounted, onUnmounted, ref, watch } from "vue"
   export default defineComponent({
@@ -169,6 +170,11 @@
     },
 
     setup() {
+      let { updatedEnvInfo } = useEnvInfoStore()
+      import("src/assets/env/environment.json").then((module) => {
+        updatedEnvInfo(module, "mode")
+      })
+
       // const logoImg = new URL('../assets/logo.png', import.meta.url).href;
       const logoImg = "../assets/logo.png"
       // 教學
