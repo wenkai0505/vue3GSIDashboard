@@ -52,9 +52,8 @@
 </template>
 
 <script>
-  import { defineComponent } from "vue"
+  import { defineComponent, ref, computed } from "vue"
   import { exportFile, useQuasar } from "quasar"
-  import { ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
 
   function wrapCsvValue(val, formatFn) {
