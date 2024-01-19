@@ -61,7 +61,7 @@
               </div>
             </div>
           </div>
-          <!-- TODO: q-tab-panels -->
+          <!-- TODO: 等資料結構套pabels q-tab-panels -->
           <div class="row q-col-gutter-md">
             <div class="col-6">
               <div class="q-pt-xs">
@@ -87,7 +87,7 @@
                   <div class="column justify-end q-pl-md fit">
                     <q-btn color="blue-5" @click="selectFile">{{ $t("btn.preview") }}</q-btn>
                     <!-- TODO -->
-                    <q-btn class="q-mt-xs" color="red-5">{{ $t("btn.delete") }}</q-btn>
+                    <q-btn class="q-mt-xs" color="red-5" @click="deleteFile">{{ $t("common.delete") }}</q-btn>
                   </div>
                 </div>
               </div>
@@ -99,13 +99,14 @@
               </div>
             </div>
           </div>
-          <!-- TODO: q-tab-panels -->
+          <!-- TODO: 等資料結構套pabels q-tab-panels -->
         </q-card-section>
         <q-card-section>
           <q-separator />
         </q-card-section>
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
+            <!-- 活動類型 -->
             <div class="col-6">
               <q-select
                 v-model="form.event_type"
@@ -120,32 +121,86 @@
                 rounded
               />
             </div>
+            <!-- 會員端分類 -->
             <div class="col-6">
-              <q-input
+              <q-select
                 v-model="form.rewardType"
-                outlined
-                type="password"
-                stack-label
-                :loading="spinShow"
+                :options="eventTypeDropdownList"
                 :label="$t('edit_form.front_end_type')"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                map-options
+                standout="bg-white text-black"
+                rounded
               />
             </div>
+            <!-- 前端顯示 -->
             <div class="col-6">
-              <q-toggle
+              <div>{{ $t("edit_form.front_end_display") }}</div>
+              <q-btn-toggle
                 v-model="form.frentEndDisplay"
-                :color="form.frentEndDisplay ? 'positive' : 'negative'"
+                toggle-color="blue-5"
+                color="grey-4"
+                text-color="black"
+                :options="[
+                  { label: $t('edit_form.show'), value: true },
+                  { label: $t('edit_form.do_not_show'), value: false }
+                ]"
+              />
+            </div>
+            <!-- 活動日期 -->
+            <div class="col-6">
+              <div>{{ $t("edit_form.event_date") }}</div>
+              <DateTimePicker label="" :date-time-model="dateTimeSelector" :on-update-date-time="onUpdateDateTime" />
+            </div>
+            <!-- 同IP重複派發 -->
+            <div class="col-6">
+              <div>{{ $t("edit_form.allow_same_ip") }}</div>
+              <q-toggle
+                v-model="form.allowSameIp"
+                :color="form.allowSameIp ? 'positive' : 'negative'"
                 keep-color
                 stack-label
                 :loading="spinShow"
-                :label="form.frentEndDisplay ? $t('edit_form.show') : $t('edit_form.do_not_show')"
+                :label="form.allowSameIp ? $t('edit_form.prohibit') : $t('edit_form.not_prohibited')"
               />
             </div>
+            <!-- 派發方式 -->
             <div class="col-6">
-              <DateTimePicker
-                :label="$t('edit_form.event_date')"
-                :date-time-model="dateTimeSelector"
-                :on-update-date-time="onUpdateDateTime"
-              />
+              <div>{{ $t("query_params.distribution_type") }}</div>
+              <div>
+                <q-radio v-model="form.distribution_type" :val="1" :label="$t('reward_type.auto')" />
+                <q-radio v-model="form.distribution_type" :val="2" :label="$t('reward_type.manual')" />
+              </div>
+            </div>
+            <!-- 派發金額 -->
+            <div class="col-6">
+              <div>{{ $t("edit_form.distribution_amount") }}</div>
+              <div class="row q-col-gutter-md">
+                <q-select
+                  v-model="form.distributionCurrency"
+                  :options="currencyDropdownList"
+                  class="queryInput col-4"
+                  borderless
+                  dense
+                  emit-value
+                  map-options
+                  standout="bg-white text-black"
+                  rounded
+                />
+                <q-input v-model="form.distributionAmount" class="col-8" borderless />
+              </div>
+            </div>
+            <!-- 稽核倍數 -->
+            <div class="col-6">
+              <div>{{ $t("edit_form.audit_multiple") }}</div>
+              <div class="row q-col-gutter-md items-center">
+                <!-- TODO: 封裝numeric input -->
+                <q-input v-model.number="form.auditMultiple" type="number" class="col-6" borderless />
+                <span>倍</span>
+              </div>
             </div>
           </div>
         </q-card-section>
@@ -198,7 +253,7 @@
 
   import { useSearch } from "@/hook/useSearch"
   import { getPromotionDetail } from "@/api/promotion"
-  import { GENDER, EVENT_TYPE } from "@/utils/constants"
+  import { EVENT_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import type { generalPromotionListItem } from "@/api/response.type"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
@@ -221,6 +276,10 @@
       value
     }
   })
+  const currencyDropdownList = genEnumToDropdown(CURRENCY_TYPE.Enums, CURRENCY_TYPE.I18nKeys).map((e) => {
+    e.label = t(e.label)
+    return e
+  })
 
   const imgFileRef = ref() as Ref<QFile>
   const imgFile = ref<File>()
@@ -229,16 +288,21 @@
     imgFileRef.value.pickFiles()
   }
 
-  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
-    from: undefined,
-    to: undefined
-  })
+  const deleteFile = () => {
+    imgFile.value = undefined
+    imgUrl.value = ""
+  }
 
   const handleImgUpload = () => {
     if (imgFile.value) {
       imgUrl.value = URL.createObjectURL(imgFile.value)
     }
   }
+
+  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
+    from: undefined,
+    to: undefined
+  })
 
   const form = reactive<
     generalPromotionListItem & {
@@ -248,6 +312,10 @@
       editor: string
       rewardType?: number
       frentEndDisplay?: boolean
+      allowSameIp?: boolean
+      distributionCurrency?: number
+      distributionAmount?: string
+      auditMultiple?: number
     }
   >({
     id: 0,
@@ -263,7 +331,11 @@
     applyLanguage: "en-US",
     editor: "",
     rewardType: 1,
-    frentEndDisplay: true
+    frentEndDisplay: true,
+    allowSameIp: true,
+    distributionCurrency: 1,
+    distributionAmount: "",
+    auditMultiple: 1
   })
 
   function goBack() {

@@ -50,11 +50,11 @@
                 <q-btn
                   color="green"
                   class="q-mr-xs"
-                  @click="onAction(props.row)"
                   :disable="props.row.status === '已派發'"
+                  @click="onAction(props.row)"
                   >{{ $t("btn.distribute") }}</q-btn
                 >
-                <q-btn color="red" @click="onTagSetting" :disable="props.row.status === '已派發'">{{
+                <q-btn color="red" :disable="props.row.status === '已派發'" @click="onTagSetting">{{
                   $t("btn.reject")
                 }}</q-btn>
               </q-td>

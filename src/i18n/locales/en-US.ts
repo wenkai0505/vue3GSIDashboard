@@ -75,7 +75,25 @@ export default {
     "product_insufficient_balance": "Product Insufficient Balance",
     "withdrawal_warning": "Withdrawal Warning",
     "total_for_this_page": "Total for this page",
-    "total_for_search_results": "Total search results"
+    "total_for_search_results": "Total search results",
+    "add_monitoring_settings": "Add Monitoring Settings",
+    "edit_monitoring_settings": "Edit Monitoring Settings",
+    "monitoring_type": "Monitoring Type",
+    "monitoring_cycle": "Monitoring Cycle",
+    "real_time_detection": "Real Time Detection",
+    "daily_detection": "Daily Detection",
+    "weekly_detection": "Weekly Detection",
+    "monthly_detection": "Monthly Detection",
+    "every": "Every",
+    "minutes": "Minutes",
+    "every_week": "Every Week",
+    "every_month": "Every Month",
+    "day": "Day",
+    "condition_setting": "Condition Setting",
+    "member_profit_reaches": "Member Profit Reaches",
+    "deposit_prohibited": "Deposit Prohibited",
+    "man": "Man",
+    "woman": "Woman"
   },
   "pagination": {
     "page": "Page",
@@ -513,6 +531,12 @@ export default {
     "apply_to_other_languages": "Apply To Other Languages",
     "detailed_description_page": "Detailed Description Page",
     "show": "Show",
-    "do_not_show": "Do Not Show"
+    "do_not_show": "Do Not Show",
+    "allow_same_ip": "Repeated distribution of the same IP",
+    "prohibit": "Prohibit",
+    "not_prohibited": "Not Prohibited",
+    "distribution_amount": "Distribution Amount",
+    "audit_multiple": "Audit Multiple",
+    "multiple": "Multiple"
   }
 };

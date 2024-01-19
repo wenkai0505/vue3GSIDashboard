@@ -75,7 +75,25 @@ export default {
     "product_insufficient_balance": "产品额度不足",
     "withdrawal_warning": "出款警示",
     "total_for_this_page": "本页总计",
-    "total_for_search_results": "搜寻结果总计"
+    "total_for_search_results": "搜寻结果总计",
+    "add_monitoring_settings": "新增监控设定",
+    "edit_monitoring_settings": "编辑监控设定",
+    "monitoring_type": "监控类型",
+    "monitoring_cycle": "侦测周期",
+    "real_time_detection": "即時偵測",
+    "daily_detection": "每日偵測",
+    "weekly_detection": "每週偵測",
+    "monthly_detection": "每月偵測",
+    "every": "每",
+    "minutes": "分鐘",
+    "every_week": "每週",
+    "every_month": "每月",
+    "day": "日",
+    "condition_setting": "條件設定",
+    "member_profit_reaches": "會員盈利達",
+    "deposit_prohibited": "禁止入款",
+    "man": "男",
+    "woman": "女"
   },
   "pagination": {
     "page": "页",
@@ -513,6 +531,12 @@ export default {
     "apply_to_other_languages": "套用到其他语系",
     "detailed_description_page": "详细说明页面",
     "show": "显示",
-    "do_not_show": "不显示"
+    "do_not_show": "不显示",
+    "allow_same_ip": "同IP重复派发",
+    "prohibit": "禁止",
+    "not_prohibited": "不禁止",
+    "distribution_amount": "派发金额",
+    "audit_multiple": "稽核倍数",
+    "multiple": "倍"
   }
 };
