@@ -111,7 +111,7 @@ export const routes = [
         meta: {
           breadcrumb: [{ name: "會員管理", i18nKey: "menu.member_management", link: "/" }],
           icon: "sports_esports",
-          menuShow: ["generalAgent"]
+          menuShow: ["agent"]
         },
         children: [
           {
@@ -120,7 +120,7 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "會員列表", i18nKey: "menu.member_list", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["generalAgent"]
+              menuShow: ["agent"]
             },
             children: [
               {
@@ -296,7 +296,7 @@ export const routes = [
         meta: {
           breadcrumb: [{ name: "出入款審核", i18nKey: "menu.deposit_withdrawal_list", link: "/" }],
           icon: "description",
-          menuShow: ["generalAgent"]
+          menuShow: ["agent"]
         },
         children: [
           {
@@ -306,7 +306,7 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "會員存款", i18nKey: "menu.member_deposit", link: "/" }],
               icon: "description",
-              menuShow: ["generalAgent"]
+              menuShow: ["agent"]
             }
           },
           {
@@ -316,7 +316,7 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "會員出款", i18nKey: "menu.member_withdrawal", link: "/" }],
               icon: "description",
-              menuShow: ["generalAgent"]
+              menuShow: ["agent"]
             }
           }
         ]
@@ -327,7 +327,7 @@ export const routes = [
         meta: {
           breadcrumb: [{ name: "佣金管理", i18nKey: "menu.commission_management", link: "/" }],
           icon: "money",
-          menuShow: ["generalAgent"]
+          menuShow: ["agent"]
         },
         children: [
           {
@@ -336,7 +336,7 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "佣金設定", i18nKey: "menu.commission_setup", link: "/" }],
               icon: "money",
-              menuShow: ["generalAgent"]
+              menuShow: ["agent"]
             }
           },
           {
@@ -345,7 +345,7 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "佣金明細", i18nKey: "menu.commission_detail", link: "/" }],
               icon: "money",
-              menuShow: ["generalAgent"]
+              menuShow: ["agent"]
             }
           }
         ]
@@ -376,7 +376,7 @@ export const routes = [
                 { name: "遊戲入口設置", i18nKey: "menu.game_entrance_settings", link: "/Product/GameEntranceSettings" }
               ],
               icon: "construction",
-              menuShow: ["admin"]
+              menuShow: ["admin", "agent"]
             }
           },
           {
@@ -416,9 +416,9 @@ export const routes = [
             path: "/GeneralAgencyManagement/List/",
             component: () => import("pages/GeneralAgencyManagement/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "會員列表", i18nKey: "menu.general_agency_management", link: "/" }],
+              breadcrumb: [{ name: "總代管理", i18nKey: "menu.general_agency_management", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["generalAgent"]
+              menuShow: ["admin"]
             },
             children: [
               {
@@ -452,7 +452,7 @@ export const routes = [
             }
           ],
           icon: "manage_accounts",
-          menuShow: ["admin", "agent"]
+          menuShow: ["admin"]
         }
       },
 
@@ -550,7 +550,7 @@ export const routes = [
                 { name: "存款紀錄查詢", i18nKey: "menu.deposit_record_inquiry", link: "/Reports/DepositReport" }
               ],
               icon: "monetization_on",
-              menuShow: ["admin", "agent", "generalAgent"]
+              menuShow: ["agent"]
             }
           },
           {
@@ -561,7 +561,7 @@ export const routes = [
                 { name: "出款紀錄查詢", i18nKey: "menu.withdrawal_record_inquiry", link: "/Report/WithdrawalReport" }
               ],
               icon: "credit_card",
-              menuShow: ["admin", "agent", "generalAgent"]
+              menuShow: ["agent"]
             }
           },
           {
@@ -592,7 +592,7 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "投注紀錄查詢", i18nKey: "menu.bet_record_inquiry", link: "/Report/BetReport" }],
               icon: "attach_money",
-              menuShow: ["admin", "agent", "generalAgent"]
+              menuShow: ["agent"]
             }
           },
           {
@@ -610,7 +610,7 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "每日報表", i18nKey: "menu.day_report", link: "/Report/DayReport" }],
               icon: "people",
-              menuShow: ["admin", "agent", "generalAgent"]
+              menuShow: ["agent"]
             },
             children: [
               {
