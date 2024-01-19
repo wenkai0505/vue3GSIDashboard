@@ -1,9 +1,19 @@
 <template>
   <div class="q-pa-md">
     <div class="row q-mb-md justify-start">
-      <q-btn color="secondary" @click="onAdd">{{ $t("btn.add_level") }}</q-btn>
+      <q-btn outline color="main-color" @click="onAdd">
+        {{ $t("btn.add_level") }}
+        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+      </q-btn>
     </div>
-    <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" row-key="id">
+    <q-table
+      square
+      hide-pagination
+      :rows-per-page-options="[0]"
+      :rows="tableData"
+      row-key="id"
+      table-header-class="bg-success"
+    >
       <template #header="props">
         <q-tr :props="props">
           <q-th rowspan="2">{{ $t("table_header.level_name") }}</q-th>
@@ -91,6 +101,7 @@
 <script lang="ts" setup>
   import { onMounted } from "vue"
   import { useI18n } from "vue-i18n"
+  import { useRouter } from "vue-router"
 
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -101,6 +112,7 @@
 
   const { t } = useI18n()
   const { moneyFormat } = useCommon()
+  const router = useRouter()
 
   const { search, tableData, totalSize } = useSearch(getMemberLevelSettings)
 
@@ -118,7 +130,11 @@
     return forbiddenTypeLits.length && !~forbiddenTypeLits.indexOf(item.type)
   }
 
-  function onAdd() {}
+  function onAdd() {
+    router.push({
+      name: "AddMemberLevelSetting"
+    })
+  }
 
   function onEdit(item: MemberLevelSettings) {
     console.log(item)

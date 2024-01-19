@@ -1,0 +1,23 @@
+.stepperLabelWrapper {
+  border: 0.0625rem solid #ABABAB;
+  border-radius: 0.3125rem;
+}
+
+:deep(.stepperHeaderWrapper) {
+  max-width: 24.625rem;
+
+  .q-stepper__tab {
+    min-height: auto;
+    padding: 24px 32px 0;
+  }
+
+  .q-stepper__dot {
+    width: 2.25rem;
+    min-width: 2.25rem;
+    height: 2.25rem;
+  }
+}
+
+.stepperTipWrapper {
+  font-size: 0.875rem;
+}

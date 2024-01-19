@@ -640,7 +640,7 @@
 </script>
 
 <style lang="scss" scoped>
-  @import "@/css/edit.scss";
+  @import "@/css/subPage.scss";
   ::v-deep(.q-textarea .q-field__control) {
     height: 56px;
   }

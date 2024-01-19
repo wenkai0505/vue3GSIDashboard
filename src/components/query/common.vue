@@ -674,7 +674,7 @@
   import { storeToRefs } from "pinia"
   import { useQuasar } from "quasar"
   import { equals } from "ramda"
-  import { PropType, defineProps, nextTick, inject, onMounted, reactive, ref, watchEffect } from "vue"
+  import { PropType, defineProps, nextTick, inject, onMounted, onUnmounted, reactive, ref, watchEffect } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
 
@@ -1706,6 +1706,10 @@
         queryForm.distributionStatus = dropdownData.distributionStatusList[0].value
       }
     }
+  })
+
+  onUnmounted(() => {
+    eventbus.off("toggleVisibles")
   })
 </script>
 

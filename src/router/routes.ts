@@ -61,7 +61,7 @@ export const routes = [
                 path: "Edit/:id",
                 name: "BackofficeAccountListEdit",
                 components: {
-                  layout: () => import("layouts/Edit/Index.vue"),
+                  layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/AccountManagement/BackofficeAccount/Edit.vue")
                 },
                 meta: {}
@@ -87,7 +87,7 @@ export const routes = [
                 path: "Edit/:id",
                 name: "PermissionSettingListEdit",
                 components: {
-                  layout: () => import("layouts/Edit/Index.vue"),
+                  layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/AccountManagement/PermissionSetting/Edit.vue")
                 },
                 meta: {}
@@ -133,7 +133,7 @@ export const routes = [
                 path: "Edit/:id",
                 name: "MemberListEdit",
                 components: {
-                  layout: () => import("layouts/Edit/Index.vue"),
+                  layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/MemberManagement/MemberList/Edit/Index.vue")
                 },
                 meta: {
@@ -206,48 +206,41 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "會員層級", i18nKey: "menu.member_level", link: "/" }],
               icon: "article",
-              menuShow: ["generalAgent"]
+              menuShow: ["agent"]
             },
             children: [
               {
-                path: "/MemberManagement/Level/Settings",
+                path: "",
                 name: "MemberLevelSetting",
-                component: () => import("pages/MemberManagement/MemberLevel/Settings.vue"),
+                component: () => import("pages/MemberManagement/MemberLevel/Settings/Index.vue"),
+                meta: {}
+              },
+              {
+                path: "AddMemberLevelSetting",
+                name: "AddMemberLevelSetting",
+                component: () => import("pages/MemberManagement/MemberLevel/Settings/Add/Index.vue"),
                 meta: {
-                  breadcrumb: [{ name: "層級設定", i18nKey: "menu.member_level_settings", link: "/" }],
-                  icon: "insert_chart",
-                  menuShow: ["generalAgent"]
+                  backRouteName: "MemberLevelSetting",
+                  disableTabs: true
                 }
               },
               {
-                path: "/MemberManagement/Level/Modify",
+                path: "Modify",
                 name: "MemberLevelModify",
                 component: () => import("pages/MemberManagement/MemberLevel/Modify.vue"),
-                meta: {
-                  breadcrumb: [{ name: "層級異動", i18nKey: "menu.member_level_modify", link: "/" }],
-                  icon: "article",
-                  menuShow: ["generalAgent"]
-                }
+                meta: {}
               },
               {
-                path: "/MemberManagement/Level/History",
+                path: "History",
                 name: "MemberLevelHistory",
                 component: () => import("pages/MemberManagement/MemberLevel/History.vue"),
-                meta: {
-                  breadcrumb: [{ name: "異動紀錄", i18nKey: "menu.member_level_history", link: "/" }],
-                  icon: "article",
-                  menuShow: ["generalAgent"]
-                }
+                meta: {}
               },
               {
-                path: "/MemberManagement/Level/RewardDetail",
+                path: "RewardDetail",
                 name: "MemberLevelRewardDetail",
                 component: () => import("pages/MemberManagement/MemberLevel/RewardDetail.vue"),
-                meta: {
-                  breadcrumb: [{ name: "派發清單", i18nKey: "menu.send_rewards_list", link: "/" }],
-                  icon: "article",
-                  menuShow: ["generalAgent"]
-                }
+                meta: {}
               }
             ]
           },
@@ -431,7 +424,7 @@ export const routes = [
                 path: "Edit/:id",
                 name: "GeneralAgencyManagementListEdit",
                 components: {
-                  layout: () => import("layouts/Edit/Index.vue"),
+                  layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/GeneralAgencyManagement/Edit.vue")
                 },
                 meta: {}

@@ -177,5 +177,5 @@
 </script>
 
 <style lang="scss" scoped>
-  @import "@/css/edit.scss";
+  @import "@/css/subPage.scss";
 </style>

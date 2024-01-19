@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-md globalEditWrapper">
+  <div class="q-pl-md q-pt-md q-pr-md globalSubPageWrapper">
     <div class="row q-col-gutter-md">
       <div class="col">
         <q-btn flat color="grey-8" size="lg" @click="onBack">
@@ -10,7 +10,7 @@
       <div class="col self-center q-px-md">
         <q-breadcrumbs gutter="sm" class="text-grey-8 breadcrumbWrapper" active-color="blue-7" align="right">
           <q-breadcrumbs-el :label="$t((breadcrumbList[0] && breadcrumbList[0].name) || 'common.unknow')" />
-          <q-breadcrumbs-el :label="$t('btn.edit')" />
+          <q-breadcrumbs-el :label="actionLabelI18nKey ? $t(actionLabelI18nKey) : $t('btn.edit')" />
         </q-breadcrumbs>
       </div>
     </div>
@@ -18,10 +18,18 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed } from "vue"
+  import { defineProps, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
 
   import { RouteMeta } from "src/interface/common"
+
+  const props = defineProps({
+    actionLabelI18nKey: {
+      type: [String],
+      required: false,
+      default: () => undefined
+    }
+  })
 
   const route = useRoute()
   const router = useRouter()
@@ -53,5 +61,5 @@
 </script>
 
 <style lang="scss" scoped>
-  @import "@/css/edit.scss";
+  @import "@/css/subPage.scss";
 </style>

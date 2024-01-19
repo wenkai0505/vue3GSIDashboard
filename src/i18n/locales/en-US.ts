@@ -101,7 +101,8 @@ export default {
     "woman": "Woman",
     "country_code": "Country Code",
     "verified": "Verified",
-    "current_balance": "Current Balance"
+    "current_balance": "Current Balance",
+    "step_num": "Step {num}"
   },
   "pagination": {
     "page": "Page",
@@ -211,7 +212,20 @@ export default {
     "apply": "Apply",
     "preview": "Preview",
     "lift": "Lift",
-    "verify": "Verify"
+    "verify": "Verify",
+    "prev_step": "Previous",
+    "next_step": "Next",
+    "submit": "Submit"
+  },
+  "step_label": {
+    "add_level": "Add level",
+    "level_up_setting": "Promotion and withdrawal settings",
+    "withdraw_deposit_setting": "Deposit and withdrawal method settings"
+  },
+  "step_tip": {
+    "input_level_info": "Set basic level information",
+    "set_level_up_condition": "Set promotion and withdrawal conditions",
+    "choose_withdraw_deposit_way": "Select the deposit and withdrawal methods available at this level"
   },
   "language": {
     "en_US": "English",
@@ -469,7 +483,8 @@ export default {
   },
   "message": {
     "success": "Success",
-    "edit_success": "Edit success"
+    "edit_success": "Edit success",
+    "add_success": "Added success"
   },
   "member_level": {
     "modify_by_single": "Single change",
