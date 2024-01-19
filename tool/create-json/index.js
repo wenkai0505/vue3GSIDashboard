@@ -5,7 +5,7 @@ const inquirer = require("inquirer")
 
 const configFileName = "config.js"
 const configFile = path.join(__dirname, `./${configFileName}`)
-const envFile = path.join('src', 'assets', 'env', `./environment.json`)
+// const envFile = path.join('src', 'assets', 'env', `./environment.json`)
 
 function main() {
   const config = require(configFile)
@@ -40,7 +40,7 @@ function writeJSON(envData) {
   const data = JSON.stringify(envData);
 
   // write JSON string to a file
-  fs.writeFile(envFile, data, (err) => {
+  fs.writeFile('environment.json', data, (err) => {
     if (err) {
       throw err;
     }

@@ -155,8 +155,8 @@
 <script lang="ts">
   // import EssentialLink from 'components/EssentialLink.vue'
   // import Messages from './Messages.vue';
-  import BreadcrumbBar from "components/BreadcrumbBar.vue"
   import Clock from "@/components/clocks/Index.vue"
+  import BreadcrumbBar from "components/BreadcrumbBar.vue"
   import { useI18n } from "vue-i18n"
   import { routes } from "../router/routes"
   // import { useUserInfoStore } from 'stores/userInfoStore';
@@ -181,9 +181,20 @@
 
     setup() {
       let { updatedEnvInfo } = useEnvInfoStore()
-      import("src/assets/env/environment.json").then((module) => {
-        updatedEnvInfo(module, "mode")
-      })
+
+      const getEnvFile = () => {
+        // 根據環境變數設定不同的 JSON 檔案路徑
+        if (process.env.NODE_ENV === "development") {
+          import("src/assets/env/environment.json").then((module) => {
+            updatedEnvInfo(module, "mode")
+          })
+        } else {
+          // 生產環境
+          import("../../environment.json").then((module) => {
+            updatedEnvInfo(module, "mode")
+          })
+        }
+      }
 
       // const logoImg = new URL('../assets/logo.png', import.meta.url).href;
       const logoImg = "../assets/logo.png"
@@ -221,6 +232,7 @@
       }
 
       onMounted(() => {
+        getEnvFile()
         const storedLangCode = localStorage.getItem("lang") || "en-US"
         const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode)
 
