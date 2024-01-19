@@ -18,13 +18,13 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="date" :props="props" @click="handleOpenDialog()">
+              <q-td class="link-style" key="date" :props="props" @click="onAction(props.row, 'date')">
                 {{ genTimeFormat(props.row.date) }}
               </q-td>
               <q-td key="active_player" :props="props">
                 {{ props.row.active_player }}
               </q-td>
-              <q-td key="new_rigister" :props="props">
+              <q-td class="link-style" key="new_rigister" :props="props" @click="onAction(props.row, 'regist')">
                 {{ props.row.new_rigister }}
               </q-td>
             </q-tr>
@@ -41,17 +41,32 @@
 
 <script lang="ts" setup>
   import { QTableProps } from "quasar"
-  import { reactive } from "vue"
+  import { reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
+  import { useRouter } from "vue-router"
 
   import { getDayReportList } from "@/api/report"
   import type { GetDayReportList } from "@/api/request.type"
+  import type { dayReportItem } from "@/api/response.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "src/hook/useDialog"
-  const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
+  const { isOpen, openDialog } = useDialog()
+
+  const router = useRouter()
+  const onAction = (row: dayReportItem, type: string) => {
+    let routerName = ref("")
+    if (type === "date") routerName.value = "DayReportRegistDetail"
+    else routerName.value = "DayReportDateDetail"
+    router.push({
+      name: routerName.value,
+      params: {
+        id: row.id
+      }
+    })
+  }
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,

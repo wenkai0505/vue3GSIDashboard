@@ -1,25 +1,23 @@
 <template>
   <q-dialog>
-    <q-card style="max-width: 2000px" class="no-shadow" bordered>
+    <q-card style="width: 350px" class="no-shadow">
       <q-form>
-        <q-card-section class="flex justify-end items-center">
+        <q-card-section class="flex justify-between items-center dialog-label">
+          <div class="text-h6">{{ $t("dialog.file_download") }}</div>
           <q-btn v-close-popup="-1" icon="close" color="black" flat round />
         </q-card-section>
       </q-form>
-      <q-card-section class="flex justify-between items-center">
-        <div class="row">
-          <div class="col-12 q-pa-xs flex">
-            <q-btn round flat icon="table_chart" />
-            <div class="flex justify-between items-center q-pa-md">
-              <span>food.jpeg</span>
-            </div>
-          </div>
-        </div>
-      </q-card-section>
       <q-card-section>
-        <div class="row justify-end q-pa-xs">
-          <q-btn v-close-popup color="white" text-color="black" class="q-mr-md">取消</q-btn>
-          <q-btn color="primary">確認</q-btn>
+        <div class="row">
+          <q-btn flat class="col-12 q-pa-xs flex justify-between" @click="onDownload()">
+            <div class="flex flex-row">
+              <q-btn flat icon="table_chart" />
+              <div class="q-pa-md">
+                <span>food.jpeg</span>
+              </div>
+            </div>
+            <q-btn flat icon="download" color="black" />
+          </q-btn>
         </div>
       </q-card-section>
     </q-card>
@@ -31,7 +29,12 @@
   export default defineComponent({
     name: "DownloadDialog",
     setup() {
-      return {}
+      function onDownload() {
+        console.log("onDownload")
+      }
+      return {
+        onDownload
+      }
     }
   })
 </script>
@@ -78,5 +81,8 @@
 
   .q-editor {
     width: -webkit-fill-available;
+  }
+  .dialog-label {
+    border-bottom: 1px solid #c2c2ca;
   }
 </style>

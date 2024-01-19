@@ -195,7 +195,9 @@ export type GetAdminAccount = BaseRequest & {
   page: number
   perPage: number
 }
-
+export type GetAdminAccountDetail = {
+  id: number
+}
 export type GetAdminAccountPermission = BaseRequest & {
   id?: number
   name?: string
@@ -313,6 +315,16 @@ export type GetUserReportList = BaseRequest & {
 }
 
 export type GetDayReportList = BaseRequest & {
+  id: number
+  date: number
+  page: number
+  perPage: number
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}
+
+export type GetDayReportDetail = BaseRequest & {
   id: number
   date: number
   page: number

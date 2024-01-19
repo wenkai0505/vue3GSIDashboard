@@ -1,5 +1,7 @@
+import * as fakeData from "@/api/fakeData/dayReportDetail"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
+import { ERROR_CODE } from "@/utils/constants"
 
 export const getCashReportList = async (params: Request.GetCashReportList) => {
   const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
@@ -506,7 +508,7 @@ export const getDayReportList = async (params: Request.GetDayReportList) => {
     }
   ]
 
-  const fakeRes: Response.BaseResponse<Response.GetUserReportList> = {
+  const fakeRes: Response.BaseResponse<Response.GetDayReportList> = {
     code: 0,
     message: "",
     data: [],
@@ -528,6 +530,56 @@ export const getDayReportList = async (params: Request.GetDayReportList) => {
   if (id) {
     fakeList = fakeList.filter((item) => item.id.includes(id))
   }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getDayReportDateDetail = async (params: Request.GetDayReportDetail) => {
+  const { page, perPage } = params
+
+  const fakeList = fakeData.dayReportDateDetail
+
+  const fakeRes: Response.BaseResponse<Response.GetDayReportDateDetailList> = {
+    code: ERROR_CODE.Enums.Success,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getDayReportRegistDetail = async (params: Request.GetDayReportDetail) => {
+  const { page, perPage } = params
+
+  const fakeList = fakeData.dayReportRegistDetail
+
+  const fakeRes: Response.BaseResponse<Response.GetDayReportRegistDetailList> = {
+    code: ERROR_CODE.Enums.Success,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
 
   fakeRes.pagination!.total = fakeList.length
 

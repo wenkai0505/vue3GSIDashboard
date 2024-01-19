@@ -29,7 +29,9 @@
               </q-td>
               <!-- 標題 -->
               <q-td key="title" :props="props" @click="handleOpenDialog()">
-                {{ props.row.title }}
+                <q-btn flat fab-mini color="blue">
+                  {{ props.row.title }}
+                </q-btn>
               </q-td>
 
               <!-- 公告時間 -->
@@ -77,11 +79,12 @@
         </q-table>
       </template>
     </query>
+    <DownloadDialog v-model="isOpen" />
   </div>
 </template>
 
 <script lang="ts" setup>
-  import { reactive } from "vue"
+  import { reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
@@ -93,6 +96,7 @@
   import { DOCUMENTDOWNLOAD_TYPE } from "@/utils/constants"
   import { getdocumentDownloadList } from "@/api/documentDownload"
   import type { GetdocumentDownloadList } from "@/api/request.type"
+  import DownloadDialog from "./components/DownloadDialog.vue"
   import { useEnv } from "src/hook/useEnv"
 
   const { isOpen, openDialog } = useDialog()
@@ -100,7 +104,7 @@
 
   let { envData, admin } = useEnv()
   const appMode = envData().VITE_APP_MODE
-
+  const openPermission = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -176,15 +180,12 @@
     queryConfigs.useDatePicker = false
     tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
   }
-  function handleOpenDialog() {
+  function handleOpenDialog(item: GetdocumentDownloadList) {
     console.log("handleOpenDialog")
     isOpen.value = true
   }
 
   function onDownload(row: GetdocumentDownloadList) {
     console.log(row)
-  }
-  function onAction(item: GetdocumentDownloadList) {
-    console.log(item)
   }
 </script>

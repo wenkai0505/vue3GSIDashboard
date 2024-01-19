@@ -1,10 +1,14 @@
 <template>
   <div class="q-pa-md">
-    <div class="row q-mb-md justify-start">
-      <q-btn color="secondary" @click="onAdd">{{ $t("btn.add") }}</q-btn>
-    </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-btn outline color="main-color" @click="onAdd">
+            {{ $t("btn.add") }}
+            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+          </q-btn>
+        </div>
+
         <q-table
           square
           hide-pagination
@@ -38,7 +42,7 @@
               </q-td>
               <!--權限內容-->
               <q-td key="permission_content" :props="props">
-                <q-btn class="q-mr-xs btn-purple" outline @click="onAction(props.row)">{{
+                <q-btn class="q-mr-xs btn-purple" outline @click="openPermissionDialog(props.row)">{{
                   props.row.permission_content
                 }}</q-btn>
               </q-td>
@@ -91,6 +95,7 @@
   import { reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
+  import { useRouter } from "vue-router"
 
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -108,7 +113,7 @@
   let { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
   const openPermission = ref(false)
-
+  const router = useRouter()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -209,9 +214,20 @@
   function onDownload(row: GetAdminAccount) {
     console.log(row)
   }
-  function onAction(item: GetAdminAccount) {
+
+  function onAction(row: GetAdminAccount) {
+    console.log(row.id)
+    router.push({
+      name: "BackofficeAccountListEdit",
+      params: {
+        id: row.id
+      }
+    })
+  }
+  function openPermissionDialog(item: GetAdminAccount) {
     openPermission.value = true
   }
+
   function onAdd() {
     isOpen.value = true
   }

@@ -44,12 +44,29 @@ export const routes = [
         children: [
           {
             path: "/AccountManagement/BackofficeAccount",
-            component: () => import("pages/AccountManagement/BackofficeAccount/BackofficeAccount.vue"),
+            component: () => import("pages/AccountManagement/BackofficeAccount/Index.vue"),
             meta: {
               breadcrumb: [{ name: "後台賬號", i18nKey: "menu.backoffice_account", link: "/" }],
               icon: "insert_chart",
               menuShow: ["admin", "agent", "generalAgent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "BackofficeAccountList",
+                component: () => import("pages/AccountManagement/BackofficeAccount/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "BackofficeAccountListEdit",
+                components: {
+                  layout: () => import("layouts/Edit/Index.vue"),
+                  default: () => import("pages/AccountManagement/BackofficeAccount/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
           },
           {
             path: "/AccountManagement/PermissionSetting",
@@ -302,7 +319,8 @@ export const routes = [
       },
       {
         path: "/GeneralAgencyManagement",
-        component: () => import("pages/GeneralAgencyManagement/GeneralAgencyManagement.vue"),
+        redirect: "/GeneralAgencyManagement/List/",
+        component: () => import("pages/GeneralAgencyManagement/Index.vue"),
         meta: {
           breadcrumb: [
             {
@@ -313,7 +331,35 @@ export const routes = [
           ],
           icon: "supervisor_account",
           menuShow: ["admin"]
-        }
+        },
+        children: [
+          {
+            path: "/GeneralAgencyManagement/List/",
+            component: () => import("pages/GeneralAgencyManagement/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "會員列表", i18nKey: "menu.general_agency_management", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["generalAgent"]
+            },
+            children: [
+              {
+                path: "",
+                name: "GeneralAgencyManagementList",
+                component: () => import("pages/GeneralAgencyManagement/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "GeneralAgencyManagementListEdit",
+                components: {
+                  layout: () => import("layouts/Edit/Index.vue"),
+                  default: () => import("pages/GeneralAgencyManagement/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
+          }
+        ]
       },
       {
         path: "/AgencyOperationsManagement",
@@ -480,13 +526,39 @@ export const routes = [
             }
           },
           {
-            path: "/Report/DayReport",
-            component: () => import("pages/Reports/DayReport.vue"),
+            path: "/Report/DayReport/list",
+            component: () => import("pages/Reports/DayReport/index.vue"),
             meta: {
               breadcrumb: [{ name: "每日報表", i18nKey: "menu.day_report", link: "/Report/DayReport" }],
               icon: "people",
               menuShow: ["admin", "agent", "generalAgent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "DayReport",
+                component: () => import("pages/Reports/DayReport/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Detail/Date/:id",
+                name: "DayReportDateDetail",
+                components: {
+                  layout: () => import("layouts/Detail/Index.vue"),
+                  default: () => import("pages/Reports/DayReport/DateDetail.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "Detail/Regist/:id",
+                name: "DayReportRegistDetail",
+                components: {
+                  layout: () => import("layouts/Detail/Index.vue"),
+                  default: () => import("pages/Reports/DayReport/RegistDetail.vue")
+                },
+                meta: {}
+              }
+            ]
           }
         ]
       },
@@ -518,7 +590,7 @@ export const routes = [
         meta: {
           breadcrumb: [{ name: "優惠活動", i18nKey: "menu.promotion", link: "/" }],
           icon: "person",
-          menuShow: ["admin", "agent"] // TODO: remove admin
+          menuShow: ["agent"]
         },
         children: [
           {
@@ -527,7 +599,7 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "優惠設定", i18nKey: "menu.promotion_setting", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["admin", "agent"] // TODO: remove admin
+              menuShow: ["agent"]
             },
             children: [
               {
@@ -553,7 +625,7 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "優惠審核", i18nKey: "menu.promotion_review", link: "/" }],
               icon: "article",
-              menuShow: ["admin", "agent"] // TODO: remove admin
+              menuShow: ["agent"]
             }
           }
         ]

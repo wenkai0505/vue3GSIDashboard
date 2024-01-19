@@ -29,7 +29,9 @@
                 {{ props.row.website_name }}
               </q-td>
               <q-td key="frontend_URL" :props="props">
-                {{ props.row.frontend_URL }}
+                <q-btn flat fab-mini color="blue">
+                  {{ props.row.frontend_URL }}
+                </q-btn>
               </q-td>
               <q-td key="frontend_active_disable" :props="props">
                 <q-toggle v-model="props.row.frontend_active_disable" color="green" />
