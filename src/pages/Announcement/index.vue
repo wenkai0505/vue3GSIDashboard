@@ -1,7 +1,7 @@
 <template>
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
+      <template #mainContent>
         <q-table
           square
           hide-pagination
@@ -56,7 +56,7 @@
 
 <script lang="ts" setup>
   import { QTableProps } from "quasar"
-  import { reactive } from "vue"
+  import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
 
   import { getAnnouncementList } from "@/api/announcement"
@@ -87,7 +87,7 @@
     await search(queryForm)
   }
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
     { name: "type", label: t("table_header.type"), field: "type", sortable: true, align: "left" },
     { name: "object", label: t("table_header.announcement_target"), field: "object", sortable: true, align: "left" },
@@ -114,7 +114,8 @@
       sortable: false,
       align: "center"
     }
-  ]
+  ])
+
   function onAction() {
     console.log("onAction")
     isOpen.value = true

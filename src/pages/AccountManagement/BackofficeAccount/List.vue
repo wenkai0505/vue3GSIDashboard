@@ -92,7 +92,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref } from "vue"
+  import { reactive, ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
   import { useRouter } from "vue-router"
@@ -135,7 +135,7 @@
     await search(queryForm)
   }
 
-  let tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "id",
       label: t("table_header.id"),
@@ -199,7 +199,8 @@
       sortable: false,
       align: "center"
     }
-  ]
+  ])
+
   //判斷不同appMode哪些欄位顯示跟隱藏
   /*if (appMode != "admin") {
     queryConfigs.useStatus = false

@@ -1,3 +1,5 @@
+import { useEnvInfoStore } from "src/stores/envStore"
+
 export function useEnv() {
   /*
     isMode 有以下三種狀態, 由於有三種狀態, 不可再用true/false去判斷
@@ -6,8 +8,9 @@ export function useEnv() {
     代理: .env.generalAgent => generalAgent
   */
   const getModeEnv = () => {
+    let { envInfo } = useEnvInfoStore()
     //console.log(import.meta.env)
-    switch (import.meta.env.VITE_MODE) {
+    switch (envInfo.mode) {
       case "agent":
         return {
           VITE_APP_TITLE: "Quasar Core",

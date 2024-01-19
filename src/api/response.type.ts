@@ -10,6 +10,7 @@ export type BaseResponse<T> = {
     total: number
   }
   total?: unknown
+  sub_total?: unknown
 }
 
 export type MemberItem = {
@@ -153,9 +154,9 @@ export type cashReportItem = {
   id: number
   date: number
   currency: number
-  deposit_amount: string
-  withdrawal_amount: string
-  total_amount: string
+  deposit_amount: number
+  withdrawal_amount: number
+  total_amount: number
 }
 
 export type GetCashReportList = cashReportItem[]
@@ -260,14 +261,18 @@ export type adminAccountPermissionItem = {
   remark: string
 }
 
-export type GetAdminAccountPermission = adminAccountPermissionItem[]
-
 export type GetAdminAccountDetail = adminAccountItem & {
   phone?: string
   email?: string
   password?: string
   remark?: string
   verify_binding?: number
+}
+
+export type GetAdminAccountPermission = adminAccountPermissionItem[]
+
+export type GetAdminAccountPermissionDetail = adminAccountPermissionItem & {
+  permission_list?: object
 }
 
 export type adminUserActionLogItem = {
@@ -459,3 +464,23 @@ export type generalPromotionReviewListItem = {
 }
 
 export type GetPromotionReviewList = generalPromotionReviewListItem[]
+export type generalAgencyItem = generalAgencyManagementItem[]
+
+export type monitoringSettingItem = {
+  id: number
+  monitoring_type: string
+  monitoring_cycle: string
+  time: string
+  enable_disable: number
+}
+
+export type GetMonitoringSettingList = monitoringSettingItem[]
+
+export type notificationRecordItem = {
+  id: number
+  monitoring_type: string
+  warning_message: string
+  time: string
+}
+
+export type GetNotificationRecordList = notificationRecordItem[]

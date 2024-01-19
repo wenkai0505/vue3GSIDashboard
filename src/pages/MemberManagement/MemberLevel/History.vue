@@ -55,7 +55,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive } from "vue"
+  import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
@@ -88,7 +88,7 @@
     await search(queryForm)
   }
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "modify_date",
       label: t("table_header.modify_date"),
@@ -131,7 +131,7 @@
       sortable: false,
       align: "center"
     }
-  ]
+  ])
 
   const { isOpen } = useDialog()
   const onAction = (row: MemberLevelModifyItem) => {

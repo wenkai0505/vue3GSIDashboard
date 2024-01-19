@@ -1,4 +1,4 @@
-import { format } from "date-fns"
+import { format, addMinutes, subMinutes } from "date-fns"
 
 export function useCommon() {
   function arrMove(arr: any, oldIndex: number, newIndex: number) {
@@ -106,6 +106,19 @@ export function useCommon() {
   }
 
   /**
+   * 取得當前 UTC+0 的時間
+   * @params date: 欲轉換的時間戳或時間
+   * @params syntax: 轉換的格式
+   */
+  function getNowUtc(syntax = "yyyy-MM-dd HH:mm:ss"): string {
+    const date = new Date()
+    const offset = date.getTimezoneOffset()
+
+    const nowUtc = Math.sign(offset) !== -1 ? addMinutes(date, offset) : subMinutes(date, Math.abs(offset))
+    return format(nowUtc, syntax)
+  }
+
+  /**
    * 產生一個隨機數字
    * @params min: 最小值
    * @params max: 最大值
@@ -114,5 +127,5 @@ export function useCommon() {
     return Math.floor(Math.random() * (max - min + 1) + min)
   }
 
-  return { arrMove, enumToArray, genTimeFormat, camelCaseConversion, debounce, moneyFormat, generateRandom }
+  return { arrMove, enumToArray, genTimeFormat, getNowUtc, camelCaseConversion, debounce, moneyFormat, generateRandom }
 }

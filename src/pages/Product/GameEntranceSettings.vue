@@ -1,6 +1,5 @@
 <template>
   <div class="q-pa-md">
-    <div class="row q-mb-md justify-start" style="height: 30px"></div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-end q-gutter-xs top_control_bar">
@@ -42,7 +41,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref } from "vue"
+  import { reactive, ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
@@ -79,7 +78,7 @@
     await search(queryForm)
   }
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "product_type",
       label: t("table_header.product_type"),
@@ -129,7 +128,8 @@
       sortable: false,
       align: "center"
     }
-  ]
+  ])
+
   //判斷不同appMode哪些欄位顯示跟隱藏
   /*if (appMode != "admin") {
     queryConfigs.useStatus = false

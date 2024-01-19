@@ -56,7 +56,7 @@
 
 <script lang="ts" setup>
   import { QTableProps } from "quasar"
-  import { reactive } from "vue"
+  import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
 
   import { getUserReportList } from "@/api/report"
@@ -83,7 +83,7 @@
     await search(queryForm)
   }
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "date",
       label: t("table_header.date"),
@@ -140,7 +140,8 @@
       sortable: false,
       align: "center"
     }
-  ]
+  ])
+
   function handleOpenDialog() {
     console.log("handleOpenDialog")
     isOpen.value = true

@@ -153,7 +153,15 @@ export default {
     "message_center": "Message Center",
     "newest_announcement": "Newest Announcement",
     "monitoring_settings": "Monitoring Settings",
-    "notification_record": "Notification Record"
+    "notification_record": "Notification Record",
+    "member_info": "Member infos",
+    "withdraw_setting": "Withdrawal settings",
+    "transaction_report": "Transaction record",
+    "commision_report": "Commission record",
+    "betting_report": "Betting record",
+    "private_message": "Member site message",
+    "operation_report": "Operation log",
+    "private_remark": "Internal remarks"
   },
   "btn": {
     "query": "params",

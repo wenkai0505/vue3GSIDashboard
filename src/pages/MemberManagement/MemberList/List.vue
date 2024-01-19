@@ -90,7 +90,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive } from "vue"
+  import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
   import { useRouter } from "vue-router"
@@ -126,7 +126,7 @@
     await search(queryForm)
   }
 
-  const tableColumn: QTableProps["columns"] = [
+  const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "account",
       label: t("table_header.member_account"),
@@ -190,7 +190,7 @@
       sortable: false,
       align: "center"
     }
-  ]
+  ])
 
   const { isOpen } = useDialog()
   const router = useRouter()

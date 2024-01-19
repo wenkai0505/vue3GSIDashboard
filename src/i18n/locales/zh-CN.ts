@@ -153,7 +153,15 @@ export default {
     "message_center": "讯息中心",
     "newest_announcement": "最新公告",
     "monitoring_settings": "监控设定",
-    "notification_record": "通知记录"
+    "notification_record": "通知记录",
+    "member_info": "会员讯息",
+    "withdraw_setting": "取款设定",
+    "transaction_report": "交易纪录",
+    "commision_report": "佣金纪录",
+    "betting_report": "投注纪录",
+    "private_message": "会员站内信",
+    "operation_report": "操作日志",
+    "private_remark": "内部备注"
   },
   "btn": {
     "query": "筛选",

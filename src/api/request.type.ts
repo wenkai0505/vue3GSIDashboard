@@ -205,8 +205,12 @@ export type GetAdminAccountPermission = BaseRequest & {
   enable_or_disable?: number
   actions?: number
   remark?: string
+  permission_list?: object
   page: number
   perPage: number
+}
+export type GetAdminAccountPermissionDetail = {
+  id: number
 }
 
 export type GetUserActionLog = BaseRequest & {
@@ -369,6 +373,17 @@ export type GetPromotionList = BaseRequest & {
   event_time: string
   currency: string[]
   active: number
+}
+export type GetMonitoringSettingList = BaseRequest & {
+  id: number
+  page: number
+  perPage: number
+}
+
+export type GetNotificationRecordList = BaseRequest & {
+  monitoring_type: number
+  notification_time: string
+  keyword: string
   page: number
   perPage: number
 }
