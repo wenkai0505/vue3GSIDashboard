@@ -6,8 +6,19 @@ import { defineStore } from "pinia"
  * @param enums
  * @returns <enums>[]
  */
-function genEnumToArray(enums: Record<string, number | string>): (number | string)[] {
+export function genEnumToArray(enums: Record<string, number | string>): (number | string)[] {
   return Object.values(enums).filter((v) => !isNaN(Number(v)))
+}
+
+export function genEnumToDropdown(enums: Record<string, number | string>, i18nKeys: typeof enums) {
+  return genEnumToArray(enums).map((e) => {
+    const value = e
+    const label = i18nKeys[value]
+    return {
+      label,
+      value
+    }
+  })
 }
 
 export const useQueryStore = defineStore("queryStore", {
@@ -27,7 +38,10 @@ export const useQueryStore = defineStore("queryStore", {
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
       pageLogList: [] as Constants.PAGE_LOG_LIST.Enums[],
-      productList: [] as any[]
+      productList: [] as any[],
+      eventTypeList: [] as Constants.EVENT_TYPE.Enums[],
+      distributionTypeList: [] as Constants.DISTRIBUTION_TYPE.Enums[],
+      distributionStatusList: [] as Constants.DISTRIBUTION_STATUS.Enums[]
     }
   },
   actions: {
@@ -156,6 +170,32 @@ export const useQueryStore = defineStore("queryStore", {
       this.productList.length = 0
       ;["All", "SABA", "AG", "PT", "OB"].forEach((i) => {
         this.productList.push(i)
+      })
+    },
+    getEventTypeList() {
+      // 先重置清單
+      this.eventTypeList.length = 0
+      // 之後改成撈api取得額度調整類型的清單
+      genEnumToArray(Constants.EVENT_TYPE.Enums).forEach((i) => {
+        this.eventTypeList.push(i as Constants.EVENT_TYPE.Enums)
+      })
+    },
+    getDistributionTypeList() {
+      // 先重置清單
+      this.distributionTypeList.length = 0
+
+      // 之後改成撈api取得額度調整類型的清單
+      genEnumToArray(Constants.DISTRIBUTION_TYPE.Enums).forEach((i) => {
+        this.distributionTypeList.push(i as Constants.DISTRIBUTION_TYPE.Enums)
+      })
+    },
+    getDistributionStatusList() {
+      // 先重置清單
+      this.distributionStatusList.length = 0
+
+      // 之後改成撈api取得額度調整類型的清單
+      genEnumToArray(Constants.DISTRIBUTION_STATUS.Enums).forEach((i) => {
+        this.distributionStatusList.push(i as Constants.DISTRIBUTION_STATUS.Enums)
       })
     }
   },

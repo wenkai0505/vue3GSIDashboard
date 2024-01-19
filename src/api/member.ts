@@ -542,7 +542,6 @@ export const getMemberTagList = async (params: Request.GetMemberTagList) => {
 
 export const getMemberDetail = async (params: Request.GetMemberDetail) => {
   const { id } = params
-
   const fakeList = fakeData.memberList
   const selectItem = fakeList.filter((item) => item.id === id)
 

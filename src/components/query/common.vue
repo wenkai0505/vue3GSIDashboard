@@ -473,21 +473,6 @@
               />
             </div>
 
-            <!-- 停/啟用 -->
-            <div v-if="configs.useStopOrEnable" :class="initialEveryColumnClass">
-              <q-input
-                v-model.trim="queryForm.stop_or_enable"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.stop_or_enable')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
             <!-- 權限等級 -->
             <div v-if="configs.usePermissionLevel" :class="initialEveryColumnClass">
               <q-select
@@ -593,6 +578,69 @@
               />
             </div>
 
+            <!-- 活動名稱 -->
+            <div v-if="configs.useEventName" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.eventName"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.event_name')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 活動類型 -->
+            <div v-if="configs.useEventType" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.eventType"
+                :options="dropdownData.eventTypeList"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                emit-value
+                :label="$t('query_params.event_type')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 派發方式 -->
+            <div v-if="configs.useDistributionType" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.distributionType"
+                :options="dropdownData.distributionTypeList"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                emit-value
+                :label="$t('query_params.distribution_type')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 派發狀態 -->
+            <div v-if="configs.useDistributionStatus" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.distributionStatus"
+                :options="dropdownData.distributionStatusList"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                emit-value
+                :label="$t('query_params.state')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
             <!-- 重設 -->
             <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
@@ -648,10 +696,13 @@
     PRODUCT_TYPE,
     QUOTA_MODIFY_REASON,
     QUOTA_TYPE,
-    REWARD_TYPE,
     SORT_BY,
     STATUS,
     WITHDRAW_STATUS,
+    EVENT_TYPE,
+    DISTRIBUTION_TYPE,
+    DISTRIBUTION_STATUS,
+    REWARD_TYPE,
     MONITORING_TYPE
   } from "@/utils/constants"
 
@@ -760,9 +811,6 @@
     /** 是否啟用「關鍵字」 */
     useKeyword?: boolean
 
-    /** 是否啟用「停/啟用」 */
-    useStopOrEnable?: boolean
-
     /** 是否啟用「帳號狀態」 */
     useAccountStatus?: boolean
 
@@ -783,6 +831,18 @@
 
     /** 是否啟用「遊戲名稱」 */
     useGameName?: boolean
+
+    /** 是否啟用「活動名稱」 */
+    useEventName?: boolean
+
+    /** 是否啟用「活動類型」 */
+    useEventType?: boolean
+
+    /** 是否啟用「派發方式」 */
+    useDistributionType?: boolean
+
+    /** 是否啟用「派發狀態」 */
+    useDistributionStatus?: boolean
 
     /** 是否啟用「佣金群組」 */
     useCommissionGroup?: boolean
@@ -834,8 +894,11 @@
     agent_status?: number
     product?: number
     gameName?: string
+    eventName?: string
+    eventType?: EVENT_TYPE.Enums
+    distributionType?: DISTRIBUTION_TYPE.Enums
+    distributionStatus?: DISTRIBUTION_STATUS.Enums
     monitoring_type?: string
-
     reward_type?: number
   }
 
@@ -891,6 +954,9 @@
     keyword: undefined,
     product: undefined,
     gameName: undefined,
+    eventType: undefined,
+    distributionType: undefined,
+    distributionStatus: undefined,
     monitoring_type: undefined
   })
 
@@ -912,8 +978,11 @@
     pageLogList: [] as IDropdownItem<PAGE_LOG_LIST.Enums>[],
     productTypeList: [] as IDropdownItem<string>[],
     productList: [] as IDropdownItem<number>[],
+    eventTypeList: [] as IDropdownItem<EVENT_TYPE.Enums>[],
+    distributionTypeList: [] as IDropdownItem<DISTRIBUTION_TYPE.Enums>[],
+    distributionStatusList: [] as IDropdownItem<DISTRIBUTION_STATUS.Enums>[],
     rewardTypeList: [] as IDropdownItem<REWARD_TYPE.Enums>[],
-    monitoringTypeList: [] as IDropdownItem<string>[],
+    monitoringTypeList: [] as IDropdownItem<string>[]
   })
 
   // 分頁資料
@@ -1083,6 +1152,7 @@
     }
 
     if (props.configs.useQuotaType) {
+      console.log("aaa")
       queryForm.quotaType = dropdownData.quotaTypeList[0].value
     }
 
@@ -1117,6 +1187,15 @@
     }
     if (props.configs.useGameName) {
       queryForm.gameName = undefined
+    }
+    if (props.configs.useEventType) {
+      queryForm.eventType = dropdownData.eventTypeList[0].value
+    }
+    if (props.configs.useDistributionType) {
+      queryForm.distributionType = dropdownData.distributionTypeList[0].value
+    }
+    if (props.configs.useDistributionStatus) {
+      queryForm.distributionStatus = dropdownData.distributionStatusList[0].value
     }
     if (props.configs.useMonitoringType) {
       queryForm.monitoring_type = dropdownData.monitoringTypeList[0].value
@@ -1560,6 +1639,73 @@
         handleSubmit()
       })
     }
+
+    if (props.configs.useEventName && !!route.query.eventName) {
+      const { eventName } = route.query
+      if (typeof eventName === "string") {
+        queryForm.eventName = eventName
+      }
+    }
+
+    if (props.configs.useEventType) {
+      await store.getEventTypeList()
+      store.eventTypeList.forEach((eventType) => {
+        dropdownData.eventTypeList.push({
+          label: t((EVENT_TYPE.I18nKeys as any)[eventType] || "common.unknow"),
+          value: eventType
+        })
+      })
+
+      const { eventType } = route.query
+      if (
+        typeof eventType === "string" &&
+        dropdownData.eventTypeList.find((item) => item.value === parseInt(eventType))
+      ) {
+        queryForm.eventType = parseInt(eventType)
+      } else {
+        queryForm.eventType = dropdownData.eventTypeList[0].value
+      }
+    }
+
+    if (props.configs.useDistributionType) {
+      await store.getDistributionTypeList()
+      store.distributionTypeList.forEach((distributionType) => {
+        dropdownData.distributionTypeList.push({
+          label: t((DISTRIBUTION_TYPE.I18nKeys as any)[distributionType] || "common.unknow"),
+          value: distributionType
+        })
+      })
+
+      const { distributionType } = route.query
+      if (
+        typeof distributionType === "string" &&
+        dropdownData.distributionTypeList.find((item) => item.value === parseInt(distributionType))
+      ) {
+        queryForm.distributionType = parseInt(distributionType)
+      } else {
+        queryForm.distributionType = dropdownData.distributionTypeList[0].value
+      }
+    }
+
+    if (props.configs.useDistributionStatus) {
+      await store.getDistributionStatusList()
+      store.distributionStatusList.forEach((distributionStatus) => {
+        dropdownData.distributionStatusList.push({
+          label: t((DISTRIBUTION_STATUS.I18nKeys as any)[distributionStatus] || "common.unknow"),
+          value: distributionStatus
+        })
+      })
+
+      const { distributionStatus } = route.query
+      if (
+        typeof distributionStatus === "string" &&
+        dropdownData.distributionStatusList.find((item) => item.value === parseInt(distributionStatus))
+      ) {
+        queryForm.distributionStatus = parseInt(distributionStatus)
+      } else {
+        queryForm.distributionStatus = dropdownData.distributionStatusList[0].value
+      }
+    }
   })
 </script>
 
@@ -1571,5 +1717,8 @@
   ::v-deep(.q-field__control-container) {
     white-space: nowrap;
     overflow: hidden;
+  }
+  .absolute-right {
+    bottom: auto;
   }
 </style>

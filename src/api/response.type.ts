@@ -1,4 +1,4 @@
-import { GENDER } from "@/utils/constants"
+import { GENDER, EVENT_TYPE, DISTRIBUTION_TYPE } from "@/utils/constants"
 
 export type BaseResponse<T> = {
   code: number
@@ -449,22 +449,35 @@ export type cashFlowItem = {
 
 export type GetCashFlowList = cashFlowItem[]
 
-export type generalAgencyManagementItem = {
+export type generalPromotionListItem = {
   id: number
-  master_agent_ID: string
-  master_agent_account: string
-  password: string
-  master_agent_name: string
-  confirm_password: string
-  contact_person: string
-  phone: string
-  email: string
-  remark: string
-  enable_or_disable: number
-  account_frozen: number
-  binding: number
+  event_name: string
+  event_type: EVENT_TYPE.Enums
+  distribution_type: DISTRIBUTION_TYPE.Enums
+  event_start: number
+  event_end: number
+  currency: string[]
+  active: boolean
 }
 
+export type GetPromotionList = generalPromotionListItem[]
+
+export type generalPromotionReviewListItem = {
+  id: number
+  settle_start: number
+  settle_end: number
+  event_type: EVENT_TYPE.Enums
+  event_name: string
+  member_account: string
+  currency: string
+  reward_amount: number
+  distribution_type: DISTRIBUTION_TYPE.Enums
+  tag: number
+  remark: string
+  status: string
+}
+
+export type GetPromotionReviewList = generalPromotionReviewListItem[]
 export type generalAgencyItem = generalAgencyManagementItem[]
 
 export type monitoringSettingItem = {

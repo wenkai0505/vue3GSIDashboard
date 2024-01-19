@@ -73,7 +73,7 @@
     useDatePicker: true,
     useCurrency: true,
     useKeyword: true,
-    useStopOrEnable: true,
+    useStatus: true,
     useAgent: true
   })
 

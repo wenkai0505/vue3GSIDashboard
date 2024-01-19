@@ -76,7 +76,7 @@
     useDatePicker: true,
     useCurrency: true,
     useKeyword: true,
-    useStopOrEnable: true
+    useStatus: true
   })
 
   let { search, tableData, totalSize, tableTotal } = useSearch(getAnnouncementList)
