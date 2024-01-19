@@ -471,3 +471,39 @@ export type notificationRecordItem = {
 }
 
 export type GetNotificationRecordList = notificationRecordItem[]
+
+export type bankSettingItem = {
+  id: number
+  bank: string
+  card_number: string
+  currency: number
+  account_name: string
+  created_on: number
+  frequently_used_accounts: string
+}
+
+export type GetBankSettingList = bankSettingItem[]
+
+export type electronicWalletItem = {
+  id: number
+  payment_provider: string
+  wallet_address: string
+  currency: number
+  verify_information: string
+  created_on: number
+  frequently_used_accounts: string
+}
+
+export type GetElectronicWalletList = electronicWalletItem[]
+
+export type virtualCurrencyItem = {
+  id: number
+  withdraw_wallet: string
+  wallet_address: string
+  currency: number
+  verify_information: string
+  created_on: number
+  frequently_used_accounts: string
+}
+
+export type GetVirtualCurrencyList = virtualCurrencyItem[]
