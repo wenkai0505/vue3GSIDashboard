@@ -549,7 +549,7 @@ export const getMemberDetail = async (params: Request.GetMemberDetail) => {
   const fakeRes: Response.BaseResponse<Response.GetMemberDetail> = {
     code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
     message: selectItem.length ? "" : "member not exist",
-    data: selectItem.length ? selectItem[0] : undefined
+    data: selectItem.length ? selectItem : undefined
   }
 
   return await fakeRes

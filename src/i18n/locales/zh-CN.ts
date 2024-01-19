@@ -93,7 +93,10 @@ export default {
     "member_profit_reaches": "會員盈利達",
     "deposit_prohibited": "禁止入款",
     "man": "男",
-    "woman": "女"
+    "woman": "女",
+    "country_code": "国码",
+    "verified": "已验证",
+    "current_balance": "当前余额"
   },
   "pagination": {
     "page": "页",
@@ -161,7 +164,8 @@ export default {
     "betting_report": "投注纪录",
     "private_message": "会员站内信",
     "operation_report": "操作日志",
-    "private_remark": "内部备注"
+    "private_remark": "内部备注",
+    "member_withdrawal_settings": "取款设定"
   },
   "btn": {
     "query": "筛选",
@@ -199,7 +203,9 @@ export default {
     "show": "显示",
     "hide": "隐藏",
     "apply": "套用",
-    "preview": "预览"
+    "preview": "预览",
+    "lift": "解除",
+    "verify": "验证"
   },
   "language": {
     "en_US": "英",
@@ -438,7 +444,22 @@ export default {
     "operate": "操作",
     "event_id": "事件ID",
     "warning_message": "警示讯息",
-    "notification_time": "通知时间"
+    "notification_time": "通知时间",
+    "bank": "银行",
+    "card_number": "卡号",
+    "account_name": "帐户名称",
+    "frequently_used_accounts": "常用帐号",
+    "money_transfer": "银行转帐",
+    "electronic_wallet": "电子钱包",
+    "virtual_currency": "虚拟货币",
+    "wallet_address": "钱包位址",
+    "verify_information": "验证资讯",
+    "withdraw_wallet": "取款钱包",
+    "way_to_register": "注册方式",
+    "last_login_ip": "最近登入IP",
+    "last_deposit_time": "最后存款时间",
+    "last_withdrawal_time": "最后出款时间",
+    "referral_code": "推荐代码"
   },
   "message": {
     "success": "成功",

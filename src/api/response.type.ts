@@ -23,6 +23,20 @@ export type MemberItem = {
   member_tag: number
   enable_or_disable: number
   account_frozen: boolean
+  countryCode: number
+  way_to_register: number
+  last_login_ip: string
+  last_deposit_time: number
+  last_withdrawal_time: number
+  referral_code: string
+  php: number
+  kvnd: number
+  sgd: number
+  myr: number
+  rmb: number
+  thb: number
+  usdt: number
+  idr: number
 }
 
 export type GetMemberList = MemberItem[]
