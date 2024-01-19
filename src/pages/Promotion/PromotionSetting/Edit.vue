@@ -36,6 +36,7 @@
               <q-tabs v-model="form.tab">
                 <q-tab
                   v-for="item in languageStore.languageOptions"
+                  :key="item.value"
                   :name="item.value"
                   :label="$t(`language.${item.key}`)"
                 ></q-tab>
@@ -73,15 +74,15 @@
                   :label="$t('query_params.event_name')"
                 />
               </div>
-              <div class="row">
+              <div class="row no-wrap">
                 <div class="q-pt-xs preview-image">
                   <img :src="imgUrl" alt="" />
                 </div>
                 <div>
                   <q-file
                     ref="imgFileRef"
-                    style="display: none"
                     v-model="imgFile"
+                    style="display: none"
                     @update:model-value="handleImgUpload()"
                   />
                   <div class="column justify-end q-pl-md fit">
@@ -95,7 +96,8 @@
             <div class="col-6">
               <div>{{ $t("edit_form.detailed_description_page") }}</div>
               <div>
-                <q-editor v-model="form.editor" min-height="5rem" />
+                <!-- <q-editor v-model="form.editor" min-height="5rem" /> -->
+                <Editor :modelValue="form.editor" @update:modelValue="handelEditor" />
               </div>
             </div>
           </div>
@@ -250,13 +252,13 @@
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar, QFile } from "quasar"
   import { useI18n } from "vue-i18n"
-
   import { useSearch } from "@/hook/useSearch"
   import { getPromotionDetail } from "@/api/promotion"
   import { EVENT_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import type { generalPromotionListItem } from "@/api/response.type"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import Editor from "@/components/editor/Editor.vue"
   import { useLanguageStore } from "src/stores/languageStore"
   const languageStore = useLanguageStore()
 
@@ -303,6 +305,10 @@
     from: undefined,
     to: undefined
   })
+
+  const handelEditor = (value: string) => {
+    form.editor = value
+  }
 
   const form = reactive<
     generalPromotionListItem & {
@@ -414,8 +420,9 @@
   }
   .preview-image {
     margin-top: 10px;
-    width: 300px;
-    height: 100px;
+    width: 80%;
+    height: 150px;
+    overflow: auto;
     img {
       width: 100%;
       height: auto;
