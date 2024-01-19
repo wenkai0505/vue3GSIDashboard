@@ -75,7 +75,25 @@ export default {
     "product_insufficient_balance": "產品額度不足",
     "withdrawal_warning": "出款警示",
     "total_for_this_page": "本頁總計",
-    "total_for_search_results": "搜尋結果總計"
+    "total_for_search_results": "搜尋結果總計",
+    "add_monitoring_settings": "新增監控設定",
+    "edit_monitoring_settings": "編輯監控設定",
+    "monitoring_type": "監控類型",
+    "monitoring_cycle": "偵測週期",
+    "real_time_detection": "即時檢測",
+    "daily_detection": "每日監測",
+    "weekly_detection": "每週監測",
+    "monthly_detection": "每月監測",
+    "every": "每",
+    "minutes": "分鐘",
+    "every_week": "每週",
+    "every_month": "每月",
+    "day": "日",
+    "condition_setting": "條件設定",
+    "member_profit_reaches": "會員獲利達",
+    "deposit_prohibited": "禁止入款",
+    "man": "男",
+    "woman": "女"
   },
   "pagination": {
     "page": "頁",
@@ -135,7 +153,15 @@ export default {
     "message_center": "訊息中心",
     "newest_announcement": "最新公告",
     "monitoring_settings": "監控設定",
-    "notification_record": "通知記錄"
+    "notification_record": "通知記錄",
+    "member_info": "會員訊息",
+    "withdraw_setting": "取款設定",
+    "transaction_report": "交易紀錄",
+    "commision_report": "佣金紀錄",
+    "betting_report": "投注紀錄",
+    "private_message": "會員站內信",
+    "operation_report": "操作日誌",
+    "private_remark": "內部備註"
   },
   "btn": {
     "query": "篩選",
@@ -171,7 +197,14 @@ export default {
     "check": "確認",
     "distribute": "派發",
     "show": "顯示",
-    "hide": "隱藏"
+    "hide": "隱藏",
+    "apply": "套用",
+    "preview": "預覽"
+  },
+  "language": {
+    "en_US": "英",
+    "zh_CN": "簡",
+    "zh_TW": "繁"
   },
   "query_params": {
     "member_account": "會員帳號",
@@ -495,5 +528,23 @@ export default {
     "manual_distribution": "人工派發",
     "distributed": "已派發",
     "not_distributed": "未派發"
+  },
+  "edit_form": {
+    "front_end_type": "會員端分類",
+    "front_end_display": "前端顯示",
+    "event_date": "活動日期",
+    "promotion_edit_title": "新增/編輯活動",
+    "inherit_settings": "沿用設定",
+    "front_end_information": "前端資訊",
+    "apply_to_other_languages": "套用到其他語系",
+    "detailed_description_page": "詳細說明頁面",
+    "show": "顯示",
+    "do_not_show": "不顯示",
+    "allow_same_ip": "同IP重複派發",
+    "prohibit": "禁止",
+    "not_prohibited": "不禁止",
+    "distribution_amount": "派發金額",
+    "audit_multiple": "稽核倍數",
+    "multiple": "倍"
   }
 };

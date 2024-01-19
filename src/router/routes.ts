@@ -134,9 +134,67 @@ export const routes = [
                 name: "MemberListEdit",
                 components: {
                   layout: () => import("layouts/Edit/Index.vue"),
-                  default: () => import("pages/MemberManagement/MemberList/Edit.vue")
+                  default: () => import("pages/MemberManagement/MemberList/Edit/Index.vue")
                 },
-                meta: {}
+                meta: {
+                  backRouteName: "MemberList"
+                },
+                children: [
+                  {
+                    path: "",
+                    name: "EditMemberInfo",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/Info.vue"),
+                    meta: {}
+                  },
+                  {
+                    path: "Level",
+                    name: "EditMemberLevel",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/Level.vue"),
+                    meta: {}
+                  },
+                  {
+                    path: "WithdrawSetting",
+                    name: "EditWithdrawSetting",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/WithdrawSetting.vue"),
+                    meta: {}
+                  },
+                  {
+                    path: "TransactionReport",
+                    name: "EditTransactionReport",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/TransactionReport.vue"),
+                    meta: {}
+                  },
+                  {
+                    path: "CommisionReport",
+                    name: "EditCommisionReport",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/CommisionReport.vue"),
+                    meta: {}
+                  },
+                  {
+                    path: "BettingReport",
+                    name: "EditBettingReport",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/BettingReport.vue"),
+                    meta: {}
+                  },
+                  {
+                    path: "PrivateMessage",
+                    name: "EditPrivateMessage",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/PrivateMessage.vue"),
+                    meta: {}
+                  },
+                  {
+                    path: "OperationReport",
+                    name: "EditOperationReport",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/OperationReport.vue"),
+                    meta: {}
+                  },
+                  {
+                    path: "Remark",
+                    name: "EditRemark",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/Remark.vue"),
+                    meta: {}
+                  }
+                ]
               }
             ]
           },
@@ -145,7 +203,11 @@ export const routes = [
             name: "MemberLevel",
             component: () => import("pages/MemberManagement/MemberLevel/Index.vue"),
             redirect: "/MemberManagement/Level/Settings",
-            meta: { breadcrumb: [{ name: "會員層級", i18nKey: "menu.member_level", link: "/" }], icon: "article" },
+            meta: {
+              breadcrumb: [{ name: "會員層級", i18nKey: "menu.member_level", link: "/" }],
+              icon: "article",
+              menuShow: ["generalAgent"]
+            },
             children: [
               {
                 path: "/MemberManagement/Level/Settings",
@@ -602,7 +664,9 @@ export const routes = [
             path: "/MessageCenter/MonitoringSettings",
             component: () => import("pages//MessageCenter/MonitoringSettings/MonitoringSettings.vue"),
             meta: {
-              breadcrumb: [{ name: "監控設定", i18nKey: "menu.monitoring_settings", link: "/MessageCenter/MonitoringSettings" }],
+              breadcrumb: [
+                { name: "監控設定", i18nKey: "menu.monitoring_settings", link: "/MessageCenter/MonitoringSettings" }
+              ],
               menuShow: ["agent"]
             }
           },
@@ -610,10 +674,12 @@ export const routes = [
             path: "/MessageCenter/NotificationRecord",
             component: () => import("pages//MessageCenter/NotificationRecord/NotificationRecord.vue"),
             meta: {
-              breadcrumb: [{ name: "通知記錄", i18nKey: "menu.notification_record", link: "/MessageCenter/NotificationRecord" }],
+              breadcrumb: [
+                { name: "通知記錄", i18nKey: "menu.notification_record", link: "/MessageCenter/NotificationRecord" }
+              ],
               menuShow: ["agent"]
             }
-          },
+          }
         ]
       },
       {

@@ -1,23 +1,28 @@
 <template>
-  <q-splitter v-model="splitterModel" :horizontal="isMobile" class="splitterWrapper" :class="{ isMobile: isMobile }">
+  <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
     <template #before>
-      <q-tabs
-        v-model="tabs.selector"
-        :vertical="!isMobile"
-        class="q-py-md text-white bg-purple"
-        indicator-color="transparent"
-        active-color="deep-purple-3"
-      >
-        <q-route-tab
-          v-for="(tab, key) in tabs.list"
-          :key="key"
-          :to="{ name: tab.routerName }"
-          :label="$t(tab.i18nKey || 'common.unknow')"
-          :name="tab.routerName"
-          content-class=""
-          :ripple="false"
-        />
-      </q-tabs>
+      <div class="q-px-md">
+        <q-tabs
+          v-model="tabs.selector"
+          class="q-pt-md text-grey bg-transparent tabsMenuWrapper"
+          content-class="tabsMenu"
+          indicator-color="transparent"
+          active-color="white"
+          active-bg-color="main-color"
+          align="left"
+        >
+          <q-route-tab
+            v-for="(tab, key) in tabs.list"
+            :key="key"
+            :to="{ name: tab.routerName }"
+            :label="$t(tab.i18nKey || 'common.unknow')"
+            :name="tab.routerName"
+            content-class="q-py-xs tabLabel"
+            class="tabItem q-mx-xs"
+            :ripple="false"
+          />
+        </q-tabs>
+      </div>
     </template>
 
     <template #after>
@@ -27,16 +32,10 @@
 </template>
 
 <script lang="ts" setup>
-  import { useQuasar } from "quasar"
-  import { computed, onMounted, reactive } from "vue"
-  import { useI18n } from "vue-i18n"
+  import { ref, onMounted, reactive } from "vue"
   import { useRoute, useRouter } from "vue-router"
 
-  const $q = useQuasar()
-  const { t } = useI18n()
-
-  const isMobile = $q.platform.is.mobile
-  const splitterModel = computed(() => (isMobile ? 100 : 18))
+  const splitterModel = ref(100)
 
   const tabs = reactive({
     list: [
@@ -74,13 +73,3 @@
     }
   })
 </script>
-
-<style lang="scss" scoped>
-  .splitterWrapper {
-    height: calc(100vh - 136px);
-
-    &.isMobile {
-      height: auto;
-    }
-  }
-</style>

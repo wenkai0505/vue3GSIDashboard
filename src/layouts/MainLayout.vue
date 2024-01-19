@@ -131,7 +131,7 @@
             clickable
             active-class="q-item-no-link-highlighting text-white"
             class="q-py-md text-main-deep-color text-bold main-radius"
-            style="max-height: 3.8125rem"
+            style="max-height: 3.5rem"
           >
             <q-item-section avatar>
               <q-icon :name="menuItem.icon" class="side-menu-icon" size="sm" />

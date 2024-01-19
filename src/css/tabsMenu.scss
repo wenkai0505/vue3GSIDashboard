@@ -1,0 +1,21 @@
+$border: 0.0625rem solid;
+
+.tabsMenuWrapper {
+
+  // === reset original style ===
+  .q-tab {
+    min-height: auto;
+  }
+
+  // === custom style ===
+  .tabsMenu {
+    border-bottom: $border;
+  }
+
+  .tabItem {
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+    border: $border;
+    border-bottom: 0;
+  }
+}
