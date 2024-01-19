@@ -10,6 +10,11 @@ export default {
     "all": "All",
     "normal_deposit": "General deposit",
     "fast_deposit": "Quick deposit",
+    "bet_flow_status": "Bet",
+    "commission_flow_status": "Commission",
+    "deposit_flow_status": "Deposit",
+    "withdrawal_flow_status": "Withdrawal",
+    "payout_flow_status": "Payout",
     "enable": "Enable",
     "disable": "Disable",
     "frozen": "Frozen",
@@ -93,7 +98,10 @@ export default {
     "member_profit_reaches": "Member Profit Reaches",
     "deposit_prohibited": "Deposit Prohibited",
     "man": "Man",
-    "woman": "Woman"
+    "woman": "Woman",
+    "country_code": "Country Code",
+    "verified": "Verified",
+    "current_balance": "Current Balance"
   },
   "pagination": {
     "page": "Page",
@@ -127,6 +135,7 @@ export default {
     "deposit_record_inquiry": "Deposit Record Inquiry",
     "withdrawal_record_inquiry": "WIthdrawal Record Inquiry",
     "product_bet_report": "Product Bet Report",
+    "account_flow_report": "Account Flow Report",
     "master_agent_bet_report": "Master Agent Bet Report",
     "bet_record_inquiry": "Bet Record Inquiry",
     "user_report": "User Report",
@@ -161,7 +170,8 @@ export default {
     "betting_report": "Betting record",
     "private_message": "Member site message",
     "operation_report": "Operation log",
-    "private_remark": "Internal remarks"
+    "private_remark": "Internal remarks",
+    "member_withdrawal_settings": "Member Withdrawal Settings"
   },
   "btn": {
     "query": "params",
@@ -199,7 +209,9 @@ export default {
     "show": "Show",
     "hide": "Hide",
     "apply": "Apply",
-    "preview": "Preview"
+    "preview": "Preview",
+    "lift": "Lift",
+    "verify": "Verify"
   },
   "language": {
     "en_US": "English",
@@ -438,7 +450,22 @@ export default {
     "operate": "Operate",
     "event_id": "Event ID",
     "warning_message": "Warning Message",
-    "notification_time": "Notification Time"
+    "notification_time": "Notification Time",
+    "bank": "Bank",
+    "card_number": "Card Number",
+    "account_name": "Account Name",
+    "frequently_used_accounts": "Frequently Used Accounts",
+    "money_transfer": "Money Transfer",
+    "electronic_wallet": "Electronic Wallet",
+    "virtual_currency": "Virtual Currency",
+    "wallet_address": "Wallet Address",
+    "verify_information": "Verify Information",
+    "withdraw_wallet": "Withdraw Wallet",
+    "way_to_register": "Way To Register",
+    "last_login_ip": "Last Login ip",
+    "last_deposit_time": "Last Deposit Time",
+    "last_withdrawal_time": "Last Withdrawal Time",
+    "referral_code": "Referral Code"
   },
   "message": {
     "success": "Success",

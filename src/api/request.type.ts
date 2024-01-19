@@ -377,3 +377,33 @@ export type GetNotificationRecordList = BaseRequest & {
   page: number
   perPage: number
 }
+
+export type GetBankSettingItem = BaseRequest & {
+  id: number
+  bank: string
+  card_number: string
+  currency: number
+  account_name: string
+  created_on: number
+  frequently_used_accounts: string
+}
+
+export type GetElectronicWalletItem = BaseRequest & {
+  id: number
+  payment_provider: string
+  wallet_address: string
+  currency: number
+  verify_information: string
+  created_on: number
+  frequently_used_accounts: string
+}
+
+export type GetVirtualCurrencyItem = BaseRequest & {
+  id: number
+  withdraw_wallet: string
+  wallet_address: string
+  currency: number
+  verify_information: string
+  created_on: number
+  frequently_used_accounts: string
+}
