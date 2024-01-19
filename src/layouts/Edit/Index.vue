@@ -41,6 +41,13 @@
   )
 
   function onBack() {
+    // 若有指定的回退 route，則直接回退到指定 route
+    if (route.meta.backRouteName && typeof route.meta.backRouteName === "string") {
+      router.push({
+        name: route.meta.backRouteName
+      })
+      return
+    }
     router.push(backRoute.value.name ? { name: backRoute.value.name } : { path: backRoute.value.path })
   }
 </script>

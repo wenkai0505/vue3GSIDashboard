@@ -75,7 +75,25 @@ export default {
     "product_insufficient_balance": "Product Insufficient Balance",
     "withdrawal_warning": "Withdrawal Warning",
     "total_for_this_page": "Total for this page",
-    "total_for_search_results": "Total search results"
+    "total_for_search_results": "Total search results",
+    "add_monitoring_settings": "Add Monitoring Settings",
+    "edit_monitoring_settings": "Edit Monitoring Settings",
+    "monitoring_type": "Monitoring Type",
+    "monitoring_cycle": "Monitoring Cycle",
+    "real_time_detection": "Real Time Detection",
+    "daily_detection": "Daily Detection",
+    "weekly_detection": "Weekly Detection",
+    "monthly_detection": "Monthly Detection",
+    "every": "Every",
+    "minutes": "Minutes",
+    "every_week": "Every Week",
+    "every_month": "Every Month",
+    "day": "Day",
+    "condition_setting": "Condition Setting",
+    "member_profit_reaches": "Member Profit Reaches",
+    "deposit_prohibited": "Deposit Prohibited",
+    "man": "Man",
+    "woman": "Woman"
   },
   "pagination": {
     "page": "Page",
@@ -135,7 +153,15 @@ export default {
     "message_center": "Message Center",
     "newest_announcement": "Newest Announcement",
     "monitoring_settings": "Monitoring Settings",
-    "notification_record": "Notification Record"
+    "notification_record": "Notification Record",
+    "member_info": "Member infos",
+    "withdraw_setting": "Withdrawal settings",
+    "transaction_report": "Transaction record",
+    "commision_report": "Commission record",
+    "betting_report": "Betting record",
+    "private_message": "Member site message",
+    "operation_report": "Operation log",
+    "private_remark": "Internal remarks"
   },
   "btn": {
     "query": "params",
@@ -171,7 +197,14 @@ export default {
     "check": "Submit",
     "distribute": "distribute",
     "show": "Show",
-    "hide": "Hide"
+    "hide": "Hide",
+    "apply": "Apply",
+    "preview": "Preview"
+  },
+  "language": {
+    "en_US": "English",
+    "zh_CN": "Simplified Chinese",
+    "zh_TW": "Traditional Chinese"
   },
   "query_params": {
     "member_account": "Member account",
@@ -495,5 +528,23 @@ export default {
     "manual_distribution": "Manual Distribution",
     "distributed": "Distributed",
     "not_distributed": "Not Distributed"
+  },
+  "edit_form": {
+    "front_end_type": "Front End Type",
+    "front_end_display": "Front End Display",
+    "event_date": "Event date",
+    "promotion_edit_title": "Add / Edit event",
+    "inherit_settings": "Inherit Settings",
+    "front_end_information": "Front End Information",
+    "apply_to_other_languages": "Apply To Other Languages",
+    "detailed_description_page": "Detailed Description Page",
+    "show": "Show",
+    "do_not_show": "Do Not Show",
+    "allow_same_ip": "Repeated distribution of the same IP",
+    "prohibit": "Prohibit",
+    "not_prohibited": "Not Prohibited",
+    "distribution_amount": "Distribution Amount",
+    "audit_multiple": "Audit Multiple",
+    "multiple": "Multiple"
   }
 };
