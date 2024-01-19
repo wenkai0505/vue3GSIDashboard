@@ -101,7 +101,8 @@ export default {
     "woman": "女",
     "country_code": "国码",
     "verified": "已验证",
-    "current_balance": "当前余额"
+    "current_balance": "当前余额",
+    "step_num": "步骤 {num}"
   },
   "pagination": {
     "page": "页",
@@ -211,7 +212,20 @@ export default {
     "apply": "套用",
     "preview": "预览",
     "lift": "解除",
-    "verify": "验证"
+    "verify": "验证",
+    "prev_step": "上一步",
+    "next_step": "下一步",
+    "submit": "送出"
+  },
+  "step_label": {
+    "add_level": "新增层级",
+    "level_up_setting": "晋级、取款设定",
+    "withdraw_deposit_setting": "存款、出款方式设置"
+  },
+  "step_tip": {
+    "input_level_info": "设定层级基本资料",
+    "set_level_up_condition": "设定晋级、取款条件",
+    "choose_withdraw_deposit_way": "选择此层级可使用的出入款方式"
   },
   "language": {
     "en_US": "英",
@@ -469,7 +483,8 @@ export default {
   },
   "message": {
     "success": "成功",
-    "edit_success": "修改成功"
+    "edit_success": "修改成功",
+    "add_success": "新增成功"
   },
   "member_level": {
     "modify_by_single": "单笔异动",

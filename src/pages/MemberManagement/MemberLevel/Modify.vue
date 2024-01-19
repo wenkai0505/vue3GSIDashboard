@@ -1,10 +1,14 @@
 <template>
   <div class="q-pa-md">
-    <div class="row q-mb-md justify-start">
-      <q-btn color="secondary" @click="onBatchEdit">{{ $t("btn.batch_edit") }}</q-btn>
-    </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-btn outline color="main-color" @click="onBatchEdit">
+            {{ $t("btn.batch_edit") }}
+            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+          </q-btn>
+        </div>
+
         <q-table
           square
           hide-pagination

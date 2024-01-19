@@ -1,7 +1,7 @@
 <template>
   <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
     <template #before>
-      <div class="q-px-md">
+      <div v-if="!route.meta.disableTabs" class="q-px-md">
         <q-tabs
           v-model="tabs.selector"
           class="q-pt-md text-grey bg-transparent tabsMenuWrapper"

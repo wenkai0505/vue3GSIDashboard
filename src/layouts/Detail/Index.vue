@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-md globalEditWrapper">
+  <div class="q-pa-md globalSubPageWrapper">
     <div class="row q-col-gutter-md">
       <div class="col">
         <q-btn flat color="grey-8" size="lg" @click="onBack">
@@ -46,5 +46,5 @@
 </script>
 
 <style lang="scss" scoped>
-  @import "@/css/edit.scss";
+  @import "@/css/subPage.scss";
 </style>
