@@ -655,7 +655,20 @@
                 rounded
               />
             </div>
-
+            <!-- 交易編號 -->
+            <div v-if="configs.useTransactionNumber" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.transaction_number"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.transaction_number')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
             <!-- 重設 -->
             <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
@@ -874,6 +887,9 @@
 
     /** 是否啟用「帳變類型」 */
     useAccountFlowType?: boolean
+
+    /** 是否啟用「交易編號」 */
+    useTransactionNumber?: boolean
   }
 
   export interface IQueryParams {
@@ -924,6 +940,7 @@
     distributionStatus?: DISTRIBUTION_STATUS.Enums
     monitoring_type?: string
     reward_type?: number
+    transaction_number?: string
   }
 
   interface IDropdownItem<T> {

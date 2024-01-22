@@ -550,3 +550,22 @@ export type virtualCurrencyItem = {
 }
 
 export type GetVirtualCurrencyList = virtualCurrencyItem[]
+
+export type memberTransactionReportItem = {
+  id: number
+  deposit_and_withdrawal_number: string
+  application_time: number
+  currency: number
+  motion: string
+  payment_provider: string
+  fund_method: number
+  withdrawal_amounts: string
+  total_deposits: string
+  approval_time: number
+  auditors: string
+  deposit_amount: number
+  withdrawal_amount: number
+  total_amount: number
+}
+
+export type GetMemberTransactionReport = memberTransactionReportItem[]
