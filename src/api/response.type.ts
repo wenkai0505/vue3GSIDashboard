@@ -23,20 +23,6 @@ export type MemberItem = {
   member_tag: number
   enable_or_disable: number
   account_frozen: boolean
-  countryCode: number
-  way_to_register: number
-  last_login_ip: string
-  last_deposit_time: number
-  last_withdrawal_time: number
-  referral_code: string
-  php: number
-  kvnd: number
-  sgd: number
-  myr: number
-  rmb: number
-  thb: number
-  usdt: number
-  idr: number
 }
 
 export type GetMemberList = MemberItem[]
@@ -51,6 +37,53 @@ export type GetMemberDetail = MemberItem & {
   communicationSoftware1?: string
   communicationSoftware2?: string
 }
+
+export type MemberInformationItem = {
+  id: number
+  account: string
+  password: string
+  recommender: string
+  last_login_time: number
+  registration_time: number
+  member_level: number
+  member_tag: number
+  enable_or_disable: number
+  account_frozen: boolean
+  way_to_register: number
+  last_login_ip: string
+  last_deposit_time: number
+  last_withdrawal_time: number
+  countryCode: string
+  referral_code: string
+  php: number
+  kvnd: number
+  sgd: number
+  myr: number
+  rmb: number
+  thb: number
+  usdt: number
+  idr: number
+  realName?: string
+  nickName?: string
+  birthDay?: number
+  gender?: GENDER.Enums
+  phone?: string
+  email?: string
+  communicationSoftware1?: string
+  communicationSoftware2?: string
+}
+export type GetMemberInformation = MemberInformationItem[]
+
+export type MemberLevelItem = {
+  id: number
+  type: string
+  title: string
+  remark: string
+  promotion: object
+  withdrawal_setting: object
+  withdrawal_limit: object
+}
+export type GetMemberLevel = MemberLevelItem[]
 
 export type DepositAndWithdrawalItem = {
   id: number
