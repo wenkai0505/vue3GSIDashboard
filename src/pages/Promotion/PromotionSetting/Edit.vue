@@ -2,20 +2,15 @@
   <div class="q-pa-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-form>
-        <q-card-section>
-          <div class="text-h5 text-bold text-dark">{{ $t("edit_form.promotion_edit_title") }}</div>
-        </q-card-section>
-        <q-card-section>
-          <q-separator />
-        </q-card-section>
+        <!-- 沿用設定 -->
         <q-card-section>
           <div class="row items-center q-col-gutter-md">
             <div>{{ $t("edit_form.inherit_settings") }}</div>
             <div class="col-3">
               <q-select
-                v-model="form.inheritEventType"
-                :options="eventTypeDropdownList"
-                class="queryInput"
+                v-model="form.inheritEventId"
+                :options="promotionDropdownList"
+                class="editInput"
                 borderless
                 dense
                 emit-value
@@ -25,111 +20,100 @@
               />
             </div>
             <div>
-              <q-btn color="blue-5">{{ $t("btn.copy") }}</q-btn>
+              <!-- 複製內容到當前form -->
+              <q-btn color="primary" size="16px" @click="copyPromotion">{{ $t("btn.copy") }}</q-btn>
             </div>
           </div>
         </q-card-section>
+        <!-- title -->
+        <q-card-section>
+          <div class="text-h5 text-bold text-dark">{{ $t("edit_form.promotion_edit_title") }}</div>
+        </q-card-section>
+        <q-separator class="q-my-md" />
+        <!-- 前端資訊tabs -->
         <q-card-section class="q-pb-xs">
-          <div class="text-h6 text-bold q-pb-xs">{{ $t("edit_form.front_end_information") }}</div>
-          <div class="row justify-between q-pb-xs q-col-gutter-md">
-            <div class="col-4">
+          <div class="row justify-between tab-container">
+            <div class="col-6">
               <q-tabs v-model="form.tab">
-                <q-tab
-                  v-for="item in languageStore.languageOptions"
-                  :key="item.value"
-                  :name="item.value"
-                  :label="$t(`language.${item.key}`)"
-                ></q-tab>
+                <q-tab v-for="item in languageTabs" :key="item" :name="item" :label="$t(`common.${item}`)"></q-tab>
               </q-tabs>
             </div>
+
             <div class="col-6 row justify-end items-center q-col-gutter-md">
               <span>{{ $t("edit_form.apply_to_other_languages") }}</span>
-              <div class="col-3">
+              <div class="col-4">
                 <q-select
                   v-model="form.applyLanguage"
                   :options="languageDropdownList"
-                  class="queryInput"
+                  class="editInput"
                   borderless
                   dense
                   emit-value
                   map-options
                   standout="bg-white text-black"
-                  rounded
                 />
               </div>
               <div>
-                <q-btn color="blue-5">{{ $t("btn.apply") }}</q-btn>
+                <q-btn color="primary" size="16px" outline @click="applyToOtherLanguage">{{ $t("btn.apply") }}</q-btn>
               </div>
             </div>
           </div>
-          <!-- TODO: 等資料結構套pabels q-tab-panels -->
-          <div class="row q-col-gutter-md">
-            <div class="col-6">
-              <div class="q-pt-xs">
-                <q-input
-                  v-model="form.event_name"
-                  outlined
-                  readonly
-                  stack-label
-                  :label="$t('query_params.event_name')"
-                />
-              </div>
-              <div class="row no-wrap">
-                <div class="q-pt-xs preview-image">
-                  <img :src="imgUrl" alt="" />
+          <q-tab-panels v-model="form.tab" animated class="q-mt-md">
+            <q-tab-panel v-for="item in languageTabs" :name="item">
+              <div class="row q-col-gutter-md">
+                <div class="col-6">
+                  <div>{{ $t("query_params.event_name") }}</div>
+                  <q-input v-model="form.event_info[item].event_name" square borderless class="editInput" />
+                  <div class="row no-wrap">
+                    <div class="q-pt-xs preview-image col-9">
+                      <img :src="form.event_info[item].img_url" alt="" />
+                    </div>
+                    <div class="col-3">
+                      <div class="column justify-end q-pl-md fit">
+                        <q-btn color="primary" @click="selectFile">{{ $t("btn.preview") }}</q-btn>
+                        <q-btn class="q-mt-xs" color="red-5" @click="deleteFile">{{ $t("common.delete") }}</q-btn>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <q-file
-                    ref="imgFileRef"
-                    v-model="imgFile"
-                    style="display: none"
-                    @update:model-value="handleImgUpload()"
-                  />
-                  <div class="column justify-end q-pl-md fit">
-                    <q-btn color="blue-5" @click="selectFile">{{ $t("btn.preview") }}</q-btn>
-                    <!-- TODO -->
-                    <q-btn class="q-mt-xs" color="red-5" @click="deleteFile">{{ $t("common.delete") }}</q-btn>
+                <div class="col-6">
+                  <div>{{ $t("edit_form.detailed_description_page") }}</div>
+                  <div>
+                    <Editor :modelValue="form.event_info[item].description" @update:modelValue="handelEditor" />
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="col-6">
-              <div>{{ $t("edit_form.detailed_description_page") }}</div>
-              <div>
-                <!-- <q-editor v-model="form.editor" min-height="5rem" /> -->
-                <Editor :modelValue="form.editor" @update:modelValue="handelEditor" />
-              </div>
-            </div>
-          </div>
-          <!-- TODO: 等資料結構套pabels q-tab-panels -->
+            </q-tab-panel>
+          </q-tab-panels>
+          <q-file ref="imgFileRef" v-model="imgFile" style="display: none" @update:model-value="handleImgUpload()" />
         </q-card-section>
-        <q-card-section>
-          <q-separator />
-        </q-card-section>
-        <q-card-section class="q-pt-xs">
+        <q-separator class="q-my-md" />
+
+        <q-card-section class="q-pt-s">
           <div class="row q-col-gutter-md">
             <!-- 活動類型 -->
             <div class="col-6">
+              <div class="q-pb-xs">{{ $t("query_params.event_type") }}</div>
               <q-select
                 v-model="form.event_type"
                 :options="eventTypeDropdownList"
-                :label="$t('query_params.event_type')"
-                class="queryInput"
+                class="editInput"
                 borderless
                 dense
                 emit-value
                 map-options
                 standout="bg-white text-black"
-                rounded
+                square
               />
             </div>
             <!-- 會員端分類 -->
             <div class="col-6">
+              <div class="q-pb-xs">{{ $t("edit_form.front_end_type") }}</div>
+              <!-- TODO: select option -->
               <q-select
                 v-model="form.rewardType"
                 :options="eventTypeDropdownList"
-                :label="$t('edit_form.front_end_type')"
-                class="queryInput"
+                class="editInput"
                 borderless
                 dense
                 emit-value
@@ -138,72 +122,50 @@
                 rounded
               />
             </div>
+            <!-- 活動日期 -->
+            <div class="col-6">
+              <div class="q-pb-xs">{{ $t("edit_form.event_date") }}</div>
+              <DateTimePicker
+                class="editInput"
+                label=""
+                :date-time-model="dateTimeSelector"
+                :on-update-date-time="onUpdateDateTime"
+                :withOutlined="false"
+                :withBorderless="true"
+              />
+            </div>
             <!-- 前端顯示 -->
             <div class="col-6">
-              <div>{{ $t("edit_form.front_end_display") }}</div>
+              <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
               <q-btn-toggle
                 v-model="form.frentEndDisplay"
-                toggle-color="blue-5"
-                color="grey-4"
-                text-color="black"
+                toggle-color="primary"
+                text-color="primary"
                 :options="[
                   { label: $t('edit_form.show'), value: true },
                   { label: $t('edit_form.do_not_show'), value: false }
                 ]"
               />
             </div>
-            <!-- 活動日期 -->
-            <div class="col-6">
-              <div>{{ $t("edit_form.event_date") }}</div>
-              <DateTimePicker label="" :date-time-model="dateTimeSelector" :on-update-date-time="onUpdateDateTime" />
-            </div>
-            <!-- 同IP重複派發 -->
-            <div class="col-6">
-              <div>{{ $t("edit_form.allow_same_ip") }}</div>
-              <q-toggle
-                v-model="form.allowSameIp"
-                :color="form.allowSameIp ? 'positive' : 'negative'"
-                keep-color
-                stack-label
-                :loading="spinShow"
-                :label="form.allowSameIp ? $t('edit_form.prohibit') : $t('edit_form.not_prohibited')"
-              />
-            </div>
+
             <!-- 派發方式 -->
-            <div class="col-6">
+            <!-- <div class="col-6">
               <div>{{ $t("query_params.distribution_type") }}</div>
               <div>
                 <q-radio v-model="form.distribution_type" :val="1" :label="$t('reward_type.auto')" />
                 <q-radio v-model="form.distribution_type" :val="2" :label="$t('reward_type.manual')" />
               </div>
-            </div>
-            <!-- 派發金額 -->
-            <div class="col-6">
-              <div>{{ $t("edit_form.distribution_amount") }}</div>
-              <div class="row q-col-gutter-md">
-                <q-select
-                  v-model="form.distributionCurrency"
-                  :options="currencyDropdownList"
-                  class="queryInput col-4"
-                  borderless
-                  dense
-                  emit-value
-                  map-options
-                  standout="bg-white text-black"
-                  rounded
-                />
-                <q-input v-model="form.distributionAmount" class="col-8" borderless />
-              </div>
-            </div>
+            </div> -->
+
             <!-- 稽核倍數 -->
-            <div class="col-6">
+            <!-- <div class="col-6">
               <div>{{ $t("edit_form.audit_multiple") }}</div>
               <div class="row q-col-gutter-md items-center">
-                <!-- TODO: 封裝numeric input -->
+                TODO: 封裝numeric input
                 <q-input v-model.number="form.auditMultiple" type="number" class="col-6" borderless />
                 <span>倍</span>
               </div>
-            </div>
+            </div> -->
           </div>
         </q-card-section>
         <q-card-section>
@@ -235,10 +197,10 @@
           <div>依倍率計算</div>
         </q-card-section> -->
         <q-card-actions class="q-py-md" align="center">
-          <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
+          <q-btn outline color="main-color" class="btnCancel q-mr-md col-3" size="20px" @click="onCancel">
             {{ $t("btn.cancel") }}
           </q-btn>
-          <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{
+          <q-btn color="main-color" class="btnSubmit col-3" size="20px" :loading="isLoading" @click="onSubmit">{{
             $t("btn.check")
           }}</q-btn>
         </q-card-actions>
@@ -248,56 +210,65 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, onMounted, Ref } from "vue"
+  import { ref, reactive, onMounted, Ref, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar, QFile } from "quasar"
   import { useI18n } from "vue-i18n"
+  import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { getPromotionDetail } from "@/api/promotion"
-  import { EVENT_TYPE, CURRENCY_TYPE } from "@/utils/constants"
+  import { getPromotionList, getPromotionDetail } from "@/api/promotion"
+  import { EVENT_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
-  import type { generalPromotionListItem } from "@/api/response.type"
+  import type { generalPromotionListItem, i18nTab } from "@/api/response.type"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import Editor from "@/components/editor/Editor.vue"
+  const { genTimeFormat } = useCommon()
   import { useLanguageStore } from "src/stores/languageStore"
   const languageStore = useLanguageStore()
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-
+  const promotionDropdownList = computed(() => {
+    return promotionList.value.map((e: generalPromotionListItem) => {
+      const languageKey = languageStore.currentLanguageOption.i18nKey as i18nKeys
+      const value = e.id
+      const label = e.event_info[languageKey].event_name
+      return {
+        value,
+        label
+      }
+    })
+  })
   const eventTypeDropdownList = genEnumToDropdown(EVENT_TYPE.Enums, EVENT_TYPE.I18nKeys).map((e) => {
     e.label = t(e.label)
     return e
   })
-  const languageDropdownList = languageStore.languageOptions.map((e) => {
-    const label = t(`language.${e.key}`)
-    const value = e.value
+  type i18nKeys = keyof i18nTab<undefined>
+  const languageTabs: i18nKeys[] = ["english", "thai", "india", "vietnam", "simple", "traditional"]
+  const languageDropdownList = languageTabs.map((e) => {
+    const label = t(`common.${e}`)
+    const value = e
     return {
       label,
       value
     }
   })
-  const currencyDropdownList = genEnumToDropdown(CURRENCY_TYPE.Enums, CURRENCY_TYPE.I18nKeys).map((e) => {
-    e.label = t(e.label)
-    return e
-  })
 
   const imgFileRef = ref() as Ref<QFile>
   const imgFile = ref<File>()
-  const imgUrl = ref("")
   const selectFile = () => {
     imgFileRef.value.pickFiles()
   }
 
   const deleteFile = () => {
     imgFile.value = undefined
-    imgUrl.value = ""
+    form.event_info[form.tab].img_url = ""
   }
 
   const handleImgUpload = () => {
     if (imgFile.value) {
-      imgUrl.value = URL.createObjectURL(imgFile.value)
+      form.event_info[form.tab].img_url = URL.createObjectURL(imgFile.value)
     }
   }
 
@@ -307,39 +278,66 @@
   })
 
   const handelEditor = (value: string) => {
-    form.editor = value
+    form.event_info[form.tab].description = value
   }
 
   const form = reactive<
     generalPromotionListItem & {
-      inheritEventType?: EVENT_TYPE.Enums
-      tab?: string
-      applyLanguage?: string
+      inheritEventId?: number
+      tab: i18nKeys
+      applyLanguage: i18nKeys
       editor: string
       rewardType?: number
       frentEndDisplay?: boolean
-      allowSameIp?: boolean
-      distributionCurrency?: number
       distributionAmount?: string
       auditMultiple?: number
     }
   >({
     id: 0,
-    event_name: "",
+    event_info: {
+      english: {
+        event_name: "",
+        img_url: "",
+        description: ""
+      },
+      thai: {
+        event_name: "",
+        img_url: "",
+        description: ""
+      },
+      india: {
+        event_name: "",
+        img_url: "",
+        description: ""
+      },
+      vietnam: {
+        event_name: "",
+        img_url: "",
+        description: ""
+      },
+      simple: {
+        event_name: "",
+        img_url: "",
+        description: ""
+      },
+      traditional: {
+        event_name: "",
+        img_url: "",
+        description: ""
+      }
+    },
     event_type: 1,
     distribution_type: 1,
-    event_start: 0,
-    event_end: 0,
+    event_start: "",
+    event_end: "",
     currency: [],
     active: true,
-    inheritEventType: 1,
-    tab: "en-US",
-    applyLanguage: "en-US",
+    inheritEventId: 1,
+    tab: "english",
+    applyLanguage: "english",
     editor: "",
     rewardType: 1,
     frentEndDisplay: true,
-    allowSameIp: true,
-    distributionCurrency: 1,
     distributionAmount: "",
     auditMultiple: 1
   })
@@ -349,7 +347,7 @@
   }
 
   const { search, spinShow, isSuccess, tableData } = useSearch(getPromotionDetail)
-
+  const { search: searchPromotionList, tableData: promotionList } = useSearch(getPromotionList)
   onMounted(() => {
     const id = route.params.id as string
 
@@ -359,20 +357,26 @@
         if (!isSuccess.value) {
           goBack()
         }
-        form.event_name = tableData.value.event_name
-        form.event_type = tableData.value.event_type
-        form.distribution_type = tableData.value.distribution_type
-        form.event_start = tableData.value.event_start
-        form.event_end = tableData.value.event_end
-        form.currency = tableData.value.currency
-        form.active = tableData.value.active
+        formatForm(tableData.value)
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
         goBack()
       })
+    // 取沿用設定下拉選單
+    searchPromotionList()
   })
-
+  const formatForm = (data: generalPromotionListItem) => {
+    form.event_info = data.event_info
+    form.event_type = data.event_type
+    form.distribution_type = data.distribution_type
+    form.event_start = data.event_start
+    form.event_end = data.event_end
+    form.currency = data.currency
+    form.active = data.active
+    dateTimeSelector.from = tableData.value.event_start
+    dateTimeSelector.to = tableData.value.event_end
+  }
   function onCancel() {
     router.push({ name: "PromotionSettingList" })
   }
@@ -402,25 +406,52 @@
     dateTimeSelector.from = newValue.from
     dateTimeSelector.to = newValue.to
   }
+
+  const applyToOtherLanguage = () => {
+    const fromLanguage = form.tab
+    const toLanguage = form.applyLanguage
+    if (fromLanguage !== toLanguage) {
+      form.event_info[toLanguage] = form.event_info[fromLanguage]
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
+  const copyPromotion = () => {
+    const eventId = form.inheritEventId
+    const filterEvent = promotionList.value.filter((e: generalPromotionListItem) => e.id === eventId)
+    if (filterEvent.length > 0) {
+      const event = filterEvent[0]
+      formatForm(event)
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
 </script>
 
 <style lang="scss" scoped>
-  @import "@/css/edit.scss";
-  .q-tab--active {
-    color: blue;
-    ::v-deep(.q-tab__label) {
-      position: relative;
-      &::before {
-        content: ("*");
-        font-size: 20px;
-        top: 25%;
-        position: relative;
-      }
+  @import "../../../css/_variable.sass";
+  .tab-container {
+    border-bottom: 1px solid #999;
+    .q-tab--active {
+      color: $mainColor;
     }
+  }
+  .editInput {
+    border: 1px solid #999;
+    border-radius: 5px;
+    padding: 1px 10px;
   }
   .preview-image {
     margin-top: 10px;
-    width: 80%;
     height: 150px;
     overflow: auto;
     img {

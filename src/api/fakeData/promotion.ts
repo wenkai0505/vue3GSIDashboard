@@ -2,44 +2,127 @@ import * as Response from "@/api/response.type"
 
 export const promotionList: Response.GetPromotionList = [
   {
-    id: 10,
-    event_name: "入款超優惠",
+    id: 1,
+    event_info: {
+      english: {
+        event_name: "入款超優惠e",
+        img_url: "",
+        description: ""
+      },
+      thai: {
+        event_name: "入款超優惠t",
+        img_url: "",
+        description: ""
+      },
+      india: {
+        event_name: "入款超優惠i",
+        img_url: "",
+        description: ""
+      },
+      vietnam: {
+        event_name: "入款超優惠v",
+        img_url: "",
+        description: ""
+      },
+      simple: {
+        event_name: "入款超優惠s",
+        img_url: "",
+        description: ""
+      },
+      traditional: {
+        event_name: "入款超優惠t",
+        img_url: "",
+        description: ""
+      }
+    },
     event_type: 1,
     distribution_type: 1,
-    event_start: 1693295184381,
-    event_end: 1693295284381,
+    event_start: "2024/01/24",
+    event_end: "2024/01/31",
     currency: ["USD", "CNY"],
     active: true
   },
   {
-    id: 11,
-    event_name: "幸運救援金",
-    event_type: 4,
+    id: 2,
+    event_info: {
+      english: {
+        event_name: "幸運救援金e",
+        img_url: "",
+        description: ""
+      },
+      thai: {
+        event_name: "幸運救援金t",
+        img_url: "",
+        description: ""
+      },
+      india: {
+        event_name: "幸運救援金i",
+        img_url: "",
+        description: ""
+      },
+      vietnam: {
+        event_name: "幸運救援金v",
+        img_url: "",
+        description: ""
+      },
+      simple: {
+        event_name: "幸運救援金s",
+        img_url: "",
+        description: ""
+      },
+      traditional: {
+        event_name: "幸運救援金t",
+        img_url: "",
+        description: ""
+      }
+    },
+    event_type: 2,
     distribution_type: 2,
-    event_start: 1693295184381,
-    event_end: 1693295284381,
+    event_start: "2024/01/24",
+    event_end: "2024/01/31",
     currency: ["CNY"],
     active: true
   },
   {
-    id: 12,
-    event_name: "幸運注單",
-    event_type: 3,
+    id: 3,
+    event_info: {
+      english: {
+        event_name: "幸運注單e",
+        img_url: "",
+        description: ""
+      },
+      thai: {
+        event_name: "幸運注單t",
+        img_url: "",
+        description: ""
+      },
+      india: {
+        event_name: "幸運注單i",
+        img_url: "",
+        description: ""
+      },
+      vietnam: {
+        event_name: "幸運注單v",
+        img_url: "",
+        description: ""
+      },
+      simple: {
+        event_name: "幸運注單s",
+        img_url: "",
+        description: ""
+      },
+      traditional: {
+        event_name: "幸運注單t",
+        img_url: "",
+        description: ""
+      }
+    },
+    event_type: 2,
     distribution_type: 2,
-    event_start: 1693295184381,
-    event_end: 1693295284381,
+    event_start: "2024/01/24",
+    event_end: "2024/01/31",
     currency: ["USD"],
     active: true
-  },
-  {
-    id: 13,
-    event_name: "幸運救援金",
-    event_type: 3,
-    distribution_type: 2,
-    event_start: 1693295184381,
-    event_end: 1693295284381,
-    currency: ["USD", "CNY"],
-    active: false
   }
 ]
 
@@ -62,7 +145,7 @@ export const promotionReviewList: Response.GetPromotionReviewList = [
     id: 2,
     settle_start: 1693295184381,
     settle_end: 1693295284381,
-    event_type: 4,
+    event_type: 2,
     event_name: "我來救援，不怕輸錢",
     member_account: "bbb01",
     currency: "MYR",
@@ -76,7 +159,7 @@ export const promotionReviewList: Response.GetPromotionReviewList = [
     id: 3,
     settle_start: 1693295184381,
     settle_end: 1693295284381,
-    event_type: 4,
+    event_type: 2,
     event_name: "我來救援，不怕輸錢",
     member_account: "bbb01",
     currency: "MYR",
@@ -90,7 +173,7 @@ export const promotionReviewList: Response.GetPromotionReviewList = [
     id: 4,
     settle_start: 1693295184381,
     settle_end: 1693295284381,
-    event_type: 4,
+    event_type: 2,
     event_name: "我來救援，不怕輸錢",
     member_account: "bbb01",
     currency: "MYR",

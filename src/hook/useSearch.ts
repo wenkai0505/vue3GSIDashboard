@@ -40,6 +40,7 @@ export function useSearch(searchFunction?: any) {
       isSuccess.value = true
       // 這部分需要協商一下是否要統一叫做list, 不要每個api 陣列名稱都不同, 很難統一
       tableData.value = resInfo.credit_requisitions ? resInfo.credit_requisitions : resInfo
+      console.log("tableData", tableData.value)
       totalSize.value = res.pagination?.total ?? undefined
       pageSize.value = res.pagination?.size ?? undefined
       spinShow.value = false
@@ -47,7 +48,6 @@ export function useSearch(searchFunction?: any) {
       tableSubTotal.value = res.sub_total
     })
   }
-  console.log(tableData, "tableData 1")
   // 提供不打search 時  仍然能改變 list loading 狀態的窗口
   const changeLoading = (status: boolean) => {
     spinShow.value = status

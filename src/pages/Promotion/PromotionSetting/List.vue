@@ -32,12 +32,12 @@
                   @touchend="disabledDrag = true"
                 />
               </td>
-              <td>{{ item.event_name }}</td>
+              <td>{{ item.event_info[currentLanguageKey]?.event_name }}</td>
               <td>{{ $t(EVENT_TYPE.I18nKeys[item.event_type as EVENT_TYPE.Enums]) }}</td>
               <td>{{ $t(DISTRIBUTION_TYPE.I18nKeys[item.distribution_type as DISTRIBUTION_TYPE.Enums]) }}</td>
               <td>
-                {{ genTimeFormat(item.event_start, "yyyy-MM-dd") }} -
-                {{ genTimeFormat(item.event_end, "yyyy-MM-dd") }}
+                {{ item.event_start }} -
+                {{ item.event_end }}
               </td>
               <td>{{ item.currency.join("、") }}</td>
               <td><q-toggle v-model="item.active" color="green" /></td>
@@ -59,7 +59,6 @@
   import { QTableProps } from "quasar"
   import { useRouter } from "vue-router"
   import { SORT_BY } from "@/utils/constants"
-  import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
@@ -68,7 +67,8 @@
   import type { generalPromotionListItem } from "@/api/response.type"
   import { VueDraggableNext } from "vue-draggable-next"
   import { EVENT_TYPE, DISTRIBUTION_TYPE } from "@/utils/constants"
-
+  import { useLanguageStore } from "src/stores/languageStore"
+  const languageStore = useLanguageStore()
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
@@ -85,7 +85,6 @@
   })
 
   let { search, tableData, totalSize } = useSearch(getPromotionList)
-  const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetPromotionList) {
     await search(queryForm)
@@ -153,6 +152,7 @@
     }
   ])
 
+  const currentLanguageKey = computed<string>(() => languageStore.currentLanguageOption.i18nKey)
   const { isOpen } = useDialog()
   const router = useRouter()
   const onAction = (row: generalPromotionListItem) => {
@@ -187,4 +187,3 @@
     cursor: default !important;
   }
 </style>
-@/api/promotion

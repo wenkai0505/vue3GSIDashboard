@@ -449,13 +449,27 @@ export type cashFlowItem = {
 
 export type GetCashFlowList = cashFlowItem[]
 
+export type eventInfo = {
+  event_name: string
+  img_url: string
+  description: string
+}
+export type i18nTab<T> = {
+  english: T
+  thai: T
+  india: T
+  vietnam: T
+  simple: T
+  traditional: T
+}
+
 export type generalPromotionListItem = {
   id: number
-  event_name: string
+  event_info: i18nTab<eventInfo>
   event_type: EVENT_TYPE.Enums
   distribution_type: DISTRIBUTION_TYPE.Enums
-  event_start: number
-  event_end: number
+  event_start: string
+  event_end: string
   currency: string[]
   active: boolean
 }
@@ -478,7 +492,7 @@ export type generalPromotionReviewListItem = {
 }
 
 export type GetPromotionReviewList = generalPromotionReviewListItem[]
-export type generalAgencyItem = generalAgencyManagementItem[]
+// export type generalAgencyItem = generalAgencyManagementItem[]
 
 export type monitoringSettingItem = {
   id: number

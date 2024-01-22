@@ -49,9 +49,8 @@
   const emit = defineEmits(["update:modelValue"])
 
   const init = computed(() => {
-    const currentLanguage = languageStore.languageOptions.filter((e) => e.value === languageStore.currentLanguage)
     const initData = {
-      language: currentLanguage[0]?.key,
+      language: languageStore.currentLanguageOption.key,
       height: 200,
       menubar: false,
       content_css: false,
