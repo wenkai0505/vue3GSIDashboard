@@ -200,7 +200,7 @@
   import { CURRENCY_TYPE } from "@/utils/constants"
   const { isOpen, openDialog } = useDialog()
   const route = useRoute()
-
+  const router = useRouter()
   const { t } = useI18n()
 
   const { search: searchBankSettingList, tableData: bankSettingTableData } = useSearch(getBankSettingList)
@@ -391,6 +391,9 @@
   function onAction() {
     console.log("onAction")
     isOpen.value = true
+  }
+  function onCancel() {
+    router.push({ name: "MemberList" })
   }
   onMounted(() => {
     const id = route.params.id as string

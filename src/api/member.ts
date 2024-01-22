@@ -664,3 +664,86 @@ export const getVirtualCurrencyList = async (params: Request.GetVirtualCurrencyI
   fakeRes.data = fakeList
   return await fakeRes
 }
+
+export const getMemberTransactionReport = async (params: Request.GetMemberTransactionReport) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+  let fakeList: Response.GetMemberTransactionReport = [
+    {
+      id: 10,
+      deposit_and_withdrawal_number: "B2023082800001",
+      application_time: 1693295184381,
+      currency: 0,
+      motion: "存款",
+      payment_provider: "Bigpayz Internet Banking",
+      fund_method: 1,
+      withdrawal_amounts: "--",
+      total_deposits: "300.64",
+      approval_time: 1693295184381,
+      auditors: "Mike",
+      deposit_amount: 3725.64,
+      withdrawal_amount: 2188.2,
+      total_amount: 1537.44
+    },
+    {
+      id: 11,
+      deposit_and_withdrawal_number: "B2023082800001",
+      application_time: 1693295184381,
+      currency: 0,
+      motion: "存款",
+      payment_provider: "Bigpayz Internet Banking",
+      fund_method: 1,
+      withdrawal_amounts: "--",
+      total_deposits: "300.64",
+      approval_time: 1693295184381,
+      auditors: "Mike",
+      deposit_amount: 3725.64,
+      withdrawal_amount: 2188.2,
+      total_amount: 1537.44
+    },
+    {
+      id: 12,
+      deposit_and_withdrawal_number: "B2023082800001",
+      application_time: 1693295184381,
+      currency: 0,
+      motion: "存款",
+      payment_provider: "Bigpayz Internet Banking",
+      fund_method: 1,
+      withdrawal_amounts: "--",
+      total_deposits: "300.64",
+      approval_time: 1693295184381,
+      auditors: "Mike",
+      deposit_amount: 3725.64,
+      withdrawal_amount: 2188.2,
+      total_amount: 1537.44
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberTransactionReport> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit: 1537.44,
+      total_withdrawal_amount: 1537.44,
+      total_entry_exit: 1537.44
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}

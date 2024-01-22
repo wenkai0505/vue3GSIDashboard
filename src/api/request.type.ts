@@ -431,3 +431,25 @@ export type GetVirtualCurrencyItem = BaseRequest & {
   created_on: number
   frequently_used_accounts: string
 }
+
+export type GetMemberTransactionReport = BaseRequest & {
+  id: number
+  deposit_and_withdrawal_number: string
+  application_time: number
+  currency: number
+  motion: string
+  payment_provider: string
+  fund_method: number
+  withdrawal_amounts: string
+  total_deposits: string
+  approval_time: number
+  auditors: string
+  deposit_amount: number
+  withdrawal_amount: number
+  total_amount: number
+  page: number
+  perPage: number
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}
