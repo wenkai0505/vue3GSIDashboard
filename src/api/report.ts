@@ -537,6 +537,58 @@ export const getDayReportList = async (params: Request.GetDayReportList) => {
   return await fakeRes
 }
 
+export const getAccountFlowList = async (params: Request.GetAccountFlowList) => {
+  const { id, page, perPage } = params
+
+  let fakeList: Response.GetAccountFlowList = [
+    {
+      id: 1,
+      member_account: "Steve",
+      account_flow_type: "下注",
+      account_flow_time: "2023-01-01 21:45:25",
+      account_flow_number: "1123",
+      account_flow_object: "WOW-大紅包",
+      account_flow_before_amount: "12,100",
+      account_flow_after_amount: "12,100",
+      amount: "19,100",
+      ip: "192.168.1.1",
+      currency: "CNY"
+    },
+    {
+      id: 1,
+      member_account: "Blues",
+      account_flow_type: "存款",
+      account_flow_time: "2023-01-01 21:45:25",
+      account_flow_number: "1124",
+      account_flow_object: "WOW-大紅包",
+      account_flow_before_amount: "17,100",
+      account_flow_after_amount: "19,100",
+      amount: "452,100",
+      ip: "192.168.1.5",
+      currency: "USD"
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetAccountFlowList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
 export const getDayReportDateDetail = async (params: Request.GetDayReportDetail) => {
   const { page, perPage } = params
 

@@ -279,6 +279,26 @@ export type GetAgencyOperationsManagementList = BaseRequest & {
   bo_active_disable: number
 }
 
+export type GetAccountFlowList = BaseRequest & {
+  id: number
+  date: number
+  member_account: string
+  account_flow_type: string
+  account_flow_time: string
+  account_flow_number: number
+  account_flow_object: string
+  account_flow_before_amount: string
+  account_flow_after_amount: string
+  amount: string
+  ip: string
+  currency: string
+  page: number
+  perPage: number
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}
+
 export type GetBetReportList = BaseRequest & {
   id: number
   bet_number: string

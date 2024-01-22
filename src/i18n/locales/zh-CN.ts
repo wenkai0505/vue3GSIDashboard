@@ -10,11 +10,11 @@ export default {
     "all": "全部",
     "normal_deposit": "一般入款",
     "fast_deposit": "快速入款",
-    "bet_flow_status": "下注",
-    "commission_flow_status": "佣金",
-    "deposit_flow_status": "存款",
-    "withdrawal_flow_status": "出款",
-    "payout_flow_status": "派彩",
+    "bet_flow_type": "下注",
+    "commission_flow_type": "佣金",
+    "deposit_flow_type": "存款",
+    "withdrawal_flow_type": "出款",
+    "payout_flow_type": "派彩",
     "enable": "启用",
     "disable": "停用",
     "frozen": "冻结",
@@ -102,7 +102,15 @@ export default {
     "country_code": "国码",
     "verified": "已验证",
     "current_balance": "当前余额",
-    "step_num": "步骤 {num}"
+    "step_num": "步骤 {num}",
+    "english": "英",
+    "thai": "泰",
+    "india": "印",
+    "vietnam": "越",
+    "simple": "简",
+    "traditional": "繁",
+    "promotion_settings": "晉級設置",
+    "template_selection": "版型选择"
   },
   "pagination": {
     "page": "页",
@@ -172,7 +180,9 @@ export default {
     "private_message": "会员站内信",
     "operation_report": "操作日志",
     "private_remark": "内部备注",
-    "member_withdrawal_settings": "取款设定"
+    "member_withdrawal_settings": "取款设定",
+    "system_settings": "系统设定",
+    "template_settings": "版型设定"
   },
   "btn": {
     "query": "筛选",
@@ -227,14 +237,10 @@ export default {
     "set_level_up_condition": "设定晋级、取款条件",
     "choose_withdraw_deposit_way": "选择此层级可使用的出入款方式"
   },
-  "language": {
-    "en_US": "英",
-    "zh_CN": "简",
-    "zh_TW": "繁"
-  },
   "query_params": {
     "member_account": "会员帐号",
     "general_agent_account": "总代帐号",
+    "account_flow_type": "帐变类型",
     "status": "启/停用",
     "deposit_status": "存款方式",
     "withdraw_status": "取款方式",
@@ -279,6 +285,13 @@ export default {
   },
   "table_header": {
     "member_account": "会员帐号",
+    "account_flow_number": "帐变编号",
+    "account_flow_time": "帐变时间",
+    "account_flow_type": "帐变类型",
+    "account_flow_object": "帐变对象",
+    "amount": "金额",
+    "account_flow_before_amount": "帐变前金额",
+    "account_flow_after_amount": "帐变后金额",
     "recommender": "推荐人",
     "new_rigister": "新注册",
     "active_player": "活跃玩家",
@@ -479,7 +492,19 @@ export default {
     "last_login_ip": "最近登入IP",
     "last_deposit_time": "最后存款时间",
     "last_withdrawal_time": "最后出款时间",
-    "referral_code": "推荐代码"
+    "referral_code": "推荐代码",
+    "bank_card": "銀行卡",
+    "withdrawal_settings": "取款設置",
+    "deposit_settings": "存款设置",
+    "third_party_payment": "第三方支付",
+    "audit_ratio": "稽核倍率",
+    "deposit_fee": "存款手续费",
+    "failure_to_meet_fees": "未达稽核行政费",
+    "withdrawal_fee": "取款手续费",
+    "deposit_and_withdrawal_number": "存/取款编号",
+    "motion": "动作",
+    "total_deposit": "存款总额",
+    "auditors": "审核人员"
   },
   "message": {
     "success": "成功",

@@ -536,6 +536,15 @@ export const routes = [
             }
           },
           {
+            path: "/Report/AccountFlowReport",
+            component: () => import("pages/Reports/AccountFlowReport.vue"),
+            meta: {
+              breadcrumb: [{ name: "帳變明細", i18nKey: "menu.account_flow_report", link: "/Report/AccountFlowReport" }],
+              icon: "account_balance_wallet",
+              menuShow: ["agent"]
+            }
+          },
+          {
             path: "/Report/DepositReport",
             component: () => import("pages/Reports/DepositReport.vue"),
             meta: {
