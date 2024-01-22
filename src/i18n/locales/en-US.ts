@@ -110,7 +110,9 @@ export default {
     "simple": "Simple",
     "traditional": "Traditional",
     "promotion_settings": "Promotion Settings",
-    "template_selection": "Template Selection"
+    "template_selection": "Template Selection",
+    "deposit_method_settings": "Deposit Method Settings",
+    "withdrawal_method_settings": "Withdrawal Method Settings"
   },
   "pagination": {
     "page": "Page",
@@ -146,6 +148,7 @@ export default {
     "product_bet_report": "Product Bet Report",
     "account_flow_report": "Account Flow Report",
     "master_agent_bet_report": "Master Agent Bet Report",
+    "agent_bet_report": "Agent Bet Report",
     "bet_record_inquiry": "Bet Record Inquiry",
     "user_report": "User Report",
     "day_report": "Day Report",
@@ -240,6 +243,7 @@ export default {
   "query_params": {
     "member_account": "Member account",
     "general_agent_account": "General agent account",
+    "agent_account": "Agent Account",
     "account_flow_type": "Account Flow Type",
     "status": "Enable/Disable",
     "deposit_status": "Deposit status",
@@ -281,7 +285,8 @@ export default {
     "event_time": "Event Time",
     "query_scope": "Query Scope",
     "state": "Status",
-    "monitoring_type": "Monitoring Type"
+    "monitoring_type": "Monitoring Type",
+    "transaction_number": "Transaction Number"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -599,8 +604,8 @@ export default {
   "edit_form": {
     "front_end_type": "Front End Type",
     "front_end_display": "Front End Display",
-    "event_date": "Event date",
-    "promotion_edit_title": "Add / Edit event",
+    "event_date": "Event Date",
+    "promotion_edit_title": "Edit Event",
     "inherit_settings": "Inherit Settings",
     "front_end_information": "Front End Information",
     "apply_to_other_languages": "Apply To Other Languages",

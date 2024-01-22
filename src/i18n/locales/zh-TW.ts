@@ -110,7 +110,9 @@ export default {
     "simple": "簡",
     "traditional": "繁",
     "promotion_settings": "晉級設置",
-    "template_selection": "版型選擇"
+    "template_selection": "版型選擇",
+    "deposit_method_settings": "存款方式設置",
+    "withdrawal_method_settings": "取款方式設置"
   },
   "pagination": {
     "page": "頁",
@@ -146,6 +148,7 @@ export default {
     "product_bet_report": "產品投注報表",
     "account_flow_report": "帳變明細",
     "master_agent_bet_report": "總代投注報表",
+    "agent_bet_report": "代理投注報表",
     "bet_record_inquiry": "投注記錄查詢",
     "user_report": "用戶報表",
     "day_report": "每日報表",
@@ -240,6 +243,7 @@ export default {
   "query_params": {
     "member_account": "會員帳號",
     "general_agent_account": "總代帳號",
+    "agent_account": "代理帳號",
     "account_flow_type": "帳變類型",
     "status": "啟/停用",
     "deposit_status": "存款方式",
@@ -281,7 +285,8 @@ export default {
     "event_time": "活動時間",
     "query_scope": "查詢範圍",
     "state": "狀態",
-    "monitoring_type": "偵查類型"
+    "monitoring_type": "偵查類型",
+    "transaction_number": "交易編號"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -600,7 +605,7 @@ export default {
     "front_end_type": "會員端分類",
     "front_end_display": "前端顯示",
     "event_date": "活動日期",
-    "promotion_edit_title": "新增/編輯活動",
+    "promotion_edit_title": "編輯活動",
     "inherit_settings": "沿用設定",
     "front_end_information": "前端資訊",
     "apply_to_other_languages": "套用到其他語系",
