@@ -10,11 +10,11 @@ export default {
     "all": "All",
     "normal_deposit": "General deposit",
     "fast_deposit": "Quick deposit",
-    "bet_flow_status": "Bet",
-    "commission_flow_status": "Commission",
-    "deposit_flow_status": "Deposit",
-    "withdrawal_flow_status": "Withdrawal",
-    "payout_flow_status": "Payout",
+    "bet_flow_type": "Bet",
+    "commission_flow_type": "Commission",
+    "deposit_flow_type": "Deposit",
+    "withdrawal_flow_type": "Withdrawal",
+    "payout_flow_type": "Payout",
     "enable": "Enable",
     "disable": "Disable",
     "frozen": "Frozen",
@@ -102,7 +102,15 @@ export default {
     "country_code": "Country Code",
     "verified": "Verified",
     "current_balance": "Current Balance",
-    "step_num": "Step {num}"
+    "step_num": "Step {num}",
+    "english": "English",
+    "thai": "Thai",
+    "india": "India",
+    "vietnam": "Vietnam",
+    "simple": "Simple",
+    "traditional": "Traditional",
+    "promotion_settings": "Promotion Settings",
+    "template_selection": "Template Selection"
   },
   "pagination": {
     "page": "Page",
@@ -172,7 +180,9 @@ export default {
     "private_message": "Member site message",
     "operation_report": "Operation log",
     "private_remark": "Internal remarks",
-    "member_withdrawal_settings": "Member Withdrawal Settings"
+    "member_withdrawal_settings": "Member Withdrawal Settings",
+    "system_settings": "System Settings",
+    "template_settings": "Template Settings"
   },
   "btn": {
     "query": "params",
@@ -227,14 +237,10 @@ export default {
     "set_level_up_condition": "Set promotion and withdrawal conditions",
     "choose_withdraw_deposit_way": "Select the deposit and withdrawal methods available at this level"
   },
-  "language": {
-    "en_US": "English",
-    "zh_CN": "Simplified Chinese",
-    "zh_TW": "Traditional Chinese"
-  },
   "query_params": {
     "member_account": "Member account",
     "general_agent_account": "General agent account",
+    "account_flow_type": "Account Flow Type",
     "status": "Enable/Disable",
     "deposit_status": "Deposit status",
     "withdraw_status": "Withdraw status",
@@ -279,6 +285,13 @@ export default {
   },
   "table_header": {
     "member_account": "Member Account",
+    "account_flow_number": "Account Flow Number",
+    "account_flow_time": "Account Flow Time",
+    "account_flow_type": "Account Flow Type",
+    "account_flow_object": "Account Flow Object",
+    "amount": "Amount",
+    "account_flow_before_amount": "Account Flow Before Amount",
+    "account_flow_after_amount": "Account Flow After Amount",
     "recommender": "recommender",
     "new_rigister": "New Rigister",
     "active_player": "Active Player",
@@ -479,7 +492,19 @@ export default {
     "last_login_ip": "Last Login ip",
     "last_deposit_time": "Last Deposit Time",
     "last_withdrawal_time": "Last Withdrawal Time",
-    "referral_code": "Referral Code"
+    "referral_code": "Referral Code",
+    "bank_card": "Bank Card",
+    "withdrawal_settings": "Withdrawal Settings",
+    "deposit_settings": "Deposit Settings",
+    "third_party_payment": "Third Party Payment",
+    "audit_ratio": "Audit Ratio",
+    "deposit_fee": "Deposit Fee",
+    "failure_to_meet_fees": "Failure To Meet Fees",
+    "withdrawal_fee": "Withdrawal Fee",
+    "deposit_and_withdrawal_number": "Deposit And Withdrawal Number",
+    "motion": "Motion",
+    "total_deposit": "Total Deposit",
+    "auditors": "Auditors"
   },
   "message": {
     "success": "Success",

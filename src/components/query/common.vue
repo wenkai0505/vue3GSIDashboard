@@ -28,6 +28,21 @@
               />
             </div>
 
+            <!-- IP -->
+            <div v-if="configs.useIp" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.ip"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                label="IP"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+
             <!-- 總代帳號 -->
             <div v-if="configs.useGeneralAgentAccount" :class="initialEveryColumnClass">
               <q-input
@@ -282,6 +297,21 @@
                 rounded
               />
             </div>
+            <!-- 帳變類型 -->
+            <div v-if="configs.useAccountFlowType" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.account_flow_type"
+                :options="dropdownData.accountFlowTypeList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.account_flow_type')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
             <!-- 產品類型 -->
             <div v-if="configs.useProductType" :class="initialEveryColumnClass">
               <q-select
@@ -297,7 +327,7 @@
                 rounded
               />
             </div>
-            <!-- 產品類型 -->
+            <!-- 偵查類型 -->
             <div v-if="configs.useMonitoringType" :class="initialEveryColumnClass">
               <q-select
                 v-model="queryForm.monitoring_type"
@@ -670,41 +700,42 @@
 
 <script lang="ts" setup>
   import { useCommon } from "@/hook/useCommon"
-  import { useQueryStore } from "@/stores"
-  import { storeToRefs } from "pinia"
-  import { useQuasar } from "quasar"
-  import { equals } from "ramda"
-  import { PropType, defineProps, nextTick, inject, onMounted, onUnmounted, reactive, ref, watchEffect } from "vue"
-  import { useI18n } from "vue-i18n"
-  import { useRoute, useRouter } from "vue-router"
+import { useQueryStore } from "@/stores"
+import { storeToRefs } from "pinia"
+import { useQuasar } from "quasar"
+import { equals } from "ramda"
+import { PropType, defineProps, nextTick, onMounted, onUnmounted, reactive, ref, watchEffect } from "vue"
+import { useI18n } from "vue-i18n"
+import { useRoute, useRouter } from "vue-router"
 
-  import { injectStrict } from "@/utils/injectTyped"
   import { EventBusKey } from "@/symbols"
+import { injectStrict } from "@/utils/injectTyped"
 
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
-  import Pagination, {
-    IPaginationResults,
-    IPaginationSettings,
-    allowPerPageList
-  } from "@/components/query/pagination.vue"
-  import {
-    DATE_TYPE,
-    DEPOSIT_STATUS,
-    FROZEN_STATUS,
-    MEMBER_TAG_TYPE,
-    PAGE_LOG_LIST,
-    PRODUCT_TYPE,
-    QUOTA_MODIFY_REASON,
-    QUOTA_TYPE,
-    SORT_BY,
-    STATUS,
-    WITHDRAW_STATUS,
-    EVENT_TYPE,
-    DISTRIBUTION_TYPE,
-    DISTRIBUTION_STATUS,
-    REWARD_TYPE,
-    MONITORING_TYPE
-  } from "@/utils/constants"
+import Pagination, {
+IPaginationResults,
+IPaginationSettings,
+allowPerPageList
+} from "@/components/query/pagination.vue"
+import {
+ACCOUNT_FLOW_TYPE,
+DATE_TYPE,
+DEPOSIT_STATUS,
+DISTRIBUTION_STATUS,
+DISTRIBUTION_TYPE,
+EVENT_TYPE,
+FROZEN_STATUS,
+MEMBER_TAG_TYPE,
+MONITORING_TYPE,
+PAGE_LOG_LIST,
+PRODUCT_TYPE,
+QUOTA_MODIFY_REASON,
+QUOTA_TYPE,
+REWARD_TYPE,
+SORT_BY,
+STATUS,
+WITHDRAW_STATUS,
+} from "@/utils/constants"
 
   const $q = useQuasar()
   const route = useRoute()
@@ -738,6 +769,9 @@
 
     /** 是否啟用「會員帳號」 */
     useMemberAccount?: boolean
+
+    /** 是否啟用「IP」 */
+    useIp?: boolean
 
     /** 是否啟用「總代帳號」 */
     useGeneralAgentAccount?: boolean
@@ -852,11 +886,15 @@
 
     /** 是否啟用「偵查類型」 */
     useMonitoringType?: boolean
+
+    /** 是否啟用「帳變類型」 */
+    useAccountFlowType?: boolean
   }
 
   export interface IQueryParams {
     sort: string
     sort_by: SORT_BY.Enums
+    ip?: string
     product_name?: string
     product_type?: string
     dateType: DATE_TYPE.Enums[]
@@ -865,6 +903,7 @@
     status?: STATUS.Enums
     deposit_status?: DEPOSIT_STATUS.Enums
     withdraw_status?: WITHDRAW_STATUS.Enums
+    account_flow_type?: ACCOUNT_FLOW_TYPE.Enums
     member_frozen_status?: FROZEN_STATUS.Enums
     recommender?: string
     member_tag?: number
@@ -926,6 +965,7 @@
   const queryForm = reactive<IQueryParams>({
     sort: "",
     sort_by: SORT_BY.Enums.ASC,
+    ip: undefined,
     product_type: undefined,
     dateType: [],
     member_account: undefined,
@@ -933,6 +973,7 @@
     status: undefined,
     deposit_status: undefined,
     withdraw_status: undefined,
+    account_flow_type: undefined,
     member_frozen_status: undefined,
     recommender: undefined,
     member_tag: undefined,
@@ -964,6 +1005,7 @@
   let dropdownData = reactive({
     statusList: [] as IDropdownItem<STATUS.Enums>[],
     dateTypeList: [] as IDropdownItem<DATE_TYPE.Enums>[],
+    accountFlowTypeList: [] as IDropdownItem<ACCOUNT_FLOW_TYPE.Enums>[],
     depositStatusList: [] as IDropdownItem<DEPOSIT_STATUS.Enums>[],
     withdrawStatusList: [] as IDropdownItem<WITHDRAW_STATUS.Enums>[],
     frozenStatusList: [] as IDropdownItem<FROZEN_STATUS.Enums>[],
@@ -1097,6 +1139,10 @@
 
     if (props.configs.useMemberAccount) {
       queryForm.member_account = undefined
+    }
+
+    if (props.configs.useIp) {
+      queryForm.ip = undefined
     }
 
     if (props.configs.useStatus) {
@@ -1283,6 +1329,13 @@
       }
     }
 
+    if (props.configs.useIp && !!route.query.ip) {
+      const { ip } = route.query
+      if (typeof ip === "string") {
+        queryForm.ip = ip
+      }
+    }
+
     if (props.configs.useDepositNumber && !!route.query.deposit_number) {
       const { deposit_number } = route.query
       if (typeof deposit_number === "string") {
@@ -1310,6 +1363,25 @@
 
       if (typeof status === "string" && dropdownData.statusList.find((item) => item.value === (status as any))) {
         queryForm.status = status as any
+      }
+    }
+
+    if (props.configs.useAccountFlowType) {
+      for (const id in ACCOUNT_FLOW_TYPE.I18nKeys) {
+        dropdownData.accountFlowTypeList.push({
+          label: t((ACCOUNT_FLOW_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.account_flow_type = dropdownData.accountFlowTypeList[0].value
+      const { account_flow_type } = route.query
+
+      if (
+        typeof account_flow_type === "string" &&
+        dropdownData.accountFlowTypeList.find((item) => item.value === (account_flow_type as any))
+      ) {
+        queryForm.account_flow_type = account_flow_type as any
       }
     }
 

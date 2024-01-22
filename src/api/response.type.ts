@@ -380,6 +380,22 @@ export type betReportItem = {
 
 export type GetBetReportList = betReportItem[]
 
+export type accountFlowItem = {
+  id: number
+  member_account: string
+  account_flow_type: string
+  account_flow_time: string
+  account_flow_number: string
+  account_flow_object: string
+  account_flow_before_amount: string
+  account_flow_after_amount: string
+  amount: string
+  ip: string
+  currency: string
+}
+
+export type GetAccountFlowList = accountFlowItem[]
+
 export type userReportItem = {
   id: number
   date: number
