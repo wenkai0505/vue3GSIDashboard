@@ -344,6 +344,189 @@ export const routes = [
         ]
       },
       {
+        path: "/Report",
+        redirect: "/Report/CashReport",
+        meta: {
+          breadcrumb: [{ name: "統計報表", i18nKey: "menu.report", link: "/Report" }],
+          icon: "insert_chart",
+          menuShow: ["admin", "agent", "generalAgent"]
+        },
+        children: [
+          {
+            path: "/Report/CashReport",
+            component: () => import("pages/Reports/CashReport.vue"),
+            meta: {
+              breadcrumb: [{ name: "現金報表", i18nKey: "menu.cash_report", link: "/Report/CashReport" }],
+              icon: "account_balance_wallet",
+              menuShow: ["admin", "agent", "generalAgent"]
+            }
+          },
+          {
+            path: "/Report/AccountFlowReport",
+            component: () => import("pages/Reports/AccountFlowReport.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "帳變明細", i18nKey: "menu.account_flow_report", link: "/Report/AccountFlowReport" }
+              ],
+              icon: "account_balance_wallet",
+              menuShow: ["agent"]
+            }
+          },
+          {
+            path: "/Report/DepositReport",
+            component: () => import("pages/Reports/DepositReport.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "存款紀錄查詢", i18nKey: "menu.deposit_record_inquiry", link: "/Reports/DepositReport" }
+              ],
+              icon: "monetization_on",
+              menuShow: ["agent"]
+            }
+          },
+          {
+            path: "/Report/WithdrawalReport",
+            component: () => import("pages/Reports/WithdrawalReport.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "出款紀錄查詢", i18nKey: "menu.withdrawal_record_inquiry", link: "/Report/WithdrawalReport" }
+              ],
+              icon: "credit_card",
+              menuShow: ["agent"]
+            }
+          },
+          {
+            path: "/Report/ProductBetReport",
+            component: () => import("pages/Reports/ProductBetReport.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "產品投注報表", i18nKey: "menu.product_bet_report", link: "/Report/ProductBetReport" }
+              ],
+              icon: "inventory",
+              menuShow: ["admin", "agent", "generalAgent"]
+            }
+          },
+          {
+            path: "/Report/MasterAgentBetReport",
+            component: () => import("pages/Reports/MasterAgentBetReport.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "總代投注報表", i18nKey: "menu.master_agent_bet_report", link: "/MasterAgentBetReport" }
+              ],
+              icon: "attach_money",
+              menuShow: ["admin"]
+            }
+          },
+          {
+            path: "/Report/AgentBetReport",
+            component: () => import("pages/Reports/AgentBetReport.vue"),
+            meta: {
+              breadcrumb: [{ name: "代理投注報表", i18nKey: "menu.agent_bet_report", link: "/AgentBetReport" }],
+              icon: "attach_money",
+              menuShow: ["generalAgent"]
+            }
+          },
+          {
+            path: "/Report/BetReport",
+            component: () => import("pages/Reports/BetReport.vue"),
+            meta: {
+              breadcrumb: [{ name: "投注紀錄查詢", i18nKey: "menu.bet_record_inquiry", link: "/Report/BetReport" }],
+              icon: "attach_money",
+              menuShow: ["agent"]
+            }
+          },
+          {
+            path: "/Report/UserReport",
+            component: () => import("pages/Reports/UserReport.vue"),
+            meta: {
+              breadcrumb: [{ name: "用戶報表", i18nKey: "menu.user_report", link: "/Report/UserReport" }],
+              icon: "people",
+              menuShow: ["admin", "agent", "generalAgent"]
+            }
+          },
+          {
+            path: "/Report/DayReport/list",
+            component: () => import("pages/Reports/DayReport/index.vue"),
+            meta: {
+              breadcrumb: [{ name: "每日報表", i18nKey: "menu.day_report", link: "/Report/DayReport" }],
+              icon: "people",
+              menuShow: ["agent"]
+            },
+            children: [
+              {
+                path: "",
+                name: "DayReport",
+                component: () => import("pages/Reports/DayReport/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Detail/Date/:id",
+                name: "DayReportDateDetail",
+                components: {
+                  layout: () => import("layouts/Detail/Index.vue"),
+                  default: () => import("pages/Reports/DayReport/DateDetail.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "Detail/Regist/:id",
+                name: "DayReportRegistDetail",
+                components: {
+                  layout: () => import("layouts/Detail/Index.vue"),
+                  default: () => import("pages/Reports/DayReport/RegistDetail.vue")
+                },
+                meta: {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        path: "/Promotion",
+        redirect: "/Promotion/Setting",
+        meta: {
+          breadcrumb: [{ name: "優惠活動", i18nKey: "menu.promotion", link: "/" }],
+          icon: "person",
+          menuShow: ["agent"]
+        },
+        children: [
+          {
+            path: "/Promotion/Setting",
+            component: () => import("pages/Promotion/PromotionSetting/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "優惠設定", i18nKey: "menu.promotion_setting", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"]
+            },
+            children: [
+              {
+                path: "",
+                name: "PromotionSettingList",
+                component: () => import("pages/Promotion/PromotionSetting/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "PromotionSettingEdit",
+                components: {
+                  layout: () => import("layouts/Edit/Index.vue"),
+                  default: () => import("pages/Promotion/PromotionSetting/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/Promotion/Review",
+            component: () => import("pages/Promotion/PromotionReview.vue"),
+            meta: {
+              breadcrumb: [{ name: "優惠審核", i18nKey: "menu.promotion_review", link: "/" }],
+              icon: "article",
+              menuShow: ["agent"]
+            }
+          }
+        ]
+      },
+      {
         path: "/Product",
         redirect: "/Product/ProductSwitch",
         meta: {
@@ -514,145 +697,8 @@ export const routes = [
         meta: {
           breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/Announcement" }],
           icon: "campaign",
-          menuShow: ["admin", "agent", "generalAgent"]
+          menuShow: ["admin", "generalAgent"]
         }
-      },
-      {
-        path: "/Report",
-        redirect: "/Report/CashReport",
-        meta: {
-          breadcrumb: [{ name: "報表", i18nKey: "menu.report", link: "/Report" }],
-          icon: "insert_chart",
-          menuShow: ["admin", "agent", "generalAgent"]
-        },
-        children: [
-          {
-            path: "/Report/CashReport",
-            component: () => import("pages/Reports/CashReport.vue"),
-            meta: {
-              breadcrumb: [{ name: "現金報表", i18nKey: "menu.cash_report", link: "/Report/CashReport" }],
-              icon: "account_balance_wallet",
-              menuShow: ["admin", "agent", "generalAgent"]
-            }
-          },
-          {
-            path: "/Report/AccountFlowReport",
-            component: () => import("pages/Reports/AccountFlowReport.vue"),
-            meta: {
-              breadcrumb: [
-                { name: "帳變明細", i18nKey: "menu.account_flow_report", link: "/Report/AccountFlowReport" }
-              ],
-              icon: "account_balance_wallet",
-              menuShow: ["agent"]
-            }
-          },
-          {
-            path: "/Report/DepositReport",
-            component: () => import("pages/Reports/DepositReport.vue"),
-            meta: {
-              breadcrumb: [
-                { name: "存款紀錄查詢", i18nKey: "menu.deposit_record_inquiry", link: "/Reports/DepositReport" }
-              ],
-              icon: "monetization_on",
-              menuShow: ["agent"]
-            }
-          },
-          {
-            path: "/Report/WithdrawalReport",
-            component: () => import("pages/Reports/WithdrawalReport.vue"),
-            meta: {
-              breadcrumb: [
-                { name: "出款紀錄查詢", i18nKey: "menu.withdrawal_record_inquiry", link: "/Report/WithdrawalReport" }
-              ],
-              icon: "credit_card",
-              menuShow: ["agent"]
-            }
-          },
-          {
-            path: "/Report/ProductBetReport",
-            component: () => import("pages/Reports/ProductBetReport.vue"),
-            meta: {
-              breadcrumb: [
-                { name: "產品投注報表", i18nKey: "menu.product_bet_report", link: "/Report/ProductBetReport" }
-              ],
-              icon: "inventory",
-              menuShow: ["admin", "agent", "generalAgent"]
-            }
-          },
-          {
-            path: "/Report/MasterAgentBetReport",
-            component: () => import("pages/Reports/MasterAgentBetReport.vue"),
-            meta: {
-              breadcrumb: [
-                { name: "總代投注報表", i18nKey: "menu.master_agent_bet_report", link: "/MasterAgentBetReport" }
-              ],
-              icon: "attach_money",
-              menuShow: ["admin"]
-            }
-          },
-          {
-            path: "/Report/AgentBetReport",
-            component: () => import("pages/Reports/AgentBetReport.vue"),
-            meta: {
-              breadcrumb: [{ name: "代理投注報表", i18nKey: "menu.agent_bet_report", link: "/AgentBetReport" }],
-              icon: "attach_money",
-              menuShow: ["generalAgent"]
-            }
-          },
-          {
-            path: "/Report/BetReport",
-            component: () => import("pages/Reports/BetReport.vue"),
-            meta: {
-              breadcrumb: [{ name: "投注紀錄查詢", i18nKey: "menu.bet_record_inquiry", link: "/Report/BetReport" }],
-              icon: "attach_money",
-              menuShow: ["agent"]
-            }
-          },
-          {
-            path: "/Report/UserReport",
-            component: () => import("pages/Reports/UserReport.vue"),
-            meta: {
-              breadcrumb: [{ name: "用戶報表", i18nKey: "menu.user_report", link: "/Report/UserReport" }],
-              icon: "people",
-              menuShow: ["admin", "agent", "generalAgent"]
-            }
-          },
-          {
-            path: "/Report/DayReport/list",
-            component: () => import("pages/Reports/DayReport/index.vue"),
-            meta: {
-              breadcrumb: [{ name: "每日報表", i18nKey: "menu.day_report", link: "/Report/DayReport" }],
-              icon: "people",
-              menuShow: ["agent"]
-            },
-            children: [
-              {
-                path: "",
-                name: "DayReport",
-                component: () => import("pages/Reports/DayReport/List.vue"),
-                meta: {}
-              },
-              {
-                path: "Detail/Date/:id",
-                name: "DayReportDateDetail",
-                components: {
-                  layout: () => import("layouts/Detail/Index.vue"),
-                  default: () => import("pages/Reports/DayReport/DateDetail.vue")
-                },
-                meta: {}
-              },
-              {
-                path: "Detail/Regist/:id",
-                name: "DayReportRegistDetail",
-                components: {
-                  layout: () => import("layouts/Detail/Index.vue"),
-                  default: () => import("pages/Reports/DayReport/RegistDetail.vue")
-                },
-                meta: {}
-              }
-            ]
-          }
-        ]
       },
       {
         path: "/MessageCenter",
@@ -690,52 +736,6 @@ export const routes = [
               breadcrumb: [
                 { name: "通知記錄", i18nKey: "menu.notification_record", link: "/MessageCenter/NotificationRecord" }
               ],
-              menuShow: ["agent"]
-            }
-          }
-        ]
-      },
-      {
-        path: "/Promotion",
-        redirect: "/Promotion/Setting",
-        meta: {
-          breadcrumb: [{ name: "優惠活動", i18nKey: "menu.promotion", link: "/" }],
-          icon: "person",
-          menuShow: ["agent"]
-        },
-        children: [
-          {
-            path: "/Promotion/Setting",
-            component: () => import("pages/Promotion/PromotionSetting/Index.vue"),
-            meta: {
-              breadcrumb: [{ name: "優惠設定", i18nKey: "menu.promotion_setting", link: "/" }],
-              icon: "insert_chart",
-              menuShow: ["agent"]
-            },
-            children: [
-              {
-                path: "",
-                name: "PromotionSettingList",
-                component: () => import("pages/Promotion/PromotionSetting/List.vue"),
-                meta: {}
-              },
-              {
-                path: "Edit/:id",
-                name: "PromotionSettingEdit",
-                components: {
-                  layout: () => import("layouts/Edit/Index.vue"),
-                  default: () => import("pages/Promotion/PromotionSetting/Edit.vue")
-                },
-                meta: {}
-              }
-            ]
-          },
-          {
-            path: "/Promotion/Review",
-            component: () => import("pages/Promotion/PromotionReview.vue"),
-            meta: {
-              breadcrumb: [{ name: "優惠審核", i18nKey: "menu.promotion_review", link: "/" }],
-              icon: "article",
               menuShow: ["agent"]
             }
           }
