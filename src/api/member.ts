@@ -542,10 +542,25 @@ export const getMemberTagList = async (params: Request.GetMemberTagList) => {
 
 export const getMemberDetail = async (params: Request.GetMemberDetail) => {
   const { id } = params
-  const fakeList = fakeData.memberList
+
+  const fakeList = fakeData.memberInformation
   const selectItem = fakeList.filter((item) => item.id === id)
 
-  const fakeRes: Response.BaseResponse<Response.GetMemberDetail> = {
+  const fakeRes: Response.BaseResponse<Response.GetMemberInformation> = {
+    code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
+    message: selectItem.length ? "" : "member not exist",
+    data: selectItem.length ? selectItem : undefined
+  }
+
+  return await fakeRes
+}
+export const getMemberLevel = async (params: Request.GetMemberDetail) => {
+  const { id } = params
+
+  const fakeList = fakeData.memberLevel
+  const selectItem = fakeList.filter((item) => item.id === id)
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberLevel> = {
     code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
     message: selectItem.length ? "" : "member not exist",
     data: selectItem.length ? selectItem : undefined
