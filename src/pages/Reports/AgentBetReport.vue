@@ -64,8 +64,8 @@
 </template>
 
 <script lang="ts" setup>
-  import { getAgentBetReportList } from "@/api/report"
-  import type { GetMasterAgentBetReportList } from "@/api/request.type"
+  import { GetMasterAgentBetReportList } from "@/api/report"
+  import { MasterAgentBetReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -81,16 +81,19 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useStatus: true,
-    useName: true,
-    useMemberTagType: true
+    useAgent: true,
+    useCurrency: true,
+    useProduct: true,
+    useProductType: true,
+    useDatePicker: true,
+    useDateType: true
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getAgentBetReportList)
+  const { search, tableData, totalSize, tableTotal } = useSearch(GetMasterAgentBetReportList)
 
   const { genTimeFormat } = useCommon()
 
-  async function onSubmit(queryForm: GetMasterAgentBetReportList) {
+  async function onSubmit(queryForm: MasterAgentBetReportList) {
     await search(queryForm)
   }
 
