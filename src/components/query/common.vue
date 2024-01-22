@@ -548,31 +548,16 @@
               />
             </div>
 
-            <!-- 總代 -->
-            <div v-if="configs.useGeneralAgent" :class="initialEveryColumnClass">
-              <q-input
-                v-model.trim="queryForm.general_agent"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.general_agent')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
             <!-- 代理 -->
             <div v-if="configs.useAgent" :class="initialEveryColumnClass">
               <q-input
-                v-model.trim="queryForm.agent"
+                v-model.trim="queryForm.agent_account"
                 type="text"
                 class="queryInput"
                 borderless
                 clearable
                 dense
-                :label="$t('query_params.agent')"
+                :label="$t('query_params.agent_account')"
                 standout="bg-white text-black"
                 rounded
               />
@@ -700,42 +685,42 @@
 
 <script lang="ts" setup>
   import { useCommon } from "@/hook/useCommon"
-import { useQueryStore } from "@/stores"
-import { storeToRefs } from "pinia"
-import { useQuasar } from "quasar"
-import { equals } from "ramda"
-import { PropType, defineProps, nextTick, onMounted, onUnmounted, reactive, ref, watchEffect } from "vue"
-import { useI18n } from "vue-i18n"
-import { useRoute, useRouter } from "vue-router"
+  import { useQueryStore } from "@/stores"
+  import { storeToRefs } from "pinia"
+  import { useQuasar } from "quasar"
+  import { equals } from "ramda"
+  import { PropType, defineProps, nextTick, onMounted, onUnmounted, reactive, ref, watchEffect } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRoute, useRouter } from "vue-router"
 
   import { EventBusKey } from "@/symbols"
-import { injectStrict } from "@/utils/injectTyped"
+  import { injectStrict } from "@/utils/injectTyped"
 
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
-import Pagination, {
-IPaginationResults,
-IPaginationSettings,
-allowPerPageList
-} from "@/components/query/pagination.vue"
-import {
-ACCOUNT_FLOW_TYPE,
-DATE_TYPE,
-DEPOSIT_STATUS,
-DISTRIBUTION_STATUS,
-DISTRIBUTION_TYPE,
-EVENT_TYPE,
-FROZEN_STATUS,
-MEMBER_TAG_TYPE,
-MONITORING_TYPE,
-PAGE_LOG_LIST,
-PRODUCT_TYPE,
-QUOTA_MODIFY_REASON,
-QUOTA_TYPE,
-REWARD_TYPE,
-SORT_BY,
-STATUS,
-WITHDRAW_STATUS,
-} from "@/utils/constants"
+  import Pagination, {
+    IPaginationResults,
+    IPaginationSettings,
+    allowPerPageList
+  } from "@/components/query/pagination.vue"
+  import {
+    ACCOUNT_FLOW_TYPE,
+    DATE_TYPE,
+    DEPOSIT_STATUS,
+    DISTRIBUTION_STATUS,
+    DISTRIBUTION_TYPE,
+    EVENT_TYPE,
+    FROZEN_STATUS,
+    MEMBER_TAG_TYPE,
+    MONITORING_TYPE,
+    PAGE_LOG_LIST,
+    PRODUCT_TYPE,
+    QUOTA_MODIFY_REASON,
+    QUOTA_TYPE,
+    REWARD_TYPE,
+    SORT_BY,
+    STATUS,
+    WITHDRAW_STATUS
+  } from "@/utils/constants"
 
   const $q = useQuasar()
   const route = useRoute()
@@ -928,7 +913,7 @@ WITHDRAW_STATUS,
     account_status?: string
     master_agent_name?: string
     general_agent?: string
-    agent?: string
+    agent_account?: string
     frontend_status?: number
     agent_status?: number
     product?: number
@@ -969,6 +954,7 @@ WITHDRAW_STATUS,
     product_type: undefined,
     dateType: [],
     member_account: undefined,
+    agent_account: undefined,
     general_agent_account: undefined,
     status: undefined,
     deposit_status: undefined,

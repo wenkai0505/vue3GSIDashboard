@@ -1,4 +1,4 @@
-import { GENDER, EVENT_TYPE, DISTRIBUTION_TYPE } from "@/utils/constants"
+import { DISTRIBUTION_TYPE, EVENT_TYPE, GENDER } from "@/utils/constants"
 
 export type BaseResponse<T> = {
   code: number
@@ -223,7 +223,7 @@ export type productBetReportItem = {
   id: number
   product: string
   currency: number
-  bet_people_count: number
+  bet_people_count: string
   order_amount: string
   jackpot_amount: string
   bet_amount: string
@@ -233,7 +233,7 @@ export type productBetReportItem = {
   event_amount: string
 }
 
-export type GetproductBetReportList = productBetReportItem[]
+export type GetProductBetReportList = productBetReportItem[]
 
 export type masterAgentBetReportItem = {
   id: number

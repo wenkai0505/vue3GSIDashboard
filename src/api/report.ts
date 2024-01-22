@@ -270,7 +270,68 @@ export const getWithdrawalReportList = async (params: Request.GetWithdrawalRepor
   return await fakeRes
 }
 
-export const getProductBetReportList = async (params: Request.GetMasterAgentBetReportList) => {
+export const getProductBetReportList = async (params: Request.GetProductBetReportList) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+  let fakeList: Response.GetProductBetReportList = [
+    {
+      id: 10,
+      product: "SLOT",
+      currency: 0,
+      bet_people_count: "623",
+      order_amount: "14556",
+      jackpot_amount: "105",
+      bet_amount: "27,126,985.64",
+      valid_bet_amount: "2,352,464.10",
+      winlose_amount: "9.49%",
+      winrate_count: "0.00",
+      event_amount: "0.00"
+    },
+    {
+      id: 10,
+      product: "CQ9",
+      currency: 2,
+      bet_people_count: "623",
+      order_amount: "14556",
+      jackpot_amount: "105",
+      bet_amount: "27,126,985.64",
+      valid_bet_amount: "2,352,464.10",
+      winlose_amount: "9.49%",
+      winrate_count: "0.00",
+      event_amount: "0.00"
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMasterAgentBetReportList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit: total_deposit,
+      total_withdrawal_amount: total_withdrawal_amount,
+      total_entry_exit: total_entry_exit
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id.includes(id))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const GetMasterAgentBetReportList = async (params: Request.GetMasterAgentBetReportList) => {
   const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetMasterAgentBetReportList = [
@@ -337,6 +398,89 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
   const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetBetReportList = [
+    {
+      id: 10,
+      bet_number: "202308125213501011",
+      member_account: "mike16888",
+      bet_date: 1693495184381,
+      end_date: 1693495184381,
+      status: 0,
+      currency: 0,
+      product: "WOW",
+      games: "狂暴野牛",
+      bet_amount: "27,126,985.64",
+      valid_bet_amount: "24,774,521.54",
+      winrate_count: "2,352,464.10",
+      winlose_amount: "9.49%",
+      event_amount: "0.00"
+    },
+    {
+      id: 11,
+      bet_number: "202308125213501011",
+      member_account: "mike16888",
+      bet_date: 1693495184381,
+      end_date: 1693495184381,
+      status: 1,
+      currency: 0,
+      product: "WOW",
+      games: "狂暴野牛",
+      bet_amount: "27,126,985.64",
+      valid_bet_amount: "24,774,521.54",
+      winrate_count: "2,352,464.10",
+      winlose_amount: "9.49%",
+      event_amount: "0.00"
+    },
+    {
+      id: 12,
+      bet_number: "202308125213501011",
+      member_account: "mike16888",
+      bet_date: 1693495184381,
+      end_date: 1693495184381,
+      status: 0,
+      currency: 0,
+      product: "WOW",
+      games: "奧林匹斯之鍊",
+      bet_amount: "27,126,985.64",
+      valid_bet_amount: "24,774,521.54",
+      winrate_count: "2,352,464.10",
+      winlose_amount: "9.49%",
+      event_amount: "0.00"
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetBetReportList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit: total_deposit,
+      total_withdrawal_amount: total_withdrawal_amount,
+      total_entry_exit: total_entry_exit
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id.includes(id))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getAgentBetReportList = async (params: Request.getAgentBetReportList) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+  let fakeList: Response.getAgentBetReportList = [
     {
       id: 10,
       bet_number: "202308125213501011",

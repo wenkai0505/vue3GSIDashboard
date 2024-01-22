@@ -539,7 +539,9 @@ export const routes = [
             path: "/Report/AccountFlowReport",
             component: () => import("pages/Reports/AccountFlowReport.vue"),
             meta: {
-              breadcrumb: [{ name: "帳變明細", i18nKey: "menu.account_flow_report", link: "/Report/AccountFlowReport" }],
+              breadcrumb: [
+                { name: "帳變明細", i18nKey: "menu.account_flow_report", link: "/Report/AccountFlowReport" }
+              ],
               icon: "account_balance_wallet",
               menuShow: ["agent"]
             }
@@ -586,6 +588,15 @@ export const routes = [
               ],
               icon: "attach_money",
               menuShow: ["admin"]
+            }
+          },
+          {
+            path: "/Report/AgentBetReport",
+            component: () => import("pages/Reports/AgentBetReport.vue"),
+            meta: {
+              breadcrumb: [{ name: "代理投注報表", i18nKey: "menu.agent_bet_report", link: "/AgentBetReport" }],
+              icon: "attach_money",
+              menuShow: ["generalAgent"]
             }
           },
           {

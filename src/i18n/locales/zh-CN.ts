@@ -110,7 +110,9 @@ export default {
     "simple": "简",
     "traditional": "繁",
     "promotion_settings": "晉級設置",
-    "template_selection": "版型选择"
+    "template_selection": "版型选择",
+    "deposit_method_settings": "存款方式设置",
+    "withdrawal_method_settings": "取款方式设置"
   },
   "pagination": {
     "page": "页",
@@ -146,6 +148,7 @@ export default {
     "product_bet_report": "产品投注报表",
     "account_flow_report": "帐变明细",
     "master_agent_bet_report": "总代投注报表",
+    "agent_bet_report": "代理投注报表",
     "bet_record_inquiry": "投注记录查询",
     "user_report": "用户报表",
     "day_report": "每日报表",
@@ -240,6 +243,7 @@ export default {
   "query_params": {
     "member_account": "会员帐号",
     "general_agent_account": "总代帐号",
+    "agent_account": "代理帐号",
     "account_flow_type": "帐变类型",
     "status": "启/停用",
     "deposit_status": "存款方式",
@@ -281,7 +285,8 @@ export default {
     "event_time": "活动时间",
     "query_scope": "查询范围",
     "state": "状态",
-    "monitoring_type": "侦查类型"
+    "monitoring_type": "侦查类型",
+    "transaction_number": "交易编号"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -600,7 +605,7 @@ export default {
     "front_end_type": "会员端分类",
     "front_end_display": "前端显示",
     "event_date": "活动日期",
-    "promotion_edit_title": "新增/编辑活动",
+    "promotion_edit_title": "编辑活动",
     "inherit_settings": "沿用设定",
     "front_end_information": "前端资讯",
     "apply_to_other_languages": "套用到其他语系",
