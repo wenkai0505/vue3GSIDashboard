@@ -387,6 +387,8 @@ export type GetPromotionList = BaseRequest & {
   event_time: string
   currency: string[]
   active: number
+  page: number
+  perPage: number
 }
 export type GetMonitoringSettingList = BaseRequest & {
   id: number

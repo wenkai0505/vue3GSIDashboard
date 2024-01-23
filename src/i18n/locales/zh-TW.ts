@@ -126,7 +126,12 @@ export default {
     "edit_withdrawal_method": "編輯取款方式",
     "sure_to_delete_withdrawal_method": "確定刪除此取款方式嗎",
     "template": "版型",
-    "agent_information": "代理資訊"
+    "agent_information": "代理資訊",
+    "allow_skip": "可跳級",
+    "disallow_skip": "不可跳級",
+    "deposit_tag": "入款標籤",
+    "withdraw_tag": "出款標籤",
+    "promote_tag": "優惠標籤"
   },
   "pagination": {
     "page": "頁",
@@ -516,11 +521,11 @@ export default {
     "account_name": "帳戶名稱",
     "frequently_used_accounts": "常用帳號",
     "money_transfer": "銀行轉帳",
-    "electronic_wallet": "電子錢包",
+    "electronic": "電子錢包",
     "virtual_currency": "虛擬貨幣",
     "wallet_address": "錢包位址",
     "verify_information": "驗證資訊",
-    "withdraw_wallet": "取款錢包",
+    "withdraw": "取款錢包",
     "way_to_register": "註冊方式",
     "last_login_ip": "最近登入IP",
     "last_deposit_time": "最後存款時間",
@@ -586,7 +591,7 @@ export default {
     "myr": "令吉",
     "idr": "印尼盾",
     "twd": "新台幣",
-    "electronic_wallet": "電子錢包",
+    "electronic": "電子錢包",
     "apple_pay": "Apple Pay",
     "money_transfer": "銀行轉帳"
   },
@@ -662,7 +667,15 @@ export default {
     "audit_multiple": "稽核倍數",
     "multiple": "倍",
     "block_dispatch_tag_title": "阻擋派發標籤",
-    "bind_membership_level": "綁定會員層級"
+    "bind_membership_level": "綁定會員層級",
+    "deposit_method": "入款方式",
+    "single_deposit_threshold": "單次存款門檻",
+    "siscount_amount_setting": "優惠金額設定",
+    "fixed_amount": "固定金額",
+    "calculated_based_on_magnification": "依倍率計算",
+    "magnification": "倍率",
+    "upper_limit": "上限",
+    "max_input_placeholder": "空白=無上限"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -687,6 +700,23 @@ export default {
     "platinum_vip": "白金VIP",
     "diamond_vip": "鑽石VIP"
   },
+  "bank_card": {
+    "farmers": "農民銀行",
+    "hsbc": "匯豐銀行",
+    "mega": "兆豐銀行",
+    "tcb": "TBC銀行",
+    "rakuten": "樂天銀行",
+    "international": "國際銀行"
+  },
+  "electronic_wallet": {
+    "gc": "GC錢包",
+    "btc": "BTC錢包",
+    "go": "GO錢包",
+    "alipay": "支付寶錢包",
+    "line": "LINE錢包",
+    "tg": "TG錢包",
+    "ul": "UL錢包"
+  },
   "site_operation_type": {
     "in_operation": "營運中",
     "close": "關閉"
@@ -701,5 +731,23 @@ export default {
   "send_type": {
     "auto": "自動",
     "manual": "手動"
+  },
+  "level_up_condition_since": {
+    "from_beginning": "註冊日期累積",
+    "from_current": "指定日期累積"
+  },
+  "protect_level": {
+    "infinity": "無限",
+    "month": "一個月",
+    "week": "一周",
+    "day": "一天"
+  },
+  "block_tag": {
+    "deposit": "禁止入款",
+    "xxxpay": "禁止XXX Pay入款",
+    "tag_a": "標籤A",
+    "tag_b": "標籤B",
+    "tag_c": "標籤C",
+    "tag_d": "標籤D"
   }
 };

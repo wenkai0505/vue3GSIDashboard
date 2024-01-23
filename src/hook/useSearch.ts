@@ -47,7 +47,6 @@ export function useSearch(searchFunction?: any) {
       tableSubTotal.value = res.sub_total
     })
   }
-  console.log(tableData, "tableData 1")
   // 提供不打search 時  仍然能改變 list loading 狀態的窗口
   const changeLoading = (status: boolean) => {
     spinShow.value = status

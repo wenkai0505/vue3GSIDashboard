@@ -1,9 +1,24 @@
 <template>
   <div>
-    <q-input v-model="dateRangeLabel" dense outlined :label="$t(label)">
+    <q-input
+      v-model="dateRangeLabel"
+      dense
+      :outlined="withOutlined"
+      :borderless="withBorderless"
+      :label="$t(label)"
+      @click="openDateTimePicker"
+      ref="inputElement"
+    >
       <template #prepend>
         <q-icon name="event" class="cursor-pointer" />
-        <q-popup-proxy ref="qPopupProxy" cover transition-show="scale" transition-hide="scale">
+        <q-popup-proxy
+          ref="proxyPopup"
+          cover
+          transition-show="scale"
+          transition-hide="scale"
+          @show="isProxyShow = true"
+          @hide="isProxyShow = false"
+        >
           <q-date v-model="dateRange" range mask="YYYY/MM/DD" minimal />
         </q-popup-proxy>
       </template>
@@ -12,8 +27,9 @@
 </template>
 
 <script lang="ts" setup>
-  import { PropType, ref, computed, watchEffect } from "vue"
+  import { PropType, ref, computed, watchEffect, Ref } from "vue"
   import { useCommon } from "@/hook/useCommon"
+  import { QPopupProxy, QInput } from "quasar"
 
   const { genTimeFormat } = useCommon()
 
@@ -39,6 +55,16 @@
       default: (value: { to: string; from: string }) => {
         console.log(`function onUpdateDateTime is not exists.`)
       }
+    },
+    withOutlined: {
+      type: Boolean,
+      required: false,
+      default: true
+    },
+    withBorderless: {
+      type: Boolean,
+      required: false,
+      default: false
     }
   })
 
@@ -56,4 +82,15 @@
       props.onUpdateDateTime(value)
     }
   })
+
+  const inputElement = ref() as Ref<QInput>
+  const proxyPopup = ref() as Ref<QPopupProxy>
+  const isProxyShow = ref(false)
+  const openDateTimePicker = () => {
+    if (!isProxyShow.value) {
+      proxyPopup.value.show()
+    } else {
+      inputElement.value.blur()
+    }
+  }
 </script>

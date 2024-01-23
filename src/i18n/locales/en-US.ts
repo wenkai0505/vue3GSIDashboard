@@ -126,7 +126,12 @@ export default {
     "edit_withdrawal_method": "Edited withdrawal method",
     "sure_to_delete_withdrawal_method": "Are you sure you want to delete this withdrawal method",
     "template": "Template",
-    "agent_information": "Agent information"
+    "agent_information": "Agent information",
+    "allow_skip": "Can skip a level",
+    "disallow_skip": "Cannot skip level",
+    "deposit_tag": "Deposit tag",
+    "withdraw_tag": "Withdrawal tag",
+    "promote_tag": "Promotion tag"
   },
   "pagination": {
     "page": "Page",
@@ -516,11 +521,11 @@ export default {
     "account_name": "Account Name",
     "frequently_used_accounts": "Frequently Used Accounts",
     "money_transfer": "Money Transfer",
-    "electronic_wallet": "Electronic Wallet",
+    "electronic": "Electronic Wallet",
     "virtual_currency": "Virtual Currency",
     "wallet_address": "Wallet Address",
     "verify_information": "Verify Information",
-    "withdraw_wallet": "Withdraw Wallet",
+    "withdraw": "Withdraw Wallet",
     "way_to_register": "Way To Register",
     "last_login_ip": "Last Login ip",
     "last_deposit_time": "Last Deposit Time",
@@ -586,7 +591,7 @@ export default {
     "myr": "MYR",
     "idr": "IDR",
     "twd": "TWD",
-    "electronic_wallet": "Electronic Wallet",
+    "electronic": "Electronic Wallet",
     "apple_pay": "Apple Pay",
     "money_transfer": "Money Transfer"
   },
@@ -662,7 +667,15 @@ export default {
     "audit_multiple": "Audit Multiple",
     "multiple": "Multiple",
     "block_dispatch_tag_title": "Block dispatch tag",
-    "bind_membership_level": "Bind Membership Level"
+    "bind_membership_level": "Bind Membership Level",
+    "deposit_method": "Deposit Ｍethod",
+    "single_deposit_threshold": "Single Deposit Threshold",
+    "siscount_amount_setting": "Discount Amount Setting",
+    "fixed_amount": "Fixed Amount",
+    "calculated_based_on_magnification": "Calculated Based On Magnification",
+    "magnification": "Magnification",
+    "upper_limit": "Upper Limit",
+    "max_input_placeholder": "Blank = No Upper Limit"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -687,6 +700,23 @@ export default {
     "platinum_vip": "Platinum VIP",
     "diamond_vip": "Diamond VIP"
   },
+  "bank_card": {
+    "farmers": "Farmers Bank of China",
+    "hsbc": "HSBC",
+    "mega": "Mega Bank",
+    "tcb": "TCB Bank",
+    "rakuten": "Rakuten Bank",
+    "international": "International Bank"
+  },
+  "electronic_wallet": {
+    "gc": "GC wallet",
+    "btc": "BTC wallet",
+    "go": "GO wallet",
+    "alipay": "Alipay wallet",
+    "line": "LINE wallet",
+    "tg": "TG wallet",
+    "ul": "UL wallet"
+  },
   "site_operation_type": {
     "in_operation": "In Operation",
     "close": "Close"
@@ -701,5 +731,23 @@ export default {
   "send_type": {
     "auto": "Automatic",
     "manual": "Manual"
+  },
+  "level_up_condition_since": {
+    "from_beginning": "Accumulated from registration date",
+    "from_current": "Accumulated from specified date"
+  },
+  "protect_level": {
+    "infinity": "Unlimited",
+    "month": "A month",
+    "week": "A week",
+    "day": "One day"
+  },
+  "block_tag": {
+    "deposit": "Deposit prohibited",
+    "xxxpay": "XXX Pay deposit prohibited",
+    "tag_a": "TagA",
+    "tag_b": "Tag B",
+    "tag_c": "TagC",
+    "tag_d": "TagD"
   }
 };

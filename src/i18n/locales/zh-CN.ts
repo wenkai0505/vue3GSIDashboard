@@ -126,7 +126,12 @@ export default {
     "edit_withdrawal_method": "编辑取款方式",
     "sure_to_delete_withdrawal_method": "确定删除此取款方式吗",
     "template": "版型",
-    "agent_information": "代理资讯"
+    "agent_information": "代理资讯",
+    "allow_skip": "可跳级",
+    "disallow_skip": "不可跳级",
+    "deposit_tag": "入款标签",
+    "withdraw_tag": "出款标签",
+    "promote_tag": "优惠标签"
   },
   "pagination": {
     "page": "页",
@@ -516,11 +521,11 @@ export default {
     "account_name": "帐户名称",
     "frequently_used_accounts": "常用帐号",
     "money_transfer": "银行转帐",
-    "electronic_wallet": "电子钱包",
+    "electronic": "电子钱包",
     "virtual_currency": "虚拟货币",
     "wallet_address": "钱包位址",
     "verify_information": "验证资讯",
-    "withdraw_wallet": "取款钱包",
+    "withdraw": "取款钱包",
     "way_to_register": "注册方式",
     "last_login_ip": "最近登入IP",
     "last_deposit_time": "最后存款时间",
@@ -586,7 +591,7 @@ export default {
     "myr": "令吉",
     "idr": "印尼盾",
     "twd": "新台币",
-    "electronic_wallet": "电子钱包",
+    "electronic": "电子钱包",
     "apple_pay": "Apple Pay",
     "money_transfer": "银行转帐"
   },
@@ -662,7 +667,15 @@ export default {
     "audit_multiple": "稽核倍数",
     "multiple": "倍",
     "block_dispatch_tag_title": "阻挡派发标签",
-    "bind_membership_level": "绑定会员层级"
+    "bind_membership_level": "绑定会员层级",
+    "deposit_method": "入款方式",
+    "single_deposit_threshold": "单次存款门槛",
+    "siscount_amount_setting": "优惠金额设定",
+    "fixed_amount": "固定金额",
+    "calculated_based_on_magnification": "依倍率计算",
+    "magnification": "倍率",
+    "upper_limit": "上限",
+    "max_input_placeholder": "空白=无上限"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -687,6 +700,23 @@ export default {
     "platinum_vip": "白金VIP",
     "diamond_vip": "钻石VIP"
   },
+  "bank_card": {
+    "farmers": "农民银行",
+    "hsbc": "汇丰银行",
+    "mega": "兆丰银行",
+    "tcb": "TBC银行",
+    "rakuten": "乐天银行",
+    "international": "国际银行"
+  },
+  "electronic_wallet": {
+    "gc": "GC钱包",
+    "btc": "BTC钱包",
+    "go": "GO钱包",
+    "alipay": "支付宝钱包",
+    "line": "LINE钱包",
+    "tg": "TG钱包",
+    "ul": "UL钱包"
+  },
   "site_operation_type": {
     "in_operation": "营运中",
     "close": "关闭"
@@ -701,5 +731,23 @@ export default {
   "send_type": {
     "auto": "自动",
     "manual": "手动"
+  },
+  "level_up_condition_since": {
+    "from_beginning": "注册日期累积",
+    "from_current": "指定日期累积"
+  },
+  "protect_level": {
+    "infinity": "无限",
+    "month": "一个月",
+    "week": "一周",
+    "day": "一天"
+  },
+  "block_tag": {
+    "deposit": "禁止入款",
+    "xxxpay": "禁止XXX Pay入款",
+    "tag_a": "标签A",
+    "tag_b": "标签B",
+    "tag_c": "标签C",
+    "tag_d": "标签D"
   }
 };

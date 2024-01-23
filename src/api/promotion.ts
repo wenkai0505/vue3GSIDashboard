@@ -5,9 +5,8 @@ import * as fakeData from "@/api/fakeData/promotion"
 import { ERROR_CODE } from "@/utils/constants"
 
 export const getPromotionList = async (params: Request.GetPromotionList) => {
-  const { id, page, perPage } = params
+  const { id, page = 1, perPage = 10 } = params
   let fakeList: Response.GetPromotionList = fakeData.promotionList
-
   const fakeRes: Response.BaseResponse<Response.GetPromotionList> = {
     code: 0,
     message: "",

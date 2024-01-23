@@ -380,7 +380,7 @@ export const routes = [
                 path: "Edit/:id",
                 name: "PromotionSettingEdit",
                 components: {
-                  layout: () => import("layouts/Edit/Index.vue"),
+                  layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/Promotion/PromotionSetting/Edit.vue")
                 },
                 meta: {}
