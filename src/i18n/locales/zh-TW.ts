@@ -10,11 +10,11 @@ export default {
     "all": "全部",
     "normal_deposit": "一般入款",
     "fast_deposit": "快速入款",
-    "bet_flow_status": "下注",
-    "commission_flow_status": "佣金",
-    "deposit_flow_status": "存款",
-    "withdrawal_flow_status": "出款",
-    "payout_flow_status": "派彩",
+    "bet_flow_type": "下注",
+    "commission_flow_type": "佣金",
+    "deposit_flow_type": "存款",
+    "withdrawal_flow_type": "出款",
+    "payout_flow_type": "派彩",
     "enable": "啟用",
     "disable": "停用",
     "frozen": "凍結",
@@ -102,7 +102,30 @@ export default {
     "country_code": "國碼",
     "verified": "已驗證",
     "current_balance": "當前餘額",
-    "step_num": "步驟 {num}"
+    "step_num": "步驟 {num}",
+    "english": "英",
+    "thai": "泰",
+    "india": "印",
+    "vietnam": "越",
+    "simple": "簡",
+    "traditional": "繁",
+    "promotion_settings": "晉級設置",
+    "template_selection": "版型選擇",
+    "deposit_method_settings": "存款方式設置",
+    "withdrawal_method_settings": "取款方式設置",
+    "mobile": "手機版",
+    "desktop": "電腦版",
+    "please_enter_content": "請輸入內容",
+    "withdrawal_method": "取款方式設置",
+    "bank": "銀行",
+    "sub_bank": "分行",
+    "card_number": "卡號",
+    "currency": "幣別",
+    "account_name": "帳號名稱",
+    "add_withdrawal_method": "新增取款方式",
+    "edit_withdrawal_method": "編輯取款方式",
+    "sure_to_delete_withdrawal_method": "確定刪除此取款方式嗎",
+    "template": "版型"
   },
   "pagination": {
     "page": "頁",
@@ -123,21 +146,23 @@ export default {
     "backoffice_account": "後台賬號",
     "permission_setting": "權限設定",
     "user_action_log": "操作記錄",
-    "product": "產品",
+    "product": "產品管理",
     "product_switch": "產品開關",
     "game_entrance_settings": "遊戲入口設置",
     "product_maintenance_settings": "產品維護設置",
     "general_agency_management": "總代管理",
     "agency_operations_management": "代理營運管理",
+    "agency_management": "代理管理",
     "cash_flow": "金流管理",
     "announcement_management": "公告管理",
-    "report": "報表",
+    "report": "統計報表",
     "cash_report": "現金報表",
     "deposit_record_inquiry": "存款記錄查詢",
     "withdrawal_record_inquiry": "出款記錄查詢",
     "product_bet_report": "產品投注報表",
     "account_flow_report": "帳變明細",
     "master_agent_bet_report": "總代投注報表",
+    "agent_bet_report": "代理投注報表",
     "bet_record_inquiry": "投注記錄查詢",
     "user_report": "用戶報表",
     "day_report": "每日報表",
@@ -157,7 +182,7 @@ export default {
     "commission_management": "佣金管理",
     "commission_setup": "佣金設定",
     "commission_detail": "佣金明細",
-    "promotion": "優惠活動",
+    "promotion": "優惠管理",
     "promotion_setting": "優惠設定",
     "promotion_review": "優惠審核",
     "message_center": "訊息中心",
@@ -172,7 +197,9 @@ export default {
     "private_message": "會員站內信",
     "operation_report": "操作日誌",
     "private_remark": "內部備註",
-    "member_withdrawal_settings": "取款設定"
+    "member_withdrawal_settings": "取款設定",
+    "system_settings": "系統設定",
+    "template_settings": "版型設定"
   },
   "btn": {
     "query": "篩選",
@@ -215,26 +242,34 @@ export default {
     "verify": "驗證",
     "prev_step": "上一步",
     "next_step": "下一步",
-    "submit": "送出"
+    "submit": "送出",
+    "details": "明細"
   },
   "step_label": {
     "add_level": "新增層級",
     "level_up_setting": "晉級、取款設定",
-    "withdraw_deposit_setting": "存款、出款方式設置"
+    "withdraw_deposit_setting": "存款、出款方式設置",
+    "add_new_member": "新增會員帳號",
+    "member_tag": "會員標籤",
+    "finish": "完成"
   },
   "step_tip": {
     "input_level_info": "設定層級基本資料",
     "set_level_up_condition": "設定晉級、取款條件",
-    "choose_withdraw_deposit_way": "選擇此層級可使用的出入款方式"
+    "choose_withdraw_deposit_way": "選擇此層級可使用的出入款方式",
+    "member_information_settings": "會員基本資訊設置",
+    "check_the_membership_tab": "勾選會員標籤",
+    "added_successfully": "做得好!新增成功!"
   },
-  "language": {
-    "en_US": "英",
-    "zh_CN": "簡",
-    "zh_TW": "繁"
+  "step_input_tip": {
+    "account": "請輸入ID,小寫英數4字內",
+    "password": "請輸入6-12英數混和字元"
   },
   "query_params": {
     "member_account": "會員帳號",
     "general_agent_account": "總代帳號",
+    "agent_account": "代理帳號",
+    "account_flow_type": "帳變類型",
     "status": "啟/停用",
     "deposit_status": "存款方式",
     "withdraw_status": "取款方式",
@@ -275,10 +310,18 @@ export default {
     "event_time": "活動時間",
     "query_scope": "查詢範圍",
     "state": "狀態",
-    "monitoring_type": "偵查類型"
+    "monitoring_type": "偵查類型",
+    "transaction_number": "交易編號"
   },
   "table_header": {
     "member_account": "會員帳號",
+    "account_flow_number": "帳變編號",
+    "account_flow_time": "帳變時間",
+    "account_flow_type": "帳變類型",
+    "account_flow_object": "帳變對象",
+    "amount": "金額",
+    "account_flow_before_amount": "帳變前金額",
+    "account_flow_after_amount": "帳變後金額",
     "recommender": "推薦人",
     "new_rigister": "新註冊",
     "active_player": "活躍玩家",
@@ -479,12 +522,26 @@ export default {
     "last_login_ip": "最近登入IP",
     "last_deposit_time": "最後存款時間",
     "last_withdrawal_time": "最後出款時間",
-    "referral_code": "推薦代碼"
+    "referral_code": "推薦代碼",
+    "bank_card": "銀行卡",
+    "withdrawal_settings": "取款設置",
+    "deposit_settings": "存款設置",
+    "third_party_payment": "第三方支付",
+    "audit_ratio": "稽核倍率",
+    "deposit_fee": "存款手續費",
+    "failure_to_meet_fees": "未達稽核行政費",
+    "withdrawal_fee": "取款手續費",
+    "deposit_and_withdrawal_number": "存/取款編號",
+    "motion": "動作",
+    "total_deposit": "存款總額",
+    "auditors": "審核人員"
   },
   "message": {
     "success": "成功",
     "edit_success": "修改成功",
-    "add_success": "新增成功"
+    "add_success": "新增成功",
+    "delete_success": "刪除成功",
+    "apply_success": "套用成功"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -523,6 +580,7 @@ export default {
     "sgd": "新加坡幣",
     "myr": "令吉",
     "idr": "印尼盾",
+    "twd": "新台幣",
     "electronic_wallet": "電子錢包",
     "apple_pay": "Apple Pay",
     "money_transfer": "銀行轉帳"
@@ -571,11 +629,15 @@ export default {
     "distributed": "已派發",
     "not_distributed": "未派發"
   },
+  "front_end_reward_type": {
+    "deposit_reward": "儲值獎勵",
+    "customize_reward": "自訂獎勵"
+  },
   "edit_form": {
     "front_end_type": "會員端分類",
     "front_end_display": "前端顯示",
     "event_date": "活動日期",
-    "promotion_edit_title": "新增/編輯活動",
+    "promotion_edit_title": "編輯活動",
     "inherit_settings": "沿用設定",
     "front_end_information": "前端資訊",
     "apply_to_other_languages": "套用到其他語系",

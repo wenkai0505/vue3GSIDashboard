@@ -10,11 +10,11 @@ export default {
     "all": "All",
     "normal_deposit": "General deposit",
     "fast_deposit": "Quick deposit",
-    "bet_flow_status": "Bet",
-    "commission_flow_status": "Commission",
-    "deposit_flow_status": "Deposit",
-    "withdrawal_flow_status": "Withdrawal",
-    "payout_flow_status": "Payout",
+    "bet_flow_type": "Bet",
+    "commission_flow_type": "Commission",
+    "deposit_flow_type": "Deposit",
+    "withdrawal_flow_type": "Withdrawal",
+    "payout_flow_type": "Payout",
     "enable": "Enable",
     "disable": "Disable",
     "frozen": "Frozen",
@@ -102,7 +102,30 @@ export default {
     "country_code": "Country Code",
     "verified": "Verified",
     "current_balance": "Current Balance",
-    "step_num": "Step {num}"
+    "step_num": "Step {num}",
+    "english": "English",
+    "thai": "Thai",
+    "india": "India",
+    "vietnam": "Vietnam",
+    "simple": "Simple",
+    "traditional": "Traditional",
+    "promotion_settings": "Promotion Settings",
+    "template_selection": "Template Selection",
+    "deposit_method_settings": "Deposit Method Settings",
+    "withdrawal_method_settings": "Withdrawal Method Settings",
+    "mobile": "Mobile",
+    "desktop": "Desktop",
+    "please_enter_content": "Please Enter Content",
+    "withdrawal_method": "Withdrawal Method",
+    "bank": "Bank",
+    "sub_bank": "Branch",
+    "card_number": "Card number",
+    "currency": "Currency",
+    "account_name": "Name",
+    "add_withdrawal_method": "Added withdrawal method",
+    "edit_withdrawal_method": "Edited withdrawal method",
+    "sure_to_delete_withdrawal_method": "Are you sure you want to delete this withdrawal method",
+    "template": "Template"
   },
   "pagination": {
     "page": "Page",
@@ -129,6 +152,7 @@ export default {
     "product_maintenance_settings": "Product Maintenance Settings",
     "general_agency_management": "General Agency Management",
     "agency_operations_management": "Agency Operations Management",
+    "agency_management": "Agency Management",
     "cash_flow": "Cash Flow",
     "announcement_management": "Announcement Management",
     "report": "Report",
@@ -138,6 +162,7 @@ export default {
     "product_bet_report": "Product Bet Report",
     "account_flow_report": "Account Flow Report",
     "master_agent_bet_report": "Master Agent Bet Report",
+    "agent_bet_report": "Agent Bet Report",
     "bet_record_inquiry": "Bet Record Inquiry",
     "user_report": "User Report",
     "day_report": "Day Report",
@@ -172,7 +197,9 @@ export default {
     "private_message": "Member site message",
     "operation_report": "Operation log",
     "private_remark": "Internal remarks",
-    "member_withdrawal_settings": "Member Withdrawal Settings"
+    "member_withdrawal_settings": "Member Withdrawal Settings",
+    "system_settings": "System Settings",
+    "template_settings": "Template Settings"
   },
   "btn": {
     "query": "params",
@@ -215,26 +242,34 @@ export default {
     "verify": "Verify",
     "prev_step": "Previous",
     "next_step": "Next",
-    "submit": "Submit"
+    "submit": "Submit",
+    "details": "Details"
   },
   "step_label": {
     "add_level": "Add level",
     "level_up_setting": "Promotion and withdrawal settings",
-    "withdraw_deposit_setting": "Deposit and withdrawal method settings"
+    "withdraw_deposit_setting": "Deposit and withdrawal method settings",
+    "add_new_member": "Add New Member Account",
+    "member_tag": "Member Tag",
+    "finish": "Finish"
   },
   "step_tip": {
     "input_level_info": "Set basic level information",
     "set_level_up_condition": "Set promotion and withdrawal conditions",
-    "choose_withdraw_deposit_way": "Select the deposit and withdrawal methods available at this level"
+    "choose_withdraw_deposit_way": "Select the deposit and withdrawal methods available at this level",
+    "member_information_settings": "Member basic information settings",
+    "check_the_membership_tab": "Check the membership tab",
+    "added_successfully": "Well done! Added successfully!"
   },
-  "language": {
-    "en_US": "English",
-    "zh_CN": "Simplified Chinese",
-    "zh_TW": "Traditional Chinese"
+  "step_input_tip": {
+    "account": "Please enter your ID, within 4 characters in lowercase letters",
+    "password": "Please enter 6-12 alphanumeric characters"
   },
   "query_params": {
     "member_account": "Member account",
     "general_agent_account": "General agent account",
+    "agent_account": "Agent Account",
+    "account_flow_type": "Account Flow Type",
     "status": "Enable/Disable",
     "deposit_status": "Deposit status",
     "withdraw_status": "Withdraw status",
@@ -275,10 +310,18 @@ export default {
     "event_time": "Event Time",
     "query_scope": "Query Scope",
     "state": "Status",
-    "monitoring_type": "Monitoring Type"
+    "monitoring_type": "Monitoring Type",
+    "transaction_number": "Transaction Number"
   },
   "table_header": {
     "member_account": "Member Account",
+    "account_flow_number": "Account Flow Number",
+    "account_flow_time": "Account Flow Time",
+    "account_flow_type": "Account Flow Type",
+    "account_flow_object": "Account Flow Object",
+    "amount": "Amount",
+    "account_flow_before_amount": "Account Flow Before Amount",
+    "account_flow_after_amount": "Account Flow After Amount",
     "recommender": "recommender",
     "new_rigister": "New Rigister",
     "active_player": "Active Player",
@@ -479,12 +522,26 @@ export default {
     "last_login_ip": "Last Login ip",
     "last_deposit_time": "Last Deposit Time",
     "last_withdrawal_time": "Last Withdrawal Time",
-    "referral_code": "Referral Code"
+    "referral_code": "Referral Code",
+    "bank_card": "Bank Card",
+    "withdrawal_settings": "Withdrawal Settings",
+    "deposit_settings": "Deposit Settings",
+    "third_party_payment": "Third Party Payment",
+    "audit_ratio": "Audit Ratio",
+    "deposit_fee": "Deposit Fee",
+    "failure_to_meet_fees": "Failure To Meet Fees",
+    "withdrawal_fee": "Withdrawal Fee",
+    "deposit_and_withdrawal_number": "Deposit And Withdrawal Number",
+    "motion": "Motion",
+    "total_deposit": "Total Deposit",
+    "auditors": "Auditors"
   },
   "message": {
     "success": "Success",
     "edit_success": "Edit success",
-    "add_success": "Added success"
+    "add_success": "Added success",
+    "delete_success": "Deleted success",
+    "apply_success": "Apply Success"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -523,6 +580,7 @@ export default {
     "sgd": "SGD",
     "myr": "MYR",
     "idr": "IDR",
+    "twd": "TWD",
     "electronic_wallet": "Electronic Wallet",
     "apple_pay": "Apple Pay",
     "money_transfer": "Money Transfer"
@@ -571,11 +629,15 @@ export default {
     "distributed": "Distributed",
     "not_distributed": "Not Distributed"
   },
+  "front_end_reward_type": {
+    "deposit_reward": "Deposit Reward",
+    "customize_reward": "Customize Rreward"
+  },
   "edit_form": {
     "front_end_type": "Front End Type",
     "front_end_display": "Front End Display",
-    "event_date": "Event date",
-    "promotion_edit_title": "Add / Edit event",
+    "event_date": "Event Date",
+    "promotion_edit_title": "Edit Event",
     "inherit_settings": "Inherit Settings",
     "front_end_information": "Front End Information",
     "apply_to_other_languages": "Apply To Other Languages",
