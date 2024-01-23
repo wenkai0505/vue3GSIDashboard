@@ -130,6 +130,15 @@ export const routes = [
                 meta: {}
               },
               {
+                path: "AddMemberSetting",
+                name: "AddMemberSetting",
+                component: () => import("pages/MemberManagement/MemberList/Settings/Add/Index.vue"),
+                meta: {
+                  backRouteName: "MemberList",
+                  disableTabs: true
+                }
+              },
+              {
                 path: "Edit/:id",
                 name: "MemberListEdit",
                 components: {

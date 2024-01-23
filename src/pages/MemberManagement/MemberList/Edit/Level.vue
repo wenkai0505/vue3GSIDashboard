@@ -18,62 +18,62 @@
               <q-tab-panel name="english" class="q-flex">
                 <div style="width: 16%" class="q-mr-lg">
                   <span class="label"></span>
-                  <q-input outlined v-model="formData.title" disable />
+                  <q-input v-model="formData.title" outlined disable />
                 </div>
                 <div style="width: 40%">
                   <span class="label">{{ $t("table_header.remark") }}</span>
-                  <q-input outlined v-model="formData.remark" disable />
+                  <q-input v-model="formData.remark" outlined disable />
                 </div>
               </q-tab-panel>
 
               <q-tab-panel name="thai" class="q-flex">
                 <div style="width: 16%" class="q-mr-lg">
                   <span class="label"></span>
-                  <q-input outlined v-model="formData.title" disable />
+                  <q-input v-model="formData.title" outlined disable />
                 </div>
                 <div style="width: 40%">
                   <span class="label">{{ $t("table_header.remark") }}</span>
-                  <q-input outlined v-model="formData.remark" disable />
+                  <q-input v-model="formData.remark" outlined disable />
                 </div>
               </q-tab-panel>
               <q-tab-panel name="india" class="q-flex">
                 <div style="width: 16%" class="q-mr-lg">
                   <span class="label"></span>
-                  <q-input outlined v-model="formData.title" disable />
+                  <q-input v-model="formData.title" outlined disable />
                 </div>
                 <div style="width: 40%">
                   <span class="label">{{ $t("table_header.remark") }}</span>
-                  <q-input outlined v-model="formData.remark" disable />
+                  <q-input v-model="formData.remark" outlined disable />
                 </div>
               </q-tab-panel>
               <q-tab-panel name="vietnam" class="q-flex">
                 <div style="width: 16%" class="q-mr-lg">
                   <span class="label"></span>
-                  <q-input outlined v-model="formData.title" disable />
+                  <q-input v-model="formData.title" outlined disable />
                 </div>
                 <div style="width: 40%">
                   <span class="label">{{ $t("table_header.remark") }}</span>
-                  <q-input outlined v-model="formData.remark" disable />
+                  <q-input v-model="formData.remark" outlined disable />
                 </div>
               </q-tab-panel>
               <q-tab-panel name="simple" class="q-flex">
                 <div style="width: 16%" class="q-mr-lg">
                   <span class="label"></span>
-                  <q-input outlined v-model="formData.title" disable />
+                  <q-input v-model="formData.title" outlined disable />
                 </div>
                 <div style="width: 40%">
                   <span class="label">{{ $t("table_header.remark") }}</span>
-                  <q-input outlined v-model="formData.remark" disable />
+                  <q-input v-model="formData.remark" outlined disable />
                 </div>
               </q-tab-panel>
               <q-tab-panel name="traditional" class="q-flex">
                 <div style="width: 16%" class="q-mr-lg">
                   <span class="label"></span>
-                  <q-input outlined v-model="formData.title" disable />
+                  <q-input v-model="formData.title" outlined disable />
                 </div>
                 <div style="width: 40%">
                   <span class="label">{{ $t("table_header.remark") }}</span>
-                  <q-input outlined v-model="formData.remark" disable />
+                  <q-input v-model="formData.remark" outlined disable />
                 </div>
               </q-tab-panel>
             </q-tab-panels>
@@ -98,7 +98,7 @@
               row-key="id"
               class="no-hover no-box-shadow"
             >
-              <template v-slot:header="props">
+              <template #header="props">
                 <q-th key="currency" :props="props" width="10%">
                   <div class="title2">{{ props.cols[0].label }}</div>
                 </q-th>
@@ -157,7 +157,7 @@
               row-key="id"
               class="no-hover no-box-shadow"
             >
-              <template v-slot:header="props">
+              <template #header="props">
                 <q-th key="currency" :props="props" width="10%">
                   <div class="title2">{{ props.cols[0].label }}</div>
                 </q-th>
@@ -220,7 +220,7 @@
               row-key="id"
               class="no-hover no-box-shadow"
             >
-              <template v-slot:header="props">
+              <template #header="props">
                 <q-th key="currency" :props="props" width="5%">
                   <div class="title2">{{ props.cols[0].label }}</div>
                 </q-th>
@@ -305,7 +305,47 @@
           </div>
         </div>
       </q-card-section>
-
+      <q-card-section>
+        <q-separator />
+      </q-card-section>
+      <q-card-section class="q-pb-xs">
+        <div class="text-h6 text-bold">{{ $t("common.deposit_method_settings") }}</div>
+      </q-card-section>
+      <q-card-section class="q-pt-xs">
+        <div v-for="(item, index) in depositTag" :key="index" class="row q-col-gutter-md">
+          <div class="col-12">
+            <q-checkbox v-model="item.check" :label="$t(`table_header.${item.title}`)" color="main-color" />
+          </div>
+          <div class="col-12 q-pt-xs q-pb-xs q-flex">
+            <div v-for="(children, menuIndex) in item.children" :key="menuIndex" class="q-mr-lg">
+              <q-checkbox
+                v-model="children.check"
+                :label="$t(`table_header.${children.name}`) + menuIndex"
+                color="main-color"
+              />
+            </div>
+          </div>
+        </div>
+      </q-card-section>
+      <q-card-section class="q-pb-xs">
+        <div class="text-h6 text-bold">{{ $t("common.withdrawal_method_settings") }}</div>
+      </q-card-section>
+      <q-card-section class="q-pt-xs">
+        <div v-for="(item, index) in withdrawTag" :key="index" class="row q-col-gutter-md">
+          <div class="col-12">
+            <q-checkbox v-model="item.check" :label="$t(`table_header.${item.title}`)" color="main-color" />
+          </div>
+          <div class="col-12 q-pt-xs q-pb-xs q-flex">
+            <div v-for="(children, menuIndex) in item.children" :key="menuIndex" class="q-mr-lg">
+              <q-checkbox
+                v-model="children.check"
+                :label="$t(`table_header.${children.name}`) + menuIndex"
+                color="main-color"
+              />
+            </div>
+          </div>
+        </div>
+      </q-card-section>
       <q-card-actions class="q-py-md" align="center">
         <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
           {{ $t("btn.cancel") }}
@@ -502,32 +542,61 @@
       value: 1
     }
   ])
-  const memberTag = reactive([
+  const depositTag = reactive([
     {
       title: "electronic_wallet",
       check: false,
       children: [
-        { name: "tag", check: false },
-        { name: "tag", check: false },
-        { name: "tag", check: false }
+        { name: "bank", check: false },
+        { name: "bank", check: false },
+        { name: "bank", check: false }
       ]
     },
     {
       title: "bank_card",
       check: false,
       children: [
-        { name: "tag", check: false },
-        { name: "tag", check: false },
-        { name: "tag", check: false }
+        { name: "bank", check: false },
+        { name: "bank", check: false },
+        { name: "bank", check: false }
       ]
     },
     {
       title: "third_party_payment",
       check: false,
       children: [
-        { name: "tag", check: false },
-        { name: "tag", check: false },
-        { name: "tag", check: false }
+        { name: "bank", check: false },
+        { name: "bank", check: false },
+        { name: "bank", check: false }
+      ]
+    }
+  ])
+  const withdrawTag = reactive([
+    {
+      title: "electronic_wallet",
+      check: false,
+      children: [
+        { name: "bank", check: false },
+        { name: "bank", check: false },
+        { name: "bank", check: false }
+      ]
+    },
+    {
+      title: "bank_card",
+      check: false,
+      children: [
+        { name: "bank", check: false },
+        { name: "bank", check: false },
+        { name: "bank", check: false }
+      ]
+    },
+    {
+      title: "third_party_payment",
+      check: false,
+      children: [
+        { name: "bank", check: false },
+        { name: "bank", check: false },
+        { name: "bank", check: false }
       ]
     }
   ])
@@ -690,10 +759,10 @@
   .q-tab-panel {
     padding: 0 0 0 0;
   }
-
   /*輸入框相關*/
   ::v-deep(.q-field--outlined .q-field__control) {
     border-radius: 7px;
+    height: 36px;
   }
 
   ::v-deep(.q-field--outlined .q-field__control:before) {
@@ -710,12 +779,6 @@
     background-color: rgba(194, 194, 202, 0.3);
   }
 
-  /*輸入框相關 end*/
-
-  /* .q-field--outlined .q-field__control:hover:before {
-    border: none !important;
-    box-shadow: 0px 6px 12px #4a54605f;
-  }*/
   .multiTable {
     .no-hover .q-td:hover,
     .no-hover .q-tr:hover {
