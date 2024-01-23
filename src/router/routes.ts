@@ -521,7 +521,7 @@ export const routes = [
               link: "/AgencyOperationsManagement"
             }
           ],
-          icon: "manage_accounts",
+          icon: "proxy manage",
           menuShow: ["admin", "agent", "generalAgent"]
         },
         children: [
@@ -623,7 +623,7 @@ export const routes = [
         component: () => import("pages/CashFlow/CashFlow.vue"),
         meta: {
           breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
-          icon: "payments",
+          icon: "money",
           menuShow: ["admin", "agent", "generalAgent"]
         }
       },
@@ -632,7 +632,7 @@ export const routes = [
         component: () => import("pages/Announcement/index.vue"),
         meta: {
           breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/Announcement" }],
-          icon: "campaign",
+          icon: "announcement",
           menuShow: ["admin", "agent", "generalAgent"]
         }
       },
