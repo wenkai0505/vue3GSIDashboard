@@ -106,7 +106,7 @@
         <div class="text-h6 text-bold">{{ $t("table_header.member_tag") }}</div>
       </q-card-section>
       <q-card-section class="q-pt-xs">
-        <div class="row q-col-gutter-md" v-for="(item, index) in memberTag" :key="index">
+        <div v-for="(item, index) in memberTag" :key="index" class="row q-col-gutter-md">
           <div class="col-12">
             <q-checkbox v-model="item.check" :label="$t(`member_tag_type.${item.title}`)" color="main-color" />
           </div>
@@ -138,8 +138,8 @@
             />
           </div>
           <div class="col-3">
-            <q-input filled v-model="formatBirthDay">
-              <template v-slot:prepend>
+            <q-input v-model="formatBirthDay" filled>
+              <template #prepend>
                 <q-icon name="event" class="cursor-pointer">
                   <q-popup-proxy cover transition-show="scale" transition-hide="scale">
                     <q-date v-model="formatBirthDay" mask="YYYY-MM-DD">
@@ -154,35 +154,35 @@
           </div>
           <div class="col-3">
             <q-select
+              v-model="formData.gender"
               :label="$t('table_header.gender')"
               outlined
               stack-label
-              v-model="formData.gender"
               :options="genderList"
               map-options
             />
           </div>
           <div class="col-4 q-flex">
             <q-select
+              v-model="formData.countryCode"
               :label="$t('common.country_code')"
               outlined
               stack-label
-              v-model="formData.countryCode"
               :options="countryCode"
               style="width: 28%"
               class="q-mr-xs"
             />
 
             <q-input
-              bottom-slots
               v-model="formData.phone"
+              bottom-slots
               outlined
               stack-label
               :label="$t('table_header.phone_number')"
               style="width: 50%"
               class="q-mr-xs"
             >
-              <template v-slot:append>
+              <template #append>
                 <span class="verified">{{ $t("common.verified") }}</span>
               </template>
             </q-input>
@@ -193,15 +193,15 @@
           </div>
           <div class="col-4 q-flex">
             <q-input
-              bottom-slots
               v-model="formData.email"
+              bottom-slots
               outlined
               stack-label
               :label="$t('table_header.email')"
               style="width: 80%"
               class="q-mr-xs"
             >
-              <template v-slot:append>
+              <template #append>
                 <span class="verified">{{ $t("common.verified") }}</span>
               </template>
             </q-input>

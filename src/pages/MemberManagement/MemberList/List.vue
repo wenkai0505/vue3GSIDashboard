@@ -195,7 +195,6 @@
   const { isOpen } = useDialog()
   const router = useRouter()
   const onAction = (row: MemberItem) => {
-    console.log(row)
     router.push({
       name: "MemberListEdit",
       params: {
@@ -205,6 +204,8 @@
   }
 
   function onAdd() {
-    isOpen.value = true
+    router.push({
+      name: "AddMemberSetting"
+    })
   }
 </script>
