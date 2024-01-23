@@ -344,28 +344,6 @@ export const routes = [
         ]
       },
       {
-        path: "/SystemSettings",
-        redirect: "/SystemSettings/TemplateSettings",
-        meta: {
-          breadcrumb: [{ name: "系統設定", i18nKey: "menu.system_settings", link: "/" }],
-          icon: "settings",
-          menuShow: ["admin", "agent", "generalAgent"]
-        },
-        children: [
-          {
-            path: "/SystemSettings/TemplateSettings",
-            component: () => import("pages/SystemSettings/TemplateSettings/TemplateSettings.vue"),
-            meta: {
-              breadcrumb: [
-                { name: "版型設定", i18nKey: "menu.template_settings", link: "/SystemSettings/TemplateSettings" }
-              ],
-              icon: "toggle_on",
-              menuShow: ["admin", "agent", "generalAgent"]
-            }
-          }
-        ]
-      },
-      {
         path: "/Promotion",
         redirect: "/Promotion/Setting",
         meta: {
@@ -407,6 +385,28 @@ export const routes = [
               breadcrumb: [{ name: "優惠審核", i18nKey: "menu.promotion_review", link: "/" }],
               icon: "article",
               menuShow: ["agent"]
+            }
+          }
+        ]
+      },
+      {
+        path: "/SystemSettings",
+        redirect: "/SystemSettings/TemplateSettings",
+        meta: {
+          breadcrumb: [{ name: "系統設定", i18nKey: "menu.system_settings", link: "/" }],
+          icon: "system",
+          menuShow: ["admin", "agent", "generalAgent"]
+        },
+        children: [
+          {
+            path: "/SystemSettings/TemplateSettings",
+            component: () => import("pages/SystemSettings/TemplateSettings/TemplateSettings.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "版型設定", i18nKey: "menu.template_settings", link: "/SystemSettings/TemplateSettings" }
+              ],
+              icon: "toggle_on",
+              menuShow: ["admin", "agent", "generalAgent"]
             }
           }
         ]
