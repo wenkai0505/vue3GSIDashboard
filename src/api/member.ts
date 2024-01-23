@@ -748,3 +748,98 @@ export const getMemberTransactionReport = async (params: Request.GetMemberTransa
   fakeRes.data = fakeList.slice(startCount, endCount)
   return await fakeRes
 }
+
+export const getMemberBettingReport = async (params: Request.GetMemberBettingReport) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+  let fakeList: Response.GetMemberBettingReport = [
+    {
+      id: 10,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 2,
+      currency: 1,
+      product: "電子錢包",
+      game: "奧林匹斯之鍊",
+      bet_amount: 162761913.84,
+      validate_bet: 300.64,
+      winlose: 14114784.6,
+      winrate_count: "9.49%",
+      event_amount: 0
+    },
+    {
+      id: 11,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 2,
+      currency: 1,
+      product: "電子錢包",
+      game: "奧林匹斯之鍊",
+      bet_amount: 162761913.84,
+      validate_bet: 300.64,
+      winlose: 14114784.6,
+      winrate_count: "9.49%",
+      event_amount: 0
+    },
+    {
+      id: 12,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 2,
+      currency: 1,
+      product: "電子錢包",
+      game: "奧林匹斯之鍊",
+      bet_amount: 162761913.84,
+      validate_bet: 300.64,
+      winlose: 14114784.6,
+      winrate_count: "9.49%",
+      event_amount: 0
+    },
+    {
+      id: 13,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 2,
+      currency: 1,
+      product: "電子錢包",
+      game: "奧林匹斯之鍊",
+      bet_amount: 162761913.84,
+      validate_bet: 300.64,
+      winlose: 14114784.6,
+      winrate_count: "9.49%",
+      event_amount: 0
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberTransactionReport> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit: 1537.44,
+      total_withdrawal_amount: 1537.44,
+      total_entry_exit: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}

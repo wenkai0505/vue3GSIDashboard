@@ -125,7 +125,8 @@ export default {
     "add_withdrawal_method": "新增取款方式",
     "edit_withdrawal_method": "編輯取款方式",
     "sure_to_delete_withdrawal_method": "確定刪除此取款方式嗎",
-    "template": "版型"
+    "template": "版型",
+    "agent_information": "代理資訊"
   },
   "pagination": {
     "page": "頁",
@@ -311,7 +312,9 @@ export default {
     "query_scope": "查詢範圍",
     "state": "狀態",
     "monitoring_type": "偵查類型",
-    "transaction_number": "交易編號"
+    "transaction_number": "交易編號",
+    "site_operation": "站點營運",
+    "agent_name": "代理名稱"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -534,7 +537,9 @@ export default {
     "deposit_and_withdrawal_number": "存/取款編號",
     "motion": "動作",
     "total_deposit": "存款總額",
-    "auditors": "審核人員"
+    "auditors": "審核人員",
+    "agent_ID": "代理ID",
+    "site_operation": "站點營運"
   },
   "message": {
     "success": "成功",
@@ -633,6 +638,12 @@ export default {
     "deposit_reward": "儲值獎勵",
     "customize_reward": "自訂獎勵"
   },
+  "promo_time": {
+    "promo_time_title": "優惠次數",
+    "every_time": "每次存款",
+    "only_once": "僅限一次",
+    "only_first_time": "僅限首存"
+  },
   "edit_form": {
     "front_end_type": "會員端分類",
     "front_end_display": "前端顯示",
@@ -649,6 +660,46 @@ export default {
     "not_prohibited": "不禁止",
     "distribution_amount": "派發金額",
     "audit_multiple": "稽核倍數",
-    "multiple": "倍"
+    "multiple": "倍",
+    "block_dispatch_tag_title": "阻擋派發標籤",
+    "bind_membership_level": "綁定會員層級"
+  },
+  "block_dispatch_tag": {
+    "deposit_prohibited": "禁止入款",
+    "deposit_prohibited_apay": "禁止A+ PAY入款",
+    "deposit_prohibited_gcash": "禁止GCASH入款",
+    "deposit_prohibited_help2": "禁止Help2Pay入款",
+    "withdrawal_prohibited": "禁止出款",
+    "withdrawals_prohibited_bank_card": "禁止銀行卡出款",
+    "withdrawals_prohibited_gcash": "禁止GCASH出款",
+    "withdrawals_prohibited_help2": "禁止Help2Pay出款",
+    "distribution_prohibited_rebate": "禁止派發返水佣金",
+    "distribution_prohibited_referral": "禁止派發推薦佣金",
+    "distribution_prohibited_promotions": "禁止派發存款優惠",
+    "distribution_prohibited_vip_upgrade": "禁止派發VIP晉級優惠",
+    "distribution_prohibited_relief_funds": "禁止派發救援金"
+  },
+  "membership_level": {
+    "general_member": "一般會員",
+    "bronze_vip": "青銅VIP",
+    "silver_vip": "白銀VIP",
+    "gold_vip": "黃金VIP",
+    "platinum_vip": "白金VIP",
+    "diamond_vip": "鑽石VIP"
+  },
+  "site_operation_type": {
+    "in_operation": "營運中",
+    "close": "關閉"
+  },
+  "settlement_cycle": {
+    "daily": "日結算",
+    "weekly": "週結算",
+    "monthly": "月結算",
+    "sessionly": "季結算",
+    "half_year": "半年結算"
+  },
+  "send_type": {
+    "auto": "自動",
+    "manual": "手動"
   }
 };
