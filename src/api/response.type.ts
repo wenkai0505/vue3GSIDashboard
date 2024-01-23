@@ -1,4 +1,4 @@
-import { DISTRIBUTION_TYPE, EVENT_TYPE, GENDER } from "@/utils/constants"
+import { DISTRIBUTION_TYPE, EVENT_TYPE, GENDER, CURRENCY_TYPE } from "@/utils/constants"
 
 export type BaseResponse<T> = {
   code: number
@@ -552,7 +552,7 @@ export type bankSettingItem = {
   id: number
   bank: string
   card_number: string
-  currency: number
+  currency: CURRENCY_TYPE.Enums
   account_name: string
   created_on: number
   frequently_used_accounts: string
@@ -564,7 +564,7 @@ export type electronicWalletItem = {
   id: number
   payment_provider: string
   wallet_address: string
-  currency: number
+  currency: CURRENCY_TYPE.Enums
   verify_information: string
   created_on: number
   frequently_used_accounts: string
@@ -576,13 +576,36 @@ export type virtualCurrencyItem = {
   id: number
   withdraw_wallet: string
   wallet_address: string
-  currency: number
+  currency: CURRENCY_TYPE.Enums
   verify_information: string
   created_on: number
   frequently_used_accounts: string
 }
 
 export type GetVirtualCurrencyList = virtualCurrencyItem[]
+
+export type AddWithdraw = {
+  type: number
+  bankName: string
+  subBankName: string
+  cardNumber: string
+  currency: string
+  accountName: string
+}
+
+export type EditWithdraw = {
+  id: number
+  type: number
+  walletPath: string
+  currency: string
+  verifyInfo1: string
+  verifyInfo2: string
+  verifyInfo3: string
+}
+
+export type DeleteWithdraw = {
+  id: number
+}
 
 export type memberTransactionReportItem = {
   id: number

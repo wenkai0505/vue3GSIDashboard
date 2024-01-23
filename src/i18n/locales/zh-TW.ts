@@ -112,7 +112,19 @@ export default {
     "promotion_settings": "晉級設置",
     "template_selection": "版型選擇",
     "deposit_method_settings": "存款方式設置",
-    "withdrawal_method_settings": "取款方式設置"
+    "withdrawal_method_settings": "取款方式設置",
+    "mobile": "手機版",
+    "desktop": "電腦版",
+    "please_enter_content": "請輸入內容",
+    "withdrawal_method": "取款方式設置",
+    "bank": "銀行",
+    "sub_bank": "分行",
+    "card_number": "卡號",
+    "currency": "幣別",
+    "account_name": "帳號名稱",
+    "add_withdrawal_method": "新增取款方式",
+    "edit_withdrawal_method": "編輯取款方式",
+    "sure_to_delete_withdrawal_method": "確定刪除此取款方式嗎"
   },
   "pagination": {
     "page": "頁",
@@ -228,17 +240,24 @@ export default {
     "verify": "驗證",
     "prev_step": "上一步",
     "next_step": "下一步",
-    "submit": "送出"
+    "submit": "送出",
+    "details": "明細"
   },
   "step_label": {
     "add_level": "新增層級",
     "level_up_setting": "晉級、取款設定",
-    "withdraw_deposit_setting": "存款、出款方式設置"
+    "withdraw_deposit_setting": "存款、出款方式設置",
+    "add_new_member": "新增會員帳號",
+    "member_tag": "會員標籤",
+    "finish": "完成"
   },
   "step_tip": {
     "input_level_info": "設定層級基本資料",
     "set_level_up_condition": "設定晉級、取款條件",
-    "choose_withdraw_deposit_way": "選擇此層級可使用的出入款方式"
+    "choose_withdraw_deposit_way": "選擇此層級可使用的出入款方式",
+    "member_information_settings": "會員基本資訊設置",
+    "check_the_membership_tab": "勾選會員標籤",
+    "added_successfully": "做得好!新增成功!"
   },
   "query_params": {
     "member_account": "會員帳號",
@@ -514,7 +533,8 @@ export default {
   "message": {
     "success": "成功",
     "edit_success": "修改成功",
-    "add_success": "新增成功"
+    "add_success": "新增成功",
+    "delete_success": "刪除成功"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -553,6 +573,7 @@ export default {
     "sgd": "新加坡幣",
     "myr": "令吉",
     "idr": "印尼盾",
+    "twd": "新台幣",
     "electronic_wallet": "電子錢包",
     "apple_pay": "Apple Pay",
     "money_transfer": "銀行轉帳"

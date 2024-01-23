@@ -8,7 +8,8 @@ import {
   REWARD_TYPE,
   QUOTA_TYPE,
   QUOTA_MODIFY_REASON,
-  MEMBER_TAG_TYPE
+  MEMBER_TAG_TYPE,
+  CURRENCY_TYPE
 } from "@/utils/constants"
 
 import { ERROR_CODE } from "@/utils/constants"
@@ -575,7 +576,7 @@ export const getBankSettingList = async (params: Request.GetBankSettingItem) => 
       id: 1,
       bank: "Paypro",
       card_number: "005121-0054-11233-22",
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.USD,
       account_name: "Lin OOO",
       created_on: 1685548800000,
       frequently_used_accounts: "- - -"
@@ -584,7 +585,7 @@ export const getBankSettingList = async (params: Request.GetBankSettingItem) => 
       id: 2,
       bank: "Paypro",
       card_number: "005121-0054-11233-22",
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.USD,
       account_name: "Lin OOO",
       created_on: 1685548800000,
       frequently_used_accounts: "- - -"
@@ -607,7 +608,7 @@ export const getElectronicWalletList = async (params: Request.GetElectronicWalle
       id: 1,
       payment_provider: "Paypro",
       wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.MYR,
       verify_information: "依電子錢包規格而定",
       created_on: 1685548800000,
       frequently_used_accounts: "- - -"
@@ -616,7 +617,7 @@ export const getElectronicWalletList = async (params: Request.GetElectronicWalle
       id: 4,
       payment_provider: "Paypro",
       wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.SGD,
       verify_information: "依電子錢包規格而定",
       created_on: 1685548800000,
       frequently_used_accounts: "- - -"
@@ -639,7 +640,7 @@ export const getVirtualCurrencyList = async (params: Request.GetVirtualCurrencyI
       id: 1,
       withdraw_wallet: "Paypro",
       wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.IDR,
       verify_information: "依電子錢包規格而定",
       created_on: 1685548800000,
       frequently_used_accounts: "123"
@@ -648,7 +649,7 @@ export const getVirtualCurrencyList = async (params: Request.GetVirtualCurrencyI
       id: 2,
       withdraw_wallet: "Paypro",
       wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.TWD,
       verify_information: "依電子錢包規格而定",
       created_on: 1685548800000,
       frequently_used_accounts: "123"
