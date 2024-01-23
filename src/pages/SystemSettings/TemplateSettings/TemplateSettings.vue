@@ -18,16 +18,16 @@
           <!-- Outer loop for q-carousel-slide -->
           <q-carousel-slide
             v-for="(chunk, chunkIndex) in chunkedPictures"
+            :key="chunkIndex"
             :name="chunkIndex"
             class="column no-wrap"
-            :key="chunkIndex"
           >
             <div class="row fit justify-start items-center q-gutter-xs q-col-gutter no-wrap">
               <!-- Inner loop for images within each q-carousel-slide -->
               <q-img
                 v-for="(picture, pictureIndex) in chunk"
-                class="rounded-borders"
                 :key="pictureIndex"
+                class="rounded-borders"
                 :src="picture.imgUrl"
                 height="110px"
                 width="110px"
@@ -55,16 +55,16 @@
           <!-- Outer loop for q-carousel-slide -->
           <q-carousel-slide
             v-for="(chunk, chunkIndex) in mobileChunkedPictures"
+            :key="chunkIndex"
             :name="chunkIndex"
             class="column no-wrap"
-            :key="chunkIndex"
           >
             <div class="row fit justify-start items-center q-gutter-xs q-col-gutter no-wrap">
               <!-- Inner loop for images within each q-carousel-slide -->
               <q-img
                 v-for="(picture, pictureIndex) in chunk"
-                class="rounded-borders"
                 :key="pictureIndex"
+                class="rounded-borders"
                 :src="picture.imgUrl"
                 height="110px"
                 width="110px"
@@ -98,7 +98,7 @@
           padding
           arrows
         >
-          <q-carousel-slide v-for="(picture, index) in pictures" class="column no-wrap" :key="index" :name="index">
+          <q-carousel-slide v-for="(picture, index) in pictures" :key="index" class="column no-wrap" :name="index">
             <div class="row fit justify-start items-center q-gutter-xs q-col-gutter no-wrap">
               <q-img class="rounded-borders col-12 full-height" :src="picture.imgUrl" />
             </div>
@@ -185,7 +185,7 @@
 
   // Toggle Platform
   const changePlatform = () => {
-    platform.value = platform.value == "desktop" ? "mobile" : "desktop"
+    platform.value = platform.value === "desktop" ? "mobile" : "desktop"
   }
 
   const $q = useQuasar()
