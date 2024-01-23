@@ -124,7 +124,8 @@ export default {
     "account_name": "Name",
     "add_withdrawal_method": "Added withdrawal method",
     "edit_withdrawal_method": "Edited withdrawal method",
-    "sure_to_delete_withdrawal_method": "Are you sure you want to delete this withdrawal method"
+    "sure_to_delete_withdrawal_method": "Are you sure you want to delete this withdrawal method",
+    "template": "Template"
   },
   "pagination": {
     "page": "Page",

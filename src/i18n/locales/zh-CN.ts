@@ -124,7 +124,8 @@ export default {
     "account_name": "帐号名称",
     "add_withdrawal_method": "新增取款方式",
     "edit_withdrawal_method": "编辑取款方式",
-    "sure_to_delete_withdrawal_method": "确定删除此取款方式吗"
+    "sure_to_delete_withdrawal_method": "确定删除此取款方式吗",
+    "template": "版型"
   },
   "pagination": {
     "page": "页",
