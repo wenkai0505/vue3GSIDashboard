@@ -131,7 +131,15 @@ export default {
     "disallow_skip": "不可跳级",
     "deposit_tag": "入款标签",
     "withdraw_tag": "出款标签",
-    "promote_tag": "优惠标签"
+    "promote_tag": "优惠标签",
+    "member_level_settings": "层级设定",
+    "level_up_condition": "晋升条件",
+    "skip_level": "跳级",
+    "protect_level_time": "保级时间",
+    "audit_ratio": "稽核倍率",
+    "block_level_up_tag": "阻挡晋级标签",
+    "block_send_tag": "阻挡派发标签",
+    "tag_choice": "标签选择"
   },
   "pagination": {
     "page": "页",

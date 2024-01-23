@@ -16,7 +16,10 @@ export function useImage() {
     }
   }
 
+  const logoImg = () => new URL(`../assets/logo.gif`, import.meta.url).href
+
   return {
-    statisticsImg
+    statisticsImg,
+    logoImg
   }
 }

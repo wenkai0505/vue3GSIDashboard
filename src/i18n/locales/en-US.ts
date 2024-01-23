@@ -131,7 +131,15 @@ export default {
     "disallow_skip": "Cannot skip level",
     "deposit_tag": "Deposit tag",
     "withdraw_tag": "Withdrawal tag",
-    "promote_tag": "Promotion tag"
+    "promote_tag": "Promotion tag",
+    "member_level_settings": "Level settings",
+    "level_up_condition": "Promotion conditions",
+    "skip_level": "Skip a grade",
+    "protect_level_time": "Relegation time",
+    "audit_ratio": "Audit ratio",
+    "block_level_up_tag": "Block promotion tag",
+    "block_send_tag": "Block dispatch tag",
+    "tag_choice": "Tag selection"
   },
   "pagination": {
     "page": "Page",
