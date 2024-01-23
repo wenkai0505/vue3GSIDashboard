@@ -110,7 +110,28 @@ export default {
     "simple": "Simple",
     "traditional": "Traditional",
     "promotion_settings": "Promotion Settings",
-    "template_selection": "Template Selection"
+    "template_selection": "Template Selection",
+    "deposit_method_settings": "Deposit Method Settings",
+    "withdrawal_method_settings": "Withdrawal Method Settings",
+    "mobile": "Mobile",
+    "desktop": "Desktop",
+    "please_enter_content": "Please Enter Content",
+    "withdrawal_method": "Withdrawal Method",
+    "bank": "Bank",
+    "sub_bank": "Branch",
+    "card_number": "Card number",
+    "currency": "Currency",
+    "account_name": "Name",
+    "add_withdrawal_method": "Added withdrawal method",
+    "edit_withdrawal_method": "Edited withdrawal method",
+    "sure_to_delete_withdrawal_method": "Are you sure you want to delete this withdrawal method",
+    "template": "Template",
+    "agent_information": "Agent information",
+    "allow_skip": "Can skip a level",
+    "disallow_skip": "Cannot skip level",
+    "deposit_tag": "Deposit tag",
+    "withdraw_tag": "Withdrawal tag",
+    "promote_tag": "Promotion tag"
   },
   "pagination": {
     "page": "Page",
@@ -137,6 +158,7 @@ export default {
     "product_maintenance_settings": "Product Maintenance Settings",
     "general_agency_management": "General Agency Management",
     "agency_operations_management": "Agency Operations Management",
+    "agency_management": "Agency Management",
     "cash_flow": "Cash Flow",
     "announcement_management": "Announcement Management",
     "report": "Report",
@@ -226,21 +248,33 @@ export default {
     "verify": "Verify",
     "prev_step": "Previous",
     "next_step": "Next",
-    "submit": "Submit"
+    "submit": "Submit",
+    "details": "Details"
   },
   "step_label": {
     "add_level": "Add level",
     "level_up_setting": "Promotion and withdrawal settings",
-    "withdraw_deposit_setting": "Deposit and withdrawal method settings"
+    "withdraw_deposit_setting": "Deposit and withdrawal method settings",
+    "add_new_member": "Add New Member Account",
+    "member_tag": "Member Tag",
+    "finish": "Finish"
   },
   "step_tip": {
     "input_level_info": "Set basic level information",
     "set_level_up_condition": "Set promotion and withdrawal conditions",
-    "choose_withdraw_deposit_way": "Select the deposit and withdrawal methods available at this level"
+    "choose_withdraw_deposit_way": "Select the deposit and withdrawal methods available at this level",
+    "member_information_settings": "Member basic information settings",
+    "check_the_membership_tab": "Check the membership tab",
+    "added_successfully": "Well done! Added successfully!"
+  },
+  "step_input_tip": {
+    "account": "Please enter your ID, within 4 characters in lowercase letters",
+    "password": "Please enter 6-12 alphanumeric characters"
   },
   "query_params": {
     "member_account": "Member account",
     "general_agent_account": "General agent account",
+    "agent_account": "Agent Account",
     "account_flow_type": "Account Flow Type",
     "status": "Enable/Disable",
     "deposit_status": "Deposit status",
@@ -282,7 +316,10 @@ export default {
     "event_time": "Event Time",
     "query_scope": "Query Scope",
     "state": "Status",
-    "monitoring_type": "Monitoring Type"
+    "monitoring_type": "Monitoring Type",
+    "transaction_number": "Transaction Number",
+    "site_operation": "Site Operation",
+    "agent_name": "Agent Name"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -484,11 +521,11 @@ export default {
     "account_name": "Account Name",
     "frequently_used_accounts": "Frequently Used Accounts",
     "money_transfer": "Money Transfer",
-    "electronic_wallet": "Electronic Wallet",
+    "electronic": "Electronic Wallet",
     "virtual_currency": "Virtual Currency",
     "wallet_address": "Wallet Address",
     "verify_information": "Verify Information",
-    "withdraw_wallet": "Withdraw Wallet",
+    "withdraw": "Withdraw Wallet",
     "way_to_register": "Way To Register",
     "last_login_ip": "Last Login ip",
     "last_deposit_time": "Last Deposit Time",
@@ -505,12 +542,16 @@ export default {
     "deposit_and_withdrawal_number": "Deposit And Withdrawal Number",
     "motion": "Motion",
     "total_deposit": "Total Deposit",
-    "auditors": "Auditors"
+    "auditors": "Auditors",
+    "agent_ID": "Agent ID",
+    "site_operation": "Site Operation"
   },
   "message": {
     "success": "Success",
     "edit_success": "Edit success",
-    "add_success": "Added success"
+    "add_success": "Added success",
+    "delete_success": "Deleted success",
+    "apply_success": "Apply Success"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -549,7 +590,8 @@ export default {
     "sgd": "SGD",
     "myr": "MYR",
     "idr": "IDR",
-    "electronic_wallet": "Electronic Wallet",
+    "twd": "TWD",
+    "electronic": "Electronic Wallet",
     "apple_pay": "Apple Pay",
     "money_transfer": "Money Transfer"
   },
@@ -597,6 +639,16 @@ export default {
     "distributed": "Distributed",
     "not_distributed": "Not Distributed"
   },
+  "front_end_reward_type": {
+    "deposit_reward": "Deposit Reward",
+    "customize_reward": "Customize Rreward"
+  },
+  "promo_time": {
+    "promo_time_title": "Promo Times",
+    "every_time": "Every Deposit",
+    "only_once": "Only Once",
+    "only_first_time": "First Deposit Only"
+  },
   "edit_form": {
     "front_end_type": "Front End Type",
     "front_end_display": "Front End Display",
@@ -613,6 +665,89 @@ export default {
     "not_prohibited": "Not Prohibited",
     "distribution_amount": "Distribution Amount",
     "audit_multiple": "Audit Multiple",
-    "multiple": "Multiple"
+    "multiple": "Multiple",
+    "block_dispatch_tag_title": "Block dispatch tag",
+    "bind_membership_level": "Bind Membership Level",
+    "deposit_method": "Deposit Ｍethod",
+    "single_deposit_threshold": "Single Deposit Threshold",
+    "siscount_amount_setting": "Discount Amount Setting",
+    "fixed_amount": "Fixed Amount",
+    "calculated_based_on_magnification": "Calculated Based On Magnification",
+    "magnification": "Magnification",
+    "upper_limit": "Upper Limit",
+    "max_input_placeholder": "Blank = No Upper Limit"
+  },
+  "block_dispatch_tag": {
+    "deposit_prohibited": "Deposit Prohibited",
+    "deposit_prohibited_apay": "A+ PAY Deposit Prohibited",
+    "deposit_prohibited_gcash": "GCASH Deposit Prohibited",
+    "deposit_prohibited_help2": "Help2Pay Deposit Prohibited",
+    "withdrawal_prohibited": "Withdrawal Prohibited",
+    "withdrawals_prohibited_bank_card": "Bank Card Withdrawals Are Prohibited",
+    "withdrawals_prohibited_gcash": "Disable GCASH Withdrawals",
+    "withdrawals_prohibited_help2": "Disable Help2Pay Withdrawals",
+    "distribution_prohibited_rebate": "Distribution Of Rebate Commissions Is Prohibited",
+    "distribution_prohibited_referral": "Distribution Of Referral Commissions Is Prohibited",
+    "distribution_prohibited_promotions": "Deposit Promotions Are Prohibited",
+    "distribution_prohibited_vip_upgrade": "Distribution Of VIP Promotion Discounts Is Prohibited",
+    "distribution_prohibited_relief_funds": "Distribution Of Relief Funds Prohibited"
+  },
+  "membership_level": {
+    "general_member": "General Member",
+    "bronze_vip": "Bronze VIP",
+    "silver_vip": "Silver VIP",
+    "gold_vip": "Gold VIP",
+    "platinum_vip": "Platinum VIP",
+    "diamond_vip": "Diamond VIP"
+  },
+  "bank_card": {
+    "farmers": "Farmers Bank of China",
+    "hsbc": "HSBC",
+    "mega": "Mega Bank",
+    "tcb": "TCB Bank",
+    "rakuten": "Rakuten Bank",
+    "international": "International Bank"
+  },
+  "electronic_wallet": {
+    "gc": "GC wallet",
+    "btc": "BTC wallet",
+    "go": "GO wallet",
+    "alipay": "Alipay wallet",
+    "line": "LINE wallet",
+    "tg": "TG wallet",
+    "ul": "UL wallet"
+  },
+  "site_operation_type": {
+    "in_operation": "In Operation",
+    "close": "Close"
+  },
+  "settlement_cycle": {
+    "daily": "Daily settlement",
+    "weekly": "Weekly settlement",
+    "monthly": "Monthly settlement",
+    "sessionly": "Quarterly settlement",
+    "half_year": "Half-year settlement"
+  },
+  "send_type": {
+    "auto": "Automatic",
+    "manual": "Manual"
+  },
+  "level_up_condition_since": {
+    "from_beginning": "Accumulated from registration date",
+    "from_current": "Accumulated from specified date"
+  },
+  "protect_level": {
+    "infinity": "Unlimited",
+    "month": "A month",
+    "week": "A week",
+    "day": "One day"
+  },
+  "block_tag": {
+    "deposit": "Deposit prohibited",
+    "xxxpay": "XXX Pay deposit prohibited",
+    "tag_a": "TagA",
+    "tag_b": "Tag B",
+    "tag_c": "TagC",
+    "tag_d": "TagD"
   }
 };

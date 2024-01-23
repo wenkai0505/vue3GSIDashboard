@@ -110,7 +110,28 @@ export default {
     "simple": "簡",
     "traditional": "繁",
     "promotion_settings": "晉級設置",
-    "template_selection": "版型選擇"
+    "template_selection": "版型選擇",
+    "deposit_method_settings": "存款方式設置",
+    "withdrawal_method_settings": "取款方式設置",
+    "mobile": "手機版",
+    "desktop": "電腦版",
+    "please_enter_content": "請輸入內容",
+    "withdrawal_method": "取款方式設置",
+    "bank": "銀行",
+    "sub_bank": "分行",
+    "card_number": "卡號",
+    "currency": "幣別",
+    "account_name": "帳號名稱",
+    "add_withdrawal_method": "新增取款方式",
+    "edit_withdrawal_method": "編輯取款方式",
+    "sure_to_delete_withdrawal_method": "確定刪除此取款方式嗎",
+    "template": "版型",
+    "agent_information": "代理資訊",
+    "allow_skip": "可跳級",
+    "disallow_skip": "不可跳級",
+    "deposit_tag": "入款標籤",
+    "withdraw_tag": "出款標籤",
+    "promote_tag": "優惠標籤"
   },
   "pagination": {
     "page": "頁",
@@ -131,15 +152,16 @@ export default {
     "backoffice_account": "後台賬號",
     "permission_setting": "權限設定",
     "user_action_log": "操作記錄",
-    "product": "產品",
+    "product": "產品管理",
     "product_switch": "產品開關",
     "game_entrance_settings": "遊戲入口設置",
     "product_maintenance_settings": "產品維護設置",
     "general_agency_management": "總代管理",
     "agency_operations_management": "代理營運管理",
+    "agency_management": "代理管理",
     "cash_flow": "金流管理",
     "announcement_management": "公告管理",
-    "report": "報表",
+    "report": "統計報表",
     "cash_report": "現金報表",
     "deposit_record_inquiry": "存款記錄查詢",
     "withdrawal_record_inquiry": "出款記錄查詢",
@@ -166,7 +188,7 @@ export default {
     "commission_management": "佣金管理",
     "commission_setup": "佣金設定",
     "commission_detail": "佣金明細",
-    "promotion": "優惠活動",
+    "promotion": "優惠管理",
     "promotion_setting": "優惠設定",
     "promotion_review": "優惠審核",
     "message_center": "訊息中心",
@@ -226,21 +248,33 @@ export default {
     "verify": "驗證",
     "prev_step": "上一步",
     "next_step": "下一步",
-    "submit": "送出"
+    "submit": "送出",
+    "details": "明細"
   },
   "step_label": {
     "add_level": "新增層級",
     "level_up_setting": "晉級、取款設定",
-    "withdraw_deposit_setting": "存款、出款方式設置"
+    "withdraw_deposit_setting": "存款、出款方式設置",
+    "add_new_member": "新增會員帳號",
+    "member_tag": "會員標籤",
+    "finish": "完成"
   },
   "step_tip": {
     "input_level_info": "設定層級基本資料",
     "set_level_up_condition": "設定晉級、取款條件",
-    "choose_withdraw_deposit_way": "選擇此層級可使用的出入款方式"
+    "choose_withdraw_deposit_way": "選擇此層級可使用的出入款方式",
+    "member_information_settings": "會員基本資訊設置",
+    "check_the_membership_tab": "勾選會員標籤",
+    "added_successfully": "做得好!新增成功!"
+  },
+  "step_input_tip": {
+    "account": "請輸入ID,小寫英數4字內",
+    "password": "請輸入6-12英數混和字元"
   },
   "query_params": {
     "member_account": "會員帳號",
     "general_agent_account": "總代帳號",
+    "agent_account": "代理帳號",
     "account_flow_type": "帳變類型",
     "status": "啟/停用",
     "deposit_status": "存款方式",
@@ -282,7 +316,10 @@ export default {
     "event_time": "活動時間",
     "query_scope": "查詢範圍",
     "state": "狀態",
-    "monitoring_type": "偵查類型"
+    "monitoring_type": "偵查類型",
+    "transaction_number": "交易編號",
+    "site_operation": "站點營運",
+    "agent_name": "代理名稱"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -484,11 +521,11 @@ export default {
     "account_name": "帳戶名稱",
     "frequently_used_accounts": "常用帳號",
     "money_transfer": "銀行轉帳",
-    "electronic_wallet": "電子錢包",
+    "electronic": "電子錢包",
     "virtual_currency": "虛擬貨幣",
     "wallet_address": "錢包位址",
     "verify_information": "驗證資訊",
-    "withdraw_wallet": "取款錢包",
+    "withdraw": "取款錢包",
     "way_to_register": "註冊方式",
     "last_login_ip": "最近登入IP",
     "last_deposit_time": "最後存款時間",
@@ -505,12 +542,16 @@ export default {
     "deposit_and_withdrawal_number": "存/取款編號",
     "motion": "動作",
     "total_deposit": "存款總額",
-    "auditors": "審核人員"
+    "auditors": "審核人員",
+    "agent_ID": "代理ID",
+    "site_operation": "站點營運"
   },
   "message": {
     "success": "成功",
     "edit_success": "修改成功",
-    "add_success": "新增成功"
+    "add_success": "新增成功",
+    "delete_success": "刪除成功",
+    "apply_success": "套用成功"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -549,7 +590,8 @@ export default {
     "sgd": "新加坡幣",
     "myr": "令吉",
     "idr": "印尼盾",
-    "electronic_wallet": "電子錢包",
+    "twd": "新台幣",
+    "electronic": "電子錢包",
     "apple_pay": "Apple Pay",
     "money_transfer": "銀行轉帳"
   },
@@ -597,6 +639,16 @@ export default {
     "distributed": "已派發",
     "not_distributed": "未派發"
   },
+  "front_end_reward_type": {
+    "deposit_reward": "儲值獎勵",
+    "customize_reward": "自訂獎勵"
+  },
+  "promo_time": {
+    "promo_time_title": "優惠次數",
+    "every_time": "每次存款",
+    "only_once": "僅限一次",
+    "only_first_time": "僅限首存"
+  },
   "edit_form": {
     "front_end_type": "會員端分類",
     "front_end_display": "前端顯示",
@@ -613,6 +665,89 @@ export default {
     "not_prohibited": "不禁止",
     "distribution_amount": "派發金額",
     "audit_multiple": "稽核倍數",
-    "multiple": "倍"
+    "multiple": "倍",
+    "block_dispatch_tag_title": "阻擋派發標籤",
+    "bind_membership_level": "綁定會員層級",
+    "deposit_method": "入款方式",
+    "single_deposit_threshold": "單次存款門檻",
+    "siscount_amount_setting": "優惠金額設定",
+    "fixed_amount": "固定金額",
+    "calculated_based_on_magnification": "依倍率計算",
+    "magnification": "倍率",
+    "upper_limit": "上限",
+    "max_input_placeholder": "空白=無上限"
+  },
+  "block_dispatch_tag": {
+    "deposit_prohibited": "禁止入款",
+    "deposit_prohibited_apay": "禁止A+ PAY入款",
+    "deposit_prohibited_gcash": "禁止GCASH入款",
+    "deposit_prohibited_help2": "禁止Help2Pay入款",
+    "withdrawal_prohibited": "禁止出款",
+    "withdrawals_prohibited_bank_card": "禁止銀行卡出款",
+    "withdrawals_prohibited_gcash": "禁止GCASH出款",
+    "withdrawals_prohibited_help2": "禁止Help2Pay出款",
+    "distribution_prohibited_rebate": "禁止派發返水佣金",
+    "distribution_prohibited_referral": "禁止派發推薦佣金",
+    "distribution_prohibited_promotions": "禁止派發存款優惠",
+    "distribution_prohibited_vip_upgrade": "禁止派發VIP晉級優惠",
+    "distribution_prohibited_relief_funds": "禁止派發救援金"
+  },
+  "membership_level": {
+    "general_member": "一般會員",
+    "bronze_vip": "青銅VIP",
+    "silver_vip": "白銀VIP",
+    "gold_vip": "黃金VIP",
+    "platinum_vip": "白金VIP",
+    "diamond_vip": "鑽石VIP"
+  },
+  "bank_card": {
+    "farmers": "農民銀行",
+    "hsbc": "匯豐銀行",
+    "mega": "兆豐銀行",
+    "tcb": "TBC銀行",
+    "rakuten": "樂天銀行",
+    "international": "國際銀行"
+  },
+  "electronic_wallet": {
+    "gc": "GC錢包",
+    "btc": "BTC錢包",
+    "go": "GO錢包",
+    "alipay": "支付寶錢包",
+    "line": "LINE錢包",
+    "tg": "TG錢包",
+    "ul": "UL錢包"
+  },
+  "site_operation_type": {
+    "in_operation": "營運中",
+    "close": "關閉"
+  },
+  "settlement_cycle": {
+    "daily": "日結算",
+    "weekly": "週結算",
+    "monthly": "月結算",
+    "sessionly": "季結算",
+    "half_year": "半年結算"
+  },
+  "send_type": {
+    "auto": "自動",
+    "manual": "手動"
+  },
+  "level_up_condition_since": {
+    "from_beginning": "註冊日期累積",
+    "from_current": "指定日期累積"
+  },
+  "protect_level": {
+    "infinity": "無限",
+    "month": "一個月",
+    "week": "一周",
+    "day": "一天"
+  },
+  "block_tag": {
+    "deposit": "禁止入款",
+    "xxxpay": "禁止XXX Pay入款",
+    "tag_a": "標籤A",
+    "tag_b": "標籤B",
+    "tag_c": "標籤C",
+    "tag_d": "標籤D"
   }
 };

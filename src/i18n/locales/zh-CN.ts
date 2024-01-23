@@ -110,7 +110,28 @@ export default {
     "simple": "简",
     "traditional": "繁",
     "promotion_settings": "晉級設置",
-    "template_selection": "版型选择"
+    "template_selection": "版型选择",
+    "deposit_method_settings": "存款方式设置",
+    "withdrawal_method_settings": "取款方式设置",
+    "mobile": "手机版",
+    "desktop": "电脑版",
+    "please_enter_content": "请输入内容",
+    "withdrawal_method": "取款方式设置",
+    "bank": "銀行",
+    "sub_bank": "分行",
+    "card_number": "卡号",
+    "currency": "币别",
+    "account_name": "帐号名称",
+    "add_withdrawal_method": "新增取款方式",
+    "edit_withdrawal_method": "编辑取款方式",
+    "sure_to_delete_withdrawal_method": "确定删除此取款方式吗",
+    "template": "版型",
+    "agent_information": "代理资讯",
+    "allow_skip": "可跳级",
+    "disallow_skip": "不可跳级",
+    "deposit_tag": "入款标签",
+    "withdraw_tag": "出款标签",
+    "promote_tag": "优惠标签"
   },
   "pagination": {
     "page": "页",
@@ -131,15 +152,16 @@ export default {
     "backoffice_account": "后台账号",
     "permission_setting": "权限设定",
     "user_action_log": "操作记录",
-    "product": "产品",
+    "product": "产品管理",
     "product_switch": "产品开关",
     "game_entrance_settings": "游戏入口设置",
     "product_maintenance_settings": "产品维护设置",
     "general_agency_management": "总代管理",
     "agency_operations_management": "代理营运管理",
+    "agency_management": "代理管理",
     "cash_flow": "金流管理",
     "announcement_management": "公告管理",
-    "report": "报表",
+    "report": "统计报表",
     "cash_report": "现金报表",
     "deposit_record_inquiry": "存款记录查询",
     "withdrawal_record_inquiry": "出款记录查询",
@@ -166,7 +188,7 @@ export default {
     "commission_management": "佣金管理",
     "commission_setup": "佣金設定",
     "commission_detail": "佣金明細",
-    "promotion": "优惠活动",
+    "promotion": "优惠管理",
     "promotion_setting": "优惠设定",
     "promotion_review": "优惠审核",
     "message_center": "讯息中心",
@@ -226,21 +248,33 @@ export default {
     "verify": "验证",
     "prev_step": "上一步",
     "next_step": "下一步",
-    "submit": "送出"
+    "submit": "送出",
+    "details": "明细"
   },
   "step_label": {
     "add_level": "新增层级",
     "level_up_setting": "晋级、取款设定",
-    "withdraw_deposit_setting": "存款、出款方式设置"
+    "withdraw_deposit_setting": "存款、出款方式设置",
+    "add_new_member": "新增会员帐号",
+    "member_tag": "会员标签",
+    "finish": "完成"
   },
   "step_tip": {
     "input_level_info": "设定层级基本资料",
     "set_level_up_condition": "设定晋级、取款条件",
-    "choose_withdraw_deposit_way": "选择此层级可使用的出入款方式"
+    "choose_withdraw_deposit_way": "选择此层级可使用的出入款方式",
+    "member_information_settings": "会员基本资讯设置",
+    "check_the_membership_tab": "勾选会员标签",
+    "added_successfully": "做得好!新增成功!"
+  },
+  "step_input_tip": {
+    "account": "请输入ID,小写英数4字内",
+    "password": "请输入6-12英数混和字元"
   },
   "query_params": {
     "member_account": "会员帐号",
     "general_agent_account": "总代帐号",
+    "agent_account": "代理帐号",
     "account_flow_type": "帐变类型",
     "status": "启/停用",
     "deposit_status": "存款方式",
@@ -282,7 +316,10 @@ export default {
     "event_time": "活动时间",
     "query_scope": "查询范围",
     "state": "状态",
-    "monitoring_type": "侦查类型"
+    "monitoring_type": "侦查类型",
+    "transaction_number": "交易编号",
+    "site_operation": "站点营运",
+    "agent_name": "代理名称"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -484,11 +521,11 @@ export default {
     "account_name": "帐户名称",
     "frequently_used_accounts": "常用帐号",
     "money_transfer": "银行转帐",
-    "electronic_wallet": "电子钱包",
+    "electronic": "电子钱包",
     "virtual_currency": "虚拟货币",
     "wallet_address": "钱包位址",
     "verify_information": "验证资讯",
-    "withdraw_wallet": "取款钱包",
+    "withdraw": "取款钱包",
     "way_to_register": "注册方式",
     "last_login_ip": "最近登入IP",
     "last_deposit_time": "最后存款时间",
@@ -505,12 +542,16 @@ export default {
     "deposit_and_withdrawal_number": "存/取款编号",
     "motion": "动作",
     "total_deposit": "存款总额",
-    "auditors": "审核人员"
+    "auditors": "审核人员",
+    "agent_ID": "代理ID",
+    "site_operation": "站点营运"
   },
   "message": {
     "success": "成功",
     "edit_success": "修改成功",
-    "add_success": "新增成功"
+    "add_success": "新增成功",
+    "delete_success": "删除成功",
+    "apply_success": "套用成功"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -549,7 +590,8 @@ export default {
     "sgd": "新加坡幣",
     "myr": "令吉",
     "idr": "印尼盾",
-    "electronic_wallet": "电子钱包",
+    "twd": "新台币",
+    "electronic": "电子钱包",
     "apple_pay": "Apple Pay",
     "money_transfer": "银行转帐"
   },
@@ -597,6 +639,16 @@ export default {
     "distributed": "已派发",
     "not_distributed": "未派发"
   },
+  "front_end_reward_type": {
+    "deposit_reward": "储值奖励",
+    "customize_reward": "自订奖励"
+  },
+  "promo_time": {
+    "promo_time_title": "优惠次数",
+    "every_time": "每次存款",
+    "only_once": "仅限一次",
+    "only_first_time": "仅限首存"
+  },
   "edit_form": {
     "front_end_type": "会员端分类",
     "front_end_display": "前端显示",
@@ -613,6 +665,89 @@ export default {
     "not_prohibited": "不禁止",
     "distribution_amount": "派发金额",
     "audit_multiple": "稽核倍数",
-    "multiple": "倍"
+    "multiple": "倍",
+    "block_dispatch_tag_title": "阻挡派发标签",
+    "bind_membership_level": "绑定会员层级",
+    "deposit_method": "入款方式",
+    "single_deposit_threshold": "单次存款门槛",
+    "siscount_amount_setting": "优惠金额设定",
+    "fixed_amount": "固定金额",
+    "calculated_based_on_magnification": "依倍率计算",
+    "magnification": "倍率",
+    "upper_limit": "上限",
+    "max_input_placeholder": "空白=无上限"
+  },
+  "block_dispatch_tag": {
+    "deposit_prohibited": "禁止入款",
+    "deposit_prohibited_apay": "禁止A+ PAY入款",
+    "deposit_prohibited_gcash": "禁止GCASH入款",
+    "deposit_prohibited_help2": "禁止Help2Pay入款",
+    "withdrawal_prohibited": "禁止出款",
+    "withdrawals_prohibited_bank_card": "禁止银行卡出款",
+    "withdrawals_prohibited_gcash": "禁止GCASH出款",
+    "withdrawals_prohibited_help2": "禁止Help2Pay出款",
+    "distribution_prohibited_rebate": "禁止派发返水佣金",
+    "distribution_prohibited_referral": "禁止派发推荐佣金",
+    "distribution_prohibited_promotions": "禁止派发存款优惠",
+    "distribution_prohibited_vip_upgrade": "禁止派发VIP晋级优惠",
+    "distribution_prohibited_relief_funds": "禁止派发救援金"
+  },
+  "membership_level": {
+    "general_member": "一般会员",
+    "bronze_vip": "青铜VIP",
+    "silver_vip": "白银VIP",
+    "gold_vip": "黄金VIP",
+    "platinum_vip": "白金VIP",
+    "diamond_vip": "钻石VIP"
+  },
+  "bank_card": {
+    "farmers": "农民银行",
+    "hsbc": "汇丰银行",
+    "mega": "兆丰银行",
+    "tcb": "TBC银行",
+    "rakuten": "乐天银行",
+    "international": "国际银行"
+  },
+  "electronic_wallet": {
+    "gc": "GC钱包",
+    "btc": "BTC钱包",
+    "go": "GO钱包",
+    "alipay": "支付宝钱包",
+    "line": "LINE钱包",
+    "tg": "TG钱包",
+    "ul": "UL钱包"
+  },
+  "site_operation_type": {
+    "in_operation": "营运中",
+    "close": "关闭"
+  },
+  "settlement_cycle": {
+    "daily": "日结算",
+    "weekly": "周结算",
+    "monthly": "月结算",
+    "sessionly": "季结算",
+    "half_year": "半年结算"
+  },
+  "send_type": {
+    "auto": "自动",
+    "manual": "手动"
+  },
+  "level_up_condition_since": {
+    "from_beginning": "注册日期累积",
+    "from_current": "指定日期累积"
+  },
+  "protect_level": {
+    "infinity": "无限",
+    "month": "一个月",
+    "week": "一周",
+    "day": "一天"
+  },
+  "block_tag": {
+    "deposit": "禁止入款",
+    "xxxpay": "禁止XXX Pay入款",
+    "tag_a": "标签A",
+    "tag_b": "标签B",
+    "tag_c": "标签C",
+    "tag_d": "标签D"
   }
 };

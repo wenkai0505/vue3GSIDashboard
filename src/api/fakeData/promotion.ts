@@ -40,7 +40,41 @@ export const promotionList: Response.GetPromotionList = [
     event_start: "2024/01/24",
     event_end: "2024/01/31",
     currency: ["USD", "CNY"],
-    active: true
+    active: true,
+    rewardType: 1,
+    frentEndDisplay: true,
+    promoTime: 1,
+    blockDepositTags: [0],
+    blockWithdrawalTags: [0, 1],
+    blockPromotionTags: [0, 1, 2],
+    memberLevelTags: [0, 1, 2, 3],
+    bankCardTags: [0, 1, 2, 3, 4, 5],
+    electronicWallet: [0, 1, 2, 3, 4],
+    thirdPayment: [0],
+    singleDepositThreshold: {
+      PHP: { money: 0 },
+      KVND: { money: 0 },
+      SGD: { money: 0 },
+      MYR: { money: 0 },
+      CNY: { money: 0 },
+      THB: { money: 0 },
+      USD: { money: 0 },
+      KRW: { money: 0 },
+      HKD: { money: 0 },
+      IDR: { money: 0 }
+    },
+    promotionAmount: {
+      PHP: { money: 0, multiple: 0, max: "" },
+      KVND: { money: 0, multiple: 0, max: "" },
+      SGD: { money: 0, multiple: 0, max: "" },
+      MYR: { money: 0, multiple: 0, max: "" },
+      CNY: { money: 0, multiple: 0, max: "" },
+      THB: { money: 0, multiple: 0, max: "" },
+      USD: { money: 0, multiple: 0, max: "" },
+      KRW: { money: 0, multiple: 0, max: "" },
+      HKD: { money: 0, multiple: 0, max: "" },
+      IDR: { money: 0, multiple: 0, max: "" }
+    }
   },
   {
     id: 2,
@@ -81,7 +115,41 @@ export const promotionList: Response.GetPromotionList = [
     event_start: "2024/01/24",
     event_end: "2024/01/31",
     currency: ["CNY"],
-    active: true
+    active: true,
+    rewardType: 1,
+    frentEndDisplay: true,
+    promoTime: 1,
+    blockDepositTags: [0],
+    blockWithdrawalTags: [0, 1],
+    blockPromotionTags: [0, 1, 2],
+    memberLevelTags: [0, 1, 2, 3],
+    bankCardTags: [0, 1, 2, 3, 4, 5],
+    electronicWallet: [0, 1, 2, 3, 4],
+    thirdPayment: [0],
+    singleDepositThreshold: {
+      PHP: { money: 0 },
+      KVND: { money: 0 },
+      SGD: { money: 0 },
+      MYR: { money: 0 },
+      CNY: { money: 0 },
+      THB: { money: 0 },
+      USD: { money: 0 },
+      KRW: { money: 0 },
+      HKD: { money: 0 },
+      IDR: { money: 0 }
+    },
+    promotionAmount: {
+      PHP: { money: 0, multiple: 0, max: "" },
+      KVND: { money: 0, multiple: 0, max: "" },
+      SGD: { money: 0, multiple: 0, max: "" },
+      MYR: { money: 0, multiple: 0, max: "" },
+      CNY: { money: 0, multiple: 0, max: "" },
+      THB: { money: 0, multiple: 0, max: "" },
+      USD: { money: 0, multiple: 0, max: "" },
+      KRW: { money: 0, multiple: 0, max: "" },
+      HKD: { money: 0, multiple: 0, max: "" },
+      IDR: { money: 0, multiple: 0, max: "" }
+    }
   },
   {
     id: 3,
@@ -122,7 +190,41 @@ export const promotionList: Response.GetPromotionList = [
     event_start: "2024/01/24",
     event_end: "2024/01/31",
     currency: ["USD"],
-    active: true
+    active: true,
+    rewardType: 1,
+    frentEndDisplay: true,
+    promoTime: 1,
+    blockDepositTags: [0],
+    blockWithdrawalTags: [0, 1],
+    blockPromotionTags: [0, 1, 2],
+    memberLevelTags: [0, 1, 2, 3],
+    bankCardTags: [0, 1, 2, 3, 4, 5],
+    electronicWallet: [0, 1, 2, 3, 4],
+    thirdPayment: [0],
+    singleDepositThreshold: {
+      PHP: { money: 0 },
+      KVND: { money: 0 },
+      SGD: { money: 0 },
+      MYR: { money: 0 },
+      CNY: { money: 0 },
+      THB: { money: 0 },
+      USD: { money: 0 },
+      KRW: { money: 0 },
+      HKD: { money: 0 },
+      IDR: { money: 0 }
+    },
+    promotionAmount: {
+      PHP: { money: 0, multiple: 0, max: "" },
+      KVND: { money: 0, multiple: 0, max: "" },
+      SGD: { money: 0, multiple: 0, max: "" },
+      MYR: { money: 0, multiple: 0, max: "" },
+      CNY: { money: 0, multiple: 0, max: "" },
+      THB: { money: 0, multiple: 0, max: "" },
+      USD: { money: 0, multiple: 0, max: "" },
+      KRW: { money: 0, multiple: 0, max: "" },
+      HKD: { money: 0, multiple: 0, max: "" },
+      IDR: { money: 0, multiple: 0, max: "" }
+    }
   }
 ]
 

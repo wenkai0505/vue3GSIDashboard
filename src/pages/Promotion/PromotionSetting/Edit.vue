@@ -10,7 +10,7 @@
               <q-select
                 v-model="form.inheritEventId"
                 :options="promotionDropdownList"
-                class="editInput"
+                class="edit-input"
                 borderless
                 dense
                 emit-value
@@ -32,20 +32,20 @@
         <q-separator class="q-my-md" />
         <!-- 前端資訊tabs -->
         <q-card-section class="q-pb-xs">
-          <div class="row justify-between tab-container">
+          <div class="row tab-container">
             <div class="col-6">
               <q-tabs v-model="form.tab">
                 <q-tab v-for="item in languageTabs" :key="item" :name="item" :label="$t(`common.${item}`)"></q-tab>
               </q-tabs>
             </div>
 
-            <div class="col-6 row justify-end items-center q-col-gutter-md">
+            <div class="q-pl-lg col-6 row items-center q-col-gutter-md">
               <span>{{ $t("edit_form.apply_to_other_languages") }}</span>
               <div class="col-4">
                 <q-select
                   v-model="form.applyLanguage"
                   :options="languageDropdownList"
-                  class="editInput"
+                  class="edit-input"
                   borderless
                   dense
                   emit-value
@@ -60,10 +60,10 @@
           </div>
           <q-tab-panels v-model="form.tab" animated class="q-mt-md">
             <q-tab-panel v-for="item in languageTabs" :name="item">
-              <div class="row q-col-gutter-md">
+              <div class="row q-col-gutter-xl">
                 <div class="col-6">
                   <div>{{ $t("query_params.event_name") }}</div>
-                  <q-input v-model="form.event_info[item].event_name" square borderless class="editInput" />
+                  <q-input v-model="form.event_info[item].event_name" square borderless class="edit-input" />
                   <div class="row no-wrap">
                     <div class="q-pt-xs preview-image col-9">
                       <img :src="form.event_info[item].img_url" alt="" />
@@ -88,16 +88,16 @@
           <q-file ref="imgFileRef" v-model="imgFile" style="display: none" @update:model-value="handleImgUpload()" />
         </q-card-section>
         <q-separator class="q-my-md" />
-
+        <!-- 活動資訊 -->
         <q-card-section class="q-pt-s">
           <div class="row q-col-gutter-md">
             <!-- 活動類型 -->
-            <div class="col-6">
+            <div class="col-4">
               <div class="q-pb-xs">{{ $t("query_params.event_type") }}</div>
               <q-select
                 v-model="form.event_type"
                 :options="eventTypeDropdownList"
-                class="editInput"
+                class="edit-input"
                 borderless
                 dense
                 emit-value
@@ -107,13 +107,12 @@
               />
             </div>
             <!-- 會員端分類 -->
-            <div class="col-6">
+            <div class="col-4">
               <div class="q-pb-xs">{{ $t("edit_form.front_end_type") }}</div>
-              <!-- TODO: select option -->
               <q-select
                 v-model="form.rewardType"
-                :options="eventTypeDropdownList"
-                class="editInput"
+                :options="frontEndRewardDropdownList"
+                class="edit-input"
                 borderless
                 dense
                 emit-value
@@ -122,20 +121,8 @@
                 rounded
               />
             </div>
-            <!-- 活動日期 -->
-            <div class="col-6">
-              <div class="q-pb-xs">{{ $t("edit_form.event_date") }}</div>
-              <DateTimePicker
-                class="editInput"
-                label=""
-                :date-time-model="dateTimeSelector"
-                :on-update-date-time="onUpdateDateTime"
-                :withOutlined="false"
-                :withBorderless="true"
-              />
-            </div>
             <!-- 前端顯示 -->
-            <div class="col-6">
+            <div class="col-2" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
               <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
               <q-btn-toggle
                 v-model="form.frentEndDisplay"
@@ -147,56 +134,206 @@
                 ]"
               />
             </div>
-
+          </div>
+          <div class="row q-col-gutter-md q-mt-md">
+            <!-- 活動日期 -->
+            <div class="col-4">
+              <div class="q-pb-xs">{{ $t("edit_form.event_date") }}</div>
+              <DateTimePicker
+                class="edit-input"
+                label=""
+                :date-time-model="dateTimeSelector"
+                :on-update-date-time="onUpdateDateTime"
+                :withOutlined="false"
+                :withBorderless="true"
+              />
+            </div>
+            <!-- 優惠次數 -->
+            <div class="col-4" v-if="form.event_type === EVENT_TYPE.Enums.DepositBonus">
+              <div class="q-pb-xs">{{ $t("promo_time.promo_time_title") }}</div>
+              <q-select
+                v-model="form.promoTime"
+                :options="PromoTimeDropdownList"
+                class="edit-input"
+                borderless
+                dense
+                emit-value
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 前端顯示 -->
+            <div class="col-2" v-if="form.event_type === EVENT_TYPE.Enums.CustomizeBonus">
+              <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
+              <q-btn-toggle
+                v-model="form.frentEndDisplay"
+                toggle-color="primary"
+                text-color="primary"
+                :options="[
+                  { label: $t('edit_form.show'), value: true },
+                  { label: $t('edit_form.do_not_show'), value: false }
+                ]"
+              />
+            </div>
             <!-- 派發方式 -->
-            <!-- <div class="col-6">
+            <div class="col-2" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
               <div>{{ $t("query_params.distribution_type") }}</div>
               <div>
                 <q-radio v-model="form.distribution_type" :val="1" :label="$t('reward_type.auto')" />
                 <q-radio v-model="form.distribution_type" :val="2" :label="$t('reward_type.manual')" />
               </div>
-            </div> -->
+            </div>
 
             <!-- 稽核倍數 -->
-            <!-- <div class="col-6">
+            <div class="col-2" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
               <div>{{ $t("edit_form.audit_multiple") }}</div>
               <div class="row q-col-gutter-md items-center">
-                TODO: 封裝numeric input
+                <!-- TODO: 封裝numeric input -->
                 <q-input v-model.number="form.auditMultiple" type="number" class="col-6" borderless />
                 <span>倍</span>
               </div>
-            </div> -->
+            </div>
           </div>
         </q-card-section>
-        <q-card-section>
-          <q-separator />
+        <q-separator class="q-my-md" />
+        <!-- 勾選標籤 -->
+        <q-card-section class="q-pb-xs" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
+          <!-- 阻擋派發標籤 -->
+          <div class="text-subtitle2 text-bold">{{ $t("edit_form.block_dispatch_tag_title") }}</div>
+          <SelectAllOptionGroup
+            :parentValue="form.blockDepositTags"
+            :group-options="depositTags"
+            @update:parentValue="handelBlockDepositTags"
+            :selectAllLabel="$t('member_tag_type.deposit')"
+          />
+          <SelectAllOptionGroup
+            :parentValue="form.blockWithdrawalTags"
+            :group-options="withdrawalTags"
+            @update:parentValue="handelBlockWithDrawalTags"
+            :selectAllLabel="$t('member_tag_type.withdraw')"
+          />
+          <SelectAllOptionGroup
+            :parentValue="form.blockPromotionTags"
+            :group-options="promotionTags"
+            @update:parentValue="handelBlockPromotionTags"
+            :selectAllLabel="$t('member_tag_type.promotion')"
+          />
+          <!-- 綁定會員層級 -->
+          <div class="text-subtitle2 text-bold q-mt-md">{{ $t("edit_form.bind_membership_level") }}</div>
+          <SelectAllOptionGroup
+            :parentValue="form.memberLevelTags"
+            :group-options="memberLevelTags"
+            @update:parentValue="handelMemberLevelTags"
+          />
+          <!-- 可開幣別 -->
+          <div class="text-subtitle2 text-bold q-mt-md">{{ $t("common.available_currencies") }}</div>
+          <SelectAllOptionGroup
+            :parentValue="form.currency"
+            :group-options="currencyTags"
+            @update:parentValue="handelCurrencyTags"
+            :selectAllLabel="'All'"
+          />
+          <!-- 入款方式 -->
+          <div class="text-subtitle2 text-bold q-mt-md">{{ $t("edit_form.deposit_method") }}</div>
+          <SelectAllOptionGroup
+            :parentValue="form.bankCardTags"
+            :group-options="bankCardTags"
+            @update:parentValue="handelBankCardTags"
+            :selectAllLabel="$t('table_header.bank_card')"
+          />
+          <SelectAllOptionGroup
+            :parentValue="form.electronicWallet"
+            :group-options="electronicWalletTags"
+            @update:parentValue="handelElectronicWalletTags"
+            :selectAllLabel="$t('table_header.electronic')"
+          />
+          <SelectAllOptionGroup
+            :parentValue="form.thirdPayment"
+            :group-options="thirdPaymentTags"
+            @update:parentValue="handelThirdPaymentTags"
+            :selectAllLabel="$t('table_header.third_party_payment')"
+          />
         </q-card-section>
-        <!-- <q-card-section class="q-pb-xs">
-          <div class="text-h6 text-bold">阻擋派發標籤</div>
-          <div>check list</div>
+        <!-- 單次存款門檻 -->
+        <q-card-section class="q-pb-xs" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
+          <div class="text-subtitle2 text-bold">{{ $t("edit_form.single_deposit_threshold") }}</div>
+          <q-markup-table square separator="none">
+            <thead class="bg-success">
+              <tr>
+                <th v-for="item in currencyList">{{ item }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td v-for="item in currencyList">
+                  <!-- TODO: 有時間考慮封裝decimal input -->
+                  <q-input v-model.number="form.singleDepositThreshold[item].money" type="number" class="text-center" />
+                </td>
+              </tr>
+            </tbody>
+          </q-markup-table>
         </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div class="text-h6 text-bold">綁定會員層級</div>
-          <div>check list</div>
+        <!-- 優惠金額設定 -->
+        <q-card-section class="q-pb-xs" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
+          <div class="text-subtitle2 text-bold">{{ $t("edit_form.siscount_amount_setting") }}</div>
+          <q-radio v-model="form.promotionAmountType" val="money" :label="$t('edit_form.fixed_amount')" />
+          <q-markup-table square separator="none">
+            <thead class="bg-success">
+              <tr>
+                <th v-for="item in currencyList">{{ item }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td v-for="item in currencyList">
+                  <!-- 有時間考慮封裝decimal input -->
+                  <q-input v-model.number="form.singleDepositThreshold[item].money" type="number" class="text-center" />
+                </td>
+              </tr>
+            </tbody>
+          </q-markup-table>
+          <q-radio
+            v-model="form.promotionAmountType"
+            val="multiple"
+            :label="$t('edit_form.calculated_based_on_magnification')"
+          />
+          <q-markup-table square separator="none">
+            <thead class="bg-success">
+              <tr>
+                <th width="80px"></th>
+                <th v-for="item in currencyList">{{ item }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{{ $t("edit_form.magnification") }}</td>
+                <td v-for="item in currencyList">
+                  <!-- 有時間考慮封裝decimal input -->
+                  <q-input v-model.number="form.singleDepositThreshold[item].money" type="number" class="text-center">
+                    <template v-slot:append>
+                      <span>%</span>
+                    </template>
+                  </q-input>
+                </td>
+              </tr>
+              <tr>
+                <td>{{ $t("edit_form.upper_limit") }}</td>
+                <td v-for="item in currencyList">
+                  <!-- 有時間考慮封裝decimal input -->
+                  <q-input
+                    v-model="form.singleDepositThreshold[item].max"
+                    type="text"
+                    class="text-center"
+                    :placeholder="$t('edit_form.max_input_placeholder')"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </q-markup-table>
         </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div class="text-h6 text-bold">可開幣別</div>
-          <div>check list</div>
-        </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div class="text-h6 text-bold">入款方式</div>
-          <div>check list</div>
-        </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div class="text-h6 text-bold">單次存款門檻</div>
-          <div>number input list</div>
-        </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div class="text-h6 text-bold">優惠金額設定</div>
-          <div>固定金額</div>
-          <div>依倍率計算</div>
-        </q-card-section> -->
-        <q-card-actions class="q-py-md" align="center">
+
+        <q-card-actions class="q-mt-xl q-py-md" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md col-3" size="20px" @click="onCancel">
             {{ $t("btn.cancel") }}
           </q-btn>
@@ -214,15 +351,14 @@
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar, QFile } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { getPromotionList, getPromotionDetail } from "@/api/promotion"
-  import { EVENT_TYPE } from "@/utils/constants"
+  import { EVENT_TYPE, FRONT_END_REWARD_TYPE, PROMO_TIME } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
-  import type { generalPromotionListItem, i18nTab } from "@/api/response.type"
+  import type { generalPromotionListItem, I18nTab, CurrencyAmount } from "@/api/response.type"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import Editor from "@/components/editor/Editor.vue"
-  const { genTimeFormat } = useCommon()
   import { useLanguageStore } from "src/stores/languageStore"
   const languageStore = useLanguageStore()
 
@@ -240,32 +376,46 @@
       }
     })
   })
-  const eventTypeDropdownList = genEnumToDropdown(EVENT_TYPE.Enums, EVENT_TYPE.I18nKeys).map((e) => {
-    e.label = t(e.label)
-    return e
-  })
-  type i18nKeys = keyof i18nTab<undefined>
+  const eventTypeDropdownList = computed(() =>
+    genEnumToDropdown(EVENT_TYPE.Enums, EVENT_TYPE.I18nKeys).map((e) => {
+      e.label = t(e.label)
+      return e
+    })
+  )
+  const frontEndRewardDropdownList = computed(() =>
+    genEnumToDropdown(FRONT_END_REWARD_TYPE.Enums, FRONT_END_REWARD_TYPE.I18nKeys).map((e) => {
+      e.label = t(e.label)
+      return e
+    })
+  )
+  const PromoTimeDropdownList = computed(() =>
+    genEnumToDropdown(PROMO_TIME.Enums, PROMO_TIME.I18nKeys).map((e) => {
+      e.label = t(e.label)
+      return e
+    })
+  )
+  type i18nKeys = keyof I18nTab<undefined>
   const languageTabs: i18nKeys[] = ["english", "thai", "india", "vietnam", "simple", "traditional"]
-  const languageDropdownList = languageTabs.map((e) => {
-    const label = t(`common.${e}`)
-    const value = e
-    return {
-      label,
-      value
-    }
-  })
+  const languageDropdownList = computed(() =>
+    languageTabs.map((e) => {
+      const label = t(`common.${e}`)
+      const value = e
+      return {
+        label,
+        value
+      }
+    })
+  )
 
   const imgFileRef = ref() as Ref<QFile>
   const imgFile = ref<File>()
   const selectFile = () => {
     imgFileRef.value.pickFiles()
   }
-
   const deleteFile = () => {
     imgFile.value = undefined
     form.event_info[form.tab].img_url = ""
   }
-
   const handleImgUpload = () => {
     if (imgFile.value) {
       form.event_info[form.tab].img_url = URL.createObjectURL(imgFile.value)
@@ -281,16 +431,78 @@
     form.event_info[form.tab].description = value
   }
 
+  const depositTags = computed(() => [
+    { label: t("block_dispatch_tag.deposit_prohibited"), value: 0 },
+    { label: t("block_dispatch_tag.deposit_prohibited_apay"), value: 1 },
+    { label: t("block_dispatch_tag.deposit_prohibited_gcash"), value: 2 },
+    { label: t("block_dispatch_tag.deposit_prohibited_help2"), value: 3 }
+  ])
+  const withdrawalTags = computed(() => [
+    { label: t("block_dispatch_tag.withdrawal_prohibited"), value: 0 },
+    { label: t("block_dispatch_tag.withdrawals_prohibited_bank_card"), value: 1 },
+    { label: t("block_dispatch_tag.withdrawals_prohibited_gcash"), value: 2 },
+    { label: t("block_dispatch_tag.withdrawals_prohibited_help2"), value: 3 }
+  ])
+  const promotionTags = computed(() => [
+    { label: t("block_dispatch_tag.distribution_prohibited_rebate"), value: 0 },
+    { label: t("block_dispatch_tag.distribution_prohibited_referral"), value: 1 },
+    { label: t("block_dispatch_tag.distribution_prohibited_promotions"), value: 2 },
+    { label: t("block_dispatch_tag.distribution_prohibited_vip_upgrade"), value: 3 },
+    { label: t("block_dispatch_tag.distribution_prohibited_relief_funds"), value: 4 }
+  ])
+  const memberLevelTags = computed(() => [
+    { label: t("membership_level.general_member"), value: 0 },
+    { label: t("membership_level.bronze_vip"), value: 1 },
+    { label: t("membership_level.silver_vip"), value: 2 },
+    { label: t("membership_level.gold_vip"), value: 3 },
+    { label: t("membership_level.platinum_vip"), value: 4 },
+    { label: t("membership_level.diamond_vip"), value: 5 }
+  ])
+
+  type currencyKeys = keyof CurrencyAmount<undefined>
+  const currencyList: currencyKeys[] = ["PHP", "KVND", "SGD", "MYR", "CNY", "THB", "USD", "KRW", "HKD", "IDR"]
+  const currencyTags = computed(() =>
+    currencyList.map((e) => {
+      const label = e
+      const value = e
+      return { label, value }
+    })
+  )
+  const bankCardTags = computed(() => [
+    { label: t("bank_card.farmers"), value: 0 },
+    { label: t("bank_card.hsbc"), value: 1 },
+    { label: t("bank_card.mega"), value: 2 },
+    { label: t("bank_card.tcb"), value: 3 },
+    { label: t("bank_card.rakuten"), value: 4 },
+    { label: t("bank_card.international"), value: 5 }
+  ])
+  const electronicWalletTags = computed(() => [
+    { label: t("electronic_wallet.gc"), value: 0 },
+    { label: t("electronic_wallet.btc"), value: 1 },
+    { label: t("electronic_wallet.go"), value: 2 },
+    { label: t("electronic_wallet.alipay"), value: 3 },
+    { label: t("electronic_wallet.line"), value: 4 },
+    { label: t("electronic_wallet.tg"), value: 5 },
+    { label: t("electronic_wallet.ul"), value: 6 }
+  ])
+  const thirdPaymentTags = computed(() => [
+    { label: "GC PAY", value: 0 },
+    { label: "BTC PAY", value: 1 },
+    { label: "GO PAY", value: 2 },
+    { label: "A+ PAY", value: 3 },
+    { label: "LINE PAY", value: 4 },
+    { label: "TG PAY", value: 5 },
+    { label: "U PAY", value: 6 }
+  ])
+
   const form = reactive<
     generalPromotionListItem & {
-      inheritEventId?: number
+      inheritEventId: number
       tab: i18nKeys
       applyLanguage: i18nKeys
-      editor: string
-      rewardType?: number
-      frentEndDisplay?: boolean
       distributionAmount?: string
       auditMultiple?: number
+      promotionAmountType: string
     }
   >({
     id: 0,
@@ -332,14 +544,46 @@
     event_end: "",
     currency: [],
     active: true,
+    rewardType: 1,
+    promoTime: 1,
+    frentEndDisplay: true,
     inheritEventId: 1,
     tab: "english",
     applyLanguage: "english",
-    editor: "",
-    rewardType: 1,
-    frentEndDisplay: true,
     distributionAmount: "",
-    auditMultiple: 1
+    auditMultiple: 1,
+    blockDepositTags: [],
+    blockWithdrawalTags: [],
+    blockPromotionTags: [],
+    memberLevelTags: [],
+    bankCardTags: [],
+    electronicWallet: [],
+    thirdPayment: [],
+    singleDepositThreshold: {
+      PHP: { money: 0 },
+      KVND: { money: 0 },
+      SGD: { money: 0 },
+      MYR: { money: 0 },
+      CNY: { money: 0 },
+      THB: { money: 0 },
+      USD: { money: 0 },
+      KRW: { money: 0 },
+      HKD: { money: 0 },
+      IDR: { money: 0 }
+    },
+    promotionAmount: {
+      PHP: { money: 0, multiple: 0, max: "" },
+      KVND: { money: 0, multiple: 0, max: "" },
+      SGD: { money: 0, multiple: 0, max: "" },
+      MYR: { money: 0, multiple: 0, max: "" },
+      CNY: { money: 0, multiple: 0, max: "" },
+      THB: { money: 0, multiple: 0, max: "" },
+      USD: { money: 0, multiple: 0, max: "" },
+      KRW: { money: 0, multiple: 0, max: "" },
+      HKD: { money: 0, multiple: 0, max: "" },
+      IDR: { money: 0, multiple: 0, max: "" }
+    },
+    promotionAmountType: "money"
   })
 
   function goBack() {
@@ -374,6 +618,13 @@
     form.event_end = data.event_end
     form.currency = data.currency
     form.active = data.active
+    form.blockDepositTags = data.blockDepositTags
+    form.blockWithdrawalTags = data.blockWithdrawalTags
+    form.blockPromotionTags = data.blockPromotionTags
+    form.memberLevelTags = data.memberLevelTags
+    form.bankCardTags = data.bankCardTags
+    form.electronicWallet = data.electronicWallet
+    form.thirdPayment = data.thirdPayment
     dateTimeSelector.from = tableData.value.event_start
     dateTimeSelector.to = tableData.value.event_end
   }
@@ -435,6 +686,31 @@
       })
     }
   }
+
+  const handelBlockDepositTags = (value: number[]) => {
+    form.blockDepositTags = value
+  }
+  const handelBlockWithDrawalTags = (value: number[]) => {
+    form.blockWithdrawalTags = value
+  }
+  const handelBlockPromotionTags = (value: number[]) => {
+    form.blockPromotionTags = value
+  }
+  const handelMemberLevelTags = (value: number[]) => {
+    form.memberLevelTags = value
+  }
+  const handelCurrencyTags = (value: string[]) => {
+    form.currency = value
+  }
+  const handelBankCardTags = (value: number[]) => {
+    form.bankCardTags = value
+  }
+  const handelElectronicWalletTags = (value: number[]) => {
+    form.electronicWallet = value
+  }
+  const handelThirdPaymentTags = (value: number[]) => {
+    form.thirdPayment = value
+  }
 </script>
 
 <style lang="scss" scoped>
@@ -445,8 +721,8 @@
       color: $mainColor;
     }
   }
-  .editInput {
-    border: 1px solid #999;
+  .edit-input {
+    border: 1px solid #666;
     border-radius: 5px;
     padding: 1px 10px;
   }
@@ -457,6 +733,57 @@
     img {
       width: 100%;
       height: auto;
+    }
+  }
+  .q-markup-table.q-table__container {
+    thead {
+      tr {
+        th {
+          border: none !important;
+          text-align: end;
+          padding: 0;
+          padding-right: 5px;
+        }
+      }
+    }
+
+    tbody {
+      tr {
+        &:hover {
+          background-color: #fff !important;
+        }
+        background-color: #fff !important;
+        td {
+          padding: 0 !important;
+          border-right: none !important;
+          border-bottom: 1px solid #666 !important;
+
+          ::v-deep(.q-field__control) {
+            &::before {
+              border: 0 !important;
+            }
+            padding-right: 5px;
+          }
+          ::v-deep(input.q-field__native) {
+            text-align: end;
+          }
+          ::v-deep(.q-field__append) {
+            height: 100%;
+            font-size: 18px;
+            padding: 0;
+          }
+        }
+      }
+    }
+  }
+  ::v-deep(input) {
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    &[type="number"] {
+      -moz-appearance: textfield;
     }
   }
 </style>

@@ -40,7 +40,6 @@ export function useSearch(searchFunction?: any) {
       isSuccess.value = true
       // 這部分需要協商一下是否要統一叫做list, 不要每個api 陣列名稱都不同, 很難統一
       tableData.value = resInfo.credit_requisitions ? resInfo.credit_requisitions : resInfo
-      console.log("tableData", tableData.value)
       totalSize.value = res.pagination?.total ?? undefined
       pageSize.value = res.pagination?.size ?? undefined
       spinShow.value = false

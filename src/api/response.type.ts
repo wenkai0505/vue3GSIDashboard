@@ -449,12 +449,12 @@ export type cashFlowItem = {
 
 export type GetCashFlowList = cashFlowItem[]
 
-export type eventInfo = {
+export type EventInfo = {
   event_name: string
   img_url: string
   description: string
 }
-export type i18nTab<T> = {
+export type I18nTab<T> = {
   english: T
   thai: T
   india: T
@@ -463,15 +463,47 @@ export type i18nTab<T> = {
   traditional: T
 }
 
+export type CurrencyAmountInfo = {
+  money?: number
+  multiple?: number
+  max?: string
+}
+
+export type CurrencyAmount<T> = {
+  PHP: T
+  KVND: T
+  SGD: T
+  MYR: T
+  CNY: T
+  THB: T
+  USD: T
+  KRW: T
+  HKD: T
+  IDR: T
+}
+
+// TODO:調整欄位跟detail一樣
 export type generalPromotionListItem = {
   id: number
-  event_info: i18nTab<eventInfo>
+  event_info: I18nTab<EventInfo>
   event_type: EVENT_TYPE.Enums
   distribution_type: DISTRIBUTION_TYPE.Enums
   event_start: string
   event_end: string
   currency: string[]
   active: boolean
+  rewardType: number
+  frentEndDisplay: boolean
+  promoTime: number
+  blockDepositTags: number[]
+  blockWithdrawalTags: number[]
+  blockPromotionTags: number[]
+  memberLevelTags: number[]
+  bankCardTags: number[]
+  electronicWallet: number[]
+  thirdPayment: number[]
+  singleDepositThreshold: CurrencyAmount<CurrencyAmountInfo>
+  promotionAmount: CurrencyAmount<CurrencyAmountInfo>
 }
 
 export type GetPromotionList = generalPromotionListItem[]
