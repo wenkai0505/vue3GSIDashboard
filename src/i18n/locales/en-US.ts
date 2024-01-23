@@ -125,7 +125,8 @@ export default {
     "add_withdrawal_method": "Added withdrawal method",
     "edit_withdrawal_method": "Edited withdrawal method",
     "sure_to_delete_withdrawal_method": "Are you sure you want to delete this withdrawal method",
-    "template": "Template"
+    "template": "Template",
+    "agent_information": "Agent information"
   },
   "pagination": {
     "page": "Page",
@@ -311,7 +312,9 @@ export default {
     "query_scope": "Query Scope",
     "state": "Status",
     "monitoring_type": "Monitoring Type",
-    "transaction_number": "Transaction Number"
+    "transaction_number": "Transaction Number",
+    "site_operation": "Site Operation",
+    "agent_name": "Agent Name"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -534,7 +537,9 @@ export default {
     "deposit_and_withdrawal_number": "Deposit And Withdrawal Number",
     "motion": "Motion",
     "total_deposit": "Total Deposit",
-    "auditors": "Auditors"
+    "auditors": "Auditors",
+    "agent_ID": "Agent ID",
+    "site_operation": "Site Operation"
   },
   "message": {
     "success": "Success",
@@ -633,6 +638,12 @@ export default {
     "deposit_reward": "Deposit Reward",
     "customize_reward": "Customize Rreward"
   },
+  "promo_time": {
+    "promo_time_title": "Promo Times",
+    "every_time": "Every Deposit",
+    "only_once": "Only Once",
+    "only_first_time": "First Deposit Only"
+  },
   "edit_form": {
     "front_end_type": "Front End Type",
     "front_end_display": "Front End Display",
@@ -649,6 +660,46 @@ export default {
     "not_prohibited": "Not Prohibited",
     "distribution_amount": "Distribution Amount",
     "audit_multiple": "Audit Multiple",
-    "multiple": "Multiple"
+    "multiple": "Multiple",
+    "block_dispatch_tag_title": "Block dispatch tag",
+    "bind_membership_level": "Bind Membership Level"
+  },
+  "block_dispatch_tag": {
+    "deposit_prohibited": "Deposit Prohibited",
+    "deposit_prohibited_apay": "A+ PAY Deposit Prohibited",
+    "deposit_prohibited_gcash": "GCASH Deposit Prohibited",
+    "deposit_prohibited_help2": "Help2Pay Deposit Prohibited",
+    "withdrawal_prohibited": "Withdrawal Prohibited",
+    "withdrawals_prohibited_bank_card": "Bank Card Withdrawals Are Prohibited",
+    "withdrawals_prohibited_gcash": "Disable GCASH Withdrawals",
+    "withdrawals_prohibited_help2": "Disable Help2Pay Withdrawals",
+    "distribution_prohibited_rebate": "Distribution Of Rebate Commissions Is Prohibited",
+    "distribution_prohibited_referral": "Distribution Of Referral Commissions Is Prohibited",
+    "distribution_prohibited_promotions": "Deposit Promotions Are Prohibited",
+    "distribution_prohibited_vip_upgrade": "Distribution Of VIP Promotion Discounts Is Prohibited",
+    "distribution_prohibited_relief_funds": "Distribution Of Relief Funds Prohibited"
+  },
+  "membership_level": {
+    "general_member": "General Member",
+    "bronze_vip": "Bronze VIP",
+    "silver_vip": "Silver VIP",
+    "gold_vip": "Gold VIP",
+    "platinum_vip": "Platinum VIP",
+    "diamond_vip": "Diamond VIP"
+  },
+  "site_operation_type": {
+    "in_operation": "In Operation",
+    "close": "Close"
+  },
+  "settlement_cycle": {
+    "daily": "Daily settlement",
+    "weekly": "Weekly settlement",
+    "monthly": "Monthly settlement",
+    "sessionly": "Quarterly settlement",
+    "half_year": "Half-year settlement"
+  },
+  "send_type": {
+    "auto": "Automatic",
+    "manual": "Manual"
   }
 };

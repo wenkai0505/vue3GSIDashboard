@@ -625,3 +625,36 @@ export type memberTransactionReportItem = {
 }
 
 export type GetMemberTransactionReport = memberTransactionReportItem[]
+
+export type memberBettingReportItem = {
+  id: number
+  bet_number: string
+  bet_date: number
+  settlement_date: number
+  status: number
+  currency: number
+  product: string
+  game: string
+  bet_amount: number
+  validate_bet: number
+  winlose: number
+  winrate_count: string
+  event_amount: number
+}
+
+export type GetMemberBettingReport = memberBettingReportItem[]
+
+export type agencyManagementListItem = {
+  id: number
+  agent_ID: string
+  agent_account: string
+  agent_name: string
+  contact_person: string
+  created_on: number
+  frontend_URL: string
+  site_operation: number
+  enable_or_disable: number
+  verify_binding: number
+}
+
+export type GetAgencyManagementList = agencyManagementListItem[]

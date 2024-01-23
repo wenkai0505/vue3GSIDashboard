@@ -453,3 +453,39 @@ export type GetMemberTransactionReport = BaseRequest & {
   total_withdrawal_amount: string
   total_entry_exit: string
 }
+
+export type GetMemberBettingReport = BaseRequest & {
+  id: number
+  bet_number: string
+  bet_date: number
+  settlement_date: number
+  status: number
+  currency: number
+  product: string
+  game: string
+  bet_amount: number
+  validate_bet: number
+  winlose: number
+  winrate_count: string
+  event_amount: number
+  page: number
+  perPage: number
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}
+
+export type GetAgencyManagementList = BaseRequest & {
+  id: number
+  agent_ID: string
+  agent_account: string
+  agent_name: string
+  contact_person: string
+  created_on: number
+  frontend_URL: string
+  site_operation: number
+  enable_or_disable: number
+  verify_binding: number
+  page: number
+  perPage: number
+}

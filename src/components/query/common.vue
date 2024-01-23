@@ -431,21 +431,6 @@
                 rounded
               />
             </div>
-
-            <!-- phone -->
-            <div v-if="configs.usePhone" :class="initialEveryColumnClass">
-              <q-input
-                v-model.trim="queryForm.phone"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.phone')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
             <!-- 遊戲名稱 -->
             <div v-if="configs.useGameName" :class="initialEveryColumnClass">
               <q-input
@@ -565,14 +550,15 @@
 
             <!-- 前端狀態 -->
             <div v-if="configs.useFrontendStatus" :class="initialEveryColumnClass">
-              <q-input
-                v-model.trim="queryForm.frontend_status"
-                type="text"
+              <q-select
+                v-model="queryForm.frontend_status"
+                :options="dropdownData.frontendStatusList"
                 class="queryInput"
                 borderless
-                clearable
                 dense
+                emit-value
                 :label="$t('query_params.frontend_status')"
+                map-options
                 standout="bg-white text-black"
                 rounded
               />
@@ -580,14 +566,15 @@
 
             <!-- 代理端狀態 -->
             <div v-if="configs.useAgentStatus" :class="initialEveryColumnClass">
-              <q-input
-                v-model.trim="queryForm.agent_status"
-                type="text"
+              <q-select
+                v-model="queryForm.agent_status"
+                :options="dropdownData.agentStatusList"
                 class="queryInput"
                 borderless
-                clearable
                 dense
+                emit-value
                 :label="$t('query_params.agent_status')"
+                map-options
                 standout="bg-white text-black"
                 rounded
               />
@@ -669,6 +656,49 @@
                 rounded
               />
             </div>
+            <!-- 站點營運 -->
+            <div v-if="configs.useSiteOperation" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.site_operation"
+                :options="dropdownData.siteOperationTypeList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.site_operation')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 總代帳號 -->
+            <div v-if="configs.useGeneralAgent" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.general_agent"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.general_agent')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 代理名稱 -->
+            <div v-if="configs.useAgentName" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.agent_name"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.agent_name')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
             <!-- 重設 -->
             <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
@@ -732,7 +762,8 @@
     REWARD_TYPE,
     SORT_BY,
     STATUS,
-    WITHDRAW_STATUS
+    WITHDRAW_STATUS,
+    SITE_OPERATION
   } from "@/utils/constants"
 
   const $q = useQuasar()
@@ -890,6 +921,12 @@
 
     /** 是否啟用「交易編號」 */
     useTransactionNumber?: boolean
+
+    /** 是否啟用「站點營運」 */
+    useSiteOperation?: boolean
+
+    /** 是否啟用「代理名稱」 */
+    useAgentName?: boolean
   }
 
   export interface IQueryParams {
@@ -941,6 +978,8 @@
     monitoring_type?: string
     reward_type?: number
     transaction_number?: string
+    site_operation?: number
+    agent_name?: string
   }
 
   interface IDropdownItem<T> {
@@ -1027,7 +1066,10 @@
     distributionTypeList: [] as IDropdownItem<DISTRIBUTION_TYPE.Enums>[],
     distributionStatusList: [] as IDropdownItem<DISTRIBUTION_STATUS.Enums>[],
     rewardTypeList: [] as IDropdownItem<REWARD_TYPE.Enums>[],
-    monitoringTypeList: [] as IDropdownItem<string>[]
+    monitoringTypeList: [] as IDropdownItem<string>[],
+    siteOperationTypeList: [] as IDropdownItem<SITE_OPERATION.Enums>[],
+    frontendStatusList: [] as IDropdownItem<STATUS.Enums>[],
+    agentStatusList: [] as IDropdownItem<STATUS.Enums>[]
   })
 
   // 分頁資料
@@ -1249,6 +1291,17 @@
     if (props.configs.useMonitoringType) {
       queryForm.monitoring_type = dropdownData.monitoringTypeList[0].value
     }
+    if (props.configs.useSiteOperation) {
+      queryForm.site_operation = dropdownData.siteOperationTypeList[0].value
+    }
+
+    if (props.configs.useFrontendStatus) {
+      queryForm.frontend_status = dropdownData.statusList[0].value
+    }
+
+    if (props.configs.useAgentStatus) {
+      queryForm.agent_status = dropdownData.statusList[0].value
+    }
   }
 
   // 變更頁碼
@@ -1369,6 +1422,43 @@
       }
     }
 
+    if (props.configs.useFrontendStatus) {
+      for (const id in STATUS.I18nKeys) {
+        dropdownData.frontendStatusList.push({
+          label: t((STATUS.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.frontend_status = dropdownData.frontendStatusList[0].value
+      const { frontend_status } = route.query
+
+      if (
+        typeof frontend_status === "string" &&
+        dropdownData.frontendStatusList.find((item) => item.value === (frontend_status as any))
+      ) {
+        queryForm.frontend_status = frontend_status as any
+      }
+    }
+
+    if (props.configs.useAgentStatus) {
+      for (const id in STATUS.I18nKeys) {
+        dropdownData.agentStatusList.push({
+          label: t((STATUS.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.agent_status = dropdownData.agentStatusList[0].value
+      const { agent_status } = route.query
+
+      if (
+        typeof agent_status === "string" &&
+        dropdownData.agentStatusList.find((item) => item.value === (agent_status as any))
+      ) {
+        queryForm.agent_status = agent_status as any
+      }
+    }
     if (props.configs.useAccountFlowType) {
       for (const id in ACCOUNT_FLOW_TYPE.I18nKeys) {
         dropdownData.accountFlowTypeList.push({
@@ -1614,6 +1704,25 @@
         dropdownData.monitoringTypeList.find((item) => item.value === (monitoring_type as any))
       ) {
         queryForm.product_type = monitoring_type as any
+      }
+    }
+
+    if (props.configs.useSiteOperation) {
+      for (const id in SITE_OPERATION.I18nKeys) {
+        dropdownData.siteOperationTypeList.push({
+          label: t((SITE_OPERATION.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.site_operation = dropdownData.siteOperationTypeList[0].value
+      const { site_operation } = route.query
+
+      if (
+        typeof site_operation === "string" &&
+        dropdownData.siteOperationTypeList.find((item) => item.value === (site_operation as any))
+      ) {
+        queryForm.product_type = site_operation as any
       }
     }
 

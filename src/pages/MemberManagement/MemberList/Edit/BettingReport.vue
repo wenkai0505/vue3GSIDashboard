@@ -13,35 +13,47 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="deposit_and_withdrawal_number" :props="props">
-                {{ props.row.deposit_and_withdrawal_number }}
+              <q-td key="bet_number" :props="props">
+                {{ props.row.bet_number }}
               </q-td>
-              <q-td key="application_time" :props="props">
-                {{ genTimeFormat(props.row.application_time) }}
+              <q-td key="bet_date" :props="props">
+                {{ genTimeFormat(props.row.bet_date) }}
+              </q-td>
+              <q-td key="settlement_date" :props="props">
+                {{ genTimeFormat(props.row.settlement_date) }}
+              </q-td>
+              <q-td key="status" :props="props">
+                {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status]) }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency]) }}
               </q-td>
-              <q-td key="motion" :props="props">
-                {{ props.row.motion }}
+              <q-td key="product" :props="props">
+                {{ props.row.product }}
               </q-td>
-              <q-td key="payment_provider" :props="props">
-                {{ props.row.payment_provider }}
+              <q-td key="game" :props="props">
+                {{ props.row.game }}
               </q-td>
-              <q-td key="fund_method" :props="props">
-                {{ t(WALLET_TYPE.I18nKeys[props.row.fund_method] || "common.unknow") }}
+              <q-td key="bet_amount" :props="props">
+                {{ props.row.bet_amount }}
               </q-td>
-              <q-td key="withdrawal_amounts" :props="props">
-                {{ props.row.withdrawal_amounts }}
+              <q-td key="validate_bet" :props="props">
+                {{ props.row.validate_bet }}
               </q-td>
-              <q-td key="total_deposits" :props="props">
-                {{ props.row.total_deposits }}
+              <q-td key="winlose" :props="props">
+                {{ props.row.winlose }}
               </q-td>
-              <q-td key="approval_time" :props="props">
-                {{ genTimeFormat(props.row.approval_time) }}
+              <q-td key="winrate_count" :props="props">
+                {{ props.row.winrate_count }}
               </q-td>
-              <q-td key="auditors" :props="props">
-                {{ props.row.auditors }}
+              <q-td key="event_amount" :props="props">
+                {{ props.row.event_amount }}
+              </q-td>
+              <!-- 明細 -->
+              <q-td key="detail" :props="props">
+                <q-btn flat fab-mini icon="report" color="secondary" @click="onAction(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.details") }}</q-tooltip>
+                </q-btn>
               </q-td>
             </q-tr>
           </template>
@@ -73,13 +85,13 @@
   import { reactive, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
 
-  import { getMemberTransactionReport } from "@/api/member"
-  import type { GetMemberTransactionReport } from "@/api/request.type"
+  import { getMemberBettingReport } from "@/api/member"
+  import type { GetMemberBettingReport } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { CURRENCY_TYPE, WALLET_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, SETTLEMENT_TYPE } from "@/utils/constants"
   import { useDialog } from "src/hook/useDialog"
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
@@ -94,12 +106,12 @@
     useTransactionNumber: true
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getMemberTransactionReport)
+  const { search, tableData, totalSize, tableTotal } = useSearch(getMemberBettingReport)
   console.log(tableTotal, "tableTotal")
 
   const { genTimeFormat } = useCommon()
 
-  async function onSubmit(queryForm: GetMemberTransactionReport) {
+  async function onSubmit(queryForm: GetMemberBettingReport) {
     await search(queryForm)
   }
 
@@ -151,15 +163,6 @@
       label: t("table_header.game"),
       field: "game",
       sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      totalColumn: "total_entry_exit"
-    },
-    {
-      name: "product",
-      label: t("table_header.product"),
-      field: "product",
-      sortable: false,
       align: "center"
     },
     {
@@ -210,6 +213,9 @@
 
   function onCancel() {
     router.push({ name: "MemberList" })
+  }
+  function onAction() {
+    window.open("https://i.imgur.com/PEEY4jc.png", "_blank")
   }
 </script>
 

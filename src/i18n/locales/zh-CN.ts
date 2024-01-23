@@ -125,7 +125,8 @@ export default {
     "add_withdrawal_method": "新增取款方式",
     "edit_withdrawal_method": "编辑取款方式",
     "sure_to_delete_withdrawal_method": "确定删除此取款方式吗",
-    "template": "版型"
+    "template": "版型",
+    "agent_information": "代理资讯"
   },
   "pagination": {
     "page": "页",
@@ -311,7 +312,9 @@ export default {
     "query_scope": "查询范围",
     "state": "状态",
     "monitoring_type": "侦查类型",
-    "transaction_number": "交易编号"
+    "transaction_number": "交易编号",
+    "site_operation": "站点营运",
+    "agent_name": "代理名称"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -534,7 +537,9 @@ export default {
     "deposit_and_withdrawal_number": "存/取款编号",
     "motion": "动作",
     "total_deposit": "存款总额",
-    "auditors": "审核人员"
+    "auditors": "审核人员",
+    "agent_ID": "代理ID",
+    "site_operation": "站点营运"
   },
   "message": {
     "success": "成功",
@@ -633,6 +638,12 @@ export default {
     "deposit_reward": "储值奖励",
     "customize_reward": "自订奖励"
   },
+  "promo_time": {
+    "promo_time_title": "优惠次数",
+    "every_time": "每次存款",
+    "only_once": "仅限一次",
+    "only_first_time": "仅限首存"
+  },
   "edit_form": {
     "front_end_type": "会员端分类",
     "front_end_display": "前端显示",
@@ -649,6 +660,46 @@ export default {
     "not_prohibited": "不禁止",
     "distribution_amount": "派发金额",
     "audit_multiple": "稽核倍数",
-    "multiple": "倍"
+    "multiple": "倍",
+    "block_dispatch_tag_title": "阻挡派发标签",
+    "bind_membership_level": "绑定会员层级"
+  },
+  "block_dispatch_tag": {
+    "deposit_prohibited": "禁止入款",
+    "deposit_prohibited_apay": "禁止A+ PAY入款",
+    "deposit_prohibited_gcash": "禁止GCASH入款",
+    "deposit_prohibited_help2": "禁止Help2Pay入款",
+    "withdrawal_prohibited": "禁止出款",
+    "withdrawals_prohibited_bank_card": "禁止银行卡出款",
+    "withdrawals_prohibited_gcash": "禁止GCASH出款",
+    "withdrawals_prohibited_help2": "禁止Help2Pay出款",
+    "distribution_prohibited_rebate": "禁止派发返水佣金",
+    "distribution_prohibited_referral": "禁止派发推荐佣金",
+    "distribution_prohibited_promotions": "禁止派发存款优惠",
+    "distribution_prohibited_vip_upgrade": "禁止派发VIP晋级优惠",
+    "distribution_prohibited_relief_funds": "禁止派发救援金"
+  },
+  "membership_level": {
+    "general_member": "一般会员",
+    "bronze_vip": "青铜VIP",
+    "silver_vip": "白银VIP",
+    "gold_vip": "黄金VIP",
+    "platinum_vip": "白金VIP",
+    "diamond_vip": "钻石VIP"
+  },
+  "site_operation_type": {
+    "in_operation": "营运中",
+    "close": "关闭"
+  },
+  "settlement_cycle": {
+    "daily": "日结算",
+    "weekly": "周结算",
+    "monthly": "月结算",
+    "sessionly": "季结算",
+    "half_year": "半年结算"
+  },
+  "send_type": {
+    "auto": "自动",
+    "manual": "手动"
   }
 };
