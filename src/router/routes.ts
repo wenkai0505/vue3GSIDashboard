@@ -38,7 +38,7 @@ export const routes = [
         redirect: "/AccountManagement/BackofficeAccount",
         meta: {
           breadcrumb: [{ name: "帳號管理", i18nKey: "menu.account_management", link: "/" }],
-          icon: "person",
+          icon: "manage",
           menuShow: ["admin", "agent", "generalAgent"]
         },
         children: [
@@ -110,7 +110,7 @@ export const routes = [
         redirect: "/MemberManagement/List/",
         meta: {
           breadcrumb: [{ name: "會員管理", i18nKey: "menu.member_management", link: "/" }],
-          icon: "sports_esports",
+          icon: "member manage",
           menuShow: ["agent"]
         },
         children: [
@@ -288,7 +288,7 @@ export const routes = [
         redirect: "/DepositAndwithdrawalManagement/DepositList",
         meta: {
           breadcrumb: [{ name: "出入款審核", i18nKey: "menu.deposit_withdrawal_list", link: "/" }],
-          icon: "description",
+          icon: "money check",
           menuShow: ["agent"]
         },
         children: [
@@ -319,7 +319,7 @@ export const routes = [
         redirect: "/CommissionManagement/CommissionSetup",
         meta: {
           breadcrumb: [{ name: "佣金管理", i18nKey: "menu.commission_management", link: "/" }],
-          icon: "money",
+          icon: "money management",
           menuShow: ["agent"]
         },
         children: [
@@ -344,11 +344,57 @@ export const routes = [
         ]
       },
       {
+        path: "/Promotion",
+        redirect: "/Promotion/Setting",
+        meta: {
+          breadcrumb: [{ name: "優惠管理", i18nKey: "menu.promotion", link: "/" }],
+          icon: "discount",
+          menuShow: ["agent"]
+        },
+        children: [
+          {
+            path: "/Promotion/Setting",
+            component: () => import("pages/Promotion/PromotionSetting/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "優惠設定", i18nKey: "menu.promotion_setting", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"]
+            },
+            children: [
+              {
+                path: "",
+                name: "PromotionSettingList",
+                component: () => import("pages/Promotion/PromotionSetting/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "PromotionSettingEdit",
+                components: {
+                  layout: () => import("layouts/Edit/Index.vue"),
+                  default: () => import("pages/Promotion/PromotionSetting/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/Promotion/Review",
+            component: () => import("pages/Promotion/PromotionReview.vue"),
+            meta: {
+              breadcrumb: [{ name: "優惠審核", i18nKey: "menu.promotion_review", link: "/" }],
+              icon: "article",
+              menuShow: ["agent"]
+            }
+          }
+        ]
+      },
+      {
         path: "/Product",
         redirect: "/Product/ProductSwitch",
         meta: {
           breadcrumb: [{ name: "產品", i18nKey: "menu.product", link: "/" }],
-          icon: "widgets",
+          icon: "product",
           menuShow: ["admin", "agent", "generalAgent"]
         },
         children: [
@@ -401,7 +447,7 @@ export const routes = [
               link: "/GeneralAgencyManagement"
             }
           ],
-          icon: "supervisor_account",
+          icon: "general agent",
           menuShow: ["admin"]
         },
         children: [
@@ -439,90 +485,37 @@ export const routes = [
         meta: {
           breadcrumb: [
             {
-              name: "代理營運管理",
-              i18nKey: "menu.agency_operations_management",
+              name: "代理管理",
+              i18nKey: "menu.agency_management",
               link: "/AgencyOperationsManagement"
             }
           ],
-          icon: "manage_accounts",
+          icon: "proxy manage",
           menuShow: ["admin"]
-        }
-      },
-
-      // {
-      //   path: '/Tables',
-      //   component: () => import('pages/Tables.vue'),
-      //   meta: {
-      //     breadcrumb: [
-      //       { name: '首頁', link: '/' },
-      //       { name: 'Table模板', link: '/Tables' },
-      //     ],
-      //   },
-      // },
-      // {
-      //   path: '/Contact',
-      //   component: () => import('pages/Contact.vue'),
-      //   meta: {
-      //     breadcrumb: [
-      //       { name: '首頁', link: '/' },
-      //       { name: '聯絡人', link: '/Contact' },
-      //     ],
-      //   },
-      // },
-      // {
-      //   path: '/Checkout',
-      //   component: () => import('pages/Checkout.vue'),
-      //   meta: {
-      //     breadcrumb: [
-      //       { name: '首頁', link: '/' },
-      //       { name: '購物車', link: '/Checkout' },
-      //     ],
-      //   },
-      // },
-      // {
-      //   path: '/Charts',
-      //   component: () => import('pages/Charts.vue'),
-      //   meta: {
-      //     breadcrumb: [
-      //       { name: '首頁', link: '/' },
-      //       { name: '圖表', link: '/Charts' },
-      //     ],
-      //   },
-      // },
-      // {
-      //   path: '/Calendar',
-      //   component: () => import('pages/Calendar.vue'),
-      //   meta: {
-      //     breadcrumb: [
-      //       { name: '首頁', link: '/' },
-      //       { name: '行事曆', link: '/Calendar' },
-      //     ],
-      //   },
-      // },
-      {
-        path: "/CashFlow",
-        component: () => import("pages/CashFlow/CashFlow.vue"),
-        meta: {
-          breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
-          icon: "payments",
-          menuShow: ["admin", "agent", "generalAgent"]
-        }
-      },
-      {
-        path: "/Announcement",
-        component: () => import("pages/Announcement/index.vue"),
-        meta: {
-          breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/Announcement" }],
-          icon: "campaign",
-          menuShow: ["admin", "agent", "generalAgent"]
-        }
+        },
+        children: [
+          {
+            path: "/AgencyOperationsManagement",
+            component: () => import("pages/AgencyOperationsManagement/AgencyOperationsManagement.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "代理營運管理",
+                  i18nKey: "menu.agency_operations_management",
+                  link: "/AgencyOperationsManagement"
+                }
+              ],
+              menuShow: ["admin"]
+            }
+          }
+        ]
       },
       {
         path: "/Report",
         redirect: "/Report/CashReport",
         meta: {
-          breadcrumb: [{ name: "報表", i18nKey: "menu.report", link: "/Report" }],
-          icon: "insert_chart",
+          breadcrumb: [{ name: "統計報表", i18nKey: "menu.report", link: "/Report" }],
+          icon: "report",
           menuShow: ["admin", "agent", "generalAgent"]
         },
         children: [
@@ -654,12 +647,80 @@ export const routes = [
           }
         ]
       },
+      // {
+      //   path: '/Tables',
+      //   component: () => import('pages/Tables.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: 'Table模板', link: '/Tables' },
+      //     ],
+      //   },
+      // },
+      // {
+      //   path: '/Contact',
+      //   component: () => import('pages/Contact.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: '聯絡人', link: '/Contact' },
+      //     ],
+      //   },
+      // },
+      // {
+      //   path: '/Checkout',
+      //   component: () => import('pages/Checkout.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: '購物車', link: '/Checkout' },
+      //     ],
+      //   },
+      // },
+      // {
+      //   path: '/Charts',
+      //   component: () => import('pages/Charts.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: '圖表', link: '/Charts' },
+      //     ],
+      //   },
+      // },
+      // {
+      //   path: '/Calendar',
+      //   component: () => import('pages/Calendar.vue'),
+      //   meta: {
+      //     breadcrumb: [
+      //       { name: '首頁', link: '/' },
+      //       { name: '行事曆', link: '/Calendar' },
+      //     ],
+      //   },
+      // },
+      {
+        path: "/CashFlow",
+        component: () => import("pages/CashFlow/CashFlow.vue"),
+        meta: {
+          breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
+          icon: "money",
+          menuShow: ["admin", "agent", "generalAgent"]
+        }
+      },
+      {
+        path: "/Announcement",
+        component: () => import("pages/Announcement/index.vue"),
+        meta: {
+          breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/Announcement" }],
+          icon: "announcement",
+          menuShow: ["admin", "generalAgent"]
+        }
+      },
       {
         path: "/MessageCenter",
         redirect: "/MessageCenter/NewestAnnouncement",
         meta: {
           breadcrumb: [{ name: "訊息中心", i18nKey: "menu.message_center", link: "/MessageCenter" }],
-          icon: "campaign",
+          icon: "announcement",
           menuShow: ["agent"]
         },
         children: [
@@ -696,57 +757,11 @@ export const routes = [
         ]
       },
       {
-        path: "/Promotion",
-        redirect: "/Promotion/Setting",
-        meta: {
-          breadcrumb: [{ name: "優惠活動", i18nKey: "menu.promotion", link: "/" }],
-          icon: "person",
-          menuShow: ["agent"]
-        },
-        children: [
-          {
-            path: "/Promotion/Setting",
-            component: () => import("pages/Promotion/PromotionSetting/Index.vue"),
-            meta: {
-              breadcrumb: [{ name: "優惠設定", i18nKey: "menu.promotion_setting", link: "/" }],
-              icon: "insert_chart",
-              menuShow: ["agent"]
-            },
-            children: [
-              {
-                path: "",
-                name: "PromotionSettingList",
-                component: () => import("pages/Promotion/PromotionSetting/List.vue"),
-                meta: {}
-              },
-              {
-                path: "Edit/:id",
-                name: "PromotionSettingEdit",
-                components: {
-                  layout: () => import("layouts/Edit/Index.vue"),
-                  default: () => import("pages/Promotion/PromotionSetting/Edit.vue")
-                },
-                meta: {}
-              }
-            ]
-          },
-          {
-            path: "/Promotion/Review",
-            component: () => import("pages/Promotion/PromotionReview.vue"),
-            meta: {
-              breadcrumb: [{ name: "優惠審核", i18nKey: "menu.promotion_review", link: "/" }],
-              icon: "article",
-              menuShow: ["agent"]
-            }
-          }
-        ]
-      },
-      {
         path: "/DocumentDownload",
         component: () => import("pages/DocumentDownload/index.vue"),
         meta: {
           breadcrumb: [{ name: "文檔下載", i18nKey: "menu.document_download", link: "/DocumentDownload" }],
-          icon: "description",
+          icon: "document",
           menuShow: ["admin", "agent", "generalAgent"]
         }
       }

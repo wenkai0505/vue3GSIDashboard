@@ -151,6 +151,7 @@ export default {
     "product_maintenance_settings": "Product Maintenance Settings",
     "general_agency_management": "General Agency Management",
     "agency_operations_management": "Agency Operations Management",
+    "agency_management": "Agency Management",
     "cash_flow": "Cash Flow",
     "announcement_management": "Announcement Management",
     "report": "Report",
@@ -258,6 +259,10 @@ export default {
     "member_information_settings": "Member basic information settings",
     "check_the_membership_tab": "Check the membership tab",
     "added_successfully": "Well done! Added successfully!"
+  },
+  "step_input_tip": {
+    "account": "Please enter your ID, within 4 characters in lowercase letters",
+    "password": "Please enter 6-12 alphanumeric characters"
   },
   "query_params": {
     "member_account": "Member account",
@@ -534,7 +539,8 @@ export default {
     "success": "Success",
     "edit_success": "Edit success",
     "add_success": "Added success",
-    "delete_success": "Deleted success"
+    "delete_success": "Deleted success",
+    "apply_success": "Apply Success"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -621,6 +627,10 @@ export default {
     "manual_distribution": "Manual Distribution",
     "distributed": "Distributed",
     "not_distributed": "Not Distributed"
+  },
+  "front_end_reward_type": {
+    "deposit_reward": "Deposit Reward",
+    "customize_reward": "Customize Rreward"
   },
   "edit_form": {
     "front_end_type": "Front End Type",

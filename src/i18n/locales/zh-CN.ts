@@ -151,6 +151,7 @@ export default {
     "product_maintenance_settings": "产品维护设置",
     "general_agency_management": "总代管理",
     "agency_operations_management": "代理营运管理",
+    "agency_management": "代理管理",
     "cash_flow": "金流管理",
     "announcement_management": "公告管理",
     "report": "统计报表",
@@ -180,7 +181,7 @@ export default {
     "commission_management": "佣金管理",
     "commission_setup": "佣金設定",
     "commission_detail": "佣金明細",
-    "promotion": "优惠活动",
+    "promotion": "优惠管理",
     "promotion_setting": "优惠设定",
     "promotion_review": "优惠审核",
     "message_center": "讯息中心",
@@ -258,6 +259,10 @@ export default {
     "member_information_settings": "会员基本资讯设置",
     "check_the_membership_tab": "勾选会员标签",
     "added_successfully": "做得好!新增成功!"
+  },
+  "step_input_tip": {
+    "account": "请输入ID,小写英数4字内",
+    "password": "请输入6-12英数混和字元"
   },
   "query_params": {
     "member_account": "会员帐号",
@@ -534,7 +539,8 @@ export default {
     "success": "成功",
     "edit_success": "修改成功",
     "add_success": "新增成功",
-    "delete_success": "删除成功"
+    "delete_success": "删除成功",
+    "apply_success": "套用成功"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -621,6 +627,10 @@ export default {
     "manual_distribution": "人工派发",
     "distributed": "已派发",
     "not_distributed": "未派发"
+  },
+  "front_end_reward_type": {
+    "deposit_reward": "储值奖励",
+    "customize_reward": "自订奖励"
   },
   "edit_form": {
     "front_end_type": "会员端分类",
