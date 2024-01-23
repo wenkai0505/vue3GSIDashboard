@@ -59,10 +59,10 @@
               </q-td>
               <!--狀態-->
               <q-td key="status" :props="props">
-                <span class="status_label status_unfrozen" v-if="props.row.status == 0">{{
+                <span v-if="props.row.status == 0" class="status_label status_unfrozen">{{
                   $t("common.un_frozen")
                 }}</span>
-                <span class="status_label status_frozen" v-else>{{ $t("common.frozen") }}</span>
+                <span v-else class="status_label status_frozen">{{ $t("common.frozen") }}</span>
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
