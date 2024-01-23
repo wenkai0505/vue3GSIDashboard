@@ -2,15 +2,12 @@
   <div class="q-pa-md">
     <!-- 銀行轉帳 -->
     <q-card-section>
-      <div class="text-h6 text-grey-8">
+      <div class="text-h6 text-grey-8 row justify-between align-center">
         {{ $t("table_header.money_transfer") }}
-        <q-btn
-          color="main-color"
-          outline
-          class="float-right text-capitalize text-indigo-8 shadow-3"
-          @click="handleOpenDialog"
-          >{{ $t("btn.add") }} <q-icon class="q-ml-xs" size="xs" name="add_circle_outline"
-        /></q-btn>
+        <q-btn color="main-color" outline class="" @click="onAdd">
+          {{ $t("btn.add") }}
+          <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+        </q-btn>
       </div>
     </q-card-section>
     <q-table
@@ -48,12 +45,12 @@
             {{ props.row.frequently_used_accounts }}
           </q-td>
 
-          <!-- 備註 -->
+          <!-- 功能 -->
           <q-td key="action" :props="props">
-            <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+            <q-btn flat fab-mini icon="settings" color="secondary" @click="onEdit(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
             </q-btn>
-            <q-btn flat fab-mini icon="delete" color="grey" @click="onAction(props.row)">
+            <q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
             </q-btn>
           </q-td>
@@ -106,10 +103,10 @@
             {{ props.row.frequently_used_accounts }}
           </q-td>
           <q-td key="action" :props="props">
-            <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+            <q-btn flat fab-mini icon="settings" color="secondary" @click="onEdit(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
             </q-btn>
-            <q-btn flat fab-mini icon="delete" color="grey" @click="onAction(props.row)">
+            <q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
             </q-btn>
           </q-td>
@@ -161,10 +158,10 @@
             {{ props.row.frequently_used_accounts }}
           </q-td>
           <q-td key="action" :props="props">
-            <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+            <q-btn flat fab-mini icon="settings" color="secondary" @click="onEdit(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
             </q-btn>
-            <q-btn flat fab-mini icon="delete" color="grey" @click="onAction(props.row)">
+            <q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
             </q-btn>
           </q-td>
@@ -180,13 +177,170 @@
       <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
         {{ $t("btn.cancel") }}
       </q-btn>
-      <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
+      <q-btn color="main-color" class="btnSubmit">{{ $t("btn.check") }}</q-btn>
     </q-card-actions>
   </div>
+
+  <!-- 新增彈窗 -->
+  <dialog-comp v-model="addDialog" :configs="dialogConfigs.add" :loading="addLoading">
+    <template #mainContent>
+      <div class="row q-col-gutter-md">
+        <!-- 取款方式 -->
+        <div class="col-12">
+          <q-select
+            v-model="dialogData.add.type"
+            :options="dropdownData.withdrawStatus"
+            emit-value
+            :label="`* ${$t('query_params.withdraw_status')}`"
+            map-options
+            outlined
+            dense
+          />
+        </div>
+
+        <!-- 銀行 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.add.bankName"
+            type="text"
+            class=""
+            outlined
+            :label="`* ${$t('common.bank')}`"
+          />
+        </div>
+
+        <!-- 分行 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.add.subBankName"
+            type="text"
+            class=""
+            outlined
+            :label="`* ${$t('common.sub_bank')}`"
+          />
+        </div>
+
+        <!-- 卡號 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.add.cardNumber"
+            type="text"
+            class=""
+            outlined
+            :label="`* ${$t('common.card_number')}`"
+          />
+        </div>
+
+        <!-- 幣別 -->
+        <div class="col-12">
+          <q-select
+            v-model="dialogData.add.currency"
+            :options="dropdownData.currencyList"
+            dense
+            emit-value
+            :label="`* ${$t('common.currency')}`"
+            map-options
+            outlined
+          />
+        </div>
+
+        <!-- 帳戶名稱 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.add.accountName"
+            type="text"
+            class=""
+            outlined
+            :label="`* ${$t('common.account_name')}`"
+          />
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
+
+  <!-- 編輯彈窗 -->
+  <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading">
+    <template #mainContent>
+      <div class="row q-col-gutter-md">
+        <!-- 取款方式 -->
+        <div class="col-12">
+          <q-select
+            v-model="dialogData.edit.type"
+            :options="dropdownData.withdrawStatus"
+            emit-value
+            :label="`* ${$t('query_params.withdraw_status')}`"
+            map-options
+            outlined
+          />
+        </div>
+
+        <!-- 銀行 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.add.bankName"
+            type="text"
+            class=""
+            outlined
+            :label="`* ${$t('common.bank')}`"
+          />
+        </div>
+
+        <!-- 分行 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.add.subBankName"
+            type="text"
+            class=""
+            outlined
+            :label="`* ${$t('common.sub_bank')}`"
+          />
+        </div>
+
+        <!-- 卡號 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.add.cardNumber"
+            type="text"
+            class=""
+            outlined
+            :label="`* ${$t('common.card_number')}`"
+          />
+        </div>
+
+        <!-- 幣別 -->
+        <div class="col-12">
+          <q-select
+            v-model="dialogData.edit.currency"
+            :options="dropdownData.currencyList"
+            dense
+            emit-value
+            :label="`* ${$t('common.currency')}`"
+            map-options
+            outlined
+          />
+        </div>
+
+        <!-- 帳戶名稱 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.add.accountName"
+            type="text"
+            class=""
+            outlined
+            :label="`* ${$t('common.account_name')}`"
+          />
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
+
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading" />
 </template>
 
 <script lang="ts" setup>
   import { reactive, computed, onMounted } from "vue"
+  import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
   import { QTableProps } from "quasar"
@@ -195,13 +349,18 @@
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import { getBankSettingList, getElectronicWalletList, getVirtualCurrencyList } from "@/api/member"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { useQueryStore } from "@/stores"
+  import { WITHDRAW_STATUS, CURRENCY_TYPE } from "@/utils/constants"
 
-  import type { GetBankSettingItem } from "@/api/request.type"
-  import { CURRENCY_TYPE } from "@/utils/constants"
-  const { isOpen, openDialog } = useDialog()
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import type { bankSettingItem, AddWithdraw, EditWithdraw, DeleteWithdraw } from "@/api/response.type"
+
   const route = useRoute()
-
+  const router = useRouter()
   const { t } = useI18n()
+  const store = useQueryStore()
+  const $q = useQuasar()
 
   const { search: searchBankSettingList, tableData: bankSettingTableData } = useSearch(getBankSettingList)
   const { search: searchElectronicWalletList, tableData: electronicWalletTableData } =
@@ -384,21 +543,170 @@
       align: "center"
     }
   ])
-  function handleOpenDialog() {
-    console.log("handleOpenDialog")
-    isOpen.value = true
+
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    add: {
+      dialogLabelI18nKey: "common.add_withdrawal_method",
+      type: DialogType.ADD,
+      useActions: true,
+      submitFunction: handleAdd
+    },
+    edit: {
+      dialogLabelI18nKey: "common.edit_withdrawal_method",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleEdit
+    },
+    delete: {
+      dialogLabelI18nKey: "common.sure_to_delete_withdrawal_method",
+      type: DialogType.CONFIRM,
+      useActions: true,
+      submitFunction: handleDelete
+    }
+  })
+
+  const dialogData = reactive({
+    add: {} as AddWithdraw,
+    edit: {} as EditWithdraw,
+    delete: {} as DeleteWithdraw
+  })
+
+  const {
+    dialog: addDialog,
+    openDialog: openAddDialog,
+    loading: addLoading,
+    openLoading: openAddLoading,
+    closeLoading: closeAddLoading
+  } = useDialog()
+
+  function onAdd() {
+    dialogData.add.type = dropdownData.withdrawStatus[0].value
+    dialogData.add.currency = dropdownData.currencyList[0].value
+    openAddDialog()
   }
-  function onAction() {
-    console.log("onAction")
-    isOpen.value = true
+
+  function handleAdd() {
+    console.log(dialogData.add)
+    openAddLoading()
+
+    // call api
+    $q.notify({
+      type: "positive",
+      message: t("message.add_success"),
+      position: "top",
+      timeout: 300
+    })
+
+    closeAddLoading()
   }
+
+  const {
+    dialog: editDialog,
+    openDialog: openEditDialog,
+    loading: editLoading,
+    openLoading: openEditLoading,
+    closeLoading: closeEditLoading
+  } = useDialog()
+
+  async function onEdit(item: bankSettingItem) {
+    dialogData.edit.id = item.id
+    dialogData.edit.walletPath = ""
+    dialogData.edit.currency = item.currency
+    dialogData.edit.verifyInfo1 = ""
+    dialogData.edit.verifyInfo2 = ""
+    dialogData.edit.verifyInfo3 = ""
+
+    openEditDialog(item)
+  }
+
+  function handleEdit() {
+    console.log(dialogData.edit)
+    openEditLoading()
+
+    // call api
+    $q.notify({
+      type: "positive",
+      message: t("message.edit_success"),
+      position: "top",
+      timeout: 300
+    })
+
+    closeEditLoading()
+  }
+
+  const {
+    dialog: deleteDialog,
+    openDialog: openDeleteDialog,
+    loading: deleteLoading,
+    openLoading: openDeleteLoading,
+    closeLoading: closeDeleteLoading
+  } = useDialog()
+
+  function onDelete(item: bankSettingItem) {
+    dialogData.delete.id = item.id
+    openDeleteDialog(item)
+  }
+
+  function handleDelete() {
+    console.log(dialogData.delete)
+    openDeleteLoading()
+
+    // call api
+    $q.notify({
+      type: "positive",
+      message: t("message.delete_success"),
+      position: "top",
+      timeout: 300
+    })
+
+    closeDeleteLoading()
+  }
+
+  function onCancel() {
+    router.push({ name: "MemberList" })
+  }
+
+  const dropdownData = reactive<{
+    withdrawStatus: {
+      label: string
+      value: WITHDRAW_STATUS.Enums
+    }[]
+    currencyList: {
+      label: string
+      value: string
+    }[]
+  }>({
+    withdrawStatus: [],
+    currencyList: []
+  })
+
   onMounted(() => {
     const id = route.params.id as string
+
+    dropdownData.withdrawStatus.length = 0
+    store.getWithdrawStatus()
+
+    store.withdrawStatus.forEach((status) => {
+      dropdownData.withdrawStatus.push({
+        label: t((WITHDRAW_STATUS.I18nKeys as any)[status] || "common.unknow"),
+        value: status
+      })
+    })
+
+    dropdownData.currencyList.length = 0
+    store.getCurrencyList()
+    store.currencyList.forEach((currency) => {
+      dropdownData.currencyList.push({
+        label: currency,
+        value: currency
+      })
+    })
 
     Promise.all([
       searchBankSettingList({ id: parseInt(id) }),
       searchElectronicWalletList({ id: parseInt(id) }),
-      ,
       searchVirtualCurrencyList({ id: parseInt(id) })
     ])
   })

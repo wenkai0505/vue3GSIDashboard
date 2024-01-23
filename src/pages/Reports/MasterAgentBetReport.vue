@@ -64,16 +64,16 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed } from "vue"
-  import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
-  import { CURRENCY_TYPE } from "@/utils/constants"
+  import { GetMasterAgentBetReportList } from "@/api/report"
+  import { MasterAgentBetReportList } from "@/api/request.type"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+  import { CURRENCY_TYPE } from "@/utils/constants"
+  import { QTableProps } from "quasar"
   import { useDialog } from "src/hook/useDialog"
-  import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getProductBetReportList } from "@/api/report"
-  import type { GetMasterAgentBetReportList } from "@/api/request.type"
+  import { computed, reactive } from "vue"
+  import { useI18n } from "vue-i18n"
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
@@ -81,16 +81,19 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useStatus: true,
-    useName: true,
-    useMemberTagType: true
+    useDatePicker: true,
+    useCurrency: true,
+    useProduct: true,
+    useProductType: true,
+    useGeneralAgentAccount: true,
+    useAgent: true
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportList)
+  const { search, tableData, totalSize, tableTotal } = useSearch(GetMasterAgentBetReportList)
 
   const { genTimeFormat } = useCommon()
 
-  async function onSubmit(queryForm: GetMasterAgentBetReportList) {
+  async function onSubmit(queryForm: MasterAgentBetReportList) {
     await search(queryForm)
   }
 

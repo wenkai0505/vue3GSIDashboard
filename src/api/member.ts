@@ -8,7 +8,8 @@ import {
   REWARD_TYPE,
   QUOTA_TYPE,
   QUOTA_MODIFY_REASON,
-  MEMBER_TAG_TYPE
+  MEMBER_TAG_TYPE,
+  CURRENCY_TYPE
 } from "@/utils/constants"
 
 import { ERROR_CODE } from "@/utils/constants"
@@ -542,10 +543,25 @@ export const getMemberTagList = async (params: Request.GetMemberTagList) => {
 
 export const getMemberDetail = async (params: Request.GetMemberDetail) => {
   const { id } = params
-  const fakeList = fakeData.memberList
+
+  const fakeList = fakeData.memberInformation
   const selectItem = fakeList.filter((item) => item.id === id)
 
-  const fakeRes: Response.BaseResponse<Response.GetMemberDetail> = {
+  const fakeRes: Response.BaseResponse<Response.GetMemberInformation> = {
+    code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
+    message: selectItem.length ? "" : "member not exist",
+    data: selectItem.length ? selectItem : undefined
+  }
+
+  return await fakeRes
+}
+export const getMemberLevel = async (params: Request.GetMemberDetail) => {
+  const { id } = params
+
+  const fakeList = fakeData.memberLevel
+  const selectItem = fakeList.filter((item) => item.id === id)
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberLevel> = {
     code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
     message: selectItem.length ? "" : "member not exist",
     data: selectItem.length ? selectItem : undefined
@@ -560,7 +576,7 @@ export const getBankSettingList = async (params: Request.GetBankSettingItem) => 
       id: 1,
       bank: "Paypro",
       card_number: "005121-0054-11233-22",
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.USD,
       account_name: "Lin OOO",
       created_on: 1685548800000,
       frequently_used_accounts: "- - -"
@@ -569,7 +585,7 @@ export const getBankSettingList = async (params: Request.GetBankSettingItem) => 
       id: 2,
       bank: "Paypro",
       card_number: "005121-0054-11233-22",
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.USD,
       account_name: "Lin OOO",
       created_on: 1685548800000,
       frequently_used_accounts: "- - -"
@@ -592,7 +608,7 @@ export const getElectronicWalletList = async (params: Request.GetElectronicWalle
       id: 1,
       payment_provider: "Paypro",
       wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.MYR,
       verify_information: "依電子錢包規格而定",
       created_on: 1685548800000,
       frequently_used_accounts: "- - -"
@@ -601,7 +617,7 @@ export const getElectronicWalletList = async (params: Request.GetElectronicWalle
       id: 4,
       payment_provider: "Paypro",
       wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.SGD,
       verify_information: "依電子錢包規格而定",
       created_on: 1685548800000,
       frequently_used_accounts: "- - -"
@@ -624,7 +640,7 @@ export const getVirtualCurrencyList = async (params: Request.GetVirtualCurrencyI
       id: 1,
       withdraw_wallet: "Paypro",
       wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.IDR,
       verify_information: "依電子錢包規格而定",
       created_on: 1685548800000,
       frequently_used_accounts: "123"
@@ -633,7 +649,7 @@ export const getVirtualCurrencyList = async (params: Request.GetVirtualCurrencyI
       id: 2,
       withdraw_wallet: "Paypro",
       wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.TWD,
       verify_information: "依電子錢包規格而定",
       created_on: 1685548800000,
       frequently_used_accounts: "123"
@@ -647,5 +663,183 @@ export const getVirtualCurrencyList = async (params: Request.GetVirtualCurrencyI
   }
 
   fakeRes.data = fakeList
+  return await fakeRes
+}
+
+export const getMemberTransactionReport = async (params: Request.GetMemberTransactionReport) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+  let fakeList: Response.GetMemberTransactionReport = [
+    {
+      id: 10,
+      deposit_and_withdrawal_number: "B2023082800001",
+      application_time: 1693295184381,
+      currency: 0,
+      motion: "存款",
+      payment_provider: "Bigpayz Internet Banking",
+      fund_method: 1,
+      withdrawal_amounts: "--",
+      total_deposits: "300.64",
+      approval_time: 1693295184381,
+      auditors: "Mike",
+      deposit_amount: 3725.64,
+      withdrawal_amount: 2188.2,
+      total_amount: 1537.44
+    },
+    {
+      id: 11,
+      deposit_and_withdrawal_number: "B2023082800001",
+      application_time: 1693295184381,
+      currency: 0,
+      motion: "存款",
+      payment_provider: "Bigpayz Internet Banking",
+      fund_method: 1,
+      withdrawal_amounts: "--",
+      total_deposits: "300.64",
+      approval_time: 1693295184381,
+      auditors: "Mike",
+      deposit_amount: 3725.64,
+      withdrawal_amount: 2188.2,
+      total_amount: 1537.44
+    },
+    {
+      id: 12,
+      deposit_and_withdrawal_number: "B2023082800001",
+      application_time: 1693295184381,
+      currency: 0,
+      motion: "存款",
+      payment_provider: "Bigpayz Internet Banking",
+      fund_method: 1,
+      withdrawal_amounts: "--",
+      total_deposits: "300.64",
+      approval_time: 1693295184381,
+      auditors: "Mike",
+      deposit_amount: 3725.64,
+      withdrawal_amount: 2188.2,
+      total_amount: 1537.44
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberTransactionReport> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit: 1537.44,
+      total_withdrawal_amount: 1537.44,
+      total_entry_exit: 1537.44
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getMemberBettingReport = async (params: Request.GetMemberBettingReport) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+  let fakeList: Response.GetMemberBettingReport = [
+    {
+      id: 10,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 2,
+      currency: 1,
+      product: "電子錢包",
+      game: "奧林匹斯之鍊",
+      bet_amount: 162761913.84,
+      validate_bet: 300.64,
+      winlose: 14114784.6,
+      winrate_count: "9.49%",
+      event_amount: 0
+    },
+    {
+      id: 11,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 2,
+      currency: 1,
+      product: "電子錢包",
+      game: "奧林匹斯之鍊",
+      bet_amount: 162761913.84,
+      validate_bet: 300.64,
+      winlose: 14114784.6,
+      winrate_count: "9.49%",
+      event_amount: 0
+    },
+    {
+      id: 12,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 2,
+      currency: 1,
+      product: "電子錢包",
+      game: "奧林匹斯之鍊",
+      bet_amount: 162761913.84,
+      validate_bet: 300.64,
+      winlose: 14114784.6,
+      winrate_count: "9.49%",
+      event_amount: 0
+    },
+    {
+      id: 13,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 2,
+      currency: 1,
+      product: "電子錢包",
+      game: "奧林匹斯之鍊",
+      bet_amount: 162761913.84,
+      validate_bet: 300.64,
+      winlose: 14114784.6,
+      winrate_count: "9.49%",
+      event_amount: 0
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberTransactionReport> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit: 1537.44,
+      total_withdrawal_amount: 1537.44,
+      total_entry_exit: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
   return await fakeRes
 }

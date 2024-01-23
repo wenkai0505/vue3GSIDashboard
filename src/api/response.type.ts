@@ -1,4 +1,4 @@
-import { GENDER, EVENT_TYPE, DISTRIBUTION_TYPE } from "@/utils/constants"
+import { DISTRIBUTION_TYPE, EVENT_TYPE, GENDER, CURRENCY_TYPE } from "@/utils/constants"
 
 export type BaseResponse<T> = {
   code: number
@@ -23,20 +23,6 @@ export type MemberItem = {
   member_tag: number
   enable_or_disable: number
   account_frozen: boolean
-  countryCode: number
-  way_to_register: number
-  last_login_ip: string
-  last_deposit_time: number
-  last_withdrawal_time: number
-  referral_code: string
-  php: number
-  kvnd: number
-  sgd: number
-  myr: number
-  rmb: number
-  thb: number
-  usdt: number
-  idr: number
 }
 
 export type GetMemberList = MemberItem[]
@@ -51,6 +37,53 @@ export type GetMemberDetail = MemberItem & {
   communicationSoftware1?: string
   communicationSoftware2?: string
 }
+
+export type MemberInformationItem = {
+  id: number
+  account: string
+  password: string
+  recommender: string
+  last_login_time: number
+  registration_time: number
+  member_level: number
+  member_tag: number
+  enable_or_disable: number
+  account_frozen: boolean
+  way_to_register: number
+  last_login_ip: string
+  last_deposit_time: number
+  last_withdrawal_time: number
+  countryCode: string
+  referral_code: string
+  php: number
+  kvnd: number
+  sgd: number
+  myr: number
+  rmb: number
+  thb: number
+  usdt: number
+  idr: number
+  realName?: string
+  nickName?: string
+  birthDay?: number
+  gender?: GENDER.Enums
+  phone?: string
+  email?: string
+  communicationSoftware1?: string
+  communicationSoftware2?: string
+}
+export type GetMemberInformation = MemberInformationItem[]
+
+export type MemberLevelItem = {
+  id: number
+  type: string
+  title: string
+  remark: string
+  promotion: object
+  withdrawal_setting: object
+  withdrawal_limit: object
+}
+export type GetMemberLevel = MemberLevelItem[]
 
 export type DepositAndWithdrawalItem = {
   id: number
@@ -223,7 +256,7 @@ export type productBetReportItem = {
   id: number
   product: string
   currency: number
-  bet_people_count: number
+  bet_people_count: string
   order_amount: string
   jackpot_amount: string
   bet_amount: string
@@ -233,7 +266,7 @@ export type productBetReportItem = {
   event_amount: string
 }
 
-export type GetproductBetReportList = productBetReportItem[]
+export type GetProductBetReportList = productBetReportItem[]
 
 export type masterAgentBetReportItem = {
   id: number
@@ -379,6 +412,22 @@ export type betReportItem = {
 }
 
 export type GetBetReportList = betReportItem[]
+
+export type accountFlowItem = {
+  id: number
+  member_account: string
+  account_flow_type: string
+  account_flow_time: string
+  account_flow_number: string
+  account_flow_object: string
+  account_flow_before_amount: string
+  account_flow_after_amount: string
+  amount: string
+  ip: string
+  currency: string
+}
+
+export type GetAccountFlowList = accountFlowItem[]
 
 export type userReportItem = {
   id: number
@@ -549,7 +598,7 @@ export type bankSettingItem = {
   id: number
   bank: string
   card_number: string
-  currency: number
+  currency: CURRENCY_TYPE.Enums
   account_name: string
   created_on: number
   frequently_used_accounts: string
@@ -561,7 +610,7 @@ export type electronicWalletItem = {
   id: number
   payment_provider: string
   wallet_address: string
-  currency: number
+  currency: CURRENCY_TYPE.Enums
   verify_information: string
   created_on: number
   frequently_used_accounts: string
@@ -573,10 +622,85 @@ export type virtualCurrencyItem = {
   id: number
   withdraw_wallet: string
   wallet_address: string
-  currency: number
+  currency: CURRENCY_TYPE.Enums
   verify_information: string
   created_on: number
   frequently_used_accounts: string
 }
 
 export type GetVirtualCurrencyList = virtualCurrencyItem[]
+
+export type AddWithdraw = {
+  type: number
+  bankName: string
+  subBankName: string
+  cardNumber: string
+  currency: string
+  accountName: string
+}
+
+export type EditWithdraw = {
+  id: number
+  type: number
+  walletPath: string
+  currency: string
+  verifyInfo1: string
+  verifyInfo2: string
+  verifyInfo3: string
+}
+
+export type DeleteWithdraw = {
+  id: number
+}
+
+export type memberTransactionReportItem = {
+  id: number
+  deposit_and_withdrawal_number: string
+  application_time: number
+  currency: number
+  motion: string
+  payment_provider: string
+  fund_method: number
+  withdrawal_amounts: string
+  total_deposits: string
+  approval_time: number
+  auditors: string
+  deposit_amount: number
+  withdrawal_amount: number
+  total_amount: number
+}
+
+export type GetMemberTransactionReport = memberTransactionReportItem[]
+
+export type memberBettingReportItem = {
+  id: number
+  bet_number: string
+  bet_date: number
+  settlement_date: number
+  status: number
+  currency: number
+  product: string
+  game: string
+  bet_amount: number
+  validate_bet: number
+  winlose: number
+  winrate_count: string
+  event_amount: number
+}
+
+export type GetMemberBettingReport = memberBettingReportItem[]
+
+export type agencyManagementListItem = {
+  id: number
+  agent_ID: string
+  agent_account: string
+  agent_name: string
+  contact_person: string
+  created_on: number
+  frontend_URL: string
+  site_operation: number
+  enable_or_disable: number
+  verify_binding: number
+}
+
+export type GetAgencyManagementList = agencyManagementListItem[]

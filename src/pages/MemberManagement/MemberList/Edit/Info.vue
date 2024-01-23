@@ -1,23 +1,14 @@
 <template>
   <q-card class="q-py-md no-shadow editWrapper">
     <q-form>
-      <q-card-section>
-        <div class="text-h5 text-bold text-dark">{{ $t("common.edit_account") }}</div>
-      </q-card-section>
-      <q-card-section>
-        <q-separator />
-      </q-card-section>
-      <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold">{{ $t("common.account_info") }}</div>
-      </q-card-section>
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
           <div class="col-3">
-            <q-input v-model="form.account" outlined readonly stack-label :label="$t('table_header.account')" />
+            <q-input v-model="formData.account" outlined readonly stack-label :label="$t('table_header.account')" />
           </div>
           <div class="col-3">
             <q-input
-              v-model="form.password"
+              v-model="formData.password"
               outlined
               type="password"
               stack-label
@@ -27,7 +18,7 @@
           </div>
           <div class="col-3">
             <q-input
-              v-model="form.member_level"
+              v-model="formData.member_level"
               outlined
               stack-label
               :loading="spinShow"
@@ -36,7 +27,7 @@
           </div>
           <div class="col-3">
             <q-input
-              v-model="form.recommender"
+              v-model="formData.recommender"
               outlined
               stack-label
               :loading="spinShow"
@@ -51,7 +42,7 @@
 
             <q-card-actions align="left">
               <!--<q-btn-toggle
-                  v-model="form.enable_or_disable"
+                  v-model="formData.enable_or_disable"
                   toggle-color="main-color"
                   :options="[
                     {
@@ -63,13 +54,14 @@
                 />-->
               <div class="enable">
                 <q-toggle
-                  v-model="form.enable_or_disable"
-                  :color="form.enable_or_disable ? 'positive' : 'negative'"
+                  v-model="formData.enable_or_disable"
+                  :color="formData.enable_or_disable ? 'positive' : 'negative'"
                   :false-value="0"
                   :true-value="1"
                   stack-label
+                  map-options
                   :loading="spinShow"
-                  :label="form.enable_or_disable ? $t('common.enable') : $t('common.disable')"
+                  :label="formData.enable_or_disable ? $t('common.enable') : $t('common.disable')"
                 />
               </div>
             </q-card-actions>
@@ -81,11 +73,12 @@
 
             <q-card-actions align="left">
               <q-btn-toggle
-                v-model="form.account_frozen"
+                v-model="formData.account_frozen"
                 toggle-color="main-color"
+                map-options
                 :options="[
-                  { label: t('common.un_frozen'), value: 0 },
-                  { label: t('common.frozen'), value: 1 }
+                  { label: t('common.un_frozen'), value: false },
+                  { label: t('common.frozen'), value: true }
                 ]"
               />
             </q-card-actions>
@@ -93,14 +86,14 @@
 
           <!-- <div class="col-6 col-md-3 col-lg-auto">
               <q-toggle
-                v-model="form.enable_or_disable"
-                :color="form.enable_or_disable ? 'positive' : 'negative'"
+                v-model="formData.enable_or_disable"
+                :color="formData.enable_or_disable ? 'positive' : 'negative'"
                 :false-value="0"
                 :true-value="1"
 
                 stack-label
                 :loading="spinShow"
-                :label="form.enable_or_disable ? $t('common.enable') : $t('common.disable')"
+                :label="formData.enable_or_disable ? $t('common.enable') : $t('common.disable')"
               />
             </div>-->
         </div>
@@ -113,7 +106,7 @@
         <div class="text-h6 text-bold">{{ $t("table_header.member_tag") }}</div>
       </q-card-section>
       <q-card-section class="q-pt-xs">
-        <div class="row q-col-gutter-md" v-for="(item, index) in memberTag" :key="index">
+        <div v-for="(item, index) in memberTag" :key="index" class="row q-col-gutter-md">
           <div class="col-12">
             <q-checkbox v-model="item.check" :label="$t(`member_tag_type.${item.title}`)" color="main-color" />
           </div>
@@ -133,11 +126,11 @@
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
           <div class="col-3">
-            <q-input v-model="form.realName" outlined stack-label :label="$t('table_header.real_name')" />
+            <q-input v-model="formData.realName" outlined stack-label :label="$t('table_header.real_name')" />
           </div>
           <div class="col-3">
             <q-input
-              v-model="form.nickName"
+              v-model="formData.nickName"
               outlined
               stack-label
               :loading="spinShow"
@@ -145,43 +138,51 @@
             />
           </div>
           <div class="col-3">
-            <!--<q-input v-model="form.birthDay" outlined stack-label type="date" :label="$t('table_header.birthday')" />-->
-            <q-input outlined stack-labe v-model="form.birthDay" :label="$t('table_header.birthday')">
-              <template v-slot:prepend>
-                <q-icon name="event" color="main-color" />
+            <q-input v-model="formatBirthDay" filled>
+              <template #prepend>
+                <q-icon name="event" class="cursor-pointer">
+                  <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                    <q-date v-model="formatBirthDay" mask="YYYY-MM-DD">
+                      <div class="row items-center justify-end">
+                        <q-btn v-close-popup label="Close" color="primary" flat />
+                      </div>
+                    </q-date>
+                  </q-popup-proxy>
+                </q-icon>
               </template>
             </q-input>
           </div>
           <div class="col-3">
             <q-select
+              v-model="formData.gender"
               :label="$t('table_header.gender')"
               outlined
               stack-label
-              v-model="form.gender"
               :options="genderList"
+              map-options
             />
           </div>
           <div class="col-4 q-flex">
             <q-select
+              v-model="formData.countryCode"
               :label="$t('common.country_code')"
               outlined
               stack-label
-              v-model="form.countryCode"
               :options="countryCode"
               style="width: 28%"
               class="q-mr-xs"
             />
 
             <q-input
+              v-model="formData.phone"
               bottom-slots
-              v-model="form.phone"
               outlined
               stack-label
               :label="$t('table_header.phone_number')"
               style="width: 50%"
               class="q-mr-xs"
             >
-              <template v-slot:append>
+              <template #append>
                 <span class="verified">{{ $t("common.verified") }}</span>
               </template>
             </q-input>
@@ -192,14 +193,15 @@
           </div>
           <div class="col-4 q-flex">
             <q-input
+              v-model="formData.email"
               bottom-slots
-              v-model="form.email"
               outlined
               stack-label
               :label="$t('table_header.email')"
+              style="width: 80%"
               class="q-mr-xs"
             >
-              <template v-slot:append>
+              <template #append>
                 <span class="verified">{{ $t("common.verified") }}</span>
               </template>
             </q-input>
@@ -211,7 +213,7 @@
 
           <div class="col-2">
             <q-input
-              v-model="form.communicationSoftware1"
+              v-model="formData.communicationSoftware1"
               outlined
               stack-label
               :loading="spinShow"
@@ -220,7 +222,7 @@
           </div>
           <div class="col-2">
             <q-input
-              v-model="form.communicationSoftware2"
+              v-model="formData.communicationSoftware2"
               outlined
               stack-label
               :loading="spinShow"
@@ -331,22 +333,30 @@
   import { QTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
 
-  import type { MemberItem } from "@/api/response.type"
+  import type { GetMemberInformation } from "@/api/response.type"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
   const { genTimeFormat } = useCommon()
-  /*
-  const fakeData = [
+
+  const form = reactive<GetMemberInformation>([
     {
-      id: 1,
-      registration_time: 1693295184381,
-      way_to_register: 1693295184381,
-      last_login_time: 1693295184381,
-      last_login_ip: "111.111.111",
-      last_deposit_time: 1693295184381,
-      last_withdrawal_time: 1693295184381,
+      id: 0,
+      account: "",
+      password: "",
+      recommender: "",
+      last_login_time: 0,
+      registration_time: 0,
+      member_level: 0,
+      member_tag: 0,
+      enable_or_disable: 0,
+      account_frozen: false,
+      countryCode: "",
+      way_to_register: 0,
+      last_login_ip: "",
+      last_deposit_time: 0,
+      last_withdrawal_time: 0,
       referral_code: "",
       php: 0,
       kvnd: 0,
@@ -355,63 +365,25 @@
       rmb: 0,
       thb: 0,
       usdt: 0,
-      idr: 0
+      idr: 0,
+      realName: "",
+      nickName: "",
+      birthDay: undefined,
+      gender: GENDER.Enums.Unknow,
+      phone: "",
+      email: "",
+      communicationSoftware1: "",
+      communicationSoftware2: ""
     }
-  ]*/
-
-  const form = reactive<
-    MemberItem & {
-      password?: string
-      realName?: string
-      nickName?: string
-      birthDay?: number
-      gender?: GENDER.Enums
-      phone?: string
-      email?: string
-      communicationSoftware1?: string
-      communicationSoftware2?: string
-    }
-  >({
-    id: 0,
-    account: "",
-    recommender: "",
-    last_login_time: 0,
-    registration_time: 0,
-    member_level: 0,
-    member_tag: 0,
-    enable_or_disable: 0,
-    account_frozen: false,
-    countryCode: 0,
-    way_to_register: 1695043325175,
-    last_login_ip: "111.111.111.111",
-    last_deposit_time: 1695043325175,
-    last_withdrawal_time: 1695043325175,
-    referral_code: "",
-    php: 0,
-    kvnd: 0,
-    sgd: 0,
-    myr: 0,
-    rmb: 0,
-    thb: 0,
-    usdt: 0,
-    idr: 0,
-    password: "",
-    realName: "",
-    nickName: "",
-    birthDay: undefined,
-    gender: GENDER.Enums.Unknow,
-    phone: "",
-    email: "",
-    communicationSoftware1: "",
-    communicationSoftware2: ""
-  })
+  ])
 
   function goBack() {
     router.back()
   }
 
   const { search, spinShow, isSuccess, tableData } = useSearch(getMemberDetail)
-
+  const [formData] = form
+  const formatBirthDay = ref("")
   onMounted(() => {
     const id = route.params.id as string
 
@@ -421,35 +393,39 @@
         if (!isSuccess.value) {
           goBack()
         }
-        form.account = tableData.value.account
-        form.recommender = tableData.value.recommender
-        form.last_login_time = tableData.value.last_login_time
-        form.registration_time = tableData.value.registration_time
-        form.member_level = tableData.value.member_level
-        form.member_tag = tableData.value.member_tag
-        form.enable_or_disable = tableData.value.enable_or_disable
-        form.account_frozen = tableData.value.account_frozen
-        form.realName = tableData.value.realName
-        form.nickName = tableData.value.nickName
-        form.birthDay = tableData.value.birthDay
-        form.gender = tableData.value.gender
-        form.phone = tableData.value.phone
-        form.email = tableData.value.email
-        form.communicationSoftware1 = tableData.value.communicationSoftware1
-        form.communicationSoftware2 = tableData.value.communicationSoftware2
-        form.countryCode = tableData.value.countryCode
-        form.way_to_register = tableData.value.way_to_register
-        form.last_login_ip = tableData.value.last_login_ip
-        form.last_deposit_time = tableData.value.last_deposit_time
-        form.last_withdrawal_time = tableData.value.last_withdrawal_time
-        form.referral_code = tableData.value.referral_code
-        form.php = tableData.value.php
-        form.kvnd = tableData.value.kvnd
-        form.sgd = tableData.value.sgd
-        form.rmb = tableData.value.rmb
-        form.thb = tableData.value.thb
-        form.usdt = tableData.value.usdt
-        form.idr = tableData.value.idr
+        let data = tableData.value[0]
+        formData.account = data.account
+        formData.password = data.password
+        formData.recommender = data.recommender
+        formData.last_login_time = data.last_login_time
+        formData.registration_time = data.registration_time
+        formData.member_level = data.member_level
+        formData.member_tag = data.member_tag
+        formData.enable_or_disable = data.enable_or_disable
+        formData.account_frozen = data.account_frozen
+        formData.realName = data.realName
+        formData.nickName = data.nickName
+        formData.birthDay = data.birthDay
+        formData.gender = data.gender
+        formData.phone = data.phone
+        formData.email = data.email
+        formData.communicationSoftware1 = data.communicationSoftware1
+        formData.communicationSoftware2 = data.communicationSoftware2
+        formData.countryCode = data.countryCode
+        formData.way_to_register = data.way_to_register
+        formData.last_login_ip = data.last_login_ip
+        formData.last_deposit_time = data.last_deposit_time
+        formData.last_withdrawal_time = data.last_withdrawal_time
+        formData.referral_code = data.referral_code
+        formData.php = data.php
+        formData.kvnd = data.kvnd
+        formData.sgd = data.sgd
+        formData.rmb = data.rmb
+        formData.thb = data.thb
+        formData.usdt = data.usdt
+        formData.idr = data.idr
+        formatBirthDay.value = genTimeFormat(data.birthDay!, "yyyy-MM-dd") as string
+        console.log(formatBirthDay.value)
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -460,23 +436,15 @@
   const genderList = ref([
     {
       label: t("common.man"),
-      value: 0
+      value: 1
     },
     {
       label: t("common.woman"),
-      value: 1
+      value: 2
     }
   ])
-  const countryCode = ref([
-    {
-      label: "+886",
-      value: 0
-    },
-    {
-      label: "+86",
-      value: 1
-    }
-  ])
+  const countryCode = ref(["+886", "+86"])
+
   const memberTag = reactive([
     {
       title: "deposit",
@@ -663,9 +631,7 @@
     border-radius: 6px;
     padding-right: 20px;
   }
-  .q-flex {
-    display: flex;
-  }
+
   .verified {
     font-size: 12px;
     color: #26bf94;

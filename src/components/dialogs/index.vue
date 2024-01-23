@@ -1,0 +1,92 @@
+<template>
+  <q-dialog v-bind="attrs" ref="dialogRef" class="dialogWrapper" @hide="onDialogHide">
+    <q-card style="width: 100%; max-width: 26.75rem">
+      <!-- 標頭 -->
+      <q-card-section v-if="!!slots['label']">
+        <slot name="label" />
+      </q-card-section>
+
+      <q-card-section v-else-if="configs.dialogLabelI18nKey">
+        <div class="text-h6">{{ $t(configs.dialogLabelI18nKey) }}</div>
+      </q-card-section>
+
+      <q-separator v-if="props.configs.type !== DialogType.CONFIRM" />
+
+      <!-- 內文 -->
+      <template v-if="props.configs.type !== DialogType.CONFIRM">
+        <q-card-section class="scroll dialogMainWrapper">
+          <q-form ref="dialogFormRef">
+            <slot name="mainContent" />
+          </q-form>
+        </q-card-section>
+
+        <q-separator />
+      </template>
+
+      <!-- 按鈕組 -->
+      <q-card-actions v-if="configs.useActions || props.configs.type === DialogType.CONFIRM" align="right">
+        <q-btn outline :label="$t('btn.cancel')" color="primary" v-close-popup @click="onCancel" />
+        <q-btn :label="$t('btn.check')" color="primary" v-close-popup :loading="loading" @click="onSubmit" />
+      </q-card-actions>
+    </q-card>
+  </q-dialog>
+</template>
+
+<script lang="ts" setup>
+  import { defineProps, defineEmits, PropType, useAttrs, useSlots, ref, onMounted } from "vue"
+  import { useDialogPluginComponent } from "quasar"
+
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+
+  const { dialogRef, onDialogHide, onDialogOK, onDialogCancel } = useDialogPluginComponent()
+
+  const attrs = useAttrs()
+  const slots = useSlots()
+  const emits = defineEmits([...useDialogPluginComponent.emits])
+
+  const props = defineProps({
+    configs: {
+      type: Object as PropType<IDialogConfig>,
+      required: true,
+      default: () => {}
+    },
+    loading: {
+      type: [Boolean],
+      required: false,
+      default: () => false
+    }
+  })
+
+  const dialogFormRef = ref()
+
+  async function onSubmit() {
+    if (!props.configs.useActions) {
+      onDialogOK()
+      return
+    }
+
+    if (!!dialogFormRef.value) {
+      const valid = await dialogFormRef.value.validate()
+      if (!valid) {
+        return
+      }
+    }
+
+    if (props.configs.submitFunction) {
+      await props.configs.submitFunction()
+    }
+
+    onDialogOK()
+  }
+
+  function onCancel() {
+    console.log("close")
+    onDialogCancel()
+  }
+
+  onMounted(() => {})
+</script>
+
+<style lang="scss" scoped>
+  @import "@/css/dialog.scss";
+</style>
