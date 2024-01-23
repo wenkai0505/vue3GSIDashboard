@@ -112,7 +112,19 @@ export default {
     "promotion_settings": "Promotion Settings",
     "template_selection": "Template Selection",
     "deposit_method_settings": "Deposit Method Settings",
-    "withdrawal_method_settings": "Withdrawal Method Settings"
+    "withdrawal_method_settings": "Withdrawal Method Settings",
+    "mobile": "Mobile",
+    "desktop": "Desktop",
+    "please_enter_content": "Please Enter Content",
+    "withdrawal_method": "Withdrawal Method",
+    "bank": "Bank",
+    "sub_bank": "Branch",
+    "card_number": "Card number",
+    "currency": "Currency",
+    "account_name": "Name",
+    "add_withdrawal_method": "Added withdrawal method",
+    "edit_withdrawal_method": "Edited withdrawal method",
+    "sure_to_delete_withdrawal_method": "Are you sure you want to delete this withdrawal method"
   },
   "pagination": {
     "page": "Page",
@@ -228,17 +240,24 @@ export default {
     "verify": "Verify",
     "prev_step": "Previous",
     "next_step": "Next",
-    "submit": "Submit"
+    "submit": "Submit",
+    "details": "Details"
   },
   "step_label": {
     "add_level": "Add level",
     "level_up_setting": "Promotion and withdrawal settings",
-    "withdraw_deposit_setting": "Deposit and withdrawal method settings"
+    "withdraw_deposit_setting": "Deposit and withdrawal method settings",
+    "add_new_member": "Add New Member Account",
+    "member_tag": "Member Tag",
+    "finish": "Finish"
   },
   "step_tip": {
     "input_level_info": "Set basic level information",
     "set_level_up_condition": "Set promotion and withdrawal conditions",
-    "choose_withdraw_deposit_way": "Select the deposit and withdrawal methods available at this level"
+    "choose_withdraw_deposit_way": "Select the deposit and withdrawal methods available at this level",
+    "member_information_settings": "Member basic information settings",
+    "check_the_membership_tab": "Check the membership tab",
+    "added_successfully": "Well done! Added successfully!"
   },
   "query_params": {
     "member_account": "Member account",
@@ -514,7 +533,8 @@ export default {
   "message": {
     "success": "Success",
     "edit_success": "Edit success",
-    "add_success": "Added success"
+    "add_success": "Added success",
+    "delete_success": "Deleted success"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -553,6 +573,7 @@ export default {
     "sgd": "SGD",
     "myr": "MYR",
     "idr": "IDR",
+    "twd": "TWD",
     "electronic_wallet": "Electronic Wallet",
     "apple_pay": "Apple Pay",
     "money_transfer": "Money Transfer"
