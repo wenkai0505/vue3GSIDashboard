@@ -824,24 +824,6 @@ export const routes = [
       //   },
       // },
       {
-        path: "/CashFlow",
-        component: () => import("pages/CashFlow/CashFlow.vue"),
-        meta: {
-          breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
-          icon: "money",
-          menuShow: ["admin", "agent", "generalAgent"]
-        }
-      },
-      {
-        path: "/Announcement",
-        component: () => import("pages/Announcement/index.vue"),
-        meta: {
-          breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/Announcement" }],
-          icon: "announcement",
-          menuShow: ["admin", "generalAgent"]
-        }
-      },
-      {
         path: "/MessageCenter",
         redirect: "/MessageCenter/NewestAnnouncement",
         meta: {
