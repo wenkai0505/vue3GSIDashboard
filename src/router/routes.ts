@@ -38,7 +38,7 @@ export const routes = [
         redirect: "/AccountManagement/BackofficeAccount",
         meta: {
           breadcrumb: [{ name: "帳號管理", i18nKey: "menu.account_management", link: "/" }],
-          icon: "person",
+          icon: "manage",
           menuShow: ["admin", "agent", "generalAgent"]
         },
         children: [
@@ -110,7 +110,7 @@ export const routes = [
         redirect: "/MemberManagement/List/",
         meta: {
           breadcrumb: [{ name: "會員管理", i18nKey: "menu.member_management", link: "/" }],
-          icon: "sports_esports",
+          icon: "member manage",
           menuShow: ["agent"]
         },
         children: [
@@ -288,7 +288,7 @@ export const routes = [
         redirect: "/DepositAndwithdrawalManagement/DepositList",
         meta: {
           breadcrumb: [{ name: "出入款審核", i18nKey: "menu.deposit_withdrawal_list", link: "/" }],
-          icon: "description",
+          icon: "money check",
           menuShow: ["agent"]
         },
         children: [
@@ -319,7 +319,7 @@ export const routes = [
         redirect: "/CommissionManagement/CommissionSetup",
         meta: {
           breadcrumb: [{ name: "佣金管理", i18nKey: "menu.commission_management", link: "/" }],
-          icon: "money",
+          icon: "money management",
           menuShow: ["agent"]
         },
         children: [
@@ -344,11 +344,178 @@ export const routes = [
         ]
       },
       {
+        path: "/Promotion",
+        redirect: "/Promotion/Setting",
+        meta: {
+          breadcrumb: [{ name: "優惠管理", i18nKey: "menu.promotion", link: "/" }],
+          icon: "discount",
+          menuShow: ["agent"]
+        },
+        children: [
+          {
+            path: "/Promotion/Setting",
+            component: () => import("pages/Promotion/PromotionSetting/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "優惠設定", i18nKey: "menu.promotion_setting", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"]
+            },
+            children: [
+              {
+                path: "",
+                name: "PromotionSettingList",
+                component: () => import("pages/Promotion/PromotionSetting/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "PromotionSettingEdit",
+                components: {
+                  layout: () => import("layouts/Edit/Index.vue"),
+                  default: () => import("pages/Promotion/PromotionSetting/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/Promotion/Review",
+            component: () => import("pages/Promotion/PromotionReview.vue"),
+            meta: {
+              breadcrumb: [{ name: "優惠審核", i18nKey: "menu.promotion_review", link: "/" }],
+              icon: "article",
+              menuShow: ["agent"]
+            }
+          }
+        ]
+      },
+      {
+        path: "/Product",
+        redirect: "/Product/ProductSwitch",
+        meta: {
+          breadcrumb: [{ name: "產品", i18nKey: "menu.product", link: "/" }],
+          icon: "product",
+          menuShow: ["admin", "agent", "generalAgent"]
+        },
+        children: [
+          {
+            path: "/Product/ProductSwitch",
+            component: () => import("pages/Product/ProductSwitch.vue"),
+            meta: {
+              breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
+              icon: "toggle_on",
+              menuShow: ["admin", "agent", "generalAgent"]
+            }
+          },
+          {
+            path: "/Product/GameEntranceSettings",
+            component: () => import("pages/Product/GameEntranceSettings.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "遊戲入口設置", i18nKey: "menu.game_entrance_settings", link: "/Product/GameEntranceSettings" }
+              ],
+              icon: "construction",
+              menuShow: ["admin", "agent"]
+            }
+          },
+          {
+            path: "/Product/ProductMaintenanceSettings",
+            component: () => import("pages/Product/ProductMaintenanceSettings.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "產品維護設置",
+                  i18nKey: "menu.product_maintenance_settings",
+                  link: "/Product/ProductMaintenanceSettings"
+                }
+              ],
+              icon: "settings",
+              menuShow: ["admin"]
+            }
+          }
+        ]
+      },
+      {
+        path: "/GeneralAgencyManagement",
+        redirect: "/GeneralAgencyManagement/List/",
+        component: () => import("pages/GeneralAgencyManagement/Index.vue"),
+        meta: {
+          breadcrumb: [
+            {
+              name: "總代管理",
+              i18nKey: "menu.general_agency_management",
+              link: "/GeneralAgencyManagement"
+            }
+          ],
+          icon: "general agent",
+          menuShow: ["admin"]
+        },
+        children: [
+          {
+            path: "/GeneralAgencyManagement/List/",
+            component: () => import("pages/GeneralAgencyManagement/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "總代管理", i18nKey: "menu.general_agency_management", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["admin"]
+            },
+            children: [
+              {
+                path: "",
+                name: "GeneralAgencyManagementList",
+                component: () => import("pages/GeneralAgencyManagement/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "GeneralAgencyManagementListEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/GeneralAgencyManagement/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
+          }
+        ]
+      },
+      {
+        path: "/AgencyOperationsManagement",
+        component: () => import("pages/AgencyOperationsManagement/AgencyOperationsManagement.vue"),
+        meta: {
+          breadcrumb: [
+            {
+              name: "代理管理",
+              i18nKey: "menu.agency_management",
+              link: "/AgencyOperationsManagement"
+            }
+          ],
+          icon: "proxy manage",
+          menuShow: ["admin"]
+        },
+        children: [
+          {
+            path: "/AgencyOperationsManagement",
+            component: () => import("pages/AgencyOperationsManagement/AgencyOperationsManagement.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "代理營運管理",
+                  i18nKey: "menu.agency_operations_management",
+                  link: "/AgencyOperationsManagement"
+                }
+              ],
+              menuShow: ["admin"]
+            }
+          }
+        ]
+      },
+      {
         path: "/Report",
         redirect: "/Report/CashReport",
         meta: {
           breadcrumb: [{ name: "統計報表", i18nKey: "menu.report", link: "/Report" }],
-          icon: "insert_chart",
+          icon: "report",
           menuShow: ["admin", "agent", "generalAgent"]
         },
         children: [
@@ -480,158 +647,6 @@ export const routes = [
           }
         ]
       },
-      {
-        path: "/Promotion",
-        redirect: "/Promotion/Setting",
-        meta: {
-          breadcrumb: [{ name: "優惠活動", i18nKey: "menu.promotion", link: "/" }],
-          icon: "person",
-          menuShow: ["agent"]
-        },
-        children: [
-          {
-            path: "/Promotion/Setting",
-            component: () => import("pages/Promotion/PromotionSetting/Index.vue"),
-            meta: {
-              breadcrumb: [{ name: "優惠設定", i18nKey: "menu.promotion_setting", link: "/" }],
-              icon: "insert_chart",
-              menuShow: ["agent"]
-            },
-            children: [
-              {
-                path: "",
-                name: "PromotionSettingList",
-                component: () => import("pages/Promotion/PromotionSetting/List.vue"),
-                meta: {}
-              },
-              {
-                path: "Edit/:id",
-                name: "PromotionSettingEdit",
-                components: {
-                  layout: () => import("layouts/Edit/Index.vue"),
-                  default: () => import("pages/Promotion/PromotionSetting/Edit.vue")
-                },
-                meta: {}
-              }
-            ]
-          },
-          {
-            path: "/Promotion/Review",
-            component: () => import("pages/Promotion/PromotionReview.vue"),
-            meta: {
-              breadcrumb: [{ name: "優惠審核", i18nKey: "menu.promotion_review", link: "/" }],
-              icon: "article",
-              menuShow: ["agent"]
-            }
-          }
-        ]
-      },
-      {
-        path: "/Product",
-        redirect: "/Product/ProductSwitch",
-        meta: {
-          breadcrumb: [{ name: "產品", i18nKey: "menu.product", link: "/" }],
-          icon: "widgets",
-          menuShow: ["admin", "agent", "generalAgent"]
-        },
-        children: [
-          {
-            path: "/Product/ProductSwitch",
-            component: () => import("pages/Product/ProductSwitch.vue"),
-            meta: {
-              breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
-              icon: "toggle_on",
-              menuShow: ["admin", "agent", "generalAgent"]
-            }
-          },
-          {
-            path: "/Product/GameEntranceSettings",
-            component: () => import("pages/Product/GameEntranceSettings.vue"),
-            meta: {
-              breadcrumb: [
-                { name: "遊戲入口設置", i18nKey: "menu.game_entrance_settings", link: "/Product/GameEntranceSettings" }
-              ],
-              icon: "construction",
-              menuShow: ["admin", "agent"]
-            }
-          },
-          {
-            path: "/Product/ProductMaintenanceSettings",
-            component: () => import("pages/Product/ProductMaintenanceSettings.vue"),
-            meta: {
-              breadcrumb: [
-                {
-                  name: "產品維護設置",
-                  i18nKey: "menu.product_maintenance_settings",
-                  link: "/Product/ProductMaintenanceSettings"
-                }
-              ],
-              icon: "settings",
-              menuShow: ["admin"]
-            }
-          }
-        ]
-      },
-      {
-        path: "/GeneralAgencyManagement",
-        redirect: "/GeneralAgencyManagement/List/",
-        component: () => import("pages/GeneralAgencyManagement/Index.vue"),
-        meta: {
-          breadcrumb: [
-            {
-              name: "總代管理",
-              i18nKey: "menu.general_agency_management",
-              link: "/GeneralAgencyManagement"
-            }
-          ],
-          icon: "supervisor_account",
-          menuShow: ["admin"]
-        },
-        children: [
-          {
-            path: "/GeneralAgencyManagement/List/",
-            component: () => import("pages/GeneralAgencyManagement/Index.vue"),
-            meta: {
-              breadcrumb: [{ name: "總代管理", i18nKey: "menu.general_agency_management", link: "/" }],
-              icon: "insert_chart",
-              menuShow: ["admin"]
-            },
-            children: [
-              {
-                path: "",
-                name: "GeneralAgencyManagementList",
-                component: () => import("pages/GeneralAgencyManagement/List.vue"),
-                meta: {}
-              },
-              {
-                path: "Edit/:id",
-                name: "GeneralAgencyManagementListEdit",
-                components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/GeneralAgencyManagement/Edit.vue")
-                },
-                meta: {}
-              }
-            ]
-          }
-        ]
-      },
-      {
-        path: "/AgencyOperationsManagement",
-        component: () => import("pages/AgencyOperationsManagement/AgencyOperationsManagement.vue"),
-        meta: {
-          breadcrumb: [
-            {
-              name: "代理營運管理",
-              i18nKey: "menu.agency_operations_management",
-              link: "/AgencyOperationsManagement"
-            }
-          ],
-          icon: "manage_accounts",
-          menuShow: ["admin"]
-        }
-      },
-
       // {
       //   path: '/Tables',
       //   component: () => import('pages/Tables.vue'),
@@ -687,7 +702,7 @@ export const routes = [
         component: () => import("pages/CashFlow/CashFlow.vue"),
         meta: {
           breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
-          icon: "payments",
+          icon: "money",
           menuShow: ["admin", "agent", "generalAgent"]
         }
       },
@@ -696,7 +711,7 @@ export const routes = [
         component: () => import("pages/Announcement/index.vue"),
         meta: {
           breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/Announcement" }],
-          icon: "campaign",
+          icon: "announcement",
           menuShow: ["admin", "generalAgent"]
         }
       },
@@ -705,7 +720,7 @@ export const routes = [
         redirect: "/MessageCenter/NewestAnnouncement",
         meta: {
           breadcrumb: [{ name: "訊息中心", i18nKey: "menu.message_center", link: "/MessageCenter" }],
-          icon: "campaign",
+          icon: "announcement",
           menuShow: ["agent"]
         },
         children: [
@@ -746,7 +761,7 @@ export const routes = [
         component: () => import("pages/DocumentDownload/index.vue"),
         meta: {
           breadcrumb: [{ name: "文檔下載", i18nKey: "menu.document_download", link: "/DocumentDownload" }],
-          icon: "description",
+          icon: "document",
           menuShow: ["admin", "agent", "generalAgent"]
         }
       }

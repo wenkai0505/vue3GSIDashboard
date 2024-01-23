@@ -151,6 +151,7 @@ export default {
     "product_maintenance_settings": "產品維護設置",
     "general_agency_management": "總代管理",
     "agency_operations_management": "代理營運管理",
+    "agency_management": "代理管理",
     "cash_flow": "金流管理",
     "announcement_management": "公告管理",
     "report": "統計報表",
@@ -180,7 +181,7 @@ export default {
     "commission_management": "佣金管理",
     "commission_setup": "佣金設定",
     "commission_detail": "佣金明細",
-    "promotion": "優惠活動",
+    "promotion": "優惠管理",
     "promotion_setting": "優惠設定",
     "promotion_review": "優惠審核",
     "message_center": "訊息中心",
@@ -258,6 +259,10 @@ export default {
     "member_information_settings": "會員基本資訊設置",
     "check_the_membership_tab": "勾選會員標籤",
     "added_successfully": "做得好!新增成功!"
+  },
+  "step_input_tip": {
+    "account": "請輸入ID,小寫英數4字內",
+    "password": "請輸入6-12英數混和字元"
   },
   "query_params": {
     "member_account": "會員帳號",
@@ -534,7 +539,8 @@ export default {
     "success": "成功",
     "edit_success": "修改成功",
     "add_success": "新增成功",
-    "delete_success": "刪除成功"
+    "delete_success": "刪除成功",
+    "apply_success": "套用成功"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -621,6 +627,10 @@ export default {
     "manual_distribution": "人工派發",
     "distributed": "已派發",
     "not_distributed": "未派發"
+  },
+  "front_end_reward_type": {
+    "deposit_reward": "儲值獎勵",
+    "customize_reward": "自訂獎勵"
   },
   "edit_form": {
     "front_end_type": "會員端分類",

@@ -134,7 +134,8 @@
             style="max-height: 3.5rem"
           >
             <q-item-section avatar>
-              <q-icon :name="menuItem.icon" class="side-menu-icon" size="sm" />
+              <img :src="`/src/assets/svg/sidebar_${menuItem.icon}.svg`" />
+              <!-- <q-icon icon="img:assets/svg/sidebar_home.svg" class="side-menu-icon" size="sm" /> -->
             </q-item-section>
             <q-item-section>
               <q-item-label>{{ menuItem.label }}</q-item-label>
