@@ -99,23 +99,17 @@
               class="no-hover no-box-shadow"
             >
               <template #header="props">
-                <q-th key="currency" :props="props" width="10%">
-                  <div class="title2">{{ props.cols[0].label }}</div>
-                </q-th>
-                <q-th key="validate_bet" :props="props" width="42%">
-                  <div class="title1">{{ $t("table_header.level_up_condition") }}</div>
-                  <div class="title2">
-                    <span>{{ props.cols[1].label }}</span>
-                    <span class="left_border">{{ props.cols[2].label }}</span>
-                  </div>
-                </q-th>
-                <q-th key="level_up_reward" :props="props" width="42%">
-                  <div class="title1">{{ $t("table_header.level_up_offer") }}</div>
-                  <div class="title2">
-                    <span>{{ props.cols[3].label }}</span>
-                    <span class="left_border">{{ props.cols[4].label }}</span>
-                  </div>
-                </q-th>
+                <q-tr :props="props">
+                  <q-th rowspan="2">{{ props.cols[0].label }}</q-th>
+                  <q-th colspan="2">{{ $t("table_header.level_up_condition") }}</q-th>
+                  <q-th colspan="2">{{ $t("table_header.level_up_offer") }}</q-th>
+                </q-tr>
+                <q-tr>
+                  <q-th>{{ props.cols[1].label }}</q-th>
+                  <q-th>{{ props.cols[2].label }}</q-th>
+                  <q-th>{{ props.cols[3].label }}</q-th>
+                  <q-th>{{ props.cols[4].label }}</q-th>
+                </q-tr>
               </template>
               <template #body="props" class="body_td">
                 <q-tr>
@@ -123,24 +117,16 @@
                     {{ props.row.currency }}
                   </q-td>
                   <q-td key="validate_bet" :props="props">
-                    <div class="q-flex">
-                      <div class="q-mr-md">
-                        <q-input v-model="props.row.validate_bet" standout="text-black bg-grey" autocomplete="off" />
-                      </div>
-                      <div class="">
-                        <q-input v-model="props.row.deposit_amount" standout="text-black bg-grey" autocomplete="off" />
-                      </div>
-                    </div>
+                    <q-input v-model="props.row.validate_bet" standout="text-black bg-grey" autocomplete="off" />
                   </q-td>
                   <q-td key="deposit_amount" :props="props">
-                    <div class="q-flex">
-                      <div class="q-mr-md">
-                        <q-input v-model="props.row.level_up_reward" standout="text-black bg-grey" />
-                      </div>
-                      <div class="">
-                        <q-input v-model="props.row.birthday_reward" standout="text-black bg-grey" />
-                      </div>
-                    </div>
+                    <q-input v-model="props.row.deposit_amount" standout="text-black bg-grey" autocomplete="off" />
+                  </q-td>
+                  <q-td key="level_up_reward" :props="props">
+                    <q-input v-model="props.row.level_up_reward" standout="text-black bg-grey" autocomplete="off" />
+                  </q-td>
+                  <q-td key="birthday_reward" :props="props">
+                    <q-input v-model="props.row.birthday_reward" standout="text-black bg-grey" autocomplete="off" />
                   </q-td>
                 </q-tr>
               </template>
@@ -158,18 +144,16 @@
               class="no-hover no-box-shadow"
             >
               <template #header="props">
-                <q-th key="currency" :props="props" width="10%">
-                  <div class="title2">{{ props.cols[0].label }}</div>
-                </q-th>
-                <q-th key="bank_card" :props="props" width="90%">
-                  <div class="title1">{{ $t("table_header.deposit_fee") }}</div>
-                  <div class="title2">
-                    <span>{{ props.cols[1].label }}</span>
-                    <span class="left_border">{{ props.cols[2].label }}</span>
-                    <span class="left_border">{{ props.cols[3].label }}</span>
-                    <span class="left_border">{{ props.cols[4].label }}</span>
-                  </div>
-                </q-th>
+                <q-tr :props="props">
+                  <q-th rowspan="2">{{ props.cols[0].label }}</q-th>
+                  <q-th colspan="4">{{ $t("table_header.deposit_fee") }}</q-th>
+                </q-tr>
+                <q-tr>
+                  <q-th>{{ props.cols[1].label }}</q-th>
+                  <q-th>{{ props.cols[2].label }}</q-th>
+                  <q-th>{{ props.cols[3].label }}</q-th>
+                  <q-th>{{ props.cols[4].label }}</q-th>
+                </q-tr>
               </template>
               <template #body="props" class="body_td">
                 <q-tr>
@@ -177,28 +161,16 @@
                     {{ props.row.currency }}
                   </q-td>
                   <q-td key="bank_card" :props="props">
-                    <div class="q-flex">
-                      <div class="q-mr-md">
-                        <q-input v-model="props.row.bank_card" standout="text-black bg-grey" autocomplete="off" />
-                      </div>
-                      <div class="q-mr-md">
-                        <q-input
-                          v-model="props.row.third_party_payment"
-                          standout="text-black bg-grey"
-                          autocomplete="off"
-                        />
-                      </div>
-                      <div class="q-mr-md">
-                        <q-input
-                          v-model="props.row.electronic_wallet"
-                          standout="text-black bg-grey"
-                          autocomplete="off"
-                        />
-                      </div>
-                      <div class="">
-                        <q-input v-model="props.row.audit_ratio" standout="text-black bg-grey" autocomplete="off" />
-                      </div>
-                    </div>
+                    <q-input v-model="props.row.bank_card" standout="text-black bg-grey" autocomplete="off" />
+                  </q-td>
+                  <q-td key="third_party_payment" :props="props">
+                    <q-input v-model="props.row.third_party_payment" standout="text-black bg-grey" autocomplete="off" />
+                  </q-td>
+                  <q-td key="electronic_wallet" :props="props">
+                    <q-input v-model="props.row.electronic_wallet" standout="text-black bg-grey" autocomplete="off" />
+                  </q-td>
+                  <q-td key="audit_ratio" :props="props">
+                    <q-input v-model="props.row.audit_ratio" standout="text-black bg-grey" autocomplete="off" />
                   </q-td>
                 </q-tr>
               </template>
@@ -221,83 +193,62 @@
               class="no-hover no-box-shadow"
             >
               <template #header="props">
-                <q-th key="currency" :props="props" width="5%">
-                  <div class="title2">{{ props.cols[0].label }}</div>
-                </q-th>
-                <q-th key="withdraw_limit_amount" :props="props" width="42%">
-                  <div class="title1">{{ $t("table_header.withdraw_limit_by_day") }}</div>
-                  <div class="title2">
-                    <span style="width: 100%">{{ props.cols[1].label }}</span>
-                    <span class="left_border">{{ props.cols[2].label }}</span>
-                  </div>
-                </q-th>
-                <q-th key="bank_card" :props="props" width="90%">
-                  <div class="title1">{{ $t("table_header.withdrawal_fee") }}</div>
-                  <div class="title2">
-                    <span>{{ props.cols[1].label }}</span>
-                    <span class="left_border">{{ props.cols[2].label }}</span>
-                    <span class="left_border">{{ props.cols[3].label }}</span>
-                    <span class="left_border">{{ props.cols[4].label }}</span>
-                  </div>
-                </q-th>
+                <q-tr :props="props">
+                  <q-th rowspan="2">{{ props.cols[0].label }}</q-th>
+                  <q-th colspan="2">{{ $t("table_header.withdraw_limit_by_day") }}</q-th>
+                  <q-th colspan="4">{{ $t("table_header.withdrawal_fee") }}</q-th>
+                </q-tr>
+                <q-tr>
+                  <q-th>{{ props.cols[1].label }}</q-th>
+                  <q-th>{{ props.cols[2].label }}</q-th>
+                  <q-th>{{ props.cols[1].label }}</q-th>
+                  <q-th>{{ props.cols[2].label }}</q-th>
+                  <q-th>{{ props.cols[3].label }}</q-th>
+                  <q-th>{{ props.cols[4].label }}</q-th>
+                </q-tr>
               </template>
               <template #body="props" class="body_td">
                 <q-tr>
                   <q-td key="currency" :props="props">
                     {{ props.row.currency }}
                   </q-td>
-
                   <q-td key="withdraw_limit_amount" :props="props">
                     <div class="q-flex">
-                      <div class="q-mr-md m_input">
-                        <q-input
-                          v-model="props.row.withdraw_limit_amount_min"
-                          standout="text-black bg-grey"
-                          autocomplete="off"
-                          class="q-mr-sm"
-                          style="width: 50%"
-                        />
-                        -
-                        <q-input
-                          v-model="props.row.withdraw_limit_amount_max"
-                          standout="text-black bg-grey"
-                          autocomplete="off"
-                          class="q-ml-sm"
-                          style="width: 50%"
-                        />
-                      </div>
-                      <div class="" style="width: 32%">
-                        <q-input v-model="props.row.withdraw_count" standout="text-black bg-grey" autocomplete="off" />
-                      </div>
+                      <q-input
+                        v-model="props.row.withdraw_limit_amount_min"
+                        standout="text-black bg-grey"
+                        autocomplete="off"
+                        class="q-mr-sm"
+                        style="width: 50%"
+                      />
+                      -
+                      <q-input
+                        v-model="props.row.withdraw_limit_amount_max"
+                        standout="text-black bg-grey"
+                        autocomplete="off"
+                        class="q-ml-sm"
+                        style="width: 50%"
+                      />
                     </div>
                   </q-td>
+                  <q-td key="withdraw_count" :props="props">
+                    <q-input v-model="props.row.withdraw_count" standout="text-black bg-grey" autocomplete="off" />
+                  </q-td>
                   <q-td key="bank_card" :props="props">
-                    <div class="q-flex">
-                      <div class="q-mr-md m_input2">
-                        <q-input v-model="props.row.bank_card" standout="text-black bg-grey" autocomplete="off" />
-                      </div>
-                      <div class="q-mr-md m_input2">
-                        <q-input
-                          v-model="props.row.third_party_payment"
-                          standout="text-black bg-grey"
-                          autocomplete="off"
-                        />
-                      </div>
-                      <div class="q-mr-md m_input2">
-                        <q-input
-                          v-model="props.row.electronic_wallet"
-                          standout="text-black bg-grey"
-                          autocomplete="off"
-                        />
-                      </div>
-                      <div class="m_input2">
-                        <q-input
-                          v-model="props.row.failure_to_meet_fees"
-                          standout="text-black bg-grey"
-                          autocomplete="off"
-                        />
-                      </div>
-                    </div>
+                    <q-input v-model="props.row.bank_card" standout="text-black bg-grey" autocomplete="off" />
+                  </q-td>
+                  <q-td key="third_party_payment" :props="props">
+                    <q-input v-model="props.row.third_party_payment" standout="text-black bg-grey" autocomplete="off" />
+                  </q-td>
+                  <q-td key="electronic_wallet" :props="props">
+                    <q-input v-model="props.row.electronic_wallet" standout="text-black bg-grey" autocomplete="off" />
+                  </q-td>
+                  <q-td key="failure_to_meet_fees" :props="props">
+                    <q-input
+                      v-model="props.row.failure_to_meet_fees"
+                      standout="text-black bg-grey"
+                      autocomplete="off"
+                    />
                   </q-td>
                 </q-tr>
               </template>
@@ -544,7 +495,7 @@
   ])
   const depositTag = reactive([
     {
-      title: "electronic_wallet",
+      title: "electronic",
       check: false,
       children: [
         { name: "bank", check: false },
@@ -573,7 +524,7 @@
   ])
   const withdrawTag = reactive([
     {
-      title: "electronic_wallet",
+      title: "electronic",
       check: false,
       children: [
         { name: "bank", check: false },
@@ -759,10 +710,10 @@
   .q-tab-panel {
     padding: 0 0 0 0;
   }
+
   /*輸入框相關*/
   ::v-deep(.q-field--outlined .q-field__control) {
     border-radius: 7px;
-    height: 36px;
   }
 
   ::v-deep(.q-field--outlined .q-field__control:before) {
@@ -779,6 +730,12 @@
     background-color: rgba(194, 194, 202, 0.3);
   }
 
+  /*輸入框相關 end*/
+
+  /* .q-field--outlined .q-field__control:hover:before {
+    border: none !important;
+    box-shadow: 0px 6px 12px #4a54605f;
+  }*/
   .multiTable {
     .no-hover .q-td:hover,
     .no-hover .q-tr:hover {
@@ -786,20 +743,10 @@
       color: inherit !important;
     }
     .no-box-shadow {
-      box-shadow: none !important;
+      box-shadow: none;
     }
-
     ::v-deep(.q-table) {
       border: none !important;
-    }
-    .m_input {
-      display: flex;
-      width: 68%;
-      justify-self: center;
-      align-items: center;
-    }
-    .m_input2 {
-      width: 24%;
     }
     .q-table__container .q-table tbody tr:nth-child(even) {
       background-color: initial !important;
@@ -817,37 +764,11 @@
 
     ::v-deep(.q-table th) {
       padding: 0 0 0 0 !important;
-      border: white 1px solid;
+      border-top: white 1px solid;
     }
     ::v-deep(.q-table__container .q-table thead) {
       background-color: #652dcc !important;
       color: white;
-
-      .title1 {
-        height: 40px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-bottom: white 1px solid;
-      }
-      .title2 {
-        height: 26px;
-        display: flex;
-        justify-content: space-around;
-        align-items: center;
-        span {
-          display: inline-block;
-          width: 50%;
-          height: inherit;
-          display: flex;
-          align-items: center;
-          justify-content: right;
-          padding-right: 1.5em;
-        }
-      }
-      .left_border {
-        border-left: white 1px solid;
-      }
     }
   }
 </style>

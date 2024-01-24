@@ -39,43 +39,8 @@
 </script>
 
 <style lang="scss" scoped>
-  .addWrapper {
-    .add_card {
-      width: 570px;
-      margin: 0 auto;
-    }
-
-    /*輸入框相關*/
-    ::v-deep(.q-field--outlined .q-field__control) {
-      border-radius: 7px;
-      height: 36px;
-    }
-
-    ::v-deep(.q-field--outlined .q-field__control:before) {
-      border: 1px solid rgba(0, 0, 0, 0.24) !important;
-      transition: border-color 0.36s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    }
-
-    ::v-deep(.q-field--outlined .q-field__control:hover:before) {
-      border: 1px solid rgba(0, 0, 0, 0.24);
-      box-shadow: unset;
-    }
-
-    ::v-deep(.q-field--disabled .q-field__control) {
-      background-color: rgba(194, 194, 202, 0.3);
-    }
-
-    /*下拉*/
-    ::v-deep(.q-field--auto-height .q-field__native) {
-      min-height: auto;
-    }
-
-    ::v-deep(.q-field--auto-height .q-field__control) {
-      min-height: auto;
-    }
-
-    ::v-deep(.q-field__marginal) {
-      height: auto;
-    }
+  .add_card {
+    width: 570px;
+    margin: 0 auto;
   }
 </style>
