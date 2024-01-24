@@ -234,6 +234,15 @@ export const routes = [
                 }
               },
               {
+                path: "EditMemberLevelSetting/:id",
+                name: "EditMemberLevelSetting",
+                component: () => import("pages/MemberManagement/MemberLevel/Settings/Edit/Index.vue"),
+                meta: {
+                  backRouteName: "MemberLevelSetting",
+                  disableTabs: true
+                }
+              },
+              {
                 path: "Modify",
                 name: "MemberLevelModify",
                 component: () => import("pages/MemberManagement/MemberLevel/Modify.vue"),

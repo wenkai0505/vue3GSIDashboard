@@ -127,5 +127,34 @@ export function useCommon() {
     return Math.floor(Math.random() * (max - min + 1) + min)
   }
 
-  return { arrMove, enumToArray, genTimeFormat, getNowUtc, camelCaseConversion, debounce, moneyFormat, generateRandom }
+  /**
+   * 無條件捨去到小數點第n位
+   * @params num: 值
+   * @params decimal: 位數
+   */
+  function roundDown(num: number, decimal: number) {
+    return Math.floor((num + Number.EPSILON) * Math.pow(10, decimal)) / Math.pow(10, decimal)
+  }
+
+  /**
+   * 四捨五入到小數點第n位
+   * @params num: 值
+   * @params decimal: 位數
+   */
+  function roundTo(num: number, decimal: number) {
+    return Math.round((num + Number.EPSILON) * Math.pow(10, decimal)) / Math.pow(10, decimal)
+  }
+
+  return {
+    arrMove,
+    enumToArray,
+    genTimeFormat,
+    getNowUtc,
+    camelCaseConversion,
+    debounce,
+    moneyFormat,
+    generateRandom,
+    roundDown,
+    roundTo
+  }
 }
