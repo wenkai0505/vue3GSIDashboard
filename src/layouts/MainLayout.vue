@@ -134,7 +134,7 @@
             style="max-height: 3.5rem"
           >
             <q-item-section avatar>
-              <img :src="`/src/assets/svg/sidebar_${menuItem.icon}.svg`" />
+              <img :src="useGetSvg(menuItem.icon)" />
               <!-- <q-icon icon="img:assets/svg/sidebar_home.svg" class="side-menu-icon" size="sm" /> -->
             </q-item-section>
             <q-item-section>
@@ -350,6 +350,10 @@
         const result = new URL(`/src/assets/images/common/${url}`, import.meta.url).href
         return result
       }
+      const useGetSvg = (iconName: string) => {
+        const result = new URL(`/src/assets/svg/sidebar_${iconName}.svg`, import.meta.url).href
+        return result
+      }
 
       return {
         logoImg,
@@ -371,7 +375,8 @@
         updateLanguage,
         getChildRouteLabel,
         username,
-        useGetImg
+        useGetImg,
+        useGetSvg
       }
     }
   })
