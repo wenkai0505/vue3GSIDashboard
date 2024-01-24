@@ -188,10 +188,17 @@
             <!-- 稽核倍數 -->
             <div class="col-2" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
               <div>{{ $t("edit_form.audit_multiple") }}</div>
-              <div class="row q-col-gutter-md items-center">
-                <!-- TODO: 封裝numeric input -->
-                <q-input v-model.number="form.auditMultiple" type="number" class="col-6" borderless />
-                <span>倍</span>
+              <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
+                <q-btn size="md" square flat @click="form.auditMultiple -= auditMultipleStep">-</q-btn>
+                <q-number
+                  v-model="form.auditMultiple"
+                  :options="generalOptions"
+                  dense
+                  borderless
+                  square
+                  class="audit-multiple"
+                />
+                <q-btn size="md" square flat @click="form.auditMultiple += auditMultipleStep">+</q-btn>
               </div>
             </div>
           </div>
@@ -267,8 +274,13 @@
             <tbody>
               <tr>
                 <td v-for="item in currencyList">
-                  <!-- TODO: 有時間考慮封裝decimal input -->
-                  <q-input v-model.number="form.singleDepositThreshold[item].money" type="number" class="text-center" />
+                  <q-number
+                    v-model="form.singleDepositThreshold[item].money"
+                    :options="generalOptions"
+                    dense
+                    borderless
+                    square
+                  />
                 </td>
               </tr>
             </tbody>
@@ -277,6 +289,7 @@
         <!-- 優惠金額設定 -->
         <q-card-section class="q-pb-xs" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
           <div class="text-subtitle2 text-bold">{{ $t("edit_form.siscount_amount_setting") }}</div>
+          <!-- 固定金額 -->
           <q-radio v-model="form.promotionAmountType" val="money" :label="$t('edit_form.fixed_amount')" />
           <q-markup-table square separator="none">
             <thead class="bg-success">
@@ -287,12 +300,18 @@
             <tbody>
               <tr>
                 <td v-for="item in currencyList">
-                  <!-- 有時間考慮封裝decimal input -->
-                  <q-input v-model.number="form.singleDepositThreshold[item].money" type="number" class="text-center" />
+                  <q-number
+                    v-model="form.promotionAmount[item].money"
+                    :options="generalOptions"
+                    dense
+                    borderless
+                    square
+                  />
                 </td>
               </tr>
             </tbody>
           </q-markup-table>
+          <!-- 依倍率計算 -->
           <q-radio
             v-model="form.promotionAmountType"
             val="multiple"
@@ -309,22 +328,24 @@
               <tr>
                 <td>{{ $t("edit_form.magnification") }}</td>
                 <td v-for="item in currencyList">
-                  <!-- 有時間考慮封裝decimal input -->
-                  <q-input v-model.number="form.singleDepositThreshold[item].money" type="number" class="text-center">
-                    <template v-slot:append>
-                      <span>%</span>
-                    </template>
-                  </q-input>
+                  <q-number
+                    v-model="form.promotionAmount[item].multiple"
+                    :options="optionsParcent"
+                    dense
+                    borderless
+                    square
+                  />
                 </td>
               </tr>
               <tr>
                 <td>{{ $t("edit_form.upper_limit") }}</td>
                 <td v-for="item in currencyList">
-                  <!-- 有時間考慮封裝decimal input -->
-                  <q-input
-                    v-model="form.singleDepositThreshold[item].max"
-                    type="text"
-                    class="text-center"
+                  <q-number
+                    v-model="form.promotionAmount[item].max"
+                    :options="generalOptions"
+                    dense
+                    borderless
+                    square
                     :placeholder="$t('edit_form.max_input_placeholder')"
                   />
                 </td>
@@ -495,13 +516,27 @@
     { label: "U PAY", value: 6 }
   ])
 
+  const optionsParcent = {
+    suffix: "%",
+    min: 0,
+    max: 100,
+    minimumFractionDigits: "2"
+  }
+
+  const generalOptions = {
+    min: 0,
+    minimumFractionDigits: "2"
+  }
+
+  const auditMultipleStep = 0.01
+
   const form = reactive<
     generalPromotionListItem & {
       inheritEventId: number
       tab: i18nKeys
       applyLanguage: i18nKeys
       distributionAmount?: string
-      auditMultiple?: number
+      auditMultiple: number
       promotionAmountType: string
     }
   >({
@@ -560,28 +595,28 @@
     electronicWallet: [],
     thirdPayment: [],
     singleDepositThreshold: {
-      PHP: { money: 0 },
-      KVND: { money: 0 },
-      SGD: { money: 0 },
-      MYR: { money: 0 },
-      CNY: { money: 0 },
-      THB: { money: 0 },
-      USD: { money: 0 },
-      KRW: { money: 0 },
-      HKD: { money: 0 },
-      IDR: { money: 0 }
+      PHP: { money: 1 },
+      KVND: { money: 1 },
+      SGD: { money: 1 },
+      MYR: { money: 1 },
+      CNY: { money: 1 },
+      THB: { money: 1 },
+      USD: { money: 1 },
+      KRW: { money: 1 },
+      HKD: { money: 1 },
+      IDR: { money: 1 }
     },
     promotionAmount: {
-      PHP: { money: 0, multiple: 0, max: "" },
-      KVND: { money: 0, multiple: 0, max: "" },
-      SGD: { money: 0, multiple: 0, max: "" },
-      MYR: { money: 0, multiple: 0, max: "" },
-      CNY: { money: 0, multiple: 0, max: "" },
-      THB: { money: 0, multiple: 0, max: "" },
-      USD: { money: 0, multiple: 0, max: "" },
-      KRW: { money: 0, multiple: 0, max: "" },
-      HKD: { money: 0, multiple: 0, max: "" },
-      IDR: { money: 0, multiple: 0, max: "" }
+      PHP: { money: 1, multiple: 10, max: "" },
+      KVND: { money: 1, multiple: 10, max: "" },
+      SGD: { money: 1, multiple: 10, max: "" },
+      MYR: { money: 1, multiple: 10, max: "" },
+      CNY: { money: 1, multiple: 10, max: "" },
+      THB: { money: 1, multiple: 10, max: "" },
+      USD: { money: 1, multiple: 10, max: "" },
+      KRW: { money: 1, multiple: 10, max: "" },
+      HKD: { money: 1, multiple: 10, max: "" },
+      IDR: { money: 1, multiple: 10, max: "" }
     },
     promotionAmountType: "money"
   })
@@ -764,13 +799,8 @@
             }
             padding-right: 5px;
           }
-          ::v-deep(input.q-field__native) {
+          ::v-deep(input.q-field__input) {
             text-align: end;
-          }
-          ::v-deep(.q-field__append) {
-            height: 100%;
-            font-size: 18px;
-            padding: 0;
           }
         }
       }
@@ -784,6 +814,20 @@
     }
     &[type="number"] {
       -moz-appearance: textfield;
+    }
+  }
+  .audit-multiple-container {
+    border: 1px solid #999;
+    .q-btn {
+      height: 40px;
+      background-color: #f3f4ff;
+    }
+    .audit-multiple {
+      border-left: 1px solid #999;
+      border-right: 1px solid #999;
+      ::v-deep(input.q-field__input) {
+        text-align: center;
+      }
     }
   }
 </style>
