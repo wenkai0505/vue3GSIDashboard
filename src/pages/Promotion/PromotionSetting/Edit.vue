@@ -207,12 +207,12 @@
         <!-- 勾選標籤 -->
         <q-card-section class="q-pb-xs" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
           <!-- 阻擋派發標籤 -->
-          <div class="text-subtitle2 text-bold">{{ $t("edit_form.block_dispatch_tag_title") }}</div>
           <SelectAllOptionGroup
             :parentValue="form.blockDepositTags"
             :group-options="depositTags"
             @update:parentValue="handelBlockDepositTags"
             :selectAllLabel="$t('member_tag_type.deposit')"
+            :title="$t('edit_form.block_dispatch_tag_title')"
           />
           <SelectAllOptionGroup
             :parentValue="form.blockWithdrawalTags"
@@ -227,27 +227,27 @@
             :selectAllLabel="$t('member_tag_type.promotion')"
           />
           <!-- 綁定會員層級 -->
-          <div class="text-subtitle2 text-bold q-mt-md">{{ $t("edit_form.bind_membership_level") }}</div>
           <SelectAllOptionGroup
             :parentValue="form.memberLevelTags"
             :group-options="memberLevelTags"
             @update:parentValue="handelMemberLevelTags"
+            :title="$t('edit_form.bind_membership_level')"
           />
           <!-- 可開幣別 -->
-          <div class="text-subtitle2 text-bold q-mt-md">{{ $t("common.available_currencies") }}</div>
           <SelectAllOptionGroup
             :parentValue="form.currency"
             :group-options="currencyTags"
             @update:parentValue="handelCurrencyTags"
             :selectAllLabel="'All'"
+            :title="$t('common.available_currencies')"
           />
           <!-- 入款方式 -->
-          <div class="text-subtitle2 text-bold q-mt-md">{{ $t("edit_form.deposit_method") }}</div>
           <SelectAllOptionGroup
             :parentValue="form.bankCardTags"
             :group-options="bankCardTags"
             @update:parentValue="handelBankCardTags"
             :selectAllLabel="$t('table_header.bank_card')"
+            :title="$t('edit_form.deposit_method')"
           />
           <SelectAllOptionGroup
             :parentValue="form.electronicWallet"

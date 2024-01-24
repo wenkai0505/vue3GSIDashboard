@@ -1,7 +1,33 @@
 <template>
-  <div class="q-mt-md">
-    <q-checkbox v-model="selectAll" :label="checkboxLabel" @update:model-value="toggleSelectAll" />
-    <q-option-group v-model="groupValue" class="row" :options="groupOptions" type="checkbox" />
+  <div>
+    <div class="title-container q-mt-md row q-col-gutter-md items-center" v-if="title">
+      <div class="text-subtitle2 text-bold">{{ title }}</div>
+      <!-- TODO: 調整成radio -->
+      <q-checkbox
+        v-if="showSelecAllNextToTitle"
+        v-model="selectAll"
+        :label="checkboxLabel"
+        @update:model-value="toggleSelectAll"
+      />
+    </div>
+    <div class="q-mt-md">
+      <q-checkbox
+        v-if="!hideSelectAll"
+        v-model="selectAll"
+        :label="checkboxLabel"
+        @update:model-value="toggleSelectAll"
+      />
+      <div class="row q-col-gutter-lg">
+        <q-checkbox
+          v-for="item in groupOptions"
+          :key="item.value"
+          v-model="groupValue"
+          :label="item.label"
+          :val="item.value"
+          :class="{ 'button-style': itemButtonStyle }"
+        />
+      </div>
+    </div>
   </div>
 </template>
 
@@ -23,6 +49,26 @@
       default: []
     },
     selectAllLabel: {
+      type: String,
+      required: false,
+      default: ""
+    },
+    itemButtonStyle: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    hideSelectAll: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    showSelecAllNextToTitle: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    title: {
       type: String,
       required: false,
       default: ""
@@ -66,3 +112,23 @@
     }
   })
 </script>
+
+<style lang="scss" scoped>
+  @import "../../css/_variable.sass";
+  ::v-deep(.button-style) {
+    .q-checkbox__inner {
+      display: none;
+    }
+    .q-checkbox__label {
+      border: 2px solid black;
+      padding: 16px 32px;
+      border-radius: 999px;
+    }
+    &[aria-checked="true"] {
+      .q-checkbox__label {
+        border-color: $mainColor;
+        border-width: 3px;
+      }
+    }
+  }
+</style>
