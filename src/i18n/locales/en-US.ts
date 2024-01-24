@@ -131,7 +131,15 @@ export default {
     "disallow_skip": "Cannot skip level",
     "deposit_tag": "Deposit tag",
     "withdraw_tag": "Withdrawal tag",
-    "promote_tag": "Promotion tag"
+    "promote_tag": "Promotion tag",
+    "member_level_settings": "Level settings",
+    "level_up_condition": "Promotion conditions",
+    "skip_level": "Skip a grade",
+    "protect_level_time": "Relegation time",
+    "audit_ratio": "Audit ratio",
+    "block_level_up_tag": "Block promotion tag",
+    "block_send_tag": "Block dispatch tag",
+    "tag_choice": "Tag selection"
   },
   "pagination": {
     "page": "Page",
@@ -521,7 +529,7 @@ export default {
     "account_name": "Account Name",
     "frequently_used_accounts": "Frequently Used Accounts",
     "money_transfer": "Money Transfer",
-    "electronic": "Electronic Wallet",
+    "electronic_wallet": "Electronic Wallet",
     "virtual_currency": "Virtual Currency",
     "wallet_address": "Wallet Address",
     "verify_information": "Verify Information",

@@ -246,7 +246,7 @@
             :parentValue="form.electronicWallet"
             :group-options="electronicWalletTags"
             @update:parentValue="handelElectronicWalletTags"
-            :selectAllLabel="$t('table_header.electronic')"
+            :selectAllLabel="$t('table_header.electronic_wallet')"
           />
           <SelectAllOptionGroup
             :parentValue="form.thirdPayment"

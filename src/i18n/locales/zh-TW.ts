@@ -131,7 +131,15 @@ export default {
     "disallow_skip": "不可跳級",
     "deposit_tag": "入款標籤",
     "withdraw_tag": "出款標籤",
-    "promote_tag": "優惠標籤"
+    "promote_tag": "優惠標籤",
+    "member_level_settings": "層級設定",
+    "level_up_condition": "晉升條件",
+    "skip_level": "跳級",
+    "protect_level_time": "保級時間",
+    "audit_ratio": "稽核倍率",
+    "block_level_up_tag": "阻擋晉級標籤",
+    "block_send_tag": "阻擋派發標籤",
+    "tag_choice": "標籤選擇"
   },
   "pagination": {
     "page": "頁",
@@ -521,7 +529,7 @@ export default {
     "account_name": "帳戶名稱",
     "frequently_used_accounts": "常用帳號",
     "money_transfer": "銀行轉帳",
-    "electronic": "電子錢包",
+    "electronic_wallet": "電子錢包",
     "virtual_currency": "虛擬貨幣",
     "wallet_address": "錢包位址",
     "verify_information": "驗證資訊",
