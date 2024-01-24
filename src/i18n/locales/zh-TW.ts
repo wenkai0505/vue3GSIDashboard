@@ -139,7 +139,8 @@ export default {
     "audit_ratio": "稽核倍率",
     "block_level_up_tag": "阻擋晉級標籤",
     "block_send_tag": "阻擋派發標籤",
-    "tag_choice": "標籤選擇"
+    "tag_choice": "標籤選擇",
+    "sure_to_delete_event": "請問確認刪除此活動？"
   },
   "pagination": {
     "page": "頁",

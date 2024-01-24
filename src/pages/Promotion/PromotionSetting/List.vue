@@ -43,7 +43,7 @@
               <td><q-toggle v-model="item.active" color="green" /></td>
               <td>
                 <q-btn color="green" class="q-mr-xs" @click="onAction(item)">{{ $t("btn.edit") }}</q-btn>
-                <q-btn color="red" @click="onTagSetting">{{ $t("common.delete") }}</q-btn>
+                <q-btn color="red" @click="onDelete(item)">{{ $t("common.delete") }}</q-btn>
               </td>
             </tr>
           </VueDraggableNext>
@@ -51,12 +51,19 @@
       </template>
     </query>
   </div>
+  <!-- 刪除彈窗 -->
+  <!-- mainContent -->
+  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading">
+    <template #mainContent>
+      <div>{{ $t("common.sure_to_delete_event") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
   import { reactive, ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
+  import { QTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
   import { SORT_BY } from "@/utils/constants"
   import { useSearch } from "@/hook/useSearch"
@@ -70,6 +77,9 @@
   import { useLanguageStore } from "src/stores/languageStore"
   const languageStore = useLanguageStore()
   const { t } = useI18n()
+  const $q = useQuasar()
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -153,7 +163,6 @@
   ])
 
   const currentLanguageKey = computed<string>(() => languageStore.currentLanguageOption.i18nKey)
-  const { isOpen } = useDialog()
   const router = useRouter()
   const onAction = (row: generalPromotionListItem) => {
     router.push({
@@ -163,14 +172,46 @@
       }
     })
   }
-  function onTagSetting() {
-    isOpen.value = true
-  }
-  function onAdd() {
-    isOpen.value = true
-  }
+
+  function onAdd() {}
   function onDragEnd() {
     console.log("drag end call api", tableData.value)
+  }
+  const {
+    dialog: deleteDialog,
+    openDialog: openDeleteDialog,
+    loading: deleteLoading,
+    openLoading: openDeleteLoading,
+    closeLoading: closeDeleteLoading
+  } = useDialog()
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    delete: {
+      dialogLabelI18nKey: "common.delete",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleDelete
+    }
+  })
+  const dialogDataId = ref(0)
+  function onDelete(item: generalPromotionListItem) {
+    dialogDataId.value = item.id
+    openDeleteDialog(item)
+  }
+  function handleDelete() {
+    console.log("dialogDataId", dialogDataId.value)
+    openDeleteLoading()
+
+    // call api
+    $q.notify({
+      type: "positive",
+      message: t("message.delete_success"),
+      position: "top",
+      timeout: 300
+    })
+
+    closeDeleteLoading()
   }
 </script>
 

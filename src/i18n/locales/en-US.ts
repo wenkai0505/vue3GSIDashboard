@@ -139,7 +139,8 @@ export default {
     "audit_ratio": "Audit ratio",
     "block_level_up_tag": "Block promotion tag",
     "block_send_tag": "Block dispatch tag",
-    "tag_choice": "Tag selection"
+    "tag_choice": "Tag selection",
+    "sure_to_delete_event": "Please confirm to delete this event？"
   },
   "pagination": {
     "page": "Page",
