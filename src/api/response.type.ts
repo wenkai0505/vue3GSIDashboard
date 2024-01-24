@@ -111,6 +111,7 @@ export type DepositAndWithdrawalItem = {
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
 
 export type MemberLevelSettings = {
+  id: number
   type: number
   level_name: string
   validate_bet: number
@@ -704,3 +705,26 @@ export type agencyManagementListItem = {
 }
 
 export type GetAgencyManagementList = agencyManagementListItem[]
+
+export type MemberLevelDetail = {
+  level_name: {
+    [key: string]: string | undefined
+  }
+  remark: string
+  level_up_settings: {
+    currency: CURRENCY_TYPE.Enums
+    valid_betting: number
+    deposit_amount: number
+    level_up_reward: number
+    birthday_reward: number
+  }[]
+  withdraw_settings: {
+    currency: CURRENCY_TYPE.Enums
+    single_limit_min: number
+    single_limit_max: number
+    single_day_limit: number
+    withdraw_num: number
+  }[]
+}
+
+export type GetMemberLevelDetail = MemberLevelDetail

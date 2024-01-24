@@ -443,22 +443,24 @@
 
           <!-- 功能 -->
           <q-td>
-            <!-- 允許編輯 -->
+            <!-- 允許 -->
             <template v-if="checkForbiddenType(props.row, [MEMBER_LEVEL.Enums.Initial])">
+              <!-- 編輯 -->
               <q-btn flat fab-mini icon="settings" color="secondary" @click="onEdit(props.row)">
                 <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
               </q-btn>
+
+              <!-- 刪除 -->
+              <q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
+                <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+              </q-btn>
             </template>
 
-            <!-- 不允許編輯 -->
+            <!-- 不允許 -->
             <template v-else>
               <q-btn flat fab-mini icon="settings" color="secondary" disabled />
+              <q-btn flat fab-mini icon="delete" color="grey" disabled />
             </template>
-
-            <!-- 刪除 -->
-            <q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
-              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
-            </q-btn>
           </q-td>
         </q-tr>
       </template>
@@ -467,6 +469,9 @@
       </template>
     </q-table>
   </div>
+
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading" />
 </template>
 
 <script lang="ts" setup>
@@ -478,6 +483,9 @@
 
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+  import { useDialog } from "@/hook/useDialog"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import {
     MEMBER_LEVEL,
     SETTLEMENT_CYCLE,
@@ -659,11 +667,52 @@
   }
 
   function onEdit(item: MemberLevelSettings) {
-    console.log(item)
+    router.push({
+      name: "EditMemberLevelSetting",
+      params: {
+        id: item.id
+      }
+    })
   }
 
+  const dialogConfigs = reactive<{ delete: IDialogConfig }>({
+    delete: {
+      dialogLabelI18nKey: "common.sure_to_delete_member_level",
+      type: DialogType.CONFIRM,
+      useActions: true,
+      submitFunction: handleDelete
+    }
+  })
+  const dialogData = reactive({
+    delete: {
+      id: 0
+    }
+  })
+  const {
+    dialog: deleteDialog,
+    openDialog: openDeleteDialog,
+    loading: deleteLoading,
+    openLoading: openDeleteLoading,
+    closeLoading: closeDeleteLoading
+  } = useDialog()
+
   function onDelete(item: MemberLevelSettings) {
-    console.log(item)
+    dialogData.delete.id = item.id
+    openDeleteDialog(item)
+  }
+
+  function handleDelete() {
+    openDeleteLoading()
+
+    // call api
+    $q.notify({
+      type: "positive",
+      message: t("message.delete_success"),
+      position: "top",
+      timeout: 300
+    })
+
+    closeDeleteLoading()
   }
 </script>
 

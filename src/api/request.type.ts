@@ -491,3 +491,7 @@ export type GetAgencyManagementList = BaseRequest & {
   page: number
   perPage: number
 }
+
+export type GetMemberLevelDetail = {
+  id: number
+}
