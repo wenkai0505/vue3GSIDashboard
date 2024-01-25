@@ -145,7 +145,13 @@ export default {
     "edit_member_level": "编辑层级",
     "vip_avatar": "VIP头像",
     "vip_avatar_tip_1": "图片尺寸150*150px",
-    "vip_avatar_tip_2": "档案大小10MB以内"
+    "vip_avatar_tip_2": "档案大小10MB以内",
+    "receiving_offers": "禁止领取优惠",
+    "withdrawal_prohibite": "禁止出款",
+    "matching_offer": "搭配优惠",
+    "total": "总计",
+    "modify_selected_member": "已选会员异动",
+    "upload_change_list": "上传异动名单"
   },
   "pagination": {
     "page": "页",
@@ -333,7 +339,10 @@ export default {
     "monitoring_type": "侦查类型",
     "transaction_number": "交易编号",
     "site_operation": "站点营运",
-    "agent_name": "代理名称"
+    "agent_name": "代理名称",
+    "payer_name": "支付商名称",
+    "fund_method": "金流类型",
+    "services": "服务"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -560,7 +569,10 @@ export default {
     "total_deposit": "存款总额",
     "auditors": "审核人员",
     "agent_ID": "代理ID",
-    "site_operation": "站点营运"
+    "site_operation": "站点营运",
+    "deposit_project": "存入项目",
+    "deposits": "存入金额",
+    "operating_status": "营运状态"
   },
   "message": {
     "success": "成功",
@@ -763,7 +775,15 @@ export default {
     "xxxpay": "禁止XXX Pay入款",
     "tag_a": "标签A",
     "tag_b": "标签B",
-    "tag_c": "标签C",
-    "tag_d": "标签D"
+    "tag_c": "标签C"
+  },
+  "fund_method_type": {
+    "money_transfer": "银行转帐",
+    "electronic_wallet": "电子钱包"
+  },
+  "service_type": {
+    "deposit_flow": "存款",
+    "withdrawal_flow": "出款",
+    "deposit_and_withdrawal_flow": "存款/出款"
   }
 };

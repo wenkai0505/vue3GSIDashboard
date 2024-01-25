@@ -32,7 +32,7 @@
             <q-tr>
               <!-- 單號 -->
               <q-td key="order_number" :props="props">
-                {{ props.row.order_number }}
+                <span class="order_btn" @click="onEdit(props.row)">{{ props.row.order_number }}</span>
               </q-td>
 
               <!-- 異動時間 -->
@@ -90,13 +90,157 @@
       </template>
     </query>
   </div>
+
+  <!-- 編輯彈窗 -->
+  <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading">
+    <template #mainContent>
+      <div class="row q-col-gutter-md">
+        <div class="col-12 q-mb-sm">
+          <div class="q-pb-md q-pt-md">{{ $t("common.manual_deposit") }} {{ dialogData.edit.order_number }}</div>
+          <q-card-section style="padding: 0">
+            <q-separator />
+          </q-card-section>
+        </div>
+
+        <!--會員帳號-->
+        <div class="col-12">
+          <q-select
+            v-model="dialogData.edit.member_account"
+            :options="['Jack001', 'mick01', 'andy001', 'ccaaf001']"
+            dense
+            emit-value
+            :label="`* ${$t('query_params.member_account')}`"
+            map-options
+            outlined
+          />
+        </div>
+
+        <div class="col-12">
+          <q-table
+            square
+            hide-pagination
+            :rows="dialogAccountData"
+            :columns="dialogAccountColumn"
+            row-key="order_number"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!-- 會員層級 -->
+                <q-td key="member_level" :props="props"> VIP {{ props.row.member_level }} </q-td>
+                <!-- 啟/停用 -->
+                <q-td key="enable_or_disable" :props="props">
+                  <span v-if="props.row.enable_or_disable == 0">{{ $t("common.enable") }}</span>
+                  <span v-else>{{ $t("common.disable") }}</span>
+                </q-td>
+                <!--會員標籤-->
+                <q-td key="member_tag" :props="props">
+                  <div class="q-pt-md">
+                    <p class="color_blue" v-if="props.row.member_tag[0] != 0">{{ $t("common.deposit_prohibited") }}</p>
+                    <p class="color_blue" v-if="props.row.member_tag[1] != 0">
+                      {{ $t("common.withdrawal_prohibite") }}
+                    </p>
+                    <p class="color_blue" v-if="props.row.member_tag[2] != 0">{{ $t("common.receiving_offers") }}</p>
+                  </div>
+                </q-td>
+              </q-tr>
+            </template>
+          </q-table>
+        </div>
+        <!-- 幣別 -->
+        <div class="col-12">
+          <q-select
+            v-model="dialogData.edit.currency"
+            :options="dropdownData.currencyList"
+            dense
+            emit-value
+            :label="`* ${$t('common.currency')}`"
+            map-options
+            outlined
+          />
+        </div>
+
+        <!-- 異動原因 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.edit.modify_reason"
+            type="text"
+            class=""
+            outlined
+            :label="`* ${$t('table_header.modify_reason')}`"
+          />
+        </div>
+        <!-- 異動金額 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.edit.modify_amount"
+            type="text"
+            class=""
+            outlined
+            :label="`* ${$t('table_header.modify_amount')}`"
+          />
+        </div>
+
+        <!--活動-->
+        <div class="col-12">
+          <q-select
+            v-model="dialogData.edit.promotion"
+            :options="promotionDropdownList"
+            dense
+            emit-value
+            :label="`* ${$t('common.matching_offer')}`"
+            map-options
+            outlined
+          />
+        </div>
+        <!-- 備註 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.edit.remark"
+            type="text"
+            class=""
+            outlined
+            :label="`${$t('table_header.remark')}`"
+          />
+        </div>
+        <div class="col-12 q-mb-sm">
+          <q-card-section style="padding: 0">
+            <q-separator />
+          </q-card-section>
+          <div class="q-pb-md q-pt-md">{{ $t("btn.modify_detail") }}</div>
+
+          <q-table
+            square
+            hide-pagination
+            :rows="dialogModifyData"
+            :columns="dialogModifyColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="deposit_project" :props="props"> {{ props.row.deposit_project }} </q-td>
+                <!-- 存入金額 -->
+                <q-td key="deposits" :props="props"> {{ props.row.deposits }} </q-td>
+                <!-- 稽核倍數 -->
+                <q-td key="audit_multiple" :props="props"> {{ props.row.audit_multiple }} </q-td>
+                <!-- 稽核 -->
+                <q-td key="audit" :props="props"> {{ props.row.audit }} </q-td>
+              </q-tr>
+            </template>
+          </q-table>
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed } from "vue"
+  import { reactive, computed, ref, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
-
+  import { useQueryStore } from "@/stores"
+  import { useQuasar } from "quasar"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -104,10 +248,19 @@
   import { QUOTA_TYPE, QUOTA_MODIFY_REASON } from "@/utils/constants"
   import { getMemberQuota } from "@/api/member"
   import type { GetMemberQuota } from "@/api/request.type"
-  import type { MemberQuotaItem } from "@/api/response.type"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import type { MemberQuotaItem, EditQuota } from "@/api/response.type"
+
+  import { getPromotionList } from "@/api/promotion"
+  import type { generalPromotionListItem, I18nTab } from "@/api/response.type"
+  import { useLanguageStore } from "src/stores/languageStore"
 
   const { t } = useI18n()
-
+  const store = useQueryStore()
+  const $q = useQuasar()
+  const languageStore = useLanguageStore()
+  type i18nKeys = keyof I18nTab<undefined>
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -120,6 +273,8 @@
     useDatePicker: true,
     customDateTimeLabelI18nKey: "query_params.modify_time"
   })
+
+  const tableTotal = reactive({ total_deposit: 1537.44, total_entry_exit: 1537.44, total_withdrawal_amount: 1537.44 })
 
   const { search, tableData, totalSize } = useSearch(getMemberQuota)
   const { genTimeFormat, moneyFormat } = useCommon()
@@ -200,8 +355,166 @@
       align: "center"
     }
   ])
+  const dialogAccountColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "member_level",
+      label: t("table_header.member_level"),
+      field: "member_level",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "enable_or_disable",
+      label: t("table_header.enable_or_disable"),
+      field: "enable_or_disable",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "member_tag",
+      label: t("table_header.member_tag"),
+      field: "member_tag",
+      sortable: false,
+      align: "center"
+    }
+  ])
+  const dialogModifyColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "deposit_project",
+      label: t("table_header.deposit_project"),
+      field: "deposit_project",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "deposits",
+      label: t("table_header.deposits"),
+      field: "deposits",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "audit_multiple",
+      label: t("edit_form.audit_multiple"),
+      field: "audit_multiple",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "audit",
+      label: t("table_header.audit"),
+      field: "audit",
+      sortable: false,
+      align: "center"
+    }
+  ])
 
-  const { isOpen } = useDialog()
+  const dialogModifyData = ref([
+    {
+      id: 1,
+      deposit_project: t("common.abnormal_compensation"),
+      deposits: 1000,
+      audit_multiple: 1.0,
+      audit: 1200
+    },
+    {
+      id: 2,
+      deposit_project: t("common.abnormal_compensation"),
+      deposits: 1300,
+      audit_multiple: 1.0,
+      audit: 1400
+    }
+  ])
+
+  const dialogAccountData = ref([
+    {
+      id: 1,
+      member_level: 0,
+      enable_or_disable: 0,
+      member_tag: [1, 1, 1]
+    }
+  ])
+  const dropdownData = reactive<{
+    currencyList: {
+      label: string
+      value: string
+    }[]
+  }>({
+    currencyList: []
+  })
+  const { search: searchPromotionList, tableData: promotionList } = useSearch(getPromotionList)
+
+  const promotionDropdownList = computed(() => {
+    return promotionList.value.map((e: generalPromotionListItem) => {
+      const languageKey = languageStore.currentLanguageOption.i18nKey as i18nKeys
+      const value = e.id
+      const label = e.event_info[languageKey].event_name
+      return {
+        value,
+        label
+      }
+    })
+  })
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    edit: {
+      dialogLabelI18nKey: "",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleEdit
+    }
+  })
+  onMounted(() => {
+    dropdownData.currencyList.length = 0
+    store.getCurrencyList()
+    store.currencyList.forEach((currency) => {
+      dropdownData.currencyList.push({
+        label: currency,
+        value: currency
+      })
+    })
+    // 取沿用設定下拉選單
+    searchPromotionList()
+  })
+  const dialogData = reactive({
+    edit: {} as EditQuota
+  })
+
+  const {
+    dialog: editDialog,
+    openDialog: openEditDialog,
+    loading: editLoading,
+    openLoading: openEditLoading,
+    closeLoading: closeEditLoading
+  } = useDialog()
+
+  async function onEdit(item: MemberQuotaItem) {
+    dialogData.edit.order_number = item.order_number
+    dialogData.edit.member_account = item.member_account
+    dialogData.edit.currency = item.currency
+    dialogData.edit.modify_reason = t(QUOTA_MODIFY_REASON.I18nKeys[item.modify_reason] || "common.unknow")
+    dialogData.edit.modify_amount = item.modify_amount
+    dialogData.edit.promotion = 1
+    dialogData.edit.remark = item.remark
+
+    openEditDialog(item)
+  }
+
+  function handleEdit() {
+    console.log(dialogData.edit)
+    openEditLoading()
+
+    // call api
+    $q.notify({
+      type: "positive",
+      message: t("message.edit_success"),
+      position: "top",
+      timeout: 300
+    })
+
+    closeEditLoading()
+  }
 
   function onExport() {
     console.log("export")
@@ -215,3 +528,9 @@
     console.log("withdraw")
   }
 </script>
+<style>
+  .order_btn {
+    cursor: pointer;
+    color: #1673d0;
+  }
+</style>

@@ -145,7 +145,13 @@ export default {
     "edit_member_level": "Edited member level",
     "vip_avatar": "VIP avatar",
     "vip_avatar_tip_1": "Image size 150*150px",
-    "vip_avatar_tip_2": "File size within 10MB"
+    "vip_avatar_tip_2": "File size within 10MB",
+    "receiving_offers": "Prohibited from receiving offers",
+    "withdrawal_prohibite": "Withdrawal Prohibited",
+    "matching_offer": "Matching offer",
+    "total": "Total",
+    "modify_selected_member": "Changes in selected members",
+    "upload_change_list": "Upload change list"
   },
   "pagination": {
     "page": "Page",
@@ -333,7 +339,10 @@ export default {
     "monitoring_type": "Monitoring Type",
     "transaction_number": "Transaction Number",
     "site_operation": "Site Operation",
-    "agent_name": "Agent Name"
+    "agent_name": "Agent Name",
+    "payer_name": "Payer Name",
+    "fund_method": "Fund Method",
+    "services": "Services"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -560,7 +569,10 @@ export default {
     "total_deposit": "Total Deposit",
     "auditors": "Auditors",
     "agent_ID": "Agent ID",
-    "site_operation": "Site Operation"
+    "site_operation": "Site Operation",
+    "deposit_project": "Deposit Project",
+    "deposits": "Deposits",
+    "operating_status": "Operating Status"
   },
   "message": {
     "success": "Success",
@@ -763,7 +775,15 @@ export default {
     "xxxpay": "XXX Pay deposit prohibited",
     "tag_a": "TagA",
     "tag_b": "Tag B",
-    "tag_c": "TagC",
-    "tag_d": "TagD"
+    "tag_c": "TagC"
+  },
+  "fund_method_type": {
+    "money_transfer": "Money Transfer",
+    "electronic_wallet": "Electronic Wallet"
+  },
+  "service_type": {
+    "deposit_flow": "Deposit Flow",
+    "withdrawal_flow": "Withdrawal Flow",
+    "deposit_and_withdrawal_flow": "Deposit And Withdrawal Flow"
   }
 };
