@@ -151,7 +151,9 @@ export default {
     "matching_offer": "Matching offer",
     "total": "Total",
     "modify_selected_member": "Changes in selected members",
-    "upload_change_list": "Upload change list"
+    "upload_change_list": "Upload change list",
+    "add_manual_deposit": "Add manual deposit",
+    "add_manual_deduction": "Add manual deduction"
   },
   "pagination": {
     "page": "Page",
@@ -399,11 +401,13 @@ export default {
     "withdraw_single_day_limit": "Single day accumulation limit",
     "withdraw_count": "Frequency",
     "birthday": "Birthday",
+    "current_level": "Current level",
     "modify_date": "Modified date",
     "modify_time": "Modified time",
     "modify_type": "Operation way",
     "modify_reason": "Operation reason",
     "modify_amount": "Modified amont",
+    "modify_level": "Modified level",
     "check_amount": "Check",
     "remark": "Remark",
     "id": "NO.",
@@ -572,7 +576,9 @@ export default {
     "site_operation": "Site Operation",
     "deposit_project": "Deposit Project",
     "deposits": "Deposits",
-    "operating_status": "Operating Status"
+    "operating_status": "Operating Status",
+    "check_status": "Check status",
+    "direction": "illustrate"
   },
   "message": {
     "success": "Success",
@@ -721,6 +727,8 @@ export default {
     "distribution_prohibited_relief_funds": "Distribution Of Relief Funds Prohibited"
   },
   "membership_level": {
+    "initial_member": "Initial Level",
+    "black_list": "Block",
     "general_member": "General Member",
     "bronze_vip": "Bronze VIP",
     "silver_vip": "Silver VIP",

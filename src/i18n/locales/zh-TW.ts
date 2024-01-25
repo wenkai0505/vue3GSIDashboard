@@ -151,7 +151,9 @@ export default {
     "matching_offer": "搭配優惠",
     "total": "總計",
     "modify_selected_member": "已選會員異動",
-    "upload_change_list": "上傳異動名單"
+    "upload_change_list": "上傳異動名單",
+    "add_manual_deposit": "新增人工存款",
+    "add_manual_deduction": "新增人工扣款"
   },
   "pagination": {
     "page": "頁",
@@ -399,11 +401,13 @@ export default {
     "withdraw_single_day_limit": "單日累積上限",
     "withdraw_count": "取款次數",
     "birthday": "生日",
+    "current_level": "當前層級",
     "modify_date": "異動日期",
     "modify_time": "異動時間",
     "modify_type": "異動方式",
     "modify_reason": "異動原因",
     "modify_amount": "異動金額",
+    "modify_level": "異動層級",
     "check_amount": "稽核",
     "remark": "備註",
     "id": "NO.",
@@ -572,7 +576,9 @@ export default {
     "site_operation": "站點營運",
     "deposit_project": "存入項目",
     "deposits": "存入金額",
-    "operating_status": "營運狀態"
+    "operating_status": "營運狀態",
+    "check_status": "檢查狀況",
+    "direction": "說明"
   },
   "message": {
     "success": "成功",
@@ -721,6 +727,8 @@ export default {
     "distribution_prohibited_relief_funds": "禁止派發救援金"
   },
   "membership_level": {
+    "initial_member": "預設層級",
+    "black_list": "黑名單",
     "general_member": "一般會員",
     "bronze_vip": "青銅VIP",
     "silver_vip": "白銀VIP",

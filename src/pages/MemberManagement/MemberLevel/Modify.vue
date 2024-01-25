@@ -3,7 +3,7 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onBatchEdit">
+          <q-btn outline color="main-color" :disable="!selection.list || !selection.list.length" @click="onBatchEdit">
             {{ $t("btn.batch_edit") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
@@ -17,8 +17,20 @@
           :columns="tableColumn"
           row-key="id"
         >
+          <!-- 勾選框 -->
+          <template #header-cell-checkbox>
+            <q-th class="text-center">
+              <q-checkbox v-model="isSelectedAll" dense dark />
+            </q-th>
+          </template>
+
           <template #body="props">
             <q-tr>
+              <!-- 勾選框 -->
+              <q-td style="width: 4rem">
+                <q-checkbox v-model="selection.list" :val="props.row" dense color="main-color" />
+              </q-td>
+
               <!-- 會員帳號 -->
               <q-td key="member_account" :props="props">
                 {{ props.row.member_account }}
@@ -30,7 +42,9 @@
               </q-td>
 
               <!-- 會員層級 -->
-              <q-td key="member_level" :props="props"> VIP {{ props.row.member_level }} </q-td>
+              <q-td key="member_level" :props="props">
+                {{ $t(MEMBER_LEVEL.I18nKeys[props.row.member_level] || "common.unknow") }}
+              </q-td>
 
               <!-- 生日 -->
               <q-td key="birthday" :props="props">
@@ -44,19 +58,17 @@
 
               <!-- 啟/停用 -->
               <q-td key="member_status" :props="props">
-                <q-toggle
-                  v-model="props.row.member_status"
-                  color="green"
-                  disable
-                  :false-value="0"
-                  :true-value="1"
-                  keep-color
-                />
+                <q-btn v-if="props.row.member_status" flat color="positive" :ripple="false">
+                  {{ $t("common.enable") }}
+                </q-btn>
+                <q-btn v-else flat color="negative" :ripple="false">
+                  {{ $t("common.disable") }}
+                </q-btn>
               </q-td>
 
               <!-- 調整層級 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+                <q-btn flat fab-mini icon="settings" color="secondary" @click="onSingleEdit(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit_level") }}</q-tooltip>
                 </q-btn>
               </q-td>
@@ -71,21 +83,196 @@
       </template>
     </query>
   </div>
+
+  <!-- 單一編輯彈窗 -->
+  <dialog-comp v-model="singleEditDialog" :configs="dialogConfigs.singleEdit" :loading="singleEditLoading">
+    <template #label>
+      <div>{{ $t("btn.edit_level") }} {{ dialogData.singleEdit.account }}</div>
+    </template>
+    <template #mainContent>
+      <!-- 當前層級 -->
+      <div class="row q-col-gutter-md items-baseline q-mb-md">
+        <div class="col-12 col-sm-6">* {{ $t("table_header.current_level") }}</div>
+        <div class="col-12 col-sm-6">
+          {{
+            dialogData.singleEdit.originLevel
+              ? $t(MEMBER_LEVEL.I18nKeys[dialogData.singleEdit.originLevel] || "common.unknow")
+              : $t("common.unknow")
+          }}
+        </div>
+      </div>
+
+      <!-- 異動原因 -->
+      <div class="row q-col-gutter-md items-baseline q-mb-md">
+        <div class="col-12 col-sm-6">* {{ $t("table_header.modify_reason") }}</div>
+        <div class="col-12 col-sm-6">
+          <q-input v-model="dialogData.singleEdit.reason" type="textarea" class="" outlined />
+        </div>
+      </div>
+
+      <!-- 異動層級 -->
+      <div class="row q-col-gutter-md items-baseline">
+        <div class="col-12 col-sm-6">* {{ $t("table_header.modify_level") }}</div>
+        <div class="col-12 col-sm-6">
+          <q-select
+            v-model="dialogData.singleEdit.level"
+            :options="levelList"
+            dense
+            outlined
+            emit-value
+            map-options
+            color="primary"
+          />
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
+
+  <!-- 批量編輯彈窗 -->
+  <dialog-comp v-model="batchEditDialog" :configs="dialogConfigs.batchEdit" :loading="batchEditLoading">
+    <template #mainContent>
+      <!-- 異動原因 -->
+      <div class="row q-col-gutter-md items-baseline q-mb-md">
+        <div class="col-12 col-sm-6">* {{ $t("table_header.modify_reason") }}</div>
+        <div class="col-12 col-sm-6">
+          <q-input v-model="dialogData.batchEdit.reason" type="textarea" class="" outlined />
+        </div>
+      </div>
+
+      <!-- 已選會員異動 -->
+      <div class="row q-col-gutter-md items-center q-mb-md">
+        <div class="col-12 col-sm-6">
+          <q-radio
+            v-model="dialogData.batchEdit.batchEditType"
+            :val="BATCH_EDIT_TYPE.Selection"
+            :label="$t('common.modify_selected_member')"
+          />
+        </div>
+        <div class="col-12 col-sm-6" v-if="modifyMemberList && modifyMemberList.length">
+          <q-select
+            v-model="dialogData.batchEdit.selectedEditMember"
+            :options="modifyMemberList"
+            dense
+            outlined
+            emit-value
+            map-options
+            color="primary"
+            :disable="dialogData.batchEdit.batchEditType !== BATCH_EDIT_TYPE.Selection"
+          />
+        </div>
+      </div>
+
+      <!-- 上傳異動名單 -->
+      <div class="row q-col-gutter-md items-baseline">
+        <div class="col-12 col-sm-6">
+          <q-radio
+            v-model="dialogData.batchEdit.batchEditType"
+            :val="BATCH_EDIT_TYPE.CustomUpload"
+            :label="$t('common.upload_change_list')"
+          />
+        </div>
+        <div class="col-12 col-sm-6 fileSelector">
+          <q-input
+            @update:model-value="
+              (val) => {
+                dialogData.batchEdit.files = val[0]
+                filesChange()
+              }
+            "
+            type="file"
+            class=""
+            outlined
+            accept=".xlsx"
+            input-style="margin: auto"
+            :disable="dialogData.batchEdit.batchEditType !== BATCH_EDIT_TYPE.CustomUpload"
+          />
+
+          <q-btn dense class="q-my-xs" color="blue-7" flat label="下載範例檔案" />
+          <div class="text-red-13">上傳檔案請使用xlsx檔案</div>
+        </div>
+      </div>
+
+      <!-- 按鈕組 -->
+      <div class="row items-center justify-end q-mt-md">
+        <q-btn
+          style="min-width: 6rem"
+          outline
+          :label="$t('btn.cancel')"
+          color="primary"
+          class="col-auto"
+          @click="closeBatchEditDialog"
+        />
+        <q-btn
+          style="min-width: 6rem"
+          :label="$t('btn.save')"
+          color="primary"
+          :loading="batchEditLoading"
+          class="col-auto q-ml-md"
+          :disable="!filesStatus"
+          @click="handleBatchEdit"
+        />
+      </div>
+
+      <!-- 會員清單 -->
+      <div v-if="dialogData.batchEdit.uploadList && dialogData.batchEdit.uploadList.length" class="q-mt-md">
+        <q-separator />
+        <div v-if="!filesStatus" class="text-red-13 q-mt-md">上傳檔案格式有誤</div>
+        <q-table
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="dialogData.batchEdit.uploadList"
+          :columns="uploadTableColumn"
+          row-key="field"
+          class="q-mt-md"
+        >
+          <template #body="props">
+            <q-tr :props="props">
+              <!-- 會員帳號 -->
+              <q-td>{{ props.row.memberAccount }}</q-td>
+
+              <!-- 檢查狀況 -->
+              <q-td>
+                <q-icon v-if="props.row.status" size="xs" color="positive" name="check_circle" />
+                <q-icon v-else color="red-13" size="xs" name="cancel" />
+              </q-td>
+
+              <!-- 說明 -->
+              <q-td>{{ props.row.direction || "-" }}</q-td>
+            </q-tr>
+          </template>
+        </q-table>
+      </div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
+  import { QTableProps, useQuasar } from "quasar"
 
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "@/hook/useDialog"
+  import { useCommon } from "@/hook/useCommon"
   import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { useDialog } from "@/hook/useDialog"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { MEMBER_LEVEL } from "@/utils/constants"
+
   import { getMemberLevelModify } from "@/api/member"
   import type { GetMemberList } from "@/api/request.type"
-  import type { MemberItem } from "@/api/response.type"
+  import type { MemberLevelModifyItem } from "@/api/response.type"
+
+  enum BATCH_EDIT_TYPE {
+    /** 已選會員異動 */
+    Selection = 1,
+
+    /** 上傳異動名單 */
+    CustomUpload
+  }
 
   const { t } = useI18n()
+  const { enumToArray } = useCommon()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -106,6 +293,13 @@
   }
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "checkbox",
+      label: "",
+      field: "checkbox",
+      sortable: false,
+      align: "center"
+    },
     {
       name: "member_account",
       label: t("table_header.member_account"),
@@ -157,12 +351,223 @@
     }
   ])
 
-  const { isOpen } = useDialog()
-  const onAction = (row: MemberItem) => {
-    console.log(row)
+  const selection = reactive<{
+    list: MemberLevelModifyItem[]
+  }>({
+    list: []
+  })
+
+  const isSelectedAll = computed({
+    get() {
+      return tableData.value.every((tableItem: any) =>
+        selection.list.some((selectionItem) => selectionItem.id === tableItem.id)
+      )
+    },
+    set(value) {
+      if (!value) {
+        selection.list = []
+        return
+      }
+      selection.list = tableData.value.map((item: MemberLevelModifyItem) => item)
+    }
+  })
+
+  const {
+    dialog: batchEditDialog,
+    openDialog: openBatchEditDialog,
+    closeDialog: closeBatchEditDialog,
+    loading: batchEditLoading,
+    openLoading: openBatchEditLoading,
+    closeLoading: closeBatchEditLoading
+  } = useDialog()
+
+  const dialogConfigs = reactive<{ batchEdit: IDialogConfig; singleEdit: IDialogConfig }>({
+    batchEdit: {
+      dialogLabelI18nKey: "btn.batch_edit",
+      type: DialogType.EDIT,
+      useActions: false
+    },
+    singleEdit: {
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleSingleEdit
+    }
+  })
+
+  const dialogData = reactive<{
+    batchEdit: {
+      id: number
+      reason: string
+      batchEditType: BATCH_EDIT_TYPE
+      selectedEditMember: number
+      files: any[]
+      uploadList: { memberAccount: string; status: boolean; direction: string }[]
+    }
+    singleEdit: {
+      id: number
+      account: string
+      reason: string
+      originLevel: number
+      level: number
+    }
+  }>({
+    batchEdit: {
+      id: 0,
+      reason: "",
+      batchEditType: BATCH_EDIT_TYPE.Selection,
+      selectedEditMember: 0,
+      files: [],
+      uploadList: []
+    },
+    singleEdit: {
+      id: 0,
+      account: "",
+      reason: "",
+      originLevel: 0,
+      level: 0
+    }
+  })
+
+  const modifyMemberList = computed(() => {
+    // 不確定清單裡會有什麼，暫無清單
+    return [
+      {
+        label: t("table_header.please_select"),
+        value: 0
+      }
+    ]
+  })
+
+  const $q = useQuasar()
+  function onBatchEdit() {
+    if (!selection.list || !selection.list.length) {
+      return
+    }
+
+    dialogData.batchEdit.reason = ""
+    dialogData.batchEdit.files = []
+    dialogData.batchEdit.selectedEditMember = modifyMemberList.value[0].value
+    dialogData.batchEdit.batchEditType = BATCH_EDIT_TYPE.Selection
+    dialogData.batchEdit.uploadList = []
+
+    openBatchEditDialog()
   }
 
-  function onBatchEdit() {
-    isOpen.value = true
+  function handleBatchEdit() {
+    openBatchEditLoading()
+
+    setTimeout(() => {
+      closeBatchEditLoading()
+      closeBatchEditDialog()
+
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    }, 1000)
+  }
+
+  const uploadTableColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "memberAccount",
+      label: t("table_header.member_account"),
+      field: "memberAccount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "status",
+      label: t("table_header.check_status"),
+      field: "status",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "direction",
+      label: t("table_header.direction"),
+      field: "direction",
+      sortable: false,
+      align: "center"
+    }
+  ])
+
+  const filesStatus = computed(() => {
+    return (
+      (dialogData.batchEdit.batchEditType === BATCH_EDIT_TYPE.CustomUpload &&
+        dialogData.batchEdit.uploadList.every((item) => item.status)) ||
+      dialogData.batchEdit.batchEditType !== BATCH_EDIT_TYPE.CustomUpload
+    )
+  })
+
+  function filesChange() {
+    // 暫時寫死，之後改為從xlsx檔案裡提取資料
+    dialogData.batchEdit.uploadList = [
+      {
+        memberAccount: "Jack001",
+        status: true,
+        direction: ""
+      },
+      {
+        memberAccount: "Jack002",
+        status: false,
+        direction: "查無此會員"
+      },
+      {
+        memberAccount: "Jack003",
+        status: true,
+        direction: ""
+      }
+    ]
+  }
+
+  const {
+    dialog: singleEditDialog,
+    openDialog: openSingleEditDialog,
+    closeDialog: closeSingleEditDialog,
+    loading: singleEditLoading,
+    openLoading: openSingleEditLoading,
+    closeLoading: closeSingleEditLoading
+  } = useDialog()
+
+  const levelList = computed(() =>
+    enumToArray(MEMBER_LEVEL.Enums).map((item) => ({
+      label: MEMBER_LEVEL.I18nKeys[MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]]
+        ? t(MEMBER_LEVEL.I18nKeys[MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]])
+        : t("common.unknow"),
+      value: MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]
+    }))
+  )
+
+  const onSingleEdit = (row: MemberLevelModifyItem) => {
+    dialogData.singleEdit.id = row.id
+    dialogData.singleEdit.account = row.member_account
+    dialogData.singleEdit.originLevel = row.member_level
+    dialogData.singleEdit.level = row.member_level
+    dialogData.singleEdit.reason = ""
+
+    openSingleEditDialog()
+  }
+
+  function handleSingleEdit() {
+    openSingleEditLoading()
+
+    $q.notify({
+      type: "positive",
+      message: t("message.edit_success"),
+      position: "top",
+      timeout: 300
+    })
+
+    closeSingleEditLoading()
   }
 </script>
+
+<style lang="scss" scoped>
+  :deep(.fileSelector) {
+    .q-field__control {
+      height: 2.5rem;
+    }
+  }
+</style>

@@ -1,4 +1,4 @@
-import { DISTRIBUTION_TYPE, EVENT_TYPE, GENDER, CURRENCY_TYPE } from "@/utils/constants"
+import { DISTRIBUTION_TYPE, EVENT_TYPE, GENDER, CURRENCY_TYPE, MEMBER_LEVEL } from "@/utils/constants"
 
 export type BaseResponse<T> = {
   code: number
@@ -135,7 +135,7 @@ export type MemberLevelModifyItem = {
   id: number
   member_account: string
   recommender: string
-  member_level: number
+  member_level: MEMBER_LEVEL.Enums
   birthday: string
   member_tag: number
   member_status: number
