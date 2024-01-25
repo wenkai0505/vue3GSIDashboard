@@ -269,7 +269,7 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "會員額度調整", i18nKey: "menu.member_quota", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["generalAgent"]
+              menuShow: ["agent"]
             }
           },
           {
@@ -279,7 +279,7 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "會員標籤管理", i18nKey: "menu.member_tag_management", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["generalAgent"]
+              menuShow: ["agent"]
             }
           }
         ]

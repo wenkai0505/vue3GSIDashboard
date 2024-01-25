@@ -1,13 +1,13 @@
 <template>
   <div>
     <q-input
+      ref="inputElement"
       v-model="dateRangeLabel"
       dense
       :outlined="withOutlined"
       :borderless="withBorderless"
       :label="$t(label)"
       @click="openDateTimePicker"
-      ref="inputElement"
     >
       <template #prepend>
         <q-icon name="event" class="cursor-pointer" />
