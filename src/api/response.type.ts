@@ -82,6 +82,12 @@ export type MemberLevelItem = {
   promotion: object
   withdrawal_setting: object
   withdrawal_limit: object
+  deposit_bank_card: number[]
+  deposit_electronic_wallet: number[]
+  deposit_third_payment: number[]
+  withdraw_bank_card: number[]
+  withdraw_electronic_wallet: number[]
+  withdraw_third_payment: number[]
 }
 export type GetMemberLevel = MemberLevelItem[]
 
@@ -653,6 +659,17 @@ export type EditWithdraw = {
 
 export type DeleteWithdraw = {
   id: number
+}
+
+export type EditQuota = {
+  id: number
+  member_account: string
+  order_number: string
+  currency: string
+  modify_reason: string
+  modify_amount: number
+  promotion: number
+  remark: string
 }
 
 export type memberTransactionReportItem = {
