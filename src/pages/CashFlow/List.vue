@@ -20,16 +20,18 @@
                 {{ props.row.name }}
               </q-td>
               <q-td key="method" :props="props">
-                {{ props.row.method }}
+                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.method]) }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency]) }}
               </q-td>
               <q-td key="service" :props="props">
-                {{ props.row.service }}
+                {{ t(SERVICE_TYPE.I18nKeys[props.row.service]) }}
               </q-td>
               <q-td key="count" :props="props">
-                {{ props.row.count }}
+                <q-btn color="main-color" @click="onAction(props.row)">
+                  {{ props.row.count }}
+                </q-btn>
               </q-td>
               <q-td key="status" :props="props">
                 <q-toggle v-model="props.row.status" color="green" />
@@ -38,6 +40,9 @@
                 <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
+              </q-td>
+              <q-td key="remark" :props="props">
+                {{ props.row.remark }}
               </q-td>
             </q-tr>
           </template>
@@ -62,7 +67,9 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "src/hook/useDialog"
-  import { ANNOUNCEMENT_TYPE } from "@/utils/constants"
+  import { FUND_METHOD_TYPE, SERVICE_TYPE } from "@/utils/constants"
+  import { useRouter } from "vue-router"
+  const router = useRouter()
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
@@ -70,11 +77,12 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useDatePicker: true,
     useCurrency: true,
-    useKeyword: true,
     useStatus: true,
-    useAgent: true
+    usePayerName: true,
+    useFundMethod: true,
+    useService: true,
+    useAgents: true
   })
 
   let { search, tableData, totalSize, tableTotal } = useSearch(getCashFlowList)
@@ -141,11 +149,23 @@
       field: "actions",
       sortable: false,
       align: "center"
+    },
+    {
+      name: "remark",
+      label: t("table_header.remark"),
+      field: "remark",
+      sortable: false,
+      align: "center"
     }
   ])
 
-  function onAction() {
-    console.log("onAction")
-    isOpen.value = true
+  const onAction = (row) => {
+    console.log(row)
+    router.push({
+      name: "CashFlowListEdit",
+      params: {
+        id: row.id
+      }
+    })
   }
 </script>

@@ -629,12 +629,41 @@ export const routes = [
       // },
       {
         path: "/CashFlow",
-        component: () => import("pages/CashFlow/CashFlow.vue"),
+        redirect: "/CashFlow/List/",
+        component: () => import("pages/CashFlow/Index.vue"),
         meta: {
           breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
           icon: "money",
           menuShow: ["admin", "agent", "generalAgent"]
-        }
+        },
+        children: [
+          {
+            path: "/CashFlow/List/",
+            component: () => import("pages/CashFlow/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "總代管理", i18nKey: "menu.general_agency_management", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["admin"]
+            },
+            children: [
+              {
+                path: "",
+                name: "CashFlowList",
+                component: () => import("pages/CashFlow/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "CashFlowListEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/CashFlow/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
+          }
+        ]
       },
       {
         path: "/Announcement",

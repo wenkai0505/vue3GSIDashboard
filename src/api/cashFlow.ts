@@ -8,21 +8,23 @@ export const getCashFlowList = async (params: Request.GetCashFlowList) => {
   let fakeList: Response.GetCashFlowList = [
     {
       id: 10,
-      name: 'Bigpayz Internet Banking',
-      method: 1,
+      name: "Bigpayz Internet Banking",
+      method: 2,
       currency: 0,
-      service: '存款/出款',
+      service: 1,
       count: 0,
-      status: 0
+      status: 0,
+      remark: "USDT站專用"
     },
     {
-      id: 10,
-      name: 'A+pay',
+      id: 11,
+      name: "A+pay",
       method: 1,
       currency: 0,
-      service: '存款/出款',
+      service: 2,
       count: 10,
-      status: 1
+      status: 1,
+      remark: "USDT站專用"
     }
   ]
 
@@ -47,5 +49,7 @@ export const getCashFlowList = async (params: Request.GetCashFlowList) => {
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList.slice(startCount, endCount)
+  console.log(fakeRes.data, "daay")
+
   return await fakeRes
 }
