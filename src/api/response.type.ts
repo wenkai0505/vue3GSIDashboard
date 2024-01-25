@@ -561,6 +561,7 @@ export type generalPromotionListItem = {
   thirdPayment: number[]
   singleDepositThreshold: CurrencyAmount<CurrencyAmountInfo>
   promotionAmount: CurrencyAmount<CurrencyAmountInfo>
+  auditMultiple: number
 }
 
 export type GetPromotionList = generalPromotionListItem[]

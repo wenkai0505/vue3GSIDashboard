@@ -52,29 +52,30 @@ export const promotionList: Response.GetPromotionList = [
     electronicWallet: [0, 1, 2, 3, 4],
     thirdPayment: [0],
     singleDepositThreshold: {
-      PHP: { money: 0 },
-      KVND: { money: 0 },
-      SGD: { money: 0 },
-      MYR: { money: 0 },
-      CNY: { money: 0 },
-      THB: { money: 0 },
-      USD: { money: 0 },
-      KRW: { money: 0 },
-      HKD: { money: 0 },
-      IDR: { money: 0 }
+      PHP: { money: 1 },
+      KVND: { money: 1 },
+      SGD: { money: 1 },
+      MYR: { money: 1 },
+      CNY: { money: 1 },
+      THB: { money: 1 },
+      USD: { money: 1 },
+      KRW: { money: 1 },
+      HKD: { money: 1 },
+      IDR: { money: 1 }
     },
     promotionAmount: {
-      PHP: { money: 0, multiple: 0, max: "" },
-      KVND: { money: 0, multiple: 0, max: "" },
-      SGD: { money: 0, multiple: 0, max: "" },
-      MYR: { money: 0, multiple: 0, max: "" },
-      CNY: { money: 0, multiple: 0, max: "" },
-      THB: { money: 0, multiple: 0, max: "" },
-      USD: { money: 0, multiple: 0, max: "" },
-      KRW: { money: 0, multiple: 0, max: "" },
-      HKD: { money: 0, multiple: 0, max: "" },
-      IDR: { money: 0, multiple: 0, max: "" }
-    }
+      PHP: { money: 1, multiple: 10, max: "" },
+      KVND: { money: 1, multiple: 10, max: "" },
+      SGD: { money: 1, multiple: 10, max: "" },
+      MYR: { money: 1, multiple: 10, max: "" },
+      CNY: { money: 1, multiple: 10, max: "" },
+      THB: { money: 1, multiple: 10, max: "" },
+      USD: { money: 1, multiple: 10, max: "" },
+      KRW: { money: 1, multiple: 10, max: "" },
+      HKD: { money: 1, multiple: 10, max: "" },
+      IDR: { money: 1, multiple: 10, max: "" }
+    },
+    auditMultiple: 1
   },
   {
     id: 2,
@@ -127,29 +128,30 @@ export const promotionList: Response.GetPromotionList = [
     electronicWallet: [0, 1, 2, 3, 4],
     thirdPayment: [0],
     singleDepositThreshold: {
-      PHP: { money: 0 },
-      KVND: { money: 0 },
-      SGD: { money: 0 },
-      MYR: { money: 0 },
-      CNY: { money: 0 },
-      THB: { money: 0 },
-      USD: { money: 0 },
-      KRW: { money: 0 },
-      HKD: { money: 0 },
-      IDR: { money: 0 }
+      PHP: { money: 1 },
+      KVND: { money: 1 },
+      SGD: { money: 1 },
+      MYR: { money: 1 },
+      CNY: { money: 1 },
+      THB: { money: 1 },
+      USD: { money: 1 },
+      KRW: { money: 1 },
+      HKD: { money: 1 },
+      IDR: { money: 1 }
     },
     promotionAmount: {
-      PHP: { money: 0, multiple: 0, max: "" },
-      KVND: { money: 0, multiple: 0, max: "" },
-      SGD: { money: 0, multiple: 0, max: "" },
-      MYR: { money: 0, multiple: 0, max: "" },
-      CNY: { money: 0, multiple: 0, max: "" },
-      THB: { money: 0, multiple: 0, max: "" },
-      USD: { money: 0, multiple: 0, max: "" },
-      KRW: { money: 0, multiple: 0, max: "" },
-      HKD: { money: 0, multiple: 0, max: "" },
-      IDR: { money: 0, multiple: 0, max: "" }
-    }
+      PHP: { money: 1, multiple: 10, max: "" },
+      KVND: { money: 1, multiple: 10, max: "" },
+      SGD: { money: 1, multiple: 10, max: "" },
+      MYR: { money: 1, multiple: 10, max: "" },
+      CNY: { money: 1, multiple: 10, max: "" },
+      THB: { money: 1, multiple: 10, max: "" },
+      USD: { money: 1, multiple: 10, max: "" },
+      KRW: { money: 1, multiple: 10, max: "" },
+      HKD: { money: 1, multiple: 10, max: "" },
+      IDR: { money: 1, multiple: 10, max: "" }
+    },
+    auditMultiple: 1
   },
   {
     id: 3,
@@ -202,29 +204,30 @@ export const promotionList: Response.GetPromotionList = [
     electronicWallet: [0, 1, 2, 3, 4],
     thirdPayment: [0],
     singleDepositThreshold: {
-      PHP: { money: 0 },
-      KVND: { money: 0 },
-      SGD: { money: 0 },
-      MYR: { money: 0 },
-      CNY: { money: 0 },
-      THB: { money: 0 },
-      USD: { money: 0 },
-      KRW: { money: 0 },
-      HKD: { money: 0 },
-      IDR: { money: 0 }
+      PHP: { money: 1 },
+      KVND: { money: 1 },
+      SGD: { money: 1 },
+      MYR: { money: 1 },
+      CNY: { money: 1 },
+      THB: { money: 1 },
+      USD: { money: 1 },
+      KRW: { money: 1 },
+      HKD: { money: 1 },
+      IDR: { money: 1 }
     },
     promotionAmount: {
-      PHP: { money: 0, multiple: 0, max: "" },
-      KVND: { money: 0, multiple: 0, max: "" },
-      SGD: { money: 0, multiple: 0, max: "" },
-      MYR: { money: 0, multiple: 0, max: "" },
-      CNY: { money: 0, multiple: 0, max: "" },
-      THB: { money: 0, multiple: 0, max: "" },
-      USD: { money: 0, multiple: 0, max: "" },
-      KRW: { money: 0, multiple: 0, max: "" },
-      HKD: { money: 0, multiple: 0, max: "" },
-      IDR: { money: 0, multiple: 0, max: "" }
-    }
+      PHP: { money: 1, multiple: 10, max: "" },
+      KVND: { money: 1, multiple: 10, max: "" },
+      SGD: { money: 1, multiple: 10, max: "" },
+      MYR: { money: 1, multiple: 10, max: "" },
+      CNY: { money: 1, multiple: 10, max: "" },
+      THB: { money: 1, multiple: 10, max: "" },
+      USD: { money: 1, multiple: 10, max: "" },
+      KRW: { money: 1, multiple: 10, max: "" },
+      HKD: { money: 1, multiple: 10, max: "" },
+      IDR: { money: 1, multiple: 10, max: "" }
+    },
+    auditMultiple: 1
   }
 ]
 

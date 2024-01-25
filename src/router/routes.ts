@@ -393,9 +393,19 @@ export const routes = [
                   default: () => import("pages/Promotion/PromotionSetting/Edit.vue")
                 },
                 meta: {}
+              },
+              {
+                path: "Add",
+                name: "PromotionSettingAdd",
+                component: () => import("pages/Promotion/PromotionSetting/Add/Index.vue"),
+                meta: {
+                  backRouteName: "PromotionSettingList",
+                  disableTabs: true
+                }
               }
             ]
           },
+
           {
             path: "/Promotion/Review",
             component: () => import("pages/Promotion/PromotionReview.vue"),

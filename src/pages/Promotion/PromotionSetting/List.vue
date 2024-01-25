@@ -1,10 +1,13 @@
 <template>
   <div class="q-pa-md">
-    <div class="row q-mb-md justify-start">
-      <q-btn color="secondary" @click="onAdd">{{ $t("btn.add") }}</q-btn>
-    </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-btn outline color="main-color" @click="onAdd">
+            {{ $t("btn.add") }}
+            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+          </q-btn>
+        </div>
         <q-markup-table square>
           <thead class="bg-success">
             <tr>
@@ -43,7 +46,7 @@
               <td><q-toggle v-model="item.active" color="green" /></td>
               <td>
                 <q-btn color="green" class="q-mr-xs" @click="onAction(item)">{{ $t("btn.edit") }}</q-btn>
-                <q-btn color="red" @click="onTagSetting">{{ $t("common.delete") }}</q-btn>
+                <q-btn color="red" @click="onDelete(item)">{{ $t("common.delete") }}</q-btn>
               </td>
             </tr>
           </VueDraggableNext>
@@ -51,25 +54,37 @@
       </template>
     </query>
   </div>
+  <!-- 刪除彈窗 -->
+  <!-- mainContent -->
+  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading">
+    <template #mainContent>
+      <div>{{ $t("common.sure_to_delete_event") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed } from "vue"
+  import { reactive, ref, computed, Ref } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
+  import { QTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
-  import { SORT_BY } from "@/utils/constants"
+  import { VueDraggableNext } from "vue-draggable-next"
+  import { useLanguageStore } from "src/stores/languageStore"
+  import { usePromotionStore } from "@/stores"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
-  import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getPromotionList } from "@/api/promotion"
   import type { GetPromotionList } from "@/api/request.type"
   import type { generalPromotionListItem } from "@/api/response.type"
-  import { VueDraggableNext } from "vue-draggable-next"
   import { EVENT_TYPE, DISTRIBUTION_TYPE } from "@/utils/constants"
-  import { useLanguageStore } from "src/stores/languageStore"
-  const languageStore = useLanguageStore()
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+
   const { t } = useI18n()
+  const $q = useQuasar()
+  const store = usePromotionStore()
+  const languageStore = useLanguageStore()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -86,7 +101,9 @@
 
   let { search, tableData, totalSize } = useSearch(getPromotionList)
 
+  let catchQueryForm: GetPromotionList
   async function onSubmit(queryForm: GetPromotionList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -153,7 +170,6 @@
   ])
 
   const currentLanguageKey = computed<string>(() => languageStore.currentLanguageOption.i18nKey)
-  const { isOpen } = useDialog()
   const router = useRouter()
   const onAction = (row: generalPromotionListItem) => {
     router.push({
@@ -163,14 +179,50 @@
       }
     })
   }
-  function onTagSetting() {
-    isOpen.value = true
-  }
+
   function onAdd() {
-    isOpen.value = true
+    router.push({
+      name: "PromotionSettingAdd"
+    })
   }
-  function onDragEnd() {
-    console.log("drag end call api", tableData.value)
+  async function onDragEnd() {
+    await store.setPromotionList(tableData.value)
+    onSubmit(catchQueryForm)
+  }
+  const {
+    dialog: deleteDialog,
+    openDialog: openDeleteDialog,
+    loading: deleteLoading,
+    openLoading: openDeleteLoading,
+    closeLoading: closeDeleteLoading
+  } = useDialog()
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    delete: {
+      dialogLabelI18nKey: "common.delete",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleDelete
+    }
+  })
+  const dialogDataId = ref(0)
+  function onDelete(item: generalPromotionListItem) {
+    dialogDataId.value = item.id
+    openDeleteDialog(item)
+  }
+  async function handleDelete() {
+    openDeleteLoading()
+    // call api
+    await store.removePromotionListById(dialogDataId.value)
+    onSubmit(catchQueryForm)
+    $q.notify({
+      type: "positive",
+      message: t("message.delete_success"),
+      position: "top",
+      timeout: 300
+    })
+    closeDeleteLoading()
   }
 </script>
 
