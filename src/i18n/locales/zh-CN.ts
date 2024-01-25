@@ -151,7 +151,9 @@ export default {
     "matching_offer": "搭配优惠",
     "total": "总计",
     "modify_selected_member": "已选会员异动",
-    "upload_change_list": "上传异动名单"
+    "upload_change_list": "上传异动名单",
+    "add_manual_deposit": "新增人工存款",
+    "add_manual_deduction": "新增人工扣款"
   },
   "pagination": {
     "page": "页",
@@ -399,11 +401,13 @@ export default {
     "withdraw_single_day_limit": "单日累积上限",
     "withdraw_count": "取款次数",
     "birthday": "生日",
+    "current_level": "当前层级",
     "modify_date": "异动日期",
     "modify_time": "异动时间",
     "modify_type": "异动方式",
     "modify_reason": "异动原因",
     "modify_amount": "异动金额",
+    "modify_level": "异动层级",
     "check_amount": "稽核",
     "remark": "备注",
     "id": "NO.",
@@ -572,7 +576,9 @@ export default {
     "site_operation": "站点营运",
     "deposit_project": "存入项目",
     "deposits": "存入金额",
-    "operating_status": "营运状态"
+    "operating_status": "营运状态",
+    "check_status": "检查状况",
+    "direction": "说明"
   },
   "message": {
     "success": "成功",
@@ -721,6 +727,8 @@ export default {
     "distribution_prohibited_relief_funds": "禁止派发救援金"
   },
   "membership_level": {
+    "initial_member": "预设层级",
+    "black_list": "黑名单",
     "general_member": "一般会员",
     "bronze_vip": "青铜VIP",
     "silver_vip": "白银VIP",

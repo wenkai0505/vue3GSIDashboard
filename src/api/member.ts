@@ -178,7 +178,7 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
       id: 10,
       member_account: "Jack001",
       recommender: "apple001",
-      member_level: 0,
+      member_level: MEMBER_LEVEL.Enums.Normal,
       birthday: "07-28",
       member_tag: 3,
       member_status: 1
@@ -187,7 +187,7 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
       id: 11,
       member_account: "mick01",
       recommender: "apple001",
-      member_level: 0,
+      member_level: MEMBER_LEVEL.Enums.Diamond,
       birthday: "07-28",
       member_tag: 0,
       member_status: 1
@@ -196,7 +196,7 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
       id: 12,
       member_account: "andy001",
       recommender: "apple001",
-      member_level: 0,
+      member_level: MEMBER_LEVEL.Enums.Gold,
       birthday: "07-28",
       member_tag: 1,
       member_status: 1
@@ -205,7 +205,7 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
       id: 13,
       member_account: "ccaaf001",
       recommender: "apple001",
-      member_level: 0,
+      member_level: MEMBER_LEVEL.Enums.Platinum,
       birthday: "07-28",
       member_tag: 5,
       member_status: 1
@@ -214,7 +214,7 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
       id: 14,
       member_account: "nash854554",
       recommender: "apple001",
-      member_level: 0,
+      member_level: MEMBER_LEVEL.Enums.Normal,
       birthday: "07-28",
       member_tag: 6,
       member_status: 0
@@ -223,7 +223,7 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
       id: 15,
       member_account: "kobe666",
       recommender: "apple001",
-      member_level: 0,
+      member_level: MEMBER_LEVEL.Enums.Normal,
       birthday: "07-28",
       member_tag: 2,
       member_status: 0

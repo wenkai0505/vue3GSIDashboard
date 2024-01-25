@@ -18,7 +18,7 @@
                   <span v-number-animation>
                     {{ moneyFormat(statistics.quota) }}
                   </span>
-                  <div class="spacer"></div>
+                  <q-space />
                   <div class="q-px-xs percentageWrapper">
                     {{ statistics.percentage >= 0 ? "+" : "" }}
                     <span v-number-animation>{{ moneyFormat(statistics.percentage) }}</span>
@@ -47,7 +47,7 @@
           <q-card-section class="q-pb-none">
             <div class="text-h5 text-grey-8 text-bold row">
               {{ $t(rankBoardData[item].label || "common.unknow") }}
-              <div class="spacer"></div>
+              <q-space />
               <q-btn outline color="success" :loading="exportLoading.loading === item" @click="onExport(item)">
                 {{ $t("btn.export") }}
                 <q-icon class="q-ml-sm" size="xs" name="ios_share" />
