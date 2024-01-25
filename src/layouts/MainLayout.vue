@@ -171,6 +171,7 @@
   import { useEnvInfoStore } from "src/stores/envStore"
   import { useLanguageStore } from "src/stores/languageStore"
   import { computed, defineComponent, onMounted, ref, watch } from "vue"
+  import axios from "axios"
   export default defineComponent({
     name: "MainLayout",
 
@@ -185,7 +186,7 @@
       let { updatedEnvInfo } = useEnvInfoStore()
       const { logoImg } = useImage()
 
-      const getEnvFile = () => {
+      const getEnvFile = async () => {
         // 根據環境變數設定不同的 JSON 檔案路徑
         if (process.env.NODE_ENV === "development") {
           import("src/assets/env/environment.json").then((module) => {
@@ -193,9 +194,8 @@
           })
         } else {
           // 生產環境
-          import("../../environment.json").then((module) => {
-            updatedEnvInfo(module, "mode")
-          })
+          const res = await axios.get("environment.json")
+          updatedEnvInfo(res.data, "mode")
         }
       }
 
