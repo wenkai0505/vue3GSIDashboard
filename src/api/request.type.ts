@@ -369,9 +369,10 @@ export type cashFlowItem = {
   name: string
   method: number
   currency: number
-  service: string
+  service: number
   count: number
   status: number
+  remark: string
   page: number
   perPage: number
 }

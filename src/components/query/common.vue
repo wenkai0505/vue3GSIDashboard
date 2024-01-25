@@ -699,11 +699,69 @@
                 rounded
               />
             </div>
+            <!-- 支付商名稱 -->
+            <div v-if="configs.usePayerName" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.payer_name"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.payer_name')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 金流類型 -->
+            <div v-if="configs.useFundMethod" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.fund_method"
+                :options="dropdownData.fund_methodList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.fund_method')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 服務 -->
+            <div v-if="configs.useService" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.service"
+                :options="dropdownData.serviceList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.services')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 代理 -->
+            <div v-if="configs.useAgents" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.agents"
+                :options="dropdownData.agentsList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.agent')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
             <!-- 重設 -->
             <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
             </div>
-
             <!-- 查詢 -->
             <div class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="success" class="full-width full-height" @click="onSubmit()">{{ $t("btn.search") }}</q-btn>
@@ -763,7 +821,9 @@
     SORT_BY,
     STATUS,
     WITHDRAW_STATUS,
-    SITE_OPERATION
+    SITE_OPERATION,
+    FUND_METHOD_TYPE,
+    SERVICE_TYPE
   } from "@/utils/constants"
 
   const $q = useQuasar()
@@ -927,6 +987,18 @@
 
     /** 是否啟用「代理名稱」 */
     useAgentName?: boolean
+
+    /** 是否啟用「支付商名稱」 */
+    usePayerName?: boolean
+
+    /** 是否啟用「金流類型」 */
+    useFundMethod?: boolean
+
+    /** 是否啟用「服務」 */
+    useService?: boolean
+
+    /** 是否啟用「代理」 */
+    useAgents?: boolean
   }
 
   export interface IQueryParams {
@@ -980,6 +1052,10 @@
     transaction_number?: string
     site_operation?: number
     agent_name?: string
+    payer_name?: string
+    fund_method?: number
+    service?: number
+    agents?: number
   }
 
   interface IDropdownItem<T> {
@@ -1069,7 +1145,10 @@
     monitoringTypeList: [] as IDropdownItem<string>[],
     siteOperationTypeList: [] as IDropdownItem<SITE_OPERATION.Enums>[],
     frontendStatusList: [] as IDropdownItem<STATUS.Enums>[],
-    agentStatusList: [] as IDropdownItem<STATUS.Enums>[]
+    agentStatusList: [] as IDropdownItem<STATUS.Enums>[],
+    fund_methodList: [] as IDropdownItem<FUND_METHOD_TYPE.Enums>[],
+    serviceList: [] as IDropdownItem<SERVICE_TYPE.Enums>[],
+    agentsList: [] as IDropdownItem<STATUS.Enums>[]
   })
 
   // 分頁資料
@@ -1301,6 +1380,18 @@
 
     if (props.configs.useAgentStatus) {
       queryForm.agent_status = dropdownData.statusList[0].value
+    }
+
+    if (props.configs.useFundMethod) {
+      queryForm.fund_method = dropdownData.fund_methodList[0].value
+    }
+
+    if (props.configs.useService) {
+      queryForm.service = dropdownData.serviceList[0].value
+    }
+
+    if (props.configs.useAgents) {
+      queryForm.agents = dropdownData.agentsList[0].value
     }
   }
 
@@ -1888,6 +1979,57 @@
         queryForm.distributionStatus = parseInt(distributionStatus)
       } else {
         queryForm.distributionStatus = dropdownData.distributionStatusList[0].value
+      }
+    }
+
+    if (props.configs.useFundMethod) {
+      for (const id in FUND_METHOD_TYPE.I18nKeys) {
+        dropdownData.fund_methodList.push({
+          label: t((FUND_METHOD_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.fund_method = dropdownData.fund_methodList[0].value
+      const { fund_method } = route.query
+
+      if (
+        typeof fund_method === "string" &&
+        dropdownData.fund_methodList.find((item) => item.value === (fund_method as any))
+      ) {
+        queryForm.fund_method = fund_method as any
+      }
+    }
+
+    if (props.configs.useService) {
+      for (const id in SERVICE_TYPE.I18nKeys) {
+        dropdownData.serviceList.push({
+          label: t((SERVICE_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      if (props.configs.useAgents) {
+        for (const id in STATUS.I18nKeys) {
+          dropdownData.agentsList.push({
+            label: t((STATUS.I18nKeys as any)[id] || "common.unknow"),
+            value: id as any
+          })
+        }
+
+        queryForm.agents = dropdownData.agentsList[0].value
+        const { agents } = route.query
+
+        if (typeof agents === "string" && dropdownData.agentsList.find((item) => item.value === (agents as any))) {
+          queryForm.agents = agents as any
+        }
+      }
+
+      queryForm.agents = dropdownData.agentsList[0].value
+      const { agents } = route.query
+
+      if (typeof agents === "string" && dropdownData.agentsList.find((item) => item.value === (agents as any))) {
+        queryForm.agents = agents as any
       }
     }
   })
