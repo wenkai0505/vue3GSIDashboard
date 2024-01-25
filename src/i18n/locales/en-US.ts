@@ -125,6 +125,7 @@ export default {
     "add_withdrawal_method": "Added withdrawal method",
     "edit_withdrawal_method": "Edited withdrawal method",
     "sure_to_delete_withdrawal_method": "Are you sure you want to delete this withdrawal method",
+    "sure_to_delete_member_level": "Are you sure you want to delete this membership level",
     "template": "Template",
     "agent_information": "Agent information",
     "allow_skip": "Can skip a level",
@@ -140,7 +141,17 @@ export default {
     "block_level_up_tag": "Block promotion tag",
     "block_send_tag": "Block dispatch tag",
     "tag_choice": "Tag selection",
-    "sure_to_delete_event": "Please confirm to delete this event？"
+    "sure_to_delete_event": "Please confirm to delete this event？",
+    "edit_member_level": "Edited member level",
+    "vip_avatar": "VIP avatar",
+    "vip_avatar_tip_1": "Image size 150*150px",
+    "vip_avatar_tip_2": "File size within 10MB",
+    "receiving_offers": "Prohibited from receiving offers",
+    "withdrawal_prohibite": "Withdrawal Prohibited",
+    "matching_offer": "Matching offer",
+    "total": "Total",
+    "modify_selected_member": "Changes in selected members",
+    "upload_change_list": "Upload change list"
   },
   "pagination": {
     "page": "Page",
@@ -328,7 +339,10 @@ export default {
     "monitoring_type": "Monitoring Type",
     "transaction_number": "Transaction Number",
     "site_operation": "Site Operation",
-    "agent_name": "Agent Name"
+    "agent_name": "Agent Name",
+    "payer_name": "Payer Name",
+    "fund_method": "Fund Method",
+    "services": "Services"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -381,6 +395,8 @@ export default {
     "birthday_reward": "Birthday reward",
     "withdraw_limit_by_day": "Withdraw limit",
     "withdraw_limit_amount": "Amount limit",
+    "withdraw_limit_amount_by_single": "Single withdrawal limit",
+    "withdraw_single_day_limit": "Single day accumulation limit",
     "withdraw_count": "Frequency",
     "birthday": "Birthday",
     "modify_date": "Modified date",
@@ -553,7 +569,10 @@ export default {
     "total_deposit": "Total Deposit",
     "auditors": "Auditors",
     "agent_ID": "Agent ID",
-    "site_operation": "Site Operation"
+    "site_operation": "Site Operation",
+    "deposit_project": "Deposit Project",
+    "deposits": "Deposits",
+    "operating_status": "Operating Status"
   },
   "message": {
     "success": "Success",
@@ -756,7 +775,15 @@ export default {
     "xxxpay": "XXX Pay deposit prohibited",
     "tag_a": "TagA",
     "tag_b": "Tag B",
-    "tag_c": "TagC",
-    "tag_d": "TagD"
+    "tag_c": "TagC"
+  },
+  "fund_method_type": {
+    "money_transfer": "Money Transfer",
+    "electronic_wallet": "Electronic Wallet"
+  },
+  "service_type": {
+    "deposit_flow": "Deposit Flow",
+    "withdrawal_flow": "Withdrawal Flow",
+    "deposit_and_withdrawal_flow": "Deposit And Withdrawal Flow"
   }
 };

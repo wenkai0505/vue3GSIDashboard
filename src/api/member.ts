@@ -58,6 +58,7 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
 
   const fakeList: Response.GetMemberLevelSetings = [
     {
+      id: 1,
       type: MEMBER_LEVEL.Enums.Initial,
       level_name: "一般會員",
       validate_bet: 0,
@@ -70,6 +71,7 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
       remark: "預設層級"
     },
     {
+      id: 2,
       type: MEMBER_LEVEL.Enums.Black,
       level_name: "黑名單會員",
       validate_bet: 0,
@@ -82,6 +84,7 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
       remark: "blacklist"
     },
     {
+      id: 3,
       type: MEMBER_LEVEL.Enums.Normal,
       level_name: "青銅VIP",
       validate_bet: 100000,
@@ -94,6 +97,7 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
       remark: "vip_0"
     },
     {
+      id: 4,
       type: MEMBER_LEVEL.Enums.Normal,
       level_name: "白銀VIP",
       validate_bet: 200000,
@@ -106,6 +110,7 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
       remark: "vip_1"
     },
     {
+      id: 5,
       type: MEMBER_LEVEL.Enums.Normal,
       level_name: "黃金VIP",
       validate_bet: 400000,
@@ -118,6 +123,7 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
       remark: "vip_2"
     },
     {
+      id: 6,
       type: MEMBER_LEVEL.Enums.Normal,
       level_name: "白金VIP",
       validate_bet: 800000,
@@ -130,6 +136,7 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
       remark: "vip_3"
     },
     {
+      id: 7,
       type: MEMBER_LEVEL.Enums.Normal,
       level_name: "鑽石VIP",
       validate_bet: 1600000,
@@ -555,6 +562,7 @@ export const getMemberDetail = async (params: Request.GetMemberDetail) => {
 
   return await fakeRes
 }
+
 export const getMemberLevel = async (params: Request.GetMemberDetail) => {
   const { id } = params
 
@@ -841,5 +849,17 @@ export const getMemberBettingReport = async (params: Request.GetMemberBettingRep
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getMemberLevelDetail = async (params: Request.GetMemberLevelDetail) => {
+  const { id } = params
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberLevelDetail> = {
+    code: ERROR_CODE.Enums.Success,
+    message: "",
+    data: fakeData.memberLevelDetail
+  }
+
   return await fakeRes
 }

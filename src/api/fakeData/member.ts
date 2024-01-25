@@ -1,3 +1,4 @@
+import { CURRENCY_TYPE } from "@/utils/constants"
 import * as Response from "@/api/response.type"
 
 export const memberList: Response.GetMemberList = [
@@ -601,3 +602,89 @@ export const memberLevel: Response.GetMemberLevel = [
     withdrawal_limit: []
   }
 ]
+
+export const memberLevelDetail: Response.GetMemberLevelDetail = {
+  level_name: {
+    英: "",
+    泰: "",
+    印: "",
+    越: "",
+    簡: "",
+    繁: ""
+  },
+  remark: "",
+  level_up_settings: [
+    {
+      currency: CURRENCY_TYPE.Enums.USD,
+      valid_betting: 100000,
+      deposit_amount: 100000,
+      level_up_reward: 100000,
+      birthday_reward: 100000
+    },
+    {
+      currency: CURRENCY_TYPE.Enums.SGD,
+      valid_betting: 100000,
+      deposit_amount: 100000,
+      level_up_reward: 100000,
+      birthday_reward: 100000
+    },
+    {
+      currency: CURRENCY_TYPE.Enums.TWD,
+      valid_betting: 100000,
+      deposit_amount: 100000,
+      level_up_reward: 100000,
+      birthday_reward: 100000
+    },
+    {
+      currency: CURRENCY_TYPE.Enums.MYR,
+      valid_betting: 100000,
+      deposit_amount: 100000,
+      level_up_reward: 100000,
+      birthday_reward: 100000
+    },
+    {
+      currency: CURRENCY_TYPE.Enums.IDR,
+      valid_betting: 100000,
+      deposit_amount: 100000,
+      level_up_reward: 100000,
+      birthday_reward: 100000
+    }
+  ],
+  withdraw_settings: [
+    {
+      currency: CURRENCY_TYPE.Enums.USD,
+      single_limit_min: 0,
+      single_limit_max: 100000,
+      single_day_limit: 50000,
+      withdraw_num: 10
+    },
+    {
+      currency: CURRENCY_TYPE.Enums.SGD,
+      single_limit_min: 0,
+      single_limit_max: 100000,
+      single_day_limit: 50000,
+      withdraw_num: 10
+    },
+    {
+      currency: CURRENCY_TYPE.Enums.TWD,
+      single_limit_min: 0,
+      single_limit_max: 100000,
+      single_day_limit: 50000,
+      withdraw_num: 10
+    },
+    {
+      currency: CURRENCY_TYPE.Enums.MYR,
+      single_limit_min: 0,
+      single_limit_max: 100000,
+      single_day_limit: 50000,
+      withdraw_num: 10
+    },
+    {
+      currency: CURRENCY_TYPE.Enums.IDR,
+      single_limit_min: 0,
+      single_limit_max: 100000,
+      single_day_limit: 50000,
+      withdraw_num: 10
+    }
+  ]
+}

@@ -82,6 +82,12 @@ export type MemberLevelItem = {
   promotion: object
   withdrawal_setting: object
   withdrawal_limit: object
+  deposit_bank_card: number[]
+  deposit_electronic_wallet: number[]
+  deposit_third_payment: number[]
+  withdraw_bank_card: number[]
+  withdraw_electronic_wallet: number[]
+  withdraw_third_payment: number[]
 }
 export type GetMemberLevel = MemberLevelItem[]
 
@@ -111,6 +117,7 @@ export type DepositAndWithdrawalItem = {
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
 
 export type MemberLevelSettings = {
+  id: number
   type: number
   level_name: string
   validate_bet: number
@@ -491,9 +498,10 @@ export type cashFlowItem = {
   name: string
   method: number
   currency: number
-  service: string
+  service: number
   count: number
   status: number
+  remark: string
 }
 
 export type GetCashFlowList = cashFlowItem[]
@@ -654,6 +662,17 @@ export type DeleteWithdraw = {
   id: number
 }
 
+export type EditQuota = {
+  id: number
+  member_account: string
+  order_number: string
+  currency: string
+  modify_reason: string
+  modify_amount: number
+  promotion: number
+  remark: string
+}
+
 export type memberTransactionReportItem = {
   id: number
   deposit_and_withdrawal_number: string
@@ -705,3 +724,26 @@ export type agencyManagementListItem = {
 }
 
 export type GetAgencyManagementList = agencyManagementListItem[]
+
+export type MemberLevelDetail = {
+  level_name: {
+    [key: string]: string | undefined
+  }
+  remark: string
+  level_up_settings: {
+    currency: CURRENCY_TYPE.Enums
+    valid_betting: number
+    deposit_amount: number
+    level_up_reward: number
+    birthday_reward: number
+  }[]
+  withdraw_settings: {
+    currency: CURRENCY_TYPE.Enums
+    single_limit_min: number
+    single_limit_max: number
+    single_day_limit: number
+    withdraw_num: number
+  }[]
+}
+
+export type GetMemberLevelDetail = MemberLevelDetail

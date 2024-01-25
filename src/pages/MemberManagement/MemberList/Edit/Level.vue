@@ -262,40 +262,50 @@
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.deposit_method_settings") }}</div>
       </q-card-section>
+
       <q-card-section class="q-pt-xs">
-        <div v-for="(item, index) in depositTag" :key="index" class="row q-col-gutter-md">
-          <div class="col-12">
-            <q-checkbox v-model="item.check" :label="$t(`table_header.${item.title}`)" color="main-color" />
-          </div>
-          <div class="col-12 q-pt-xs q-pb-xs q-flex">
-            <div v-for="(children, menuIndex) in item.children" :key="menuIndex" class="q-mr-lg">
-              <q-checkbox
-                v-model="children.check"
-                :label="$t(`table_header.${children.name}`) + menuIndex"
-                color="main-color"
-              />
-            </div>
-          </div>
-        </div>
+        <SelectAllOptionGroup
+          :parentValue="formData.deposit_bank_card"
+          :group-options="bankCardTags"
+          @update:parentValue="handelBankCardTags"
+          :selectAllLabel="$t('table_header.bank_card')"
+        />
+        <SelectAllOptionGroup
+          :parentValue="formData.deposit_electronic_wallet"
+          :group-options="electronicWalletTags"
+          @update:parentValue="handelElectronicWalletTags"
+          :selectAllLabel="$t('table_header.electronic_wallet')"
+        />
+        <SelectAllOptionGroup
+          :parentValue="formData.deposit_third_payment"
+          :group-options="thirdPaymentTags"
+          @update:parentValue="handelThirdPaymentTags"
+          :selectAllLabel="$t('table_header.third_party_payment')"
+        />
       </q-card-section>
+
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.withdrawal_method_settings") }}</div>
       </q-card-section>
       <q-card-section class="q-pt-xs">
-        <div v-for="(item, index) in withdrawTag" :key="index" class="row q-col-gutter-md">
-          <div class="col-12">
-            <q-checkbox v-model="item.check" :label="$t(`table_header.${item.title}`)" color="main-color" />
-          </div>
-          <div class="col-12 q-pt-xs q-pb-xs q-flex">
-            <div v-for="(children, menuIndex) in item.children" :key="menuIndex" class="q-mr-lg">
-              <q-checkbox
-                v-model="children.check"
-                :label="$t(`table_header.${children.name}`) + menuIndex"
-                color="main-color"
-              />
-            </div>
-          </div>
-        </div>
+        <SelectAllOptionGroup
+          :parentValue="formData.withdraw_bank_card"
+          :group-options="bankCardTags"
+          @update:parentValue="handelWithdrawBankCardTags"
+          :selectAllLabel="$t('table_header.bank_card')"
+        />
+        <SelectAllOptionGroup
+          :parentValue="formData.withdraw_electronic_wallet"
+          :group-options="electronicWalletTags"
+          @update:parentValue="handelWithdrawElectronicWalletTags"
+          :selectAllLabel="$t('table_header.electronic_wallet')"
+        />
+        <SelectAllOptionGroup
+          :parentValue="formData.withdraw_third_payment"
+          :group-options="thirdPaymentTags"
+          @update:parentValue="handelWithdrawThirdPaymentTags"
+          :selectAllLabel="$t('table_header.third_party_payment')"
+        />
       </q-card-section>
       <q-card-actions class="q-py-md" align="center">
         <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
@@ -318,6 +328,7 @@
   import { QTableProps } from "quasar"
 
   import type { GetMemberLevel } from "@/api/response.type"
+  import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
 
   const route = useRoute()
   const router = useRouter()
@@ -443,7 +454,13 @@
           electronic_wallet: 100,
           failure_to_meet_fees: 100
         }
-      ]
+      ],
+      deposit_bank_card: [],
+      deposit_electronic_wallet: [],
+      deposit_third_payment: [],
+      withdraw_bank_card: [],
+      withdraw_electronic_wallet: [],
+      withdraw_third_payment: []
     }
   ])
 
@@ -493,63 +510,32 @@
       value: 1
     }
   ])
-  const depositTag = reactive([
-    {
-      title: "electronic",
-      check: false,
-      children: [
-        { name: "bank", check: false },
-        { name: "bank", check: false },
-        { name: "bank", check: false }
-      ]
-    },
-    {
-      title: "bank_card",
-      check: false,
-      children: [
-        { name: "bank", check: false },
-        { name: "bank", check: false },
-        { name: "bank", check: false }
-      ]
-    },
-    {
-      title: "third_party_payment",
-      check: false,
-      children: [
-        { name: "bank", check: false },
-        { name: "bank", check: false },
-        { name: "bank", check: false }
-      ]
-    }
+
+  const bankCardTags = computed(() => [
+    { label: t("bank_card.farmers"), value: 0 },
+    { label: t("bank_card.hsbc"), value: 1 },
+    { label: t("bank_card.mega"), value: 2 },
+    { label: t("bank_card.tcb"), value: 3 },
+    { label: t("bank_card.rakuten"), value: 4 },
+    { label: t("bank_card.international"), value: 5 }
   ])
-  const withdrawTag = reactive([
-    {
-      title: "electronic",
-      check: false,
-      children: [
-        { name: "bank", check: false },
-        { name: "bank", check: false },
-        { name: "bank", check: false }
-      ]
-    },
-    {
-      title: "bank_card",
-      check: false,
-      children: [
-        { name: "bank", check: false },
-        { name: "bank", check: false },
-        { name: "bank", check: false }
-      ]
-    },
-    {
-      title: "third_party_payment",
-      check: false,
-      children: [
-        { name: "bank", check: false },
-        { name: "bank", check: false },
-        { name: "bank", check: false }
-      ]
-    }
+  const electronicWalletTags = computed(() => [
+    { label: t("electronic_wallet.gc"), value: 0 },
+    { label: t("electronic_wallet.btc"), value: 1 },
+    { label: t("electronic_wallet.go"), value: 2 },
+    { label: t("electronic_wallet.alipay"), value: 3 },
+    { label: t("electronic_wallet.line"), value: 4 },
+    { label: t("electronic_wallet.tg"), value: 5 },
+    { label: t("electronic_wallet.ul"), value: 6 }
+  ])
+  const thirdPaymentTags = computed(() => [
+    { label: "GC PAY", value: 0 },
+    { label: "BTC PAY", value: 1 },
+    { label: "GO PAY", value: 2 },
+    { label: "A+ PAY", value: 3 },
+    { label: "LINE PAY", value: 4 },
+    { label: "TG PAY", value: 5 },
+    { label: "U PAY", value: 6 }
   ])
 
   const promotionTableColumn = computed<QTableProps["columns"]>(() => [
@@ -697,6 +683,25 @@
       router.push({ name: "MemberList" })
       isLoading.value = false
     }, 500)
+  }
+
+  const handelBankCardTags = (value: number[]) => {
+    formData.deposit_bank_card = value
+  }
+  const handelElectronicWalletTags = (value: number[]) => {
+    formData.deposit_electronic_wallet = value
+  }
+  const handelThirdPaymentTags = (value: number[]) => {
+    formData.deposit_third_payment = value
+  }
+  const handelWithdrawBankCardTags = (value: number[]) => {
+    formData.withdraw_bank_card = value
+  }
+  const handelWithdrawElectronicWalletTags = (value: number[]) => {
+    formData.withdraw_electronic_wallet = value
+  }
+  const handelWithdrawThirdPaymentTags = (value: number[]) => {
+    formData.withdraw_third_payment = value
   }
 </script>
 

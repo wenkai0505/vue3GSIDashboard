@@ -369,9 +369,10 @@ export type cashFlowItem = {
   name: string
   method: number
   currency: number
-  service: string
+  service: number
   count: number
   status: number
+  remark: string
   page: number
   perPage: number
 }
@@ -490,4 +491,8 @@ export type GetAgencyManagementList = BaseRequest & {
   verify_binding: number
   page: number
   perPage: number
+}
+
+export type GetMemberLevelDetail = {
+  id: number
 }

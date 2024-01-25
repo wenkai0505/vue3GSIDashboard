@@ -125,6 +125,7 @@ export default {
     "add_withdrawal_method": "新增取款方式",
     "edit_withdrawal_method": "編輯取款方式",
     "sure_to_delete_withdrawal_method": "確定刪除此取款方式嗎",
+    "sure_to_delete_member_level": "確定刪除此會員層級嗎",
     "template": "版型",
     "agent_information": "代理資訊",
     "allow_skip": "可跳級",
@@ -140,7 +141,17 @@ export default {
     "block_level_up_tag": "阻擋晉級標籤",
     "block_send_tag": "阻擋派發標籤",
     "tag_choice": "標籤選擇",
-    "sure_to_delete_event": "請問確認刪除此活動？"
+    "sure_to_delete_event": "請問確認刪除此活動？",
+    "edit_member_level": "編輯層級",
+    "vip_avatar": "VIP頭像",
+    "vip_avatar_tip_1": "圖片尺寸150*150px",
+    "vip_avatar_tip_2": "檔案大小10MB以內",
+    "receiving_offers": "禁止領取優惠",
+    "withdrawal_prohibite": "禁止出款",
+    "matching_offer": "搭配優惠",
+    "total": "總計",
+    "modify_selected_member": "已選會員異動",
+    "upload_change_list": "上傳異動名單"
   },
   "pagination": {
     "page": "頁",
@@ -328,7 +339,10 @@ export default {
     "monitoring_type": "偵查類型",
     "transaction_number": "交易編號",
     "site_operation": "站點營運",
-    "agent_name": "代理名稱"
+    "agent_name": "代理名稱",
+    "payer_name": "支付商名稱",
+    "fund_method": "金流類型",
+    "services": "服務"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -381,6 +395,8 @@ export default {
     "birthday_reward": "生日禮金",
     "withdraw_limit_by_day": "每日取款限制",
     "withdraw_limit_amount": "取款限額",
+    "withdraw_limit_amount_by_single": "單次取款限額",
+    "withdraw_single_day_limit": "單日累積上限",
     "withdraw_count": "取款次數",
     "birthday": "生日",
     "modify_date": "異動日期",
@@ -553,7 +569,10 @@ export default {
     "total_deposit": "存款總額",
     "auditors": "審核人員",
     "agent_ID": "代理ID",
-    "site_operation": "站點營運"
+    "site_operation": "站點營運",
+    "deposit_project": "存入項目",
+    "deposits": "存入金額",
+    "operating_status": "營運狀態"
   },
   "message": {
     "success": "成功",
@@ -756,7 +775,15 @@ export default {
     "xxxpay": "禁止XXX Pay入款",
     "tag_a": "標籤A",
     "tag_b": "標籤B",
-    "tag_c": "標籤C",
-    "tag_d": "標籤D"
+    "tag_c": "標籤C"
+  },
+  "fund_method_type": {
+    "money_transfer": "銀行轉帳",
+    "electronic_wallet": "電子錢包"
+  },
+  "service_type": {
+    "deposit_flow": "存款",
+    "withdrawal_flow": "出款",
+    "deposit_and_withdrawal_flow": "存款/出款"
   }
 };

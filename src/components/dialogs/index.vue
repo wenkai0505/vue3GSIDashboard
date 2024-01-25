@@ -25,8 +25,8 @@
 
       <!-- 按鈕組 -->
       <q-card-actions v-if="configs.useActions || props.configs.type === DialogType.CONFIRM" align="right">
-        <q-btn outline :label="$t('btn.cancel')" color="primary" v-close-popup @click="onCancel" />
-        <q-btn :label="$t('btn.check')" color="primary" v-close-popup :loading="loading" @click="onSubmit" />
+        <q-btn v-close-popup outline :label="$t('btn.cancel')" color="primary" @click="onCancel" />
+        <q-btn v-close-popup :label="$t('btn.check')" color="primary" :loading="loading" @click="onSubmit" />
       </q-card-actions>
     </q-card>
   </q-dialog>

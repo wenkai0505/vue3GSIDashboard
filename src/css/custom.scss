@@ -197,12 +197,10 @@ a.q-item.q-item-type.row.no-wrap.q-item--clickable.q-link.cursor-pointer.q-focus
 }
 
 .q-field--outlined .q-field__control:before {
-  border: unset !important;
   border-radius: inherit;
 }
 
 .q-field--outlined .q-field__control:hover:before {
-  border: none !important;
   box-shadow: 0px 6px 12px #4A54605F;
 }
 
@@ -504,4 +502,8 @@ div:has(.side-menu-icon) {
 
 .q-flex {
   display: flex;
+}
+
+.color_blue {
+  color: #1673D0
 }

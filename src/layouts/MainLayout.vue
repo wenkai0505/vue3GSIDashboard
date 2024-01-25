@@ -118,7 +118,7 @@
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-main-light-color" :width="270">
       <q-item class="divLogo">
         <div class="logo-style logo-custom">
-          <img src="../assets/logo.png" />
+          <img :src="logoImg()" />
         </div>
       </q-item>
       <q-list class="menu-style menu-list">
@@ -134,7 +134,7 @@
             style="max-height: 3.5rem"
           >
             <q-item-section avatar>
-              <img :src="`/src/assets/svg/sidebar_${menuItem.icon}.svg`" />
+              <img :src="useGetSvg(menuItem.icon)" />
               <!-- <q-icon icon="img:assets/svg/sidebar_home.svg" class="side-menu-icon" size="sm" /> -->
             </q-item-section>
             <q-item-section>
@@ -166,10 +166,12 @@
   // import { storeToRefs } from 'pinia'; // 解構成ref
   import { useQuasar } from "quasar"
   import { useEnv } from "src/hook/useEnv"
+  import { useImage } from "src/hook/useImage"
   import { RouteMeta } from "src/interface/common"
   import { useEnvInfoStore } from "src/stores/envStore"
   import { useLanguageStore } from "src/stores/languageStore"
   import { computed, defineComponent, onMounted, ref, watch } from "vue"
+  import axios from "axios"
   export default defineComponent({
     name: "MainLayout",
 
@@ -182,8 +184,9 @@
 
     setup() {
       let { updatedEnvInfo } = useEnvInfoStore()
+      const { logoImg } = useImage()
 
-      const getEnvFile = () => {
+      const getEnvFile = async () => {
         // 根據環境變數設定不同的 JSON 檔案路徑
         if (process.env.NODE_ENV === "development") {
           import("src/assets/env/environment.json").then((module) => {
@@ -191,14 +194,11 @@
           })
         } else {
           // 生產環境
-          import("../../environment.json").then((module) => {
-            updatedEnvInfo(module, "mode")
-          })
+          const res = await axios.get("environment.json")
+          updatedEnvInfo(res.data, "mode")
         }
       }
 
-      // const logoImg = new URL('../assets/logo.png', import.meta.url).href;
-      const logoImg = "../assets/logo.png"
       // 教學
       // const { name, doubleCount } = store
       // 不起作用，因為破壞了響應, 裡面是reactive結構
@@ -350,6 +350,10 @@
         const result = new URL(`/src/assets/images/common/${url}`, import.meta.url).href
         return result
       }
+      const useGetSvg = (iconName: string) => {
+        const result = new URL(`/src/assets/svg/sidebar_${iconName}.svg`, import.meta.url).href
+        return result
+      }
 
       return {
         logoImg,
@@ -371,7 +375,8 @@
         updateLanguage,
         getChildRouteLabel,
         username,
-        useGetImg
+        useGetImg,
+        useGetSvg
       }
     }
   })
@@ -444,7 +449,8 @@
     align-items: center;
 
     > img {
-      width: 100%;
+      width: 13.6875rem;
+      height: 4.4375rem;
     }
   }
 
