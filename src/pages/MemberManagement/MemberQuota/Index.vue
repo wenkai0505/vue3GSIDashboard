@@ -130,17 +130,17 @@
                 <q-td key="member_level" :props="props"> VIP {{ props.row.member_level }} </q-td>
                 <!-- 啟/停用 -->
                 <q-td key="enable_or_disable" :props="props">
-                  <span v-if="props.row.enable_or_disable == 0">{{ $t("common.enable") }}</span>
+                  <span v-if="props.row.enable_or_disable === 0">{{ $t("common.enable") }}</span>
                   <span v-else>{{ $t("common.disable") }}</span>
                 </q-td>
                 <!--會員標籤-->
                 <q-td key="member_tag" :props="props">
                   <div class="q-pt-md">
-                    <p class="color_blue" v-if="props.row.member_tag[0] != 0">{{ $t("common.deposit_prohibited") }}</p>
-                    <p class="color_blue" v-if="props.row.member_tag[1] != 0">
+                    <p v-if="props.row.member_tag[0] !== 0" class="color_blue">{{ $t("common.deposit_prohibited") }}</p>
+                    <p v-if="props.row.member_tag[1] !== 0" class="color_blue">
                       {{ $t("common.withdrawal_prohibite") }}
                     </p>
-                    <p class="color_blue" v-if="props.row.member_tag[2] != 0">{{ $t("common.receiving_offers") }}</p>
+                    <p v-if="props.row.member_tag[2] !== 0" class="color_blue">{{ $t("common.receiving_offers") }}</p>
                   </div>
                 </q-td>
               </q-tr>
