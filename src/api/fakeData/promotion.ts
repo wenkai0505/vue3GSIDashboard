@@ -74,7 +74,8 @@ export const promotionList: Response.GetPromotionList = [
       KRW: { money: 1, multiple: 10, max: "" },
       HKD: { money: 1, multiple: 10, max: "" },
       IDR: { money: 1, multiple: 10, max: "" }
-    }
+    },
+    auditMultiple: 1
   },
   {
     id: 2,
@@ -149,7 +150,8 @@ export const promotionList: Response.GetPromotionList = [
       KRW: { money: 1, multiple: 10, max: "" },
       HKD: { money: 1, multiple: 10, max: "" },
       IDR: { money: 1, multiple: 10, max: "" }
-    }
+    },
+    auditMultiple: 1
   },
   {
     id: 3,
@@ -224,7 +226,8 @@ export const promotionList: Response.GetPromotionList = [
       KRW: { money: 1, multiple: 10, max: "" },
       HKD: { money: 1, multiple: 10, max: "" },
       IDR: { money: 1, multiple: 10, max: "" }
-    }
+    },
+    auditMultiple: 1
   }
 ]
 

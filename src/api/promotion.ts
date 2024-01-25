@@ -3,10 +3,14 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import * as fakeData from "@/api/fakeData/promotion"
 import { ERROR_CODE } from "@/utils/constants"
+import { usePromotionStore } from "@/stores"
+const store = usePromotionStore()
 
 export const getPromotionList = async (params: Request.GetPromotionList) => {
   const { id, page = 1, perPage = 10 } = params
-  let fakeList: Response.GetPromotionList = fakeData.promotionList
+  await store.initPromotionList()
+  let fakeList: Response.GetPromotionList = store.promotionList
+
   const fakeRes: Response.BaseResponse<Response.GetPromotionList> = {
     code: 0,
     message: "",
@@ -61,7 +65,10 @@ export const getPromotionReviewList = async (params: Request.GetPromotionList) =
 
 export const getPromotionDetail = async (params: Request.GetMemberDetail) => {
   const { id } = params
-  const fakeList = fakeData.promotionList
+
+  await store.initPromotionList()
+  let fakeList: Response.GetPromotionList = store.promotionList
+
   const selectItem = fakeList.filter((item) => item.id === id)
 
   const fakeRes: Response.BaseResponse<Response.generalPromotionListItem> = {

@@ -4,6 +4,7 @@ import piniaPluginPersistedstate from "pinia-plugin-persistedstate"
 import { Router } from "vue-router"
 
 export * from "@/stores/queryStore"
+export * from "@/stores/promotionStore"
 
 /*
  * When adding new properties to stores, you should also
