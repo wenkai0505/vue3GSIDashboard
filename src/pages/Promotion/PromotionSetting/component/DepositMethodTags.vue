@@ -7,18 +7,21 @@
       @update:parentValue="handelBankCardTags"
       :selectAllLabel="$t('table_header.bank_card')"
       :title="$t('edit_form.deposit_method')"
+      :itemButtonStyle="itemButtonStyle"
     />
     <SelectAllOptionGroup
       :parentValue="form.electronicWallet"
       :group-options="electronicWalletTags"
       @update:parentValue="handelElectronicWalletTags"
       :selectAllLabel="$t('table_header.electronic_wallet')"
+      :itemButtonStyle="itemButtonStyle"
     />
     <SelectAllOptionGroup
       :parentValue="form.thirdPayment"
       :group-options="thirdPaymentTags"
       @update:parentValue="handelThirdPaymentTags"
       :selectAllLabel="$t('table_header.third_party_payment')"
+      :itemButtonStyle="itemButtonStyle"
     />
   </q-card-section>
 </template>
@@ -31,6 +34,13 @@
   import { EVENT_TYPE } from "@/utils/constants"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
 
+  const props = defineProps({
+    itemButtonStyle: {
+      type: Boolean,
+      required: false,
+      default: false
+    }
+  })
   const { t } = useI18n()
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)

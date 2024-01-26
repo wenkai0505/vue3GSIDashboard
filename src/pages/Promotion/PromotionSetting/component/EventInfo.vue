@@ -119,13 +119,14 @@
             rounded
           />
         </div>
-        <!-- 前端顯示 -->
+        <!-- 前端顯示 - 存款優惠 -->
         <div class="col-2" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
           <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
           <q-btn-toggle
             v-model="form.frentEndDisplay"
             toggle-color="primary"
             text-color="primary"
+            size="16px"
             :options="[
               { label: $t('edit_form.show'), value: true },
               { label: $t('edit_form.do_not_show'), value: false }
@@ -161,13 +162,14 @@
             rounded
           />
         </div>
-        <!-- 前端顯示 -->
+        <!-- 前端顯示 - 自訂優惠 -->
         <div class="col-2" v-if="form.event_type === EVENT_TYPE.Enums.CustomizeBonus">
           <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
           <q-btn-toggle
             v-model="form.frentEndDisplay"
             toggle-color="primary"
             text-color="primary"
+            size="16px"
             :options="[
               { label: $t('edit_form.show'), value: true },
               { label: $t('edit_form.do_not_show'), value: false }
@@ -177,7 +179,7 @@
         <!-- 派發方式 -->
         <div class="col-2" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
           <div>{{ $t("query_params.distribution_type") }}</div>
-          <div>
+          <div class="q-pt-sm">
             <q-radio v-model="form.distribution_type" :val="1" :label="$t('reward_type.auto')" />
             <q-radio v-model="form.distribution_type" :val="2" :label="$t('reward_type.manual')" />
           </div>
@@ -205,13 +207,13 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed, Ref, useSlots, watch } from "vue"
+  import { reactive, ref, computed, Ref, useSlots, watch, onMounted } from "vue"
   import { usePromotionStore } from "@/stores"
   import { storeToRefs } from "pinia"
   import { useLanguageStore } from "src/stores/languageStore"
   import { useI18n } from "vue-i18n"
   import { useQuasar, QFile } from "quasar"
-  import type { generalPromotionListItem, I18nTab, CurrencyAmount } from "@/api/response.type"
+  import type { generalPromotionListItem, I18nTab } from "@/api/response.type"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { EVENT_TYPE, FRONT_END_REWARD_TYPE, PROMO_TIME } from "@/utils/constants"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
@@ -223,7 +225,6 @@
   const languageStore = useLanguageStore()
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
-
   // 沿用設定
   const inheritEventId = ref(1)
   type i18nKeys = keyof I18nTab<undefined>
@@ -358,12 +359,14 @@
     minimumFractionDigits: "2"
   }
   watch(form, (newValue) => {
-    console.log("newValue", newValue)
     formatDateTimeSelector(newValue)
   })
   watch(dateTimeSelector, (newValue) => {
     form.value.event_start = newValue.from || ""
     form.value.event_end = newValue.to || ""
+  })
+  onMounted(() => {
+    formatDateTimeSelector(form.value)
   })
 </script>
 
@@ -374,6 +377,9 @@
     .q-tab--active {
       color: $mainColor;
     }
+  }
+  .q-tab-panels {
+    background-color: transparent !important;
   }
   .edit-input {
     border: 1px solid #666;
@@ -388,6 +394,9 @@
       width: 100%;
       height: auto;
     }
+  }
+  ::v-deep(.q-field__control) {
+    background-color: transparent !important;
   }
   .audit-multiple-container {
     border: 1px solid #999;

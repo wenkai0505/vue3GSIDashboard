@@ -64,7 +64,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed, Ref } from "vue"
+  import { reactive, ref, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
@@ -224,6 +224,11 @@
     })
     closeDeleteLoading()
   }
+  onMounted(async () => {
+    await store.initPromotionList()
+    await store.initPormotionItem()
+    await store.initPromotionReviewList()
+  })
 </script>
 
 <style lang="scss" scoped>

@@ -108,7 +108,7 @@ export const useQueryStore = defineStore("queryStore", {
       this.currencyList.length = 0
 
       // 之後改成撈api取得幣別清單
-      ;["TWD", "CNY", "JPY", "HKD"].forEach((i) => {
+      ;["PHP", "KVND", "SGD", "MYR", "CNY", "THB", "USD", "KRW", "HKD", "IDR"].forEach((i) => {
         this.currencyList.push(i)
       })
     },

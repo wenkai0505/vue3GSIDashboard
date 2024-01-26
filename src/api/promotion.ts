@@ -1,13 +1,18 @@
-import AdminRequest from "../utils/adminRequest"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import * as fakeData from "@/api/fakeData/promotion"
 import { ERROR_CODE } from "@/utils/constants"
 import { usePromotionStore } from "@/stores"
+import { useLanguageStore } from "src/stores/languageStore"
+import type { I18nTab } from "@/api/response.type"
+
+type i18nKeys = keyof I18nTab<undefined>
 const store = usePromotionStore()
+const languageStore = useLanguageStore()
+const currentLanguageKey = languageStore.currentLanguageOption.i18nKey as i18nKeys
 
 export const getPromotionList = async (params: Request.GetPromotionList) => {
-  const { id, page = 1, perPage = 10 } = params
+  const { start, end, status, currency, eventName, eventType, distributionType, page = 1, perPage = 10 } = params
   await store.initPromotionList()
   let fakeList: Response.GetPromotionList = store.promotionList
 
@@ -25,8 +30,28 @@ export const getPromotionList = async (params: Request.GetPromotionList) => {
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
 
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id === id)
+  if (start && end) {
+    fakeList = fakeList.filter((item) => {
+      const eventStart = new Date(item.event_start).getTime()
+      const eventEnd = new Date(item.event_end).getTime()
+      return start <= eventEnd && eventStart <= end
+    })
+  }
+  if (status) {
+    const queryStatus = status === "1" ? true : false
+    fakeList = fakeList.filter((item) => item.active === queryStatus)
+  }
+  if (currency) {
+    fakeList = fakeList.filter((item) => item.currency.includes(currency))
+  }
+  if (eventName) {
+    fakeList = fakeList.filter((item) => item.event_info[currentLanguageKey].event_name.includes(eventName))
+  }
+  if (eventType) {
+    fakeList = fakeList.filter((item) => item.event_type === eventType)
+  }
+  if (distributionType) {
+    fakeList = fakeList.filter((item) => item.distribution_type === distributionType)
   }
 
   fakeRes.pagination!.total = fakeList.length
@@ -35,9 +60,9 @@ export const getPromotionList = async (params: Request.GetPromotionList) => {
   return await fakeRes
 }
 export const getPromotionReviewList = async (params: Request.GetPromotionList) => {
-  const { id, page, perPage } = params
-
-  let fakeList: Response.GetPromotionReviewList = fakeData.promotionReviewList
+  const { start, end, currency, eventName, eventType, distributionStatus, page, perPage } = params
+  store.initPromotionReviewList()
+  let fakeList: Response.GetPromotionReviewList = store.promotionReviewList
 
   const fakeRes: Response.BaseResponse<Response.GetPromotionReviewList> = {
     code: 0,
@@ -53,8 +78,26 @@ export const getPromotionReviewList = async (params: Request.GetPromotionList) =
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
 
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id === id)
+  if (start && end) {
+    fakeList = fakeList.filter((item) => {
+      const settleStart = new Date(item.settle_start).getTime()
+      const settleEnd = new Date(item.settle_end).getTime()
+      return start <= settleEnd && settleStart <= end
+    })
+  }
+
+  if (currency) {
+    fakeList = fakeList.filter((item) => item.currency === currency)
+  }
+  if (eventName) {
+    fakeList = fakeList.filter((item) => item.event_name.includes(eventName))
+  }
+  if (eventType) {
+    fakeList = fakeList.filter((item) => item.event_type === eventType)
+  }
+
+  if (distributionStatus) {
+    fakeList = fakeList.filter((item) => item.status === distributionStatus)
   }
 
   fakeRes.pagination!.total = fakeList.length

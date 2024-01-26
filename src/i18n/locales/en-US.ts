@@ -169,7 +169,10 @@ export default {
     "please_enter_account": "Please enter your account",
     "please_enter_password": "Please enter password",
     "please_enter_recaptcha": "Please enter the dynamic verification code",
-    "copy_right": "Copyright"
+    "copy_right": "Copyright",
+    "sure_to_distribute_event": "Could you please confirm the distribution of rewards for this event?",
+    "distributed_cannot_cancel": "＊Cannot be canceled after distribution",
+    "suto_to_reject_event": "Please confirm your refusal to distribute rewards for this event?"
   },
   "pagination": {
     "page": "Page",
@@ -616,7 +619,9 @@ export default {
     "edit_success": "Edit success",
     "add_success": "Added success",
     "delete_success": "Deleted success",
-    "apply_success": "Apply Success"
+    "apply_success": "Apply Success",
+    "distribute_success": "Distributed Success",
+    "reject_success": "Reject Success"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -702,7 +707,8 @@ export default {
     "auto_distribution": "Auto Distribution",
     "manual_distribution": "Manual Distribution",
     "distributed": "Distributed",
-    "not_distributed": "Not Distributed"
+    "not_distributed": "Not Distributed",
+    "rejected": "Rejected"
   },
   "front_end_reward_type": {
     "deposit_reward": "Deposit Reward",
@@ -750,7 +756,8 @@ export default {
     "import": "Import",
     "set_by_currency": "Set by currency",
     "set_by_category": "Set by category",
-    "commission_name": "Commission Name"
+    "commission_name": "Commission Name",
+    "payer_name": "payer_name"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

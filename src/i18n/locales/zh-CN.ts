@@ -169,7 +169,10 @@ export default {
     "please_enter_account": "请输入帐号",
     "please_enter_password": "请输入密码",
     "please_enter_recaptcha": "请输入动态验证码",
-    "copy_right": "版权所有"
+    "copy_right": "版权所有",
+    "sure_to_distribute_event": "请问确认派发此活动奖励？",
+    "distributed_cannot_cancel": "＊派发后无法取消",
+    "suto_to_reject_event": "请问确认拒绝派发此活动奖励？"
   },
   "pagination": {
     "page": "页",
@@ -616,7 +619,9 @@ export default {
     "edit_success": "修改成功",
     "add_success": "新增成功",
     "delete_success": "删除成功",
-    "apply_success": "套用成功"
+    "apply_success": "套用成功",
+    "distribute_success": "派发成功",
+    "reject_success": "拒绝成功"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -702,7 +707,8 @@ export default {
     "auto_distribution": "自动派发",
     "manual_distribution": "人工派发",
     "distributed": "已派发",
-    "not_distributed": "未派发"
+    "not_distributed": "未派发",
+    "rejected": "已拒绝"
   },
   "front_end_reward_type": {
     "deposit_reward": "储值奖励",
@@ -750,7 +756,8 @@ export default {
     "import": "汇入",
     "set_by_currency": "依幣別設定",
     "set_by_category": "依類別設定",
-    "commission_name": "佣金名称"
+    "commission_name": "佣金名称",
+    "payer_name": "支付商名称"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

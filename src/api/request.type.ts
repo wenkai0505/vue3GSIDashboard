@@ -1,4 +1,4 @@
-import { SORT_BY } from "@/utils/constants"
+import { SORT_BY, DISTRIBUTION_TYPE, EVENT_TYPE } from "@/utils/constants"
 
 export type BaseRequest = {
   sort: string
@@ -379,17 +379,18 @@ export type cashFlowItem = {
 
 export type GetCashFlowList = cashFlowItem[]
 
-// TODO:
 export type GetPromotionList = BaseRequest & {
   id: number
-  event_name: string
-  event_type: string
-  distribution_type: string
-  event_time: string
-  currency: string[]
-  active: number
+  eventName: string
+  eventType: EVENT_TYPE.Enums
+  distributionType: DISTRIBUTION_TYPE.Enums
+  start: number
+  end: number
+  currency: string
+  status: string
   page: number
   perPage: number
+  distributionStatus: number
 }
 export type GetMonitoringSettingList = BaseRequest & {
   id: number

@@ -169,7 +169,10 @@ export default {
     "please_enter_account": "請輸入帳號",
     "please_enter_password": "請輸入密碼",
     "please_enter_recaptcha": "請輸入動態驗證碼",
-    "copy_right": "版權所有"
+    "copy_right": "版權所有",
+    "sure_to_distribute_event": "請問確認派發此活動獎勵？",
+    "distributed_cannot_cancel": "＊派發後無法取消",
+    "suto_to_reject_event": "請問確認拒絕派發此活動獎勵？"
   },
   "pagination": {
     "page": "頁",
@@ -616,7 +619,9 @@ export default {
     "edit_success": "修改成功",
     "add_success": "新增成功",
     "delete_success": "刪除成功",
-    "apply_success": "套用成功"
+    "apply_success": "套用成功",
+    "distribute_success": "派發成功",
+    "reject_success": "拒絕成功"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -702,7 +707,8 @@ export default {
     "auto_distribution": "自動派發",
     "manual_distribution": "人工派發",
     "distributed": "已派發",
-    "not_distributed": "未派發"
+    "not_distributed": "未派發",
+    "rejected": "已拒絕"
   },
   "front_end_reward_type": {
     "deposit_reward": "儲值獎勵",
@@ -750,7 +756,8 @@ export default {
     "import": "匯入",
     "set_by_currency": "依幣別設定",
     "set_by_category": "依類別設定",
-    "commission_name": "佣金名稱"
+    "commission_name": "佣金名稱",
+    "payer_name": "支付商名稱"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

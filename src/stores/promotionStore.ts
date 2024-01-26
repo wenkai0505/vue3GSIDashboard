@@ -1,13 +1,16 @@
-import * as Constants from "@/utils/constants"
+import { DISTRIBUTION_STATUS } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/promotion"
 import { defineStore } from "pinia"
-import type { generalPromotionListItem, GetPromotionList, I18nTab, CurrencyAmount } from "@/api/response.type"
+import type { generalPromotionListItem, GetPromotionList, GetPromotionReviewList } from "@/api/response.type"
+import { date } from "quasar"
+import type { i18nKeys } from "@/api/response.type"
 
 export const usePromotionStore = defineStore("promotionStore", {
   state: () => {
     return {
       promotionList: [] as GetPromotionList,
       promotionItem: {} as generalPromotionListItem,
+      promotionReviewList: [] as GetPromotionReviewList,
       count: 0
     }
   },
@@ -18,7 +21,6 @@ export const usePromotionStore = defineStore("promotionStore", {
       }
     },
     removePromotionListById(id: number) {
-      console.log("removePromotionListById", id)
       if (id) {
         this.promotionList = this.promotionList.filter((item) => item.id !== id)
       }
@@ -27,6 +29,10 @@ export const usePromotionStore = defineStore("promotionStore", {
       this.promotionList = list
     },
     initPormotionItem() {
+      const timeStamp = Date.now()
+      const today = date.formatDate(timeStamp, "YYYY-MM-DD")
+      const tomorrowTimeStamp = date.addToDate(timeStamp, { days: 1 })
+      const tomorrow = date.formatDate(tomorrowTimeStamp, "YYYY-MM-DD")
       this.promotionItem = {
         id: 0,
         event_info: {
@@ -63,8 +69,8 @@ export const usePromotionStore = defineStore("promotionStore", {
         },
         event_type: 1,
         distribution_type: 1,
-        event_start: "",
-        event_end: "",
+        event_start: today,
+        event_end: tomorrow,
         currency: [],
         active: true,
         rewardType: 1,
@@ -104,17 +110,72 @@ export const usePromotionStore = defineStore("promotionStore", {
         }
       }
     },
+    async initAddPormotionItem() {
+      await this.initPormotionItem()
+      const promotionListLength = this.promotionList.length
+      let promotionId = 1
+      if (promotionListLength > 0) {
+        promotionId = this.promotionList[promotionListLength - 1].id + 1
+      }
+      this.promotionItem.id = promotionId
+    },
     formatPromotionItem(item: generalPromotionListItem) {
       this.promotionItem = item
     },
     updatePromotionItem(item: generalPromotionListItem) {
-      console.log("item", item)
       this.promotionList = this.promotionList.map((e) => {
         if (e.id === item.id) {
           return item
         }
         return e
       })
+    },
+    addPromotionList(currentLanguageKey: i18nKeys) {
+      this.promotionList.push(this.promotionItem)
+      let promotionReviewLastId = 1
+      if (this.promotionReviewList.length > 0) {
+        promotionReviewLastId = this.promotionReviewList[this.promotionReviewList.length - 1].id + 1
+      }
+      const promotionReviewItem = {
+        id: promotionReviewLastId,
+        settle_start: this.promotionItem.event_start,
+        settle_end: this.promotionItem.event_end,
+        event_type: this.promotionItem.event_type,
+        event_name: this.promotionItem.event_info[currentLanguageKey].event_name,
+        member_account: "aaa01",
+        currency: this.promotionItem.currency[0] || "CNY",
+        reward_amount: 800,
+        distribution_type: this.promotionItem.distribution_type,
+        tag: this.promotionItem.blockDepositTags.length,
+        remark: "--",
+        status: DISTRIBUTION_STATUS.Enums.NotDistributed
+      }
+      this.promotionReviewList.push(promotionReviewItem)
+    },
+    initPromotionReviewList() {
+      if (this.promotionReviewList.length === 0) {
+        this.promotionReviewList = fakeData.promotionReviewList
+      }
+    },
+    distributePromotion(id: number) {
+      if (id) {
+        this.promotionReviewList = this.promotionReviewList.map((e) => {
+          if (e.id === id) {
+            e.status = DISTRIBUTION_STATUS.Enums.Distributed
+          }
+          return e
+        })
+      }
+    },
+    rejectPromotion(id: number) {
+      if (id) {
+        this.promotionReviewList = this.promotionReviewList.map((e) => {
+          if (e.id === id) {
+            e.status = DISTRIBUTION_STATUS.Enums.Reject
+          }
+          return e
+        })
+      }
     }
   },
   persist: true

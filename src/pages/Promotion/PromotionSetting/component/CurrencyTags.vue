@@ -7,6 +7,9 @@
       @update:parentValue="handelCurrencyTags"
       :selectAllLabel="'All'"
       :title="$t('common.available_currencies')"
+      :itemButtonStyle="itemButtonStyle"
+      :hideSelectAll="hideSelectAll"
+      :showSelecAllNextToTitle="showSelecAllNextToTitle"
     />
   </q-card-section>
 </template>
@@ -17,8 +20,25 @@
   import { storeToRefs } from "pinia"
   import { EVENT_TYPE } from "@/utils/constants"
   import type { CurrencyAmount } from "@/api/response.type"
-
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
+
+  const props = defineProps({
+    itemButtonStyle: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    hideSelectAll: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    showSelecAllNextToTitle: {
+      type: Boolean,
+      required: false,
+      default: false
+    }
+  })
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
