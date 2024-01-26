@@ -359,7 +359,7 @@ export const routes = [
       },
       {
         path: "/CommissionManagement",
-        redirect: "/CommissionManagement/CommissionSetup",
+        redirect: "/CommissionManagement/CommissionSetting",
         meta: {
           breadcrumb: [{ name: "佣金管理", i18nKey: "menu.commission_management", link: "/" }],
           icon: "money management",
@@ -367,25 +367,44 @@ export const routes = [
         },
         children: [
           {
-            path: "/CommissionManagement/CommissionSetup",
-            component: () => import("pages/CommissionManagement/CommissionDetail.vue"),
+            path: "/CommissionManagement/CommissionSetting",
+            component: () => import("pages/CommissionManagement/CommissionSetting/Index.vue"),
             meta: {
               breadcrumb: [{ name: "佣金設定", i18nKey: "menu.commission_setup", link: "/" }],
-              icon: "money",
+              icon: "insert_chart",
               menuShow: ["agent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "CommissionSettingList",
+                component: () => import("pages/CommissionManagement/CommissionSetting/List.vue"),
+                meta: {}
+              },
+              {
+                path: "CommissionSettingAdd",
+                name: "CommissionSettingAdd",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/CommissionManagement/CommissionSetting/Edit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "CommissionSettingEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/CommissionManagement/CommissionSetting/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
           },
-          {
-            path: "/CommissionManagement/CommissionDetail",
-            component: () => import("pages/CommissionManagement/CommissionDetail.vue"),
-            meta: {
-              breadcrumb: [{ name: "佣金明細", i18nKey: "menu.commission_detail", link: "/" }],
-              icon: "money",
-              menuShow: ["agent"]
-            }
-          }
+
         ]
       },
+
       {
         path: "/Promotion",
         redirect: "/Promotion/Setting",

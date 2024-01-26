@@ -163,7 +163,8 @@ export default {
     "deposit_limit": "存款限額",
     "withdrawal_limit": "出款限額",
     "distribute_membership_levels": "派發會員層級",
-    "open_proxy": "開放代理"
+    "open_proxy": "開放代理",
+    "edit_event": "編輯活動"
   },
   "pagination": {
     "page": "頁",
@@ -742,6 +743,8 @@ export default {
     "import_settings": "匯入設定",
     "download_sample_file": "下載範例檔案",
     "import": "匯入",
+    "set_by_currency": "依幣別設定",
+    "set_by_category": "依類別設定",
     "commission_name": "佣金名稱"
   },
   "block_dispatch_tag": {
@@ -757,7 +760,8 @@ export default {
     "distribution_prohibited_referral": "禁止派發推薦佣金",
     "distribution_prohibited_promotions": "禁止派發存款優惠",
     "distribution_prohibited_vip_upgrade": "禁止派發VIP晉級優惠",
-    "distribution_prohibited_relief_funds": "禁止派發救援金"
+    "distribution_prohibited_relief_funds": "禁止派發救援金",
+    "tag_a": "標籤A"
   },
   "membership_level": {
     "initial_member": "預設層級",

@@ -163,7 +163,8 @@ export default {
     "deposit_limit": "Deposit Limit",
     "withdrawal_limit": "Withdrawal Limit",
     "distribute_membership_levels": "Distribute membership levels",
-    "open_proxy": "Open Proxy"
+    "open_proxy": "Open Proxy",
+    "edit_event": "Edit Event"
   },
   "pagination": {
     "page": "Page",
@@ -742,6 +743,8 @@ export default {
     "import_settings": "Import settings",
     "download_sample_file": "Download sample file",
     "import": "Import",
+    "set_by_currency": "Set by currency",
+    "set_by_category": "Set by category",
     "commission_name": "Commission Name"
   },
   "block_dispatch_tag": {
@@ -757,7 +760,8 @@ export default {
     "distribution_prohibited_referral": "Distribution Of Referral Commissions Is Prohibited",
     "distribution_prohibited_promotions": "Deposit Promotions Are Prohibited",
     "distribution_prohibited_vip_upgrade": "Distribution Of VIP Promotion Discounts Is Prohibited",
-    "distribution_prohibited_relief_funds": "Distribution Of Relief Funds Prohibited"
+    "distribution_prohibited_relief_funds": "Distribution Of Relief Funds Prohibited",
+    "tag_a": "Tag A"
   },
   "membership_level": {
     "initial_member": "Initial Level",
