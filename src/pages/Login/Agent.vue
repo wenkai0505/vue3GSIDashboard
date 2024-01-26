@@ -94,7 +94,7 @@
             </div>
           </div>
           <div class="col-12 col-md-6">
-            <div class="flex items-center justify-center q-pa-xl formImg" />
+            <div class="flex items-center justify-center q-pa-xl formImg"></div>
           </div>
         </div>
       </q-form>
