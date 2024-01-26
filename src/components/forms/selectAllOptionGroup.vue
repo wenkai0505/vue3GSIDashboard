@@ -51,12 +51,12 @@
     parentValue: {
       type: Array<any>,
       required: true,
-      default: []
+      default: () => ({})
     },
     groupOptions: {
       type: Object as () => QOptionGroupOptions,
       required: true,
-      default: []
+      default: () => ({})
     },
     selectAllLabel: {
       type: String,
