@@ -496,3 +496,11 @@ export type GetAgencyManagementList = BaseRequest & {
 export type GetMemberLevelDetail = {
   id: number
 }
+
+export type GetSingleCashFlowList = {
+  id: number
+  agent_id: string
+  agent_account: string
+  agent_name: string
+  contact_person: string
+}

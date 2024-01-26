@@ -695,7 +695,7 @@ export const routes = [
             path: "/CashFlow/List/",
             component: () => import("pages/CashFlow/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "總代管理", i18nKey: "menu.general_agency_management", link: "/" }],
+              breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/" }],
               icon: "insert_chart",
               menuShow: ["admin"]
             },
@@ -914,6 +914,24 @@ export const routes = [
       //       { name: '行事曆', link: '/Calendar' },
       //     ],
       //   },
+      // },
+      // {
+      //   path: "/CashFlow",
+      //   component: () => import("pages/CashFlow/CashFlow.vue"),
+      //   meta: {
+      //     breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
+      //     icon: "money",
+      //     menuShow: ["admin", "agent", "generalAgent"]
+      //   }
+      // },
+      // {
+      //   path: "/Announcement",
+      //   component: () => import("pages/Announcement/index.vue"),
+      //   meta: {
+      //     breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/Announcement" }],
+      //     icon: "announcement",
+      //     menuShow: ["admin", "generalAgent"]
+      //   }
       // },
       {
         path: "/MessageCenter",

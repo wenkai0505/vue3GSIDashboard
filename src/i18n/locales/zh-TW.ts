@@ -164,7 +164,12 @@ export default {
     "withdrawal_limit": "出款限額",
     "distribute_membership_levels": "派發會員層級",
     "open_proxy": "開放代理",
-    "edit_event": "編輯活動"
+    "edit_event": "編輯活動",
+    "please_enter_agent_id": "請輸入代理ID",
+    "please_enter_account": "請輸入帳號",
+    "please_enter_password": "請輸入密碼",
+    "please_enter_recaptcha": "請輸入動態驗證碼",
+    "copy_right": "版權所有"
   },
   "pagination": {
     "page": "頁",
@@ -771,7 +776,8 @@ export default {
     "silver_vip": "白銀VIP",
     "gold_vip": "黃金VIP",
     "platinum_vip": "白金VIP",
-    "diamond_vip": "鑽石VIP"
+    "diamond_vip": "鑽石VIP",
+    "pick_all": "全選"
   },
   "bank_card": {
     "farmers": "農民銀行",
@@ -830,5 +836,11 @@ export default {
     "deposit_flow": "存款",
     "withdrawal_flow": "出款",
     "deposit_and_withdrawal_flow": "存款/出款"
+  },
+  "save_status_type": {
+    "success": "成功",
+    "under_review": "審核中",
+    "fail": "失敗",
+    "failed_tag_blocking": "失敗-標籤阻擋"
   }
 };

@@ -1,7 +1,10 @@
 <template>
   <div class="q-pa-md">
-    <div class="row q-mb-md justify-start q-gutter-xs">
-      <q-btn color="secondary" @click="onExport">{{ $t("btn.add") }}</q-btn>
+    <div class="row q-mb-md justify-start">
+      <q-btn outline color="main-color" @click="onAdd">
+        {{ $t("btn.add") }}
+        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+      </q-btn>
     </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>

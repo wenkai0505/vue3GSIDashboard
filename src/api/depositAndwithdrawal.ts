@@ -37,7 +37,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
       number: 202308110011,
       name: "andy",
       tier_when_depositing: "黃金 VIP",
-      fund_method: 3,
+      fund_method: 2,
       payment_provider: "A+pay",
       currency: "PHP",
       deposit_currency: "50,00.00",

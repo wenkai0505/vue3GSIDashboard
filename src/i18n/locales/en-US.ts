@@ -164,7 +164,12 @@ export default {
     "withdrawal_limit": "Withdrawal Limit",
     "distribute_membership_levels": "Distribute membership levels",
     "open_proxy": "Open Proxy",
-    "edit_event": "Edit Event"
+    "edit_event": "Edit Event",
+    "please_enter_agent_id": "Please enter agent ID",
+    "please_enter_account": "Please enter your account",
+    "please_enter_password": "Please enter password",
+    "please_enter_recaptcha": "Please enter the dynamic verification code",
+    "copy_right": "Copyright"
   },
   "pagination": {
     "page": "Page",
@@ -771,7 +776,8 @@ export default {
     "silver_vip": "Silver VIP",
     "gold_vip": "Gold VIP",
     "platinum_vip": "Platinum VIP",
-    "diamond_vip": "Diamond VIP"
+    "diamond_vip": "Diamond VIP",
+    "pick_all": "Pick all"
   },
   "bank_card": {
     "farmers": "Farmers Bank of China",
@@ -830,5 +836,11 @@ export default {
     "deposit_flow": "Deposit Flow",
     "withdrawal_flow": "Withdrawal Flow",
     "deposit_and_withdrawal_flow": "Deposit And Withdrawal Flow"
+  },
+  "save_status_type": {
+    "success": "Success",
+    "under_review": "Under Review",
+    "fail": "Fail",
+    "failed_tag_blocking": "Failed  Tag Blocking"
   }
 };

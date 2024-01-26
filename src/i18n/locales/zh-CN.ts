@@ -164,7 +164,12 @@ export default {
     "withdrawal_limit": "出款限额",
     "distribute_membership_levels": "派發會員層級",
     "open_proxy": "开放代理",
-    "edit_event": "编辑活动"
+    "edit_event": "编辑活动",
+    "please_enter_agent_id": "请输入代理ID",
+    "please_enter_account": "请输入帐号",
+    "please_enter_password": "请输入密码",
+    "please_enter_recaptcha": "请输入动态验证码",
+    "copy_right": "版权所有"
   },
   "pagination": {
     "page": "页",
@@ -771,7 +776,8 @@ export default {
     "silver_vip": "白银VIP",
     "gold_vip": "黄金VIP",
     "platinum_vip": "白金VIP",
-    "diamond_vip": "钻石VIP"
+    "diamond_vip": "钻石VIP",
+    "pick_all": "全选"
   },
   "bank_card": {
     "farmers": "农民银行",
@@ -830,5 +836,11 @@ export default {
     "deposit_flow": "存款",
     "withdrawal_flow": "出款",
     "deposit_and_withdrawal_flow": "存款/出款"
+  },
+  "save_status_type": {
+    "success": "成功",
+    "under_review": "审核中",
+    "fail": "失败",
+    "failed_tag_blocking": "失败-标签阻挡"
   }
 };
