@@ -501,6 +501,7 @@ export const memberInformation: Response.GetMemberInformation = [
     communicationSoftware2: "Skype"
   }
 ]
+
 export const memberLevel: Response.GetMemberLevel = [
   {
     id: 10,
@@ -509,7 +510,13 @@ export const memberLevel: Response.GetMemberLevel = [
     remark: "test",
     promotion: [],
     withdrawal_setting: [],
-    withdrawal_limit: []
+    withdrawal_limit: [],
+    deposit_bank_card: [],
+    deposit_electronic_wallet: [],
+    deposit_third_payment: [],
+    withdraw_bank_card: [],
+    withdraw_electronic_wallet: [],
+    withdraw_third_payment: []
   },
   {
     id: 12,
@@ -518,7 +525,13 @@ export const memberLevel: Response.GetMemberLevel = [
     remark: "test",
     promotion: [],
     withdrawal_setting: [],
-    withdrawal_limit: []
+    withdrawal_limit: [],
+    deposit_bank_card: [],
+    deposit_electronic_wallet: [],
+    deposit_third_payment: [],
+    withdraw_bank_card: [],
+    withdraw_electronic_wallet: [],
+    withdraw_third_payment: []
   },
   {
     id: 13,
@@ -527,7 +540,13 @@ export const memberLevel: Response.GetMemberLevel = [
     remark: "test",
     promotion: [],
     withdrawal_setting: [],
-    withdrawal_limit: []
+    withdrawal_limit: [],
+    deposit_bank_card: [],
+    deposit_electronic_wallet: [],
+    deposit_third_payment: [],
+    withdraw_bank_card: [],
+    withdraw_electronic_wallet: [],
+    withdraw_third_payment: []
   },
   {
     id: 14,
@@ -536,7 +555,13 @@ export const memberLevel: Response.GetMemberLevel = [
     remark: "test",
     promotion: [],
     withdrawal_setting: [],
-    withdrawal_limit: []
+    withdrawal_limit: [],
+    deposit_bank_card: [],
+    deposit_electronic_wallet: [],
+    deposit_third_payment: [],
+    withdraw_bank_card: [],
+    withdraw_electronic_wallet: [],
+    withdraw_third_payment: []
   },
   {
     id: 15,
@@ -545,7 +570,13 @@ export const memberLevel: Response.GetMemberLevel = [
     remark: "test",
     promotion: [],
     withdrawal_setting: [],
-    withdrawal_limit: []
+    withdrawal_limit: [],
+    deposit_bank_card: [],
+    deposit_electronic_wallet: [],
+    deposit_third_payment: [],
+    withdraw_bank_card: [],
+    withdraw_electronic_wallet: [],
+    withdraw_third_payment: []
   },
   {
     id: 16,
@@ -554,7 +585,13 @@ export const memberLevel: Response.GetMemberLevel = [
     remark: "test",
     promotion: [],
     withdrawal_setting: [],
-    withdrawal_limit: []
+    withdrawal_limit: [],
+    deposit_bank_card: [],
+    deposit_electronic_wallet: [],
+    deposit_third_payment: [],
+    withdraw_bank_card: [],
+    withdraw_electronic_wallet: [],
+    withdraw_third_payment: []
   },
   {
     id: 17,
@@ -563,7 +600,13 @@ export const memberLevel: Response.GetMemberLevel = [
     remark: "test",
     promotion: [],
     withdrawal_setting: [],
-    withdrawal_limit: []
+    withdrawal_limit: [],
+    deposit_bank_card: [],
+    deposit_electronic_wallet: [],
+    deposit_third_payment: [],
+    withdraw_bank_card: [],
+    withdraw_electronic_wallet: [],
+    withdraw_third_payment: []
   },
   {
     id: 18,
@@ -572,7 +615,13 @@ export const memberLevel: Response.GetMemberLevel = [
     remark: "test",
     promotion: [],
     withdrawal_setting: [],
-    withdrawal_limit: []
+    withdrawal_limit: [],
+    deposit_bank_card: [],
+    deposit_electronic_wallet: [],
+    deposit_third_payment: [],
+    withdraw_bank_card: [],
+    withdraw_electronic_wallet: [],
+    withdraw_third_payment: []
   },
   {
     id: 19,
@@ -581,7 +630,13 @@ export const memberLevel: Response.GetMemberLevel = [
     remark: "test",
     promotion: [],
     withdrawal_setting: [],
-    withdrawal_limit: []
+    withdrawal_limit: [],
+    deposit_bank_card: [],
+    deposit_electronic_wallet: [],
+    deposit_third_payment: [],
+    withdraw_bank_card: [],
+    withdraw_electronic_wallet: [],
+    withdraw_third_payment: []
   },
   {
     id: 20,
@@ -590,7 +645,13 @@ export const memberLevel: Response.GetMemberLevel = [
     remark: "test",
     promotion: [],
     withdrawal_setting: [],
-    withdrawal_limit: []
+    withdrawal_limit: [],
+    deposit_bank_card: [],
+    deposit_electronic_wallet: [],
+    deposit_third_payment: [],
+    withdraw_bank_card: [],
+    withdraw_electronic_wallet: [],
+    withdraw_third_payment: []
   },
   {
     id: 21,
@@ -599,7 +660,13 @@ export const memberLevel: Response.GetMemberLevel = [
     remark: "test",
     promotion: [],
     withdrawal_setting: [],
-    withdrawal_limit: []
+    withdrawal_limit: [],
+    deposit_bank_card: [],
+    deposit_electronic_wallet: [],
+    deposit_third_payment: [],
+    withdraw_bank_card: [],
+    withdraw_electronic_wallet: [],
+    withdraw_third_payment: []
   }
 ]
 

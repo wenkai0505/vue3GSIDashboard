@@ -153,7 +153,17 @@ export default {
     "modify_selected_member": "Changes in selected members",
     "upload_change_list": "Upload change list",
     "add_manual_deposit": "Add manual deposit",
-    "add_manual_deduction": "Add manual deduction"
+    "add_manual_deduction": "Add manual deduction",
+    "edit_tag": "Edit Tag",
+    "add_tag": "Add New Tag",
+    "effective_time": "Effective time",
+    "edit_payment": "Edit payment",
+    "currency_and_limit_settings": "Currency and limit settings",
+    "supported_currencies": "Supported Currencies",
+    "deposit_limit": "Deposit Limit",
+    "withdrawal_limit": "Withdrawal Limit",
+    "distribute_membership_levels": "Distribute membership levels",
+    "open_proxy": "Open Proxy"
   },
   "pagination": {
     "page": "Page",
@@ -226,6 +236,8 @@ export default {
     "operation_report": "Operation log",
     "private_remark": "Internal remarks",
     "member_withdrawal_settings": "Member Withdrawal Settings",
+    "agent_member_management": "Agent Member Management",
+    "agent_member_commission_setting": "Agent Member Commission Setting",
     "system_settings": "System Settings",
     "template_settings": "Template Settings"
   },
@@ -258,6 +270,7 @@ export default {
     "batch_open": "Batch Open",
     "batch_close": "Batch Close",
     "select_all": "Select All",
+    "cancel_all": "Cancel All",
     "back_page": "Go back",
     "cancel": "Cancel",
     "check": "Submit",
@@ -279,7 +292,14 @@ export default {
     "withdraw_deposit_setting": "Deposit and withdrawal method settings",
     "add_new_member": "Add New Member Account",
     "member_tag": "Member Tag",
-    "finish": "Finish"
+    "finish": "Finish",
+    "add_commission_group": "Add Commission Group",
+    "distribution_blocking_membership": "Distribution, blocking membership levels",
+    "available_currency": "Available currencies",
+    "add_promotion": "Add new activity",
+    "block_tag_member_level": "Block distribution of labels and bind membership levels",
+    "currency_deposit_method": "Available currencies and deposit methods",
+    "amount_setting": "Amount setting"
   },
   "step_tip": {
     "input_level_info": "Set basic level information",
@@ -287,7 +307,11 @@ export default {
     "choose_withdraw_deposit_way": "Select the deposit and withdrawal methods available at this level",
     "member_information_settings": "Member basic information settings",
     "check_the_membership_tab": "Check the membership tab",
-    "added_successfully": "Well done! Added successfully!"
+    "added_successfully": "Well done! Added successfully!",
+    "set_promotion_info": "Set the basic settings for display content and discounts on the member terminal",
+    "set_block_tag_member_level": "Set the tags to be prohibited from distribution and the level at which you can participate in the event",
+    "set_currency_deposit_method": "Set which cash flow payments can use this activity",
+    "set_amount_setting": "Set relevant thresholds for preferential bonuses"
   },
   "step_input_tip": {
     "account": "Please enter your ID, within 4 characters in lowercase letters",
@@ -578,7 +602,8 @@ export default {
     "deposits": "Deposits",
     "operating_status": "Operating Status",
     "check_status": "Check status",
-    "direction": "illustrate"
+    "direction": "illustrate",
+    "tag_category": "Tag category"
   },
   "message": {
     "success": "Success",
@@ -709,7 +734,15 @@ export default {
     "calculated_based_on_magnification": "Calculated Based On Magnification",
     "magnification": "Magnification",
     "upper_limit": "Upper Limit",
-    "max_input_placeholder": "Blank = No Upper Limit"
+    "max_input_placeholder": "Blank = No Upper Limit",
+    "edit_commission_group": "Edit Commission Group",
+    "single_settlement_distribution_limit": "Single settlement distribution limit",
+    "distribution_threshold": "Distribution threshold (Valid Bets)",
+    "commission_ratio_setting": "Commission ratio setting",
+    "import_settings": "Import settings",
+    "download_sample_file": "Download sample file",
+    "import": "Import",
+    "commission_name": "Commission Name"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

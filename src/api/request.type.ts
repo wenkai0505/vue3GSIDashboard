@@ -178,7 +178,7 @@ export type MasterAgentBetReportList = BaseRequest & {
 
 export type GetAdminAccount = BaseRequest & {
   id?: number
-  account?: string
+  member_account?: string
   name?: string
   update_time?: number
   permission_level?: string

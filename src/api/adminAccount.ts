@@ -9,7 +9,7 @@ export const getAdminAccount = async (params: Request.GetAdminAccount) => {
   console.log("get member list payload:")
   console.log(params)
 
-  const { id, page, perPage } = params
+  const { member_account, page, perPage } = params
 
   let fakeList = fakeData.AdminAccountList
 
@@ -27,8 +27,8 @@ export const getAdminAccount = async (params: Request.GetAdminAccount) => {
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
 
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
+  if (member_account) {
+    fakeList = fakeList.filter((item) => item.member_account.includes(member_account))
   }
 
   fakeRes.pagination!.total = fakeList.length
