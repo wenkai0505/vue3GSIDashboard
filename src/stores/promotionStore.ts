@@ -112,9 +112,8 @@ export const usePromotionStore = defineStore("promotionStore", {
       this.promotionList = this.promotionList.map((e) => {
         if (e.id === item.id) {
           return item
-        } else {
-          return e
         }
+        return e
       })
     }
   },

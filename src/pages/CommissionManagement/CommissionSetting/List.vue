@@ -8,8 +8,15 @@
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
-        <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn"
-          table-header-class="bg-success" row-key="id">
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          table-header-class="bg-success"
+          row-key="id"
+        >
           <template #body="props">
             <q-tr>
               <q-td key="settle_cycle" :props="props">
@@ -58,121 +65,121 @@
 </template>
 
 <script lang="ts" setup>
-import { reactive, ref, computed } from "vue"
-import { useI18n } from "vue-i18n"
-import { QTableProps } from "quasar"
-import { useRouter } from "vue-router"
-import { REWARD_TYPE } from "@/utils/constants"
-import { useCommon } from "@/hook/useCommon"
-import { useSearch } from "@/hook/useSearch"
-import { useDialog } from "@/hook/useDialog"
-import query, { IQueryConfig } from "@/components/query/common.vue"
-import { getCommssionList } from "@/api/commissionManagement"
+  import { reactive, ref, computed } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { QTableProps } from "quasar"
+  import { useRouter } from "vue-router"
+  import { REWARD_TYPE } from "@/utils/constants"
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { useDialog } from "@/hook/useDialog"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { getCommssionList } from "@/api/commissionManagement"
 
-const { t } = useI18n()
+  const { t } = useI18n()
 
-const queryConfigs = reactive<IQueryConfig>({
-  submitOnLoaded: true,
-  allowSameSubmit: true,
-  usePagination: true,
-  useCommissionGroup: true,
-  useCurrency: true,
-  useDatePicker: true,
-  useMemberAccount: true,
-  useStatus: true,
-  useRewardType: true,
-  useReset: true
-})
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useCommissionGroup: true,
+    useCurrency: true,
+    useDatePicker: true,
+    useMemberAccount: true,
+    useStatus: true,
+    useRewardType: true,
+    useReset: true
+  })
 
-let { search, tableData, totalSize } = useSearch(getCommssionList)
-const { genTimeFormat, moneyFormat } = useCommon()
+  let { search, tableData, totalSize } = useSearch(getCommssionList)
+  const { genTimeFormat, moneyFormat } = useCommon()
 
-async function onSubmit(queryForm: any) {
-  await search(queryForm)
-}
-
-const disabledDrag = ref(true)
-const tableColumn = computed<QTableProps["columns"]>(() => [
-  {
-    name: "settle_cycle",
-    label: t("table_header.settle_cycle"),
-    field: "settle_cycle",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "commission_group",
-    label: t("table_header.commission_group"),
-    field: "commission_group",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "reward_count",
-    label: t("table_header.reward_count"),
-    field: "reward_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "block_reward_count",
-    label: t("table_header.block_reward_count"),
-    field: "block_reward_count",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "reward_type",
-    label: t("table_header.reward_type"),
-    field: "reward_type",
-    sortable: false,
-    align: "center"
-  },
-  {
-    name: "actions",
-    label: t("table_header.actions"),
-    field: "actions",
-    sortable: false,
-    align: "center"
+  async function onSubmit(queryForm: any) {
+    await search(queryForm)
   }
-])
 
-const { isOpen } = useDialog()
-const router = useRouter()
-const onAction = (row: any) => {
-  router.push({
-    name: "CommissionSettingEdit",
-    params: {
-      id: row.id
+  const disabledDrag = ref(true)
+  const tableColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "settle_cycle",
+      label: t("table_header.settle_cycle"),
+      field: "settle_cycle",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "commission_group",
+      label: t("table_header.commission_group"),
+      field: "commission_group",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "reward_count",
+      label: t("table_header.reward_count"),
+      field: "reward_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "block_reward_count",
+      label: t("table_header.block_reward_count"),
+      field: "block_reward_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "reward_type",
+      label: t("table_header.reward_type"),
+      field: "reward_type",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actions",
+      label: t("table_header.actions"),
+      field: "actions",
+      sortable: false,
+      align: "center"
     }
-  })
-}
-function onTagSetting() {
-  isOpen.value = true
-}
-function onAdd() {
-  router.push({
-    name: "CommissionSettingAdd"
-  })
-}
+  ])
 
-function onDragEnd() {
-  console.log("drag end call api", tableData.value)
-}
+  const { isOpen } = useDialog()
+  const router = useRouter()
+  const onAction = (row: any) => {
+    router.push({
+      name: "CommissionSettingEdit",
+      params: {
+        id: row.id
+      }
+    })
+  }
+  function onTagSetting() {
+    isOpen.value = true
+  }
+  function onAdd() {
+    router.push({
+      name: "CommissionSettingAdd"
+    })
+  }
+
+  function onDragEnd() {
+    console.log("drag end call api", tableData.value)
+  }
 </script>
 
 <style lang="scss" scoped>
-// 調整disable樣式
-.drag-container {
-  opacity: 1 !important;
+  // 調整disable樣式
+  .drag-container {
+    opacity: 1 !important;
 
-  .drag-icon {
-    font-size: 30px;
-    cursor: pointer !important;
+    .drag-icon {
+      font-size: 30px;
+      cursor: pointer !important;
+    }
   }
-}
 
-::v-deep([disabled]) * {
-  cursor: default !important;
-}
+  ::v-deep([disabled]) * {
+    cursor: default !important;
+  }
 </style>
