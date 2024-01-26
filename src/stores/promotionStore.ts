@@ -1,7 +1,7 @@
-import * as Constants from "@/utils/constants"
+import { DISTRIBUTION_STATUS } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/promotion"
 import { defineStore } from "pinia"
-import type { generalPromotionListItem, GetPromotionList, I18nTab, CurrencyAmount } from "@/api/response.type"
+import type { generalPromotionListItem, GetPromotionList, GetPromotionReviewList } from "@/api/response.type"
 import { date } from "quasar"
 
 export const usePromotionStore = defineStore("promotionStore", {
@@ -9,6 +9,7 @@ export const usePromotionStore = defineStore("promotionStore", {
     return {
       promotionList: [] as GetPromotionList,
       promotionItem: {} as generalPromotionListItem,
+      promotionReviewList: [] as GetPromotionReviewList,
       count: 0
     }
   },
@@ -131,6 +132,31 @@ export const usePromotionStore = defineStore("promotionStore", {
     },
     addPromotionList() {
       this.promotionList.push(this.promotionItem)
+    },
+    initPromotionReviewList() {
+      if (this.promotionReviewList.length === 0) {
+        this.promotionReviewList = fakeData.promotionReviewList
+      }
+    },
+    distributePromotion(id: number) {
+      if (id) {
+        this.promotionReviewList = this.promotionReviewList.map((e) => {
+          if (e.id === id) {
+            e.status = DISTRIBUTION_STATUS.Enums.Distributed
+          }
+          return e
+        })
+      }
+    },
+    rejectPromotion(id: number) {
+      if (id) {
+        this.promotionReviewList = this.promotionReviewList.map((e) => {
+          if (e.id === id) {
+            e.status = DISTRIBUTION_STATUS.Enums.Reject
+          }
+          return e
+        })
+      }
     }
   },
   persist: true

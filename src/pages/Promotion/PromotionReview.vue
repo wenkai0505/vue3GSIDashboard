@@ -42,7 +42,7 @@
                 {{ props.row.remark }}
               </q-td>
               <q-td key="status" :props="props">
-                {{ props.row.status }}
+                {{ $t(DISTRIBUTION_STATUS.I18nKeys[props.row.status as DISTRIBUTION_STATUS.Enums]) }}
               </q-td>
 
               <!-- 編輯 -->
@@ -50,13 +50,16 @@
                 <q-btn
                   color="green"
                   class="q-mr-xs"
-                  :disable="props.row.status === '已派發'"
-                  @click="onAction(props.row)"
+                  :disable="props.row.status !== DISTRIBUTION_STATUS.Enums.NotDistributed"
+                  @click="onDistribute(props.row)"
                   >{{ $t("btn.distribute") }}</q-btn
                 >
-                <q-btn color="red" :disable="props.row.status === '已派發'" @click="onTagSetting">{{
-                  $t("btn.reject")
-                }}</q-btn>
+                <q-btn
+                  color="red"
+                  :disable="props.row.status !== DISTRIBUTION_STATUS.Enums.NotDistributed"
+                  @click="onReject(props.row)"
+                  >{{ $t("btn.reject") }}</q-btn
+                >
               </q-td>
             </q-tr>
           </template>
@@ -64,25 +67,40 @@
       </template>
     </query>
   </div>
+  <!-- 派發彈窗 -->
+  <dialog-comp v-model="distributeDialog" :configs="dialogConfigs.distribute" :loading="distributeLoading">
+    <template #mainContent>
+      <div>{{ $t("common.sure_to_distribute_event") }}</div>
+      <div class="distribute-tip">{{ $t("common.distributed_cannot_cancel") }}</div>
+    </template>
+  </dialog-comp>
+  <!-- 拒絕彈窗 -->
+  <dialog-comp v-model="rejectDialog" :configs="dialogConfigs.reject" :loading="rejectLoading">
+    <template #mainContent>
+      <div>{{ $t("common.suto_to_reject_event") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed } from "vue"
+  import { reactive, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
-
-  import { SORT_BY } from "@/utils/constants"
+  import { QTableProps, useQuasar } from "quasar"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
+  import { usePromotionStore } from "@/stores"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getPromotionReviewList } from "@/api/promotion"
   import type { GetPromotionList } from "@/api/request.type"
   import type { generalPromotionListItem } from "@/api/response.type"
-  import { VueDraggableNext } from "vue-draggable-next"
-  import { EVENT_TYPE, DISTRIBUTION_TYPE } from "@/utils/constants"
+  import { EVENT_TYPE, DISTRIBUTION_TYPE, DISTRIBUTION_STATUS } from "@/utils/constants"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
   const { t } = useI18n()
+  const $q = useQuasar()
+  const store = usePromotionStore()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -99,7 +117,9 @@
   let { search, tableData, totalSize } = useSearch(getPromotionReviewList)
   const { genTimeFormat } = useCommon()
 
+  let catchQueryForm: GetPromotionList
   async function onSubmit(queryForm: GetPromotionList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -182,17 +202,79 @@
       align: "center"
     }
   ])
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    distribute: {
+      dialogLabelI18nKey: "btn.distribute",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleDistribute
+    },
+    reject: {
+      dialogLabelI18nKey: "btn.reject",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleReject
+    }
+  })
+  const dialogDataId = ref(0)
 
-  const { isOpen } = useDialog()
-  const onAction = (row: generalPromotionListItem) => {
-    console.log(row)
+  const {
+    dialog: distributeDialog,
+    openDialog: openDistributeDialog,
+    loading: distributeLoading,
+    openLoading: openDistributeLoading,
+    closeLoading: closeDistributeLoading
+  } = useDialog()
+
+  function onDistribute(item: generalPromotionListItem) {
+    dialogDataId.value = item.id
+    openDistributeDialog(item)
   }
-  function onTagSetting() {
-    isOpen.value = true
+  async function handleDistribute() {
+    openDistributeLoading()
+    // call api
+    await store.distributePromotion(dialogDataId.value)
+    onSubmit(catchQueryForm)
+    $q.notify({
+      type: "positive",
+      message: t("message.distribute_success"),
+      position: "top",
+      timeout: 300
+    })
+    closeDistributeLoading()
   }
-  function onDragEnd() {
-    console.log("drag end call api", tableData.value)
+
+  const {
+    dialog: rejectDialog,
+    openDialog: openRejectDialog,
+    loading: rejectLoading,
+    openLoading: openRejectLoading,
+    closeLoading: closeRejectLoading
+  } = useDialog()
+
+  function onReject(item: generalPromotionListItem) {
+    dialogDataId.value = item.id
+    openRejectDialog(item)
+  }
+  async function handleReject() {
+    openRejectLoading()
+    // call api
+    await store.rejectPromotion(dialogDataId.value)
+    onSubmit(catchQueryForm)
+    $q.notify({
+      type: "positive",
+      message: t("message.distribute_success"),
+      position: "top",
+      timeout: 300
+    })
+    closeRejectLoading()
   }
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+  .distribute-tip {
+    color: red;
+  }
+</style>

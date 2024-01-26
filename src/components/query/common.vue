@@ -1937,8 +1937,6 @@
         dropdownData.eventTypeList.find((item) => item.value === parseInt(eventType))
       ) {
         queryForm.eventType = parseInt(eventType)
-      } else {
-        queryForm.eventType = dropdownData.eventTypeList[0].value
       }
     }
 
@@ -1957,8 +1955,6 @@
         dropdownData.distributionTypeList.find((item) => item.value === parseInt(distributionType))
       ) {
         queryForm.distributionType = parseInt(distributionType)
-      } else {
-        queryForm.distributionType = dropdownData.distributionTypeList[0].value
       }
     }
 
@@ -1978,7 +1974,7 @@
       ) {
         queryForm.distributionStatus = parseInt(distributionStatus)
       } else {
-        queryForm.distributionStatus = dropdownData.distributionStatusList[0].value
+        // queryForm.distributionStatus = dropdownData.distributionStatusList[0].value
       }
     }
 

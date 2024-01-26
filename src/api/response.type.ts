@@ -568,8 +568,8 @@ export type GetPromotionList = generalPromotionListItem[]
 
 export type generalPromotionReviewListItem = {
   id: number
-  settle_start: number
-  settle_end: number
+  settle_start: string
+  settle_end: string
   event_type: EVENT_TYPE.Enums
   event_name: string
   member_account: string
@@ -578,7 +578,7 @@ export type generalPromotionReviewListItem = {
   distribution_type: DISTRIBUTION_TYPE.Enums
   tag: number
   remark: string
-  status: string
+  status: number
 }
 
 export type GetPromotionReviewList = generalPromotionReviewListItem[]

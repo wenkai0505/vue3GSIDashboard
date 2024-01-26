@@ -163,7 +163,16 @@ export default {
     "deposit_limit": "存款限额",
     "withdrawal_limit": "出款限额",
     "distribute_membership_levels": "派發會員層級",
-    "open_proxy": "开放代理"
+    "open_proxy": "开放代理",
+    "edit_event": "编辑活动",
+    "please_enter_agent_id": "请输入代理ID",
+    "please_enter_account": "请输入帐号",
+    "please_enter_password": "请输入密码",
+    "please_enter_recaptcha": "请输入动态验证码",
+    "copy_right": "版权所有",
+    "sure_to_distribute_event": "请问确认派发此活动奖励？",
+    "distributed_cannot_cancel": "＊派发后无法取消",
+    "suto_to_reject_event": "请问确认拒绝派发此活动奖励？"
   },
   "pagination": {
     "page": "页",
@@ -610,7 +619,9 @@ export default {
     "edit_success": "修改成功",
     "add_success": "新增成功",
     "delete_success": "删除成功",
-    "apply_success": "套用成功"
+    "apply_success": "套用成功",
+    "distribute_success": "派发成功",
+    "reject_success": "拒绝成功"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -696,7 +707,8 @@ export default {
     "auto_distribution": "自动派发",
     "manual_distribution": "人工派发",
     "distributed": "已派发",
-    "not_distributed": "未派发"
+    "not_distributed": "未派发",
+    "rejected": "已拒绝"
   },
   "front_end_reward_type": {
     "deposit_reward": "储值奖励",
@@ -741,7 +753,11 @@ export default {
     "commission_ratio_setting": "佣金比例設定",
     "import_settings": "汇入设定",
     "download_sample_file": "下載範例檔案",
-    "import": "汇入"
+    "import": "汇入",
+    "set_by_currency": "依幣別設定",
+    "set_by_category": "依類別設定",
+    "commission_name": "佣金名称",
+    "payer_name": "支付商名称"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -756,7 +772,8 @@ export default {
     "distribution_prohibited_referral": "禁止派发推荐佣金",
     "distribution_prohibited_promotions": "禁止派发存款优惠",
     "distribution_prohibited_vip_upgrade": "禁止派发VIP晋级优惠",
-    "distribution_prohibited_relief_funds": "禁止派发救援金"
+    "distribution_prohibited_relief_funds": "禁止派发救援金",
+    "tag_a": "标签A"
   },
   "membership_level": {
     "initial_member": "预设层级",
@@ -766,7 +783,8 @@ export default {
     "silver_vip": "白银VIP",
     "gold_vip": "黄金VIP",
     "platinum_vip": "白金VIP",
-    "diamond_vip": "钻石VIP"
+    "diamond_vip": "钻石VIP",
+    "pick_all": "全选"
   },
   "bank_card": {
     "farmers": "农民银行",
@@ -825,5 +843,11 @@ export default {
     "deposit_flow": "存款",
     "withdrawal_flow": "出款",
     "deposit_and_withdrawal_flow": "存款/出款"
+  },
+  "save_status_type": {
+    "success": "成功",
+    "under_review": "审核中",
+    "fail": "失败",
+    "failed_tag_blocking": "失败-标签阻挡"
   }
 };
