@@ -13,9 +13,14 @@
   import { useRouter } from "vue-router"
   import { onMounted } from "vue"
   import { usePromotionStore } from "@/stores"
+  import { useLanguageStore } from "src/stores/languageStore"
+  import type { I18nTab } from "@/api/response.type"
 
   const router = useRouter()
   const store = usePromotionStore()
+  type i18nKeys = keyof I18nTab<undefined>
+  const languageStore = useLanguageStore()
+  const currentLanguageKey = languageStore.currentLanguageOption.i18nKey as i18nKeys
 
   function onSubmit() {
     router.push({
@@ -23,6 +28,6 @@
     })
   }
   onMounted(() => {
-    store.addPromotionList()
+    store.addPromotionList(currentLanguageKey)
   })
 </script>

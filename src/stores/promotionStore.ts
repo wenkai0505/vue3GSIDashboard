@@ -3,6 +3,7 @@ import * as fakeData from "@/api/fakeData/promotion"
 import { defineStore } from "pinia"
 import type { generalPromotionListItem, GetPromotionList, GetPromotionReviewList } from "@/api/response.type"
 import { date } from "quasar"
+import type { i18nKeys } from "@/api/response.type"
 
 export const usePromotionStore = defineStore("promotionStore", {
   state: () => {
@@ -130,8 +131,27 @@ export const usePromotionStore = defineStore("promotionStore", {
         }
       })
     },
-    addPromotionList() {
+    addPromotionList(currentLanguageKey: i18nKeys) {
       this.promotionList.push(this.promotionItem)
+      let promotionReviewLastId = 1
+      if (this.promotionReviewList.length > 0) {
+        promotionReviewLastId = this.promotionReviewList[this.promotionReviewList.length - 1].id + 1
+      }
+      const promotionReviewItem = {
+        id: promotionReviewLastId,
+        settle_start: this.promotionItem.event_start,
+        settle_end: this.promotionItem.event_end,
+        event_type: this.promotionItem.event_type,
+        event_name: this.promotionItem.event_info[currentLanguageKey].event_name,
+        member_account: "aaa01",
+        currency: this.promotionItem.currency[0] || "CNY",
+        reward_amount: 800,
+        distribution_type: this.promotionItem.distribution_type,
+        tag: this.promotionItem.blockDepositTags.length,
+        remark: "--",
+        status: DISTRIBUTION_STATUS.Enums.NotDistributed
+      }
+      this.promotionReviewList.push(promotionReviewItem)
     },
     initPromotionReviewList() {
       if (this.promotionReviewList.length === 0) {

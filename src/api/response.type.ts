@@ -520,6 +520,8 @@ export type I18nTab<T> = {
   traditional: T
 }
 
+export type i18nKeys = keyof I18nTab<undefined>
+
 export type CurrencyAmountInfo = {
   money?: number
   multiple?: number
