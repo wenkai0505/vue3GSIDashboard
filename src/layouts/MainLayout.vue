@@ -168,10 +168,9 @@
   import { useEnv } from "src/hook/useEnv"
   import { useImage } from "src/hook/useImage"
   import { RouteMeta } from "src/interface/common"
-  import { useEnvInfoStore } from "src/stores/envStore"
   import { useLanguageStore } from "src/stores/languageStore"
   import { computed, defineComponent, onMounted, ref, watch } from "vue"
-  import axios from "axios"
+
   export default defineComponent({
     name: "MainLayout",
 
@@ -183,21 +182,7 @@
     },
 
     setup() {
-      let { updatedEnvInfo } = useEnvInfoStore()
       const { logoImg } = useImage()
-
-      const getEnvFile = async () => {
-        // 根據環境變數設定不同的 JSON 檔案路徑
-        if (process.env.NODE_ENV === "development") {
-          import("src/assets/env/environment.json").then((module) => {
-            updatedEnvInfo(module, "mode")
-          })
-        } else {
-          // 生產環境
-          const res = await axios.get("environment.json")
-          updatedEnvInfo(res.data, "mode")
-        }
-      }
 
       // 教學
       // const { name, doubleCount } = store
@@ -206,7 +191,7 @@
       let route = useRoute()
       // In the parent component
 
-      const username = sessionStorage.getItem("username")
+      const username = sessionStorage.getItem("account")
 
       const leftDrawerOpen = ref(false)
       const $q = useQuasar()
@@ -233,7 +218,6 @@
       }
 
       onMounted(() => {
-        getEnvFile()
         const storedLangCode = localStorage.getItem("lang") || "en-US"
         const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode)
 

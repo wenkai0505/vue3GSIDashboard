@@ -1,0 +1,204 @@
+<template>
+  <q-page class="flex flex-center q-pa-lg loginWrapper" :class="className">
+    <q-card class="formWrapper">
+      <q-form class="items-center justify-center">
+        <div class="row q-col-gutter-md">
+          <div class="col-12">
+            <div class="q-mx-auto text-center q-pa-lg logoWrapper">
+              <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" />
+            </div>
+
+            <div class="row items-center justify-center q-mx-auto" style="width: 17.375rem">
+              <h5 class="col-12 text-center text-bold q-mt-none q-mb-md">{{ $t("btn.login") }}</h5>
+
+              <!-- 代理ID -->
+              <q-input
+                ref="agentIdRef"
+                v-model.trim="formData.agentId"
+                outlined
+                dense
+                :placeholder="$t('common.please_enter_agent_id')"
+                lazy-rules
+                color="primary"
+                class="col-12 q-mb-xs"
+                :rules="[(val) => !!val || '不得為空']"
+              >
+                <template v-slot:prepend>
+                  <q-icon name="group" color="primary" />
+                </template>
+              </q-input>
+
+              <!-- 帳號 -->
+              <q-input
+                ref="accountRef"
+                v-model.trim="formData.account"
+                outlined
+                dense
+                :placeholder="$t('common.please_enter_account')"
+                lazy-rules
+                color="primary"
+                class="col-12 q-mb-xs"
+                :rules="[(val) => !!val || '不得為空']"
+              >
+                <template v-slot:prepend>
+                  <q-icon name="account_circle" color="primary" />
+                </template>
+              </q-input>
+
+              <!-- 密碼 -->
+              <q-input
+                ref="passwordRef"
+                v-model.trim="formData.password"
+                type="password"
+                outlined
+                dense
+                :placeholder="$t('common.please_enter_password')"
+                lazy-rules
+                color="primary"
+                class="col-12 q-mb-xs"
+                :rules="[(val) => !!val || '不得為空']"
+              >
+                <template v-slot:prepend>
+                  <q-icon name="lock" color="primary" />
+                </template>
+              </q-input>
+
+              <!-- 動態驗證碼 -->
+              <q-input
+                ref="recaptchaRef"
+                v-model.trim="formData.recaptcha"
+                maxlength="4"
+                outlined
+                dense
+                :placeholder="$t('common.please_enter_recaptcha')"
+                lazy-rules
+                color="primary"
+                class="col-12 q-mb-xs"
+                :rules="[(val) => !!val || '不得為空']"
+              >
+                <template v-slot:prepend>
+                  <q-icon name="verified_user" color="primary" />
+                </template>
+              </q-input>
+
+              <div class="col-12 q-mb-md">
+                <q-btn color="primary" :label="$t('btn.login')" class="btnSubmit" @click="onSubmit" />
+              </div>
+
+              <p class="text-center q-mb-none text-grey-6 copyright">
+                Copyright &copy;{{ nowYear }} GameSoft. All rights reserved.
+              </p>
+              <p class="text-center q-mb-xl text-grey-6 copyright">
+                {{ $t("common.copy_right") }} &copy;{{ nowYear }} GameSoft.
+              </p>
+            </div>
+          </div>
+        </div>
+      </q-form>
+    </q-card>
+  </q-page>
+</template>
+
+<script lang="ts" setup>
+  import { ref, reactive, onMounted, computed } from "vue"
+  import { useCommon } from "@/hook/useCommon"
+  import { useQuasar } from "quasar"
+  import { useRouter } from "vue-router"
+  import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
+  import { useImage } from "@/hook/useImage"
+
+  const { genTimeFormat } = useCommon()
+
+  const $q = useQuasar()
+  const router = useRouter()
+
+  const nowYear = computed(() => genTimeFormat(new Date(), "yyyy"))
+
+  const className = computed(() => {
+    switch (envData().VITE_APP_MODE) {
+      case ENV_MODE_ENUM.ADMIN:
+        return "adminWrapper"
+      case ENV_MODE_ENUM.GENERAL_AGENT:
+        return "generalAgentWrapper"
+      case ENV_MODE_ENUM.AGENT:
+        return "agentWrapper"
+      default:
+        return "unknownWrapper"
+    }
+  })
+
+  const agentIdRef = ref()
+  const accountRef = ref()
+  const passwordRef = ref()
+  const recaptchaRef = ref()
+
+  const { envData } = useEnv()
+
+  const formData = reactive({
+    agentId: "",
+    account: "",
+    password: "",
+    recaptcha: ""
+  })
+
+  const { loginLogoImg } = useImage()
+
+  const loading = ref(false)
+
+  const onSubmit = async () => {
+    // const userInfoStore = useUserInfoStore()
+    // let { userInfo } = storeToRefs(store)
+    agentIdRef.value.validate()
+    accountRef.value.validate()
+    passwordRef.value.validate()
+    recaptchaRef.value.validate()
+
+    if (
+      agentIdRef.value.hasError ||
+      accountRef.value.hasError ||
+      passwordRef.value.hasError ||
+      recaptchaRef.value.hasError
+    ) {
+      return $q.notify({
+        color: "red-5",
+        textColor: "white",
+        icon: "warning",
+        message: "驗證有誤",
+        position: "top"
+      })
+    }
+
+    loading.value = true
+    sessionStorage.setItem("token", "asd")
+    sessionStorage.setItem("account", formData.account)
+    loading.value = false
+
+    router.push({ name: "Home" })
+    // 登入後帶入的使用者基本資料, 先塞假資料
+    // updatedUserInfo({
+    //   username: '代理帳號',
+    //   account: 'Blues',
+    //   token: '',
+    //   userId: 12,
+    //   menuList: []
+    // })
+  }
+
+  const onReset = () => {
+    formData.agentId = ""
+    formData.account = ""
+    formData.password = ""
+    formData.recaptch = ""
+
+    agentIdRef.value.resetValidation()
+    accountRef.value.resetValidation()
+    passwordRef.value.resetValidation()
+    recaptchaRef.value.resetValidation()
+  }
+
+  onMounted(() => {})
+</script>
+
+<style lang="scss" scoped>
+  @import "@/css/login.scss";
+</style>

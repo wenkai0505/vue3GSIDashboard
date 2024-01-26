@@ -5,14 +5,25 @@ import { reactive } from "vue"
 interface stateType {
   [key: string]: any
   version: string
-  mode: string
+  mode: ENV_MODE_ENUM
+}
+
+export enum ENV_MODE_ENUM {
+  /** 管理員 */
+  ADMIN = "admin",
+
+  /** 總代理 */
+  GENERAL_AGENT = "generalAgent",
+
+  /** 代理 */
+  AGENT = "agent"
 }
 
 export const useEnvInfoStore = defineStore("envInfo", () => {
   // 預設資料
   const envInfo: stateType = reactive({
     version: "1.0.0",
-    mode: "admin"
+    mode: ENV_MODE_ENUM.ADMIN
   })
 
   const updatedEnvInfo = (data: stateType, attr: any = "") => {
@@ -20,9 +31,10 @@ export const useEnvInfoStore = defineStore("envInfo", () => {
       for (const key in data) {
         envInfo[key] = data[key]
       }
-    } else {
-      envInfo[attr] = data[attr]
+      return
     }
+
+    envInfo[attr] = data[attr]
   }
 
   return { envInfo, updatedEnvInfo }
