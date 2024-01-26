@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="title-container q-mt-xs row q-col-gutter-md items-center" v-if="title">
+    <div v-if="title" class="title-container q-mt-xs row q-col-gutter-md items-center">
       <div class="text-subtitle2 text-bold">{{ title }}</div>
       <div v-if="showSelecAllNextToTitle">
         <q-radio
