@@ -14,3 +14,11 @@ export enum Enums {
 //   [Enums.Black]: "common.disable",
 //   [Enums.Normal]: "common.disable",
 // }
+
+export const I18nKeys: Record<Enums | 0, string> = {
+  /** 未定義(全部) */
+  0: "common.all",
+  [Enums.Initial]: "membership_level.initial_member",
+  [Enums.Black]: "membership_level.black_list",
+  [Enums.Normal]: "membership_level.general_member",
+}
