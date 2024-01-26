@@ -6,7 +6,7 @@
       dense
       :outlined="withOutlined"
       :borderless="withBorderless"
-      :label="$t(label)"
+      :label="label ? $t(label) : ''"
       @click="openDateTimePicker"
     >
       <template #prepend>

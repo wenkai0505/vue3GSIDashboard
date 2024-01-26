@@ -2,6 +2,7 @@ import * as Constants from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/promotion"
 import { defineStore } from "pinia"
 import type { generalPromotionListItem, GetPromotionList, I18nTab, CurrencyAmount } from "@/api/response.type"
+import { date } from "quasar"
 
 export const usePromotionStore = defineStore("promotionStore", {
   state: () => {
@@ -18,7 +19,6 @@ export const usePromotionStore = defineStore("promotionStore", {
       }
     },
     removePromotionListById(id: number) {
-      console.log("removePromotionListById", id)
       if (id) {
         this.promotionList = this.promotionList.filter((item) => item.id !== id)
       }
@@ -27,6 +27,10 @@ export const usePromotionStore = defineStore("promotionStore", {
       this.promotionList = list
     },
     initPormotionItem() {
+      const timeStamp = Date.now()
+      const today = date.formatDate(timeStamp, "YYYY-MM-DD")
+      const tomorrowTimeStamp = date.addToDate(timeStamp, { days: 1 })
+      const tomorrow = date.formatDate(tomorrowTimeStamp, "YYYY-MM-DD")
       this.promotionItem = {
         id: 0,
         event_info: {
@@ -63,8 +67,8 @@ export const usePromotionStore = defineStore("promotionStore", {
         },
         event_type: 1,
         distribution_type: 1,
-        event_start: "",
-        event_end: "",
+        event_start: today,
+        event_end: tomorrow,
         currency: [],
         active: true,
         rewardType: 1,
@@ -104,11 +108,19 @@ export const usePromotionStore = defineStore("promotionStore", {
         }
       }
     },
+    async initAddPormotionItem() {
+      await this.initPormotionItem()
+      const promotionListLength = this.promotionList.length
+      let promotionId = 1
+      if (promotionListLength > 0) {
+        promotionId = this.promotionList[promotionListLength - 1].id + 1
+      }
+      this.promotionItem.id = promotionId
+    },
     formatPromotionItem(item: generalPromotionListItem) {
       this.promotionItem = item
     },
     updatePromotionItem(item: generalPromotionListItem) {
-      console.log("item", item)
       this.promotionList = this.promotionList.map((e) => {
         if (e.id === item.id) {
           return item
@@ -116,6 +128,9 @@ export const usePromotionStore = defineStore("promotionStore", {
           return e
         }
       })
+    },
+    addPromotionList() {
+      this.promotionList.push(this.promotionItem)
     }
   },
   persist: true

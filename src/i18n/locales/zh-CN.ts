@@ -153,7 +153,17 @@ export default {
     "modify_selected_member": "已选会员异动",
     "upload_change_list": "上传异动名单",
     "add_manual_deposit": "新增人工存款",
-    "add_manual_deduction": "新增人工扣款"
+    "add_manual_deduction": "新增人工扣款",
+    "edit_tag": "编辑标签",
+    "add_tag": "新增标签",
+    "effective_time": "有效时间",
+    "edit_payment": "编辑支付",
+    "currency_and_limit_settings": "币别及限额设定",
+    "supported_currencies": "支援币别",
+    "deposit_limit": "存款限额",
+    "withdrawal_limit": "出款限额",
+    "distribute_membership_levels": "派發會員層級",
+    "open_proxy": "开放代理"
   },
   "pagination": {
     "page": "页",
@@ -226,6 +236,8 @@ export default {
     "operation_report": "操作日志",
     "private_remark": "内部备注",
     "member_withdrawal_settings": "取款设定",
+    "agent_member_management": "会员代理",
+    "agent_member_commission_setting": "代理佣金设定",
     "system_settings": "系统设定",
     "template_settings": "版型设定"
   },
@@ -258,6 +270,7 @@ export default {
     "batch_open": "批次开启",
     "batch_close": "批次关闭",
     "select_all": "全选",
+    "cancel_all": "全取消",
     "back_page": "回上一页",
     "cancel": "取消",
     "check": "确认",
@@ -279,7 +292,14 @@ export default {
     "withdraw_deposit_setting": "存款、出款方式设置",
     "add_new_member": "新增会员帐号",
     "member_tag": "会员标签",
-    "finish": "完成"
+    "finish": "完成",
+    "add_commission_group": "新增佣金群组",
+    "distribution_blocking_membership": "派发， 阻挡会员等级",
+    "available_currency": "可开币别",
+    "add_promotion": "新增活动",
+    "block_tag_member_level": "阻挡派发标签、绑定会员层级",
+    "currency_deposit_method": "可开币别、入款方式",
+    "amount_setting": "金额设定"
   },
   "step_tip": {
     "input_level_info": "设定层级基本资料",
@@ -287,7 +307,11 @@ export default {
     "choose_withdraw_deposit_way": "选择此层级可使用的出入款方式",
     "member_information_settings": "会员基本资讯设置",
     "check_the_membership_tab": "勾选会员标签",
-    "added_successfully": "做得好!新增成功!"
+    "added_successfully": "做得好!新增成功!",
+    "set_promotion_info": "设定会员端显示内容及优惠基本设置",
+    "set_block_tag_member_level": "设定要禁止派发的标签及可参加活动的层级",
+    "set_currency_deposit_method": "设定那些金流支付可使用此活动",
+    "set_amount_setting": "设定优惠奖金的相关门槛"
   },
   "step_input_tip": {
     "account": "请输入ID,小写英数4字内",
@@ -578,7 +602,8 @@ export default {
     "deposits": "存入金额",
     "operating_status": "营运状态",
     "check_status": "检查状况",
-    "direction": "说明"
+    "direction": "说明",
+    "tag_category": "标签类别"
   },
   "message": {
     "success": "成功",
@@ -709,7 +734,14 @@ export default {
     "calculated_based_on_magnification": "依倍率计算",
     "magnification": "倍率",
     "upper_limit": "上限",
-    "max_input_placeholder": "空白=无上限"
+    "max_input_placeholder": "空白=无上限",
+    "edit_commission_group": "编辑佣金群组",
+    "single_settlement_distribution_limit": "单次结算派发上限",
+    "distribution_threshold": "派發门槛（有效投注）",
+    "commission_ratio_setting": "佣金比例設定",
+    "import_settings": "汇入设定",
+    "download_sample_file": "下載範例檔案",
+    "import": "汇入"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

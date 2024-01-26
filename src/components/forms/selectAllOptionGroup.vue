@@ -1,16 +1,26 @@
 <template>
   <div>
-    <div class="title-container q-mt-md row q-col-gutter-md items-center" v-if="title">
+    <div class="title-container q-mt-xs row q-col-gutter-md items-center" v-if="title">
       <div class="text-subtitle2 text-bold">{{ title }}</div>
-      <!-- TODO: 調整成radio -->
-      <q-checkbox
-        v-if="showSelecAllNextToTitle"
-        v-model="selectAll"
-        :label="checkboxLabel"
-        @update:model-value="toggleSelectAll"
-      />
+      <div v-if="showSelecAllNextToTitle">
+        <q-radio
+          v-model="selectAllRadio"
+          val="true"
+          :label="$t('btn.select_all')"
+          size="lg"
+          @update:model-value="toggleSelectAllRadio"
+        />
+        <q-radio
+          v-model="selectAllRadio"
+          val="false"
+          :label="$t('btn.cancel_all')"
+          size="lg"
+          class="q-ml-md"
+          @update:model-value="toggleSelectAllRadio"
+        />
+      </div>
     </div>
-    <div class="q-mt-md">
+    <div class="q-mt-sm">
       <q-checkbox
         v-if="!hideSelectAll"
         v-model="selectAll"
@@ -77,6 +87,7 @@
   const { parentValue, groupOptions, selectAllLabel } = toRefs(props)
   const groupValue = ref(parentValue.value)
   const selectAll = ref(false)
+  const selectAllRadio = ref("")
 
   const { t } = useI18n()
   const checkboxLabel = computed(() => {
@@ -89,6 +100,13 @@
 
   const toggleSelectAll = (value: boolean) => {
     if (value) {
+      groupValue.value = groupOptions.value?.map((e) => e.value) as Array<any>
+    } else {
+      groupValue.value = []
+    }
+  }
+  const toggleSelectAllRadio = (value: string) => {
+    if (value === "true") {
       groupValue.value = groupOptions.value?.map((e) => e.value) as Array<any>
     } else {
       groupValue.value = []
@@ -107,8 +125,13 @@
     const hasAllOptions = groupOptions.value?.every((e) => groupValue.value.includes(e.value))
     if (hasAllOptions) {
       selectAll.value = true
+      selectAllRadio.value = "true"
     } else {
       selectAll.value = false
+      selectAllRadio.value = ""
+    }
+    if (groupValue.value.length === 0) {
+      selectAllRadio.value = "false"
     }
   })
 </script>
@@ -116,6 +139,7 @@
 <style lang="scss" scoped>
   @import "../../css/_variable.sass";
   ::v-deep(.button-style) {
+    margin-top: 10px;
     .q-checkbox__inner {
       display: none;
     }

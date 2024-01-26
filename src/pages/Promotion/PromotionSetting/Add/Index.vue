@@ -1,19 +1,34 @@
 <template>
   <SubPage action-label-i18n-key="btn.add" />
-
   <q-card class="q-pa-md no-shadow bg-transparent addWrapper">
-    <q-card-section>
-      <StepperComp :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
+    <q-card-section class="add-container">
+      <StepperComp
+        v-if="store.promotionItem.event_type !== EVENT_TYPE.Enums.CustomizeBonus"
+        :step-labels-i18n-key="stepLabelsI18nKey"
+        :step-tips-i18n-key="stepTipsI18nKey"
+      >
         <template #step1>
           <Step1Comp />
         </template>
-
-        <template #step2>
+        <template v-slot="step2">
           <Step2Comp />
         </template>
-
         <template #step3>
           <Step3Comp />
+        </template>
+        <template #step4>
+          <Step4Comp />
+        </template>
+        <template #step5>
+          <Step5Comp />
+        </template>
+      </StepperComp>
+      <StepperComp v-else :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
+        <template #step1>
+          <Step1Comp />
+        </template>
+        <template #step2>
+          <Step5Comp />
         </template>
       </StepperComp>
     </q-card-section>
@@ -21,26 +36,59 @@
 </template>
 
 <script lang="ts" setup>
+  import { onMounted, computed } from "vue"
+  import { usePromotionStore } from "@/stores"
+  import { EVENT_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
   import StepperComp from "@/components/stepper/Index.vue"
   import Step1Comp from "./Step1.vue"
   import Step2Comp from "./Step2.vue"
   import Step3Comp from "./Step3.vue"
+  import Step4Comp from "./Step4.vue"
+  import Step5Comp from "./Step5.vue"
 
+  const store = usePromotionStore()
+
+  // computed 區分event type
   // 步驟標頭
-  const stepLabelsI18nKey = ["step_label.add_new_member1", "step_label.member_tag", "step_label.finish"]
-
+  const stepLabelsI18nKey = computed(() => {
+    if (EVENT_TYPE.Enums.DepositBonus) {
+      return [
+        "step_label.add_promotion",
+        "step_label.block_tag_member_level",
+        "step_label.currency_deposit_method",
+        "step_label.amount_setting",
+        "step_label.finish"
+      ]
+    } else {
+      return ["step_label.add_promotion", "step_label.finish"]
+    }
+  })
   // 步驟概述
-  const stepTipsI18nKey = [
-    "step_tip.member_information_settings12",
-    "step_tip.check_the_membership_tab",
-    "step_tip.added_successfully"
-  ]
+  const stepTipsI18nKey = computed(() => {
+    if (EVENT_TYPE.Enums.DepositBonus) {
+      return [
+        "step_tip.set_promotion_info",
+        "step_tip.set_block_tag_member_level",
+        "step_tip.set_currency_deposit_method",
+        "step_tip.set_amount_setting",
+        "step_tip.added_successfully"
+      ]
+    } else {
+      return ["step_tip.set_add_promotion", "step_tip.added_successfully"]
+    }
+  })
+
+  onMounted(() => {
+    store.initAddPormotionItem()
+  })
 </script>
 
 <style lang="scss" scoped>
-  .add_card {
-    width: 570px;
-    margin: 0 auto;
+  .addWrapper {
+    .add-container {
+      margin: 0 auto;
+      width: 90%;
+    }
   }
 </style>
