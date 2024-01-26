@@ -1,4 +1,6 @@
-import { useEnvInfoStore } from "src/stores/envStore"
+import { useEnvInfoStore, ENV_MODE_ENUM } from "src/stores/envStore"
+
+export { ENV_MODE_ENUM }
 
 export function useEnv() {
   /*
@@ -8,28 +10,28 @@ export function useEnv() {
     代理: .env.generalAgent => generalAgent
   */
   const getModeEnv = () => {
-    let { envInfo } = useEnvInfoStore()
+    const { envInfo } = useEnvInfoStore()
     //console.log(import.meta.env)
     switch (envInfo.mode) {
-      case "agent":
+      case ENV_MODE_ENUM.AGENT:
         return {
           VITE_APP_TITLE: "Quasar Core",
           VITE_APP_BASE_API: "https://staging.gsimw.com/api",
-          VITE_APP_MODE: "agent",
+          VITE_APP_MODE: ENV_MODE_ENUM.AGENT,
           VITE_APP_SITE_VERSION: "0.0.0"
         }
-      case "generalAgent":
+      case ENV_MODE_ENUM.GENERAL_AGENT:
         return {
           VITE_APP_TITLE: "Quasar Core",
           VITE_APP_BASE_API: "https://staging.gsimw.com/api",
-          VITE_APP_MODE: "generalAgent",
+          VITE_APP_MODE: ENV_MODE_ENUM.GENERAL_AGENT,
           VITE_APP_SITE_VERSION: "0.0.0"
         }
-      case "admin":
+      case ENV_MODE_ENUM.ADMIN:
         return {
           VITE_APP_TITLE: "Quasar Core",
           VITE_APP_BASE_API: "https://staging.gsimw.com/api",
-          VITE_APP_MODE: "admin",
+          VITE_APP_MODE: ENV_MODE_ENUM.ADMIN,
           VITE_APP_SITE_VERSION: "0.0.0"
         }
 
@@ -37,7 +39,7 @@ export function useEnv() {
         return {
           VITE_APP_TITLE: "Quasar Core",
           VITE_APP_BASE_API: "https://localhost:8080/api",
-          VITE_APP_MODE: "admin",
+          VITE_APP_MODE: ENV_MODE_ENUM.ADMIN,
           VITE_APP_SITE_VERSION: "0.0.0"
         }
     }

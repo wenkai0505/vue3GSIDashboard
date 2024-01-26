@@ -1,120 +1,25 @@
 <template>
   <q-layout>
     <q-page-container>
-      <q-page class="flex bg-image flex-center">
-        <q-card :style="$q.screen.lt.sm ? { width: '80%' } : { width: '30%' }">
-          <!-- <q-card-section>
-            <q-avatar size="103px" class="absolute-center shadow-10">
-              <img src="https://cdn.quasar.dev/img/avatar.png" />
-            </q-avatar>
-          </q-card-section> -->
-          <q-card-section>
-            <div class="text-center q-pt-lg">
-              <div class="col text-h6 ellipsis">GSI 後台管理系統</div>
-            </div>
-          </q-card-section>
-          <q-card-section>
-            <q-form class="q-gutter-md" @submit.prevent.stop="onSubmit" @reset="onReset">
-              <q-input
-                ref="usernameRef"
-                v-model="loginData.username"
-                filled
-                label="帳號"
-                lazy-rules
-                :rules="[(val) => !!val || '不得為空']"
-              />
-
-              <q-input
-                ref="passwordRef"
-                v-model="loginData.password"
-                type="password"
-                filled
-                label="密碼"
-                lazy-rules
-                :rules="[(val) => !!val || '不得為空']"
-              />
-              <q-toggle v-model="accept" label="機器人驗證" />
-              <div>
-                <q-btn label="登入" type="submit" color="primary" :disable="!accept" :loading="loading" />
-                <q-btn label="取消" type="reset" color="primary" flat class="q-ml-sm" />
-              </div>
-            </q-form>
-          </q-card-section>
-        </q-card>
-      </q-page>
+      <component :is="loginPage" />
     </q-page-container>
   </q-layout>
 </template>
 
-<script>
-  import { defineComponent, ref, reactive } from "vue"
-  // import { login } from '../api/login.ts';
-  import { useQuasar } from "quasar"
-  // import { useUserInfoStore } from 'stores/userInfoStore';
-  // import { useRouterStore } from 'stores/routerStore';
-  import { useRouter } from "vue-router"
+<script lang="ts" setup>
+  import { defineAsyncComponent, computed } from "vue"
+  import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
+  const { envData } = useEnv()
 
-  export default defineComponent({
-    name: "LoginPage",
-    setup() {
-      const $q = useQuasar()
-      let accept = ref(false)
-      const usernameRef = ref(null)
-      const passwordRef = ref(null)
-
-      const router = useRouter()
-      const loading = ref(false)
-      const loginData = reactive({
-        agent_code: "admin",
-        username: "",
-        password: ""
-      })
-      const onSubmit = async () => {
-        // const userInfoStore = useUserInfoStore()
-        // let { userInfo } = storeToRefs(store)
-        usernameRef.value.validate()
-        passwordRef.value.validate()
-
-        if (usernameRef.value.hasError || passwordRef.value.hasError) {
-          return $q.notify({
-            color: "red-5",
-            textColor: "white",
-            icon: "warning",
-            message: "驗證有誤"
-          })
-        }
-        loading.value = true
-        sessionStorage.setItem("token", "asd")
-        sessionStorage.setItem("username", loginData.username)
-        loading.value = false
-        router.push({ name: "Home" })
-        // 登入後帶入的使用者基本資料, 先塞假資料
-        // updatedUserInfo({
-        //   username: '代理帳號',
-        //   account: 'Blues',
-        //   token: '',
-        //   userId: 12,
-        //   menuList: []
-        // })
-      }
-
-      const onReset = () => {
-        loginData.username = null
-        loginData.password = null
-
-        usernameRef.value.resetValidation()
-        passwordRef.value.resetValidation()
-      }
-
-      return {
-        accept,
-        usernameRef,
-        passwordRef,
-        onSubmit,
-        onReset,
-        loading,
-        loginData
-      }
+  const envMode = computed(() => envData().VITE_APP_MODE)
+  const loginPage = computed(() => {
+    switch (envMode.value) {
+      case ENV_MODE_ENUM.ADMIN:
+        return defineAsyncComponent(() => import("./Login/Admin.vue"))
+      case ENV_MODE_ENUM.GENERAL_AGENT:
+        return defineAsyncComponent(() => import("./Login/GeneralAgent.vue"))
+      default:
+        return defineAsyncComponent(() => import("./Login/Agent.vue"))
     }
   })
 </script>
