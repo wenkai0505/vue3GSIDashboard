@@ -25,7 +25,7 @@
     </q-card-section>
     <!-- 標頭 -->
     <q-card-section v-if="!!slots['title']">
-      <slot name="title" />
+      <slot name="title"></slot>
     </q-card-section>
     <q-separator class="q-my-md" />
     <!-- 前端資訊tabs -->
@@ -33,7 +33,7 @@
       <div class="row tab-container">
         <div class="col-6">
           <q-tabs v-model="selectTab">
-            <q-tab v-for="item in languageTabs" :key="item" :name="item" :label="$t(`common.${item}`)"></q-tab>
+            <q-tab v-for="item in languageTabs" :key="item" :name="item" :label="$t(`common.${item}`)" />
           </q-tabs>
         </div>
 
@@ -77,7 +77,7 @@
             <div class="col-6">
               <div>{{ $t("edit_form.detailed_description_page") }}</div>
               <div>
-                <Editor :modelValue="form.event_info[item].description" @update:modelValue="handelEditor" />
+                <Editor :model-value="form.event_info[item].description" @update:model-value="handelEditor" />
               </div>
             </div>
           </div>
@@ -120,7 +120,7 @@
           />
         </div>
         <!-- 前端顯示 - 存款優惠 -->
-        <div class="col-2" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
+        <div v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
           <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
           <q-btn-toggle
             v-model="form.frentEndDisplay"
@@ -143,12 +143,12 @@
             label=""
             :date-time-model="dateTimeSelector"
             :on-update-date-time="onUpdateDateTime"
-            :withOutlined="false"
-            :withBorderless="true"
+            :with-outlined="false"
+            :with-borderless="true"
           />
         </div>
         <!-- 優惠次數 -->
-        <div class="col-4" v-if="form.event_type === EVENT_TYPE.Enums.DepositBonus">
+        <div v-if="form.event_type === EVENT_TYPE.Enums.DepositBonus" class="col-4">
           <div class="q-pb-xs">{{ $t("promo_time.promo_time_title") }}</div>
           <q-select
             v-model="form.promoTime"
@@ -163,7 +163,7 @@
           />
         </div>
         <!-- 前端顯示 - 自訂優惠 -->
-        <div class="col-2" v-if="form.event_type === EVENT_TYPE.Enums.CustomizeBonus">
+        <div v-if="form.event_type === EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
           <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
           <q-btn-toggle
             v-model="form.frentEndDisplay"
@@ -177,7 +177,7 @@
           />
         </div>
         <!-- 派發方式 -->
-        <div class="col-2" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
+        <div v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
           <div>{{ $t("query_params.distribution_type") }}</div>
           <div class="q-pt-sm">
             <q-radio v-model="form.distribution_type" :val="1" :label="$t('reward_type.auto')" />
@@ -186,7 +186,7 @@
         </div>
 
         <!-- 稽核倍數 -->
-        <div class="col-2" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
+        <div v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
           <div>{{ $t("edit_form.audit_multiple") }}</div>
           <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
             <q-btn size="md" square flat @click="form.auditMultiple -= auditMultipleStep">-</q-btn>

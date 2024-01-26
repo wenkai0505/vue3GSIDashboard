@@ -1,8 +1,8 @@
 <template>
-  <q-card-section class="q-pb-xs" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
+  <q-card-section v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus" class="q-pb-xs">
     <!-- 可開幣別 -->
     <SelectAllOptionGroup
-      :parentValue="form.currency"
+      :parent-value="form.currency"
       :group-options="currencyTags"
       @update:parentValue="handelCurrencyTags"
       :selectAllLabel="'All'"
