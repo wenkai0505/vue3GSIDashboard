@@ -1,4 +1,5 @@
 import { STATISTICS } from "@/utils/constants"
+import { ENV_MODE_ENUM } from "src/hook/useEnv"
 
 export function useImage() {
   const statisticsImg = (label: STATISTICS.Enums) => {
@@ -18,8 +19,22 @@ export function useImage() {
 
   const logoImg = () => new URL(`../assets/logo.gif`, import.meta.url).href
 
+  const loginLogoImg = (mode: ENV_MODE_ENUM) => {
+    switch (mode) {
+      case ENV_MODE_ENUM.ADMIN:
+        return new URL(`../assets/images/login/admin-logo.png`, import.meta.url).href
+      case ENV_MODE_ENUM.GENERAL_AGENT:
+        return new URL(`../assets/images/login/general-agent-logo.png`, import.meta.url).href
+      case ENV_MODE_ENUM.AGENT:
+        return new URL(`../assets/images/login/agent-logo.png`, import.meta.url).href
+      default:
+        return ""
+    }
+  }
+
   return {
     statisticsImg,
-    logoImg
+    logoImg,
+    loginLogoImg
   }
 }

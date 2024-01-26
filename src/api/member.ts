@@ -548,6 +548,64 @@ export const getMemberTagList = async (params: Request.GetMemberTagList) => {
   return await fakeRes
 }
 
+export const getMemberTagDetail = async (params: Request.GetMemberDetail) => {
+  const { id } = params
+
+  const fakeList: Response.GetMemberTagList = [
+    {
+      id: 1,
+      member_tag_type: MEMBER_TAG_TYPE.Enums.Deposit,
+      name: "禁止入款",
+      status: STATUS.Enums.Enable,
+      remark: "系統預設"
+    },
+    {
+      id: 2,
+      member_tag_type: MEMBER_TAG_TYPE.Enums.Withdraw,
+      name: "禁止出款",
+      status: STATUS.Enums.Disable,
+      remark: "系統預設"
+    },
+    {
+      id: 3,
+      member_tag_type: MEMBER_TAG_TYPE.Enums.Promotion,
+      name: "禁止派發優惠",
+      status: STATUS.Enums.Enable,
+      remark: "系統預設"
+    },
+    {
+      id: 4,
+      member_tag_type: MEMBER_TAG_TYPE.Enums.Betting,
+      name: "疑似惡意玩家",
+      status: STATUS.Enums.Enable,
+      remark: "系統預設"
+    },
+    {
+      id: 5,
+      member_tag_type: MEMBER_TAG_TYPE.Enums.Other,
+      name: "自訂內容",
+      status: STATUS.Enums.Disable,
+      remark: "自訂內容"
+    },
+    {
+      id: 6,
+      member_tag_type: MEMBER_TAG_TYPE.Enums.Other,
+      name: "自訂內容",
+      status: STATUS.Enums.Enable,
+      remark: "自訂內容"
+    }
+  ]
+  const selectItem = fakeList.filter((item) => item.id === id)
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberTagList> = {
+    code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
+    message: selectItem.length ? "" : "member not exist",
+    data: selectItem.length ? selectItem : undefined
+  }
+
+  return await fakeRes
+}
+
 export const getMemberDetail = async (params: Request.GetMemberDetail) => {
   const { id } = params
 

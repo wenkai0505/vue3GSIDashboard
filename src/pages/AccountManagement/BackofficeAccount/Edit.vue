@@ -14,7 +14,13 @@
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
             <div class="col-6">
-              <q-input v-model="form.account" outlined readonly stack-label :label="$t('table_header.account')" />
+              <q-input
+                v-model="form.member_account"
+                outlined
+                readonly
+                stack-label
+                :label="$t('table_header.account')"
+              />
             </div>
             <div class="col-6">
               <q-input
@@ -145,18 +151,18 @@
           <div class="row q-col-gutter-md">
             <div class="col-4 p_select">
               <span>{{ $t("query_params.permission_level") }}</span>
-              <q-select outlined v-model="form.permission_content" :options="dropdownData.permissionLevelList" />
+              <q-select v-model="form.permission_content" outlined :options="dropdownData.permissionLevelList" />
             </div>
           </div>
         </q-card-section>
 
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
-            <div class="col-6" v-for="(item, index) in form.permission_list" :key="index">
+            <div v-for="(item, index) in form.permission_list" :key="index" class="col-6">
               <div class="custom-box-label">{{ $t("menu." + item.main) }}</div>
 
               <div class="flex-column">
-                <div class="custom-box" v-for="(menu, menuIndex) in item.menus" :key="menuIndex">
+                <div v-for="(menu, menuIndex) in item.menus" :key="menuIndex" class="custom-box">
                   {{ $t("menu." + menu.name) }}
                   <div class="custom-edit">
                     <q-checkbox v-model="menu.edit" :label="$t('common.edit')" color="main-color" />
@@ -280,7 +286,7 @@
         if (!isSuccess.value) {
           goBack()
         }
-        form.account = tableData.value.account
+        form.member_account = tableData.value.member_account
         form.name = tableData.value.name
         form.update_time = tableData.value.update_time
         form.permission_level = tableData.value.permission_level

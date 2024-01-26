@@ -274,13 +274,38 @@ export const routes = [
           },
           {
             path: "/MemberManagement/Tag",
-            name: "MemberTag",
             component: () => import("pages/MemberManagement/MemberTag/Index.vue"),
             meta: {
               breadcrumb: [{ name: "會員標籤管理", i18nKey: "menu.member_tag_management", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "MemberTagList",
+                component: () => import("pages/MemberManagement/MemberTag/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "MemberTagListEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/MemberManagement/MemberTag/Edit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "Add",
+                name: "MemberTagListAdd",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/MemberManagement/MemberTag/Add.vue")
+                },
+                meta: {}
+              }
+            ]
           }
         ]
       },
@@ -334,7 +359,7 @@ export const routes = [
       },
       {
         path: "/CommissionManagement",
-        redirect: "/CommissionManagement/CommissionSetup",
+        redirect: "/CommissionManagement/CommissionSetting",
         meta: {
           breadcrumb: [{ name: "佣金管理", i18nKey: "menu.commission_management", link: "/" }],
           icon: "money management",
@@ -342,25 +367,44 @@ export const routes = [
         },
         children: [
           {
-            path: "/CommissionManagement/CommissionSetup",
-            component: () => import("pages/CommissionManagement/CommissionDetail.vue"),
+            path: "/CommissionManagement/CommissionSetting",
+            component: () => import("pages/CommissionManagement/CommissionSetting/Index.vue"),
             meta: {
               breadcrumb: [{ name: "佣金設定", i18nKey: "menu.commission_setup", link: "/" }],
-              icon: "money",
+              icon: "insert_chart",
               menuShow: ["agent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "CommissionSettingList",
+                component: () => import("pages/CommissionManagement/CommissionSetting/List.vue"),
+                meta: {}
+              },
+              {
+                path: "CommissionSettingAdd",
+                name: "CommissionSettingAdd",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/CommissionManagement/CommissionSetting/Edit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "CommissionSettingEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/CommissionManagement/CommissionSetting/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
           },
-          {
-            path: "/CommissionManagement/CommissionDetail",
-            component: () => import("pages/CommissionManagement/CommissionDetail.vue"),
-            meta: {
-              breadcrumb: [{ name: "佣金明細", i18nKey: "menu.commission_detail", link: "/" }],
-              icon: "money",
-              menuShow: ["agent"]
-            }
-          }
+
         ]
       },
+
       {
         path: "/Promotion",
         redirect: "/Promotion/Setting",
@@ -651,7 +695,7 @@ export const routes = [
             path: "/CashFlow/List/",
             component: () => import("pages/CashFlow/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "總代管理", i18nKey: "menu.general_agency_management", link: "/" }],
+              breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/" }],
               icon: "insert_chart",
               menuShow: ["admin"]
             },
@@ -870,6 +914,24 @@ export const routes = [
       //       { name: '行事曆', link: '/Calendar' },
       //     ],
       //   },
+      // },
+      // {
+      //   path: "/CashFlow",
+      //   component: () => import("pages/CashFlow/CashFlow.vue"),
+      //   meta: {
+      //     breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
+      //     icon: "money",
+      //     menuShow: ["admin", "agent", "generalAgent"]
+      //   }
+      // },
+      // {
+      //   path: "/Announcement",
+      //   component: () => import("pages/Announcement/index.vue"),
+      //   meta: {
+      //     breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/Announcement" }],
+      //     icon: "announcement",
+      //     menuShow: ["admin", "generalAgent"]
+      //   }
       // },
       {
         path: "/MessageCenter",

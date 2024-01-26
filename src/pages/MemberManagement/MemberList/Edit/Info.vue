@@ -138,7 +138,7 @@
             />
           </div>
           <div class="col-3">
-            <q-input v-model="formatBirthDay" filled>
+            <q-input v-model="formatBirthDay" outlined stack-label>
               <template #prepend>
                 <q-icon name="event" class="cursor-pointer">
                   <q-popup-proxy cover transition-show="scale" transition-hide="scale">
@@ -187,7 +187,7 @@
               </template>
             </q-input>
 
-            <q-btn outline color="main-color" style="height: 40px">
+            <q-btn outline color="main-color" style="height: 54px">
               {{ $t("btn.lift") }}
             </q-btn>
           </div>
@@ -206,7 +206,7 @@
               </template>
             </q-input>
 
-            <q-btn outline color="main-color" style="height: 40px">
+            <q-btn outline color="main-color" style="height: 54px">
               {{ $t("btn.verify") }}
             </q-btn>
           </div>
@@ -609,10 +609,10 @@
 
 <style lang="scss" scoped>
   @import "@/css/subPage.scss";
-  ::v-deep(.q-textarea .q-field__control) {
+  /*::v-deep(.q-textarea .q-field__control) {
     height: 56px;
   }
-  ::v-deep(.q-select .q-field__control) {
+    ::v-deep(.q-select .q-field__control) {
     min-height: auto;
   }
   ::v-deep(.q-field--auto-height.q-field--labeled .q-field__control-container) {
@@ -621,7 +621,7 @@
 
   ::v-deep(.q-field__marginal) {
     height: auto;
-  }
+  }*/
   .bg-transparent {
     box-shadow: none;
     background-color: transparent;

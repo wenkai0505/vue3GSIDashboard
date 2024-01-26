@@ -294,7 +294,7 @@ export type GetMasterAgentBetReportList = masterAgentBetReportItem[]
 
 export type adminAccountItem = {
   id: number
-  account: string
+  member_account: string
   name: string
   update_time: number
   permission_level: string
@@ -302,6 +302,11 @@ export type adminAccountItem = {
   enable_or_disable: number
   status: number
   actions: number
+  phone: string
+  email: string
+  password: string
+  remark: string
+  verify_binding: number
 }
 
 export type GetAdminAccount = adminAccountItem[]
@@ -749,3 +754,12 @@ export type MemberLevelDetail = {
 }
 
 export type GetMemberLevelDetail = MemberLevelDetail
+
+export type singleCashFlowItem = {
+  id: number
+  agent_id: string
+  agent_account: string
+  agent_name: string
+  contact_person: string
+}
+export type GetSingleCashFlowList = singleCashFlowItem[]

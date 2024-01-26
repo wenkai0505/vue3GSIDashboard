@@ -3,7 +3,7 @@ import * as Response from "@/api/response.type"
 export const AdminAccountList: Response.GetAdminAccount = [
   {
     id: 1,
-    account: "admin1",
+    member_account: "admin1",
     name: "測試員",
     update_time: 1685548800000,
     permission_level: "Admin",
@@ -19,7 +19,7 @@ export const AdminAccountList: Response.GetAdminAccount = [
   },
   {
     id: 2,
-    account: "admin2",
+    member_account: "admin2",
     name: "sam",
     update_time: 1685548800000,
     permission_level: "Admin",
@@ -35,7 +35,7 @@ export const AdminAccountList: Response.GetAdminAccount = [
   },
   {
     id: 3,
-    account: "admin3",
+    member_account: "admin3",
     name: "Eric",
     update_time: 1685548800000,
     permission_level: "Admin",
@@ -51,7 +51,7 @@ export const AdminAccountList: Response.GetAdminAccount = [
   },
   {
     id: 4,
-    account: "admin4",
+    member_account: "admin4",
     name: "mary",
     update_time: 1685548800000,
     permission_level: "Admin",
@@ -67,7 +67,7 @@ export const AdminAccountList: Response.GetAdminAccount = [
   },
   {
     id: 5,
-    account: "admin5",
+    member_account: "admin5",
     name: "tom",
     update_time: 1685548800000,
     permission_level: "Admin",
@@ -83,7 +83,7 @@ export const AdminAccountList: Response.GetAdminAccount = [
   },
   {
     id: 6,
-    account: "admin6",
+    member_account: "admin6",
     name: "brian",
     update_time: 1685548800000,
     permission_level: "Admin",

@@ -8,12 +8,12 @@
             <q-icon class="q-ml-xs" size="xs" name="file_upload" />
           </q-btn>
 
-          <q-btn outline color="amber-9" class="q-ml-md" @click="onDeposit">
+          <q-btn outline color="amber-9" class="q-ml-md" @click="onAdd('deposit')">
             {{ $t("btn.manual_deposit") }}
             <q-icon class="q-ml-xs" size="xs" name="savings" />
           </q-btn>
 
-          <q-btn outline color="pink-6" class="q-ml-md" @click="onWithdraw">
+          <q-btn outline color="pink-6" class="q-ml-md" @click="onAdd('Withdraw')">
             {{ $t("btn.manual_withdraw") }}
             <q-icon class="q-ml-xs" size="xs" name="money_off" />
           </q-btn>
@@ -107,7 +107,6 @@
           <q-select
             v-model="dialogData.edit.member_account"
             :options="['Jack001', 'mick01', 'andy001', 'ccaaf001']"
-            dense
             emit-value
             :label="`* ${$t('query_params.member_account')}`"
             map-options
@@ -152,7 +151,6 @@
           <q-select
             v-model="dialogData.edit.currency"
             :options="dropdownData.currencyList"
-            dense
             emit-value
             :label="`* ${$t('common.currency')}`"
             map-options
@@ -186,7 +184,6 @@
           <q-select
             v-model="dialogData.edit.promotion"
             :options="promotionDropdownList"
-            dense
             emit-value
             :label="`* ${$t('common.matching_offer')}`"
             map-options
@@ -228,7 +225,130 @@
                 <q-td key="audit" :props="props"> {{ props.row.audit }} </q-td>
               </q-tr>
             </template>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <q-tr :props="props">
+                <q-td v-for="col in dialogModifyColumn" :key="col.name">
+                  <!-- 檢查是否是要加總的列 -->
+                  {{ isTotalColumn(col.name) ? sumTotal(col.name) : $t("common.total") }}
+                </q-td>
+              </q-tr>
+            </template>
           </q-table>
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
+
+  <!-- 新增彈窗 -->
+  <dialog-comp v-model="addDialog" :configs="dialogConfigs.add">
+    <template #mainContent>
+      <div class="row q-col-gutter-md">
+        <div class="col-12 q-mb-sm">
+          <div v-if="dialogData.add.type === 'deposit'" class="q-pb-md q-pt-md">{{ $t("btn.manual_deposit") }}</div>
+          <div v-else class="q-pb-md q-pt-md">{{ $t("btn.manual_withdraw") }}</div>
+          <q-card-section style="padding: 0">
+            <q-separator />
+          </q-card-section>
+        </div>
+        <!--會員帳號-->
+        <div class="col-12">
+          <q-select
+            v-model="dialogData.add.member_account"
+            :options="['Jack001', 'mick01', 'andy001', 'ccaaf001']"
+            emit-value
+            :label="`* ${$t('query_params.member_account')}`"
+            map-options
+            outlined
+          />
+        </div>
+
+        <div class="col-12">
+          <q-table
+            square
+            hide-pagination
+            :rows="dialogAccountData"
+            :columns="dialogAccountColumn"
+            row-key="order_number"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <!-- 會員層級 -->
+                <q-td key="member_level" :props="props"> VIP {{ props.row.member_level }} </q-td>
+                <!-- 啟/停用 -->
+                <q-td key="enable_or_disable" :props="props">
+                  <span v-if="props.row.enable_or_disable == 0">{{ $t("common.enable") }}</span>
+                  <span v-else>{{ $t("common.disable") }}</span>
+                </q-td>
+                <!--會員標籤-->
+                <q-td key="member_tag" :props="props">
+                  <div class="q-pt-md">
+                    <p v-if="props.row.member_tag[0] !== 0" class="color_blue">{{ $t("common.deposit_prohibited") }}</p>
+                    <p v-if="props.row.member_tag[1] !== 0" class="color_blue">
+                      {{ $t("common.withdrawal_prohibite") }}
+                    </p>
+                    <p v-if="props.row.member_tag[2] !== 0" class="color_blue">{{ $t("common.receiving_offers") }}</p>
+                  </div>
+                </q-td>
+              </q-tr>
+            </template>
+          </q-table>
+        </div>
+        <!-- 幣別 -->
+        <div class="col-12">
+          <q-select
+            v-model="dialogData.add.currency"
+            :options="dropdownData.currencyList"
+            emit-value
+            :label="`* ${$t('common.currency')}`"
+            map-options
+            outlined
+          />
+        </div>
+
+        <!-- 異動原因 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.add.modify_reason"
+            type="text"
+            class=""
+            outlined
+            :label="`* ${$t('table_header.modify_reason')}`"
+          />
+        </div>
+        <!-- 異動金額 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.add.modify_amount"
+            type="text"
+            class=""
+            outlined
+            :label="`* ${$t('table_header.modify_amount')}`"
+          />
+        </div>
+
+        <!--活動-->
+        <!-- <div class="col-12">
+          <q-select
+            v-model="dialogData.add.promotion"
+            :options="promotionDropdownList"
+            dense
+            emit-value
+            :label="`* ${$t('common.matching_offer')}`"
+            map-options
+            outlined
+          />
+        </div>-->
+        <!-- 備註 -->
+        <div class="col-12">
+          <q-input
+            v-model.trim="dialogData.add.remark"
+            type="text"
+            class=""
+            outlined
+            :label="`${$t('table_header.remark')}`"
+          />
         </div>
       </div>
     </template>
@@ -250,7 +370,7 @@
   import type { GetMemberQuota } from "@/api/request.type"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import DialogComp from "@/components/dialogs/index.vue"
-  import type { MemberQuotaItem, EditQuota } from "@/api/response.type"
+  import type { MemberQuotaItem, EditQuota, AddQuota } from "@/api/response.type"
 
   import { getPromotionList } from "@/api/promotion"
   import type { generalPromotionListItem, I18nTab } from "@/api/response.type"
@@ -458,6 +578,12 @@
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
   }>({
+    add: {
+      dialogLabelI18nKey: "",
+      type: DialogType.ADD,
+      useActions: true,
+      submitFunction: handleAdd
+    },
     edit: {
       dialogLabelI18nKey: "",
       type: DialogType.EDIT,
@@ -465,6 +591,7 @@
       submitFunction: handleEdit
     }
   })
+
   onMounted(() => {
     dropdownData.currencyList.length = 0
     store.getCurrencyList()
@@ -478,8 +605,44 @@
     searchPromotionList()
   })
   const dialogData = reactive({
+    add: {} as AddQuota,
     edit: {} as EditQuota
   })
+  const {
+    dialog: addDialog,
+    openDialog: openAddDialog,
+    loading: addLoading,
+    openLoading: openAddLoading,
+    closeLoading: closeAddLoading
+  } = useDialog()
+
+  function onAdd(mode: string) {
+    dialogData.add.type = mode
+    dialogData.add.order_number = ""
+    dialogData.add.member_account = ""
+    dialogData.add.currency = "USD"
+    dialogData.add.modify_reason = ""
+    dialogData.add.modify_amount = 0
+    dialogData.add.promotion = 1
+    dialogData.add.remark = ""
+
+    openAddDialog()
+  }
+
+  function handleAdd() {
+    console.log(dialogData.add)
+    openAddLoading()
+
+    // call api
+    $q.notify({
+      type: "positive",
+      message: t("message.add_success"),
+      position: "top",
+      timeout: 300
+    })
+
+    closeAddLoading()
+  }
 
   const {
     dialog: editDialog,
@@ -501,6 +664,15 @@
     openEditDialog(item)
   }
 
+  const sumTotal = (columnName: string) => {
+    // 在這裡計算總和
+    return dialogModifyData.value.reduce((sum, rows: any) => sum + rows[columnName], 0)
+  }
+
+  const isTotalColumn = (columnName: string) => {
+    // 檢查是否是要加總的列
+    return ["deposits", "audit_multiple", "audit"].includes(columnName)
+  }
   function handleEdit() {
     console.log(dialogData.edit)
     openEditLoading()

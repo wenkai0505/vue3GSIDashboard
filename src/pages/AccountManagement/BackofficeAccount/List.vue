@@ -25,8 +25,8 @@
                 {{ props.row.id }}
               </q-td>
               <!--帳號-->
-              <q-td key="account" :props="props">
-                {{ props.row.account }}
+              <q-td key="member_account" :props="props">
+                {{ props.row.member_account }}
               </q-td>
               <!--名稱-->
               <q-td key="name" :props="props">
@@ -144,9 +144,9 @@
       align: "center"
     },
     {
-      name: "account",
+      name: "member_account",
       label: t("table_header.account"),
-      field: "account",
+      field: "member_account",
       sortable: false,
       align: "center"
     },

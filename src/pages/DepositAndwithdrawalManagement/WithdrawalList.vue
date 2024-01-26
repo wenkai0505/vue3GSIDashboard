@@ -21,7 +21,9 @@
                 {{ props.row.number }}
               </q-td>
               <q-td key="account" :props="props">
-                {{ props.row.account }}
+                <q-btn flat fab-mini color="blue">
+                  {{ props.row.account }}
+                </q-btn>
               </q-td>
               <q-td key="name" :props="props">
                 {{ props.row.name }}
