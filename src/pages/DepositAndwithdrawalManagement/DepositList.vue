@@ -21,7 +21,9 @@
                 {{ props.row.number }}
               </q-td>
               <q-td key="account" :props="props">
-                {{ props.row.account }}
+                <q-btn flat fab-mini color="blue">
+                  {{ props.row.account }}
+                </q-btn>
               </q-td>
               <q-td key="name" :props="props">
                 {{ props.row.name }}
@@ -30,7 +32,7 @@
                 {{ props.row.tier_when_depositing }}
               </q-td>
               <q-td key="fund_method" :props="props">
-                {{ props.row.fund_method }}
+                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.fund_method]) }}
               </q-td>
               <q-td key="payment_provider" :props="props">
                 {{ props.row.payment_provider }}
@@ -57,7 +59,7 @@
                 {{ props.row.first_deposit }}
               </q-td>
               <q-td key="save_status" :props="props">
-                {{ props.row.save_status }}
+                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.save_status]) }}
               </q-td>
               <q-td key="member_tag" :props="props">
                 {{ props.row.member_tag }}
@@ -88,35 +90,110 @@
       </template>
     </query>
   </div>
+  <!-- 設定彈窗 -->
+  <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading">
+    <template #mainContent>
+      <div class="text-grey-8 flex flex-column q-mb-md">
+        <span>說明：</span>
+        <span>1.會員端送出存款請求後，若會員有其中1個標籤，則前端會顯示無法存款，且不會對支付商發送存款請求</span>
+        <span>2.仍會產生一筆存款審核紀錄於上表中，存入狀態固定為[失敗-標籤阻擋]，以利代理查詢</span>
+        <span>
+          3.上表中，該筆紀錄的[會員標籤]為當下阻擋的標籤名稱，以防會員標籤異動後導致紀錄異常；點選後彈窗顯示阻擋標籤
+        </span>
+      </div>
+      <span>{{ $t("common.tag_choice") }}</span>
+      <div class="row q-col-gutter-md">
+        <div class="col-12">
+          <q-item>
+            <q-item-section avatar>
+              <q-checkbox v-model="form.deposit_tag" color="primary" />
+            </q-item-section>
+            <q-item-section class="text-body1 text-wrap">
+              <q-item-label>{{ $t("common.deposit_tag") }}</q-item-label>
+            </q-item-section>
+          </q-item>
+          <q-list bordered class="bg-white no-shadow text-black flex no-border">
+            <q-item v-for="tag in depositTags" :key="tag.id">
+              <q-item-section avatar>
+                <q-checkbox :id="tag.id" v-model="tag.completed" color="primary" />
+              </q-item-section>
+              <q-item-section class="text-body1 text-wrap">
+                <q-item-label>{{ tag.title }}</q-item-label>
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </div>
+        <div class="col-12">
+          <q-item>
+            <q-item-section avatar>
+              <q-checkbox v-model="form.withdraw_tag" color="primary" />
+            </q-item-section>
+            <q-item-section class="text-body1 text-wrap">
+              <q-item-label>{{ $t("common.withdraw_tag") }}</q-item-label>
+            </q-item-section>
+          </q-item>
+          <q-list bordered class="bg-white no-shadow text-black flex no-border">
+            <q-item v-for="tag in withdrawTags" :key="tag.id">
+              <q-item-section avatar>
+                <q-checkbox :id="tag.id" v-model="tag.completed" color="primary" />
+              </q-item-section>
+              <q-item-section class="text-body1 text-wrap">
+                <q-item-label>{{ tag.title }}</q-item-label>
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </div>
+        <div class="col-12">
+          <q-item>
+            <q-item-section avatar>
+              <q-checkbox v-model="form.withdraw_tag" color="primary" />
+            </q-item-section>
+            <q-item-section class="text-body1 text-wrap">
+              <q-item-label>{{ $t("common.promote_tag") }}</q-item-label>
+            </q-item-section>
+          </q-item>
+          <q-list bordered class="bg-white no-shadow text-black flex no-border">
+            <q-item v-for="tag in promoteTags" :key="tag.id">
+              <q-item-section avatar>
+                <q-checkbox :id="tag.id" v-model="tag.completed" color="primary" />
+              </q-item-section>
+              <q-item-section class="text-body1 text-wrap">
+                <q-item-label>{{ tag.title }}</q-item-label>
+              </q-item-section>
+            </q-item>
+          </q-list>
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed } from "vue"
+  import { ref, reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
+  import { QTableProps, useQuasar } from "quasar"
 
-  import { SORT_BY } from "@/utils/constants"
+  import { FUND_METHOD_TYPE, SAVE_STATUS_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { useDialog } from "@/hook/useDialog"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { getDepositAndWithdrawalList } from "@/api/depositAndwithdrawal"
   import type { GetDepositAndWithdrawalList } from "@/api/request.type"
   import type { DepositAndWithdrawalItem } from "@/api/response.type"
+  import DialogComp from "@/components/dialogs/index.vue"
 
   const { t } = useI18n()
-
+  const $q = useQuasar()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
     useMemberAccount: true,
-    useStatus: true,
-    useMemberFrozenStatus: true,
-    useMemberTag: true,
-    useRecommender: true,
-    useEmail: true,
-    useReset: true
+    useDatePicker: true,
+    useDepositNumber: true,
+    useCurrency: true
   })
 
   let { search, tableData, totalSize } = useSearch(getDepositAndWithdrawalList)
@@ -125,7 +202,11 @@
   async function onSubmit(queryForm: GetDepositAndWithdrawalList) {
     await search(queryForm)
   }
-
+  const form = reactive({
+    deposit_tag: false,
+    withdraw_tag: false,
+    promote_tag: false
+  })
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "number",
@@ -261,8 +342,42 @@
       align: "center"
     }
   ])
+  const dialogData = reactive({})
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    edit: {
+      dialogLabelI18nKey: "btn.tag_settings",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleEdit
+    }
+  })
+  const {
+    dialog: editDialog,
+    openDialog: openEditDialog,
+    loading: editLoading,
+    openLoading: openEditLoading,
+    closeLoading: closeEditLoading
+  } = useDialog()
 
-  const { isOpen } = useDialog()
+  async function onTagSetting() {
+    console.log("openEditDialog")
+    openEditDialog()
+  }
+  function handleEdit() {
+    openEditLoading()
+
+    // call api
+    $q.notify({
+      type: "positive",
+      message: t("message.edit_success"),
+      position: "top",
+      timeout: 300
+    })
+
+    closeEditLoading()
+  }
   const onAction = (row: DepositAndWithdrawalItem) => {
     console.log(row)
   }
@@ -270,7 +385,70 @@
   function onExport() {
     console.log("onExport")
   }
-  function onTagSetting() {
-    isOpen.value = true
-  }
+  const depositTags = ref([
+    {
+      id: 1,
+      completed: false,
+      title: "禁止入款"
+    },
+    {
+      id: 2,
+      completed: false,
+      title: "禁止XXX PAY入款"
+    },
+    {
+      id: 3,
+      completed: false,
+      title: "禁止GCASH入款"
+    },
+    {
+      id: 4,
+      completed: false,
+      title: "禁止Help2Pay入款"
+    }
+  ])
+  const withdrawTags = ref([
+    {
+      id: 1,
+      completed: false,
+      title: "禁止出款"
+    },
+    {
+      id: 2,
+      completed: false,
+      title: "禁止XXX PAY出款"
+    },
+    {
+      id: 3,
+      completed: false,
+      title: "禁止GCASH出款"
+    },
+    {
+      id: 4,
+      completed: false,
+      title: "禁止Help2Pay出款"
+    }
+  ])
+  const promoteTags = ref([
+    {
+      id: 1,
+      completed: false,
+      title: "禁止出款"
+    },
+    {
+      id: 2,
+      completed: false,
+      title: "禁止XXX PAY出款"
+    },
+    {
+      id: 3,
+      completed: false,
+      title: "禁止GCASH出款"
+    },
+    {
+      id: 4,
+      completed: false,
+      title: "禁止Help2Pay出款"
+    }
+  ])
 </script>

@@ -163,7 +163,13 @@ export default {
     "deposit_limit": "Deposit Limit",
     "withdrawal_limit": "Withdrawal Limit",
     "distribute_membership_levels": "Distribute membership levels",
-    "open_proxy": "Open Proxy"
+    "open_proxy": "Open Proxy",
+    "edit_event": "Edit Event",
+    "please_enter_agent_id": "Please enter agent ID",
+    "please_enter_account": "Please enter your account",
+    "please_enter_password": "Please enter password",
+    "please_enter_recaptcha": "Please enter the dynamic verification code",
+    "copy_right": "Copyright"
   },
   "pagination": {
     "page": "Page",
@@ -742,6 +748,8 @@ export default {
     "import_settings": "Import settings",
     "download_sample_file": "Download sample file",
     "import": "Import",
+    "set_by_currency": "Set by currency",
+    "set_by_category": "Set by category",
     "commission_name": "Commission Name"
   },
   "block_dispatch_tag": {
@@ -757,7 +765,8 @@ export default {
     "distribution_prohibited_referral": "Distribution Of Referral Commissions Is Prohibited",
     "distribution_prohibited_promotions": "Deposit Promotions Are Prohibited",
     "distribution_prohibited_vip_upgrade": "Distribution Of VIP Promotion Discounts Is Prohibited",
-    "distribution_prohibited_relief_funds": "Distribution Of Relief Funds Prohibited"
+    "distribution_prohibited_relief_funds": "Distribution Of Relief Funds Prohibited",
+    "tag_a": "Tag A"
   },
   "membership_level": {
     "initial_member": "Initial Level",
@@ -767,7 +776,8 @@ export default {
     "silver_vip": "Silver VIP",
     "gold_vip": "Gold VIP",
     "platinum_vip": "Platinum VIP",
-    "diamond_vip": "Diamond VIP"
+    "diamond_vip": "Diamond VIP",
+    "pick_all": "Pick all"
   },
   "bank_card": {
     "farmers": "Farmers Bank of China",
@@ -826,5 +836,11 @@ export default {
     "deposit_flow": "Deposit Flow",
     "withdrawal_flow": "Withdrawal Flow",
     "deposit_and_withdrawal_flow": "Deposit And Withdrawal Flow"
+  },
+  "save_status_type": {
+    "success": "Success",
+    "under_review": "Under Review",
+    "fail": "Fail",
+    "failed_tag_blocking": "Failed  Tag Blocking"
   }
 };

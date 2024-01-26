@@ -752,3 +752,12 @@ export type MemberLevelDetail = {
 }
 
 export type GetMemberLevelDetail = MemberLevelDetail
+
+export type singleCashFlowItem = {
+  id: number
+  agent_id: string
+  agent_account: string
+  agent_name: string
+  contact_person: string
+}
+export type GetSingleCashFlowList = singleCashFlowItem[]

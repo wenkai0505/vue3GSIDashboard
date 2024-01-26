@@ -49,6 +49,44 @@ export const getCashFlowList = async (params: Request.GetCashFlowList) => {
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList.slice(startCount, endCount)
+
+  return await fakeRes
+}
+
+export const getSingleCashFlowList = async (params: Request.GetSingleCashFlowList) => {
+  const { id, page, perPage } = params
+
+  let fakeList: Response.GetSingleCashFlowList = [
+    {
+      id: 1,
+      agent_id: "A168",
+      agent_account: "a16888",
+      agent_name: "一路發集團",
+      contact_person: "Mike"
+    },
+    {
+      id: 2,
+      agent_id: "A168",
+      agent_account: "a16888",
+      agent_name: "一路發集團",
+      contact_person: "Mike"
+    },
+    {
+      id: 3,
+      agent_id: "A168",
+      agent_account: "a16888",
+      agent_name: "一路發集團",
+      contact_person: "Mike"
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetSingleCashFlowList> = {
+    code: 0,
+    message: "",
+    data: []
+  }
+
+  fakeRes.data = fakeList
   console.log(fakeRes.data, "daay")
 
   return await fakeRes

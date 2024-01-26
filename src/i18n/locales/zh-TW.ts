@@ -163,7 +163,13 @@ export default {
     "deposit_limit": "存款限額",
     "withdrawal_limit": "出款限額",
     "distribute_membership_levels": "派發會員層級",
-    "open_proxy": "開放代理"
+    "open_proxy": "開放代理",
+    "edit_event": "編輯活動",
+    "please_enter_agent_id": "請輸入代理ID",
+    "please_enter_account": "請輸入帳號",
+    "please_enter_password": "請輸入密碼",
+    "please_enter_recaptcha": "請輸入動態驗證碼",
+    "copy_right": "版權所有"
   },
   "pagination": {
     "page": "頁",
@@ -742,6 +748,8 @@ export default {
     "import_settings": "匯入設定",
     "download_sample_file": "下載範例檔案",
     "import": "匯入",
+    "set_by_currency": "依幣別設定",
+    "set_by_category": "依類別設定",
     "commission_name": "佣金名稱"
   },
   "block_dispatch_tag": {
@@ -757,7 +765,8 @@ export default {
     "distribution_prohibited_referral": "禁止派發推薦佣金",
     "distribution_prohibited_promotions": "禁止派發存款優惠",
     "distribution_prohibited_vip_upgrade": "禁止派發VIP晉級優惠",
-    "distribution_prohibited_relief_funds": "禁止派發救援金"
+    "distribution_prohibited_relief_funds": "禁止派發救援金",
+    "tag_a": "標籤A"
   },
   "membership_level": {
     "initial_member": "預設層級",
@@ -767,7 +776,8 @@ export default {
     "silver_vip": "白銀VIP",
     "gold_vip": "黃金VIP",
     "platinum_vip": "白金VIP",
-    "diamond_vip": "鑽石VIP"
+    "diamond_vip": "鑽石VIP",
+    "pick_all": "全選"
   },
   "bank_card": {
     "farmers": "農民銀行",
@@ -826,5 +836,11 @@ export default {
     "deposit_flow": "存款",
     "withdrawal_flow": "出款",
     "deposit_and_withdrawal_flow": "存款/出款"
+  },
+  "save_status_type": {
+    "success": "成功",
+    "under_review": "審核中",
+    "fail": "失敗",
+    "failed_tag_blocking": "失敗-標籤阻擋"
   }
 };
