@@ -148,7 +148,7 @@
             :label="$t('common.modify_selected_member')"
           />
         </div>
-        <div class="col-12 col-sm-6" v-if="modifyMemberList && modifyMemberList.length">
+        <div v-if="modifyMemberList && modifyMemberList.length" class="col-12 col-sm-6">
           <q-select
             v-model="dialogData.batchEdit.selectedEditMember"
             :options="modifyMemberList"
@@ -173,18 +173,18 @@
         </div>
         <div class="col-12 col-sm-6 fileSelector">
           <q-input
-            @update:model-value="
-              (val) => {
-                dialogData.batchEdit.files = val[0]
-                filesChange()
-              }
-            "
             type="file"
             class=""
             outlined
             accept=".xlsx"
             input-style="margin: auto"
             :disable="dialogData.batchEdit.batchEditType !== BATCH_EDIT_TYPE.CustomUpload"
+            @update:model-value="
+              (val) => {
+                dialogData.batchEdit.files = val[0]
+                filesChange()
+              }
+            "
           />
 
           <q-btn dense class="q-my-xs" color="blue-7" flat label="下載範例檔案" />

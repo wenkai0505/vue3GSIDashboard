@@ -336,6 +336,92 @@ export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistor
   return await fakeRes
 }
 
+export const getMemberLevelHistoryDetails = async (params: Request.GetMemberLevelHistoryDetails) => {
+  const { page, perPage } = params
+
+  const fakeList: Response.GetMemberLevelHistoryDetails = [
+    {
+      id: 1,
+      member_account: "Jack001",
+      recommender: "apple001",
+      member_origin_level: MEMBER_LEVEL.Enums.Silver,
+      member_level: MEMBER_LEVEL.Enums.Gold,
+      birthday: 775353600000,
+      member_tag: 3,
+      status: true
+    },
+    {
+      id: 2,
+      member_account: "mick01",
+      recommender: "apple001",
+      member_origin_level: MEMBER_LEVEL.Enums.Initial,
+      member_level: MEMBER_LEVEL.Enums.Silver,
+      birthday: 482889600000,
+      member_tag: 0,
+      status: false
+    },
+    {
+      id: 3,
+      member_account: "andy001",
+      recommender: "apple001",
+      member_origin_level: MEMBER_LEVEL.Enums.Diamond,
+      member_level: MEMBER_LEVEL.Enums.Platinum,
+      birthday: 966384000000,
+      member_tag: 0,
+      status: true
+    },
+    {
+      id: 4,
+      member_account: "ccaaf001",
+      recommender: "apple001",
+      member_origin_level: MEMBER_LEVEL.Enums.Diamond,
+      member_level: MEMBER_LEVEL.Enums.Platinum,
+      birthday: 966384000000,
+      member_tag: 2,
+      status: true
+    },
+    {
+      id: 5,
+      member_account: "nash854554",
+      recommender: "apple001",
+      member_origin_level: MEMBER_LEVEL.Enums.Diamond,
+      member_level: MEMBER_LEVEL.Enums.Platinum,
+      birthday: 966384000000,
+      member_tag: 1,
+      status: false
+    },
+    {
+      id: 6,
+      member_account: "kobe666",
+      recommender: "apple001",
+      member_origin_level: MEMBER_LEVEL.Enums.Diamond,
+      member_level: MEMBER_LEVEL.Enums.Platinum,
+      birthday: 966384000000,
+      member_tag: 4,
+      status: true
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberLevelHistoryDetails> = {
+    code: ERROR_CODE.Enums.Success,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
 export const getMemberLevelRewardDetail = async (params: Request.GetMemberLevelRewardDetail) => {
   const { page, perPage } = params
 

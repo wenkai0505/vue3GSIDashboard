@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pl-md q-pt-md q-pr-md globalSubPageWrapper">
+  <div class="globalSubPageWrapper">
     <div class="row q-col-gutter-md">
       <div class="col">
         <q-btn flat color="grey-8" size="lg" @click="onBack">
@@ -28,6 +28,11 @@
       type: [String],
       required: false,
       default: () => undefined
+    },
+    customBackFunc: {
+      type: [Function],
+      required: false,
+      default: () => undefined
     }
   })
 
@@ -49,6 +54,11 @@
   )
 
   function onBack() {
+    if (!!props.customBackFunc) {
+      props.customBackFunc()
+      return
+    }
+
     // 若有指定的回退 route，則直接回退到指定 route
     if (route.meta.backRouteName && typeof route.meta.backRouteName === "string") {
       router.push({

@@ -154,6 +154,19 @@ export type MemberLevelHistoryItem = {
 
 export type GetMemberLevelHistory = MemberLevelHistoryItem[]
 
+export type MemberLevelHistoryDetailsItem = {
+  id: number
+  member_account: string
+  recommender: string
+  member_origin_level: MEMBER_LEVEL.Enums
+  member_level: MEMBER_LEVEL.Enums
+  birthday: number
+  member_tag: number
+  status: boolean
+}
+
+export type GetMemberLevelHistoryDetails = MemberLevelHistoryDetailsItem[]
+
 export type MemberLevelRewardDetailItem = {
   id: number
   settle_cycle_start: number
