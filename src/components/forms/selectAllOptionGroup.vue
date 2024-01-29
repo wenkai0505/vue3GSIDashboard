@@ -93,9 +93,8 @@
   const checkboxLabel = computed(() => {
     if (selectAllLabel.value) {
       return selectAllLabel.value
-    } else {
-      return t("btn.select_all")
     }
+    return t("btn.select_all")
   })
 
   const toggleSelectAll = (value: boolean) => {

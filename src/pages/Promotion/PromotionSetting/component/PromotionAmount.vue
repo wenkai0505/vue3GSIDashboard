@@ -1,18 +1,18 @@
 <template>
   <!-- 優惠金額設定 -->
-  <q-card-section class="q-pb-xs" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
+  <q-card-section v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus" class="q-pb-xs">
     <div class="text-subtitle2 text-bold">{{ $t("edit_form.siscount_amount_setting") }}</div>
     <!-- 固定金額 -->
     <q-radio v-model="promotionAmountType" val="money" :label="$t('edit_form.fixed_amount')" />
     <q-markup-table square separator="none">
       <thead class="bg-success">
         <tr>
-          <th v-for="item in currencyList">{{ item }}</th>
+          <th v-for="item in currencyList" :key="item">{{ item }}</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td v-for="item in currencyList">
+          <td v-for="item in currencyList" :key="item">
             <q-number v-model="form.promotionAmount[item].money" :options="generalOptions" dense borderless square />
           </td>
         </tr>
@@ -24,7 +24,7 @@
       <thead class="bg-success">
         <tr>
           <th width="80px"></th>
-          <th v-for="item in currencyList">{{ item }}</th>
+          <th v-for="item in currencyList" :key="item">{{ item }}</th>
         </tr>
       </thead>
       <tbody>
@@ -36,7 +36,7 @@
         </tr>
         <tr>
           <td>{{ $t("edit_form.upper_limit") }}</td>
-          <td v-for="item in currencyList">
+          <td v-for="item in currencyList" :key="item">
             <q-number
               v-model="form.promotionAmount[item].max"
               :options="generalOptions"

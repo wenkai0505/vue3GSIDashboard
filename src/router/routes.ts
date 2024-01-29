@@ -479,6 +479,74 @@ export const routes = [
         ]
       },
       {
+        path: "/AgentMemberManagement",
+        redirect: "/AgentMemberManagement/AgentMemberCommissionSetting",
+        meta: {
+          breadcrumb: [{ name: "會員代理", i18nKey: "menu.agent_member_management", link: "/" }],
+          icon: "money check",
+          menuShow: ["agent"]
+        },
+        children: [
+          /* {
+            path: "/AgentMemberManagement/DepositList",
+            name: "DepositAndwithdrawalManagementDepositList",
+            component: () => import("pages/AgentMemberManagement/DepositList.vue"),
+            meta: {
+              breadcrumb: [{ name: "代理關係鏈設定", i18nKey: "menu.agency_relationship_chain_settings", link: "/" }],
+              icon: "description",
+              menuShow: ["agent"]
+            }
+          },*/
+          {
+            path: "/AgentMemberManagement/AgentMemberCommissionSetting",
+            component: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "代理佣金設定", i18nKey: "menu.agent_member_commission_setting", link: "/" }],
+              icon: "description",
+              menuShow: ["agent"]
+            },
+            children: [
+              {
+                path: "",
+                name: "AgentMemberCommissionSettingList",
+                component: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "AgentMemberCommissionSettingEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
+          }
+
+          /* {
+            path: "/AgentMemberManagement/DepositList",
+            name: "DepositAndwithdrawalManagementDepositList",
+            component: () => import("pages/AgentMemberManagement/DepositList.vue"),
+            meta: {
+              breadcrumb: [{ name: "代理佣金審核", i18nKey: "menu.agency_commission_review", link: "/" }],
+              icon: "description",
+              menuShow: ["agent"]
+            }
+          },
+          {
+            path: "/AgentMemberManagement/DepositList",
+            name: "DepositAndwithdrawalManagementDepositList",
+            component: () => import("pages/AgentMemberManagement/DepositList.vue"),
+            meta: {
+              breadcrumb: [{ name: "佣金報表", i18nKey: "menu.commission_report", link: "/" }],
+              icon: "description",
+              menuShow: ["agent"]
+            }
+          }*/
+        ]
+      },
+      {
         path: "/SystemSettings",
         redirect: "/SystemSettings/TemplateSettings",
         meta: {
@@ -602,7 +670,7 @@ export const routes = [
             }
           ],
           icon: "proxy manage",
-          menuShow: ["admin", "agent", "generalAgent"]
+          menuShow: ["admin"]
         },
         children: [
           {
@@ -618,7 +686,24 @@ export const routes = [
               ],
               menuShow: ["admin"]
             }
-          },
+          }
+        ]
+      },
+      {
+        path: "/AgencyOperationsManagement/List/",
+        redirect: "/AgencyOperationsManagement/List/",
+        meta: {
+          breadcrumb: [
+            {
+              name: "代理管理",
+              i18nKey: "menu.agency_management",
+              link: "/AgencyOperationsManagement"
+            }
+          ],
+          icon: "proxy manage",
+          menuShow: ["generalAgent"]
+        },
+        children: [
           {
             path: "/AgencyOperationsManagement/List/",
             component: () => import("pages/AgencyManagement/Index.vue"),
@@ -647,7 +732,6 @@ export const routes = [
           }
         ]
       },
-
       // {
       //   path: '/Tables',
       //   component: () => import('pages/Tables.vue'),

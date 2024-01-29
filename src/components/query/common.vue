@@ -758,6 +758,139 @@
                 rounded
               />
             </div>
+            <!-- 傭金名稱 -->
+            <div v-if="configs.useCommissionName" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.commissionName"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.commission_name')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 支付類型 -->
+            <div v-if="configs.usePaymentType" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.payment_type"
+                :options="dropdownData.paymentTypeList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.payment_types')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 存入狀態 -->
+            <div v-if="configs.useSaveStatus" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.save_status"
+                :options="dropdownData.saveStatusList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.save_status')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 首存 -->
+            <div v-if="configs.useFirstDeposit" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.first_deposit"
+                :options="dropdownData.firstDepositList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.first_deposit')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 存款時層級 -->
+            <div v-if="configs.useTierWhenDepositing" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.tier_when_depositing"
+                :options="dropdownData.tierWhenDepositingList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.tier_when_depositing')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 支付商 -->
+            <div v-if="configs.usePayer" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.payer"
+                :options="dropdownData.payerList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.payer')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 操作人 -->
+            <div v-if="configs.useOperator" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.operator"
+                :options="dropdownData.operatorList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.operator')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 出款編號 -->
+            <div v-if="configs.useWithdrawalNumber" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.withdrawal_number"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('query_params.withdrawal_number')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <!-- 出款時層級 -->
+            <div v-if="configs.useTierWhenWithdrawal" :class="initialEveryColumnClass">
+              <q-select
+                v-model="queryForm.tier_when_withdrawal"
+                :options="dropdownData.tierWhenWithdrawalList"
+                class="queryInput"
+                borderless
+                dense
+                emit-value
+                :label="$t('query_params.tier_when_withdrawal')"
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
             <!-- 重設 -->
             <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
@@ -823,7 +956,12 @@
     WITHDRAW_STATUS,
     SITE_OPERATION,
     FUND_METHOD_TYPE,
-    SERVICE_TYPE
+    SERVICE_TYPE,
+    SAVE_STATUS_TYPE,
+    FIRST_DEPOSIT_TYPE,
+    TIER_WHEN_DEPOSITING_TYPE,
+    PAYER,
+    OPERATOR
   } from "@/utils/constants"
 
   const $q = useQuasar()
@@ -999,6 +1137,33 @@
 
     /** 是否啟用「代理」 */
     useAgents?: boolean
+
+    /** 是否啟用「傭金名稱」 */
+    useCommissionName?: boolean
+
+    /** 是否啟用「支付類型」 */
+    usePaymentType?: boolean
+
+    /** 是否啟用「存入狀態」 */
+    useSaveStatus?: boolean
+
+    /** 是否啟用「首存」 */
+    useFirstDeposit?: boolean
+
+    /** 是否啟用「存款時層級」 */
+    useTierWhenDepositing?: boolean
+
+    /** 是否啟用「支付商」 */
+    usePayer?: boolean
+
+    /** 是否啟用「操作人」 */
+    useOperator?: boolean
+
+    /** 是否啟用「出款編號」 */
+    useWithdrawalNumber?: boolean
+
+    /** 是否啟用「出款時層級」 */
+    useTierWhenWithdrawal?: boolean
   }
 
   export interface IQueryParams {
@@ -1056,6 +1221,15 @@
     fund_method?: number
     service?: number
     agents?: number
+    commissionName?: string
+    payment_type?: number
+    save_status?: number
+    first_deposit?: number
+    tier_when_depositing?: number
+    payer?: number
+    operator?: number
+    withdrawal_number?: string
+    tier_when_withdrawal?: number
   }
 
   interface IDropdownItem<T> {
@@ -1148,7 +1322,14 @@
     agentStatusList: [] as IDropdownItem<STATUS.Enums>[],
     fund_methodList: [] as IDropdownItem<FUND_METHOD_TYPE.Enums>[],
     serviceList: [] as IDropdownItem<SERVICE_TYPE.Enums>[],
-    agentsList: [] as IDropdownItem<STATUS.Enums>[]
+    agentsList: [] as IDropdownItem<STATUS.Enums>[],
+    paymentTypeList: [] as IDropdownItem<FUND_METHOD_TYPE.Enums>[],
+    saveStatusList: [] as IDropdownItem<SAVE_STATUS_TYPE.Enums>[],
+    firstDepositList: [] as IDropdownItem<FIRST_DEPOSIT_TYPE.Enums>[],
+    tierWhenDepositingList: [] as IDropdownItem<TIER_WHEN_DEPOSITING_TYPE.Enums>[],
+    payerList: [] as IDropdownItem<PAYER.Enums>[],
+    operatorList: [] as IDropdownItem<OPERATOR.Enums>[],
+    tierWhenWithdrawalList: [] as IDropdownItem<TIER_WHEN_DEPOSITING_TYPE.Enums>[]
   })
 
   // 分頁資料
@@ -1322,7 +1503,6 @@
     }
 
     if (props.configs.useQuotaType) {
-      console.log("aaa")
       queryForm.quotaType = dropdownData.quotaTypeList[0].value
     }
 
@@ -1392,6 +1572,34 @@
 
     if (props.configs.useAgents) {
       queryForm.agents = dropdownData.agentsList[0].value
+    }
+
+    if (props.configs.usePaymentType) {
+      queryForm.payment_type = dropdownData.paymentTypeList[0].value
+    }
+
+    if (props.configs.useSaveStatus) {
+      queryForm.save_status = dropdownData.saveStatusList[0].value
+    }
+
+    if (props.configs.useFirstDeposit) {
+      queryForm.first_deposit = dropdownData.firstDepositList[0].value
+    }
+
+    if (props.configs.useTierWhenDepositing) {
+      queryForm.tier_when_depositing = dropdownData.tierWhenDepositingList[0].value
+    }
+
+    if (props.configs.usePayer) {
+      queryForm.payer = dropdownData.payerList[0].value
+    }
+
+    if (props.configs.useOperator) {
+      queryForm.operator = dropdownData.operatorList[0].value
+    }
+
+    if (props.configs.useTierWhenWithdrawal) {
+      queryForm.tier_when_withdrawal = dropdownData.tierWhenWithdrawalList[0].value
     }
   }
 
@@ -2026,6 +2234,132 @@
 
       if (typeof agents === "string" && dropdownData.agentsList.find((item) => item.value === (agents as any))) {
         queryForm.agents = agents as any
+      }
+    }
+    if (props.configs.usePaymentType) {
+      for (const id in FUND_METHOD_TYPE.I18nKeys) {
+        dropdownData.paymentTypeList.push({
+          label: t((FUND_METHOD_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.payment_type = dropdownData.paymentTypeList[0].value
+      const { payment_type } = route.query
+
+      if (
+        typeof payment_type === "string" &&
+        dropdownData.paymentTypeList.find((item) => item.value === (payment_type as any))
+      ) {
+        queryForm.payment_type = payment_type as any
+      }
+    }
+
+    if (props.configs.useSaveStatus) {
+      for (const id in SAVE_STATUS_TYPE.I18nKeys) {
+        dropdownData.saveStatusList.push({
+          label: t((SAVE_STATUS_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.save_status = dropdownData.saveStatusList[0].value
+      const { save_status } = route.query
+
+      if (
+        typeof save_status === "string" &&
+        dropdownData.saveStatusList.find((item) => item.value === (save_status as any))
+      ) {
+        queryForm.save_status = save_status as any
+      }
+    }
+
+    if (props.configs.useFirstDeposit) {
+      for (const id in FIRST_DEPOSIT_TYPE.I18nKeys) {
+        dropdownData.firstDepositList.push({
+          label: t((FIRST_DEPOSIT_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.first_deposit = dropdownData.firstDepositList[0].value
+      const { first_deposit } = route.query
+
+      if (
+        typeof first_deposit === "string" &&
+        dropdownData.firstDepositList.find((item) => item.value === (first_deposit as any))
+      ) {
+        queryForm.first_deposit = first_deposit as any
+      }
+    }
+
+    if (props.configs.useTierWhenDepositing) {
+      for (const id in TIER_WHEN_DEPOSITING_TYPE.I18nKeys) {
+        dropdownData.tierWhenDepositingList.push({
+          label: t((TIER_WHEN_DEPOSITING_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.tier_when_depositing = dropdownData.tierWhenDepositingList[0].value
+      const { tier_when_depositing } = route.query
+
+      if (
+        typeof tier_when_depositing === "string" &&
+        dropdownData.tierWhenDepositingList.find((item) => item.value === (tier_when_depositing as any))
+      ) {
+        queryForm.tier_when_depositing = tier_when_depositing as any
+      }
+    }
+
+    if (props.configs.usePayer) {
+      for (const id in PAYER.I18nKeys) {
+        dropdownData.payerList.push({
+          label: t((PAYER.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.payer = dropdownData.payerList[0].value
+      const { payer } = route.query
+
+      if (typeof payer === "string" && dropdownData.payerList.find((item) => item.value === (payer as any))) {
+        queryForm.payer = payer as any
+      }
+    }
+
+    if (props.configs.useOperator) {
+      for (const id in OPERATOR.I18nKeys) {
+        dropdownData.operatorList.push({
+          label: t((OPERATOR.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.operator = dropdownData.operatorList[0].value
+      const { operator } = route.query
+
+      if (typeof operator === "string" && dropdownData.operatorList.find((item) => item.value === (operator as any))) {
+        queryForm.operator = operator as any
+      }
+    }
+
+    if (props.configs.useTierWhenWithdrawal) {
+      for (const id in TIER_WHEN_DEPOSITING_TYPE.I18nKeys) {
+        dropdownData.tierWhenWithdrawalList.push({
+          label: t((TIER_WHEN_DEPOSITING_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
+      }
+
+      queryForm.tier_when_withdrawal = dropdownData.tierWhenWithdrawalList[0].value
+      const { tier_when_withdrawal } = route.query
+
+      if (
+        typeof tier_when_withdrawal === "string" &&
+        dropdownData.tierWhenWithdrawalList.find((item) => item.value === (tier_when_withdrawal as any))
+      ) {
+        queryForm.tier_when_withdrawal = tier_when_withdrawal as any
       }
     }
   })

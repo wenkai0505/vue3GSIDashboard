@@ -26,7 +26,7 @@
                 {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status]) }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency]) }}
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
               </q-td>
               <q-td key="product" :props="props">
                 {{ props.row.product }}

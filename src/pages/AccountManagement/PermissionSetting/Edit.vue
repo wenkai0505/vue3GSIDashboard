@@ -30,7 +30,7 @@
 
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
-            <div class="col-6" v-for="(item, index) in form.permission_list" :key="index">
+            <div v-for="(item, index) in form.permission_list" :key="index" class="col-6">
               <div class="flex-column-top">
                 <div class="custom-box">
                   <div class="custom-box-label">{{ $t("menu." + item.main) }}</div>
@@ -41,7 +41,7 @@
                 </div>
               </div>
               <div class="flex-column">
-                <div class="custom-box" v-for="(menu, menuIndex) in item.menus" :key="menuIndex">
+                <div v-for="(menu, menuIndex) in item.menus" :key="menuIndex" class="custom-box">
                   {{ $t("menu." + menu.name) }}
                   <div class="custom-edit">
                     <q-checkbox v-model="menu.edit" :label="$t('common.edit')" color="main-color" />
@@ -177,13 +177,13 @@
     (newValues, oldValues) => {
       newValues?.forEach((newVal: any, index: any) => {
         // 只在主選單發生變化時更新子選單
-        if (newVal.editAll != (oldValues && oldValues[index]?.editAll)) {
+        if (newVal.editAll !== (oldValues && oldValues[index]?.editAll)) {
           form.permission_list[index].menus.forEach((menu: any) => {
             menu.edit = newVal.editAll
           })
         }
 
-        if (newVal.checkAll != (oldValues && oldValues[index]?.checkAll)) {
+        if (newVal.checkAll !== (oldValues && oldValues[index]?.checkAll)) {
           form.permission_list[index].menus.forEach((menu: any) => {
             menu.check = newVal.checkAll
           })
