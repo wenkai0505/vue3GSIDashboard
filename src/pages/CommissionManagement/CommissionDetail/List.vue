@@ -2,10 +2,6 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start q-gutter-xs">
-          <q-btn color="white" text-color="primary" @click="onExport">{{ $t("btn.export") }}</q-btn>
-          <q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>
-        </div>
         <q-table
           square
           hide-pagination
@@ -46,8 +42,7 @@
 
               <!-- 編輯 -->
               <q-td key="actions" :props="props">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.pass") }}</q-btn>
-                <q-btn color="red" @click="onTagSetting">{{ $t("btn.reject") }}</q-btn>
+                <q-btn color="primary" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
               </q-td>
             </q-tr>
           </template>
@@ -63,12 +58,11 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed } from "vue"
+  import { reactive, ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
-
+  import { useRouter } from "vue-router"
   import { REWARD_TYPE } from "@/utils/constants"
-  import { SORT_BY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -97,6 +91,7 @@
     await search(queryForm)
   }
 
+  const disabledDrag = ref(true)
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "settle_cycle",
@@ -142,15 +137,39 @@
     }
   ])
 
-  const { isOpen } = useDialog()
+  const router = useRouter()
   const onAction = (row: any) => {
-    console.log(row)
+    router.push({
+      name: "CommissionSettingEdit",
+      params: {
+        id: row.id
+      }
+    })
   }
 
-  function onExport() {
-    console.log("onExport")
+  function onAdd() {
+    router.push({
+      name: "CommissionSettingAdd"
+    })
   }
-  function onTagSetting() {
-    isOpen.value = true
+
+  function onDragEnd() {
+    console.log("drag end call api", tableData.value)
   }
 </script>
+
+<style lang="scss" scoped>
+  // 調整disable樣式
+  .drag-container {
+    opacity: 1 !important;
+
+    .drag-icon {
+      font-size: 30px;
+      cursor: pointer !important;
+    }
+  }
+
+  ::v-deep([disabled]) * {
+    cursor: default !important;
+  }
+</style>

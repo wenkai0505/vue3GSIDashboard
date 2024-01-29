@@ -11,7 +11,12 @@
         <q-card-section>
           <div class="row justify-between q-pb-xs q-col-gutter-md">
             <q-tabs v-model="form.tab">
-              <q-tab v-for="item in currencyDropdownList" :key="item.value" :name="item.value" :label="item.label" />
+              <q-tab
+                v-for="item in currencyDropdownList"
+                :key="item.value"
+                :name="item.value"
+                :label="item.label"
+              ></q-tab>
             </q-tabs>
           </div>
 
@@ -91,7 +96,7 @@
                 <label>{{ $t("common.effective_time") }}</label>
                 <div class="d-flex">
                   <q-input v-model="form.date" outlined stack-label :label="$t('common.select_date')">
-                    <template #prepend>
+                    <template v-slot:prepend>
                       <q-icon name="event" color="main-color" />
                     </template>
                   </q-input>
@@ -122,12 +127,12 @@
                 <div class="text-h6 text-bold title">{{ $t("common.distribute_membership_levels") }}</div>
               </q-card-section>
               <q-card-section class="q-pt-xs">
-                <div v-for="(item, index) in memberLevelTag" :key="index" class="row q-col-gutter-md">
+                <div class="row q-col-gutter-md" v-for="(item, index) in memberLevelTag" :key="index">
                   <q-checkbox
-                    :label="'All'"
-                    color="main-color"
                     :model-value="isAllLevelChecked(index)"
                     @update:model-value="setAllLevelChecks($event, index)"
+                    :label="'All'"
+                    color="main-color"
                   />
                   <div class="col-12 q-pt-xs q-pb-xs d-flex">
                     <div v-for="(children, menuIndex) in item.children" :key="menuIndex" class="q-mr-lg">
@@ -142,12 +147,12 @@
                 <div class="text-h6 text-bold title">{{ $t("edit_form.block_dispatch_tag_title") }}</div>
               </q-card-section>
               <q-card-section class="q-pt-xs">
-                <div v-for="(item, index) in memberBlockTag" :key="index" class="row q-col-gutter-md">
+                <div class="row q-col-gutter-md" v-for="(item, index) in memberBlockTag" :key="index">
                   <q-checkbox
-                    :label="item.title"
-                    color="main-color"
                     :model-value="isAllChecked(index)"
                     @update:model-value="setAllChecks($event, index)"
+                    :label="item.title"
+                    color="main-color"
                   />
                   <div class="col-12 q-pt-xs q-pb-xs d-flex">
                     <div v-for="(children, menuIndex) in item.children" :key="menuIndex" class="q-mr-lg">
@@ -166,12 +171,12 @@
                 <div class="text-h6 text-bold title">{{ $t("common.available_currencies") }}</div>
               </q-card-section>
               <q-card-section class="q-pt-xs">
-                <div v-for="(item, index) in currencyTag" :key="index" class="row q-col-gutter-md">
+                <div class="row q-col-gutter-md" v-for="(item, index) in currencyTag" :key="index">
                   <q-checkbox
-                    :label="'All'"
-                    color="main-color"
                     :model-value="isAllCurrencyChecked(index)"
                     @update:model-value="setAllCurrencyChecks($event, index)"
+                    :label="'All'"
+                    color="main-color"
                   />
                   <div class="col-12 q-pt-xs q-pb-xs d-flex">
                     <div v-for="(children, menuIndex) in item.children" :key="menuIndex" class="q-mr-lg">
@@ -194,13 +199,22 @@
               hide-pagination
               :rows-per-page-options="[0]"
               :columns="tableColumn"
+              :rows="tableData"
               row-key="id"
               table-header-class="bg-success"
             >
-              <template #body="props">
-                <q-tr>
-                  <q-td v-for="col in tableColumn" :key="col.name" :props="props">
-                    {{ props.row[col.field.toString()] }}
+              <template v-slot:body="props">
+                <q-tr :key="props.row.id">
+                  <q-td v-for="col in tableColumn" :key="col.name">
+                    <!-- Use 'type="number"' to ensure only numeric input -->
+                    <!-- Use '.number' modifier on v-model to ensure the value is always a number -->
+                    <q-input
+                      type="number"
+                      v-model.number="props.row[col.field as any]"
+                      class="col-6"
+                      outlined
+                      stack-label
+                    />
                   </q-td>
                 </q-tr>
               </template>
@@ -216,13 +230,22 @@
               hide-pagination
               :rows-per-page-options="[0]"
               :columns="tableColumn"
+              :rows="tableData"
               row-key="id"
               table-header-class="bg-success"
             >
-              <template #body="props">
-                <q-tr>
-                  <q-td v-for="col in tableColumn" :key="col.name" :props="props">
-                    {{ props.row[col.field.toString()] }}
+              <template v-slot:body="props">
+                <q-tr :key="props.row.id">
+                  <q-td v-for="col in tableColumn" :key="col.name">
+                    <!-- Use 'type="number"' to ensure only numeric input -->
+                    <!-- Use '.number' modifier on v-model to ensure the value is always a number -->
+                    <q-input
+                      type="number"
+                      v-model.number="props.row[col.field as any]"
+                      class="col-6"
+                      outlined
+                      stack-label
+                    />
                   </q-td>
                 </q-tr>
               </template>
@@ -250,12 +273,12 @@
                 <!-- TODO: 封裝numeric input -->
                 <span>{{ $t("edit_form.set_by_category") }}</span>
                 <q-btn
-                  v-for="item in filteredGameTypeDropdownList"
-                  :key="item.value"
                   outline
                   color="main-color"
                   class="b-radius-30 q-mr-md"
                   :class="{ 'bg-main-color': item.value === selectedGameType }"
+                  v-for="item in filteredGameTypeDropdownList"
+                  :key="item.value"
                   @click="setGameType(item.value)"
                 >
                   {{ item.label }}
@@ -274,12 +297,12 @@
                 <span>{{ $t("edit_form.set_by_currency") }}</span>
 
                 <q-btn
-                  v-for="item in currencyDropdownList"
-                  :key="item.value"
                   outline
                   color="main-color"
                   class="b-radius-30 q-mr-md"
                   :class="{ 'bg-main-color': item.label === selectedSetCurrency }"
+                  v-for="item in currencyDropdownList"
+                  :key="item.value"
                   @click="setCurrency(item.label)"
                 >
                   {{ item.label }}
@@ -297,12 +320,12 @@
             <div>
               <q-card-section>
                 <q-btn
-                  v-for="item in filteredGameTypeDropdownList"
-                  :key="item.value"
                   outline
                   color="main-color"
                   class="b-radius-30 q-mr-md"
                   :class="{ 'bg-main-color': item.value === selectedGameType }"
+                  v-for="item in filteredGameTypeDropdownList"
+                  :key="item.value"
                   @click="setGameType(item.value)"
                 >
                   {{ item.label }}
@@ -334,7 +357,7 @@
   import { useQuasar, QTableProps } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
-  import { getCommssionList } from "@/api/commissionManagement"
+  import { getCommssionDetailList } from "@/api/commissionManagement"
   import { CURRENCY_TYPE, MEMBER_LEVEL, PRODUCT_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/productType"
@@ -801,7 +824,7 @@
     router.back()
   }
 
-  const { search, spinShow, isSuccess, tableData } = useSearch(getCommssionList)
+  const { search, spinShow, isSuccess, tableData } = useSearch(getCommssionDetailList)
 
   onMounted(() => {
     const id = route.params.id as string
