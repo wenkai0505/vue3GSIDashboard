@@ -763,3 +763,30 @@ export type singleCashFlowItem = {
   contact_person: string
 }
 export type GetSingleCashFlowList = singleCashFlowItem[]
+
+export type AgentMemberCommissionSettingItem = {
+  id: number
+  currency: CURRENCY_TYPE.Enums
+  reward_type: number
+  commission_name: string
+  valid_time_start: number
+  valid_time_end: number
+  settle_cycle: string
+  enable_or_disable: number
+}
+
+export type GetAgentMemberCommissionSetting = AgentMemberCommissionSettingItem[]
+
+export type AgentMemberCommissionSettingDetailItem = {
+  id: number
+  type: string
+  title: string
+  remark: string
+  settlementCycle: SETTLEMENT_CYCLE.Enums.Daily
+  everyweek: number
+  everyMounth: number
+  season: number
+  halfyear: number
+}
+
+export type GetAgentMemberCommissionSettingDetail = AgentMemberCommissionSettingDetailItem[]
