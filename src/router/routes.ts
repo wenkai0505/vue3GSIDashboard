@@ -400,8 +400,7 @@ export const routes = [
                 meta: {}
               }
             ]
-          },
-
+          }
         ]
       },
 
@@ -585,7 +584,7 @@ export const routes = [
             }
           ],
           icon: "proxy manage",
-          menuShow: ["admin", "agent", "generalAgent"]
+          menuShow: ["admin"]
         },
         children: [
           {
@@ -601,7 +600,24 @@ export const routes = [
               ],
               menuShow: ["admin"]
             }
-          },
+          }
+        ]
+      },
+      {
+        path: "/AgencyOperationsManagement/List/",
+        redirect: "/AgencyOperationsManagement/List/",
+        meta: {
+          breadcrumb: [
+            {
+              name: "代理管理",
+              i18nKey: "menu.agency_management",
+              link: "/AgencyOperationsManagement"
+            }
+          ],
+          icon: "proxy manage",
+          menuShow: ["generalAgent"]
+        },
+        children: [
           {
             path: "/AgencyOperationsManagement/List/",
             component: () => import("pages/AgencyManagement/Index.vue"),
@@ -630,7 +646,6 @@ export const routes = [
           }
         ]
       },
-
       // {
       //   path: '/Tables',
       //   component: () => import('pages/Tables.vue'),

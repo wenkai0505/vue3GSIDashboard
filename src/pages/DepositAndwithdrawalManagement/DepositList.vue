@@ -3,7 +3,10 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start q-gutter-xs">
-          <q-btn color="white" text-color="primary" @click="onExport">{{ $t("btn.export") }}</q-btn>
+          <q-btn outline color="main-color" @click="onExport">
+            {{ $t("btn.export") }}
+            <q-icon class="q-ml-xs" size="xs" name="file_upload" />
+          </q-btn>
           <q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>
         </div>
         <q-table
@@ -56,7 +59,7 @@
                 {{ props.row.actual_deposit }}
               </q-td>
               <q-td key="first_deposit" :props="props">
-                {{ props.row.first_deposit }}
+                {{ $t(FIRST_DEPOSIT_TYPE.I18nKeys[props.row.first_deposit] || "common.unknow") }}
               </q-td>
               <q-td key="save_status" :props="props">
                 {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.save_status]) }}
@@ -94,12 +97,10 @@
   <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading">
     <template #mainContent>
       <div class="text-grey-8 flex flex-column q-mb-md">
-        <span>說明：</span>
-        <span>1.會員端送出存款請求後，若會員有其中1個標籤，則前端會顯示無法存款，且不會對支付商發送存款請求</span>
-        <span>2.仍會產生一筆存款審核紀錄於上表中，存入狀態固定為[失敗-標籤阻擋]，以利代理查詢</span>
-        <span>
-          3.上表中，該筆紀錄的[會員標籤]為當下阻擋的標籤名稱，以防會員標籤異動後導致紀錄異常；點選後彈窗顯示阻擋標籤
-        </span>
+        <span>{{ $t("common.illustrate") }}</span>
+        <span>{{ $t("common.sends_a_deposit_request_detail_one") }}</span>
+        <span>{{ $t("common.sends_a_deposit_request_detail_two") }}</span>
+        <span>{{ $t("common.sends_a_deposit_request_detail_three") }}</span>
       </div>
       <span>{{ $t("common.tag_choice") }}</span>
       <div class="row q-col-gutter-md">
@@ -146,7 +147,7 @@
         <div class="col-12">
           <q-item>
             <q-item-section avatar>
-              <q-checkbox v-model="form.withdraw_tag" color="primary" />
+              <q-checkbox v-model="form.promote_tag" color="primary" />
             </q-item-section>
             <q-item-section class="text-body1 text-wrap">
               <q-item-label>{{ $t("common.promote_tag") }}</q-item-label>
@@ -173,7 +174,7 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar } from "quasar"
 
-  import { FUND_METHOD_TYPE, SAVE_STATUS_TYPE } from "@/utils/constants"
+  import { FUND_METHOD_TYPE, SAVE_STATUS_TYPE, FIRST_DEPOSIT_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
@@ -193,7 +194,13 @@
     useMemberAccount: true,
     useDatePicker: true,
     useDepositNumber: true,
-    useCurrency: true
+    useCurrency: true,
+    usePaymentType: true,
+    useSaveStatus: true,
+    useFirstDeposit: true,
+    useTierWhenDepositing: true,
+    usePayer: true,
+    useOperator: true
   })
 
   let { search, tableData, totalSize } = useSearch(getDepositAndWithdrawalList)
