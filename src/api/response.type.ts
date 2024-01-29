@@ -105,7 +105,7 @@ export type DepositAndWithdrawalItem = {
   discount: string
   audit: string
   actual_deposit: string
-  first_deposit: boolean
+  first_deposit: number
   save_status: number
   member_tag: number
   actions: number

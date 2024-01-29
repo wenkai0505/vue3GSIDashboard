@@ -18,5 +18,5 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.Success]: "save_status_type.success",
   [Enums.UnderReview]: "save_status_type.under_review",
   [Enums.Fail]: "save_status_type.fail",
-  [Enums.FailedTagBlocking]: "save_status_type._tag_blocking"
+  [Enums.FailedTagBlocking]: "save_status_type.failed_tag_blocking"
 }
