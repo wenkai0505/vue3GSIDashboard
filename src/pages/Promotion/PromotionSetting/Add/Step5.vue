@@ -1,7 +1,7 @@
 <template>
   <q-card class="no-shadow bg-transparent">
     <q-card-section align="center" class="q-pt-lg q-pb-lg">
-      <img src="/src/assets/images/common/success.png" />
+      <img src="~assets/images/common/success.png" />
     </q-card-section>
     <q-card-section align="center">
       <q-btn class="q-px-xl" color="main-color" @click="onSubmit">{{ $t("step_label.finish") }}</q-btn>

@@ -48,14 +48,14 @@
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="download" color="secondary" @click="onAction(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.download") }}</q-tooltip>
+                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
+                  {{ $t("btn.edit") }}
                 </q-btn>
-                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
+                  {{ $t("btn.remove") }}
                 </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onAction(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                <q-btn flat fab-mini color="blue" @click="onCopy(props.row)">
+                  {{ $t("btn.copy") }}
                 </q-btn>
               </q-td>
               <!--權限等級-->
@@ -74,12 +74,18 @@
     </query>
   </div>
   <PermissionDialog v-model="openPermission" />
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+    <template #mainContent>
+      <div>{{ $t("table_header.delete_permission_content") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
   import { reactive, ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
+  import { QTableProps, useQuasar } from "quasar"
 
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -91,9 +97,11 @@
   import type { GetAdminAccountPermission } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
   import PermissionDialog from "components/dialogs/PermissionDialog.vue"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
-  const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
+  const $q = useQuasar()
 
   let { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
@@ -109,7 +117,9 @@
   let { search, tableData, totalSize } = useSearch(getAdminAccountPermission)
   const { genTimeFormat } = useCommon()
 
+  let catchQueryForm: GetAdminAccountPermission
   async function onSubmit(queryForm: GetAdminAccountPermission) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -157,15 +167,11 @@
     queryConfigs.useDatePicker = false
     tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
   }*/
-  function handleOpenDialog() {
-    console.log("handleOpenDialog")
-    isOpen.value = true
-  }
 
-  function onDownload(row: GetAdminAccountPermission) {
-    console.log(row)
+  function onCopy(row: GetAdminAccountPermission) {
+    console.log("onCopy", row)
   }
-  function onAction(row: GetAdminAccountPermission) {
+  function onEdit(row: GetAdminAccountPermission) {
     console.log(row.id)
     router.push({
       name: "PermissionSettingListEdit",
@@ -174,10 +180,52 @@
       }
     })
   }
+  function onRemove(row: GetAdminAccountPermission) {
+    dialogData.remove = row
+    openRemoveDialog(row)
+  }
   function openPermissionDialog(item: GetAdminAccountPermission) {
     openPermission.value = true
   }
   function onAdd() {
-    isOpen.value = true
+    router.push({
+      name: "PermissionSettingListAdd"
+    })
+  }
+
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    remove: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRemove
+    }
+  })
+
+  const dialogData = reactive({
+    remove: {} as GetAdminAccountPermission
+  })
+
+  const {
+    dialog: removeDialog,
+    openDialog: openRemoveDialog,
+    loading: removeLoading,
+    openLoading: openRemoveLoading,
+    closeLoading: closeRemoveLoading
+  } = useDialog()
+
+  async function handleRemove() {
+    openRemoveLoading()
+    // call api
+    onSubmit(catchQueryForm)
+    $q.notify({
+      type: "positive",
+      message: t("message.delete_success"),
+      position: "top",
+      timeout: 300
+    })
+    closeRemoveLoading()
   }
 </script>

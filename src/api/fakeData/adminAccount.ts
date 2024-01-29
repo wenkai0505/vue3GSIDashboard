@@ -15,7 +15,7 @@ export const AdminAccountList: Response.GetAdminAccount = [
     email: "test@gmail.com",
     password: "",
     remark: "測試",
-    verify_binding: 0
+    verify_binding: 1
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ export const AdminAccountList: Response.GetAdminAccount = [
     email: "test@gmail.com",
     password: "",
     remark: "測試",
-    verify_binding: 0
+    verify_binding: 1
   },
   {
     id: 3,
