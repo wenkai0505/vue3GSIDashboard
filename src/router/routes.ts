@@ -569,7 +569,7 @@ export const routes = [
         meta: {
           breadcrumb: [{ name: "系統設定", i18nKey: "menu.system_settings", link: "/" }],
           icon: "system",
-          menuShow: ["admin", "agent", "generalAgent"]
+          menuShow: ["agent"]
         },
         children: [
           {
@@ -580,7 +580,7 @@ export const routes = [
                 { name: "版型設定", i18nKey: "menu.template_settings", link: "/SystemSettings/TemplateSettings" }
               ],
               icon: "toggle_on",
-              menuShow: ["admin", "agent", "generalAgent"]
+              menuShow: ["agent"]
             }
           }
         ]
