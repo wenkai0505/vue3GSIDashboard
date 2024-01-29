@@ -65,6 +65,15 @@ export const routes = [
                   default: () => import("pages/AccountManagement/BackofficeAccount/Edit.vue")
                 },
                 meta: {}
+              },
+              {
+                path: "Add",
+                name: "BackofficeAccountListAdd",
+                component: () => import("pages/AccountManagement/BackofficeAccount/Add/Index.vue"),
+                meta: {
+                  backRouteName: "BackofficeAccountList",
+                  disableTabs: true
+                }
               }
             ]
           },
@@ -91,6 +100,15 @@ export const routes = [
                   default: () => import("pages/AccountManagement/PermissionSetting/Edit.vue")
                 },
                 meta: {}
+              },
+              {
+                path: "Add",
+                name: "PermissionSettingListAdd",
+                component: () => import("pages/AccountManagement/PermissionSetting/Add.vue"),
+                meta: {
+                  backRouteName: "PermissionSettingList",
+                  disableTabs: true
+                }
               }
             ]
           },
@@ -400,8 +418,7 @@ export const routes = [
                 meta: {}
               }
             ]
-          },
-
+          }
         ]
       },
 

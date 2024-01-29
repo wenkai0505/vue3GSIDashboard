@@ -62,6 +62,7 @@ export default {
     "member_info": "会员讯息",
     "account_info": "帐号讯息",
     "edit_account": "编辑帐号",
+    "add_permission_level": "新增权限等级",
     "change_password": "修改密码",
     "verify_binding": "验证绑定",
     "unbind": "解除绑定",
@@ -169,10 +170,20 @@ export default {
     "please_enter_account": "请输入帐号",
     "please_enter_password": "请输入密码",
     "please_enter_recaptcha": "请输入动态验证码",
+    "please_enter_name": "请输入名称",
+    "please_enter_phone": "请输入手机号码",
+    "please_enter_email": "请输入Email",
     "copy_right": "版权所有",
     "sure_to_distribute_event": "请问确认派发此活动奖励？",
     "distributed_cannot_cancel": "＊派发后无法取消",
-    "suto_to_reject_event": "请问确认拒绝派发此活动奖励？"
+    "suto_to_reject_event": "请问确认拒绝派发此活动奖励？",
+    "sure_to_delete_commission": "请问确认删除此佣金设定吗?",
+    "edit_commission_group": "编辑佣金群组",
+    "sunday": "日",
+    "illustrate": "说明：",
+    "sends_a_deposit_request_detail_one": "1.会员端送出存款请求后，若会员有其中1个标签，则前端会显示无法存款，且不会对支付商发送存款请求",
+    "sends_a_deposit_request_detail_two": "2.仍会产生一笔存款审核纪录于上表中，存入状态固定为[失败-标签阻挡]，以利代理查询",
+    "sends_a_deposit_request_detail_three": "3.上表中，该笔纪录的[会员标签]为当下阻挡的标签名称，以防会员标签异动后导致纪录异常；点选后弹窗显示阻挡标签"
   },
   "pagination": {
     "page": "页",
@@ -199,6 +210,7 @@ export default {
     "product_maintenance_settings": "产品维护设置",
     "general_agency_management": "总代管理",
     "agency_operations_management": "代理营运管理",
+    "agency_operation_management": "代理营运管理",
     "agency_management": "代理管理",
     "cash_flow": "金流管理",
     "announcement_management": "公告管理",
@@ -247,6 +259,9 @@ export default {
     "member_withdrawal_settings": "取款设定",
     "agent_member_management": "会员代理",
     "agent_member_commission_setting": "代理佣金设定",
+    "agency_relationship_chain_settings": "代理关系链设定",
+    "agency_commission_review": "代理佣金审核",
+    "commission_report": "佣金报表",
     "system_settings": "系统设定",
     "template_settings": "版型设定"
   },
@@ -293,7 +308,8 @@ export default {
     "prev_step": "上一步",
     "next_step": "下一步",
     "submit": "送出",
-    "details": "明细"
+    "details": "明细",
+    "tip": "提示"
   },
   "step_label": {
     "add_level": "新增层级",
@@ -308,7 +324,9 @@ export default {
     "add_promotion": "新增活动",
     "block_tag_member_level": "阻挡派发标签、绑定会员层级",
     "currency_deposit_method": "可开币别、入款方式",
-    "amount_setting": "金额设定"
+    "amount_setting": "金额设定",
+    "add_account": "新增帐号",
+    "permission_information": "权限资讯"
   },
   "step_tip": {
     "input_level_info": "设定层级基本资料",
@@ -320,7 +338,9 @@ export default {
     "set_promotion_info": "设定会员端显示内容及优惠基本设置",
     "set_block_tag_member_level": "设定要禁止派发的标签及可参加活动的层级",
     "set_currency_deposit_method": "设定那些金流支付可使用此活动",
-    "set_amount_setting": "设定优惠奖金的相关门槛"
+    "set_amount_setting": "设定优惠奖金的相关门槛",
+    "basic_account_information_settings": "帐号基本资讯设置",
+    "check_permission_information": "勾选权限资讯"
   },
   "step_input_tip": {
     "account": "请输入ID,小写英数4字内",
@@ -377,7 +397,16 @@ export default {
     "agent_name": "代理名称",
     "payer_name": "支付商名称",
     "fund_method": "金流类型",
-    "services": "服务"
+    "services": "服务",
+    "commission_name": "佣金名稱",
+    "payment_types": "支付类型",
+    "save_status": "存入状态",
+    "first_deposit": "首存",
+    "tier_when_depositing": "存款时层级",
+    "payer": "支付商",
+    "operator": "操作人",
+    "withdrawal_number": "出款编号",
+    "tier_when_withdrawal": "出款时层级"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -394,6 +423,7 @@ export default {
     "last_login_time": "最近登入",
     "registration_time": "注册时间",
     "member_level": "会员层级",
+    "member_new_level": "异动后层级",
     "member_tag": "会员标签",
     "enable_or_disable": "启/停用",
     "account_frozen": "帐号冻结",
@@ -547,10 +577,13 @@ export default {
     "total": "共",
     "delete_account": "删除帐号",
     "delete_account_content": "此操作将永久删除帐号，是否继续？",
+    "delete_permission_content": "此操作将永久删除权限，是否继续？",
     "authenticate_account": "绑定帐号",
     "authenticate_account_content": "此操作将解锁这帐号的Google Authenticator，是否继续？",
+    "unbind_account_content": "此操作将解綁 {account} 的Google Authenticator，是否继续？",
     "password": "密码",
     "two_factor_auth": "二次验证绑定",
+    "second_verification": "二次验证",
     "copy": "复制",
     "please_select": "请选择",
     "showing": "显示",
@@ -612,7 +645,10 @@ export default {
     "operating_status": "营运状态",
     "check_status": "检查状况",
     "direction": "说明",
-    "tag_category": "标签类别"
+    "tag_category": "标签类别",
+    "group_name": "群組名稱",
+    "valid_time": "有效時間",
+    "commission_name": "佣金名称"
   },
   "message": {
     "success": "成功",
@@ -621,7 +657,9 @@ export default {
     "delete_success": "删除成功",
     "apply_success": "套用成功",
     "distribute_success": "派发成功",
-    "reject_success": "拒绝成功"
+    "reject_success": "拒绝成功",
+    "copy_completed": "复制完成",
+    "unbind_success": "解綁成功"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -646,7 +684,10 @@ export default {
     "withdraw": "出款标签",
     "betting": "投注标签",
     "promotion": "优惠标签",
-    "other": "其他"
+    "other": "其他",
+    "deposit_prohibited": "禁止入款",
+    "xxx_pay_deposit_prohibited": "禁止XXX Pay入款",
+    "label_A": "标签A"
   },
   "download_type": {
     "website_opening": "開站相關",
@@ -747,6 +788,7 @@ export default {
     "magnification": "倍率",
     "upper_limit": "上限",
     "max_input_placeholder": "空白=无上限",
+    "add_commission_group": "新增佣金群组",
     "edit_commission_group": "编辑佣金群组",
     "single_settlement_distribution_limit": "单次结算派发上限",
     "distribution_threshold": "派發门槛（有效投注）",
@@ -757,7 +799,29 @@ export default {
     "set_by_currency": "依幣別設定",
     "set_by_category": "依類別設定",
     "commission_name": "佣金名称",
-    "payer_name": "支付商名称"
+    "payer_name": "支付商名称",
+    "logo": "标志",
+    "services": "服务",
+    "deposit": "存款",
+    "withdrawal": "出款",
+    "fund_method": "金流类型",
+    "bank_transfer": "银行转账",
+    "qr_code": "二维码",
+    "e_wallets": "电子钱包",
+    "apple_pay": "苹果支付",
+    "paypal": "贝宝",
+    "currency_and_limit_settings": "币别及限额设定",
+    "currency": "支援币别",
+    "deposit_limit": "存款限额",
+    "withdrawal_limit": "出款限额",
+    "audit_ratio": "稽核倍率",
+    "management_fees": "管理费",
+    "ratio": "依比率",
+    "usdt_rate": "USDT率",
+    "deposit_information": "存款资讯",
+    "branch_name": "分行名称",
+    "bank_account": "银行账号",
+    "remark": "备注"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -849,5 +913,31 @@ export default {
     "under_review": "审核中",
     "fail": "失败",
     "failed_tag_blocking": "失败-标签阻挡"
+  },
+  "first_deposit_type": {
+    "yes": "是",
+    "no": "否"
+  },
+  "tier_when_depositing": {
+    "bronze_vip": "青铜VIP",
+    "silver_vip": "白银VIP",
+    "gold_vip": "黄金VIP",
+    "platinum_vip": "白金VIP",
+    "diamond_vip": "钻石VIP"
+  },
+  "payer_list": {
+    "bigpayz_internet_banking": "Bigpayz Internet Banking",
+    "a_plus_pay": "A+pay",
+    "help_two_pay": "Help2Pay",
+    "gspay": "GSPAY",
+    "gspay_thb": "GSPAY THB",
+    "tongspay_usdt": "Tongspay USDT"
+  },
+  "operator_list": {
+    "admin": "admin",
+    "jack": "Jack001",
+    "andy": "Andy777",
+    "jones": "Jones555",
+    "kevin": "Kevin666"
   }
 };
