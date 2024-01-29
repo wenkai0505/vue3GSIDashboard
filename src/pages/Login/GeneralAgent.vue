@@ -23,7 +23,7 @@
                 class="col-12 q-mb-xs"
                 :rules="[(val) => !!val || '不得為空']"
               >
-                <template v-slot:prepend>
+                <template #prepend>
                   <q-icon name="group" color="primary" />
                 </template>
               </q-input>
@@ -40,7 +40,7 @@
                 class="col-12 q-mb-xs"
                 :rules="[(val) => !!val || '不得為空']"
               >
-                <template v-slot:prepend>
+                <template #prepend>
                   <q-icon name="account_circle" color="primary" />
                 </template>
               </q-input>
@@ -58,7 +58,7 @@
                 class="col-12 q-mb-xs"
                 :rules="[(val) => !!val || '不得為空']"
               >
-                <template v-slot:prepend>
+                <template #prepend>
                   <q-icon name="lock" color="primary" />
                 </template>
               </q-input>
@@ -76,7 +76,7 @@
                 class="col-12 q-mb-xs"
                 :rules="[(val) => !!val || '不得為空']"
               >
-                <template v-slot:prepend>
+                <template #prepend>
                   <q-icon name="verified_user" color="primary" />
                 </template>
               </q-input>
