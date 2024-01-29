@@ -1,7 +1,7 @@
 <template>
   <q-card class="no-shadow bg-transparent">
     <q-card-section align="center" class="q-pt-lg q-pb-lg">
-      <img src="/src/assets/images/common/success.png" />
+      <img src="~assets/images/common/success.png" />
     </q-card-section>
     <q-card-section align="center">
       <q-btn color="main-color" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>

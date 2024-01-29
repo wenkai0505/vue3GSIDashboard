@@ -4,8 +4,8 @@
     <q-card-section class="add-container">
       <StepperComp
         v-if="store.promotionItem.event_type !== EVENT_TYPE.Enums.CustomizeBonus"
-        :step-labels-i18n-key="stepLabelsI18nKey"
-        :step-tips-i18n-key="stepTipsI18nKey"
+        :step-labels-i18n-key="stepLabelsI18nKeyDepositBonus"
+        :step-tips-i18n-key="stepTipsI18nKeyDepositBonus"
       >
         <template #step1>
           <Step1Comp />
@@ -23,7 +23,11 @@
           <Step5Comp />
         </template>
       </StepperComp>
-      <StepperComp v-else :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
+      <StepperComp
+        v-else
+        :step-labels-i18n-key="stepLabelsI18nKeyCustomizeBonus"
+        :step-tips-i18n-key="stepTipsI18nKeyCustomizeBonus"
+      >
         <template #step1>
           <Step1Comp />
         </template>
@@ -36,7 +40,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { onMounted, computed } from "vue"
+  import { onMounted } from "vue"
   import { usePromotionStore } from "@/stores"
   import { EVENT_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
@@ -51,33 +55,23 @@
 
   // computed 區分event type
   // 步驟標頭
-  const stepLabelsI18nKey = computed(() => {
-    if (EVENT_TYPE.Enums.DepositBonus) {
-      return [
-        "step_label.add_promotion",
-        "step_label.block_tag_member_level",
-        "step_label.currency_deposit_method",
-        "step_label.amount_setting",
-        "step_label.finish"
-      ]
-    } else {
-      return ["step_label.add_promotion", "step_label.finish"]
-    }
-  })
+  const stepLabelsI18nKeyDepositBonus = [
+    "step_label.add_promotion",
+    "step_label.block_tag_member_level",
+    "step_label.currency_deposit_method",
+    "step_label.amount_setting",
+    "step_label.finish"
+  ]
+  const stepLabelsI18nKeyCustomizeBonus = ["step_label.add_promotion", "step_label.finish"]
   // 步驟概述
-  const stepTipsI18nKey = computed(() => {
-    if (EVENT_TYPE.Enums.DepositBonus) {
-      return [
-        "step_tip.set_promotion_info",
-        "step_tip.set_block_tag_member_level",
-        "step_tip.set_currency_deposit_method",
-        "step_tip.set_amount_setting",
-        "step_tip.added_successfully"
-      ]
-    } else {
-      return ["step_tip.set_add_promotion", "step_tip.added_successfully"]
-    }
-  })
+  const stepTipsI18nKeyDepositBonus = [
+    "step_tip.set_promotion_info",
+    "step_tip.set_block_tag_member_level",
+    "step_tip.set_currency_deposit_method",
+    "step_tip.set_amount_setting",
+    "step_tip.added_successfully"
+  ]
+  const stepTipsI18nKeyCustomizeBonus = ["step_tip.set_add_promotion", "step_tip.added_successfully"]
 
   onMounted(() => {
     store.initAddPormotionItem()
