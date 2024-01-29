@@ -386,7 +386,7 @@ export const routes = [
                 name: "CommissionSettingAdd",
                 components: {
                   layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/CommissionManagement/CommissionSetting/Edit.vue")
+                  default: () => import("pages/CommissionManagement/CommissionSetting/Add.vue")
                 },
                 meta: {}
               },
@@ -397,6 +397,23 @@ export const routes = [
                   layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/CommissionManagement/CommissionSetting/Edit.vue")
                 },
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/CommissionManagement/CommissionDetail",
+            component: () => import("pages/CommissionManagement/CommissionDetail/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "佣金明细", i18nKey: "menu.commission_detail", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"]
+            },
+            children: [
+              {
+                path: "",
+                name: "CommissionDetailList",
+                component: () => import("pages/CommissionManagement/CommissionDetail/List.vue"),
                 meta: {}
               }
             ]

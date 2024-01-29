@@ -19,6 +19,9 @@
         >
           <template #body="props">
             <q-tr>
+              <q-td key="group_name" :props="props">
+                {{ props.row.group_name }}
+              </q-td>
               <q-td key="settle_cycle" :props="props">
                 {{ genTimeFormat(props.row.settle_cycle_start, "yyyy-MM-dd HH:mm") }}
                 <span v-if="props.row.settle_cycle_end">
@@ -46,10 +49,15 @@
                 {{ $t(REWARD_TYPE.I18nKeys[props.row.distribute_type] || "common.unknow") }}
               </q-td>
 
+              <q-td key="status" :props="props">
+                <q-toggle v-model="props.row.status" color="green" :false-value="0" :true-value="1" keep-color />
+              </q-td>
+
               <!-- 編輯 -->
               <q-td key="actions" :props="props">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.pass") }}</q-btn>
-                <q-btn color="red" @click="onTagSetting">{{ $t("btn.reject") }}</q-btn>
+                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.edit") }}</q-btn>
+                <q-btn color="secondary" class="q-mr-xs" @click="onAdd">{{ $t("btn.copy") }}</q-btn>
+                <q-btn color="red" class="q-mr-xs" @click="onTagSetting">{{ $t("common.delete") }}</q-btn>
               </q-td>
             </q-tr>
           </template>
@@ -101,6 +109,13 @@
   const disabledDrag = ref(true)
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
+      name: "group_name",
+      label: t("table_header.group_name"),
+      field: "group_name",
+      sortable: false,
+      align: "center"
+    },
+    {
       name: "settle_cycle",
       label: t("table_header.settle_cycle"),
       field: "settle_cycle",
@@ -136,6 +151,13 @@
       align: "center"
     },
     {
+      name: "status",
+      label: t("table_header.status"),
+      field: "status",
+      sortable: false,
+      align: "center"
+    },
+    {
       name: "actions",
       label: t("table_header.actions"),
       field: "actions",
@@ -144,7 +166,6 @@
     }
   ])
 
-  const { isOpen } = useDialog()
   const router = useRouter()
   const onAction = (row: any) => {
     router.push({
@@ -154,9 +175,7 @@
       }
     })
   }
-  function onTagSetting() {
-    isOpen.value = true
-  }
+
   function onAdd() {
     router.push({
       name: "CommissionSettingAdd"
