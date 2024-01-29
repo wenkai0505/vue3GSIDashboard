@@ -269,7 +269,7 @@ export const routes = [
               {
                 path: "History",
                 name: "MemberLevelHistory",
-                component: () => import("pages/MemberManagement/MemberLevel/History.vue"),
+                component: () => import("pages/MemberManagement/MemberLevel/History/Index.vue"),
                 meta: {}
               },
               {

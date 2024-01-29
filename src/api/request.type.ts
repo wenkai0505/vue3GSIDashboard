@@ -41,6 +41,11 @@ export type GetMemberLevelHistory = BaseRequest & {
   perPage: number
 }
 
+export type GetMemberLevelHistoryDetails = BaseRequest &
+  GetMemberLevelHistory & {
+    id: number
+  }
+
 export type GetMemberLevelRewardDetail = BaseRequest & {
   member_account?: string
   currency?: string

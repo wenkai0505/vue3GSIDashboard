@@ -1,5 +1,7 @@
 <template>
-  <SubPage action-label-i18n-key="btn.edit" />
+  <div class="q-pl-md q-pt-md q-pr-md">
+    <SubPage action-label-i18n-key="btn.edit" />
+  </div>
 
   <div class="q-pa-md">
     <q-card class="q-pa-md editLevelWrapper">
