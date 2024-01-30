@@ -1,7 +1,7 @@
 <template>
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
+      <template #mainContent>
         <div class="row q-mb-md justify-start">
           <q-btn outline color="main-color" @click="onAdd">
             {{ $t("btn.add") }}
