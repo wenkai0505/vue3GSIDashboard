@@ -861,7 +861,7 @@ export const routes = [
         meta: {
           breadcrumb: [{ name: "代理金流管理", i18nKey: "menu.cash_flow", link: "/CashflowManagement" }],
           icon: "money",
-          menuShow: ["agent"]
+          menuShow: ["generalAgent"]
         },
         children: [
           {
@@ -870,7 +870,7 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "代理金流管理", i18nKey: "menu.cash_flow", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["agent"]
+              menuShow: ["generalAgent"]
             },
             children: [
               {
