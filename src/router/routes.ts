@@ -539,18 +539,35 @@ export const routes = [
                 meta: {}
               }
             ]
-          }
-
-          /* {
-            path: "/AgentMemberManagement/DepositList",
-            name: "DepositAndwithdrawalManagementDepositList",
-            component: () => import("pages/AgentMemberManagement/DepositList.vue"),
+          },
+          {
+            path: "/AgentMemberManagement/AgentMemberCommissionReview",
+            component: () => import("pages/AgentMemberManagement/AgentMemberCommissionReview/Index.vue"),
             meta: {
               breadcrumb: [{ name: "代理佣金審核", i18nKey: "menu.agency_commission_review", link: "/" }],
               icon: "description",
               menuShow: ["agent"]
-            }
-          },
+            },
+            children: [
+              {
+                path: "",
+                name: "AgentMemberCommissionReviewList",
+                component: () => import("pages/AgentMemberManagement/AgentMemberCommissionReview/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Add",
+                name: "AgentMemberCommissionReviewAdd",
+                component: () => import("pages/AgentMemberManagement/AgentMemberCommissionReview/Add/Index.vue"),
+                meta: {
+                  backRouteName: "AgentMemberCommissionReviewList",
+                  disableTabs: true
+                }
+              }
+            ]
+          }
+
+          /*
           {
             path: "/AgentMemberManagement/DepositList",
             name: "DepositAndwithdrawalManagementDepositList",
