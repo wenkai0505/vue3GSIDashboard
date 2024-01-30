@@ -201,7 +201,7 @@
       case "account_flow_object":
         router.push({
           name: "BetReport",
-          params: {
+          query: {
             orderNumber: row.account_flow_object.key_number
           }
         })
