@@ -506,6 +506,19 @@ export type cashFlowItem = {
 
 export type GetCashFlowList = cashFlowItem[]
 
+export type cashFlowManagementItem = {
+  id: number
+  name: string
+  method: number
+  currency: number
+  service: number
+  count: number
+  status: number[]
+  front_end_display: number
+}
+
+export type GetCashFlowManagementList = cashFlowManagementItem[]
+
 export type EventInfo = {
   event_name: string
   img_url: string
