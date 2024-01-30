@@ -854,3 +854,28 @@ export type AgentMemberCommissionSettingDetailItem = {
 }
 
 export type GetAgentMemberCommissionSettingDetail = AgentMemberCommissionSettingDetailItem[]
+
+export type AgentMemberCommissionReviewItem = {
+  id: number
+  currency: CURRENCY_TYPE.Enums
+  reward_type: number
+  name: string
+  valid_time_start: number
+  valid_time_end: number
+  settle_cycle: string
+  reward_count: number
+  block_reward_count: number
+}
+
+export type GetAgentMemberCommissionReview = AgentMemberCommissionReviewItem[]
+
+export type AgentMemberCommissionReviewDetailItem = {
+  id: number
+  member_account: string
+  currency: CURRENCY_TYPE.Enums
+  commission_flow_type: number
+  block_tags_num: number
+  status: number
+}
+
+export type GetAgentMemberCommissionReviewDetail = AgentMemberCommissionReviewDetailItem[]

@@ -679,7 +679,9 @@ export default {
     "apply_template": "Apply Template",
     "project": "Project",
     "fee": "Fee",
-    "failure_to_meet_audit": "Failure to meet audit"
+    "failure_to_meet_audit": "Failure to meet audit",
+    "commission_amount": "Commission Amount",
+    "ratio": "Ratio"
   },
   "message": {
     "success": "Success",

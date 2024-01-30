@@ -536,3 +536,27 @@ export type GetAgentMemberCommissionSetting = BaseRequest & {
 export type GetAgentMemberCommissionSettingDetail = {
   id: number
 }
+
+export type GetAgentMemberCommissionReview = BaseRequest & {
+  id: number
+  currency: number
+  reward_type: number
+  name: string
+  valid_time_start: number
+  valid_time_end: number
+  settle_cycle: string
+  reward_count: number
+  block_reward_count: number
+  actions?: number
+  page: number
+  perPage: number
+}
+
+export type GetAgentMemberCommissionReviewDetail = BaseRequest & {
+  id: number
+  member_account: string
+  currency: number
+  commission_flow_type: number
+  block_tags_num: number
+  status: number
+}

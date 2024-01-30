@@ -21,7 +21,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="number" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onAdd">
+                <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">
                   {{ props.row.number }}
                 </q-btn>
               </q-td>
@@ -169,61 +169,195 @@
       </div>
     </template>
   </dialog-comp>
-  <!-- 新增彈窗 -->
-  <dialog-comp v-model="addDialog" :configs="dialogConfigs.add">
+  <!-- 彈窗 -->
+  <dialog-comp v-model="detailDialog" :configs="dialogConfigs.detail">
     <template #mainContent>
       <div class="row q-col-gutter-md">
         <div class="col-12 q-mb-sm">
           <div class="q-pb-md q-pt-md">
             {{ $t("table_header.withdrawal_number") }}
+            <span class="text-blue">{{ dialogData.detail.number }}</span>
           </div>
           <q-card-section style="padding: 0">
             <q-separator />
           </q-card-section>
         </div>
-        <!--會員帳號-->
         <div class="col-12">
-          <q-select
-            v-model="dialogData.add.member_account"
-            :options="['Jack001', 'mick01', 'andy001', 'ccaaf001']"
-            emit-value
-            :label="`* ${$t('query_params.member_account')}`"
-            map-options
-            outlined
-          />
-        </div>
-
-        <div class="col-12">
+          <div class="q-mb-md">
+            {{ $t("table_header.member_details") }}
+          </div>
           <q-table
             square
             hide-pagination
-            :rows="dialogAccountData"
+            :rows="dialogMemberData"
             :columns="dialogAccountColumn"
             row-key="order_number"
             table-header-class="bg-success"
           >
             <template #body="props">
               <q-tr>
-                <!-- 會員層級 -->
-                <q-td key="member_level" :props="props"> VIP {{ props.row.member_level }} </q-td>
-                <!-- 啟/停用 -->
-                <q-td key="enable_or_disable" :props="props">
-                  <span v-if="props.row.enable_or_disable == 0">{{ $t("common.enable") }}</span>
-                  <span v-else>{{ $t("common.disable") }}</span>
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("table_header.account") }}
+                </q-td>
+                <q-td key="content" :props="props">
+                  {{ props.row.account }}
+                </q-td>
+              </q-tr>
+              <q-tr>
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("query_params.tier_when_withdrawal") }}
+                </q-td>
+                <q-td key="content" :props="props">
+                  {{ props.row.content }}
+                </q-td>
+              </q-tr>
+              <q-tr>
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("query_params.account_status") }}
+                </q-td>
+                <q-td key="content" :props="props">
+                  {{ props.row.enable_or_disable }}
+                </q-td>
+              </q-tr>
+              <q-tr>
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("query_params.member_tag") }}
                 </q-td>
                 <!--會員標籤-->
-                <q-td key="member_tag" :props="props">
+                <q-td key="content" :props="props">
                   <div class="q-pt-md">
-                    <p v-if="props.row.member_tag[0] !== 0" class="color_blue">{{ $t("common.deposit_prohibited") }}</p>
-                    <p v-if="props.row.member_tag[1] !== 0" class="color_blue">
+                    <p v-if="props.row.member_tag[0] !== 0">{{ $t("common.deposit_prohibited") }}</p>
+                    <p v-if="props.row.member_tag[1] !== 0">
                       {{ $t("common.withdrawal_prohibite") }}
                     </p>
-                    <p v-if="props.row.member_tag[2] !== 0" class="color_blue">{{ $t("common.receiving_offers") }}</p>
+                    <p v-if="props.row.member_tag[2] !== 0">{{ $t("common.receiving_offers") }}</p>
                   </div>
                 </q-td>
               </q-tr>
             </template>
           </q-table>
+          <div class="q-my-md">
+            {{ $t("table_header.cash_flow_details") }}
+          </div>
+          <q-table
+            square
+            hide-pagination
+            :rows="dialogCashFlowData"
+            :columns="dialogAccountColumn"
+            row-key="order_number"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("table_header.account") }}
+                </q-td>
+                <q-td key="content" :props="props">
+                  {{ props.row.currency }}
+                </q-td>
+              </q-tr>
+              <q-tr>
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("query_params.tier_when_withdrawal") }}
+                </q-td>
+                <q-td key="content" :props="props">
+                  {{ props.row.fund_method }}
+                </q-td>
+              </q-tr>
+              <q-tr>
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("query_params.account_status") }}
+                </q-td>
+                <q-td key="content" :props="props">
+                  {{ props.row.payer }}
+                </q-td>
+              </q-tr>
+              <q-tr>
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("query_params.member_tag") }}
+                </q-td>
+                <q-td key="content" :props="props">
+                  {{ props.row.bank_account }}
+                  <q-btn icon="content_copy" size="sm" color="primary" flat dense />
+                </q-td>
+              </q-tr>
+            </template>
+          </q-table>
+          <div class="q-my-md">
+            {{ $t("table_header.withdrawal_details") }}
+          </div>
+          <q-table
+            square
+            hide-pagination
+            :rows="dialogWithdrawalData"
+            :columns="dialogWithdrawalColumn"
+            row-key="order_number"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="project" :props="props">
+                  {{ $t("table_header.withdrawal_currency") }}
+                </q-td>
+                <q-td key="withdrawal_currency" :props="props">
+                  {{ props.row.currency }}
+                </q-td>
+              </q-tr>
+              <q-tr>
+                <q-td key="project" :props="props">
+                  {{ $t("table_header.fee") }}
+                </q-td>
+                <q-td key="withdrawal_currency" :props="props">
+                  <span class="text-deep-pink">{{ props.row.fund_method }}</span>
+                </q-td>
+              </q-tr>
+              <q-tr>
+                <q-td key="project" :props="props">
+                  {{ $t("table_header.failure_to_meet_audit") }}
+                </q-td>
+                <q-td key="withdrawal_currency" :props="props">
+                  <span class="text-deep-pink">{{ props.row.payer }}</span>
+                </q-td>
+              </q-tr>
+              <q-tr>
+                <q-td key="project" :props="props">
+                  {{ $t("common.total") }}
+                </q-td>
+                <q-td key="withdrawal_currency" :props="props">
+                  {{ props.row.bank_account }}
+                </q-td>
+              </q-tr>
+            </template>
+          </q-table>
+          <div class="q-my-md">
+            {{ $t("table_header.private_remark") }}
+          </div>
+          <div class="row q-col-gutter-sm">
+            <div class="col-8">
+              <q-select
+                v-model="dialogData.detail.template"
+                :options="['template1', 'template2', 'template3', 'template4']"
+                emit-value
+                :label="`* ${$t('table_header.apply_template')}`"
+                map-options
+                outlined
+              />
+            </div>
+            <div class="col-4">
+              <q-btn outline color="main-color" @click="onAdd">
+                {{ $t("btn.apply") }}
+              </q-btn>
+            </div>
+          </div>
+          <div class="row q-col-gutter-sm q-py-sm">
+            <q-input
+              v-model="dialogData.detail.remark"
+              outlined
+              stack-label
+              type="textarea"
+              :label="$t('table_header.remark')"
+            />
+          </div>
         </div>
       </div>
     </template>
@@ -269,7 +403,62 @@
   async function onSubmit(queryForm: GetDepositAndWithdrawalList) {
     await search(queryForm)
   }
-
+  const dialogMemberData = ref([
+    {
+      account: "andy00123",
+      content: "黃金 VIP",
+      enable_or_disable: t("common.enable"),
+      member_tag: [1, 1, 1]
+    }
+  ])
+  const dialogCashFlowData = ref([
+    {
+      currency: "MYR",
+      fund_method: "銀行轉帳",
+      payer: "Help2Pay",
+      bank_account: "000024158621712254741"
+    }
+  ])
+  const dialogWithdrawalData = ref([
+    {
+      currency: "2,200.00",
+      fund_method: "-100.00",
+      payer: "-500.00",
+      bank_account: "1,600.00"
+    }
+  ])
+  const dialogAccountColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "cash_flow_project",
+      label: t("table_header.cash_flow_project"),
+      field: "cash_flow_project",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "content",
+      label: t("table_header.content"),
+      field: "content",
+      sortable: false,
+      align: "center"
+    }
+  ])
+  const dialogWithdrawalColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "project",
+      label: t("table_header.project"),
+      field: "project",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "withdrawal_currency",
+      label: t("table_header.withdrawal_currency"),
+      field: "withdrawal_currency",
+      sortable: false,
+      align: "center"
+    }
+  ])
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "number",
@@ -464,17 +653,17 @@
     promote_tag: false
   })
   const dialogData = reactive({
-    add: {},
+    detail: {},
     edit: {}
   })
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
   }>({
-    add: {
+    detail: {
       dialogLabelI18nKey: "",
       type: DialogType.ADD,
       useActions: true,
-      submitFunction: handleAdd
+      submitFunction: handleOpenDetail
     },
     edit: {
       dialogLabelI18nKey: "btn.tag_settings",
@@ -515,28 +704,22 @@
   }
 
   const {
-    dialog: addDialog,
-    openDialog: openAddDialog,
-    loading: addLoading,
-    openLoading: openAddLoading,
-    closeLoading: closeAddLoading
+    dialog: detailDialog,
+    openDialog: openDetailDialog,
+    loading: detailLoading,
+    openLoading: openDetailLoading,
+    closeLoading: closeDetailLoading
   } = useDialog()
 
-  function onAdd() {
-    // dialogData.add.order_number = ""
-    // dialogData.add.member_account = ""
-    // dialogData.add.currency = "USD"
-    // dialogData.add.modify_reason = ""
-    // dialogData.add.modify_amount = 0
-    // dialogData.add.promotion = 1
-    // dialogData.add.remark = ""
+  function onOpenDetail(row) {
+    dialogData.detail.number = row.number
 
-    openAddDialog()
+    openDetailDialog()
   }
 
-  function handleAdd() {
-    console.log(dialogData.add)
-    openAddLoading()
+  function handleOpenDetail() {
+    console.log(dialogData.detail, "detail")
+    openDetailLoading()
 
     // call api
     $q.notify({
@@ -546,6 +729,16 @@
       timeout: 300
     })
 
-    closeAddLoading()
+    closeDetailLoading()
   }
 </script>
+
+<style lang="scss" scoped>
+  .q-table {
+    tbody {
+      td {
+        text-align: left;
+      }
+    }
+  }
+</style>

@@ -679,7 +679,9 @@ export default {
     "apply_template": "套用范本",
     "project": "项目",
     "fee": "手续费",
-    "failure_to_meet_audit": "未达稽核"
+    "failure_to_meet_audit": "未达稽核",
+    "commission_amount": "佣金金額",
+    "ratio": "比例"
   },
   "message": {
     "success": "成功",
