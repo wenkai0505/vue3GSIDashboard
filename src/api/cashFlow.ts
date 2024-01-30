@@ -91,3 +91,85 @@ export const getSingleCashFlowList = async (params: Request.GetSingleCashFlowLis
 
   return await fakeRes
 }
+
+export const getCashFlowManagementList = async (params: Request.GetCashFlowList) => {
+  const { id, page, perPage } = params
+
+  let fakeList: Response.GetCashFlowManagementList = [
+    {
+      id: 10,
+      name: "Bigpayz Internet Banking",
+      method: 2,
+      currency: 0,
+      service: 1,
+      count: 0,
+      status: [1, 2],
+      front_end_display: 1
+    },
+    {
+      id: 11,
+      name: "Bigpayz Internet Banking",
+      method: 2,
+      currency: 0,
+      service: 1,
+      count: 0,
+      status: [1, 2],
+      front_end_display: 1
+    },
+    {
+      id: 12,
+      name: "Bigpayz Internet Banking",
+      method: 2,
+      currency: 0,
+      service: 1,
+      count: 0,
+      status: [1],
+      front_end_display: 0
+    },
+    {
+      id: 13,
+      name: "Bigpayz Internet Banking",
+      method: 2,
+      currency: 0,
+      service: 1,
+      count: 0,
+      status: [1, 2],
+      front_end_display: 1
+    },
+    {
+      id: 14,
+      name: "Bigpayz Internet Banking",
+      method: 2,
+      currency: 0,
+      service: 1,
+      count: 0,
+      status: [1, 2],
+      front_end_display: 1
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetCashFlowList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id.includes(id))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  console.log(fakeRes.data, "daay")
+
+  return await fakeRes
+}
