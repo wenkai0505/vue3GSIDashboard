@@ -704,7 +704,7 @@
           const worksheet = workbook.Sheets[worksheetName]
           if (worksheet) {
             const providerData = sheet.providers
-            const range = XLSX.utils.decode_range(worksheet["!ref"])
+            const range = XLSX.utils.decode_range(worksheet["!ref"] != undefined ? worksheet["!ref"] : "")
             for (let R = range.s.r + 1; R <= range.e.r; ++R) {
               const providerName = worksheet[XLSX.utils.encode_cell({ r: R, c: 0 })]?.v as string
 
@@ -725,12 +725,11 @@
               // Assuming `columns` is an array of objects with a `name` property
               for (let C = 1; C <= range.e.c; ++C) {
                 // Check if the column at index C exists and has a name property
-                if (columns.value[C]) {
+                if (columns.value != undefined && columns.value[C]) {
                   const currency = columns.value[C].name
                   // Proceed to access the worksheet cell and assign rate
                   const cell = worksheet[XLSX.utils.encode_cell({ r: R, c: C })]
                   if (cell && typeof cell.v === "number") {
-                    console.log(cell.v)
                     rates[currency] = cell.v
                   }
                 } else {
@@ -753,7 +752,6 @@
 
         // Update the allData ref with the updated data
         allData.value = updatedData
-        console.log(allData.value)
       }
     }
     reader.readAsBinaryString(file)

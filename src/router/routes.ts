@@ -433,6 +433,15 @@ export const routes = [
                 name: "CommissionDetailList",
                 component: () => import("pages/CommissionManagement/CommissionDetail/List.vue"),
                 meta: {}
+              },
+              {
+                path: "Detail/:id",
+                name: "CommissionDetail",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/CommissionManagement/CommissionDetail/Detail.vue")
+                },
+                meta: {}
               }
             ]
           }
