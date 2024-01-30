@@ -19,6 +19,8 @@ export default {
     "disable": "Disable",
     "frozen": "Frozen",
     "un_frozen": "Not frozen",
+    "send_success": "Distributed",
+    "send_pending": "Not distributed",
     "first_last_and_total": "Showing {first} - {last} of {total} items",
     "perpage_and_page": "{perPage} item / page",
     "modify_date": "Modified date",
@@ -62,6 +64,7 @@ export default {
     "member_info": "Member infos",
     "account_info": "Account infos",
     "edit_account": "Edit Account",
+    "add_permission_level": "Add Permission Level",
     "change_password": "Change Password",
     "verify_binding": "Verify Binding",
     "unbind": "Unbind",
@@ -142,6 +145,7 @@ export default {
     "block_send_tag": "Block dispatch tag",
     "tag_choice": "Tag selection",
     "sure_to_delete_event": "Please confirm to delete this event？",
+    "sure_to_force_send_reward": "Are you sure you want to force distribution?",
     "edit_member_level": "Edited member level",
     "vip_avatar": "VIP avatar",
     "vip_avatar_tip_1": "Image size 150*150px",
@@ -153,7 +157,40 @@ export default {
     "modify_selected_member": "Changes in selected members",
     "upload_change_list": "Upload change list",
     "add_manual_deposit": "Add manual deposit",
-    "add_manual_deduction": "Add manual deduction"
+    "add_manual_deduction": "Add manual deduction",
+    "edit_tag": "Edit Tag",
+    "add_tag": "Add New Tag",
+    "effective_time": "Effective time",
+    "edit_payment": "Edit payment",
+    "currency_and_limit_settings": "Currency and limit settings",
+    "supported_currencies": "Supported Currencies",
+    "deposit_limit": "Deposit Limit",
+    "withdrawal_limit": "Withdrawal Limit",
+    "distribute_membership_levels": "Distribute membership levels",
+    "open_proxy": "Open Proxy",
+    "edit_event": "Edit Event",
+    "please_enter_agent_id": "Please enter agent ID",
+    "please_enter_account": "Please enter your account",
+    "please_enter_password": "Please enter password",
+    "please_enter_recaptcha": "Please enter the dynamic verification code",
+    "please_enter_name": "Please enter your name",
+    "please_enter_phone": "Please enter your phone number",
+    "please_enter_email": "Please enter your Email",
+    "copy_right": "Copyright",
+    "sure_to_distribute_event": "Could you please confirm the distribution of rewards for this event?",
+    "distributed_cannot_cancel": "＊Cannot be canceled after distribution",
+    "suto_to_reject_event": "Please confirm your refusal to distribute rewards for this event?",
+    "sure_to_delete_commission": "Are you sure to delete this commission setting?",
+    "edit_commission_group": "Edit Commission Group",
+    "sunday": "Sunday",
+    "illustrate": "illustrate:",
+    "sends_a_deposit_request_detail_one": "1. After the member sends a deposit request, if the member has one of the tags, the front end will display that the deposit cannot be made and will not send a deposit request to the payment provider.",
+    "sends_a_deposit_request_detail_two": "2. A deposit audit record will still be generated in the above table, and the deposit status is fixed as [Failed-Label Blocked] to facilitate agent inquiry.",
+    "sends_a_deposit_request_detail_three": "3. In the above table, the [Member Tag] of the record is the name of the currently blocked tag, in case the member tag changes and causes abnormal records; after clicking, a pop-up window will display the blocked tag.",
+    "apply_to_other_categories": "Apply to other categories",
+    "offline": "Offline",
+    "distribute_detail": "Members with blocking tags will not be distributed",
+    "add_payment": "Add Payment"
   },
   "pagination": {
     "page": "Page",
@@ -180,6 +217,7 @@ export default {
     "product_maintenance_settings": "Product Maintenance Settings",
     "general_agency_management": "General Agency Management",
     "agency_operations_management": "Agency Operations Management",
+    "agency_operation_management": "Agency Operations Management",
     "agency_management": "Agency Management",
     "cash_flow": "Cash Flow",
     "announcement_management": "Announcement Management",
@@ -226,6 +264,11 @@ export default {
     "operation_report": "Operation log",
     "private_remark": "Internal remarks",
     "member_withdrawal_settings": "Member Withdrawal Settings",
+    "agent_member_management": "Agent Member Management",
+    "agent_member_commission_setting": "Agent Member Commission Setting",
+    "agency_relationship_chain_settings": "Agency Relationship Chain Settings",
+    "agency_commission_review": "Agency Commission Review",
+    "commission_report": "Commission Report",
     "system_settings": "System Settings",
     "template_settings": "Template Settings"
   },
@@ -250,6 +293,7 @@ export default {
     "edit_level": "Modify level",
     "modify_detail": "Modified Detail",
     "download": "Download",
+    "force_send": "Mandatory distribution",
     "manual_deposit": "Manual deposit",
     "manual_withdraw": "Manual withdrawal",
     "batch_maintenance": "Batch Maintenance",
@@ -258,6 +302,7 @@ export default {
     "batch_open": "Batch Open",
     "batch_close": "Batch Close",
     "select_all": "Select All",
+    "cancel_all": "Cancel All",
     "back_page": "Go back",
     "cancel": "Cancel",
     "check": "Submit",
@@ -271,7 +316,10 @@ export default {
     "prev_step": "Previous",
     "next_step": "Next",
     "submit": "Submit",
-    "details": "Details"
+    "details": "Details",
+    "tip": "Tip",
+    "settings": "Settings",
+    "distribute_all": "Distribute All"
   },
   "step_label": {
     "add_level": "Add level",
@@ -279,7 +327,19 @@ export default {
     "withdraw_deposit_setting": "Deposit and withdrawal method settings",
     "add_new_member": "Add New Member Account",
     "member_tag": "Member Tag",
-    "finish": "Finish"
+    "finish": "Finish",
+    "add_commission_group": "Add Commission Group",
+    "distribution_blocking_membership": "Distribution, blocking membership levels",
+    "available_currency": "Available currencies",
+    "add_promotion": "Add new activity",
+    "block_tag_member_level": "Block distribution of labels and bind membership levels",
+    "currency_deposit_method": "Available currencies and deposit methods",
+    "amount_setting": "Amount setting",
+    "add_account": "Add Account",
+    "permission_information": "Permission Information",
+    "add_agent": "Add agent",
+    "commission_ratio_setting": "Commission ratio setting",
+    "product_setting": "Product setting"
   },
   "step_tip": {
     "input_level_info": "Set basic level information",
@@ -287,7 +347,19 @@ export default {
     "choose_withdraw_deposit_way": "Select the deposit and withdrawal methods available at this level",
     "member_information_settings": "Member basic information settings",
     "check_the_membership_tab": "Check the membership tab",
-    "added_successfully": "Well done! Added successfully!"
+    "added_successfully": "Well done! Added successfully!",
+    "set_promotion_info": "Set the basic settings for display content and discounts on the member terminal",
+    "set_block_tag_member_level": "Set the tags to be prohibited from distribution and the level at which you can participate in the event",
+    "set_currency_deposit_method": "Set which cash flow payments can use this activity",
+    "set_amount_setting": "Set relevant thresholds for preferential bonuses",
+    "basic_account_information_settings": "Basic account information settings",
+    "check_permission_information": "Check permission information",
+    "set_product_setting": "Set available products for agents' website",
+    "set_agent_info": "Set agent information",
+    "set_commission_settlement_rules": "Set commission settlement rules",
+    "set_commission_distribution_rules_1": "Set commission distribution rules 1",
+    "set_commission_distribution_rules_2": "Set commission distribution rules 2",
+    "set_commission_rates_all_products": "Set commission rates for all products"
   },
   "step_input_tip": {
     "account": "Please enter your ID, within 4 characters in lowercase letters",
@@ -344,7 +416,16 @@ export default {
     "agent_name": "Agent Name",
     "payer_name": "Payer Name",
     "fund_method": "Fund Method",
-    "services": "Services"
+    "services": "Services",
+    "commission_name": "Commission Name",
+    "payment_types": "Payment Types",
+    "save_status": "Save Status",
+    "first_deposit": "First Deposit",
+    "tier_when_depositing": "Tier When Depositing",
+    "payer": "Payer",
+    "operator": "Operator",
+    "withdrawal_number": "Withdrawal Number",
+    "tier_when_withdrawal": "Tier When Withdrawal"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -361,6 +442,7 @@ export default {
     "last_login_time": "Recently logged in",
     "registration_time": "Registration time",
     "member_level": "Membership level",
+    "member_new_level": "Modified membership level",
     "member_tag": "member tag",
     "enable_or_disable": "Enable/disable",
     "account_frozen": "Account frozen",
@@ -401,6 +483,8 @@ export default {
     "withdraw_single_day_limit": "Single day accumulation limit",
     "withdraw_count": "Frequency",
     "birthday": "Birthday",
+    "block_tags_num": "Block the number of tags",
+    "gift_type": "Gift type",
     "current_level": "Current level",
     "modify_date": "Modified date",
     "modify_time": "Modified time",
@@ -514,10 +598,13 @@ export default {
     "total": "Total",
     "delete_account": "Delete account",
     "delete_account_content": "Are you sure you want to delete this account permanently?",
+    "delete_permission_content": "Are you sure you want to delete this permission permanently?",
     "authenticate_account": "Account authentication",
     "authenticate_account_content": "Are you sure you want to unlock the Google Authentication of this account?",
+    "unbind_account_content": "Are you sure you want to unbind the Google Authentication of {account}?",
     "password": "Password",
     "two_factor_auth": "Two-factor authenticator",
+    "second_verification": "Second Verification",
     "copy": "Copy",
     "please_select": "Please Select",
     "showing": "Showing",
@@ -578,14 +665,31 @@ export default {
     "deposits": "Deposits",
     "operating_status": "Operating Status",
     "check_status": "Check status",
-    "direction": "illustrate"
+    "direction": "illustrate",
+    "tag_category": "Tag category",
+    "group_name": "Group name",
+    "valid_time": "Valid Time",
+    "commission_name": "Commission Name",
+    "member_details": "Member Details",
+    "cash_flow_details": "Cash Flow Details",
+    "withdrawal_details": "Withdrawal Details",
+    "private_remark": "Internal Remarks",
+    "cash_flow_project": "Cash Flow Project",
+    "apply_template": "Apply Template",
+    "project": "Project",
+    "fee": "Fee",
+    "failure_to_meet_audit": "Failure to meet audit"
   },
   "message": {
     "success": "Success",
     "edit_success": "Edit success",
     "add_success": "Added success",
     "delete_success": "Deleted success",
-    "apply_success": "Apply Success"
+    "apply_success": "Apply Success",
+    "distribute_success": "Distributed Success",
+    "reject_success": "Reject Success",
+    "copy_completed": "Copy completed",
+    "unbind_success": "Unbind success"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -610,7 +714,10 @@ export default {
     "withdraw": "withdraw tag",
     "betting": "betting tag",
     "promotion": "promotion tag",
-    "other": "other tag"
+    "other": "other tag",
+    "deposit_prohibited": "Deposit Prohibited",
+    "xxx_pay_deposit_prohibited": "XXX Pay Deposit Prohibited",
+    "label_A": "Label A"
   },
   "download_type": {
     "website_opening": "Website Opening",
@@ -671,7 +778,8 @@ export default {
     "auto_distribution": "Auto Distribution",
     "manual_distribution": "Manual Distribution",
     "distributed": "Distributed",
-    "not_distributed": "Not Distributed"
+    "not_distributed": "Not Distributed",
+    "rejected": "Rejected"
   },
   "front_end_reward_type": {
     "deposit_reward": "Deposit Reward",
@@ -709,7 +817,48 @@ export default {
     "calculated_based_on_magnification": "Calculated Based On Magnification",
     "magnification": "Magnification",
     "upper_limit": "Upper Limit",
-    "max_input_placeholder": "Blank = No Upper Limit"
+    "max_input_placeholder": "Blank = No Upper Limit",
+    "add_commission_group": "Add Commission Group",
+    "edit_commission_group": "Edit Commission Group",
+    "single_settlement_distribution_limit": "Single settlement distribution limit",
+    "distribution_threshold": "Distribution threshold (recommendation commission will be calculated only when subordinate friends reach valid bets)",
+    "commission_ratio_setting": "Commission ratio setting",
+    "import_settings": "Import settings",
+    "download_sample_file": "Download sample file",
+    "import": "Import",
+    "set_by_currency": "Set by currency",
+    "set_by_category": "Set by category",
+    "commission_name": "Commission Name",
+    "payer_name": "Payer Name",
+    "logo": "Logo",
+    "services": "Services",
+    "deposit": "Deposit",
+    "withdrawal": "Withdrawal",
+    "fund_method": "Fund Method",
+    "bank_transfer": "Bank Transfer",
+    "qr_code": "QR Code",
+    "e_wallets": "E-Wallets",
+    "apple_pay": "Apple Pay",
+    "paypal": "Paypal",
+    "currency_and_limit_settings": "Currency and limit settings",
+    "currency": "Currency",
+    "deposit_limit": "Deposit Limit",
+    "withdrawal_limit": "Withdrawal Limit",
+    "audit_ratio": "Audit Ratio",
+    "management_fees": "Management Fees",
+    "ratio": "Ratio",
+    "usdt_rate": "USDT Rate",
+    "deposit_information": "Deposit Information",
+    "branch_name": "Branch Name",
+    "bank_account": "Bank Account",
+    "remark": "Remark",
+    "single_settlement_discount limit": "Single settlement discount limit",
+    "quick_settings": "Quick settings",
+    "weekly": "Weekly",
+    "per_month": "Per month",
+    "day": "Day",
+    "month": "Month",
+    "every": "Every"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -724,7 +873,8 @@ export default {
     "distribution_prohibited_referral": "Distribution Of Referral Commissions Is Prohibited",
     "distribution_prohibited_promotions": "Deposit Promotions Are Prohibited",
     "distribution_prohibited_vip_upgrade": "Distribution Of VIP Promotion Discounts Is Prohibited",
-    "distribution_prohibited_relief_funds": "Distribution Of Relief Funds Prohibited"
+    "distribution_prohibited_relief_funds": "Distribution Of Relief Funds Prohibited",
+    "tag_a": "Tag A"
   },
   "membership_level": {
     "initial_member": "Initial Level",
@@ -734,7 +884,8 @@ export default {
     "silver_vip": "Silver VIP",
     "gold_vip": "Gold VIP",
     "platinum_vip": "Platinum VIP",
-    "diamond_vip": "Diamond VIP"
+    "diamond_vip": "Diamond VIP",
+    "pick_all": "Pick all"
   },
   "bank_card": {
     "farmers": "Farmers Bank of China",
@@ -793,5 +944,41 @@ export default {
     "deposit_flow": "Deposit Flow",
     "withdrawal_flow": "Withdrawal Flow",
     "deposit_and_withdrawal_flow": "Deposit And Withdrawal Flow"
+  },
+  "save_status_type": {
+    "success": "Success",
+    "under_review": "Under Review",
+    "fail": "Fail",
+    "failed_tag_blocking": "Failed  Tag Blocking"
+  },
+  "first_deposit_type": {
+    "yes": "Y",
+    "no": "N"
+  },
+  "tier_when_depositing": {
+    "bronze_vip": "Bronze VIP",
+    "silver_vip": "Silver VIP",
+    "gold_vip": "Gold VIP",
+    "platinum_vip": "Platinum VIP",
+    "diamond_vip": "Diamond VIP"
+  },
+  "payer_list": {
+    "bigpayz_internet_banking": "Bigpayz Internet Banking",
+    "a_plus_pay": "A+pay",
+    "help_two_pay": "Help2Pay",
+    "gspay": "GSPAY",
+    "gspay_thb": "GSPAY THB",
+    "tongspay_usdt": "Tongspay USDT"
+  },
+  "operator_list": {
+    "admin": "admin",
+    "jack": "Jack001",
+    "andy": "Andy777",
+    "jones": "Jones555",
+    "kevin": "Kevin666"
+  },
+  "gift_type": {
+    "level_up": "Promotion bonus",
+    "birthday": "Birthday bonus"
   }
 };
