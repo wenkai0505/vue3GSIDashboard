@@ -2,7 +2,7 @@
   <q-card class="no-shadow bg-transparent promotion-add">
     <EventInfo></EventInfo>
     <q-card-section align="center" class="q-mt-xl">
-      <q-btn color="main-color q-px-xl" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
+      <q-btn class="q-px-xl" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
     </q-card-section>
   </q-card>
 </template>
