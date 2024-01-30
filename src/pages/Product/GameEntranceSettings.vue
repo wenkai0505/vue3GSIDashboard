@@ -2,10 +2,13 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-end q-gutter-xs top_control_bar">
-          <q-checkbox v-model="selectAll" :label="$t('btn.select_all')" />
-          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline>{{ $t("btn.batch_open") }}</q-btn>
-          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline>{{ $t("btn.batch_close") }}</q-btn>
+        <div class="row q-mb-md justify-start q-gutter-xs top_control_bar">
+          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(1)">{{
+            $t("btn.batch_open")
+          }}</q-btn>
+          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(0)">{{
+            $t("btn.batch_close")
+          }}</q-btn>
         </div>
         <q-table
           v-model:selected="selected"
@@ -52,12 +55,11 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getProductGameSetting } from "@/api/product"
   import type { GetProductGameSetting } from "@/api/request.type"
+  import type * as Response from "@/api/response.type"
   import { useEnv } from "src/hook/useEnv"
 
-  const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
-  const selectAll = ref(false)
-  const selected = ref([])
+  const selected = ref<Response.GetProductGameSetting>([])
   let { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
 
@@ -136,9 +138,12 @@
     queryConfigs.useDatePicker = false
     tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
   }*/
-  function handleOpenDialog() {
-    console.log("handleOpenDialog")
-    isOpen.value = true
+
+  function batchSwitchSelected(isOpen: number) {
+    console.log(selected.value)
+    selected.value.forEach((e) => {
+      e.personnel_switch = isOpen
+    })
   }
 </script>
 <style>

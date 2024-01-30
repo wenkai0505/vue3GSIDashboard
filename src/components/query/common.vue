@@ -459,20 +459,6 @@
                 rounded
               />
             </div>
-            <!-- 遊戲名稱 -->
-            <div v-if="configs.useGameName" :class="initialEveryColumnClass">
-              <q-input
-                v-model.trim="queryForm.gameName"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.game_name')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
             <!-- 關鍵字 -->
             <div v-if="configs.useKeyword" :class="initialEveryColumnClass">
               <q-input

@@ -77,7 +77,7 @@
 
   const form = reactive<adminAccountItem>({
     id: 0,
-    account: "",
+    member_account: "",
     name: "",
     update_time: 0,
     permission_level: "",

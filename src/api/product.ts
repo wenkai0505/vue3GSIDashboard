@@ -11,25 +11,25 @@ export const getProductSwitch = async (params: Request.GetProductSwitch) => {
   let fakeList: Response.GetProductSwitch = [
     {
       id: 1,
-      product_type: "Slot",
-      product: "game1",
-      activated_quantity: 25,
+      product_type: "SLOTS",
+      product: "WOW",
+      activated_quantity: 95,
       personnel_switch: 1,
       route_switch: 1
     },
     {
       id: 2,
-      product_type: "Casino",
-      product: "Live1",
-      activated_quantity: 25,
-      personnel_switch: 1,
+      product_type: "Live Casino",
+      product: "Live 22",
+      activated_quantity: 18,
+      personnel_switch: 2,
       route_switch: 1
     },
     {
       id: 3,
-      product_type: "Sport",
-      product: "Sport Game",
-      activated_quantity: 25,
+      product_type: "SLOTS",
+      product: "Yggdrasil",
+      activated_quantity: 37,
       personnel_switch: 1,
       route_switch: 1
     }
@@ -49,10 +49,6 @@ export const getProductSwitch = async (params: Request.GetProductSwitch) => {
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
 
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
-
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList.slice(startCount, endCount)
@@ -64,52 +60,52 @@ export const getProductGameSetting = async (params: Request.GetProductGameSettin
   let fakeList: Response.GetProductGameSetting = [
     {
       id: 1,
-      product_type: "Slot",
-      product: "game1",
-      game_code: "code1",
-      chinese_simplified: "遊戲1",
-      chinese_traditional: "遊戲1",
-      english: "Game1",
+      product_type: "SLOTS",
+      product: "WOW",
+      game_code: "wow_slots_001",
+      chinese_simplified: "狂暴野牛",
+      chinese_traditional: "狂暴野牛",
+      english: "狂暴野牛",
       personnel_switch: 1
     },
     {
       id: 2,
-      product_type: "Slot",
-      product: "game2",
-      game_code: "code2",
-      chinese_simplified: "遊戲2",
-      chinese_traditional: "遊戲2",
-      english: "Game2",
+      product_type: "SLOTS",
+      product: "WOW",
+      game_code: "wow_slots_002",
+      chinese_simplified: "狂暴野牛II",
+      chinese_traditional: "狂暴野牛II",
+      english: "狂暴野牛II",
       personnel_switch: 1
     },
     {
       id: 3,
-      product_type: "Slot",
-      product: "game3",
-      game_code: "code3",
-      chinese_simplified: "遊戲3",
-      chinese_traditional: "遊戲3",
-      english: "Game3",
+      product_type: "SLOTS",
+      product: "WOW",
+      game_code: "wow_slots_003",
+      chinese_simplified: "野牛逆襲",
+      chinese_traditional: "野牛逆襲",
+      english: "野牛逆襲",
       personnel_switch: 1
     },
     {
       id: 4,
-      product_type: "Slot",
-      product: "game4",
-      game_code: "code4",
-      chinese_simplified: "遊戲4",
-      chinese_traditional: "遊戲4",
-      english: "Game4",
-      personnel_switch: 1
+      product_type: "SLOTS",
+      product: "WOW",
+      game_code: "wow_slots_004",
+      chinese_simplified: "急速賽車",
+      chinese_traditional: "急速賽車",
+      english: "急速賽車",
+      personnel_switch: 0
     },
     {
       id: 5,
-      product_type: "Slot",
-      product: "game5",
-      game_code: "code5",
-      chinese_simplified: "遊戲5",
-      chinese_traditional: "遊戲5",
-      english: "Game5",
+      product_type: "SLOTS",
+      product: "WOW",
+      game_code: "wow_slots_005",
+      chinese_simplified: "三國志15",
+      chinese_traditional: "三國志15",
+      english: "三國志15",
       personnel_switch: 1
     }
   ]
@@ -127,10 +123,6 @@ export const getProductGameSetting = async (params: Request.GetProductGameSettin
 
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -211,10 +203,6 @@ export const getProductMaintenSetting = async (params: Request.GetProductMainten
 
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
 
   fakeRes.pagination!.total = fakeList.length
 

@@ -41,7 +41,7 @@
                 />
               </q-td>
               <!-- 集成開關 -->
-              <q-td key="route_switch" :props="props">
+              <!-- <q-td key="route_switch" :props="props">
                 <q-toggle
                   v-model="props.row.route_switch"
                   color="green"
@@ -50,7 +50,7 @@
                   :true-value="1"
                   keep-color
                 />
-              </q-td>
+              </q-td> -->
             </q-tr>
           </template>
 
@@ -71,14 +71,12 @@
 
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "src/hook/useDialog"
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getProductSwitch } from "@/api/product"
   import type { GetProductSwitch } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
 
-  const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
   let { envData } = useEnv()
@@ -135,14 +133,14 @@
       field: "personnel_switch",
       sortable: false,
       align: "center"
-    },
-    {
-      name: "route_switch",
-      label: t("table_header.route_switch"),
-      field: "route_switch",
-      sortable: false,
-      align: "center"
     }
+    // {
+    //   name: "route_switch",
+    //   label: t("table_header.route_switch"),
+    //   field: "route_switch",
+    //   sortable: false,
+    //   align: "center"
+    // }
   ]
   //判斷不同appMode哪些欄位顯示跟隱藏
   /*if (appMode != "admin") {
@@ -150,18 +148,4 @@
     queryConfigs.useDatePicker = false
     tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
   }*/
-  function handleOpenDialog() {
-    console.log("handleOpenDialog")
-    isOpen.value = true
-  }
-
-  function onDownload(row: GetAdminAccount) {
-    console.log(row)
-  }
-  function onAction(item: GetAdminAccount) {
-    console.log(item)
-  }
-  function onAdd() {
-    isOpen.value = true
-  }
 </script>

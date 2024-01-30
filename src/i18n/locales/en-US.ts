@@ -19,6 +19,8 @@ export default {
     "disable": "Disable",
     "frozen": "Frozen",
     "un_frozen": "Not frozen",
+    "send_success": "Distributed",
+    "send_pending": "Not distributed",
     "first_last_and_total": "Showing {first} - {last} of {total} items",
     "perpage_and_page": "{perPage} item / page",
     "modify_date": "Modified date",
@@ -183,7 +185,9 @@ export default {
     "illustrate": "illustrate:",
     "sends_a_deposit_request_detail_one": "1. After the member sends a deposit request, if the member has one of the tags, the front end will display that the deposit cannot be made and will not send a deposit request to the payment provider.",
     "sends_a_deposit_request_detail_two": "2. A deposit audit record will still be generated in the above table, and the deposit status is fixed as [Failed-Label Blocked] to facilitate agent inquiry.",
-    "sends_a_deposit_request_detail_three": "3. In the above table, the [Member Tag] of the record is the name of the currently blocked tag, in case the member tag changes and causes abnormal records; after clicking, a pop-up window will display the blocked tag."
+    "sends_a_deposit_request_detail_three": "3. In the above table, the [Member Tag] of the record is the name of the currently blocked tag, in case the member tag changes and causes abnormal records; after clicking, a pop-up window will display the blocked tag.",
+    "apply_to_other_categories": "Apply to other categories",
+    "offline": "Offline"
   },
   "pagination": {
     "page": "Page",
@@ -309,7 +313,8 @@ export default {
     "next_step": "Next",
     "submit": "Submit",
     "details": "Details",
-    "tip": "Tip"
+    "tip": "Tip",
+    "settings": "Settings"
   },
   "step_label": {
     "add_level": "Add level",
@@ -326,7 +331,9 @@ export default {
     "currency_deposit_method": "Available currencies and deposit methods",
     "amount_setting": "Amount setting",
     "add_account": "Add Account",
-    "permission_information": "Permission Information"
+    "permission_information": "Permission Information",
+    "add_agent": "Add agent",
+    "product_setting": "Product setting"
   },
   "step_tip": {
     "input_level_info": "Set basic level information",
@@ -340,7 +347,9 @@ export default {
     "set_currency_deposit_method": "Set which cash flow payments can use this activity",
     "set_amount_setting": "Set relevant thresholds for preferential bonuses",
     "basic_account_information_settings": "Basic account information settings",
-    "check_permission_information": "Check permission information"
+    "check_permission_information": "Check permission information",
+    "set_product_setting": "Set available products for agents' website",
+    "set_agent_info": "Set agent information"
   },
   "step_input_tip": {
     "account": "Please enter your ID, within 4 characters in lowercase letters",
@@ -464,6 +473,8 @@ export default {
     "withdraw_single_day_limit": "Single day accumulation limit",
     "withdraw_count": "Frequency",
     "birthday": "Birthday",
+    "block_tags_num": "Block the number of tags",
+    "gift_type": "Gift type",
     "current_level": "Current level",
     "modify_date": "Modified date",
     "modify_time": "Modified time",
@@ -648,7 +659,16 @@ export default {
     "tag_category": "Tag category",
     "group_name": "Group name",
     "valid_time": "Valid Time",
-    "commission_name": "Commission Name"
+    "commission_name": "Commission Name",
+    "member_details": "Member Details",
+    "cash_flow_details": "Cash Flow Details",
+    "withdrawal_details": "Withdrawal Details",
+    "private_remark": "Internal Remarks",
+    "cash_flow_project": "Cash Flow Project",
+    "apply_template": "Apply Template",
+    "project": "Project",
+    "fee": "Fee",
+    "failure_to_meet_audit": "Failure to meet audit"
   },
   "message": {
     "success": "Success",
@@ -791,7 +811,7 @@ export default {
     "add_commission_group": "Add Commission Group",
     "edit_commission_group": "Edit Commission Group",
     "single_settlement_distribution_limit": "Single settlement distribution limit",
-    "distribution_threshold": "Distribution threshold (Valid Bets)",
+    "distribution_threshold": "Distribution threshold (recommendation commission will be calculated only when subordinate friends reach valid bets)",
     "commission_ratio_setting": "Commission ratio setting",
     "import_settings": "Import settings",
     "download_sample_file": "Download sample file",
@@ -821,7 +841,9 @@ export default {
     "deposit_information": "Deposit Information",
     "branch_name": "Branch Name",
     "bank_account": "Bank Account",
-    "remark": "Remark"
+    "remark": "Remark",
+    "single_settlement_discount limit": "Single settlement discount limit",
+    "quick_settings": "Quick settings"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -939,5 +961,9 @@ export default {
     "andy": "Andy777",
     "jones": "Jones555",
     "kevin": "Kevin666"
+  },
+  "gift_type": {
+    "level_up": "Promotion bonus",
+    "birthday": "Birthday bonus"
   }
 };
