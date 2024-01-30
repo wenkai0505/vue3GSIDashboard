@@ -686,12 +686,15 @@ export const getAccountFlowList = async (params: Request.GetAccountFlowList) => 
 
   let fakeList: Response.GetAccountFlowList = [
     {
-      id: 1,
+      id: 10,
       member_account: "Steve",
       account_flow_type: "下注",
       account_flow_time: "2023-01-01 21:45:25",
       account_flow_number: "1123",
-      account_flow_object: "WOW-大紅包",
+      account_flow_object: {
+        label: "WOW-大紅包",
+        key_number: 2132515881
+      },
       account_flow_before_amount: "12,100",
       account_flow_after_amount: "12,100",
       amount: "19,100",
@@ -699,12 +702,15 @@ export const getAccountFlowList = async (params: Request.GetAccountFlowList) => 
       currency: "CNY"
     },
     {
-      id: 1,
+      id: 11,
       member_account: "Blues",
       account_flow_type: "存款",
       account_flow_time: "2023-01-01 21:45:25",
       account_flow_number: "1124",
-      account_flow_object: "WOW-大紅包",
+      account_flow_object: {
+        label: "WOW-大紅包",
+        key_number: 2132515882
+      },
       account_flow_before_amount: "17,100",
       account_flow_after_amount: "19,100",
       amount: "452,100",

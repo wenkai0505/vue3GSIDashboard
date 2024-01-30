@@ -76,7 +76,7 @@
 
 <script lang="ts" setup>
   import { QTableProps } from "quasar"
-  import { reactive, computed } from "vue"
+  import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
 
   import { getBetReportList } from "@/api/report"
