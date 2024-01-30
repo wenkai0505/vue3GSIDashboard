@@ -106,15 +106,25 @@
         <div class="text-h6 text-bold">{{ $t("table_header.member_tag") }}</div>
       </q-card-section>
       <q-card-section class="q-pt-xs">
-        <div v-for="(item, index) in memberTag" :key="index" class="row q-col-gutter-md">
-          <div class="col-12">
-            <q-checkbox v-model="item.check" :label="$t(`member_tag_type.${item.title}`)" color="main-color" />
-          </div>
-          <div class="col-12 q-pt-xs q-pb-xs q-flex">
-            <div v-for="(children, menuIndex) in item.children" :key="menuIndex" class="q-mr-lg">
-              <q-checkbox v-model="children.check" :label="$t(`table_header.${children.name}`)" color="main-color" />
-            </div>
-          </div>
+        <div class="col-12">
+          <SelectAllOptionGroup
+            :parent-value="formData.blockDepositTags"
+            :group-options="depositTags"
+            :select-all-label="$t('member_tag_type.deposit')"
+            @update:parentValue="handelBlockDepositTags"
+          />
+          <SelectAllOptionGroup
+            :parent-value="formData.blockWithdrawalTags"
+            :group-options="withdrawalTags"
+            :select-all-label="$t('member_tag_type.withdraw')"
+            @update:parentValue="handelBlockWithDrawalTags"
+          />
+          <SelectAllOptionGroup
+            :parent-value="formData.blockPromotionTags"
+            :group-options="promotionTags"
+            :select-all-label="$t('member_tag_type.promotion')"
+            @update:parentValue="handelBlockPromotionTags"
+          />
         </div>
       </q-card-section>
       <q-card-section>
@@ -138,7 +148,7 @@
             />
           </div>
           <div class="col-3">
-            <q-input v-model="formatBirthDay" outlined stack-label>
+            <q-input v-model="formatBirthDay" outlined stack-label :label="$t('table_header.birthday')">
               <template #prepend>
                 <q-icon name="event" class="cursor-pointer">
                   <q-popup-proxy cover transition-show="scale" transition-hide="scale">
@@ -240,13 +250,26 @@
         row-key="id"
         table-header-class="bg-success"
       >
+        <template #header="props">
+          <q-tr :props="props">
+            <q-th rowspan="2">{{ props.cols[0].label }}</q-th>
+            <q-th colspan="2">{{ $t("table_header.level_up_condition") }}</q-th>
+            <q-th colspan="2">{{ $t("table_header.level_up_offer") }}</q-th>
+          </q-tr>
+          <q-tr>
+            <q-th>{{ props.cols[1].label }}</q-th>
+            <q-th>{{ props.cols[2].label }}</q-th>
+            <q-th>{{ props.cols[3].label }}</q-th>
+            <q-th>{{ props.cols[4].label }}</q-th>
+          </q-tr>
+        </template>
         <template #body="props">
           <q-tr>
             <q-td key="registration_time" :props="props">
               {{ genTimeFormat(props.row.registration_time, "yyyy-MM-dd HH:mm") }}
             </q-td>
             <q-td key="way_to_register" :props="props">
-              {{ genTimeFormat(props.row.way_to_register, "yyyy-MM-dd HH:mm") }}
+              {{ props.row.way_to_register }}
             </q-td>
             <q-td key="last_login_time" :props="props">
               {{ genTimeFormat(props.row.last_login_time, "yyyy-MM-dd HH:mm") }}
@@ -334,6 +357,7 @@
   import { useCommon } from "@/hook/useCommon"
 
   import type { GetMemberInformation } from "@/api/response.type"
+  import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
 
   const route = useRoute()
   const router = useRouter()
@@ -373,7 +397,10 @@
       phone: "",
       email: "",
       communicationSoftware1: "",
-      communicationSoftware2: ""
+      communicationSoftware2: "",
+      blockDepositTags: [],
+      blockWithdrawalTags: [],
+      blockPromotionTags: []
     }
   ])
 
@@ -425,14 +452,40 @@
         formData.usdt = data.usdt
         formData.idr = data.idr
         formatBirthDay.value = genTimeFormat(data.birthDay!, "yyyy-MM-dd") as string
-        console.log(formatBirthDay.value)
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
         goBack()
       })
   })
-
+  const depositTags = computed(() => [
+    { label: t("block_dispatch_tag.deposit_prohibited"), value: 0 },
+    { label: t("block_dispatch_tag.deposit_prohibited_apay"), value: 1 },
+    { label: t("block_dispatch_tag.deposit_prohibited_gcash"), value: 2 },
+    { label: t("block_dispatch_tag.deposit_prohibited_help2"), value: 3 }
+  ])
+  const withdrawalTags = computed(() => [
+    { label: t("block_dispatch_tag.withdrawal_prohibited"), value: 0 },
+    { label: t("block_dispatch_tag.withdrawals_prohibited_bank_card"), value: 1 },
+    { label: t("block_dispatch_tag.withdrawals_prohibited_gcash"), value: 2 },
+    { label: t("block_dispatch_tag.withdrawals_prohibited_help2"), value: 3 }
+  ])
+  const promotionTags = computed(() => [
+    { label: t("block_dispatch_tag.distribution_prohibited_rebate"), value: 0 },
+    { label: t("block_dispatch_tag.distribution_prohibited_referral"), value: 1 },
+    { label: t("block_dispatch_tag.distribution_prohibited_promotions"), value: 2 },
+    { label: t("block_dispatch_tag.distribution_prohibited_vip_upgrade"), value: 3 },
+    { label: t("block_dispatch_tag.distribution_prohibited_relief_funds"), value: 4 }
+  ])
+  const handelBlockDepositTags = (value: []) => {
+    formData.blockDepositTags = value
+  }
+  const handelBlockWithDrawalTags = (value: []) => {
+    formData.blockWithdrawalTags = value
+  }
+  const handelBlockPromotionTags = (value: []) => {
+    formData.blockPromotionTags = value
+  }
   const genderList = ref([
     {
       label: t("common.man"),

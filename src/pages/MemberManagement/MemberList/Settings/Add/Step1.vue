@@ -21,12 +21,12 @@
           />
         </div>
         <div class="col-6">
-          <q-input
+          <q-select
             v-model="form.member_level"
             outlined
-            stack-label
+            :options="dropdownData.memberLevelList"
+            map-options
             :label="$t('table_header.member_level')"
-            :placeholder="$t('common.please_enter_content')"
           />
         </div>
 
@@ -184,10 +184,15 @@
   import { onMounted, reactive, ref } from "vue"
   import { useStepper } from "@/hook/useStepper"
   import { useI18n } from "vue-i18n"
+  import { useQueryStore } from "@/stores"
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
+  const store = useQueryStore()
 
+  let dropdownData = reactive({
+    memberLevelList: [] as IDropdownItem<number>[]
+  })
   const form = reactive({
     id: 0,
     account: "",
@@ -209,7 +214,15 @@
     communicationSoftware1: "",
     communicationSoftware2: ""
   })
-  onMounted(() => {})
+  onMounted(() => {
+    store.getMemberLevel()
+    store.memberLevel.forEach((level) => {
+      dropdownData.memberLevelList.push({
+        label: level,
+        value: level
+      })
+    })
+  })
   const genderList = ref([
     {
       label: t("common.man"),
