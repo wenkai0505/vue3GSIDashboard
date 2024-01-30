@@ -807,7 +807,7 @@ export const routes = [
         children: [
           {
             path: "/AgencyOperationsManagement/List/",
-            component: () => import("pages/AgencyManagement/Index.vue"),
+            component: () => import("pages/AgencyManagement/AgencyOperationManagement/Index.vue"),
             meta: {
               breadcrumb: [{ name: "代理營運管理", i18nKey: "menu.agency_operation_management", link: "/" }],
               icon: "insert_chart",
