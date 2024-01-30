@@ -19,6 +19,8 @@ export default {
     "disable": "停用",
     "frozen": "冻结",
     "un_frozen": "未冻结",
+    "send_success": "已派发",
+    "send_pending": "未派发",
     "first_last_and_total": "显示 {first} 至 {last} 共 {total} 项",
     "perpage_and_page": "{perPage} 条 / 页",
     "modify_date": "异动日期",
@@ -183,7 +185,9 @@ export default {
     "illustrate": "说明：",
     "sends_a_deposit_request_detail_one": "1.会员端送出存款请求后，若会员有其中1个标签，则前端会显示无法存款，且不会对支付商发送存款请求",
     "sends_a_deposit_request_detail_two": "2.仍会产生一笔存款审核纪录于上表中，存入状态固定为[失败-标签阻挡]，以利代理查询",
-    "sends_a_deposit_request_detail_three": "3.上表中，该笔纪录的[会员标签]为当下阻挡的标签名称，以防会员标签异动后导致纪录异常；点选后弹窗显示阻挡标签"
+    "sends_a_deposit_request_detail_three": "3.上表中，该笔纪录的[会员标签]为当下阻挡的标签名称，以防会员标签异动后导致纪录异常；点选后弹窗显示阻挡标签",
+    "apply_to_other_categories": "套用到其他类别",
+    "offline": "下线"
   },
   "pagination": {
     "page": "页",
@@ -309,7 +313,8 @@ export default {
     "next_step": "下一步",
     "submit": "送出",
     "details": "明细",
-    "tip": "提示"
+    "tip": "提示",
+    "settings": "设置"
   },
   "step_label": {
     "add_level": "新增层级",
@@ -326,7 +331,9 @@ export default {
     "currency_deposit_method": "可开币别、入款方式",
     "amount_setting": "金额设定",
     "add_account": "新增帐号",
-    "permission_information": "权限资讯"
+    "permission_information": "权限资讯",
+    "add_agent": "新增代理",
+    "product_setting": "产品设定"
   },
   "step_tip": {
     "input_level_info": "设定层级基本资料",
@@ -340,7 +347,9 @@ export default {
     "set_currency_deposit_method": "设定那些金流支付可使用此活动",
     "set_amount_setting": "设定优惠奖金的相关门槛",
     "basic_account_information_settings": "帐号基本资讯设置",
-    "check_permission_information": "勾选权限资讯"
+    "check_permission_information": "勾选权限资讯",
+    "set_product_setting": "设定该总代旗下站点可开放的产品",
+    "set_agent_info": "代理基本咨询设置"
   },
   "step_input_tip": {
     "account": "请输入ID,小写英数4字内",
@@ -464,6 +473,8 @@ export default {
     "withdraw_single_day_limit": "单日累积上限",
     "withdraw_count": "取款次数",
     "birthday": "生日",
+    "block_tags_num": "阻挡派发标签",
+    "gift_type": "礼金类型",
     "current_level": "当前层级",
     "modify_date": "异动日期",
     "modify_time": "异动时间",
@@ -509,9 +520,9 @@ export default {
     "product_type": "产品类型",
     "game_code": "游戏代码",
     "add_edit_account": "新增/编辑账号",
-    "english": "英文",
-    "chinese_simplified": "华语简体",
-    "chinese_traditional": "华语繁体",
+    "english": "英",
+    "chinese_simplified": "简",
+    "chinese_traditional": "繁",
     "personnel_switch": "入口开关",
     "inactive": "停用",
     "active": "启用",
@@ -648,7 +659,16 @@ export default {
     "tag_category": "标签类别",
     "group_name": "群組名稱",
     "valid_time": "有效時間",
-    "commission_name": "佣金名称"
+    "commission_name": "佣金名称",
+    "member_details": "会员明细",
+    "cash_flow_details": "金流明细",
+    "withdrawal_details": "出款明细",
+    "private_remark": "内部备注",
+    "cash_flow_project": "金流项目",
+    "apply_template": "套用范本",
+    "project": "项目",
+    "fee": "手续费",
+    "failure_to_meet_audit": "未达稽核"
   },
   "message": {
     "success": "成功",
@@ -791,7 +811,7 @@ export default {
     "add_commission_group": "新增佣金群组",
     "edit_commission_group": "编辑佣金群组",
     "single_settlement_distribution_limit": "单次结算派发上限",
-    "distribution_threshold": "派發门槛（有效投注）",
+    "distribution_threshold": "派发门槛(下级好友达有效投注才会计算推荐佣金)",
     "commission_ratio_setting": "佣金比例設定",
     "import_settings": "汇入设定",
     "download_sample_file": "下載範例檔案",
@@ -821,7 +841,9 @@ export default {
     "deposit_information": "存款资讯",
     "branch_name": "分行名称",
     "bank_account": "银行账号",
-    "remark": "备注"
+    "remark": "备注",
+    "single_settlement_discount limit": "单次结算优惠上限",
+    "quick_settings": "快速设定"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -939,5 +961,9 @@ export default {
     "andy": "Andy777",
     "jones": "Jones555",
     "kevin": "Kevin666"
+  },
+  "gift_type": {
+    "level_up": "晋级礼金",
+    "birthday": "生日礼金"
   }
 };
