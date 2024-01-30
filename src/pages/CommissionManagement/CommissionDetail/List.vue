@@ -140,7 +140,7 @@
   const router = useRouter()
   const onAction = (row: any) => {
     router.push({
-      name: "CommissionSettingEdit",
+      name: "CommissionDetail",
       params: {
         id: row.id
       }

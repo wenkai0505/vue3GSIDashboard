@@ -69,6 +69,50 @@ export const getCommssionList = async (params: any) => {
 
 }
 
+export const getCommssionDetail = async (params: any) => {
+
+  const { member_account, page, perPage } = params
+
+  let fakeList: any = [
+    {
+      id: 10,
+      member_account: "会员1",
+      currency: 'MYR',
+      validate_bet: 1685548800000,
+      ratio: 0,
+      commission_amount: 1036,
+      block_send_tag: 132,
+      dispatch_date: "2023-08-02 13:55:12",
+      status: "Active",
+    },
+
+  ]
+
+  const fakeRes: any = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (member_account) {
+    fakeList = fakeList.filter((item: any) => item.account.includes(member_account))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+
+}
+
 export const getCommssionDetailList = async (params: any) => {
 
   const { member_account, page, perPage } = params
