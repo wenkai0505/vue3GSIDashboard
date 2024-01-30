@@ -187,13 +187,21 @@
   function onExport() {
     console.log("onExport")
   }
+
+      function onAdd() {
+    router.push({
+      name: "AgencyOperationManagementListAdd"
+    })
+  }
+
   const onAction = (row) => {
     console.log(row)
     router.push({
-      name: "AgencyManagementListEdit",
+      name: "AgencyOperationManagementListEdit",
       params: {
         id: row.id
       }
     })
   }
+
 </script>

@@ -573,64 +573,110 @@ export const routes = [
           }
         ]
       },
+
+      // {
+      //   path: "/AgencyOperationsManagement",
+      //   redirect: "/AgencyOperationsManagement",
+      //   meta: {
+      //     breadcrumb: [
+      //       {
+      //         name: "代理管理",
+      //         i18nKey: "menu.agency_management",
+      //         link: "/AgencyOperationsManagement"
+      //       }
+      //     ],
+      //     icon: "proxy manage",
+      //     menuShow: ["admin", "agent", "generalAgent"]
+      //   },
+      //   children: [
+      //     {
+      //       path: "/AgencyOperationsManagement",
+      //       component: () => import("pages/AgencyOperationsManagement/AgencyOperationsManagement.vue"),
+      //       meta: {
+      //         breadcrumb: [
+      //           {
+      //             name: "代理營運管理",
+      //             i18nKey: "menu.agency_operations_management",
+      //             link: "/AgencyOperationsManagement"
+      //           }
+      //         ],
+      //         menuShow: ["admin"]
+      //       }
+      //     },
+      //     {
+      //       path: "/AgencyOperationsManagement/List/",
+      //       component: () => import("pages/AgencyManagement/Index.vue"),
+      //       meta: {
+      //         breadcrumb: [{ name: "代理管理", i18nKey: "menu.agency_management", link: "/" }],
+      //         icon: "insert_chart",
+      //         menuShow: ["generalAgent"]
+      //       },
+      //       children: [
+      //         {
+      //           path: "",
+      //           name: "AgencyManagementList",
+      //           component: () => import("pages/AgencyManagement/List.vue"),
+      //           meta: {}
+      //         },
+      //         {
+      //           path: "Edit/:id",
+      //           name: "AgencyManagementListEdit",
+      //           components: {
+      //             layout: () => import("layouts/SubPage/Index.vue"),
+      //             default: () => import("pages/AgencyManagement/Edit.vue")
+      //           },
+      //           meta: {}
+      //         }
+      //       ]
+      //     }
+      //   ]
+      // },
       {
-        path: "/AgencyOperationsManagement",
-        redirect: "/AgencyOperationsManagement",
+        path: "/AgencyManagement",
+        redirect: "/AgencyManagement/AgencyOperationManagement",
         meta: {
-          breadcrumb: [
-            {
-              name: "代理管理",
-              i18nKey: "menu.agency_management",
-              link: "/AgencyOperationsManagement"
-            }
-          ],
-          icon: "proxy manage",
-          menuShow: ["admin", "agent", "generalAgent"]
+          breadcrumb: [{ name: "代理管理", i18nKey: "menu.agency_management", link: "/" }],
+          icon: "discount",
+          menuShow: ["agent"]
         },
         children: [
           {
-            path: "/AgencyOperationsManagement",
-            component: () => import("pages/AgencyOperationsManagement/AgencyOperationsManagement.vue"),
+            path: "/AgencyManagement/AgencyOperationManagement",
+            component: () => import("pages/AgencyManagement/AgencyOperationManagement/Index.vue"),
             meta: {
-              breadcrumb: [
-                {
-                  name: "代理營運管理",
-                  i18nKey: "menu.agency_operations_management",
-                  link: "/AgencyOperationsManagement"
-                }
-              ],
-              menuShow: ["admin"]
-            }
-          },
-          {
-            path: "/AgencyOperationsManagement/List/",
-            component: () => import("pages/AgencyManagement/Index.vue"),
-            meta: {
-              breadcrumb: [{ name: "代理管理", i18nKey: "menu.agency_management", link: "/" }],
+              breadcrumb: [{ name: "代理營運管理", i18nKey: "menu.agency_operation_management", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["generalAgent"]
+              menuShow: ["agent"]
             },
             children: [
               {
                 path: "",
-                name: "AgencyManagementList",
-                component: () => import("pages/AgencyManagement/List.vue"),
+                name: "AgencyOperationManagementList",
+                component: () => import("pages/AgencyManagement/AgencyOperationManagement/List.vue"),
                 meta: {}
               },
               {
                 path: "Edit/:id",
-                name: "AgencyManagementListEdit",
+                name: "AgencyOperationManagementListEdit",
                 components: {
                   layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/AgencyManagement/Edit.vue")
+                  default: () => import("pages/AgencyManagement/AgencyOperationManagement/Edit.vue")
                 },
                 meta: {}
+              },
+              {
+                path: "Add",
+                name: "AgencyOperationManagementListAdd",
+                component: () => import("pages/AgencyManagement/AgencyOperationManagement/Add/Index.vue"),
+                meta: {
+                  backRouteName: "AgencyOperationManagementList",
+                  disableTabs: true
+                }
               }
             ]
-          }
+          },
         ]
       },
-
       // {
       //   path: '/Tables',
       //   component: () => import('pages/Tables.vue'),

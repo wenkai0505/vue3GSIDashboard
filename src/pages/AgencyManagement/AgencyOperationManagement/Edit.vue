@@ -308,7 +308,7 @@
   })
 
   function onCancel() {
-    router.push({ name: "AgencyManagementList" })
+    router.push({ name: "AgencyOperationManagementList" })
   }
 
   const $q = useQuasar()
@@ -323,7 +323,7 @@
     })
 
     setTimeout(() => {
-      router.push({ name: "AgencyManagementList" })
+      router.push({ name: "AgencyOperationManagementList" })
       isLoading.value = false
     }, 500)
   }
