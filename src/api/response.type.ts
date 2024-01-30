@@ -1,4 +1,12 @@
-import { DISTRIBUTION_TYPE, EVENT_TYPE, GENDER, CURRENCY_TYPE, MEMBER_LEVEL } from "@/utils/constants"
+import {
+  DISTRIBUTION_TYPE,
+  EVENT_TYPE,
+  GENDER,
+  CURRENCY_TYPE,
+  MEMBER_LEVEL,
+  REWARD_STATUS,
+  GIFT_TYPE
+} from "@/utils/constants"
 
 export type BaseResponse<T> = {
   code: number
@@ -167,7 +175,7 @@ export type MemberLevelHistoryDetailsItem = {
 
 export type GetMemberLevelHistoryDetails = MemberLevelHistoryDetailsItem[]
 
-export type MemberLevelRewardDetailItem = {
+export type MemberLevelRewardListItem = {
   id: number
   settle_cycle_start: number
   settle_cycle_end: number
@@ -177,7 +185,19 @@ export type MemberLevelRewardDetailItem = {
   block_count: number
   distribute_type: number
 }
-export type GetMemberLevelRewardDetail = MemberLevelRewardDetailItem[]
+export type GetMemberLevelRewardList = MemberLevelRewardListItem[]
+
+export type MemberLevelRewardDetailsItem = {
+  id: number
+  member_account: string
+  member_level: MEMBER_LEVEL.Enums
+  gift_type: GIFT_TYPE.Enums
+  currency: CURRENCY_TYPE.Enums
+  amount: number
+  block_tags_num: number
+  status: REWARD_STATUS.Enums
+}
+export type GetMemberLevelRewardDetails = MemberLevelRewardDetailsItem[]
 
 export type MemberQuotaItem = {
   id: number

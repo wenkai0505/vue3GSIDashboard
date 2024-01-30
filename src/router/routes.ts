@@ -273,9 +273,9 @@ export const routes = [
                 meta: {}
               },
               {
-                path: "RewardDetail",
-                name: "MemberLevelRewardDetail",
-                component: () => import("pages/MemberManagement/MemberLevel/RewardDetail.vue"),
+                path: "RewardList",
+                name: "MemberLevelRewardList",
+                component: () => import("pages/MemberManagement/MemberLevel/RewardList/Index.vue"),
                 meta: {}
               }
             ]

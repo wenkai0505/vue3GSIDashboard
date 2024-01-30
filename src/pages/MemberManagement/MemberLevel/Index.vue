@@ -52,7 +52,7 @@
         i18nKey: "menu.member_level_history"
       },
       {
-        routerName: "MemberLevelRewardDetail",
+        routerName: "MemberLevelRewardList",
         i18nKey: "menu.send_rewards_list"
       }
     ],

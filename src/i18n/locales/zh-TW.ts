@@ -145,6 +145,7 @@ export default {
     "block_send_tag": "阻擋派發標籤",
     "tag_choice": "標籤選擇",
     "sure_to_delete_event": "請問確認刪除此活動？",
+    "sure_to_force_send_reward": "確認要強制派發嗎",
     "edit_member_level": "編輯層級",
     "vip_avatar": "VIP頭像",
     "vip_avatar_tip_1": "圖片尺寸150*150px",
@@ -187,7 +188,10 @@ export default {
     "sends_a_deposit_request_detail_two": "2.仍會產生一筆存款審核紀錄於上表中，存入狀態固定為[失敗-標籤阻擋]，以利代理查詢",
     "sends_a_deposit_request_detail_three": "3.上表中，該筆紀錄的[會員標籤]為當下阻擋的標籤名稱，以防會員標籤異動後導致紀錄異常；點選後彈窗顯示阻擋標籤",
     "apply_to_other_categories": "套用到其他類別",
-    "offline": "下線"
+    "offline": "下線",
+    "distribute_detail": "有阻擋標籤的會員不會派發",
+    "add_payment": "新增支付",
+    "show_member_account": "檢視會員帳號"
   },
   "pagination": {
     "page": "頁",
@@ -290,6 +294,7 @@ export default {
     "edit_level": "調整層級",
     "modify_detail": "異動明細",
     "download": "下載",
+    "force_send": "強制派發",
     "manual_deposit": "人工存款",
     "manual_withdraw": "人工扣款",
     "batch_maintenance": "批次維護",
@@ -314,7 +319,8 @@ export default {
     "submit": "送出",
     "details": "明細",
     "tip": "提示",
-    "settings": "設定"
+    "settings": "設定",
+    "distribute_all": "全部派發"
   },
   "step_label": {
     "add_level": "新增層級",
@@ -333,6 +339,7 @@ export default {
     "add_account": "新增帳號",
     "permission_information": "權限資訊",
     "add_agent": "新增代理",
+    "commission_ratio_setting": "佣金比例設定",
     "product_setting": "產品設定"
   },
   "step_tip": {
@@ -349,7 +356,11 @@ export default {
     "basic_account_information_settings": "帳號基本資訊設置",
     "check_permission_information": "勾選權限資訊",
     "set_product_setting": "設定該總代旗下站點可開放的產品",
-    "set_agent_info": "代理基本諮詢設置"
+    "set_agent_info": "代理基本諮詢設置",
+    "set_commission_settlement_rules": "設定佣金結算規則",
+    "set_commission_distribution_rules_1": "設定佣金派發規則1",
+    "set_commission_distribution_rules_2": "設定佣金派發規則2",
+    "set_commission_rates_all_products": "設定所有產品佣金比例"
   },
   "step_input_tip": {
     "account": "請輸入ID,小寫英數4字內",
@@ -843,7 +854,12 @@ export default {
     "bank_account": "銀行帳號",
     "remark": "備註",
     "single_settlement_discount limit": "單次結算優惠上限",
-    "quick_settings": "快速設定"
+    "quick_settings": "快速設定",
+    "weekly": "每周",
+    "per_month": "每月",
+    "day": "日",
+    "month": "月",
+    "every": "每"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

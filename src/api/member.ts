@@ -9,7 +9,9 @@ import {
   QUOTA_TYPE,
   QUOTA_MODIFY_REASON,
   MEMBER_TAG_TYPE,
-  CURRENCY_TYPE
+  CURRENCY_TYPE,
+  GIFT_TYPE,
+  REWARD_STATUS
 } from "@/utils/constants"
 
 import { ERROR_CODE } from "@/utils/constants"
@@ -422,10 +424,10 @@ export const getMemberLevelHistoryDetails = async (params: Request.GetMemberLeve
   return await fakeRes
 }
 
-export const getMemberLevelRewardDetail = async (params: Request.GetMemberLevelRewardDetail) => {
+export const getMemberLevelRewardList = async (params: Request.GetMemberLevelRewardList) => {
   const { page, perPage } = params
 
-  const fakeList: Response.GetMemberLevelRewardDetail = [
+  const fakeList: Response.GetMemberLevelRewardList = [
     {
       id: 10,
       settle_cycle_start: 1685548800000,
@@ -468,7 +470,93 @@ export const getMemberLevelRewardDetail = async (params: Request.GetMemberLevelR
     }
   ]
 
-  const fakeRes: Response.BaseResponse<Response.GetMemberLevelRewardDetail> = {
+  const fakeRes: Response.BaseResponse<Response.GetMemberLevelRewardList> = {
+    code: ERROR_CODE.Enums.Success,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getMemberLevelRewardDetails = async (params: Request.GetMemberLevelRewardDetails) => {
+  const { page, perPage } = params
+
+  const fakeList: Response.GetMemberLevelRewardDetails = [
+    {
+      id: 3,
+      member_account: "Jack001",
+      member_level: MEMBER_LEVEL.Enums.Gold,
+      gift_type: GIFT_TYPE.Enums.LevelUp,
+      currency: CURRENCY_TYPE.Enums.MYR,
+      amount: 40,
+      block_tags_num: 0,
+      status: REWARD_STATUS.Enums.Done
+    },
+    {
+      id: 4,
+      member_account: "mick01",
+      member_level: MEMBER_LEVEL.Enums.Gold,
+      gift_type: GIFT_TYPE.Enums.LevelUp,
+      currency: CURRENCY_TYPE.Enums.USD,
+      amount: 40,
+      block_tags_num: 0,
+      status: REWARD_STATUS.Enums.Done
+    },
+    {
+      id: 5,
+      member_account: "andy001",
+      member_level: MEMBER_LEVEL.Enums.Gold,
+      gift_type: GIFT_TYPE.Enums.LevelUp,
+      currency: CURRENCY_TYPE.Enums.TWD,
+      amount: 40,
+      block_tags_num: 0,
+      status: REWARD_STATUS.Enums.Done
+    },
+    {
+      id: 5,
+      member_account: "ccaaf001",
+      member_level: MEMBER_LEVEL.Enums.Gold,
+      gift_type: GIFT_TYPE.Enums.Birthday,
+      currency: CURRENCY_TYPE.Enums.MYR,
+      amount: 40,
+      block_tags_num: 0,
+      status: REWARD_STATUS.Enums.Done
+    },
+    {
+      id: 6,
+      member_account: "nash854554",
+      member_level: MEMBER_LEVEL.Enums.Gold,
+      gift_type: GIFT_TYPE.Enums.Birthday,
+      currency: CURRENCY_TYPE.Enums.USD,
+      amount: 40,
+      block_tags_num: 6,
+      status: REWARD_STATUS.Enums.Pending
+    },
+    {
+      id: 7,
+      member_account: "kobe666",
+      member_level: MEMBER_LEVEL.Enums.Gold,
+      gift_type: GIFT_TYPE.Enums.Birthday,
+      currency: CURRENCY_TYPE.Enums.TWD,
+      amount: 40,
+      block_tags_num: 2,
+      status: REWARD_STATUS.Enums.Pending
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberLevelRewardDetails> = {
     code: ERROR_CODE.Enums.Success,
     message: "",
     data: [],

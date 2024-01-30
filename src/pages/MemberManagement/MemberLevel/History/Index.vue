@@ -43,14 +43,6 @@
 
   const isDetail = computed(() => selector.id > 0)
 
-  const tableComp = computed(() => {
-    if (!selector.id) {
-      return defineAsyncComponent(() => import("./ListTable.vue"))
-    }
-
-    return defineAsyncComponent(() => import("./DetailsTable.vue"))
-  })
-
   const listComp = defineAsyncComponent(() => import("./ListTable.vue"))
   const detailsComp = defineAsyncComponent(() => import("./DetailsTable.vue"))
 

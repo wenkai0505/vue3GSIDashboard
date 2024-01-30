@@ -1,6 +1,11 @@
 <template>
   <q-dialog v-bind="attrs" ref="dialogRef" class="dialogWrapper" @hide="onDialogHide">
-    <q-card style="width: 100%; max-width: 26.75rem">
+    <q-card
+      :style="`
+        width: ${attrs['width'] ? attrs['width'] : '100%'};
+        max-width: ${attrs['max-width'] ? attrs['max-width'] : '26.75rem'}
+      `"
+    >
       <!-- 標頭 -->
       <q-card-section v-if="!!slots['label']">
         <slot name="label" />

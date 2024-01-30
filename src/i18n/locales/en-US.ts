@@ -145,6 +145,7 @@ export default {
     "block_send_tag": "Block dispatch tag",
     "tag_choice": "Tag selection",
     "sure_to_delete_event": "Please confirm to delete this event？",
+    "sure_to_force_send_reward": "Are you sure you want to force distribution?",
     "edit_member_level": "Edited member level",
     "vip_avatar": "VIP avatar",
     "vip_avatar_tip_1": "Image size 150*150px",
@@ -187,7 +188,10 @@ export default {
     "sends_a_deposit_request_detail_two": "2. A deposit audit record will still be generated in the above table, and the deposit status is fixed as [Failed-Label Blocked] to facilitate agent inquiry.",
     "sends_a_deposit_request_detail_three": "3. In the above table, the [Member Tag] of the record is the name of the currently blocked tag, in case the member tag changes and causes abnormal records; after clicking, a pop-up window will display the blocked tag.",
     "apply_to_other_categories": "Apply to other categories",
-    "offline": "Offline"
+    "offline": "Offline",
+    "distribute_detail": "Members with blocking tags will not be distributed",
+    "add_payment": "Add Payment",
+    "show_member_account": "View member account"
   },
   "pagination": {
     "page": "Page",
@@ -290,6 +294,7 @@ export default {
     "edit_level": "Modify level",
     "modify_detail": "Modified Detail",
     "download": "Download",
+    "force_send": "Mandatory distribution",
     "manual_deposit": "Manual deposit",
     "manual_withdraw": "Manual withdrawal",
     "batch_maintenance": "Batch Maintenance",
@@ -314,7 +319,8 @@ export default {
     "submit": "Submit",
     "details": "Details",
     "tip": "Tip",
-    "settings": "Settings"
+    "settings": "Settings",
+    "distribute_all": "Distribute All"
   },
   "step_label": {
     "add_level": "Add level",
@@ -333,6 +339,7 @@ export default {
     "add_account": "Add Account",
     "permission_information": "Permission Information",
     "add_agent": "Add agent",
+    "commission_ratio_setting": "Commission ratio setting",
     "product_setting": "Product setting"
   },
   "step_tip": {
@@ -349,7 +356,11 @@ export default {
     "basic_account_information_settings": "Basic account information settings",
     "check_permission_information": "Check permission information",
     "set_product_setting": "Set available products for agents' website",
-    "set_agent_info": "Set agent information"
+    "set_agent_info": "Set agent information",
+    "set_commission_settlement_rules": "Set commission settlement rules",
+    "set_commission_distribution_rules_1": "Set commission distribution rules 1",
+    "set_commission_distribution_rules_2": "Set commission distribution rules 2",
+    "set_commission_rates_all_products": "Set commission rates for all products"
   },
   "step_input_tip": {
     "account": "Please enter your ID, within 4 characters in lowercase letters",
@@ -843,7 +854,12 @@ export default {
     "bank_account": "Bank Account",
     "remark": "Remark",
     "single_settlement_discount limit": "Single settlement discount limit",
-    "quick_settings": "Quick settings"
+    "quick_settings": "Quick settings",
+    "weekly": "Weekly",
+    "per_month": "Per month",
+    "day": "Day",
+    "month": "Month",
+    "every": "Every"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
