@@ -51,13 +51,13 @@ export type MemberInformationItem = {
   account: string
   password: string
   recommender: string
-  last_login_time: number
-  registration_time: number
   member_level: number
   member_tag: number
   enable_or_disable: number
+  last_login_time: number
+  registration_time: number
   account_frozen: boolean
-  way_to_register: number
+  way_to_register: string
   last_login_ip: string
   last_deposit_time: number
   last_withdrawal_time: number
@@ -79,6 +79,9 @@ export type MemberInformationItem = {
   email?: string
   communicationSoftware1?: string
   communicationSoftware2?: string
+  blockDepositTags: number[]
+  blockWithdrawalTags: number[]
+  blockPromotionTags: number[]
 }
 export type GetMemberInformation = MemberInformationItem[]
 
@@ -815,14 +818,26 @@ export type GetAgentMemberCommissionSetting = AgentMemberCommissionSettingItem[]
 
 export type AgentMemberCommissionSettingDetailItem = {
   id: number
-  type: string
-  title: string
-  remark: string
-  settlementCycle: SETTLEMENT_CYCLE.Enums.Daily
-  everyweek: number
-  everyMounth: number
+  commission_name: string
+  settlement_cycle: string
+  every_week: number
+  every_mounth: number
   season: number
-  halfyear: number
+  half_year: number
+  effect_time: number
+  reward_type: number
+  audit_multiple: number
+  blockDepositTags: number[]
+  blockWithdrawalTags: number[]
+  blockPromotionTags: number[]
+  memberLevelTags: number[]
+  currency: string[]
+  promotionAmount: CurrencyAmount<CurrencyAmountInfo>
+  game_type: number
+  lv: number
+  audit_multiple_lv: number
+  other_type: number
+  lv_settings: object[]
 }
 
 export type GetAgentMemberCommissionSettingDetail = AgentMemberCommissionSettingDetailItem[]

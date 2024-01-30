@@ -115,7 +115,7 @@
     usePagination: true,
     useCommissionName: true,
     useCurrency: true,
-    useRewardType: true,
+    useDistributionType: true,
     useStatus: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "query_params.date_time_range"
@@ -221,8 +221,10 @@
     })
   }
 
-  function onAdd(row: GetAgentMemberCommissionSetting) {
-    // isOpen.value = true
+  function onAdd() {
+    router.push({
+      name: "AgentMemberCommissionSettingAdd"
+    })
   }
   function onCopy(row: GetAgentMemberCommissionSetting) {
     $q.notify({

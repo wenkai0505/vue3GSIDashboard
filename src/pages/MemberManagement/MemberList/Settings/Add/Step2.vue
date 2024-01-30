@@ -1,26 +1,26 @@
 <template>
-  <q-card class="no-shadow bg-transparent add_card">
+  <q-card class="no-shadow bg-transparent add_card" style="width: 900px">
     <q-card-section>
       <span class="q-ml-sm">{{ $t("common.tag_choice") }}</span>
       <div class="row q-col-gutter-md q-pt-xs">
         <div class="col-12">
           <SelectAllOptionGroup
-            :parentValue="form.blockDepositTags"
+            :parent-value="form.blockDepositTags"
             :group-options="depositTags"
+            :select-all-label="$t('member_tag_type.deposit')"
             @update:parentValue="handelBlockDepositTags"
-            :selectAllLabel="$t('member_tag_type.deposit')"
           />
           <SelectAllOptionGroup
-            :parentValue="form.blockWithdrawalTags"
+            :parent-value="form.blockWithdrawalTags"
             :group-options="withdrawalTags"
+            :select-all-label="$t('member_tag_type.withdraw')"
             @update:parentValue="handelBlockWithDrawalTags"
-            :selectAllLabel="$t('member_tag_type.withdraw')"
           />
           <SelectAllOptionGroup
-            :parentValue="form.blockPromotionTags"
+            :parent-value="form.blockPromotionTags"
             :group-options="promotionTags"
+            :select-all-label="$t('member_tag_type.promotion')"
             @update:parentValue="handelBlockPromotionTags"
-            :selectAllLabel="$t('member_tag_type.promotion')"
           />
         </div>
       </div>
