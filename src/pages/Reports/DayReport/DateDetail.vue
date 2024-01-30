@@ -104,7 +104,7 @@
     },
     {
       name: "deposit_amount",
-      label: t("table_header.deposit_amount"),
+      label: t("table_header.total_deposit"),
       field: "deposit_amount",
       sortable: false,
       align: "center"

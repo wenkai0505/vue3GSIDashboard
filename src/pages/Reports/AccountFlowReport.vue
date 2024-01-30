@@ -22,7 +22,14 @@
                 {{ props.row.account_flow_number }}
               </q-td>
               <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
+                <q-btn
+                  @click="onAction('member_account', props.row)"
+                  flat
+                  text
+                  :ripple="false"
+                  color="blue"
+                  :label="props.row.member_account"
+                />
               </q-td>
               <q-td key="account_flow_time" :props="props">
                 {{ props.row.account_flow_time }}
@@ -34,7 +41,14 @@
                 {{ props.row.account_flow_type }}
               </q-td>
               <q-td key="account_flow_object" :props="props">
-                {{ props.row.account_flow_object }}
+                <q-btn
+                  @click="onAction('account_flow_object', props.row)"
+                  flat
+                  text
+                  :ripple="false"
+                  color="blue"
+                  :label="props.row.account_flow_object.label"
+                />
               </q-td>
               <q-td key="amount" :props="props">
                 {{ props.row.amount }}
@@ -79,10 +93,12 @@
 
   import { getAccountFlowList } from "@/api/report"
   import type { GetDepositReportList } from "@/api/request.type"
+  import type { accountFlowItem } from "@/api/response.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "src/hook/useDialog"
+  import { useRoute, useRouter } from "vue-router"
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
@@ -177,6 +193,29 @@
       align: "center"
     }
   ])
+
+  const router = useRouter()
+  const route = useRoute()
+  const onAction = (column: string, row: accountFlowItem) => {
+    switch (column) {
+      case "account_flow_object":
+        router.push({
+          name: "BetReport",
+          query: {
+            orderNumber: row.account_flow_object.key_number
+          }
+        })
+        break
+      case "member_account":
+        router.push({
+          name: "MemberListEdit",
+          params: {
+            id: row.id
+          }
+        })
+        break
+    }
+  }
 
   function onExport() {
     console.log("onExport")

@@ -464,7 +464,10 @@ export type accountFlowItem = {
   account_flow_type: string
   account_flow_time: string
   account_flow_number: string
-  account_flow_object: string
+  account_flow_object: {
+    label: string
+    key_number: number
+  }
   account_flow_before_amount: string
   account_flow_after_amount: string
   amount: string

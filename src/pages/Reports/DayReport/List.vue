@@ -18,14 +18,28 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td class="link-style" key="date" :props="props" @click="onAction(props.row, 'date')">
-                {{ genTimeFormat(props.row.date) }}
+              <q-td class="link-style" key="date" :props="props">
+                <q-btn
+                  @click="onAction(props.row, 'date')"
+                  flat
+                  text
+                  :ripple="false"
+                  color="blue"
+                  :label="genTimeFormat(props.row.date)"
+                />
               </q-td>
               <q-td key="active_player" :props="props">
                 {{ props.row.active_player }}
               </q-td>
               <q-td class="link-style" key="new_rigister" :props="props" @click="onAction(props.row, 'regist')">
-                {{ props.row.new_rigister }}
+                <q-btn
+                  @click="onAction(props.row, 'regist')"
+                  flat
+                  text
+                  :ripple="false"
+                  color="blue"
+                  :label="props.row.new_rigister"
+                />
               </q-td>
             </q-tr>
           </template>
@@ -41,7 +55,7 @@
 
 <script lang="ts" setup>
   import { QTableProps } from "quasar"
-  import { reactive, ref, computed } from "vue"
+  import { computed, reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter } from "vue-router"
 

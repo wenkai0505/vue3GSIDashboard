@@ -930,6 +930,7 @@ export const routes = [
           },
           {
             path: "/Report/BetReport",
+            name: "BetReport",
             component: () => import("pages/Reports/BetReport.vue"),
             meta: {
               breadcrumb: [{ name: "投注紀錄查詢", i18nKey: "menu.bet_record_inquiry", link: "/Report/BetReport" }],
