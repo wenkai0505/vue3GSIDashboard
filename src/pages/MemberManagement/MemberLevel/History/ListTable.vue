@@ -109,7 +109,6 @@
   ])
 
   const onAction = (row: MemberLevelHistoryItem) => {
-    console.log(row)
     emit("changeId", row.id)
   }
 </script>

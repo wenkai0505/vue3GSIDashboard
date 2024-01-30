@@ -8,6 +8,7 @@
           val="true"
           :label="$t('btn.select_all')"
           size="lg"
+          :disable="readOnly"
           @update:model-value="toggleSelectAllRadio"
         />
         <q-radio
@@ -16,6 +17,7 @@
           :label="$t('btn.cancel_all')"
           size="lg"
           class="q-ml-md"
+          :disable="readOnly"
           @update:model-value="toggleSelectAllRadio"
         />
       </div>
@@ -25,6 +27,7 @@
         v-if="!hideSelectAll"
         v-model="selectAll"
         :label="checkboxLabel"
+        :disable="readOnly"
         @update:model-value="toggleSelectAll"
       />
       <div class="row q-col-gutter-lg">
@@ -34,6 +37,7 @@
           v-model="groupValue"
           :label="item.label"
           :val="item.value"
+          :disable="readOnly"
           :class="{ 'button-style': itemButtonStyle }"
         />
       </div>
@@ -82,6 +86,11 @@
       type: String,
       required: false,
       default: ""
+    },
+    readOnly: {
+      type: [Boolean],
+      required: false,
+      default: () => false
     }
   })
   const { parentValue, groupOptions, selectAllLabel } = toRefs(props)
