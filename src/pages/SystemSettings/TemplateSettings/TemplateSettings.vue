@@ -61,7 +61,7 @@
           ]"
         />
       </q-card-section>
-      <q-card-section class="content">
+      <q-card-section class="content" :class="platform">
         <q-img :src="tempImage?.imgUrl"></q-img>
         <div class="mask">
           <img class="mask-magnifier" src="~assets/images/common/icon-magnifier.png" alt="" @click="fullscreenImage" />
@@ -96,7 +96,7 @@
   const tempImage = ref<imageObj>({
     id: 1,
     name: 1,
-    imgUrl: template2
+    imgUrl: template3
   })
 
   const platform = ref("desktop")
@@ -108,10 +108,14 @@
     let tempArray = []
 
     for (let i = 1; i <= totalPictures; i++) {
+      let imgUrl = template3
+      if (platform.value === "desktop") {
+        imgUrl = i % 2 === 0 ? template1 : template2
+      }
       const picture = reactive<imageObj>({
         id: i,
         name: i,
-        imgUrl: i % 2 === 0 ? template1 : template2
+        imgUrl
       })
       if (tempArray.length === chunkSize) {
         result.push([...tempArray])
@@ -148,36 +152,6 @@
 
 <style lang="scss" scoped>
   @import "../../../css/_variable.sass";
-  .content {
-    position: relative;
-    max-width: 90%;
-    margin: 0px auto;
-    padding: 0;
-    aspect-ratio: 1359/635;
-    overflow: hidden;
-    .mask {
-      display: none;
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      background-color: rgba($color: #000000, $alpha: 0.5);
-      justify-content: center;
-      align-items: center;
-      .mask-magnifier {
-        width: 78px;
-        height: 78px;
-        cursor: pointer;
-      }
-    }
-    &:hover {
-      .mask {
-        display: flex;
-      }
-    }
-  }
-
   .q-img__content > div {
     padding: 5px;
     background-color: rgba(0, 0, 0, 0.5);
@@ -211,6 +185,41 @@
       img {
         width: 100%;
         height: 100%;
+      }
+    }
+  }
+  .content {
+    position: relative;
+    margin: 0px auto;
+    padding: 0;
+    overflow: hidden;
+    &.desktop {
+      max-width: 90%;
+      aspect-ratio: 1359/635;
+    }
+    &.mobile {
+      width: 369px;
+      aspect-ratio: 369/635;
+    }
+    .mask {
+      display: none;
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: rgba($color: #000000, $alpha: 0.5);
+      justify-content: center;
+      align-items: center;
+      .mask-magnifier {
+        width: 78px;
+        height: 78px;
+        cursor: pointer;
+      }
+    }
+    &:hover {
+      .mask {
+        display: flex;
       }
     }
   }
