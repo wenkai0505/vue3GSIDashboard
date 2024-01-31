@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
+        <div class="row q-mb-md justify-start m-12-t">
           <q-btn outline color="main-color">
             {{ $t("btn.distribute_all") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
@@ -184,8 +184,7 @@
   }
 </script>
 
-<style lang="scss" scoped>
-  // 調整disable樣式
+<style scoped>
   .drag-container {
     opacity: 1 !important;
 
@@ -197,5 +196,12 @@
 
   ::v-deep([disabled]) * {
     cursor: default !important;
+  }
+
+  ::v-deep(.custom-hide) {
+    display: none;
+  }
+  .m-12-t {
+    margin-top: -1rem;
   }
 </style>

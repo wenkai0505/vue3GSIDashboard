@@ -1,6 +1,6 @@
 <template>
   <div>
-    <div class="row q-mb-md">
+    <div class="row q-mb-md custom-hide">
       <q-form class="col queryForm">
         <q-slide-transition>
           <div v-if="visible" class="row q-col-gutter-md">
