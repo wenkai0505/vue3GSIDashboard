@@ -32,9 +32,12 @@ export function useImage() {
     }
   }
 
+  const successIcon = () => new URL(`../assets/images/common/success.png`, import.meta.url).href
+
   return {
     statisticsImg,
     logoImg,
-    loginLogoImg
+    loginLogoImg,
+    successIcon
   }
 }
