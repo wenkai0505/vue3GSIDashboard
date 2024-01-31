@@ -98,3 +98,79 @@ export const getAgentMemberCommissionReviewDetail = async (params: Request.GetAg
   fakeRes.data = fakeList
   return await fakeRes
 }
+
+export const getAgentRelationshipSetting = async (params: Request.GetAgentRelationshipSetting) => {
+  const { member_account, page, perPage } = params
+
+  let fakeList = fakeData.AgentRelationshipSettingList
+  const fakeRes: Response.BaseResponse<Response.GetAgentRelationshipChainSetting> = {
+    code: ERROR_CODE.Enums.Success,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (member_account) {
+    fakeList = fakeList.filter((item) => item.member_account.includes(member_account))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMemberCommissionReport) => {
+  let fakeList = fakeData.AgentMemberCommissionReport
+
+  const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReport> = {
+    code: ERROR_CODE.Enums.Success,
+    message: "",
+    data: [],
+    total: {
+      total_MYR: 16666,
+      total_USD: 16666,
+      total_THB: 16666,
+      total_BRL: 16666,
+      total_VND: 16666,
+      total_RMB: 16666,
+      total_JPN: 16666,
+      total_PHP: 16666
+    }
+  }
+
+  fakeRes.data = fakeList
+
+  return await fakeRes
+}
+
+export const GetAgentMemberCommissionReportDetail = async (params: Request.GetAgentMemberCommissionReportDetail) => {
+  let fakeList = fakeData.AgentMemberCommissionReportDetail
+
+  const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReportDetail> = {
+    code: ERROR_CODE.Enums.Success,
+    message: "",
+    data: [],
+    total: {
+      total_MYR: 16666,
+      total_USD: 16666,
+      total_THB: 16666,
+      total_BRL: 16666,
+      total_VND: 16666,
+      total_RMB: 16666,
+      total_JPN: 16666,
+      total_PHP: 16666
+    }
+  }
+
+  fakeRes.data = fakeList
+
+  return await fakeRes
+}

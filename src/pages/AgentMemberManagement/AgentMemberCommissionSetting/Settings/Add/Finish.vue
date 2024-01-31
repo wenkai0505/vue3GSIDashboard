@@ -43,7 +43,7 @@
       })
     }, 1000)*/
     router.push({
-      name: "MemberList"
+      name: "AgentMemberCommissionSettingList"
     })
   }
 </script>

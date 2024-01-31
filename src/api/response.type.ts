@@ -879,3 +879,11 @@ export type AgentMemberCommissionReviewDetailItem = {
 }
 
 export type GetAgentMemberCommissionReviewDetail = AgentMemberCommissionReviewDetailItem[]
+
+export type AgentRelationshipSettingItem = {
+  id: number
+  senior_member: string
+  member_account: string
+}
+
+export type GetAgentRelationshipChainSetting = AgentRelationshipSettingItem[]

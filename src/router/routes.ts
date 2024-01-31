@@ -546,6 +546,16 @@ export const routes = [
                   default: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Edit.vue")
                 },
                 meta: {}
+              },
+              {
+                path: "Add",
+                name: "AgentMemberCommissionSettingAdd",
+                component: () =>
+                  import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Settings/Add/Index.vue"),
+                meta: {
+                  backRouteName: "AgentMemberCommissionSettingList",
+                  disableTabs: true
+                }
               }
             ]
           },
