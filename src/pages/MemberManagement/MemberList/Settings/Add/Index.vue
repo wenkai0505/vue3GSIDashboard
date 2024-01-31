@@ -15,7 +15,7 @@
         </template>
 
         <template #step3>
-          <Step3Comp />
+          <DoneComp :success-func="SuccessFunc" />
         </template>
       </StepperComp>
     </q-card-section>
@@ -23,11 +23,14 @@
 </template>
 
 <script lang="ts" setup>
+  import { useRouter } from "vue-router"
   import SubPage from "layouts/SubPage/Index.vue"
   import StepperComp from "@/components/stepper/Index.vue"
   import Step1Comp from "@/pages/MemberManagement/MemberList/Settings/Add/Step1.vue"
   import Step2Comp from "@/pages/MemberManagement/MemberList/Settings/Add/Step2.vue"
-  import Step3Comp from "@/pages/MemberManagement/MemberList/Settings/Add/Step3.vue"
+  import DoneComp from "@/components/stepper/Done.vue"
+
+  const router = useRouter()
 
   // 步驟標頭
   const stepLabelsI18nKey = ["step_label.add_new_member", "step_label.member_tag", "step_label.finish"]
@@ -38,6 +41,12 @@
     "step_tip.check_the_membership_tab",
     "step_tip.added_successfully"
   ]
+
+  function SuccessFunc() {
+    router.push({
+      name: "MemberList"
+    })
+  }
 </script>
 
 <style lang="scss" scoped>

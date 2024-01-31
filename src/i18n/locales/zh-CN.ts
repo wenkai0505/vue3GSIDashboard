@@ -271,7 +271,8 @@ export default {
     "agency_commission_review": "代理佣金审核",
     "commission_report": "佣金报表",
     "system_settings": "系统设定",
-    "template_settings": "版型设定"
+    "template_settings": "版型设定",
+    "agency_commission_details": "代理佣金明细"
   },
   "btn": {
     "query": "筛选",
@@ -642,7 +643,7 @@ export default {
     "virtual_currency": "虚拟货币",
     "wallet_address": "钱包位址",
     "verify_information": "验证资讯",
-    "withdraw": "取款钱包",
+    "withdrawal_wallet": "取款钱包",
     "way_to_register": "注册方式",
     "last_login_ip": "最近登入IP",
     "last_deposit_time": "最后存款时间",
@@ -681,7 +682,8 @@ export default {
     "fee": "手续费",
     "failure_to_meet_audit": "未达稽核",
     "commission_amount": "佣金金額",
-    "ratio": "比例"
+    "ratio": "比例",
+    "dispatch_date": "派發日期"
   },
   "message": {
     "success": "成功",
@@ -824,7 +826,7 @@ export default {
     "add_commission_group": "新增佣金群组",
     "edit_commission_group": "编辑佣金群组",
     "single_settlement_distribution_limit": "单次结算派发上限",
-    "distribution_threshold": "派发门槛(下级好友达有效投注才会计算推荐佣金)",
+    "distribution_threshold": "派發门槛（有效投注）",
     "commission_ratio_setting": "佣金比例設定",
     "import_settings": "汇入设定",
     "download_sample_file": "下載範例檔案",
@@ -855,7 +857,8 @@ export default {
     "branch_name": "分行名称",
     "bank_account": "银行账号",
     "remark": "备注",
-    "single_settlement_discount limit": "单次结算优惠上限",
+    "distribution_threshold_recommendation": "派发门槛(下级好友达有效投注才会计算推荐佣金)",
+    "single_settlement_discount_limit": "单次结算优惠上限",
     "quick_settings": "快速设定",
     "weekly": "每周",
     "per_month": "每月",
@@ -937,7 +940,8 @@ export default {
     "xxxpay": "禁止XXX Pay入款",
     "tag_a": "标签A",
     "tag_b": "标签B",
-    "tag_c": "标签C"
+    "tag_c": "标签C",
+    "tag_d": "标签D"
   },
   "fund_method_type": {
     "money_transfer": "银行转帐",
@@ -980,8 +984,5 @@ export default {
     "jones": "Jones555",
     "kevin": "Kevin666"
   },
-  "gift_type": {
-    "level_up": "晋级礼金",
-    "birthday": "生日礼金"
-  }
+  "gift_type": {}
 };
