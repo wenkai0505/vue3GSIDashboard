@@ -22,7 +22,7 @@
         />
       </div>
     </div>
-    <div class="q-mt-sm">
+    <div class="q-mt-md">
       <q-checkbox
         v-if="!hideSelectAll"
         v-model="selectAll"
@@ -30,7 +30,7 @@
         :disable="readOnly"
         @update:model-value="toggleSelectAll"
       />
-      <div class="row q-col-gutter-lg">
+      <div class="row">
         <q-checkbox
           v-for="item in groupOptions"
           :key="item.value"
@@ -39,6 +39,7 @@
           :val="item.value"
           :disable="readOnly"
           :class="{ 'button-style': itemButtonStyle }"
+          class="q-mr-md"
         />
       </div>
     </div>

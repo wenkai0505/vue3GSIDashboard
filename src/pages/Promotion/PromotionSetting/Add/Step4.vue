@@ -3,7 +3,7 @@
     <SingleDepositThreshold />
     <PromotionAmount />
     <q-card-section align="center" class="q-mt-xl">
-      <q-btn color="main-color q-px-xl" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
+      <q-btn class="q-px-xl" color="main-color" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
       <q-btn class="q-ml-md q-px-xl" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
     </q-card-section>
   </q-card>

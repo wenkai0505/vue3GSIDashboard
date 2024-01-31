@@ -4,16 +4,19 @@
       <q-card-section>
         <div class="text-h5 text-bold text-dark">{{ $t("common.template_selection") }}</div>
       </q-card-section>
-      <q-card-section class="web-swiper">
+      <q-card-section>
         <q-carousel
           v-model="swiper"
+          class="template-carousel"
           transition-prev="slide-right"
           transition-next="slide-left"
           swipeable
           animated
+          control-color="primary"
           padding
           arrows
-          height="100px"
+          infinite
+          height="120px"
         >
           <!-- Outer loop for q-carousel-slide -->
           <q-carousel-slide
@@ -24,53 +27,23 @@
           >
             <div class="row fit justify-start items-center q-gutter-xs q-col-gutter no-wrap">
               <!-- Inner loop for images within each q-carousel-slide -->
-              <q-img
-                v-for="(picture, pictureIndex) in chunk"
-                :key="pictureIndex"
-                class="rounded-borders"
-                :src="picture.imgUrl"
-                height="110px"
-                width="110px"
-                @click="viewTemplate(picture.id)"
-              >
-                <div class="absolute-bottom text-subtitle1 text-center">
+              <div v-for="(picture, pictureIndex) in chunk" :key="pictureIndex" class="template-img-container">
+                <!-- TODO: 套用中、選定、hover  -->
+                <q-img
+                  class="template-img"
+                  :class="{ active: picture.id === tempImage?.id }"
+                  :src="picture.imgUrl"
+                  height="90px"
+                  width="90px"
+                  @click="viewTemplate(picture)"
+                ></q-img>
+                <div class="q-mt-sm text-center">
                   {{ $t("common.template") + " " + picture.name }}
                 </div>
-              </q-img>
-            </div>
-          </q-carousel-slide>
-        </q-carousel>
-      </q-card-section>
-      <q-card-section class="mobile-swiper">
-        <q-carousel
-          v-model="swiperMobile"
-          transition-prev="slide-right"
-          transition-next="slide-left"
-          swipeable
-          animated
-          padding
-          arrows
-          height="100px"
-        >
-          <!-- Outer loop for q-carousel-slide -->
-          <q-carousel-slide
-            v-for="(chunk, chunkIndex) in mobileChunkedPictures"
-            :key="chunkIndex"
-            :name="chunkIndex"
-            class="column no-wrap"
-          >
-            <div class="row fit justify-start items-center q-gutter-xs q-col-gutter no-wrap">
-              <!-- Inner loop for images within each q-carousel-slide -->
-              <q-img
-                v-for="(picture, pictureIndex) in chunk"
-                :key="pictureIndex"
-                class="rounded-borders"
-                :src="picture.imgUrl"
-                height="110px"
-                width="110px"
-              >
-                <div class="absolute-bottom text-subtitle1 text-center">{{ picture.name }}</div>
-              </q-img>
+                <div v-if="picture.id === setImageId" class="set-img-container">
+                  <img src="~assets/images/common/icon-check.png" alt="" />
+                </div>
+              </div>
             </div>
           </q-carousel-slide>
         </q-carousel>
@@ -79,114 +52,101 @@
         <q-separator />
       </q-card-section>
       <q-card-section align="center">
-        <q-btn-group>
-          <q-btn :class="platform == 'desktop' ? 'platform-btn active' : 'platform-btn'" @click="changePlatform()">{{
-            $t("common.desktop")
-          }}</q-btn>
-          <q-btn :class="platform == 'mobile' ? 'platform-btn active' : 'platform-btn'" @click="changePlatform()">{{
-            $t("common.mobile")
-          }}</q-btn>
-        </q-btn-group>
+        <q-btn-toggle
+          v-model="platform"
+          toggle-color="primary"
+          :options="[
+            { label: $t('common.desktop'), value: 'desktop' },
+            { label: $t('common.mobile'), value: 'mobile' }
+          ]"
+          @update:model-value="platformChange"
+        />
       </q-card-section>
-      <q-card-section class="content">
-        <q-carousel
-          v-model="template"
-          transition-prev="slide-right"
-          transition-next="slide-left"
-          swipeable
-          animated
-          padding
-          arrows
-        >
-          <q-carousel-slide v-for="(picture, index) in pictures" :key="index" class="column no-wrap" :name="index">
-            <div class="row fit justify-start items-center q-gutter-xs q-col-gutter no-wrap">
-              <q-img class="rounded-borders col-12 full-height" :src="picture.imgUrl" />
-            </div>
-          </q-carousel-slide>
-        </q-carousel>
+      <q-card-section class="content" :class="platform">
+        <q-img :src="tempImage?.imgUrl"></q-img>
+        <div class="mask">
+          <img class="mask-magnifier" src="~assets/images/common/icon-magnifier.png" alt="" @click="onShow" />
+        </div>
       </q-card-section>
       <q-card-section align="center">
-        <q-card-actions align="center">
-          <q-btn class="cancel-btn" style="width: 150px">{{ $t("btn.cancel") }}</q-btn>
-          <q-btn class="apply-btn" style="width: 150px" @click="onApply">{{ $t("btn.apply") }}</q-btn>
-        </q-card-actions>
+        <q-btn class="q-px-xl" color="primary" outline>{{ $t("btn.cancel") }}</q-btn>
+        <q-btn class="q-px-xl q-ml-md" color="primary" @click="onApply">{{ $t("btn.apply") }}</q-btn>
       </q-card-section>
     </q-card>
   </div>
+  <vue-easy-lightbox
+    :visible="showFullscreenImage"
+    :imgs="tempImage.imgUrl"
+    @hide="onHide"
+    :rotateDisabled="true"
+  ></vue-easy-lightbox>
 </template>
 
 <script lang="ts" setup>
-  import { ref, computed } from "vue"
+  import { ref, reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
   import template1 from "@/assets/images/template/template1.png"
+  import template2 from "@/assets/images/template/template2.png"
+  import VueEasyLightbox from "vue-easy-lightbox"
+
+  type imageObj = {
+    id: number
+    name: number
+    imgUrl: string
+  }
 
   const { t } = useI18n()
 
   const swiper = ref(0)
-  const swiperMobile = ref(0)
-  const template = ref(0)
-
+  const setImageId = ref(1)
+  const tempImage = ref<imageObj>({
+    id: 1,
+    name: 1,
+    imgUrl: template1
+  })
   const platform = ref("desktop")
-
-  const templateTitle = computed(() => t("common.template"))
-  const pictures = ref([
-    { id: 1, name: 1, imgUrl: template1 },
-    { id: 2, name: 2, imgUrl: template1 },
-    { id: 3, name: 3, imgUrl: template1 },
-    { id: 4, name: 4, imgUrl: template1 },
-    { id: 5, name: 5, imgUrl: template1 },
-    { id: 6, name: 6, imgUrl: template1 },
-    { id: 7, name: 7, imgUrl: template1 },
-    { id: 8, name: 8, imgUrl: template1 },
-    { id: 9, name: 9, imgUrl: template1 },
-    { id: 10, name: 10, imgUrl: template1 },
-    { id: 11, name: 11, imgUrl: template1 },
-    { id: 12, name: 12, imgUrl: template1 },
-    { id: 13, name: 13, imgUrl: template1 },
-    { id: 14, name: 14, imgUrl: template1 },
-    { id: 15, name: 15, imgUrl: template1 },
-    { id: 16, name: 16, imgUrl: template1 },
-    { id: 17, name: 17, imgUrl: template1 },
-    { id: 18, name: 18, imgUrl: template1 },
-    { id: 19, name: 19, imgUrl: template1 },
-    { id: 20, name: 20, imgUrl: template1 },
-    { id: 21, name: 21, imgUrl: template1 },
-    { id: 22, name: 22, imgUrl: template1 },
-    { id: 23, name: 23, imgUrl: template1 },
-    { id: 24, name: 24, imgUrl: template1 }
-  ])
+  const showFullscreenImage = ref(false)
 
   const chunkedPictures = computed(() => {
-    const chunkSize = 10
+    const chunkSize = 13
+    const totalPictures = 30
     const result = []
+    let tempArray = []
 
-    for (let i = 0; i < pictures.value.length; i += chunkSize) {
-      result.push(pictures.value.slice(i, i + chunkSize))
+    for (let i = 1; i <= totalPictures; i++) {
+      const picture = reactive<imageObj>({
+        id: i,
+        name: i,
+        imgUrl: platform.value === "desktop" ? template1 : template2
+      })
+      if (tempArray.length === chunkSize) {
+        result.push([...tempArray])
+        tempArray = []
+      }
+      tempArray.push(picture)
+      if (i === totalPictures) {
+        result.push([...tempArray])
+      }
     }
 
     return result
   })
 
-  const mobileChunkedPictures = computed(() => {
-    const chunkSize = 3
-    const result = []
+  const viewTemplate = (item: imageObj) => {
+    tempImage.value = item
+  }
 
-    for (let i = 0; i < pictures.value.length; i += chunkSize) {
-      result.push(pictures.value.slice(i, i + chunkSize))
+  const platformChange = (val: string) => {
+    if (val === "desktop") {
+      tempImage.value.imgUrl = template1
+    } else {
+      tempImage.value.imgUrl = template2
     }
-
-    return result
-  })
-
-  const viewTemplate = (id: number) => {
-    template.value = id
   }
 
-  // Toggle Platform
-  const changePlatform = () => {
-    platform.value = platform.value === "desktop" ? "mobile" : "desktop"
-  }
+  const onShow = () => (showFullscreenImage.value = true)
+  const onHide = () => (showFullscreenImage.value = false)
 
   const $q = useQuasar()
   const onApply = () => {
@@ -199,62 +159,113 @@
   }
 </script>
 
-<style scoped>
-  .content {
-    max-width: 90%;
-    margin: 0px auto;
-  }
-
-  .platform-btn {
-    background-color: #fff;
-    color: #6e39cb;
-    border: 1px solid #6e39cb;
-  }
-
-  .platform-btn.active {
-    background-color: #6e39cb;
-    color: #fff;
-  }
-
-  .cancel-btn {
-    color: #6e39cb;
-    background-color: white;
-    border: 1px solid #6e39cb;
-  }
-
-  .apply-btn {
-    background-color: #6e39cb;
-    color: #fff;
-  }
-
-  :deep(.q-icon.notranslate.material-icons) {
-    color: #6e39cb;
-  }
-
-  /* Styles specific to mobile devices */
-  @media screen and (max-width: 600px) {
-    .web-swiper {
-      display: none;
-    }
-
-    .mobile-swiper {
-      display: block;
-    }
-  }
-
-  /* Styles specific to desktop devices */
-  @media screen and (min-width: 601px) {
-    .web-swiper {
-      display: block;
-    }
-
-    .mobile-swiper {
-      display: none;
-    }
-  }
-
+<style lang="scss" scoped>
+  @import "../../../css/_variable.sass";
   .q-img__content > div {
     padding: 5px;
     background-color: rgba(0, 0, 0, 0.5);
+  }
+  .template-img-container {
+    position: relative;
+    .template-img {
+      ::v-deep(.q-img__image) {
+        border: 4px solid transparent;
+        border-radius: 10px;
+      }
+      &:hover {
+        ::v-deep(.q-img__image) {
+          border-color: #3f3c4433;
+          border-radius: 6px;
+        }
+      }
+      &.active {
+        ::v-deep(.q-img__image) {
+          border-color: $mainColor;
+          border-radius: 6px;
+        }
+      }
+    }
+    .set-img-container {
+      width: 30px;
+      height: 30px;
+      position: absolute;
+      right: 5px;
+      bottom: 35px;
+      img {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+  .content {
+    position: relative;
+    margin: 0px auto;
+    padding: 0;
+    overflow: hidden;
+    &.desktop {
+      max-width: 90%;
+      aspect-ratio: 1359/635;
+    }
+    &.mobile {
+      width: 369px;
+      aspect-ratio: 369/635;
+    }
+    .mask {
+      display: none;
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: rgba($color: #000000, $alpha: 0.5);
+      justify-content: center;
+      align-items: center;
+      .mask-magnifier {
+        width: 78px;
+        height: 78px;
+        cursor: pointer;
+      }
+    }
+    &:hover {
+      .mask {
+        display: flex;
+      }
+    }
+  }
+  // fullscreen
+  .vel-modal {
+    ::v-deep(.vel-img-wrapper) {
+      cursor: grab !important;
+      &:active {
+        cursor: grabbing !important;
+      }
+    }
+    ::v-deep(.vel-toolbar) {
+      background-color: transparent;
+      .toolbar-btn {
+        background-color: transparent;
+        .vel-icon {
+          width: 40px;
+          height: 40px;
+        }
+      }
+      .toolbar-btn__resize {
+        display: none;
+      }
+    }
+    ::v-deep(.btn__close) {
+      width: 33px;
+      height: 33px;
+      background-color: rgba($color: #fff, $alpha: 0.2);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 1;
+      .vel-icon {
+        width: 18px;
+        height: 18px;
+      }
+    }
   }
 </style>
