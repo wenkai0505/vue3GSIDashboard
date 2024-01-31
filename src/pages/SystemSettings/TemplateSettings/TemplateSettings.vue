@@ -27,10 +27,11 @@
           >
             <div class="row fit justify-start items-center q-gutter-xs q-col-gutter no-wrap">
               <!-- Inner loop for images within each q-carousel-slide -->
-              <div v-for="(picture, pictureIndex) in chunk" :key="pictureIndex">
+              <div v-for="(picture, pictureIndex) in chunk" :key="pictureIndex" class="template-img-container">
                 <!-- TODO: 套用中、選定、hover  -->
                 <q-img
                   class="template-img"
+                  :class="{ active: picture.id === tempImage?.id }"
                   :src="picture.imgUrl"
                   height="90px"
                   width="90px"
@@ -38,6 +39,9 @@
                 ></q-img>
                 <div class="q-mt-sm text-center">
                   {{ $t("common.template") + " " + picture.name }}
+                </div>
+                <div v-if="picture.id === setImageId" class="set-img-container">
+                  <img src="~assets/images/common/icon-check.png" alt="" />
                 </div>
               </div>
             </div>
@@ -59,22 +63,9 @@
       </q-card-section>
       <q-card-section class="content">
         <q-img :src="tempImage?.imgUrl"></q-img>
-        <!-- TODO 換成純img, hover點擊放大 -->
-        <!-- <q-carousel
-          v-model="template"
-          transition-prev="slide-right"
-          transition-next="slide-left"
-          swipeable
-          animated
-          padding
-          arrows
-        >
-          <q-carousel-slide v-for="(picture, index) in pictures" :key="index" class="column no-wrap" :name="index">
-            <div class="row fit justify-start items-center q-gutter-xs q-col-gutter no-wrap">
-              <q-img class="rounded-borders col-12 full-height" :src="picture.imgUrl" />
-            </div>
-          </q-carousel-slide>
-        </q-carousel> -->
+        <div class="mask">
+          <img class="mask-magnifier" src="~assets/images/common/icon-magnifier.png" alt="" @click="fullscreenImage" />
+        </div>
       </q-card-section>
       <q-card-section align="center">
         <q-btn class="q-px-xl" color="primary" outline>{{ $t("btn.cancel") }}</q-btn>
@@ -101,7 +92,12 @@
   const { t } = useI18n()
 
   const swiper = ref(0)
-  const tempImage = ref<imageObj>()
+  const setImageId = ref(1)
+  const tempImage = ref<imageObj>({
+    id: 1,
+    name: 1,
+    imgUrl: template2
+  })
 
   const platform = ref("desktop")
 
@@ -115,7 +111,7 @@
       const picture = reactive<imageObj>({
         id: i,
         name: i,
-        imgUrl: template1
+        imgUrl: i % 2 === 0 ? template1 : template2
       })
       if (tempArray.length === chunkSize) {
         result.push([...tempArray])
@@ -134,6 +130,11 @@
     tempImage.value = item
   }
 
+  const fullscreenImage = () => {
+    // TODO:
+    console.log("fullscreenImage")
+  }
+
   const $q = useQuasar()
   const onApply = () => {
     $q.notify({
@@ -148,37 +149,68 @@
 <style lang="scss" scoped>
   @import "../../../css/_variable.sass";
   .content {
+    position: relative;
     max-width: 90%;
     margin: 0px auto;
+    padding: 0;
+    aspect-ratio: 1359/635;
+    overflow: hidden;
+    .mask {
+      display: none;
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background-color: rgba($color: #000000, $alpha: 0.5);
+      justify-content: center;
+      align-items: center;
+      .mask-magnifier {
+        width: 78px;
+        height: 78px;
+        cursor: pointer;
+      }
+    }
+    &:hover {
+      .mask {
+        display: flex;
+      }
+    }
   }
 
   .q-img__content > div {
     padding: 5px;
     background-color: rgba(0, 0, 0, 0.5);
   }
-  .template-carousel {
+  .template-img-container {
+    position: relative;
     .template-img {
-      border-radius: 6px;
-      position: relative;
+      ::v-deep(.q-img__image) {
+        border: 4px solid transparent;
+        border-radius: 10px;
+      }
       &:hover {
         ::v-deep(.q-img__image) {
-          border: 4px solid $mainColor;
+          border-color: #3f3c4433;
+          border-radius: 6px;
         }
-        &::after {
-          width: 20px;
-          height: 20px;
-          position: absolute;
-          bottom: 5px;
-          right: 5px;
-          color: white;
-          // padding: 10px;
-          background-color: $mainColor;
-          border-radius: 50%;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          content: "✓";
+      }
+      &.active {
+        ::v-deep(.q-img__image) {
+          border-color: $mainColor;
+          border-radius: 6px;
         }
+      }
+    }
+    .set-img-container {
+      width: 30px;
+      height: 30px;
+      position: absolute;
+      right: 5px;
+      bottom: 35px;
+      img {
+        width: 100%;
+        height: 100%;
       }
     }
   }
