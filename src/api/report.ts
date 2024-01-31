@@ -276,28 +276,28 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
   let fakeList: Response.GetProductBetReportList = [
     {
       id: 10,
-      product: "SLOT",
-      currency: 0,
+      product: "WOW",
+      currency: "USD",
       bet_people_count: "623",
       order_amount: "14556",
       jackpot_amount: "105",
       bet_amount: "27,126,985.64",
       valid_bet_amount: "2,352,464.10",
-      winlose_amount: "9.49%",
-      winrate_count: "0.00",
+      winlose_amount: "2,352,464.10",
+      winrate_count: "9.49%",
       event_amount: "0.00"
     },
     {
       id: 10,
-      product: "CQ9",
-      currency: 2,
+      product: "All Bet",
+      currency: "MYR",
       bet_people_count: "623",
       order_amount: "14556",
       jackpot_amount: "105",
       bet_amount: "27,126,985.64",
       valid_bet_amount: "2,352,464.10",
-      winlose_amount: "9.49%",
-      winrate_count: "0.00",
+      winlose_amount: "2,352,464.10",
+      winrate_count: "9.49%",
       event_amount: "0.00"
     }
   ]
@@ -312,9 +312,9 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
       total: 0
     },
     total: {
-      total_deposit: total_deposit,
-      total_withdrawal_amount: total_withdrawal_amount,
-      total_entry_exit: total_entry_exit
+      total_deposit: 3725.64,
+      total_withdrawal_amount: 2188.2,
+      total_entry_exit: 1537.44
     }
   }
 

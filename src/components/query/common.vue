@@ -732,8 +732,8 @@
             <!-- 代理 -->
             <div v-if="configs.useAgents" :class="initialEveryColumnClass">
               <q-select
-                v-model="queryForm.agents"
-                :options="dropdownData.agentsList"
+                v-model="queryForm.agent_account"
+                :options="dropdownData.agentDropdownList"
                 class="queryInput"
                 borderless
                 dense
@@ -929,25 +929,25 @@
     DISTRIBUTION_STATUS,
     DISTRIBUTION_TYPE,
     EVENT_TYPE,
+    FIRST_DEPOSIT_TYPE,
     FROZEN_STATUS,
+    FUND_METHOD_TYPE,
     MEMBER_TAG_TYPE,
     MONITORING_TYPE,
+    OPERATOR,
     PAGE_LOG_LIST,
+    PAYER,
     PRODUCT_TYPE,
     QUOTA_MODIFY_REASON,
     QUOTA_TYPE,
     REWARD_TYPE,
+    SAVE_STATUS_TYPE,
+    SERVICE_TYPE,
+    SITE_OPERATION,
     SORT_BY,
     STATUS,
-    WITHDRAW_STATUS,
-    SITE_OPERATION,
-    FUND_METHOD_TYPE,
-    SERVICE_TYPE,
-    SAVE_STATUS_TYPE,
-    FIRST_DEPOSIT_TYPE,
     TIER_WHEN_DEPOSITING_TYPE,
-    PAYER,
-    OPERATOR
+    WITHDRAW_STATUS
   } from "@/utils/constants"
 
   const $q = useQuasar()
@@ -1281,6 +1281,7 @@
 
   // 下拉選單資料
   let dropdownData = reactive({
+    agentDropdownList: [] as IDropdownItem<string>[],
     statusList: [] as IDropdownItem<STATUS.Enums>[],
     dateTypeList: [] as IDropdownItem<DATE_TYPE.Enums>[],
     accountFlowTypeList: [] as IDropdownItem<ACCOUNT_FLOW_TYPE.Enums>[],
@@ -2198,28 +2199,28 @@
           value: id as any
         })
       }
+      queryForm.service = dropdownData.serviceList[0].value
+      const { service } = route.query
 
-      if (props.configs.useAgents) {
-        for (const id in STATUS.I18nKeys) {
-          dropdownData.agentsList.push({
-            label: t((STATUS.I18nKeys as any)[id] || "common.unknow"),
-            value: id as any
-          })
-        }
-
-        queryForm.agents = dropdownData.agentsList[0].value
-        const { agents } = route.query
-
-        if (typeof agents === "string" && dropdownData.agentsList.find((item) => item.value === (agents as any))) {
-          queryForm.agents = agents as any
-        }
+      if (typeof service === "string" && dropdownData.serviceList.find((item) => item.value === (service as any))) {
+        queryForm.service = service as any
       }
+    }
+    if (props.configs.useAgents) {
+      await store.getAgentDropdownList()
+      store.agentDropdownList.forEach((agent) => {
+        dropdownData.agentDropdownList.push({
+          label: agent,
+          value: agent
+        })
+      })
 
-      queryForm.agents = dropdownData.agentsList[0].value
-      const { agents } = route.query
-
-      if (typeof agents === "string" && dropdownData.agentsList.find((item) => item.value === (agents as any))) {
-        queryForm.agents = agents as any
+      const { agent_account } = route.query
+      if (
+        typeof agent_account === "string" &&
+        dropdownData.agentDropdownList.find((item) => item.value === agent_account)
+      ) {
+        queryForm.agent_account = agent_account
       }
     }
     if (props.configs.usePaymentType) {

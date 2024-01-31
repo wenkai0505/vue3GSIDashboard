@@ -52,8 +52,8 @@
 </template>
 
 <script lang="ts" setup>
-  import { CustomQTableProps, QTableProps } from "quasar"
-  import { reactive, computed } from "vue"
+  import { CustomQTableProps } from "quasar"
+  import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
 
   import { getCashReportList } from "@/api/report"
@@ -72,7 +72,8 @@
     allowSameSubmit: true,
     usePagination: true,
     useDatePicker: true,
-    useCurrency: true
+    useCurrency: true,
+    useAgents: true
   })
 
   const { search, tableData, totalSize, tableTotal } = useSearch(getCashReportList)
