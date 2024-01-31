@@ -21,6 +21,13 @@ export type BaseResponse<T> = {
   sub_total?: unknown
 }
 
+export type AgentDropDownListItem = {
+  id: number
+  label: string
+}
+
+export type GetAgentDropdownList = AgentDropDownListItem[]
+
 export type MemberItem = {
   id: number
   account: string

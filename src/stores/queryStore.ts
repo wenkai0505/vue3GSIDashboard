@@ -32,6 +32,7 @@ export const useQueryStore = defineStore("queryStore", {
       memberTagType: [] as Constants.MEMBER_TAG_TYPE.Enums[],
       memberLevel: [] as Constants.MEMBER_LEVEL.Enums[],
       currencyList: [] as string[],
+      agentDropdownList: [] as string[],
       productNameList: [] as string[],
       productTypeList: [] as string[],
       quotaTypeList: [] as Constants.QUOTA_TYPE.Enums[],
@@ -110,6 +111,15 @@ export const useQueryStore = defineStore("queryStore", {
       // 之後改成撈api取得幣別清單
       ;["PHP", "KVND", "SGD", "MYR", "CNY", "THB", "USD", "KRW", "HKD", "IDR"].forEach((i) => {
         this.currencyList.push(i)
+      })
+    },
+    getAgentDropdownList() {
+      // 先重置清單
+      this.agentDropdownList.length = 0
+
+      // 之後改成撈api取得幣別清單
+      ;["a001", "a002", "a003", "agent999", "agent888"].forEach((i) => {
+        this.agentDropdownList.push(i)
       })
     },
     getProductNameList() {

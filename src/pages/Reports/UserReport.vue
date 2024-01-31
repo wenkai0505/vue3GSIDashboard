@@ -56,7 +56,7 @@
 
 <script lang="ts" setup>
   import { QTableProps } from "quasar"
-  import { reactive, computed } from "vue"
+  import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
 
   import { getUserReportList } from "@/api/report"
@@ -64,15 +64,27 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+  import { useQueryStore } from "@/stores"
   import { useDialog } from "src/hook/useDialog"
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
+  const store = useQueryStore()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useDatePicker: true
+    useDatePicker: true,
+    useAgents: true
+  })
+
+  const dropdownData = reactive<{
+    agentDropdownList: {
+      label: string
+      value: string
+    }[]
+  }>({
+    agentDropdownList: []
   })
 
   let { search, tableData, totalSize, tableTotal } = useSearch(getUserReportList)

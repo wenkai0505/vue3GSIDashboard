@@ -22,7 +22,7 @@
                 {{ props.row.product }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
+                {{ props.row.currency || $t("common.unknow") }}
               </q-td>
               <q-td key="bet_people_count" :props="props">
                 {{ props.row.bet_people_count }}
@@ -54,6 +54,11 @@
           <template #no-data>
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
           </template>
+
+          <!-- 本頁總計/搜尋結果總計 -->
+          <template #bottom-row="props">
+            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+          </template>
         </q-table>
       </template>
     </query>
@@ -68,9 +73,9 @@
   import { getProductBetReportList } from "@/api/report"
   import type { GetProductBetReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
+  import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { CURRENCY_TYPE } from "@/utils/constants"
   import { useDialog } from "src/hook/useDialog"
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
@@ -82,7 +87,8 @@
     useDatePicker: true,
     useCurrency: true,
     useProduct: true,
-    useProductType: true
+    useProductType: true,
+    useAgents: true
   })
 
   const { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportList)
@@ -98,70 +104,70 @@
       name: "product",
       label: t("table_header.product"),
       field: "product",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "bet_people_count",
       label: t("table_header.bet_quantity"),
       field: "bet_people_count",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "order_amount",
       label: t("table_header.order_amount"),
       field: "order_amount",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "jackpot_amount",
       label: t("table_header.jackpot_amount"),
       field: "jackpot_count",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "bet_amount",
       label: t("table_header.bet_amount"),
       field: "bet_amount",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "valid_bet_amount",
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "winlose_amount",
       label: t("table_header.winlose_amount"),
       field: "winlose_amount",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "winrate_count",
       label: t("table_header.winrate_count"),
       field: "winrate_count",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "event_amount",
       label: t("table_header.event_amount"),
       field: "event_amount",
-      sortable: false,
+      sortable: true,
       align: "center"
     }
   ])
