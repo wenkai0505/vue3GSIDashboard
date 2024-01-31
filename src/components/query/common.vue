@@ -877,6 +877,20 @@
                 rounded
               />
             </div>
+            <!-- 帳號 -->
+            <div v-if="configs.useAccount" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.account"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('table_header.account')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
             <!-- 重設 -->
             <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
@@ -1150,6 +1164,9 @@
 
     /** 是否啟用「出款時層級」 */
     useTierWhenWithdrawal?: boolean
+
+    /** 是否啟用「帳號」 */
+    useAccount?: boolean
   }
 
   export interface IQueryParams {
@@ -1216,6 +1233,7 @@
     operator?: number
     withdrawal_number?: string
     tier_when_withdrawal?: number
+    account?: string
   }
 
   interface IDropdownItem<T> {
@@ -1276,7 +1294,8 @@
     eventType: undefined,
     distributionType: undefined,
     distributionStatus: undefined,
-    monitoring_type: undefined
+    monitoring_type: undefined,
+    account: undefined
   })
 
   // 下拉選單資料

@@ -272,7 +272,8 @@ export default {
     "commission_report": "佣金報表",
     "system_settings": "系統設定",
     "template_settings": "版型設定",
-    "agency_commission_details": "代理佣金明細"
+    "agency_commission_details": "代理佣金明細",
+    "agency_commission_report": "代理佣金報表"
   },
   "btn": {
     "query": "篩選",
@@ -683,7 +684,8 @@ export default {
     "failure_to_meet_audit": "未達稽核",
     "commission_amount": "佣金金額",
     "ratio": "比例",
-    "dispatch_date": "派發日期"
+    "dispatch_date": "派發日期",
+    "rebate_level": "返佣等級"
   },
   "message": {
     "success": "成功",

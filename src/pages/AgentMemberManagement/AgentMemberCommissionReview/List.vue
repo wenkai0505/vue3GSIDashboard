@@ -59,14 +59,6 @@
       </template>
     </query>
   </div>
-
-  <!-- 刪除彈窗 -->
-  <!-- mainContent -->
-  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading">
-    <template #mainContent>
-      <div>{{ $t("common.sure_to_delete_commission") }}</div>
-    </template>
-  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -82,10 +74,6 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getAgentMemberCommissionReview } from "@/api/agentMemberManagements"
   import type { GetAgentMemberCommissionSetting } from "@/api/request.type"
-  import { useEnv } from "src/hook/useEnv"
-
-  import DialogComp from "@/components/dialogs/index.vue"
-  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
   const { t } = useI18n()
 
@@ -166,55 +154,12 @@
       align: "center"
     }
   ])
-  const {
-    dialog: deleteDialog,
-    openDialog: openDeleteDialog,
-    loading: deleteLoading,
-    openLoading: openDeleteLoading,
-    closeLoading: closeDeleteLoading
-  } = useDialog()
-  const dialogConfigs = reactive<{
-    [key: string]: IDialogConfig
-  }>({
-    delete: {
-      dialogLabelI18nKey: "common.delete",
-      type: DialogType.EDIT,
-      useActions: true,
-      submitFunction: handleDelete
-    }
-  })
-  const dialogDataId = ref(0)
-  function onDelete(row: GetAgentMemberCommissionSetting) {
-    dialogDataId.value = row.id
-    openDeleteDialog(row)
-  }
-  async function handleDelete() {
-    $q.notify({
-      type: "positive",
-      message: t("message.delete_success"),
-      position: "top",
-      timeout: 300
-    })
-  }
   function onAction(row: GetAgentMemberCommissionSetting) {
-    console.log(row.id)
     router.push({
-      name: "AgentMemberCommissionReviewAdd",
+      name: "AgentMemberCommissionReviewDetail",
       params: {
         id: row.id
       }
-    })
-  }
-
-  function onAdd(row: GetAgentMemberCommissionSetting) {
-    // isOpen.value = true
-  }
-  function onCopy(row: GetAgentMemberCommissionSetting) {
-    $q.notify({
-      type: "positive",
-      message: t("message.copy_completed"),
-      position: "top",
-      timeout: 300
     })
   }
 </script>

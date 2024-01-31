@@ -272,7 +272,8 @@ export default {
     "commission_report": "Commission Report",
     "system_settings": "System Settings",
     "template_settings": "Template Settings",
-    "agency_commission_details": "Agency Commission Details"
+    "agency_commission_details": "Agency Commission Details",
+    "agency_commission_report": "Agency Commission Report"
   },
   "btn": {
     "query": "params",
@@ -683,7 +684,8 @@ export default {
     "failure_to_meet_audit": "Failure to meet audit",
     "commission_amount": "Commission Amount",
     "ratio": "Ratio",
-    "dispatch_date": "Dispatch date"
+    "dispatch_date": "Dispatch date",
+    "rebate_level": "Rebate Level"
   },
   "message": {
     "success": "Success",

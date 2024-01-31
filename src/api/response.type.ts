@@ -695,7 +695,7 @@ export type GetElectronicWalletList = electronicWalletItem[]
 
 export type virtualCurrencyItem = {
   id: number
-  withdraw_wallet: string
+  withdrawal_wallet: string
   wallet_address: string
   currency: CURRENCY_TYPE.Enums
   verify_information: string
@@ -894,3 +894,34 @@ export type AgentRelationshipSettingItem = {
 }
 
 export type GetAgentRelationshipChainSetting = AgentRelationshipSettingItem[]
+
+export type AgentMemberCommissionReportItem = {
+  id: number
+  rebate_level: string
+  MYR: number
+  USD: number
+  THB: number
+  BRL: number
+  VND: number
+  RMB: number
+  JPN: number
+  PHP: number
+}
+
+export type GetAgentMemberCommissionReport = AgentMemberCommissionReportItem[]
+
+export type AgentMemberCommissionReportDetailItem = {
+  id: number
+  account: string
+  MYR: number
+  USD: number
+  THB: number
+  BRL: number
+  VND: number
+  RMB: number
+  JPN: number
+  PHP: number
+}
+
+export type GetAgentMemberCommissionReportDetail = AgentMemberCommissionReportDetailItem[]
+

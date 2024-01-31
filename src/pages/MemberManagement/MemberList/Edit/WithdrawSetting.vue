@@ -139,8 +139,8 @@
           <q-td key="id" :props="props">
             {{ props.row.id }}
           </q-td>
-          <q-td key="withdraw_wallet" :props="props">
-            {{ props.row.withdraw_wallet }}
+          <q-td key="withdrawal_wallet" :props="props">
+            {{ props.row.withdrawal_wallet }}
           </q-td>
           <q-td key="wallet_address" :props="props">
             {{ props.row.wallet_address }}
@@ -494,9 +494,9 @@
       align: "center"
     },
     {
-      name: "withdraw_wallet",
-      label: t("table_header.withdraw_wallet"),
-      field: "withdraw_wallet",
+      name: "withdrawal_wallet",
+      label: t("table_header.withdrawal_wallet"),
+      field: "withdrawal_wallet",
       sortable: false,
       align: "center"
     },

@@ -442,7 +442,7 @@ export type GetElectronicWalletItem = BaseRequest & {
 
 export type GetVirtualCurrencyItem = BaseRequest & {
   id: number
-  withdraw_wallet: string
+  withdrawal_wallet: string
   wallet_address: string
   currency: number
   verify_information: string
@@ -571,4 +571,28 @@ export type GetAgentRelationshipSetting = BaseRequest & {
 }
 export type GetAgentRelationshipSettingDetail = {
   id: number
+}
+export type GetAgentMemberCommissionReport = BaseRequest & {
+  id: number
+  rebate_level: string
+  MYR: number
+  USD: number
+  THB: number
+  BRL: number
+  VND: number
+  RMB: number
+  JPN: number
+  PHP: number
+}
+export type GetAgentMemberCommissionReportDetail = BaseRequest & {
+  id: number
+  account: string
+  MYR: number
+  USD: number
+  THB: number
+  BRL: number
+  VND: number
+  RMB: number
+  JPN: number
+  PHP: number
 }
