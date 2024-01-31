@@ -3666,6 +3666,11 @@ vue-draggable-next@^2.2.1:
   resolved "https://registry.npmjs.org/vue-draggable-next/-/vue-draggable-next-2.2.1.tgz"
   integrity sha512-EAMS1IRHF0kZO0o5PMOinsQsXIqsrKT1hKmbICxG3UEtn7zLFkLxlAtajcCcUTisNvQ6TtCB5COjD9a1raNADw==
 
+vue-easy-lightbox@^1.17.0:
+  version "1.17.0"
+  resolved "https://registry.yarnpkg.com/vue-easy-lightbox/-/vue-easy-lightbox-1.17.0.tgz#f2678a71b0969d47be8830372d81d6cfeca3c0f4"
+  integrity sha512-dPkfNzcXQmiG7neNjJ9pDoWXWncOriVn9I/R7E8reEuRJ2GGScEcGB/fEtoqFnbcFzWYYPlcPGLc7q556nhHGQ==
+
 vue-echarts@^6.6.1:
   version "6.6.1"
   resolved "https://registry.npmjs.org/vue-echarts/-/vue-echarts-6.6.1.tgz"

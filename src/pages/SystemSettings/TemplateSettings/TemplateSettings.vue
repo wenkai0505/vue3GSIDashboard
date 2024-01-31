@@ -59,12 +59,13 @@
             { label: $t('common.desktop'), value: 'desktop' },
             { label: $t('common.mobile'), value: 'mobile' }
           ]"
+          @update:model-value="platformChange"
         />
       </q-card-section>
       <q-card-section class="content" :class="platform">
         <q-img :src="tempImage?.imgUrl"></q-img>
         <div class="mask">
-          <img class="mask-magnifier" src="~assets/images/common/icon-magnifier.png" alt="" @click="fullscreenImage" />
+          <img class="mask-magnifier" src="~assets/images/common/icon-magnifier.png" alt="" @click="onShow" />
         </div>
       </q-card-section>
       <q-card-section align="center">
@@ -73,6 +74,12 @@
       </q-card-section>
     </q-card>
   </div>
+  <vue-easy-lightbox
+    :visible="showFullscreenImage"
+    :imgs="tempImage.imgUrl"
+    @hide="onHide"
+    :rotateDisabled="true"
+  ></vue-easy-lightbox>
 </template>
 
 <script lang="ts" setup>
@@ -81,7 +88,7 @@
   import { useQuasar } from "quasar"
   import template1 from "@/assets/images/template/template1.png"
   import template2 from "@/assets/images/template/template2.png"
-  import template3 from "@/assets/images/template/template3.png"
+  import VueEasyLightbox from "vue-easy-lightbox"
 
   type imageObj = {
     id: number
@@ -96,10 +103,10 @@
   const tempImage = ref<imageObj>({
     id: 1,
     name: 1,
-    imgUrl: template3
+    imgUrl: template1
   })
-
   const platform = ref("desktop")
+  const showFullscreenImage = ref(false)
 
   const chunkedPictures = computed(() => {
     const chunkSize = 13
@@ -108,14 +115,10 @@
     let tempArray = []
 
     for (let i = 1; i <= totalPictures; i++) {
-      let imgUrl = template3
-      if (platform.value === "desktop") {
-        imgUrl = i % 2 === 0 ? template1 : template2
-      }
       const picture = reactive<imageObj>({
         id: i,
         name: i,
-        imgUrl
+        imgUrl: platform.value === "desktop" ? template1 : template2
       })
       if (tempArray.length === chunkSize) {
         result.push([...tempArray])
@@ -134,10 +137,16 @@
     tempImage.value = item
   }
 
-  const fullscreenImage = () => {
-    // TODO:
-    console.log("fullscreenImage")
+  const platformChange = (val: string) => {
+    if (val === "desktop") {
+      tempImage.value.imgUrl = template1
+    } else {
+      tempImage.value.imgUrl = template2
+    }
   }
+
+  const onShow = () => (showFullscreenImage.value = true)
+  const onHide = () => (showFullscreenImage.value = false)
 
   const $q = useQuasar()
   const onApply = () => {
@@ -220,6 +229,42 @@
     &:hover {
       .mask {
         display: flex;
+      }
+    }
+  }
+  // fullscreen
+  .vel-modal {
+    ::v-deep(.vel-img-wrapper) {
+      cursor: grab !important;
+      &:active {
+        cursor: grabbing !important;
+      }
+    }
+    ::v-deep(.vel-toolbar) {
+      background-color: transparent;
+      .toolbar-btn {
+        background-color: transparent;
+        .vel-icon {
+          width: 40px;
+          height: 40px;
+        }
+      }
+      .toolbar-btn__resize {
+        display: none;
+      }
+    }
+    ::v-deep(.btn__close) {
+      width: 33px;
+      height: 33px;
+      background-color: rgba($color: #fff, $alpha: 0.2);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 1;
+      .vel-icon {
+        width: 18px;
+        height: 18px;
       }
     }
   }
