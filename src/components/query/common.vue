@@ -2198,21 +2198,19 @@
           value: id as any
         })
       }
+      queryForm.service = dropdownData.serviceList[0].value
+      const { service } = route.query
 
-      if (props.configs.useAgents) {
-        for (const id in STATUS.I18nKeys) {
-          dropdownData.agentsList.push({
-            label: t((STATUS.I18nKeys as any)[id] || "common.unknow"),
-            value: id as any
-          })
-        }
-
-        queryForm.agents = dropdownData.agentsList[0].value
-        const { agents } = route.query
-
-        if (typeof agents === "string" && dropdownData.agentsList.find((item) => item.value === (agents as any))) {
-          queryForm.agents = agents as any
-        }
+      if (typeof service === "string" && dropdownData.serviceList.find((item) => item.value === (service as any))) {
+        queryForm.service = service as any
+      }
+    }
+    if (props.configs.useAgents) {
+      for (const id in STATUS.I18nKeys) {
+        dropdownData.agentsList.push({
+          label: t((STATUS.I18nKeys as any)[id] || "common.unknow"),
+          value: id as any
+        })
       }
 
       queryForm.agents = dropdownData.agentsList[0].value
