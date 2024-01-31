@@ -272,7 +272,7 @@ export default {
     "commission_report": "Commission Report",
     "system_settings": "System Settings",
     "template_settings": "Template Settings",
-    "agency_commission_details": "Agency Commission Details"
+    "agency_commission_report": "Agency Commission Report"
   },
   "btn": {
     "query": "params",
@@ -683,7 +683,8 @@ export default {
     "failure_to_meet_audit": "Failure to meet audit",
     "commission_amount": "Commission Amount",
     "ratio": "Ratio",
-    "dispatch_date": "Dispatch date"
+    "dispatch_date": "Dispatch date",
+    "rebate_level": "Rebate Level"
   },
   "message": {
     "success": "Success",
@@ -938,9 +939,10 @@ export default {
   "block_tag": {
     "deposit": "Deposit prohibited",
     "xxxpay": "XXX Pay deposit prohibited",
-    "tag_a": "TagA",
+    "tag_a": "Tag A",
     "tag_b": "Tag B",
-    "tag_c": "TagC"
+    "tag_c": "Tag C",
+    "tag_d": "Tag D"
   },
   "fund_method_type": {
     "money_transfer": "Money Transfer",
@@ -975,15 +977,5 @@ export default {
     "gspay": "GSPAY",
     "gspay_thb": "GSPAY THB",
     "tongspay_usdt": "Tongspay USDT"
-  },
-  "operator_list": {
-    "admin": "admin",
-    "jack": "Jack001",
-    "andy": "Andy777",
-    "jones": "Jones555",
-    "kevin": "Kevin666"
-  },
-  "gift_type": {
-    "level_up": "Promotion bonus"
   }
 };

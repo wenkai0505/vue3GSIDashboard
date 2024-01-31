@@ -3,7 +3,7 @@
   <div class="q-pa-md">
     <q-card class="q-pa-md editLevelWrapper">
       <q-card-section>
-        <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onAdd">
+        <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onAction">
           {{ $t("btn.distribute_all") }}
         </q-btn>
         <span> {{ $t("common.distribute_detail") }}</span>
@@ -34,7 +34,7 @@
               {{ $t(DISTRIBUTION_STATUS[props.row.status] || "common.unknow") }}
             </q-td>
             <q-td key="actions" :props="props">
-              <q-btn color="main-color" class="btnCancel q-mr-md" @click="onAdd">
+              <q-btn color="main-color" class="btnCancel q-mr-md" @click="onAction">
                 {{ $t("btn.force_send") }}
               </q-btn>
             </q-td>
@@ -58,12 +58,11 @@
 
 <script lang="ts" setup>
   import SubPage from "layouts/SubPage/Index.vue"
-  import { ref, reactive, onMounted, computed } from "vue"
+  import { ref, onMounted, computed } from "vue"
   import { QTableProps, useQuasar } from "quasar"
   import { useRoute, useRouter } from "vue-router"
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
-  import { useCommon } from "@/hook/useCommon"
   import { getAgentMemberCommissionReviewDetail } from "@/api/agentMemberManagements"
   import type { GetAgentMemberCommissionReviewDetail } from "@/api/response.type"
   import { CURRENCY_TYPE, ANNOUNCEMENT_TYPE, DISTRIBUTION_STATUS } from "@/utils/constants"
@@ -74,9 +73,7 @@
   const router = useRouter()
   const isLoading = ref(false)
   let { search, tableData } = useSearch(getAgentMemberCommissionReviewDetail)
-  console.log(tableData, "tableData")
 
-  const { genTimeFormat } = useCommon()
   const loading = ref(false)
   onMounted(() => {
     const id = route.params.id as string
@@ -127,8 +124,8 @@
       align: "center"
     }
   ])
-  function onAdd() {
-    console.log("onAdd")
+  function onAction(row: GetAgentMemberCommissionReviewDetail) {
+    console.log("onAction")
   }
   function onCancel() {
     router.push({ name: "AgentMemberCommissionReviewList" })
@@ -137,7 +134,7 @@
     isLoading.value = true
     $q.notify({
       type: "positive",
-      message: t("message.add_success"),
+      message: t("message.edit_success"),
       position: "top",
       timeout: 300
     })

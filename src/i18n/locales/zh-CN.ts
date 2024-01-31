@@ -272,7 +272,7 @@ export default {
     "commission_report": "佣金报表",
     "system_settings": "系统设定",
     "template_settings": "版型设定",
-    "agency_commission_details": "代理佣金明细"
+    "agency_commission_report": "代理佣金报表"
   },
   "btn": {
     "query": "筛选",
@@ -683,7 +683,8 @@ export default {
     "failure_to_meet_audit": "未达稽核",
     "commission_amount": "佣金金額",
     "ratio": "比例",
-    "dispatch_date": "派發日期"
+    "dispatch_date": "派發日期",
+    "rebate_level": "返佣等级"
   },
   "message": {
     "success": "成功",
@@ -940,7 +941,8 @@ export default {
     "xxxpay": "禁止XXX Pay入款",
     "tag_a": "标签A",
     "tag_b": "标签B",
-    "tag_c": "标签C"
+    "tag_c": "标签C",
+    "tag_d": "标签D"
   },
   "fund_method_type": {
     "money_transfer": "银行转帐",
@@ -975,15 +977,5 @@ export default {
     "gspay": "GSPAY",
     "gspay_thb": "GSPAY THB",
     "tongspay_usdt": "Tongspay USDT"
-  },
-  "operator_list": {
-    "admin": "admin",
-    "jack": "Jack001",
-    "andy": "Andy777",
-    "jones": "Jones555",
-    "kevin": "Kevin666"
-  },
-  "gift_type": {
-    "level_up": "晋级礼金"
   }
 };

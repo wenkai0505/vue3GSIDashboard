@@ -560,3 +560,29 @@ export type GetAgentMemberCommissionReviewDetail = BaseRequest & {
   block_tags_num: number
   status: number
 }
+
+export type GetAgentMemberCommissionReport = BaseRequest & {
+  id: number
+  rebate_level: string
+  MYR: number
+  USD: number
+  THB: number
+  BRL: number
+  VND: number
+  RMB: number
+  JPN: number
+  PHP: number
+}
+
+export type GetAgentMemberCommissionReportDetail = BaseRequest & {
+  id: number
+  account: string
+  MYR: number
+  USD: number
+  THB: number
+  BRL: number
+  VND: number
+  RMB: number
+  JPN: number
+  PHP: number
+}

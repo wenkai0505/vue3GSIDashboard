@@ -879,3 +879,33 @@ export type AgentMemberCommissionReviewDetailItem = {
 }
 
 export type GetAgentMemberCommissionReviewDetail = AgentMemberCommissionReviewDetailItem[]
+
+export type AgentMemberCommissionReportItem = {
+  id: number
+  rebate_level: string
+  MYR: number
+  USD: number
+  THB: number
+  BRL: number
+  VND: number
+  RMB: number
+  JPN: number
+  PHP: number
+}
+
+export type GetAgentMemberCommissionReport = AgentMemberCommissionReportItem[]
+
+export type AgentMemberCommissionReportDetailItem = {
+  id: number
+  account: string
+  MYR: number
+  USD: number
+  THB: number
+  BRL: number
+  VND: number
+  RMB: number
+  JPN: number
+  PHP: number
+}
+
+export type GetAgentMemberCommissionReportDetail = AgentMemberCommissionReportDetailItem[]
