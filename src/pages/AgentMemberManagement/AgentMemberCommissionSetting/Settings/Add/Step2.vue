@@ -1,5 +1,5 @@
 <template>
-  <q-card class="no-shadow bg-transparent add_card" style="width: 900px">
+  <q-card class="no-shadow bg-transparent add_card" style="width: 1080px">
     <q-card-section class="q-pb-xs">
       <!-- 綁定會員層級 -->
       <SelectAllOptionGroup

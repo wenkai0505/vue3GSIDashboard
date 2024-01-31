@@ -202,7 +202,7 @@
 
       <!-- 優惠金額設定 -->
       <q-card-section class="q-pb-xs">
-        <div class="text-subtitle2 text-bold q-pb-lg">{{ $t("edit_form.distribution_threshold") }}</div>
+        <div class="text-subtitle2 text-bold q-pb-lg">{{ $t("edit_form.distribution_threshold_recommendation") }}</div>
         <q-markup-table square separator="none">
           <thead class="bg-success">
             <tr>
@@ -225,7 +225,7 @@
         </q-markup-table>
         <!-- 依倍率計算 -->
         <div class="text-subtitle2 text-bold q-pt-lg q-pb-lg">
-          {{ $t("edit_form.single_settlement_discount limit") }}
+          {{ $t("edit_form.single_settlement_discount_limit") }}
         </div>
 
         <q-markup-table square separator="none">
@@ -274,7 +274,7 @@
             :key="item.value"
             :outline="item.value !== formData.lv"
             color="main-color"
-            class="b-radius-30 q-mr-md"
+            class="b-radius q-mr-md"
             :class="{ 'bg-main-color': item.value === formData.lv }"
             @click="setLv(item.value)"
           >
@@ -292,7 +292,7 @@
             />
             <q-btn size="md" square flat @click="formData.audit_multiple_lv += auditMultipleStep">+</q-btn>
           </div>
-          <q-btn outline color="main-color" class="b-radius-30 q-mr-md">
+          <q-btn outline color="main-color" class="q-mr-md">
             {{ $t("btn.settings") }}
           </q-btn>
         </div>
@@ -303,13 +303,14 @@
               :key="item.value"
               :outline="item.value !== formData.game_type"
               color="main-color"
-              class="b-radius-30 q-mr-md"
+              class="b-radius q-mr-md"
               :class="{ 'bg-main-color': item.value === formData.game_type }"
               @click="setGameType(item.value)"
             >
               {{ item.label }}
             </q-btn>
           </div>
+          <!--
           <div class="d-flex">
             <span class="q-mr-md">{{ $t("common.apply_to_other_categories") }}</span>
             <q-select
@@ -320,10 +321,10 @@
               outlined
               style="width: 165px"
             />
-            <q-btn outline color="main-color" class="b-radius-30 q-mr-md">
+            <q-btn outline color="main-color" class=" q-mr-md">
               {{ $t("btn.apply") }}
             </q-btn>
-          </div>
+          </div>-->
         </div>
       </q-card-section>
 
@@ -346,17 +347,8 @@
         </q-markup-table>
 
         <div class="d-flex q-pt-md q-pb-lg">
-          <q-btn
-            outline
-            color="main-color"
-            icon="add"
-            align="center"
-            class="b-radius-30 q-mr-md add_btn"
-            @click="addLv"
-          >
-          </q-btn>
-          <q-btn outline color="main-color" icon="remove" align="center" class="b-radius-30 add_btn" @click="minusLv">
-          </q-btn>
+          <q-btn outline color="main-color" icon="add" align="center" class="q-mr-md add_btn" @click="addLv"> </q-btn>
+          <q-btn outline color="main-color" icon="remove" align="center" class="add_btn" @click="minusLv"> </q-btn>
         </div>
       </q-card-section>
       <q-card-actions class="row q-gutter-md item-center justify-center">
@@ -802,7 +794,12 @@
   .add_btn {
     width: 50%;
   }
+  .b-radius {
+    border-radius: 20px;
+    padding: 0px 25px;
+  }
   .q-markup-table.q-table__container {
+    border-radius: 15px 15px 0 0;
     thead {
       tr {
         th {
@@ -823,7 +820,7 @@
         td {
           padding: 0 !important;
           border-right: none !important;
-          border-bottom: 1px solid #666 !important;
+          /* border-bottom: 1px solid #666 !important;*/
           text-align: end;
           ::v-deep(.q-field__control) {
             &::before {

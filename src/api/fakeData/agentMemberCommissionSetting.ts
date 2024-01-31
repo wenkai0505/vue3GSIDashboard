@@ -365,3 +365,267 @@ export const AgentMemberCommissionReviewDetail: Response.GetAgentMemberCommissio
     status: 0
   }
 ]
+
+export const AgentRelationshipSettingList: Response.GetAgentRelationshipChainSetting = [
+  {
+    id: 1,
+    senior_member: "",
+    member_account: "Jack001"
+  },
+  {
+    id: 2,
+    senior_member: "",
+    member_account: "mick01"
+  },
+  {
+    id: 3,
+    senior_member: "",
+    member_account: "andy001"
+  }
+]
+
+export const AgentMemberCommissionReport: Response.GetAgentMemberCommissionReport = [
+  {
+    id: 1,
+    rebate_level: "LV 01",
+    MYR: 10000,
+    USD: 10000,
+    THB: 10000,
+    BRL: 10000,
+    VND: 10000,
+    RMB: 10000,
+    JPN: 10000,
+    PHP: 10000
+  },
+  {
+    id: 2,
+    rebate_level: "LV 02",
+    MYR: 5000,
+    USD: 5000,
+    THB: 5000,
+    BRL: 5000,
+    VND: 5000,
+    RMB: 5000,
+    JPN: 5000,
+    PHP: 5000
+  },
+  {
+    id: 3,
+    rebate_level: "LV 03",
+    MYR: 1000,
+    USD: 1000,
+    THB: 1000,
+    BRL: 1000,
+    VND: 1000,
+    RMB: 1000,
+    JPN: 1000,
+    PHP: 1000
+  },
+  {
+    id: 4,
+    rebate_level: "LV 04",
+    MYR: 500,
+    USD: 500,
+    THB: 500,
+    BRL: 500,
+    VND: 500,
+    RMB: 500,
+    JPN: 500,
+    PHP: 500
+  },
+  {
+    id: 5,
+    rebate_level: "LV 05",
+    MYR: 100,
+    USD: 100,
+    THB: 100,
+    BRL: 100,
+    VND: 100,
+    RMB: 100,
+    JPN: 100,
+    PHP: 100
+  },
+  {
+    id: 6,
+    rebate_level: "LV 06",
+    MYR: 50,
+    USD: 50,
+    THB: 50,
+    BRL: 50,
+    VND: 50,
+    RMB: 50,
+    JPN: 50,
+    PHP: 50
+  },
+  {
+    id: 7,
+    rebate_level: "LV 07",
+    MYR: 10,
+    USD: 10,
+    THB: 10,
+    BRL: 10,
+    VND: 10,
+    RMB: 10,
+    JPN: 10,
+    PHP: 10
+  },
+  {
+    id: 8,
+    rebate_level: "LV 08",
+    MYR: 5,
+    USD: 5,
+    THB: 5,
+    BRL: 5,
+    VND: 5,
+    RMB: 5,
+    JPN: 5,
+    PHP: 5
+  },
+  {
+    id: 9,
+    rebate_level: "LV 09",
+    MYR: 1,
+    USD: 1,
+    THB: 1,
+    BRL: 1,
+    VND: 1,
+    RMB: 1,
+    JPN: 1,
+    PHP: 1
+  },
+  {
+    id: 10,
+    rebate_level: "LV 10",
+    MYR: 0,
+    USD: 0,
+    THB: 0,
+    BRL: 0,
+    VND: 0,
+    RMB: 0,
+    JPN: 0,
+    PHP: 0
+  }
+]
+
+export const AgentMemberCommissionReportDetail: Response.GetAgentMemberCommissionReportDetail = [
+  {
+    id: 1,
+    account: "Andy002",
+    MYR: 10000,
+    USD: 10000,
+    THB: 10000,
+    BRL: 10000,
+    VND: 10000,
+    RMB: 10000,
+    JPN: 10000,
+    PHP: 10000
+  },
+  {
+    id: 2,
+    account: "mike222",
+    MYR: 5000,
+    USD: 5000,
+    THB: 5000,
+    BRL: 5000,
+    VND: 5000,
+    RMB: 5000,
+    JPN: 5000,
+    PHP: 5000
+  },
+  {
+    id: 3,
+    account: "16888888",
+    MYR: 1000,
+    USD: 1000,
+    THB: 1000,
+    BRL: 1000,
+    VND: 1000,
+    RMB: 1000,
+    JPN: 1000,
+    PHP: 1000
+  },
+  {
+    id: 4,
+    account: "winwin5555",
+    MYR: 500,
+    USD: 500,
+    THB: 500,
+    BRL: 500,
+    VND: 500,
+    RMB: 500,
+    JPN: 500,
+    PHP: 500
+  },
+  {
+    id: 5,
+    account: "good01515",
+    MYR: 100,
+    USD: 100,
+    THB: 100,
+    BRL: 100,
+    VND: 100,
+    RMB: 100,
+    JPN: 100,
+    PHP: 100
+  },
+  {
+    id: 6,
+    account: "asdasss000",
+    MYR: 50,
+    USD: 50,
+    THB: 50,
+    BRL: 50,
+    VND: 50,
+    RMB: 50,
+    JPN: 50,
+    PHP: 50
+  },
+  {
+    id: 7,
+    account: "ghrwer566we",
+    MYR: 10,
+    USD: 10,
+    THB: 10,
+    BRL: 10,
+    VND: 10,
+    RMB: 10,
+    JPN: 10,
+    PHP: 10
+  },
+  {
+    id: 8,
+    account: "5566qqq444",
+    MYR: 5,
+    USD: 5,
+    THB: 5,
+    BRL: 5,
+    VND: 5,
+    RMB: 5,
+    JPN: 5,
+    PHP: 5
+  },
+  {
+    id: 9,
+    account: "5er1sd6s",
+    MYR: 1,
+    USD: 1,
+    THB: 1,
+    BRL: 1,
+    VND: 1,
+    RMB: 1,
+    JPN: 1,
+    PHP: 1
+  },
+  {
+    id: 10,
+    account: "5qwe48g45",
+    MYR: 0,
+    USD: 0,
+    THB: 0,
+    BRL: 0,
+    VND: 0,
+    RMB: 0,
+    JPN: 0,
+    PHP: 0
+  }
+]

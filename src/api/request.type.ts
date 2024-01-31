@@ -560,3 +560,15 @@ export type GetAgentMemberCommissionReviewDetail = BaseRequest & {
   block_tags_num: number
   status: number
 }
+
+export type GetAgentRelationshipSetting = BaseRequest & {
+  id: number
+  senior_member: string
+  member_account: string
+  actions?: number
+  page: number
+  perPage: number
+}
+export type GetAgentRelationshipSettingDetail = {
+  id: number
+}
