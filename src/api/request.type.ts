@@ -442,7 +442,7 @@ export type GetElectronicWalletItem = BaseRequest & {
 
 export type GetVirtualCurrencyItem = BaseRequest & {
   id: number
-  withdraw_wallet: string
+  withdrawal_wallet: string
   wallet_address: string
   currency: number
   verify_information: string

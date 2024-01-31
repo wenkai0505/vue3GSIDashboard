@@ -271,7 +271,8 @@ export default {
     "agency_commission_review": "代理佣金審核",
     "commission_report": "佣金報表",
     "system_settings": "系統設定",
-    "template_settings": "版型設定"
+    "template_settings": "版型設定",
+    "agency_commission_details": "代理佣金明細"
   },
   "btn": {
     "query": "篩選",
@@ -642,7 +643,7 @@ export default {
     "virtual_currency": "虛擬貨幣",
     "wallet_address": "錢包位址",
     "verify_information": "驗證資訊",
-    "withdraw": "取款錢包",
+    "withdrawal_wallet": "取款錢包",
     "way_to_register": "註冊方式",
     "last_login_ip": "最近登入IP",
     "last_deposit_time": "最後存款時間",
@@ -681,7 +682,8 @@ export default {
     "fee": "手續費",
     "failure_to_meet_audit": "未達稽核",
     "commission_amount": "佣金金額",
-    "ratio": "比例"
+    "ratio": "比例",
+    "dispatch_date": "派發日期"
   },
   "message": {
     "success": "成功",
@@ -823,8 +825,8 @@ export default {
     "max_input_placeholder": "空白=無上限",
     "add_commission_group": "新增佣金群组",
     "edit_commission_group": "编辑佣金群组",
-    "single_settlement_distribution_limit": "单次结算派发上限",
-    "distribution_threshold": "派發門檻(下級好友達有效投注才會計算推薦佣金)",
+    "single_settlement_distribution_limit": "單次結算派發上限",
+    "distribution_threshold": "派發门槛（有效投注）",
     "commission_ratio_setting": "佣金比例設定",
     "import_settings": "匯入設定",
     "download_sample_file": "下載範例檔案",
@@ -855,7 +857,8 @@ export default {
     "branch_name": "分行名稱",
     "bank_account": "銀行帳號",
     "remark": "備註",
-    "single_settlement_discount limit": "單次結算優惠上限",
+    "distribution_threshold_recommendation": "派發門檻(下級好友達有效投注才會計算推薦佣金)",
+    "single_settlement_discount_limit": "單次結算優惠上限",
     "quick_settings": "快速設定",
     "weekly": "每周",
     "per_month": "每月",
@@ -981,7 +984,6 @@ export default {
     "kevin": "Kevin666"
   },
   "gift_type": {
-    "level_up": "晉級禮金",
-    "birthday": "生日禮金"
+    "level_up": "晉級禮金"
   }
 };

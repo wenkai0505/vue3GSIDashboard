@@ -271,7 +271,8 @@ export default {
     "agency_commission_review": "Agency Commission Review",
     "commission_report": "Commission Report",
     "system_settings": "System Settings",
-    "template_settings": "Template Settings"
+    "template_settings": "Template Settings",
+    "agency_commission_details": "Agency Commission Details"
   },
   "btn": {
     "query": "params",
@@ -642,7 +643,7 @@ export default {
     "virtual_currency": "Virtual Currency",
     "wallet_address": "Wallet Address",
     "verify_information": "Verify Information",
-    "withdraw": "Withdraw Wallet",
+    "withdrawal_wallet": "Withdraw Wallet",
     "way_to_register": "Way To Register",
     "last_login_ip": "Last Login ip",
     "last_deposit_time": "Last Deposit Time",
@@ -681,7 +682,8 @@ export default {
     "fee": "Fee",
     "failure_to_meet_audit": "Failure to meet audit",
     "commission_amount": "Commission Amount",
-    "ratio": "Ratio"
+    "ratio": "Ratio",
+    "dispatch_date": "Dispatch date"
   },
   "message": {
     "success": "Success",
@@ -824,7 +826,7 @@ export default {
     "add_commission_group": "Add Commission Group",
     "edit_commission_group": "Edit Commission Group",
     "single_settlement_distribution_limit": "Single settlement distribution limit",
-    "distribution_threshold": "Distribution threshold (recommendation commission will be calculated only when subordinate friends reach valid bets)",
+    "distribution_threshold": "Distribution threshold (Valid Bets)",
     "commission_ratio_setting": "Commission ratio setting",
     "import_settings": "Import settings",
     "download_sample_file": "Download sample file",
@@ -855,7 +857,8 @@ export default {
     "branch_name": "Branch Name",
     "bank_account": "Bank Account",
     "remark": "Remark",
-    "single_settlement_discount limit": "Single settlement discount limit",
+    "distribution_threshold_recommendation": "Distribution threshold (recommendation commission will be calculated only when subordinate friends reach valid bets)",
+    "single_settlement_discount_limit": "Single settlement discount limit",
     "quick_settings": "Quick settings",
     "weekly": "Weekly",
     "per_month": "Per month",
@@ -981,7 +984,6 @@ export default {
     "kevin": "Kevin666"
   },
   "gift_type": {
-    "level_up": "Promotion bonus",
-    "birthday": "Birthday bonus"
+    "level_up": "Promotion bonus"
   }
 };

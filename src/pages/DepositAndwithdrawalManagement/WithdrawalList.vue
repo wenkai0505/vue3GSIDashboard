@@ -72,7 +72,7 @@
               <!-- 編輯 -->
               <q-td key="actions" :props="props">
                 <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.pass") }}</q-btn>
-                <q-btn color="red" @click="onTagSetting">{{ $t("btn.reject") }}</q-btn>
+                <q-btn color="red">{{ $t("btn.reject") }}</q-btn>
               </q-td>
               <!-- 審核日期 -->
               <q-td key="review_date" :props="props">

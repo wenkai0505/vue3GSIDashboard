@@ -878,21 +878,21 @@ export const getVirtualCurrencyList = async (params: Request.GetVirtualCurrencyI
   const fakeList: Response.GetVirtualCurrencyList = [
     {
       id: 1,
-      withdraw_wallet: "Paypro",
+      withdrawal_wallet: "Paypro",
       wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
       currency: CURRENCY_TYPE.Enums.IDR,
       verify_information: "依電子錢包規格而定",
       created_on: 1685548800000,
-      frequently_used_accounts: "123"
+      frequently_used_accounts: "- - -"
     },
     {
       id: 2,
-      withdraw_wallet: "Paypro",
+      withdrawal_wallet: "Paypro",
       wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
       currency: CURRENCY_TYPE.Enums.TWD,
       verify_information: "依電子錢包規格而定",
       created_on: 1685548800000,
-      frequently_used_accounts: "123"
+      frequently_used_accounts: "- - -"
     }
   ]
 
