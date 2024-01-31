@@ -802,12 +802,12 @@ export const routes = [
         children: [
           {
             path: "/AgencyManagement/AgencyOperationManagement",
-            component: () => import("pages/AgencyManagement/AgencyOperationManagement/Index.vue"),
+            component: () => import("pages/AgencyOperationsManagement/AgencyOperationsManagement.vue"),
             meta: {
               breadcrumb: [
                 {
                   name: "代理營運管理",
-                  i18nKey: "menu.agency_operations_management",
+                  i18nKey: "menu.agency_operation_management",
                   link: "/AgencyOperationsManagement"
                 }
               ],
@@ -835,7 +835,7 @@ export const routes = [
             path: "/AgencyOperationsManagement/List/",
             component: () => import("pages/AgencyManagement/AgencyOperationManagement/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "代理營運管理", i18nKey: "menu.agency_operation_management", link: "/" }],
+              breadcrumb: [{ name: "代理管理", i18nKey: "menu.agency_management", link: "/" }],
               icon: "insert_chart",
               menuShow: ["generalAgent"]
             },
