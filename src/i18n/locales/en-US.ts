@@ -56,6 +56,7 @@ export default {
     "last_week": "Last Week",
     "this_month": "This Month",
     "last_month": "Last Month",
+    "every_week": "Every Week",
     "available_to_view": "Available To View",
     "not_viewable": "Not Viewable",
     "editable": "Editable",
@@ -94,9 +95,10 @@ export default {
     "monthly_detection": "Monthly Detection",
     "every": "Every",
     "minutes": "Minutes",
-    "every_week": "Every Week",
     "every_month": "Every Month",
     "day": "Day",
+    "every_season_tip": "Every Jan、Apr、Jul and Oct",
+    "every_half_tip": "Every Jan and Jul",
     "condition_setting": "Condition Setting",
     "member_profit_reaches": "Member Profit Reaches",
     "deposit_prohibited": "Deposit Prohibited",
@@ -272,7 +274,6 @@ export default {
     "commission_report": "Commission Report",
     "system_settings": "System Settings",
     "template_settings": "Template Settings",
-    "agency_commission_details": "Agency Commission Details",
     "agency_commission_report": "Agency Commission Report"
   },
   "btn": {
@@ -322,7 +323,8 @@ export default {
     "details": "Details",
     "tip": "Tip",
     "settings": "Settings",
-    "distribute_all": "Distribute All"
+    "distribute_all": "Distribute All",
+    "view_details": "Details"
   },
   "step_label": {
     "add_level": "Add level",
@@ -342,7 +344,9 @@ export default {
     "permission_information": "Permission Information",
     "add_agent": "Add agent",
     "commission_ratio_setting": "Commission ratio setting",
-    "product_setting": "Product setting"
+    "add_new_general_agent": "Add new general agent",
+    "product_setting": "Product setting",
+    "available_currencies": "Available currencies"
   },
   "step_tip": {
     "input_level_info": "Set basic level information",
@@ -362,7 +366,9 @@ export default {
     "set_commission_settlement_rules": "Set commission settlement rules",
     "set_commission_distribution_rules_1": "Set commission distribution rules 1",
     "set_commission_distribution_rules_2": "Set commission distribution rules 2",
-    "set_commission_rates_all_products": "Set commission rates for all products"
+    "set_commission_rates_all_products": "Set commission rates for all products",
+    "general_agent_basic_information_settings": "General Agent Basic Information Settings",
+    "set_general_agent_currencies": "Set The Currencies That Can Be Opened By The General Agent's Sites"
   },
   "step_input_tip": {
     "account": "Please enter your ID, within 4 characters in lowercase letters",
@@ -440,6 +446,8 @@ export default {
     "account_flow_before_amount": "Account Flow Before Amount",
     "account_flow_after_amount": "Account Flow After Amount",
     "recommender": "recommender",
+    "supplier": "Supplier",
+    "betting_count": "Number of bettors",
     "new_rigister": "New Rigister",
     "active_player": "Active Player",
     "last_login_time": "Recently logged in",
@@ -685,7 +693,9 @@ export default {
     "commission_amount": "Commission Amount",
     "ratio": "Ratio",
     "dispatch_date": "Dispatch date",
-    "rebate_level": "Rebate Level"
+    "rebate_level": "Rebate Level",
+    "senior_member": "Senior Member",
+    "number_of_members": "Number Of Members"
   },
   "message": {
     "success": "Success",
@@ -714,7 +724,10 @@ export default {
     "today_traffic_ranking": "Today Traffic Ranking",
     "today_deposit_ranking": "Today Deposit Ranking",
     "today_bet_ranking": "Today Bet Ranking",
-    "today_hot_product": "Today Hot Product"
+    "today_hot_product": "Today Hot Product",
+    "today_hot_supplier": "Today Hot Suppliers",
+    "today_traffic": "Today's traffic",
+    "today_deposit_withdraw": "Today's deposit and withdraw"
   },
   "member_tag_type": {
     "deposit": "deposit tag",
@@ -747,7 +760,13 @@ export default {
     "today_betting": "Betting today",
     "today_winloss": "Win/loss today",
     "yesterday_betting": "Yesterday's betting",
-    "yesterday_winloss": "Yesterday's win/loss"
+    "yesterday_winloss": "Yesterday's win/loss",
+    "today_viewer": "Number of visitors",
+    "today_login": "Number of logged in",
+    "betting_number": "Number of bettors",
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "winlose": "Net entry and exit"
   },
   "settlement_type": {
     "un_settlement": "Un Settlement",
@@ -806,6 +825,7 @@ export default {
     "inherit_settings": "Inherit Settings",
     "front_end_information": "Front End Information",
     "apply_to_other_languages": "Apply To Other Languages",
+    "promotion_event_banner": "Discount Center Publicity",
     "detailed_description_page": "Detailed Description Page",
     "show": "Show",
     "do_not_show": "Do Not Show",
@@ -986,5 +1006,26 @@ export default {
     "jones": "Jones555",
     "kevin": "Kevin666"
   },
-  "gift_type": {}
+  "gift_type": {
+    "level_up": "Promotion bonus",
+    "birthday": "Birthday bonus"
+  },
+  "week_abridge": {
+    "monday": "Mon",
+    "tuesday": "Tue",
+    "wednesday": "Wed",
+    "thursday": "Thu",
+    "friday": "Fri",
+    "saturday": "Sat",
+    "sunday": "Sun"
+  },
+  "week_full": {
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday"
+  }
 };
