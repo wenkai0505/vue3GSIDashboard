@@ -272,7 +272,6 @@ export default {
     "commission_report": "Commission Report",
     "system_settings": "System Settings",
     "template_settings": "Template Settings",
-    "agency_commission_details": "Agency Commission Details",
     "agency_commission_report": "Agency Commission Report"
   },
   "btn": {
@@ -322,7 +321,8 @@ export default {
     "details": "Details",
     "tip": "Tip",
     "settings": "Settings",
-    "distribute_all": "Distribute All"
+    "distribute_all": "Distribute All",
+    "view_details": "Details"
   },
   "step_label": {
     "add_level": "Add level",
@@ -342,7 +342,9 @@ export default {
     "permission_information": "Permission Information",
     "add_agent": "Add agent",
     "commission_ratio_setting": "Commission ratio setting",
-    "product_setting": "Product setting"
+    "add_new_general_agent": "Add new general agent",
+    "product_setting": "Product setting",
+    "available_currencies": "Available currencies"
   },
   "step_tip": {
     "input_level_info": "Set basic level information",
@@ -362,7 +364,9 @@ export default {
     "set_commission_settlement_rules": "Set commission settlement rules",
     "set_commission_distribution_rules_1": "Set commission distribution rules 1",
     "set_commission_distribution_rules_2": "Set commission distribution rules 2",
-    "set_commission_rates_all_products": "Set commission rates for all products"
+    "set_commission_rates_all_products": "Set commission rates for all products",
+    "general_agent_basic_information_settings": "General Agent Basic Information Settings",
+    "set_general_agent_currencies": "Set The Currencies That Can Be Opened By The General Agent's Sites"
   },
   "step_input_tip": {
     "account": "Please enter your ID, within 4 characters in lowercase letters",
@@ -440,6 +444,8 @@ export default {
     "account_flow_before_amount": "Account Flow Before Amount",
     "account_flow_after_amount": "Account Flow After Amount",
     "recommender": "recommender",
+    "supplier": "Supplier",
+    "betting_count": "Number of bettors",
     "new_rigister": "New Rigister",
     "active_player": "Active Player",
     "last_login_time": "Recently logged in",
@@ -685,7 +691,9 @@ export default {
     "commission_amount": "Commission Amount",
     "ratio": "Ratio",
     "dispatch_date": "Dispatch date",
-    "rebate_level": "Rebate Level"
+    "rebate_level": "Rebate Level",
+    "senior_member": "Senior Member",
+    "number_of_members": "Number Of Members"
   },
   "message": {
     "success": "Success",
@@ -714,7 +722,9 @@ export default {
     "today_traffic_ranking": "Today Traffic Ranking",
     "today_deposit_ranking": "Today Deposit Ranking",
     "today_bet_ranking": "Today Bet Ranking",
-    "today_hot_product": "Today Hot Product"
+    "today_hot_product": "Today Hot Product",
+    "today_hot_supplier": "Today Hot Suppliers",
+    "today_traffic": "Today's traffic"
   },
   "member_tag_type": {
     "deposit": "deposit tag",
@@ -747,7 +757,13 @@ export default {
     "today_betting": "Betting today",
     "today_winloss": "Win/loss today",
     "yesterday_betting": "Yesterday's betting",
-    "yesterday_winloss": "Yesterday's win/loss"
+    "yesterday_winloss": "Yesterday's win/loss",
+    "today_viewer": "Number of visitors",
+    "today_login": "Number of logged in",
+    "betting_number": "Number of bettors",
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "winlose": "Net entry and exit"
   },
   "settlement_type": {
     "un_settlement": "Un Settlement",
@@ -968,23 +984,6 @@ export default {
     "bronze_vip": "Bronze VIP",
     "silver_vip": "Silver VIP",
     "gold_vip": "Gold VIP",
-    "platinum_vip": "Platinum VIP",
-    "diamond_vip": "Diamond VIP"
-  },
-  "payer_list": {
-    "bigpayz_internet_banking": "Bigpayz Internet Banking",
-    "a_plus_pay": "A+pay",
-    "help_two_pay": "Help2Pay",
-    "gspay": "GSPAY",
-    "gspay_thb": "GSPAY THB",
-    "tongspay_usdt": "Tongspay USDT"
-  },
-  "operator_list": {
-    "admin": "admin",
-    "jack": "Jack001",
-    "andy": "Andy777",
-    "jones": "Jones555",
-    "kevin": "Kevin666"
-  },
-  "gift_type": {}
+    "platinum_vip": "Platinum VIP"
+  }
 };

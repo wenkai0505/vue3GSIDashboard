@@ -272,7 +272,6 @@ export default {
     "commission_report": "佣金報表",
     "system_settings": "系統設定",
     "template_settings": "版型設定",
-    "agency_commission_details": "代理佣金明細",
     "agency_commission_report": "代理佣金報表"
   },
   "btn": {
@@ -322,7 +321,8 @@ export default {
     "details": "明細",
     "tip": "提示",
     "settings": "設定",
-    "distribute_all": "全部派發"
+    "distribute_all": "全部派發",
+    "view_details": "詳細資料"
   },
   "step_label": {
     "add_level": "新增層級",
@@ -342,7 +342,9 @@ export default {
     "permission_information": "權限資訊",
     "add_agent": "新增代理",
     "commission_ratio_setting": "佣金比例設定",
-    "product_setting": "產品設定"
+    "add_new_general_agent": "新增總代",
+    "product_setting": "產品設定",
+    "available_currencies": "可開幣別"
   },
   "step_tip": {
     "input_level_info": "設定層級基本資料",
@@ -362,7 +364,9 @@ export default {
     "set_commission_settlement_rules": "設定佣金結算規則",
     "set_commission_distribution_rules_1": "設定佣金派發規則1",
     "set_commission_distribution_rules_2": "設定佣金派發規則2",
-    "set_commission_rates_all_products": "設定所有產品佣金比例"
+    "set_commission_rates_all_products": "設定所有產品佣金比例",
+    "general_agent_basic_information_settings": "總代理基本資訊設置",
+    "set_general_agent_currencies": "設定該總代旗下站點可開放的幣別"
   },
   "step_input_tip": {
     "account": "請輸入ID,小寫英數4字內",
@@ -440,6 +444,8 @@ export default {
     "account_flow_before_amount": "帳變前金額",
     "account_flow_after_amount": "帳變後金額",
     "recommender": "推薦人",
+    "supplier": "供應商",
+    "betting_count": "投注人數",
     "new_rigister": "新註冊",
     "active_player": "活躍玩家",
     "last_login_time": "最近登入",
@@ -685,7 +691,9 @@ export default {
     "commission_amount": "佣金金額",
     "ratio": "比例",
     "dispatch_date": "派發日期",
-    "rebate_level": "返佣等級"
+    "rebate_level": "返佣等級",
+    "senior_member": "上級會員",
+    "number_of_members": "會員數量"
   },
   "message": {
     "success": "成功",
@@ -714,7 +722,9 @@ export default {
     "today_traffic_ranking": "今日流量排行",
     "today_deposit_ranking": "今日存款排行",
     "today_bet_ranking": "今日投注排行",
-    "today_hot_product": "今日熱門產品"
+    "today_hot_product": "今日熱門產品",
+    "today_hot_supplier": "今日熱門供應商",
+    "today_traffic": "今日流量"
   },
   "member_tag_type": {
     "deposit": "入款標籤",
@@ -747,7 +757,13 @@ export default {
     "today_betting": "今日投注",
     "today_winloss": "今日盈虧",
     "yesterday_betting": "昨日投注",
-    "yesterday_winloss": "昨日盈虧"
+    "yesterday_winloss": "昨日盈虧",
+    "today_viewer": "瀏覽人數",
+    "today_login": "登入人數",
+    "betting_number": "下注人數",
+    "deposit": "存款",
+    "withdraw": "提款",
+    "winlose": "淨出入"
   },
   "settlement_type": {
     "un_settlement": "未結算",
@@ -968,23 +984,6 @@ export default {
     "bronze_vip": "青銅VIP",
     "silver_vip": "白銀VIP",
     "gold_vip": "黃金VIP",
-    "platinum_vip": "白金VIP",
-    "diamond_vip": "鑽石VIP"
-  },
-  "payer_list": {
-    "bigpayz_internet_banking": "Bigpayz Internet Banking",
-    "a_plus_pay": "A+pay",
-    "help_two_pay": "Help2Pay",
-    "gspay": "GSPAY",
-    "gspay_thb": "GSPAY THB",
-    "tongspay_usdt": "Tongspay USDT"
-  },
-  "operator_list": {
-    "admin": "admin",
-    "jack": "Jack001",
-    "andy": "Andy777",
-    "jones": "Jones555",
-    "kevin": "Kevin666"
-  },
-  "gift_type": {}
+    "platinum_vip": "白金VIP"
+  }
 };

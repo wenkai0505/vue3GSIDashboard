@@ -45,7 +45,7 @@
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="settings" color="secondary">
+                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
                 <q-btn flat fab-mini icon="delete" color="grey">
@@ -65,10 +65,8 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
-  import { SORT_BY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "@/hook/useDialog"
   import { useRouter } from "vue-router"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getGeneralAgencyManagementList } from "@/api/generalAgencyManagement"
@@ -155,8 +153,6 @@
     }
   ])
 
-  const { isOpen } = useDialog()
-
   function onExport() {
     console.log("onExport")
   }
@@ -167,6 +163,11 @@
       params: {
         id: row.id
       }
+    })
+  }
+  const onAdd = () => {
+    router.push({
+      name: "GeneralAgencyManagementListAdd"
     })
   }
 </script>
