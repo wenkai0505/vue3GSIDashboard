@@ -984,6 +984,8 @@ export default {
   },
   "tier_when_depositing": {
     "bronze_vip": "青銅VIP",
-    "silver_vip": "白銀VIP"
+    "silver_vip": "白銀VIP",
+    "gold_vip": "黃金VIP",
+    "platinum_vip": "白金VIP"
   }
 };

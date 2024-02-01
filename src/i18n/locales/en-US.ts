@@ -984,6 +984,8 @@ export default {
   },
   "tier_when_depositing": {
     "bronze_vip": "Bronze VIP",
-    "silver_vip": "Silver VIP"
+    "silver_vip": "Silver VIP",
+    "gold_vip": "Gold VIP",
+    "platinum_vip": "Platinum VIP"
   }
 };

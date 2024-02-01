@@ -748,6 +748,15 @@ export const routes = [
                   default: () => import("pages/GeneralAgencyManagement/Edit.vue")
                 },
                 meta: {}
+              },
+              {
+                path: "Add",
+                name: "GeneralAgencyManagementListAdd",
+                component: () => import("pages/GeneralAgencyManagement/Add/Index.vue"),
+                meta: {
+                  backRouteName: "GeneralAgencyManagementList",
+                  disableTabs: true
+                }
               }
             ]
           }
