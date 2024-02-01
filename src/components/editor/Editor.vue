@@ -51,7 +51,7 @@
   const init = computed(() => {
     const initData = {
       language: languageStore.currentLanguageOption.key,
-      height: 220,
+      height: "20vw",
       menubar: false,
       content_css: false,
       selector: "textarea", // change this value according to your HTML

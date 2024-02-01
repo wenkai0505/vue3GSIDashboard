@@ -41,7 +41,7 @@
                 />
               </q-td>
               <!-- 集成開關 -->
-              <!-- <q-td key="route_switch" :props="props">
+              <q-td key="route_switch" :props="props">
                 <q-toggle
                   v-model="props.row.route_switch"
                   color="green"
@@ -50,7 +50,7 @@
                   :true-value="1"
                   keep-color
                 />
-              </q-td> -->
+              </q-td>
             </q-tr>
           </template>
 
@@ -65,7 +65,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive } from "vue"
+  import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
@@ -75,7 +75,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getProductSwitch } from "@/api/product"
   import type { GetProductSwitch } from "@/api/request.type"
-  import { useEnv } from "src/hook/useEnv"
+  import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
 
   const { t } = useI18n()
 
@@ -98,50 +98,133 @@
     await search(queryForm)
   }
 
-  let tableColumn: QTableProps["columns"] = [
-    {
-      name: "id",
-      label: t("table_header.id"),
-      field: "id",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "product_type",
-      label: t("table_header.product_type"),
-      field: "product_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "product",
-      label: t("table_header.product"),
-      field: "product",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "activated_quantity",
-      label: t("table_header.activated_quantity"),
-      field: "activated_quantity",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "personnel_switch",
-      label: t("table_header.personnel_switch"),
-      field: "personnel_switch",
-      sortable: false,
-      align: "center"
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    let result: QTableProps["columns"] = [
+      {
+        name: "id",
+        label: t("table_header.id"),
+        field: "id",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "product_type",
+        label: t("table_header.product_type"),
+        field: "product_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "product",
+        label: t("table_header.product"),
+        field: "product",
+        sortable: false,
+        align: "center"
+      }
+    ]
+    let dynamicColumn: QTableProps["columns"] = []
+    if (appMode === ENV_MODE_ENUM.ADMIN) {
+      dynamicColumn = [
+        {
+          name: "activated_quantity",
+          label: t("table_header.activated_quantity"),
+          field: "activated_quantity",
+          sortable: false,
+          align: "center"
+        },
+        {
+          name: "personnel_switch",
+          label: t("table_header.personnel_switch"),
+          field: "personnel_switch",
+          sortable: false,
+          align: "center"
+        },
+        {
+          name: "route_switch",
+          label: t("table_header.route_switch"),
+          field: "route_switch",
+          sortable: false,
+          align: "center"
+        }
+      ]
     }
-    // {
-    //   name: "route_switch",
-    //   label: t("table_header.route_switch"),
-    //   field: "route_switch",
-    //   sortable: false,
-    //   align: "center"
-    // }
-  ]
+    if (appMode === ENV_MODE_ENUM.GENERAL_AGENT) {
+      dynamicColumn = [
+        {
+          name: "activated_quantity",
+          label: t("table_header.activated_quantity"),
+          field: "activated_quantity",
+          sortable: false,
+          align: "center"
+        },
+        {
+          name: "personnel_switch",
+          label: t("table_header.personnel_switch"),
+          field: "personnel_switch",
+          sortable: false,
+          align: "center"
+        }
+      ]
+    }
+    if (appMode === ENV_MODE_ENUM.AGENT) {
+      dynamicColumn = [
+        {
+          name: "personnel_switch",
+          label: t("table_header.personnel_switch"),
+          field: "personnel_switch",
+          sortable: false,
+          align: "center"
+        }
+      ]
+    }
+
+    result = result.concat(dynamicColumn)
+    return result
+  })
+  // let tableColumn: QTableProps["columns"] = [
+  //   {
+  //     name: "id",
+  //     label: t("table_header.id"),
+  //     field: "id",
+  //     sortable: false,
+  //     align: "center"
+  //   },
+  //   {
+  //     name: "product_type",
+  //     label: t("table_header.product_type"),
+  //     field: "product_type",
+  //     sortable: false,
+  //     align: "center"
+  //   },
+  //   {
+  //     name: "product",
+  //     label: t("table_header.product"),
+  //     field: "product",
+  //     sortable: false,
+  //     align: "center"
+  //   },
+  //   {
+  //     name: "activated_quantity",
+  //     label: t("table_header.activated_quantity"),
+  //     field: "activated_quantity",
+  //     sortable: false,
+  //     align: "center"
+  //   },
+  //   {
+  //     name: "personnel_switch",
+  //     label: t("table_header.personnel_switch"),
+  //     field: "personnel_switch",
+  //     sortable: false,
+  //     align: "center"
+  //   }
+  //   // {
+  //   //   name: "route_switch",
+  //   //   label: t("table_header.route_switch"),
+  //   //   field: "route_switch",
+  //   //   sortable: false,
+  //   //   align: "center"
+  //   // }
+  // ]
   //判斷不同appMode哪些欄位顯示跟隱藏
   /*if (appMode != "admin") {
     queryConfigs.useStatus = false

@@ -16,7 +16,7 @@
     class="bg-transparent"
     color="main-color"
     :vertical="$q.platform.is.mobile"
-    header-class="q-mx-auto stepperHeaderWrapper"
+    header-class="q-mx-auto no-wrap stepperHeaderWrapper"
   >
     <q-step
       v-for="(slot, slotName, index) in slots"
