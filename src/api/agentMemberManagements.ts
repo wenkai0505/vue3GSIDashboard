@@ -127,6 +127,21 @@ export const getAgentRelationshipSetting = async (params: Request.GetAgentRelati
   return await fakeRes
 }
 
+export const getAgentRelationshipSettingDetail = async (params: Request.GetAgentRelationshipSetting) => {
+  const { id } = params
+
+  const fakeList = fakeData.AgentRelationshipSettingListDetail
+  const selectItem = fakeList.filter((item) => item.id === id)
+
+  const fakeRes: Response.BaseResponse<Response.GetAgentRelationshipChainSettingDetail> = {
+    code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
+    message: selectItem.length ? "" : "member not exist",
+    data: selectItem.length ? selectItem : undefined
+  }
+
+  return await fakeRes
+}
+
 export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMemberCommissionReport) => {
   let fakeList = fakeData.AgentMemberCommissionReport
 
