@@ -59,11 +59,14 @@
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props">
+                <q-btn v-if="props.row.verify_binding" flat fab-mini color="red">
+                  {{ $t("common.unbind") }}
+                </q-btn>
+                <q-btn v-else flat fab-mini color="blue">
+                  {{ $t("common.verify_binding") }}
+                </q-btn>
                 <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
-                </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
                 </q-btn>
               </q-td>
             </q-tr>
@@ -188,14 +191,13 @@
     console.log("onExport")
   }
 
-      function onAdd() {
+  function onAdd() {
     router.push({
       name: "AgencyOperationManagementListAdd"
     })
   }
 
   const onAction = (row) => {
-    console.log(row)
     router.push({
       name: "AgencyOperationManagementListEdit",
       params: {
@@ -203,5 +205,4 @@
       }
     })
   }
-
 </script>
