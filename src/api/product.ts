@@ -19,14 +19,46 @@ export const getProductSwitch = async (params: Request.GetProductSwitch) => {
     },
     {
       id: 2,
-      product_type: "Live Casino",
-      product: "Live 22",
-      activated_quantity: 18,
-      personnel_switch: 2,
+      product_type: "SLOTS",
+      product: "Habanero",
+      activated_quantity: 15,
+      personnel_switch: 1,
       route_switch: 1
     },
     {
       id: 3,
+      product_type: "SLOTS",
+      product: "Skywind",
+      activated_quantity: 11,
+      personnel_switch: 1,
+      route_switch: 1
+    },
+    {
+      id: 4,
+      product_type: "Live Casino",
+      product: "Live 22",
+      activated_quantity: 18,
+      personnel_switch: 0,
+      route_switch: 0
+    },
+    {
+      id: 5,
+      product_type: "Live Casino",
+      product: "JDB",
+      activated_quantity: 62,
+      personnel_switch: 1,
+      route_switch: 1
+    },
+    {
+      id: 6,
+      product_type: "Live Casino",
+      product: "EBet",
+      activated_quantity: 45,
+      personnel_switch: 1,
+      route_switch: 1
+    },
+    {
+      id: 7,
       product_type: "SLOTS",
       product: "Yggdrasil",
       activated_quantity: 37,
