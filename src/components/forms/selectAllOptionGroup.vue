@@ -39,7 +39,7 @@
           :val="item.value"
           :disable="readOnly"
           :class="{ 'button-style': itemButtonStyle }"
-          class="q-mr-md"
+          class="q-mr-xl"
         />
       </div>
     </div>
@@ -148,19 +148,19 @@
 <style lang="scss" scoped>
   @import "../../css/_variable.sass";
   ::v-deep(.button-style) {
-    margin-top: 10px;
+    margin-top: 1.25rem;
     .q-checkbox__inner {
       display: none;
     }
     .q-checkbox__label {
-      border: 2px solid black;
-      padding: 16px 32px;
-      border-radius: 999px;
+      border: 0.0625rem solid #3f3c4433;
+      padding: 0.5rem 32px;
+      border-radius: 62.4375rem;
     }
     &[aria-checked="true"] {
       .q-checkbox__label {
         border-color: $mainColor;
-        border-width: 3px;
+        border-width: 0.125rem;
       }
     }
   }

@@ -53,6 +53,7 @@
   import Step3Comp from "./Step3.vue"
   import Step4Comp from "./Step4.vue"
   import Step5Comp from "./Step5.vue"
+  import DoneComp from "@/components/stepper/Done.vue"
 
   const store = usePromotionStore()
 
