@@ -56,6 +56,7 @@ export default {
     "last_week": "上周",
     "this_month": "本月",
     "last_month": "上月",
+    "every_week": "每週",
     "available_to_view": "可查看",
     "not_viewable": "不可查看",
     "editable": "可编辑",
@@ -94,9 +95,10 @@ export default {
     "monthly_detection": "每月偵測",
     "every": "每",
     "minutes": "分鐘",
-    "every_week": "每週",
     "every_month": "每月",
     "day": "日",
+    "every_season_tip": "每 01、04、07、10 月",
+    "every_half_tip": "每 01、07 月",
     "condition_setting": "條件設定",
     "member_profit_reaches": "會員盈利達",
     "deposit_prohibited": "禁止入款",
@@ -986,6 +988,44 @@ export default {
     "bronze_vip": "青铜VIP",
     "silver_vip": "白银VIP",
     "gold_vip": "黄金VIP",
-    "platinum_vip": "白金VIP"
+    "platinum_vip": "白金VIP",
+    "diamond_vip": "钻石VIP"
+  },
+  "payer_list": {
+    "bigpayz_internet_banking": "Bigpayz Internet Banking",
+    "a_plus_pay": "A+pay",
+    "help_two_pay": "Help2Pay",
+    "gspay": "GSPAY",
+    "gspay_thb": "GSPAY THB",
+    "tongspay_usdt": "Tongspay USDT"
+  },
+  "operator_list": {
+    "admin": "admin",
+    "jack": "Jack001",
+    "andy": "Andy777",
+    "jones": "Jones555",
+    "kevin": "Kevin666"
+  },
+  "gift_type": {
+    "level_up": "晋级礼金",
+    "birthday": "生日礼金"
+  },
+  "week_abridge": {
+    "monday": "一",
+    "tuesday": "二",
+    "wednesday": "三",
+    "thursday": "四",
+    "friday": "五",
+    "saturday": "六",
+    "sunday": "日"
+  },
+  "week_full": {
+    "monday": "周一",
+    "tuesday": "周二",
+    "wednesday": "周三",
+    "thursday": "周四",
+    "friday": "周五",
+    "saturday": "周六",
+    "sunday": "周日"
   }
 };

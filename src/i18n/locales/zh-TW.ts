@@ -56,12 +56,13 @@ export default {
     "last_week": "上周",
     "this_month": "本月",
     "last_month": "上月",
+    "every_week": "每週",
     "available_to_view": "可查看",
     "not_viewable": "不可查看",
     "editable": "可編輯",
     "not_editable": "不可編輯",
     "edit_member_account": "編輯會員帳號",
-    "member_info": "會員訊息",
+    "member_info": " ",
     "account_info": "帳號訊息",
     "edit_account": "編輯帳號",
     "add_permission_level": "新增權限等級",
@@ -94,9 +95,10 @@ export default {
     "monthly_detection": "每月監測",
     "every": "每",
     "minutes": "分鐘",
-    "every_week": "每週",
     "every_month": "每月",
     "day": "日",
+    "every_season_tip": "每 01、04、07、10 月",
+    "every_half_tip": "每 01、07 月",
     "condition_setting": "條件設定",
     "member_profit_reaches": "會員獲利達",
     "deposit_prohibited": "禁止入款",
@@ -986,6 +988,44 @@ export default {
     "bronze_vip": "青銅VIP",
     "silver_vip": "白銀VIP",
     "gold_vip": "黃金VIP",
-    "platinum_vip": "白金VIP"
+    "platinum_vip": "白金VIP",
+    "diamond_vip": "鑽石VIP"
+  },
+  "payer_list": {
+    "bigpayz_internet_banking": "Bigpayz Internet Banking",
+    "a_plus_pay": "A+pay",
+    "help_two_pay": "Help2Pay",
+    "gspay": "GSPAY",
+    "gspay_thb": "GSPAY THB",
+    "tongspay_usdt": "Tongspay USDT"
+  },
+  "operator_list": {
+    "admin": "admin",
+    "jack": "Jack001",
+    "andy": "Andy777",
+    "jones": "Jones555",
+    "kevin": "Kevin666"
+  },
+  "gift_type": {
+    "level_up": "晉級禮金",
+    "birthday": "生日禮金"
+  },
+  "week_abridge": {
+    "monday": "一",
+    "tuesday": "二",
+    "wednesday": "三",
+    "thursday": "四",
+    "friday": "五",
+    "saturday": "六",
+    "sunday": "日"
+  },
+  "week_full": {
+    "monday": "週一",
+    "tuesday": "週二",
+    "wednesday": "週三",
+    "thursday": "週四",
+    "friday": "週五",
+    "saturday": "週六",
+    "sunday": "週日"
   }
 };

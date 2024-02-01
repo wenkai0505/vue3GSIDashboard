@@ -2,31 +2,27 @@
   <div class="q-pa-md">
     <q-card class="q-mb-md col-12">
       <q-card-section class="q-pb-none">
-        <div class="text-h5 text-grey-8 text-bold">{{ $t("reward_type.today_bet_details") }}</div>
+        <div class="text-h5 text-grey-8 text-bold row">
+          {{ $t("reward_type.today_bet_details") }}
+          <q-space />
+          <q-select
+            v-model="statisticsCurrency"
+            :options="dropdownData.currencyList"
+            outlined
+            dense
+            emit-value
+            map-options
+            color="primary"
+            style="min-width: 4.6875rem"
+          />
+        </div>
       </q-card-section>
 
       <!-- 投注詳情統計 -->
       <q-card-section class="q-pa-md">
         <div class="row q-col-gutter-md">
-          <div v-for="(statistics, key) in statisticsData" :key="key" class="col-3 col-xs-6 col-md-3 statisticsWrapper">
-            <q-card round class="no-shadow main-radius" :class="`bg-${statistics.bgColor}`">
-              <q-card-section>
-                <q-img class="q-mb-sm" :src="statistics.icon" width="1.875rem" ratio="1" />
-                <div class="text-subtitle2 text-bold">{{ $t(statistics.label || "common.unknow") }}</div>
-                <div class="text-h6 row" :class="`text-${statistics.color}`">
-                  {{ statistics.quota >= 0 ? "+" : "-" }}$
-                  <span v-number-animation>
-                    {{ moneyFormat(statistics.quota) }}
-                  </span>
-                  <q-space />
-                  <div class="q-px-xs percentageWrapper">
-                    {{ statistics.percentage >= 0 ? "+" : "" }}
-                    <span v-number-animation>{{ moneyFormat(statistics.percentage) }}</span>
-                    %
-                  </div>
-                </div>
-              </q-card-section>
-            </q-card>
+          <div v-for="(statistics, key) in statisticsData" :key="key" class="col-xs-12 col-sm-6 col-md-auto">
+            <StatisticsBoard :datas="statistics" />
           </div>
         </div>
       </q-card-section>
@@ -40,65 +36,107 @@
       </q-card-section>
     </q-card>
 
-    <!-- 排行榜 -->
     <div class="row q-col-gutter-md">
-      <div v-for="(item, key) in rankBoardList" :key="key" class="col-12 col-md-6">
-        <q-card>
+      <div
+        v-if="rankCompList.includes(RankEnum.TodayTraffic) || rankCompList.includes(RankEnum.TodayDepositWithdraw)"
+        class="col-12 col-md-6"
+      >
+        <!-- 今日流量統計板 -->
+        <q-card v-if="rankCompList.includes(RankEnum.TodayTraffic)" class="q-mb-md col-6">
           <q-card-section class="q-pb-none">
             <div class="text-h5 text-grey-8 text-bold row">
-              {{ $t(rankBoardData[item].label || "common.unknow") }}
+              {{ $t("reward_type.today_traffic") }}
               <q-space />
-              <q-btn outline color="success" :loading="exportLoading.loading === item" @click="onExport(item)">
-                {{ $t("btn.export") }}
-                <q-icon class="q-ml-sm" size="xs" name="ios_share" />
+              <q-btn outline color="success" @click="onDetails(RankEnum.TodayTraffic)">
+                {{ $t("btn.view_details") }}
+                <q-icon class="q-ml-sm" size="xs" name="add" />
               </q-btn>
             </div>
           </q-card-section>
-
           <q-card-section class="q-pa-md">
-            <q-table
-              flat
-              hide-pagination
-              :rows-per-page-options="[0]"
-              :rows="rankBoardData[item].list"
-              :columns="tableColumn"
-              row-key="id"
-              table-header-class="bg-success"
-            >
-              <template #body="props">
-                <q-tr>
-                  <!-- 站點 -->
-                  <q-td key="siteName" :props="props">
-                    {{ props.row.siteName }}
-                  </q-td>
+            <div class="row q-col-gutter-md">
+              <!-- 瀏覽人數 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayViewer]" />
+              </div>
 
-                  <!-- 瀏覽數 -->
-                  <q-td key="viewer" :props="props">
-                    {{ moneyFormat(props.row.viewer) }}
-                  </q-td>
+              <!-- 登入人數 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayLogin]" />
+              </div>
 
-                  <!-- 登入數 -->
-                  <q-td key="login" :props="props">
-                    {{ moneyFormat(props.row.login) }}
-                  </q-td>
-
-                  <!-- 下注人數 -->
-                  <q-td key="betting" :props="props">
-                    {{ moneyFormat(props.row.betting) }}
-                  </q-td>
-                </q-tr>
-              </template>
-            </q-table>
+              <!-- 下注人數 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayBettingNumber]" />
+              </div>
+            </div>
           </q-card-section>
         </q-card>
+
+        <!-- 今日存提款統計板 -->
+        <q-card v-if="rankCompList.includes(RankEnum.TodayDepositWithdraw)" class="q-mb-md col-6">
+          <q-card-section class="q-pb-none">
+            <div class="text-h5 text-grey-8 text-bold row">
+              {{ $t("reward_type.today_deposit_withdraw") }}
+              <q-space />
+              <q-btn outline color="success" @click="onDetails(RankEnum.TodayDepositWithdraw)">
+                {{ $t("btn.view_details") }}
+                <q-icon class="q-ml-sm" size="xs" name="add" />
+              </q-btn>
+            </div>
+          </q-card-section>
+          <q-card-section class="q-pa-md">
+            <div class="row q-col-gutter-md">
+              <!-- 存款 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayDeposit]" />
+              </div>
+
+              <!-- 提款 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWithdraw]" />
+              </div>
+
+              <!-- 淨出入 -->
+              <div class="col-12 col-3 col-xs-6 col-md-4">
+                <StatisticsBoard :datas="rankBoardData[STATISTICS.Enums.TodayWinlose]" />
+              </div>
+            </div>
+          </q-card-section>
+        </q-card>
+      </div>
+
+      <!-- 排行榜 -->
+      <!-- 今日熱門供應商 -->
+      <div v-if="rankCompList.includes(RankEnum.Supplier)" class="col-12 col-md-6">
+        <Supplier :datas="rankTableData[RankEnum.Supplier]" />
+      </div>
+
+      <!-- 今日流量排行 -->
+      <div v-if="rankCompList.includes(RankEnum.Traffic)" class="col-12 col-md-6">
+        <Traffic :datas="rankTableData[RankEnum.Traffic]" />
+      </div>
+
+      <!-- 今日存款排行 -->
+      <div v-if="rankCompList.includes(RankEnum.Deposit)" class="col-12 col-md-6">
+        <Deposit :datas="rankTableData[RankEnum.Deposit]" />
+      </div>
+
+      <!-- 今日投注排行 -->
+      <div v-if="rankCompList.includes(RankEnum.Betting)" class="col-12 col-md-6">
+        <Betting :datas="rankTableData[RankEnum.Betting]" />
+      </div>
+
+      <!-- 今日熱門產品排行 -->
+      <div v-if="rankCompList.includes(RankEnum.Product)" class="col-12 col-md-6">
+        <Product :datas="rankTableData[RankEnum.Product]" />
       </div>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, computed, defineAsyncComponent, onMounted, onBeforeUnmount } from "vue"
-  import { useI18n } from "vue-i18n"
+  import { ref, reactive, computed, onMounted, onBeforeUnmount } from "vue"
   import * as echarts from "echarts/core"
   import { BarChart, LineChart } from "echarts/charts"
   import {
@@ -109,14 +147,21 @@
     LegendComponent
   } from "echarts/components"
   import { CanvasRenderer } from "echarts/renderers"
-  import { QTableProps } from "quasar"
 
+  import Supplier from "@/components/dashboard/Supplier.vue"
+  import Traffic from "@/components/dashboard/Traffic.vue"
+  import Deposit from "@/components/dashboard/Deposit.vue"
+  import Betting from "@/components/dashboard/Betting.vue"
+  import Product from "@/components/dashboard/Product.vue"
+  import StatisticsBoard from "@/components/dashboard/StatisticsBoard.vue"
+  import { useQueryStore } from "@/stores"
   import { STATISTICS } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useImage } from "@/hook/useImage"
+  import { useRouter } from "vue-router"
+  import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
 
-  const { t } = useI18n()
-  const { moneyFormat, generateRandom } = useCommon()
+  const { moneyFormat } = useCommon()
 
   enum ChartColumn {
     Betting = "betting",
@@ -124,17 +169,12 @@
     Trend = "trend"
   }
 
-  const useGetImg = (path: string) => {
-    const result = new URL(path, import.meta.url).href
-    return result
-  }
-
   const { statisticsImg } = useImage()
 
   const statisticsData = reactive<{
     [key: string]: {
       label: string
-      icon: string
+      icon: STATISTICS.Enums
       color: string
       bgColor: string
       quota: number
@@ -143,7 +183,7 @@
   }>({
     [STATISTICS.Enums.TodayBetting]: {
       label: "statistics_label.today_betting",
-      icon: statisticsImg(STATISTICS.Enums.TodayBetting),
+      icon: STATISTICS.Enums.TodayBetting,
       bgColor: "pink",
       color: "deep-pink",
       quota: 168512123,
@@ -151,7 +191,7 @@
     },
     [STATISTICS.Enums.TodayWinloss]: {
       label: "statistics_label.today_winloss",
-      icon: statisticsImg(STATISTICS.Enums.TodayWinloss),
+      icon: STATISTICS.Enums.TodayWinloss,
       bgColor: "green-2",
       color: "green-8",
       quota: 8512123,
@@ -159,7 +199,7 @@
     },
     [STATISTICS.Enums.YesterdayBetting]: {
       label: "statistics_label.yesterday_betting",
-      icon: statisticsImg(STATISTICS.Enums.YesterdayBetting),
+      icon: STATISTICS.Enums.YesterdayBetting,
       bgColor: "deep-purple-2",
       color: "deep-purple-6",
       quota: 12123,
@@ -167,7 +207,7 @@
     },
     [STATISTICS.Enums.YesterdayWinloss]: {
       label: "statistics_label.yesterday_winloss",
-      icon: statisticsImg(STATISTICS.Enums.YesterdayWinloss),
+      icon: STATISTICS.Enums.YesterdayWinloss,
       bgColor: "teal-2",
       color: "teal-5",
       quota: 2123,
@@ -325,7 +365,19 @@
     chart?.resize()
   }
 
-  onMounted(() => {
+  const store = useQueryStore()
+
+  const statisticsCurrency = ref("")
+  let dropdownData = reactive<{
+    currencyList: {
+      label: string
+      value: string
+    }[]
+  }>({
+    currencyList: []
+  })
+
+  onMounted(async () => {
     chart = echarts.init(chartRef.value)
 
     // call api 取得圖表資料
@@ -379,6 +431,16 @@
     chart.setOption(chartOptions)
 
     window.addEventListener("resize", resizeHandler)
+
+    await store.getCurrencyList()
+    store.currencyList.forEach((currency) => {
+      dropdownData.currencyList.push({
+        label: currency,
+        value: currency
+      })
+    })
+
+    statisticsCurrency.value = dropdownData.currencyList[0].value
   })
 
   onBeforeUnmount(() => {
@@ -415,13 +477,42 @@
     })
   }
 
+  const { envData } = useEnv()
+  const envMode = computed(() => envData().VITE_APP_MODE)
+
+  const rankCompList = computed<RankEnum[]>(() => {
+    switch (envMode.value) {
+      case ENV_MODE_ENUM.ADMIN:
+      case ENV_MODE_ENUM.GENERAL_AGENT:
+        return [RankEnum.Traffic, RankEnum.Deposit, RankEnum.Betting, RankEnum.Product]
+      default:
+        return [RankEnum.TodayTraffic, RankEnum.TodayDepositWithdraw, RankEnum.Supplier]
+    }
+  })
+
   enum RankEnum {
+    /** 流量排行 */
     Traffic = "traffic",
+
+    /** 存款排行 */
     Deposit = "deposit",
-    Betting = "betting"
+
+    /** 投注排行 */
+    Betting = "betting",
+
+    /** 熱門產品排行 */
+    Product = "product",
+
+    /** 供應商排行 */
+    Supplier = "supplier",
+
+    /** 今日流量統計板 */
+    TodayTraffic = "todayTraffic",
+
+    /** 今日存提款統計板 */
+    TodayDepositWithdraw = "todayDepositWithdraw"
   }
-  const rankBoardList: RankEnum[] = [RankEnum.Traffic, RankEnum.Deposit, RankEnum.Betting]
-  const rankBoardData = reactive({
+  const rankTableData = reactive({
     [RankEnum.Traffic]: {
       label: "reward_type.today_traffic_ranking",
       list: [
@@ -432,58 +523,58 @@
           betting: 88870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "輝煌娛樂城",
+          viewer: 88870,
+          login: 78870,
+          betting: 78870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "亞博娛樂城",
+          viewer: 78870,
+          login: 68870,
+          betting: 68870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "米勒娛樂城",
+          viewer: 68870,
+          login: 58870,
+          betting: 58870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "新葡京娛樂城",
+          viewer: 58870,
+          login: 48870,
+          betting: 48870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "迪拜皇宮娛樂城",
+          viewer: 48870,
+          login: 38870,
+          betting: 38870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "九州娛樂城",
+          viewer: 38870,
+          login: 28870,
+          betting: 28870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "K8娛樂城",
+          viewer: 28870,
+          login: 18870,
+          betting: 18870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "必發娛樂城",
+          viewer: 18870,
+          login: 8870,
+          betting: 8870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "99彩票",
+          viewer: 9870,
+          login: 6870,
+          betting: 6870
         }
       ]
     },
@@ -492,63 +583,53 @@
       list: [
         {
           siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          deposit: 98870,
+          winlose: 88870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "輝煌娛樂城",
+          deposit: 88870,
+          winlose: 78870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "亞博娛樂城",
+          deposit: 78870,
+          winlose: 68870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "米勒娛樂城",
+          deposit: 68870,
+          winlose: 58870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "新葡京娛樂城",
+          deposit: 58870,
+          winlose: 48870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "迪拜皇宮娛樂城",
+          deposit: 48870,
+          winlose: 38870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "九州娛樂城",
+          deposit: 38870,
+          winlose: 28870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "K8娛樂城",
+          deposit: 28870,
+          winlose: 18870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "必發娛樂城",
+          deposit: 18870,
+          winlose: 8870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "99彩票",
+          deposit: 9870,
+          winlose: 6870
         }
       ]
     },
@@ -557,119 +638,252 @@
       list: [
         {
           siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          betting: 98870,
+          winlose: 88870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "輝煌娛樂城",
+          betting: 88870,
+          winlose: 78870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "亞博娛樂城",
+          betting: 78870,
+          winlose: 68870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "米勒娛樂城",
+          betting: 68870,
+          winlose: 58870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "新葡京娛樂城",
+          betting: 58870,
+          winlose: 48870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "迪拜皇宮娛樂城",
+          betting: 48870,
+          winlose: 38870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "九州娛樂城",
+          betting: 38870,
+          winlose: 28870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "K8娛樂城",
+          betting: 28870,
+          winlose: 18870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "必發娛樂城",
+          betting: 18870,
+          winlose: 8870
         },
         {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
+          siteName: "99彩票",
+          betting: 9870,
+          winlose: 6870
+        }
+      ]
+    },
+    [RankEnum.Product]: {
+      label: "reward_type.today_hot_product",
+      list: [
+        {
+          product: "WOW",
+          bettingCount: 98870,
+          validCount: 88870,
+          winlose: 88870
+        },
+        {
+          product: "AG",
+          bettingCount: 88870,
+          validCount: 78870,
+          winlose: 78870
+        },
+        {
+          product: "PT",
+          bettingCount: 78870,
+          validCount: 68870,
+          winlose: 68870
+        },
+        {
+          product: "PP",
+          bettingCount: 68870,
+          validCount: 58870,
+          winlose: 58870
+        },
+        {
+          product: "PG",
+          bettingCount: 58870,
+          validCount: 48870,
+          winlose: 48870
+        },
+        {
+          product: "BBIN",
+          bettingCount: 48870,
+          validCount: 38870,
+          winlose: 38870
+        },
+        {
+          product: "EVO",
+          bettingCount: 38870,
+          validCount: 28870,
+          winlose: 28870
+        },
+        {
+          product: "KY",
+          bettingCount: 28870,
+          validCount: 18870,
+          winlose: 18870
+        },
+        {
+          product: "LEG",
+          bettingCount: 18870,
+          validCount: 8870,
+          winlose: 8870
+        },
+        {
+          product: "BNG",
+          bettingCount: 9870,
+          validCount: 6870,
+          winlose: 6870
+        }
+      ]
+    },
+    [RankEnum.Supplier]: {
+      label: "reward_type.today_hot_supplier",
+      list: [
+        {
+          supplier: "澳門銀河娛樂城",
+          bettingCount: 98870,
+          validCount: 88870,
+          winlose: 88870
+        },
+        {
+          supplier: "輝煌娛樂城",
+          bettingCount: 88870,
+          validCount: 78870,
+          winlose: 78870
+        },
+        {
+          supplier: "亞博娛樂城",
+          bettingCount: 78870,
+          validCount: 68870,
+          winlose: 68870
+        },
+        {
+          supplier: "米勒娛樂城",
+          bettingCount: 68870,
+          validCount: 58870,
+          winlose: 58870
+        },
+        {
+          supplier: "新葡京娛樂城",
+          bettingCount: 58870,
+          validCount: 48870,
+          winlose: 48870
+        },
+        {
+          supplier: "迪拜皇宮娛樂城",
+          bettingCount: 48870,
+          validCount: 38870,
+          winlose: 38870
+        },
+        {
+          supplier: "九州娛樂城",
+          bettingCount: 38870,
+          validCount: 28870,
+          winlose: 28870
+        },
+        {
+          supplier: "K8娛樂城",
+          bettingCount: 28870,
+          validCount: 18870,
+          winlose: 18870
+        },
+        {
+          supplier: "必發娛樂城",
+          bettingCount: 18870,
+          validCount: 8870,
+          winlose: 8870
+        },
+        {
+          supplier: "99彩票",
+          bettingCount: 9870,
+          validCount: 6870,
+          winlose: 6870
         }
       ]
     }
   })
-
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "siteName",
-      label: t("table_header.site"),
-      field: "siteName",
-      sortable: false,
-      align: "center"
+  const rankBoardData = reactive({
+    [STATISTICS.Enums.TodayViewer]: {
+      label: "statistics_label.today_viewer",
+      icon: STATISTICS.Enums.TodayViewer,
+      bgColor: "deep-purple-2",
+      color: "deep-purple-6",
+      quota: 12123,
+      percentage: -2.5
     },
-    {
-      name: "viewer",
-      label: t("table_header.browse_quantity"),
-      field: "viewer",
-      sortable: false,
-      align: "center"
+    [STATISTICS.Enums.TodayLogin]: {
+      label: "statistics_label.today_login",
+      icon: STATISTICS.Enums.TodayLogin,
+      bgColor: "green-2",
+      color: "green-8",
+      quota: 2123,
+      percentage: 112.5
     },
-    {
-      name: "login",
-      label: t("table_header.login_quantity"),
-      field: "login",
-      sortable: false,
-      align: "center"
+    [STATISTICS.Enums.TodayBettingNumber]: {
+      label: "statistics_label.betting_number",
+      icon: STATISTICS.Enums.TodayBettingNumber,
+      bgColor: "orange-2",
+      color: "deep-orange-7",
+      quota: 8512123,
+      percentage: 112.5
     },
-    {
-      name: "betting",
-      label: t("table_header.bet_quantity"),
-      field: "betting",
-      sortable: false,
-      align: "center"
+    [STATISTICS.Enums.TodayDeposit]: {
+      label: "statistics_label.deposit",
+      icon: STATISTICS.Enums.TodayDeposit,
+      bgColor: "deep-purple-2",
+      color: "deep-purple-6",
+      quota: 12123,
+      percentage: -2.5
+    },
+    [STATISTICS.Enums.TodayWithdraw]: {
+      label: "statistics_label.withdraw",
+      icon: STATISTICS.Enums.TodayWithdraw,
+      bgColor: "green-2",
+      color: "green-8",
+      quota: 2123,
+      percentage: 112.5
+    },
+    [STATISTICS.Enums.TodayWinlose]: {
+      label: "statistics_label.winlose",
+      icon: STATISTICS.Enums.TodayWinlose,
+      bgColor: "orange-2",
+      color: "deep-orange-7",
+      quota: 8512123,
+      percentage: 112.5
     }
-  ])
+  })
 
-  const exportLoading = reactive<{
-    loading?: RankEnum
-  }>({})
-  function onExport(type: RankEnum) {
-    console.log(type)
-    exportLoading.loading = type
+  const router = useRouter()
 
-    setTimeout(() => {
-      exportLoading.loading = undefined
-    }, generateRandom(500, 2000))
+  function onDetails(type: RankEnum) {
+    switch (type) {
+      case RankEnum.TodayTraffic:
+        router.push({
+          name: "UserReport"
+        })
+        break
+      case RankEnum.TodayDepositWithdraw:
+        router.push({
+          name: "CashReport"
+        })
+        break
+    }
   }
 </script>
-
-<style lang="scss" scoped>
-  .statisticsWrapper {
-    max-width: 18.75rem;
-
-    .percentageWrapper {
-      background: rgba(255, 255, 255, 0.6);
-      border-radius: 50em;
-    }
-  }
-</style>

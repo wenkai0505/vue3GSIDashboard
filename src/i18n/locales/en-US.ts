@@ -56,6 +56,7 @@ export default {
     "last_week": "Last Week",
     "this_month": "This Month",
     "last_month": "Last Month",
+    "every_week": "Every Week",
     "available_to_view": "Available To View",
     "not_viewable": "Not Viewable",
     "editable": "Editable",
@@ -94,9 +95,10 @@ export default {
     "monthly_detection": "Monthly Detection",
     "every": "Every",
     "minutes": "Minutes",
-    "every_week": "Every Week",
     "every_month": "Every Month",
     "day": "Day",
+    "every_season_tip": "Every Jan、Apr、Jul and Oct",
+    "every_half_tip": "Every Jan and Jul",
     "condition_setting": "Condition Setting",
     "member_profit_reaches": "Member Profit Reaches",
     "deposit_prohibited": "Deposit Prohibited",
@@ -986,6 +988,44 @@ export default {
     "bronze_vip": "Bronze VIP",
     "silver_vip": "Silver VIP",
     "gold_vip": "Gold VIP",
-    "platinum_vip": "Platinum VIP"
+    "platinum_vip": "Platinum VIP",
+    "diamond_vip": "Diamond VIP"
+  },
+  "payer_list": {
+    "bigpayz_internet_banking": "Bigpayz Internet Banking",
+    "a_plus_pay": "A+pay",
+    "help_two_pay": "Help2Pay",
+    "gspay": "GSPAY",
+    "gspay_thb": "GSPAY THB",
+    "tongspay_usdt": "Tongspay USDT"
+  },
+  "operator_list": {
+    "admin": "admin",
+    "jack": "Jack001",
+    "andy": "Andy777",
+    "jones": "Jones555",
+    "kevin": "Kevin666"
+  },
+  "gift_type": {
+    "level_up": "Promotion bonus",
+    "birthday": "Birthday bonus"
+  },
+  "week_abridge": {
+    "monday": "Mon",
+    "tuesday": "Tue",
+    "wednesday": "Wed",
+    "thursday": "Thu",
+    "friday": "Fri",
+    "saturday": "Sat",
+    "sunday": "Sun"
+  },
+  "week_full": {
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday"
   }
 };

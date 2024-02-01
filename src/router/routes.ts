@@ -1058,6 +1058,7 @@ export const routes = [
         children: [
           {
             path: "/Report/CashReport",
+            name: "CashReport",
             component: () => import("pages/Reports/CashReport.vue"),
             meta: {
               breadcrumb: [{ name: "現金報表", i18nKey: "menu.cash_report", link: "/Report/CashReport" }],
@@ -1100,6 +1101,7 @@ export const routes = [
           },
           {
             path: "/Report/ProductBetReport",
+            name: "ProductBetReport",
             component: () => import("pages/Reports/ProductBetReport.vue"),
             meta: {
               breadcrumb: [
@@ -1111,6 +1113,7 @@ export const routes = [
           },
           {
             path: "/Report/MasterAgentBetReport",
+            name: "MasterAgentBetReport",
             component: () => import("pages/Reports/MasterAgentBetReport.vue"),
             meta: {
               breadcrumb: [
@@ -1122,6 +1125,7 @@ export const routes = [
           },
           {
             path: "/Report/AgentBetReport",
+            name: "AgentBetReport",
             component: () => import("pages/Reports/AgentBetReport.vue"),
             meta: {
               breadcrumb: [{ name: "代理投注報表", i18nKey: "menu.agent_bet_report", link: "/AgentBetReport" }],
@@ -1141,6 +1145,7 @@ export const routes = [
           },
           {
             path: "/Report/UserReport",
+            name: "UserReport",
             component: () => import("pages/Reports/UserReport.vue"),
             meta: {
               breadcrumb: [{ name: "用戶報表", i18nKey: "menu.user_report", link: "/Report/UserReport" }],
