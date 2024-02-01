@@ -18,7 +18,7 @@
           <Step4Comp />
         </template>
         <template #step5>
-          <Step5Comp />
+          <DoneComp :success-func="SuccessFunc" />
         </template>
       </StepperComp>
     </q-card-section>
@@ -26,13 +26,15 @@
 </template>
 
 <script lang="ts" setup>
+  import { useRouter } from "vue-router"
   import SubPage from "layouts/SubPage/Index.vue"
   import StepperComp from "@/components/stepper/Index.vue"
   import Step1Comp from "@/pages/AgentMemberManagement/AgentMemberCommissionSetting/Settings/Add/Step1.vue"
   import Step2Comp from "@/pages/AgentMemberManagement/AgentMemberCommissionSetting/Settings/Add/Step2.vue"
   import Step3Comp from "@/pages/AgentMemberManagement/AgentMemberCommissionSetting/Settings/Add/Step3.vue"
   import Step4Comp from "@/pages/AgentMemberManagement/AgentMemberCommissionSetting/Settings/Add/Step4.vue"
-  import Step5Comp from "@/pages/AgentMemberManagement/AgentMemberCommissionSetting/Settings/Add/Finish.vue"
+  import DoneComp from "@/components/stepper/Done.vue"
+  const router = useRouter()
 
   // 步驟標頭
   const stepLabelsI18nKey = [
@@ -51,6 +53,11 @@
     "step_tip.set_commission_rates_all_products",
     "step_tip.added_successfully"
   ]
+  function SuccessFunc() {
+    router.push({
+      name: "AgentMemberCommissionSettingList"
+    })
+  }
 </script>
 
 <style lang="scss" scoped>

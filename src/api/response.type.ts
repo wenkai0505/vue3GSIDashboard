@@ -891,9 +891,18 @@ export type AgentRelationshipSettingItem = {
   id: number
   senior_member: string
   member_account: string
+  member_level: number
+  member_count: number
 }
 
 export type GetAgentRelationshipChainSetting = AgentRelationshipSettingItem[]
+
+export type AgentRelationshipSettingDetailItem = {
+  id: number
+  member_list: object[]
+}
+
+export type GetAgentRelationshipChainSettingDetail = AgentRelationshipSettingDetailItem[]
 
 export type AgentMemberCommissionReportItem = {
   id: number
@@ -924,4 +933,3 @@ export type AgentMemberCommissionReportDetailItem = {
 }
 
 export type GetAgentMemberCommissionReportDetail = AgentMemberCommissionReportDetailItem[]
-

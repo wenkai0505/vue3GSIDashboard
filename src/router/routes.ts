@@ -506,23 +506,39 @@ export const routes = [
       },
       {
         path: "/AgentMemberManagement",
-        redirect: "/AgentMemberManagement/AgentMemberCommissionSetting",
+        redirect: "/AgentMemberManagement/AgentMemberRelationshipSetting",
         meta: {
           breadcrumb: [{ name: "會員代理", i18nKey: "menu.agent_member_management", link: "/" }],
-          icon: "money check",
+          icon: "member manage",
           menuShow: ["agent"]
         },
         children: [
-          /* {
-            path: "/AgentMemberManagement/DepositList",
-            name: "DepositAndwithdrawalManagementDepositList",
-            component: () => import("pages/AgentMemberManagement/DepositList.vue"),
+          {
+            path: "/AgentMemberManagement/AgentMemberRelationshipSetting",
+            component: () => import("pages/AgentMemberManagement/AgentMemberRelationshipSetting/Index.vue"),
             meta: {
               breadcrumb: [{ name: "代理關係鏈設定", i18nKey: "menu.agency_relationship_chain_settings", link: "/" }],
               icon: "description",
               menuShow: ["agent"]
-            }
-          },*/
+            },
+            children: [
+              {
+                path: "",
+                name: "AgentMemberRelationshipSettingList",
+                component: () => import("pages/AgentMemberManagement/AgentMemberRelationshipSetting/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "AgentMemberRelationshipSettingEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/AgentMemberManagement/AgentMemberRelationshipSetting/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
+          },
           {
             path: "/AgentMemberManagement/AgentMemberCommissionSetting",
             component: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Index.vue"),
