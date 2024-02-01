@@ -247,16 +247,27 @@ export type documentDownloadItem = {
 
 export type GetdocumentDownloadList = documentDownloadItem[]
 
-export type cashReportItem = {
-  id: number
-  date: number
-  currency: number
+export type cashReportDetail = {
+  agent_account: string
+  agent_name: string
+  currency: string
   deposit_amount: number
   withdrawal_amount: number
   total_amount: number
 }
 
+export type cashReportItem = {
+  id: number
+  date: number
+  currency: string
+  deposit_amount: number
+  withdrawal_amount: number
+  total_amount: number
+  detail?: cashReportDetail[]
+}
+
 export type GetCashReportList = cashReportItem[]
+export type GetCashDetailList = cashReportDetail[]
 
 export type depositReportItem = {
   id: number
@@ -305,7 +316,7 @@ export type GetWithdrawalReportList = withdrawalReportItem[]
 export type productBetReportItem = {
   id: number
   product: string
-  currency: number
+  currency: string
   bet_people_count: string
   order_amount: string
   jackpot_amount: string
@@ -924,4 +935,3 @@ export type AgentMemberCommissionReportDetailItem = {
 }
 
 export type GetAgentMemberCommissionReportDetail = AgentMemberCommissionReportDetailItem[]
-
