@@ -1101,15 +1101,20 @@ export const routes = [
           },
           {
             path: "/Report/ProductBetReport",
-            name: "ProductBetReport",
-            component: () => import("pages/Reports/ProductBetReport.vue"),
+            component: () => import("pages/Reports/ProductBetReport/Index.vue"),
             meta: {
-              breadcrumb: [
-                { name: "產品投注報表", i18nKey: "menu.product_bet_report", link: "/Report/ProductBetReport" }
-              ],
+              breadcrumb: [{ name: "產品投注報表", i18nKey: "menu.product_bet_report", link: "/" }],
               icon: "inventory",
               menuShow: ["admin", "agent", "generalAgent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "ProductBetReportList",
+                component: () => import("pages/Reports/ProductBetReport/List.vue"),
+                meta: {}
+              }
+            ]
           },
           {
             path: "/Report/MasterAgentBetReport",

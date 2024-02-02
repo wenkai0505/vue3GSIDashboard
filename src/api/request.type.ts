@@ -175,6 +175,10 @@ export type GetProductBetReportList = BaseRequest & {
   total_entry_exit: string
 }
 
+export type GetProductBetReportDetail = BaseRequest & {
+  id: number
+}
+
 export type MasterAgentBetReportList = BaseRequest & {
   id: number
   product_type?: string
