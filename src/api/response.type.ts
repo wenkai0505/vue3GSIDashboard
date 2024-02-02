@@ -305,18 +305,33 @@ export type GetWithdrawalReportList = withdrawalReportItem[]
 export type productBetReportItem = {
   id: number
   product: string
-  currency: number
-  bet_people_count: string
-  order_amount: string
-  jackpot_amount: string
-  bet_amount: string
-  valid_bet_amount: string
-  winlose_amount: string
+  currency: string
+  bet_people_count: number
+  order_amount: number
+  jackpot_amount: number
+  bet_amount: number
+  valid_bet_amount: number
+  winlose_amount: number
   winrate_count: string
-  event_amount: string
+  event_amount: number
 }
 
 export type GetProductBetReportList = productBetReportItem[]
+
+export type productBetReportDetailItem = {
+  account: string
+  agent_name: string
+  bet_people_count: number
+  order_amount: number
+  jackpot_amount: number
+  bet_amount: number
+  valid_bet_amount: number
+  winlose_amount: number
+  winrate_count: string
+  event_amount: number
+}
+
+export type GetProductBetReportDetail = productBetReportDetailItem[]
 
 export type masterAgentBetReportItem = {
   id: number

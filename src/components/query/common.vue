@@ -407,7 +407,12 @@
             </div>
 
             <!-- 日期類型(申請日期/核准日期) -->
-            <div v-if="configs.useDateType" class="col-12 col-sm-12 col-md-12 col-lg-auto">
+            <div v-if="configs.useDateType" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
+              <DateTimePicker
+                :label="configs.customDateTimeLabelI18nKey"
+                :date-time-model="dateTimeSelector"
+                :on-update-date-time="onUpdateDateTime"
+              />
               <q-option-group
                 v-model="queryForm.dateType"
                 :options="dropdownData.dateTypeList"

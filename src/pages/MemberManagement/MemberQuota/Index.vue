@@ -106,10 +106,14 @@
         <div class="col-12">
           <q-select
             v-model="dialogData.edit.member_account"
-            :options="['Jack001', 'mick01', 'andy001', 'ccaaf001']"
-            emit-value
+            :options="accountOption"
+            use-input
+            hide-selected
+            fill-input
+            input-debounce="0"
+            @filter="filterAccount"
+            @input-value="setAccount"
             :label="`* ${$t('query_params.member_account')}`"
-            map-options
             outlined
           />
         </div>
@@ -255,10 +259,14 @@
         <div class="col-12">
           <q-select
             v-model="dialogData.add.member_account"
-            :options="['Jack001', 'mick01', 'andy001', 'ccaaf001']"
-            emit-value
+            :options="accountOption"
+            use-input
+            hide-selected
+            fill-input
+            input-debounce="0"
+            @filter="filterAccount"
+            @input-value="setAccount"
             :label="`* ${$t('query_params.member_account')}`"
-            map-options
             outlined
           />
         </div>
@@ -686,6 +694,20 @@
     })
 
     closeEditLoading()
+  }
+  const stringOptions = ["Jack001", "mick01", "andy001", "ccaaf001"]
+
+  const accountOption = ref(stringOptions)
+
+  const filterAccount = (val: string, update: Function, abort: Function) => {
+    update(() => {
+      const needle = val.toLowerCase()
+      accountOption.value = stringOptions.filter((v) => v.toLowerCase().indexOf(needle) > -1)
+    })
+  }
+
+  const setAccount = (value: string) => {
+    console.log(value)
   }
 
   function onExport() {

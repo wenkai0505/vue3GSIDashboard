@@ -85,7 +85,6 @@
     useCurrency: true,
     useProduct: true,
     useProductType: true,
-    useDatePicker: true,
     useDateType: true
   })
 
