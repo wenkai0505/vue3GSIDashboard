@@ -3,9 +3,18 @@
   <q-tr v-if="showSubTotal && !subTotalFromApi" class="bg-main-light-color-2 text-bold table-total">
     <q-td>{{ $t("common.total_for_this_page") }}</q-td>
     <q-td v-for="(column, key) in genColumns" :key="key">
-      <span v-if="column.useSubTotalColumn">
-        {{ moneyFormat(column.subTotal) }}
-      </span>
+      <div v-if="column.useSubTotalColumn">
+        <!-- 前綴 -->
+        <span v-if="column.prependStringI18nKey">{{ column.prependStringI18nKey }}</span>
+
+        <!-- 數值 -->
+        <span class="q-mx-xs">
+          {{ moneyFormat(column.subTotal) }}
+        </span>
+
+        <!-- 後綴 -->
+        <span v-if="column.appendStringI18nKey">{{ column.appendStringI18nKey }}</span>
+      </div>
       <span v-else>-</span>
     </q-td>
   </q-tr>
@@ -14,9 +23,24 @@
   <q-tr v-if="subTotalFromApi" class="bg-main-light-color-2 text-bold table-total">
     <q-td>{{ $t("common.total_for_this_page") }}{{ "小計資料從API來的版本" }}</q-td>
     <q-td v-for="(column, key) in genColumns" :key="key">
-      <span v-if="column.subTotalColumn && subTotalData && subTotalData[column.subTotalColumn]">
-        {{ moneyFormat(subTotalData[column.subTotalColumn]) }}
-      </span>
+      <div
+        v-if="
+          column.subTotalColumn &&
+          subTotalData &&
+          (!!subTotalData[column.subTotalColumn] || subTotalData[column.subTotalColumn] === 0)
+        "
+      >
+        <!-- 前綴 -->
+        <span v-if="column.prependStringI18nKey">{{ column.prependStringI18nKey }}</span>
+
+        <!-- 數值 -->
+        <span class="q-mx-xs">
+          {{ moneyFormat(subTotalData[column.subTotalColumn]) }}
+        </span>
+
+        <!-- 後綴 -->
+        <span v-if="column.appendStringI18nKey">{{ column.appendStringI18nKey }}</span>
+      </div>
       <span v-else>-</span>
     </q-td>
   </q-tr>
@@ -25,9 +49,22 @@
   <q-tr v-if="showTotal" class="bg-main-light-color-2 text-bold table-total">
     <q-td>{{ $t("common.total_for_search_results") }}</q-td>
     <q-td v-for="(column, key) in genColumns" :key="key">
-      <span v-if="column.totalColumn && totalData && totalData[column.totalColumn]">
-        {{ moneyFormat(totalData[column.totalColumn]) }}
-      </span>
+      <div
+        v-if="
+          column.totalColumn && totalData && (!!totalData[column.totalColumn] || totalData[column.totalColumn] === 0)
+        "
+      >
+        <!-- 前綴 -->
+        <span v-if="column.prependStringI18nKey">{{ column.prependStringI18nKey }}</span>
+
+        <!-- 數值 -->
+        <span class="q-mx-xs">
+          {{ moneyFormat(totalData[column.totalColumn]) }}
+        </span>
+
+        <!-- 後綴 -->
+        <span v-if="column.appendStringI18nKey">{{ column.appendStringI18nKey }}</span>
+      </div>
       <span v-else>-</span>
     </q-td>
   </q-tr>
