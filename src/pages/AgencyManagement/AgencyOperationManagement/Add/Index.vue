@@ -44,7 +44,7 @@
     if (EVENT_TYPE.Enums.DepositBonus) {
       return [
         "step_label.add_agent",
-        "step_label.currency_deposit_method",
+        "step_label.available_currencies",
         "step_label.product_setting",
         "step_label.finish"
       ]

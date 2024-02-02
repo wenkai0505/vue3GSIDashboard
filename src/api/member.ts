@@ -907,151 +907,104 @@ export const getVirtualCurrencyList = async (params: Request.GetVirtualCurrencyI
 }
 
 export const getMemberTransactionReport = async (params: Request.GetMemberTransactionReport) => {
-  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { id, page, perPage, total_deposit_amount, total_withdrawal_amount } = params
 
   let fakeList: Response.GetMemberTransactionReport = [
     {
       id: 10,
       deposit_and_withdrawal_number: "B2023082800001",
       application_time: 1693295184381,
-      currency: 0,
-      motion: "存款",
+      currency: "USD",
+      motion: 1,
       payment_provider: "Bigpayz Internet Banking",
       fund_method: 1,
       withdrawal_amounts: "--",
       total_deposits: "300.64",
       approval_time: 1693295184381,
       auditors: "Mike",
-      deposit_amount: 3725.64,
-      withdrawal_amount: 2188.2,
-      total_amount: 1537.44
+      deposit_amount: 0,
+      withdrawal_amount: 0,
+      total_amount: 300.64
     },
     {
       id: 11,
       deposit_and_withdrawal_number: "B2023082800001",
       application_time: 1693295184381,
-      currency: 0,
-      motion: "存款",
-      payment_provider: "Bigpayz Internet Banking",
-      fund_method: 1,
+      currency: "USD",
+      motion: 1,
+      payment_provider: "A+pay",
+      fund_method: 2,
       withdrawal_amounts: "--",
-      total_deposits: "300.64",
+      total_deposits: "685.00",
       approval_time: 1693295184381,
-      auditors: "Mike",
-      deposit_amount: 3725.64,
-      withdrawal_amount: 2188.2,
-      total_amount: 1537.44
+      auditors: "自動審核",
+      deposit_amount: 0,
+      withdrawal_amount: 0,
+      total_amount: 685.0
     },
     {
       id: 12,
       deposit_and_withdrawal_number: "B2023082800001",
       application_time: 1693295184381,
-      currency: 0,
-      motion: "存款",
-      payment_provider: "Bigpayz Internet Banking",
-      fund_method: 1,
+      currency: "USD",
+      motion: 1,
+      payment_provider: "Help2Pay",
+      fund_method: 3,
       withdrawal_amounts: "--",
-      total_deposits: "300.64",
+      total_deposits: "685.00",
       approval_time: 1693295184381,
-      auditors: "Mike",
-      deposit_amount: 3725.64,
-      withdrawal_amount: 2188.2,
-      total_amount: 1537.44
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberTransactionReport> = {
-    code: 0,
-    message: "",
-    data: [],
-    pagination: {
-      size: perPage,
-      offset: page,
-      total: 0
-    },
-    total: {
-      total_deposit: 1537.44,
-      total_withdrawal_amount: 1537.44,
-      total_entry_exit: 1537.44
-    }
-  }
-
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
-}
-
-export const getMemberBettingReport = async (params: Request.GetMemberBettingReport) => {
-  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
-
-  let fakeList: Response.GetMemberBettingReport = [
-    {
-      id: 10,
-      bet_number: "202308125213501011",
-      bet_date: 1693295184381,
-      settlement_date: 1693295184381,
-      status: 2,
-      currency: 1,
-      product: "電子錢包",
-      game: "奧林匹斯之鍊",
-      bet_amount: 162761913.84,
-      validate_bet: 300.64,
-      winlose: 14114784.6,
-      winrate_count: "9.49%",
-      event_amount: 0
-    },
-    {
-      id: 11,
-      bet_number: "202308125213501011",
-      bet_date: 1693295184381,
-      settlement_date: 1693295184381,
-      status: 2,
-      currency: 1,
-      product: "電子錢包",
-      game: "奧林匹斯之鍊",
-      bet_amount: 162761913.84,
-      validate_bet: 300.64,
-      winlose: 14114784.6,
-      winrate_count: "9.49%",
-      event_amount: 0
-    },
-    {
-      id: 12,
-      bet_number: "202308125213501011",
-      bet_date: 1693295184381,
-      settlement_date: 1693295184381,
-      status: 2,
-      currency: 1,
-      product: "電子錢包",
-      game: "奧林匹斯之鍊",
-      bet_amount: 162761913.84,
-      validate_bet: 300.64,
-      winlose: 14114784.6,
-      winrate_count: "9.49%",
-      event_amount: 0
+      auditors: "Andy",
+      deposit_amount: 0,
+      withdrawal_amount: 0,
+      total_amount: 655.0
     },
     {
       id: 13,
-      bet_number: "202308125213501011",
-      bet_date: 1693295184381,
-      settlement_date: 1693295184381,
-      status: 2,
-      currency: 1,
-      product: "電子錢包",
-      game: "奧林匹斯之鍊",
-      bet_amount: 162761913.84,
-      validate_bet: 300.64,
-      winlose: 14114784.6,
-      winrate_count: "9.49%",
-      event_amount: 0
+      deposit_and_withdrawal_number: "B2023082800001",
+      application_time: 1693295184381,
+      currency: "USD",
+      motion: 2,
+      payment_provider: "GSPAY",
+      fund_method: 1,
+      withdrawal_amounts: "300.64",
+      total_deposits: "--",
+      approval_time: 1693295184381,
+      auditors: "Jones",
+      deposit_amount: 0,
+      withdrawal_amount: 300.64,
+      total_amount: 10
+    },
+    {
+      id: 14,
+      deposit_and_withdrawal_number: "B2023082800001",
+      application_time: 1693295184381,
+      currency: "USD",
+      motion: 2,
+      payment_provider: "GSPAY THB",
+      fund_method: 3,
+      withdrawal_amounts: "300.64",
+      total_deposits: "--",
+      approval_time: 1693295184381,
+      auditors: "自動審核",
+      deposit_amount: 0,
+      withdrawal_amount: 300.64,
+      total_amount: 10
+    },
+    {
+      id: 15,
+      deposit_and_withdrawal_number: "B2023082800001",
+      application_time: 1693295184381,
+      currency: "USD",
+      motion: 2,
+      payment_provider: "Tongspay USDT",
+      fund_method: 3,
+      withdrawal_amounts: "300.64",
+      total_deposits: "--",
+      approval_time: 1693295184381,
+      auditors: "自動審核",
+      deposit_amount: 0,
+      withdrawal_amount: 300.64,
+      total_amount: 10
     }
   ]
 
@@ -1065,9 +1018,8 @@ export const getMemberBettingReport = async (params: Request.GetMemberBettingRep
       total: 0
     },
     total: {
-      total_deposit: 1537.44,
-      total_withdrawal_amount: 1537.44,
-      total_entry_exit: 0
+      total_deposit_amount: 901.92,
+      total_withdrawal_amount: 1670.64
     }
   }
 
@@ -1093,5 +1045,133 @@ export const getMemberLevelDetail = async (params: Request.GetMemberLevelDetail)
     data: fakeData.memberLevelDetail
   }
 
+  return await fakeRes
+}
+
+export const getMemberBettingReport = async (params: Request.GetMemberBettingReport) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+  let fakeList: Response.GetMemberBettingReport = [
+    {
+      id: 10,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 2,
+      currency: "USD",
+      product: "WOW",
+      game: "狂暴野牛",
+      bet_amount: 27126985.64,
+      validate_bet: 24774521.54,
+      winlose: 2352464.1,
+      winrate_count: "9.49%",
+      event_amount: 0.0
+    },
+    {
+      id: 11,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 2,
+      currency: "USD",
+      product: "WOW",
+      game: "狂暴野牛",
+      bet_amount: 27126985.64,
+      validate_bet: 24774521.54,
+      winlose: 2352464.1,
+      winrate_count: "9.49%",
+      event_amount: 0
+    },
+    {
+      id: 12,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 2,
+      currency: "USD",
+      product: "WOW",
+      game: "狂暴野牛",
+      bet_amount: 27126985.64,
+      validate_bet: 24774521.54,
+      winlose: 2352464.1,
+      winrate_count: "9.49%",
+      event_amount: 0
+    },
+    {
+      id: 13,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 2,
+      currency: "USD",
+      product: "WOW",
+      game: "奧林匹斯之鍊",
+      bet_amount: 27126985.64,
+      validate_bet: 24774521.54,
+      winlose: 2352464.1,
+      winrate_count: "9.49%",
+      event_amount: 0
+    },
+    {
+      id: 12,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 1,
+      currency: "USD",
+      product: "WOW",
+      game: "急速賽車",
+      bet_amount: 27126985.64,
+      validate_bet: 24774521.54,
+      winlose: 2352464.1,
+      winrate_count: "9.49%",
+      event_amount: 0
+    },
+    {
+      id: 13,
+      bet_number: "202308125213501011",
+      bet_date: 1693295184381,
+      settlement_date: 1693295184381,
+      status: 1,
+      currency: "USD",
+      product: "電子錢包",
+      game: "三國志15",
+      bet_amount: 27126985.64,
+      validate_bet: 24774521.54,
+      winlose: 2352464.1,
+      winrate_count: "9.49%",
+      event_amount: 0
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberTransactionReport> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {
+      total_deposit_amount: 162761913.84,
+      total_bet_amount: 162761913.84,
+      total_validate_bet: 148647129.24,
+      total_winlose: 14114784.6,
+      total_winrate_count: 9.49,
+      total_bonus: 0.0
+    }
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  fakeRes.data = fakeList.slice(startCount, endCount)
   return await fakeRes
 }

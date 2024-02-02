@@ -20,10 +20,10 @@
                 {{ genTimeFormat(props.row.application_time) }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency]) }}
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
               </q-td>
               <q-td key="motion" :props="props">
-                {{ props.row.motion }}
+                {{ $t(SERVICE_TYPE.I18nKeys[props.row.motion] || "common.unknow") }}
               </q-td>
               <q-td key="payment_provider" :props="props">
                 {{ props.row.payment_provider }}
@@ -79,9 +79,7 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { CURRENCY_TYPE, WALLET_TYPE } from "@/utils/constants"
-  import { useDialog } from "src/hook/useDialog"
-  const { isOpen, openDialog } = useDialog()
+  import { CURRENCY_TYPE, WALLET_TYPE, SERVICE_TYPE } from "@/utils/constants"
   const { t } = useI18n()
   const router = useRouter()
   const isLoading = ref(false)
@@ -156,7 +154,7 @@
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_entry_exit"
+      totalColumn: "total_deposit_amount"
     },
     {
       name: "total_deposits",
@@ -165,7 +163,7 @@
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_entry_exit"
+      totalColumn: "total_withdrawal_amount"
     },
     {
       name: "approval_time",

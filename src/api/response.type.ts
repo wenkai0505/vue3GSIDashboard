@@ -743,8 +743,8 @@ export type memberTransactionReportItem = {
   id: number
   deposit_and_withdrawal_number: string
   application_time: number
-  currency: number
-  motion: string
+  currency: string
+  motion: number
   payment_provider: string
   fund_method: number
   withdrawal_amounts: string
@@ -764,7 +764,7 @@ export type memberBettingReportItem = {
   bet_date: number
   settlement_date: number
   status: number
-  currency: number
+  currency: string
   product: string
   game: string
   bet_amount: number
@@ -933,3 +933,34 @@ export type AgentMemberCommissionReportDetailItem = {
 }
 
 export type GetAgentMemberCommissionReportDetail = AgentMemberCommissionReportDetailItem[]
+
+export type AgencyManagementAddInfoItem = {
+  id: number
+  agent_id: string
+  agency_account_number: string
+  password: string
+  agent_name: string
+  contact_person: string
+  phone: string
+  email: string
+  remark: string
+  enable_or_disable: number
+  verify_binding: number
+  status: number
+}
+
+export type GetAgencyManagementAddInfo = AgencyManagementAddInfoItem[]
+
+export type GeneralAgencyManagementAddInfoItem = {
+  id: number
+  agent_id: string
+  agency_account_number: string
+  password: string
+  agent_name: string
+  contact_person: string
+  phone: string
+  email: string
+  remark: string
+}
+
+export type GetGeneralAgencyManagementAddInfo = GeneralAgencyManagementAddInfoItem[]

@@ -5,301 +5,169 @@
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.agent_ID") }}</div>
           <q-input
-            v-model="form.currency"
-            class="edit-input"
-            borderless
-            dense
-            emit-value
-            map-options
-            standout="bg-white text-black"
+            v-model="form.agent_id"
+            outlined
             square
+            standout="bg-white text-black"
+            :placeholder="$t('common.please_enter_agent_id')"
           />
         </div>
 
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.agent_account") }}</div>
           <q-input
-            v-model="form.currency"
-            class="edit-input"
-            borderless
-            dense
-            emit-value
-            map-options
-            standout="bg-white text-black"
+            v-model="form.agency_account_number"
+            outlined
             square
+            standout="bg-white text-black"
+            :placeholder="$t('common.please_enter_agency_account_number')"
           />
         </div>
-    </div>
-    <div class="row q-col-gutter-xl flex-center q-pb-lg">
+      </div>
+      <div class="row q-col-gutter-xl flex-center q-pb-lg">
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.password") }}</div>
           <q-input
-            v-model="form.currency"
-            class="edit-input"
-            borderless
-            dense
-            emit-value
-            map-options
-            standout="bg-white text-black"
+            v-model="form.password"
+            outlined
             square
+            standout="bg-white text-black"
+            :placeholder="$t('common.please_enter_password')"
           />
         </div>
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.confirm_password") }}</div>
           <q-input
-            v-model="form.currency"
-            class="edit-input"
-            borderless
-            dense
-            emit-value
-            map-options
-            standout="bg-white text-black"
+            v-model="form.confirm_password"
+            outlined
             square
+            standout="bg-white text-black"
+            :placeholder="$t('common.please_confirm_your_password')"
           />
         </div>
-    </div>
+      </div>
 
-    <div class="row q-col-gutter-xl flex-center q-pb-lg">
+      <div class="row q-col-gutter-xl flex-center q-pb-lg">
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.agent_name") }}</div>
           <q-input
-            v-model="form.currency"
-            class="edit-input"
-            borderless
-            dense
-            emit-value
-            map-options
-            standout="bg-white text-black"
+            v-model="form.agent_name"
+            outlined
             square
+            standout="bg-white text-black"
+            :placeholder="$t('common.please_enter_password')"
           />
         </div>
 
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("common.contact_person") }}</div>
           <q-input
-            v-model="form.currency"
-            class="edit-input"
-            borderless
-            dense
-            emit-value
-            map-options
-            standout="bg-white text-black"
+            v-model="form.contact_person"
+            outlined
             square
+            standout="bg-white text-black"
+            :placeholder="$t('common.please_enter_contact_person')"
           />
         </div>
-    </div>
+      </div>
 
-    <div class="row q-col-gutter-xl flex-center q-pb-lg">
+      <div class="row q-col-gutter-xl flex-center q-pb-lg">
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.phone_number") }}</div>
           <q-input
-            v-model="form.currency"
-            class="edit-input"
-            borderless
-            dense
-            emit-value
-            map-options
-            standout="bg-white text-black"
+            v-model="form.phone"
+            outlined
             square
+            standout="bg-white text-black"
+            :placeholder="$t('common.please_enter_phone')"
           />
         </div>
 
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.email") }}</div>
           <q-input
-            v-model="form.currency"
-            class="edit-input"
-            borderless
-            dense
-            emit-value
-            map-options
-            standout="bg-white text-black"
+            v-model="form.email"
+            outlined
             square
+            standout="bg-white text-black"
+            :placeholder="$t('common.please_enter_email')"
           />
         </div>
-    </div>
+      </div>
 
-    <div class="row q-col-gutter-xl flex-center q-pb-lg">
+      <div class="row q-col-gutter-xl flex-center q-pb-lg">
         <div class="col-8">
           <div class="q-pb-xs">{{ $t("table_header.remark") }}</div>
           <q-input
-            v-model="form.currency"
-            class="edit-input"
-            borderless
-            dense
-            emit-value
-            map-options
-            standout="bg-white text-black"
+            v-model="form.remark"
+            outlined
             square
+            standout="bg-white text-black"
+            :placeholder="$t('common.please_enter_content')"
             type="textarea"
           />
         </div>
-    </div>
+      </div>
+      <div class="row flex-center q-col-gutter-xl q-pb-lg q-pl-xl">
+        <div class="col-3">
+          <div class="q-ml-md q-mt-md">{{ $t("query_params.status") }}</div>
+          <q-card class="q-mt-md bg-transparent">
+            <q-card-actions align="left">
+              <q-toggle
+                v-model="form.enable_or_disable"
+                :color="form.enable_or_disable ? 'positive' : 'negative'"
+                :false-value="0"
+                :true-value="1"
+                keep-color
+                stack-label
+                :label="form.enable_or_disable ? $t('common.enable') : $t('common.disable')"
+              />
+            </q-card-actions>
+          </q-card>
+        </div>
+        <div class="col-3">
+          <div class="text-left q-pl-sm q-pb-sm">{{ $t("query_params.account_status") }}</div>
+          <q-btn-toggle
+            v-model="form.status"
+            toggle-color="main-color"
+            :options="[
+              { label: $t('common.un_frozen'), value: 0 },
+              { label: $t('common.frozen'), value: 1 }
+            ]"
+          />
+        </div>
+        <div class="col-3">
+          <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.second_verification") }}</div>
+          <q-btn-toggle
+            v-model="form.verify_binding"
+            toggle-color="main-color"
+            :options="[
+              { label: $t('common.binding'), value: 0 },
+              { label: $t('common.unbind'), value: 1 }
+            ]"
+          />
+        </div>
+      </div>
     </q-card-section>
   </div>
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed, Ref, useSlots, watch, onMounted } from "vue"
-  import { usePromotionStore } from "@/stores"
-  import { storeToRefs } from "pinia"
-  import { useLanguageStore } from "src/stores/languageStore"
-  import { useI18n } from "vue-i18n"
-  import { useQuasar, QFile } from "quasar"
-  import type { generalPromotionListItem, I18nTab } from "@/api/response.type"
-  import { genEnumToDropdown } from "@/stores/queryStore"
-  import { EVENT_TYPE, FRONT_END_REWARD_TYPE, PROMO_TIME } from "@/utils/constants"
-  import DateTimePicker from "@/components/query/dateTimePicker.vue"
-  import Editor from "@/components/editor/Editor.vue"
-
-  const slots = useSlots()
-  const { t } = useI18n()
-  const $q = useQuasar()
-  const languageStore = useLanguageStore()
-  const store = usePromotionStore()
-  const { promotionItem: form } = storeToRefs(store)
-  // 沿用設定
-  const inheritEventId = ref(1)
-  type i18nKeys = keyof I18nTab<undefined>
-
-  const promotionDropdownList = computed(() => {
-    return store.promotionList.map((e: generalPromotionListItem) => {
-      const languageKey = languageStore.currentLanguageOption.i18nKey as i18nKeys
-      const value = e.id
-      const label = e.event_info[languageKey].event_name
-      return {
-        value,
-        label
-      }
-    })
-  })
-  const copyPromotion = () => {
-    const eventId = inheritEventId.value
-    const filterEvent = store.promotionList.filter((e: generalPromotionListItem) => e.id === eventId)
-    if (filterEvent.length > 0) {
-      const event = { ...filterEvent[0] }
-      event.id = form.value.id
-      store.formatPromotionItem(event)
-      formatDateTimeSelector(event)
-
-      $q.notify({
-        type: "positive",
-        message: t("message.edit_success"),
-        position: "top",
-        timeout: 300
-      })
-    }
-  }
-  const formatDateTimeSelector = (data: generalPromotionListItem) => {
-    dateTimeSelector.from = data.event_start
-    dateTimeSelector.to = data.event_end
-  }
-
-  // 多語系（套用）
-  const selectTab = ref<i18nKeys>("english")
-  const applyLanguage = ref<i18nKeys>("english")
-  const languageTabs: i18nKeys[] = ["english", "thai", "india", "vietnam", "simple", "traditional"]
-  const languageDropdownList = computed(() =>
-    languageTabs.map((e) => {
-      const label = t(`common.${e}`)
-      const value = e
-      return {
-        label,
-        value
-      }
-    })
-  )
-  const applyToOtherLanguage = () => {
-    const fromLanguage = selectTab.value
-    const toLanguage = applyLanguage.value
-    if (fromLanguage !== toLanguage) {
-      form.value.event_info[toLanguage] = form.value.event_info[fromLanguage]
-      $q.notify({
-        type: "positive",
-        message: t("message.edit_success"),
-        position: "top",
-        timeout: 300
-      })
-    }
-  }
-  // 上傳圖片
-  const imgFileRef = ref() as Ref<QFile>
-  const imgFile = ref<File>()
-  const selectFile = () => {
-    imgFileRef.value.pickFiles()
-  }
-  const deleteFile = () => {
-    imgFile.value = undefined
-    form.value.event_info[selectTab.value].img_url = ""
-  }
-  const handleImgUpload = () => {
-    if (imgFile.value) {
-      // 為了刷新可以顯示，大小憂慮
-      const reader = new FileReader()
-      reader.onload = (e) => {
-        const base64String = e.target?.result as string
-        form.value.event_info[selectTab.value].img_url = base64String
-      }
-      reader.readAsDataURL(imgFile.value)
-      // 刷新後，無法緩存
-      // form.value.event_info[selectTab.value].img_url = URL.createObjectURL(imgFile.value)
-    }
-  }
-  // 編輯器
-  const handelEditor = (value: string) => {
-    form.value.event_info[selectTab.value].description = value
-  }
-  // 活動類型
-  const eventTypeDropdownList = computed(() =>
-    genEnumToDropdown(EVENT_TYPE.Enums, EVENT_TYPE.I18nKeys).map((e) => {
-      e.label = t(e.label)
-      return e
-    })
-  )
-  // 會員分類
-  const frontEndRewardDropdownList = computed(() =>
-    genEnumToDropdown(FRONT_END_REWARD_TYPE.Enums, FRONT_END_REWARD_TYPE.I18nKeys).map((e) => {
-      e.label = t(e.label)
-      return e
-    })
-  )
-
-  // 活動日期
-  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
-    from: undefined,
-    to: undefined
-  })
-  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
-    if (!newValue) {
-      dateTimeSelector.from = undefined
-      dateTimeSelector.to = undefined
-      return
-    }
-    dateTimeSelector.from = newValue.from
-    dateTimeSelector.to = newValue.to
-  }
-  // 優惠次數
-  const PromoTimeDropdownList = computed(() =>
-    genEnumToDropdown(PROMO_TIME.Enums, PROMO_TIME.I18nKeys).map((e) => {
-      e.label = t(e.label)
-      return e
-    })
-  )
-  // 稽核倍數
-  const auditMultipleStep = 0.01
-  const generalOptions = {
-    min: 0,
-    minimumFractionDigits: "2"
-  }
-  watch(form, (newValue) => {
-    formatDateTimeSelector(newValue)
-  })
-  watch(dateTimeSelector, (newValue) => {
-    form.value.event_start = newValue.from || ""
-    form.value.event_end = newValue.to || ""
-  })
-  onMounted(() => {
-    formatDateTimeSelector(form.value)
+  import { reactive } from "vue"
+  import type { AgencyManagementAddInfoItem } from "@/api/response.type"
+  const form = reactive<AgencyManagementAddInfoItem>({
+    id: 0,
+    agent_id: "",
+    agency_account_number: "",
+    password: "",
+    agent_name: "",
+    contact_person: "",
+    phone: "",
+    email: "",
+    remark: "",
+    enable_or_disable: 0,
+    verify_binding: 0,
+    status: 0
   })
 </script>
 
