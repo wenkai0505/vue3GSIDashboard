@@ -985,5 +985,63 @@ export default {
     "money_transfer": "Money Transfer",
     "electronic_wallet": "Electronic Wallet"
   },
-  "service_type": {}
+  "service_type": {
+    "deposit_flow": "Deposit Flow",
+    "withdrawal_flow": "Withdrawal Flow",
+    "deposit_and_withdrawal_flow": "Deposit And Withdrawal Flow"
+  },
+  "save_status_type": {
+    "success": "Success",
+    "under_review": "Under Review",
+    "fail": "Fail",
+    "failed_tag_blocking": "Failed  Tag Blocking"
+  },
+  "first_deposit_type": {
+    "yes": "Y",
+    "no": "N"
+  },
+  "tier_when_depositing": {
+    "bronze_vip": "Bronze VIP",
+    "silver_vip": "Silver VIP",
+    "gold_vip": "Gold VIP",
+    "platinum_vip": "Platinum VIP",
+    "diamond_vip": "Diamond VIP"
+  },
+  "payer_list": {
+    "bigpayz_internet_banking": "Bigpayz Internet Banking",
+    "a_plus_pay": "A+pay",
+    "help_two_pay": "Help2Pay",
+    "gspay": "GSPAY",
+    "gspay_thb": "GSPAY THB",
+    "tongspay_usdt": "Tongspay USDT"
+  },
+  "operator_list": {
+    "admin": "admin",
+    "jack": "Jack001",
+    "andy": "Andy777",
+    "jones": "Jones555",
+    "kevin": "Kevin666"
+  },
+  "gift_type": {
+    "level_up": "Promotion bonus",
+    "birthday": "Birthday bonus"
+  },
+  "week_abridge": {
+    "monday": "Mon",
+    "tuesday": "Tue",
+    "wednesday": "Wed",
+    "thursday": "Thu",
+    "friday": "Fri",
+    "saturday": "Sat",
+    "sunday": "Sun"
+  },
+  "week_full": {
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday"
+  }
 };

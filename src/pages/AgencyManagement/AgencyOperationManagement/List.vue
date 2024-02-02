@@ -32,7 +32,7 @@
                 {{ props.row.contact_person }}
               </q-td>
               <q-td key="created_on" :props="props">
-                {{ props.row.created_on }}
+                {{ genTimeFormat(props.row.created_on) }}
               </q-td>
               <!-- <q-td key="frontend_URL" :props="props">
                 <q-btn flat fab-mini color="blue">
@@ -59,11 +59,14 @@
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props">
+                <q-btn v-if="props.row.verify_binding" flat fab-mini color="red">
+                  {{ $t("common.unbind") }}
+                </q-btn>
+                <q-btn v-else flat fab-mini color="blue">
+                  {{ $t("common.verify_binding") }}
+                </q-btn>
                 <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
-                </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
                 </q-btn>
               </q-td>
             </q-tr>
@@ -78,11 +81,8 @@
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
-
-  import { SORT_BY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "@/hook/useDialog"
   import { useRouter } from "vue-router"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getAgencyManagementList } from "@/api/agencyManagement"
@@ -188,14 +188,13 @@
     console.log("onExport")
   }
 
-      function onAdd() {
+  function onAdd() {
     router.push({
       name: "AgencyOperationManagementListAdd"
     })
   }
 
   const onAction = (row) => {
-    console.log(row)
     router.push({
       name: "AgencyOperationManagementListEdit",
       params: {
@@ -203,5 +202,4 @@
       }
     })
   }
-
 </script>

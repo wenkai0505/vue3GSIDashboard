@@ -774,7 +774,7 @@
     justify-content: flex-start;
   }
   .audit-multiple-container {
-    width: 50%;
+    width: 40%;
     border: 1px solid #999;
     .q-btn {
       height: 40px;

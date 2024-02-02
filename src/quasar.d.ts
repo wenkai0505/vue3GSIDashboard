@@ -39,5 +39,11 @@ declare module "quasar" {
 
     /** 此欄位對應的總計欄位名 */
     totalColumn?: string
+
+    /** 數值前綴文字 (i18n key) */
+    prependStringI18nKey?: string
+
+    /** 數值後綴文字 (i18n key) */
+    appendStringI18nKey?: string
   }
 }

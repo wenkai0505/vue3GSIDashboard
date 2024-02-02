@@ -40,7 +40,9 @@
           :disable="readOnly"
           :class="{ 'button-style': itemButtonStyle }"
           class="q-mr-xl"
-        />
+        >
+          <img v-if="openSelectIcon" :src="item.iconLink" />
+        </q-checkbox>
       </div>
     </div>
   </div>
@@ -92,6 +94,16 @@
       type: [Boolean],
       required: false,
       default: () => false
+    },
+    openSelectIcon: {
+      type: Boolean,
+      required: false,
+      default: ""
+    },
+    iconLink: {
+      type: String,
+      required: false,
+      default: ""
     }
   })
   const { parentValue, groupOptions, selectAllLabel } = toRefs(props)
@@ -148,19 +160,26 @@
 <style lang="scss" scoped>
   @import "../../css/_variable.sass";
   ::v-deep(.button-style) {
-    margin-top: 10px;
+    margin-top: 1.25rem;
     .q-checkbox__inner {
       display: none;
     }
     .q-checkbox__label {
-      border: 2px solid black;
-      padding: 16px 32px;
-      border-radius: 999px;
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: center;
+      justify-content: center;
+      border: 0.0625rem solid #3f3c4433;
+      padding: 0.5rem 32px;
+      border-radius: 62.4375rem;
+      img {
+        margin-right: 0.5rem;
+      }
     }
     &[aria-checked="true"] {
       .q-checkbox__label {
         border-color: $mainColor;
-        border-width: 3px;
+        border-width: 0.125rem;
       }
     }
   }

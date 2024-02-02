@@ -506,23 +506,39 @@ export const routes = [
       },
       {
         path: "/AgentMemberManagement",
-        redirect: "/AgentMemberManagement/AgentMemberCommissionSetting",
+        redirect: "/AgentMemberManagement/AgentMemberRelationshipSetting",
         meta: {
           breadcrumb: [{ name: "會員代理", i18nKey: "menu.agent_member_management", link: "/" }],
-          icon: "money check",
+          icon: "member manage",
           menuShow: ["agent"]
         },
         children: [
-          /* {
-            path: "/AgentMemberManagement/DepositList",
-            name: "DepositAndwithdrawalManagementDepositList",
-            component: () => import("pages/AgentMemberManagement/DepositList.vue"),
+          {
+            path: "/AgentMemberManagement/AgentMemberRelationshipSetting",
+            component: () => import("pages/AgentMemberManagement/AgentMemberRelationshipSetting/Index.vue"),
             meta: {
               breadcrumb: [{ name: "代理關係鏈設定", i18nKey: "menu.agency_relationship_chain_settings", link: "/" }],
               icon: "description",
               menuShow: ["agent"]
-            }
-          },*/
+            },
+            children: [
+              {
+                path: "",
+                name: "AgentMemberRelationshipSettingList",
+                component: () => import("pages/AgentMemberManagement/AgentMemberRelationshipSetting/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "AgentMemberRelationshipSettingEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/AgentMemberManagement/AgentMemberRelationshipSetting/Edit.vue")
+                },
+                meta: {}
+              }
+            ]
+          },
           {
             path: "/AgentMemberManagement/AgentMemberCommissionSetting",
             component: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Index.vue"),
@@ -732,6 +748,15 @@ export const routes = [
                   default: () => import("pages/GeneralAgencyManagement/Edit.vue")
                 },
                 meta: {}
+              },
+              {
+                path: "Add",
+                name: "GeneralAgencyManagementListAdd",
+                component: () => import("pages/GeneralAgencyManagement/Add/Index.vue"),
+                meta: {
+                  backRouteName: "GeneralAgencyManagementList",
+                  disableTabs: true
+                }
               }
             ]
           }
@@ -1090,17 +1115,24 @@ export const routes = [
           },
           {
             path: "/Report/ProductBetReport",
-            component: () => import("pages/Reports/ProductBetReport.vue"),
+            component: () => import("pages/Reports/ProductBetReport/Index.vue"),
             meta: {
-              breadcrumb: [
-                { name: "產品投注報表", i18nKey: "menu.product_bet_report", link: "/Report/ProductBetReport" }
-              ],
+              breadcrumb: [{ name: "產品投注報表", i18nKey: "menu.product_bet_report", link: "/" }],
               icon: "inventory",
               menuShow: ["admin", "agent", "generalAgent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "ProductBetReportList",
+                component: () => import("pages/Reports/ProductBetReport/List.vue"),
+                meta: {}
+              }
+            ]
           },
           {
             path: "/Report/MasterAgentBetReport",
+            name: "MasterAgentBetReport",
             component: () => import("pages/Reports/MasterAgentBetReport.vue"),
             meta: {
               breadcrumb: [
@@ -1112,6 +1144,7 @@ export const routes = [
           },
           {
             path: "/Report/AgentBetReport",
+            name: "AgentBetReport",
             component: () => import("pages/Reports/AgentBetReport.vue"),
             meta: {
               breadcrumb: [{ name: "代理投注報表", i18nKey: "menu.agent_bet_report", link: "/AgentBetReport" }],
@@ -1131,6 +1164,7 @@ export const routes = [
           },
           {
             path: "/Report/UserReport",
+            name: "UserReport",
             component: () => import("pages/Reports/UserReport.vue"),
             meta: {
               breadcrumb: [{ name: "用戶報表", i18nKey: "menu.user_report", link: "/Report/UserReport" }],

@@ -21,6 +21,7 @@
               class="bg-transparent text-grey-8"
               active-color="main-color"
               content-class="languageTab"
+              outside-arrows
             >
               <q-tab
                 v-for="(lang, key) in language.list"

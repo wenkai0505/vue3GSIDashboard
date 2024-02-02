@@ -985,5 +985,63 @@ export default {
     "money_transfer": "銀行轉帳",
     "electronic_wallet": "電子錢包"
   },
-  "service_type": {}
+  "service_type": {
+    "deposit_flow": "存款",
+    "withdrawal_flow": "出款",
+    "deposit_and_withdrawal_flow": "存款/出款"
+  },
+  "save_status_type": {
+    "success": "成功",
+    "under_review": "審核中",
+    "fail": "失敗",
+    "failed_tag_blocking": "失敗-標籤阻擋"
+  },
+  "first_deposit_type": {
+    "yes": "是",
+    "no": "否"
+  },
+  "tier_when_depositing": {
+    "bronze_vip": "青銅VIP",
+    "silver_vip": "白銀VIP",
+    "gold_vip": "黃金VIP",
+    "platinum_vip": "白金VIP",
+    "diamond_vip": "鑽石VIP"
+  },
+  "payer_list": {
+    "bigpayz_internet_banking": "Bigpayz Internet Banking",
+    "a_plus_pay": "A+pay",
+    "help_two_pay": "Help2Pay",
+    "gspay": "GSPAY",
+    "gspay_thb": "GSPAY THB",
+    "tongspay_usdt": "Tongspay USDT"
+  },
+  "operator_list": {
+    "admin": "admin",
+    "jack": "Jack001",
+    "andy": "Andy777",
+    "jones": "Jones555",
+    "kevin": "Kevin666"
+  },
+  "gift_type": {
+    "level_up": "晉級禮金",
+    "birthday": "生日禮金"
+  },
+  "week_abridge": {
+    "monday": "一",
+    "tuesday": "二",
+    "wednesday": "三",
+    "thursday": "四",
+    "friday": "五",
+    "saturday": "六",
+    "sunday": "日"
+  },
+  "week_full": {
+    "monday": "週一",
+    "tuesday": "週二",
+    "wednesday": "週三",
+    "thursday": "週四",
+    "friday": "週五",
+    "saturday": "週六",
+    "sunday": "週日"
+  }
 };

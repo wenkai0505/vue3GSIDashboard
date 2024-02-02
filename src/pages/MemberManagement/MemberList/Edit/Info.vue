@@ -251,16 +251,22 @@
         table-header-class="bg-success"
       >
         <template #header="props">
-          <q-tr :props="props">
-            <q-th rowspan="2">{{ props.cols[0].label }}</q-th>
-            <q-th colspan="2">{{ $t("table_header.level_up_condition") }}</q-th>
-            <q-th colspan="2">{{ $t("table_header.level_up_offer") }}</q-th>
-          </q-tr>
           <q-tr>
+            <q-th>{{ props.cols[0].label }}</q-th>
+
             <q-th>{{ props.cols[1].label }}</q-th>
+
             <q-th>{{ props.cols[2].label }}</q-th>
+
             <q-th>{{ props.cols[3].label }}</q-th>
+
             <q-th>{{ props.cols[4].label }}</q-th>
+
+            <q-th>{{ props.cols[5].label }}</q-th>
+
+            <q-th
+              >{{ props.cols[6].label }}<q-btn icon="content_copy" size="sm" flat dense @click="onCopy(props.row)"
+            /></q-th>
           </q-tr>
         </template>
         <template #body="props">
@@ -377,7 +383,7 @@
       enable_or_disable: 0,
       account_frozen: false,
       countryCode: "",
-      way_to_register: 0,
+      way_to_register: "",
       last_login_ip: "",
       last_deposit_time: 0,
       last_withdrawal_time: 0,
@@ -657,6 +663,14 @@
       router.push({ name: "MemberList" })
       isLoading.value = false
     }, 500)
+  }
+  function onCopy(row: GetMemberInformation) {
+    $q.notify({
+      type: "positive",
+      message: t("message.copy_completed"),
+      position: "top",
+      timeout: 300
+    })
   }
 </script>
 

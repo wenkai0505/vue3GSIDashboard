@@ -23,7 +23,7 @@
                 {{ genTimeFormat(props.row.settlement_date) }}
               </q-td>
               <q-td key="status" :props="props">
-                {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status]) }}
+                {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status] || "common.unknow") }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
@@ -35,13 +35,13 @@
                 {{ props.row.game }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ props.row.bet_amount }}
+                {{ moneyFormat(props.row.bet_amount) }}
               </q-td>
               <q-td key="validate_bet" :props="props">
-                {{ props.row.validate_bet }}
+                {{ moneyFormat(props.row.validate_bet) }}
               </q-td>
               <q-td key="winlose" :props="props">
-                {{ props.row.winlose }}
+                {{ moneyFormat(props.row.winlose) }}
               </q-td>
               <q-td key="winrate_count" :props="props">
                 {{ props.row.winrate_count }}
@@ -92,8 +92,6 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { CURRENCY_TYPE, SETTLEMENT_TYPE } from "@/utils/constants"
-  import { useDialog } from "src/hook/useDialog"
-  const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
   const router = useRouter()
   const isLoading = ref(false)
@@ -103,11 +101,14 @@
     usePagination: true,
     useDatePicker: true,
     useDateType: true,
-    useTransactionNumber: true
+    useCurrency: true,
+    useBetNumber: true,
+    useProduct: true,
+    useProductType: true
   })
 
+  const { moneyFormat } = useCommon()
   const { search, tableData, totalSize, tableTotal } = useSearch(getMemberBettingReport)
-  console.log(tableTotal, "tableTotal")
 
   const { genTimeFormat } = useCommon()
 
@@ -170,21 +171,27 @@
       label: t("table_header.bet_amount"),
       field: "bet_amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "total_bet_amount"
     },
     {
       name: "validate_bet",
       label: t("table_header.validate_bet"),
       field: "validate_bet",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "total_validate_bet"
     },
     {
       name: "winlose",
       label: t("table_header.winlose"),
       field: "winlose",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "total_winlose"
     },
     {
       name: "winrate_count",
@@ -200,7 +207,7 @@
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_entry_exit"
+      totalColumn: "total_bonus"
     },
     {
       name: "detail",

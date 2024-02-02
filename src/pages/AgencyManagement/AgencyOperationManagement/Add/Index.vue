@@ -17,7 +17,7 @@
           <Step3Comp />
         </template>
         <template #step4>
-          <Step4Comp />
+          <DoneComp :success-func="SuccessFunc" />
         </template>
       </StepperComp>
     </q-card-section>
@@ -25,6 +25,7 @@
 </template>
 
 <script lang="ts" setup>
+  import { useRouter } from "vue-router"
   import { onMounted, computed } from "vue"
   import { usePromotionStore } from "@/stores"
   import { EVENT_TYPE } from "@/utils/constants"
@@ -33,8 +34,8 @@
   import Step1Comp from "./Step1.vue"
   import Step2Comp from "./Step2.vue"
   import Step3Comp from "./Step3.vue"
-  import Step4Comp from "./Step4.vue"
-
+  import DoneComp from "@/components/stepper/Done.vue"
+  const router = useRouter()
   const store = usePromotionStore()
 
   // computed 區分event type
@@ -43,7 +44,7 @@
     if (EVENT_TYPE.Enums.DepositBonus) {
       return [
         "step_label.add_agent",
-        "step_label.currency_deposit_method",
+        "step_label.available_currencies",
         "step_label.product_setting",
         "step_label.finish"
       ]
@@ -68,6 +69,12 @@
   onMounted(() => {
     store.initAddPormotionItem()
   })
+
+  function SuccessFunc() {
+    router.push({
+      name: "AgencyOperationManagementList"
+    })
+  }
 </script>
 
 <style lang="scss" scoped>

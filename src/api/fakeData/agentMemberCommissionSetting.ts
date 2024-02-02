@@ -370,17 +370,76 @@ export const AgentRelationshipSettingList: Response.GetAgentRelationshipChainSet
   {
     id: 1,
     senior_member: "",
-    member_account: "Jack001"
+    member_account: "Jack001",
+    member_level: 1,
+    member_count: 10
   },
   {
     id: 2,
     senior_member: "",
-    member_account: "mick01"
+    member_account: "mick01",
+    member_level: 2,
+    member_count: 10
   },
   {
     id: 3,
     senior_member: "",
-    member_account: "andy001"
+    member_account: "andy001",
+    member_level: 3,
+    member_count: 10
+  }
+]
+export const AgentRelationshipSettingListDetail: Response.GetAgentRelationshipChainSettingDetail = [
+  {
+    id: 1,
+    member_list: [
+      {
+        account: "Eric",
+        senior_member: "Raiden"
+      },
+      {
+        account: "Blues",
+        senior_member: "Raiden"
+      },
+      {
+        account: "Jack",
+        senior_member: "Raiden"
+      }
+    ]
+  },
+  {
+    id: 2,
+    member_list: [
+      {
+        account: "Eric",
+        senior_member: "Raiden"
+      },
+      {
+        account: "Blues",
+        senior_member: "Raiden"
+      },
+      {
+        account: "Jack",
+        senior_member: "Raiden"
+      }
+    ]
+  },
+  {
+    id: 3,
+    member_list: [
+      {
+        account: "Eric",
+        senior_member: "Raiden"
+      },
+      {
+        account: "Blues",
+        senior_member: "Raiden"
+      },
+      {
+        account: "Jack",
+        senior_member: "Raiden"
+      }
+    ]
   }
 ]
 

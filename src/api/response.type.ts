@@ -317,17 +317,32 @@ export type productBetReportItem = {
   id: number
   product: string
   currency: string
-  bet_people_count: string
-  order_amount: string
-  jackpot_amount: string
-  bet_amount: string
-  valid_bet_amount: string
-  winlose_amount: string
+  bet_people_count: number
+  order_amount: number
+  jackpot_amount: number
+  bet_amount: number
+  valid_bet_amount: number
+  winlose_amount: number
   winrate_count: string
-  event_amount: string
+  event_amount: number
 }
 
 export type GetProductBetReportList = productBetReportItem[]
+
+export type productBetReportDetailItem = {
+  account: string
+  agent_name: string
+  bet_people_count: number
+  order_amount: number
+  jackpot_amount: number
+  bet_amount: number
+  valid_bet_amount: number
+  winlose_amount: number
+  winrate_count: string
+  event_amount: number
+}
+
+export type GetProductBetReportDetail = productBetReportDetailItem[]
 
 export type masterAgentBetReportItem = {
   id: number
@@ -754,8 +769,8 @@ export type memberTransactionReportItem = {
   id: number
   deposit_and_withdrawal_number: string
   application_time: number
-  currency: number
-  motion: string
+  currency: string
+  motion: number
   payment_provider: string
   fund_method: number
   withdrawal_amounts: string
@@ -775,7 +790,7 @@ export type memberBettingReportItem = {
   bet_date: number
   settlement_date: number
   status: number
-  currency: number
+  currency: string
   product: string
   game: string
   bet_amount: number
@@ -902,9 +917,18 @@ export type AgentRelationshipSettingItem = {
   id: number
   senior_member: string
   member_account: string
+  member_level: number
+  member_count: number
 }
 
 export type GetAgentRelationshipChainSetting = AgentRelationshipSettingItem[]
+
+export type AgentRelationshipSettingDetailItem = {
+  id: number
+  member_list: object[]
+}
+
+export type GetAgentRelationshipChainSettingDetail = AgentRelationshipSettingDetailItem[]
 
 export type AgentMemberCommissionReportItem = {
   id: number
@@ -935,3 +959,34 @@ export type AgentMemberCommissionReportDetailItem = {
 }
 
 export type GetAgentMemberCommissionReportDetail = AgentMemberCommissionReportDetailItem[]
+
+export type AgencyManagementAddInfoItem = {
+  id: number
+  agent_id: string
+  agency_account_number: string
+  password: string
+  agent_name: string
+  contact_person: string
+  phone: string
+  email: string
+  remark: string
+  enable_or_disable: number
+  verify_binding: number
+  status: number
+}
+
+export type GetAgencyManagementAddInfo = AgencyManagementAddInfoItem[]
+
+export type GeneralAgencyManagementAddInfoItem = {
+  id: number
+  agent_id: string
+  agency_account_number: string
+  password: string
+  agent_name: string
+  contact_person: string
+  phone: string
+  email: string
+  remark: string
+}
+
+export type GetGeneralAgencyManagementAddInfo = GeneralAgencyManagementAddInfoItem[]

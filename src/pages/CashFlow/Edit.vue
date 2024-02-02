@@ -14,7 +14,7 @@
               <q-input v-model="form.payer_name" outlined readonly stack-label :label="$t('table_header.payer_name')" />
             </div>
             <q-card-section class="text-black q-pa-sm">
-              <div class="q-ml-md q-mt-md">{{ $t("query_params.status") }}</div>
+              <div class="q-ml-md q-mt-md">{{ $t("query_params.services") }}</div>
               <q-card class="col-3 q-ml-md q-mt-md bg-transparent">
                 <q-card-actions align="left">
                   <q-toggle
@@ -33,6 +33,7 @@
           </div>
         </q-card-section>
         <q-card-section>
+          <div class="q-ml-md q-mt-md">{{ $t("query_params.services") }}</div>
           <div class="row q-col-gutter-md">
             <div class="col-12">
               <q-list bordered class="bg-white no-shadow text-black flex no-border">
@@ -49,6 +50,7 @@
           </div>
         </q-card-section>
         <q-card-section>
+          <div class="q-ml-md q-mt-md">{{ $t("query_params.fund_method") }}</div>
           <div class="row q-col-gutter-md">
             <div class="col-12">
               <q-list bordered class="bg-white no-shadow text-black flex no-border">
@@ -68,7 +70,7 @@
           <div class="text-h6 text-bold">{{ $t("common.currency_and_limit_settings") }}</div>
         </q-card-section>
         <q-card-section class="q-pt-xs">
-          <div class="row q-mb-md">
+          <div class="row q-col-gutter-md q-pt-md q-mb-md">
             <div class="col-4">
               <q-input
                 v-model="form.supported_currencies"
@@ -80,14 +82,16 @@
             </div>
           </div>
           <div class="row q-col-gutter-md">
-            <div class="col-2">
+            <div class="col-4">
               <q-input v-model="form.deposit_limit" outlined readonly stack-label :label="$t('common.deposit_limit')" />
             </div>
-            <div class="col-1 row items-center justify-center">~</div>
-            <div class="col-2">
+            <div class="row items-center justify-center">~</div>
+            <div class="col-4">
               <q-input v-model="form.deposit_limit" outlined readonly stack-label :label="$t('common.deposit_limit')" />
             </div>
-            <div class="col-2">
+          </div>
+          <div class="row q-col-gutter-md q-pt-md">
+            <div class="col-4">
               <q-input
                 v-model="form.withdrawal_limit"
                 outlined
@@ -96,8 +100,8 @@
                 :label="$t('common.withdrawal_limit')"
               />
             </div>
-            <div class="col-1 row items-center justify-center">~</div>
-            <div class="col-2">
+            <div class="row items-center justify-center">~</div>
+            <div class="col-4">
               <q-input
                 v-model="form.withdrawal_limit"
                 outlined
@@ -147,8 +151,7 @@
   import { useI18n } from "vue-i18n"
 
   import { useSearch } from "@/hook/useSearch"
-  import { getMemberDetail } from "@/api/member"
-  import { GENDER } from "@/utils/constants"
+  import { getSingleCashFlowList } from "@/api/cashFlow"
 
   import type { cashFlowItem } from "@/api/response.type"
 
@@ -274,7 +277,7 @@
       todo_desc: "Task Item 7 Desc"
     }
   ])
-  const { search, spinShow, isSuccess, tableData } = useSearch(getMemberDetail)
+  const { search, spinShow, isSuccess, tableData } = useSearch(getSingleCashFlowList)
 
   onMounted(() => {
     const id = route.params.id as string

@@ -31,7 +31,113 @@
                 :options="settlementCycleList"
                 :disable="!allowEdit"
                 :inline="$q.platform.is.mobile"
-              />
+              >
+                <!-- 日結算 -->
+                <template v-slot:label-0="opt">
+                  <div class="row items-center" style="min-width: 15rem">
+                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
+                    <div class="col q-ml-xl">00:00 - 23:59</div>
+                  </div>
+                </template>
+
+                <!-- 週結算 -->
+                <template v-slot:label-1="opt">
+                  <div class="row items-center text-left" style="min-width: 15rem">
+                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
+                    <div class="col row items-center q-ml-xl">
+                      {{ $t("common.every_week") }}
+                      <q-select
+                        v-model="cycleSettings.week"
+                        :options="dropdownData.weeks"
+                        outlined
+                        dense
+                        emit-value
+                        map-options
+                        color="primary"
+                        class="q-ml-sm"
+                      >
+                        <template #selected>
+                          {{
+                            dropdownData.weeks.filter((item) => item.value === cycleSettings.week)[0]
+                              ? $t(dropdownData.weeks.filter((item) => item.value === cycleSettings.week)[0].label)
+                              : $t("common.unknow")
+                          }}
+                        </template>
+                        <template #option="{ itemProps, opt, selected, toggleOption }">
+                          <q-item v-bind="itemProps">
+                            <q-item-section>
+                              <q-item-label>{{ $t(opt.label) }}</q-item-label>
+                            </q-item-section>
+                          </q-item>
+                        </template>
+                      </q-select>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- 月結算 -->
+                <template v-slot:label-2="opt">
+                  <div class="row items-center text-left" style="min-width: 15rem">
+                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
+                    <div class="col row items-center q-ml-xl">
+                      {{ $t("common.every_month") }}
+                      <q-select
+                        v-model="cycleSettings.month"
+                        :options="dropdownData.months"
+                        outlined
+                        dense
+                        emit-value
+                        map-options
+                        color="primary"
+                        class="q-mx-sm"
+                      />
+                      {{ $t("common.day") }}
+                    </div>
+                  </div>
+                </template>
+
+                <!-- 季結算 -->
+                <template v-slot:label-3="opt">
+                  <div class="row items-center text-left" style="min-width: 15rem">
+                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
+                    <div class="col row items-center q-ml-xl">
+                      {{ $t("common.every_season_tip") }}
+                      <q-select
+                        v-model="cycleSettings.season"
+                        :options="dropdownData.months"
+                        outlined
+                        dense
+                        emit-value
+                        map-options
+                        color="primary"
+                        class="q-mx-sm"
+                      />
+                      {{ $t("common.day") }}
+                    </div>
+                  </div>
+                </template>
+
+                <!-- 半年結算 -->
+                <template v-slot:label-4="opt">
+                  <div class="row items-center text-left" style="min-width: 15rem">
+                    <div class="text-weight-bold">{{ opt.label }}</div>
+                    <div class="col row items-center q-ml-xl">
+                      {{ $t("common.every_half_tip") }}
+                      <q-select
+                        v-model="cycleSettings.halfYear"
+                        :options="dropdownData.months"
+                        outlined
+                        dense
+                        emit-value
+                        map-options
+                        color="primary"
+                        class="q-mx-sm"
+                      />
+                      {{ $t("common.day") }}
+                    </div>
+                  </div>
+                </template>
+              </q-option-group>
             </div>
           </div>
 
@@ -606,6 +712,19 @@
       }))
   )
 
+  const cycleSettings = reactive({
+    week: 0,
+    month: 0,
+    season: 0,
+    halfYear: 0
+  })
+
+  const { genWeeks, genMonths } = useCommon()
+  const dropdownData = reactive({
+    weeks: genWeeks(),
+    months: genMonths()
+  })
+
   function addRatio(num: number) {
     levelSettings.ratio = roundTo((levelSettings.ratio += num), 2)
   }
@@ -649,6 +768,11 @@
   onMounted(async () => {
     console.log("on settings")
     await search()
+
+    cycleSettings.week = dropdownData.weeks[0].value
+    cycleSettings.month = dropdownData.months[0].value
+    cycleSettings.season = dropdownData.months[0].value
+    cycleSettings.halfYear = dropdownData.months[0].value
   })
 
   /**

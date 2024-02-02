@@ -12,6 +12,18 @@ export function useImage() {
         return new URL(`../assets/images/common/icon-card-yesterday-bet.svg`, import.meta.url).href
       case STATISTICS.Enums.YesterdayWinloss:
         return new URL(`../assets/images/common/icon-card-yesterday-profit-and-loss.svg`, import.meta.url).href
+      case STATISTICS.Enums.TodayViewer:
+        return new URL(`../assets/images/common/icon-viewer.svg`, import.meta.url).href
+      case STATISTICS.Enums.TodayLogin:
+        return new URL(`../assets/images/common/icon-people-logged-in.svg`, import.meta.url).href
+      case STATISTICS.Enums.TodayBettingNumber:
+        return new URL(`../assets/images/common/card_Number of bettors.svg`, import.meta.url).href
+      case STATISTICS.Enums.TodayDeposit:
+        return new URL(`../assets/images/common/card_deposit.svg`, import.meta.url).href
+      case STATISTICS.Enums.TodayWithdraw:
+        return new URL(`../assets/images/common/card_dispensing.svg`, import.meta.url).href
+      case STATISTICS.Enums.TodayWinlose:
+        return new URL(`../assets/images/common/card_Profit and loss.svg`, import.meta.url).href
       default:
         return ""
     }
@@ -34,10 +46,13 @@ export function useImage() {
 
   const successIcon = () => new URL(`../assets/images/common/success.png`, import.meta.url).href
 
+  const promotionEventBanner = () => new URL(`../assets/images/common/promotion-event-banner.png`, import.meta.url).href
+
   return {
     statisticsImg,
     logoImg,
     loginLogoImg,
-    successIcon
+    successIcon,
+    promotionEventBanner
   }
 }

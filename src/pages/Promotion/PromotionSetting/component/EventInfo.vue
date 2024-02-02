@@ -27,12 +27,15 @@
     <q-card-section v-if="!!slots['title']">
       <slot name="title"></slot>
     </q-card-section>
-    <q-separator class="q-my-md" />
+    <q-card-section>
+      <q-separator />
+    </q-card-section>
+
     <!-- 前端資訊tabs -->
     <q-card-section class="q-pb-xs">
       <div class="row tab-container">
         <div class="col-6">
-          <q-tabs v-model="selectTab">
+          <q-tabs v-model="selectTab" class="justify-start">
             <q-tab v-for="item in languageTabs" :key="item" :name="item" :label="$t(`common.${item}`)" />
           </q-tabs>
         </div>
@@ -57,18 +60,20 @@
         </div>
       </div>
       <q-tab-panels v-model="selectTab" animated class="q-mt-md">
-        <q-tab-panel v-for="item in languageTabs" :name="item">
+        <q-tab-panel v-for="item in languageTabs" :name="item" class="q-px-none">
           <div class="row q-col-gutter-xl">
             <div class="col-6">
               <div>{{ $t("query_params.event_name") }}</div>
               <q-input v-model="form.event_info[item].event_name" square borderless class="edit-input" />
+              <div class="q-mt-lg q-mb-xs">{{ $t("edit_form.promotion_event_banner") }}</div>
               <div class="row no-wrap">
-                <div class="q-pt-xs preview-image col-9">
-                  <img :src="form.event_info[item].img_url" alt="" />
+                <div class="q-pt-xs preview-image col-9" @click="selectFile">
+                  <img v-if="form.event_info[item].img_url" :src="form.event_info[item].img_url" alt="" />
+                  <img v-else :src="promotionEventBanner()" alt="" />
                 </div>
                 <div class="col-3">
                   <div class="column justify-end q-pl-md fit">
-                    <q-btn color="primary" @click="selectFile">{{ $t("btn.preview") }}</q-btn>
+                    <!-- <q-btn color="primary" @click="selectFile">{{ $t("btn.preview") }}</q-btn> -->
                     <q-btn class="q-mt-xs" color="red-5" @click="deleteFile">{{ $t("common.delete") }}</q-btn>
                   </div>
                 </div>
@@ -85,7 +90,9 @@
       </q-tab-panels>
       <q-file ref="imgFileRef" v-model="imgFile" style="display: none" @update:model-value="handleImgUpload()" />
     </q-card-section>
-    <q-separator class="q-my-md" />
+    <q-card-section>
+      <q-separator />
+    </q-card-section>
     <!-- 活動資訊 -->
     <q-card-section class="q-pt-s">
       <div class="row q-col-gutter-md">
@@ -213,6 +220,7 @@
   import { useLanguageStore } from "src/stores/languageStore"
   import { useI18n } from "vue-i18n"
   import { useQuasar, QFile } from "quasar"
+  import { useImage } from "@/hook/useImage"
   import type { generalPromotionListItem, I18nTab } from "@/api/response.type"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { EVENT_TYPE, FRONT_END_REWARD_TYPE, PROMO_TIME } from "@/utils/constants"
@@ -280,7 +288,7 @@
     const fromLanguage = selectTab.value
     const toLanguage = applyLanguage.value
     if (fromLanguage !== toLanguage) {
-      form.value.event_info[toLanguage] = form.value.event_info[fromLanguage]
+      form.value.event_info[toLanguage] = { ...form.value.event_info[fromLanguage] }
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -290,6 +298,7 @@
     }
   }
   // 上傳圖片
+  const { promotionEventBanner } = useImage()
   const imgFileRef = ref() as Ref<QFile>
   const imgFile = ref<File>()
   const selectFile = () => {
@@ -373,7 +382,10 @@
 <style lang="scss" scoped>
   @import "../../../../css/_variable.sass";
   .tab-container {
-    border-bottom: 1px solid #999;
+    border-bottom: 0.0313rem solid #999;
+    ::v-deep(.q-tabs__content) {
+      justify-content: flex-start;
+    }
     .q-tab--active {
       color: $mainColor;
     }
@@ -382,14 +394,17 @@
     background-color: transparent !important;
   }
   .edit-input {
-    border: 1px solid #666;
-    border-radius: 5px;
-    padding: 1px 10px;
+    border: 0.0625rem solid #c2c2ca;
+    border-radius: 0.25rem;
+    padding: 0.0313rem 0.625rem;
   }
   .preview-image {
-    margin-top: 10px;
-    height: 150px;
+    aspect-ratio: 236/132;
     overflow: auto;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    cursor: pointer;
     img {
       width: 100%;
       height: auto;
@@ -399,14 +414,15 @@
     background-color: transparent !important;
   }
   .audit-multiple-container {
-    border: 1px solid #999;
+    border: 0.0625rem solid #999;
     .q-btn {
-      height: 40px;
+      height: 1.25rem;
       background-color: #f3f4ff;
+      font-size: 0.625rem;
     }
     .audit-multiple {
-      border-left: 1px solid #999;
-      border-right: 1px solid #999;
+      border-left: 0.0625rem solid #999;
+      border-right: 0.0625rem solid #999;
       ::v-deep(input.q-field__input) {
         text-align: center;
       }
