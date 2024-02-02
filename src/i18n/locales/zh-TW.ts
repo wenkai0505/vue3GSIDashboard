@@ -193,7 +193,10 @@ export default {
     "offline": "下線",
     "distribute_detail": "有阻擋標籤的會員不會派發",
     "add_payment": "新增支付",
-    "show_member_account": "檢視會員帳號"
+    "show_member_account": "檢視會員帳號",
+    "please_confirm_your_password": "請確認密碼",
+    "please_enter_agency_account_number": "請輸入代理帳號",
+    "please_enter_contact_person": "請輸入聯絡人"
   },
   "pagination": {
     "page": "頁",

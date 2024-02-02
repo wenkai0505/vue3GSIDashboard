@@ -193,7 +193,10 @@ export default {
     "offline": "Offline",
     "distribute_detail": "Members with blocking tags will not be distributed",
     "add_payment": "Add Payment",
-    "show_member_account": "View member account"
+    "show_member_account": "View member account",
+    "please_confirm_your_password": "Please Confirm Your Password",
+    "please_enter_agency_account_number": "Please Enter Agency Account Number",
+    "please_enter_contact_person": "Please Enter Contact Person"
   },
   "pagination": {
     "page": "Page",

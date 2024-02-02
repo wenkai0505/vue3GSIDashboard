@@ -32,7 +32,7 @@
                 {{ props.row.contact_person }}
               </q-td>
               <q-td key="created_on" :props="props">
-                {{ props.row.created_on }}
+                {{ genTimeFormat(props.row.created_on) }}
               </q-td>
               <!-- <q-td key="frontend_URL" :props="props">
                 <q-btn flat fab-mini color="blue">
@@ -81,11 +81,8 @@
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
-
-  import { SORT_BY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "@/hook/useDialog"
   import { useRouter } from "vue-router"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getAgencyManagementList } from "@/api/agencyManagement"

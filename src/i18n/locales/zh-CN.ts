@@ -193,7 +193,10 @@ export default {
     "offline": "下线",
     "distribute_detail": "有阻挡标签的会员不会派发",
     "add_payment": "新增支付",
-    "show_member_account": "检视会员帐号"
+    "show_member_account": "检视会员帐号",
+    "please_confirm_your_password": "请确认密码",
+    "please_enter_agency_account_number": "请输入代理账号",
+    "please_enter_contact_person": "请输入联络人"
   },
   "pagination": {
     "page": "页",

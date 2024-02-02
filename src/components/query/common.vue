@@ -891,6 +891,20 @@
                 rounded
               />
             </div>
+            <!-- 注單編號 -->
+            <div v-if="configs.useBetNumber" :class="initialEveryColumnClass">
+              <q-input
+                v-model.trim="queryForm.bet_number"
+                type="text"
+                class="queryInput"
+                borderless
+                clearable
+                dense
+                :label="$t('table_header.bet_number')"
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
             <!-- 重設 -->
             <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
@@ -1167,6 +1181,9 @@
 
     /** 是否啟用「帳號」 */
     useAccount?: boolean
+
+    /** 是否啟用「注單編號」 */
+    useBetNumber?: boolean
   }
 
   export interface IQueryParams {
@@ -1234,6 +1251,7 @@
     withdrawal_number?: string
     tier_when_withdrawal?: number
     account?: string
+    bet_number?: number
   }
 
   interface IDropdownItem<T> {
@@ -1295,7 +1313,8 @@
     distributionType: undefined,
     distributionStatus: undefined,
     monitoring_type: undefined,
-    account: undefined
+    account: undefined,
+    bet_number: undefined
   })
 
   // 下拉選單資料
