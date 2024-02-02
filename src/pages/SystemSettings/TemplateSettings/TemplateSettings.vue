@@ -88,9 +88,15 @@
   import desktop1 from "@/assets/images/template/desktop1.jpg"
   import desktop2 from "@/assets/images/template/desktop2.jpg"
   import desktop3 from "@/assets/images/template/desktop3.jpg"
+  import desktop4 from "@/assets/images/template/desktop4.jpg"
+  import desktop5 from "@/assets/images/template/desktop5.png"
+  import desktop6 from "@/assets/images/template/desktop6.jpg"
   import mobile1 from "@/assets/images/template/mobile1.jpg"
   import mobile2 from "@/assets/images/template/mobile2.jpg"
   import mobile3 from "@/assets/images/template/mobile3.jpg"
+  import mobile4 from "@/assets/images/template/mobile4.png"
+  import mobile5 from "@/assets/images/template/mobile5.png"
+  import mobile6 from "@/assets/images/template/mobile6.png"
 
   type imageObj = {
     id: number
@@ -129,8 +135,8 @@
     const result = []
     let tempArray = []
     const imageUrlObj = {
-      desktop: [desktop1, desktop2, desktop3],
-      mobile: [mobile1, mobile2, mobile3]
+      desktop: [desktop1, desktop2, desktop3, desktop4, desktop5, desktop6],
+      mobile: [mobile1, mobile2, mobile3, mobile4, mobile5, mobile6]
     }
 
     for (let i = 1; i <= totalPictures; i++) {

@@ -56,6 +56,7 @@ export default {
     "last_week": "上周",
     "this_month": "本月",
     "last_month": "上月",
+    "every_week": "每週",
     "available_to_view": "可查看",
     "not_viewable": "不可查看",
     "editable": "可编辑",
@@ -94,9 +95,10 @@ export default {
     "monthly_detection": "每月偵測",
     "every": "每",
     "minutes": "分鐘",
-    "every_week": "每週",
     "every_month": "每月",
     "day": "日",
+    "every_season_tip": "每 01、04、07、10 月",
+    "every_half_tip": "每 01、07 月",
     "condition_setting": "條件設定",
     "member_profit_reaches": "會員盈利達",
     "deposit_prohibited": "禁止入款",
@@ -191,7 +193,10 @@ export default {
     "offline": "下线",
     "distribute_detail": "有阻挡标签的会员不会派发",
     "add_payment": "新增支付",
-    "show_member_account": "检视会员帐号"
+    "show_member_account": "检视会员帐号",
+    "please_confirm_your_password": "请确认密码",
+    "please_enter_agency_account_number": "请输入代理账号",
+    "please_enter_contact_person": "请输入联络人"
   },
   "pagination": {
     "page": "页",
@@ -272,8 +277,12 @@ export default {
     "commission_report": "佣金报表",
     "system_settings": "系统设定",
     "template_settings": "版型设定",
-    "agency_commission_details": "代理佣金明细",
-    "agency_commission_report": "代理佣金报表"
+    "agency_commission_report": "代理佣金报表",
+    "pc_home": "PC版首页",
+    "mobile_home": "行动版首页",
+    "product_lobby": "产品大厅",
+    "game_lobby": "游戏大厅",
+    "banner_settings": "Banner设置"
   },
   "btn": {
     "query": "筛选",
@@ -322,7 +331,10 @@ export default {
     "details": "明细",
     "tip": "提示",
     "settings": "设置",
-    "distribute_all": "全部派发"
+    "distribute_all": "全部派发",
+    "view_details": "详细资料",
+    "add_banner": "新增Banner",
+    "placement_indication": "版位示意"
   },
   "step_label": {
     "add_level": "新增层级",
@@ -342,7 +354,11 @@ export default {
     "permission_information": "权限资讯",
     "add_agent": "新增代理",
     "commission_ratio_setting": "佣金比例设定",
-    "product_setting": "产品设定"
+    "add_new_general_agent": "新增总代",
+    "product_setting": "产品设定",
+    "available_currencies": "可开币别",
+    "add_new_payment": "新增支付",
+    "currency_limit_deposit_information": "币别及限额、存款资讯"
   },
   "step_tip": {
     "input_level_info": "设定层级基本资料",
@@ -362,7 +378,12 @@ export default {
     "set_commission_settlement_rules": "设定佣金结算规则",
     "set_commission_distribution_rules_1": "设定佣金派发规则1",
     "set_commission_distribution_rules_2": "设定佣金派发规则2",
-    "set_commission_rates_all_products": "设定所有产品佣金比例"
+    "set_commission_rates_all_products": "设定所有产品佣金比例",
+    "general_agent_basic_information_settings": "总代理基本资讯设置",
+    "set_general_agent_currencies": "设定该总代旗下站点可开放的币别",
+    "set_name_setting": "设定名称及服务设定",
+    "set_currency_deposit_information": "设定币别、存款资讯",
+    "set_tags_prohibit_distribution": "设定要禁止派发的标签"
   },
   "step_input_tip": {
     "account": "请输入ID,小写英数4字内",
@@ -440,6 +461,8 @@ export default {
     "account_flow_before_amount": "帐变前金额",
     "account_flow_after_amount": "帐变后金额",
     "recommender": "推荐人",
+    "supplier": "供应商",
+    "betting_count": "投注人数",
     "new_rigister": "新注册",
     "active_player": "活跃玩家",
     "last_login_time": "最近登入",
@@ -685,7 +708,10 @@ export default {
     "commission_amount": "佣金金額",
     "ratio": "比例",
     "dispatch_date": "派發日期",
-    "rebate_level": "返佣等级"
+    "rebate_level": "返佣等级",
+    "senior_member": "上级会员",
+    "number_of_members": "会员数量",
+    "picture_preview": "图片预览"
   },
   "message": {
     "success": "成功",
@@ -714,7 +740,10 @@ export default {
     "today_traffic_ranking": "今日流量排行",
     "today_deposit_ranking": "今日存款排行",
     "today_bet_ranking": "今日投注排行",
-    "today_hot_product": "今日热门产品"
+    "today_hot_product": "今日热门产品",
+    "today_hot_supplier": "今日热门供应商",
+    "today_traffic": "今日流量",
+    "today_deposit_withdraw": "今日存提款"
   },
   "member_tag_type": {
     "deposit": "入款标签",
@@ -747,7 +776,13 @@ export default {
     "today_betting": "今日投注",
     "today_winloss": "今日盈亏",
     "yesterday_betting": "昨日投注",
-    "yesterday_winloss": "昨日盈亏"
+    "yesterday_winloss": "昨日盈亏",
+    "today_viewer": "浏览人数",
+    "today_login": "登入人数",
+    "betting_number": "下注人数",
+    "deposit": "存款",
+    "withdraw": "提款",
+    "winlose": "净出入"
   },
   "settlement_type": {
     "un_settlement": "未结算",
@@ -806,6 +841,7 @@ export default {
     "inherit_settings": "沿用设定",
     "front_end_information": "前端资讯",
     "apply_to_other_languages": "套用到其他语系",
+    "promotion_event_banner": "优惠中心广宣",
     "detailed_description_page": "详细说明页面",
     "show": "显示",
     "do_not_show": "不显示",
@@ -949,42 +985,5 @@ export default {
     "money_transfer": "银行转帐",
     "electronic_wallet": "电子钱包"
   },
-  "service_type": {
-    "deposit_flow": "存款",
-    "withdrawal_flow": "出款",
-    "deposit_and_withdrawal_flow": "存款/出款"
-  },
-  "save_status_type": {
-    "success": "成功",
-    "under_review": "审核中",
-    "fail": "失败",
-    "failed_tag_blocking": "失败-标签阻挡"
-  },
-  "first_deposit_type": {
-    "yes": "是",
-    "no": "否"
-  },
-  "tier_when_depositing": {
-    "bronze_vip": "青铜VIP",
-    "silver_vip": "白银VIP",
-    "gold_vip": "黄金VIP",
-    "platinum_vip": "白金VIP",
-    "diamond_vip": "钻石VIP"
-  },
-  "payer_list": {
-    "bigpayz_internet_banking": "Bigpayz Internet Banking",
-    "a_plus_pay": "A+pay",
-    "help_two_pay": "Help2Pay",
-    "gspay": "GSPAY",
-    "gspay_thb": "GSPAY THB",
-    "tongspay_usdt": "Tongspay USDT"
-  },
-  "operator_list": {
-    "admin": "admin",
-    "jack": "Jack001",
-    "andy": "Andy777",
-    "jones": "Jones555",
-    "kevin": "Kevin666"
-  },
-  "gift_type": {}
+  "service_type": {}
 };

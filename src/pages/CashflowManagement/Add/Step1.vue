@@ -1,7 +1,7 @@
 <template>
   <q-card class="no-shadow bg-transparent add_card">
     <q-card-section>
-      <div class="text-subtitle1 text-bold">{{ $t("edit_form.front_end_information") }}</div>
+      <div class="text-subtitle1 text-bold q-pl-sm">{{ $t("edit_form.front_end_information") }}</div>
     </q-card-section>
     <q-card-section>
       <div class="row">

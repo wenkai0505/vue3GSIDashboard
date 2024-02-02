@@ -56,12 +56,13 @@ export default {
     "last_week": "上周",
     "this_month": "本月",
     "last_month": "上月",
+    "every_week": "每週",
     "available_to_view": "可查看",
     "not_viewable": "不可查看",
     "editable": "可編輯",
     "not_editable": "不可編輯",
     "edit_member_account": "編輯會員帳號",
-    "member_info": "會員訊息",
+    "member_info": " ",
     "account_info": "帳號訊息",
     "edit_account": "編輯帳號",
     "add_permission_level": "新增權限等級",
@@ -94,9 +95,10 @@ export default {
     "monthly_detection": "每月監測",
     "every": "每",
     "minutes": "分鐘",
-    "every_week": "每週",
     "every_month": "每月",
     "day": "日",
+    "every_season_tip": "每 01、04、07、10 月",
+    "every_half_tip": "每 01、07 月",
     "condition_setting": "條件設定",
     "member_profit_reaches": "會員獲利達",
     "deposit_prohibited": "禁止入款",
@@ -191,7 +193,10 @@ export default {
     "offline": "下線",
     "distribute_detail": "有阻擋標籤的會員不會派發",
     "add_payment": "新增支付",
-    "show_member_account": "檢視會員帳號"
+    "show_member_account": "檢視會員帳號",
+    "please_confirm_your_password": "請確認密碼",
+    "please_enter_agency_account_number": "請輸入代理帳號",
+    "please_enter_contact_person": "請輸入聯絡人"
   },
   "pagination": {
     "page": "頁",
@@ -272,8 +277,12 @@ export default {
     "commission_report": "佣金報表",
     "system_settings": "系統設定",
     "template_settings": "版型設定",
-    "agency_commission_details": "代理佣金明細",
-    "agency_commission_report": "代理佣金報表"
+    "agency_commission_report": "代理佣金報表",
+    "pc_home": "PC版首頁",
+    "mobile_home": "行動版首頁",
+    "product_lobby": "產品大廳",
+    "game_lobby": "遊戲大廳",
+    "banner_settings": "Banner設置"
   },
   "btn": {
     "query": "篩選",
@@ -322,7 +331,10 @@ export default {
     "details": "明細",
     "tip": "提示",
     "settings": "設定",
-    "distribute_all": "全部派發"
+    "distribute_all": "全部派發",
+    "view_details": "詳細資料",
+    "add_banner": "新增Banner",
+    "placement_indication": "版位示意"
   },
   "step_label": {
     "add_level": "新增層級",
@@ -342,7 +354,11 @@ export default {
     "permission_information": "權限資訊",
     "add_agent": "新增代理",
     "commission_ratio_setting": "佣金比例設定",
-    "product_setting": "產品設定"
+    "add_new_general_agent": "新增總代",
+    "product_setting": "產品設定",
+    "available_currencies": "可開幣別",
+    "add_new_payment": "新增支付",
+    "currency_limit_deposit_information": "幣別及限額、存款資訊"
   },
   "step_tip": {
     "input_level_info": "設定層級基本資料",
@@ -362,7 +378,12 @@ export default {
     "set_commission_settlement_rules": "設定佣金結算規則",
     "set_commission_distribution_rules_1": "設定佣金派發規則1",
     "set_commission_distribution_rules_2": "設定佣金派發規則2",
-    "set_commission_rates_all_products": "設定所有產品佣金比例"
+    "set_commission_rates_all_products": "設定所有產品佣金比例",
+    "general_agent_basic_information_settings": "總代理基本資訊設置",
+    "set_general_agent_currencies": "設定該總代旗下站點可開放的幣別",
+    "set_name_setting": "設定名稱及服務設定",
+    "set_currency_deposit_information": "設定幣別、存款資訊",
+    "set_tags_prohibit_distribution": "設定要禁止派發的標籤"
   },
   "step_input_tip": {
     "account": "請輸入ID,小寫英數4字內",
@@ -440,6 +461,8 @@ export default {
     "account_flow_before_amount": "帳變前金額",
     "account_flow_after_amount": "帳變後金額",
     "recommender": "推薦人",
+    "supplier": "供應商",
+    "betting_count": "投注人數",
     "new_rigister": "新註冊",
     "active_player": "活躍玩家",
     "last_login_time": "最近登入",
@@ -685,7 +708,10 @@ export default {
     "commission_amount": "佣金金額",
     "ratio": "比例",
     "dispatch_date": "派發日期",
-    "rebate_level": "返佣等級"
+    "rebate_level": "返佣等級",
+    "senior_member": "上級會員",
+    "number_of_members": "會員數量",
+    "picture_preview": "圖片預覽"
   },
   "message": {
     "success": "成功",
@@ -714,7 +740,10 @@ export default {
     "today_traffic_ranking": "今日流量排行",
     "today_deposit_ranking": "今日存款排行",
     "today_bet_ranking": "今日投注排行",
-    "today_hot_product": "今日熱門產品"
+    "today_hot_product": "今日熱門產品",
+    "today_hot_supplier": "今日熱門供應商",
+    "today_traffic": "今日流量",
+    "today_deposit_withdraw": "今日存提款"
   },
   "member_tag_type": {
     "deposit": "入款標籤",
@@ -747,7 +776,13 @@ export default {
     "today_betting": "今日投注",
     "today_winloss": "今日盈虧",
     "yesterday_betting": "昨日投注",
-    "yesterday_winloss": "昨日盈虧"
+    "yesterday_winloss": "昨日盈虧",
+    "today_viewer": "瀏覽人數",
+    "today_login": "登入人數",
+    "betting_number": "下注人數",
+    "deposit": "存款",
+    "withdraw": "提款",
+    "winlose": "淨出入"
   },
   "settlement_type": {
     "un_settlement": "未結算",
@@ -806,6 +841,7 @@ export default {
     "inherit_settings": "沿用設定",
     "front_end_information": "前端資訊",
     "apply_to_other_languages": "套用到其他語系",
+    "promotion_event_banner": "優惠中心廣宣",
     "detailed_description_page": "詳細說明頁面",
     "show": "顯示",
     "do_not_show": "不顯示",
@@ -949,42 +985,5 @@ export default {
     "money_transfer": "銀行轉帳",
     "electronic_wallet": "電子錢包"
   },
-  "service_type": {
-    "deposit_flow": "存款",
-    "withdrawal_flow": "出款",
-    "deposit_and_withdrawal_flow": "存款/出款"
-  },
-  "save_status_type": {
-    "success": "成功",
-    "under_review": "審核中",
-    "fail": "失敗",
-    "failed_tag_blocking": "失敗-標籤阻擋"
-  },
-  "first_deposit_type": {
-    "yes": "是",
-    "no": "否"
-  },
-  "tier_when_depositing": {
-    "bronze_vip": "青銅VIP",
-    "silver_vip": "白銀VIP",
-    "gold_vip": "黃金VIP",
-    "platinum_vip": "白金VIP",
-    "diamond_vip": "鑽石VIP"
-  },
-  "payer_list": {
-    "bigpayz_internet_banking": "Bigpayz Internet Banking",
-    "a_plus_pay": "A+pay",
-    "help_two_pay": "Help2Pay",
-    "gspay": "GSPAY",
-    "gspay_thb": "GSPAY THB",
-    "tongspay_usdt": "Tongspay USDT"
-  },
-  "operator_list": {
-    "admin": "admin",
-    "jack": "Jack001",
-    "andy": "Andy777",
-    "jones": "Jones555",
-    "kevin": "Kevin666"
-  },
-  "gift_type": {}
+  "service_type": {}
 };

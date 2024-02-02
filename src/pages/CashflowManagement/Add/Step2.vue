@@ -6,7 +6,7 @@
     <q-card-section>
       <div class="row q-col-gutter-md">
         <div class="row items-center col-6 p_select">
-          <span class="col-2">{{ $t("edit_form.currency") }}</span>
+          <span>{{ $t("edit_form.currency") }}</span>
           <q-select
             outlined
             v-model="form.currency"
@@ -22,15 +22,16 @@
     <q-card-section>
       <div class="row q-col-gutter-md">
         <div class="row items-center col-6 p_select">
-          <span class="col-2">{{ $t("edit_form.deposit_limit") }}</span>
-          <q-input v-model="form.depositMinAmount" type="number" outlined square />
+          <span>{{ $t("edit_form.deposit_limit") }}</span>
+          <q-input v-model="form.depositMinAmount" type="number" outlined square class="q-ml-md" />
           <span class="q-mx-sm">~</span>
           <q-input v-model="form.depositMaxAmount" type="number" outlined square />
         </div>
         <div class="row items-center col-6 p_select">
           <span>{{ $t("edit_form.withdrawal_limit") }}</span>
-          <q-input v-model="form.withdrawalMinAmount" type="number" outlined />
-          <q-input v-model="form.withdrawalMaxAmount" type="number" outlined style="margin-left: 10px" />
+          <q-input v-model="form.withdrawalMinAmount" type="number" outlined square class="q-ml-md" />
+          <span class="q-mx-sm">~</span>
+          <q-input v-model="form.withdrawalMaxAmount" type="number" outlined square />
         </div>
       </div>
     </q-card-section>
@@ -38,35 +39,42 @@
       <div class="row custom">
         <div class="row items-center col-6 p_select">
           <span>{{ $t("edit_form.audit_ratio") }}</span>
-          <q-input v-model="form.auditRatio" type="number" outlined />
-          <br />
+          <q-input v-model="form.auditRatio" type="number" outlined square class="q-mx-md" />
+          <span>{{ $t("edit_form.multiple") }}</span>
         </div>
-        <div class="row items-center col-6 row p_select">
-          <span>{{ $t("edit_form.management_fees") }}</span>
-          <q-option-group v-model="form.managementMethod" :options="managementMethodOptions" color="primary">
+        <div class="row col-6 row p_select">
+          <span class="q-pt-md q-ml-sm">{{ $t("edit_form.management_fees") }}</span>
+          <q-option-group
+            v-model="form.managementMethod"
+            :options="managementMethodOptions"
+            color="primary"
+            class="q-ml-md"
+          >
             <template v-slot:label-0="opt">
               <div class="row items-center">
-                <span class="custom-span">{{ opt.label }}</span>
+                <span class="custom-span col-3">{{ opt.label }}</span>
                 <q-input
                   v-model="form.managementFees"
                   type="number"
                   outlined
-                  style="margin-left: 10px"
+                  square
                   :disable="form.managementMethod == 1"
+                  class="col-7 q-mx-sm"
                 />
               </div>
             </template>
             <template v-slot:label-1="opt">
               <div class="row items-center" style="margin-top: 10px">
-                <span class="custom-span">{{ opt.label }}</span>
+                <span class="custom-span col-3">{{ opt.label }}</span>
                 <q-input
                   v-model="form.managementRatio"
                   type="number"
                   outlined
-                  style="margin-left: 10px"
+                  square
                   :disable="form.managementMethod == 0"
+                  class="col-7 q-mx-sm"
                 />
-                <span class="custom-font-size">%</span>
+                <span class="custom-font-size q-ml-xs">%</span>
               </div>
             </template>
           </q-option-group>
@@ -77,7 +85,7 @@
       <div class="row">
         <div class="row items-center col-6 p_select">
           <span>{{ $t("edit_form.usdt_rate") }}</span>
-          <q-input v-model="form.usdtRate" type="number" outlined />
+          <q-input v-model="form.usdtRate" type="number" outlined square class="q-ml-md" />
         </div>
       </div>
     </q-card-section>
@@ -86,17 +94,30 @@
     </q-card-section>
     <q-card-section>
       <div class="row">
-        <div class="col-6 p_select">
+        <div class="row items-center col-6 p_select">
           <span>{{ $t("edit_form.branch_name") }}</span>
-          <q-input v-model="form.branchName" :placeholder="t('common.please_enter_content')" outlined />
+          <q-input
+            v-model="form.branchName"
+            :placeholder="t('common.please_enter_content')"
+            outlined
+            square
+            class="q-ml-md col-9"
+          />
         </div>
       </div>
     </q-card-section>
     <q-card-section>
       <div class="row">
-        <div class="col-6 p_select">
+        <div class="row items-center col-6 p_select">
           <span>{{ $t("edit_form.bank_account") }}</span>
-          <q-input v-model="form.bankAccount" type="number" :placeholder="t('common.please_enter_content')" outlined />
+          <q-input
+            v-model="form.bankAccount"
+            type="number"
+            :placeholder="t('common.please_enter_content')"
+            outlined
+            square
+            class="q-ml-md col-9"
+          />
         </div>
       </div>
     </q-card-section>
@@ -114,9 +135,6 @@
     <q-card-section>
       <span>{{ $t("edit_form.remark") }}</span>
       <q-input v-model="form.remark" type="textarea" :placeholder="t('common.please_enter_content')" outlined />
-    </q-card-section>
-    <q-card-section>
-      <div class="text-h6 text-bold">{{ $t("common.block_send_tag") }}</div>
     </q-card-section>
     <q-card-section align="center" class="q-mt-xl">
       <q-btn color="main-color" class="q-px-xl" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>

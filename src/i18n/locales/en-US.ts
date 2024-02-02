@@ -56,6 +56,7 @@ export default {
     "last_week": "Last Week",
     "this_month": "This Month",
     "last_month": "Last Month",
+    "every_week": "Every Week",
     "available_to_view": "Available To View",
     "not_viewable": "Not Viewable",
     "editable": "Editable",
@@ -94,9 +95,10 @@ export default {
     "monthly_detection": "Monthly Detection",
     "every": "Every",
     "minutes": "Minutes",
-    "every_week": "Every Week",
     "every_month": "Every Month",
     "day": "Day",
+    "every_season_tip": "Every Jan、Apr、Jul and Oct",
+    "every_half_tip": "Every Jan and Jul",
     "condition_setting": "Condition Setting",
     "member_profit_reaches": "Member Profit Reaches",
     "deposit_prohibited": "Deposit Prohibited",
@@ -191,7 +193,10 @@ export default {
     "offline": "Offline",
     "distribute_detail": "Members with blocking tags will not be distributed",
     "add_payment": "Add Payment",
-    "show_member_account": "View member account"
+    "show_member_account": "View member account",
+    "please_confirm_your_password": "Please Confirm Your Password",
+    "please_enter_agency_account_number": "Please Enter Agency Account Number",
+    "please_enter_contact_person": "Please Enter Contact Person"
   },
   "pagination": {
     "page": "Page",
@@ -272,8 +277,12 @@ export default {
     "commission_report": "Commission Report",
     "system_settings": "System Settings",
     "template_settings": "Template Settings",
-    "agency_commission_details": "Agency Commission Details",
-    "agency_commission_report": "Agency Commission Report"
+    "agency_commission_report": "Agency Commission Report",
+    "pc_home": "PC Home",
+    "mobile_home": "Mobile Home",
+    "product_lobby": "Product Lobby",
+    "game_lobby": "Game Lobby",
+    "banner_settings": "Banner Settings"
   },
   "btn": {
     "query": "params",
@@ -322,7 +331,10 @@ export default {
     "details": "Details",
     "tip": "Tip",
     "settings": "Settings",
-    "distribute_all": "Distribute All"
+    "distribute_all": "Distribute All",
+    "view_details": "Details",
+    "add_banner": "Add Banner",
+    "placement_indication": "Placemement Indication"
   },
   "step_label": {
     "add_level": "Add level",
@@ -342,7 +354,11 @@ export default {
     "permission_information": "Permission Information",
     "add_agent": "Add agent",
     "commission_ratio_setting": "Commission ratio setting",
-    "product_setting": "Product setting"
+    "add_new_general_agent": "Add new general agent",
+    "product_setting": "Product setting",
+    "available_currencies": "Available currencies",
+    "add_new_payment": "Add new payment",
+    "currency_limit_deposit_information": "Currency and limit, deposit information"
   },
   "step_tip": {
     "input_level_info": "Set basic level information",
@@ -362,7 +378,12 @@ export default {
     "set_commission_settlement_rules": "Set commission settlement rules",
     "set_commission_distribution_rules_1": "Set commission distribution rules 1",
     "set_commission_distribution_rules_2": "Set commission distribution rules 2",
-    "set_commission_rates_all_products": "Set commission rates for all products"
+    "set_commission_rates_all_products": "Set commission rates for all products",
+    "general_agent_basic_information_settings": "General Agent Basic Information Settings",
+    "set_general_agent_currencies": "Set The Currencies That Can Be Opened By The General Agent's Sites",
+    "set_name_setting": "Set name and service settings",
+    "set_currency_deposit_information": "Set currency and deposit information",
+    "set_tags_prohibit_distribution": "Set tags to prohibit distribution"
   },
   "step_input_tip": {
     "account": "Please enter your ID, within 4 characters in lowercase letters",
@@ -440,6 +461,8 @@ export default {
     "account_flow_before_amount": "Account Flow Before Amount",
     "account_flow_after_amount": "Account Flow After Amount",
     "recommender": "recommender",
+    "supplier": "Supplier",
+    "betting_count": "Number of bettors",
     "new_rigister": "New Rigister",
     "active_player": "Active Player",
     "last_login_time": "Recently logged in",
@@ -685,7 +708,10 @@ export default {
     "commission_amount": "Commission Amount",
     "ratio": "Ratio",
     "dispatch_date": "Dispatch date",
-    "rebate_level": "Rebate Level"
+    "rebate_level": "Rebate Level",
+    "senior_member": "Senior Member",
+    "number_of_members": "Number Of Members",
+    "picture_preview": "Picture Preview"
   },
   "message": {
     "success": "Success",
@@ -714,7 +740,10 @@ export default {
     "today_traffic_ranking": "Today Traffic Ranking",
     "today_deposit_ranking": "Today Deposit Ranking",
     "today_bet_ranking": "Today Bet Ranking",
-    "today_hot_product": "Today Hot Product"
+    "today_hot_product": "Today Hot Product",
+    "today_hot_supplier": "Today Hot Suppliers",
+    "today_traffic": "Today's traffic",
+    "today_deposit_withdraw": "Today's deposit and withdraw"
   },
   "member_tag_type": {
     "deposit": "deposit tag",
@@ -747,7 +776,13 @@ export default {
     "today_betting": "Betting today",
     "today_winloss": "Win/loss today",
     "yesterday_betting": "Yesterday's betting",
-    "yesterday_winloss": "Yesterday's win/loss"
+    "yesterday_winloss": "Yesterday's win/loss",
+    "today_viewer": "Number of visitors",
+    "today_login": "Number of logged in",
+    "betting_number": "Number of bettors",
+    "deposit": "Deposit",
+    "withdraw": "Withdraw",
+    "winlose": "Net entry and exit"
   },
   "settlement_type": {
     "un_settlement": "Un Settlement",
@@ -806,6 +841,7 @@ export default {
     "inherit_settings": "Inherit Settings",
     "front_end_information": "Front End Information",
     "apply_to_other_languages": "Apply To Other Languages",
+    "promotion_event_banner": "Discount Center Publicity",
     "detailed_description_page": "Detailed Description Page",
     "show": "Show",
     "do_not_show": "Do Not Show",
@@ -949,42 +985,5 @@ export default {
     "money_transfer": "Money Transfer",
     "electronic_wallet": "Electronic Wallet"
   },
-  "service_type": {
-    "deposit_flow": "Deposit Flow",
-    "withdrawal_flow": "Withdrawal Flow",
-    "deposit_and_withdrawal_flow": "Deposit And Withdrawal Flow"
-  },
-  "save_status_type": {
-    "success": "Success",
-    "under_review": "Under Review",
-    "fail": "Fail",
-    "failed_tag_blocking": "Failed  Tag Blocking"
-  },
-  "first_deposit_type": {
-    "yes": "Y",
-    "no": "N"
-  },
-  "tier_when_depositing": {
-    "bronze_vip": "Bronze VIP",
-    "silver_vip": "Silver VIP",
-    "gold_vip": "Gold VIP",
-    "platinum_vip": "Platinum VIP",
-    "diamond_vip": "Diamond VIP"
-  },
-  "payer_list": {
-    "bigpayz_internet_banking": "Bigpayz Internet Banking",
-    "a_plus_pay": "A+pay",
-    "help_two_pay": "Help2Pay",
-    "gspay": "GSPAY",
-    "gspay_thb": "GSPAY THB",
-    "tongspay_usdt": "Tongspay USDT"
-  },
-  "operator_list": {
-    "admin": "admin",
-    "jack": "Jack001",
-    "andy": "Andy777",
-    "jones": "Jones555",
-    "kevin": "Kevin666"
-  },
-  "gift_type": {}
+  "service_type": {}
 };

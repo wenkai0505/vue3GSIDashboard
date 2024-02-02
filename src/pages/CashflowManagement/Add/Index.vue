@@ -38,12 +38,18 @@
   const router = useRouter()
 
   // 步驟標頭
-  const stepLabelsI18nKey = ["step_label.add_new_member", "step_label.member_tag", "step_label.finish"]
+  const stepLabelsI18nKey = [
+    "step_label.add_new_payment",
+    "step_label.currency_limit_deposit_information",
+    "table_header.block_tags_num",
+    "step_label.finish"
+  ]
 
   // 步驟概述
   const stepTipsI18nKey = [
-    "step_tip.member_information_settings",
-    "step_tip.check_the_membership_tab",
+    "step_tip.set_name_setting",
+    "step_tip.set_currency_deposit_information",
+    "step_tip.set_tags_prohibit_distribution",
     "step_tip.added_successfully"
   ]
 
