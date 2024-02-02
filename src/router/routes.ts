@@ -1004,8 +1004,7 @@ export const routes = [
                 path: "AddCashflowManagement",
                 name: "CashflowManagementListAdd",
                 components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/CashflowManagement/Add.vue")
+                  default: () => import("pages/CashflowManagement/Add/Index.vue")
                 },
                 meta: {}
               }

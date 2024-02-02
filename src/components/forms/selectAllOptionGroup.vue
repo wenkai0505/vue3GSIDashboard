@@ -39,7 +39,7 @@
           :val="item.value"
           :disable="readOnly"
           :class="{ 'button-style': itemButtonStyle }"
-          class="q-mr-md"
+          class="q-mr-xl"
         />
       </div>
     </div>
