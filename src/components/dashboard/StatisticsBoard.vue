@@ -10,7 +10,7 @@
           <span v-number-animation>
             {{ moneyFormat(datas.quota) }}
           </span>
-          <q-space />
+          <q-space style="min-width: 1.25rem" />
           <div class="q-px-xs percentageWrapper">
             {{ datas.percentage >= 0 ? "+" : "" }}
             <span v-number-animation>{{ moneyFormat(datas.percentage) }}</span>

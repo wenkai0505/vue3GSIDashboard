@@ -2,7 +2,7 @@
   <q-card class="no-shadow bg-transparent memberLevelSettingsWrapper">
     <q-card-section align="center" style="max-width: 32.5rem" class="q-mx-auto">
       <div class="text-bold q-mb-md text-left">*{{ $t("table_header.level_name") }}</div>
-      <div class="row q-col-gutter-md">
+      <div class="col-12 row q-col-gutter-md">
         <div class="col-12 col-sm languageTabsWrapper">
           <q-tabs
             v-model="language.current"
@@ -10,6 +10,7 @@
             class="bg-transparent text-grey-8"
             active-color="main-color"
             content-class="languageTab"
+            outside-arrows
           >
             <q-tab
               v-for="(lang, key) in language.list"
