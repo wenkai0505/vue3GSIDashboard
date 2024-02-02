@@ -757,61 +757,61 @@
       label: "reward_type.today_hot_supplier",
       list: [
         {
-          supplier: "澳門銀河娛樂城",
+          supplier: "WOW",
           bettingCount: 98870,
           validCount: 88870,
           winlose: 88870
         },
         {
-          supplier: "輝煌娛樂城",
+          supplier: "AG",
           bettingCount: 88870,
           validCount: 78870,
           winlose: 78870
         },
         {
-          supplier: "亞博娛樂城",
+          supplier: "PT",
           bettingCount: 78870,
           validCount: 68870,
           winlose: 68870
         },
         {
-          supplier: "米勒娛樂城",
+          supplier: "PP",
           bettingCount: 68870,
           validCount: 58870,
           winlose: 58870
         },
         {
-          supplier: "新葡京娛樂城",
+          supplier: "PG",
           bettingCount: 58870,
           validCount: 48870,
           winlose: 48870
         },
         {
-          supplier: "迪拜皇宮娛樂城",
+          supplier: "BBIN",
           bettingCount: 48870,
           validCount: 38870,
           winlose: 38870
         },
         {
-          supplier: "九州娛樂城",
+          supplier: "EVO",
           bettingCount: 38870,
           validCount: 28870,
           winlose: 28870
         },
         {
-          supplier: "K8娛樂城",
+          supplier: "KY",
           bettingCount: 28870,
           validCount: 18870,
           winlose: 18870
         },
         {
-          supplier: "必發娛樂城",
+          supplier: "LEG",
           bettingCount: 18870,
           validCount: 8870,
           winlose: 8870
         },
         {
-          supplier: "99彩票",
+          supplier: "BNG",
           bettingCount: 9870,
           validCount: 6870,
           winlose: 6870
@@ -841,7 +841,7 @@
       icon: STATISTICS.Enums.TodayBettingNumber,
       bgColor: "orange-2",
       color: "deep-orange-7",
-      quota: 8512123,
+      quota: 851123,
       percentage: 112.5
     },
     [STATISTICS.Enums.TodayDeposit]: {
@@ -865,7 +865,7 @@
       icon: STATISTICS.Enums.TodayWinlose,
       bgColor: "orange-2",
       color: "deep-orange-7",
-      quota: 8512123,
+      quota: 851213,
       percentage: 112.5
     }
   })
