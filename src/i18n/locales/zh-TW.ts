@@ -277,7 +277,12 @@ export default {
     "commission_report": "佣金報表",
     "system_settings": "系統設定",
     "template_settings": "版型設定",
-    "agency_commission_report": "代理佣金報表"
+    "agency_commission_report": "代理佣金報表",
+    "pc_home": "PC版首頁",
+    "mobile_home": "行動版首頁",
+    "product_lobby": "產品大廳",
+    "game_lobby": "遊戲大廳",
+    "banner_settings": "Banner設置"
   },
   "btn": {
     "query": "篩選",
@@ -327,7 +332,9 @@ export default {
     "tip": "提示",
     "settings": "設定",
     "distribute_all": "全部派發",
-    "view_details": "詳細資料"
+    "view_details": "詳細資料",
+    "add_banner": "新增Banner",
+    "placement_indication": "版位示意"
   },
   "step_label": {
     "add_level": "新增層級",
@@ -349,7 +356,9 @@ export default {
     "commission_ratio_setting": "佣金比例設定",
     "add_new_general_agent": "新增總代",
     "product_setting": "產品設定",
-    "available_currencies": "可開幣別"
+    "available_currencies": "可開幣別",
+    "add_new_payment": "新增支付",
+    "currency_limit_deposit_information": "幣別及限額、存款資訊"
   },
   "step_tip": {
     "input_level_info": "設定層級基本資料",
@@ -371,7 +380,10 @@ export default {
     "set_commission_distribution_rules_2": "設定佣金派發規則2",
     "set_commission_rates_all_products": "設定所有產品佣金比例",
     "general_agent_basic_information_settings": "總代理基本資訊設置",
-    "set_general_agent_currencies": "設定該總代旗下站點可開放的幣別"
+    "set_general_agent_currencies": "設定該總代旗下站點可開放的幣別",
+    "set_name_setting": "設定名稱及服務設定",
+    "set_currency_deposit_information": "設定幣別、存款資訊",
+    "set_tags_prohibit_distribution": "設定要禁止派發的標籤"
   },
   "step_input_tip": {
     "account": "請輸入ID,小寫英數4字內",
@@ -698,7 +710,8 @@ export default {
     "dispatch_date": "派發日期",
     "rebate_level": "返佣等級",
     "senior_member": "上級會員",
-    "number_of_members": "會員數量"
+    "number_of_members": "會員數量",
+    "picture_preview": "圖片預覽"
   },
   "message": {
     "success": "成功",

@@ -28,10 +28,9 @@
             <div class="row fit justify-start items-center q-gutter-xs q-col-gutter no-wrap">
               <!-- Inner loop for images within each q-carousel-slide -->
               <div v-for="(picture, pictureIndex) in chunk" :key="pictureIndex" class="template-img-container">
-                <!-- TODO: 套用中、選定、hover  -->
                 <q-img
                   class="template-img"
-                  :class="{ active: picture.id === tempImage?.id }"
+                  :class="{ active: picture.id === tempImage[platform].id }"
                   :src="picture.imgUrl"
                   height="90px"
                   width="90px"
@@ -59,11 +58,10 @@
             { label: $t('common.desktop'), value: 'desktop' },
             { label: $t('common.mobile'), value: 'mobile' }
           ]"
-          @update:model-value="platformChange"
         />
       </q-card-section>
       <q-card-section class="content" :class="platform">
-        <q-img :src="tempImage?.imgUrl"></q-img>
+        <q-img :src="tempImage[platform].imgUrl"></q-img>
         <div class="mask">
           <img class="mask-magnifier" src="~assets/images/common/icon-magnifier.png" alt="" @click="onShow" />
         </div>
@@ -76,7 +74,7 @@
   </div>
   <vue-easy-lightbox
     :visible="showFullscreenImage"
-    :imgs="tempImage.imgUrl"
+    :imgs="tempImage[platform].imgUrl"
     @hide="onHide"
     :rotateDisabled="true"
   ></vue-easy-lightbox>
@@ -86,9 +84,19 @@
   import { ref, reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
-  import template1 from "@/assets/images/template/template1.png"
-  import template2 from "@/assets/images/template/template2.png"
   import VueEasyLightbox from "vue-easy-lightbox"
+  import desktop1 from "@/assets/images/template/desktop1.jpg"
+  import desktop2 from "@/assets/images/template/desktop2.jpg"
+  import desktop3 from "@/assets/images/template/desktop3.jpg"
+  import desktop4 from "@/assets/images/template/desktop4.jpg"
+  import desktop5 from "@/assets/images/template/desktop5.png"
+  import desktop6 from "@/assets/images/template/desktop6.jpg"
+  import mobile1 from "@/assets/images/template/mobile1.jpg"
+  import mobile2 from "@/assets/images/template/mobile2.jpg"
+  import mobile3 from "@/assets/images/template/mobile3.jpg"
+  import mobile4 from "@/assets/images/template/mobile4.png"
+  import mobile5 from "@/assets/images/template/mobile5.png"
+  import mobile6 from "@/assets/images/template/mobile6.png"
 
   type imageObj = {
     id: number
@@ -96,29 +104,47 @@
     imgUrl: string
   }
 
+  type TempImg = {
+    desktop: imageObj
+    mobile: imageObj
+  }
+  type TempImgKeys = keyof TempImg
+
   const { t } = useI18n()
 
   const swiper = ref(0)
   const setImageId = ref(1)
-  const tempImage = ref<imageObj>({
-    id: 1,
-    name: 1,
-    imgUrl: template1
+  const tempImage = ref<TempImg>({
+    desktop: {
+      id: 1,
+      name: 1,
+      imgUrl: desktop2
+    },
+    mobile: {
+      id: 1,
+      name: 1,
+      imgUrl: mobile2
+    }
   })
-  const platform = ref("desktop")
+  const platform = ref<TempImgKeys>("desktop")
   const showFullscreenImage = ref(false)
 
   const chunkedPictures = computed(() => {
-    const chunkSize = 13
-    const totalPictures = 30
+    const chunkSize = 12
+    const totalPictures = 12
     const result = []
     let tempArray = []
+    const imageUrlObj = {
+      desktop: [desktop1, desktop2, desktop3, desktop4, desktop5, desktop6],
+      mobile: [mobile1, mobile2, mobile3, mobile4, mobile5, mobile6]
+    }
 
     for (let i = 1; i <= totalPictures; i++) {
+      const imageAry = imageUrlObj[platform.value]
       const picture = reactive<imageObj>({
         id: i,
         name: i,
-        imgUrl: platform.value === "desktop" ? template1 : template2
+        imgUrl: imageAry[i % imageAry.length]
       })
       if (tempArray.length === chunkSize) {
         result.push([...tempArray])
@@ -134,15 +160,7 @@
   })
 
   const viewTemplate = (item: imageObj) => {
-    tempImage.value = item
-  }
-
-  const platformChange = (val: string) => {
-    if (val === "desktop") {
-      tempImage.value.imgUrl = template1
-    } else {
-      tempImage.value.imgUrl = template2
-    }
+    tempImage.value[platform.value] = item
   }
 
   const onShow = () => (showFullscreenImage.value = true)

@@ -1029,8 +1029,7 @@ export const routes = [
                 path: "AddCashflowManagement",
                 name: "CashflowManagementListAdd",
                 components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/CashflowManagement/Add.vue")
+                  default: () => import("pages/CashflowManagement/Add/Index.vue")
                 },
                 meta: {}
               }
@@ -1058,13 +1057,28 @@ export const routes = [
         children: [
           {
             path: "/Report/CashReport",
-            name: "CashReport",
-            component: () => import("pages/Reports/CashReport.vue"),
+            component: () => import("pages/Reports/CashReport/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "現金報表", i18nKey: "menu.cash_report", link: "/Report/CashReport" }],
+              breadcrumb: [{ name: "現金報表", i18nKey: "menu.cash_report", link: "/" }],
               icon: "account_balance_wallet",
               menuShow: ["admin", "agent", "generalAgent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "CashReportList",
+                component: () => import("pages/Reports/CashReport/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Detail/:id",
+                name: "CashReportDetail",
+                components: {
+                  default: () => import("pages/Reports/CashReport/Detail.vue")
+                },
+                meta: {}
+              }
+            ]
           },
           {
             path: "/Report/AccountFlowReport",

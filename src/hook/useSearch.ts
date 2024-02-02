@@ -16,6 +16,7 @@ export function useSearch(searchFunction?: any) {
   const pageSize = ref(0)
   const clearListData = () => (tableData.value = [])
   const isSuccess = ref<boolean>()
+  const message = ref("")
 
   // const params = ref(condition)
   const search = async (params: any = {}) => {
@@ -45,6 +46,7 @@ export function useSearch(searchFunction?: any) {
       spinShow.value = false
       tableTotal.value = res.total
       tableSubTotal.value = res.sub_total
+      message.value = res.message
     })
   }
   // 提供不打search 時  仍然能改變 list loading 狀態的窗口
@@ -61,6 +63,7 @@ export function useSearch(searchFunction?: any) {
     changeLoading,
     search,
     tableTotal,
-    tableSubTotal
+    tableSubTotal,
+    message
   }
 }

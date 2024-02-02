@@ -8,7 +8,7 @@ export enum Enums {
 
 export const I18nKeys: Record<Enums | 0, string> = {
   /** 未定義(全部) */
-  0: "common.all",
+  0: "USD",
   [Enums.USD]: "report_type.usd",
   [Enums.SGD]: "report_type.sgd",
   [Enums.TWD]: "report_type.twd",

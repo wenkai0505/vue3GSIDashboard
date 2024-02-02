@@ -2,6 +2,7 @@ import * as fakeData from "@/api/fakeData/dayReportDetail"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { ERROR_CODE } from "@/utils/constants"
+import { useCommon } from "@/hook/useCommon"
 
 export const getCashReportList = async (params: Request.GetCashReportList) => {
   const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
@@ -10,7 +11,7 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
     {
       id: 10,
       date: 1693295184381,
-      currency: 0,
+      currency: "USD",
       deposit_amount: 3725.64,
       withdrawal_amount: 2188.2,
       total_amount: 1537.44
@@ -18,7 +19,7 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
     {
       id: 12,
       date: 1693495184381,
-      currency: 0,
+      currency: "USD",
       deposit_amount: 685,
       withdrawal_amount: 305.64,
       total_amount: 384.36
@@ -26,7 +27,7 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
     {
       id: 14,
       date: 1693495184381,
-      currency: 0,
+      currency: "USD",
       deposit_amount: 685,
       withdrawal_amount: 300.64,
       total_amount: 384.36
@@ -34,7 +35,7 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
     {
       id: 15,
       date: 1693495184381,
-      currency: 0,
+      currency: "USD",
       deposit_amount: 685,
       withdrawal_amount: 300.64,
       total_amount: 384.36
@@ -42,7 +43,7 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
     {
       id: 17,
       date: 1693495184381,
-      currency: 0,
+      currency: "USD",
       deposit_amount: 685,
       withdrawal_amount: 300.64,
       total_amount: 384.36
@@ -50,7 +51,7 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
     {
       id: 20,
       date: 1693495184381,
-      currency: 0,
+      currency: "USD",
       deposit_amount: 685,
       withdrawal_amount: 300.64,
       total_amount: 384.36
@@ -67,9 +68,9 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
       total: 0
     },
     total: {
-      total_deposit: 3725.64,
-      total_withdrawal_amount: 2188.2,
-      total_entry_exit: 1537.44
+      total_deposit: 7150.64,
+      total_withdrawal_amount: 3696.4,
+      total_entry_exit: 3459.24
     }
   }
 
@@ -83,6 +84,185 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+export const getCashReportDetail = async (params: Request.GetCashReportList) => {
+  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  let fakeList: Response.GetCashReportList = [
+    {
+      id: 10,
+      date: 1693295184381,
+      currency: "USD",
+      deposit_amount: 3725.64,
+      withdrawal_amount: 2188.2,
+      total_amount: 1537.44,
+      detail: [
+        {
+          agent_account: "a168",
+          agent_name: "168集團",
+          currency: "USD",
+          deposit_amount: 2525.31,
+          withdrawal_amount: 729.4,
+          total_amount: 512.48
+        },
+        {
+          agent_account: "a169",
+          agent_name: "169集團",
+          currency: "USD",
+          deposit_amount: 1000.22,
+          withdrawal_amount: 729.4,
+          total_amount: 512.48
+        },
+        {
+          agent_account: "a167",
+          agent_name: "167集團",
+          currency: "USD",
+          deposit_amount: 200.11,
+          withdrawal_amount: 729.4,
+          total_amount: 512.48
+        }
+      ]
+    },
+    {
+      id: 12,
+      date: 1693495184381,
+      currency: "USD",
+      deposit_amount: 685,
+      withdrawal_amount: 305.64,
+      total_amount: 384.36,
+      detail: [
+        {
+          agent_account: "a168",
+          agent_name: "168集團",
+          currency: "USD",
+          deposit_amount: 685,
+          withdrawal_amount: 305.64,
+          total_amount: 384.36
+        }
+      ]
+    },
+    {
+      id: 14,
+      date: 1693495184381,
+      currency: "USD",
+      deposit_amount: 685,
+      withdrawal_amount: 300.64,
+      total_amount: 384.36,
+      detail: [
+        {
+          agent_account: "a168",
+          agent_name: "168集團",
+          currency: "USD",
+          deposit_amount: 342.5,
+          withdrawal_amount: 150.32,
+          total_amount: 192.18
+        },
+        {
+          agent_account: "a169",
+          agent_name: "169集團",
+          currency: "USD",
+          deposit_amount: 342.5,
+          withdrawal_amount: 150.32,
+          total_amount: 192.18
+        }
+      ]
+    },
+    {
+      id: 15,
+      date: 1693495184381,
+      currency: "USD",
+      deposit_amount: 685,
+      withdrawal_amount: 300.64,
+      total_amount: 384.36,
+      detail: [
+        {
+          agent_account: "a168",
+          agent_name: "168集團",
+          currency: "USD",
+          deposit_amount: 342.5,
+          withdrawal_amount: 150.32,
+          total_amount: 192.18
+        },
+        {
+          agent_account: "a169",
+          agent_name: "169集團",
+          currency: "USD",
+          deposit_amount: 342.5,
+          withdrawal_amount: 150.32,
+          total_amount: 192.18
+        }
+      ]
+    },
+    {
+      id: 17,
+      date: 1693495184381,
+      currency: "USD",
+      deposit_amount: 685,
+      withdrawal_amount: 300.64,
+      total_amount: 384.36,
+      detail: [
+        {
+          agent_account: "a168",
+          agent_name: "168集團",
+          currency: "USD",
+          deposit_amount: 685,
+          withdrawal_amount: 300.64,
+          total_amount: 384.36
+        }
+      ]
+    },
+    {
+      id: 20,
+      date: 1693495184381,
+      currency: "USD",
+      deposit_amount: 685,
+      withdrawal_amount: 300.64,
+      total_amount: 384.36,
+      detail: [
+        {
+          agent_account: "a168",
+          agent_name: "168集團",
+          currency: "USD",
+          deposit_amount: 685,
+          withdrawal_amount: 300.64,
+          total_amount: 384.36
+        }
+      ]
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetCashDetailList> = {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {}
+  }
+
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  if (fakeList.length > 0) {
+    fakeRes.data = fakeList[0].detail?.slice(startCount, endCount)
+    fakeRes.total = {
+      total_deposit: fakeList[0].deposit_amount,
+      total_withdrawal_amount: fakeList[0].withdrawal_amount,
+      total_entry_exit: fakeList[0].total_amount
+    }
+    const { genTimeFormat } = useCommon()
+    fakeRes.message = genTimeFormat(fakeList[0].date, "yyyy-MM-dd") as string
+  }
+
   return await fakeRes
 }
 
@@ -168,7 +348,7 @@ export const getDepositReportList = async (params: Request.GetDepositReportList)
     }
   ]
 
-  const fakeRes: Response.BaseResponse<Response.GetCashReportList> = {
+  const fakeRes: Response.BaseResponse<Response.GetDepositReportList> = {
     code: 0,
     message: "",
     data: [],
@@ -186,10 +366,6 @@ export const getDepositReportList = async (params: Request.GetDepositReportList)
 
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -260,10 +436,6 @@ export const getWithdrawalReportList = async (params: Request.GetWithdrawalRepor
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
 
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
-
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList.slice(startCount, endCount)
@@ -302,7 +474,7 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
     }
   ]
 
-  const fakeRes: Response.BaseResponse<Response.GetMasterAgentBetReportList> = {
+  const fakeRes: Response.BaseResponse<Response.GetProductBetReportList> = {
     code: 0,
     message: "",
     data: [],
@@ -320,10 +492,6 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
 
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -438,10 +606,6 @@ export const GetMasterAgentBetReportList = async (params: Request.GetMasterAgent
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
 
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
-
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList.slice(startCount, endCount)
@@ -520,10 +684,6 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
 
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -604,10 +764,6 @@ export const getAgentBetReportList = async (params: Request.getAgentBetReportLis
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
 
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
-
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList.slice(startCount, endCount)
@@ -672,10 +828,6 @@ export const getUserReportList = async (params: Request.GetUserReportList) => {
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
 
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
-
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList.slice(startCount, endCount)
@@ -724,10 +876,6 @@ export const getDayReportList = async (params: Request.GetDayReportList) => {
 
   const startCount = (page - 1) * perPage
   const endCount = page * perPage
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
 
   fakeRes.pagination!.total = fakeList.length
 

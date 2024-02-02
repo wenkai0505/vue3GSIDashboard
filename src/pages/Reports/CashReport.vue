@@ -18,11 +18,11 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="date" :props="props">
-                {{ genTimeFormat(props.row.date) }}
+              <q-td key="date" :props="props" class="text-blue cursor-pointer">
+                {{ genTimeFormat(props.row.date, "yyyy-MM-dd") }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
+                {{ props.row.currency }}
               </q-td>
               <q-td key="deposit_amount" :props="props">
                 {{ props.row.deposit_amount }}
@@ -96,14 +96,14 @@
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "deposit_amount",
       label: t("table_header.deposit_amount"),
       field: "deposit_amount",
-      sortable: false,
+      sortable: true,
       align: "center",
       useSubTotalColumn: true,
       totalColumn: "total_deposit"
@@ -138,5 +138,8 @@
     span {
       padding-top: 0.2rem;
     }
+  }
+  ::v-deep(.q-table__sort-icon) {
+    opacity: 1;
   }
 </style>
