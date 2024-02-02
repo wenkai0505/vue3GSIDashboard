@@ -17,7 +17,7 @@
             <q-tab-panels v-model="formData.type" animated style="width: 100%">
               <q-tab-panel name="english" class="q-flex">
                 <div style="width: 16%" class="q-mr-lg">
-                  <span class="label"></span>
+                  <span class="label">{{ $t("table_header.level_name") }}</span>
                   <q-input v-model="formData.title" outlined disable />
                 </div>
                 <div style="width: 40%">
@@ -28,7 +28,7 @@
 
               <q-tab-panel name="thai" class="q-flex">
                 <div style="width: 16%" class="q-mr-lg">
-                  <span class="label"></span>
+                  <span class="label">{{ $t("table_header.level_name") }}</span>
                   <q-input v-model="formData.title" outlined disable />
                 </div>
                 <div style="width: 40%">
@@ -38,7 +38,7 @@
               </q-tab-panel>
               <q-tab-panel name="india" class="q-flex">
                 <div style="width: 16%" class="q-mr-lg">
-                  <span class="label"></span>
+                  <span class="label">{{ $t("table_header.level_name") }}</span>
                   <q-input v-model="formData.title" outlined disable />
                 </div>
                 <div style="width: 40%">
@@ -48,7 +48,7 @@
               </q-tab-panel>
               <q-tab-panel name="vietnam" class="q-flex">
                 <div style="width: 16%" class="q-mr-lg">
-                  <span class="label"></span>
+                  <span class="label">{{ $t("table_header.level_name") }}</span>
                   <q-input v-model="formData.title" outlined disable />
                 </div>
                 <div style="width: 40%">
@@ -58,7 +58,7 @@
               </q-tab-panel>
               <q-tab-panel name="simple" class="q-flex">
                 <div style="width: 16%" class="q-mr-lg">
-                  <span class="label"></span>
+                  <span class="label">{{ $t("table_header.level_name") }}</span>
                   <q-input v-model="formData.title" outlined disable />
                 </div>
                 <div style="width: 40%">
@@ -68,7 +68,7 @@
               </q-tab-panel>
               <q-tab-panel name="traditional" class="q-flex">
                 <div style="width: 16%" class="q-mr-lg">
-                  <span class="label"></span>
+                  <span class="label">{{ $t("table_header.level_name") }}</span>
                   <q-input v-model="formData.title" outlined disable />
                 </div>
                 <div style="width: 40%">
@@ -253,7 +253,7 @@
                     {{ props.row.currency }}
                   </q-td>
                   <q-td key="withdraw_limit_amount" :props="props">
-                    <div class="q-flex">
+                    <div class="q-flex q-item-center">
                       <q-input
                         v-model="props.row.withdraw_limit_amount_min"
                         :disable="readOnly"
@@ -319,9 +319,7 @@
           </div>
         </div>
       </q-card-section>
-      <q-card-section>
-        <q-separator />
-      </q-card-section>
+
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.deposit_method_settings") }}</div>
       </q-card-section>
@@ -828,6 +826,9 @@
       background-color: transparent !important;
       color: inherit !important;
     }
+    .q-item-center {
+      align-items: center;
+    }
     .no-box-shadow {
       box-shadow: none;
     }
@@ -851,6 +852,13 @@
     ::v-deep(.q-table th) {
       padding: 0 0 0 0 !important;
       border-top: white 1px solid;
+    }
+    ::v-deep(.q-table td) {
+      border-bottom: #dbe0f2 1px solid;
+      border-top: #dbe0f2 1px solid;
+    }
+    ::v-deep(.q-table__container .q-table tbody tr td:not(:last-child)) {
+      border-right: 0 !important;
     }
     ::v-deep(.q-table__container .q-table thead) {
       background-color: #652dcc !important;
