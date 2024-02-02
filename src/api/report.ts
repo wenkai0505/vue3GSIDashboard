@@ -2,6 +2,7 @@ import * as fakeData from "@/api/fakeData/dayReportDetail"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { ERROR_CODE } from "@/utils/constants"
+import { useCommon } from "@/hook/useCommon"
 
 export const getCashReportList = async (params: Request.GetCashReportList) => {
   const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
@@ -67,9 +68,9 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
       total: 0
     },
     total: {
-      total_deposit: 3725.64,
-      total_withdrawal_amount: 2188.2,
-      total_entry_exit: 1537.44
+      total_deposit: 7150.64,
+      total_withdrawal_amount: 3696.4,
+      total_entry_exit: 3459.24
     }
   }
 
@@ -87,7 +88,6 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
 }
 export const getCashReportDetail = async (params: Request.GetCashReportList) => {
   const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
-
   let fakeList: Response.GetCashReportList = [
     {
       id: 10,
@@ -101,7 +101,7 @@ export const getCashReportDetail = async (params: Request.GetCashReportList) => 
           agent_account: "a168",
           agent_name: "168集團",
           currency: "USD",
-          deposit_amount: 1241.88,
+          deposit_amount: 2525.31,
           withdrawal_amount: 729.4,
           total_amount: 512.48
         },
@@ -109,7 +109,7 @@ export const getCashReportDetail = async (params: Request.GetCashReportList) => 
           agent_account: "a169",
           agent_name: "169集團",
           currency: "USD",
-          deposit_amount: 1241.88,
+          deposit_amount: 1000.22,
           withdrawal_amount: 729.4,
           total_amount: 512.48
         },
@@ -117,7 +117,7 @@ export const getCashReportDetail = async (params: Request.GetCashReportList) => 
           agent_account: "a167",
           agent_name: "167集團",
           currency: "USD",
-          deposit_amount: 1241.88,
+          deposit_amount: 200.11,
           withdrawal_amount: 729.4,
           total_amount: 512.48
         }
@@ -240,11 +240,7 @@ export const getCashReportDetail = async (params: Request.GetCashReportList) => 
       offset: page,
       total: 0
     },
-    total: {
-      total_deposit: 3725.64,
-      total_withdrawal_amount: 2188.2,
-      total_entry_exit: 1537.44
-    }
+    total: {}
   }
 
   const startCount = (page - 1) * perPage
@@ -256,7 +252,17 @@ export const getCashReportDetail = async (params: Request.GetCashReportList) => 
 
   fakeRes.pagination!.total = fakeList.length
 
-  fakeRes.data = fakeList[0].detail?.slice(startCount, endCount)
+  if (fakeList.length > 0) {
+    fakeRes.data = fakeList[0].detail?.slice(startCount, endCount)
+    fakeRes.total = {
+      total_deposit: fakeList[0].deposit_amount,
+      total_withdrawal_amount: fakeList[0].withdrawal_amount,
+      total_entry_exit: fakeList[0].total_amount
+    }
+    const { genTimeFormat } = useCommon()
+    fakeRes.message = genTimeFormat(fakeList[0].date, "yyyy-MM-dd") as string
+  }
+
   return await fakeRes
 }
 
