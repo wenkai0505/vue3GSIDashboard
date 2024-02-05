@@ -30,7 +30,6 @@
             @update:modelValue="updateImgUrl"
             :maxFileSize="10240000"
           />
-
           <div class="row justify-evenly items-center q-mt-md">
             <div>{{ $t("edit_form.add_payment_logo_tip") }}</div>
             <q-btn outline color="red" icon-right="delete_outline" @click="deleteImage">{{
@@ -82,17 +81,14 @@
 </template>
 
 <script lang="ts" setup>
-  import { Ref, reactive, ref, computed } from "vue"
-  import { QFile } from "quasar"
+  import { reactive, computed } from "vue"
   import { useStepper } from "@/hook/useStepper"
   import { useI18n } from "vue-i18n"
-  import { useQueryStore } from "@/stores"
   import { useImage } from "@/hook/useImage"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
-  const store = useQueryStore()
 
   const form = reactive({
     id: 0,

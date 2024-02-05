@@ -60,7 +60,7 @@
       default: undefined
     }
   })
-  const { parentImage, defaultImage, imageToBase64, aspectRatio, className } = toRefs(props)
+  const { parentImage, defaultImage, imageToBase64, aspectRatio, className, maxFileSize } = toRefs(props)
   const defaultImageUrl = computed(() => (defaultImage.value ? defaultImage.value : addQrcodeDefault()))
   const previewImage = ref()
   const isDragIn = ref(false)
@@ -106,6 +106,14 @@
     const dt = e.dataTransfer
     const files = dt?.files as FileList
     if (files?.length > 0) {
+      const file = files[0]
+      const fileSizeInBytes = file.size
+      if (maxFileSize?.value) {
+        if (fileSizeInBytes > maxFileSize.value) {
+          onRejected()
+          return
+        }
+      }
       imgFile.value = files[0]
       handleImgUpload()
     }
@@ -120,6 +128,7 @@
   }
 
   onMounted(() => {
+    imgUrl.value = parentImage.value
     // 防止默认事件和冒泡
     ;["dragenter", "dragover", "dragleave", "drop"].forEach((eventName) => {
       previewImage.value.addEventListener(eventName, preventDefaults, false)

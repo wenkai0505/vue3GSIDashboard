@@ -67,14 +67,19 @@
               <q-input v-model="form.event_info[item].event_name" square borderless class="edit-input" />
               <div class="q-mt-lg q-mb-xs">{{ $t("edit_form.promotion_event_banner") }}</div>
               <div class="row no-wrap">
-                <div class="q-pt-xs preview-image col-9" @click="selectFile">
-                  <img v-if="form.event_info[item].img_url" :src="form.event_info[item].img_url" alt="" />
-                  <img v-else :src="promotionEventBanner()" alt="" />
+                <div class="col-9 q-pt-xs">
+                  <PreviewImage
+                    :parentImage="form.event_info[item].img_url"
+                    :defaultImage="promotionEventBanner()"
+                    :aspectRatio="'236/132'"
+                    @update:modelValue="updateImgUrl"
+                    imageToBase64
+                    :maxFileSize="204800"
+                  />
                 </div>
                 <div class="col-3">
                   <div class="column justify-end q-pl-md fit">
-                    <!-- <q-btn color="primary" @click="selectFile">{{ $t("btn.preview") }}</q-btn> -->
-                    <q-btn class="q-mt-xs" color="red-5" @click="deleteFile">{{ $t("common.delete") }}</q-btn>
+                    <q-btn class="q-mt-xs" color="red-5" @click="deleteImage">{{ $t("common.delete") }}</q-btn>
                   </div>
                 </div>
               </div>
@@ -88,7 +93,6 @@
           </div>
         </q-tab-panel>
       </q-tab-panels>
-      <q-file ref="imgFileRef" v-model="imgFile" style="display: none" @update:model-value="handleImgUpload()" />
     </q-card-section>
     <q-card-section>
       <q-separator />
@@ -226,6 +230,7 @@
   import { EVENT_TYPE, FRONT_END_REWARD_TYPE, PROMO_TIME } from "@/utils/constants"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import Editor from "@/components/editor/Editor.vue"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
 
   const slots = useSlots()
   const { t } = useI18n()
@@ -299,27 +304,11 @@
   }
   // 上傳圖片
   const { promotionEventBanner } = useImage()
-  const imgFileRef = ref() as Ref<QFile>
-  const imgFile = ref<File>()
-  const selectFile = () => {
-    imgFileRef.value.pickFiles()
+  const updateImgUrl = (value: string) => {
+    form.value.event_info[selectTab.value].img_url = value
   }
-  const deleteFile = () => {
-    imgFile.value = undefined
+  const deleteImage = () => {
     form.value.event_info[selectTab.value].img_url = ""
-  }
-  const handleImgUpload = () => {
-    if (imgFile.value) {
-      // 為了刷新可以顯示，大小憂慮
-      const reader = new FileReader()
-      reader.onload = (e) => {
-        const base64String = e.target?.result as string
-        form.value.event_info[selectTab.value].img_url = base64String
-      }
-      reader.readAsDataURL(imgFile.value)
-      // 刷新後，無法緩存
-      // form.value.event_info[selectTab.value].img_url = URL.createObjectURL(imgFile.value)
-    }
   }
   // 編輯器
   const handelEditor = (value: string) => {
