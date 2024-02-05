@@ -47,12 +47,17 @@ export function useImage() {
   const successIcon = () => new URL(`../assets/images/common/success.png`, import.meta.url).href
 
   const promotionEventBanner = () => new URL(`../assets/images/common/promotion-event-banner.png`, import.meta.url).href
+  const addPaymentLogoDefault = () =>
+    new URL(`../assets/images/common/add-payment-logo-default.png`, import.meta.url).href
+  const addQrcodeDefault = () => new URL(`../assets/images/common/add-qrcode-default.png`, import.meta.url).href
 
   return {
     statisticsImg,
     logoImg,
     loginLogoImg,
     successIcon,
-    promotionEventBanner
+    promotionEventBanner,
+    addPaymentLogoDefault,
+    addQrcodeDefault
   }
 }

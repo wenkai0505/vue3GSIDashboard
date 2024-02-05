@@ -1,10 +1,10 @@
 <template>
   <q-card class="no-shadow bg-transparent add_card">
-    <q-card-section>
-      <div class="text-subtitle1 text-bold q-pl-sm">{{ $t("edit_form.front_end_information") }}</div>
+    <q-card-section class="q-pl-sm">
+      <div class="text-subtitle1 text-bold">{{ $t("edit_form.front_end_information") }}</div>
     </q-card-section>
     <q-card-section>
-      <div class="row">
+      <div class="row q-col-gutter-md">
         <div class="col-6 q-pl-sm">
           <div>{{ $t("table_header.payer_name") }}</div>
           <q-input v-model="form.name" square borderless class="edit-input" />
@@ -21,17 +21,22 @@
             />
           </div>
         </div>
-        <div class="col-5 q-ml-xl">
-          <!-- TODO: 有空調整 -->
-          <q-uploader
-            url="@/assets/images/"
-            :label="t('edit_form.logo')"
-            square
-            flat
-            bordered
-            max-files="1"
-            max-file-size="10MB"
+        <div class="col-6">
+          <div>LOGO</div>
+          <PreviewImage
+            :parentImage="form.imgUrl"
+            :defaultImage="addPaymentLogoDefault()"
+            :aspectRatio="'200/80'"
+            @update:modelValue="updateImgUrl"
+            :maxFileSize="10240000"
           />
+
+          <div class="row justify-evenly items-center q-mt-md">
+            <div>{{ $t("edit_form.add_payment_logo_tip") }}</div>
+            <q-btn outline color="red" icon-right="delete_outline" @click="deleteImage">{{
+              $t("common.delete")
+            }}</q-btn>
+          </div>
         </div>
       </div>
     </q-card-section>
@@ -77,10 +82,13 @@
 </template>
 
 <script lang="ts" setup>
-  import { onMounted, reactive, ref, computed } from "vue"
+  import { Ref, reactive, ref, computed } from "vue"
+  import { QFile } from "quasar"
   import { useStepper } from "@/hook/useStepper"
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores"
+  import { useImage } from "@/hook/useImage"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
@@ -91,7 +99,8 @@
     name: "",
     status: 0,
     services: [],
-    fundMethod: []
+    fundMethod: [],
+    imgUrl: ""
   })
 
   const servicesOptions = computed(() => [
@@ -127,6 +136,15 @@
       value: 5
     }
   ])
+
+  // 上傳圖片
+  const { addPaymentLogoDefault } = useImage()
+  const updateImgUrl = (value: string) => {
+    form.imgUrl = value
+  }
+  const deleteImage = () => {
+    form.imgUrl = ""
+  }
 
   function onSubmit() {
     // 檢查欄位規則，不符合則return掉

@@ -789,7 +789,8 @@ export default {
     "settled": "Settled"
   },
   "error_msg": {
-    "date_type_is_required": "Please select at least one time type"
+    "date_type_is_required": "Please select at least one time type",
+    "file_size_exceeds_limit": "File size exceeds limit"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
@@ -902,7 +903,8 @@ export default {
     "per_month": "Per month",
     "day": "Day",
     "month": "Month",
-    "every": "Every"
+    "every": "Every",
+    "add_payment_logo_tip": "*Picture size 200*80 px file size within 10MB"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

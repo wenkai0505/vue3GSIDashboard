@@ -576,7 +576,7 @@ export default {
     "maintenance_now": "立即维护",
     "cancel": "撤销",
     "access_agent_site": "跳转至代理端",
-    "agent_account": "代理账号",
+    "agent_account": "代理帐号",
     "agent_name": "代理名称",
     "website_name": "网站名称",
     "frontend_URL": "前端网址",
@@ -789,7 +789,8 @@ export default {
     "settled": "已结算"
   },
   "error_msg": {
-    "date_type_is_required": "请至少选择一个时间类型"
+    "date_type_is_required": "请至少选择一个时间类型",
+    "file_size_exceeds_limit": "档案大小超过限制"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -902,7 +903,8 @@ export default {
     "per_month": "每月",
     "day": "日",
     "month": "月",
-    "every": "每"
+    "every": "每",
+    "add_payment_logo_tip": "*图片尺寸200*80 px 档案大小10MB以内"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
