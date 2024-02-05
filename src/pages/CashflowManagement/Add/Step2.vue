@@ -122,19 +122,26 @@
       </div>
     </q-card-section>
     <q-card-section>
-      <q-uploader
-        url="@/assets/images/"
-        :label="t('edit_form.qr_code')"
-        square
-        flat
-        bordered
-        max-files="1"
-        max-file-size="10MB"
-      />
+      <div>QR Code</div>
+      <div class="row">
+        <div class="col-2">
+          <PreviewImage
+            :parentImage="form.qr_code"
+            :defaultImage="addQrcodeDefault()"
+            :aspectRatio="'100/100'"
+            @update:modelValue="updateImgUrl"
+          />
+        </div>
+        <div class="row items-end">
+          <q-btn outline color="red" icon-right="delete_outline" class="q-ml-md" @click="deleteImage">{{
+            $t("common.delete")
+          }}</q-btn>
+        </div>
+      </div>
     </q-card-section>
     <q-card-section>
       <span>{{ $t("edit_form.remark") }}</span>
-      <q-input v-model="form.remark" type="textarea" :placeholder="t('common.please_enter_content')" outlined />
+      <q-input v-model="form.remark" type="textarea" :placeholder="t('common.please_enter_content')" outlined square />
     </q-card-section>
     <q-card-section align="center" class="q-mt-xl">
       <q-btn color="main-color" class="q-px-xl" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
@@ -148,6 +155,8 @@
   import { useStepper } from "@/hook/useStepper"
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores"
+  import { useImage } from "@/hook/useImage"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
@@ -174,6 +183,15 @@
     qr_code: "",
     remark: ""
   })
+
+  // 上傳圖片
+  const { addQrcodeDefault } = useImage()
+  const updateImgUrl = (value: string) => {
+    form.qr_code = value
+  }
+  const deleteImage = () => {
+    form.qr_code = ""
+  }
 
   let dropdownData = reactive({
     currencyList: [] as IDropdownItem<number>[]

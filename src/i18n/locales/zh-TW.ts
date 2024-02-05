@@ -789,7 +789,8 @@ export default {
     "settled": "已結算"
   },
   "error_msg": {
-    "date_type_is_required": "請至少選擇一個時間類型"
+    "date_type_is_required": "請至少選擇一個時間類型",
+    "file_size_exceeds_limit": "檔案大小超過限制"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -902,7 +903,8 @@ export default {
     "per_month": "每月",
     "day": "日",
     "month": "月",
-    "every": "每"
+    "every": "每",
+    "add_payment_logo_tip": "*圖片尺寸200*80 px 檔案大小10MB以內"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

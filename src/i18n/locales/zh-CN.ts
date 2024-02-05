@@ -789,7 +789,8 @@ export default {
     "settled": "已结算"
   },
   "error_msg": {
-    "date_type_is_required": "请至少选择一个时间类型"
+    "date_type_is_required": "请至少选择一个时间类型",
+    "file_size_exceeds_limit": "档案大小超过限制"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -902,7 +903,8 @@ export default {
     "per_month": "每月",
     "day": "日",
     "month": "月",
-    "every": "每"
+    "every": "每",
+    "add_payment_logo_tip": "*图片尺寸200*80 px 档案大小10MB以内"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
