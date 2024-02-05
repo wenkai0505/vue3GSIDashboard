@@ -1127,6 +1127,14 @@ export const routes = [
                 name: "ProductBetReportList",
                 component: () => import("pages/Reports/ProductBetReport/List.vue"),
                 meta: {}
+              },
+              {
+                path: "Detail/:id",
+                name: "ProductBetReportDetail",
+                components: {
+                  default: () => import("pages/Reports/ProductBetReport/Detail.vue")
+                },
+                meta: {}
               }
             ]
           },

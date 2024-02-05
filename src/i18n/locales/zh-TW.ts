@@ -576,7 +576,7 @@ export default {
     "maintenance_now": "立即維護",
     "cancel": "撤銷",
     "access_agent_site": "跳轉至代理端",
-    "agent_account": "代理賬號",
+    "agent_account": "代理帳號",
     "agent_name": "代理名稱",
     "website_name": "網站名稱",
     "frontend_URL": "前端網址",

@@ -18,8 +18,8 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="product" :props="props">
-                <span class="product_btn" @click="onAction(props.row)">{{ props.row.product }}</span>
+              <q-td key="product" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
+                {{ props.row.product }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency || $t("common.unknow") }}
@@ -206,8 +206,8 @@
       padding-top: 0.2rem;
     }
   }
-  .product_btn {
-    cursor: pointer;
-    color: #1673d0;
+
+  ::v-deep(.q-table__sort-icon) {
+    opacity: 1;
   }
 </style>

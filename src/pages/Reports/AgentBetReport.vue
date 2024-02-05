@@ -57,6 +57,10 @@
           <template #no-data>
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
           </template>
+          <!-- 本頁總計/搜尋結果總計 -->
+          <template #bottom-row="props">
+            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+          </template>
         </q-table>
       </template>
     </query>
@@ -71,10 +75,10 @@
   import { useSearch } from "@/hook/useSearch"
   import { CURRENCY_TYPE } from "@/utils/constants"
   import { QTableProps } from "quasar"
-  import { useDialog } from "src/hook/useDialog"
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
-  const { isOpen, openDialog } = useDialog()
+  import tableTotalComp from "@/components/tableTotal/Index.vue"
+
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
@@ -99,80 +103,94 @@
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "master_agent_account",
-      label: "總代帳號",
+      label: t("table_header.agent_account"),
       field: "master_agent_account",
-      sortable: false,
-      align: "center"
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
     },
     {
       name: "master_agent_name",
-      label: "總代名稱",
+      label: t("table_header.agent_name"),
       field: "master_agent_name",
-      sortable: false,
-      align: "center"
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
     },
     {
       name: "currency",
-      label: "幣別",
+      label: t("table_header.currency"),
       field: "currency",
-      sortable: false,
-      align: "center"
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
     },
     {
       name: "bet_people_count",
-      label: "下注人數",
+      label: t("table_header.bet_quantity"),
       field: "bet_people_count",
-      sortable: false,
-      align: "center"
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "total_bet_people_count"
     },
     {
       name: "quantity_count",
-      label: "單量",
+      label: t("table_header.order_amount"),
       field: "quantity_count",
-      sortable: false,
-      align: "center"
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "total_order_amount"
     },
     {
       name: "jackpot_count",
-      label: "中獎數",
+      label: t("table_header.jackpot_amount"),
       field: "jackpot_count",
-      sortable: false,
-      align: "center"
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "total_jackpot_amount"
     },
     {
       name: "bet_amount",
-      label: "投注金額",
+      label: t("table_header.bet_amount"),
       field: "bet_amount",
-      sortable: false,
-      align: "center"
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
     },
     {
       name: "valid_bet_amount",
-      label: "有效投注",
+      label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
-      sortable: false,
-      align: "center"
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
     },
     {
       name: "winlose_amount",
-      label: "盈虧",
+      label: t("table_header.winlose_amount"),
       field: "winlose_amount",
-      sortable: false,
-      align: "center"
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
     },
     {
       name: "winrate_count",
-      label: "盈虧比",
+      label: t("table_header.winrate_count"),
       field: "winrate_count",
-      sortable: false,
-      align: "center"
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
     },
     {
       name: "event_amount",
-      label: "活動獎金",
+      label: t("table_header.event_amount"),
       field: "event_amount",
-      sortable: false,
-      align: "center"
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
     }
   ])
 
@@ -186,5 +204,8 @@
     span {
       padding-top: 0.2rem;
     }
+  }
+  ::v-deep(.q-table__sort-icon) {
+    opacity: 1;
   }
 </style>

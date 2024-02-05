@@ -1,7 +1,7 @@
 import * as fakeData from "@/api/fakeData/dayReportDetail"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { ERROR_CODE } from "@/utils/constants"
+import { ERROR_CODE, CURRENCY_TYPE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
 
 export const getCashReportList = async (params: Request.GetCashReportList) => {
@@ -498,52 +498,137 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
   fakeRes.data = fakeList.slice(startCount, endCount)
   return await fakeRes
 }
-export const getProductBetReportDetail = async (params: Request.GetProductBetReportDetail) => {
-  const { id } = params
-  let fakeList: Response.GetProductBetReportDetail = [
+export const getProductBetReportDetail = async (params: Request.GetProductBetReportList) => {
+  const { id, page, perPage } = params
+
+  let fakeList: Response.GetProductBetReportList = [
     {
-      account: "n001",
-      agent_name: "澳門銀河娛樂城",
-      bet_people_count: 200,
+      id: 10,
+      product: "WOW",
+      currency: "USD",
+      bet_people_count: 623,
+      order_amount: 2100,
+      jackpot_amount: 400,
+      bet_amount: 27126985,
+      valid_bet_amount: 2352464,
+      winlose_amount: 2352464,
+      winrate_count: "9.49%",
+      event_amount: 13564,
+      detail: [
+        {
+          account: "n001",
+          agent_name: "澳門銀河娛樂城",
+          bet_people_count: 200,
+          order_amount: 1000,
+          jackpot_amount: 100,
+          bet_amount: 9000,
+          valid_bet_amount: 1357,
+          winlose_amount: 2468,
+          winrate_count: "9.49%",
+          event_amount: 3000
+        },
+        {
+          account: "n002",
+          agent_name: "澳門銀河娛樂城",
+          bet_people_count: 100,
+          order_amount: 1500,
+          jackpot_amount: 200,
+          bet_amount: 6000,
+          valid_bet_amount: 5000,
+          winlose_amount: 3000,
+          winrate_count: "9.49%",
+          event_amount: 20000
+        },
+        {
+          account: "n003",
+          agent_name: "澳門銀河娛樂城",
+          bet_people_count: 323,
+          order_amount: 600,
+          jackpot_amount: 100,
+          bet_amount: 3000,
+          valid_bet_amount: 5000,
+          winlose_amount: 5000,
+          winrate_count: "9.49%",
+          event_amount: 35466
+        }
+      ]
+    },
+    {
+      id: 11,
+      product: "All Bet",
+      currency: "MYR",
+      bet_people_count: 400,
       order_amount: 1000,
-      jackpot_amount: 100,
-      bet_amount: 9000,
-      valid_bet_amount: 1357,
-      winlose_amount: 2468,
+      jackpot_amount: 300,
+      bet_amount: 27126985,
+      valid_bet_amount: 2352464,
+      winlose_amount: 2352464,
       winrate_count: "9.49%",
-      event_amount: 3000
-    },
-    {
-      account: "n001",
-      agent_name: "澳門銀河娛樂城",
-      bet_people_count: 100,
-      order_amount: 1500,
-      jackpot_amount: 200,
-      bet_amount: 6000,
-      valid_bet_amount: 5000,
-      winlose_amount: 3000,
-      winrate_count: "9.49%",
-      event_amount: 20000
-    },
-    {
-      account: "n001",
-      agent_name: "澳門銀河娛樂城",
-      bet_people_count: 323,
-      order_amount: 600,
-      jackpot_amount: 100,
-      bet_amount: 3000,
-      valid_bet_amount: 5000,
-      winlose_amount: 5000,
-      winrate_count: "9.49%",
-      event_amount: 35466
+      event_amount: 13564,
+      detail: [
+        {
+          account: "n001",
+          agent_name: "澳門銀河娛樂城",
+          bet_people_count: 200,
+          order_amount: 1000,
+          jackpot_amount: 100,
+          bet_amount: 9000,
+          valid_bet_amount: 1357,
+          winlose_amount: 2468,
+          winrate_count: "9.49%",
+          event_amount: 3000
+        },
+        {
+          account: "n002",
+          agent_name: "澳門銀河娛樂城",
+          bet_people_count: 100,
+          order_amount: 1500,
+          jackpot_amount: 200,
+          bet_amount: 6000,
+          valid_bet_amount: 5000,
+          winlose_amount: 3000,
+          winrate_count: "9.49%",
+          event_amount: 20000
+        },
+        {
+          account: "n003",
+          agent_name: "澳門銀河娛樂城",
+          bet_people_count: 323,
+          order_amount: 600,
+          jackpot_amount: 100,
+          bet_amount: 3000,
+          valid_bet_amount: 5000,
+          winlose_amount: 5000,
+          winrate_count: "9.49%",
+          event_amount: 35466
+        }
+      ]
     }
   ]
 
   const fakeRes: Response.BaseResponse<Response.GetProductBetReportDetail> = {
-    code: fakeList.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    message: fakeList.length ? "" : "member not exist",
-    data: fakeList.length ? fakeList : undefined,
-    total: {
+    code: 0,
+    message: "",
+    data: [],
+    pagination: {
+      size: perPage,
+      offset: page,
+      total: 0
+    },
+    total: {}
+  }
+  const startCount = (page - 1) * perPage
+  const endCount = page * perPage
+
+  if (id) {
+    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
+  }
+
+  fakeRes.pagination!.total = fakeList.length
+
+  if (fakeList.length > 0) {
+    fakeRes.data = fakeList[0].detail?.slice(startCount, endCount)
+    fakeRes.total = {
       total_bet_people_count: 623,
       total_order_amount: 3100,
       total_jackpot_amount: 400
@@ -553,37 +638,65 @@ export const getProductBetReportDetail = async (params: Request.GetProductBetRep
   return await fakeRes
 }
 
-export const GetMasterAgentBetReportList = async (params: Request.GetMasterAgentBetReportList) => {
+export const GetMasterAgentBetReportList = async (params: Request.MasterAgentBetReportList) => {
   const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetMasterAgentBetReportList = [
     {
       id: 10,
-      master_agent_account: "a168",
-      master_agent_name: "168集團",
-      currency: 0,
-      bet_people_count: "623",
-      quantity_count: "1,623",
-      jackpot_count: "105",
-      bet_amount: "27,126,985.64",
-      valid_bet_amount: "2,352,464.10",
-      winlose_amount: "9.49%",
-      winrate_count: "0.00",
-      event_amount: "0.00"
+      master_agent_account: "n001",
+      master_agent_name: "澳門銀河娛樂城",
+      currency: CURRENCY_TYPE.Enums.USD,
+      bet_people_count: 623,
+      quantity_count: 1623,
+      jackpot_count: 105,
+      bet_amount: 27126985,
+      valid_bet_amount: 2352464,
+      winlose_amount: 13579,
+      winrate_count: "9.49%",
+      event_amount: 8388
+    },
+    {
+      id: 11,
+      master_agent_account: "n002",
+      master_agent_name: "輝煌娛樂城",
+      currency: CURRENCY_TYPE.Enums.SGD,
+      bet_people_count: 623,
+      quantity_count: 1623,
+      jackpot_count: 105,
+      bet_amount: 27126985,
+      valid_bet_amount: 2352464,
+      winlose_amount: 13579,
+      winrate_count: "9.49%",
+      event_amount: 8388
     },
     {
       id: 12,
-      master_agent_account: "a168",
-      master_agent_name: "168集團",
-      currency: 1,
-      bet_people_count: "623",
-      quantity_count: "1,623",
-      jackpot_count: "105",
-      bet_amount: "27,126,985.64",
-      valid_bet_amount: "2,352,464.10",
-      winlose_amount: "9.49%",
-      winrate_count: "0.00",
-      event_amount: "0.00"
+      master_agent_account: "n003",
+      master_agent_name: "亞博娛樂城",
+      currency: CURRENCY_TYPE.Enums.MYR,
+      bet_people_count: 623,
+      quantity_count: 1623,
+      jackpot_count: 105,
+      bet_amount: 27126985,
+      valid_bet_amount: 2352464,
+      winlose_amount: 13579,
+      winrate_count: "9.49%",
+      event_amount: 8388
+    },
+    {
+      id: 13,
+      master_agent_account: "n004",
+      master_agent_name: "米勒娛樂城",
+      currency: CURRENCY_TYPE.Enums.IDR,
+      bet_people_count: 623,
+      quantity_count: 1623,
+      jackpot_count: 105,
+      bet_amount: 27126985,
+      valid_bet_amount: 2352464,
+      winlose_amount: 13579,
+      winrate_count: "9.49%",
+      event_amount: 8388
     }
   ]
 
@@ -597,9 +710,9 @@ export const GetMasterAgentBetReportList = async (params: Request.GetMasterAgent
       total: 0
     },
     total: {
-      total_deposit: total_deposit,
-      total_withdrawal_amount: total_withdrawal_amount,
-      total_entry_exit: total_entry_exit
+      total_bet_people_count: 2492,
+      total_order_amount: 6492,
+      total_jackpot_amount: 420
     }
   }
 

@@ -325,6 +325,7 @@ export type productBetReportItem = {
   winlose_amount: number
   winrate_count: string
   event_amount: number
+  detail?: productBetReportDetailItem[]
 }
 
 export type GetProductBetReportList = productBetReportItem[]
@@ -348,15 +349,15 @@ export type masterAgentBetReportItem = {
   id: number
   master_agent_account: string
   master_agent_name: string
-  currency: number
-  bet_people_count: string
-  quantity_count: string
-  jackpot_count: string
-  bet_amount: string
-  valid_bet_amount: string
-  winlose_amount: string
+  currency: CURRENCY_TYPE.Enums
+  bet_people_count: number
+  quantity_count: number
+  jackpot_count: number
+  bet_amount: number
+  valid_bet_amount: number
+  winlose_amount: number
   winrate_count: string
-  event_amount: string
+  event_amount: number
 }
 
 export type GetMasterAgentBetReportList = masterAgentBetReportItem[]
