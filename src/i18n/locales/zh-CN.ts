@@ -193,7 +193,11 @@ export default {
     "offline": "下线",
     "distribute_detail": "有阻挡标签的会员不会派发",
     "add_payment": "新增支付",
-    "show_member_account": "检视会员帐号"
+    "show_member_account": "检视会员帐号",
+    "please_confirm_your_password": "请确认密码",
+    "please_enter_agency_account_number": "请输入代理账号",
+    "please_enter_contact_person": "请输入联络人",
+    "home_page_new_banner_title": "首页最新横幅标题"
   },
   "pagination": {
     "page": "页",
@@ -274,7 +278,12 @@ export default {
     "commission_report": "佣金报表",
     "system_settings": "系统设定",
     "template_settings": "版型设定",
-    "agency_commission_report": "代理佣金报表"
+    "agency_commission_report": "代理佣金报表",
+    "pc_home": "PC版首页",
+    "mobile_home": "行动版首页",
+    "product_lobby": "产品大厅",
+    "game_lobby": "游戏大厅",
+    "banner_settings": "横幅设置"
   },
   "btn": {
     "query": "筛选",
@@ -324,7 +333,9 @@ export default {
     "tip": "提示",
     "settings": "设置",
     "distribute_all": "全部派发",
-    "view_details": "详细资料"
+    "view_details": "详细资料",
+    "add_banner": "新增Banner",
+    "placement_indication": "版位示意"
   },
   "step_label": {
     "add_level": "新增层级",
@@ -346,7 +357,9 @@ export default {
     "commission_ratio_setting": "佣金比例设定",
     "add_new_general_agent": "新增总代",
     "product_setting": "产品设定",
-    "available_currencies": "可开币别"
+    "available_currencies": "可开币别",
+    "add_new_payment": "新增支付",
+    "currency_limit_deposit_information": "币别及限额、存款资讯"
   },
   "step_tip": {
     "input_level_info": "设定层级基本资料",
@@ -368,7 +381,10 @@ export default {
     "set_commission_distribution_rules_2": "设定佣金派发规则2",
     "set_commission_rates_all_products": "设定所有产品佣金比例",
     "general_agent_basic_information_settings": "总代理基本资讯设置",
-    "set_general_agent_currencies": "设定该总代旗下站点可开放的币别"
+    "set_general_agent_currencies": "设定该总代旗下站点可开放的币别",
+    "set_name_setting": "设定名称及服务设定",
+    "set_currency_deposit_information": "设定币别、存款资讯",
+    "set_tags_prohibit_distribution": "设定要禁止派发的标签"
   },
   "step_input_tip": {
     "account": "请输入ID,小写英数4字内",
@@ -561,7 +577,7 @@ export default {
     "maintenance_now": "立即维护",
     "cancel": "撤销",
     "access_agent_site": "跳转至代理端",
-    "agent_account": "代理账号",
+    "agent_account": "代理帐号",
     "agent_name": "代理名称",
     "website_name": "网站名称",
     "frontend_URL": "前端网址",
@@ -695,7 +711,8 @@ export default {
     "dispatch_date": "派發日期",
     "rebate_level": "返佣等级",
     "senior_member": "上级会员",
-    "number_of_members": "会员数量"
+    "number_of_members": "会员数量",
+    "picture_preview": "图片预览"
   },
   "message": {
     "success": "成功",
@@ -773,7 +790,8 @@ export default {
     "settled": "已结算"
   },
   "error_msg": {
-    "date_type_is_required": "请至少选择一个时间类型"
+    "date_type_is_required": "请至少选择一个时间类型",
+    "file_size_exceeds_limit": "档案大小超过限制"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -886,7 +904,8 @@ export default {
     "per_month": "每月",
     "day": "日",
     "month": "月",
-    "every": "每"
+    "every": "每",
+    "add_payment_logo_tip": "*图片尺寸200*80 px 档案大小10MB以内"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

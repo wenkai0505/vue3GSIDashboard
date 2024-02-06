@@ -193,7 +193,11 @@ export default {
     "offline": "Offline",
     "distribute_detail": "Members with blocking tags will not be distributed",
     "add_payment": "Add Payment",
-    "show_member_account": "View member account"
+    "show_member_account": "View member account",
+    "please_confirm_your_password": "Please Confirm Your Password",
+    "please_enter_agency_account_number": "Please Enter Agency Account Number",
+    "please_enter_contact_person": "Please Enter Contact Person",
+    "home_page_new_banner_title": "Home Page New Banner Title"
   },
   "pagination": {
     "page": "Page",
@@ -274,7 +278,12 @@ export default {
     "commission_report": "Commission Report",
     "system_settings": "System Settings",
     "template_settings": "Template Settings",
-    "agency_commission_report": "Agency Commission Report"
+    "agency_commission_report": "Agency Commission Report",
+    "pc_home": "PC Home",
+    "mobile_home": "Mobile Home",
+    "product_lobby": "Product Lobby",
+    "game_lobby": "Game Lobby",
+    "banner_settings": "Banner Settings"
   },
   "btn": {
     "query": "params",
@@ -324,7 +333,9 @@ export default {
     "tip": "Tip",
     "settings": "Settings",
     "distribute_all": "Distribute All",
-    "view_details": "Details"
+    "view_details": "Details",
+    "add_banner": "Add Banner",
+    "placement_indication": "Placemement Indication"
   },
   "step_label": {
     "add_level": "Add level",
@@ -346,7 +357,9 @@ export default {
     "commission_ratio_setting": "Commission ratio setting",
     "add_new_general_agent": "Add new general agent",
     "product_setting": "Product setting",
-    "available_currencies": "Available currencies"
+    "available_currencies": "Available currencies",
+    "add_new_payment": "Add new payment",
+    "currency_limit_deposit_information": "Currency and limit, deposit information"
   },
   "step_tip": {
     "input_level_info": "Set basic level information",
@@ -368,7 +381,10 @@ export default {
     "set_commission_distribution_rules_2": "Set commission distribution rules 2",
     "set_commission_rates_all_products": "Set commission rates for all products",
     "general_agent_basic_information_settings": "General Agent Basic Information Settings",
-    "set_general_agent_currencies": "Set The Currencies That Can Be Opened By The General Agent's Sites"
+    "set_general_agent_currencies": "Set The Currencies That Can Be Opened By The General Agent's Sites",
+    "set_name_setting": "Set name and service settings",
+    "set_currency_deposit_information": "Set currency and deposit information",
+    "set_tags_prohibit_distribution": "Set tags to prohibit distribution"
   },
   "step_input_tip": {
     "account": "Please enter your ID, within 4 characters in lowercase letters",
@@ -695,7 +711,8 @@ export default {
     "dispatch_date": "Dispatch date",
     "rebate_level": "Rebate Level",
     "senior_member": "Senior Member",
-    "number_of_members": "Number Of Members"
+    "number_of_members": "Number Of Members",
+    "picture_preview": "Picture Preview"
   },
   "message": {
     "success": "Success",
@@ -773,7 +790,8 @@ export default {
     "settled": "Settled"
   },
   "error_msg": {
-    "date_type_is_required": "Please select at least one time type"
+    "date_type_is_required": "Please select at least one time type",
+    "file_size_exceeds_limit": "File size exceeds limit"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
@@ -886,7 +904,8 @@ export default {
     "per_month": "Per month",
     "day": "Day",
     "month": "Month",
-    "every": "Every"
+    "every": "Every",
+    "add_payment_logo_tip": "*Picture size 200*80 px file size within 10MB"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

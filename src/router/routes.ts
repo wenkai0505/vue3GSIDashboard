@@ -660,6 +660,44 @@ export const routes = [
               icon: "toggle_on",
               menuShow: ["agent"]
             }
+          },
+          {
+            path: "/SystemSettings/BannerSettings",
+            name: "BannerSettings",
+            component: () => import("pages/SystemSettings/BannerSettings/Index.vue"),
+            redirect: "/SystemSettings/BannerSettings/PCHome",
+            meta: {
+              breadcrumb: [
+                { name: "banner設定", i18nKey: "menu.banner_settings", link: "/SystemSettings/BannerSettings/PCHome" }
+              ],
+              menuShow: ["agent"]
+            },
+            children: [
+              {
+                path: "",
+                name: "PCHome",
+                component: () => import("pages/SystemSettings/BannerSettings/PCHome/Index.vue"),
+                meta: {}
+              },
+              {
+                path: "MobileHome",
+                name: "MobileHome",
+                component: () => import("pages/SystemSettings/BannerSettings/MobileHome/Index.vue"),
+                meta: {}
+              },
+              {
+                path: "ProductLobby",
+                name: "ProductLobby",
+                component: () => import("pages/SystemSettings/BannerSettings/ProductLobby/Index.vue"),
+                meta: {}
+              },
+              {
+                path: "GameLobby",
+                name: "GameLobby",
+                component: () => import("pages/SystemSettings/BannerSettings/GameLobby/Index.vue"),
+                meta: {}
+              }
+            ]
           }
         ]
       },
