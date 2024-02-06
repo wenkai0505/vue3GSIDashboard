@@ -39,7 +39,7 @@ export const useQueryStore = defineStore("queryStore", {
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
       pageLogList: [] as Constants.PAGE_LOG_LIST.Enums[],
-      productList: [] as any[],
+      productList: [] as string[],
       eventTypeList: [] as Constants.EVENT_TYPE.Enums[],
       distributionTypeList: [] as Constants.DISTRIBUTION_TYPE.Enums[],
       distributionStatusList: [] as Constants.DISTRIBUTION_STATUS.Enums[]

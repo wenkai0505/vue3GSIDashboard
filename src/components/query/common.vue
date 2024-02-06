@@ -69,6 +69,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.member_tag_type')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -85,6 +86,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.status')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -101,6 +103,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.deposit_status')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -117,6 +120,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.withdraw_status')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -148,6 +152,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.member_frozen_status')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -210,6 +215,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.member_level')"
+                :option-label="(item) => item.label"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -227,6 +233,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.member_tag')"
+                :option-label="(item) => item.label"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -258,6 +265,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.quota_type')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -275,6 +283,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.modify_reason')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -292,6 +301,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.currency')"
+                :option-label="(item) => item.label"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -307,6 +317,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.account_flow_type')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -322,6 +333,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.product_type')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -337,6 +349,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.monitoring_type')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -352,6 +365,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.product')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -368,6 +382,7 @@
                 dense
                 emit-value
                 :label="$t('table_header.reward_type')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -385,11 +400,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.page')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 權限等級 -->
             <div v-if="configs.usePermissionLevel" :class="initialEveryColumnClass">
               <q-select
@@ -400,6 +417,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.permission_level')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -436,6 +454,7 @@
                 rounded
               />
             </div>
+
             <!-- 遊戲名稱 -->
             <div v-if="configs.useGameName" :class="initialEveryColumnClass">
               <q-input
@@ -450,6 +469,7 @@
                 rounded
               />
             </div>
+
             <!-- 手機 -->
             <div v-if="configs.usePhone" :class="initialEveryColumnClass">
               <q-input
@@ -474,21 +494,6 @@
                 clearable
                 dense
                 :label="$t('query_params.keyword')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 權限等級 -->
-            <div v-if="configs.usePermissionLevel" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.permission_level"
-                :options="dropdownData.permissionLevelList"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.account_status')"
                 standout="bg-white text-black"
                 rounded
               />
@@ -549,6 +554,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.frontend_status')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -565,6 +571,7 @@
                 dense
                 emit-value
                 :label="$t('query_params.agent_status')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
@@ -585,6 +592,7 @@
                 rounded
               />
             </div>
+
             <!-- 活動類型 -->
             <div v-if="configs.useEventType" :class="initialEveryColumnClass">
               <q-select
@@ -596,11 +604,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.event_type')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 派發方式 -->
             <div v-if="configs.useDistributionType" :class="initialEveryColumnClass">
               <q-select
@@ -612,11 +622,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.distribution_type')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 派發狀態 -->
             <div v-if="configs.useDistributionStatus" :class="initialEveryColumnClass">
               <q-select
@@ -628,11 +640,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.state')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 交易編號 -->
             <div v-if="configs.useTransactionNumber" :class="initialEveryColumnClass">
               <q-input
@@ -647,6 +661,7 @@
                 rounded
               />
             </div>
+
             <!-- 站點營運 -->
             <div v-if="configs.useSiteOperation" :class="initialEveryColumnClass">
               <q-select
@@ -657,11 +672,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.site_operation')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 總代帳號 -->
             <div v-if="configs.useGeneralAgent" :class="initialEveryColumnClass">
               <q-input
@@ -676,6 +693,7 @@
                 rounded
               />
             </div>
+
             <!-- 代理名稱 -->
             <div v-if="configs.useAgentName" :class="initialEveryColumnClass">
               <q-input
@@ -690,6 +708,7 @@
                 rounded
               />
             </div>
+
             <!-- 支付商名稱 -->
             <div v-if="configs.usePayerName" :class="initialEveryColumnClass">
               <q-input
@@ -704,6 +723,7 @@
                 rounded
               />
             </div>
+
             <!-- 金流類型 -->
             <div v-if="configs.useFundMethod" :class="initialEveryColumnClass">
               <q-select
@@ -714,11 +734,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.fund_method')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 服務 -->
             <div v-if="configs.useService" :class="initialEveryColumnClass">
               <q-select
@@ -729,11 +751,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.services')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 代理 -->
             <div v-if="configs.useAgents" :class="initialEveryColumnClass">
               <q-select
@@ -744,11 +768,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.agent')"
+                :option-label="(item) => item.label"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 傭金名稱 -->
             <div v-if="configs.useCommissionName" :class="initialEveryColumnClass">
               <q-input
@@ -763,6 +789,7 @@
                 rounded
               />
             </div>
+
             <!-- 支付類型 -->
             <div v-if="configs.usePaymentType" :class="initialEveryColumnClass">
               <q-select
@@ -773,11 +800,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.payment_types')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 存入狀態 -->
             <div v-if="configs.useSaveStatus" :class="initialEveryColumnClass">
               <q-select
@@ -788,11 +817,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.save_status')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 首存 -->
             <div v-if="configs.useFirstDeposit" :class="initialEveryColumnClass">
               <q-select
@@ -803,11 +834,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.first_deposit')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 存款時層級 -->
             <div v-if="configs.useTierWhenDepositing" :class="initialEveryColumnClass">
               <q-select
@@ -818,11 +851,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.tier_when_depositing')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 支付商 -->
             <div v-if="configs.usePayer" :class="initialEveryColumnClass">
               <q-select
@@ -833,11 +868,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.payer')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 操作人 -->
             <div v-if="configs.useOperator" :class="initialEveryColumnClass">
               <q-select
@@ -848,11 +885,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.operator')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 出款編號 -->
             <div v-if="configs.useWithdrawalNumber" :class="initialEveryColumnClass">
               <q-input
@@ -867,6 +906,7 @@
                 rounded
               />
             </div>
+
             <!-- 出款時層級 -->
             <div v-if="configs.useTierWhenWithdrawal" :class="initialEveryColumnClass">
               <q-select
@@ -877,11 +917,13 @@
                 dense
                 emit-value
                 :label="$t('query_params.tier_when_withdrawal')"
+                :option-label="(item) => $t(item.label)"
                 map-options
                 standout="bg-white text-black"
                 rounded
               />
             </div>
+
             <!-- 帳號 -->
             <div v-if="configs.useAccount" :class="initialEveryColumnClass">
               <q-input
@@ -896,6 +938,7 @@
                 rounded
               />
             </div>
+
             <!-- 注單編號 -->
             <div v-if="configs.useBetNumber" :class="initialEveryColumnClass">
               <q-input
@@ -910,10 +953,12 @@
                 rounded
               />
             </div>
+
             <!-- 重設 -->
             <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
             </div>
+
             <!-- 查詢 -->
             <div class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="success" class="full-width full-height" @click="onSubmit()">{{ $t("btn.search") }}</q-btn>
@@ -942,7 +987,7 @@
   import { storeToRefs } from "pinia"
   import { useQuasar } from "quasar"
   import { equals } from "ramda"
-  import { PropType, defineProps, nextTick, onMounted, onUnmounted, reactive, ref, watchEffect } from "vue"
+  import { PropType, defineProps, nextTick, onMounted, onUnmounted, reactive, ref, watchEffect, toRef } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
 
@@ -1231,7 +1276,7 @@
     agent_account?: string
     frontend_status?: number
     agent_status?: number
-    product?: number
+    product?: string
     gameName?: string
     eventName?: string
     eventType?: EVENT_TYPE.Enums
@@ -1341,7 +1386,7 @@
     permissionLevelList: [] as IDropdownItem<number>[],
     pageLogList: [] as IDropdownItem<PAGE_LOG_LIST.Enums>[],
     productTypeList: [] as IDropdownItem<string>[],
-    productList: [] as IDropdownItem<number>[],
+    productList: [] as IDropdownItem<string>[],
     eventTypeList: [] as IDropdownItem<EVENT_TYPE.Enums>[],
     distributionTypeList: [] as IDropdownItem<DISTRIBUTION_TYPE.Enums>[],
     distributionStatusList: [] as IDropdownItem<DISTRIBUTION_STATUS.Enums>[],
@@ -1738,7 +1783,7 @@
     if (props.configs.useStatus) {
       for (const id in STATUS.I18nKeys) {
         dropdownData.statusList.push({
-          label: t((STATUS.I18nKeys as any)[id] || "common.unknow"),
+          label: (STATUS.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -1754,7 +1799,7 @@
     if (props.configs.useFrontendStatus) {
       for (const id in STATUS.I18nKeys) {
         dropdownData.frontendStatusList.push({
-          label: t((STATUS.I18nKeys as any)[id] || "common.unknow"),
+          label: (STATUS.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -1773,7 +1818,7 @@
     if (props.configs.useAgentStatus) {
       for (const id in STATUS.I18nKeys) {
         dropdownData.agentStatusList.push({
-          label: t((STATUS.I18nKeys as any)[id] || "common.unknow"),
+          label: (STATUS.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -1791,7 +1836,7 @@
     if (props.configs.useAccountFlowType) {
       for (const id in ACCOUNT_FLOW_TYPE.I18nKeys) {
         dropdownData.accountFlowTypeList.push({
-          label: t((ACCOUNT_FLOW_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          label: (ACCOUNT_FLOW_TYPE.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -1810,7 +1855,7 @@
     if (props.configs.useMemberFrozenStatus) {
       for (const id in FROZEN_STATUS.I18nKeys) {
         dropdownData.frozenStatusList.push({
-          label: t((FROZEN_STATUS.I18nKeys as any)[id] || "common.unknow"),
+          label: (FROZEN_STATUS.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -1857,7 +1902,7 @@
       await store.getMemberTagType()
       store.memberTagType.forEach((tagType) => {
         dropdownData.memberTagTypeList.push({
-          label: t((MEMBER_TAG_TYPE.I18nKeys as any)[tagType] || "common.unknow"),
+          label: (MEMBER_TAG_TYPE.I18nKeys as any)[tagType] || "common.unknow",
           value: tagType
         })
       })
@@ -1915,7 +1960,7 @@
       await store.getDepositStatus()
       store.depositStatus.forEach((status) => {
         dropdownData.depositStatusList.push({
-          label: t((DEPOSIT_STATUS.I18nKeys as any)[status] || "common.unknow"),
+          label: (DEPOSIT_STATUS.I18nKeys as any)[status] || "common.unknow",
           value: status
         })
       })
@@ -1933,7 +1978,7 @@
       await store.getWithdrawStatus()
       store.withdrawStatus.forEach((status) => {
         dropdownData.withdrawStatusList.push({
-          label: t((WITHDRAW_STATUS.I18nKeys as any)[status] || "common.unknow"),
+          label: (WITHDRAW_STATUS.I18nKeys as any)[status] || "common.unknow",
           value: status
         })
       })
@@ -1968,7 +2013,7 @@
       await store.getPermissionLevel()
       store.permissionLevel.forEach((level) => {
         dropdownData.permissionLevelList.push({
-          label: level === "All" ? t("common.all") : level,
+          label: level === "All" ? "common.all" : level,
           value: level
         })
       })
@@ -1986,22 +2031,22 @@
       await store.getProduct()
       store.productList.forEach((pt) => {
         dropdownData.productList.push({
-          label: pt === "All" ? t("common.all") : pt,
+          label: pt === "All" ? "common.all" : pt,
           value: pt
         })
       })
 
       queryForm.product = dropdownData.productList[0].value
       const { product } = route.query
-      if (typeof product === "string" && dropdownData.productList.find((item) => item.value === parseInt(product))) {
-        queryForm.product = parseInt(product)
+      if (typeof product === "string" && dropdownData.productList.find((item) => item.value === product)) {
+        queryForm.product = product
       }
     }
 
     if (props.configs.useProductType) {
       for (const id in PRODUCT_TYPE.I18nKeys) {
         dropdownData.productTypeList.push({
-          label: t((PRODUCT_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          label: (PRODUCT_TYPE.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -2020,7 +2065,7 @@
     if (props.configs.useMonitoringType) {
       for (const id in MONITORING_TYPE.I18nKeys) {
         dropdownData.monitoringTypeList.push({
-          label: t((MONITORING_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          label: (MONITORING_TYPE.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -2039,7 +2084,7 @@
     if (props.configs.useSiteOperation) {
       for (const id in SITE_OPERATION.I18nKeys) {
         dropdownData.siteOperationTypeList.push({
-          label: t((SITE_OPERATION.I18nKeys as any)[id] || "common.unknow"),
+          label: (SITE_OPERATION.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -2066,7 +2111,7 @@
       await store.getPageLogList()
       store.pageLogList.forEach((id) => {
         dropdownData.pageLogList.push({
-          label: t((PAGE_LOG_LIST.I18nKeys as any)[id] || "common.unknow"),
+          label: (PAGE_LOG_LIST.I18nKeys as any)[id] || "common.unknow",
           value: id
         })
       })
@@ -2099,7 +2144,7 @@
       await store.getQuotaTypeList()
       store.quotaTypeList.forEach((quotaType) => {
         dropdownData.quotaTypeList.push({
-          label: t((QUOTA_TYPE.I18nKeys as any)[quotaType] || "common.unknow"),
+          label: (QUOTA_TYPE.I18nKeys as any)[quotaType] || "common.unknow",
           value: quotaType
         })
       })
@@ -2126,7 +2171,7 @@
       await store.getQuotaModifyReasonList()
       store.quotaModifyReasonList.forEach((quotaModifyReason) => {
         dropdownData.quotaModifyReasonList.push({
-          label: t((QUOTA_MODIFY_REASON.I18nKeys as any)[quotaModifyReason] || "common.unknow"),
+          label: (QUOTA_MODIFY_REASON.I18nKeys as any)[quotaModifyReason] || "common.unknow",
           value: quotaModifyReason
         })
       })
@@ -2164,7 +2209,7 @@
       await store.getEventTypeList()
       store.eventTypeList.forEach((eventType) => {
         dropdownData.eventTypeList.push({
-          label: t((EVENT_TYPE.I18nKeys as any)[eventType] || "common.unknow"),
+          label: (EVENT_TYPE.I18nKeys as any)[eventType] || "common.unknow",
           value: eventType
         })
       })
@@ -2182,7 +2227,7 @@
       await store.getDistributionTypeList()
       store.distributionTypeList.forEach((distributionType) => {
         dropdownData.distributionTypeList.push({
-          label: t((DISTRIBUTION_TYPE.I18nKeys as any)[distributionType] || "common.unknow"),
+          label: (DISTRIBUTION_TYPE.I18nKeys as any)[distributionType] || "common.unknow",
           value: distributionType
         })
       })
@@ -2200,7 +2245,7 @@
       await store.getDistributionStatusList()
       store.distributionStatusList.forEach((distributionStatus) => {
         dropdownData.distributionStatusList.push({
-          label: t((DISTRIBUTION_STATUS.I18nKeys as any)[distributionStatus] || "common.unknow"),
+          label: (DISTRIBUTION_STATUS.I18nKeys as any)[distributionStatus] || "common.unknow",
           value: distributionStatus
         })
       })
@@ -2219,7 +2264,7 @@
     if (props.configs.useFundMethod) {
       for (const id in FUND_METHOD_TYPE.I18nKeys) {
         dropdownData.fund_methodList.push({
-          label: t((FUND_METHOD_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          label: (FUND_METHOD_TYPE.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -2238,7 +2283,7 @@
     if (props.configs.useService) {
       for (const id in SERVICE_TYPE.I18nKeys) {
         dropdownData.serviceList.push({
-          label: t((SERVICE_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          label: (SERVICE_TYPE.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -2269,7 +2314,7 @@
     if (props.configs.usePaymentType) {
       for (const id in FUND_METHOD_TYPE.I18nKeys) {
         dropdownData.paymentTypeList.push({
-          label: t((FUND_METHOD_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          label: (FUND_METHOD_TYPE.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -2288,7 +2333,7 @@
     if (props.configs.useSaveStatus) {
       for (const id in SAVE_STATUS_TYPE.I18nKeys) {
         dropdownData.saveStatusList.push({
-          label: t((SAVE_STATUS_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          label: (SAVE_STATUS_TYPE.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -2307,7 +2352,7 @@
     if (props.configs.useFirstDeposit) {
       for (const id in FIRST_DEPOSIT_TYPE.I18nKeys) {
         dropdownData.firstDepositList.push({
-          label: t((FIRST_DEPOSIT_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          label: (FIRST_DEPOSIT_TYPE.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -2326,7 +2371,7 @@
     if (props.configs.useTierWhenDepositing) {
       for (const id in TIER_WHEN_DEPOSITING_TYPE.I18nKeys) {
         dropdownData.tierWhenDepositingList.push({
-          label: t((TIER_WHEN_DEPOSITING_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          label: (TIER_WHEN_DEPOSITING_TYPE.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -2345,7 +2390,7 @@
     if (props.configs.usePayer) {
       for (const id in PAYER.I18nKeys) {
         dropdownData.payerList.push({
-          label: t((PAYER.I18nKeys as any)[id] || "common.unknow"),
+          label: (PAYER.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -2361,7 +2406,7 @@
     if (props.configs.useOperator) {
       for (const id in OPERATOR.I18nKeys) {
         dropdownData.operatorList.push({
-          label: t((OPERATOR.I18nKeys as any)[id] || "common.unknow"),
+          label: (OPERATOR.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
@@ -2377,7 +2422,7 @@
     if (props.configs.useTierWhenWithdrawal) {
       for (const id in TIER_WHEN_DEPOSITING_TYPE.I18nKeys) {
         dropdownData.tierWhenWithdrawalList.push({
-          label: t((TIER_WHEN_DEPOSITING_TYPE.I18nKeys as any)[id] || "common.unknow"),
+          label: (TIER_WHEN_DEPOSITING_TYPE.I18nKeys as any)[id] || "common.unknow",
           value: id as any
         })
       }
