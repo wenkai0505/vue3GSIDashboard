@@ -12,10 +12,11 @@
           <div class="text-h6 text-bold">{{ $t("edit_form.front_end_information") }}</div>
         </q-card-section>
         <q-card-section>
-          <div class="row q-col-gutter-md">
+          <div class="row q-col-gutter-xl">
             <div class="col-6">
-              <q-input v-model="form.name" outlined stack-label :label="$t('table_header.payer_name')" />
-              <div class="enable" style="margin-top: 20px">
+              <div>{{ $t("table_header.payer_name") }}</div>
+              <q-input v-model="form.name" outlined />
+              <div class="enable q-mt-md">
                 <q-toggle
                   v-model="form.status"
                   :color="form.status ? 'positive' : 'negative'"
@@ -24,19 +25,25 @@
                   stack-label
                   :loading="spinShow"
                   :label="form.status ? $t('common.enable') : $t('common.disable')"
+                  size="xl"
                 />
               </div>
             </div>
-            <div class="col-5">
-              <q-uploader
-                url="@/assets/images/"
-                :label="t('edit_form.logo')"
-                square
-                flat
-                bordered
-                max-files="1"
-                max-file-size="10MB"
+            <div class="col-6">
+              <div>LOGO</div>
+              <PreviewImage
+                :parentImage="form.logo"
+                :defaultImage="addPaymentLogoDefault()"
+                :aspectRatio="'200/80'"
+                @update:modelValue="updateLogoImgUrl"
+                :maxFileSize="10240000"
               />
+              <div class="row justify-evenly items-center q-mt-md">
+                <div>{{ $t("edit_form.add_payment_logo_tip") }}</div>
+                <q-btn outline color="red" icon-right="delete_outline" @click="deleteLogoImage">{{
+                  $t("common.delete")
+                }}</q-btn>
+              </div>
             </div>
           </div>
         </q-card-section>
@@ -50,6 +57,7 @@
               type="checkbox"
               color="primary"
               inline
+              dense
             />
           </div>
         </q-card-section>
@@ -63,6 +71,7 @@
               type="checkbox"
               color="primary"
               inline
+              dense
             />
           </div>
         </q-card-section>
@@ -82,12 +91,14 @@
             <div class="col-6 p_select">
               <span>{{ $t("edit_form.deposit_limit") }}</span>
               <q-input v-model="form.depositMinAmount" type="number" outlined />
-              <q-input v-model="form.depositMaxAmount" type="number" outlined style="margin-left: 10px" />
+              <span class="q-mx-sm">~</span>
+              <q-input v-model="form.depositMaxAmount" type="number" outlined />
             </div>
             <div class="col-6 p_select">
               <span>{{ $t("edit_form.withdrawal_limit") }}</span>
               <q-input v-model="form.withdrawalMinAmount" type="number" outlined />
-              <q-input v-model="form.withdrawalMaxAmount" type="number" outlined style="margin-left: 10px" />
+              <span class="q-mx-sm">~</span>
+              <q-input v-model="form.withdrawalMaxAmount" type="number" outlined />
             </div>
           </div>
         </q-card-section>
@@ -95,11 +106,11 @@
           <div class="row custom">
             <div class="col-6 p_select">
               <span>{{ $t("edit_form.audit_ratio") }}</span>
-              <q-input v-model="form.auditRatio" type="number" outlined />
-              <br />
+              <q-input v-model="form.auditRatio" type="number" outlined class="q-mx-md" />
+              <span>{{ $t("edit_form.multiple") }}</span>
             </div>
             <div class="col-6 row p_select">
-              <span>{{ $t("edit_form.management_fees") }}</span>
+              <span class="q-pt-md q-ml-sm">{{ $t("edit_form.management_fees") }}</span>
               <q-option-group v-model="form.managementMethod" :options="managementMethodOptions" color="primary">
                 <template v-slot:label-0="opt">
                   <div class="row items-center">
@@ -163,19 +174,30 @@
           </div>
         </q-card-section>
         <q-card-section>
-          <q-uploader
-            url="@/assets/images/"
-            :label="t('edit_form.qr_code')"
-            square
-            flat
-            bordered
-            max-files="1"
-            max-file-size="10MB"
-          />
+          <div>QR Code</div>
+          <div class="row q-mt-sm">
+            <div class="col-1">
+              <PreviewImage
+                :parentImage="form.qr_code"
+                :defaultImage="addQrcodeDefault()"
+                :aspectRatio="'100/100'"
+                @update:modelValue="updateQrcodeImgUrl"
+              />
+            </div>
+            <div class="row items-end">
+              <q-btn outline color="red" icon-right="delete_outline" class="q-ml-md" @click="deleteQrcodeImage">{{
+                $t("common.delete")
+              }}</q-btn>
+            </div>
+          </div>
         </q-card-section>
         <q-card-section>
           <span>{{ $t("edit_form.remark") }}</span>
-          <q-input v-model="form.remark" type="textarea" :placeholder="t('common.please_enter_content')" outlined />
+          <div class="row">
+            <div class="col-10">
+              <q-input v-model="form.remark" type="textarea" :placeholder="t('common.please_enter_content')" outlined />
+            </div>
+          </div>
         </q-card-section>
         <q-card-section>
           <div class="text-h6 text-bold">{{ $t("common.block_send_tag") }}</div>
@@ -225,10 +247,11 @@
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores"
-  import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
-
+  import { useImage } from "@/hook/useImage"
   import { useSearch } from "@/hook/useSearch"
   import { getAccountDetail } from "@/api/adminAccount"
+  import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
 
   const route = useRoute()
   const router = useRouter()
@@ -423,6 +446,21 @@
     currencyList: [] as IDropdownItem<number>[]
   })
 
+  // 上傳圖片
+  const { addPaymentLogoDefault, addQrcodeDefault } = useImage()
+  const updateLogoImgUrl = (value: string) => {
+    form.value.logo = value
+  }
+  const deleteLogoImage = () => {
+    form.value.logo = ""
+  }
+  const updateQrcodeImgUrl = (value: string) => {
+    form.value.qr_code = value
+  }
+  const deleteQrcodeImage = () => {
+    form.value.qr_code = ""
+  }
+
   const { search, spinShow, isSuccess, tableData } = useSearch(getAccountDetail)
 
   onMounted(() => {
@@ -557,8 +595,16 @@
     border-bottom: none;
   }
   .enable {
+    width: 47%;
     border: 1px solid #c2c2ca;
     border-radius: 6px;
     padding-right: 20px;
+  }
+
+  ::v-deep(.q-option-group) {
+    margin-top: 0.625rem;
+    .q-checkbox {
+      margin-right: 1.25rem;
+    }
   }
 </style>
