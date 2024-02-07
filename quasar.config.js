@@ -93,7 +93,11 @@ module.exports = configure(function (ctx) {
           "@": path.join(__dirname, "./src")
         })
       },
-      // viteVuePluginOptions: {},
+      viteVuePluginOptions: {
+        script: {
+          defineModel: true
+        }
+      },
 
       vitePlugins: [
         [

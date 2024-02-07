@@ -15,8 +15,9 @@
 
             <!-- 會員帳號 -->
             <div v-if="configs.useMemberAccount" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.member_account"
+                name="member_account"
                 type="text"
                 class="queryInput"
                 borderless
@@ -30,8 +31,9 @@
 
             <!-- IP -->
             <div v-if="configs.useIp" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.ip"
+                name="ip"
                 type="text"
                 class="queryInput"
                 borderless
@@ -45,8 +47,9 @@
 
             <!-- 總代帳號 -->
             <div v-if="configs.useGeneralAgentAccount" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.general_agent_account"
+                name="general_agent_account"
                 type="text"
                 class="queryInput"
                 borderless
@@ -129,8 +132,9 @@
 
             <!-- 名稱 -->
             <div v-if="configs.useName" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.name"
+                name="name"
                 type="text"
                 class="queryInput"
                 borderless
@@ -161,8 +165,9 @@
 
             <!-- 推薦人 -->
             <div v-if="configs.useRecommender" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.recommender"
+                name="recommender"
                 type="text"
                 class="queryInput"
                 borderless
@@ -176,8 +181,9 @@
 
             <!-- 存款編號 -->
             <div v-if="configs.useDepositNumber" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.deposit_number"
+                name="deposit_number"
                 type="text"
                 class="queryInput"
                 borderless
@@ -191,8 +197,9 @@
 
             <!-- 取款編號 -->
             <div v-if="configs.useWithdrawNumber" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.withdraw_number"
+                name="withdraw_number"
                 type="text"
                 class="queryInput"
                 borderless
@@ -242,8 +249,9 @@
 
             <!-- Email -->
             <div v-if="configs.useEmail" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.email"
+                name="email"
                 type="email"
                 class="queryInput"
                 borderless
@@ -442,8 +450,9 @@
 
             <!-- 單號 -->
             <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.orderNumber"
+                name="orderNumber"
                 type="text"
                 class="queryInput"
                 borderless
@@ -457,8 +466,9 @@
 
             <!-- 遊戲名稱 -->
             <div v-if="configs.useGameName" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.gameName"
+                name="gameName"
                 type="text"
                 class="queryInput"
                 borderless
@@ -472,8 +482,9 @@
 
             <!-- 手機 -->
             <div v-if="configs.usePhone" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.phone"
+                name="phone"
                 type="text"
                 class="queryInput"
                 borderless
@@ -484,10 +495,12 @@
                 rounded
               />
             </div>
+
             <!-- 關鍵字 -->
             <div v-if="configs.useKeyword" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.keyword"
+                name="keyword"
                 type="text"
                 class="queryInput"
                 borderless
@@ -501,8 +514,9 @@
 
             <!-- 帳號狀態 -->
             <div v-if="configs.useAccountStatus" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.account_status"
+                name="account_status"
                 type="text"
                 class="queryInput"
                 borderless
@@ -516,8 +530,9 @@
 
             <!-- 總代名稱 -->
             <div v-if="configs.useMasterAgentName" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.master_agent_name"
+                name="master_agent_name"
                 type="text"
                 class="queryInput"
                 borderless
@@ -531,8 +546,9 @@
 
             <!-- 代理 -->
             <div v-if="configs.useAgent" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.agent_account"
+                name="agent_account"
                 type="text"
                 class="queryInput"
                 borderless
@@ -580,8 +596,9 @@
 
             <!-- 活動名稱 -->
             <div v-if="configs.useEventName" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.eventName"
+                name="eventName"
                 type="text"
                 class="queryInput"
                 borderless
@@ -649,7 +666,8 @@
 
             <!-- 交易編號 -->
             <div v-if="configs.useTransactionNumber" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
+                name="transaction_number"
                 v-model.trim="queryForm.transaction_number"
                 type="text"
                 class="queryInput"
@@ -681,8 +699,9 @@
 
             <!-- 總代帳號 -->
             <div v-if="configs.useGeneralAgent" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.general_agent"
+                name="general_agent"
                 type="text"
                 class="queryInput"
                 borderless
@@ -696,8 +715,9 @@
 
             <!-- 代理名稱 -->
             <div v-if="configs.useAgentName" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.agent_name"
+                name="agent_name"
                 type="text"
                 class="queryInput"
                 borderless
@@ -711,8 +731,9 @@
 
             <!-- 支付商名稱 -->
             <div v-if="configs.usePayerName" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.payer_name"
+                name="payer_name"
                 type="text"
                 class="queryInput"
                 borderless
@@ -777,8 +798,9 @@
 
             <!-- 傭金名稱 -->
             <div v-if="configs.useCommissionName" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.commissionName"
+                name="commissionName"
                 type="text"
                 class="queryInput"
                 borderless
@@ -894,8 +916,9 @@
 
             <!-- 出款編號 -->
             <div v-if="configs.useWithdrawalNumber" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.withdrawal_number"
+                name="withdrawal_number"
                 type="text"
                 class="queryInput"
                 borderless
@@ -926,8 +949,9 @@
 
             <!-- 帳號 -->
             <div v-if="configs.useAccount" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.account"
+                name="account"
                 type="text"
                 class="queryInput"
                 borderless
@@ -941,8 +965,9 @@
 
             <!-- 注單編號 -->
             <div v-if="configs.useBetNumber" :class="initialEveryColumnClass">
-              <q-input
+              <queryInput
                 v-model.trim="queryForm.bet_number"
+                name="bet_number"
                 type="text"
                 class="queryInput"
                 borderless
@@ -994,6 +1019,7 @@
   import { EventBusKey } from "@/symbols"
   import { injectStrict } from "@/utils/injectTyped"
 
+  import queryInput from "@/components/query/input.vue"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import Pagination, {
     IPaginationResults,
@@ -1301,7 +1327,7 @@
     withdrawal_number?: string
     tier_when_withdrawal?: number
     account?: string
-    bet_number?: number
+    bet_number?: string
   }
 
   interface IDropdownItem<T> {
@@ -1730,7 +1756,6 @@
       if (route.query.start) {
         try {
           const startDate = genTimeFormat(parseInt(route.query.start as string), "yyyy/MM/dd")
-          // console.log(`startDate: ${startDate}`)
           dateTimeSelector.from = startDate
         } catch (e: any) {
           dateTimeSelector.from = genTimeFormat(now, "yyyy/MM/dd")
@@ -1742,41 +1767,12 @@
       if (route.query.end) {
         try {
           const endDate = genTimeFormat(parseInt(route.query.end as string), "yyyy/MM/dd")
-          // console.log(`endDate: ${endDate}`)
           dateTimeSelector.to = endDate
         } catch (e: any) {
           dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd")
         }
       } else {
         dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd")
-      }
-    }
-
-    if (props.configs.useMemberAccount && !!route.query.member_account) {
-      const { member_account } = route.query
-      if (typeof member_account === "string") {
-        queryForm.member_account = member_account
-      }
-    }
-
-    if (props.configs.useIp && !!route.query.ip) {
-      const { ip } = route.query
-      if (typeof ip === "string") {
-        queryForm.ip = ip
-      }
-    }
-
-    if (props.configs.useDepositNumber && !!route.query.deposit_number) {
-      const { deposit_number } = route.query
-      if (typeof deposit_number === "string") {
-        queryForm.deposit_number = deposit_number
-      }
-    }
-
-    if (props.configs.useWithdrawNumber && !!route.query.withdraw_number) {
-      const { withdraw_number } = route.query
-      if (typeof withdraw_number === "string") {
-        queryForm.withdraw_number = withdraw_number
       }
     }
 
@@ -1871,13 +1867,6 @@
       }
     }
 
-    if (props.configs.useRecommender && !!route.query.recommender) {
-      const { recommender } = route.query
-      if (typeof recommender === "string") {
-        queryForm.recommender = recommender
-      }
-    }
-
     if (props.configs.useMemberTag) {
       const { memberTag, getMemberTag } = store
 
@@ -1913,19 +1902,6 @@
         dropdownData.memberTagTypeList.find((item) => item.value === parseInt(member_tag_type))
       ) {
         queryForm.member_tag_type = parseInt(member_tag_type)
-      }
-    }
-
-    if (props.configs.useEmail && !!route.query.email) {
-      const { email } = route.query
-      if (typeof email === "string") {
-        queryForm.email = email
-      }
-    }
-    if (props.configs.usePhone && !!route.query.phone) {
-      const { phone } = route.query
-      if (typeof phone === "string") {
-        queryForm.phone = phone
       }
     }
 
@@ -2100,13 +2076,6 @@
       }
     }
 
-    if (props.configs.useGameName && !!route.query.gameName) {
-      const { gameName } = route.query
-      if (typeof gameName === "string") {
-        queryForm.gameName = gameName
-      }
-    }
-
     if (props.configs.usePagelog) {
       await store.getPageLogList()
       store.pageLogList.forEach((id) => {
@@ -2160,13 +2129,6 @@
       }
     }
 
-    if (props.configs.useOrderNumber && !!route.query.orderNumber) {
-      const { orderNumber } = route.query
-      if (typeof orderNumber === "string") {
-        queryForm.orderNumber = orderNumber
-      }
-    }
-
     if (props.configs.useQuotaModifyReason) {
       await store.getQuotaModifyReasonList()
       store.quotaModifyReasonList.forEach((quotaModifyReason) => {
@@ -2185,24 +2147,10 @@
       }
     }
 
-    if (props.configs.useName && !!route.query.name) {
-      const { name } = route.query
-      if (typeof name === "string") {
-        queryForm.name = name
-      }
-    }
-
     if (props.configs.submitOnLoaded) {
       nextTick(() => {
         handleSubmit()
       })
-    }
-
-    if (props.configs.useEventName && !!route.query.eventName) {
-      const { eventName } = route.query
-      if (typeof eventName === "string") {
-        queryForm.eventName = eventName
-      }
     }
 
     if (props.configs.useEventType) {
