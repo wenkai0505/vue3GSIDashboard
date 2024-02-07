@@ -197,7 +197,8 @@ export default {
     "please_confirm_your_password": "请确认密码",
     "please_enter_agency_account_number": "请输入代理账号",
     "please_enter_contact_person": "请输入联络人",
-    "home_page_new_banner_title": "首页最新横幅标题"
+    "home_page_new_banner_title": "首页最新横幅标题",
+    "launched": "已上架"
   },
   "pagination": {
     "page": "页",

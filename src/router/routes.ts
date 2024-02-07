@@ -684,19 +684,19 @@ export const routes = [
                 name: "MobileHome",
                 component: () => import("pages/SystemSettings/BannerSettings/MobileHome/Index.vue"),
                 meta: {}
-              },
-              {
-                path: "ProductLobby",
-                name: "ProductLobby",
-                component: () => import("pages/SystemSettings/BannerSettings/ProductLobby/Index.vue"),
-                meta: {}
-              },
-              {
-                path: "GameLobby",
-                name: "GameLobby",
-                component: () => import("pages/SystemSettings/BannerSettings/GameLobby/Index.vue"),
-                meta: {}
               }
+              // {
+              //   path: "ProductLobby",
+              //   name: "ProductLobby",
+              //   component: () => import("pages/SystemSettings/BannerSettings/ProductLobby/Index.vue"),
+              //   meta: {}
+              // },
+              // {
+              //   path: "GameLobby",
+              //   name: "GameLobby",
+              //   component: () => import("pages/SystemSettings/BannerSettings/GameLobby/Index.vue"),
+              //   meta: {}
+              // }
             ]
           }
         ]
