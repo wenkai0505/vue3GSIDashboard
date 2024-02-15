@@ -14,9 +14,12 @@
           {{ $t("btn.add_banner") }}
           <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
         </q-btn>
-        <q-btn outline color="main-color q-ml-sm" @click="onShow">
-          {{ $t("btn.placement_indication") }}
-        </q-btn>
+        <div class="btn-placement-indication">
+          <q-btn outline color="main-color q-ml-sm">
+            {{ $t("btn.placement_indication") }}
+          </q-btn>
+          <img :src="bannerImg" alt="" class="mock-img" />
+        </div>
       </template>
 
       <template #body="props">
@@ -55,13 +58,18 @@
             <span v-if="props.row.launched" class="reminder-text">{{ $t("common.launched") }}</span>
           </q-td>
           <q-td key="image_preview" class="image-preview_expanded_row">
-            <div class="row">
+            <div class="row no-wrap">
               <span class="uploader-language-code">EN</span>
-              <q-uploader />
+              <PreviewImage
+                :parentImage="props.row.bannerImg.EN"
+                :defaultImage="websiteHomeBannerDefault()"
+                :aspectRatio="'270/70'"
+                disabled
+              />
             </div>
           </q-td>
           <q-td key="actions">
-            <q-btn color="red" :label="$t('common.delete')" />
+            <q-btn color="red" :label="$t('common.delete')" @click="onDelete(props.row.id)" />
           </q-td>
         </q-tr>
         <q-tr v-show="props.expand" :props="props">
@@ -89,29 +97,33 @@
             </q-input>
           </q-td>
           <q-td key="image_preview" class="image-preview_expanded_row">
-            <div class="row">
-              <span class="uploader-language-code">EN</span>
-              <q-uploader />
-            </div>
-            <div class="row">
-              <span class="uploader-language-code">CN</span>
-              <q-uploader />
-            </div>
-            <div class="row">
-              <span class="uploader-language-code">TW</span>
-              <q-uploader />
-            </div>
-            <div class="row">
-              <span class="uploader-language-code">VN</span>
-              <q-uploader />
-            </div>
-            <div class="row">
-              <span class="uploader-language-code">IN</span>
-              <q-uploader />
-            </div>
-            <div class="row">
-              <span class="uploader-language-code">TH</span>
-              <q-uploader />
+            <div v-for="item in languageArray" :key="item" class="row no-wrap">
+              <span class="uploader-language-code">{{ item }}</span>
+              <div @click="setBannerImgPosition(props.row.id, item)">
+                <PreviewImage
+                  :parentImage="props.row.bannerImg[item]"
+                  :defaultImage="websiteHomeBannerDefault()"
+                  :aspectRatio="'270/70'"
+                  @update:modelValue="updateImgUrl"
+                  :maxFileSize="512000"
+                />
+              </div>
+              <div class="q-ml-sm column justify-center">
+                <q-icon
+                  name="restart_alt"
+                  size="xs"
+                  color="green"
+                  class="cursor-pointer"
+                  @click="removeBanner(props.row.id, item)"
+                />
+                <q-icon
+                  name="delete_outline"
+                  size="xs"
+                  color="red"
+                  class="q-mt-sm cursor-pointer"
+                  @click="removeBanner(props.row.id, item)"
+                />
+              </div>
             </div>
           </q-td>
           <q-td key="actions">
@@ -146,33 +158,21 @@
             </q-input>
           </q-td>
           <q-td key="image_preview" class="image-preview_expanded_row">
-            <div class="row">
-              <span class="uploader-language-code">EN</span>
-              <q-uploader />
-            </div>
-            <div class="row">
-              <span class="uploader-language-code">CN</span>
-              <q-uploader />
-            </div>
-            <div class="row">
-              <span class="uploader-language-code">TW</span>
-              <q-uploader />
-            </div>
-            <div class="row">
-              <span class="uploader-language-code">VN</span>
-              <q-uploader />
-            </div>
-            <div class="row">
-              <span class="uploader-language-code">IN</span>
-              <q-uploader />
-            </div>
-            <div class="row">
-              <span class="uploader-language-code">TH</span>
-              <q-uploader />
+            <div v-for="item in languageArray" :key="item" class="row no-wrap">
+              <span class="uploader-language-code">{{ item }}</span>
+              <div @click="setNewBannerImgPosition(item)">
+                <PreviewImage
+                  :parentImage="newBannerForm.bannerImg[item]"
+                  :defaultImage="websiteHomeBannerDefault()"
+                  :aspectRatio="'270/70'"
+                  @update:modelValue="updateNewBannerImgUrl"
+                  :maxFileSize="512000"
+                />
+              </div>
             </div>
           </q-td>
           <q-td key="actions" class="actions-field">
-            <q-btn outline color="row bg-primary text-white" class="row" @click="onSave(), onCancel()">
+            <q-btn outline class="row bg-primary text-white" @click="onSave(), onCancel()">
               {{ $t("btn.add") }}
             </q-btn>
             <q-btn outline color="main-color" class="row" @click="onCancel">
@@ -187,24 +187,52 @@
       </template>
     </q-table>
   </div>
-  <vue-easy-lightbox :visible="showFullscreenImage" :imgs="Banner" :rotate-disabled="true" @hide="onHide" />
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading">
+    <template #mainContent>
+      <div>{{ $t("common.sure_to_delete_banner") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
-  import { computed, ref } from "vue"
+  import { computed, ref, reactive } from "vue"
   import { QTableProps } from "quasar"
   import { useI18n } from "vue-i18n"
-  import Banner from "@/assets/images/common/mobile-home-banner.png"
-  import VueEasyLightbox from "vue-easy-lightbox"
+  import { useRoute } from "vue-router"
   import { useQuasar } from "quasar"
+  import { useImage } from "@/hook/useImage"
+  import { useDialog } from "@/hook/useDialog"
+
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+
+  import BannerPc from "@/assets/images/common/desktop-home-banner.png"
+  import BannerMobile from "@/assets/images/common/mobile-home-banner.png"
 
   const { t } = useI18n()
 
   const showNewBanner = ref(false)
   const newBannerForm = ref({
+    id: 0,
     title: "",
-    date: { from: "", to: "" }
+    original_title: "",
+    date: { from: "", to: "" },
+    original_date: { from: "", to: "" },
+    launched: false,
+    bannerImg: {
+      EN: "",
+      CN: "",
+      TW: "",
+      VN: "",
+      IN: "",
+      TH: ""
+    }
   })
+
+  const route = useRoute()
+  const bannerImg = computed(() => (route.name === "PCHome" ? BannerPc : BannerMobile))
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
@@ -241,7 +269,15 @@
       original_title: "Home Banner 1",
       date: { from: "2024/01/01", to: "2024/02/29" },
       original_date: { from: "2024/01/01", to: "2024/02/29" },
-      launched: true
+      launched: true,
+      bannerImg: {
+        EN: "",
+        CN: "",
+        TW: "",
+        VN: "",
+        IN: "",
+        TH: ""
+      }
     },
     {
       id: 2,
@@ -249,24 +285,71 @@
       original_title: "Home Banner 2",
       date: { from: "2024/02/01", to: "2024/02/29" },
       original_date: { from: "2024/02/01", to: "2024/02/29" },
-      launched: true
+      launched: true,
+      bannerImg: {
+        EN: "",
+        CN: "",
+        TW: "",
+        VN: "",
+        IN: "",
+        TH: ""
+      }
     },
     {
-      id: 2,
+      id: 3,
       title: "Home Banner 3",
       original_title: "Home Banner 3",
       date: { from: "2024/03/01", to: "2024/03/31" },
       original_date: { from: "2024/03/01", to: "2024/03/31" },
-      launched: false
+      launched: false,
+      bannerImg: {
+        EN: "",
+        CN: "",
+        TW: "",
+        VN: "",
+        IN: "",
+        TH: ""
+      }
     }
   ])
 
-  const showFullscreenImage = ref(false)
-  const onShow = () => (showFullscreenImage.value = true)
-  const onHide = () => (showFullscreenImage.value = false)
+  const languageArray = ["EN", "CN", "TW", "VN", "IN", "TH"]
+  const bannerUploadId = ref(0)
+  const bannerUploadLnaguage = ref("")
+  const newBannerUploadLnaguage = ref("")
+  // 上傳圖片
+  const { websiteHomeBannerDefault } = useImage()
+  const setBannerImgPosition = (id: number, language: string) => {
+    bannerUploadId.value = id
+    bannerUploadLnaguage.value = language
+  }
+  const updateImgUrl = (value: string) => {
+    const filterTableData = tableData.value.filter((e) => e.id === bannerUploadId.value)
+    if (filterTableData.length > 0) {
+      filterTableData[0].bannerImg[bannerUploadLnaguage.value] = value
+    }
+  }
+  const removeBanner = (id: number, language: string) => {
+    const filterTableData = tableData.value.filter((e) => e.id === id)
+    if (filterTableData.length > 0) {
+      filterTableData[0].bannerImg[language] = ""
+    }
+  }
 
+  const setNewBannerImgPosition = (language: string) => {
+    newBannerUploadLnaguage.value = language
+  }
+  const updateNewBannerImgUrl = (value: string) => {
+    newBannerForm.value.bannerImg[newBannerUploadLnaguage.value] = value
+  }
   const $q = useQuasar()
   const onSave = () => {
+    console.log(newBannerForm.value)
+    newBannerForm.value.original_title = newBannerForm.value.title
+    newBannerForm.value.original_date = newBannerForm.value.date
+    const newId = Math.max(...tableData.value.map((e) => e.id)) + 1
+    newBannerForm.value.id = newId
+    tableData.value.push({ ...newBannerForm.value })
     $q.notify({
       type: "positive",
       message: t("message.success"),
@@ -281,15 +364,62 @@
 
   const onCancel = () => {
     newBannerForm.value = {
+      id: 0,
       title: "",
-      date: { from: "", to: "" }
+      original_title: "",
+      date: { from: "", to: "" },
+      original_date: { from: "", to: "" },
+      launched: false,
+      bannerImg: {
+        EN: "",
+        CN: "",
+        TW: "",
+        VN: "",
+        IN: "",
+        TH: ""
+      }
     }
     showNewBanner.value = false
+  }
+
+  const {
+    dialog: deleteDialog,
+    openDialog: openDeleteDialog,
+    loading: deleteLoading,
+    openLoading: openDeleteLoading,
+    closeLoading: closeDeleteLoading
+  } = useDialog()
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    delete: {
+      dialogLabelI18nKey: "common.delete",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleDelete
+    }
+  })
+  const dialogDataId = ref(0)
+  function onDelete(id) {
+    dialogDataId.value = id
+    openDeleteDialog()
+  }
+  async function handleDelete() {
+    openDeleteLoading()
+    // call api
+    tableData.value = tableData.value.filter((e) => e.id !== dialogDataId.value)
+    $q.notify({
+      type: "positive",
+      message: t("message.delete_success"),
+      position: "top",
+      timeout: 300
+    })
+    closeDeleteLoading()
   }
 </script>
 
 <style lang="scss" scoped>
-  @import "../../../../css/_variable.sass";
+  @import "../../../css/_variable.sass";
 
   ::v-deep(.uploader-language-code) {
     margin: auto 10px;
@@ -349,6 +479,24 @@
       .vel-icon {
         width: 18px;
         height: 18px;
+      }
+    }
+  }
+  ::v-deep(.preview-image) {
+    max-width: 270px;
+  }
+  .btn-placement-indication {
+    position: relative;
+    .mock-img {
+      position: absolute;
+      left: 110%;
+      top: 0;
+      z-index: 1;
+      display: none;
+    }
+    &:hover {
+      .mock-img {
+        display: block;
       }
     }
   }

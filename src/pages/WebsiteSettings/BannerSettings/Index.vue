@@ -26,7 +26,7 @@
     </template>
 
     <template #after>
-      <router-view />
+      <router-view :key="$route.fullPath" />
     </template>
   </q-splitter>
 </template>

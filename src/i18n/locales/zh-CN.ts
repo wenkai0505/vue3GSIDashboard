@@ -147,6 +147,7 @@ export default {
     "block_send_tag": "阻挡派发标签",
     "tag_choice": "标签选择",
     "sure_to_delete_event": "请问确认删除此活动？",
+    "sure_to_delete_banner": "请问确认删除此Banner？",
     "sure_to_force_send_reward": "确认要强制派发吗",
     "edit_member_level": "编辑层级",
     "vip_avatar": "VIP头像",
@@ -287,9 +288,10 @@ export default {
     "mobile_home": "行动版首页",
     "product_lobby": "产品大厅",
     "game_lobby": "游戏大厅",
-    "banner_settings": "横幅设置",
+    "banner_settings": "Banner 设置",
     "ip_whitelist_settings": "IP白名单设定",
-    "note_settings": "备注设置"
+    "note_settings": "备注设置",
+    "website_settings": "网站设定"
   },
   "btn": {
     "query": "筛选",

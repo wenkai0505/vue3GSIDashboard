@@ -11,7 +11,7 @@
   <div
     ref="previewImage"
     class="preview-image"
-    :class="`${className} ${isDragIn ? 'drag-in' : ''}`"
+    :class="`${className} ${isDragIn ? 'drag-in' : ''} ${disabled ? 'disabled' : ''}`"
     :style="{ 'aspect-ratio': aspectRatio }"
     @click="selectFile"
   >
@@ -58,9 +58,14 @@
       type: Number,
       required: false,
       default: undefined
+    },
+    disabled: {
+      type: Boolean,
+      required: false,
+      default: false
     }
   })
-  const { parentImage, defaultImage, imageToBase64, aspectRatio, className, maxFileSize } = toRefs(props)
+  const { parentImage, defaultImage, imageToBase64, aspectRatio, className, maxFileSize, disabled } = toRefs(props)
   const defaultImageUrl = computed(() => (defaultImage.value ? defaultImage.value : addQrcodeDefault()))
   const previewImage = ref()
   const isDragIn = ref(false)
@@ -68,7 +73,7 @@
   const imgFile = ref<File>()
   const imgUrl = ref("")
   const selectFile = () => {
-    imgFileRef.value.pickFiles()
+    !disabled.value && imgFileRef.value.pickFiles()
   }
   const handleImgUpload = () => {
     if (imgFile.value) {

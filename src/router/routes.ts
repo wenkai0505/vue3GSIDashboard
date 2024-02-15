@@ -696,41 +696,52 @@ export const routes = [
               icon: "toggle_on",
               menuShow: ["agent"]
             }
-          },
+          }
+        ]
+      },
+      {
+        path: "/WebsiteSettings",
+        redirect: "/WebsiteSettings/BannerSettings",
+        meta: {
+          breadcrumb: [{ name: "網站設定", i18nKey: "menu.website_settings", link: "/" }],
+          icon: "system",
+          menuShow: ["agent"]
+        },
+        children: [
           {
-            path: "/SystemSettings/BannerSettings",
+            path: "/WebsiteSettings/BannerSettings",
             name: "BannerSettings",
-            component: () => import("pages/SystemSettings/BannerSettings/Index.vue"),
-            redirect: "/SystemSettings/BannerSettings/PCHome",
+            component: () => import("pages/WebsiteSettings/BannerSettings/Index.vue"),
+            redirect: "/WebsiteSettings/BannerSettings/PCHome",
             meta: {
               breadcrumb: [
-                { name: "banner設定", i18nKey: "menu.banner_settings", link: "/SystemSettings/BannerSettings/PCHome" }
+                { name: "banner設定", i18nKey: "menu.banner_settings", link: "/WebsiteSettings/BannerSettings/PCHome" }
               ],
               menuShow: ["agent"]
             },
             children: [
               {
-                path: "",
+                path: "PCHome",
                 name: "PCHome",
-                component: () => import("pages/SystemSettings/BannerSettings/PCHome/Index.vue"),
+                component: () => import("pages/WebsiteSettings/BannerSettings/Home.vue"),
                 meta: {}
               },
               {
                 path: "MobileHome",
                 name: "MobileHome",
-                component: () => import("pages/SystemSettings/BannerSettings/MobileHome/Index.vue"),
+                component: () => import("pages/WebsiteSettings/BannerSettings/Home.vue"),
                 meta: {}
               }
               // {
               //   path: "ProductLobby",
               //   name: "ProductLobby",
-              //   component: () => import("pages/SystemSettings/BannerSettings/ProductLobby/Index.vue"),
+              //   component: () => import("pages/WebsiteSettings/BannerSettings/ProductLobby/Index.vue"),
               //   meta: {}
               // },
               // {
               //   path: "GameLobby",
               //   name: "GameLobby",
-              //   component: () => import("pages/SystemSettings/BannerSettings/GameLobby/Index.vue"),
+              //   component: () => import("pages/WebsiteSettings/BannerSettings/GameLobby/Index.vue"),
               //   meta: {}
               // }
             ]

@@ -147,6 +147,7 @@ export default {
     "block_send_tag": "Block dispatch tag",
     "tag_choice": "Tag selection",
     "sure_to_delete_event": "Please confirm to delete this event？",
+    "sure_to_delete_banner": "Please confirm to delete this banner？",
     "sure_to_force_send_reward": "Are you sure you want to force distribution?",
     "edit_member_level": "Edited member level",
     "vip_avatar": "VIP avatar",
@@ -289,7 +290,8 @@ export default {
     "game_lobby": "Game Lobby",
     "banner_settings": "Banner Settings",
     "ip_whitelist_settings": "IP Whitelist Settings",
-    "note_settings": "Note Settings"
+    "note_settings": "Note Settings",
+    "website_settings": "Website Settings"
   },
   "btn": {
     "query": "params",

@@ -50,6 +50,8 @@ export function useImage() {
   const addPaymentLogoDefault = () =>
     new URL(`../assets/images/common/add-payment-logo-default.png`, import.meta.url).href
   const addQrcodeDefault = () => new URL(`../assets/images/common/add-qrcode-default.png`, import.meta.url).href
+  const websiteHomeBannerDefault = () =>
+    new URL(`../assets/images/common/website-home-banner-default.png`, import.meta.url).href
 
   return {
     statisticsImg,
@@ -58,6 +60,7 @@ export function useImage() {
     successIcon,
     promotionEventBanner,
     addPaymentLogoDefault,
-    addQrcodeDefault
+    addQrcodeDefault,
+    websiteHomeBannerDefault
   }
 }

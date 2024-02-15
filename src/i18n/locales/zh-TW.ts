@@ -147,6 +147,7 @@ export default {
     "block_send_tag": "阻擋派發標籤",
     "tag_choice": "標籤選擇",
     "sure_to_delete_event": "請問確認刪除此活動？",
+    "sure_to_delete_banner": "請問確認刪除此Banner？",
     "sure_to_force_send_reward": "確認要強制派發嗎",
     "edit_member_level": "編輯層級",
     "vip_avatar": "VIP頭像",
@@ -287,9 +288,10 @@ export default {
     "mobile_home": "行動版首頁",
     "product_lobby": "產品大廳",
     "game_lobby": "遊戲大廳",
-    "banner_settings": "橫幅設置",
+    "banner_settings": "Banner 設置",
     "ip_whitelist_settings": "IP白名單設定",
-    "note_settings": "備註設置"
+    "note_settings": "備註設置",
+    "website_settings": "網站設定"
   },
   "btn": {
     "query": "篩選",
