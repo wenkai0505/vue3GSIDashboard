@@ -198,7 +198,10 @@ export default {
     "please_enter_agency_account_number": "请输入代理账号",
     "please_enter_contact_person": "请输入联络人",
     "home_page_new_banner_title": "首页最新横幅标题",
-    "launched": "已上架"
+    "launched": "已上架",
+    "edit_ip_whitelist": "新增/编辑 IP白名单",
+    "ip_input": "IP输入",
+    "ip_tip": "以断行方式区隔每组IP"
   },
   "pagination": {
     "page": "页",
@@ -284,7 +287,9 @@ export default {
     "mobile_home": "行动版首页",
     "product_lobby": "产品大厅",
     "game_lobby": "游戏大厅",
-    "banner_settings": "横幅设置"
+    "banner_settings": "横幅设置",
+    "ip_whitelist_settings": "IP白名单设定",
+    "note_settings": "备注设置"
   },
   "btn": {
     "query": "筛选",
@@ -713,7 +718,9 @@ export default {
     "rebate_level": "返佣等级",
     "senior_member": "上级会员",
     "number_of_members": "会员数量",
-    "picture_preview": "图片预览"
+    "picture_preview": "图片预览",
+    "creation_date": "建立日期",
+    "number": "编号"
   },
   "message": {
     "success": "成功",

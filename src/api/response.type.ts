@@ -991,3 +991,22 @@ export type GeneralAgencyManagementAddInfoItem = {
 }
 
 export type GetGeneralAgencyManagementAddInfo = GeneralAgencyManagementAddInfoItem[]
+
+export type IpWhiteListItem = {
+  id: number
+  group_name: string
+  creation_date: number
+  enable_or_disable: number
+  remark: string
+  ip_list: string
+}
+
+export type GetIpWhiteList = IpWhiteListItem[]
+
+export type NoteSettingItem = {
+  id: number
+  title: string
+  remark: string
+}
+
+export type GetNoteSettingList = NoteSettingItem[]

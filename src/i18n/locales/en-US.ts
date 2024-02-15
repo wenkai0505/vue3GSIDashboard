@@ -198,7 +198,10 @@ export default {
     "please_enter_agency_account_number": "Please Enter Agency Account Number",
     "please_enter_contact_person": "Please Enter Contact Person",
     "home_page_new_banner_title": "Home Page New Banner Title",
-    "launched": "Launched"
+    "launched": "Launched",
+    "edit_ip_whitelist": "Add/edit IP whitelist",
+    "ip_input": "IP input",
+    "ip_tip": "Separate each group of IPs with line breaks"
   },
   "pagination": {
     "page": "Page",
@@ -284,7 +287,9 @@ export default {
     "mobile_home": "Mobile Home",
     "product_lobby": "Product Lobby",
     "game_lobby": "Game Lobby",
-    "banner_settings": "Banner Settings"
+    "banner_settings": "Banner Settings",
+    "ip_whitelist_settings": "IP Whitelist Settings",
+    "note_settings": "Note Settings"
   },
   "btn": {
     "query": "params",
@@ -713,7 +718,9 @@ export default {
     "rebate_level": "Rebate Level",
     "senior_member": "Senior Member",
     "number_of_members": "Number Of Members",
-    "picture_preview": "Picture Preview"
+    "picture_preview": "Picture Preview",
+    "creation_date": "Creation Date",
+    "number": "Number"
   },
   "message": {
     "success": "Success",
