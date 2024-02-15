@@ -147,6 +147,7 @@ export default {
     "block_send_tag": "Block dispatch tag",
     "tag_choice": "Tag selection",
     "sure_to_delete_event": "Please confirm to delete this event？",
+    "sure_to_delete_banner": "Please confirm to delete this banner？",
     "sure_to_force_send_reward": "Are you sure you want to force distribution?",
     "edit_member_level": "Edited member level",
     "vip_avatar": "VIP avatar",
@@ -198,7 +199,10 @@ export default {
     "please_enter_agency_account_number": "Please Enter Agency Account Number",
     "please_enter_contact_person": "Please Enter Contact Person",
     "home_page_new_banner_title": "Home Page New Banner Title",
-    "launched": "Launched"
+    "launched": "Launched",
+    "edit_ip_whitelist": "Add/edit IP whitelist",
+    "ip_input": "IP input",
+    "ip_tip": "Separate each group of IPs with line breaks"
   },
   "pagination": {
     "page": "Page",
@@ -284,7 +288,10 @@ export default {
     "mobile_home": "Mobile Home",
     "product_lobby": "Product Lobby",
     "game_lobby": "Game Lobby",
-    "banner_settings": "Banner Settings"
+    "banner_settings": "Banner Settings",
+    "ip_whitelist_settings": "IP Whitelist Settings",
+    "note_settings": "Note Settings",
+    "website_settings": "Website Settings"
   },
   "btn": {
     "query": "params",
@@ -713,7 +720,9 @@ export default {
     "rebate_level": "Rebate Level",
     "senior_member": "Senior Member",
     "number_of_members": "Number Of Members",
-    "picture_preview": "Picture Preview"
+    "picture_preview": "Picture Preview",
+    "creation_date": "Creation Date",
+    "number": "Number"
   },
   "message": {
     "success": "Success",

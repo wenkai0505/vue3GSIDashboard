@@ -225,7 +225,7 @@
   import { useI18n } from "vue-i18n"
   import { useQuasar, QFile } from "quasar"
   import { useImage } from "@/hook/useImage"
-  import type { generalPromotionListItem, I18nTab } from "@/api/response.type"
+  import type { generalPromotionListItem, i18nKeys } from "@/api/response.type"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { EVENT_TYPE, FRONT_END_REWARD_TYPE, PROMO_TIME } from "@/utils/constants"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
@@ -240,7 +240,6 @@
   const { promotionItem: form } = storeToRefs(store)
   // 沿用設定
   const inheritEventId = ref(1)
-  type i18nKeys = keyof I18nTab<undefined>
 
   const promotionDropdownList = computed(() => {
     return store.promotionList.map((e: generalPromotionListItem) => {

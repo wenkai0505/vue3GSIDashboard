@@ -55,7 +55,6 @@
     </query>
   </div>
   <!-- 刪除彈窗 -->
-  <!-- mainContent -->
   <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading">
     <template #mainContent>
       <div>{{ $t("common.sure_to_delete_event") }}</div>
