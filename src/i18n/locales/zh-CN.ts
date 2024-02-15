@@ -196,7 +196,9 @@ export default {
     "show_member_account": "检视会员帐号",
     "please_confirm_your_password": "请确认密码",
     "please_enter_agency_account_number": "请输入代理账号",
-    "please_enter_contact_person": "请输入联络人"
+    "please_enter_contact_person": "请输入联络人",
+    "home_page_new_banner_title": "首页最新横幅标题",
+    "launched": "已上架"
   },
   "pagination": {
     "page": "页",
@@ -282,7 +284,7 @@ export default {
     "mobile_home": "行动版首页",
     "product_lobby": "产品大厅",
     "game_lobby": "游戏大厅",
-    "banner_settings": "Banner设置"
+    "banner_settings": "横幅设置"
   },
   "btn": {
     "query": "筛选",

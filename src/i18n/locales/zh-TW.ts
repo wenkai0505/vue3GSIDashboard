@@ -196,7 +196,9 @@ export default {
     "show_member_account": "檢視會員帳號",
     "please_confirm_your_password": "請確認密碼",
     "please_enter_agency_account_number": "請輸入代理帳號",
-    "please_enter_contact_person": "請輸入聯絡人"
+    "please_enter_contact_person": "請輸入聯絡人",
+    "home_page_new_banner_title": "首頁最新橫幅標題",
+    "launched": "已上架"
   },
   "pagination": {
     "page": "頁",
@@ -282,7 +284,7 @@ export default {
     "mobile_home": "行動版首頁",
     "product_lobby": "產品大廳",
     "game_lobby": "遊戲大廳",
-    "banner_settings": "Banner設置"
+    "banner_settings": "橫幅設置"
   },
   "btn": {
     "query": "篩選",
