@@ -601,3 +601,23 @@ export type GetAgentMemberCommissionReportDetail = BaseRequest & {
   JPN: number
   PHP: number
 }
+
+export type GetIpWhiteList = BaseRequest & {
+  id?: number
+  group_name?: string
+  creation_date?: number
+  enable_or_disable?: number
+  actions?: number
+  remark?: string
+  page: number
+  perPage: number
+}
+
+export type GetNoteSettingList = BaseRequest & {
+  id?: number
+  title?: string
+  actions?: number
+  remark?: string
+  page: number
+  perPage: number
+}
