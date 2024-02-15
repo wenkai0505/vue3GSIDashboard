@@ -198,7 +198,10 @@ export default {
     "please_enter_agency_account_number": "請輸入代理帳號",
     "please_enter_contact_person": "請輸入聯絡人",
     "home_page_new_banner_title": "首頁最新橫幅標題",
-    "launched": "已上架"
+    "launched": "已上架",
+    "edit_ip_whitelist": "新增/編輯 IP白名單",
+    "ip_input": "IP輸入",
+    "ip_tip": "以斷行方式區隔每組IP"
   },
   "pagination": {
     "page": "頁",
@@ -284,7 +287,9 @@ export default {
     "mobile_home": "行動版首頁",
     "product_lobby": "產品大廳",
     "game_lobby": "遊戲大廳",
-    "banner_settings": "橫幅設置"
+    "banner_settings": "橫幅設置",
+    "ip_whitelist_settings": "IP白名單設定",
+    "note_settings": "備註設置"
   },
   "btn": {
     "query": "篩選",
@@ -713,7 +718,9 @@ export default {
     "rebate_level": "返佣等級",
     "senior_member": "上級會員",
     "number_of_members": "會員數量",
-    "picture_preview": "圖片預覽"
+    "picture_preview": "圖片預覽",
+    "creation_date": "建立日期",
+    "number": "編號"
   },
   "message": {
     "success": "成功",

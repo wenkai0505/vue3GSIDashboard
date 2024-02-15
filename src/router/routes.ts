@@ -651,6 +651,42 @@ export const routes = [
         },
         children: [
           {
+            path: "/SystemSettings/IpWhiteSettings",
+            component: () => import("pages/SystemSettings/IpWhiteSettings/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "IP白名單設定", i18nKey: "menu.ip_whitelist_settings", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"]
+            },
+            children: [
+              {
+                path: "",
+                name: "IpWhiteList",
+                component: () => import("pages/SystemSettings/IpWhiteSettings/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "IpWhiteEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/SystemSettings/IpWhiteSettings/Edit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "Add",
+                name: "IpWhiteListAdd",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/SystemSettings/IpWhiteSettings/Add.vue")
+                },
+                meta: {}
+              }
+            ]
+          },
+
+          {
             path: "/SystemSettings/TemplateSettings",
             component: () => import("pages/SystemSettings/TemplateSettings/TemplateSettings.vue"),
             meta: {

@@ -1,0 +1,202 @@
+<template>
+  <div class="q-pa-md">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+      <template #mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-btn outline color="main-color" @click="onAdd">
+            {{ $t("btn.add") }}
+            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+          </q-btn>
+        </div>
+
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          row-key="id"
+          table-header-class="bg-success"
+        >
+          <template #body="props">
+            <q-tr>
+              <!-- 群組名稱. -->
+              <q-td key="group_name" :props="props">
+                {{ props.row.group_name }}
+              </q-td>
+              <!-- 日期 -->
+              <q-td key="creation_date" :props="props">
+                {{ genTimeFormat(props.row.creation_date) }}
+              </q-td>
+              <!-- 啟/停用 -->
+              <q-td key="enable_or_disable" :props="props">
+                <q-toggle
+                  v-model="props.row.enable_or_disable"
+                  color="green"
+                  disable
+                  :false-value="0"
+                  :true-value="1"
+                  keep-color
+                />
+              </q-td>
+
+              <!-- 功能 -->
+              <q-td key="actions" :props="props">
+                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                </q-btn>
+                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                </q-btn>
+              </q-td>
+
+              <!-- 備註 -->
+              <q-td key="remark" :props="props">
+                {{ props.row.remark }}
+              </q-td>
+            </q-tr>
+          </template>
+
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
+      </template>
+    </query>
+  </div>
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+    <template #mainContent>
+      <div>{{ $t("table_header.delete_permission_content") }}</div>
+    </template>
+  </dialog-comp>
+</template>
+
+<script lang="ts" setup>
+  import { reactive, computed } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { QTableProps, useQuasar } from "quasar"
+  import { useRouter } from "vue-router"
+
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { useDialog } from "@/hook/useDialog"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { getIpWhiteList } from "@/api/systemSettings"
+  import type { GetIpWhiteList } from "@/api/request.type"
+  import type { IpWhiteListItem } from "@/api/response.type"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+
+  const { t } = useI18n()
+  const router = useRouter()
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useStatus: true,
+    useIp: true
+  })
+
+  const { search, tableData, totalSize } = useSearch(getIpWhiteList)
+  const { genTimeFormat, moneyFormat } = useCommon()
+  const $q = useQuasar()
+  async function onSubmit(queryForm: GetIpWhiteList) {
+    await search(queryForm)
+  }
+
+  const tableColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "group_name",
+      label: t("table_header.group_name"),
+      field: "group_name",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "creation_date",
+      label: t("table_header.creation_date"),
+      field: "creation_date",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "enable_or_disable",
+      label: t("table_header.enable_or_disable"),
+      field: "enable_or_disable",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actions",
+      label: t("table_header.function"),
+      field: "actions",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "remark",
+      label: t("table_header.remark"),
+      field: "remark",
+      sortable: false,
+      align: "center"
+    }
+  ])
+
+  function onAdd() {
+    router.push({
+      name: "IpWhiteListAdd"
+    })
+  }
+
+  function onAction(row: IpWhiteListItem) {
+    router.push({
+      name: "IpWhiteEdit",
+      params: {
+        id: row.id
+      }
+    })
+  }
+  let catchQueryForm: IpWhiteListItem
+
+  function onRemove(row: IpWhiteListItem) {
+    dialogData.remove = row
+    openRemoveDialog(row)
+  }
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    remove: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRemove
+    }
+  })
+
+  const dialogData = reactive({
+    remove: {} as IpWhiteListItem
+  })
+
+  const {
+    dialog: removeDialog,
+    openDialog: openRemoveDialog,
+    loading: removeLoading,
+    openLoading: openRemoveLoading,
+    closeLoading: closeRemoveLoading
+  } = useDialog()
+
+  async function handleRemove() {
+    openRemoveLoading()
+    // call api
+    //onSubmit(catchQueryForm)
+    $q.notify({
+      type: "positive",
+      message: t("message.delete_success"),
+      position: "top",
+      timeout: 300
+    })
+    closeRemoveLoading()
+  }
+</script>
