@@ -45,8 +45,13 @@ export default {
     "maintenance": "維護中",
     "slot": "老虎機",
     "casino": "真人視訊",
-    "sport": "體育",
+    "poker": "撲克",
     "fishing": "捕魚",
+    "sport": "體育",
+    "esport": "電競",
+    "sport_book": "體育",
+    "cock_fight": "鬥雞",
+    "lottery": "彩票",
     "select_date": "選擇日期",
     "yesterday": "昨天",
     "today": "今天",
@@ -343,7 +348,8 @@ export default {
     "distribute_all": "全部派發",
     "view_details": "詳細資料",
     "add_banner": "新增Banner",
-    "placement_indication": "版位示意"
+    "placement_indication": "版位示意",
+    "add_note": "新增備註"
   },
   "step_label": {
     "add_level": "新增層級",
@@ -722,7 +728,10 @@ export default {
     "number_of_members": "會員數量",
     "picture_preview": "圖片預覽",
     "creation_date": "建立日期",
-    "number": "編號"
+    "number": "編號",
+    "add_personnel": "新增人員",
+    "time": "時間",
+    "device": "裝置"
   },
   "message": {
     "success": "成功",

@@ -52,6 +52,15 @@ export function useImage() {
   const addQrcodeDefault = () => new URL(`../assets/images/common/add-qrcode-default.png`, import.meta.url).href
   const websiteHomeBannerDefault = () =>
     new URL(`../assets/images/common/website-home-banner-default.png`, import.meta.url).href
+  /*
+    import BannerPc from "@/assets/images/common/banner-home-desktop.png"
+  import BannerMobile from "@/assets/images/common/banner-home-mobile.png"
+
+  */
+  const bannerHomeDesktop = () => new URL(`../assets/images/common/banner-home-desktop.png`, import.meta.url).href
+  const bannerHomeMobile = () => new URL(`../assets/images/common/banner-home-mobile.png`, import.meta.url).href
+  const bannerProductLobby = () => new URL(`../assets/images/common/banner-product-lobby.png`, import.meta.url).href
+  const bannerGameLobby = () => new URL(`../assets/images/common/banner-game-lobby.png`, import.meta.url).href
 
   return {
     statisticsImg,
@@ -61,6 +70,10 @@ export function useImage() {
     promotionEventBanner,
     addPaymentLogoDefault,
     addQrcodeDefault,
-    websiteHomeBannerDefault
+    websiteHomeBannerDefault,
+    bannerHomeDesktop,
+    bannerHomeMobile,
+    bannerProductLobby,
+    bannerGameLobby
   }
 }

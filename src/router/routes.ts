@@ -687,27 +687,27 @@ export const routes = [
               {
                 path: "PCHome",
                 name: "PCHome",
-                component: () => import("pages/WebsiteSettings/BannerSettings/Home.vue"),
+                component: () => import("pages/WebsiteSettings/BannerSettings/component/BannerTable.vue"),
                 meta: {}
               },
               {
                 path: "MobileHome",
                 name: "MobileHome",
-                component: () => import("pages/WebsiteSettings/BannerSettings/Home.vue"),
+                component: () => import("pages/WebsiteSettings/BannerSettings/component/BannerTable.vue"),
+                meta: {}
+              },
+              {
+                path: "ProductLobby/:gameType?",
+                name: "ProductLobby",
+                component: () => import("pages/WebsiteSettings/BannerSettings/ProductLobby.vue"),
+                meta: {}
+              },
+              {
+                path: "GameLobby/:gameType?/:supplierType?",
+                name: "GameLobby",
+                component: () => import("pages/WebsiteSettings/BannerSettings/GameLobby.vue"),
                 meta: {}
               }
-              // {
-              //   path: "ProductLobby",
-              //   name: "ProductLobby",
-              //   component: () => import("pages/WebsiteSettings/BannerSettings/ProductLobby/Index.vue"),
-              //   meta: {}
-              // },
-              // {
-              //   path: "GameLobby",
-              //   name: "GameLobby",
-              //   component: () => import("pages/WebsiteSettings/BannerSettings/GameLobby/Index.vue"),
-              //   meta: {}
-              // }
             ]
           }
         ]

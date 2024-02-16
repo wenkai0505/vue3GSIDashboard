@@ -43,10 +43,15 @@ export default {
     "edit": "Edit",
     "normal": "Normal",
     "maintenance": "Maintenance",
-    "slot": "Slot",
+    "slot": "Slots",
     "casino": "Live Casino",
-    "sport": "Sport",
+    "poker": "Poker",
     "fishing": "Fishing",
+    "sport": "Sport",
+    "esport": "Esports",
+    "sport_book": "Sportbook",
+    "cock_fight": "Cock Fight",
+    "lottery": "Lottery",
     "select_date": "Select date",
     "yesterday": "Yesterday",
     "today": "Today",
@@ -343,7 +348,8 @@ export default {
     "distribute_all": "Distribute All",
     "view_details": "Details",
     "add_banner": "Add Banner",
-    "placement_indication": "Placemement Indication"
+    "placement_indication": "Placemement Indication",
+    "add_note": "Add a note"
   },
   "step_label": {
     "add_level": "Add level",
@@ -722,7 +728,10 @@ export default {
     "number_of_members": "Number Of Members",
     "picture_preview": "Picture Preview",
     "creation_date": "Creation Date",
-    "number": "Number"
+    "number": "Number",
+    "add_personnel": "Add New Personnel",
+    "time": "Time",
+    "device": "Device"
   },
   "message": {
     "success": "Success",

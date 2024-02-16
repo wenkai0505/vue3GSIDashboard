@@ -45,8 +45,13 @@ export default {
     "maintenance": "维护中",
     "slot": "老虎机",
     "casino": "真人视讯",
-    "sport": "体育",
+    "poker": "扑克",
     "fishing": "捕鱼",
+    "sport": "体育",
+    "esport": "电竞",
+    "sport_book": "体育",
+    "cock_fight": "斗鸡",
+    "lottery": "彩票",
     "select_date": "选择日期",
     "yesterday": "昨天",
     "today": "今天",
@@ -343,7 +348,8 @@ export default {
     "distribute_all": "全部派发",
     "view_details": "详细资料",
     "add_banner": "新增Banner",
-    "placement_indication": "版位示意"
+    "placement_indication": "版位示意",
+    "add_note": "新增备注"
   },
   "step_label": {
     "add_level": "新增层级",
@@ -722,7 +728,10 @@ export default {
     "number_of_members": "会员数量",
     "picture_preview": "图片预览",
     "creation_date": "建立日期",
-    "number": "编号"
+    "number": "编号",
+    "add_personnel": "新增人员",
+    "time": "时间",
+    "device": "设备"
   },
   "message": {
     "success": "成功",

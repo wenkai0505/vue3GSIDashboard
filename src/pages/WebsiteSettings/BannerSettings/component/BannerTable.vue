@@ -1,5 +1,17 @@
 <template>
   <div class="q-pa-md">
+    <div class="row">
+      <q-btn outline color="main-color" @click="onAction">
+        {{ $t("btn.add_banner") }}
+        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+      </q-btn>
+      <div class="btn-placement-indication">
+        <q-btn outline color="main-color q-ml-sm">
+          {{ $t("btn.placement_indication") }}
+        </q-btn>
+        <img :src="bannerImg" alt="" class="mock-img" />
+      </div>
+    </div>
     <q-table
       square
       hide-pagination
@@ -9,19 +21,6 @@
       row-key="id"
       class="q-mt-md"
     >
-      <template #top>
-        <q-btn outline color="main-color" @click="onAction">
-          {{ $t("btn.add_banner") }}
-          <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
-        </q-btn>
-        <div class="btn-placement-indication">
-          <q-btn outline color="main-color q-ml-sm">
-            {{ $t("btn.placement_indication") }}
-          </q-btn>
-          <img :src="bannerImg" alt="" class="mock-img" />
-        </div>
-      </template>
-
       <template #body="props">
         <q-tr>
           <q-td key="id" :props="props">
@@ -196,7 +195,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, ref, reactive } from "vue"
+  import { computed, ref, reactive, onMounted } from "vue"
   import { QTableProps } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useRoute } from "vue-router"
@@ -208,13 +207,32 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
-  import BannerPc from "@/assets/images/common/desktop-home-banner.png"
-  import BannerMobile from "@/assets/images/common/mobile-home-banner.png"
-
   const { t } = useI18n()
 
   const showNewBanner = ref(false)
-  const newBannerForm = ref({
+  type TypeDate = {
+    from: string
+    to: string
+  }
+  type TypeBannerImg = {
+    EN: string
+    CN: string
+    TW: string
+    VN: string
+    IN: string
+    TH: string
+  }
+  type TypeBannerImgKeys = keyof TypeBannerImg
+  type TypeBannerForm = {
+    id: number
+    title: string
+    original_title: string
+    date: TypeDate
+    original_date: TypeDate
+    launched: boolean
+    bannerImg: TypeBannerImg
+  }
+  const newBannerForm = ref<TypeBannerForm>({
     id: 0,
     title: "",
     original_title: "",
@@ -232,8 +250,29 @@
   })
 
   const route = useRoute()
-  const bannerImg = computed(() => (route.name === "PCHome" ? BannerPc : BannerMobile))
-
+  const { websiteHomeBannerDefault, bannerHomeDesktop, bannerHomeMobile, bannerProductLobby, bannerGameLobby } =
+    useImage()
+  const bannerImg = computed(() => {
+    let imgUrl = ""
+    switch (route.name) {
+      case "PCHome":
+        imgUrl = bannerHomeDesktop()
+        break
+      case "MobileHome":
+        imgUrl = bannerHomeMobile()
+        break
+      case "ProductLobby":
+        imgUrl = bannerProductLobby()
+        break
+      case "GameLobby":
+        imgUrl = bannerGameLobby()
+        break
+      default:
+        imgUrl = bannerHomeDesktop()
+        break
+    }
+    return imgUrl
+  })
   const tableColumn = computed<QTableProps["columns"]>(() => [
     { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
     { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
@@ -313,13 +352,12 @@
     }
   ])
 
-  const languageArray = ["EN", "CN", "TW", "VN", "IN", "TH"]
+  const languageArray: TypeBannerImgKeys[] = ["EN", "CN", "TW", "VN", "IN", "TH"]
   const bannerUploadId = ref(0)
-  const bannerUploadLnaguage = ref("")
-  const newBannerUploadLnaguage = ref("")
+  const bannerUploadLnaguage = ref<TypeBannerImgKeys>("EN")
+  const newBannerUploadLnaguage = ref<TypeBannerImgKeys>("EN")
   // 上傳圖片
-  const { websiteHomeBannerDefault } = useImage()
-  const setBannerImgPosition = (id: number, language: string) => {
+  const setBannerImgPosition = (id: number, language: TypeBannerImgKeys) => {
     bannerUploadId.value = id
     bannerUploadLnaguage.value = language
   }
@@ -329,14 +367,14 @@
       filterTableData[0].bannerImg[bannerUploadLnaguage.value] = value
     }
   }
-  const removeBanner = (id: number, language: string) => {
+  const removeBanner = (id: number, language: TypeBannerImgKeys) => {
     const filterTableData = tableData.value.filter((e) => e.id === id)
     if (filterTableData.length > 0) {
       filterTableData[0].bannerImg[language] = ""
     }
   }
 
-  const setNewBannerImgPosition = (language: string) => {
+  const setNewBannerImgPosition = (language: TypeBannerImgKeys) => {
     newBannerUploadLnaguage.value = language
   }
   const updateNewBannerImgUrl = (value: string) => {
@@ -400,7 +438,7 @@
     }
   })
   const dialogDataId = ref(0)
-  function onDelete(id) {
+  function onDelete(id: number) {
     dialogDataId.value = id
     openDeleteDialog()
   }
@@ -416,10 +454,14 @@
     })
     closeDeleteLoading()
   }
+
+  onMounted(() => {
+    console.log("call api")
+  })
 </script>
 
 <style lang="scss" scoped>
-  @import "../../../css/_variable.sass";
+  @import "../../../../css/_variable.sass";
 
   ::v-deep(.uploader-language-code) {
     margin: auto 10px;
@@ -445,6 +487,10 @@
     float: left;
     color: red;
     margin-top: 2px;
+  }
+
+  ::v-deep(.q-tr) {
+    background-color: transparent !important;
   }
 
   .vel-modal {

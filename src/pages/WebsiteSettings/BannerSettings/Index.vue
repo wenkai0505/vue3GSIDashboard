@@ -48,15 +48,15 @@
       {
         routerName: "MobileHome",
         i18nKey: "menu.mobile_home"
+      },
+      {
+        routerName: "ProductLobby",
+        i18nKey: "menu.product_lobby"
+      },
+      {
+        routerName: "GameLobby",
+        i18nKey: "menu.game_lobby"
       }
-      // {
-      //   routerName: "ProductLobby",
-      //   i18nKey: "menu.product_lobby"
-      // },
-      // {
-      //   routerName: "GameLobby",
-      //   i18nKey: "menu.game_lobby"
-      // }
     ],
     selector: ""
   })
