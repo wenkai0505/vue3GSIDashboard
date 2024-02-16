@@ -621,3 +621,24 @@ export type GetNoteSettingList = BaseRequest & {
   page: number
   perPage: number
 }
+
+export type GetMemberRemarkList = BaseRequest & {
+  id?: number
+  content?: string
+  creation_date?: number
+  add_personnel?: string
+  page: number
+  perPage: number
+}
+
+export type GetMemberOperationReportList = BaseRequest & {
+  id?: number
+  project?: string
+  motion?: string
+  content?: string
+  creation_date?: number
+  ip?: string
+  device?: string
+  page: number
+  perPage: number
+}

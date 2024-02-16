@@ -651,6 +651,15 @@ export const routes = [
         },
         children: [
           {
+            path: "/SystemSettings/NoteSettings",
+            component: () => import("pages/SystemSettings/NoteSettings/index.vue"),
+            meta: {
+              breadcrumb: [{ name: "備註設置", i18nKey: "menu.note_settings", link: "/SystemSettings/NoteSettings" }],
+              icon: "toggle_on",
+              menuShow: ["agent"]
+            }
+          },
+          {
             path: "/SystemSettings/IpWhiteSettings",
             component: () => import("pages/SystemSettings/IpWhiteSettings/Index.vue"),
             meta: {

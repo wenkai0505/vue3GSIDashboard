@@ -1,9 +1,273 @@
 <template>
-  <q-card class="q-py-md no-shadow editWrapper">
-    <q-form>
-      <q-card-section>內部備註</q-card-section>
-    </q-form>
-  </q-card>
+  <div class="q-pa-md">
+    <div class="row q-mb-md justify-start">
+      <q-btn outline color="main-color" @click="onAdd">
+        {{ $t("btn.add") }}
+        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+      </q-btn>
+    </div>
+    <q-table
+      square
+      hide-pagination
+      :rows-per-page-options="[0]"
+      :rows="tableData"
+      :columns="tableColumn"
+      table-header-class="bg-success"
+      row-key="id"
+    >
+      <template #body="props">
+        <q-tr>
+          <q-td key="id" :props="props">
+            {{ props.row.id }}
+          </q-td>
+          <q-td key="content" :props="props">
+            {{ props.row.content }}
+          </q-td>
+          <q-td key="creation_date" :props="props">
+            {{ genTimeFormat(props.row.creation_date) }}
+          </q-td>
+          <q-td key="add_personnel" :props="props">
+            {{ props.row.add_personnel }}
+          </q-td>
+        </q-tr>
+      </template>
+
+      <!-- 查無資料 -->
+      <template #no-data>
+        <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+      </template>
+    </q-table>
+
+    <q-card-actions class="q-py-md" align="center">
+      <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
+        {{ $t("btn.cancel") }}
+      </q-btn>
+      <q-btn color="main-color" class="btnSubmit" :loading="isLoading">{{ $t("btn.check") }}</q-btn>
+    </q-card-actions>
+  </div>
+
+  <!-- 編輯彈窗 -->
+  <dialog-comp v-model="EditDialog" :configs="dialogConfigs.edit" :loading="editLoading">
+    <template #label>
+      <div>{{ $t("btn.add_note") }}</div>
+    </template>
+    <template #mainContent>
+      <!-- 標題 -->
+      <div class="row q-col-gutter-md items-baseline q-mb-md">
+        <div class="col-12 col-sm-3">{{ $t("table_header.content") }}</div>
+        <div class="col-12 col-sm-9">
+          <q-input v-model="dialogData.edit.content" type="textarea" outlined />
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
+
+  <!-- 新增彈窗 -->
+  <dialog-comp v-model="addDialog" :configs="dialogConfigs.add" :loading="addLoading">
+    <template #label>
+      <div>{{ $t("btn.add_note") }}</div>
+    </template>
+    <template #mainContent>
+      <!-- 內容 -->
+      <div class="row q-col-gutter-md items-baseline q-mb-md">
+        <div class="col-12 col-sm-3">{{ $t("table_header.content") }}</div>
+        <div class="col-12 col-sm-9">
+          <q-input v-model="dialogData.add.content" type="textarea" outlined />
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
+
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+    <template #mainContent>
+      <div>{{ $t("table_header.delete_permission_content") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+  import { useRouter } from "vue-router"
+  import { CustomQTableProps, QTableProps, useQuasar } from "quasar"
+  import { reactive, computed, ref, onMounted } from "vue"
+  import { useI18n } from "vue-i18n"
+
+  import { getMemberRemarkList } from "@/api/member"
+  import type { GetMemberRemarkList } from "@/api/request.type"
+  import type { MemberRemarkItem } from "@/api/response.type"
+
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import tableTotalComp from "@/components/tableTotal/Index.vue"
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+
+  import { useDialog } from "@/hook/useDialog"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+
+  const { t } = useI18n()
+  const router = useRouter()
+  const isLoading = ref(false)
+  const $q = useQuasar()
+
+  const { search: searchRemarkList, tableData } = useSearch(getMemberRemarkList)
+
+  const { genTimeFormat } = useCommon()
+  onMounted(() => {
+    searchRemarkList({})
+  })
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
+    {
+      name: "id",
+      label: t("table_header.id"),
+      field: "id",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "content",
+      label: t("table_header.content"),
+      field: "content",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "creation_date",
+      label: t("table_header.created_on"),
+      field: "creation_date",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "add_personnel",
+      label: t("table_header.add_personnel"),
+      field: "add_personnel",
+      sortable: false,
+      align: "center"
+    }
+  ])
+
+  const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
+    edit: {
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleedit
+    },
+    add: {
+      type: DialogType.ADD,
+      useActions: true,
+      submitFunction: handleAdd
+    },
+    remove: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRemove
+    }
+  })
+  function onRemove(row: MemberRemarkItem) {
+    dialogData.remove = row
+    openRemoveDialog(row)
+  }
+  const dialogData = reactive<{
+    edit: {
+      id: number
+      content: string
+    }
+    remove: {}
+    add: { id: number; content: string }
+  }>({
+    edit: {
+      id: 0,
+      content: ""
+    },
+    remove: {},
+    add: { id: 0, content: "" }
+  })
+
+  const {
+    dialog: removeDialog,
+    openDialog: openRemoveDialog,
+    loading: removeLoading,
+    openLoading: openRemoveLoading,
+    closeLoading: closeRemoveLoading
+  } = useDialog()
+
+  async function handleRemove() {
+    openRemoveLoading()
+    // call api
+    //onSubmit(catchQueryForm)
+    $q.notify({
+      type: "positive",
+      message: t("message.delete_success"),
+      position: "top",
+      timeout: 300
+    })
+    closeRemoveLoading()
+  }
+
+  const {
+    dialog: EditDialog,
+    openDialog: openEditDialog,
+    closeDialog: closeEditDialog,
+    loading: editLoading,
+    openLoading: openeditLoading,
+    closeLoading: closeeditLoading
+  } = useDialog()
+
+  const onAction = (row: MemberRemarkItem) => {
+    dialogData.edit.id = row.id
+    dialogData.edit.content = row.content
+
+    openEditDialog()
+  }
+
+  function handleedit() {
+    openeditLoading()
+
+    $q.notify({
+      type: "positive",
+      message: t("message.edit_success"),
+      position: "top",
+      timeout: 300
+    })
+
+    closeeditLoading()
+  }
+
+  const {
+    dialog: addDialog,
+    openDialog: openAddDialog,
+    loading: addLoading,
+    openLoading: openAddLoading,
+    closeLoading: closeAddLoading
+  } = useDialog()
+
+  function onAdd() {
+    openAddDialog()
+  }
+  function handleAdd() {
+    openAddLoading()
+    // call api
+    $q.notify({
+      type: "positive",
+      message: t("message.add_success"),
+      position: "top",
+      timeout: 300
+    })
+
+    closeAddLoading()
+  }
+
+  function onCancel() {
+    router.push({ name: "MemberList" })
+  }
+</script>
+
+<style lang="scss" scoped>
+  .button-area {
+    span {
+      padding-top: 0.2rem;
+    }
+  }
+</style>

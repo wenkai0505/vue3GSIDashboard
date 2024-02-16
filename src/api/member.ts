@@ -1175,3 +1175,91 @@ export const getMemberBettingReport = async (params: Request.GetMemberBettingRep
   fakeRes.data = fakeList.slice(startCount, endCount)
   return await fakeRes
 }
+
+export const getMemberRemarkList = async (params: Request.GetMemberRemarkList) => {
+  const fakeList: Response.GetMemberRemarkList = [
+    {
+      id: 1,
+      content: "親愛的 jack001 您好，您2023-01-01共獲得佣金 USD 12,222，已派發至您的錢包，祝您遊戲愉快，謝謝",
+      creation_date: 1685548800000,
+      add_personnel: "管理者A"
+    },
+    {
+      id: 2,
+      content: "親愛的 jack002 您好，您2023-01-01共獲得佣金 USD 12,222，已派發至您的錢包，祝您遊戲愉快，謝謝",
+      creation_date: 1685548800000,
+      add_personnel: "管理者B"
+    },
+    {
+      id: 3,
+      content: "親愛的 jack003 您好，您2023-01-01共獲得佣金 USD 12,222，已派發至您的錢包，祝您遊戲愉快，謝謝",
+      creation_date: 1685548800000,
+      add_personnel: "管理者B"
+    },
+    {
+      id: 4,
+      content: "親愛的 jack004 您好，您2023-01-01共獲得佣金 USD 12,222，已派發至您的錢包，祝您遊戲愉快，謝謝",
+      creation_date: 1685548800000,
+      add_personnel: "管理者B"
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberRemarkList> = {
+    code: ERROR_CODE.Enums.Success,
+    message: "",
+    data: []
+  }
+
+  fakeRes.data = fakeList
+  return await fakeRes
+}
+
+export const getMemberOperationReportList = async (params: Request.GetMemberOperationReportList) => {
+  const fakeList: Response.GetMemberOperationReportList = [
+    {
+      id: 1,
+      project: "會員中心",
+      motion: "管理中心",
+      content: "刪除 取款銀行卡，[OOO銀行][65565-85411-021211]",
+      creation_date: 1685548800000,
+      ip: "180.111.52.2 (美國)",
+      device: "Windows / Chrome"
+    },
+    {
+      id: 2,
+      project: "會員中心",
+      motion: "管理中心",
+      content: "刪除 取款銀行卡，[OOO銀行][65565-85411-021211]",
+      creation_date: 1685548800000,
+      ip: "180.111.52.2 (美國)",
+      device: "Windows / Chrome"
+    },
+    {
+      id: 3,
+      project: "會員中心",
+      motion: "管理中心",
+      content: "刪除 取款銀行卡，[OOO銀行][65565-85411-021211]",
+      creation_date: 1685548800000,
+      ip: "180.111.52.2 (美國)",
+      device: "Windows / Chrome"
+    },
+    {
+      id: 4,
+      project: "會員中心",
+      motion: "管理中心",
+      content: "刪除 取款銀行卡，[OOO銀行][65565-85411-021211]",
+      creation_date: 1685548800000,
+      ip: "180.111.52.2 (美國)",
+      device: "Windows / Chrome"
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberOperationReportList> = {
+    code: ERROR_CODE.Enums.Success,
+    message: "",
+    data: []
+  }
+
+  fakeRes.data = fakeList
+  return await fakeRes
+}
