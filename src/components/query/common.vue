@@ -68,7 +68,7 @@
 
             <!-- 啟/停用 -->
             <div v-if="configs.useStatus" :class="initialEveryColumnClass">
-              <statusSelect v-model="queryForm.status" name="status" />
+              <enableStatusSelect v-model="queryForm.status" name="status" />
             </div>
 
             <!-- 存款方式 -->
@@ -123,7 +123,7 @@
 
             <!-- 凍結狀態 -->
             <div v-if="configs.useMemberFrozenStatus" :class="initialEveryColumnClass">
-              <freezeSelect v-model="queryForm.member_frozen_status" name="member_frozen_status" />
+              <freezeStatusSelect v-model="queryForm.member_frozen_status" name="member_frozen_status" />
             </div>
 
             <!-- 推薦人 -->
@@ -630,8 +630,8 @@
             <!-- 交易編號 -->
             <div v-if="configs.useTransactionNumber" :class="initialEveryColumnClass">
               <queryInput
-                name="transaction_number"
                 v-model.trim="queryForm.transaction_number"
+                name="transaction_number"
                 type="text"
                 class="queryInput"
                 borderless
@@ -984,8 +984,8 @@
 
   import queryInput from "@/components/query/input.vue"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
-  import statusSelect from "@/components/query/selects/status.vue"
-  import freezeSelect from "@/components/query/selects/freeze.vue"
+  import enableStatusSelect from "@/components/query/selects/enableStatus.vue"
+  import freezeStatusSelect from "@/components/query/selects/freezeStatus.vue"
   import memberTagSelect from "@/components/query/selects/memberTag.vue"
   import Pagination, {
     IPaginationResults,
