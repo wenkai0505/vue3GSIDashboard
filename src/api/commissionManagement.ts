@@ -40,8 +40,7 @@ export const getCommssionList = async (params: any) => {
       birthday_count: 132,
       block_count: 7,
       distribute_type: REWARD_TYPE.Enums.Auto
-    },
-
+    }
   ]
 
   const fakeRes: any = {
@@ -66,26 +65,23 @@ export const getCommssionList = async (params: any) => {
 
   fakeRes.data = fakeList.slice(startCount, endCount)
   return await fakeRes
-
 }
 
 export const getCommssionDetail = async (params: any) => {
-
   const { member_account, page, perPage } = params
 
   let fakeList: any = [
     {
       id: 10,
       member_account: "会员1",
-      currency: 'MYR',
+      currency: "MYR",
       validate_bet: 1685548800000,
       ratio: 0,
       commission_amount: 1036,
       block_send_tag: 132,
       dispatch_date: "2023-08-02 13:55:12",
-      status: "Active",
-    },
-
+      status: "Active"
+    }
   ]
 
   const fakeRes: any = {
@@ -110,23 +106,21 @@ export const getCommssionDetail = async (params: any) => {
 
   fakeRes.data = fakeList.slice(startCount, endCount)
   return await fakeRes
-
 }
 
 export const getCommssionDetailList = async (params: any) => {
-
   const { member_account, page, perPage } = params
 
   let fakeList: any = [
     {
       id: 1, // unique identifier for the row
       PHP: 123.45,
-      KVND: 678.90,
+      KVND: 678.9,
       SGD: 234.56,
       MYR: 345.67,
       CNY: 456.78,
       THB: 567.89,
-      USD: 678.90,
+      USD: 678.9,
       IDR: 789.01
     }
   ]
@@ -152,7 +146,6 @@ export const getCommssionDetailList = async (params: any) => {
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList
-  console.log(fakeRes.data);
+  console.log(fakeRes.data)
   return await fakeRes
-
 }

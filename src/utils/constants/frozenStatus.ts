@@ -6,9 +6,7 @@ export enum Enums {
   UnFrozen
 }
 
-export const I18nKeys: Record<Enums | 0, string> = {
-  /** 未定義(全部) */
-  0: "common.all",
+export const I18nKeys: Record<Enums, string> = {
   [Enums.Frozen]: "common.frozen",
   [Enums.UnFrozen]: "common.un_frozen"
 }

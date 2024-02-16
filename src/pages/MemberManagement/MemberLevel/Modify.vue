@@ -58,10 +58,15 @@
 
               <!-- 啟/停用 -->
               <q-td key="member_status" :props="props">
-                <q-btn v-if="props.row.member_status" flat color="positive" :ripple="false">
+                <q-btn v-if="props.row.member_status === STATUS.Enums.Enable" flat color="positive" :ripple="false">
                   {{ $t("common.enable") }}
                 </q-btn>
-                <q-btn v-else flat color="negative" :ripple="false">
+                <q-btn
+                  v-else-if="props.row.member_status === STATUS.Enums.Disable"
+                  flat
+                  color="negative"
+                  :ripple="false"
+                >
                   {{ $t("common.disable") }}
                 </q-btn>
               </q-td>
@@ -257,7 +262,7 @@
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  import { MEMBER_LEVEL } from "@/utils/constants"
+  import { STATUS, MEMBER_LEVEL } from "@/utils/constants"
 
   import { getMemberLevelModify } from "@/api/member"
   import type { GetMemberList } from "@/api/request.type"
