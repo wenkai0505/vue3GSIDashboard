@@ -123,7 +123,7 @@
 
             <!-- 凍結狀態 -->
             <div v-if="configs.useMemberFrozenStatus" :class="initialEveryColumnClass">
-              <freezeStatusSelect v-model="queryForm.member_frozen_status" name="member_frozen_status" />
+              <frozenStatusSelect v-model="queryForm.member_frozen_status" name="member_frozen_status" />
             </div>
 
             <!-- 推薦人 -->
@@ -985,7 +985,7 @@
   import queryInput from "@/components/query/input.vue"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import enableStatusSelect from "@/components/query/selects/enableStatus.vue"
-  import freezeStatusSelect from "@/components/query/selects/freezeStatus.vue"
+  import frozenStatusSelect from "@/components/query/selects/frozenStatus.vue"
   import memberTagSelect from "@/components/query/selects/memberTag.vue"
   import Pagination, {
     IPaginationResults,
