@@ -63,37 +63,12 @@
 
             <!-- 標籤類型 -->
             <div v-if="configs.useMemberTagType" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.member_tag_type"
-                :options="dropdownData.memberTagTypeList"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                emit-value
-                :label="$t('query_params.member_tag_type')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <memberTagSelect v-model="queryForm.member_tag_type" name="member_tag_type" />
             </div>
 
             <!-- 啟/停用 -->
             <div v-if="configs.useStatus" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.status"
-                :options="dropdownData.statusList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.status')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <statusSelect v-model="queryForm.status" name="status" />
             </div>
 
             <!-- 存款方式 -->
@@ -148,19 +123,7 @@
 
             <!-- 凍結狀態 -->
             <div v-if="configs.useMemberFrozenStatus" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.member_frozen_status"
-                :options="dropdownData.frozenStatusList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.member_frozen_status')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <freezeSelect v-model="queryForm.member_frozen_status" name="member_frozen_status" />
             </div>
 
             <!-- 推薦人 -->
@@ -1021,6 +984,9 @@
 
   import queryInput from "@/components/query/input.vue"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import statusSelect from "@/components/query/selects/status.vue"
+  import freezeSelect from "@/components/query/selects/freeze.vue"
+  import memberTagSelect from "@/components/query/selects/memberTag.vue"
   import Pagination, {
     IPaginationResults,
     IPaginationSettings,
@@ -1552,7 +1518,7 @@
     }
 
     if (props.configs.useStatus) {
-      queryForm.status = dropdownData.statusList[0].value
+      queryForm.status = undefined
     }
 
     if (props.configs.useDepositStatus) {
@@ -1564,7 +1530,7 @@
     }
 
     if (props.configs.useMemberFrozenStatus) {
-      queryForm.member_frozen_status = dropdownData.frozenStatusList[0].value
+      queryForm.member_frozen_status = undefined
     }
 
     if (props.configs.useRecommender) {
@@ -1776,22 +1742,6 @@
       }
     }
 
-    if (props.configs.useStatus) {
-      for (const id in STATUS.I18nKeys) {
-        dropdownData.statusList.push({
-          label: (STATUS.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.status = dropdownData.statusList[0].value
-      const { status } = route.query
-
-      if (typeof status === "string" && dropdownData.statusList.find((item) => item.value === (status as any))) {
-        queryForm.status = status as any
-      }
-    }
-
     if (props.configs.useFrontendStatus) {
       for (const id in STATUS.I18nKeys) {
         dropdownData.frontendStatusList.push({
@@ -1848,25 +1798,6 @@
       }
     }
 
-    if (props.configs.useMemberFrozenStatus) {
-      for (const id in FROZEN_STATUS.I18nKeys) {
-        dropdownData.frozenStatusList.push({
-          label: (FROZEN_STATUS.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.member_frozen_status = dropdownData.frozenStatusList[0].value
-      const { member_frozen_status } = route.query
-
-      if (
-        typeof member_frozen_status === "string" &&
-        dropdownData.frozenStatusList.find((item) => item.value === (member_frozen_status as any))
-      ) {
-        queryForm.member_frozen_status = member_frozen_status as any
-      }
-    }
-
     if (props.configs.useMemberTag) {
       const { memberTag, getMemberTag } = store
 
@@ -1884,24 +1815,6 @@
         dropdownData.memberTagList.find((item) => item.value === parseInt(member_tag))
       ) {
         queryForm.member_tag = parseInt(member_tag)
-      }
-    }
-
-    if (props.configs.useMemberTagType) {
-      await store.getMemberTagType()
-      store.memberTagType.forEach((tagType) => {
-        dropdownData.memberTagTypeList.push({
-          label: (MEMBER_TAG_TYPE.I18nKeys as any)[tagType] || "common.unknow",
-          value: tagType
-        })
-      })
-
-      const { member_tag_type } = route.query
-      if (
-        typeof member_tag_type === "string" &&
-        dropdownData.memberTagTypeList.find((item) => item.value === parseInt(member_tag_type))
-      ) {
-        queryForm.member_tag_type = parseInt(member_tag_type)
       }
     }
 

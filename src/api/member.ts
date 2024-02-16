@@ -173,7 +173,7 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
 }
 
 export const getMemberLevelModify = async (params: Request.GetMemberLevelModify) => {
-  const { member_account, page, perPage } = params
+  const { member_account, status, page, perPage } = params
 
   let fakeList: Response.GetMemberLevelModify = [
     {
@@ -219,7 +219,7 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
       member_level: MEMBER_LEVEL.Enums.Normal,
       birthday: "07-28",
       member_tag: 6,
-      member_status: 0
+      member_status: 2
     },
     {
       id: 15,
@@ -228,7 +228,7 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
       member_level: MEMBER_LEVEL.Enums.Normal,
       birthday: "07-28",
       member_tag: 2,
-      member_status: 0
+      member_status: 2
     }
   ]
 
@@ -248,6 +248,10 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
 
   if (member_account) {
     fakeList = fakeList.filter((item) => item.member_account.includes(member_account))
+  }
+
+  if (status) {
+    fakeList = fakeList.filter((item) => item.member_status === status)
   }
 
   fakeRes.pagination!.total = fakeList.length

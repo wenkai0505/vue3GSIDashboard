@@ -90,6 +90,10 @@ export function useCommon() {
       .map((key) => currentEnum[key])
   }
 
+  function numberEnumToArray(enums: Record<string, number | string>): (number | string)[] {
+    return Object.values(enums).filter((v) => !isNaN(Number(v)))
+  }
+
   /**
    * 時間轉換成格式
    * @params date: 欲轉換的時間戳或時間
@@ -197,6 +201,7 @@ export function useCommon() {
   return {
     arrMove,
     enumToArray,
+    numberEnumToArray,
     genTimeFormat,
     getNowUtc,
     camelCaseConversion,
