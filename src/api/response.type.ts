@@ -1010,3 +1010,24 @@ export type NoteSettingItem = {
 }
 
 export type GetNoteSettingList = NoteSettingItem[]
+
+export type MemberRemarkItem = {
+  id: number
+  content: string
+  creation_date: number
+  add_personnel: string
+}
+
+export type GetMemberRemarkList = MemberRemarkItem[]
+
+export type MemberOperationReportItem = {
+  id: number
+  project: string
+  motion: string
+  content: string
+  creation_date: number
+  ip: string
+  device: string
+}
+
+export type GetMemberOperationReportList = MemberOperationReportItem[]

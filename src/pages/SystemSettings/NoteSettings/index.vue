@@ -1,0 +1,304 @@
+<template>
+  <div class="q-pa-md">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+      <template #mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-btn outline color="main-color" @click="onAdd">
+            {{ $t("btn.add") }}
+            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+          </q-btn>
+        </div>
+
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          row-key="id"
+        >
+          <template #body="props">
+            <q-tr>
+              <!-- id -->
+              <q-td key="id" :props="props">
+                {{ props.row.id }}
+              </q-td>
+
+              <!-- 標題 -->
+              <q-td key="title" :props="props">
+                {{ props.row.title }}
+              </q-td>
+              <!-- 備註 -->
+              <q-td key="remark" :props="props">
+                {{ props.row.remark }}
+              </q-td>
+              <!-- 功能 -->
+              <q-td key="actions" :props="props">
+                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                </q-btn>
+                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                </q-btn>
+              </q-td>
+            </q-tr>
+          </template>
+
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
+      </template>
+    </query>
+  </div>
+  <!-- 編輯彈窗 -->
+  <dialog-comp v-model="EditDialog" :configs="dialogConfigs.edit" :loading="editLoading">
+    <template #label>
+      <div>{{ $t("btn.add") }}/{{ $t("btn.edit") }}</div>
+    </template>
+    <template #mainContent>
+      <!-- 標題 -->
+      <div class="row q-col-gutter-md items-baseline q-mb-md">
+        <div class="col-12 col-sm-3">{{ $t("table_header.title") }}</div>
+        <div class="col-12 col-sm-9">
+          <q-input v-model="dialogData.edit.title" class="" outlined />
+        </div>
+      </div>
+
+      <!-- 備註 -->
+      <div class="row q-col-gutter-md items-baseline q-mb-md">
+        <div class="col-12 col-sm-3">{{ $t("table_header.remark") }}</div>
+        <div class="col-12 col-sm-9">
+          <q-input v-model="dialogData.edit.remark" type="textarea" class="" outlined />
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
+
+  <!-- 新增彈窗 -->
+  <dialog-comp v-model="addDialog" :configs="dialogConfigs.add" :loading="addLoading">
+    <template #label>
+      <div>{{ $t("btn.add") }}/{{ $t("btn.edit") }}</div>
+    </template>
+    <template #mainContent>
+      <!-- 標題 -->
+      <div class="row q-col-gutter-md items-baseline q-mb-md">
+        <div class="col-12 col-sm-3">{{ $t("table_header.title") }}</div>
+        <div class="col-12 col-sm-9">
+          <q-input v-model="dialogData.add.title" class="" outlined />
+        </div>
+      </div>
+
+      <!-- 備註 -->
+      <div class="row q-col-gutter-md items-baseline q-mb-md">
+        <div class="col-12 col-sm-3">{{ $t("table_header.remark") }}</div>
+        <div class="col-12 col-sm-9">
+          <q-input v-model="dialogData.add.remark" type="textarea" class="" outlined />
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
+
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+    <template #mainContent>
+      <div>{{ $t("table_header.delete_permission_content") }}</div>
+    </template>
+  </dialog-comp>
+</template>
+
+<script lang="ts" setup>
+  import { reactive, computed } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { QTableProps, useQuasar } from "quasar"
+
+  import { useSearch } from "@/hook/useSearch"
+  import { useCommon } from "@/hook/useCommon"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { useDialog } from "@/hook/useDialog"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+
+  import { getNoteSettingList } from "@/api/systemSettings"
+  import type { GetNoteSettingList } from "@/api/request.type"
+  import type { NoteSettingItem } from "@/api/response.type"
+
+  const { t } = useI18n()
+
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useKeyword: true,
+    everyColumnsClass: "col-12 col-sm-6 col-md-6 col-lg-2"
+  })
+
+  let { search, tableData, totalSize } = useSearch(getNoteSettingList)
+
+  async function onSubmit(queryForm: GetNoteSettingList) {
+    await search(queryForm)
+  }
+
+  const tableColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "id",
+      label: t("table_header.number"),
+      field: "id",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "title",
+      label: t("table_header.title"),
+      field: "title",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "remark",
+      label: t("table_header.remark"),
+      field: "remark",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actions",
+      label: t("table_header.function"),
+      field: "actions",
+      sortable: false,
+      align: "center"
+    }
+  ])
+
+  const selection = reactive<{
+    list: NoteSettingItem[]
+  }>({
+    list: []
+  })
+
+  const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
+    edit: {
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleedit
+    },
+    add: {
+      type: DialogType.ADD,
+      useActions: true,
+      submitFunction: handleAdd
+    },
+    remove: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRemove
+    }
+  })
+  function onRemove(row: NoteSettingItem) {
+    dialogData.remove = row
+    openRemoveDialog(row)
+  }
+  const dialogData = reactive<{
+    edit: {
+      id: number
+      title: string
+      remark: string
+    }
+    remove: {}
+    add: { id: number; title: string; remark: string }
+  }>({
+    edit: {
+      id: 0,
+      title: "",
+      remark: ""
+    },
+    remove: {},
+    add: { id: 0, title: "", remark: "" }
+  })
+
+  const {
+    dialog: removeDialog,
+    openDialog: openRemoveDialog,
+    loading: removeLoading,
+    openLoading: openRemoveLoading,
+    closeLoading: closeRemoveLoading
+  } = useDialog()
+
+  async function handleRemove() {
+    openRemoveLoading()
+    // call api
+    //onSubmit(catchQueryForm)
+    $q.notify({
+      type: "positive",
+      message: t("message.delete_success"),
+      position: "top",
+      timeout: 300
+    })
+    closeRemoveLoading()
+  }
+
+  const $q = useQuasar()
+
+  const {
+    dialog: EditDialog,
+    openDialog: openEditDialog,
+    closeDialog: closeEditDialog,
+    loading: editLoading,
+    openLoading: openeditLoading,
+    closeLoading: closeeditLoading
+  } = useDialog()
+
+  const onAction = (row: NoteSettingItem) => {
+    dialogData.edit.id = row.id
+    dialogData.edit.title = row.title
+    dialogData.edit.remark = row.remark
+
+    openEditDialog()
+  }
+
+  function handleedit() {
+    openeditLoading()
+
+    $q.notify({
+      type: "positive",
+      message: t("message.edit_success"),
+      position: "top",
+      timeout: 300
+    })
+
+    closeeditLoading()
+  }
+
+  const {
+    dialog: addDialog,
+    openDialog: openAddDialog,
+    loading: addLoading,
+    openLoading: openAddLoading,
+    closeLoading: closeAddLoading
+  } = useDialog()
+
+  function onAdd() {
+    openAddDialog()
+  }
+  function handleAdd() {
+    openAddLoading()
+    // call api
+    $q.notify({
+      type: "positive",
+      message: t("message.add_success"),
+      position: "top",
+      timeout: 300
+    })
+
+    closeAddLoading()
+  }
+</script>
+
+<style lang="scss" scoped>
+  :deep(.fileSelector) {
+    .q-field__control {
+      height: 2.5rem;
+    }
+  }
+</style>
