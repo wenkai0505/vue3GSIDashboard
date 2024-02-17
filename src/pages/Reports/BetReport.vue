@@ -18,29 +18,17 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="bet_number" :props="props">
-                {{ props.row.bet_number }}
-              </q-td>
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
-              </q-td>
-              <q-td key="bet_date" :props="props">
-                {{ genTimeFormat(props.row.bet_date) }}
-              </q-td>
-              <q-td key="end_date" :props="props">
-                {{ genTimeFormat(props.row.end_date) }}
-              </q-td>
-              <q-td key="status" :props="props">
-                {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status]) }}
-              </q-td>
               <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
+                {{ props.row.currency || $t("common.unknow") }}
               </q-td>
-              <q-td key="product" :props="props">
-                {{ props.row.product }}
+              <q-td key="bet_people_count" :props="props">
+                {{ props.row.bet_people_count }}
               </q-td>
-              <q-td key="games" :props="props">
-                {{ props.row.games }}
+              <q-td key="order_amount" :props="props">
+                {{ props.row.order_amount }}
+              </q-td>
+              <q-td key="jackpot_amount" :props="props">
+                {{ props.row.jackpot_amount }}
               </q-td>
               <q-td key="bet_amount" :props="props">
                 {{ props.row.bet_amount }}
@@ -57,16 +45,16 @@
               <q-td key="event_amount" :props="props">
                 {{ props.row.event_amount }}
               </q-td>
-              <q-td key="detail" :props="props">
-                <q-btn color="primary" @click="handleOpenDialog()">
-                  <span>{{ $t("common.detail") }}</span>
-                </q-btn>
-              </q-td>
             </q-tr>
           </template>
           <!-- 查無資料 -->
           <template #no-data>
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+
+          <!-- 本頁總計/搜尋結果總計 -->
+          <template #bottom-row="props">
+            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
           </template>
         </q-table>
       </template>
@@ -82,9 +70,9 @@
   import { getBetReportList } from "@/api/report"
   import type { GetBetReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
+  import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { CURRENCY_TYPE, SETTLEMENT_TYPE } from "@/utils/constants"
   import { useDialog } from "src/hook/useDialog"
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
@@ -93,12 +81,9 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useMemberAccount: true,
-    useOrderNumber: true,
+    useDatePicker: true,
     useCurrency: true,
-    useProduct: true,
-    useProductType: true,
-    useDatePicker: true
+    useAgents: true
   })
 
   const { search, tableData, totalSize, tableTotal } = useSearch(getBetReportList)
@@ -111,108 +96,79 @@
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "bet_number",
-      label: t("table_header.bet_number"),
-      field: "bet_number",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "member_account",
-      label: t("table_header.member_account"),
-      field: "member_account",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "bet_date",
-      label: t("table_header.bet_date"),
-      field: "bet_date",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "end_date",
-      label: t("table_header.end_date"),
-      field: "end_date",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "status",
-      label: t("table_header.status"),
-      field: "status",
-      sortable: false,
-      align: "center"
-    },
-    {
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
-      name: "product",
-      label: t("table_header.product"),
-      field: "product",
-      sortable: false,
+      name: "bet_people_count",
+      label: t("table_header.bet_quantity"),
+      field: "bet_people_count",
+      sortable: true,
       align: "center"
     },
     {
-      name: "games",
-      label: t("table_header.game"),
-      field: "games",
-      sortable: false,
+      name: "order_amount",
+      label: t("table_header.order_amount"),
+      field: "order_amount",
+      sortable: true,
+      align: "center"
+    },
+    {
+      name: "jackpot_amount",
+      label: t("table_header.jackpot_amount"),
+      field: "jackpot_count",
+      sortable: true,
       align: "center"
     },
     {
       name: "bet_amount",
       label: t("table_header.bet_amount"),
       field: "bet_amount",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "valid_bet_amount",
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "winlose_amount",
       label: t("table_header.winlose_amount"),
       field: "winlose_amount",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "winrate_count",
       label: t("table_header.winrate_count"),
       field: "winrate_count",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "event_amount",
       label: t("table_header.event_amount"),
       field: "event_amount",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "detail",
-      label: t("table_header.detail"),
-      field: "detail",
-      sortable: false,
+      sortable: true,
       align: "center"
     }
   ])
 
-  function handleOpenDialog() {
-    console.log("handleOpenDialog")
-    isOpen.value = true
+  function onExport() {
+    console.log("onExport")
   }
-  function onExport() {}
 </script>
+
+<style lang="scss" scoped>
+  .button-area {
+    span {
+      padding-top: 0.2rem;
+    }
+  }
+</style>

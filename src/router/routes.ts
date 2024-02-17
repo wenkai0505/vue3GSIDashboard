@@ -1233,6 +1233,31 @@ export const routes = [
             ]
           },
           {
+            path: "/Report/BetReport",
+            component: () => import("pages/Reports/BetReport/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "投注報表", i18nKey: "menu.bet_report", link: "/" }],
+              icon: "inventory",
+              menuShow: ["agent"]
+            },
+            children: [
+              {
+                path: "",
+                name: "BetReportList",
+                component: () => import("pages/Reports/BetReport/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Detail/:id",
+                name: "BetReportDetail",
+                components: {
+                  default: () => import("pages/Reports/BetReport/Detail.vue")
+                },
+                meta: {}
+              }
+            ]
+          },
+          {
             path: "/Report/MasterAgentBetReport",
             name: "MasterAgentBetReport",
             component: () => import("pages/Reports/MasterAgentBetReport.vue"),
@@ -1255,11 +1280,11 @@ export const routes = [
             }
           },
           {
-            path: "/Report/BetReport",
-            name: "BetReport",
-            component: () => import("pages/Reports/BetReport.vue"),
+            path: "/Report/BetRecord",
+            name: "BetRecord",
+            component: () => import("pages/Reports/BetRecord.vue"),
             meta: {
-              breadcrumb: [{ name: "投注紀錄查詢", i18nKey: "menu.bet_record_inquiry", link: "/Report/BetReport" }],
+              breadcrumb: [{ name: "投注紀錄查詢", i18nKey: "menu.bet_record_inquiry", link: "/Report/BetRecord" }],
               icon: "attach_money",
               menuShow: ["agent"]
             }

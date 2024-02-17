@@ -342,8 +342,38 @@ export type productBetReportDetailItem = {
   winrate_count: string
   event_amount: number
 }
-
 export type GetProductBetReportDetail = productBetReportDetailItem[]
+
+export type betReportItem = {
+  id: number
+  currency: string
+  bet_people_count: number
+  order_amount: number
+  jackpot_amount: number
+  bet_amount: number
+  valid_bet_amount: number
+  winlose_amount: number
+  winrate_count: string
+  event_amount: number
+  detail?: productBetReportDetailItem[]
+}
+
+export type GetBetReportList = betReportItem[]
+
+export type betReportDetailItem = {
+  account: string
+  agent_name: string
+  bet_people_count: number
+  order_amount: number
+  jackpot_amount: number
+  bet_amount: number
+  valid_bet_amount: number
+  winlose_amount: number
+  winrate_count: string
+  event_amount: number
+}
+
+export type GetBetReportDetail = betReportDetailItem[]
 
 export type masterAgentBetReportItem = {
   id: number
@@ -476,7 +506,7 @@ export type agencyOperationsManagementListItem = {
 
 export type GetAgencyOperationsManagementList = agencyOperationsManagementListItem[]
 
-export type betReportItem = {
+export type betRecordItem = {
   id: number
   bet_number: string
   member_account: string
@@ -493,7 +523,7 @@ export type betReportItem = {
   event_amount: string
 }
 
-export type GetBetReportList = betReportItem[]
+export type GetBetRcordList = betRecordItem[]
 
 export type accountFlowItem = {
   id: number

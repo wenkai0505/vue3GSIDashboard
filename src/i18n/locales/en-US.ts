@@ -246,6 +246,7 @@ export default {
     "account_flow_report": "Account Flow Report",
     "master_agent_bet_report": "Master Agent Bet Report",
     "agent_bet_report": "Agent Bet Report",
+    "bet_report": "Bet Report",
     "bet_record_inquiry": "Bet Record Inquiry",
     "user_report": "User Report",
     "day_report": "Day Report",

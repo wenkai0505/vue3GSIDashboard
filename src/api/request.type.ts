@@ -179,6 +179,43 @@ export type GetProductBetReportDetail = BaseRequest & {
   id: number
 }
 
+export type GetBetReportList = BaseRequest & {
+  id: number
+  currency?: number
+  date: string
+  page: number
+  perPage: number
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}
+
+export type GetBetReportDetail = BaseRequest & {
+  id: number
+}
+
+export type GetAgentBetReportList = BaseRequest & {
+  id: number
+  bet_number?: number
+  member_account?: string
+  bet_date: string
+  end_date: string
+  status?: number
+  currency?: number
+  product?: string
+  games?: string
+  bet_amount?: string
+  valid_bet_amount?: string
+  winrate_count?: string
+  winlose_amount?: string
+  event_amount?: string
+  page: number
+  perPage: number
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}
+
 export type MasterAgentBetReportList = BaseRequest & {
   id: number
   product_type?: string
@@ -311,7 +348,7 @@ export type GetAccountFlowList = BaseRequest & {
   total_entry_exit: string
 }
 
-export type GetBetReportList = BaseRequest & {
+export type GetBetRecordList = BaseRequest & {
   id: number
   bet_number: string
   member_account: string
