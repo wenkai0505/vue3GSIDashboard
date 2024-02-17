@@ -246,6 +246,7 @@ export default {
     "account_flow_report": "帳變明細",
     "master_agent_bet_report": "總代投注報表",
     "agent_bet_report": "代理投注報表",
+    "bet_report": "投注報表",
     "bet_record_inquiry": "投注記錄查詢",
     "user_report": "用戶報表",
     "day_report": "每日報表",

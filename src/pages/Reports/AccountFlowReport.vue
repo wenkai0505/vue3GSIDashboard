@@ -200,7 +200,7 @@
     switch (column) {
       case "account_flow_object":
         router.push({
-          name: "BetReport",
+          name: "BetRecord",
           query: {
             orderNumber: row.account_flow_object.key_number
           }
