@@ -1,5 +1,4 @@
 export enum Enums {
-  All = 0,
   /** 老虎機 */
   Slot = 1,
   /** 真人 */
@@ -10,8 +9,7 @@ export enum Enums {
   Fishing = 4
 }
 
-export const I18nKeys: Record<Enums | 0, string> = {
-  [Enums.All]: "common.all",
+export const I18nKeys: Record<Enums, string> = {
   [Enums.Slot]: "common.slot",
   [Enums.Casino]: "common.casino",
   [Enums.Sport]: "common.sport",

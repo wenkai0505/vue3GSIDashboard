@@ -63,7 +63,7 @@
 
             <!-- 標籤類型 -->
             <div v-if="configs.useMemberTagType" :class="initialEveryColumnClass">
-              <memberTagSelect v-model="queryForm.member_tag_type" name="member_tag_type" />
+              <memberTagTypeSelect v-model="queryForm.member_tag_type" name="member_tag_type" />
             </div>
 
             <!-- 啟/停用 -->
@@ -73,36 +73,12 @@
 
             <!-- 存款方式 -->
             <div v-if="configs.useDepositStatus" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.deposit_status"
-                :options="dropdownData.depositStatusList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.deposit_status')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <depositStatusSelect v-model="queryForm.deposit_status" name="deposit_status" />
             </div>
 
             <!-- 取款方式 -->
             <div v-if="configs.useWithdrawStatus" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.withdraw_status"
-                :options="dropdownData.withdrawStatusList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.withdraw_status')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <withdrawStatusSelect v-model="queryForm.withdraw_status" name="withdraw_status" />
             </div>
 
             <!-- 名稱 -->
@@ -176,38 +152,12 @@
 
             <!-- 會員層級 -->
             <div v-if="configs.useMemberLevel" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.member_level"
-                :options="dropdownData.memberLevelList"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                emit-value
-                :label="$t('query_params.member_level')"
-                :option-label="(item) => item.label"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <memberLevelSelect v-model="queryForm.member_level" name="member_level" />
             </div>
 
             <!-- 會員標籤 -->
             <div v-if="configs.useMemberTag" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.member_tag"
-                :options="dropdownData.memberTagList"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                emit-value
-                :label="$t('query_params.member_tag')"
-                :option-label="(item) => item.label"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <memberTagSelect v-model="queryForm.member_tag" name="member_tag" />
             </div>
 
             <!-- Email -->
@@ -228,171 +178,52 @@
 
             <!-- 調整類型 -->
             <div v-if="configs.useQuotaType" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.quotaType"
-                :options="dropdownData.quotaTypeList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.quota_type')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <quotaModifyTypeSelect v-model="queryForm.quotaType" name="quotaType" />
             </div>
 
             <!-- 異動原因 -->
             <div v-if="configs.useQuotaModifyReason" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.quotaModifyReason"
-                :options="dropdownData.quotaModifyReasonList"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                emit-value
-                :label="$t('query_params.modify_reason')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <quotaModifyReasonSelect v-model="queryForm.quotaModifyReason" name="quotaModifyReason" />
             </div>
 
             <!-- 幣別 -->
             <div v-if="configs.useCurrency" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.currency"
-                :options="dropdownData.currencyList"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                emit-value
-                :label="$t('query_params.currency')"
-                :option-label="(item) => item.label"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <currencySelect v-model="queryForm.currency" name="currency" />
             </div>
+
             <!-- 帳變類型 -->
             <div v-if="configs.useAccountFlowType" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.account_flow_type"
-                :options="dropdownData.accountFlowTypeList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.account_flow_type')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <accountFlowTypeSelect v-model="queryForm.account_flow_type" name="account_flow_type" />
             </div>
+
             <!-- 產品類型 -->
             <div v-if="configs.useProductType" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.product_type"
-                :options="dropdownData.productTypeList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.product_type')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <productTypeSelect v-model="queryForm.product_type" name="product_type" />
             </div>
+
             <!-- 偵查類型 -->
             <div v-if="configs.useMonitoringType" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.monitoring_type"
-                :options="dropdownData.monitoringTypeList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.monitoring_type')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <monitoringTypeSelect v-model="queryForm.monitoring_type" name="monitoring_type" />
             </div>
+
             <!-- 產品 -->
             <div v-if="configs.useProduct" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.product"
-                :options="dropdownData.productList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.product')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <productSelect v-model="queryForm.product" name="product" />
             </div>
 
             <!-- 派發方式 -->
             <div v-if="configs.useRewardType" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.reward_type"
-                :options="dropdownData.rewardTypeList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('table_header.reward_type')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <rewardTypeSelect v-model="queryForm.reward_type" name="reward_type" />
             </div>
 
-            <!--頁 -->
+            <!-- 頁 -->
             <div v-if="configs.usePagelog" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.page_log_list"
-                :options="dropdownData.pageLogList"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                emit-value
-                :label="$t('query_params.page')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <pageLogSelect v-model="queryForm.page_log_list" name="page_log_list" />
             </div>
 
             <!-- 權限等級 -->
             <div v-if="configs.usePermissionLevel" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.permission_level"
-                :options="dropdownData.permissionLevelList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.permission_level')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <permissionLevelSelect v-model="queryForm.permission_level" name="permission_level" />
             </div>
 
             <!-- 日期類型(申請日期/核准日期) -->
@@ -525,36 +356,12 @@
 
             <!-- 前端狀態 -->
             <div v-if="configs.useFrontendStatus" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.frontend_status"
-                :options="dropdownData.frontendStatusList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.frontend_status')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <frontendStatusSelect v-model="queryForm.frontend_status" name="frontend_status" />
             </div>
 
             <!-- 代理端狀態 -->
             <div v-if="configs.useAgentStatus" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.agent_status"
-                :options="dropdownData.agentStatusList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.agent_status')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <agentStatusSelect v-model="queryForm.agent_status" name="agent_status" />
             </div>
 
             <!-- 活動名稱 -->
@@ -993,7 +800,22 @@
   import frozenStatusSelect from "@/components/query/selects/frozenStatus.vue"
   import memberTagSelect from "@/components/query/selects/memberTag.vue"
   import commissionGroupSelect from "@/components/query/selects/commissionGroup.vue"
-
+  import memberTagTypeSelect from "@/components/query/selects/memberTagType.vue"
+  import depositStatusSelect from "@/components/query/selects/depositStatus.vue"
+  import withdrawStatusSelect from "@/components/query/selects/withdrawStatus.vue"
+  import memberLevelSelect from "@/components/query/selects/memberLevel.vue"
+  import quotaModifyTypeSelect from "@/components/query/selects/quotaModifyType.vue"
+  import quotaModifyReasonSelect from "@/components/query/selects/quotaModifyReason.vue"
+  import currencySelect from "@/components/query/selects/currency.vue"
+  import accountFlowTypeSelect from "@/components/query/selects/accountFlowType.vue"
+  import productSelect from "@/components/query/selects/product.vue"
+  import productTypeSelect from "@/components/query/selects/productType.vue"
+  import monitoringTypeSelect from "@/components/query/selects/monitoringType.vue"
+  import rewardTypeSelect from "@/components/query/selects/rewardType.vue"
+  import pageLogSelect from "@/components/query/selects/pageLog.vue"
+  import permissionLevelSelect from "@/components/query/selects/permissionLevel.vue"
+  import frontendStatusSelect from "@/components/query/selects/frontendStatus.vue"
+  import agentStatusSelect from "@/components/query/selects/agentStatus.vue"
   import Pagination, {
     IPaginationResults,
     IPaginationSettings,
@@ -1531,11 +1353,11 @@
     }
 
     if (props.configs.useDepositStatus) {
-      queryForm.deposit_status = dropdownData.depositStatusList[0].value
+      queryForm.deposit_status = undefined
     }
 
     if (props.configs.useWithdrawStatus) {
-      queryForm.withdraw_status = dropdownData.withdrawStatusList[0].value
+      queryForm.withdraw_status = undefined
     }
 
     if (props.configs.useMemberFrozenStatus) {
@@ -1574,12 +1396,20 @@
       queryForm.currency = undefined
     }
 
+    if (props.configs.useAccountFlowType) {
+      queryForm.account_flow_type = undefined
+    }
+
     if (props.configs.useProduct) {
       queryForm.product = undefined
     }
 
+    if (props.configs.useRewardType) {
+      queryForm.reward_type = undefined
+    }
+
     if (props.configs.useQuotaType) {
-      queryForm.quotaType = dropdownData.quotaTypeList[0].value
+      queryForm.quotaType = undefined
     }
 
     if (props.configs.useOrderNumber) {
@@ -1593,49 +1423,57 @@
     if (props.configs.useName) {
       queryForm.name = undefined
     }
+
     if (props.configs.usePhone) {
       queryForm.phone = undefined
     }
+
     if (props.configs.usePermissionLevel) {
       queryForm.permission_level = undefined
     }
+
     if (props.configs.usePagelog) {
       queryForm.page_log_list = undefined
     }
+
     if (props.configs.useKeyword) {
       queryForm.keyword = undefined
     }
+
     if (props.configs.useProductType) {
-      queryForm.product_type = dropdownData.productTypeList[0].value
+      queryForm.product_type = undefined
     }
-    if (props.configs.useProduct) {
-      queryForm.product = dropdownData.productList[0].value
-    }
+
     if (props.configs.useGameName) {
       queryForm.gameName = undefined
     }
+
     if (props.configs.useEventType) {
       queryForm.eventType = dropdownData.eventTypeList[0].value
     }
+
     if (props.configs.useDistributionType) {
       queryForm.distributionType = dropdownData.distributionTypeList[0].value
     }
+
     if (props.configs.useDistributionStatus) {
       queryForm.distributionStatus = dropdownData.distributionStatusList[0].value
     }
+
     if (props.configs.useMonitoringType) {
-      queryForm.monitoring_type = dropdownData.monitoringTypeList[0].value
+      queryForm.monitoring_type = undefined
     }
+
     if (props.configs.useSiteOperation) {
       queryForm.site_operation = dropdownData.siteOperationTypeList[0].value
     }
 
     if (props.configs.useFrontendStatus) {
-      queryForm.frontend_status = dropdownData.statusList[0].value
+      queryForm.frontend_status = undefined
     }
 
     if (props.configs.useAgentStatus) {
-      queryForm.agent_status = dropdownData.statusList[0].value
+      queryForm.agent_status = undefined
     }
 
     if (props.configs.useFundMethod) {
@@ -1755,62 +1593,6 @@
       }
     }
 
-    if (props.configs.useFrontendStatus) {
-      for (const id in STATUS.I18nKeys) {
-        dropdownData.frontendStatusList.push({
-          label: (STATUS.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.frontend_status = dropdownData.frontendStatusList[0].value
-      const { frontend_status } = route.query
-
-      if (
-        typeof frontend_status === "string" &&
-        dropdownData.frontendStatusList.find((item) => item.value === (frontend_status as any))
-      ) {
-        queryForm.frontend_status = frontend_status as any
-      }
-    }
-
-    if (props.configs.useAgentStatus) {
-      for (const id in STATUS.I18nKeys) {
-        dropdownData.agentStatusList.push({
-          label: (STATUS.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.agent_status = dropdownData.agentStatusList[0].value
-      const { agent_status } = route.query
-
-      if (
-        typeof agent_status === "string" &&
-        dropdownData.agentStatusList.find((item) => item.value === (agent_status as any))
-      ) {
-        queryForm.agent_status = agent_status as any
-      }
-    }
-    if (props.configs.useAccountFlowType) {
-      for (const id in ACCOUNT_FLOW_TYPE.I18nKeys) {
-        dropdownData.accountFlowTypeList.push({
-          label: (ACCOUNT_FLOW_TYPE.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.account_flow_type = dropdownData.accountFlowTypeList[0].value
-      const { account_flow_type } = route.query
-
-      if (
-        typeof account_flow_type === "string" &&
-        dropdownData.accountFlowTypeList.find((item) => item.value === (account_flow_type as any))
-      ) {
-        queryForm.account_flow_type = account_flow_type as any
-      }
-    }
-
     if (props.configs.useMemberTag) {
       const { memberTag, getMemberTag } = store
 
@@ -1858,131 +1640,6 @@
       }
     }
 
-    if (props.configs.useDepositStatus) {
-      await store.getDepositStatus()
-      store.depositStatus.forEach((status) => {
-        dropdownData.depositStatusList.push({
-          label: (DEPOSIT_STATUS.I18nKeys as any)[status] || "common.unknow",
-          value: status
-        })
-      })
-
-      const { deposit_status } = route.query
-      if (
-        typeof deposit_status === "string" &&
-        dropdownData.depositStatusList.find((item) => item.value === parseInt(deposit_status))
-      ) {
-        queryForm.deposit_status = parseInt(deposit_status)
-      }
-    }
-
-    if (props.configs.useWithdrawStatus) {
-      await store.getWithdrawStatus()
-      store.withdrawStatus.forEach((status) => {
-        dropdownData.withdrawStatusList.push({
-          label: (WITHDRAW_STATUS.I18nKeys as any)[status] || "common.unknow",
-          value: status
-        })
-      })
-
-      const { withdraw_status } = route.query
-      if (
-        typeof withdraw_status === "string" &&
-        dropdownData.withdrawStatusList.find((item) => item.value === parseInt(withdraw_status))
-      ) {
-        queryForm.withdraw_status = parseInt(withdraw_status)
-      }
-    }
-
-    if (props.configs.useMemberLevel) {
-      await store.getMemberLevel()
-      store.memberLevel.forEach((level) => {
-        dropdownData.memberLevelList.push({
-          label: level.toString(),
-          value: level
-        })
-      })
-
-      const { member_level } = route.query
-      if (
-        typeof member_level === "string" &&
-        dropdownData.memberLevelList.find((item) => item.value === parseInt(member_level))
-      ) {
-        queryForm.member_level = parseInt(member_level)
-      }
-    }
-    if (props.configs.usePermissionLevel) {
-      await store.getPermissionLevel()
-      store.permissionLevel.forEach((level) => {
-        dropdownData.permissionLevelList.push({
-          label: level === "All" ? "common.all" : level,
-          value: level
-        })
-      })
-
-      queryForm.permission_level = dropdownData.permissionLevelList[0].value
-      const { permission_level } = route.query
-      if (
-        typeof permission_level === "string" &&
-        dropdownData.permissionLevelList.find((item) => item.value === parseInt(permission_level))
-      ) {
-        queryForm.permission_level = parseInt(permission_level)
-      }
-    }
-    if (props.configs.useProduct) {
-      await store.getProduct()
-      store.productList.forEach((pt) => {
-        dropdownData.productList.push({
-          label: pt === "All" ? "common.all" : pt,
-          value: pt
-        })
-      })
-
-      queryForm.product = dropdownData.productList[0].value
-      const { product } = route.query
-      if (typeof product === "string" && dropdownData.productList.find((item) => item.value === product)) {
-        queryForm.product = product
-      }
-    }
-
-    if (props.configs.useProductType) {
-      for (const id in PRODUCT_TYPE.I18nKeys) {
-        dropdownData.productTypeList.push({
-          label: (PRODUCT_TYPE.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.product_type = dropdownData.productTypeList[0].value
-      const { product_type } = route.query
-
-      if (
-        typeof product_type === "string" &&
-        dropdownData.productTypeList.find((item) => item.value === (product_type as any))
-      ) {
-        queryForm.product_type = product_type as any
-      }
-    }
-
-    if (props.configs.useMonitoringType) {
-      for (const id in MONITORING_TYPE.I18nKeys) {
-        dropdownData.monitoringTypeList.push({
-          label: (MONITORING_TYPE.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.monitoring_type = dropdownData.monitoringTypeList[0].value
-      const { monitoring_type } = route.query
-
-      if (
-        typeof monitoring_type === "string" &&
-        dropdownData.monitoringTypeList.find((item) => item.value === (monitoring_type as any))
-      ) {
-        queryForm.product_type = monitoring_type as any
-      }
-    }
-
     if (props.configs.useSiteOperation) {
       for (const id in SITE_OPERATION.I18nKeys) {
         dropdownData.siteOperationTypeList.push({
@@ -1999,77 +1656,6 @@
         dropdownData.siteOperationTypeList.find((item) => item.value === (site_operation as any))
       ) {
         queryForm.product_type = site_operation as any
-      }
-    }
-
-    if (props.configs.usePagelog) {
-      await store.getPageLogList()
-      store.pageLogList.forEach((id) => {
-        dropdownData.pageLogList.push({
-          label: (PAGE_LOG_LIST.I18nKeys as any)[id] || "common.unknow",
-          value: id
-        })
-      })
-      queryForm.page_log_list = dropdownData.pageLogList[0].value
-
-      const { page_log_list } = route.query
-      if (
-        typeof page_log_list === "string" &&
-        dropdownData.pageLogList.find((item) => item.value === parseInt(page_log_list))
-      ) {
-        queryForm.page_log_list = parseInt(page_log_list)
-      }
-    }
-    if (props.configs.useCurrency) {
-      await store.getCurrencyList()
-      store.currencyList.forEach((currency) => {
-        dropdownData.currencyList.push({
-          label: currency,
-          value: currency
-        })
-      })
-
-      const { currency } = route.query
-      if (typeof currency === "string" && dropdownData.currencyList.find((item) => item.value === currency)) {
-        queryForm.currency = currency
-      }
-    }
-
-    if (props.configs.useQuotaType) {
-      await store.getQuotaTypeList()
-      store.quotaTypeList.forEach((quotaType) => {
-        dropdownData.quotaTypeList.push({
-          label: (QUOTA_TYPE.I18nKeys as any)[quotaType] || "common.unknow",
-          value: quotaType
-        })
-      })
-
-      const { quotaType } = route.query
-      if (
-        typeof quotaType === "string" &&
-        dropdownData.quotaTypeList.find((item) => item.value === parseInt(quotaType))
-      ) {
-        queryForm.quotaType = parseInt(quotaType)
-      } else {
-        queryForm.quotaType = dropdownData.quotaTypeList[0].value
-      }
-    }
-
-    if (props.configs.useQuotaModifyReason) {
-      await store.getQuotaModifyReasonList()
-      store.quotaModifyReasonList.forEach((quotaModifyReason) => {
-        dropdownData.quotaModifyReasonList.push({
-          label: (QUOTA_MODIFY_REASON.I18nKeys as any)[quotaModifyReason] || "common.unknow",
-          value: quotaModifyReason
-        })
-      })
-
-      const { quotaModifyReason } = route.query
-      if (
-        typeof quotaModifyReason === "string" &&
-        dropdownData.quotaModifyReasonList.find((item) => item.value === parseInt(quotaModifyReason))
-      ) {
-        queryForm.quotaModifyReason = parseInt(quotaModifyReason)
       }
     }
 

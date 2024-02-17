@@ -1,5 +1,5 @@
 <template>
-  <!-- 會員標籤類型 -->
+  <!-- 會員標籤 -->
   <querySelect
     v-if="dropdownData.list.length"
     v-bind="attrs"
@@ -9,7 +9,7 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.member_tag_type')"
+    :label="$t('query_params.member_tag')"
     :list="dropdownData.list"
   />
 </template>
@@ -17,7 +17,6 @@
 <script lang="ts" setup>
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
-  import { MEMBER_TAG_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
 
   const props = defineProps({
@@ -42,13 +41,14 @@
     list: []
   })
 
-  const { numberEnumToArray } = useCommon()
+  const {} = useCommon()
 
   onMounted(() => {
-    numberEnumToArray(MEMBER_TAG_TYPE.Enums).forEach((item) => {
+    // 之後清單改為從api取得
+    ;[1, 2, 3, 4, 5, 6, 7, 8].forEach((item) => {
       dropdownData.list.push({
-        label: MEMBER_TAG_TYPE.I18nKeys[item as keyof typeof MEMBER_TAG_TYPE.I18nKeys] || "common.unknow",
-        value: item as number
+        label: `tag ${item}`,
+        value: item
       })
     })
   })
