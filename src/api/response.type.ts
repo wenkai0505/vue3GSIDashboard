@@ -5,7 +5,8 @@ import {
   CURRENCY_TYPE,
   MEMBER_LEVEL,
   REWARD_STATUS,
-  GIFT_TYPE
+  GIFT_TYPE,
+  COMMISSION_GROUP
 } from "@/utils/constants"
 
 export type BaseResponse<T> = {
@@ -1061,3 +1062,39 @@ export type MemberOperationReportItem = {
 }
 
 export type GetMemberOperationReportList = MemberOperationReportItem[]
+
+export type MemberCommisionReportItem = {
+  id: number
+  settlement_date: number
+  commission_group: COMMISSION_GROUP.Enums
+  settle_cycle: string
+  currency: CURRENCY_TYPE.Enums
+  product_type: number
+  effective_sales_volume: number
+  ratio: number
+  commission_amount: number
+  reward_type: number
+  dispatch_date: number
+  status: REWARD_STATUS.Enums
+  member_tag: string
+}
+
+export type GetMemberCommisionReport = MemberCommisionReportItem[]
+
+export type MemberCommisionReportDetailItem = {
+  id: number
+  bet_number: string
+  bet_date: number
+  settlement_date: number
+  status: number
+  currency: CURRENCY_TYPE.Enums
+  product: string
+  game: string
+  bet_amount: number
+  validate_bet: number
+  winlose: number
+  winrate_count: string
+  event_amount: number
+}
+
+export type GetMemberCommisionReportDetail = MemberCommisionReportDetailItem[]

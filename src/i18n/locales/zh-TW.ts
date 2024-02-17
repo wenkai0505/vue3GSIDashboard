@@ -465,7 +465,8 @@ export default {
     "payer": "支付商",
     "operator": "操作人",
     "withdrawal_number": "出款編號",
-    "tier_when_withdrawal": "出款時層級"
+    "tier_when_withdrawal": "出款時層級",
+    "commission_group": "佣金群組"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -633,7 +634,7 @@ export default {
     "bet_date": "投注時間",
     "winrate_count": "盈虧比",
     "event_amount": "活動獎金",
-    "settlement_date": "結算時間",
+    "settlement_date": "結算日期",
     "game": "遊戲",
     "bet_number": "注單編號",
     "end_date": "結算時間",
@@ -732,7 +733,8 @@ export default {
     "number": "編號",
     "add_personnel": "新增人員",
     "time": "時間",
-    "device": "裝置"
+    "device": "裝置",
+    "effective_sales_volume": "有效銷量"
   },
   "message": {
     "success": "成功",
@@ -765,6 +767,14 @@ export default {
     "today_hot_supplier": "今日熱門供應商",
     "today_traffic": "今日流量",
     "today_deposit_withdraw": "今日存提款"
+  },
+  "reward_status": {
+    "done": "已派發",
+    "pending": "未派發"
+  },
+  "commission_group": {
+    "default": "預設佣金",
+    "vip1": "vip1"
   },
   "member_tag_type": {
     "deposit": "入款標籤",

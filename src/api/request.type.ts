@@ -679,3 +679,46 @@ export type GetMemberOperationReportList = BaseRequest & {
   page: number
   perPage: number
 }
+
+export type GetMemberCommisionReport = BaseRequest & {
+  id: number
+  settlement_date: number
+  commission_group: number
+  settle_cycle: string
+  currency: number
+  product_type: number
+  effective_sales_volume: number
+  ratio: number
+  commission_amount: number
+  reward_type: number
+  dispatch_date: number
+  status: number
+  member_tag: string
+  page: number
+  perPage: number
+  total_ratio_amount: number
+  total_commission_amount: number
+}
+
+export type GetMemberCommisionReportDetail = BaseRequest & {
+  id: number
+  bet_number: string
+  bet_date: number
+  settlement_date: number
+  status: number
+  currency: number
+  product: string
+  game: string
+  bet_amount: number
+  validate_bet: number
+  winlose: number
+  winrate_count: string
+  event_amount: number
+  page: number
+  perPage: number
+  total_bet_amount: number
+  total_validate_bet: number
+  total_winlose: number
+  total_winrate_count: number
+  total_bonus: number
+}

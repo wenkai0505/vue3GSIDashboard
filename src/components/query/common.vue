@@ -942,6 +942,11 @@
               />
             </div>
 
+            <!-- 傭金群組 -->
+            <div v-if="configs.useCommissionGroup" :class="initialEveryColumnClass">
+              <commissionGroupSelect v-model="queryForm.commission_group" name="commission_group" />
+            </div>
+
             <!-- 重設 -->
             <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
@@ -987,6 +992,8 @@
   import enableStatusSelect from "@/components/query/selects/enableStatus.vue"
   import frozenStatusSelect from "@/components/query/selects/frozenStatus.vue"
   import memberTagSelect from "@/components/query/selects/memberTag.vue"
+  import commissionGroupSelect from "@/components/query/selects/commissionGroup.vue"
+
   import Pagination, {
     IPaginationResults,
     IPaginationSettings,
@@ -1294,6 +1301,7 @@
     tier_when_withdrawal?: number
     account?: string
     bet_number?: string
+    commission_group?: number
   }
 
   interface IDropdownItem<T> {
@@ -1356,7 +1364,8 @@
     distributionStatus: undefined,
     monitoring_type: undefined,
     account: undefined,
-    bet_number: undefined
+    bet_number: undefined,
+    commission_group: undefined
   })
 
   // 下拉選單資料
@@ -1667,6 +1676,10 @@
 
     if (props.configs.useTierWhenWithdrawal) {
       queryForm.tier_when_withdrawal = dropdownData.tierWhenWithdrawalList[0].value
+    }
+
+    if (props.configs.useCommissionGroup) {
+      queryForm.commission_group = undefined
     }
   }
 
