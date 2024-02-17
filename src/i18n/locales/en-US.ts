@@ -465,7 +465,8 @@ export default {
     "payer": "Payer",
     "operator": "Operator",
     "withdrawal_number": "Withdrawal Number",
-    "tier_when_withdrawal": "Tier When Withdrawal"
+    "tier_when_withdrawal": "Tier When Withdrawal",
+    "commission_group": "Commission Group"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -732,7 +733,8 @@ export default {
     "number": "Number",
     "add_personnel": "Add New Personnel",
     "time": "Time",
-    "device": "Device"
+    "device": "Device",
+    "effective_sales_volume": "Effective Sales Volume"
   },
   "message": {
     "success": "Success",
@@ -765,6 +767,14 @@ export default {
     "today_hot_supplier": "Today Hot Suppliers",
     "today_traffic": "Today's traffic",
     "today_deposit_withdraw": "Today's deposit and withdraw"
+  },
+  "reward_status": {
+    "done": "Distributed",
+    "pending": "Pending"
+  },
+  "commission_group": {
+    "default": "Default commission",
+    "vip1": "vip1"
   },
   "member_tag_type": {
     "deposit": "deposit tag",

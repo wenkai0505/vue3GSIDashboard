@@ -62,7 +62,7 @@
         i18nKey: "menu.transaction_report"
       },
       {
-        routerName: "EditCommisionReport",
+        routerName: "CommisionReportList",
         i18nKey: "menu.commision_report"
       },
       {
