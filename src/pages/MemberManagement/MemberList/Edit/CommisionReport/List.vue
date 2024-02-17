@@ -105,7 +105,7 @@
     useCurrency: true,
     useProductType: true,
     useDistributionStatus: true,
-    useDistributionType: true
+    useRewardType: true
   })
 
   const { moneyFormat } = useCommon()

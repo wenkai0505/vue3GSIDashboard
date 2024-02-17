@@ -37,7 +37,7 @@
               </td>
               <td>{{ item.event_info[currentLanguageKey]?.event_name }}</td>
               <td>{{ $t(EVENT_TYPE.I18nKeys[item.event_type as EVENT_TYPE.Enums]) }}</td>
-              <td>{{ $t(DISTRIBUTION_TYPE.I18nKeys[item.distribution_type as DISTRIBUTION_TYPE.Enums]) }}</td>
+              <td>{{ $t(REWARD_TYPE.I18nKeys[item.distribution_type as REWARD_TYPE.Enums]) }}</td>
               <td>
                 {{ item.event_start }} -
                 {{ item.event_end }}
@@ -76,7 +76,7 @@
   import { getPromotionList } from "@/api/promotion"
   import type { GetPromotionList } from "@/api/request.type"
   import type { generalPromotionListItem } from "@/api/response.type"
-  import { EVENT_TYPE, DISTRIBUTION_TYPE } from "@/utils/constants"
+  import { EVENT_TYPE, REWARD_TYPE } from "@/utils/constants"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
@@ -94,7 +94,7 @@
     useStatus: true,
     useEventName: true,
     useEventType: true,
-    useDistributionType: true,
+    useRewardType: true,
     customDateTimeLabelI18nKey: "query_params.event_time"
   })
 

@@ -382,56 +382,12 @@
 
             <!-- 活動類型 -->
             <div v-if="configs.useEventType" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.eventType"
-                :options="dropdownData.eventTypeList"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                emit-value
-                :label="$t('query_params.event_type')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 派發方式 -->
-            <div v-if="configs.useDistributionType" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.distributionType"
-                :options="dropdownData.distributionTypeList"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                emit-value
-                :label="$t('query_params.distribution_type')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <eventTypeSelect v-model="queryForm.eventType" name="eventType" />
             </div>
 
             <!-- 派發狀態 -->
             <div v-if="configs.useDistributionStatus" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.distributionStatus"
-                :options="dropdownData.distributionStatusList"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                emit-value
-                :label="$t('query_params.state')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <distributionStatusSelect v-model="queryForm.distributionStatus" name="distributionStatus" />
             </div>
 
             <!-- 交易編號 -->
@@ -452,19 +408,7 @@
 
             <!-- 站點營運 -->
             <div v-if="configs.useSiteOperation" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.site_operation"
-                :options="dropdownData.siteOperationTypeList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.site_operation')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <siteOperationTypeSelect v-model="queryForm.site_operation" name="site_operation" />
             </div>
 
             <!-- 總代帳號 -->
@@ -517,53 +461,17 @@
 
             <!-- 金流類型 -->
             <div v-if="configs.useFundMethod" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.fund_method"
-                :options="dropdownData.fund_methodList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.fund_method')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <fundMethodSelect v-model="queryForm.fund_method" name="fund_method" />
             </div>
 
             <!-- 服務 -->
             <div v-if="configs.useService" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.service"
-                :options="dropdownData.serviceList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.services')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <serviceTypeSelect v-model="queryForm.service" name="service" />
             </div>
 
             <!-- 代理 -->
             <div v-if="configs.useAgents" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.agent_account"
-                :options="dropdownData.agentDropdownList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.agent')"
-                :option-label="(item) => item.label"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <agentAccountSelect v-model="queryForm.agent_account" name="agent_account" />
             </div>
 
             <!-- 傭金名稱 -->
@@ -584,104 +492,32 @@
 
             <!-- 支付類型 -->
             <div v-if="configs.usePaymentType" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.payment_type"
-                :options="dropdownData.paymentTypeList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.payment_types')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <paymentTypeSelect v-model="queryForm.payment_type" name="payment_type" />
             </div>
 
             <!-- 存入狀態 -->
             <div v-if="configs.useSaveStatus" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.save_status"
-                :options="dropdownData.saveStatusList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.save_status')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <saveStatusSelect v-model="queryForm.save_status" name="save_status" />
             </div>
 
             <!-- 首存 -->
             <div v-if="configs.useFirstDeposit" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.first_deposit"
-                :options="dropdownData.firstDepositList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.first_deposit')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <firstDepositSelect v-model="queryForm.first_deposit" name="first_deposit" />
             </div>
 
             <!-- 存款時層級 -->
             <div v-if="configs.useTierWhenDepositing" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.tier_when_depositing"
-                :options="dropdownData.tierWhenDepositingList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.tier_when_depositing')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <tierWhenDepositingSelect v-model="queryForm.first_deposit" name="first_deposit" />
             </div>
 
             <!-- 支付商 -->
             <div v-if="configs.usePayer" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.payer"
-                :options="dropdownData.payerList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.payer')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <payerSelect v-model="queryForm.payer" name="payer" />
             </div>
 
             <!-- 操作人 -->
             <div v-if="configs.useOperator" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.operator"
-                :options="dropdownData.operatorList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.operator')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <operatorSelect v-model="queryForm.operator" name="operator" />
             </div>
 
             <!-- 出款編號 -->
@@ -702,19 +538,7 @@
 
             <!-- 出款時層級 -->
             <div v-if="configs.useTierWhenWithdrawal" :class="initialEveryColumnClass">
-              <q-select
-                v-model="queryForm.tier_when_withdrawal"
-                :options="dropdownData.tierWhenWithdrawalList"
-                class="queryInput"
-                borderless
-                dense
-                emit-value
-                :label="$t('query_params.tier_when_withdrawal')"
-                :option-label="(item) => $t(item.label)"
-                map-options
-                standout="bg-white text-black"
-                rounded
-              />
+              <tierWhenWithdrawalSelect v-model="queryForm.tier_when_withdrawal" name="tier_when_withdrawal" />
             </div>
 
             <!-- 帳號 -->
@@ -816,6 +640,19 @@
   import permissionLevelSelect from "@/components/query/selects/permissionLevel.vue"
   import frontendStatusSelect from "@/components/query/selects/frontendStatus.vue"
   import agentStatusSelect from "@/components/query/selects/agentStatus.vue"
+  import eventTypeSelect from "@/components/query/selects/eventType.vue"
+  import distributionStatusSelect from "@/components/query/selects/distributionStatus.vue"
+  import siteOperationTypeSelect from "@/components/query/selects/siteOperationType.vue"
+  import fundMethodSelect from "@/components/query/selects/fundMethod.vue"
+  import serviceTypeSelect from "@/components/query/selects/serviceType.vue"
+  import agentAccountSelect from "@/components/query/selects/agentAccount.vue"
+  import paymentTypeSelect from "@/components/query/selects/paymentType.vue"
+  import saveStatusSelect from "@/components/query/selects/saveStatus.vue"
+  import firstDepositSelect from "@/components/query/selects/firstDeposit.vue"
+  import tierWhenDepositingSelect from "@/components/query/selects/tierWhenDepositing.vue"
+  import payerSelect from "@/components/query/selects/payer.vue"
+  import operatorSelect from "@/components/query/selects/operator.vue"
+  import tierWhenWithdrawalSelect from "@/components/query/selects/tierWhenWithdrawal.vue"
   import Pagination, {
     IPaginationResults,
     IPaginationSettings,
@@ -826,14 +663,12 @@
     DATE_TYPE,
     DEPOSIT_STATUS,
     DISTRIBUTION_STATUS,
-    DISTRIBUTION_TYPE,
     EVENT_TYPE,
     FIRST_DEPOSIT_TYPE,
     FROZEN_STATUS,
     FUND_METHOD_TYPE,
     MEMBER_TAG_TYPE,
     MONITORING_TYPE,
-    OPERATOR,
     PAGE_LOG_LIST,
     PAYER,
     PRODUCT_TYPE,
@@ -984,9 +819,6 @@
     /** 是否啟用「活動類型」 */
     useEventType?: boolean
 
-    /** 是否啟用「派發方式」 */
-    useDistributionType?: boolean
-
     /** 是否啟用「派發狀態」 */
     useDistributionStatus?: boolean
 
@@ -1101,7 +933,6 @@
     gameName?: string
     eventName?: string
     eventType?: EVENT_TYPE.Enums
-    distributionType?: DISTRIBUTION_TYPE.Enums
     distributionStatus?: DISTRIBUTION_STATUS.Enums
     monitoring_type?: string
     reward_type?: number
@@ -1182,7 +1013,6 @@
     product: undefined,
     gameName: undefined,
     eventType: undefined,
-    distributionType: undefined,
     distributionStatus: undefined,
     monitoring_type: undefined,
     account: undefined,
@@ -1211,7 +1041,6 @@
     productTypeList: [] as IDropdownItem<string>[],
     productList: [] as IDropdownItem<string>[],
     eventTypeList: [] as IDropdownItem<EVENT_TYPE.Enums>[],
-    distributionTypeList: [] as IDropdownItem<DISTRIBUTION_TYPE.Enums>[],
     distributionStatusList: [] as IDropdownItem<DISTRIBUTION_STATUS.Enums>[],
     rewardTypeList: [] as IDropdownItem<REWARD_TYPE.Enums>[],
     monitoringTypeList: [] as IDropdownItem<string>[],
@@ -1226,7 +1055,7 @@
     firstDepositList: [] as IDropdownItem<FIRST_DEPOSIT_TYPE.Enums>[],
     tierWhenDepositingList: [] as IDropdownItem<TIER_WHEN_DEPOSITING_TYPE.Enums>[],
     payerList: [] as IDropdownItem<PAYER.Enums>[],
-    operatorList: [] as IDropdownItem<OPERATOR.Enums>[],
+    operatorList: [] as IDropdownItem<string>[],
     tierWhenWithdrawalList: [] as IDropdownItem<TIER_WHEN_DEPOSITING_TYPE.Enums>[]
   })
 
@@ -1449,15 +1278,11 @@
     }
 
     if (props.configs.useEventType) {
-      queryForm.eventType = dropdownData.eventTypeList[0].value
-    }
-
-    if (props.configs.useDistributionType) {
-      queryForm.distributionType = dropdownData.distributionTypeList[0].value
+      queryForm.eventType = undefined
     }
 
     if (props.configs.useDistributionStatus) {
-      queryForm.distributionStatus = dropdownData.distributionStatusList[0].value
+      queryForm.distributionStatus = undefined
     }
 
     if (props.configs.useMonitoringType) {
@@ -1465,7 +1290,7 @@
     }
 
     if (props.configs.useSiteOperation) {
-      queryForm.site_operation = dropdownData.siteOperationTypeList[0].value
+      queryForm.site_operation = undefined
     }
 
     if (props.configs.useFrontendStatus) {
@@ -1477,43 +1302,43 @@
     }
 
     if (props.configs.useFundMethod) {
-      queryForm.fund_method = dropdownData.fund_methodList[0].value
+      queryForm.fund_method = undefined
     }
 
     if (props.configs.useService) {
-      queryForm.service = dropdownData.serviceList[0].value
+      queryForm.service = undefined
     }
 
     if (props.configs.useAgents) {
-      queryForm.agents = dropdownData.agentsList[0].value
+      queryForm.agents = undefined
     }
 
     if (props.configs.usePaymentType) {
-      queryForm.payment_type = dropdownData.paymentTypeList[0].value
+      queryForm.payment_type = undefined
     }
 
     if (props.configs.useSaveStatus) {
-      queryForm.save_status = dropdownData.saveStatusList[0].value
+      queryForm.save_status = undefined
     }
 
     if (props.configs.useFirstDeposit) {
-      queryForm.first_deposit = dropdownData.firstDepositList[0].value
+      queryForm.first_deposit = undefined
     }
 
     if (props.configs.useTierWhenDepositing) {
-      queryForm.tier_when_depositing = dropdownData.tierWhenDepositingList[0].value
+      queryForm.tier_when_depositing = undefined
     }
 
     if (props.configs.usePayer) {
-      queryForm.payer = dropdownData.payerList[0].value
+      queryForm.payer = undefined
     }
 
     if (props.configs.useOperator) {
-      queryForm.operator = dropdownData.operatorList[0].value
+      queryForm.operator = undefined
     }
 
     if (props.configs.useTierWhenWithdrawal) {
-      queryForm.tier_when_withdrawal = dropdownData.tierWhenWithdrawalList[0].value
+      queryForm.tier_when_withdrawal = undefined
     }
 
     if (props.configs.useCommissionGroup) {
@@ -1640,262 +1465,10 @@
       }
     }
 
-    if (props.configs.useSiteOperation) {
-      for (const id in SITE_OPERATION.I18nKeys) {
-        dropdownData.siteOperationTypeList.push({
-          label: (SITE_OPERATION.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.site_operation = dropdownData.siteOperationTypeList[0].value
-      const { site_operation } = route.query
-
-      if (
-        typeof site_operation === "string" &&
-        dropdownData.siteOperationTypeList.find((item) => item.value === (site_operation as any))
-      ) {
-        queryForm.product_type = site_operation as any
-      }
-    }
-
     if (props.configs.submitOnLoaded) {
       nextTick(() => {
         handleSubmit()
       })
-    }
-
-    if (props.configs.useEventType) {
-      await store.getEventTypeList()
-      store.eventTypeList.forEach((eventType) => {
-        dropdownData.eventTypeList.push({
-          label: (EVENT_TYPE.I18nKeys as any)[eventType] || "common.unknow",
-          value: eventType
-        })
-      })
-
-      const { eventType } = route.query
-      if (
-        typeof eventType === "string" &&
-        dropdownData.eventTypeList.find((item) => item.value === parseInt(eventType))
-      ) {
-        queryForm.eventType = parseInt(eventType)
-      }
-    }
-
-    if (props.configs.useDistributionType) {
-      await store.getDistributionTypeList()
-      store.distributionTypeList.forEach((distributionType) => {
-        dropdownData.distributionTypeList.push({
-          label: (DISTRIBUTION_TYPE.I18nKeys as any)[distributionType] || "common.unknow",
-          value: distributionType
-        })
-      })
-
-      const { distributionType } = route.query
-      if (
-        typeof distributionType === "string" &&
-        dropdownData.distributionTypeList.find((item) => item.value === parseInt(distributionType))
-      ) {
-        queryForm.distributionType = parseInt(distributionType)
-      }
-    }
-
-    if (props.configs.useDistributionStatus) {
-      await store.getDistributionStatusList()
-      store.distributionStatusList.forEach((distributionStatus) => {
-        dropdownData.distributionStatusList.push({
-          label: (DISTRIBUTION_STATUS.I18nKeys as any)[distributionStatus] || "common.unknow",
-          value: distributionStatus
-        })
-      })
-
-      const { distributionStatus } = route.query
-      if (
-        typeof distributionStatus === "string" &&
-        dropdownData.distributionStatusList.find((item) => item.value === parseInt(distributionStatus))
-      ) {
-        queryForm.distributionStatus = parseInt(distributionStatus)
-      } else {
-        // queryForm.distributionStatus = dropdownData.distributionStatusList[0].value
-      }
-    }
-
-    if (props.configs.useFundMethod) {
-      for (const id in FUND_METHOD_TYPE.I18nKeys) {
-        dropdownData.fund_methodList.push({
-          label: (FUND_METHOD_TYPE.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.fund_method = dropdownData.fund_methodList[0].value
-      const { fund_method } = route.query
-
-      if (
-        typeof fund_method === "string" &&
-        dropdownData.fund_methodList.find((item) => item.value === (fund_method as any))
-      ) {
-        queryForm.fund_method = fund_method as any
-      }
-    }
-
-    if (props.configs.useService) {
-      for (const id in SERVICE_TYPE.I18nKeys) {
-        dropdownData.serviceList.push({
-          label: (SERVICE_TYPE.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-      queryForm.service = dropdownData.serviceList[0].value
-      const { service } = route.query
-
-      if (typeof service === "string" && dropdownData.serviceList.find((item) => item.value === (service as any))) {
-        queryForm.service = service as any
-      }
-    }
-    if (props.configs.useAgents) {
-      await store.getAgentDropdownList()
-      store.agentDropdownList.forEach((agent) => {
-        dropdownData.agentDropdownList.push({
-          label: agent,
-          value: agent
-        })
-      })
-
-      const { agent_account } = route.query
-      if (
-        typeof agent_account === "string" &&
-        dropdownData.agentDropdownList.find((item) => item.value === agent_account)
-      ) {
-        queryForm.agent_account = agent_account
-      }
-    }
-    if (props.configs.usePaymentType) {
-      for (const id in FUND_METHOD_TYPE.I18nKeys) {
-        dropdownData.paymentTypeList.push({
-          label: (FUND_METHOD_TYPE.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.payment_type = dropdownData.paymentTypeList[0].value
-      const { payment_type } = route.query
-
-      if (
-        typeof payment_type === "string" &&
-        dropdownData.paymentTypeList.find((item) => item.value === (payment_type as any))
-      ) {
-        queryForm.payment_type = payment_type as any
-      }
-    }
-
-    if (props.configs.useSaveStatus) {
-      for (const id in SAVE_STATUS_TYPE.I18nKeys) {
-        dropdownData.saveStatusList.push({
-          label: (SAVE_STATUS_TYPE.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.save_status = dropdownData.saveStatusList[0].value
-      const { save_status } = route.query
-
-      if (
-        typeof save_status === "string" &&
-        dropdownData.saveStatusList.find((item) => item.value === (save_status as any))
-      ) {
-        queryForm.save_status = save_status as any
-      }
-    }
-
-    if (props.configs.useFirstDeposit) {
-      for (const id in FIRST_DEPOSIT_TYPE.I18nKeys) {
-        dropdownData.firstDepositList.push({
-          label: (FIRST_DEPOSIT_TYPE.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.first_deposit = dropdownData.firstDepositList[0].value
-      const { first_deposit } = route.query
-
-      if (
-        typeof first_deposit === "string" &&
-        dropdownData.firstDepositList.find((item) => item.value === (first_deposit as any))
-      ) {
-        queryForm.first_deposit = first_deposit as any
-      }
-    }
-
-    if (props.configs.useTierWhenDepositing) {
-      for (const id in TIER_WHEN_DEPOSITING_TYPE.I18nKeys) {
-        dropdownData.tierWhenDepositingList.push({
-          label: (TIER_WHEN_DEPOSITING_TYPE.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.tier_when_depositing = dropdownData.tierWhenDepositingList[0].value
-      const { tier_when_depositing } = route.query
-
-      if (
-        typeof tier_when_depositing === "string" &&
-        dropdownData.tierWhenDepositingList.find((item) => item.value === (tier_when_depositing as any))
-      ) {
-        queryForm.tier_when_depositing = tier_when_depositing as any
-      }
-    }
-
-    if (props.configs.usePayer) {
-      for (const id in PAYER.I18nKeys) {
-        dropdownData.payerList.push({
-          label: (PAYER.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.payer = dropdownData.payerList[0].value
-      const { payer } = route.query
-
-      if (typeof payer === "string" && dropdownData.payerList.find((item) => item.value === (payer as any))) {
-        queryForm.payer = payer as any
-      }
-    }
-
-    if (props.configs.useOperator) {
-      for (const id in OPERATOR.I18nKeys) {
-        dropdownData.operatorList.push({
-          label: (OPERATOR.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.operator = dropdownData.operatorList[0].value
-      const { operator } = route.query
-
-      if (typeof operator === "string" && dropdownData.operatorList.find((item) => item.value === (operator as any))) {
-        queryForm.operator = operator as any
-      }
-    }
-
-    if (props.configs.useTierWhenWithdrawal) {
-      for (const id in TIER_WHEN_DEPOSITING_TYPE.I18nKeys) {
-        dropdownData.tierWhenWithdrawalList.push({
-          label: (TIER_WHEN_DEPOSITING_TYPE.I18nKeys as any)[id] || "common.unknow",
-          value: id as any
-        })
-      }
-
-      queryForm.tier_when_withdrawal = dropdownData.tierWhenWithdrawalList[0].value
-      const { tier_when_withdrawal } = route.query
-
-      if (
-        typeof tier_when_withdrawal === "string" &&
-        dropdownData.tierWhenWithdrawalList.find((item) => item.value === (tier_when_withdrawal as any))
-      ) {
-        queryForm.tier_when_withdrawal = tier_when_withdrawal as any
-      }
     }
   })
 

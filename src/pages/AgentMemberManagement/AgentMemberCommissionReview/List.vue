@@ -85,7 +85,7 @@
     usePagination: true,
     useCommissionName: true,
     useCurrency: true,
-    useDistributionType: true,
+    useRewardType: true,
     useDatePicker: true
   })
 
