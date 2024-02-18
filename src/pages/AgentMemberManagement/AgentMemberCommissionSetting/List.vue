@@ -115,7 +115,7 @@
     usePagination: true,
     useCommissionName: true,
     useCurrency: true,
-    useDistributionType: true,
+    useRewardType: true,
     useStatus: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "query_params.date_time_range"

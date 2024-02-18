@@ -6,9 +6,7 @@ export enum Enums {
   Manual = 1
 }
 
-export const I18nKeys: Record<Enums | 0, string> = {
-  /** 未定義(全部) */
-  0: "common.all",
+export const I18nKeys: Record<Enums, string> = {
   [Enums.Manual]: "common.manual_withdraw",
   [Enums.Auto]: "common.auto_withdraw"
 }

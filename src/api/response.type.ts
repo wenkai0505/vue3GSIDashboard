@@ -1,5 +1,5 @@
 import {
-  DISTRIBUTION_TYPE,
+  REWARD_TYPE,
   EVENT_TYPE,
   GENDER,
   CURRENCY_TYPE,
@@ -668,7 +668,7 @@ export type generalPromotionListItem = {
   id: number
   event_info: I18nTab<EventInfo>
   event_type: EVENT_TYPE.Enums
-  distribution_type: DISTRIBUTION_TYPE.Enums
+  distribution_type: REWARD_TYPE.Enums
   event_start: string
   event_end: string
   currency: string[]
@@ -699,7 +699,7 @@ export type generalPromotionReviewListItem = {
   member_account: string
   currency: string
   reward_amount: number
-  distribution_type: DISTRIBUTION_TYPE.Enums
+  distribution_type: REWARD_TYPE.Enums
   tag: number
   remark: string
   status: number

@@ -33,7 +33,7 @@
                 {{ props.row.reward_amount }}
               </q-td>
               <q-td key="distribution_type" :props="props">
-                {{ $t(DISTRIBUTION_TYPE.I18nKeys[props.row.distribution_type as DISTRIBUTION_TYPE.Enums]) }}
+                {{ $t(REWARD_TYPE.I18nKeys[props.row.distribution_type as REWARD_TYPE.Enums]) }}
               </q-td>
               <q-td key="tag" :props="props">
                 {{ props.row.tag }}
@@ -94,7 +94,7 @@
   import { getPromotionReviewList } from "@/api/promotion"
   import type { GetPromotionList } from "@/api/request.type"
   import type { generalPromotionListItem } from "@/api/response.type"
-  import { EVENT_TYPE, DISTRIBUTION_TYPE, DISTRIBUTION_STATUS } from "@/utils/constants"
+  import { EVENT_TYPE, REWARD_TYPE, DISTRIBUTION_STATUS } from "@/utils/constants"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 

@@ -1,4 +1,4 @@
-import { SORT_BY, DISTRIBUTION_TYPE, EVENT_TYPE } from "@/utils/constants"
+import { SORT_BY, REWARD_TYPE, EVENT_TYPE } from "@/utils/constants"
 
 export type BaseRequest = {
   sort: string
@@ -438,7 +438,7 @@ export type GetPromotionList = BaseRequest & {
   id: number
   eventName: string
   eventType: EVENT_TYPE.Enums
-  distributionType: DISTRIBUTION_TYPE.Enums
+  distributionType: REWARD_TYPE.Enums
   start: number
   end: number
   currency: string
