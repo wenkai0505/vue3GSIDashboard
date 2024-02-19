@@ -722,3 +722,15 @@ export type GetMemberCommisionReportDetail = BaseRequest & {
   total_winrate_count: number
   total_bonus: number
 }
+
+export type GetMemberPrivateMessage = BaseRequest & {
+  id: number
+  sequence: number
+  type: string
+  title: string
+  content: string
+  send_time: number
+  status: string
+  page: number
+  perPage: number
+}

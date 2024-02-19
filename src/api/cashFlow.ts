@@ -1,7 +1,7 @@
 import AdminRequest from "../utils/adminRequest"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-
+import { CURRENCY_TYPE } from "@/utils/constants"
 export const getCashFlowList = async (params: Request.GetCashFlowList) => {
   const { id, page, perPage } = params
 
@@ -10,7 +10,7 @@ export const getCashFlowList = async (params: Request.GetCashFlowList) => {
       id: 10,
       name: "Bigpayz Internet Banking",
       method: 2,
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.TWD,
       service: 1,
       count: 0,
       status: 0,
@@ -20,7 +20,7 @@ export const getCashFlowList = async (params: Request.GetCashFlowList) => {
       id: 11,
       name: "A+pay",
       method: 1,
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.TWD,
       service: 2,
       count: 10,
       status: 1,
@@ -100,7 +100,7 @@ export const getCashFlowManagementList = async (params: Request.GetCashFlowList)
       id: 10,
       name: "Bigpayz Internet Banking",
       method: 2,
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.USD,
       service: 1,
       count: 0,
       status: [1, 2],
@@ -110,7 +110,7 @@ export const getCashFlowManagementList = async (params: Request.GetCashFlowList)
       id: 11,
       name: "Bigpayz Internet Banking",
       method: 2,
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.USD,
       service: 1,
       count: 0,
       status: [1, 2],
@@ -120,7 +120,7 @@ export const getCashFlowManagementList = async (params: Request.GetCashFlowList)
       id: 12,
       name: "Bigpayz Internet Banking",
       method: 2,
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.USD,
       service: 1,
       count: 0,
       status: [1],
@@ -130,7 +130,7 @@ export const getCashFlowManagementList = async (params: Request.GetCashFlowList)
       id: 13,
       name: "Bigpayz Internet Banking",
       method: 2,
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.USD,
       service: 1,
       count: 0,
       status: [1, 2],
@@ -140,7 +140,7 @@ export const getCashFlowManagementList = async (params: Request.GetCashFlowList)
       id: 14,
       name: "Bigpayz Internet Banking",
       method: 2,
-      currency: 0,
+      currency: CURRENCY_TYPE.Enums.USD,
       service: 1,
       count: 0,
       status: [1, 2],

@@ -6,7 +6,8 @@ import {
   MEMBER_LEVEL,
   REWARD_STATUS,
   GIFT_TYPE,
-  COMMISSION_GROUP
+  COMMISSION_GROUP,
+  SITE_MESSAGE_TYPE
 } from "@/utils/constants"
 
 export type BaseResponse<T> = {
@@ -606,7 +607,7 @@ export type cashFlowItem = {
   id: number
   name: string
   method: number
-  currency: number
+  currency: CURRENCY_TYPE.Enums
   service: number
   count: number
   status: number
@@ -619,7 +620,7 @@ export type cashFlowManagementItem = {
   id: number
   name: string
   method: number
-  currency: number
+  currency: CURRENCY_TYPE.Enums
   service: number
   count: number
   status: number[]
@@ -1098,3 +1099,15 @@ export type MemberCommisionReportDetailItem = {
 }
 
 export type GetMemberCommisionReportDetail = MemberCommisionReportDetailItem[]
+
+export type MemberPrivateMessageItem = {
+  id: number
+  sequence: number
+  type: SITE_MESSAGE_TYPE.Enums
+  title: string
+  content: string
+  send_time: number
+  status: string
+}
+
+export type GetMemberPrivateMessage = MemberPrivateMessageItem[]

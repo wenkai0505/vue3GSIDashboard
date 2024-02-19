@@ -12,7 +12,8 @@ import {
   CURRENCY_TYPE,
   GIFT_TYPE,
   REWARD_STATUS,
-  COMMISSION_GROUP
+  COMMISSION_GROUP,
+  SITE_MESSAGE_TYPE
 } from "@/utils/constants"
 
 import { ERROR_CODE } from "@/utils/constants"
@@ -1397,5 +1398,28 @@ export const getMemberCommisionReportDetail = async (params: Request.GetMemberCo
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList.slice(startCount, endCount)
+  return await fakeRes
+}
+
+export const getMemberPrivateMessage = async (params: Request.GetMemberPrivateMessage) => {
+  const fakeList: Response.GetMemberPrivateMessage = [
+    {
+      id: 1,
+      sequence: 1,
+      type: SITE_MESSAGE_TYPE.Enums.DiscountNotification,
+      title: "2023-01-01佣金派發通知",
+      content: "親愛的 jack001 您好，您2023-01-01共獲得佣金 USD 12,222，已派發至您的錢包，祝您遊戲愉快，謝謝",
+      send_time: 1685548800000,
+      status: "已讀"
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberPrivateMessage> = {
+    code: ERROR_CODE.Enums.Success,
+    message: "",
+    data: []
+  }
+
+  fakeRes.data = fakeList
   return await fakeRes
 }

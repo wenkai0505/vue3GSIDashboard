@@ -207,7 +207,8 @@ export default {
     "launched": "已上架",
     "edit_ip_whitelist": "新增/编辑 IP白名单",
     "ip_input": "IP输入",
-    "ip_tip": "以断行方式区隔每组IP"
+    "ip_tip": "以断行方式区隔每组IP",
+    "edit_site_message": "新增/编辑站内信"
   },
   "pagination": {
     "page": "页",
@@ -734,7 +735,8 @@ export default {
     "add_personnel": "新增人员",
     "time": "时间",
     "device": "设备",
-    "effective_sales_volume": "有效销量"
+    "effective_sales_volume": "有效销量",
+    "send_time": "发送时间"
   },
   "message": {
     "success": "成功",
@@ -935,7 +937,8 @@ export default {
     "day": "日",
     "month": "月",
     "every": "每",
-    "add_payment_logo_tip": "*图片尺寸200*80 px 档案大小10MB以内"
+    "add_payment_logo_tip": "*图片尺寸200*80 px 档案大小10MB以内",
+    "send_time": "发送时间"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1076,5 +1079,9 @@ export default {
     "friday": "周五",
     "saturday": "周六",
     "sunday": "周日"
+  },
+  "site_message_type": {
+    "discount_notification": "优惠通知",
+    "winning_notification": "中奖通知"
   }
 };
