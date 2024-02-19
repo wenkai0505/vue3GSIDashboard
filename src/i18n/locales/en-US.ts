@@ -205,9 +205,10 @@ export default {
     "please_enter_contact_person": "Please Enter Contact Person",
     "home_page_new_banner_title": "Home Page New Banner Title",
     "launched": "Launched",
-    "edit_ip_whitelist": "Add/edit IP whitelist",
+    "edit_ip_whitelist": "Add/Edit IP Whitelist",
     "ip_input": "IP input",
-    "ip_tip": "Separate each group of IPs with line breaks"
+    "ip_tip": "Separate each group of IPs with line breaks",
+    "edit_site_message": "Add/Edit Site Message"
   },
   "pagination": {
     "page": "Page",
@@ -734,7 +735,8 @@ export default {
     "add_personnel": "Add New Personnel",
     "time": "Time",
     "device": "Device",
-    "effective_sales_volume": "Effective Sales Volume"
+    "effective_sales_volume": "Effective Sales Volume",
+    "send_time": "Send Time"
   },
   "message": {
     "success": "Success",
@@ -935,7 +937,8 @@ export default {
     "day": "Day",
     "month": "Month",
     "every": "Every",
-    "add_payment_logo_tip": "*Picture size 200*80 px file size within 10MB"
+    "add_payment_logo_tip": "*Picture size 200*80 px file size within 10MB",
+    "send_time": "Send Time"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -1076,5 +1079,9 @@ export default {
     "friday": "Friday",
     "saturday": "Saturday",
     "sunday": "Sunday"
+  },
+  "site_message_type": {
+    "discount_notification": "Discount Notification",
+    "winning_notification": "Winning Notification"
   }
 };

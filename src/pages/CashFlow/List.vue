@@ -101,7 +101,6 @@
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import DialogComp from "@/components/dialogs/index.vue"
-  import { CURRENCY_TYPE } from "@/utils/constants"
   import { getCashFlowList, getSingleCashFlowList } from "@/api/cashFlow"
   import type { GetCashFlowList, GetSingleCashFlowList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
@@ -109,7 +108,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  import { FUND_METHOD_TYPE, SERVICE_TYPE } from "@/utils/constants"
+  import { FUND_METHOD_TYPE, SERVICE_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import type { singleCashFlowItem } from "@/api/response.type"
   import { useRouter } from "vue-router"
   const router = useRouter()
