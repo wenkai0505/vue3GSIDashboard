@@ -208,7 +208,9 @@ export default {
     "edit_ip_whitelist": "Add/Edit IP Whitelist",
     "ip_input": "IP input",
     "ip_tip": "Separate each group of IPs with line breaks",
-    "edit_site_message": "Add/Edit Site Message"
+    "edit_site_message": "Add/Edit Site Message",
+    "editorial_notice": "Editorial Notice",
+    "add_notice": "Add Notice"
   },
   "pagination": {
     "page": "Page",
@@ -938,7 +940,8 @@ export default {
     "month": "Month",
     "every": "Every",
     "add_payment_logo_tip": "*Picture size 200*80 px file size within 10MB",
-    "send_time": "Send Time"
+    "send_time": "Send Time",
+    "specify_announcement_object": "Specify Announcement Object"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -974,6 +977,14 @@ export default {
     "tcb": "TCB Bank",
     "rakuten": "Rakuten Bank",
     "international": "International Bank"
+  },
+  "announcement_tag": {
+    "home": "Home",
+    "member_centre": "Member Centre",
+    "slots_game": "Slots Game Hall",
+    "live_game": "Live Game Hall",
+    "sport_game": "Sport Game Hall",
+    "card_game": "Card Game Hall"
   },
   "electronic_wallet": {
     "gc": "GC wallet",
@@ -1083,5 +1094,9 @@ export default {
   "site_message_type": {
     "discount_notification": "Discount Notification",
     "winning_notification": "Winning Notification"
+  },
+  "announcement_object": {
+    "designated_agent": "Designated Agent",
+    "full_agent": "Full Agent"
   }
 };

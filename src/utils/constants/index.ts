@@ -42,3 +42,4 @@ export * as TIER_WHEN_DEPOSITING_TYPE from "@/utils/constants/tierWhenDepositing
 export * as PAYER from "@/utils/constants/payer"
 export * as COMMISSION_GROUP from "@/utils/constants/commissionGroup"
 export * as SITE_MESSAGE_TYPE from "@/utils/constants/siteMessageType"
+export * as ANNOUNCEMENT_OBJECT from "@/utils/constants/announcementObject"

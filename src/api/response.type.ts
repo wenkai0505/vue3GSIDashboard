@@ -7,7 +7,9 @@ import {
   REWARD_STATUS,
   GIFT_TYPE,
   COMMISSION_GROUP,
-  SITE_MESSAGE_TYPE
+  SITE_MESSAGE_TYPE,
+  ANNOUNCEMENT_TYPE,
+  ANNOUNCEMENT_OBJECT
 } from "@/utils/constants"
 
 export type BaseResponse<T> = {
@@ -593,12 +595,17 @@ export type GetDayReportRegistDetailList = dayReportRegistDetailItem[]
 
 export type announcementItem = {
   id: number
-  type: number
-  object: string
+  type: ANNOUNCEMENT_TYPE.Enums
+  object: ANNOUNCEMENT_OBJECT.Enums
   title: string
   content: string
   time: number
   enable_disable: number
+  announcement_object: number[]
+  agent_name_group1: number[]
+  agent_name_group2: number[]
+  agent_name_group3: number[]
+  img_url: string
 }
 
 export type GetAnnouncementList = announcementItem[]

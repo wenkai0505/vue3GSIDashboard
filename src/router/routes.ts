@@ -664,7 +664,7 @@ export const routes = [
         meta: {
           breadcrumb: [{ name: "系統設定", i18nKey: "menu.system_settings", link: "/" }],
           icon: "system",
-          menuShow: ["agent"]
+          menuShow: ["admin", "agent"]
         },
         children: [
           {
@@ -682,7 +682,7 @@ export const routes = [
             meta: {
               breadcrumb: [{ name: "IP白名單設定", i18nKey: "menu.ip_whitelist_settings", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["agent"]
+              menuShow: ["admin", "agent"]
             },
             children: [
               {
@@ -1150,12 +1150,49 @@ export const routes = [
       },
       {
         path: "/Announcement",
-        component: () => import("pages/Announcement/index.vue"),
+        redirect: "/Announcement",
         meta: {
-          breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/Announcement" }],
+          breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/" }],
           icon: "announcement",
-          menuShow: ["admin", "agent", "generalAgent"]
-        }
+          menuShow: ["admin", "generalAgent"]
+        },
+        children: [
+          {
+            path: "/Announcement",
+            component: () => import("pages/Announcement/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["admin", "generalAgent"]
+            },
+            children: [
+              {
+                path: "",
+                name: "AnnouncementList",
+                component: () => import("pages/Announcement/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "AnnouncementEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/Announcement/Edit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "AnnouncementAdd",
+                name: "AnnouncementAdd",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/Announcement/Add.vue")
+                },
+                meta: {}
+              }
+            ]
+          }
+        ]
       },
       {
         path: "/Report",

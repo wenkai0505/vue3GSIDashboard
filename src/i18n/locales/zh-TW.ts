@@ -208,7 +208,9 @@ export default {
     "edit_ip_whitelist": "新增/編輯 IP白名單",
     "ip_input": "IP輸入",
     "ip_tip": "以斷行方式區隔每組IP",
-    "edit_site_message": "新增/編輯站內信"
+    "edit_site_message": "新增/編輯站內信",
+    "editorial_notice": "編輯公告",
+    "add_notice": "新增公告"
   },
   "pagination": {
     "page": "頁",
@@ -938,7 +940,8 @@ export default {
     "month": "月",
     "every": "每",
     "add_payment_logo_tip": "*圖片尺寸200*80 px 檔案大小10MB以內",
-    "send_time": "發送時間"
+    "send_time": "發送時間",
+    "specify_announcement_object": "指定公告對象"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -974,6 +977,14 @@ export default {
     "tcb": "TBC銀行",
     "rakuten": "樂天銀行",
     "international": "國際銀行"
+  },
+  "announcement_tag": {
+    "home": "首頁",
+    "member_centre": "會員中心",
+    "slots_game": "SLOTS遊戲大廳",
+    "live_game": "LIVE遊戲大廳",
+    "sport_game": "SPORT遊戲大廳",
+    "card_game": "CARD遊戲大廳"
   },
   "electronic_wallet": {
     "gc": "GC錢包",
@@ -1083,5 +1094,9 @@ export default {
   "site_message_type": {
     "discount_notification": "優惠通知",
     "winning_notification": "中獎通知"
+  },
+  "announcement_object": {
+    "designated_agent": "指定代理",
+    "full_agent": "全代理"
   }
 };
