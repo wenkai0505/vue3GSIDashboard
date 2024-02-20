@@ -410,7 +410,7 @@ export type GetDayReportDetail = BaseRequest & {
 export type GetAnnouncementList = BaseRequest & {
   id: number
   type: number
-  object: string
+  object: number
   title: string
   content: string
   time: number
