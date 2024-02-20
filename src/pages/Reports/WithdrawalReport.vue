@@ -1,12 +1,14 @@
 <template>
   <div class="q-pa-md">
-    <div class="row q-mb-md justify-start button-area">
-      <q-btn icon-right="archive" class="icon" @click="onExport">
-        <span>{{ $t("btn.export") }}</span>
-      </q-btn>
-    </div>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template v-slot:mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-btn outline color="main-color" @click="onExport">
+            {{ $t("btn.export") }}
+            <q-icon class="q-ml-xs" size="xs" name="archive" />
+          </q-btn>
+        </div>
+
         <q-table
           square
           hide-pagination
@@ -101,7 +103,6 @@
     useCurrency: true,
     useWithdrawNumber: true,
     useWithdrawStatus: true,
-    useDatePicker: true,
     useDateType: true
   })
 
