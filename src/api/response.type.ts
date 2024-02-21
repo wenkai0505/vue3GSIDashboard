@@ -9,7 +9,9 @@ import {
   COMMISSION_GROUP,
   SITE_MESSAGE_TYPE,
   ANNOUNCEMENT_TYPE,
-  ANNOUNCEMENT_OBJECT
+  ANNOUNCEMENT_OBJECT,
+  MONITORING_TYPE,
+  MONITORING_CYCLE
 } from "@/utils/constants"
 
 export type BaseResponse<T> = {
@@ -718,8 +720,8 @@ export type GetPromotionReviewList = generalPromotionReviewListItem[]
 
 export type monitoringSettingItem = {
   id: number
-  monitoring_type: string
-  monitoring_cycle: string
+  monitoring_type: MONITORING_TYPE.Enums
+  monitoring_cycle: MONITORING_CYCLE.Enums
   time: string
   enable_disable: number
 }

@@ -114,24 +114,27 @@
             <div class="col-12 q-pt-lg">
               <Editor :model-value="form.content" @update:model-value="handelEditor" />
             </div>
-            <div class="col-4 q-pt-lg">
-              <PreviewImage
-                :parent-image="form.img_url"
-                :default-image="promotionEventBanner()"
-                :aspect-ratio="'236/132'"
-                @update:modelValue="updateImgUrl"
-                imageToBase64
-                :maxFileSize="204800"
-              />
-              <div class="q-flex justify-center">
-                <span class="q-mr-md align-self-center"> {{ $t("edit_form.add_payment_logo_tip") }}</span>
-                <q-btn
-                  icon-right="delete"
-                  outline
-                  class="btn-purple q-mt-xs"
-                  :label="$t('common.delete')"
-                  @click="deleteImage"
+            <div class="col-12 q-pt-lg">
+              <div class="imgUpload">
+                <PreviewImage
+                  :parent-image="form.img_url"
+                  :default-image="promotionEventBanner()"
+                  :aspect-ratio="'236/132'"
+                  @update:modelValue="updateImgUrl"
+                  imageToBase64
+                  :maxFileSize="204800"
                 />
+                <div class="q-flex justify-center">
+                  <span class="q-mr-md align-self-center"> {{ $t("edit_form.add_payment_logo_tip") }}</span>
+                  <q-btn
+                    icon-right="delete"
+                    outline
+                    color="red-5"
+                    class="q-mt-xs"
+                    :label="$t('common.delete')"
+                    @click="deleteImage"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -283,7 +286,7 @@
   })
 
   function onCancel() {
-    router.push({ name: "BackofficeAccountList" })
+    router.push({ name: "AnnouncementList" })
   }
 
   const $q = useQuasar()
@@ -298,7 +301,7 @@
     })
 
     setTimeout(() => {
-      router.push({ name: "BackofficeAccountList" })
+      router.push({ name: "AnnouncementList" })
       isLoading.value = false
     }, 500)
   }
@@ -371,5 +374,9 @@
   }
   .align-self-center {
     align-self: center;
+  }
+  .imgUpload {
+    margin: 0 auto;
+    max-width: 450px;
   }
 </style>

@@ -114,24 +114,27 @@
             <div class="col-12 q-pt-lg">
               <Editor :model-value="form.content" @update:model-value="handelEditor" />
             </div>
-            <div class="col-4 q-pt-lg">
-              <PreviewImage
-                :parent-image="form.img_url"
-                :default-image="promotionEventBanner()"
-                :aspect-ratio="'236/132'"
-                @update:modelValue="updateImgUrl"
-                imageToBase64
-                :maxFileSize="204800"
-              />
-              <div class="q-flex justify-center">
-                <span class="q-mr-md align-self-center"> {{ $t("edit_form.add_payment_logo_tip") }}</span>
-                <q-btn
-                  icon-right="delete"
-                  outline
-                  class="btn-purple q-mt-xs"
-                  :label="$t('common.delete')"
-                  @click="deleteImage"
+            <div class="col-12 q-pt-lg">
+              <div class="imgUpload">
+                <PreviewImage
+                  :parent-image="form.img_url"
+                  :default-image="promotionEventBanner()"
+                  :aspect-ratio="'236/132'"
+                  @update:modelValue="updateImgUrl"
+                  imageToBase64
+                  :maxFileSize="204800"
                 />
+                <div class="q-flex justify-center">
+                  <span class="q-mr-md align-self-center"> {{ $t("edit_form.add_payment_logo_tip") }}</span>
+                  <q-btn
+                    icon-right="delete"
+                    outline
+                    color="red-5"
+                    class="q-mt-xs"
+                    :label="$t('common.delete')"
+                    @click="deleteImage"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -157,10 +160,6 @@
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores"
   import { useImage } from "@/hook/useImage"
-  import { useSearch } from "@/hook/useSearch"
-  import { getAnnouncementDetail } from "@/api/announcement"
-  import type { announcementItem } from "@/api/response.type"
-  import { useCommon } from "@/hook/useCommon"
   import { ANNOUNCEMENT_TYPE, ANNOUNCEMENT_OBJECT } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/siteMessageType"
@@ -256,12 +255,11 @@
   const deleteImage = () => {
     form.img_url = ""
   }
-  const { search, spinShow, isSuccess, tableData } = useSearch(getAnnouncementDetail)
 
   onMounted(() => {})
 
   function onCancel() {
-    router.push({ name: "BackofficeAccountList" })
+    router.push({ name: "AnnouncementList" })
   }
 
   const $q = useQuasar()
@@ -270,13 +268,13 @@
     isLoading.value = true
     $q.notify({
       type: "positive",
-      message: t("message.edit_success"),
+      message: t("message.add_success"),
       position: "top",
       timeout: 300
     })
 
     setTimeout(() => {
-      router.push({ name: "BackofficeAccountList" })
+      router.push({ name: "AnnouncementList" })
       isLoading.value = false
     }, 500)
   }
@@ -349,5 +347,9 @@
   }
   .align-self-center {
     align-self: center;
+  }
+  .imgUpload {
+    margin: 0 auto;
+    max-width: 450px;
   }
 </style>

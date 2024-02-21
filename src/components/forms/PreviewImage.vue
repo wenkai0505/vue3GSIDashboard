@@ -17,6 +17,10 @@
   >
     <img v-if="imgUrl" :src="imgUrl" alt="" />
     <img v-else :src="defaultImageUrl" alt="" />
+    <div v-if="imgUrl" class="preview-image-icon">
+      <q-btn icon="replay" size="sm" color="green" class="q-ml-sm" flat dense />
+      <q-btn icon="delete" size="sm" color="red" class="q-ml-sm" flat dense />
+    </div>
   </div>
 </template>
 
@@ -131,7 +135,6 @@
       timeout: 1000
     })
   }
-
   onMounted(() => {
     imgUrl.value = parentImage.value
     // 防止默认事件和冒泡
@@ -179,6 +182,12 @@
     }
     &.drag-in {
       opacity: 0.5;
+    }
+
+    .preview-image-icon {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
   }
 </style>
