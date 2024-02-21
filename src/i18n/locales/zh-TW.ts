@@ -87,6 +87,7 @@ export default {
     "product_winlose_abnormality": "產品虧損異常",
     "product_history_winlose_abnormality": "產品歷史虧損異常",
     "product_insufficient_balance": "產品額度不足",
+    "Member_large_withdrawal_warning": "會員大量出款警示",
     "withdrawal_warning": "出款警示",
     "total_for_this_page": "本頁總計",
     "total_for_search_results": "搜尋結果總計",
@@ -106,6 +107,7 @@ export default {
     "every_half_tip": "每 01、07 月",
     "condition_setting": "條件設定",
     "member_profit_reaches": "會員獲利達",
+    "member_losses_amount": "產品虧損達",
     "deposit_prohibited": "禁止入款",
     "man": "男",
     "woman": "女",
@@ -210,7 +212,10 @@ export default {
     "ip_tip": "以斷行方式區隔每組IP",
     "edit_site_message": "新增/編輯站內信",
     "editorial_notice": "編輯公告",
-    "add_notice": "新增公告"
+    "add_notice": "新增公告",
+    "in_few_days": "天內",
+    "edit_monitoring_alerts": "新增/編輯監控警示",
+    "warning_amount": "警示額度"
   },
   "pagination": {
     "page": "頁",

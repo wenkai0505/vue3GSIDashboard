@@ -87,6 +87,7 @@ export default {
     "product_winlose_abnormality": "Product Winlose Abnormality",
     "product_history_winlose_abnormality": "Product History Winlose Abnormality",
     "product_insufficient_balance": "Product Insufficient Balance",
+    "Member_large_withdrawal_warning": "Member’s Large Withdrawal Warning",
     "withdrawal_warning": "Withdrawal Warning",
     "total_for_this_page": "Total for this page",
     "total_for_search_results": "Total search results",
@@ -106,6 +107,7 @@ export default {
     "every_half_tip": "Every Jan and Jul",
     "condition_setting": "Condition Setting",
     "member_profit_reaches": "Member Profit Reaches",
+    "member_losses_amount": "Product Losses Amount To",
     "deposit_prohibited": "Deposit Prohibited",
     "man": "Man",
     "woman": "Woman",
@@ -210,7 +212,10 @@ export default {
     "ip_tip": "Separate each group of IPs with line breaks",
     "edit_site_message": "Add/Edit Site Message",
     "editorial_notice": "Editorial Notice",
-    "add_notice": "Add Notice"
+    "add_notice": "Add Notice",
+    "in_few_days": "In a Few Days",
+    "edit_monitoring_alerts": "Add/edit Monitoring Alerts",
+    "warning_amount": "Warning Amount"
   },
   "pagination": {
     "page": "Page",

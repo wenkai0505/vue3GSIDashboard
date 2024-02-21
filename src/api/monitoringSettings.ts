@@ -1,52 +1,52 @@
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-
+import { MONITORING_TYPE, MONITORING_CYCLE } from "@/utils/constants"
 export const getMonitoringSettingList = async (params: Request.GetMonitoringSettingList) => {
   const { id, page, perPage } = params
 
   let fakeList: Response.GetMonitoringSettingList = [
     {
-        id: 1,
-        monitoring_type: '會員盈利異常',
-        monitoring_cycle: '即時偵測',
-        time: '2023-01-01 21:45:25',
-        enable_disable: 1,
+      id: 1,
+      monitoring_type: MONITORING_TYPE.Enums.MemberProfitAbnormality,
+      monitoring_cycle: MONITORING_CYCLE.Enums.RealTimeDetection,
+      time: "2023-01-01 21:45:25",
+      enable_disable: 1
     },
     {
-        id: 2,
-        monitoring_type: '會員歷史盈利異常',
-        monitoring_cycle: '每日偵測',
-        time: '2023-01-01 21:45:25',
-        enable_disable: 1,
+      id: 2,
+      monitoring_type: MONITORING_TYPE.Enums.MemberHistoryProfitAbnormality,
+      monitoring_cycle: MONITORING_CYCLE.Enums.RealTimeDetection,
+      time: "2023-01-01 21:45:25",
+      enable_disable: 1
     },
     {
-        id: 3,
-        monitoring_type: '產品虧損異常',
-        monitoring_cycle: '每週偵測',
-        time: '2023-01-01 21:45:25',
-        enable_disable: 1,
+      id: 3,
+      monitoring_type: MONITORING_TYPE.Enums.ProductWinLoseAbnormality,
+      monitoring_cycle: MONITORING_CYCLE.Enums.RealTimeDetection,
+      time: "2023-01-01 21:45:25",
+      enable_disable: 1
     },
     {
-        id: 4,
-        monitoring_type: '產品歷史虧損異常',
-        monitoring_cycle: '每月偵測',
-        time: '2023-01-01 21:45:25',
-        enable_disable: 0,
+      id: 4,
+      monitoring_type: MONITORING_TYPE.Enums.ProductHistoryWinLoseAbnormality,
+      monitoring_cycle: MONITORING_CYCLE.Enums.RealTimeDetection,
+      time: "2023-01-01 21:45:25",
+      enable_disable: 0
     },
     {
-        id: 5,
-        monitoring_type: '產品額度不足',
-        monitoring_cycle: '即時偵測',
-        time: '2023-01-01 21:45:25',
-        enable_disable: 1,
+      id: 5,
+      monitoring_type: MONITORING_TYPE.Enums.ProductInsufficientBalance,
+      monitoring_cycle: MONITORING_CYCLE.Enums.RealTimeDetection,
+      time: "2023-01-01 21:45:25",
+      enable_disable: 1
     },
     {
-        id: 6,
-        monitoring_type: '出款警示',
-        monitoring_cycle: '即時偵測',
-        time: '2023-01-01 21:45:25',
-        enable_disable: 1,
-    },
+      id: 6,
+      monitoring_type: MONITORING_TYPE.Enums.WithdrawalWarning,
+      monitoring_cycle: MONITORING_CYCLE.Enums.RealTimeDetection,
+      time: "2023-01-01 21:45:25",
+      enable_disable: 1
+    }
   ]
 
   const fakeRes: Response.BaseResponse<Response.GetMonitoringSettingList> = {
@@ -75,46 +75,47 @@ export const getNotificationRecordList = async (params: Request.GetNotificationR
   let fakeList: Response.GetNotificationRecordList = [
     {
       id: 2023081000001,
-      monitoring_type: '會員盈利異常',
-      warning_message: '帳號:OOOO 盈利異常，[P2P_AG Gaming_38%],[P2P_PS Gaming_38%],[Live Casino_MG LIVE_27%]',
-      time: '2023-08-10 13:59:01'
+      monitoring_type: "會員盈利異常",
+      warning_message: "帳號:OOOO 盈利異常，[P2P_AG Gaming_38%],[P2P_PS Gaming_38%],[Live Casino_MG LIVE_27%]",
+      time: "2023-08-10 13:59:01"
     },
     {
       id: 2023081000002,
-      monitoring_type: '會員歷史盈利異常',
-      warning_message: '帳號:OOOO  近7天   盈利異常，[P2P_AG Gaming_38%],[P2P_PS Gaming_38%],[Live Casino_MG LIVE_27%]',
-      time: '2023-08-10 13:59:01'
+      monitoring_type: "會員歷史盈利異常",
+      warning_message: "帳號:OOOO  近7天   盈利異常，[P2P_AG Gaming_38%],[P2P_PS Gaming_38%],[Live Casino_MG LIVE_27%]",
+      time: "2023-08-10 13:59:01"
     },
     {
       id: 2023081000003,
-      monitoring_type: '產品虧損異常',
-      warning_message: '產品虧損異常[P2P_AG Gaming_38%],[P2P_PS Gaming_38%],[Live Casino_MG LIVE_27%]',
-      time: '2023-08-10 13:59:01'
+      monitoring_type: "產品虧損異常",
+      warning_message: "產品虧損異常[P2P_AG Gaming_38%],[P2P_PS Gaming_38%],[Live Casino_MG LIVE_27%]",
+      time: "2023-08-10 13:59:01"
     },
     {
       id: 2023081000004,
-      monitoring_type: '產品歷史虧損異常',
-      warning_message: '近7天  虧損異常產品[P2P_AG Gaming_38%],[P2P_PS Gaming_38%],[Live Casino_MG LIVE_27%]',
-      time: '2023-08-10 13:59:01'
+      monitoring_type: "產品歷史虧損異常",
+      warning_message: "近7天  虧損異常產品[P2P_AG Gaming_38%],[P2P_PS Gaming_38%],[Live Casino_MG LIVE_27%]",
+      time: "2023-08-10 13:59:01"
     },
     {
       id: 2023081000005,
-      monitoring_type: '產品額度不足',
-      warning_message: '產品額度不足，請盡速聯繫客服上分[P2P_AG Gaming_PHP],[P2P_PS Gaming_USD],[Live Casino_MG LIVE_KVND]',
-      time: '2023-08-10 13:59:01'
+      monitoring_type: "產品額度不足",
+      warning_message:
+        "產品額度不足，請盡速聯繫客服上分[P2P_AG Gaming_PHP],[P2P_PS Gaming_USD],[Live Casino_MG LIVE_KVND]",
+      time: "2023-08-10 13:59:01"
     },
     {
       id: 2023081000006,
-      monitoring_type: '出款警示',
-      warning_message: '帳號:OOOO 當天出款已達 5筆',
-      time: '2023-08-10 13:59:01'
+      monitoring_type: "出款警示",
+      warning_message: "帳號:OOOO 當天出款已達 5筆",
+      time: "2023-08-10 13:59:01"
     },
     {
       id: 2023081000007,
-      monitoring_type: '出款警示',
-      warning_message: '帳號:OOOO 大量出款 CNY 235,411',
-      time: '2023-08-10 13:59:01'
-    },
+      monitoring_type: "出款警示",
+      warning_message: "帳號:OOOO 大量出款 CNY 235,411",
+      time: "2023-08-10 13:59:01"
+    }
   ]
 
   const fakeRes: Response.BaseResponse<Response.GetNotificationRecordList> = {

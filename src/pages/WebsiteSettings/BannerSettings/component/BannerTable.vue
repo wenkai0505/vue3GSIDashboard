@@ -61,7 +61,7 @@
               <span class="uploader-language-code">EN</span>
               <PreviewImage
                 :parentImage="props.row.bannerImg.EN"
-                :defaultImage="websiteHomeBannerDefault()"
+                :defaultImage="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
                 :aspectRatio="'270/70'"
                 disabled
               />
@@ -101,7 +101,7 @@
               <div @click="setBannerImgPosition(props.row.id, item)">
                 <PreviewImage
                   :parentImage="props.row.bannerImg[item]"
-                  :defaultImage="websiteHomeBannerDefault()"
+                  :defaultImage="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
                   :aspectRatio="'270/70'"
                   @update:modelValue="updateImgUrl"
                   :maxFileSize="512000"
@@ -162,7 +162,7 @@
               <div @click="setNewBannerImgPosition(item)">
                 <PreviewImage
                   :parentImage="newBannerForm.bannerImg[item]"
-                  :defaultImage="websiteHomeBannerDefault()"
+                  :defaultImage="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
                   :aspectRatio="'270/70'"
                   @update:modelValue="updateNewBannerImgUrl"
                   :maxFileSize="512000"

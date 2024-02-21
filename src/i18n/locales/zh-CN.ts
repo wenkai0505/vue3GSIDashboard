@@ -87,6 +87,7 @@ export default {
     "product_winlose_abnormality": "产品亏损异常",
     "product_history_winlose_abnormality": "产品历史亏损异常",
     "product_insufficient_balance": "产品额度不足",
+    "Member_large_withdrawal_warning": "会员大量出款警示",
     "withdrawal_warning": "出款警示",
     "total_for_this_page": "本页总计",
     "total_for_search_results": "搜寻结果总计",
@@ -106,6 +107,7 @@ export default {
     "every_half_tip": "每 01、07 月",
     "condition_setting": "條件設定",
     "member_profit_reaches": "會員盈利達",
+    "member_losses_amount": "产品亏损达",
     "deposit_prohibited": "禁止入款",
     "man": "男",
     "woman": "女",
@@ -210,7 +212,10 @@ export default {
     "ip_tip": "以断行方式区隔每组IP",
     "edit_site_message": "新增/编辑站内信",
     "editorial_notice": "编辑公告",
-    "add_notice": "新增公告"
+    "add_notice": "新增公告",
+    "in_few_days": "天內",
+    "edit_monitoring_alerts": "新增/编辑监控警示",
+    "warning_amount": "警示额度"
   },
   "pagination": {
     "page": "页",

@@ -12,7 +12,7 @@
         :disable="readOnly"
         @update:model-value="toggleSelectAll"
       />
-      <div class="row q-ml-lg" v-show="showGroupOptions">
+      <div class="row q-ml-xl" v-show="showGroupOptions">
         <q-checkbox
           v-for="item in groupOptions"
           :key="item.value"
@@ -21,7 +21,7 @@
           :val="item.value"
           :disable="readOnly"
           :class="{ 'button-style': itemButtonStyle }"
-          class="q-mr-xl w-100"
+          class="q-mr-lg w-100"
         >
           <img v-if="openSelectIcon" :src="item.iconLink" />
         </q-checkbox>
@@ -163,6 +163,11 @@
       }
     }
   }
+  ::v-deep(.q-btn--fab-mini) {
+    width: 10px;
+    min-width: 10px;
+  }
+
   .w-100 {
     width: 100%;
   }
