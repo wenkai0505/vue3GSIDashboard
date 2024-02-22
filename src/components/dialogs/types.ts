@@ -20,5 +20,8 @@ export enum DialogType {
   EDIT = 2,
 
   /** yes/no型彈窗 */
-  CONFIRM = 3
+  CONFIRM = 3,
+
+  /** 查看型彈窗 */
+  VIEW = 4
 }

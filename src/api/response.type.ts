@@ -249,9 +249,15 @@ export type documentDownloadItem = {
   announcement_time: number
   enable_or_disable: number
   actions: number
+  download_list: downloadListItem[]
 }
 
 export type GetdocumentDownloadList = documentDownloadItem[]
+
+export type downloadListItem = {
+  title: string
+  link: string
+}
 
 export type cashReportDetail = {
   agent_account: string
@@ -730,7 +736,7 @@ export type GetMonitoringSettingList = monitoringSettingItem[]
 
 export type notificationRecordItem = {
   id: number
-  monitoring_type: string
+  monitoring_type: MONITORING_TYPE.Enums
   warning_message: string
   time: string
 }

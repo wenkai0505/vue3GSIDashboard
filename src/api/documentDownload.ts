@@ -16,7 +16,13 @@ export const getdocumentDownloadList = async (params: Request.GetdocumentDownloa
       title: "開站相關開站相關開站相關",
       announcement_time: 1693295184381,
       enable_or_disable: 1,
-      actions: 0
+      actions: 0,
+      download_list: [
+        {
+          title: "download1",
+          link: ""
+        }
+      ]
     },
     {
       id: 12,
@@ -25,7 +31,13 @@ export const getdocumentDownloadList = async (params: Request.GetdocumentDownloa
       title: "總代申請總代申請總代申請",
       announcement_time: 1693295184281,
       enable_or_disable: 1,
-      actions: 0
+      actions: 0,
+      download_list: [
+        {
+          title: "download1",
+          link: ""
+        }
+      ]
     },
     {
       id: 15,
@@ -34,7 +46,13 @@ export const getdocumentDownloadList = async (params: Request.GetdocumentDownloa
       title: "技術教學技術教學技術教學",
       announcement_time: 1673295184281,
       enable_or_disable: 1,
-      actions: 0
+      actions: 0,
+      download_list: [
+        {
+          title: "download1",
+          link: ""
+        }
+      ]
     },
     {
       id: 18,
@@ -43,7 +61,13 @@ export const getdocumentDownloadList = async (params: Request.GetdocumentDownloa
       title: "客服指導客服指導客服指導",
       announcement_time: 1677295184281,
       enable_or_disable: 1,
-      actions: 0
+      actions: 0,
+      download_list: [
+        {
+          title: "download1",
+          link: ""
+        }
+      ]
     },
     {
       id: 20,
@@ -52,7 +76,13 @@ export const getdocumentDownloadList = async (params: Request.GetdocumentDownloa
       title: "API文件相關API文件相關",
       announcement_time: 1677295184281,
       enable_or_disable: 1,
-      actions: 0
+      actions: 0,
+      download_list: [
+        {
+          title: "download1",
+          link: ""
+        }
+      ]
     }
   ]
 
