@@ -22,10 +22,18 @@
                 {{ props.row.id }}
               </q-td>
               <q-td key="monitoring_type" :props="props">
-                {{ props.row.monitoring_type }}
+                {{
+                  $t(MONITORING_TYPE.I18nKeys[props.row.monitoring_type as MONITORING_TYPE.Enums] || "common.unknow")
+                }}
               </q-td>
               <q-td key="warning_message" :props="props">
-                {{ props.row.warning_message }}
+                <q-btn
+                  flat
+                  color="blue-6"
+                  :ripple="false"
+                  :label="props.row.warning_message"
+                  @click="onAction(props.row)"
+                />
               </q-td>
               <q-td key="time" :props="props">
                 {{ props.row.time }}
@@ -40,6 +48,21 @@
       </template>
     </query>
   </div>
+  <!-- 彈窗 -->
+  <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading">
+    <template #label>
+      <div>{{ $t("table_header.warning_message") }}</div>
+    </template>
+    <template #mainContent>
+      <!-- 內容 -->
+      <div class="row q-col-gutter-md items-baseline q-mb-md">
+        <div class="col-12 col-sm-2">{{ $t("table_header.content") }} :</div>
+        <div class="col-12 col-sm-10">
+          <p>{{ dialogData.view.warning_message }}</p>
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -49,11 +72,15 @@
 
   import { getNotificationRecordList } from "@/api/monitoringSettings"
   import type { GetNotificationRecordList } from "@/api/request.type"
+  import type { notificationRecordItem } from "@/api/response.type"
+  import { MONITORING_TYPE } from "@/utils/constants"
+
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "src/hook/useDialog"
-  const { isOpen, openDialog } = useDialog()
+  import { useDialog } from "@/hook/useDialog"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
@@ -66,8 +93,6 @@
   })
 
   let { search, tableData, totalSize, tableTotal } = useSearch(getNotificationRecordList)
-
-  const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetNotificationRecordList) {
     await search(queryForm)
@@ -91,10 +116,28 @@
     },
     { name: "time", label: t("table_header.notification_time"), field: "time", sortable: false, align: "center" }
   ]
-  function onAction() {
-    console.log("onAction")
-    isOpen.value = true
+  const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
+    view: {
+      type: DialogType.VIEW,
+      useActions: false
+    }
+  })
+  const dialogData = reactive<{
+    view: {
+      warning_message: string
+    }
+  }>({
+    view: {
+      warning_message: ""
+    }
+  })
+  const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
+
+  const onAction = (row: notificationRecordItem) => {
+    dialogData.view.warning_message = row.warning_message
+    openViewDialog()
   }
+
   function onExport() {
     console.log("onExport")
   }

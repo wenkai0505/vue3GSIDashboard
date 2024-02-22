@@ -305,7 +305,9 @@ export default {
     "banner_settings": "Banner 设置",
     "ip_whitelist_settings": "IP白名单设定",
     "note_settings": "备注设置",
-    "website_settings": "网站设定"
+    "website_settings": "网站设定",
+    "home_page_dynamic_column_settings": "首页动态列设置",
+    "product_entrance_picture_settings": "产品入口图设置"
   },
   "btn": {
     "query": "筛选",
@@ -743,7 +745,10 @@ export default {
     "time": "时间",
     "device": "设备",
     "effective_sales_volume": "有效销量",
-    "send_time": "发送时间"
+    "send_time": "发送时间",
+    "website_information_settings": "网站资讯设定",
+    "video_settings": "影片设定",
+    "floating_chart": "浮动图"
   },
   "message": {
     "success": "成功",

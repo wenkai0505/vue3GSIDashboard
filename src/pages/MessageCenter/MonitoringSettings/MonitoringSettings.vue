@@ -269,6 +269,27 @@
               %
             </div>
           </div>
+          <div
+            class="row items-center q-mt-md"
+            v-if="dialogData.edit.monitoring_type === 5 || dialogData.edit.monitoring_type === 6"
+          >
+            <q-markup-table square separator="none" class="currency_table">
+              <thead class="bg-success">
+                <tr>
+                  <th width="80px">{{ $t("common.currency") }}</th>
+                  <th>{{ $t("common.warning_amount") }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(currency, index) in store.currencyList" :key="index">
+                  <td>{{ currency }}</td>
+                  <td>
+                    <q-number v-model="dialogData.edit.currency" dense borderless square />
+                  </td>
+                </tr>
+              </tbody>
+            </q-markup-table>
+          </div>
         </div>
       </div>
     </template>
@@ -474,6 +495,27 @@
               </div>
               %
             </div>
+          </div>
+          <div
+            class="row items-center q-mt-md"
+            v-if="dialogData.add.monitoring_type === 5 || dialogData.add.monitoring_type === 6"
+          >
+            <q-markup-table square separator="none" class="currency_table">
+              <thead class="bg-success">
+                <tr>
+                  <th width="80px">{{ $t("common.currency") }}</th>
+                  <th>{{ $t("common.warning_amount") }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="(currency, index) in store.currencyList" :key="index">
+                  <td>{{ currency }}</td>
+                  <td>
+                    <q-number v-model="dialogData.add.currency" dense borderless square />
+                  </td>
+                </tr>
+              </tbody>
+            </q-markup-table>
           </div>
         </div>
       </div>
@@ -766,5 +808,18 @@
   }
   .audit-multiple-bottom {
     width: 150px;
+  }
+  .currency_table {
+    width: 100%;
+    :deep(.q-table__container .q-table tbody tr td:not(:last-child)) {
+      border-right: unset !important;
+    }
+    :deep(.q-field__native, .q-field__input) {
+      border: 1px #c2c2ca solid;
+    }
+    :deep(.q-field__input) {
+      text-align: right;
+      padding-right: 10px;
+    }
   }
 </style>

@@ -28,7 +28,7 @@
                 {{ props.row.display_target }}
               </q-td>
               <!-- 標題 -->
-              <q-td key="title" :props="props" @click="handleOpenDialog()">
+              <q-td key="title" :props="props" @click="onDownload(props.row)">
                 <q-btn flat fab-mini color="blue">
                   {{ props.row.title }}
                 </q-btn>
@@ -52,7 +52,7 @@
 
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="download" color="secondary" @click="onAction(props.row)">
+                <q-btn flat fab-mini icon="download" color="secondary" @click="onDownload(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.download") }}</q-tooltip>
                 </q-btn>
                 <q-btn
@@ -61,11 +61,11 @@
                   fab-mini
                   icon="settings"
                   color="secondary"
-                  @click="onAction(props.row)"
+                  @click="onDownload(props.row)"
                 >
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
-                <q-btn v-if="appMode == 'admin'" flat fab-mini icon="delete" color="grey" @click="onAction(props.row)">
+                <q-btn v-if="appMode == 'admin'" flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
                 </q-btn>
               </q-td>
@@ -79,32 +79,58 @@
         </q-table>
       </template>
     </query>
-    <DownloadDialog v-model="isOpen" />
   </div>
+  <!-- 彈窗 -->
+  <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading">
+    <template #label>
+      <div>{{ $t("dialog.file_download") }}</div>
+    </template>
+    <template #mainContent>
+      <!-- 內容 -->
+      <div class="row">
+        <q-btn flat class="col-12 q-pa-xs flex" v-for="(item, index) in dialogData.view.download_list" :key="index">
+          <div class="flex flex-row dw-left">
+            <q-btn flat icon="description" class="icon" />
+            <div class="q-pa-md">
+              <span>{{ item.title }}</span>
+            </div>
+          </div>
+          <q-btn flat icon="download" color="black" />
+        </q-btn>
+      </div>
+    </template>
+  </dialog-comp>
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+    <template #mainContent>
+      <div>{{ $t("table_header.delete_permission_content") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
   import { reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
+  import { QTableProps, useQuasar } from "quasar"
 
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "src/hook/useDialog"
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { DOCUMENTDOWNLOAD_TYPE } from "@/utils/constants"
   import { getdocumentDownloadList } from "@/api/documentDownload"
   import type { GetdocumentDownloadList } from "@/api/request.type"
-  import DownloadDialog from "./components/DownloadDialog.vue"
+  import type { documentDownloadItem } from "@/api/response.type"
+
   import { useEnv } from "src/hook/useEnv"
+  import { useDialog } from "@/hook/useDialog"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
-  const { isOpen, openDialog } = useDialog()
+  const $q = useQuasar()
   const { t } = useI18n()
-
-  let { envData, admin } = useEnv()
+  let { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
-  const openPermission = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -174,18 +200,66 @@
       align: "center"
     }
   ]
-  //判斷不同appMode哪些欄位顯示跟隱藏
-  if (appMode !== "admin") {
-    queryConfigs.useStatus = false
-    queryConfigs.useDatePicker = false
-    tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
+  const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
+    view: {
+      type: DialogType.VIEW,
+      useActions: false
+    },
+    remove: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRemove
+    }
+  })
+  function onRemove(row: documentDownloadItem) {
+    dialogData.remove = row
+    openRemoveDialog(row)
   }
-  function handleOpenDialog(item: GetdocumentDownloadList) {
-    console.log("handleOpenDialog")
-    isOpen.value = true
+  const dialogData = reactive<{
+    view: {
+      download_list: any[]
+    }
+    remove: {}
+  }>({
+    view: {
+      download_list: []
+    },
+    remove: {}
+  })
+  const {
+    dialog: removeDialog,
+    openDialog: openRemoveDialog,
+    loading: removeLoading,
+    openLoading: openRemoveLoading,
+    closeLoading: closeRemoveLoading
+  } = useDialog()
+
+  async function handleRemove() {
+    openRemoveLoading()
+    // call api
+    //onSubmit(catchQueryForm)
+    $q.notify({
+      type: "positive",
+      message: t("message.delete_success"),
+      position: "top",
+      timeout: 300
+    })
+    closeRemoveLoading()
   }
 
-  function onDownload(row: GetdocumentDownloadList) {
-    console.log(row)
+  const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
+
+  const onDownload = (row: documentDownloadItem) => {
+    dialogData.view.download_list = row.download_list
+    openViewDialog()
   }
 </script>
+<style scoped>
+  .dw-left {
+    width: 270px;
+    .icon {
+      width: 10px;
+    }
+  }
+</style>
