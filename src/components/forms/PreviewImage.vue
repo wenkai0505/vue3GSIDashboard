@@ -17,6 +17,14 @@
   >
     <img v-if="imgUrl" :src="imgUrl" alt="" />
     <img v-else :src="defaultImageUrl" alt="" />
+  </div>
+  <div v-if="detail.tipOneSize" class="preview-image-detail" :class="!imgUrl ? 'none-preview-image-icon' : ''">
+    <div class="uploader-language-detail">
+      <span>尺寸： </span>
+      <span>{{ detail.tipOneSize }}</span>
+      <span>檔案大小： </span>
+      <span>{{ detail.tipTwoSize }}</span>
+    </div>
     <div v-if="imgUrl" class="preview-image-icon">
       <q-btn icon="replay" size="sm" color="green" class="q-ml-sm" flat dense />
       <q-btn icon="delete" size="sm" color="red" class="q-ml-sm" flat dense />
@@ -67,6 +75,10 @@
       type: Boolean,
       required: false,
       default: false
+    },
+    detail: {
+      type: Object,
+      default: () => ({ tipOneSize: "", tipTwoSize: "" })
     }
   })
   const { parentImage, defaultImage, imageToBase64, aspectRatio, className, maxFileSize, disabled } = toRefs(props)
@@ -183,11 +195,25 @@
     &.drag-in {
       opacity: 0.5;
     }
-
+  }
+  .preview-image-detail {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-left: 10px;
     .preview-image-icon {
       display: flex;
       flex-direction: column;
-      justify-content: center;
     }
+    .uploader-language-detail {
+      display: flex;
+      flex-direction: column;
+      color: red;
+      text-align: left;
+    }
+  }
+  .none-preview-image-icon {
+    justify-content: flex-start;
   }
 </style>

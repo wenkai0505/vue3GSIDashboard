@@ -771,6 +771,66 @@ export const routes = [
                 meta: {}
               }
             ]
+          },
+          {
+            path: "/WebsiteSettings/ProductEntranceMap/:gameType?",
+            name: "ProductEntranceMap",
+            component: () => import("pages/WebsiteSettings/ProductEntranceMap/Index.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "產品入口圖設置",
+                  i18nKey: "menu.product_entrance_picture_settings",
+                  link: "/WebsiteSettings/ProductEntranceMap"
+                }
+              ],
+              icon: "toggle_on",
+              menuShow: ["agent"]
+            }
+          },
+          {
+            path: "/WebsiteSettings/PopularGamesSort",
+            name: "PopularGamesSort",
+            component: () => import("pages/WebsiteSettings/PopularGamesSort/Index.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "熱門遊戲排序",
+                  i18nKey: "menu.popular_games_sort"
+                }
+              ],
+              icon: "toggle_on",
+              menuShow: ["agent"]
+            }
+          },
+          {
+            path: "/WebsiteSettings/HomePagePopularSLOTSSorting",
+            name: "HomePagePopularSLOTSSorting",
+            component: () => import("pages/WebsiteSettings/HomePagePopularSLOTSSorting/Index.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "首頁熱門SLOTS排序",
+                  i18nKey: "menu.home_page_popular_slots_sorting"
+                }
+              ],
+              icon: "toggle_on",
+              menuShow: ["agent"]
+            }
+          },
+          {
+            path: "/WebsiteSettings/HomePageDynamicColumnSettings",
+            name: "HomePageDynamicColumnSettings",
+            component: () => import("pages/WebsiteSettings/HomePageDynamicColumnSettings/Index.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "首頁動態列設置",
+                  i18nKey: "menu.home_page_dynamic_column_settings"
+                }
+              ],
+              menuShow: ["agent"]
+            }
           }
         ]
       },

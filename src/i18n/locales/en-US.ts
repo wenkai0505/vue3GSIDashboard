@@ -305,7 +305,11 @@ export default {
     "banner_settings": "Banner Settings",
     "ip_whitelist_settings": "IP Whitelist Settings",
     "note_settings": "Note Settings",
-    "website_settings": "Website Settings"
+    "website_settings": "Website Settings",
+    "home_page_dynamic_column_settings": "Home Page Dynamic Column Settings",
+    "product_entrance_picture_settings": "Product Entrance Picture Settings",
+    "popular_games_sort": "Popular Games Sort",
+    "home_page_popular_slots_sorting": "Home Page Popular SLOTS Sorting"
   },
   "btn": {
     "query": "params",
@@ -743,7 +747,10 @@ export default {
     "time": "Time",
     "device": "Device",
     "effective_sales_volume": "Effective Sales Volume",
-    "send_time": "Send Time"
+    "send_time": "Send Time",
+    "website_information_settings": "Website Information Settings",
+    "video_settings": "Video Settings",
+    "floating_chart": "Floating Chart"
   },
   "message": {
     "success": "Success",
