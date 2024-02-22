@@ -307,7 +307,9 @@ export default {
     "note_settings": "Note Settings",
     "website_settings": "Website Settings",
     "home_page_dynamic_column_settings": "Home Page Dynamic Column Settings",
-    "product_entrance_picture_settings": "Product Entrance Picture Settings"
+    "product_entrance_picture_settings": "Product Entrance Picture Settings",
+    "popular_games_sort": "Popular Games Sort",
+    "home_page_popular_slots_sorting": "Home Page Popular SLOTS Sorting"
   },
   "btn": {
     "query": "params",

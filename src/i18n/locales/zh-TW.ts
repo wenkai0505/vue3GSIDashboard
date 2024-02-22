@@ -307,7 +307,9 @@ export default {
     "note_settings": "備註設置",
     "website_settings": "網站設定",
     "home_page_dynamic_column_settings": "首頁動態列設置",
-    "product_entrance_picture_settings": "產品入口圖設置"
+    "product_entrance_picture_settings": "產品入口圖設置",
+    "popular_games_sort": "熱門遊戲排序",
+    "home_page_popular_slots_sorting": "首頁熱門SLOTS排序"
   },
   "btn": {
     "query": "篩選",

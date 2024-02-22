@@ -307,7 +307,9 @@ export default {
     "note_settings": "备注设置",
     "website_settings": "网站设定",
     "home_page_dynamic_column_settings": "首页动态列设置",
-    "product_entrance_picture_settings": "产品入口图设置"
+    "product_entrance_picture_settings": "产品入口图设置",
+    "popular_games_sort": "热门游戏排序",
+    "home_page_popular_slots_sorting": "首页热门SLOTS排序"
   },
   "btn": {
     "query": "筛选",
