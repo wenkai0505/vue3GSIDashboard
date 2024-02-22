@@ -305,7 +305,11 @@ export default {
     "banner_settings": "Banner 設置",
     "ip_whitelist_settings": "IP白名單設定",
     "note_settings": "備註設置",
-    "website_settings": "網站設定"
+    "website_settings": "網站設定",
+    "home_page_dynamic_column_settings": "首頁動態列設置",
+    "product_entrance_picture_settings": "產品入口圖設置",
+    "popular_games_sort": "熱門遊戲排序",
+    "home_page_popular_slots_sorting": "首頁熱門SLOTS排序"
   },
   "btn": {
     "query": "篩選",
@@ -743,7 +747,10 @@ export default {
     "time": "時間",
     "device": "裝置",
     "effective_sales_volume": "有效銷量",
-    "send_time": "發送時間"
+    "send_time": "發送時間",
+    "website_information_settings": "網站資訊設定",
+    "video_settings": "影片設定",
+    "floating_chart": "浮動圖"
   },
   "message": {
     "success": "成功",
