@@ -72,6 +72,7 @@
     usePagination: true,
     useCurrency: true,
     useBetNumber: true,
+    useDatePicker: true,
     useDateType: true
   })
 

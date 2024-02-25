@@ -103,6 +103,7 @@
     useCurrency: true,
     useDepositNumber: true,
     useDepositStatus: true,
+    useDatePicker: true,
     useDateType: true
   })
 

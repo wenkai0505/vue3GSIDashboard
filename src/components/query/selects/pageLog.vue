@@ -17,7 +17,7 @@
 <script lang="ts" setup>
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
-  import { PAGE_LOG_LIST } from "@/utils/constants"
+  import { PAGE_LOG } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
 
   const props = defineProps({
@@ -45,9 +45,9 @@
   const { numberEnumToArray } = useCommon()
 
   onMounted(() => {
-    numberEnumToArray(PAGE_LOG_LIST.Enums).forEach((item) => {
+    numberEnumToArray(PAGE_LOG.Enums).forEach((item) => {
       dropdownData.list.push({
-        label: PAGE_LOG_LIST.I18nKeys[item as keyof typeof PAGE_LOG_LIST.I18nKeys] || "common.unknow",
+        label: PAGE_LOG.I18nKeys[item as keyof typeof PAGE_LOG.I18nKeys] || "common.unknow",
         value: item as number
       })
     })

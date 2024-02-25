@@ -478,7 +478,8 @@ export default {
     "operator": "Operator",
     "withdrawal_number": "Withdrawal Number",
     "tier_when_withdrawal": "Tier When Withdrawal",
-    "commission_group": "Commission Group"
+    "commission_group": "Commission Group",
+    "bet_number": "Bet number",
   },
   "table_header": {
     "member_account": "Member Account",

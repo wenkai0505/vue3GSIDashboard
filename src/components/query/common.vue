@@ -5,7 +5,46 @@
         <q-slide-transition>
           <div v-if="visible" class="row q-col-gutter-md">
             <template v-for="config in Object.keys(configs)">
-              <div v-if="resetFields.includes(config)" :key="config" :class="initialEveryColumnClass">
+              <div v-if="selectFields.includes(getComponentName(config))" :class="initialEveryColumnClass">
+                <dynamicComponent
+                  :componentName="getComponentName(config)"
+                  :name="camelToSnake(config.substring(3))"
+                  v-model="queryForm[camelToSnake(config.substring(3))]"
+                />
+              </div>
+              <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper">
+                <DateTimePicker
+                  :label="configs.customDateTimeLabelI18nKey"
+                  :date-time-model="dateTimeSelector"
+                  :on-update-date-time="onUpdateDateTime"
+                />
+              </div>
+              <!-- 日期類型(申請日期/核准日期) -->
+              <div v-else-if="config === 'useDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
+                <q-option-group
+                  v-model="queryForm.dateType"
+                  :options="dropdownData.dateTypeList"
+                  type="checkbox"
+                  color="primary"
+                  inline
+                />
+              </div>
+              <!-- IP -->
+              <div v-else-if="config === 'useIp'" :class="initialEveryColumnClass">
+                <queryInput
+                  v-model.trim="queryForm.ip"
+                  name="ip"
+                  type="text"
+                  class="queryInput"
+                  borderless
+                  clearable
+                  dense
+                  label="IP"
+                  standout="bg-white text-black"
+                  rounded
+                />
+              </div>
+              <div v-else-if="resetFields.includes(config)" :key="config" :class="initialEveryColumnClass">
                 <queryInput
                   v-model.trim="queryForm[camelToSnake(config.substring(3))]"
                   :name="config"
@@ -20,13 +59,6 @@
                 />
               </div>
             </template>
-            <div v-if="configs.useDatePicker" class="col-12 col-sm-12 col-md-12 col-lg-2">
-              <DateTimePicker
-                :label="configs.customDateTimeLabelI18nKey"
-                :date-time-model="dateTimeSelector"
-                :on-update-date-time="onUpdateDateTime"
-              />
-            </div>
             <!-- 重設 -->
             <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
@@ -72,39 +104,7 @@
   import { injectStrict } from "@/utils/injectTyped"
   import queryInput from "@/components/query/input.vue"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
-  import enableStatusSelect from "@/components/query/selects/enableStatus.vue"
-  import frozenStatusSelect from "@/components/query/selects/frozenStatus.vue"
-  import memberTagSelect from "@/components/query/selects/memberTag.vue"
-  import commissionGroupSelect from "@/components/query/selects/commissionGroup.vue"
-  import memberTagTypeSelect from "@/components/query/selects/memberTagType.vue"
-  import depositStatusSelect from "@/components/query/selects/depositStatus.vue"
-  import withdrawStatusSelect from "@/components/query/selects/withdrawStatus.vue"
-  import memberLevelSelect from "@/components/query/selects/memberLevel.vue"
-  import quotaModifyTypeSelect from "@/components/query/selects/quotaModifyType.vue"
-  import quotaModifyReasonSelect from "@/components/query/selects/quotaModifyReason.vue"
-  import currencySelect from "@/components/query/selects/currency.vue"
-  import accountFlowTypeSelect from "@/components/query/selects/accountFlowType.vue"
-  import productSelect from "@/components/query/selects/product.vue"
-  import productTypeSelect from "@/components/query/selects/productType.vue"
-  import monitoringTypeSelect from "@/components/query/selects/monitoringType.vue"
-  import rewardTypeSelect from "@/components/query/selects/rewardType.vue"
-  import pageLogSelect from "@/components/query/selects/pageLog.vue"
-  import permissionLevelSelect from "@/components/query/selects/permissionLevel.vue"
-  import frontendStatusSelect from "@/components/query/selects/frontendStatus.vue"
-  import agentStatusSelect from "@/components/query/selects/agentStatus.vue"
-  import eventTypeSelect from "@/components/query/selects/eventType.vue"
-  import distributionStatusSelect from "@/components/query/selects/distributionStatus.vue"
-  import siteOperationTypeSelect from "@/components/query/selects/siteOperationType.vue"
-  import fundMethodSelect from "@/components/query/selects/fundMethod.vue"
-  import serviceTypeSelect from "@/components/query/selects/serviceType.vue"
-  import agentAccountSelect from "@/components/query/selects/agentAccount.vue"
-  import paymentTypeSelect from "@/components/query/selects/paymentType.vue"
-  import saveStatusSelect from "@/components/query/selects/saveStatus.vue"
-  import firstDepositSelect from "@/components/query/selects/firstDeposit.vue"
-  import tierWhenDepositingSelect from "@/components/query/selects/tierWhenDepositing.vue"
-  import payerSelect from "@/components/query/selects/payer.vue"
-  import operatorSelect from "@/components/query/selects/operator.vue"
-  import tierWhenWithdrawalSelect from "@/components/query/selects/tierWhenWithdrawal.vue"
+  import dynamicComponent from "@/components/query/dynamicComponent.vue"
   import Pagination, {
     IPaginationResults,
     IPaginationSettings,
@@ -171,7 +171,7 @@
     name: undefined,
     phone: undefined,
     permission_level: undefined,
-    page_log_list: undefined,
+    page_log: undefined,
     keyword: undefined,
     product: undefined,
     gameName: undefined,
@@ -307,9 +307,49 @@
     dateTimeSelector.to = newValue.to
   }
 
+  function getComponentName(cname) {
+    return cname.substring(3).charAt(0).toLowerCase() + cname.substring(4)
+  }
+
+  const selectFields = [
+    "enableStatus",
+    "frozenStatus",
+    "memberTag",
+    "commissionGroup",
+    "memberTagType",
+    "depositStatus",
+    "withdrawStatus",
+    "memberLevel",
+    "quotaModifyType",
+    "quotaModifyReason",
+    "currency",
+    "accountFlowType",
+    "product",
+    "productType",
+    "monitoringType",
+    "rewardType",
+    "pageLog",
+    "permissionLevel",
+    "frontendStatus",
+    "agentStatus",
+    "eventType",
+    "distributionStatus",
+    "siteOperationType",
+    "fundMethod",
+    "serviceType",
+    "agentAccount",
+    "paymentType",
+    "saveStatus",
+    "firstDeposit",
+    "tierWhenDepositing",
+    "payer",
+    "operator",
+    "tierWhenWithdrawal"
+  ]
   const resetFields = [
     "useMemberAccount",
     "useIp",
+    "useGeneralAgentAccount",
     "useStatus",
     "useDepositStatus",
     "useWithdrawStatus",
@@ -322,36 +362,48 @@
     "useDepositNumber",
     "useWithdrawNumber",
     "useCurrency",
-    "useAccountFlowType",
     "useProduct",
-    "useRewardType",
+    "useProductType",
+    "useDateType",
     "useQuotaType",
     "useOrderNumber",
     "useQuotaModifyReason",
     "useName",
     "usePhone",
     "usePermissionLevel",
-    "usePagelog",
+    "usePageLog",
     "useKeyword",
-    "useProductType",
-    "useGameName",
-    "useEventType",
-    "useDistributionStatus",
-    "useMonitoringType",
-    "useSiteOperation",
+    "useAccountStatus",
+    "useMasterAgentName",
+    "useGeneralAgent",
+    "useAgent",
     "useFrontendStatus",
     "useAgentStatus",
+    "useGameName",
+    "useEventName",
+    "useEventType",
+    "useDistributionStatus",
+    "useCommissionGroup",
+    "useRewardType",
+    "useMonitoringType",
+    "useAccountFlowType",
+    "useTransactionNumber",
+    "useSiteOperation",
+    "useAgentName",
+    "usePayerName",
     "useFundMethod",
     "useService",
-    "useAgents",
+    "useAgentAccount",
+    "useCommissionName",
     "usePaymentType",
     "useSaveStatus",
     "useFirstDeposit",
     "useTierWhenDepositing",
     "usePayer",
     "useOperator",
+    "useWithdrawalNumber",
     "useTierWhenWithdrawal",
-    "useCommissionGroup"
+    "useBetNumber"
   ]
 
   function onReset() {

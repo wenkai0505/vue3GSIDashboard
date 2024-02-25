@@ -478,7 +478,8 @@ export default {
     "operator": "操作人",
     "withdrawal_number": "出款編號",
     "tier_when_withdrawal": "出款時層級",
-    "commission_group": "佣金群組"
+    "commission_group": "佣金群組",
+    "bet_number": "注單編號",
   },
   "table_header": {
     "member_account": "會員帳號",

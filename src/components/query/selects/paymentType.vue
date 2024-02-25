@@ -12,6 +12,7 @@
     :label="$t('query_params.payment_types')"
     :list="dropdownData.list"
   />
+  
 </template>
 
 <script lang="ts" setup>

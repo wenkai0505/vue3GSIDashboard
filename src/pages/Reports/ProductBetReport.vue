@@ -90,7 +90,7 @@
     useCurrency: true,
     useProduct: true,
     useProductType: true,
-    useAgents: true
+    useAgentAccount: true
   })
 
   const { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportList)

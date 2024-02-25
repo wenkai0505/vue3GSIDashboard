@@ -15,7 +15,7 @@ export * as MEMBER_LEVEL_MODIFY_TYPE from "@/utils/constants/memberLevelModifyTy
 export * as MEMBER_TAG_TYPE from "@/utils/constants/memberTagType"
 export * as MONITORING_TYPE from "@/utils/constants/monitoringType"
 export * as MONITORING_CYCLE from "@/utils/constants/monitoringCycle"
-export * as PAGE_LOG_LIST from "@/utils/constants/pageLogList"
+export * as PAGE_LOG from "@/utils/constants/pageLog"
 export * as PRODUCT_TYPE from "@/utils/constants/productType"
 export * as PROMO_TIME from "@/utils/constants/promoTime"
 export * as QUOTA_MODIFY_REASON from "@/utils/constants/quotaModifyReason"
