@@ -20,7 +20,13 @@
                 />
               </div>
             </template>
-
+            <div v-if="configs.useDatePicker" class="col-12 col-sm-12 col-md-12 col-lg-2">
+              <DateTimePicker
+                :label="configs.customDateTimeLabelI18nKey"
+                :date-time-model="dateTimeSelector"
+                :on-update-date-time="onUpdateDateTime"
+              />
+            </div>
             <!-- 重設 -->
             <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
