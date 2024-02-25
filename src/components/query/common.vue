@@ -29,31 +29,16 @@
                   inline
                 />
               </div>
-              <!-- IP -->
-              <div v-else-if="config === 'useIp'" :class="initialEveryColumnClass">
-                <queryInput
-                  v-model.trim="queryForm.ip"
-                  name="ip"
-                  type="text"
-                  class="queryInput"
-                  borderless
-                  clearable
-                  dense
-                  label="IP"
-                  standout="bg-white text-black"
-                  rounded
-                />
-              </div>
               <div v-else-if="resetFields.includes(config)" :key="config" :class="initialEveryColumnClass">
                 <queryInput
                   v-model.trim="queryForm[camelToSnake(config.substring(3))]"
-                  :name="config"
+                  :name="camelToSnake(config.substring(3))"
                   type="text"
                   class="queryInput"
                   borderless
                   clearable
                   dense
-                  :label="$t('query_params.' + camelToSnake(config.substring(3)))"
+                  :label="config === 'useIp'?'IP':$t('query_params.' + camelToSnake(config.substring(3)))"
                   :standout="standoutColor(camelToSnake(config.substring(3)))"
                   rounded
                 />
@@ -187,8 +172,6 @@
     switch (c) {
       case "member_account":
         return "bg-white text-black"
-      case "ip":
-        return "bg-blue text-white"
       case "general_agent_account":
         return "bg-green text-white"
       // 其他情况，你可以根据需要添加更多的case
