@@ -4,580 +4,61 @@
       <q-form class="col queryForm">
         <q-slide-transition>
           <div v-if="visible" class="row q-col-gutter-md">
-            <!-- 開始時間至結束時間 -->
-            <div v-if="configs.useDatePicker" class="col-12 col-sm-12 col-md-12 col-lg-2">
-              <DateTimePicker
-                :label="configs.customDateTimeLabelI18nKey"
-                :date-time-model="dateTimeSelector"
-                :on-update-date-time="onUpdateDateTime"
-              />
-            </div>
-
-            <!-- 會員帳號 -->
-            <div v-if="configs.useMemberAccount" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.member_account"
-                name="member_account"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.member_account')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- IP -->
-            <div v-if="configs.useIp" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.ip"
-                name="ip"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                label="IP"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 總代帳號 -->
-            <div v-if="configs.useGeneralAgentAccount" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.general_agent_account"
-                name="general_agent_account"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.general_agent_account')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 標籤類型 -->
-            <div v-if="configs.useMemberTagType" :class="initialEveryColumnClass">
-              <memberTagTypeSelect v-model="queryForm.member_tag_type" name="member_tag_type" />
-            </div>
-
-            <!-- 啟/停用 -->
-            <div v-if="configs.useStatus" :class="initialEveryColumnClass">
-              <enableStatusSelect v-model="queryForm.status" name="status" />
-            </div>
-
-            <!-- 存款方式 -->
-            <div v-if="configs.useDepositStatus" :class="initialEveryColumnClass">
-              <depositStatusSelect v-model="queryForm.deposit_status" name="deposit_status" />
-            </div>
-
-            <!-- 取款方式 -->
-            <div v-if="configs.useWithdrawStatus" :class="initialEveryColumnClass">
-              <withdrawStatusSelect v-model="queryForm.withdraw_status" name="withdraw_status" />
-            </div>
-
-            <!-- 名稱 -->
-            <div v-if="configs.useName" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.name"
-                name="name"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.name')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 凍結狀態 -->
-            <div v-if="configs.useMemberFrozenStatus" :class="initialEveryColumnClass">
-              <frozenStatusSelect v-model="queryForm.member_frozen_status" name="member_frozen_status" />
-            </div>
-
-            <!-- 推薦人 -->
-            <div v-if="configs.useRecommender" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.recommender"
-                name="recommender"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.recommender')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 存款編號 -->
-            <div v-if="configs.useDepositNumber" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.deposit_number"
-                name="deposit_number"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.deposit_number')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 取款編號 -->
-            <div v-if="configs.useWithdrawNumber" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.withdraw_number"
-                name="withdraw_number"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.withdraw_number')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 會員層級 -->
-            <div v-if="configs.useMemberLevel" :class="initialEveryColumnClass">
-              <memberLevelSelect v-model="queryForm.member_level" name="member_level" />
-            </div>
-
-            <!-- 會員標籤 -->
-            <div v-if="configs.useMemberTag" :class="initialEveryColumnClass">
-              <memberTagSelect v-model="queryForm.member_tag" name="member_tag" />
-            </div>
-
-            <!-- Email -->
-            <div v-if="configs.useEmail" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.email"
-                name="email"
-                type="email"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.email')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 調整類型 -->
-            <div v-if="configs.useQuotaType" :class="initialEveryColumnClass">
-              <quotaModifyTypeSelect v-model="queryForm.quotaType" name="quotaType" />
-            </div>
-
-            <!-- 異動原因 -->
-            <div v-if="configs.useQuotaModifyReason" :class="initialEveryColumnClass">
-              <quotaModifyReasonSelect v-model="queryForm.quotaModifyReason" name="quotaModifyReason" />
-            </div>
-
-            <!-- 幣別 -->
-            <div v-if="configs.useCurrency" :class="initialEveryColumnClass">
-              <currencySelect v-model="queryForm.currency" name="currency" />
-            </div>
-
-            <!-- 帳變類型 -->
-            <div v-if="configs.useAccountFlowType" :class="initialEveryColumnClass">
-              <accountFlowTypeSelect v-model="queryForm.account_flow_type" name="account_flow_type" />
-            </div>
-
-            <!-- 產品類型 -->
-            <div v-if="configs.useProductType" :class="initialEveryColumnClass">
-              <productTypeSelect v-model="queryForm.product_type" name="product_type" />
-            </div>
-
-            <!-- 偵查類型 -->
-            <div v-if="configs.useMonitoringType" :class="initialEveryColumnClass">
-              <monitoringTypeSelect v-model="queryForm.monitoring_type" name="monitoring_type" />
-            </div>
-
-            <!-- 產品 -->
-            <div v-if="configs.useProduct" :class="initialEveryColumnClass">
-              <productSelect v-model="queryForm.product" name="product" />
-            </div>
-
-            <!-- 派發方式 -->
-            <div v-if="configs.useRewardType" :class="initialEveryColumnClass">
-              <rewardTypeSelect v-model="queryForm.reward_type" name="reward_type" />
-            </div>
-
-            <!-- 頁 -->
-            <div v-if="configs.usePagelog" :class="initialEveryColumnClass">
-              <pageLogSelect v-model="queryForm.page_log_list" name="page_log_list" />
-            </div>
-
-            <!-- 權限等級 -->
-            <div v-if="configs.usePermissionLevel" :class="initialEveryColumnClass">
-              <permissionLevelSelect v-model="queryForm.permission_level" name="permission_level" />
-            </div>
-
-            <!-- 日期類型(申請日期/核准日期) -->
-            <div v-if="configs.useDateType" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
-              <DateTimePicker
-                :label="configs.customDateTimeLabelI18nKey"
-                :date-time-model="dateTimeSelector"
-                :on-update-date-time="onUpdateDateTime"
-              />
-              <q-option-group
-                v-model="queryForm.dateType"
-                :options="dropdownData.dateTypeList"
-                type="checkbox"
-                color="primary"
-                inline
-              />
-            </div>
-
-            <!-- 單號 -->
-            <div v-if="configs.useOrderNumber" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.orderNumber"
-                name="orderNumber"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.order_number')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 遊戲名稱 -->
-            <div v-if="configs.useGameName" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.gameName"
-                name="gameName"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.game_name')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 手機 -->
-            <div v-if="configs.usePhone" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.phone"
-                name="phone"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.phone')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 關鍵字 -->
-            <div v-if="configs.useKeyword" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.keyword"
-                name="keyword"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.keyword')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 帳號狀態 -->
-            <div v-if="configs.useAccountStatus" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.account_status"
-                name="account_status"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.account_status')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 總代名稱 -->
-            <div v-if="configs.useMasterAgentName" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.master_agent_name"
-                name="master_agent_name"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.master_agent_name')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 代理 -->
-            <div v-if="configs.useAgent" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.agent_account"
-                name="agent_account"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.agent_account')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 前端狀態 -->
-            <div v-if="configs.useFrontendStatus" :class="initialEveryColumnClass">
-              <frontendStatusSelect v-model="queryForm.frontend_status" name="frontend_status" />
-            </div>
-
-            <!-- 代理端狀態 -->
-            <div v-if="configs.useAgentStatus" :class="initialEveryColumnClass">
-              <agentStatusSelect v-model="queryForm.agent_status" name="agent_status" />
-            </div>
-
-            <!-- 活動名稱 -->
-            <div v-if="configs.useEventName" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.eventName"
-                name="eventName"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.event_name')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 活動類型 -->
-            <div v-if="configs.useEventType" :class="initialEveryColumnClass">
-              <eventTypeSelect v-model="queryForm.eventType" name="eventType" />
-            </div>
-
-            <!-- 派發狀態 -->
-            <div v-if="configs.useDistributionStatus" :class="initialEveryColumnClass">
-              <distributionStatusSelect v-model="queryForm.distributionStatus" name="distributionStatus" />
-            </div>
-
-            <!-- 交易編號 -->
-            <div v-if="configs.useTransactionNumber" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.transaction_number"
-                name="transaction_number"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.transaction_number')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 站點營運 -->
-            <div v-if="configs.useSiteOperation" :class="initialEveryColumnClass">
-              <siteOperationTypeSelect v-model="queryForm.site_operation" name="site_operation" />
-            </div>
-
-            <!-- 總代帳號 -->
-            <div v-if="configs.useGeneralAgent" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.general_agent"
-                name="general_agent"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.general_agent')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 代理名稱 -->
-            <div v-if="configs.useAgentName" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.agent_name"
-                name="agent_name"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.agent_name')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 支付商名稱 -->
-            <div v-if="configs.usePayerName" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.payer_name"
-                name="payer_name"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.payer_name')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 金流類型 -->
-            <div v-if="configs.useFundMethod" :class="initialEveryColumnClass">
-              <fundMethodSelect v-model="queryForm.fund_method" name="fund_method" />
-            </div>
-
-            <!-- 服務 -->
-            <div v-if="configs.useService" :class="initialEveryColumnClass">
-              <serviceTypeSelect v-model="queryForm.service" name="service" />
-            </div>
-
-            <!-- 代理 -->
-            <div v-if="configs.useAgents" :class="initialEveryColumnClass">
-              <agentAccountSelect v-model="queryForm.agent_account" name="agent_account" />
-            </div>
-
-            <!-- 傭金名稱 -->
-            <div v-if="configs.useCommissionName" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.commissionName"
-                name="commissionName"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.commission_name')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 支付類型 -->
-            <div v-if="configs.usePaymentType" :class="initialEveryColumnClass">
-              <paymentTypeSelect v-model="queryForm.payment_type" name="payment_type" />
-            </div>
-
-            <!-- 存入狀態 -->
-            <div v-if="configs.useSaveStatus" :class="initialEveryColumnClass">
-              <saveStatusSelect v-model="queryForm.save_status" name="save_status" />
-            </div>
-
-            <!-- 首存 -->
-            <div v-if="configs.useFirstDeposit" :class="initialEveryColumnClass">
-              <firstDepositSelect v-model="queryForm.first_deposit" name="first_deposit" />
-            </div>
-
-            <!-- 存款時層級 -->
-            <div v-if="configs.useTierWhenDepositing" :class="initialEveryColumnClass">
-              <tierWhenDepositingSelect v-model="queryForm.first_deposit" name="first_deposit" />
-            </div>
-
-            <!-- 支付商 -->
-            <div v-if="configs.usePayer" :class="initialEveryColumnClass">
-              <payerSelect v-model="queryForm.payer" name="payer" />
-            </div>
-
-            <!-- 操作人 -->
-            <div v-if="configs.useOperator" :class="initialEveryColumnClass">
-              <operatorSelect v-model="queryForm.operator" name="operator" />
-            </div>
-
-            <!-- 出款編號 -->
-            <div v-if="configs.useWithdrawalNumber" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.withdrawal_number"
-                name="withdrawal_number"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('query_params.withdrawal_number')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 出款時層級 -->
-            <div v-if="configs.useTierWhenWithdrawal" :class="initialEveryColumnClass">
-              <tierWhenWithdrawalSelect v-model="queryForm.tier_when_withdrawal" name="tier_when_withdrawal" />
-            </div>
-
-            <!-- 帳號 -->
-            <div v-if="configs.useAccount" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.account"
-                name="account"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('table_header.account')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 注單編號 -->
-            <div v-if="configs.useBetNumber" :class="initialEveryColumnClass">
-              <queryInput
-                v-model.trim="queryForm.bet_number"
-                name="bet_number"
-                type="text"
-                class="queryInput"
-                borderless
-                clearable
-                dense
-                :label="$t('table_header.bet_number')"
-                standout="bg-white text-black"
-                rounded
-              />
-            </div>
-
-            <!-- 傭金群組 -->
-            <div v-if="configs.useCommissionGroup" :class="initialEveryColumnClass">
-              <commissionGroupSelect v-model="queryForm.commission_group" name="commission_group" />
-            </div>
-
+            <template v-for="config in Object.keys(configs)">
+              <div v-if="selectFields.includes(getComponentName(config))" :class="initialEveryColumnClass">
+                <dynamicComponent
+                  :componentName="getComponentName(config)"
+                  :name="camelToSnake(config.substring(3))"
+                  v-model="queryForm[camelToSnake(config.substring(3))]"
+                />
+              </div>
+              <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper">
+                <DateTimePicker
+                  :label="configs.customDateTimeLabelI18nKey"
+                  :date-time-model="dateTimeSelector"
+                  :on-update-date-time="onUpdateDateTime"
+                />
+              </div>
+              <!-- 日期類型(申請日期/核准日期) -->
+              <div v-else-if="config === 'useDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
+                <q-option-group
+                  v-model="queryForm.dateType"
+                  :options="dropdownData.dateTypeList"
+                  type="checkbox"
+                  color="primary"
+                  inline
+                />
+              </div>
+              <!-- IP -->
+              <div v-else-if="config === 'useIp'" :class="initialEveryColumnClass">
+                <queryInput
+                  v-model.trim="queryForm.ip"
+                  name="ip"
+                  type="text"
+                  class="queryInput"
+                  borderless
+                  clearable
+                  dense
+                  label="IP"
+                  standout="bg-white text-black"
+                  rounded
+                />
+              </div>
+              <div v-else-if="resetFields.includes(config)" :key="config" :class="initialEveryColumnClass">
+                <queryInput
+                  v-model.trim="queryForm[camelToSnake(config.substring(3))]"
+                  :name="config"
+                  type="text"
+                  class="queryInput"
+                  borderless
+                  clearable
+                  dense
+                  :label="$t('query_params.' + camelToSnake(config.substring(3)))"
+                  :standout="standoutColor(camelToSnake(config.substring(3)))"
+                  rounded
+                />
+              </div>
+            </template>
             <!-- 重設 -->
             <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
@@ -623,39 +104,7 @@
   import { injectStrict } from "@/utils/injectTyped"
   import queryInput from "@/components/query/input.vue"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
-  import enableStatusSelect from "@/components/query/selects/enableStatus.vue"
-  import frozenStatusSelect from "@/components/query/selects/frozenStatus.vue"
-  import memberTagSelect from "@/components/query/selects/memberTag.vue"
-  import commissionGroupSelect from "@/components/query/selects/commissionGroup.vue"
-  import memberTagTypeSelect from "@/components/query/selects/memberTagType.vue"
-  import depositStatusSelect from "@/components/query/selects/depositStatus.vue"
-  import withdrawStatusSelect from "@/components/query/selects/withdrawStatus.vue"
-  import memberLevelSelect from "@/components/query/selects/memberLevel.vue"
-  import quotaModifyTypeSelect from "@/components/query/selects/quotaModifyType.vue"
-  import quotaModifyReasonSelect from "@/components/query/selects/quotaModifyReason.vue"
-  import currencySelect from "@/components/query/selects/currency.vue"
-  import accountFlowTypeSelect from "@/components/query/selects/accountFlowType.vue"
-  import productSelect from "@/components/query/selects/product.vue"
-  import productTypeSelect from "@/components/query/selects/productType.vue"
-  import monitoringTypeSelect from "@/components/query/selects/monitoringType.vue"
-  import rewardTypeSelect from "@/components/query/selects/rewardType.vue"
-  import pageLogSelect from "@/components/query/selects/pageLog.vue"
-  import permissionLevelSelect from "@/components/query/selects/permissionLevel.vue"
-  import frontendStatusSelect from "@/components/query/selects/frontendStatus.vue"
-  import agentStatusSelect from "@/components/query/selects/agentStatus.vue"
-  import eventTypeSelect from "@/components/query/selects/eventType.vue"
-  import distributionStatusSelect from "@/components/query/selects/distributionStatus.vue"
-  import siteOperationTypeSelect from "@/components/query/selects/siteOperationType.vue"
-  import fundMethodSelect from "@/components/query/selects/fundMethod.vue"
-  import serviceTypeSelect from "@/components/query/selects/serviceType.vue"
-  import agentAccountSelect from "@/components/query/selects/agentAccount.vue"
-  import paymentTypeSelect from "@/components/query/selects/paymentType.vue"
-  import saveStatusSelect from "@/components/query/selects/saveStatus.vue"
-  import firstDepositSelect from "@/components/query/selects/firstDeposit.vue"
-  import tierWhenDepositingSelect from "@/components/query/selects/tierWhenDepositing.vue"
-  import payerSelect from "@/components/query/selects/payer.vue"
-  import operatorSelect from "@/components/query/selects/operator.vue"
-  import tierWhenWithdrawalSelect from "@/components/query/selects/tierWhenWithdrawal.vue"
+  import dynamicComponent from "@/components/query/dynamicComponent.vue"
   import Pagination, {
     IPaginationResults,
     IPaginationSettings,
@@ -722,7 +171,7 @@
     name: undefined,
     phone: undefined,
     permission_level: undefined,
-    page_log_list: undefined,
+    page_log: undefined,
     keyword: undefined,
     product: undefined,
     gameName: undefined,
@@ -734,6 +183,22 @@
     commission_group: undefined
   })
 
+  function standoutColor(c) {
+    switch (c) {
+      case "member_account":
+        return "bg-white text-black"
+      case "ip":
+        return "bg-blue text-white"
+      case "general_agent_account":
+        return "bg-green text-white"
+      // 其他情况，你可以根据需要添加更多的case
+      default:
+        return "bg-gray text-white" // 默认情况
+    }
+  }
+  function camelToSnake(str: string): string {
+    return str.replace(/[A-Z]/g, (letter, index) => (index === 0 ? letter.toLowerCase() : `_${letter.toLowerCase()}`))
+  }
   // 下拉選單資料
   let dropdownData = reactive({
     dateTypeList: [] as IDropdownItem<CONSTANTS.DATE_TYPE.Enums>[]
@@ -842,188 +307,118 @@
     dateTimeSelector.to = newValue.to
   }
 
+  function getComponentName(cname) {
+    return cname.substring(3).charAt(0).toLowerCase() + cname.substring(4)
+  }
+
+  const selectFields = [
+    "enableStatus",
+    "frozenStatus",
+    "memberTag",
+    "commissionGroup",
+    "memberTagType",
+    "depositStatus",
+    "withdrawStatus",
+    "memberLevel",
+    "quotaModifyType",
+    "quotaModifyReason",
+    "currency",
+    "accountFlowType",
+    "product",
+    "productType",
+    "monitoringType",
+    "rewardType",
+    "pageLog",
+    "permissionLevel",
+    "frontendStatus",
+    "agentStatus",
+    "eventType",
+    "distributionStatus",
+    "siteOperationType",
+    "fundMethod",
+    "serviceType",
+    "agentAccount",
+    "paymentType",
+    "saveStatus",
+    "firstDeposit",
+    "tierWhenDepositing",
+    "payer",
+    "operator",
+    "tierWhenWithdrawal"
+  ]
+  const resetFields = [
+    "useMemberAccount",
+    "useIp",
+    "useGeneralAgentAccount",
+    "useStatus",
+    "useDepositStatus",
+    "useWithdrawStatus",
+    "useMemberFrozenStatus",
+    "useRecommender",
+    "useMemberTag",
+    "useMemberTagType",
+    "useEmail",
+    "useMemberLevel",
+    "useDepositNumber",
+    "useWithdrawNumber",
+    "useCurrency",
+    "useProduct",
+    "useProductType",
+    "useDateType",
+    "useQuotaType",
+    "useOrderNumber",
+    "useQuotaModifyReason",
+    "useName",
+    "usePhone",
+    "usePermissionLevel",
+    "usePageLog",
+    "useKeyword",
+    "useAccountStatus",
+    "useMasterAgentName",
+    "useGeneralAgent",
+    "useAgent",
+    "useFrontendStatus",
+    "useAgentStatus",
+    "useGameName",
+    "useEventName",
+    "useEventType",
+    "useDistributionStatus",
+    "useCommissionGroup",
+    "useRewardType",
+    "useMonitoringType",
+    "useAccountFlowType",
+    "useTransactionNumber",
+    "useSiteOperation",
+    "useAgentName",
+    "usePayerName",
+    "useFundMethod",
+    "useService",
+    "useAgentAccount",
+    "useCommissionName",
+    "usePaymentType",
+    "useSaveStatus",
+    "useFirstDeposit",
+    "useTierWhenDepositing",
+    "usePayer",
+    "useOperator",
+    "useWithdrawalNumber",
+    "useTierWhenWithdrawal",
+    "useBetNumber"
+  ]
+
   function onReset() {
-    if (props.configs.useDatePicker || props.configs.useDateType) {
-      let nowDate = genTimeFormat(new Date(), "yyyy/MM/dd")
-      dateTimeSelector.from = nowDate
-      dateTimeSelector.to = nowDate
+    const nowDate = genTimeFormat(new Date(), "yyyy/MM/dd")
+    const resetValues: Record<string, string | undefined> = {
+      from: nowDate,
+      to: nowDate
     }
 
-    if (props.configs.useMemberAccount) {
-      queryForm.member_account = undefined
-    }
-
-    if (props.configs.useIp) {
-      queryForm.ip = undefined
-    }
-
-    if (props.configs.useStatus) {
-      queryForm.status = undefined
-    }
-
-    if (props.configs.useDepositStatus) {
-      queryForm.deposit_status = undefined
-    }
-
-    if (props.configs.useWithdrawStatus) {
-      queryForm.withdraw_status = undefined
-    }
-
-    if (props.configs.useMemberFrozenStatus) {
-      queryForm.member_frozen_status = undefined
-    }
-
-    if (props.configs.useRecommender) {
-      queryForm.recommender = undefined
-    }
-
-    if (props.configs.useMemberTag) {
-      queryForm.member_tag = undefined
-    }
-
-    if (props.configs.useMemberTagType) {
-      queryForm.member_tag_type = undefined
-    }
-
-    if (props.configs.useEmail) {
-      queryForm.email = undefined
-    }
-
-    if (props.configs.useMemberLevel) {
-      queryForm.member_level = undefined
-    }
-
-    if (props.configs.useDepositNumber) {
-      queryForm.deposit_number = undefined
-    }
-
-    if (props.configs.useWithdrawNumber) {
-      queryForm.withdraw_number = undefined
-    }
-
-    if (props.configs.useCurrency) {
-      queryForm.currency = undefined
-    }
-
-    if (props.configs.useAccountFlowType) {
-      queryForm.account_flow_type = undefined
-    }
-
-    if (props.configs.useProduct) {
-      queryForm.product = undefined
-    }
-
-    if (props.configs.useRewardType) {
-      queryForm.reward_type = undefined
-    }
-
-    if (props.configs.useQuotaType) {
-      queryForm.quotaType = undefined
-    }
-
-    if (props.configs.useOrderNumber) {
-      queryForm.orderNumber = undefined
-    }
-
-    if (props.configs.useQuotaModifyReason) {
-      queryForm.quotaModifyReason = undefined
-    }
-
-    if (props.configs.useName) {
-      queryForm.name = undefined
-    }
-
-    if (props.configs.usePhone) {
-      queryForm.phone = undefined
-    }
-
-    if (props.configs.usePermissionLevel) {
-      queryForm.permission_level = undefined
-    }
-
-    if (props.configs.usePagelog) {
-      queryForm.page_log_list = undefined
-    }
-
-    if (props.configs.useKeyword) {
-      queryForm.keyword = undefined
-    }
-
-    if (props.configs.useProductType) {
-      queryForm.product_type = undefined
-    }
-
-    if (props.configs.useGameName) {
-      queryForm.gameName = undefined
-    }
-
-    if (props.configs.useEventType) {
-      queryForm.eventType = undefined
-    }
-
-    if (props.configs.useDistributionStatus) {
-      queryForm.distributionStatus = undefined
-    }
-
-    if (props.configs.useMonitoringType) {
-      queryForm.monitoring_type = undefined
-    }
-
-    if (props.configs.useSiteOperation) {
-      queryForm.site_operation = undefined
-    }
-
-    if (props.configs.useFrontendStatus) {
-      queryForm.frontend_status = undefined
-    }
-
-    if (props.configs.useAgentStatus) {
-      queryForm.agent_status = undefined
-    }
-
-    if (props.configs.useFundMethod) {
-      queryForm.fund_method = undefined
-    }
-
-    if (props.configs.useService) {
-      queryForm.service = undefined
-    }
-
-    if (props.configs.useAgents) {
-      queryForm.agents = undefined
-    }
-
-    if (props.configs.usePaymentType) {
-      queryForm.payment_type = undefined
-    }
-
-    if (props.configs.useSaveStatus) {
-      queryForm.save_status = undefined
-    }
-
-    if (props.configs.useFirstDeposit) {
-      queryForm.first_deposit = undefined
-    }
-
-    if (props.configs.useTierWhenDepositing) {
-      queryForm.tier_when_depositing = undefined
-    }
-
-    if (props.configs.usePayer) {
-      queryForm.payer = undefined
-    }
-
-    if (props.configs.useOperator) {
-      queryForm.operator = undefined
-    }
-
-    if (props.configs.useTierWhenWithdrawal) {
-      queryForm.tier_when_withdrawal = undefined
-    }
-
-    if (props.configs.useCommissionGroup) {
-      queryForm.commission_group = undefined
-    }
+    resetFields.forEach((field) => {
+      if (props.configs[field]) {
+        const fieldName = camelToSnake(field.substring(3)) // 刪除 "use" 前綴
+        queryForm[fieldName] = resetValues[fieldName] !== undefined ? resetValues[fieldName] : undefined
+      }
+    })
   }
 
   // 變更頁碼

@@ -160,7 +160,7 @@
     usePayerName: true,
     useFundMethod: true,
     useService: true,
-    useAgents: true
+    useAgentAccount: true
   })
 
   let { search, tableData, totalSize } = useSearch(getCashFlowList)

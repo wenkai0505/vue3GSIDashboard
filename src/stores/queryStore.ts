@@ -38,7 +38,7 @@ export const useQueryStore = defineStore("queryStore", {
       quotaTypeList: [] as Constants.QUOTA_TYPE.Enums[],
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
-      pageLogList: [] as Constants.PAGE_LOG_LIST.Enums[],
+      pageLog: [] as Constants.PAGE_LOG.Enums[],
       productList: [] as string[],
       eventTypeList: [] as Constants.EVENT_TYPE.Enums[],
       distributionStatusList: [] as Constants.DISTRIBUTION_STATUS.Enums[],
@@ -166,13 +166,13 @@ export const useQueryStore = defineStore("queryStore", {
         this.permissionLevel.push(i)
       })
     },
-    getPageLogList() {
+    getPageLog() {
       // 先重置清單
-      this.pageLogList.length = 0
+      this.pageLog.length = 0
 
       // 之後改成撈api取得清單
-      genEnumToArray(Constants.PAGE_LOG_LIST.Enums).forEach((i) => {
-        this.pageLogList.push(i as Constants.PAGE_LOG_LIST.Enums)
+      genEnumToArray(Constants.PAGE_LOG.Enums).forEach((i) => {
+        this.pageLog.push(i as Constants.PAGE_LOG.Enums)
       })
     },
     getProduct() {

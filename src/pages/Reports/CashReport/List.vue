@@ -75,7 +75,7 @@
     usePagination: true,
     useDatePicker: true,
     useCurrency: true,
-    useAgents: true
+    useAgentAccount: true
   })
 
   const { search, tableData, totalSize, tableTotal } = useSearch(getCashReportList)

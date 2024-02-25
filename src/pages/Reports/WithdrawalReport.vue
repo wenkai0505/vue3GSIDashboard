@@ -103,6 +103,7 @@
     useCurrency: true,
     useWithdrawNumber: true,
     useWithdrawStatus: true,
+    useDatePicker: true,
     useDateType: true
   })
 

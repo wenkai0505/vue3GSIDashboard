@@ -101,6 +101,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useCommissionGroup: true,
+    useDatePicker: true,
     useDateType: true,
     useCurrency: true,
     useProductType: true,

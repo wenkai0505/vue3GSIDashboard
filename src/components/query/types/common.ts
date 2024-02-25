@@ -161,7 +161,7 @@ export type IQueryConfig = {
   useService?: boolean
 
   /** 是否啟用「代理」 */
-  useAgents?: boolean
+  useAgentAccount?: boolean
 
   /** 是否啟用「傭金名稱」 */
   useCommissionName?: boolean
@@ -190,11 +190,10 @@ export type IQueryConfig = {
   /** 是否啟用「出款時層級」 */
   useTierWhenWithdrawal?: boolean
 
-  /** 是否啟用「帳號」 */
-  useAccount?: boolean
-
   /** 是否啟用「注單編號」 */
   useBetNumber?: boolean
+
+  [key: string]: boolean | string | undefined // 添加索引签名
 }
 
 export type IQueryParams = {
@@ -228,7 +227,7 @@ export type IQueryParams = {
   name?: string
   phone?: string
   permission_level?: number
-  page_log_list?: CONSTANTS.PAGE_LOG_LIST.Enums
+  page_log?: CONSTANTS.PAGE_LOG.Enums
   keyword?: string
   stop_or_enable?: number
   account_status?: string
@@ -263,4 +262,21 @@ export type IQueryParams = {
   account?: string
   bet_number?: string
   commission_group?: number
+  [key: string]:
+    | string
+    | number
+    | CONSTANTS.SORT_BY.Enums
+    | CONSTANTS.DATE_TYPE.Enums[]
+    | CONSTANTS.STATUS.Enums
+    | CONSTANTS.EVENT_TYPE.Enums
+    | CONSTANTS.DEPOSIT_STATUS.Enums
+    | CONSTANTS.WITHDRAW_STATUS.Enums
+    | CONSTANTS.ACCOUNT_FLOW_TYPE.Enums
+    | CONSTANTS.FROZEN_STATUS.Enums
+    | CONSTANTS.QUOTA_TYPE.Enums
+    | CONSTANTS.QUOTA_MODIFY_REASON.Enums
+    | CONSTANTS.PAGE_LOG.Enums
+    | CONSTANTS.EVENT_TYPE.Enums
+    | CONSTANTS.DISTRIBUTION_STATUS.Enums
+    | undefined
 }
