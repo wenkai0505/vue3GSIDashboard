@@ -215,7 +215,9 @@ export default {
     "add_notice": "Add Notice",
     "in_few_days": "In a Few Days",
     "edit_monitoring_alerts": "Add/edit Monitoring Alerts",
-    "warning_amount": "Warning Amount"
+    "warning_amount": "Warning Amount",
+    "game_list": "Game list",
+    "please_enter_title": "Please Enter Title"
   },
   "pagination": {
     "page": "Page",
@@ -479,7 +481,7 @@ export default {
     "withdrawal_number": "Withdrawal Number",
     "tier_when_withdrawal": "Tier When Withdrawal",
     "commission_group": "Commission Group",
-    "bet_number": "Bet number",
+    "bet_number": "Bet number"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -751,7 +753,8 @@ export default {
     "send_time": "Send Time",
     "website_information_settings": "Website Information Settings",
     "video_settings": "Video Settings",
-    "floating_chart": "Floating Chart"
+    "floating_chart": "Floating Chart",
+    "website": "Website"
   },
   "message": {
     "success": "Success",
@@ -767,7 +770,8 @@ export default {
   "member_level": {
     "modify_by_single": "Single change",
     "modify_by_multi": "Batch changes",
-    "modify_by_file_import": "File import"
+    "modify_by_file_import": "File import",
+    "URL": "URL"
   },
   "reward_type": {
     "auto": "Auto",

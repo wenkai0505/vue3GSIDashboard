@@ -215,7 +215,9 @@ export default {
     "add_notice": "新增公告",
     "in_few_days": "天內",
     "edit_monitoring_alerts": "新增/编辑监控警示",
-    "warning_amount": "警示额度"
+    "warning_amount": "警示额度",
+    "game_list": "游戏清单",
+    "please_enter_title": "请输入内容标题"
   },
   "pagination": {
     "page": "页",
@@ -479,7 +481,7 @@ export default {
     "withdrawal_number": "出款编号",
     "tier_when_withdrawal": "出款时层级",
     "commission_group": "佣金群组",
-    "bet_number": "注单编号",
+    "bet_number": "注单编号"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -751,7 +753,8 @@ export default {
     "send_time": "发送时间",
     "website_information_settings": "网站资讯设定",
     "video_settings": "影片设定",
-    "floating_chart": "浮动图"
+    "floating_chart": "浮动图",
+    "website": "网站"
   },
   "message": {
     "success": "成功",
@@ -767,7 +770,8 @@ export default {
   "member_level": {
     "modify_by_single": "单笔异动",
     "modify_by_multi": "批次异动",
-    "modify_by_file_import": "档案汇入"
+    "modify_by_file_import": "档案汇入",
+    "URL": "网址"
   },
   "reward_type": {
     "auto": "自动派发",
