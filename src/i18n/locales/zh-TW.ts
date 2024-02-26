@@ -215,7 +215,9 @@ export default {
     "add_notice": "新增公告",
     "in_few_days": "天內",
     "edit_monitoring_alerts": "新增/編輯監控警示",
-    "warning_amount": "警示額度"
+    "warning_amount": "警示額度",
+    "game_list": "遊戲清單",
+    "please_enter_title": "請輸入標題"
   },
   "pagination": {
     "page": "頁",
@@ -479,7 +481,7 @@ export default {
     "withdrawal_number": "出款編號",
     "tier_when_withdrawal": "出款時層級",
     "commission_group": "佣金群組",
-    "bet_number": "注單編號",
+    "bet_number": "注單編號"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -751,7 +753,8 @@ export default {
     "send_time": "發送時間",
     "website_information_settings": "網站資訊設定",
     "video_settings": "影片設定",
-    "floating_chart": "浮動圖"
+    "floating_chart": "浮動圖",
+    "website": "網站"
   },
   "message": {
     "success": "成功",
@@ -767,7 +770,8 @@ export default {
   "member_level": {
     "modify_by_single": "單筆異動",
     "modify_by_multi": "批次異動",
-    "modify_by_file_import": "檔案匯入"
+    "modify_by_file_import": "檔案匯入",
+    "URL": "網址"
   },
   "reward_type": {
     "auto": "自動派發",

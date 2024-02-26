@@ -60,9 +60,9 @@
             <div class="row no-wrap">
               <span class="uploader-language-code">EN</span>
               <PreviewImage
-                :parentImage="props.row.bannerImg.EN"
-                :defaultImage="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
-                :aspectRatio="'270/70'"
+                :parent-image="props.row.bannerImg.EN"
+                :default-image="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
+                :aspect-ratio="'270/70'"
                 disabled
               />
             </div>
@@ -100,11 +100,11 @@
               <span class="uploader-language-code">{{ item }}</span>
               <div @click="setBannerImgPosition(props.row.id, item)">
                 <PreviewImage
-                  :parentImage="props.row.bannerImg[item]"
-                  :defaultImage="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
-                  :aspectRatio="'270/70'"
+                  :parent-image="props.row.bannerImg[item]"
+                  :default-image="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
+                  :aspect-ratio="'270/70'"
                   @update:modelValue="updateImgUrl"
-                  :maxFileSize="512000"
+                  :max-file-size="512000"
                 />
               </div>
               <div class="q-ml-sm column justify-center">
@@ -161,11 +161,11 @@
               <span class="uploader-language-code">{{ item }}</span>
               <div @click="setNewBannerImgPosition(item)">
                 <PreviewImage
-                  :parentImage="newBannerForm.bannerImg[item]"
-                  :defaultImage="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
-                  :aspectRatio="'270/70'"
+                  :parent-image="newBannerForm.bannerImg[item]"
+                  :default-image="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
+                  :aspect-ratio="'270/70'"
                   @update:modelValue="updateNewBannerImgUrl"
-                  :maxFileSize="512000"
+                  :max-file-size="512000"
                 />
               </div>
             </div>

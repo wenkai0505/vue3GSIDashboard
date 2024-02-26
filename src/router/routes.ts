@@ -789,14 +789,15 @@ export const routes = [
             }
           },
           {
-            path: "/WebsiteSettings/PopularGamesSort",
+            path: "/WebsiteSettings/PopularGamesSort/:gameType?",
             name: "PopularGamesSort",
             component: () => import("pages/WebsiteSettings/PopularGamesSort/Index.vue"),
             meta: {
               breadcrumb: [
                 {
                   name: "熱門遊戲排序",
-                  i18nKey: "menu.popular_games_sort"
+                  i18nKey: "menu.popular_games_sort",
+                  link: "/WebsiteSettings/PopularGamesSort"
                 }
               ],
               icon: "toggle_on",

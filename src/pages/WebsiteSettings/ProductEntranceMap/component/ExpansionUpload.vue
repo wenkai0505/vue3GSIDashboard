@@ -11,7 +11,7 @@
     <div class="row q-mt-lg">
       <div class="col-12">
         <VueDraggableNext class="drag-container" :list="productForm" tag="tbody" @end="onDragEnd">
-          <q-list class="rounded-borders" v-for="(item, key) in productForm">
+          <q-list class="rounded-borders" v-for="item in productForm">
             <q-expansion-item
               header-class="text-white"
               group="group"
@@ -20,7 +20,7 @@
               expand-icon-class="text-white"
               class="main-color q-mt-md"
             >
-              <template v-slot:header>
+              <template #header>
                 <div class="top_header">
                   <q-icon
                     name="menu"
@@ -39,11 +39,11 @@
                       <span class="uploader-language-code">{{ lan }}</span>
                       <div @click="setImgPosition(item.id, lan)">
                         <PreviewImage
-                          :parentImage="item.productImg[lan]"
-                          :defaultImage="
+                          :parent-image="item.productImg[lan]"
+                          :default-image="
                             websiteHomeBannerDefault('../assets/images/common/product-entrance-setting-default.png')
                           "
-                          :aspectRatio="'50/42'"
+                          :aspect-ratio="'50/42'"
                           @update:modelValue="updateImgUrl"
                         />
                       </div>
@@ -78,9 +78,8 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, ref, reactive, onMounted } from "vue"
+  import { ref, reactive, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
-  import { useRoute } from "vue-router"
   import { useQuasar } from "quasar"
   import { useImage } from "@/hook/useImage"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
