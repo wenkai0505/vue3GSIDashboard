@@ -297,4 +297,9 @@
       }
     }
   }
+  .q-table tbody .q-tr {
+    .image-preview_expanded_row:before {
+      background: none !important;
+    }
+  }
 </style>

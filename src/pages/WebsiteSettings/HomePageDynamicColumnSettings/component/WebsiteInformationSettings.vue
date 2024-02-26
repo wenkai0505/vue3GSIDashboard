@@ -8,101 +8,37 @@
     </q-card-section>
   </div>
   <div class="q-pa-md">
-    <div class="row justify-end">
+    <div class="row justify-end q-mb-md">
       <q-btn outline color="main-color" @click="onAction">
         {{ $t("btn.add") }}
         <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
     </div>
-    <q-table
-      square
-      hide-pagination
-      :rows-per-page-options="[0]"
-      :columns="tableColumn"
-      :rows="tableData"
-      row-key="id"
-      class="q-mt-md"
-    >
-      <template #body="props">
-        <q-tr>
-          <q-td key="id" :props="props">
-            {{ props.row.id }}
-            <q-icon name="menu" style="font-size: 1.5em" @click="props.expand = !props.expand" />
-          </q-td>
-          <q-td key="title">
-            <q-input
-              v-model="props.row.original_title"
-              outlined
-              :label="$t('common.home_page_new_banner_title')"
-              readonly
-            />
-          </q-td>
-          <q-td key="time" class="main-date-field">
-            <q-input
-              :model-value="`${props.row.original_date.from} - ${props.row.original_date.to}`"
-              outlined
-              :label="$t('table_header.display_time')"
-              readonly
-            >
-              <template #append>
-                <q-icon name="event" class="cursor-pointer">
-                  <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                    <q-date v-model="props.row.original_date" range>
-                      <div class="row items-center justify-end">
-                        <q-btn v-close-popup label="Close" color="primary" flat />
-                      </div>
-                    </q-date>
-                  </q-popup-proxy>
-                </q-icon>
-              </template>
-            </q-input>
-            <span v-if="props.row.launched" class="reminder-text">{{ $t("common.launched") }}</span>
-          </q-td>
-          <q-td key="image_preview" class="image-preview_expanded_row">
-            <div class="row no-wrap">
-              <span class="uploader-language-code">EN</span>
-              <PreviewImage
-                :parentImage="props.row.bannerImg.EN"
-                :defaultImage="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
-                :aspectRatio="'270/70'"
-                disabled
-              />
-            </div>
-          </q-td>
-          <q-td key="actions">
-            <q-btn color="red" :label="$t('common.delete')" @click="onDelete(props.row.id)" />
-          </q-td>
-        </q-tr>
-        <q-tr v-show="props.expand" :props="props">
-          <q-td key="id" />
-          <q-td key="title">
-            <q-input v-model="props.row.title" outlined :label="$t('common.home_page_new_banner_title')" />
-          </q-td>
-          <q-td key="time">
-            <q-input
-              :model-value="`${props.row.date.from} - ${props.row.date.to}`"
-              outlined
-              :label="$t('table_header.display_time')"
-            >
-              <template #append>
-                <q-icon name="event" class="cursor-pointer">
-                  <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                    <q-date v-model="props.row.date" range :no-unset="true">
-                      <div class="row items-center justify-end">
-                        <q-btn v-close-popup label="Close" color="primary" flat />
-                      </div>
-                    </q-date>
-                  </q-popup-proxy>
-                </q-icon>
-              </template>
-            </q-input>
-          </q-td>
-          <q-td key="image_preview" class="image-preview_expanded_row">
-            <div v-for="item in languageArray" :key="item" class="row no-wrap">
-              <span class="uploader-language-code">{{ item }}</span>
-              <div @click="setBannerImgPosition(props.row.id, item)">
+    <q-markup-table square>
+      <thead class="bg-success">
+        <tr>
+          <th v-for="item in tableColumn">{{ item.label }}</th>
+        </tr>
+      </thead>
+      <!-- disabled => 讓整行不能拉取 -->
+      <VueDraggableNext class="drag-container" :list="tableData" tag="tbody" :disabled="disabledDrag" @end="onDragEnd">
+        <tr v-if="showNewBanner">
+          <td key="id" />
+          <td key="title">
+            <q-input v-model="addInfo.title" outlined :label="$t('common.please_enter_title')" />
+          </td>
+          <td key="content">
+            <q-input v-model="addInfo.content" outlined :label="$t('common.please_enter_content')" />
+          </td>
+          <td key="website">
+            <q-input v-model="addInfo.website" outlined :label="$t('common.please_enter_content')" />
+          </td>
+          <td key="image_preview" class="image-preview_expanded_row">
+            <div v-for="items in languageArray" :key="items" class="row no-wrap">
+              <span class="uploader-language-code">{{ items }}</span>
+              <div @click="setBannerImgPosition(addInfo.id, items)">
                 <PreviewImage
-                  :parentImage="props.row.bannerImg[item]"
+                  :parentImage="addInfo.bannerImg[items]"
                   :defaultImage="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
                   :aspectRatio="'270/70'"
                   @update:modelValue="updateImgUrl"
@@ -115,78 +51,61 @@
                   size="xs"
                   color="green"
                   class="cursor-pointer"
-                  @click="removeBanner(props.row.id, item)"
+                  @click="removeBanner(addInfo.id, items)"
                 />
                 <q-icon
                   name="delete_outline"
                   size="xs"
                   color="red"
                   class="q-mt-sm cursor-pointer"
-                  @click="removeBanner(props.row.id, item)"
+                  @click="removeBanner(addInfo.id, items)"
                 />
               </div>
             </div>
-          </q-td>
-          <q-td key="actions">
+          </td>
+          <td key="actions">
             <q-btn color="green" class="q-mr-xs" @click="onSave">{{ $t("btn.save") }}</q-btn>
-          </q-td>
-        </q-tr>
-      </template>
-
-      <template #top-row>
-        <q-tr v-show="showNewBanner">
-          <q-td key="id"> </q-td>
-          <q-td key="title">
-            <q-input v-model="newBannerForm.title" outlined :label="$t('common.home_page_new_banner_title')" />
-          </q-td>
-          <q-td key="time" class="main-date-field">
-            <q-input
-              :model-value="`${newBannerForm.date.from} - ${newBannerForm.date.to}`"
-              outlined
-              :label="$t('table_header.display_time')"
-            >
-              <template #append>
-                <q-icon name="event" class="cursor-pointer">
-                  <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                    <q-date v-model="newBannerForm.date" range>
-                      <div class="row items-center justify-end">
-                        <q-btn v-close-popup label="Close" color="primary" flat />
-                      </div>
-                    </q-date>
-                  </q-popup-proxy>
-                </q-icon>
-              </template>
-            </q-input>
-          </q-td>
-          <q-td key="image_preview" class="image-preview_expanded_row">
-            <div v-for="item in languageArray" :key="item" class="row no-wrap">
-              <span class="uploader-language-code">{{ item }}</span>
-              <div @click="setNewBannerImgPosition(item)">
-                <PreviewImage
-                  :parentImage="newBannerForm.bannerImg[item]"
-                  :defaultImage="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
-                  :aspectRatio="'270/70'"
-                  @update:modelValue="updateNewBannerImgUrl"
-                  :maxFileSize="512000"
-                />
-              </div>
+          </td>
+        </tr>
+        <tr v-for="item in tableData">
+          <td>
+            {{ item.id }}
+            <!-- 事件判斷drag status -->
+            <q-icon
+              name="menu"
+              class="drag-icon"
+              @mouseenter="disabledDrag = false"
+              @mouseleave="disabledDrag = true"
+              @touchstart="disabledDrag = false"
+              @touchend="disabledDrag = true"
+            />
+          </td>
+          <td>
+            <q-input v-model="item.title" outlined :label="$t('common.please_enter_title')" readonly />
+          </td>
+          <td key="content">
+            <q-input v-model="item.content" outlined :label="$t('common.please_enter_content')" readonly />
+          </td>
+          <td key="website">
+            <q-input v-model="item.website" outlined :label="$t('common.please_enter_content')" readonly />
+          </td>
+          <td key="image_preview" class="image-preview_expanded_row">
+            <div class="row no-wrap">
+              <span class="uploader-language-code">EN</span>
+              <PreviewImage
+                :parentImage="item.bannerImg.EN"
+                :defaultImage="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
+                :aspectRatio="'270/70'"
+                disabled
+              />
             </div>
-          </q-td>
-          <q-td key="actions" class="actions-field">
-            <q-btn outline class="row bg-primary text-white" @click="onSave(), onCancel()">
-              {{ $t("btn.add") }}
-            </q-btn>
-            <q-btn outline color="main-color" class="row" @click="onCancel">
-              {{ $t("btn.cancel") }}
-            </q-btn>
-          </q-td>
-        </q-tr>
-      </template>
-
-      <template #no-data>
-        <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-      </template>
-    </q-table>
+          </td>
+          <td key="actions">
+            <q-btn color="red" :label="$t('common.delete')" @click="onDelete(item.id)" />
+          </td>
+        </tr>
+      </VueDraggableNext>
+    </q-markup-table>
   </div>
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading">
@@ -204,7 +123,7 @@
   import { useQuasar } from "quasar"
   import { useImage } from "@/hook/useImage"
   import { useDialog } from "@/hook/useDialog"
-
+  import { VueDraggableNext } from "vue-draggable-next"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
@@ -232,6 +151,8 @@
     date: TypeDate
     original_date: TypeDate
     launched: boolean
+    content: string
+    website: string
     bannerImg: TypeBannerImg
   }
   const newBannerForm = ref<TypeBannerForm>({
@@ -241,6 +162,8 @@
     date: { from: "", to: "" },
     original_date: { from: "", to: "" },
     launched: false,
+    content: "",
+    website: "",
     bannerImg: {
       EN: "",
       CN: "",
@@ -275,17 +198,13 @@
     }
     return imgUrl
   })
+  const disabledDrag = ref(true)
+
   const tableColumn = computed<QTableProps["columns"]>(() => [
     { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
     { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
-    {
-      name: "time",
-      label: t("table_header.display_time"),
-      field: "time",
-      sortable: false,
-      align: "center",
-      dataType: "date"
-    },
+    { name: "content", label: t("table_header.content"), field: "content", sortable: false, align: "center" },
+    { name: "website", label: t("table_header.website"), field: "website", sortable: false, align: "center" },
     {
       name: "image_preview",
       label: t("table_header.picture_preview"),
@@ -311,6 +230,8 @@
       date: { from: "2024/01/01", to: "2024/02/29" },
       original_date: { from: "2024/01/01", to: "2024/02/29" },
       launched: true,
+      content: "",
+      website: "",
       bannerImg: {
         EN: "",
         CN: "",
@@ -327,6 +248,8 @@
       date: { from: "2024/02/01", to: "2024/02/29" },
       original_date: { from: "2024/02/01", to: "2024/02/29" },
       launched: true,
+      content: "",
+      website: "",
       bannerImg: {
         EN: "",
         CN: "",
@@ -343,6 +266,8 @@
       date: { from: "2024/03/01", to: "2024/03/31" },
       original_date: { from: "2024/03/01", to: "2024/03/31" },
       launched: false,
+      content: "",
+      website: "",
       bannerImg: {
         EN: "",
         CN: "",
@@ -353,7 +278,24 @@
       }
     }
   ])
-
+  const addInfo = ref({
+    id: 0,
+    title: "",
+    original_title: "",
+    date: { from: "", to: "" },
+    original_date: { from: "", to: "" },
+    launched: false,
+    content: "",
+    website: "",
+    bannerImg: {
+      EN: "",
+      CN: "",
+      TW: "",
+      VN: "",
+      IN: "",
+      TH: ""
+    }
+  })
   const languageArray: TypeBannerImgKeys[] = ["EN", "CN", "TW", "VN", "IN", "TH"]
   const bannerUploadId = ref(0)
   const bannerUploadLnaguage = ref<TypeBannerImgKeys>("EN")
@@ -384,9 +326,9 @@
   }
   const $q = useQuasar()
   const onSave = () => {
-    console.log(newBannerForm.value)
-    newBannerForm.value.original_title = newBannerForm.value.title
-    newBannerForm.value.original_date = newBannerForm.value.date
+    newBannerForm.value.title = addInfo.value.title
+    newBannerForm.value.content = addInfo.value.content
+    newBannerForm.value.website = addInfo.value.website
     const newId = Math.max(...tableData.value.map((e) => e.id)) + 1
     newBannerForm.value.id = newId
     tableData.value.push({ ...newBannerForm.value })
@@ -396,6 +338,7 @@
       position: "top",
       timeout: 300
     })
+    showNewBanner.value = !showNewBanner.value
   }
 
   const onAction = () => {
@@ -460,6 +403,9 @@
   onMounted(() => {
     console.log("call api")
   })
+  async function onDragEnd() {
+    console.log("onDragEnd")
+  }
 </script>
 
 <style lang="scss" scoped>
@@ -547,5 +493,9 @@
         display: block;
       }
     }
+  }
+  .disabled,
+  [disabled] {
+    opacity: 1 !important;
   }
 </style>
