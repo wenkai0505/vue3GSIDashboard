@@ -18,8 +18,8 @@
     <img v-if="imgUrl" :src="imgUrl" alt="" />
     <img v-else :src="defaultImageUrl" alt="" />
   </div>
-  <div v-if="detail.tipOneSize" class="preview-image-detail" :class="!imgUrl ? 'none-preview-image-icon' : ''">
-    <div class="uploader-language-detail">
+  <div class="preview-image-detail" :class="!imgUrl ? 'none-preview-image-icon' : ''">
+    <div class="uploader-language-detail" v-if="detail.tipOneSize">
       <span>尺寸： </span>
       <span>{{ detail.tipOneSize }}</span>
       <span>檔案大小： </span>
