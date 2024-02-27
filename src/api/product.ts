@@ -4,7 +4,7 @@ import type * as Response from "@/api/response.type"
 import { get } from "@/utils/request"
 
 export const getProductSwitch = async (params: Request.GetProductSwitch) => {
-  return get("/v1/system/product/list", params)
+  return get<Response.GetProductGameSetting>("/v1/system/product/list", params)
 }
 export const getProductGameSetting = async (params: Request.GetProductGameSetting) => {
   const { id, page, perPage } = params
