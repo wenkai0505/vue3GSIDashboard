@@ -28,7 +28,6 @@ export function useSearch(searchFunction?: any) {
     spinShow.value = true
 
     await searchFunction(params).then((res: any) => {
-      const resInfo = res.data ? res.data : res // 暫時
       if (res.code !== 0) {
         spinShow.value = false
         isSuccess.value = false
@@ -40,7 +39,7 @@ export function useSearch(searchFunction?: any) {
       }
       isSuccess.value = true
       // 這部分需要協商一下是否要統一叫做list, 不要每個api 陣列名稱都不同, 很難統一
-      tableData.value = resInfo.credit_requisitions ? resInfo.credit_requisitions : resInfo
+      tableData.value = res.data?.list ? res.data.list : res.data
       totalSize.value = res.pagination?.total ?? undefined
       pageSize.value = res.pagination?.size ?? undefined
       spinShow.value = false

@@ -16,21 +16,21 @@ export function useEnv() {
       case ENV_MODE_ENUM.AGENT:
         return {
           VITE_APP_TITLE: "Quasar Core",
-          VITE_APP_BASE_API: "https://staging.gsimw.com/api",
+          VITE_APP_BASE_API: "https://api-stagingsys.gsiwl.com",
           VITE_APP_MODE: ENV_MODE_ENUM.AGENT,
           VITE_APP_SITE_VERSION: "0.0.0"
         }
       case ENV_MODE_ENUM.GENERAL_AGENT:
         return {
           VITE_APP_TITLE: "Quasar Core",
-          VITE_APP_BASE_API: "https://staging.gsimw.com/api",
+          VITE_APP_BASE_API: "https://api-stagingsys.gsiwl.com",
           VITE_APP_MODE: ENV_MODE_ENUM.GENERAL_AGENT,
           VITE_APP_SITE_VERSION: "0.0.0"
         }
       case ENV_MODE_ENUM.ADMIN:
         return {
           VITE_APP_TITLE: "Quasar Core",
-          VITE_APP_BASE_API: "https://staging.gsimw.com/api",
+          VITE_APP_BASE_API: "https://api-stagingsys.gsiwl.com",
           VITE_APP_MODE: ENV_MODE_ENUM.ADMIN,
           VITE_APP_SITE_VERSION: "0.0.0"
         }
@@ -38,7 +38,7 @@ export function useEnv() {
       default:
         return {
           VITE_APP_TITLE: "Quasar Core",
-          VITE_APP_BASE_API: "https://localhost:8080/api",
+          VITE_APP_BASE_API: "https://api-stagingsys.gsiwl.com",
           VITE_APP_MODE: ENV_MODE_ENUM.ADMIN,
           VITE_APP_SITE_VERSION: "0.0.0"
         }

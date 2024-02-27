@@ -2,13 +2,9 @@ import axios, { AxiosInstance } from "axios"
 // import { ComponentInternalInstance, getCurrentInstance } from 'vue';
 // import { Modal } from 'view-ui-plus';
 import Vrouter from "../router" // 直接從路由引入路由對象
-
+import type { BaseResponse } from "@/api/response.type"
+import { useEnv } from "src/hook/useEnv"
 // 顯示axios 返回的資料
-interface BaseResponse<T> {
-  code: string
-  data: null | T | Array<T>
-  message: string
-}
 
 // 目前後端資料格式尚未修正為BaseResponse格式, 所以先開後門允許string
 interface Error<T> {
@@ -29,8 +25,10 @@ let responseErrorData: Error<object>
 //     },
 //   });
 // };
+
+let { envData } = useEnv()
 const instance: AxiosInstance = axios.create({
-  baseURL: import.meta.env.VITE_APP_BASE_API,
+  baseURL: envData().VITE_APP_BASE_API,
   timeout: 10000,
   headers: {
     "Content-type": "application/json"
@@ -95,5 +93,13 @@ instance.interceptors.response.use(
     return Promise.reject(responseErrorData.data)
   }
 )
+
+export const get = async function <T>(url: string, params: any): Promise<BaseResponse<T>> {
+  return instance.get(url, { params })
+}
+
+export const post = async function <T>(url: string, data: any): Promise<BaseResponse<T>> {
+  return instance.post(url, data)
+}
 
 export default instance
