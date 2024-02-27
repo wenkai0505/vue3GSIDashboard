@@ -160,6 +160,14 @@
       sessionStorage.setItem("publicToken", res.data.accessToken)
       sessionStorage.setItem("account", formData.account)
       router.push({ name: "Home" })
+    } else {
+      $q.notify({
+        color: "red-5",
+        textColor: "white",
+        icon: "warning",
+        message: res.msg,
+        position: "top"
+      })
     }
 
     loading.value = false
