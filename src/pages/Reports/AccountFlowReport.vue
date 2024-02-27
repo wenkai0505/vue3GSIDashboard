@@ -109,9 +109,9 @@
     allowSameSubmit: true,
     usePagination: true,
     useMemberAccount: true,
+    useCurrency: true,
     useDatePicker: true,
     useAccountFlowType: true,
-    useCurrency: true,
     useIp: true
   })
 

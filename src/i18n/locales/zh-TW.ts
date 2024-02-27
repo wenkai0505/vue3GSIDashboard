@@ -481,7 +481,10 @@ export default {
     "withdrawal_number": "出款編號",
     "tier_when_withdrawal": "出款時層級",
     "commission_group": "佣金群組",
-    "bet_number": "注單編號"
+    "bet_number": "注單編號",
+    "type": "類型",
+    "display_object_target": "公告對象",
+    "trading_action": "交易動作"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -1053,6 +1056,11 @@ export default {
     "deposit_flow": "存款",
     "withdrawal_flow": "出款",
     "deposit_and_withdrawal_flow": "存款/出款"
+  },
+  "display_object_type": {
+    "front_end_exposure": "前端曝光",
+    "full_agent": "全代理",
+    "designated_general_agent": "指定總代"
   },
   "save_status_type": {
     "success": "成功",

@@ -135,9 +135,10 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
+    useDocumentType: true,
+    useDisplayObjectType: true,
+    useKeyword: true,
     useStatus: true,
-    useName: true,
-    useMemberTagType: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "query_params.date_time_range"
   })

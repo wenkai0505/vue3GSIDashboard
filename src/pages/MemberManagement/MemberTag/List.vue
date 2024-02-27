@@ -95,9 +95,9 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
+    useMemberTagType: true,
     useStatus: true,
-    useName: true,
-    useMemberTagType: true
+    useName: true
   })
 
   const { search, tableData, totalSize } = useSearch(getMemberTagList)

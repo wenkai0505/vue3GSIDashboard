@@ -101,11 +101,11 @@
     allowSameSubmit: true,
     usePagination: true,
     useCommissionGroup: true,
+    useCurrency: true,
     useDatePicker: true,
     useDateType: true,
-    useCurrency: true,
-    useProductType: true,
     useDistributionStatus: true,
+    useProductType: true,
     useRewardType: true
   })
 

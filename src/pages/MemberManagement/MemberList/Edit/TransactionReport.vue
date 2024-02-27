@@ -87,11 +87,11 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
+    useCurrency: true,
+    useTradingActionType: true,
+    usePaymentType: true,
     useDatePicker: true,
     useDateType: true,
-    useGeneralAgentAccount: true,
-    useAccountStatus: true,
-    useStatus: true,
     useTransactionNumber: true
   })
 

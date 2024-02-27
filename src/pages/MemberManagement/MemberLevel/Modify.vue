@@ -284,10 +284,10 @@
     allowSameSubmit: true,
     usePagination: true,
     useMemberAccount: true,
-    useStatus: true,
-    useMemberTag: true,
-    useMemberLevel: true,
     useRecommender: true,
+    useMemberLevel: true,
+    useMemberTag: true,
+    useStatus: true,
     everyColumnsClass: "col-12 col-sm-6 col-md-6 col-lg-2"
   })
 

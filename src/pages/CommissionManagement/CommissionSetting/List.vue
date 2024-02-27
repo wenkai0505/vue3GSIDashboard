@@ -92,11 +92,9 @@
     usePagination: true,
     useCommissionGroup: true,
     useCurrency: true,
-    useDatePicker: true,
-    useMemberAccount: true,
-    useStatus: true,
     useRewardType: true,
-    useReset: true
+    useStatus: true,
+    useDatePicker: true
   })
 
   let { search, tableData, totalSize } = useSearch(getCommssionList)

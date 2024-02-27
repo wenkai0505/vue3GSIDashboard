@@ -86,9 +86,9 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useKeyword: true,
     useProductType: true,
-    useProduct: true
+    useProduct: true,
+    useKeyword: true
   })
 
   const { search, tableData, totalSize } = useSearch(getProductMaintenSetting)

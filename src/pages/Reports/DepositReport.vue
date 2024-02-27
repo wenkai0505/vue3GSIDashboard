@@ -99,10 +99,11 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useMemberAccount: true,
     useCurrency: true,
-    useDepositNumber: true,
+    useFundMethod: true,
     useDepositStatus: true,
+    useDepositNumber: true,
+    useMemberAccount: true,
     useDatePicker: true,
     useDateType: true
   })

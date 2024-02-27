@@ -155,12 +155,12 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useCurrency: true,
-    useStatus: true,
     usePayerName: true,
     useFundMethod: true,
+    useCurrency: true,
     useService: true,
-    useAgentAccount: true
+    useAgentAccount: true,
+    useStatus: true
   })
 
   let { search, tableData, totalSize } = useSearch(getCashFlowList)

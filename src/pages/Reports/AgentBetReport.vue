@@ -89,8 +89,8 @@
     usePagination: true,
     useAgent: true,
     useCurrency: true,
-    useProduct: true,
     useProductType: true,
+    useProduct: true,
     useDatePicker: true,
     useDateType: true
   })

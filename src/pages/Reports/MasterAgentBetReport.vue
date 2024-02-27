@@ -83,12 +83,13 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useDatePicker: true,
-    useCurrency: true,
-    useProduct: true,
-    useProductType: true,
     useGeneralAgentAccount: true,
-    useAgent: true
+    useAgent: true,
+    useCurrency: true,
+    useProductType: true,
+    useProduct: true,
+    useDatePicker: true,
+    useDateType: true
   })
 
   const { search, tableData, totalSize, tableTotal } = useSearch(GetMasterAgentBetReportList)

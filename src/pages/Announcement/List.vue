@@ -91,10 +91,11 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useDatePicker: true,
-    useCurrency: true,
+    useAnnouncementType: true,
+    useDisplayObjectType: true,
     useKeyword: true,
-    useStatus: true
+    useStatus: true,
+    useDatePicker: true
   })
 
   let { search, tableData, totalSize, tableTotal } = useSearch(getAnnouncementList)

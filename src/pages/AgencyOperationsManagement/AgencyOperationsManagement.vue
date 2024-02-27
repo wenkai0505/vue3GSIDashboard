@@ -76,6 +76,7 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
+
     useGeneralAgent: true,
     useAgent: true,
     useFrontendStatus: true,

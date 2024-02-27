@@ -28,17 +28,6 @@
               <q-td key="creation_date" :props="props">
                 {{ genTimeFormat(props.row.creation_date) }}
               </q-td>
-              <!-- 啟/停用 -->
-              <q-td key="enable_or_disable" :props="props">
-                <q-toggle
-                  v-model="props.row.enable_or_disable"
-                  color="green"
-                  disable
-                  :false-value="0"
-                  :true-value="1"
-                  keep-color
-                />
-              </q-td>
 
               <!-- 功能 -->
               <q-td key="actions" :props="props">
@@ -95,7 +84,6 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useStatus: true,
     useIp: true
   })
 
@@ -118,13 +106,6 @@
       name: "creation_date",
       label: t("table_header.creation_date"),
       field: "creation_date",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "enable_or_disable",
-      label: t("table_header.enable_or_disable"),
-      field: "enable_or_disable",
       sortable: false,
       align: "center"
     },

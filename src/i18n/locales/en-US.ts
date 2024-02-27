@@ -481,7 +481,10 @@ export default {
     "withdrawal_number": "Withdrawal Number",
     "tier_when_withdrawal": "Tier When Withdrawal",
     "commission_group": "Commission Group",
-    "bet_number": "Bet number"
+    "bet_number": "Bet number",
+    "type": "Type",
+    "display_object_target": "Display Object Target",
+    "trading_action": "Trading Action"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -1053,6 +1056,11 @@ export default {
     "deposit_flow": "Deposit Flow",
     "withdrawal_flow": "Withdrawal Flow",
     "deposit_and_withdrawal_flow": "Deposit And Withdrawal Flow"
+  },
+  "display_object_type": {
+    "front_end_exposure": "front-end exposure",
+    "full_agent": "Full agent",
+    "designated_general_agent": "Designated general agent"
   },
   "save_status_type": {
     "success": "Success",

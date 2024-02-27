@@ -99,12 +99,12 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useDatePicker: true,
-    useDateType: true,
     useCurrency: true,
-    useBetNumber: true,
+    useProductType: true,
     useProduct: true,
-    useProductType: true
+    useBetNumber: true,
+    useDatePicker: true,
+    useDateType: true
   })
 
   const { moneyFormat } = useCommon()

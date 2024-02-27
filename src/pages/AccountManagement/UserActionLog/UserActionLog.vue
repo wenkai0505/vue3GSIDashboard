@@ -70,10 +70,10 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useName: true,
-    useDatePicker: true,
     useMemberAccount: true,
+    useName: true,
     usePageLog: true,
+    useDatePicker: true,
     useKeyword: true,
     customDateTimeLabelI18nKey: "query_params.date_time_range"
   })

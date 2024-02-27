@@ -95,12 +95,13 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useMemberAccount: true,
-    useOrderNumber: true,
     useCurrency: true,
-    useProduct: true,
+    useOrderNumber: true,
+    useMemberAccount: true,
     useProductType: true,
-    useDatePicker: true
+    useProduct: true,
+    useDatePicker: true,
+    useDateType: true
   })
 
   const { search, tableData, totalSize, tableTotal } = useSearch(getBetRecordList)
