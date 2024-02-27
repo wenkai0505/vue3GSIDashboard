@@ -280,8 +280,8 @@ export type GetProductSwitch = BaseRequest & {
   activated_quantity?: number
   personnel_switch?: number
   route_switch?: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetProductGameSetting = BaseRequest & {

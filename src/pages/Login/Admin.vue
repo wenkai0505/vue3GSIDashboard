@@ -90,6 +90,7 @@
   import { useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
   import { useImage } from "@/hook/useImage"
+  import { login, loginData } from "@/api/login"
 
   const { genTimeFormat } = useCommon()
 
@@ -121,6 +122,9 @@
     account: "",
     password: "",
     recaptcha: ""
+    // account: "superadmin",
+    // password: "654321",
+    // recaptcha: "a"
   })
 
   const { loginLogoImg } = useImage()
@@ -144,12 +148,22 @@
       })
     }
 
+    const sendData: loginData = {
+      username: formData.account,
+      password: formData.password
+    }
+
     loading.value = true
-    sessionStorage.setItem("token", "asd")
-    sessionStorage.setItem("account", formData.account)
+
+    const res = await login(sendData)
+    if (res.code === 0) {
+      sessionStorage.setItem("publicToken", res.data.accessToken)
+      sessionStorage.setItem("account", formData.account)
+      router.push({ name: "Home" })
+    }
+
     loading.value = false
 
-    router.push({ name: "Home" })
     // 登入後帶入的使用者基本資料, 先塞假資料
     // updatedUserInfo({
     //   username: '代理帳號',
@@ -163,7 +177,7 @@
   const onReset = () => {
     formData.account = ""
     formData.password = ""
-    formData.recaptch = ""
+    formData.recaptcha = ""
 
     accountRef.value.resetValidation()
     passwordRef.value.resetValidation()

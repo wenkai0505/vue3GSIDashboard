@@ -16,8 +16,8 @@ import {
 
 export type BaseResponse<T> = {
   code: number
-  message: string
-  data?: T
+  msg: string
+  data: T
   pagination?: {
     size: number
     offset: number
@@ -471,6 +471,14 @@ export type GetProductSwitch = productSwitchItem[]
 
 export type productGameSettingItem = {
   id: number
+  code: string
+  provider_id: number
+  game_type: number
+  status: number
+  created_at: string
+  updated_at: string
+  quote_count: number
+  // TODO: fake need remove
   product_type: string
   product: string
   game_code: string

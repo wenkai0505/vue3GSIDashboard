@@ -18,21 +18,21 @@
                 {{ props.row.id }}
               </q-td>
               <!--產品類型-->
-              <q-td key="product_type" :props="props">
-                {{ props.row.product_type }}
+              <q-td key="provider_id" :props="props">
+                {{ props.row.provider_id }}
               </q-td>
               <!--產品 -->
-              <q-td key="product" :props="props">
-                {{ props.row.product }}
+              <q-td key="game_type" :props="props">
+                {{ props.row.game_type }}
               </q-td>
               <!--啟用代理-->
-              <q-td key="activated_quantity" :props="props">
-                {{ props.row.activated_quantity }}
+              <q-td key="quote_count" :props="props">
+                {{ props.row.quote_count }}
               </q-td>
               <!--入口開關 -->
-              <q-td key="personnel_switch" :props="props">
+              <q-td key="status" :props="props">
                 <q-toggle
-                  v-model="props.row.personnel_switch"
+                  v-model="props.row.status"
                   color="green"
                   disable
                   :false-value="0"
@@ -108,16 +108,16 @@
         align: "center"
       },
       {
-        name: "product_type",
+        name: "provider_id",
         label: t("table_header.product_type"),
-        field: "product_type",
+        field: "provider_id",
         sortable: false,
         align: "center"
       },
       {
-        name: "product",
+        name: "game_type",
         label: t("table_header.product"),
-        field: "product",
+        field: "game_type",
         sortable: false,
         align: "center"
       }
@@ -126,16 +126,16 @@
     if (appMode === ENV_MODE_ENUM.ADMIN) {
       dynamicColumn = [
         {
-          name: "activated_quantity",
+          name: "quote_count",
           label: t("table_header.activated_quantity"),
-          field: "activated_quantity",
+          field: "quote_count",
           sortable: false,
           align: "center"
         },
         {
-          name: "personnel_switch",
+          name: "status",
           label: t("table_header.personnel_switch"),
-          field: "personnel_switch",
+          field: "status",
           sortable: false,
           align: "center"
         },

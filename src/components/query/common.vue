@@ -38,7 +38,7 @@
                   borderless
                   clearable
                   dense
-                  :label="config === 'useIp'?'IP':$t('query_params.' + camelToSnake(config.substring(3)))"
+                  :label="config === 'useIp' ? 'IP' : $t('query_params.' + camelToSnake(config.substring(3)))"
                   :standout="standoutColor(camelToSnake(config.substring(3)))"
                   rounded
                 />
@@ -252,12 +252,11 @@
     if (!props.configs.allowSameSubmit && equals(cacheQuery, filterQueryForm)) {
       return
     }
-
     cacheQuery = filterQueryForm
     const _pagination = props.configs.usePagination
       ? {
-          page: pagination.page,
-          perPage: pagination.perPage
+          offset: (pagination.page - 1) * pagination.perPage,
+          size: pagination.perPage
         }
       : undefined
 
