@@ -72,6 +72,7 @@ export default {
     "edit_account": "Edit Account",
     "add_permission_level": "Add Permission Level",
     "change_password": "Change Password",
+    "bind_authenticator": "Bind Authenticator",
     "verify_binding": "Verify Binding",
     "unbind": "Unbind",
     "binding": "Binding",

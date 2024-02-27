@@ -72,6 +72,7 @@ export default {
     "edit_account": "编辑帐号",
     "add_permission_level": "新增权限等级",
     "change_password": "修改密码",
+    "bind_authenticator": "绑定authenticator",
     "verify_binding": "验证绑定",
     "unbind": "解除绑定",
     "binding": "绑定",

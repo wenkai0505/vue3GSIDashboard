@@ -72,6 +72,7 @@ export default {
     "edit_account": "編輯帳號",
     "add_permission_level": "新增權限等級",
     "change_password": "修改密碼",
+    "bind_authenticator": "綁定authenticator",
     "verify_binding": "驗證綁定",
     "unbind": "解除綁定",
     "binding": "绑定",
