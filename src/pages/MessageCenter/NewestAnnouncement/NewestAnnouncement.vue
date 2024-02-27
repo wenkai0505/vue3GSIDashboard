@@ -50,16 +50,14 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "src/hook/useDialog"
   import { ANNOUNCEMENT_TYPE } from "@/utils/constants"
-  const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useProductType: true,
+    useAnnouncementType: true,
     useDatePicker: true,
     useKeyword: true
   })

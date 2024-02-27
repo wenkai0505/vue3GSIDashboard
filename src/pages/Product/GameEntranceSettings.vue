@@ -67,10 +67,10 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useKeyword: true,
     useProductType: true,
     useProduct: true,
-    useGameName: true
+    useGameName: true,
+    useKeyword: true
   })
 
   const { search, tableData, totalSize } = useSearch(getProductGameSetting)

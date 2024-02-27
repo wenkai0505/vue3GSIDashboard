@@ -82,9 +82,9 @@
     useGeneralAgentAccount: true,
     useStatus: true,
     useAccountStatus: true,
+    useMasterAgentName: true,
     usePhone: true,
-    useEmail: true,
-    useMasterAgentName: true
+    useEmail: true
   })
 
   let { search, tableData, totalSize } = useSearch(getGeneralAgencyManagementList)

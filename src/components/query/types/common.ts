@@ -193,6 +193,18 @@ export type IQueryConfig = {
   /** 是否啟用「注單編號」 */
   useBetNumber?: boolean
 
+  /**公告類型 */
+  useAnnouncementType?: boolean
+
+  /**文檔類型 */
+  useDocumentType?: boolean
+
+  /**顯示對象**/
+  useDisplayObjectType?: boolean
+
+  /**交易動作**/
+  useTradingActionType?: boolean
+
   [key: string]: boolean | string | undefined // 添加索引签名
 }
 
@@ -262,6 +274,10 @@ export type IQueryParams = {
   account?: string
   bet_number?: string
   commission_group?: number
+  announcement_type?: CONSTANTS.ANNOUNCEMENT_TYPE.Enums
+  document_type?: CONSTANTS.DOCUMENTDOWNLOAD_TYPE.Enums
+  display_object_type?: CONSTANTS.DISPLAY_OBJECT_TYPE.Enums
+  trading_action_type?: CONSTANTS.TRADING_ACTION_TYPE.Enums
   [key: string]:
     | string
     | number
@@ -278,5 +294,9 @@ export type IQueryParams = {
     | CONSTANTS.PAGE_LOG.Enums
     | CONSTANTS.EVENT_TYPE.Enums
     | CONSTANTS.DISTRIBUTION_STATUS.Enums
+    | CONSTANTS.ANNOUNCEMENT_TYPE.Enums
+    | CONSTANTS.DOCUMENTDOWNLOAD_TYPE.Enums
+    | CONSTANTS.DISPLAY_OBJECT_TYPE.Enums
+    | CONSTANTS.TRADING_ACTION_TYPE.Enums
     | undefined
 }

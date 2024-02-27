@@ -137,14 +137,14 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useStatus: true,
-    useName: true,
-    useDatePicker: true,
-    useEmail: true,
     useMemberAccount: true,
+    useStatus: true,
     useMemberFrozenStatus: true,
-    customDateTimeLabelI18nKey: "query_params.date_time_range",
-    usePermissionLevel: true
+    usePermissionLevel: true,
+    useName: true,
+    usePhone: true,
+    useEmail: true,
+    customDateTimeLabelI18nKey: "query_params.date_time_range"
   })
 
   let { search, tableData, totalSize } = useSearch(getAdminAccount)

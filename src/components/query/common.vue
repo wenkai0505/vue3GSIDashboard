@@ -165,7 +165,11 @@
     monitoring_type: undefined,
     account: undefined,
     bet_number: undefined,
-    commission_group: undefined
+    commission_group: undefined,
+    announcement_type: undefined,
+    document_type: undefined,
+    display_object_type: undefined,
+    trading_action_type: undefined
   })
 
   function standoutColor(c) {
@@ -318,7 +322,7 @@
     "distributionStatus",
     "siteOperationType",
     "fundMethod",
-    "serviceType",
+    "service",
     "agentAccount",
     "paymentType",
     "saveStatus",
@@ -326,7 +330,11 @@
     "tierWhenDepositing",
     "payer",
     "operator",
-    "tierWhenWithdrawal"
+    "tierWhenWithdrawal",
+    "announcementType",
+    "documentType",
+    "displayObjectType",
+    "tradingActionType"
   ]
   const resetFields = [
     "useMemberAccount",
@@ -385,7 +393,11 @@
     "useOperator",
     "useWithdrawalNumber",
     "useTierWhenWithdrawal",
-    "useBetNumber"
+    "useBetNumber",
+    "useAnnouncementType",
+    "useDocumentType",
+    "useDisplayObjectType",
+    "useTradingActionType"
   ]
 
   function onReset() {

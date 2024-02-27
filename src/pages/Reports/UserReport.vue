@@ -76,8 +76,8 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useDatePicker: true,
-    useAgentAccount: true
+    useAgentAccount: true,
+    useDatePicker: true
   })
 
   const dropdownData = reactive<{

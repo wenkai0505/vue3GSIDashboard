@@ -89,12 +89,11 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useDatePicker: true,
-    useCurrency: true,
-    useStatus: true,
     useEventName: true,
     useEventType: true,
-    useRewardType: true,
+    useCurrency: true,
+    useStatus: true,
+    useDatePicker: true,
     customDateTimeLabelI18nKey: "query_params.event_time"
   })
 

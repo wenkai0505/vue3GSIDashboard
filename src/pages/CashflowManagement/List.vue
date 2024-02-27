@@ -85,10 +85,11 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useMasterAgentName: true,
-    useStatus: true,
-    useAccountStatus: true,
-    useDatePicker: true
+    usePayerName: true,
+    useFundMethod: true,
+    useCurrency: true,
+    useService: true,
+    useStatus: true
   })
 
   let { search, tableData, totalSize, tableTotal } = useSearch(getCashFlowManagementList)

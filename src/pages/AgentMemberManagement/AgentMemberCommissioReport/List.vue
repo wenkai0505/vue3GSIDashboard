@@ -88,7 +88,8 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     // usePagination: true,
-    useMemberAccount: true
+    useMemberAccount: true,
+    useName: true
   })
 
   let { search, tableData, totalSize, tableTotal } = useSearch(GetAgentMemberCommissionReport)

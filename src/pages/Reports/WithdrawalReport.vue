@@ -99,9 +99,10 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useMemberAccount: true,
     useCurrency: true,
+    useFundMethod: true,
     useWithdrawNumber: true,
+    useMemberAccount: true,
     useWithdrawStatus: true,
     useDatePicker: true,
     useDateType: true

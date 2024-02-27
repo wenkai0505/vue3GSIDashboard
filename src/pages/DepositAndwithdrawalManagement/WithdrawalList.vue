@@ -385,16 +385,17 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useMemberAccount: true,
-    useDatePicker: true,
     useWithdrawalNumber: true,
-    useCurrency: true,
+    useMemberAccount: true,
     usePaymentType: true,
-    useSaveStatus: true,
-    useFirstDeposit: true,
-    useTierWhenWithdrawal: true,
     usePayer: true,
-    useOperator: true
+    useTierWhenWithdrawal: true,
+    useCurrency: true,
+    useFirstDeposit: true,
+    useSaveStatus: true,
+    useOperator: true,
+    useDatePicker: true,
+    useDateType: true
   })
 
   let { search, tableData, totalSize } = useSearch(getDepositAndWithdrawalList)
