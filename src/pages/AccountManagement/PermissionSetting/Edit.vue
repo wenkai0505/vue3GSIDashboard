@@ -30,22 +30,57 @@
 
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
-            <div v-for="(item, index) in form.permission_list" :key="index" class="col-6">
+            <div v-for="(item, index) in form.parent_permission" :key="item.id" class="col-6">
               <div class="flex-column-top">
                 <div class="custom-box">
-                  <div class="custom-box-label">{{ $t("menu." + item.main) }}</div>
+                  <div class="custom-box-label">{{ $t("account_management." + item.name) }}</div>
                   <div class="custom-edit">
-                    <q-checkbox v-model="item.editAll" :label="$t('btn.select_all')" color="main-color" />
-                    <q-checkbox v-model="item.checkAll" :label="$t('btn.select_all')" color="main-color" />
+                    <q-checkbox
+                      v-model="item.editAll"
+                      :label="$t('btn.select_all')"
+                      color="main-color"
+                      @click="AllToggle(item.id, 'edit')"
+                      v-if="showAllCheckbox(item.sub_permission, 'edit')"
+                    />
+                    <q-checkbox
+                      v-model="item.viewAll"
+                      :label="$t('btn.select_all')"
+                      color="main-color"
+                      @click="AllToggle(item.id, 'view')"
+                      v-if="showAllCheckbox(item.sub_permission, 'view')"
+                    />
+                    <q-checkbox
+                      v-model="item.exportAll"
+                      :label="$t('btn.select_all')"
+                      color="main-color"
+                      @click="AllToggle(item.id, 'export')"
+                      v-if="showAllCheckbox(item.sub_permission, 'export')"
+                    />
                   </div>
                 </div>
               </div>
               <div class="flex-column">
-                <div v-for="(menu, menuIndex) in item.menus" :key="menuIndex" class="custom-box">
-                  {{ $t("menu." + menu.name) }}
+                <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.name" class="custom-box">
+                  {{ $t("account_management." + menu.name) }}
                   <div class="custom-edit">
-                    <q-checkbox v-model="menu.edit" :label="$t('common.edit')" color="main-color" />
-                    <q-checkbox v-model="menu.check" :label="$t('common.check')" color="main-color" />
+                    <q-checkbox
+                      v-if="menu.actions.edit !== undefined"
+                      v-model="menu.actions.edit"
+                      :label="$t('common.edit')"
+                      color="main-color"
+                    />
+                    <q-checkbox
+                      v-if="menu.actions.view !== undefined"
+                      v-model="menu.actions.view"
+                      :label="$t('common.check')"
+                      color="main-color"
+                    />
+                    <q-checkbox
+                      v-if="menu.actions.export !== undefined"
+                      v-model="menu.actions.export"
+                      :label="$t('common.export')"
+                      color="main-color"
+                    />
                   </div>
                 </div>
               </div>
@@ -74,53 +109,34 @@
   import { useQueryStore } from "@/stores"
 
   import { useSearch } from "@/hook/useSearch"
-  import { GetAdminAccountPermissionDetail } from "@/api/adminAccount"
+  import { GetAdminAccountPermissionDetail, UpdateAdminAccountPermissionDetail } from "@/api/adminAccount"
 
   import type { adminAccountPermissionItem } from "@/api/response.type"
   const store = useQueryStore()
   const route = useRoute()
   const router = useRouter()
+
   const { t } = useI18n()
 
   interface Permission {
-    main: string
+    id: number
+    name: string
     editAll: boolean
-    checkAll: boolean
-    menus: { name: string; edit: boolean; check: boolean }[]
+    viewAll: boolean
+    exportAll: boolean
+    sub_permission: { name: string; actions: any }[]
   }
   const form = reactive<
     adminAccountPermissionItem & {
-      permission_list?: Permission[]
+      parent_permission?: Permission[]
     }
   >({
     id: 0,
     name: "",
-    permission_content: 0,
-    enable_or_disable: 0,
-    actions: 0,
+    perm_count: 0,
+    status: 0,
     remark: "",
-    permission_list: [
-      {
-        main: "account_management",
-        editAll: false,
-        checkAll: false,
-        menus: [
-          { name: "backoffice_account", edit: false, check: false },
-          { name: "permission_setting", edit: false, check: false },
-          { name: "user_action_log", edit: false, check: false }
-        ]
-      },
-      {
-        main: "product",
-        editAll: false,
-        checkAll: false,
-        menus: [
-          { name: "product_switch", edit: false, check: false },
-          { name: "game_entrance_settings", edit: false, check: false },
-          { name: "product_maintenance_settings", edit: false, check: false }
-        ]
-      }
-    ] as Permission[]
+    parent_permission: [] as Permission[]
   })
 
   function goBack() {
@@ -128,28 +144,6 @@
   }
 
   const { search, spinShow, isSuccess, tableData } = useSearch(GetAdminAccountPermissionDetail)
-  /*const permissionList = reactive<Permission[]>([
-    {
-      main: "account_management",
-      editAll: false,
-      checkAll: false,
-      menus: [
-        { name: "backoffice_account", edit: false, check: false },
-        { name: "permission_setting", edit: false, check: false },
-        { name: "user_action_log", edit: false, check: false }
-      ]
-    },
-    {
-      main: "product",
-      editAll: false,
-      checkAll: false,
-      menus: [
-        { name: "product_switch", edit: false, check: false },
-        { name: "game_entrance_settings", edit: false, check: false },
-        { name: "product_maintenance_settings", edit: false, check: false }
-      ]
-    }
-  ])*/
 
   onMounted(() => {
     const id = route.params.id as string
@@ -161,9 +155,20 @@
           goBack()
         }
         form.name = tableData.value.name
-        form.permission_content = tableData.value.permission_content
-        form.enable_or_disable = tableData.value.enable_or_disable
         form.remark = tableData.value.remark
+        form.parent_permission = tableData.value.parent_permission
+        form.parent_permission?.forEach((parent) => {
+          parent.editAll = false
+          parent.viewAll = false
+          parent.exportAll = false
+          /* parent.sub_permission.forEach((menu) => {
+            menu.actions = {
+              edit: menu.actions.edit !== undefined ? menu.actions.edit : false,
+              view: menu.actions.view !== undefined ? menu.actions.view : false,
+              export: menu.actions.export !== undefined ? menu.actions.export : false
+            }
+          })*/
+        })
       })
 
       .catch((e: any) => {
@@ -172,26 +177,73 @@
       })
   })
 
+  const AllToggle = (id: number, mode: string) => {
+    const parentPermission = form.parent_permission?.find((item) => item.id === id)
+    if (parentPermission) {
+      parentPermission.sub_permission.forEach((menu) => {
+        if (mode == "edit") {
+          menu.actions.edit = parentPermission.editAll
+        } else if (mode == "view") {
+          menu.actions.view = parentPermission.viewAll
+        } else if (mode == "export") {
+          menu.actions.export = parentPermission.exportAll
+        }
+      })
+    }
+  }
+
+  //是否顯示全選
+  const showAllCheckbox = (sub_permission: any, mode: string) => {
+    if (mode == "edit") {
+      return sub_permission.some((menu: any) => menu.actions.edit !== undefined)
+    } else if (mode == "view") {
+      return sub_permission.some((menu: any) => menu.actions.view !== undefined)
+    } else if (mode == "export") {
+      return sub_permission.some((menu: any) => menu.actions.export !== undefined)
+    }
+  }
+
   watch(
-    () => form.permission_list?.map((group: any) => ({ editAll: group.editAll, checkAll: group.checkAll })),
+    form,
+    (newValue, oldValue) => {
+      //如果子checkbox都勾選時 要讓全選變true
+      newValue.parent_permission?.forEach((parent) => {
+        const allEdit = parent.sub_permission.every((menu) => {
+          return menu.actions && menu.actions.edit === true
+        })
+        const allView = parent.sub_permission.every((menu) => {
+          return menu.actions && menu.actions.view === true
+        })
+        const allExport = parent.sub_permission.every((menu) => {
+          return menu.actions && menu.actions.export === true
+        })
+        parent.editAll = allEdit
+        parent.viewAll = allView
+        parent.exportAll = allExport
+      })
+    },
+    { deep: true }
+  )
+  /*watch(
+    () => form.parent_permission?.map((group: any) => ({ editAll: group.editAll, checkAll: group.checkAll })),
     (newValues, oldValues) => {
       newValues?.forEach((newVal: any, index: any) => {
         // 只在主選單發生變化時更新子選單
         if (newVal.editAll !== (oldValues && oldValues[index]?.editAll)) {
-          form.permission_list[index].menus.forEach((menu: any) => {
+          form.parent_permission[index].menus.forEach((menu: any) => {
             menu.edit = newVal.editAll
           })
         }
 
         if (newVal.checkAll !== (oldValues && oldValues[index]?.checkAll)) {
-          form.permission_list[index].menus.forEach((menu: any) => {
+          form.parent_permission[index].menus.forEach((menu: any) => {
             menu.check = newVal.checkAll
           })
         }
       })
     },
     { deep: true }
-  )
+  )*/
 
   function onCancel() {
     router.push({ name: "PermissionSettingList" })
@@ -199,19 +251,43 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
-  function onSubmit() {
+  const onSubmit = async () => {
     isLoading.value = true
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
 
-    setTimeout(() => {
-      router.push({ name: "PermissionSettingList" })
-      isLoading.value = false
-    }, 500)
+    const id = route.params.id as string
+
+    const permission = form.parent_permission
+      ?.map((item) => {
+        return item.sub_permission.map((subItem) => {
+          return {
+            sub_permission_id: subItem.id,
+            actions: subItem.actions
+          }
+        })
+      })
+      .flat()
+    const sendData = {
+      id: parseInt(id),
+      Name: form.name,
+      Remark: form.remark,
+      permission: permission
+    }
+
+    const res = await UpdateAdminAccountPermissionDetail(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      setTimeout(() => {
+        router.push({ name: "PermissionSettingList" })
+        isLoading.value = false
+      }, 500)
+    }
+
+    isLoading.value = false
   }
 </script>
 

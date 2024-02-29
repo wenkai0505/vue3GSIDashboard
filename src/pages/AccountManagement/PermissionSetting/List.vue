@@ -25,26 +25,21 @@
               </q-td>
 
               <!--權限內容-->
-              <q-td key="permission_content" :props="props">
+              <q-td key="perm_count" :props="props">
                 <q-btn class="q-mr-xs btn-purple" outline @click="openPermissionDialog(props.row)">{{
-                  props.row.permission_content
+                  props.row.perm_count
                 }}</q-btn>
               </q-td>
               <!-- 啟/停用 -->
-              <q-td key="enable_or_disable" :props="props">
+              <q-td key="status" :props="props">
                 <q-toggle
-                  v-model="props.row.enable_or_disable"
+                  v-model="props.row.status"
                   color="green"
-                  disable
                   :false-value="0"
                   :true-value="1"
                   keep-color
+                  @click="updateStatus(props.row.status)"
                 />
-              </q-td>
-              <!--狀態-->
-              <q-td key="status" :props="props">
-                <q-btn v-if="props.row.status == 0" color="primary" :label="$t('common.un_frozen')" size="12px" />
-                <q-btn v-else size="12px" color="grey" glossy :label="$t('common.un_frozen')" />
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
@@ -58,7 +53,7 @@
                   {{ $t("btn.copy") }}
                 </q-btn>
               </q-td>
-              <!--權限等級-->
+              <!--備註-->
               <q-td key="remark" :props="props">
                 {{ props.row.remark }}
               </q-td>
@@ -115,7 +110,6 @@
   })
 
   let { search, tableData, totalSize } = useSearch(getAdminAccountPermission)
-  const { genTimeFormat } = useCommon()
 
   let catchQueryForm: GetAdminAccountPermission
   async function onSubmit(queryForm: GetAdminAccountPermission) {
@@ -132,16 +126,16 @@
       align: "center"
     },
     {
-      name: "permission_content",
+      name: "perm_count",
       label: t("table_header.permission_content"),
-      field: "permission_content",
+      field: "perm_count",
       sortable: false,
       align: "center"
     },
     {
-      name: "enable_or_disable",
+      name: "status",
       label: t("table_header.active_disabled"),
-      field: "enable_or_disable",
+      field: "status",
       sortable: false,
       align: "center"
     },
@@ -192,6 +186,7 @@
       name: "PermissionSettingListAdd"
     })
   }
+  const updateStatus = (row: GetAdminAccountPermission) => {}
 
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig

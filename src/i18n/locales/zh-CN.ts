@@ -72,6 +72,7 @@ export default {
     "edit_account": "编辑帐号",
     "add_permission_level": "新增权限等级",
     "change_password": "修改密码",
+    "bind_authenticator": "绑定authenticator",
     "verify_binding": "验证绑定",
     "unbind": "解除绑定",
     "binding": "绑定",
@@ -217,7 +218,8 @@ export default {
     "edit_monitoring_alerts": "新增/编辑监控警示",
     "warning_amount": "警示额度",
     "game_list": "游戏清单",
-    "please_enter_title": "请输入内容标题"
+    "please_enter_title": "请输入内容标题",
+    "export": "汇出"
   },
   "pagination": {
     "page": "页",
@@ -230,7 +232,14 @@ export default {
     "account": "帐号",
     "username": "名称",
     "remark": "备注",
-    "file_download": "档案下载"
+    "file_download": "档案下载",
+    "changePassword": {
+      "original_password": "原始密码",
+      "new_password": "新密码",
+      "confirm_new_password": "确认新密码",
+      "enter_dynamic_code": "输入动态码",
+      "password_rule_tip": "8-20位字母数字"
+    }
   },
   "menu": {
     "home": "首页",
@@ -845,7 +854,8 @@ export default {
   },
   "error_msg": {
     "date_type_is_required": "请至少选择一个时间类型",
-    "file_size_exceeds_limit": "档案大小超过限制"
+    "file_size_exceeds_limit": "档案大小超过限制",
+    "form_validate_error_tip": "请正确填写栏位"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1123,5 +1133,15 @@ export default {
   "announcement_object": {
     "designated_agent": "指定代理",
     "full_agent": "全代理"
+  },
+  "account_management": {
+    "account_management": "帐号管理",
+    "master_agent_management": "后台账号",
+    "permission_management": "权限设定",
+    "action_log": "操作记录",
+    "agent_management": "代理管理",
+    "agent_account_management": "代理帐号管理",
+    "annoucement_management": "公告管理",
+    "latest_annoucement": "最新公告"
   }
 };
