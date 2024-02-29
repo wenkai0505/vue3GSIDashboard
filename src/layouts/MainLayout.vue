@@ -43,7 +43,7 @@
           <q-btn :ripple="false" round flat color="grey" icon="settings">
             <q-menu class="dropdownWrapper">
               <q-list>
-                <q-item v-close-popup clickable @click="changePasswordDialog.openChangePasswordDialog">
+                <q-item v-close-popup clickable @click="changePasswordDialog?.openChangePasswordDialog">
                   <q-item-section avatar>
                     <q-icon size="sm" name="lock" />
                   </q-item-section>
@@ -349,7 +349,7 @@
         return result
       }
 
-      const changePasswordDialog = ref<InstanceType<typeof ChangePassword>>(null)
+      const changePasswordDialog = ref<InstanceType<typeof ChangePassword>>()
       return {
         logoImg,
         $q,

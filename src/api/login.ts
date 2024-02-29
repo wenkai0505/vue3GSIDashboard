@@ -1,14 +1,14 @@
 import { post } from "@/utils/request"
 
-export interface loginData {
+export type LoginData = {
   username: string
   password: string
 }
 
-export interface loginRes {
+export type LoginRes = {
   agentID: number
   roleID: number
   userID: number
   accessToken: string
 }
-export const login = (params: loginData) => post<loginRes>("/v1/system/user/login", params)
+export const login = (params: LoginData) => post<LoginRes>("/v1/system/user/login", params)

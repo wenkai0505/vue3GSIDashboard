@@ -90,7 +90,7 @@
   import { useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
   import { useImage } from "@/hook/useImage"
-  import { login, loginData } from "@/api/login"
+  import { login, LoginData } from "@/api/login"
 
   const { genTimeFormat } = useCommon()
 
@@ -148,7 +148,7 @@
       })
     }
 
-    const sendData: loginData = {
+    const sendData: LoginData = {
       username: formData.account,
       password: formData.password
     }

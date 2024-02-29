@@ -218,7 +218,8 @@ export default {
     "edit_monitoring_alerts": "新增/編輯監控警示",
     "warning_amount": "警示額度",
     "game_list": "遊戲清單",
-    "please_enter_title": "請輸入標題"
+    "please_enter_title": "請輸入標題",
+    "export": "匯出"
   },
   "pagination": {
     "page": "頁",
@@ -231,7 +232,14 @@ export default {
     "account": "帳號",
     "username": "名稱",
     "remark": "備註",
-    "file_download": "檔案下載"
+    "file_download": "檔案下載",
+    "changePassword": {
+      "original_password": "原始密碼",
+      "new_password": "新密碼",
+      "confirm_new_password": "確認新密碼",
+      "enter_dynamic_code": "輸入動態碼",
+      "password_rule_tip": "8-20位字母數字"
+    }
   },
   "menu": {
     "home": "首頁",
@@ -846,7 +854,8 @@ export default {
   },
   "error_msg": {
     "date_type_is_required": "請至少選擇一個時間類型",
-    "file_size_exceeds_limit": "檔案大小超過限制"
+    "file_size_exceeds_limit": "檔案大小超過限制",
+    "form_validate_error_tip": "請正確填寫欄位"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1124,5 +1133,15 @@ export default {
   "announcement_object": {
     "designated_agent": "指定代理",
     "full_agent": "全代理"
+  },
+  "account_management": {
+    "account_management": "帳號管理",
+    "master_agent_management": "後台賬號",
+    "permission_management": "權限設定",
+    "action_log": "操作記錄",
+    "agent_management": "代理管理",
+    "agent_account_management": "代理帳號管理",
+    "annoucement_management": "公告管理",
+    "latest_annoucement": "最新公告"
   }
 };

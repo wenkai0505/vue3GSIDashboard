@@ -218,7 +218,8 @@ export default {
     "edit_monitoring_alerts": "Add/edit Monitoring Alerts",
     "warning_amount": "Warning Amount",
     "game_list": "Game list",
-    "please_enter_title": "Please Enter Title"
+    "please_enter_title": "Please Enter Title",
+    "export": "Export"
   },
   "pagination": {
     "page": "Page",
@@ -231,7 +232,14 @@ export default {
     "account": "Account",
     "username": "Username",
     "remark": "Remark",
-    "file_download": "File download"
+    "file_download": "File download",
+    "changePassword": {
+      "original_password": "original password",
+      "new_password": "New Password",
+      "confirm_new_password": "Confirm the new password",
+      "enter_dynamic_code": "Enter dynamic code",
+      "password_rule_tip": "8-20 alphanumeric characters"
+    }
   },
   "menu": {
     "home": "Home",
@@ -846,7 +854,8 @@ export default {
   },
   "error_msg": {
     "date_type_is_required": "Please select at least one time type",
-    "file_size_exceeds_limit": "File size exceeds limit"
+    "file_size_exceeds_limit": "File size exceeds limit",
+    "form_validate_error_tip": "Please fill in the fields correctly"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
@@ -1124,5 +1133,15 @@ export default {
   "announcement_object": {
     "designated_agent": "Designated Agent",
     "full_agent": "Full Agent"
+  },
+  "account_management": {
+    "account_management": "Account Management",
+    "master_agent_management": "Backoffice Account",
+    "permission_management": "Permission Setting",
+    "action_log": "User Action Log",
+    "agent_management": "Agency Management",
+    "agent_account_management": "Agent Account",
+    "annoucement_management": "Announcement Management",
+    "latest_annoucement": "Newest Announcement"
   }
 };

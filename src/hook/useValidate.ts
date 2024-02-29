@@ -1,8 +1,9 @@
-import { ref } from "vue"
-import { useVuelidate } from "@vuelidate/core"
-import { minLength, maxLength, required, alphaNum, helpers } from "@vuelidate/validators"
+// import { ref } from "vue"
+// import { useVuelidate } from "@vuelidate/core"
+// import { minLength, maxLength, required, alphaNum, helpers } from "@vuelidate/validators"
 
 export function useValidate() {
+  /*
   const maxNameLength = ref(10) // 限制字數不得超過10位數用
   const minNameLength = ref(2) // 限制字數不得超過2位數用
   const maxDescriptionLength = ref(100) // 限制字數不得超過100位數用
@@ -16,6 +17,7 @@ export function useValidate() {
     const re = /^[A-Za-z0-9-]+$/
     return re.test(value)
   }
+
   // 擴充客製化的驗證可新增於此
   const rules = {
     required: {
@@ -38,10 +40,16 @@ export function useValidate() {
     }
   }
 
-  const v$: any = useVuelidate()
+    const v$: any = useVuelidate()
+*/
+  const validatePassword = (value: string) => {
+    const re = /^[a-zA-Z0-9]{6,20}$/
+    return re.test(value)
+  }
 
   return {
-    rules,
-    v$
+    // rules,
+    // v$
+    validatePassword
   }
 }

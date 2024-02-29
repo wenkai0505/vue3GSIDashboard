@@ -6,6 +6,11 @@
         max-width: ${attrs['max-width'] ? attrs['max-width'] : '26.75rem'}
       `"
     >
+      <!-- 關閉按鈕 -->
+      <q-card-section v-if="props.showCloseBtn" class="row justify-end q-pb-none">
+        <q-icon size="md" name="close" color="grey" @click="onCancel" class="cursor-pointer" />
+      </q-card-section>
+
       <!-- 標頭 -->
       <q-card-section v-if="!!slots['label']">
         <slot name="label" />
@@ -28,10 +33,16 @@
         <q-separator />
       </template>
 
+      <q-card-section v-if="!!slots['customerContent']" class="scroll dialogMainWrapper">
+        <q-form ref="dialogFormRef">
+          <slot name="customerContent" />
+        </q-form>
+      </q-card-section>
+
       <!-- 按鈕組 -->
       <q-card-actions v-if="configs.useActions || props.configs.type === DialogType.CONFIRM" align="right">
         <q-btn v-close-popup outline :label="$t('btn.cancel')" color="primary" @click="onCancel" />
-        <q-btn v-close-popup :label="$t('btn.check')" color="primary" :loading="loading" @click="onSubmit" />
+        <q-btn :label="$t('btn.check')" color="primary" :loading="loading" :disable="disable" @click="onSubmit" />
       </q-card-actions>
     </q-card>
   </q-dialog>
@@ -59,6 +70,16 @@
       type: [Boolean],
       required: false,
       default: () => false
+    },
+    showCloseBtn: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    disable: {
+      type: Boolean,
+      required: false,
+      default: false
     }
   })
 
@@ -80,8 +101,6 @@
     if (props.configs.submitFunction) {
       await props.configs.submitFunction()
     }
-
-    onDialogOK()
   }
 
   function onCancel() {
