@@ -426,9 +426,8 @@ export type GetAdminAccount = adminAccountItem[]
 export type adminAccountPermissionItem = {
   id: number
   name: string
-  permission_content: number
-  enable_or_disable: number
-  actions: number
+  perm_count: number
+  status: number
   remark: string
 }
 

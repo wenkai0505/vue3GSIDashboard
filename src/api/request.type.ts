@@ -250,13 +250,8 @@ export type GetAdminAccountDetail = {
 export type GetAdminAccountPermission = BaseRequest & {
   id?: number
   name?: string
-  permission_content?: number
-  enable_or_disable?: number
-  actions?: number
-  remark?: string
-  permission_list?: object
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 export type GetAdminAccountPermissionDetail = {
   id: number

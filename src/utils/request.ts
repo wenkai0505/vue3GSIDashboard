@@ -101,6 +101,9 @@ export const get = async function <T>(url: string, params: any): Promise<BaseRes
 export const post = async function <T>(url: string, data: any): Promise<BaseResponse<T>> {
   return instance.post(url, data)
 }
+export const put = async function <T>(url: string, data: any): Promise<BaseResponse<T>> {
+  return instance.put(url, data)
+}
 
 export const put = async function <T>(url: string, data: any): Promise<BaseResponse<T>> {
   return instance.put(url, data)

@@ -4,6 +4,7 @@ import type * as Response from "@/api/response.type"
 
 import { ERROR_CODE } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/adminAccount"
+import { get, post, put } from "@/utils/request"
 
 export const getAdminAccount = async (params: Request.GetAdminAccount) => {
   console.log("get member list payload:")
@@ -37,32 +38,7 @@ export const getAdminAccount = async (params: Request.GetAdminAccount) => {
   return await fakeRes
 }
 export const getAdminAccountPermission = async (params: Request.GetAdminAccountPermission) => {
-  const { id, page, perPage } = params
-
-  let fakeList = fakeData.AdminAccountPermissionList
-
-  const fakeRes: Response.BaseResponse<Response.GetAdminAccountPermission> = {
-    code: ERROR_CODE.Enums.Success,
-    message: "",
-    data: [],
-    pagination: {
-      size: perPage,
-      offset: page,
-      total: 0
-    }
-  }
-
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return get<Response.GetAdminAccountPermission>("/v1/system/permission/role/list", params)
 }
 
 export const getUserActionLog = async (params: Request.GetUserActionLog) => {
@@ -156,16 +132,7 @@ export const getAccountDetail = async (params: Request.GetAdminAccountDetail) =>
 }
 
 export const GetAdminAccountPermissionDetail = async (params: Request.GetAdminAccountPermissionDetail) => {
-  const { id } = params
-
-  const fakeList = fakeData.AdminAccountPermissionList
-  const selectItem = fakeList.filter((item) => item.id === id)
-
-  const fakeRes: Response.BaseResponse<Response.GetAdminAccountPermissionDetail> = {
-    code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    message: selectItem.length ? "" : "member not exist",
-    data: selectItem.length ? selectItem[0] : undefined
-  }
-
-  return await fakeRes
+  return get<Response.GetAdminAccountPermission>("/v1/system/permission/role/" + params.id + "/permission", params)
 }
+export const UpdateAdminAccountPermissionDetail = (params: Request.GetAdminAccountPermissionDetail) =>
+  put<Response.GetAdminAccountPermission>("/v1/system/permission/role/" + params.id, params)
