@@ -29,7 +29,7 @@ export default route(function (/* { store, ssrContext } */) {
   })
 
   Router.beforeEach((to, from, next) => {
-    const token = sessionStorage.getItem("token")
+    const token = sessionStorage.getItem("publicToken")
     if (to.name !== "Login" && !token) {
       next({ name: "Login" })
     } else {

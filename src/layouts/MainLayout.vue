@@ -43,16 +43,23 @@
           <q-btn :ripple="false" round flat color="grey" icon="settings">
             <q-menu class="dropdownWrapper">
               <q-list>
-                <q-item v-close-popup clickable>
+                <q-item v-close-popup clickable @click="changePasswordDialog?.openChangePasswordDialog">
                   <q-item-section avatar>
-                    <q-icon size="md" name="manage_accounts" />
+                    <q-icon size="sm" name="lock" />
                   </q-item-section>
-                  <q-item-section>{{ $t("common.member_settings") }}</q-item-section>
+                  <q-item-section>{{ $t("common.change_password") }}</q-item-section>
                 </q-item>
                 <q-separator />
                 <q-item v-close-popup clickable>
                   <q-item-section avatar>
-                    <q-icon size="md" name="logout" />
+                    <q-icon size="sm" name="settings" />
+                  </q-item-section>
+                  <q-item-section>{{ $t("common.bind_authenticator") }}</q-item-section>
+                </q-item>
+                <q-separator />
+                <q-item v-close-popup clickable>
+                  <q-item-section avatar>
+                    <q-icon size="sm" name="logout" />
                   </q-item-section>
                   <q-item-section @click="goLogout()">{{ $t("btn.logout") }}</q-item-section>
                 </q-item>
@@ -151,6 +158,7 @@
       </q-page>
     </q-page-container>
   </q-layout>
+  <ChangePassword ref="changePasswordDialog" />
 </template>
 
 <script lang="ts">
@@ -169,14 +177,16 @@
   import { useImage } from "src/hook/useImage"
   import { RouteMeta } from "src/interface/common"
   import { useLanguageStore } from "src/stores/languageStore"
-  import { computed, defineComponent, onMounted, ref, watch } from "vue"
+  import { computed, defineComponent, onMounted, ref, watch, provide } from "vue"
+  import ChangePassword from "@/components/dialogs/ChangePassword.vue"
 
   export default defineComponent({
     name: "MainLayout",
 
     components: {
       BreadcrumbBar,
-      Clock
+      Clock,
+      ChangePassword
       // EssentialLink,
       // Messages
     },
@@ -339,6 +349,7 @@
         return result
       }
 
+      const changePasswordDialog = ref<InstanceType<typeof ChangePassword>>()
       return {
         logoImg,
         $q,
@@ -360,7 +371,8 @@
         getChildRouteLabel,
         username,
         useGetImg,
-        useGetSvg
+        useGetSvg,
+        changePasswordDialog
       }
     }
   })
