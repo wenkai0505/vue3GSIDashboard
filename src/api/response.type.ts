@@ -512,6 +512,23 @@ export type generalAgencyManagementListItem = {
 
 export type GetGeneralAgencyManagementList = generalAgencyManagementListItem[]
 
+export type singleGeneralAgencyManagementListItem = {
+  id: number
+  master_agent_ID: string
+  master_agent_account: string
+  master_agent_name: string
+  contact_person: string
+  phone: string
+  email: string
+  remark: string
+  enable_or_disable: boolean
+  account_frozen: boolean
+  binding: boolean
+  currency: []
+}
+
+export type GetSingleGeneralAgencyManagementListItem = singleGeneralAgencyManagementListItem[]
+
 export type agencyOperationsManagementListItem = {
   id: number
   master_agent_name: string
@@ -729,7 +746,6 @@ export type generalPromotionReviewListItem = {
 }
 
 export type GetPromotionReviewList = generalPromotionReviewListItem[]
-// export type generalAgencyItem = generalAgencyManagementItem[]
 
 export type monitoringSettingItem = {
   id: number

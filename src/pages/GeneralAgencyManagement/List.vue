@@ -19,28 +19,28 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="master_agent_ID" :props="props">
-                {{ props.row.master_agent_ID }}
+              <q-td key="id" :props="props">
+                {{ props.row.id }}
               </q-td>
-              <q-td key="master_agent_account" :props="props" @click="onAction(props.row)">
+              <q-td key="agent_code" :props="props" @click="onAction(props.row)">
                 <q-btn flat fab-mini color="blue">
-                  {{ props.row.master_agent_account }}
+                  {{ props.row.agent_code }}
                 </q-btn>
               </q-td>
-              <q-td key="master_agent_name" :props="props">
-                {{ props.row.master_agent_name }}
+              <q-td key="display_name" :props="props">
+                {{ props.row.display_name }}
               </q-td>
               <q-td key="contact" :props="props">
                 {{ props.row.contact }}
               </q-td>
-              <q-td key="created_on" :props="props">
-                {{ genTimeFormat(props.row.created_on) }}
+              <q-td key="created_at" :props="props">
+                {{ genTimeFormat(props.row.created_at) }}
               </q-td>
-              <q-td key="active" :props="props">
-                <q-toggle v-model="props.row.active" color="green" />
+              <q-td key="enabled" :props="props">
+                <q-toggle v-model="props.row.enabled" color="green" />
               </q-td>
-              <q-td key="status" :props="props">
-                <q-btn v-if="props.row.active == 1" color="primary" :label="t('common.un_frozen')" size="12px" />
+              <q-td key="is_ban" :props="props">
+                <q-btn v-if="props.row.is_ban" color="primary" :label="t('common.un_frozen')" size="12px" />
                 <q-btn v-else size="12px" color="grey" glossy :label="t('common.un_frozen')" />
               </q-td>
               <!-- 編輯 -->
@@ -69,10 +69,9 @@
   import { useSearch } from "@/hook/useSearch"
   import { useRouter } from "vue-router"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getGeneralAgencyManagementList } from "@/api/generalAgencyManagement"
   import type { GetGeneralAgencyManagementList } from "@/api/request.type"
   import type { generalAgencyManagementListItem } from "@/api/response.type"
-
+  import { getGeneralAgencyManagement } from "@/api/generalAgencyManagement"
   const { t } = useI18n()
   const router = useRouter()
   const queryConfigs = reactive<IQueryConfig>({
@@ -87,7 +86,7 @@
     useEmail: true
   })
 
-  let { search, tableData, totalSize } = useSearch(getGeneralAgencyManagementList)
+  let { search, tableData, totalSize } = useSearch(getGeneralAgencyManagement)
   const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetGeneralAgencyManagementList) {
@@ -96,23 +95,23 @@
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "master_agent_ID",
+      name: "id",
       label: t("table_header.master_agent_ID"),
-      field: "master_agent_ID",
+      field: "id",
       sortable: false,
       align: "center"
     },
     {
-      name: "master_agent_account",
+      name: "agent_code",
       label: t("table_header.master_agent_account"),
-      field: "master_agent_account",
+      field: "agent_code",
       sortable: false,
       align: "center"
     },
     {
-      name: "master_agent_name",
+      name: "display_name",
       label: t("table_header.master_agent_name"),
-      field: "master_agent_name",
+      field: "display_name",
       sortable: false,
       align: "center"
     },
@@ -124,23 +123,23 @@
       align: "center"
     },
     {
-      name: "created_on",
+      name: "created_at",
       label: t("table_header.created_on"),
-      field: "created_on",
+      field: "created_at",
       sortable: false,
       align: "center"
     },
     {
-      name: "active",
+      name: "enabled",
       label: t("table_header.active"),
-      field: "active",
+      field: "enabled",
       sortable: false,
       align: "center"
     },
     {
-      name: "status",
+      name: "is_ban",
       label: t("table_header.status"),
-      field: "status",
+      field: "is_ban",
       sortable: false,
       align: "center"
     },
@@ -157,7 +156,6 @@
     console.log("onExport")
   }
   const onAction = (row: generalAgencyManagementListItem) => {
-    console.log(row)
     router.push({
       name: "GeneralAgencyManagementListEdit",
       params: {
