@@ -38,7 +38,7 @@
                   :false-value="0"
                   :true-value="1"
                   keep-color
-                  @click="updateStatus(props.row.status)"
+                  @click="updateStatus(props.row)"
                 />
               </q-td>
               <!-- 功能 -->
@@ -88,8 +88,9 @@
   import { useRouter } from "vue-router"
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getAdminAccountPermission } from "@/api/adminAccount"
+  import { getAdminAccountPermission, UpdateAdminAccountPermissionStatue } from "@/api/adminAccount"
   import type { GetAdminAccountPermission } from "@/api/request.type"
+  import type { adminAccountPermissionItem } from "@/api/response.type"
   import { useEnv } from "src/hook/useEnv"
   import PermissionDialog from "components/dialogs/PermissionDialog.vue"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -162,10 +163,10 @@
     tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
   }*/
 
-  function onCopy(row: GetAdminAccountPermission) {
+  function onCopy(row: adminAccountPermissionItem) {
     console.log("onCopy", row)
   }
-  function onEdit(row: GetAdminAccountPermission) {
+  function onEdit(row: adminAccountPermissionItem) {
     console.log(row.id)
     router.push({
       name: "PermissionSettingListEdit",
@@ -186,7 +187,27 @@
       name: "PermissionSettingListAdd"
     })
   }
-  const updateStatus = (row: GetAdminAccountPermission) => {}
+
+  const updateStatus = async (row: adminAccountPermissionItem) => {
+    let sendData = {
+      id: row.id,
+      mode: ""
+    }
+    if (row.status === 0) {
+      sendData.mode = "disable"
+    } else {
+      sendData.mode = "enable"
+    }
+    const res = await UpdateAdminAccountPermissionStatue(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
 
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
