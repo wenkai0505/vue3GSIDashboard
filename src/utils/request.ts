@@ -105,8 +105,4 @@ export const put = async function <T>(url: string, data: any): Promise<BaseRespo
   return instance.put(url, data)
 }
 
-export const put = async function <T>(url: string, data: any): Promise<BaseResponse<T>> {
-  return instance.put(url, data)
-}
-
 export default instance
