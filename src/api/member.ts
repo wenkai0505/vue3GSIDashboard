@@ -29,7 +29,7 @@ export const getMemberList = async (params: Request.GetMemberList) => {
 
   const fakeRes: Response.BaseResponse<Response.GetMemberList> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -156,7 +156,7 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelSetings> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: fakeList,
     pagination: {
       size: perPage,
@@ -236,7 +236,7 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelModify> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -326,7 +326,7 @@ export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistor
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelHistory> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -412,7 +412,7 @@ export const getMemberLevelHistoryDetails = async (params: Request.GetMemberLeve
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelHistoryDetails> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -478,7 +478,7 @@ export const getMemberLevelRewardList = async (params: Request.GetMemberLevelRew
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelRewardList> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -564,7 +564,7 @@ export const getMemberLevelRewardDetails = async (params: Request.GetMemberLevel
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelRewardDetails> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -642,7 +642,7 @@ export const getMemberQuota = async (params: Request.GetMemberQuota) => {
 
   const fakeRes: Response.BaseResponse<Response.GetMemberQuota> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -710,7 +710,7 @@ export const getMemberTagList = async (params: Request.GetMemberTagList) => {
 
   const fakeRes: Response.BaseResponse<Response.GetMemberTagList> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -779,7 +779,7 @@ export const getMemberTagDetail = async (params: Request.GetMemberDetail) => {
 
   const fakeRes: Response.BaseResponse<Response.GetMemberTagList> = {
     code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    message: selectItem.length ? "" : "member not exist",
+    msg: selectItem.length ? "" : "member not exist",
     data: selectItem.length ? selectItem : undefined
   }
 
@@ -794,7 +794,7 @@ export const getMemberDetail = async (params: Request.GetMemberDetail) => {
 
   const fakeRes: Response.BaseResponse<Response.GetMemberInformation> = {
     code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    message: selectItem.length ? "" : "member not exist",
+    msg: selectItem.length ? "" : "member not exist",
     data: selectItem.length ? selectItem : undefined
   }
 
@@ -809,7 +809,7 @@ export const getMemberLevel = async (params: Request.GetMemberDetail) => {
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevel> = {
     code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    message: selectItem.length ? "" : "member not exist",
+    msg: selectItem.length ? "" : "member not exist",
     data: selectItem.length ? selectItem : undefined
   }
 
@@ -840,7 +840,7 @@ export const getBankSettingList = async (params: Request.GetBankSettingItem) => 
 
   const fakeRes: Response.BaseResponse<Response.GetBankSettingList> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: []
   }
 
@@ -872,7 +872,7 @@ export const getElectronicWalletList = async (params: Request.GetElectronicWalle
 
   const fakeRes: Response.BaseResponse<Response.GetElectronicWalletList> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: []
   }
 
@@ -904,7 +904,7 @@ export const getVirtualCurrencyList = async (params: Request.GetVirtualCurrencyI
 
   const fakeRes: Response.BaseResponse<Response.GetVirtualCurrencyList> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: []
   }
 
@@ -1016,7 +1016,7 @@ export const getMemberTransactionReport = async (params: Request.GetMemberTransa
 
   const fakeRes: Response.BaseResponse<Response.GetMemberTransactionReport> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -1047,7 +1047,7 @@ export const getMemberLevelDetail = async (params: Request.GetMemberLevelDetail)
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelDetail> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: fakeData.memberLevelDetail
   }
 
@@ -1152,7 +1152,7 @@ export const getMemberBettingReport = async (params: Request.GetMemberBettingRep
 
   const fakeRes: Response.BaseResponse<Response.GetMemberTransactionReport> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -1212,7 +1212,7 @@ export const getMemberRemarkList = async (params: Request.GetMemberRemarkList) =
 
   const fakeRes: Response.BaseResponse<Response.GetMemberRemarkList> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: []
   }
 
@@ -1262,7 +1262,7 @@ export const getMemberOperationReportList = async (params: Request.GetMemberOper
 
   const fakeRes: Response.BaseResponse<Response.GetMemberOperationReportList> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: []
   }
 
@@ -1308,7 +1308,7 @@ export const getMemberCommisionReportList = async (params: Request.GetMemberComm
 
   const fakeRes: Response.BaseResponse<Response.GetMemberCommisionReport> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -1372,7 +1372,7 @@ export const getMemberCommisionReportDetail = async (params: Request.GetMemberCo
 
   const fakeRes: Response.BaseResponse<Response.GetMemberCommisionReportDetail> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -1416,7 +1416,7 @@ export const getMemberPrivateMessage = async (params: Request.GetMemberPrivateMe
 
   const fakeRes: Response.BaseResponse<Response.GetMemberPrivateMessage> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: []
   }
 

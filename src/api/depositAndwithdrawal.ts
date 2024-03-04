@@ -277,7 +277,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
 
   const fakeRes: Response.BaseResponse<Response.GetDepositAndWithdrawalList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,

@@ -11,4 +11,9 @@ export type LoginRes = {
   userID: number
   accessToken: string
 }
-export const login = (params: LoginData) => post<LoginRes>("/v1/system/user/login", params)
+
+export const login = (params: LoginData) =>
+  post<LoginRes>("/user/login", params, {
+    name: "login",
+    needToken: false
+  })

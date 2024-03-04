@@ -30,7 +30,7 @@ export const getCashFlowList = async (params: Request.GetCashFlowList) => {
 
   const fakeRes: Response.BaseResponse<Response.GetCashFlowList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -82,7 +82,7 @@ export const getSingleCashFlowList = async (params: Request.GetSingleCashFlowLis
 
   const fakeRes: Response.BaseResponse<Response.GetSingleCashFlowList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: []
   }
 
@@ -150,7 +150,7 @@ export const getCashFlowManagementList = async (params: Request.GetCashFlowList)
 
   const fakeRes: Response.BaseResponse<Response.GetCashFlowList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,

@@ -43,7 +43,7 @@ export const getAgencyOperationsManagement = async (params: Request.GetAgencyOpe
 
   const fakeRes: Response.BaseResponse<Response.GetAgencyOperationsManagementList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,

@@ -70,7 +70,7 @@ export const getAgencyManagementList = async (params: Request.GetAgencyManagemen
 
   const fakeRes: Response.BaseResponse<Response.GetAgencyManagementList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,

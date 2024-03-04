@@ -1,10 +1,10 @@
-import axios, { AxiosInstance } from "axios"
+import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios"
 // import { ComponentInternalInstance, getCurrentInstance } from 'vue';
 // import { Modal } from 'view-ui-plus';
 import Vrouter from "../router" // 直接從路由引入路由對象
 import type { BaseResponse } from "@/api/response.type"
 import { useEnv } from "src/hook/useEnv"
-// 顯示axios 返回的資料
+import needMockApi from "src/api/mock.api.list"
 
 // 目前後端資料格式尚未修正為BaseResponse格式, 所以先開後門允許string
 interface Error<T> {
@@ -27,8 +27,9 @@ let responseErrorData: Error<object>
 // };
 
 let { envData } = useEnv()
+const { VITE_APP_BASE_API, VITE_APP_BASE_API_PATH, VITE_IS_MOCK, VITE_APP_MOCK_BASE_API_PATH } = envData()
 const instance: AxiosInstance = axios.create({
-  baseURL: envData().VITE_APP_BASE_API,
+  baseURL: `${VITE_APP_BASE_API}${VITE_APP_BASE_API_PATH}`,
   timeout: 10000,
   headers: {
     "Content-type": "application/json"
@@ -40,12 +41,22 @@ const instance: AxiosInstance = axios.create({
 // const { proxy } = getCurrentInstance() as ComponentInternalInstance
 
 instance.interceptors.request.use(
-  (config: any) => {
-    const auth = `Bearer ${sessionStorage.getItem("publicToken")}`
-    config.headers = {
-      Authorization: auth
-      // 'Content-Type': 'application/json',
+  (config) => {
+    if (VITE_IS_MOCK && config.name && ~needMockApi.indexOf(config.name)) {
+      config.baseURL = `http://${VITE_APP_MOCK_BASE_API_PATH}${VITE_APP_BASE_API_PATH}`
     }
+
+    const { useFormData = false } = config
+    if (useFormData) {
+      config.headers["Content-Type"] = "multipart/form-data"
+    }
+
+    const { needToken = true } = config
+    if (needToken) {
+      const auth = `Bearer ${sessionStorage.getItem("publicToken")}`
+      config.headers.Authorization = auth
+    }
+
     return config
   },
   (error) => Promise.reject(error)
@@ -94,15 +105,15 @@ instance.interceptors.response.use(
   }
 )
 
-export const get = async function <T>(url: string, params: any): Promise<BaseResponse<T>> {
-  return instance.get(url, { params })
+export const get = async function <T>(url: string, params: any, config?: AxiosRequestConfig): Promise<BaseResponse<T>> {
+  return instance.get(url, { ...config, params })
 }
 
-export const post = async function <T>(url: string, data: any): Promise<BaseResponse<T>> {
-  return instance.post(url, data)
+export const post = async function <T>(url: string, data: any, config?: AxiosRequestConfig): Promise<BaseResponse<T>> {
+  return instance.post(url, data, config)
 }
-export const put = async function <T>(url: string, data: any): Promise<BaseResponse<T>> {
-  return instance.put(url, data)
+export const put = async function <T>(url: string, data: any, config?: AxiosRequestConfig): Promise<BaseResponse<T>> {
+  return instance.put(url, data, config)
 }
 
 export default instance

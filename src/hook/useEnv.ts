@@ -12,11 +12,15 @@ export function useEnv() {
   const getModeEnv = () => {
     const { envInfo } = useEnvInfoStore()
     //console.log(import.meta.env)
+    const { VITE_IS_MOCK, VITE_APP_MOCK_BASE_API_PATH } = envInfo
     switch (envInfo.mode) {
       case ENV_MODE_ENUM.AGENT:
         return {
           VITE_APP_TITLE: "Quasar Core",
           VITE_APP_BASE_API: "https://api-stagingsys.gsiwl.com",
+          VITE_APP_BASE_API_PATH: "/v1/system",
+          VITE_IS_MOCK: VITE_IS_MOCK,
+          VITE_APP_MOCK_BASE_API_PATH,
           VITE_APP_MODE: ENV_MODE_ENUM.AGENT,
           VITE_APP_SITE_VERSION: "0.0.0"
         }
@@ -24,6 +28,9 @@ export function useEnv() {
         return {
           VITE_APP_TITLE: "Quasar Core",
           VITE_APP_BASE_API: "https://api-stagingsys.gsiwl.com",
+          VITE_APP_BASE_API_PATH: "/v1/system",
+          VITE_IS_MOCK: VITE_IS_MOCK,
+          VITE_APP_MOCK_BASE_API_PATH,
           VITE_APP_MODE: ENV_MODE_ENUM.GENERAL_AGENT,
           VITE_APP_SITE_VERSION: "0.0.0"
         }
@@ -31,6 +38,9 @@ export function useEnv() {
         return {
           VITE_APP_TITLE: "Quasar Core",
           VITE_APP_BASE_API: "https://api-stagingsys.gsiwl.com",
+          VITE_APP_BASE_API_PATH: "/v1/system",
+          VITE_IS_MOCK: VITE_IS_MOCK,
+          VITE_APP_MOCK_BASE_API_PATH,
           VITE_APP_MODE: ENV_MODE_ENUM.ADMIN,
           VITE_APP_SITE_VERSION: "0.0.0"
         }
@@ -39,6 +49,9 @@ export function useEnv() {
         return {
           VITE_APP_TITLE: "Quasar Core",
           VITE_APP_BASE_API: "https://api-stagingsys.gsiwl.com",
+          VITE_APP_BASE_API_PATH: "/v1/system",
+          VITE_IS_MOCK: VITE_IS_MOCK,
+          VITE_APP_MOCK_BASE_API_PATH,
           VITE_APP_MODE: ENV_MODE_ENUM.ADMIN,
           VITE_APP_SITE_VERSION: "0.0.0"
         }

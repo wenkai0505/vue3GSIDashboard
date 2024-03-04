@@ -51,7 +51,7 @@ export const getMonitoringSettingList = async (params: Request.GetMonitoringSett
 
   const fakeRes: Response.BaseResponse<Response.GetMonitoringSettingList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -120,7 +120,7 @@ export const getNotificationRecordList = async (params: Request.GetNotificationR
 
   const fakeRes: Response.BaseResponse<Response.GetNotificationRecordList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,

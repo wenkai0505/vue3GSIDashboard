@@ -18,7 +18,7 @@ export const getPromotionList = async (params: Request.GetPromotionList) => {
 
   const fakeRes: Response.BaseResponse<Response.GetPromotionList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -66,7 +66,7 @@ export const getPromotionReviewList = async (params: Request.GetPromotionList) =
 
   const fakeRes: Response.BaseResponse<Response.GetPromotionReviewList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -116,7 +116,7 @@ export const getPromotionDetail = async (params: Request.GetMemberDetail) => {
 
   const fakeRes: Response.BaseResponse<Response.generalPromotionListItem> = {
     code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    message: selectItem.length ? "" : "member not exist",
+    msg: selectItem.length ? "" : "member not exist",
     data: selectItem.length ? selectItem[0] : undefined
   }
 

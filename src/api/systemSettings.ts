@@ -26,7 +26,7 @@ export const getIpWhiteList = async (params: Request.GetIpWhiteList) => {
 
   const fakeRes: Response.BaseResponse<Response.GetIpWhiteList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: []
   }
 
@@ -52,7 +52,7 @@ export const getNoteSettingList = async (params: Request.GetNoteSettingList) => 
 
   const fakeRes: Response.BaseResponse<Response.GetNoteSettingList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: []
   }
 

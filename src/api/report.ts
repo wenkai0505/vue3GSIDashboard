@@ -60,7 +60,7 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
 
   const fakeRes: Response.BaseResponse<Response.GetCashReportList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -233,7 +233,7 @@ export const getCashReportDetail = async (params: Request.GetCashReportList) => 
 
   const fakeRes: Response.BaseResponse<Response.GetCashDetailList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -260,7 +260,7 @@ export const getCashReportDetail = async (params: Request.GetCashReportList) => 
       total_entry_exit: fakeList[0].total_amount
     }
     const { genTimeFormat } = useCommon()
-    fakeRes.message = genTimeFormat(fakeList[0].date, "yyyy-MM-dd") as string
+    fakeRes.msg = genTimeFormat(fakeList[0].date, "yyyy-MM-dd") as string
   }
 
   return await fakeRes
@@ -350,7 +350,7 @@ export const getDepositReportList = async (params: Request.GetDepositReportList)
 
   const fakeRes: Response.BaseResponse<Response.GetDepositReportList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -419,7 +419,7 @@ export const getWithdrawalReportList = async (params: Request.GetWithdrawalRepor
 
   const fakeRes: Response.BaseResponse<Response.GetWithdrawalReportList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -476,7 +476,7 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
 
   const fakeRes: Response.BaseResponse<Response.GetProductBetReportList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -609,7 +609,7 @@ export const getProductBetReportDetail = async (params: Request.GetProductBetRep
 
   const fakeRes: Response.BaseResponse<Response.GetProductBetReportDetail> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -671,7 +671,7 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
 
   const fakeRes: Response.BaseResponse<Response.GetBetReportList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -802,7 +802,7 @@ export const getBetReportDetail = async (params: Request.GetBetReportList) => {
 
   const fakeRes: Response.BaseResponse<Response.GetProductBetReportDetail> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -896,7 +896,7 @@ export const GetMasterAgentBetReportList = async (params: Request.MasterAgentBet
 
   const fakeRes: Response.BaseResponse<Response.GetMasterAgentBetReportList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -975,7 +975,7 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
 
   const fakeRes: Response.BaseResponse<Response.GetBetRecordList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -1054,7 +1054,7 @@ export const getAgentBetReportList = async (params: Request.GetAgentBetReportLis
 
   const fakeRes: Response.BaseResponse<Response.GetBetRecordList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -1118,7 +1118,7 @@ export const getUserReportList = async (params: Request.GetUserReportList) => {
 
   const fakeRes: Response.BaseResponse<Response.GetUserReportList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -1167,7 +1167,7 @@ export const getDayReportList = async (params: Request.GetDayReportList) => {
 
   const fakeRes: Response.BaseResponse<Response.GetDayReportList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -1230,7 +1230,7 @@ export const getAccountFlowList = async (params: Request.GetAccountFlowList) => 
 
   const fakeRes: Response.BaseResponse<Response.GetAccountFlowList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -1255,7 +1255,7 @@ export const getDayReportDateDetail = async (params: Request.GetDayReportDetail)
 
   const fakeRes: Response.BaseResponse<Response.GetDayReportDateDetailList> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -1280,7 +1280,7 @@ export const getDayReportRegistDetail = async (params: Request.GetDayReportDetai
 
   const fakeRes: Response.BaseResponse<Response.GetDayReportRegistDetailList> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
