@@ -81,7 +81,7 @@ module.exports = configure(function (ctx) {
       env: {
         VITE_MODE: process.env.VITE_MODE,
         VITE_IS_MOCK: isMock,
-        VITE_APP_MOCK_BASE_API_PATH: "localhost:3999/mock_api"
+        VITE_APP_MOCK_BASE_API_PATH: "18.136.136.118/mock_api"
       },
       // rawDefine: {}
       // ignorePublicFolder: true,
