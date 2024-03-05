@@ -16,7 +16,7 @@ export const getAdminAccount = async (params: Request.GetAdminAccount) => {
 
   const fakeRes: Response.BaseResponse<Response.GetAdminAccount> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -94,7 +94,7 @@ export const getUserActionLog = async (params: Request.GetUserActionLog) => {
 
   const fakeRes: Response.BaseResponse<Response.GetUserActionLog> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -124,7 +124,7 @@ export const getAccountDetail = async (params: Request.GetAdminAccountDetail) =>
 
   const fakeRes: Response.BaseResponse<Response.GetAdminAccountDetail> = {
     code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    message: selectItem.length ? "" : "member not exist",
+    msg: selectItem.length ? "" : "member not exist",
     data: selectItem.length ? selectItem[0] : undefined
   }
 

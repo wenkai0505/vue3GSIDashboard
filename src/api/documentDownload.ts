@@ -88,7 +88,7 @@ export const getdocumentDownloadList = async (params: Request.GetdocumentDownloa
 
   const fakeRes: Response.BaseResponse<Response.GetdocumentDownloadList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,

@@ -15,7 +15,7 @@ export const getAgentMemberCommissionSetting = async (params: Request.GetAgentMe
 
   const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionSetting> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -45,7 +45,7 @@ export const getAgentMemberCommissionSettingDetail = async (params: Request.GetM
 
   const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionSettingDetail> = {
     code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    message: selectItem.length ? "" : "member not exist",
+    msg: selectItem.length ? "" : "member not exist",
     data: selectItem.length ? selectItem : undefined
   }
 
@@ -62,7 +62,7 @@ export const getAgentMemberCommissionReview = async (params: Request.GetAgentMem
 
   const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReview> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -91,7 +91,7 @@ export const getAgentMemberCommissionReviewDetail = async (params: Request.GetAg
 
   const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReviewDetail> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: []
   }
 
@@ -105,7 +105,7 @@ export const getAgentRelationshipSetting = async (params: Request.GetAgentRelati
   let fakeList = fakeData.AgentRelationshipSettingList
   const fakeRes: Response.BaseResponse<Response.GetAgentRelationshipChainSetting> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -135,7 +135,7 @@ export const getAgentRelationshipSettingDetail = async (params: Request.GetAgent
 
   const fakeRes: Response.BaseResponse<Response.GetAgentRelationshipChainSettingDetail> = {
     code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    message: selectItem.length ? "" : "member not exist",
+    msg: selectItem.length ? "" : "member not exist",
     data: selectItem.length ? selectItem : undefined
   }
 
@@ -147,7 +147,7 @@ export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMem
 
   const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReport> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     total: {
       total_MYR: 16666,
@@ -171,7 +171,7 @@ export const GetAgentMemberCommissionReportDetail = async (params: Request.GetAg
 
   const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReportDetail> = {
     code: ERROR_CODE.Enums.Success,
-    message: "",
+    msg: "",
     data: [],
     total: {
       total_MYR: 16666,

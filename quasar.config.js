@@ -12,6 +12,8 @@ const { configure } = require("quasar/wrappers")
 const path = require("path")
 
 module.exports = configure(function (ctx) {
+  const isMock = process.env.MOCK_MODE === "true"
+
   return {
     eslint: {
       // fix: true,
@@ -77,7 +79,9 @@ module.exports = configure(function (ctx) {
       // publicPath: '/',
       // analyze: true,
       env: {
-        VITE_MODE: process.env.VITE_MODE
+        VITE_MODE: process.env.VITE_MODE,
+        VITE_IS_MOCK: isMock,
+        VITE_APP_MOCK_BASE_API_PATH: "18.136.136.118/mock_api"
       },
       // rawDefine: {}
       // ignorePublicFolder: true,

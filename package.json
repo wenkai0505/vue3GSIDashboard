@@ -10,6 +10,7 @@
     "format": "prettier --write \"**/*.{js,ts,vue,scss,html,md,json}\" --ignore-path .gitignore",
     "test": "echo \"No test specified\" && exit 0",
     "dev": "quasar dev",
+    "dev:mock": "cross-env MOCK_MODE=true quasar dev",
     "lint:eslint": "eslint src/**/*.{ts,js,vue} --max-warnings=0",
     "ts-check": "vue-tsc --noEmit --skipLibCheck > ts-check-error.txt",
     "build:testing": "quasar build",

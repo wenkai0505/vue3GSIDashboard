@@ -53,7 +53,7 @@ export const getAnnouncementList = async (params: Request.GetAnnouncementList) =
 
   const fakeRes: Response.BaseResponse<Response.GetAnnouncementList> = {
     code: 0,
-    message: "",
+    msg: "",
     data: [],
     pagination: {
       size: perPage,
@@ -126,7 +126,7 @@ export const getAnnouncementDetail = async (params: Request.GetAnnouncementList)
 
   const fakeRes: Response.BaseResponse<Response.GetAnnouncementList> = {
     code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    message: selectItem.length ? "" : "member not exist",
+    msg: selectItem.length ? "" : "member not exist",
     data: selectItem.length ? selectItem[0] : undefined
   }
 
