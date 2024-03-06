@@ -32,7 +32,7 @@ export type IQueryConfig = {
   useGeneralAgentAccount?: boolean
 
   /** 是否啟用「狀態」 */
-  useStatus?: boolean
+  useEnableStatus?: boolean
 
   /** 是否啟用「存款方式」 */
   useDepositStatus?: boolean
@@ -146,7 +146,7 @@ export type IQueryConfig = {
   useTransactionNumber?: boolean
 
   /** 是否啟用「站點營運」 */
-  useSiteOperation?: boolean
+  useSiteOperationType?: boolean
 
   /** 是否啟用「代理名稱」 */
   useAgentName?: boolean

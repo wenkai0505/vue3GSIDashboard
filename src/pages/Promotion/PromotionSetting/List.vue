@@ -92,7 +92,7 @@
     useEventName: true,
     useEventType: true,
     useCurrency: true,
-    useStatus: true,
+    useEnableStatus: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "query_params.event_time"
   })

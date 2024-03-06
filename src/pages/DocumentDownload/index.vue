@@ -138,7 +138,7 @@
     useDocumentType: true,
     useDisplayObjectType: true,
     useKeyword: true,
-    useStatus: true,
+    useEnableStatus: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "query_params.date_time_range"
   })

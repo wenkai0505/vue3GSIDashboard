@@ -116,7 +116,7 @@
     useCommissionName: true,
     useCurrency: true,
     useRewardType: true,
-    useStatus: true,
+    useEnableStatus: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "query_params.date_time_range"
   })

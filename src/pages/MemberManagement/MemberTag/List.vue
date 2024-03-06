@@ -96,7 +96,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useMemberTagType: true,
-    useStatus: true,
+    useEnableStatus: true,
     useName: true
   })
 

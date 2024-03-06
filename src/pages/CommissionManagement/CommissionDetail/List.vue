@@ -80,7 +80,7 @@
     useDatePicker: true,
     useDateType: true,
     useMemberAccount: true,
-    useStatus: true,
+    useEnableStatus: true,
     useProductType: true,
     useRewardType: true
   })

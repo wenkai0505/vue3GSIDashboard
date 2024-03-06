@@ -875,15 +875,25 @@ export type GetMemberBettingReport = memberBettingReportItem[]
 
 export type agencyManagementListItem = {
   id: number
-  agent_ID: string
-  agent_account: string
-  agent_name: string
-  contact_person: string
-  created_on: number
-  frontend_URL: string
-  site_operation: number
-  enable_or_disable: number
-  verify_binding: number
+  agent_code: string
+  parent_id: number
+  display_name: string
+  password: string
+  confirm_password: string
+  layer_id: number
+  title: string
+  contact: string
+  mobile: string
+  email: string
+  remark: string
+  enabled: boolean
+  is_ban: boolean
+  is_running: boolean
+  isbinding: boolean
+  created_at: string
+  user_id: number
+  currency_ids: []
+  productTag: []
 }
 
 export type GetAgencyManagementList = agencyManagementListItem[]

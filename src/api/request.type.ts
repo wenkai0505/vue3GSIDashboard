@@ -7,8 +7,8 @@ export type BaseRequest = {
 
 export type GetMemberList = BaseRequest & {
   member_account?: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetMemberLevelSettings = BaseRequest & {
@@ -303,13 +303,15 @@ export type GetProductMaintenSetting = BaseRequest & {
 }
 
 export type GetGeneralAgencyManagementList = BaseRequest & {
-  id: number
-  master_agent_ID: string
-  master_agent_account: string
-  master_agent_name: string
-  contact: string
-  created_on: number
-  active: number
+  id?: number
+  display_name?: string
+  enabled?: boolean
+  is_ban?: boolean
+  title?: string
+  mobile?: string
+  email?: string
+  offset: number
+  size: number
 }
 
 export type GetAgencyOperationsManagementList = BaseRequest & {

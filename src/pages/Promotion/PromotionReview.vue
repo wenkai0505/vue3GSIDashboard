@@ -110,7 +110,7 @@
     useEventType: true,
     useCurrency: true,
     useDistributionStatus: true,
-    useStatus: true,
+    useEnableStatus: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "query_params.query_scope"
   })
