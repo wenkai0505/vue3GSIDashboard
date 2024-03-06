@@ -89,7 +89,7 @@
     useFundMethod: true,
     useCurrency: true,
     useService: true,
-    useStatus: true
+    useEnableStatus: true
   })
 
   let { search, tableData, totalSize, tableTotal } = useSearch(getCashFlowManagementList)

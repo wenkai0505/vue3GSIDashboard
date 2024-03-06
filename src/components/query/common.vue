@@ -8,8 +8,8 @@
               <div v-if="selectFields.includes(getComponentName(config))" :class="initialEveryColumnClass">
                 <dynamicComponent
                   :componentName="getComponentName(config)"
-                  :name="camelToSnake(config.substring(3))"
-                  v-model="queryForm[camelToSnake(config.substring(3))]"
+                  :name="configToNameMap[config]"
+                  v-model="queryForm[configToNameMap[config]]"
                 />
               </div>
               <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper">
@@ -31,8 +31,8 @@
               </div>
               <div v-else-if="resetFields.includes(config)" :key="config" :class="initialEveryColumnClass">
                 <queryInput
-                  v-model.trim="queryForm[camelToSnake(config.substring(3))]"
-                  :name="camelToSnake(config.substring(3))"
+                  v-model.trim="queryForm[configToNameMap[config]]"
+                  :name="configToNameMap[config]"
                   type="text"
                   class="queryInput"
                   borderless
@@ -340,7 +340,7 @@
     "useMemberAccount",
     "useIp",
     "useGeneralAgentAccount",
-    "useStatus",
+    "useEnableStatus",
     "useDepositStatus",
     "useWithdrawStatus",
     "useMemberFrozenStatus",
@@ -378,7 +378,7 @@
     "useMonitoringType",
     "useAccountFlowType",
     "useTransactionNumber",
-    "useSiteOperation",
+    "useSiteOperationType",
     "useAgentName",
     "usePayerName",
     "useFundMethod",
@@ -399,7 +399,70 @@
     "useDisplayObjectType",
     "useTradingActionType"
   ]
-
+  // 映射配置和相應的name值
+  const configToNameMap: { [key: string]: string } = {
+    useMemberAccount: "memberAccount",
+    useIp: "ip",
+    useGeneralAgentAccount: "display_name",
+    useEnableStatus: "enabled",
+    useDepositStatus: "depositStatus",
+    useWithdrawStatus: "withdrawStatus",
+    useMemberFrozenStatus: "memberFrozenStatus",
+    useRecommender: "recommender",
+    useMemberTag: "memberTag",
+    useMemberTagType: "memberTagType",
+    useEmail: "email",
+    useMemberLevel: "memberLevel",
+    useDepositNumber: "depositNumber",
+    useWithdrawNumber: "withdrawNumber",
+    useCurrency: "currency",
+    useProduct: "product",
+    useProductType: "productType",
+    useDateType: "dateType",
+    useQuotaType: "quotaType",
+    useOrderNumber: "orderNumber",
+    useQuotaModifyReason: "quotaModifyReason",
+    useName: "name",
+    usePhone: "mobile",
+    usePermissionLevel: "permissionLevel",
+    usePageLog: "pageLog",
+    useKeyword: "keyword",
+    useAccountStatus: "is_ban",
+    useMasterAgentName: "title",
+    useGeneralAgent: "generalAgent",
+    useAgent: "agent",
+    useFrontendStatus: "frontendStatus",
+    useAgentStatus: "agentStatus",
+    useGameName: "gameName",
+    useEventName: "eventName",
+    useEventType: "eventType",
+    useDistributionStatus: "distributionStatus",
+    useCommissionGroup: "commissionGroup",
+    useRewardType: "rewardType",
+    useMonitoringType: "monitoringType",
+    useAccountFlowType: "accountFlowType",
+    useTransactionNumber: "transactionNumber",
+    useSiteOperationType: "siteOperation",
+    useAgentName: "agentName",
+    usePayerName: "payerName",
+    useFundMethod: "fundMethod",
+    useService: "service",
+    useAgentAccount: "agentAccount",
+    useCommissionName: "commissionName",
+    usePaymentType: "paymentType",
+    useSaveStatus: "saveStatus",
+    useFirstDeposit: "firstDeposit",
+    useTierWhenDepositing: "tierWhenDepositing",
+    usePayer: "payer",
+    useOperator: "operator",
+    useWithdrawalNumber: "withdrawalNumber",
+    useTierWhenWithdrawal: "tierWhenWithdrawal",
+    useBetNumber: "betNumber",
+    useAnnouncementType: "announcementType",
+    useDocumentType: "documentType",
+    useDisplayObjectType: "displayObjectType",
+    useTradingActionType: "tradingActionType"
+  }
   function onReset() {
     const nowDate = genTimeFormat(new Date(), "yyyy/MM/dd")
     const resetValues: Record<string, string | undefined> = {

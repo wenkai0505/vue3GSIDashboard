@@ -93,7 +93,7 @@
     useCommissionGroup: true,
     useCurrency: true,
     useRewardType: true,
-    useStatus: true,
+    useEnableStatus: true,
     useDatePicker: true
   })
 

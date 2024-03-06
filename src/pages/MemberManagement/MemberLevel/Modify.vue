@@ -287,7 +287,7 @@
     useRecommender: true,
     useMemberLevel: true,
     useMemberTag: true,
-    useStatus: true,
+    useEnableStatus: true,
     everyColumnsClass: "col-12 col-sm-6 col-md-6 col-lg-2"
   })
 

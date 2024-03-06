@@ -91,7 +91,7 @@
     useCurrency: true,
     useDatePicker: true,
     useMemberAccount: true,
-    useStatus: true,
+    useEnableStatus: true,
     useRewardType: true,
     useReset: true
   })

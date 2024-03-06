@@ -160,7 +160,7 @@
     useCurrency: true,
     useService: true,
     useAgentAccount: true,
-    useStatus: true
+    useEnableStatus: true
   })
 
   let { search, tableData, totalSize } = useSearch(getCashFlowList)

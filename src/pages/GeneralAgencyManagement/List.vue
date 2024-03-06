@@ -79,7 +79,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useGeneralAgentAccount: true,
-    useStatus: true,
+    useEnableStatus: true,
     useAccountStatus: true,
     useMasterAgentName: true,
     usePhone: true,

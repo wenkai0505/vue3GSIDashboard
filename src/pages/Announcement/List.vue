@@ -94,7 +94,7 @@
     useAnnouncementType: true,
     useDisplayObjectType: true,
     useKeyword: true,
-    useStatus: true,
+    useEnableStatus: true,
     useDatePicker: true
   })
 

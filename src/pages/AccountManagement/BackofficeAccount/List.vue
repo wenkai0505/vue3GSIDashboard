@@ -138,7 +138,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useMemberAccount: true,
-    useStatus: true,
+    useEnableStatus: true,
     useMemberFrozenStatus: true,
     usePermissionLevel: true,
     useName: true,

@@ -18,7 +18,7 @@ export function useEnv() {
         return {
           VITE_APP_TITLE: "Quasar Core",
           VITE_APP_BASE_API: "https://api-stagingsys.gsiwl.com",
-          VITE_APP_BASE_API_PATH: "/v1/system",
+          VITE_APP_BASE_API_PATH: "/v1/agent",
           VITE_IS_MOCK: VITE_IS_MOCK,
           VITE_APP_MOCK_BASE_API_PATH,
           VITE_APP_MODE: ENV_MODE_ENUM.AGENT,
@@ -28,7 +28,7 @@ export function useEnv() {
         return {
           VITE_APP_TITLE: "Quasar Core",
           VITE_APP_BASE_API: "https://api-stagingsys.gsiwl.com",
-          VITE_APP_BASE_API_PATH: "/v1/system",
+          VITE_APP_BASE_API_PATH: "/v1/master",
           VITE_IS_MOCK: VITE_IS_MOCK,
           VITE_APP_MOCK_BASE_API_PATH,
           VITE_APP_MODE: ENV_MODE_ENUM.GENERAL_AGENT,

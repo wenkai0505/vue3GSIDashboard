@@ -111,7 +111,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useMemberAccount: true,
-    useStatus: true,
+    useEnableStatus: true,
     useMemberFrozenStatus: true,
     useRecommender: true,
     useMemberTag: true,
