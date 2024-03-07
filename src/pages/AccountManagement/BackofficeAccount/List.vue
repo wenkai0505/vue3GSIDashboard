@@ -139,7 +139,7 @@
     usePagination: true,
     useMemberAccount: true,
     useEnableStatus: true,
-    useMemberFrozenStatus: true,
+    useFrozenStatus: true,
     usePermissionLevel: true,
     useName: true,
     usePhone: true,

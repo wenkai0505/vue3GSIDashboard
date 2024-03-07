@@ -117,9 +117,9 @@
               />
             </div>
             <div class="col-4">
-              <span style="display: block">{{ $t("table_header.status") }}</span>
+              <span style="display: block">{{ $t("table_header.two_factor_auth") }}</span>
               <q-btn-toggle
-                v-model="form.isbinding"
+                v-model="form.unbind_2fa"
                 toggle-color="main-color"
                 map-options
                 :options="[
@@ -146,11 +146,20 @@
           <q-separator />
         </q-card-section>
         <q-card-section class="q-pb-xs">
-          <CurrencyTags />
+          <!-- 可開幣別 -->
+          <SelectAllOptionGroup
+            :parent-value="form.currency_ids"
+            :group-options="currencyTags"
+            :select-all-label="$t('btn.select_all')"
+            :title="$t('common.available_currencies')"
+            @update:parentValue="handelCurrencyTags"
+          />
         </q-card-section>
+
         <q-card-section>
           <q-separator />
         </q-card-section>
+
         <q-card-section class="q-pb-xs">
           <SelectAllOptionGroup
             :parent-value="form.productTag"
@@ -180,10 +189,9 @@
 
   import { useSearch } from "@/hook/useSearch"
 
-  import { GetAgencyManagementDetail } from "@/api/agencyManagement"
+  import { GetAgencyManagementDetail, UpdateAgencyManagementDetail } from "@/api/agencyManagement"
 
   import type { agencyManagementListItem } from "@/api/response.type"
-  import CurrencyTags from "@/pages/Promotion/PromotionSetting/component/CurrencyTags.vue"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
 
   const route = useRoute()
@@ -206,7 +214,7 @@
     enabled: true,
     is_ban: true,
     is_running: true,
-    isbinding: true,
+    unbind_2fa: true,
     created_at: "",
     user_id: 0,
     currency_ids: [],
@@ -225,6 +233,28 @@
     { label: "CQ9", value: 5 }
   ])
 
+  const currencyValues: { [key: string]: number } = {
+    PHP: 1,
+    KVND: 2,
+    SGD: 3,
+    MYR: 4,
+    CNY: 5,
+    THB: 6,
+    USD: 7,
+    KRW: 8,
+    HKD: 9,
+    IDR: 10
+  }
+  const currencyTags = computed(() =>
+    Object.keys(currencyValues).map((key) => {
+      const label = key
+      const value = currencyValues[key]
+      return { label, value }
+    })
+  )
+  const handelCurrencyTags = (value: string[]) => {
+    form.currency_ids = value
+  }
   const { search, spinShow, isSuccess, tableData } = useSearch(GetAgencyManagementDetail)
 
   onMounted(() => {
@@ -233,9 +263,9 @@
     Promise.all([search({ id: parseInt(id) })])
       .then(() => {
         // 查無資料則踢回上一頁
-        /*if (!isSuccess.value) {
+        if (!isSuccess.value) {
           goBack()
-        }*/
+        }
 
         form.agent_code = tableData.value.agent_code
         form.parent_id = tableData.value.parent_id
@@ -253,12 +283,12 @@
         form.user_id = tableData.value.user_id
         form.currency_ids = tableData.value.currency_ids
         form.is_ban = tableData.value.is_ban
-        form.isbinding = tableData.value.isbinding
+        form.unbind_2fa = tableData.value.unbind_2fa
         form.productTag = tableData.value.productTag
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
-        //goBack()
+        goBack()
       })
   })
   const handelproductTag = (value: []) => {
@@ -271,19 +301,42 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
-  function onSubmit() {
-    isLoading.value = true
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
 
-    setTimeout(() => {
+  const onSubmit = async () => {
+    isLoading.value = true
+    const id = route.params.id as string
+    const sendData = {
+      id: parseInt(id),
+      password: form.password,
+      title: form.title,
+      contact: form.contact,
+      mobile: form.mobile,
+      email: form.email,
+      remark: form.remark,
+      enabled: form.enabled,
+      is_ban: form.is_ban,
+      unbind_2fa: form.unbind_2fa,
+      currency_ids: form.currency_ids
+    }
+    const res = await UpdateAgencyManagementDetail(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
       router.push({ name: "AgencyOperationManagementList" })
       isLoading.value = false
-    }, 500)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+      isLoading.value = false
+    }
   }
 </script>
 

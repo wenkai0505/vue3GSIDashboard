@@ -12,11 +12,16 @@
 <script lang="ts" setup>
   import { useStepper } from "@/hook/useStepper"
   import GameTags from "@/pages/AgencyManagement/AgencyOperationManagement/component/GameTags.vue"
+  import { reactive, defineEmits } from "vue"
+
+  const emits = defineEmits(["step3Submit"])
 
   const { nextPrevStep } = useStepper()
+  const form = reactive({ gameTags: [] })
 
   function onSubmit() {
+    emits("step3Submit", form)
+
     // 檢查欄位規則，不符合則return掉
-    nextPrevStep(true)
   }
 </script>

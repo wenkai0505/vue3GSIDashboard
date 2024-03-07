@@ -89,6 +89,7 @@
   import { useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
   import { useImage } from "@/hook/useImage"
+  import { login, LoginData } from "@/api/login"
 
   const { genTimeFormat } = useCommon()
 
@@ -143,20 +144,28 @@
       })
     }
 
-    loading.value = true
-    sessionStorage.setItem("token", "asd")
-    sessionStorage.setItem("account", formData.account)
-    loading.value = false
+    const sendData: LoginData = {
+      username: formData.account,
+      password: formData.password,
+      agent_code: formData.recaptcha
+    }
 
-    router.push({ name: "Home" })
-    // 登入後帶入的使用者基本資料, 先塞假資料
-    // updatedUserInfo({
-    //   username: '代理帳號',
-    //   account: 'Blues',
-    //   token: '',
-    //   userId: 12,
-    //   menuList: []
-    // })
+    loading.value = true
+
+    const res = await login(sendData)
+    if (res.code === 0) {
+      sessionStorage.setItem("publicToken", res.data.accessToken)
+      sessionStorage.setItem("account", formData.account)
+      router.push({ name: "Home" })
+    } else {
+      $q.notify({
+        color: "red-5",
+        textColor: "white",
+        icon: "warning",
+        message: res.msg,
+        position: "top"
+      })
+    }
   }
 
   const onReset = () => {
