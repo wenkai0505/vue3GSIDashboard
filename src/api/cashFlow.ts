@@ -3,7 +3,7 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { CURRENCY_TYPE } from "@/utils/constants"
 export const getCashFlowList = async (params: Request.GetCashFlowList) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetCashFlowList = [
     {
@@ -33,19 +33,18 @@ export const getCashFlowList = async (params: Request.GetCashFlowList) => {
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
+    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
   }
-
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList.slice(startCount, endCount)
@@ -54,7 +53,7 @@ export const getCashFlowList = async (params: Request.GetCashFlowList) => {
 }
 
 export const getSingleCashFlowList = async (params: Request.GetSingleCashFlowList) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetSingleCashFlowList = [
     {
@@ -93,7 +92,7 @@ export const getSingleCashFlowList = async (params: Request.GetSingleCashFlowLis
 }
 
 export const getCashFlowManagementList = async (params: Request.GetCashFlowList) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetCashFlowManagementList = [
     {
@@ -153,17 +152,17 @@ export const getCashFlowManagementList = async (params: Request.GetCashFlowList)
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
+    fakeList = fakeList.filter((item) => item.id.includes(member_account))
   }
 
   fakeRes.pagination!.total = fakeList.length

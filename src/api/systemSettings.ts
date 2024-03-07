@@ -3,7 +3,7 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { STATUS } from "@/utils/constants"
 export const getIpWhiteList = async (params: Request.GetIpWhiteList) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetIpWhiteList = [
     {
@@ -35,7 +35,7 @@ export const getIpWhiteList = async (params: Request.GetIpWhiteList) => {
 }
 
 export const getNoteSettingList = async (params: Request.GetNoteSettingList) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetNoteSettingList = [
     {

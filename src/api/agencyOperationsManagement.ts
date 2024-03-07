@@ -6,7 +6,7 @@ export const getAgencyOperationsManagement = async (params: Request.GetAgencyOpe
   console.log("get member list payload:")
   console.log(params)
 
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetAgencyOperationsManagementList = [
     {
@@ -46,14 +46,14 @@ export const getAgencyOperationsManagement = async (params: Request.GetAgencyOpe
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (id) {
     fakeList = fakeList.filter((item) => item.id.includes(id))

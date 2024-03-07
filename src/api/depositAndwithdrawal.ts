@@ -6,7 +6,7 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
   console.log("get member list payload:")
   console.log(params)
 
-  const { member_account, page, perPage } = params
+  const { member_account, offset, size } = params
 
   let fakeList: Response.GetDepositAndWithdrawalList = [
     {
@@ -280,14 +280,14 @@ export const getDepositAndWithdrawalList = async (params: Request.GetDepositAndW
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (member_account) {
     fakeList = fakeList.filter((item) => item.account.includes(member_account))

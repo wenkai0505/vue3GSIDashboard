@@ -4,7 +4,7 @@ import type * as Response from "@/api/response.type"
 import { ANNOUNCEMENT_TYPE, ANNOUNCEMENT_OBJECT, ERROR_CODE } from "@/utils/constants"
 
 export const getAnnouncementList = async (params: Request.GetAnnouncementList) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetAnnouncementList = [
     {
@@ -56,14 +56,14 @@ export const getAnnouncementList = async (params: Request.GetAnnouncementList) =
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (id) {
     fakeList = fakeList.filter((item) => item.id.includes(id))
