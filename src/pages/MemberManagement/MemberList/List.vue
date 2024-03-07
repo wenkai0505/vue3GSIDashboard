@@ -112,7 +112,7 @@
     usePagination: true,
     useMemberAccount: true,
     useEnableStatus: true,
-    useMemberFrozenStatus: true,
+    useFrozenStatus: true,
     useRecommender: true,
     useMemberTag: true,
     useEmail: true

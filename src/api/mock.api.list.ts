@@ -6,5 +6,8 @@ export default [
   "getGeneralAgencyManagementList",
   "updateAgencyManagementStatue",
   "updateAgencyManagementSiteOperation",
-  "getAgencyManagementDetail"
+  "getAgencyManagementDetail",
+  "updateAgencyManagementDetail",
+  "addAgencyManagement",
+  "getProductBetReportList"
 ] as string[]

@@ -27,7 +27,7 @@ export function useEnv() {
       case ENV_MODE_ENUM.GENERAL_AGENT:
         return {
           VITE_APP_TITLE: "Quasar Core",
-          VITE_APP_BASE_API: "https://api-stagingsys.gsiwl.com",
+          VITE_APP_BASE_API: "https://api-stagingagent.gsiwl.com",
           VITE_APP_BASE_API_PATH: "/v1/master",
           VITE_IS_MOCK: VITE_IS_MOCK,
           VITE_APP_MOCK_BASE_API_PATH,

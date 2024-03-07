@@ -26,14 +26,14 @@
               <q-td key="currency" :props="props">
                 {{ props.row.currency }}
               </q-td>
-              <q-td key="deposit_amount" :props="props">
-                {{ props.row.deposit_amount }}
+              <q-td key="deposit" :props="props">
+                {{ props.row.deposit }}
               </q-td>
-              <q-td key="withdrawal_amount" :props="props">
-                {{ props.row.withdrawal_amount }}
+              <q-td key="withdraw" :props="props">
+                {{ props.row.withdraw }}
               </q-td>
-              <q-td key="total_amount" :props="props">
-                {{ props.row.total_amount }}
+              <q-td key="profit" :props="props">
+                {{ props.row.profit }}
               </q-td>
             </q-tr>
           </template>
@@ -102,31 +102,31 @@
       align: "center"
     },
     {
-      name: "deposit_amount",
+      name: "deposit",
       label: t("table_header.deposit_amount"),
-      field: "deposit_amount",
+      field: "deposit",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_deposit"
+      totalColumn: "deposit"
     },
     {
-      name: "withdrawal_amount",
+      name: "withdraw",
       label: t("table_header.withdrawal_amount"),
-      field: "withdrawal_amount",
+      field: "withdraw",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_withdrawal_amount"
+      totalColumn: "withdraw"
     },
     {
-      name: "total_amount",
+      name: "profit",
       label: t("table_header.total_amount"),
-      field: "total_amount",
+      field: "profit",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_entry_exit"
+      totalColumn: "profit"
     }
   ])
 

@@ -8,13 +8,13 @@
         :step-tips-i18n-key="stepTipsI18nKey"
       >
         <template #step1>
-          <Step1Comp />
+          <Step1Comp @step1-submit="step1Submit" />
         </template>
         <template v-slot="step2">
-          <Step2Comp />
+          <Step2Comp @step2-submit="step2Submit" />
         </template>
         <template #step3>
-          <Step3Comp />
+          <Step3Comp @step3-submit="step3Submit" />
         </template>
         <template #step4>
           <DoneComp :success-func="SuccessFunc" />
@@ -26,7 +26,7 @@
 
 <script lang="ts" setup>
   import { useRouter } from "vue-router"
-  import { onMounted, computed } from "vue"
+  import { onMounted, computed, ref } from "vue"
   import { usePromotionStore } from "@/stores"
   import { EVENT_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
@@ -35,8 +35,45 @@
   import Step2Comp from "./Step2.vue"
   import Step3Comp from "./Step3.vue"
   import DoneComp from "@/components/stepper/Done.vue"
+  import { AddAgencyManagement } from "@/api/agencyManagement"
+  import { useQuasar } from "quasar"
+  import { useI18n } from "vue-i18n"
+  import { useStepper } from "@/hook/useStepper"
+
   const router = useRouter()
   const store = usePromotionStore()
+  const $q = useQuasar()
+  const { t } = useI18n()
+  const formData = ref({})
+  const { nextPrevStep } = useStepper()
+  // 接收從 Step1Comp 提交的表單數據，並將其存儲到父組件的 formData 中
+  const step1Submit = (data: any) => {
+    formData.value = data
+  }
+
+  const step2Submit = (data: any) => {
+    formData.value = { ...formData.value, ...data }
+  }
+
+  const step3Submit = async (data: any) => {
+    const res = await AddAgencyManagement(formData.value)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 300
+      })
+      nextPrevStep(true)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
 
   // computed 區分event type
   // 步驟標頭
@@ -67,7 +104,7 @@
   })
 
   onMounted(() => {
-    store.initAddPormotionItem()
+    //store.initAddPormotionItem()
   })
 
   function SuccessFunc() {

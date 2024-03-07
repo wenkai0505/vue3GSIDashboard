@@ -889,7 +889,7 @@ export type agencyManagementListItem = {
   enabled: boolean
   is_ban: boolean
   is_running: boolean
-  isbinding: boolean
+  unbind_2fa: boolean
   created_at: string
   user_id: number
   currency_ids: []
@@ -1043,17 +1043,17 @@ export type GetAgentMemberCommissionReportDetail = AgentMemberCommissionReportDe
 
 export type AgencyManagementAddInfoItem = {
   id: number
-  agent_id: string
-  agency_account_number: string
+  agent_code: string
+  display_name: string
   password: string
-  agent_name: string
-  contact_person: string
-  phone: string
+  title: string
+  contact: string
+  mobile: string
   email: string
   remark: string
-  enable_or_disable: number
-  verify_binding: number
-  status: number
+  enabled: number
+  is_ban: number
+  unbind_2fa: number
 }
 
 export type GetAgencyManagementAddInfo = AgencyManagementAddInfoItem[]

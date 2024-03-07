@@ -41,3 +41,14 @@ export const GetAgencyManagementDetail = (params: statueData) =>
       needToken: true
     }
   )
+export const UpdateAgencyManagementDetail = (params: Request.GetAgencyManagementList) =>
+  put<Response.GetGeneralAgencyManagementList>("/agent/" + params.id, params, {
+    name: "updateAgencyManagementDetail",
+    needToken: true
+  })
+
+export const AddAgencyManagement = (params: statueData) =>
+  post<Response.GetGeneralAgencyManagementList>("/agent/create", params, {
+    name: "addAgencyManagement",
+    needToken: true
+  })

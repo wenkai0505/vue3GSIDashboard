@@ -5,7 +5,6 @@
       :parent-value="form.currency"
       :group-options="currencyTags"
       @update:parentValue="handelCurrencyTags"
-      :selectAllLabel="'All'"
       :title="$t('common.available_currencies')"
       :itemButtonStyle="itemButtonStyle"
       :hideSelectAll="hideSelectAll"
@@ -15,7 +14,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed } from "vue"
+  import { computed, defineEmits } from "vue"
   import { usePromotionStore } from "@/stores"
   import { storeToRefs } from "pinia"
   import { EVENT_TYPE } from "@/utils/constants"
@@ -39,22 +38,36 @@
       default: false
     }
   })
+  const emits = defineEmits(["currencyValue"])
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
 
   type currencyKeys = keyof CurrencyAmount<undefined>
-  const currencyList: currencyKeys[] = ["PHP", "KVND", "SGD", "MYR", "CNY", "THB", "USD", "KRW", "HKD", "IDR"]
+  const currencyValues: { [key: string]: number } = {
+    PHP: 1,
+    KVND: 2,
+    SGD: 3,
+    MYR: 4,
+    CNY: 5,
+    THB: 6,
+    USD: 7,
+    KRW: 8,
+    HKD: 9,
+    IDR: 10
+  }
+
   const currencyTags = computed(() =>
-    currencyList.map((e) => {
-      const label = e
-      const value = e
+    Object.keys(currencyValues).map((key) => {
+      const label = key
+      const value = currencyValues[key]
       return { label, value }
     })
   )
 
   const handelCurrencyTags = (value: string[]) => {
     form.value.currency = value
+    emits("currencyValue", form.value.currency)
   }
 </script>
 
