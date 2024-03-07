@@ -9,7 +9,7 @@ export const getAgentMemberCommissionSetting = async (params: Request.GetAgentMe
   console.log("get member list payload:")
   console.log(params)
 
-  const { commission_name, page, perPage } = params
+  const { commission_name, offset, size } = params
 
   let fakeList = fakeData.AgentMemberCommissionSettingList
 
@@ -18,14 +18,14 @@ export const getAgentMemberCommissionSetting = async (params: Request.GetAgentMe
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (commission_name) {
     fakeList = fakeList.filter((item) => item.commission_name.includes(commission_name))
@@ -56,7 +56,7 @@ export const getAgentMemberCommissionReview = async (params: Request.GetAgentMem
   console.log("get member list payload:")
   console.log(params)
 
-  const { name, page, perPage } = params
+  const { name, offset, size } = params
 
   let fakeList = fakeData.AgentMemberCommissionReviewList
 
@@ -65,14 +65,14 @@ export const getAgentMemberCommissionReview = async (params: Request.GetAgentMem
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (name) {
     fakeList = fakeList.filter((item) => item.name.includes(name))
@@ -100,7 +100,7 @@ export const getAgentMemberCommissionReviewDetail = async (params: Request.GetAg
 }
 
 export const getAgentRelationshipSetting = async (params: Request.GetAgentRelationshipSetting) => {
-  const { member_account, page, perPage } = params
+  const { member_account, offset, size } = params
 
   let fakeList = fakeData.AgentRelationshipSettingList
   const fakeRes: Response.BaseResponse<Response.GetAgentRelationshipChainSetting> = {
@@ -108,14 +108,14 @@ export const getAgentRelationshipSetting = async (params: Request.GetAgentRelati
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (member_account) {
     fakeList = fakeList.filter((item) => item.member_account.includes(member_account))

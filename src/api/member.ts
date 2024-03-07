@@ -32,7 +32,7 @@ export const getMemberList = async (params: Request.GetMemberList) => {
     msg: "",
     data: [],
     pagination: {
-      size: size,
+      size,
       offset: offset === 0 ? 1 : offset,
       total: 0
     }
@@ -58,7 +58,7 @@ export const getMemberList = async (params: Request.GetMemberList) => {
 }
 
 export const getMemberLevelSettings = async (params: Request.GetMemberLevelSettings) => {
-  const { page, perPage } = params
+  const { offset, size } = params
 
   const fakeList: Response.GetMemberLevelSetings = [
     {
@@ -159,8 +159,8 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
     msg: "",
     data: fakeList,
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: fakeList.length
     }
   }
@@ -175,7 +175,7 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
 }
 
 export const getMemberLevelModify = async (params: Request.GetMemberLevelModify) => {
-  const { member_account, status, page, perPage } = params
+  const { member_account, status, offset, size } = params
 
   let fakeList: Response.GetMemberLevelModify = [
     {
@@ -239,14 +239,14 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (member_account) {
     fakeList = fakeList.filter((item) => item.member_account.includes(member_account))
@@ -263,7 +263,7 @@ export const getMemberLevelModify = async (params: Request.GetMemberLevelModify)
 }
 
 export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistory) => {
-  const { page, perPage } = params
+  const { offset, size } = params
 
   const fakeList: Response.GetMemberLevelHistory = [
     {
@@ -329,14 +329,14 @@ export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistor
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -345,7 +345,7 @@ export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistor
 }
 
 export const getMemberLevelHistoryDetails = async (params: Request.GetMemberLevelHistoryDetails) => {
-  const { page, perPage } = params
+  const { offset, size } = params
 
   const fakeList: Response.GetMemberLevelHistoryDetails = [
     {
@@ -415,14 +415,14 @@ export const getMemberLevelHistoryDetails = async (params: Request.GetMemberLeve
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -431,7 +431,7 @@ export const getMemberLevelHistoryDetails = async (params: Request.GetMemberLeve
 }
 
 export const getMemberLevelRewardList = async (params: Request.GetMemberLevelRewardList) => {
-  const { page, perPage } = params
+  const { offset, size } = params
 
   const fakeList: Response.GetMemberLevelRewardList = [
     {
@@ -481,14 +481,14 @@ export const getMemberLevelRewardList = async (params: Request.GetMemberLevelRew
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -497,7 +497,7 @@ export const getMemberLevelRewardList = async (params: Request.GetMemberLevelRew
 }
 
 export const getMemberLevelRewardDetails = async (params: Request.GetMemberLevelRewardDetails) => {
-  const { page, perPage } = params
+  const { offset, size } = params
 
   const fakeList: Response.GetMemberLevelRewardDetails = [
     {
@@ -567,14 +567,14 @@ export const getMemberLevelRewardDetails = async (params: Request.GetMemberLevel
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -583,7 +583,7 @@ export const getMemberLevelRewardDetails = async (params: Request.GetMemberLevel
 }
 
 export const getMemberQuota = async (params: Request.GetMemberQuota) => {
-  const { page, perPage } = params
+  const { offset, size } = params
 
   const fakeList: Response.GetMemberQuota = [
     {
@@ -645,14 +645,14 @@ export const getMemberQuota = async (params: Request.GetMemberQuota) => {
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -661,7 +661,7 @@ export const getMemberQuota = async (params: Request.GetMemberQuota) => {
 }
 
 export const getMemberTagList = async (params: Request.GetMemberTagList) => {
-  const { page, perPage } = params
+  const { offset, size } = params
 
   const fakeList: Response.GetMemberTagList = [
     {
@@ -713,14 +713,14 @@ export const getMemberTagList = async (params: Request.GetMemberTagList) => {
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -913,7 +913,7 @@ export const getVirtualCurrencyList = async (params: Request.GetVirtualCurrencyI
 }
 
 export const getMemberTransactionReport = async (params: Request.GetMemberTransactionReport) => {
-  const { id, page, perPage, total_deposit_amount, total_withdrawal_amount } = params
+  const { id, offset, size, total_deposit_amount, total_withdrawal_amount } = params
 
   let fakeList: Response.GetMemberTransactionReport = [
     {
@@ -1019,8 +1019,8 @@ export const getMemberTransactionReport = async (params: Request.GetMemberTransa
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -1029,8 +1029,8 @@ export const getMemberTransactionReport = async (params: Request.GetMemberTransa
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (id) {
     fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
@@ -1055,7 +1055,7 @@ export const getMemberLevelDetail = async (params: Request.GetMemberLevelDetail)
 }
 
 export const getMemberBettingReport = async (params: Request.GetMemberBettingReport) => {
-  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetMemberBettingReport = [
     {
@@ -1155,8 +1155,8 @@ export const getMemberBettingReport = async (params: Request.GetMemberBettingRep
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -1169,8 +1169,8 @@ export const getMemberBettingReport = async (params: Request.GetMemberBettingRep
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (id) {
     fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
@@ -1271,7 +1271,7 @@ export const getMemberOperationReportList = async (params: Request.GetMemberOper
 }
 
 export const getMemberCommisionReportList = async (params: Request.GetMemberCommisionReport) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetMemberCommisionReport = [
     {
@@ -1311,8 +1311,8 @@ export const getMemberCommisionReportList = async (params: Request.GetMemberComm
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -1321,8 +1321,8 @@ export const getMemberCommisionReportList = async (params: Request.GetMemberComm
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (id) {
     fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
@@ -1335,7 +1335,7 @@ export const getMemberCommisionReportList = async (params: Request.GetMemberComm
 }
 
 export const getMemberCommisionReportDetail = async (params: Request.GetMemberCommisionReportDetail) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetMemberCommisionReportDetail = [
     {
@@ -1375,8 +1375,8 @@ export const getMemberCommisionReportDetail = async (params: Request.GetMemberCo
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -1389,8 +1389,8 @@ export const getMemberCommisionReportDetail = async (params: Request.GetMemberCo
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
   if (id) {
     fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
   }

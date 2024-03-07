@@ -5,7 +5,7 @@ export const getCommssionList = async (params: any) => {
   console.log("get commission list payload:")
   console.log(params)
 
-  const { member_account, page, perPage } = params
+  const { member_account, offset, size } = params
 
   let fakeList: any = [
     {
@@ -48,14 +48,14 @@ export const getCommssionList = async (params: any) => {
     message: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (member_account) {
     fakeList = fakeList.filter((item: any) => item.account.includes(member_account))
@@ -68,7 +68,7 @@ export const getCommssionList = async (params: any) => {
 }
 
 export const getCommssionDetail = async (params: any) => {
-  const { member_account, page, perPage } = params
+  const { member_account, offset, size } = params
 
   let fakeList: any = [
     {
@@ -89,14 +89,14 @@ export const getCommssionDetail = async (params: any) => {
     message: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (member_account) {
     fakeList = fakeList.filter((item: any) => item.account.includes(member_account))
@@ -109,7 +109,7 @@ export const getCommssionDetail = async (params: any) => {
 }
 
 export const getCommssionDetailList = async (params: any) => {
-  const { member_account, page, perPage } = params
+  const { member_account, offset, size } = params
 
   let fakeList: any = [
     {
@@ -130,14 +130,14 @@ export const getCommssionDetailList = async (params: any) => {
     message: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (member_account) {
     fakeList = fakeList.filter((item: any) => item.account.includes(member_account))

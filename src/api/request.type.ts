@@ -12,14 +12,14 @@ export type GetMemberList = BaseRequest & {
 }
 
 export type GetMemberLevelSettings = BaseRequest & {
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetDepositAndWithdrawalList = BaseRequest & {
   member_account?: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetMemberLevelModify = BaseRequest & {
@@ -28,8 +28,8 @@ export type GetMemberLevelModify = BaseRequest & {
   member_level?: number
   member_tag?: number
   member_status?: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetMemberLevelHistory = BaseRequest & {
@@ -37,8 +37,8 @@ export type GetMemberLevelHistory = BaseRequest & {
   member_level?: number
   start?: number
   end?: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetMemberLevelHistoryDetails = BaseRequest &
@@ -51,8 +51,8 @@ export type GetMemberLevelRewardList = BaseRequest & {
   currency?: string
   start?: number
   end?: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetMemberLevelRewardDetails = BaseRequest & {
@@ -60,8 +60,8 @@ export type GetMemberLevelRewardDetails = BaseRequest & {
   currency?: string
   start?: number
   end?: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetMemberQuota = BaseRequest & {
@@ -72,16 +72,16 @@ export type GetMemberQuota = BaseRequest & {
   modify_reason?: number
   currency?: string
   order_number?: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetMemberTagList = BaseRequest & {
   member_tag_type?: number
   status?: number
   name?: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetMemberDetail = {
@@ -94,8 +94,8 @@ export type GetdocumentDownloadList = BaseRequest & {
   title?: string
   announcement_time: number
   actions: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetCashReportList = BaseRequest & {
@@ -105,8 +105,8 @@ export type GetCashReportList = BaseRequest & {
   deposit_amount: number
   withdrawal_amount: number
   total_amount: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -130,8 +130,8 @@ export type GetDepositReportList = BaseRequest & {
   actual_deposit: string
   save_status: string
   approval_time: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -155,8 +155,8 @@ export type GetWithdrawalReportList = BaseRequest & {
   actual_withdrawal: string
   save_withdrawal_status: string
   approval_time: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -168,8 +168,8 @@ export type GetProductBetReportList = BaseRequest & {
   product?: string
   currency?: number
   date: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -183,8 +183,8 @@ export type GetBetReportList = BaseRequest & {
   id: number
   currency?: number
   date: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -209,8 +209,8 @@ export type GetAgentBetReportList = BaseRequest & {
   winrate_count?: string
   winlose_amount?: string
   event_amount?: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -224,8 +224,8 @@ export type MasterAgentBetReportList = BaseRequest & {
   date: string
   master_agent_account?: string
   agent_account?: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -241,8 +241,8 @@ export type GetAdminAccount = BaseRequest & {
   enable_or_disable?: number
   status?: number
   actions?: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 export type GetAdminAccountDetail = {
   id: number
@@ -265,8 +265,8 @@ export type GetUserActionLog = BaseRequest & {
   operation?: string
   update_time?: number
   actions?: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 export type GetProductSwitch = BaseRequest & {
   id?: number
@@ -286,8 +286,8 @@ export type GetProductGameSetting = BaseRequest & {
   route_switch?: number
   activated_quantity?: number
   personnel_switch?: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetProductMaintenSetting = BaseRequest & {
@@ -298,8 +298,8 @@ export type GetProductMaintenSetting = BaseRequest & {
   status?: number
   maintainence_period?: number
   action?: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetGeneralAgencyManagementList = BaseRequest & {
@@ -338,8 +338,8 @@ export type GetAccountFlowList = BaseRequest & {
   amount: string
   ip: string
   currency: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -360,8 +360,8 @@ export type GetBetRecordList = BaseRequest & {
   winrate_count: string
   winlose_amount: string
   event_amount: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -377,8 +377,8 @@ export type GetUserReportList = BaseRequest & {
   android_login_count: string
   ios_login_count: string
   h5_login_count: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -387,8 +387,8 @@ export type GetUserReportList = BaseRequest & {
 export type GetDayReportList = BaseRequest & {
   id: number
   date: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -397,8 +397,8 @@ export type GetDayReportList = BaseRequest & {
 export type GetDayReportDetail = BaseRequest & {
   id: number
   date: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -412,8 +412,8 @@ export type GetAnnouncementList = BaseRequest & {
   content: string
   time: number
   enable_disable: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type cashFlowItem = {
@@ -425,8 +425,8 @@ export type cashFlowItem = {
   count: number
   status: number
   remark: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetCashFlowList = cashFlowItem[]
@@ -440,22 +440,22 @@ export type GetPromotionList = BaseRequest & {
   end: number
   currency: string
   status: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
   distributionStatus: number
 }
 export type GetMonitoringSettingList = BaseRequest & {
   id: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetNotificationRecordList = BaseRequest & {
   monitoring_type: number
   notification_time: string
   keyword: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetBankSettingItem = BaseRequest & {
@@ -503,8 +503,8 @@ export type GetMemberTransactionReport = BaseRequest & {
   deposit_amount: number
   withdrawal_amount: number
   total_amount: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_deposit_amount: string
   total_withdrawal_amount: string
 }
@@ -523,8 +523,8 @@ export type GetMemberBettingReport = BaseRequest & {
   winlose: number
   winrate_count: string
   event_amount: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_bet_amount: number
   total_validate_bet: number
   total_winlose: number
@@ -543,8 +543,8 @@ export type GetAgencyManagementList = BaseRequest & {
   site_operation: number
   enable_or_disable: number
   verify_binding: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetMemberLevelDetail = {
@@ -569,8 +569,8 @@ export type GetAgentMemberCommissionSetting = BaseRequest & {
   settle_cycle: string
   enable_or_disable: number
   actions?: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 export type GetAgentMemberCommissionSettingDetail = {
   id: number
@@ -587,8 +587,8 @@ export type GetAgentMemberCommissionReview = BaseRequest & {
   reward_count: number
   block_reward_count: number
   actions?: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetAgentMemberCommissionReviewDetail = BaseRequest & {
@@ -605,8 +605,8 @@ export type GetAgentRelationshipSetting = BaseRequest & {
   senior_member: string
   member_account: string
   actions?: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 export type GetAgentRelationshipSettingDetail = {
   id: number
@@ -643,8 +643,8 @@ export type GetIpWhiteList = BaseRequest & {
   enable_or_disable?: number
   actions?: number
   remark?: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetNoteSettingList = BaseRequest & {
@@ -652,8 +652,8 @@ export type GetNoteSettingList = BaseRequest & {
   title?: string
   actions?: number
   remark?: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetMemberRemarkList = BaseRequest & {
@@ -661,8 +661,8 @@ export type GetMemberRemarkList = BaseRequest & {
   content?: string
   creation_date?: number
   add_personnel?: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetMemberOperationReportList = BaseRequest & {
@@ -673,8 +673,8 @@ export type GetMemberOperationReportList = BaseRequest & {
   creation_date?: number
   ip?: string
   device?: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 
 export type GetMemberCommisionReport = BaseRequest & {
@@ -691,8 +691,8 @@ export type GetMemberCommisionReport = BaseRequest & {
   dispatch_date: number
   status: number
   member_tag: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_ratio_amount: number
   total_commission_amount: number
 }
@@ -711,8 +711,8 @@ export type GetMemberCommisionReportDetail = BaseRequest & {
   winlose: number
   winrate_count: string
   event_amount: number
-  page: number
-  perPage: number
+  offset: number
+  size: number
   total_bet_amount: number
   total_validate_bet: number
   total_winlose: number
@@ -728,6 +728,6 @@ export type GetMemberPrivateMessage = BaseRequest & {
   content: string
   send_time: number
   status: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }

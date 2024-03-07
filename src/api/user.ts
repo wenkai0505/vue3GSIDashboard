@@ -31,7 +31,7 @@ export const getRolePermissionList = () => {
 }
 
 export const getUserList = (params: getUserInfo) => {
-  const { isEnabled, page, pageSize, roleId, accountOrName } = params
+  const { isEnabled, offset, pageSize, roleId, accountOrName } = params
   let filterParams: getUserInfo = {
     page,
     pageSize,

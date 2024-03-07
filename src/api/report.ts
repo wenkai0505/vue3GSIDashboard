@@ -5,7 +5,7 @@ import { ERROR_CODE, CURRENCY_TYPE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
 
 export const getCashReportList = async (params: Request.GetCashReportList) => {
-  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetCashReportList = [
     {
@@ -63,8 +63,8 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -74,8 +74,8 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (id) {
     fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
@@ -87,7 +87,7 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
   return await fakeRes
 }
 export const getCashReportDetail = async (params: Request.GetCashReportList) => {
-  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
   let fakeList: Response.GetCashReportList = [
     {
       id: 10,
@@ -236,15 +236,15 @@ export const getCashReportDetail = async (params: Request.GetCashReportList) => 
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {}
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (id) {
     fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
@@ -267,7 +267,7 @@ export const getCashReportDetail = async (params: Request.GetCashReportList) => 
 }
 
 export const getDepositReportList = async (params: Request.GetDepositReportList) => {
-  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetDepositReportList = [
     {
@@ -353,8 +353,8 @@ export const getDepositReportList = async (params: Request.GetDepositReportList)
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -364,8 +364,8 @@ export const getDepositReportList = async (params: Request.GetDepositReportList)
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -374,7 +374,7 @@ export const getDepositReportList = async (params: Request.GetDepositReportList)
 }
 
 export const getWithdrawalReportList = async (params: Request.GetWithdrawalReportList) => {
-  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetWithdrawalReportList = [
     {
@@ -422,8 +422,8 @@ export const getWithdrawalReportList = async (params: Request.GetWithdrawalRepor
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -433,8 +433,8 @@ export const getWithdrawalReportList = async (params: Request.GetWithdrawalRepor
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -443,7 +443,7 @@ export const getWithdrawalReportList = async (params: Request.GetWithdrawalRepor
 }
 
 export const getProductBetReportList = async (params: Request.GetProductBetReportList) => {
-  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetProductBetReportList = [
     {
@@ -479,8 +479,8 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -490,8 +490,8 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -500,7 +500,7 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
 }
 
 export const getProductBetReportDetail = async (params: Request.GetProductBetReportList) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetProductBetReportList = [
     {
@@ -612,14 +612,14 @@ export const getProductBetReportDetail = async (params: Request.GetProductBetRep
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {}
   }
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (id) {
     fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
@@ -640,7 +640,7 @@ export const getProductBetReportDetail = async (params: Request.GetProductBetRep
 }
 
 export const getBetReportList = async (params: Request.GetBetReportList) => {
-  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetBetReportList = [
     {
@@ -674,8 +674,8 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -685,8 +685,8 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -695,7 +695,7 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
 }
 
 export const getBetReportDetail = async (params: Request.GetBetReportList) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetBetReportList = [
     {
@@ -805,14 +805,14 @@ export const getBetReportDetail = async (params: Request.GetBetReportList) => {
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {}
   }
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (id) {
     fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
@@ -833,7 +833,7 @@ export const getBetReportDetail = async (params: Request.GetBetReportList) => {
 }
 
 export const GetMasterAgentBetReportList = async (params: Request.MasterAgentBetReportList) => {
-  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetMasterAgentBetReportList = [
     {
@@ -899,8 +899,8 @@ export const GetMasterAgentBetReportList = async (params: Request.MasterAgentBet
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -910,8 +910,8 @@ export const GetMasterAgentBetReportList = async (params: Request.MasterAgentBet
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -920,7 +920,7 @@ export const GetMasterAgentBetReportList = async (params: Request.MasterAgentBet
 }
 
 export const getBetRecordList = async (params: Request.GetBetRecordList) => {
-  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetBetRecordList = [
     {
@@ -978,8 +978,8 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -989,8 +989,8 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -999,7 +999,7 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
 }
 
 export const getAgentBetReportList = async (params: Request.GetAgentBetReportList) => {
-  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetAgentBetReportList = [
     {
@@ -1057,8 +1057,8 @@ export const getAgentBetReportList = async (params: Request.GetAgentBetReportLis
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -1068,8 +1068,8 @@ export const getAgentBetReportList = async (params: Request.GetAgentBetReportLis
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -1078,7 +1078,7 @@ export const getAgentBetReportList = async (params: Request.GetAgentBetReportLis
 }
 
 export const getUserReportList = async (params: Request.GetUserReportList) => {
-  const { id, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetUserReportList = [
     {
@@ -1121,8 +1121,8 @@ export const getUserReportList = async (params: Request.GetUserReportList) => {
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -1132,8 +1132,8 @@ export const getUserReportList = async (params: Request.GetUserReportList) => {
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -1142,7 +1142,7 @@ export const getUserReportList = async (params: Request.GetUserReportList) => {
 }
 
 export const getDayReportList = async (params: Request.GetDayReportList) => {
-  const { id, date, page, perPage, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { id, date, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetDayReportList = [
     {
@@ -1170,8 +1170,8 @@ export const getDayReportList = async (params: Request.GetDayReportList) => {
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     },
     total: {
@@ -1181,8 +1181,8 @@ export const getDayReportList = async (params: Request.GetDayReportList) => {
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -1191,7 +1191,7 @@ export const getDayReportList = async (params: Request.GetDayReportList) => {
 }
 
 export const getAccountFlowList = async (params: Request.GetAccountFlowList) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetAccountFlowList = [
     {
@@ -1233,14 +1233,14 @@ export const getAccountFlowList = async (params: Request.GetAccountFlowList) => 
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -1249,7 +1249,7 @@ export const getAccountFlowList = async (params: Request.GetAccountFlowList) => 
 }
 
 export const getDayReportDateDetail = async (params: Request.GetDayReportDetail) => {
-  const { page, perPage } = params
+  const { offset, size } = params
 
   const fakeList = fakeData.dayReportDateDetail
 
@@ -1258,14 +1258,14 @@ export const getDayReportDateDetail = async (params: Request.GetDayReportDetail)
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -1274,7 +1274,7 @@ export const getDayReportDateDetail = async (params: Request.GetDayReportDetail)
 }
 
 export const getDayReportRegistDetail = async (params: Request.GetDayReportDetail) => {
-  const { page, perPage } = params
+  const { offset, size } = params
 
   const fakeList = fakeData.dayReportRegistDetail
 
@@ -1283,14 +1283,14 @@ export const getDayReportRegistDetail = async (params: Request.GetDayReportDetai
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 

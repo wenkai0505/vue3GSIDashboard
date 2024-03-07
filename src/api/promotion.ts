@@ -12,7 +12,7 @@ const languageStore = useLanguageStore()
 const currentLanguageKey = languageStore.currentLanguageOption.i18nKey as i18nKeys
 
 export const getPromotionList = async (params: Request.GetPromotionList) => {
-  const { start, end, status, currency, eventName, eventType, distributionType, page = 1, perPage = 10 } = params
+  const { start, end, status, currency, eventName, eventType, distributionType, offset = 1, size = 10 } = params
   await store.initPromotionList()
   let fakeList: Response.GetPromotionList = store.promotionList
 
@@ -21,14 +21,14 @@ export const getPromotionList = async (params: Request.GetPromotionList) => {
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (start && end) {
     fakeList = fakeList.filter((item) => {
@@ -60,7 +60,7 @@ export const getPromotionList = async (params: Request.GetPromotionList) => {
   return await fakeRes
 }
 export const getPromotionReviewList = async (params: Request.GetPromotionList) => {
-  const { start, end, currency, eventName, eventType, distributionStatus, page, perPage } = params
+  const { start, end, currency, eventName, eventType, distributionStatus, offset, size } = params
   store.initPromotionReviewList()
   let fakeList: Response.GetPromotionReviewList = store.promotionReviewList
 
@@ -69,14 +69,14 @@ export const getPromotionReviewList = async (params: Request.GetPromotionList) =
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (start && end) {
     fakeList = fakeList.filter((item) => {

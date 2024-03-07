@@ -2,7 +2,7 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { MONITORING_TYPE, MONITORING_CYCLE } from "@/utils/constants"
 export const getMonitoringSettingList = async (params: Request.GetMonitoringSettingList) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetMonitoringSettingList = [
     {
@@ -54,14 +54,14 @@ export const getMonitoringSettingList = async (params: Request.GetMonitoringSett
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -70,7 +70,7 @@ export const getMonitoringSettingList = async (params: Request.GetMonitoringSett
 }
 
 export const getNotificationRecordList = async (params: Request.GetNotificationRecordList) => {
-  const { page, perPage } = params
+  const { offset, size } = params
 
   let fakeList: Response.GetNotificationRecordList = [
     {
@@ -123,14 +123,14 @@ export const getNotificationRecordList = async (params: Request.GetNotificationR
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 

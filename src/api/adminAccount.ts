@@ -10,7 +10,7 @@ export const getAdminAccount = async (params: Request.GetAdminAccount) => {
   console.log("get member list payload:")
   console.log(params)
 
-  const { member_account, page, perPage } = params
+  const { member_account, offset, size } = params
 
   let fakeList = fakeData.AdminAccountList
 
@@ -19,14 +19,14 @@ export const getAdminAccount = async (params: Request.GetAdminAccount) => {
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (member_account) {
     fakeList = fakeList.filter((item) => item.member_account.includes(member_account))
@@ -45,7 +45,7 @@ export const getAdminAccountPermission = (params: Request.GetAdminAccountPermiss
   })
 
 export const getUserActionLog = async (params: Request.GetUserActionLog) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetUserActionLog = [
     {
@@ -100,14 +100,14 @@ export const getUserActionLog = async (params: Request.GetUserActionLog) => {
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   if (id) {
     fakeList = fakeList.filter((item) => item.id.includes(id))

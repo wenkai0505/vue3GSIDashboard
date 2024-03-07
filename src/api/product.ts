@@ -7,7 +7,7 @@ export const getProductSwitch = async (params: Request.GetProductSwitch) => {
   return get<Response.GetProductGameSetting>("/v1/system/product/list", params)
 }
 export const getProductGameSetting = async (params: Request.GetProductGameSetting) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   // let fakeList: Response.GetProductGameSetting = [
   //   {
@@ -67,14 +67,14 @@ export const getProductGameSetting = async (params: Request.GetProductGameSettin
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
@@ -83,7 +83,7 @@ export const getProductGameSetting = async (params: Request.GetProductGameSettin
 }
 
 export const getProductMaintenSetting = async (params: Request.GetProductMaintenSetting) => {
-  const { id, page, perPage } = params
+  const { id, offset, size } = params
 
   let fakeList: Response.GetProductMaintenSetting = [
     {
@@ -147,14 +147,14 @@ export const getProductMaintenSetting = async (params: Request.GetProductMainten
     msg: "",
     data: [],
     pagination: {
-      size: perPage,
-      offset: page,
+      size: size,
+      offset: offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = (page - 1) * perPage
-  const endCount = page * perPage
+  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+  const endCount = (fakeRes.pagination?.offset ?? 1) * size
 
   fakeRes.pagination!.total = fakeList.length
 
