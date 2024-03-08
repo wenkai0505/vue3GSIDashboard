@@ -9,5 +9,8 @@ export default [
   "getAgencyManagementDetail",
   "updateAgencyManagementDetail",
   "addAgencyManagement",
-  "getProductBetReportList"
+  "getProductBetReportList",
+  "getMemberList",
+  "getMemberDetail",
+  "updateMemberInfo"
 ] as string[]

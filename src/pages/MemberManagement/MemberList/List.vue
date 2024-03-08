@@ -26,43 +26,43 @@
               </q-td>
 
               <!-- 推薦人 -->
-              <q-td key="recommender" :props="props">
-                {{ props.row.recommender }}
+              <q-td key="ref_account" :props="props">
+                {{ props.row.ref_account }}
               </q-td>
 
               <!-- 最後登入 -->
-              <q-td key="last_login_time" :props="props">
-                {{ genTimeFormat(props.row.last_login_time) }}
+              <q-td key="last_login" :props="props">
+                {{ props.row.last_login }}
               </q-td>
 
               <!-- 註冊時間 -->
-              <q-td key="registration_time" :props="props">
-                {{ genTimeFormat(props.row.registration_time) }}
+              <q-td key="created_at" :props="props">
+                {{ props.row.created_at }}
               </q-td>
 
               <!-- 會員層級 -->
-              <q-td key="member_level" :props="props"> VIP {{ props.row.member_level }} </q-td>
+              <q-td key="member_level" :props="props"> {{ props.row.member_level }} </q-td>
 
               <!-- 會員標籤 -->
-              <q-td key="member_tag" :props="props">
-                {{ props.row.member_tag }}
+              <q-td key="labels" :props="props">
+                {{ props.row.labels }}
               </q-td>
 
               <!-- 啟/停用 -->
-              <q-td key="enable_or_disable" :props="props">
+              <q-td key="enabled" :props="props">
                 <q-toggle
-                  v-model="props.row.enable_or_disable"
+                  v-model="props.row.enabled"
                   color="green"
                   disable
-                  :false-value="0"
-                  :true-value="1"
+                  :false-value="false"
+                  :true-value="true"
                   keep-color
                 />
               </q-td>
 
               <!-- 帳號凍結 -->
-              <q-td key="account_frozen" :props="props">
-                <template v-if="props.row.account_frozen">
+              <q-td key="block" :props="props">
+                <template v-if="props.row.block">
                   <q-btn flat text :ripple="false" color="red" :label="$t('common.frozen')" />
                 </template>
                 <template v-else>
@@ -134,23 +134,23 @@
       align: "center"
     },
     {
-      name: "recommender",
+      name: "ref_account",
       label: t("table_header.recommender"),
-      field: "recommender",
+      field: "ref_account",
       sortable: false,
       align: "center"
     },
     {
-      name: "last_login_time",
+      name: "last_login",
       label: t("table_header.last_login_time"),
-      field: "last_login_time",
+      field: "last_login",
       sortable: false,
       align: "center"
     },
     {
-      name: "registration_time",
+      name: "created_at",
       label: t("table_header.registration_time"),
-      field: "registration_time",
+      field: "created_at",
       sortable: false,
       align: "center"
     },
@@ -162,23 +162,23 @@
       align: "center"
     },
     {
-      name: "member_tag",
+      name: "labels",
       label: t("table_header.member_tag"),
-      field: "member_tag",
+      field: "labels",
       sortable: false,
       align: "center"
     },
     {
-      name: "enable_or_disable",
+      name: "enabled",
       label: t("table_header.enable_or_disable"),
-      field: "enable_or_disable",
+      field: "enabled",
       sortable: false,
       align: "center"
     },
     {
-      name: "account_frozen",
+      name: "block",
       label: t("table_header.account_frozen"),
-      field: "account_frozen",
+      field: "block",
       sortable: false,
       align: "center"
     },
