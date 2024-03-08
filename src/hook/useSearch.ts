@@ -38,13 +38,12 @@ export function useSearch(searchFunction?: any) {
         return
       }
       isSuccess.value = true
-      // 這部分需要協商一下是否要統一叫做list, 不要每個api 陣列名稱都不同, 很難統一
       tableData.value = res.data?.list ? res.data.list : res.data
-      totalSize.value = res.pagination?.total ?? undefined
-      pageSize.value = res.pagination?.size ?? undefined
+      totalSize.value = res.data.pagination?.total ?? undefined
+      pageSize.value = res.data.pagination?.size ?? undefined
       spinShow.value = false
-      tableTotal.value = res.total
-      tableSubTotal.value = res.sub_total
+      tableTotal.value = res.data.summary?.total ? res.data.summary.total ?? undefined : res.total
+      tableSubTotal.value = res.data.summary.page ? res.data.summary.page ?? undefined : res.sub_total
       message.value = res.message
     })
   }
