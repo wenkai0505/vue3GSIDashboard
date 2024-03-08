@@ -3,6 +3,7 @@ import { post } from "@/utils/request"
 export type LoginData = {
   username: string
   password: string
+  agent_code?: string
 }
 
 export type LoginRes = {
