@@ -34,7 +34,7 @@
 
   const dropdownData = reactive<{
     list: {
-      label: string
+      label: number
       value: number
     }[]
   }>({
@@ -45,9 +45,9 @@
 
   onMounted(() => {
     // 之後清單改為從api取得
-    ;[1, 2, 3, 4, 5, 6, 7, 8].forEach((item) => {
+    ;[0, 1, 2, 3, 4, 5, 6, 7, 8].forEach((item) => {
       dropdownData.list.push({
-        label: `tag ${item}`,
+        label: item,
         value: item
       })
     })

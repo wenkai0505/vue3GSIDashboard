@@ -18,45 +18,18 @@ import {
 
 import { ERROR_CODE } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/member"
+import { get, post, put, deleteData } from "@/utils/request"
 
-export const getMemberList = async (params: Request.GetMemberList) => {
-  console.log("get member list payload:")
-  console.log(params)
-
-  const { member_account, offset, size } = params
-
-  let fakeList = fakeData.memberList
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberList> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [],
-    pagination: {
-      size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
-  }
-
-  const startCount = (fakeRes.pagination.offset - 1) * size
-  const endCount = fakeRes.pagination.offset * size
-
-  if (member_account) {
-    fakeList = fakeList.filter((item) => item.account.includes(member_account))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
-
-  // return AdminRequest({
-  //   url: "/v1/credit-requisitions",
-  //   method: "get",
-  //   params: filterParams
-  // })
-}
-
+export const getMemberList = (params: Request.GetMemberList) =>
+  get<Response.GetMemberList>("/member/list", params, {
+    name: "getMemberList",
+    needToken: true
+  })
+export const updateMemberInfo = (params: Request.GetMemberList) =>
+  put<Response.GetMemberList>("/member", params, {
+    name: "updateMemberInfo",
+    needToken: true
+  })
 export const getMemberLevelSettings = async (params: Request.GetMemberLevelSettings) => {
   const { offset, size } = params
 
@@ -800,6 +773,16 @@ export const getMemberDetail = async (params: Request.GetMemberDetail) => {
 
   return await fakeRes
 }
+/*
+export const getMemberDetail = (params: Request.GetMemberDetail) =>
+  get<Response.GetMemberInformation>(
+    "/member/" + params.id + "/info",
+    {},
+    {
+      name: "getMemberDetail",
+      needToken: true
+    }
+  )*/
 
 export const getMemberLevel = async (params: Request.GetMemberDetail) => {
   const { id } = params

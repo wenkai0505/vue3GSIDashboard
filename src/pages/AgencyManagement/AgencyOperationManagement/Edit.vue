@@ -20,6 +20,7 @@
               <q-input
                 v-model="form.display_name"
                 outlined
+                readonly
                 stack-label
                 :loading="spinShow"
                 :label="$t('table_header.agent_account')"

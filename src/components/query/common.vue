@@ -233,21 +233,15 @@
       return
     }
 
-    // 過濾掉 undefined、空字串、0、null，或是空陣列 的參數
+    // 過濾掉 undefined、空字串、null，或是空陣列 的參數
     const filterQueryForm = Object.keys(queryForm).reduce((queryItem: any, key: any) => {
       const _queryItem = queryItem
+      const value = queryForm[key as keyof typeof queryForm]
       if (
-        (!!queryForm[key as keyof typeof queryForm] &&
-          queryForm[key as keyof typeof queryForm] !== undefined &&
-          queryForm[key as keyof typeof queryForm] !== "" &&
-          queryForm[key as keyof typeof queryForm] !== "0" &&
-          queryForm[key as keyof typeof queryForm] !== 0 &&
-          queryForm[key as keyof typeof queryForm] !== null &&
-          !Array.isArray(queryForm[key as keyof typeof queryForm])) ||
-        (Array.isArray(queryForm[key as keyof typeof queryForm]) &&
-          (queryForm[key as keyof typeof queryForm] as number[]).length > 0)
+        (value !== undefined && value !== "" && value !== null && value !== []) ||
+        (Array.isArray(value) && value.length > 0)
       ) {
-        _queryItem[key] = queryForm[key as keyof typeof queryForm]
+        _queryItem[key] = value
       }
       return _queryItem
     }, {})
@@ -401,15 +395,15 @@
   ]
   // 映射配置和相應的name值
   const configToNameMap: { [key: string]: string } = {
-    useMemberAccount: "memberAccount",
+    useMemberAccount: "account",
     useIp: "ip",
     useGeneralAgentAccount: "display_name",
     useEnableStatus: "enabled",
     useDepositStatus: "depositStatus",
     useWithdrawStatus: "withdrawStatus",
-    useFrozenStatus: "memberFrozenStatus",
-    useRecommender: "recommender",
-    useMemberTag: "memberTag",
+    useFrozenStatus: "block",
+    useRecommender: "ref_account",
+    useMemberTag: "label",
     useMemberTagType: "memberTagType",
     useEmail: "email",
     useMemberLevel: "memberLevel",
