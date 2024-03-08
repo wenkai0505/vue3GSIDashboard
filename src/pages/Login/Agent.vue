@@ -173,7 +173,7 @@
     }
 
     loading.value = true
-    sessionStorage.setItem("token", "asd")
+    sessionStorage.setItem("publicToken", "asd")
     sessionStorage.setItem("account", formData.account)
     loading.value = false
 
