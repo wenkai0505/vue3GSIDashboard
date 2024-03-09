@@ -126,51 +126,7 @@
 
   const emit = defineEmits(["queryUpdate"])
 
-  const queryForm = reactive<IQueryParams>({
-    sort: "",
-    sort_by: CONSTANTS.SORT_BY.Enums.ASC,
-    ip: undefined,
-    product_type: undefined,
-    dateType: [],
-    member_account: undefined,
-    agent_account: undefined,
-    general_agent_account: undefined,
-    status: undefined,
-    deposit_status: undefined,
-    withdraw_status: undefined,
-    account_flow_type: undefined,
-    member_frozen_status: undefined,
-    recommender: undefined,
-    member_tag: undefined,
-    member_tag_type: undefined,
-    email: undefined,
-    member_level: undefined,
-    deposit_number: undefined,
-    withdraw_number: undefined,
-    start: undefined,
-    end: undefined,
-    currency: undefined,
-    quotaType: undefined,
-    orderNumber: undefined,
-    quotaModifyReason: undefined,
-    name: undefined,
-    phone: undefined,
-    permission_level: undefined,
-    page_log: undefined,
-    keyword: undefined,
-    product: undefined,
-    gameName: undefined,
-    eventType: undefined,
-    distributionStatus: undefined,
-    monitoring_type: undefined,
-    account: undefined,
-    bet_number: undefined,
-    commission_group: undefined,
-    announcement_type: undefined,
-    document_type: undefined,
-    display_object_type: undefined,
-    trading_action_type: undefined
-  })
+  const queryForm = reactive<Partial<IQueryParams>>({})
 
   function standoutColor(c) {
     switch (c) {
@@ -223,7 +179,7 @@
       queryForm.end = new Date(`${dateTimeSelector.to} 23:59:59.999`).valueOf()
     }
 
-    if (props.configs.useDateType && !queryForm.dateType.length) {
+    if (props.configs.useDateType && !queryForm?.dateType?.length) {
       $q.notify({
         type: "negative",
         message: t("error_msg.date_type_is_required"),
@@ -234,16 +190,12 @@
     }
 
     // 過濾掉 undefined、空字串、null，或是空陣列 的參數
-    const filterQueryForm = Object.keys(queryForm).reduce((queryItem: any, key: any) => {
-      const _queryItem = queryItem
-      const value = queryForm[key as keyof typeof queryForm]
-      if (
-        (value !== undefined && value !== "" && value !== null && value !== []) ||
-        (Array.isArray(value) && value.length > 0)
-      ) {
-        _queryItem[key] = value
+    const filterQueryForm = Object.entries(queryForm).reduce((filteredQuery, [key, value]) => {
+      // 如果 value 不是 undefined、空字符串、null、空数组或数组长度为 0，则保留该参数
+      if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
+        filteredQuery[key] = value
       }
-      return _queryItem
+      return filteredQuery
     }, {})
 
     // 若 allowSameSubmit 為 false 時，比較 cacheQuery 與 filterQueryForm，相同則不送出
@@ -264,7 +216,6 @@
         ..._pagination
       })
     }
-
     router.push(location).then(async () => {
       emit("queryUpdate", {
         ...cacheQuery,
@@ -330,80 +281,17 @@
     "displayObjectType",
     "tradingActionType"
   ]
-  const resetFields = [
-    "useMemberAccount",
-    "useIp",
-    "useGeneralAgentAccount",
-    "useEnableStatus",
-    "useDepositStatus",
-    "useWithdrawStatus",
-    "useFrozenStatus",
-    "useRecommender",
-    "useMemberTag",
-    "useMemberTagType",
-    "useEmail",
-    "useMemberLevel",
-    "useDepositNumber",
-    "useWithdrawNumber",
-    "useCurrency",
-    "useProduct",
-    "useProductType",
-    "useDateType",
-    "useQuotaType",
-    "useOrderNumber",
-    "useQuotaModifyReason",
-    "useName",
-    "usePhone",
-    "usePermissionLevel",
-    "usePageLog",
-    "useKeyword",
-    "useAccountStatus",
-    "useMasterAgentName",
-    "useGeneralAgent",
-    "useAgent",
-    "useFrontendStatus",
-    "useAgentStatus",
-    "useGameName",
-    "useEventName",
-    "useEventType",
-    "useDistributionStatus",
-    "useCommissionGroup",
-    "useRewardType",
-    "useMonitoringType",
-    "useAccountFlowType",
-    "useTransactionNumber",
-    "useSiteOperationType",
-    "useAgentName",
-    "usePayerName",
-    "useFundMethod",
-    "useService",
-    "useAgentAccount",
-    "useCommissionName",
-    "usePaymentType",
-    "useSaveStatus",
-    "useFirstDeposit",
-    "useTierWhenDepositing",
-    "usePayer",
-    "useOperator",
-    "useWithdrawalNumber",
-    "useTierWhenWithdrawal",
-    "useBetNumber",
-    "useAnnouncementType",
-    "useDocumentType",
-    "useDisplayObjectType",
-    "useTradingActionType"
-  ]
   // 映射配置和相應的name值
   const configToNameMap: { [key: string]: string } = {
-    useMemberAccount: "account",
+    useMemberAccount: "memberAccount",
     useIp: "ip",
-    useGeneralAgentAccount: "display_name",
-    useEnableStatus: "enabled",
+    useGeneralAgentAccount: "genaralAgentAccount",
+    useEnableStatus: "enableStatus",
     useDepositStatus: "depositStatus",
     useWithdrawStatus: "withdrawStatus",
-    useFrozenStatus: "block",
-    useRecommender: "ref_account",
-    useMemberTag: "label",
+    useFrozenStatus: "frozenStatus",
+    useRecommender: "recommender",
+    useMemberTag: "memberTag",
     useMemberTagType: "memberTagType",
     useEmail: "email",
     useMemberLevel: "memberLevel",
@@ -417,12 +305,12 @@
     useOrderNumber: "orderNumber",
     useQuotaModifyReason: "quotaModifyReason",
     useName: "name",
-    usePhone: "mobile",
+    usePhone: "phone",
     usePermissionLevel: "permissionLevel",
     usePageLog: "pageLog",
     useKeyword: "keyword",
-    useAccountStatus: "is_ban",
-    useMasterAgentName: "title",
+    useAccountStatus: "accountStatus",
+    useMasterAgentName: "masterAgentName",
     useGeneralAgent: "generalAgent",
     useAgent: "agent",
     useFrontendStatus: "frontendStatus",
@@ -436,7 +324,7 @@
     useMonitoringType: "monitoringType",
     useAccountFlowType: "accountFlowType",
     useTransactionNumber: "transactionNumber",
-    useSiteOperationType: "siteOperation",
+    useSiteOperationType: "siteOperationType",
     useAgentName: "agentName",
     usePayerName: "payerName",
     useFundMethod: "fundMethod",
@@ -457,6 +345,8 @@
     useDisplayObjectType: "displayObjectType",
     useTradingActionType: "tradingActionType"
   }
+  const resetFields = Object.keys(configToNameMap);
+
   function onReset() {
     const nowDate = genTimeFormat(new Date(), "yyyy/MM/dd")
     const resetValues: Record<string, string | undefined> = {
@@ -499,6 +389,11 @@
 
   // 初始化元件
   onMounted(async () => {
+    for (const key in route.query) {
+      if (Object.prototype.hasOwnProperty.call(route.query, key)) {
+        queryForm[key] = route.query[key]
+      }
+    }
     eventbus.on("toggleVisibles", () => {
       store.toggleVisible()
     })

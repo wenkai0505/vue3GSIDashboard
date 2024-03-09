@@ -58,7 +58,6 @@
       }
       return
     }
-
-    // console.warn("The select of query element does not exist.")
+    //console.warn("The select of query element does not exist.")
   })
 </script>
