@@ -486,7 +486,7 @@
       label: t("table_header.modify_amount"),
       field: "amount",
       sortable: false,
-      align: "left"
+      align: "right"
     },
     /* {
       name: "check_amount",

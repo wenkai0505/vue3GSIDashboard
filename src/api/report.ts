@@ -1003,35 +1003,35 @@ export const getUserReportList = async (params: Request.GetUserReportList) => {
     {
       id: 10,
       date: 1693495184381,
-      online_count: "252,123",
-      register_count: "685.00",
-      login_count: "300.00",
-      pc_login_count: "300.00",
-      android_login_count: "300.00",
-      ios_login_count: "300.00",
-      h5_login_count: "300.00"
+      online_count: "252",
+      register_count: "685",
+      login_count: "300",
+      pc_login_count: "300",
+      android_login_count: "300",
+      ios_login_count: "300",
+      h5_login_count: "300"
     },
     {
       id: 11,
       date: 1693445184381,
-      online_count: "252,123",
-      register_count: "685.00",
-      login_count: "300.00",
-      pc_login_count: "300.00",
-      android_login_count: "300.00",
-      ios_login_count: "300.00",
-      h5_login_count: "300.00"
+      online_count: "420",
+      register_count: "685",
+      login_count: "200",
+      pc_login_count: "220",
+      android_login_count: "300",
+      ios_login_count: "230",
+      h5_login_count: "300"
     },
     {
       id: 12,
       date: 1642495184381,
-      online_count: "252,123",
-      register_count: "685.00",
-      login_count: "300.00",
-      pc_login_count: "300.00",
-      android_login_count: "300.00",
-      ios_login_count: "300.00",
-      h5_login_count: "300.00"
+      online_count: "320",
+      register_count: "685",
+      login_count: "410",
+      pc_login_count: "300",
+      android_login_count: "300",
+      ios_login_count: "300",
+      h5_login_count: "300"
     }
   ]
 
