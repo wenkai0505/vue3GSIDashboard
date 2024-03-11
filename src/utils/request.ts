@@ -1,4 +1,5 @@
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios"
+import { useRouterStore } from "src/stores/routerStore"
 // import { ComponentInternalInstance, getCurrentInstance } from 'vue';
 // import { Modal } from 'view-ui-plus';
 import Vrouter from "../router" // 直接從路由引入路由對象
@@ -27,6 +28,7 @@ let responseErrorData: Error<object>
 // };
 
 let { envData } = useEnv()
+
 const { VITE_APP_BASE_API, VITE_APP_BASE_API_PATH, VITE_IS_MOCK, VITE_APP_MOCK_BASE_API_PATH } = envData()
 const instance: AxiosInstance = axios.create({
   baseURL: `${VITE_APP_BASE_API}${VITE_APP_BASE_API_PATH}`,
@@ -95,13 +97,31 @@ instance.interceptors.response.use(
     // if (errorData) modalOut();
 
     const { status, data } = error.response
+
+    if (data) {
+      const { code, msg } = data
+
+      switch (code) {
+        case 901005: // 暫時寫死，之後優化
+          const { go } = useRouterStore()
+          localStorage.removeItem("publicToken")
+          localStorage.removeItem("tabData")
+          localStorage.removeItem("userData")
+          go("Login")
+          break
+        default:
+          return Promise.resolve(responseErrorData.data)
+      }
+      return
+    }
+
     responseErrorData = {
       message: error.message,
       status,
       data
     }
 
-    return Promise.reject(responseErrorData.data)
+    return Promise.resolve(responseErrorData.data)
   }
 )
 
