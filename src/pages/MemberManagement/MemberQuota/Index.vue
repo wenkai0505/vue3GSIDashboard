@@ -62,7 +62,7 @@
 
               <!-- 異動金額 -->
               <q-td key="amount" :props="props">
-                {{ moneyFormat(props.row.amount) }}
+                {{ moneyFormat(props.row.amount, 2) }}
               </q-td>
 
               <!-- 稽核 -->
@@ -486,7 +486,7 @@
       label: t("table_header.modify_amount"),
       field: "amount",
       sortable: false,
-      align: "center"
+      align: "left"
     },
     /* {
       name: "check_amount",
