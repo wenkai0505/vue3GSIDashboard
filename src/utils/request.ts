@@ -66,6 +66,7 @@ instance.interceptors.request.use(
 
 instance.interceptors.response.use(
   (response) => {
+    console.log("response")
     switch (response.data.code) {
       case "400":
       case "401":
@@ -95,6 +96,7 @@ instance.interceptors.response.use(
   (error) => {
     // const errorData = error.response;
     // if (errorData) modalOut();
+    console.log("error")
 
     const { status, data } = error.response
 

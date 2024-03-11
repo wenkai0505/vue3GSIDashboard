@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template v-slot:mainContent>
-        <div class="row q-mb-md justify-start">
+        <div v-if="false" class="row q-mb-md justify-start">
           <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="archive" />
@@ -21,35 +21,32 @@
         >
           <template #body="props">
             <q-tr v-if="tableData.length">
-              <q-td key="product" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
-                {{ props.row.product }}
-              </q-td>
-              <q-td key="currency" :props="props">
+              <q-td key="currency" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
                 {{ props.row.currency || $t("common.unknow") }}
               </q-td>
-              <q-td key="bet_people_count" :props="props">
-                {{ props.row.bet_people_count }}
+              <q-td key="player_count" :props="props">
+                {{ moneyFormat(props.row.player_count) }}
               </q-td>
-              <q-td key="order_amount" :props="props">
-                {{ props.row.order_amount }}
+              <q-td key="bet_count" :props="props">
+                {{ moneyFormat(props.row.bet_count) }}
               </q-td>
-              <q-td key="jackpot_amount" :props="props">
-                {{ props.row.jackpot_amount }}
+              <q-td key="win_count" :props="props">
+                {{ moneyFormat(props.row.win_count) }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ props.row.bet_amount }}
+                {{ moneyFormat(props.row.bet_amount) }}
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
-                {{ props.row.valid_bet_amount }}
+                {{ moneyFormat(props.row.valid_bet_amount) }}
               </q-td>
-              <q-td key="winlose_amount" :props="props">
-                {{ props.row.winlose_amount }}
+              <q-td key="profit" :props="props">
+                {{ moneyFormat(props.row.profit) }}
               </q-td>
-              <q-td key="winrate_count" :props="props">
-                {{ props.row.winrate_count }}
+              <q-td key="profit_rate" :props="props">
+                {{ moneyFormat(props.row.profit_rate) }}
               </q-td>
-              <q-td key="event_amount" :props="props">
-                {{ props.row.event_amount }}
+              <q-td key="bonus" :props="props">
+                {{ moneyFormat(props.row.bonus) }}
               </q-td>
             </q-tr>
 
@@ -98,13 +95,12 @@
     allowSameSubmit: true,
     usePagination: true,
     useCurrency: true,
-    useProduct: true,
     useDatePicker: true
   })
 
   const { search, tableData, totalSize, tableSubTotal, tableTotal } = useSearch(getBetReportList)
 
-  const { genTimeFormat } = useCommon()
+  const { genTimeFormat, moneyFormat } = useCommon()
 
   async function onSubmit(queryForm: GetBetReportList) {
     await search(queryForm)
@@ -120,9 +116,19 @@
       useSubTotalColumn: false
     },
     {
-      name: "bet_people_count",
+      name: "player_count",
       label: t("table_header.bet_quantity"),
-      field: "bet_people_count",
+      field: "player_count",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "player_count",
+      totalColumn: "player_count"
+    },
+    {
+      name: "bet_count",
+      label: t("table_header.order_amount"),
+      field: "bet_count",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
@@ -130,24 +136,14 @@
       totalColumn: "bet_count"
     },
     {
-      name: "order_amount",
-      label: t("table_header.order_amount"),
-      field: "order_amount",
-      sortable: true,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "bet_amount",
-      totalColumn: "bet_amount"
-    },
-    {
-      name: "jackpot_amount",
+      name: "win_count",
       label: t("table_header.jackpot_amount"),
-      field: "jackpot_amount",
+      field: "win_count",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      subTotalColumn: "profit",
-      totalColumn: "profit"
+      subTotalColumn: "win_count",
+      totalColumn: "win_count"
     },
     {
       name: "bet_amount",
@@ -166,25 +162,25 @@
       useSubTotalColumn: false
     },
     {
-      name: "winlose_amount",
+      name: "profit",
       label: t("table_header.winlose_amount"),
-      field: "winlose_amount",
+      field: "profit",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
     },
     {
-      name: "winrate_count",
+      name: "profit_rate",
       label: t("table_header.winrate_count"),
-      field: "winrate_count",
+      field: "profit_rate",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
     },
     {
-      name: "event_amount",
+      name: "bonus",
       label: t("table_header.event_amount"),
-      field: "event_amount",
+      field: "bonus",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
@@ -193,9 +189,9 @@
 
   function onAction(row: GetBetReportList) {
     router.push({
-      name: "BetReportDetail",
+      name: "BetReportCurrencyDetail",
       params: {
-        id: row.currency
+        currencyId: row.currency_id
       }
     })
   }

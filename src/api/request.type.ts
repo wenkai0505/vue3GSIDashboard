@@ -186,6 +186,7 @@ export type GetProductBetReportDetail = BaseRequest & {
 export type GetBetReportList = BaseRequest & {
   id: number
   currency?: number
+  currency_id?: number
   product?: number
   start: number
   end: number
@@ -195,6 +196,18 @@ export type GetBetReportList = BaseRequest & {
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
+}
+
+export type GetMemberBetReportDetail = BaseRequest & {
+  id: number
+  currency?: number
+  currency_id?: number
+  member_id?: number
+  product?: number
+  start: number
+  end: number
+  offset: number
+  size: number
 }
 
 export type GetBetReportDetail = BaseRequest & {

@@ -3,6 +3,7 @@ export default [
   "logout",
   "getCurrencyList",
   "getBetReportList",
+  "getMemberBetReportDetail",
   "getGeneralAgencyManagement",
   "getAdminAccountPermission",
   "getGeneralAgencyManagementList",
