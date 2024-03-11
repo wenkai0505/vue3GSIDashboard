@@ -120,7 +120,7 @@
       label: t("table_header.bet_quantity"),
       field: "player_count",
       sortable: true,
-      align: "left",
+      align: "right",
       useSubTotalColumn: true,
       subTotalColumn: "player_count",
       totalColumn: "player_count"
@@ -130,7 +130,7 @@
       label: t("table_header.order_amount"),
       field: "bet_count",
       sortable: true,
-      align: "left",
+      align: "right",
       useSubTotalColumn: true,
       subTotalColumn: "bet_count",
       totalColumn: "bet_count"
@@ -140,7 +140,7 @@
       label: t("table_header.jackpot_amount"),
       field: "win_count",
       sortable: true,
-      align: "left",
+      align: "right",
       useSubTotalColumn: true,
       subTotalColumn: "win_count",
       totalColumn: "win_count"
@@ -150,7 +150,7 @@
       label: t("table_header.bet_amount"),
       field: "bet_amount",
       sortable: true,
-      align: "left",
+      align: "right",
       useSubTotalColumn: false
     },
     {
@@ -158,7 +158,7 @@
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
       sortable: true,
-      align: "left",
+      align: "right",
       useSubTotalColumn: false
     },
     {
@@ -166,7 +166,7 @@
       label: t("table_header.winlose_amount"),
       field: "profit",
       sortable: true,
-      align: "left",
+      align: "right",
       useSubTotalColumn: false
     },
     {
@@ -174,7 +174,7 @@
       label: t("table_header.winrate_count"),
       field: "profit_rate",
       sortable: true,
-      align: "left",
+      align: "right",
       useSubTotalColumn: false
     },
     {
@@ -182,7 +182,7 @@
       label: t("table_header.event_amount"),
       field: "bonus",
       sortable: true,
-      align: "left",
+      align: "right",
       useSubTotalColumn: false
     }
   ])
