@@ -251,7 +251,7 @@
     "depositStatus",
     "withdrawStatus",
     "memberLevel",
-    "quotaModifyType",
+    "quotaType",
     "quotaModifyReason",
     "currency",
     "accountFlowType",
@@ -345,7 +345,7 @@
     useDisplayObjectType: "displayObjectType",
     useTradingActionType: "tradingActionType"
   }
-  const resetFields = Object.keys(configToNameMap);
+  const resetFields = Object.keys(configToNameMap)
 
   function onReset() {
     const nowDate = genTimeFormat(new Date(), "yyyy/MM/dd")

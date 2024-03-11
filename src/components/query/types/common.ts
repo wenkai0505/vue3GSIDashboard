@@ -41,7 +41,7 @@ export type IQueryConfig = {
   useWithdrawStatus?: boolean
 
   /** 是否啟用「凍結狀態」 */
-  useMemberFrozenStatus?: boolean
+  useFrozenStatus?: boolean
 
   /** 是否啟用「推薦人」 */
   useRecommender?: boolean

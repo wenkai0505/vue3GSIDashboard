@@ -231,6 +231,7 @@ export type MemberQuotaItem = {
   check_amount: number
   operator: string
   remark: string
+  list: object[]
 }
 
 export type GetMemberQuota = MemberQuotaItem[]
@@ -858,13 +859,15 @@ export type DeleteWithdraw = {
 
 export type EditQuota = {
   id: number
-  member_account: string
-  order_number: string
-  currency: string
-  modify_reason: string
-  modify_amount: number
-  promotion: number
+  member_id: number
+  currency_id: number
+  promotion_id: number
+  reason_id: number
+  amount: number
   remark: string
+  trans_code: string
+  account: string
+  type: string
 }
 
 export type memberTransactionReportItem = {

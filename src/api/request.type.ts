@@ -6,7 +6,11 @@ export type BaseRequest = {
 }
 
 export type GetMemberList = BaseRequest & {
-  member_account?: string
+  memberAccount?: string
+  enableStatus?: number
+  frozenStatus?: number
+  recommender?: string
+  memberTag?: number
   offset: number
   size: number
 }
@@ -66,8 +70,8 @@ export type GetMemberLevelRewardDetails = BaseRequest & {
 
 export type GetMemberQuota = BaseRequest & {
   member_account?: string
-  start?: number
-  end?: number
+  start?: string
+  end?: string
   modify_type?: number
   modify_reason?: number
   currency?: string

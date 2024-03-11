@@ -114,8 +114,7 @@
     useEnableStatus: true,
     useFrozenStatus: true,
     useRecommender: true,
-    useMemberTag: true,
-    useEmail: true
+    useMemberTag: true
   })
 
   const { search, tableData, totalSize } = useSearch(getMemberList)

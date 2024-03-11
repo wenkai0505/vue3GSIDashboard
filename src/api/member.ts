@@ -18,18 +18,32 @@ import {
 
 import { ERROR_CODE } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/member"
+import { format } from "date-fns"
 import { get, post, put, deleteData } from "@/utils/request"
 
-export const getMemberList = (params: Request.GetMemberList) =>
-  get<Response.GetMemberList>("/member/list", params, {
+export const getMemberList = (params: Request.GetMemberList) => {
+  const payload = {
+    account: params.memberAccount,
+    enabled: params.enableStatus,
+    block: params.frozenStatus,
+    ref_account: params.recommender,
+    label: params.memberTag,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.GetMemberList>("/member/list", payload, {
     name: "getMemberList",
     needToken: true
   })
+}
+
 export const updateMemberInfo = (params: Request.GetMemberList) =>
   put<Response.GetMemberList>("/member", params, {
     name: "updateMemberInfo",
+
     needToken: true
   })
+
 export const getMemberLevelSettings = async (params: Request.GetMemberLevelSettings) => {
   const { offset, size } = params
 
@@ -555,83 +569,92 @@ export const getMemberLevelRewardDetails = async (params: Request.GetMemberLevel
   return await fakeRes
 }
 
-export const getMemberQuota = async (params: Request.GetMemberQuota) => {
-  const { offset, size } = params
-
-  const fakeList: Response.GetMemberQuota = [
-    {
-      id: 10,
-      order_number: "2023080810052",
-      update_time: 1685548800000,
-      member_account: "Jack001",
-      modify_type: QUOTA_TYPE.Enums.ManualDeposit,
-      currency: "USD",
-      modify_reason: QUOTA_MODIFY_REASON.Enums.AbnormalCompensation,
-      modify_amount: 1200,
-      check_amount: 1200,
-      operator: "客服A",
-      remark: "進電反應額度異常"
-    },
-    {
-      id: 11,
-      order_number: "2023080810053",
-      update_time: 1685548800000,
-      member_account: "mick01",
-      modify_type: QUOTA_TYPE.Enums.ManualDeposit,
-      currency: "PHP",
-      modify_reason: QUOTA_MODIFY_REASON.Enums.Promotion,
-      modify_amount: 1200,
-      check_amount: 1200,
-      operator: "客服A",
-      remark: "進電反應額度異常"
-    },
-    {
-      id: 12,
-      order_number: "2023080810054",
-      update_time: 1685548800000,
-      member_account: "andy001",
-      modify_type: QUOTA_TYPE.Enums.ManualDeposit,
-      currency: "CNY",
-      modify_reason: QUOTA_MODIFY_REASON.Enums.Rebate,
-      modify_amount: 1200,
-      check_amount: 1200,
-      operator: "客服A",
-      remark: "進電反應額度異常"
-    },
-    {
-      id: 13,
-      order_number: "2023080810055",
-      update_time: 1685548800000,
-      member_account: "ccaaf001",
-      modify_type: QUOTA_TYPE.Enums.ManualWithdraw,
-      currency: "MYR",
-      modify_reason: QUOTA_MODIFY_REASON.Enums.AbnormalCompensation,
-      modify_amount: 1200,
-      check_amount: 1200,
-      operator: "客服A",
-      remark: "進電反應額度異常"
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberQuota> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
-  }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+//會員額度調整
+export type MemberQuotaList = {
+  memberAccount?: string
+  quotaType?: number
+  quotaModifyReason?: number
+  currency?: string
+  orderNumber?: string
+  start?: string
+  end?: string
+  offset: number
+  size: number
 }
+export const getMemberQuotaList = (params: MemberQuotaList) => {
+  const payload = {
+    account: params.memberAccount,
+    type: params.quotaType,
+    reason_id: params.quotaModifyReason,
+    currency_id: params.currency,
+    trans_code: params.orderNumber,
+    start: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.GetMemberQuota>("/member_adjustment/list", payload, {
+    name: "getMemberQuotaList",
+    needToken: true
+  })
+}
+export type GetMemberSearch = {
+  account?: string
+  offset: number
+  size: number
+}
+export const getMemberQuotaMemberSearch = (params: GetMemberSearch) =>
+  get<GetMemberSearch & { list: object[] }>("/member_adjustment/member/account/search", params, {
+    name: "getMemberQuotaMemberSearch",
+    needToken: true
+  })
+export type GetMemberBalance = {
+  member_id?: number
+  currency_id: number
+}
+export const getMemberQuotaBalance = (params: GetMemberBalance) =>
+  get<Response.GetMemberQuota & { balance: number }>("/member_adjustment/balance", params, {
+    name: "getMemberQuotaBalance",
+    needToken: true
+  })
+
+export const getCurrencyList = () =>
+  get<Response.GetMemberQuota>(
+    "/payment/currency",
+    {},
+    {
+      name: "getCurrencyList",
+      needToken: true
+    }
+  )
+export const getMemberQuotaReason = () =>
+  get<Response.GetMemberQuota>(
+    "/member_adjustment/reasons",
+    {},
+    {
+      name: "getMemberQuotaReason",
+      needToken: true
+    }
+  )
+export type quotaDeposit = {
+  member_id: number
+  currency_id: number
+  reason_id: number
+  amount: number
+  //promotion_id: number
+  remark: string
+}
+export const MemberQuotaDeposit = (params: quotaDeposit) =>
+  post<Response.EditQuota>("/member_adjustment/deposit", params, {
+    name: "memberQuotaDeposit",
+    needToken: true
+  })
+export const MemberQuotaWithdraw = (params: quotaDeposit) =>
+  post<Response.EditQuota>("/member_adjustment/withdraw", params, {
+    name: "memberQuotaWithdraw",
+    needToken: true
+  })
+//會員額度調整 end
 
 export const getMemberTagList = async (params: Request.GetMemberTagList) => {
   const { offset, size } = params
@@ -773,16 +796,6 @@ export const getMemberDetail = async (params: Request.GetMemberDetail) => {
 
   return await fakeRes
 }
-/*
-export const getMemberDetail = (params: Request.GetMemberDetail) =>
-  get<Response.GetMemberInformation>(
-    "/member/" + params.id + "/info",
-    {},
-    {
-      name: "getMemberDetail",
-      needToken: true
-    }
-  )*/
 
 export const getMemberLevel = async (params: Request.GetMemberDetail) => {
   const { id } = params
