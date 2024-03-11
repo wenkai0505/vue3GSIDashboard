@@ -578,8 +578,8 @@ export type MemberQuotaList = {
   orderNumber?: string
   start?: string
   end?: string
-  offset: number
-  size: number
+  page: number
+  perPage: number
 }
 export const getMemberQuotaList = (params: MemberQuotaList) => {
   const payload = {
@@ -590,9 +590,10 @@ export const getMemberQuotaList = (params: MemberQuotaList) => {
     trans_code: params.orderNumber,
     start: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    offset: params.offset,
-    size: params.size
+    offset: params.page,
+    size: params.perPage
   }
+  console.log(params)
   return get<Response.GetMemberQuota>("/member_adjustment/list", payload, {
     name: "getMemberQuotaList",
     needToken: true
