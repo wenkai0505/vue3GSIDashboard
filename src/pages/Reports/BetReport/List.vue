@@ -25,28 +25,28 @@
                 {{ props.row.currency || $t("common.unknow") }}
               </q-td>
               <q-td key="player_count" :props="props">
-                {{ moneyFormat(props.row.player_count) }}
+                {{ moneyFormat(props.row.player_count, 2) }}
               </q-td>
               <q-td key="bet_count" :props="props">
-                {{ moneyFormat(props.row.bet_count) }}
+                {{ moneyFormat(props.row.bet_count, 2) }}
               </q-td>
               <q-td key="win_count" :props="props">
-                {{ moneyFormat(props.row.win_count) }}
+                {{ moneyFormat(props.row.win_count, 2) }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount) }}
+                {{ moneyFormat(props.row.bet_amount, 2) }}
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount) }}
+                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
               <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit) }}
+                {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
               <q-td key="profit_rate" :props="props">
-                {{ moneyFormat(props.row.profit_rate) }}
+                {{ moneyFormat(props.row.profit_rate, 2) }}
               </q-td>
               <q-td key="bonus" :props="props">
-                {{ moneyFormat(props.row.bonus) }}
+                {{ moneyFormat(props.row.bonus, 2) }}
               </q-td>
             </q-tr>
 
@@ -112,7 +112,7 @@
       label: t("table_header.currency"),
       field: "currency",
       sortable: true,
-      align: "center",
+      align: "left",
       useSubTotalColumn: false
     },
     {
@@ -120,7 +120,7 @@
       label: t("table_header.bet_quantity"),
       field: "player_count",
       sortable: true,
-      align: "center",
+      align: "left",
       useSubTotalColumn: true,
       subTotalColumn: "player_count",
       totalColumn: "player_count"
@@ -130,7 +130,7 @@
       label: t("table_header.order_amount"),
       field: "bet_count",
       sortable: true,
-      align: "center",
+      align: "left",
       useSubTotalColumn: true,
       subTotalColumn: "bet_count",
       totalColumn: "bet_count"
@@ -140,7 +140,7 @@
       label: t("table_header.jackpot_amount"),
       field: "win_count",
       sortable: true,
-      align: "center",
+      align: "left",
       useSubTotalColumn: true,
       subTotalColumn: "win_count",
       totalColumn: "win_count"
@@ -150,7 +150,7 @@
       label: t("table_header.bet_amount"),
       field: "bet_amount",
       sortable: true,
-      align: "center",
+      align: "left",
       useSubTotalColumn: false
     },
     {
@@ -158,7 +158,7 @@
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
       sortable: true,
-      align: "center",
+      align: "left",
       useSubTotalColumn: false
     },
     {
@@ -166,7 +166,7 @@
       label: t("table_header.winlose_amount"),
       field: "profit",
       sortable: true,
-      align: "center",
+      align: "left",
       useSubTotalColumn: false
     },
     {
@@ -174,7 +174,7 @@
       label: t("table_header.winrate_count"),
       field: "profit_rate",
       sortable: true,
-      align: "center",
+      align: "left",
       useSubTotalColumn: false
     },
     {
@@ -182,7 +182,7 @@
       label: t("table_header.event_amount"),
       field: "bonus",
       sortable: true,
-      align: "center",
+      align: "left",
       useSubTotalColumn: false
     }
   ])

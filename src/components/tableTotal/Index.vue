@@ -8,7 +8,7 @@
         <span v-if="column.prependStringI18nKey">{{ column.prependStringI18nKey }}</span>
 
         <!-- 數值 -->
-        <span class="q-mx-xs">
+        <span class="">
           {{ moneyFormat(column.subTotal) }}
         </span>
 
@@ -34,7 +34,7 @@
         <span v-if="column.prependStringI18nKey">{{ column.prependStringI18nKey }}</span>
 
         <!-- 數值 -->
-        <span class="q-mx-xs">
+        <span class="">
           {{ moneyFormat(subTotalData[column.subTotalColumn]) }}
         </span>
 
@@ -58,7 +58,7 @@
         <span v-if="column.prependStringI18nKey">{{ column.prependStringI18nKey }}</span>
 
         <!-- 數值 -->
-        <span class="q-mx-xs">
+        <span class="">
           {{ moneyFormat(totalData[column.totalColumn]) }}
         </span>
 
