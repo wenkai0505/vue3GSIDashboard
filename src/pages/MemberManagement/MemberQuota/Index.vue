@@ -323,7 +323,7 @@
             :label="`* ${$t('common.currency')}`"
             map-options
             outlined
-            @update:model-value="getMemberBalance(dialogData.add.member_id, dialogData.add.currency_id)"
+            @update:model-value="getMemberBalance(dialogData.add.member_id['value'], dialogData.add.currency_id)"
           />
           <div class="q-mt-md">{{ $t("common.current_balance") }} : {{ balance }}</div>
         </div>
@@ -645,7 +645,7 @@
     getCurrency()
     //取得異動原因
     getReason()
-
+    //搜尋會員
     getMember("")
   })
 
@@ -705,12 +705,8 @@
       return
     }
 
-    let res
-    if (dialogData.add.type === "deposit") {
-      res = await MemberQuotaDeposit(sendData)
-    } else {
-      res = await MemberQuotaWithdraw(sendData)
-    }
+    const res =
+      dialogData.add.type === "deposit" ? await MemberQuotaDeposit(sendData) : await MemberQuotaWithdraw(sendData)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -719,7 +715,6 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
-
       closeAddLoading()
       closeAddDialog()
     } else {
@@ -858,11 +853,7 @@
       currency_id: currency
     }
     const res = await getMemberQuotaBalance(sendData)
-    if (res.code === 0) {
-      balance.value = res.data.balance
-    } else {
-      balance.value = 0
-    }
+    balance.value = res.code === 0 ? res.data.balance : 0
   }
 
   function onExport() {

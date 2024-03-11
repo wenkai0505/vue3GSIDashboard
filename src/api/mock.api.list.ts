@@ -14,5 +14,11 @@ export default [
   "getProductBetReportList",
   "getMemberList",
   "getMemberDetail",
-  "updateMemberInfo"
+  "updateMemberInfo",
+  "getMemberQuotaList",
+  "memberQuotaDeposit",
+  "memberQuotaWithdraw",
+  "getMemberQuotaReason",
+  "getMemberQuotaMemberSearch",
+  "getMemberQuotaBalance"
 ] as string[]
