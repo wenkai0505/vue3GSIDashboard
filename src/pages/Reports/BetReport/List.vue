@@ -17,9 +17,10 @@
           :columns="tableColumn"
           table-header-class="bg-success"
           row-key="id"
+          hide-no-data
         >
           <template #body="props">
-            <q-tr>
+            <q-tr v-if="tableData.length">
               <q-td key="product" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
                 {{ props.row.product }}
               </q-td>
@@ -51,15 +52,23 @@
                 {{ props.row.event_amount }}
               </q-td>
             </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+
+            <!-- 查無資料 -->
+            <q-tr v-else>
+              <q-td colspan="99">
+                <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+              </q-td>
+            </q-tr>
           </template>
 
           <!-- 本頁總計/搜尋結果總計 -->
           <template #bottom-row="props">
-            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+            <table-total-comp
+              :columns="props.cols"
+              :table-data="tableData"
+              :sub-total-data="tableSubTotal"
+              :total-data="tableTotal"
+            />
           </template>
         </q-table>
       </template>
@@ -88,15 +97,12 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useAgentAccount: true,
     useCurrency: true,
-    useProductType: true,
     useProduct: true,
-    useDatePicker: true,
-    useDateType: true
+    useDatePicker: true
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getBetReportList)
+  const { search, tableData, totalSize, tableSubTotal, tableTotal } = useSearch(getBetReportList)
 
   const { genTimeFormat } = useCommon()
 
@@ -120,7 +126,8 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_bet_people_count"
+      subTotalColumn: "bet_count",
+      totalColumn: "bet_count"
     },
     {
       name: "order_amount",
@@ -129,7 +136,8 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_order_amount"
+      subTotalColumn: "bet_amount",
+      totalColumn: "bet_amount"
     },
     {
       name: "jackpot_amount",
@@ -138,7 +146,8 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_jackpot_amount"
+      subTotalColumn: "profit",
+      totalColumn: "profit"
     },
     {
       name: "bet_amount",
@@ -181,6 +190,7 @@
       useSubTotalColumn: false
     }
   ])
+
   function onAction(row: GetBetReportList) {
     router.push({
       name: "BetReportDetail",
@@ -188,7 +198,7 @@
         id: row.currency
       }
     })
-  } //
+  }
 
   function onExport() {
     console.log("onExport")

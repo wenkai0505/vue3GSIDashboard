@@ -1,4 +1,5 @@
 import * as fakeData from "@/api/fakeData/dayReportDetail"
+import { get } from "@/utils/request"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { ERROR_CODE, CURRENCY_TYPE } from "@/utils/constants"
@@ -642,56 +643,43 @@ export const getProductBetReportDetail = async (params: Request.GetProductBetRep
 export const getBetReportList = async (params: Request.GetBetReportList) => {
   const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
-  let fakeList: Response.GetBetReportList = [
-    {
-      id: 10,
-      currency: "USD",
-      bet_people_count: 623,
-      order_amount: 2100,
-      jackpot_amount: 400,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 2352464,
-      winrate_count: "9.49%",
-      event_amount: 13564
-    },
-    {
-      id: 11,
-      currency: "MYR",
-      bet_people_count: 400,
-      order_amount: 1000,
-      jackpot_amount: 300,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 2352464,
-      winrate_count: "9.49%",
-      event_amount: 13564
-    }
-  ]
+  const { genTimeFormat } = useCommon()
+
+  const payload = {
+    currency_id: params.currency,
+    product_id: params.product,
+    start_date: genTimeFormat(params.start, "yyyy-MM-dd"),
+    end_date: genTimeFormat(params.end, "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
+  }
+
+  const res = await get<Response.GetBetReportList>("/product/report/member/list", payload, {
+    name: "getBetReportList"
+  })
+
+  console.log(res.data)
 
   const fakeRes: Response.BaseResponse<Response.GetBetReportList> = {
     code: 0,
     msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
+    data: res.data,
+    pagination: res.data.pagination,
+    sub_total: {
+      bet_count: res.data.summary.page.bet_count,
+      bet_amount: res.data.summary.page.bet_amount,
+      profit: res.data.summary.page.profit
     },
     total: {
-      total_bet_people_count: 1023,
-      total_order_amount: 3100,
-      total_jackpot_amount: 700
+      bet_count: res.data.summary.total.bet_count,
+      bet_amount: res.data.summary.total.bet_amount,
+      profit: res.data.summary.total.profit
     }
   }
 
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
+  console.log(fakeRes)
 
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return fakeRes
 }
 
 export const getBetReportDetail = async (params: Request.GetBetReportList) => {

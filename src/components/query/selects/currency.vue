@@ -19,6 +19,7 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { CURRENCY_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
+  import { getCurrencyList } from "@/api/common"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -36,19 +37,24 @@
   const dropdownData = reactive<{
     list: {
       label: string
-      value: string
+      value: number
     }[]
   }>({
     list: []
   })
 
-  const { stringEnumToArray } = useCommon()
+  onMounted(async () => {
+    const { data } = await getCurrencyList()
 
-  onMounted(() => {
-    stringEnumToArray(CURRENCY_TYPE.Enums).forEach((item) => {
+    if (!data || !Object.keys(data).length) {
+      dropdownData.list.length = 0
+      return
+    }
+
+    Object.keys(data).forEach((key) => {
       dropdownData.list.push({
-        label: CURRENCY_TYPE.I18nKeys[item as keyof typeof CURRENCY_TYPE.I18nKeys] || "common.unknow",
-        value: item as string
+        label: CURRENCY_TYPE.I18nKeys[key as keyof typeof CURRENCY_TYPE.I18nKeys] ?? key,
+        value: data[key]
       })
     })
   })

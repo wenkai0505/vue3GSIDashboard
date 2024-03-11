@@ -182,6 +182,9 @@ export type GetProductBetReportDetail = BaseRequest & {
 export type GetBetReportList = BaseRequest & {
   id: number
   currency?: number
+  product?: number
+  start: number
+  end: number
   date: string
   offset: number
   size: number

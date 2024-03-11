@@ -27,6 +27,10 @@ export type BaseResponse<T> = {
   sub_total?: unknown
 }
 
+export type GetCurrencyList = {
+  [key: string]: number
+}
+
 export type AgentDropDownListItem = {
   id: number
   label: string
@@ -370,7 +374,34 @@ export type betReportItem = {
   detail?: productBetReportDetailItem[]
 }
 
-export type GetBetReportList = betReportItem[]
+export type GetBetReportList = {
+  list: betReportItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+  summary: {
+    page: {
+      bet_amount: string
+      bet_count: number
+      bonus: string
+      profit: string
+      profit_rate: string
+      valid_bet_amount: string
+      win_count: number
+    }
+    total: {
+      bet_amount: string
+      bet_count: number
+      bonus: string
+      profit: string
+      profit_rate: string
+      valid_bet_amount: string
+      win_count: number
+    }
+  }
+}
 
 export type betReportDetailItem = {
   account: string
