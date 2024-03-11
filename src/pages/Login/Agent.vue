@@ -109,6 +109,7 @@
   import { useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
   import { useImage } from "@/hook/useImage"
+  import { login, LoginData } from "@/api/login"
 
   const { genTimeFormat } = useCommon()
 
@@ -140,7 +141,8 @@
   const formData = reactive({
     account: "",
     password: "",
-    recaptcha: ""
+    recaptcha: "",
+    agentId: ""
   })
 
   const { loginLogoImg } = useImage()
@@ -150,8 +152,6 @@
   const onSubmit = async () => {
     // const userInfoStore = useUserInfoStore()
     // let { userInfo } = storeToRefs(store)
-    console.log("login")
-
     agentIdRef.value.validate()
     accountRef.value.validate()
     passwordRef.value.validate()
@@ -172,10 +172,29 @@
       })
     }
 
+    const sendData: LoginData = {
+      username: formData.account,
+      password: formData.password,
+      agent_code: formData.agentId
+    }
+
     loading.value = true
-    sessionStorage.setItem("token", "asd")
-    sessionStorage.setItem("account", formData.account)
+    const res = await login(sendData)
     loading.value = false
+
+    if (res.code === 0) {
+      sessionStorage.setItem("publicToken", res.data.accessToken)
+      sessionStorage.setItem("account", formData.account)
+      router.push({ name: "Home" })
+    } else {
+      $q.notify({
+        color: "red-5",
+        textColor: "white",
+        icon: "warning",
+        message: res.msg,
+        position: "top"
+      })
+    }
 
     router.push({ name: "Home" })
     // 登入後帶入的使用者基本資料, 先塞假資料

@@ -6,7 +6,11 @@ export type BaseRequest = {
 }
 
 export type GetMemberList = BaseRequest & {
-  member_account?: string
+  memberAccount?: string
+  enableStatus?: number
+  frozenStatus?: number
+  recommender?: string
+  memberTag?: number
   offset: number
   size: number
 }
@@ -66,8 +70,8 @@ export type GetMemberLevelRewardDetails = BaseRequest & {
 
 export type GetMemberQuota = BaseRequest & {
   member_account?: string
-  start?: number
-  end?: number
+  start?: string
+  end?: string
   modify_type?: number
   modify_reason?: number
   currency?: string
@@ -182,12 +186,28 @@ export type GetProductBetReportDetail = BaseRequest & {
 export type GetBetReportList = BaseRequest & {
   id: number
   currency?: number
+  currency_id?: number
+  product?: number
+  start: number
+  end: number
   date: string
   offset: number
   size: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
+}
+
+export type GetMemberBetReportDetail = BaseRequest & {
+  id: number
+  currency?: number
+  currency_id?: number
+  member_id?: number
+  product?: number
+  start: number
+  end: number
+  offset: number
+  size: number
 }
 
 export type GetBetReportDetail = BaseRequest & {

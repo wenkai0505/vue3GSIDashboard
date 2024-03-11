@@ -154,8 +154,9 @@
     }
 
     loading.value = true
-
     const res = await login(sendData)
+    loading.value = false
+
     if (res.code === 0) {
       sessionStorage.setItem("publicToken", res.data.accessToken)
       sessionStorage.setItem("account", formData.account)
@@ -169,8 +170,6 @@
         position: "top"
       })
     }
-
-    loading.value = false
 
     // 登入後帶入的使用者基本資料, 先塞假資料
     // updatedUserInfo({

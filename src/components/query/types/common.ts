@@ -41,7 +41,7 @@ export type IQueryConfig = {
   useWithdrawStatus?: boolean
 
   /** 是否啟用「凍結狀態」 */
-  useMemberFrozenStatus?: boolean
+  useFrozenStatus?: boolean
 
   /** 是否啟用「推薦人」 */
   useRecommender?: boolean
@@ -212,23 +212,23 @@ export type IQueryParams = {
   sort: string
   sort_by: CONSTANTS.SORT_BY.Enums
   ip?: string
-  product_name?: string
-  product_type?: string
+  productName?: string
+  productType?: string
   dateType: CONSTANTS.DATE_TYPE.Enums[]
-  member_account?: string
-  general_agent_account?: string
+  memberAccount?: string
+  generalAgentAccount?: string
   status?: CONSTANTS.STATUS.Enums
-  deposit_status?: CONSTANTS.DEPOSIT_STATUS.Enums
-  withdraw_status?: CONSTANTS.WITHDRAW_STATUS.Enums
-  account_flow_type?: CONSTANTS.ACCOUNT_FLOW_TYPE.Enums
-  member_frozen_status?: CONSTANTS.FROZEN_STATUS.Enums
+  depositStatus?: CONSTANTS.DEPOSIT_STATUS.Enums
+  withdrawStatus?: CONSTANTS.WITHDRAW_STATUS.Enums
+  accountFlowType?: CONSTANTS.ACCOUNT_FLOW_TYPE.Enums
+  frozenStatus?: CONSTANTS.FROZEN_STATUS.Enums
   recommender?: string
-  member_tag?: number
-  member_tag_type?: number
+  memberTag?: number
+  memberTagType?: number
   email?: string
-  member_level?: number
-  deposit_number?: string
-  withdraw_number?: string
+  memberLevel?: number
+  depositNumber?: string
+  withdrawNumber?: string
   start?: number
   end?: number
   types?: number[]
@@ -238,46 +238,46 @@ export type IQueryParams = {
   quotaModifyReason?: CONSTANTS.QUOTA_MODIFY_REASON.Enums
   name?: string
   phone?: string
-  permission_level?: number
-  page_log?: CONSTANTS.PAGE_LOG.Enums
+  permissionLevel?: number
+  pageLog?: CONSTANTS.PAGE_LOG.Enums
   keyword?: string
-  stop_or_enable?: number
-  account_status?: string
-  master_agent_name?: string
-  general_agent?: string
-  agent_account?: string
-  frontend_status?: number
-  agent_status?: number
+  stopOrEnable?: number
+  accountStatus?: string
+  masterAgentName?: string
+  generalAgent?: string
+  agentAccount?: string
+  frontendStatus?: number
+  agentStatus?: number
   product?: string
   gameName?: string
   eventName?: string
   eventType?: CONSTANTS.EVENT_TYPE.Enums
   distributionStatus?: CONSTANTS.DISTRIBUTION_STATUS.Enums
-  monitoring_type?: string
-  reward_type?: number
-  transaction_number?: string
-  site_operation?: number
-  agent_name?: string
-  payer_name?: string
-  fund_method?: number
+  monitoringType?: string
+  rewardType?: number
+  transactionNumber?: string
+  siteOperation?: number
+  agentName?: string
+  payerName?: string
+  fundMethod?: number
   service?: number
   agents?: number
   commissionName?: string
-  payment_type?: number
-  save_status?: number
-  first_deposit?: number
-  tier_when_depositing?: number
+  paymentYype?: number
+  saveStatus?: number
+  firstDeposit?: number
+  tierWhenDepositing?: number
   payer?: number
   operator?: number
-  withdrawal_number?: string
-  tier_when_withdrawal?: number
+  withdrawalNumber?: string
+  tierWhenWithdrawal?: number
   account?: string
-  bet_number?: string
-  commission_group?: number
-  announcement_type?: CONSTANTS.ANNOUNCEMENT_TYPE.Enums
-  document_type?: CONSTANTS.DOCUMENTDOWNLOAD_TYPE.Enums
-  display_object_type?: CONSTANTS.DISPLAY_OBJECT_TYPE.Enums
-  trading_action_type?: CONSTANTS.TRADING_ACTION_TYPE.Enums
+  betNumber?: string
+  commissionGroup?: number
+  announcementType?: CONSTANTS.ANNOUNCEMENT_TYPE.Enums
+  documentType?: CONSTANTS.DOCUMENTDOWNLOAD_TYPE.Enums
+  displayObjectType?: CONSTANTS.DISPLAY_OBJECT_TYPE.Enums
+  tradingActionType?: CONSTANTS.TRADING_ACTION_TYPE.Enums
   [key: string]:
     | string
     | number

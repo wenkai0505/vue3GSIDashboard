@@ -1,4 +1,5 @@
 import * as fakeData from "@/api/fakeData/dayReportDetail"
+import { get } from "@/utils/request"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { ERROR_CODE, CURRENCY_TYPE } from "@/utils/constants"
@@ -517,40 +518,40 @@ export const getProductBetReportDetail = async (params: Request.GetProductBetRep
       event_amount: 13564,
       detail: [
         {
-          account: "n001",
+          member_account: "n001",
           agent_name: "澳門銀河娛樂城",
-          bet_people_count: 200,
+          bet_count: 200,
           order_amount: 1000,
-          jackpot_amount: 100,
+          bonus: 100,
           bet_amount: 9000,
           valid_bet_amount: 1357,
-          winlose_amount: 2468,
-          winrate_count: "9.49%",
-          event_amount: 3000
+          profit: 2468,
+          win_count: "9.49%",
+          profit_rate: 3000
         },
         {
-          account: "n002",
+          member_account: "n002",
           agent_name: "澳門銀河娛樂城",
-          bet_people_count: 100,
+          bet_count: 100,
           order_amount: 1500,
-          jackpot_amount: 200,
+          bonus: 200,
           bet_amount: 6000,
           valid_bet_amount: 5000,
-          winlose_amount: 3000,
-          winrate_count: "9.49%",
-          event_amount: 20000
+          profit: 3000,
+          win_count: "9.49%",
+          profit_rate: 20000
         },
         {
-          account: "n003",
+          member_account: "n003",
           agent_name: "澳門銀河娛樂城",
-          bet_people_count: 323,
+          bet_count: 323,
           order_amount: 600,
-          jackpot_amount: 100,
+          bonus: 100,
           bet_amount: 3000,
           valid_bet_amount: 5000,
-          winlose_amount: 5000,
-          winrate_count: "9.49%",
-          event_amount: 35466
+          profit: 5000,
+          win_count: "9.49%",
+          profit_rate: 35466
         }
       ]
     },
@@ -568,40 +569,40 @@ export const getProductBetReportDetail = async (params: Request.GetProductBetRep
       event_amount: 13564,
       detail: [
         {
-          account: "n001",
+          member_account: "n001",
           agent_name: "澳門銀河娛樂城",
-          bet_people_count: 200,
+          bet_count: 200,
           order_amount: 1000,
-          jackpot_amount: 100,
+          bonus: 100,
           bet_amount: 9000,
           valid_bet_amount: 1357,
-          winlose_amount: 2468,
-          winrate_count: "9.49%",
-          event_amount: 3000
+          profit: 2468,
+          win_count: "9.49%",
+          profit_rate: 3000
         },
         {
-          account: "n002",
+          member_account: "n002",
           agent_name: "澳門銀河娛樂城",
-          bet_people_count: 100,
+          bet_count: 100,
           order_amount: 1500,
-          jackpot_amount: 200,
+          bonus: 200,
           bet_amount: 6000,
           valid_bet_amount: 5000,
-          winlose_amount: 3000,
-          winrate_count: "9.49%",
-          event_amount: 20000
+          profit: 3000,
+          win_count: "9.49%",
+          profit_rate: 20000
         },
         {
-          account: "n003",
+          member_account: "n003",
           agent_name: "澳門銀河娛樂城",
-          bet_people_count: 323,
+          bet_count: 323,
           order_amount: 600,
-          jackpot_amount: 100,
+          bonus: 100,
           bet_amount: 3000,
           valid_bet_amount: 5000,
-          winlose_amount: 5000,
-          winrate_count: "9.49%",
-          event_amount: 35466
+          profit: 5000,
+          win_count: "9.49%",
+          profit_rate: 35466
         }
       ]
     }
@@ -642,194 +643,112 @@ export const getProductBetReportDetail = async (params: Request.GetProductBetRep
 export const getBetReportList = async (params: Request.GetBetReportList) => {
   const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
-  let fakeList: Response.GetBetReportList = [
-    {
-      id: 10,
-      currency: "USD",
-      bet_people_count: 623,
-      order_amount: 2100,
-      jackpot_amount: 400,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 2352464,
-      winrate_count: "9.49%",
-      event_amount: 13564
-    },
-    {
-      id: 11,
-      currency: "MYR",
-      bet_people_count: 400,
-      order_amount: 1000,
-      jackpot_amount: 300,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 2352464,
-      winrate_count: "9.49%",
-      event_amount: 13564
-    }
-  ]
+  const { genTimeFormat } = useCommon()
+
+  const payload = {
+    currency_id: params.currency,
+    product_id: params.product,
+    start_date: genTimeFormat(params.start, "yyyy-MM-dd"),
+    end_date: genTimeFormat(params.end, "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
+  }
+
+  const res = await get<Response.GetBetReportList>("/product/report/list", payload, {
+    name: "getBetReportList"
+  })
 
   const fakeRes: Response.BaseResponse<Response.GetBetReportList> = {
     code: 0,
     msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
+    data: res.data,
+    pagination: res.data.pagination,
+    sub_total: {
+      bet_count: res.data.summary.page.bet_count,
+      bet_amount: res.data.summary.page.bet_amount,
+      profit: res.data.summary.page.profit
     },
     total: {
-      total_bet_people_count: 1023,
-      total_order_amount: 3100,
-      total_jackpot_amount: 700
+      bet_count: res.data.summary.total.bet_count,
+      bet_amount: res.data.summary.total.bet_amount,
+      profit: res.data.summary.total.profit
     }
   }
 
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return fakeRes
 }
 
 export const getBetReportDetail = async (params: Request.GetBetReportList) => {
-  const { id, offset, size } = params
+  const { genTimeFormat } = useCommon()
 
-  let fakeList: Response.GetBetReportList = [
-    {
-      id: 10,
-      currency: "USD",
-      bet_people_count: 623,
-      order_amount: 2100,
-      jackpot_amount: 400,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 2352464,
-      winrate_count: "9.49%",
-      event_amount: 13564,
-      detail: [
-        {
-          account: "n001",
-          agent_name: "澳門銀河娛樂城",
-          bet_people_count: 200,
-          order_amount: 1000,
-          jackpot_amount: 100,
-          bet_amount: 9000,
-          valid_bet_amount: 1357,
-          winlose_amount: 2468,
-          winrate_count: "9.49%",
-          event_amount: 3000
-        },
-        {
-          account: "n002",
-          agent_name: "澳門銀河娛樂城",
-          bet_people_count: 100,
-          order_amount: 1500,
-          jackpot_amount: 200,
-          bet_amount: 6000,
-          valid_bet_amount: 5000,
-          winlose_amount: 3000,
-          winrate_count: "9.49%",
-          event_amount: 20000
-        },
-        {
-          account: "n003",
-          agent_name: "澳門銀河娛樂城",
-          bet_people_count: 323,
-          order_amount: 600,
-          jackpot_amount: 100,
-          bet_amount: 3000,
-          valid_bet_amount: 5000,
-          winlose_amount: 5000,
-          winrate_count: "9.49%",
-          event_amount: 35466
-        }
-      ]
-    },
-    {
-      id: 11,
-      currency: "MYR",
-      bet_people_count: 400,
-      order_amount: 1000,
-      jackpot_amount: 300,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 2352464,
-      winrate_count: "9.49%",
-      event_amount: 13564,
-      detail: [
-        {
-          account: "n001",
-          agent_name: "澳門銀河娛樂城",
-          bet_people_count: 200,
-          order_amount: 1000,
-          jackpot_amount: 100,
-          bet_amount: 9000,
-          valid_bet_amount: 1357,
-          winlose_amount: 2468,
-          winrate_count: "9.49%",
-          event_amount: 3000
-        },
-        {
-          account: "n002",
-          agent_name: "澳門銀河娛樂城",
-          bet_people_count: 100,
-          order_amount: 1500,
-          jackpot_amount: 200,
-          bet_amount: 6000,
-          valid_bet_amount: 5000,
-          winlose_amount: 3000,
-          winrate_count: "9.49%",
-          event_amount: 20000
-        },
-        {
-          account: "n003",
-          agent_name: "澳門銀河娛樂城",
-          bet_people_count: 323,
-          order_amount: 600,
-          jackpot_amount: 100,
-          bet_amount: 3000,
-          valid_bet_amount: 5000,
-          winlose_amount: 5000,
-          winrate_count: "9.49%",
-          event_amount: 35466
-        }
-      ]
-    }
-  ]
+  const payload = {
+    currency_id: params.currency,
+    product_id: params.product,
+    start_date: genTimeFormat(params.start, "yyyy-MM-dd"),
+    end_date: genTimeFormat(params.end, "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
+  }
+
+  const res = await get<Response.GetProductBetReportDetail>("/product/report/member/list", payload, {
+    name: "getBetReportDetail"
+  })
 
   const fakeRes: Response.BaseResponse<Response.GetProductBetReportDetail> = {
     code: 0,
     msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
+    data: res.data,
+    pagination: res.data.pagination,
+    sub_total: {
+      bet_count: res.data.summary.page.bet_count,
+      bet_amount: res.data.summary.page.bet_amount,
+      profit: res.data.summary.page.profit
     },
-    total: {}
-  }
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  if (fakeList.length > 0) {
-    fakeRes.data = fakeList[0].detail?.slice(startCount, endCount)
-    fakeRes.total = {
-      total_bet_people_count: 623,
-      total_order_amount: 3100,
-      total_jackpot_amount: 400
+    total: {
+      bet_count: res.data.summary.total.bet_count,
+      bet_amount: res.data.summary.total.bet_amount,
+      profit: res.data.summary.total.profit
     }
   }
 
-  return await fakeRes
+  return fakeRes
+}
+
+export const getMemberBetReportDetail = async (params: Request.GetMemberBetReportDetail) => {
+  const { genTimeFormat } = useCommon()
+
+  const payload = {
+    currency_id: params.currency,
+    product_id: params.product,
+    member_id: params.member_id,
+    start_date: genTimeFormat(params.start, "yyyy-MM-dd"),
+    end_date: genTimeFormat(params.end, "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
+  }
+
+  const res = await get<Response.GetProductBetReportDetail>("/product/report/member/list", payload, {
+    name: "getMemberBetReportDetail"
+  })
+
+  const fakeRes: Response.BaseResponse<Response.GetProductBetReportDetail> = {
+    code: 0,
+    msg: "",
+    data: res.data,
+    pagination: res.data.pagination,
+    sub_total: {
+      bet_count: res.data.summary.page.bet_count,
+      bet_amount: res.data.summary.page.bet_amount,
+      profit: res.data.summary.page.profit
+    },
+    total: {
+      bet_count: res.data.summary.total.bet_count,
+      bet_amount: res.data.summary.total.bet_amount,
+      profit: res.data.summary.total.profit
+    }
+  }
+
+  return fakeRes
 }
 
 export const GetMasterAgentBetReportList = async (params: Request.MasterAgentBetReportList) => {

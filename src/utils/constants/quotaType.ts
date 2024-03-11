@@ -1,15 +1,14 @@
 export enum Enums {
-  /** 人工存款 */
-  ManualDeposit = 1,
-
-  /** 人工提現 */
-  ManualWithdraw,
-
   /** 自動存款 */
-  AutoDeposit,
+  AutoDeposit = 1,
 
   /** 自動提現 */
-  AutoWithdraw
+  AutoWithdraw,
+  /** 人工存款 */
+  ManualDeposit,
+
+  /** 人工提現 */
+  ManualWithdraw
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {

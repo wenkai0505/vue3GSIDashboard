@@ -38,12 +38,12 @@ export function useSearch(searchFunction?: any) {
         return
       }
       isSuccess.value = true
-      tableData.value = res.data?.list ? res.data.list : res.data
-      totalSize.value = res.data.pagination?.total ?? undefined
-      pageSize.value = res.data.pagination?.size ?? undefined
+      tableData.value = res.data?.list || res.data
+      totalSize.value = res.data?.pagination?.total || undefined
+      pageSize.value = res.data?.pagination?.size || undefined
       spinShow.value = false
-      tableTotal.value = res.data.summary?.total ? res.data.summary.total ?? undefined : res.total
-      tableSubTotal.value = res.data.summary.page ? res.data.summary.page ?? undefined : res.sub_total
+      tableTotal.value = res.data?.summary?.total || res.total || undefined
+      tableSubTotal.value = res.data?.summary?.page || res.sub_total || undefined
       message.value = res.message
     })
   }

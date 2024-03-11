@@ -1,42 +1,55 @@
 <template>
   <!-- 这里是 dynamicComponent 组件的模板 -->
-  <component :is="resolvedComponent" :value="value" @input="updateValue" :name="name" />
+  <component :is="resolvedComponent" v-bind="$attrs" v-model="modelValue" :name="name" />
 </template>
 
 <script>
-export default {
-  props: {
-    componentName: String, // 要渲染的组件名称
-    value: [String, Number, Boolean, Array, Object], // 组件的值，这里假设是双向绑定的
-    name: String // 组件的名称，用于表单提交等
-  },
-  data() {
-    return {
-      resolvedComponent: null // 用于保存动态加载后的组件
-    };
-  },
-  created() {
-    this.loadComponent();
-  },
-  watch: {
-    componentName() {
-      this.loadComponent();
-    }
-  },
-  methods: {
-    updateValue(newValue) {
-      // 当子组件发出 input 事件时，更新父组件的 value prop
-      this.$emit("input", newValue);
+  import { markRaw, computed } from "vue"
+
+  export default {
+    props: {
+      componentName: String,
+      value: [String, Number, Boolean, Array, Object],
+      name: String
     },
-    async loadComponent() {
-      try {
-        console.log(`load component '${this.componentName}':`);
-        const module = await import(`./selects/${this.componentName}.vue`);
-        this.resolvedComponent = module.default || module; // 处理 ES Module 和 CommonJS 模块
-      } catch (error) {
-        console.error(`Failed to load component '${this.componentName}':`, error);
+    data() {
+      return {
+        resolvedComponent: null,
+        modelValue: this.value // 初始化 modelValue 为传入的 value
+      }
+    },
+    created() {
+      this.loadComponent()
+    },
+    watch: {
+      componentName() {
+        this.loadComponent()
+      },
+      value(newValue) {
+        this.modelValue = newValue // 当外部 value 改变时，更新内部 modelValue
+      }
+    },
+    computed: {
+      // 计算属性，用于监听 modelValue 的变化，并通过 emit 触发 input 事件
+      model: {
+        get() {
+          return this.modelValue
+        },
+        set(newValue) {
+          this.modelValue = newValue
+          this.$emit("input", newValue)
+        }
+      }
+    },
+    methods: {
+      async loadComponent() {
+        try {
+          const module = await import(`./selects/${this.componentName}.vue`)
+          this.resolvedComponent = markRaw(module.default || module)
+        } catch (error) {
+          console.error(`Failed to load component '${this.componentName}':`, error)
+        }
       }
     }
   }
-};
 </script>

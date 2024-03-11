@@ -21,7 +21,7 @@
 
   <!-- 本頁總計(小計資料從API來的版本) -->
   <q-tr v-if="subTotalFromApi" class="bg-main-light-color-2 text-bold table-total">
-    <q-td>{{ $t("common.total_for_this_page") }}{{ "小計資料從API來的版本" }}</q-td>
+    <q-td>{{ $t("common.total_for_this_page") }}</q-td>
     <q-td v-for="(column, key) in genColumns" :key="key">
       <div
         v-if="

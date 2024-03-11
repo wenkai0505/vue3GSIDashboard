@@ -1,6 +1,9 @@
 export default [
   "login",
   "logout",
+  "getCurrencyList",
+  "getBetReportList",
+  "getMemberBetReportDetail",
   "getGeneralAgencyManagement",
   "getAdminAccountPermission",
   "getGeneralAgencyManagementList",
@@ -12,5 +15,11 @@ export default [
   "getProductBetReportList",
   "getMemberList",
   "getMemberDetail",
-  "updateMemberInfo"
+  "updateMemberInfo",
+  "getMemberQuotaList",
+  "memberQuotaDeposit",
+  "memberQuotaWithdraw",
+  "getMemberQuotaReason",
+  "getMemberQuotaMemberSearch",
+  "getMemberQuotaBalance"
 ] as string[]

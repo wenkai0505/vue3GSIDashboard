@@ -17,6 +17,7 @@
 <script lang="ts" setup>
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
+  import { PRODUCT } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
 
   const props = defineProps({
@@ -35,19 +36,19 @@
   const dropdownData = reactive<{
     list: {
       label: string
-      value: string
+      value: number
     }[]
   }>({
     list: []
   })
 
-  const {} = useCommon()
+  const { numberEnumToArray } = useCommon()
 
   onMounted(() => {
-    ;["SABA", "AG", "PT", "OB"].forEach((item) => {
+    numberEnumToArray(PRODUCT.Enums).forEach((item) => {
       dropdownData.list.push({
-        label: item,
-        value: item
+        label: PRODUCT.I18nKeys[item as keyof typeof PRODUCT.I18nKeys] || "common.unknow",
+        value: item as number
       })
     })
   })

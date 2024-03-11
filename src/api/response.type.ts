@@ -27,6 +27,10 @@ export type BaseResponse<T> = {
   sub_total?: unknown
 }
 
+export type GetCurrencyList = {
+  [key: string]: number
+}
+
 export type AgentDropDownListItem = {
   id: number
   label: string
@@ -227,6 +231,7 @@ export type MemberQuotaItem = {
   check_amount: number
   operator: string
   remark: string
+  list: object[]
 }
 
 export type GetMemberQuota = MemberQuotaItem[]
@@ -343,34 +348,88 @@ export type productBetReportItem = {
 export type GetProductBetReportList = productBetReportItem[]
 
 export type productBetReportDetailItem = {
-  account: string
   agent_name: string
-  bet_people_count: number
-  order_amount: number
-  jackpot_amount: number
-  bet_amount: number
+  bet_amount: string
+  bet_count: number
+  bonus: number
+  member_account: string
+  profit: number
+  profit_rate: number
   valid_bet_amount: number
-  winlose_amount: number
-  winrate_count: string
-  event_amount: number
+  win_count: number
 }
-export type GetProductBetReportDetail = productBetReportDetailItem[]
+export type GetProductBetReportDetail = {
+  list: productBetReportDetailItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+  summary: {
+    page: {
+      bet_amount: string
+      bet_count: number
+      bonus: string
+      profit: string
+      profit_rate: string
+      valid_bet_amount: string
+      win_count: number
+    }
+    total: {
+      bet_amount: string
+      bet_count: number
+      bonus: string
+      profit: string
+      profit_rate: string
+      valid_bet_amount: string
+      win_count: number
+    }
+  }
+}
 
 export type betReportItem = {
   id: number
   currency: string
-  bet_people_count: number
+  player_count: number
+  bet_count: number
   order_amount: number
-  jackpot_amount: number
+  win_count: number
   bet_amount: number
   valid_bet_amount: number
-  winlose_amount: number
-  winrate_count: string
-  event_amount: number
+  profit: number
+  profit_rate: string
+  bonus: number
   detail?: productBetReportDetailItem[]
 }
 
-export type GetBetReportList = betReportItem[]
+export type GetBetReportList = {
+  list: betReportItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+  summary: {
+    page: {
+      bet_amount: string
+      bet_count: number
+      bonus: string
+      profit: string
+      profit_rate: string
+      valid_bet_amount: string
+      win_count: number
+    }
+    total: {
+      bet_amount: string
+      bet_count: number
+      bonus: string
+      profit: string
+      profit_rate: string
+      valid_bet_amount: string
+      win_count: number
+    }
+  }
+}
 
 export type betReportDetailItem = {
   account: string
@@ -827,13 +886,15 @@ export type DeleteWithdraw = {
 
 export type EditQuota = {
   id: number
-  member_account: string
-  order_number: string
-  currency: string
-  modify_reason: string
-  modify_amount: number
-  promotion: number
+  member_id: number
+  currency_id: number
+  promotion_id: number
+  reason_id: number
+  amount: number
   remark: string
+  trans_code: string
+  account: string
+  type: string
 }
 
 export type memberTransactionReportItem = {
