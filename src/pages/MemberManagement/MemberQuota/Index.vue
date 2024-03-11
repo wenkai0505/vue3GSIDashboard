@@ -51,8 +51,12 @@
               </q-td>
 
               <!-- 幣別 -->
-              <q-td key="code" :props="props">
-                {{ props.row.code }}
+              <q-td key="currency_id" :props="props">
+                {{
+                  dropdownData.currencyList
+                    .find((item) => item.value === props.row.currency_id)
+                    ?.label.replace("currency.", "")
+                }}
               </q-td>
 
               <!-- 異動原因 -->
@@ -76,8 +80,8 @@
               </q-td>
 
               <!-- 備註 -->
-              <q-td key="payload" :props="props">
-                {{ props.row.payload }}
+              <q-td key="remark" :props="props">
+                {{ props.row.remark }}
               </q-td>
             </q-tr>
           </template>
@@ -468,9 +472,9 @@
       align: "center"
     },
     {
-      name: "code",
+      name: "currency_id",
       label: t("table_header.currency"),
-      field: "code",
+      field: "currency_id",
       sortable: false,
       align: "center"
     },
@@ -503,9 +507,9 @@
       align: "center"
     },
     {
-      name: "payload",
+      name: "remark",
       label: t("table_header.remark"),
-      field: "payload",
+      field: "remark",
       sortable: false,
       align: "center"
     }
