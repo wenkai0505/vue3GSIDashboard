@@ -430,8 +430,11 @@
   const { genTimeFormat, moneyFormat } = useCommon()
 
   const { search, tableData, totalSize } = useSearch(getMemberQuotaList)
+  let catchQueryForm: GetMemberQuota
 
   async function onSubmit(queryForm: GetMemberQuota) {
+    catchQueryForm = queryForm
+
     await search(queryForm)
   }
 
@@ -715,6 +718,8 @@
         position: "top",
         timeout: 300
       })
+      onSubmit(catchQueryForm)
+
       closeAddLoading()
       closeAddDialog()
     } else {
@@ -806,7 +811,6 @@
   }
   //取得幣別
   const getCurrency = async () => {
-    dropdownData.currencyList.length = 0
     const { data } = await getCurrencyList()
 
     if (!data || !Object.keys(data).length) {
@@ -823,7 +827,6 @@
   }
   //取得異動原因
   const getReason = async () => {
-    dropdownData.modifyReason.length = 0
     const { data } = await getMemberQuotaReason()
     if (!data || !Object.keys(data).length) {
       dropdownData.modifyReason.length = 0

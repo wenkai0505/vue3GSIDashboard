@@ -618,15 +618,6 @@ export const getMemberQuotaBalance = (params: GetMemberBalance) =>
     needToken: true
   })
 
-export const getCurrencyList = () =>
-  get<Response.GetMemberQuota>(
-    "/payment/currency",
-    {},
-    {
-      name: "getCurrencyList",
-      needToken: true
-    }
-  )
 export const getMemberQuotaReason = () =>
   get<Response.GetMemberQuota>(
     "/member_adjustment/reasons",
