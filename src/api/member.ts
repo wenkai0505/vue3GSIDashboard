@@ -28,8 +28,8 @@ export const getMemberList = (params: Request.GetMemberList) => {
     block: params.frozenStatus,
     ref_account: params.recommender,
     label: params.memberTag,
-    offset: params.offset,
-    size: params.size
+    offset: params.page,
+    size: params.perPage
   }
   return get<Response.GetMemberList>("/member/list", payload, {
     name: "getMemberList",
@@ -593,7 +593,7 @@ export const getMemberQuotaList = (params: MemberQuotaList) => {
     offset: params.page,
     size: params.perPage
   }
-  console.log(params)
+
   return get<Response.GetMemberQuota>("/member_adjustment/list", payload, {
     name: "getMemberQuotaList",
     needToken: true
