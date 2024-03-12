@@ -111,7 +111,7 @@
       label: t("table_header.currency"),
       field: "currency",
       sortable: true,
-      align: "left",
+      align: "center",
       useSubTotalColumn: false
     },
     {
