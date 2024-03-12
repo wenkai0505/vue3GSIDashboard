@@ -654,7 +654,7 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
     size: params.size
   }
 
-  const res = await get<Response.GetBetReportList>("/product/report/list", payload, {
+  const res = await get<Response.GetBetReportList>("/bet/report/list", payload, {
     name: "getBetReportList"
   })
 
