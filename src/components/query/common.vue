@@ -407,7 +407,7 @@
       const { offset, size } = route.query
 
       if (typeof offset === "string" && typeof size === "string") {
-        pagination.page = Math.floor(offset / size) + 1
+        pagination.page = Math.floor(parseInt(offset) / parseInt(size)) + 1
         pagination.offset = parseInt(offset)
         pagination.perPage = parseInt(size)
       }
