@@ -197,7 +197,6 @@
       }
       return filteredQuery
     }, {})
-
     // 若 allowSameSubmit 為 false 時，比較 cacheQuery 與 filterQueryForm，相同則不送出
     if (!props.configs.allowSameSubmit && equals(cacheQuery, filterQueryForm)) {
       return
@@ -370,16 +369,16 @@
     const location = {
       query: Object.assign({}, null, {
         ...cacheQuery,
-        page: pagination.page,
-        perPage: pagination.perPage
+        offset: (pagination.page - 1) * pagination.perPage,
+        size: pagination.perPage
       })
     }
 
     router.push(location).then(async () => {
       emit("queryUpdate", {
         ...cacheQuery,
-        page: pagination.page,
-        perPage: pagination.perPage
+        offset: (pagination.page - 1) * pagination.perPage,
+        size: pagination.perPage
       })
     })
   }
@@ -402,16 +401,14 @@
       initialEveryColumnClass.value = props.configs.everyColumnsClass
     }
 
-    if (props.configs.usePagination && !!route.query.page && !!route.query.perPage) {
-      const { page, perPage } = route.query
-      if (typeof page === "string" && typeof perPage === "string") {
-        pagination.page = parseInt(page)
-        pagination.perPage = parseInt(perPage)
+    if (props.configs.usePagination && (route.query.offset || route.query.offset === "0") && !!route.query.size) {
+      const { offset, size } = route.query
+      if (typeof offset === "string" && typeof size === "string") {
+        pagination.page = parseInt(offset) - 1
+        pagination.perPage = parseInt(size)
       }
       pagination.perPage =
-        typeof perPage === "string" && allowPerPageList.includes(parseInt(perPage))
-          ? parseInt(perPage)
-          : allowPerPageList[0]
+        typeof size === "string" && allowPerPageList.includes(parseInt(size)) ? parseInt(size) : allowPerPageList[0]
     }
 
     if (props.configs.useDatePicker || props.configs.useDateType) {

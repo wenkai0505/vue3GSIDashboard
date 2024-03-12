@@ -28,8 +28,8 @@ export const getMemberList = (params: Request.GetMemberList) => {
     block: params.frozenStatus,
     ref_account: params.recommender,
     label: params.memberTag,
-    offset: params.page,
-    size: params.perPage
+    offset: params.offset,
+    size: params.size
   }
   return get<Response.GetMemberList>("/member/list", payload, {
     name: "getMemberList",
@@ -578,8 +578,8 @@ export type MemberQuotaList = {
   orderNumber?: string
   start?: string
   end?: string
-  page: number
-  perPage: number
+  offset: number
+  size: number
 }
 export const getMemberQuotaList = (params: MemberQuotaList) => {
   const payload = {
@@ -590,8 +590,8 @@ export const getMemberQuotaList = (params: MemberQuotaList) => {
     trans_code: params.orderNumber,
     start: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    offset: params.page,
-    size: params.perPage
+    offset: params.offset,
+    size: params.size
   }
 
   return get<Response.GetMemberQuota>("/member_adjustment/list", payload, {
