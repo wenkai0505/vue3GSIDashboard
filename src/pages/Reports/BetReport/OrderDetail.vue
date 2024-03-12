@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <SubPage :action-label-i18n-key="currencyId" :custom-back-func="onBackTo" class="q-mb-md" />
+    <SubPage :action-label-i18n-key="' '" :custom-back-func="onBackTo" class="q-mb-md" />
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div v-if="false" class="row q-mb-md justify-start">
