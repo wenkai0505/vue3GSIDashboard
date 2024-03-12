@@ -917,7 +917,9 @@ export default {
   },
   "settlement_type": {
     "un_settlement": "未結算",
-    "settled": "已結算"
+    "prized": "派彩",
+    "settled": "已結算",
+    "rollback": "已撤銷"
   },
   "error_msg": {
     "date_type_is_required": "請至少選擇一個時間類型",

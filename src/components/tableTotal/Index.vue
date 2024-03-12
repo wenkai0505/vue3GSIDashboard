@@ -1,7 +1,7 @@
 <template>
   <!-- 本頁總計(小計資料由前端自行計算的版本) -->
   <q-tr v-if="showSubTotal && !subTotalFromApi" class="bg-main-light-color-2 text-bold table-total">
-    <q-td>{{ $t("common.total_for_this_page") }}</q-td>
+    <q-td class="text-center">{{ $t("common.total_for_this_page") }}</q-td>
     <q-td v-for="(column, key) in genColumns" :key="key" :class="column.align ? 'text-' + column.align : ''">
       <div v-if="column.useSubTotalColumn">
         <!-- 前綴 -->
@@ -21,7 +21,7 @@
 
   <!-- 本頁總計(小計資料從API來的版本) -->
   <q-tr v-if="subTotalFromApi" class="bg-main-light-color-2 text-bold table-total">
-    <q-td>{{ $t("common.total_for_this_page") }}</q-td>
+    <q-td class="text-center">{{ $t("common.total_for_this_page") }}</q-td>
     <q-td v-for="(column, key) in genColumns" :key="key" :class="column.align ? 'text-' + column.align : ''">
       <div
         v-if="
@@ -47,7 +47,7 @@
 
   <!-- 搜尋結果總計 -->
   <q-tr v-if="showTotal" class="bg-main-light-color-2 text-bold table-total">
-    <q-td>{{ $t("common.total_for_search_results") }}</q-td>
+    <q-td class="text-center">{{ $t("common.total_for_search_results") }}</q-td>
     <q-td v-for="(column, key) in genColumns" :key="key" :class="column.align ? 'text-' + column.align : ''">
       <div
         v-if="

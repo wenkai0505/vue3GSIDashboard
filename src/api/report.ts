@@ -714,6 +714,41 @@ export const getBetReportDetail = async (params: Request.GetBetReportList) => {
   return fakeRes
 }
 
+export const getBetReportProductDetail = async (params: Request.GetBetReportList) => {
+  const { genTimeFormat } = useCommon()
+
+  const payload = {
+    currency_id: params.currency,
+    start_date: genTimeFormat(params.start, "yyyy-MM-dd"),
+    end_date: genTimeFormat(params.end, "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
+  }
+
+  const res = await get<Response.GetBetReportProductDetail>("/product/report/list", payload, {
+    name: "getBetReportProductDetail"
+  })
+
+  const fakeRes: Response.BaseResponse<Response.GetBetReportProductDetail> = {
+    code: 0,
+    msg: "",
+    data: res.data,
+    pagination: res.data.pagination,
+    sub_total: {
+      bet_count: res.data.summary.page.bet_count,
+      player_count: res.data.summary.page.player_count,
+      win_count: res.data.summary.page.win_count
+    },
+    total: {
+      bet_count: res.data.summary.total.bet_count,
+      player_count: res.data.summary.total.player_count,
+      win_count: res.data.summary.total.win_count
+    }
+  }
+
+  return fakeRes
+}
+
 export const getMemberBetReportDetail = async (params: Request.GetMemberBetReportDetail) => {
   const { genTimeFormat } = useCommon()
 
@@ -727,11 +762,11 @@ export const getMemberBetReportDetail = async (params: Request.GetMemberBetRepor
     size: params.size
   }
 
-  const res = await get<Response.GetProductBetReportDetail>("/product/report/member/list", payload, {
+  const res = await get<Response.GetMemberBetReportDetail>(`/member/${params.member_id}/wager/list`, payload, {
     name: "getMemberBetReportDetail"
   })
 
-  const fakeRes: Response.BaseResponse<Response.GetProductBetReportDetail> = {
+  const fakeRes: Response.BaseResponse<Response.GetMemberBetReportDetail> = {
     code: 0,
     msg: "",
     data: res.data,

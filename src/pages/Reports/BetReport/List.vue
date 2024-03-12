@@ -85,10 +85,11 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "src/hook/useDialog"
-  import { useRouter } from "vue-router"
+  import { useRoute, useRouter } from "vue-router"
 
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
+  const route = useRoute()
   const router = useRouter()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -188,10 +189,15 @@
   ])
 
   function onAction(row: GetBetReportList) {
+    const { start, end } = route.query
     router.push({
-      name: "BetReportCurrencyDetail",
+      name: "BetReportProductDetail",
       params: {
         currencyId: row.currency_id
+      },
+      query: {
+        start,
+        end
       }
     })
   }
