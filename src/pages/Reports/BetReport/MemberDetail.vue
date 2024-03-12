@@ -96,10 +96,11 @@
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getBetReportDetail)
 
   const currencyId = computed(() => parseInt(route.params.currencyId as string))
+  const productId = computed(() => parseInt(route.params.productId as string))
 
   async function onSubmit(queryForm: GetBetReportList) {
     queryForm.currency = currencyId.value
-    queryForm.product = 1
+    queryForm.product = productId.value
 
     await search(queryForm)
   }
