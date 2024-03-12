@@ -54,6 +54,7 @@
 
   // setting interface
   export interface IPaginationSettings extends IPaginationResults {
+    offset: number
     /** 總筆數 */
     total: number
 
@@ -74,6 +75,11 @@
       type: [Number],
       required: true,
       default: 10
+    },
+    offset: {
+      type: [Number],
+      required: true,
+      default: 0
     },
     total: {
       type: [Number],

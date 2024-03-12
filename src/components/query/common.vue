@@ -151,6 +151,7 @@
   const pagination = reactive<IPaginationSettings>({
     page: 1,
     perPage: 10,
+    offset: 0,
     total: 0,
     onPagination
   })
@@ -201,10 +202,11 @@
     if (!props.configs.allowSameSubmit && equals(cacheQuery, filterQueryForm)) {
       return
     }
+
     cacheQuery = filterQueryForm
     const _pagination = props.configs.usePagination
       ? {
-          offset: (pagination.page - 1) * pagination.perPage,
+          offset: pagination.offset,
           size: pagination.perPage
         }
       : undefined
@@ -403,10 +405,13 @@
 
     if (props.configs.usePagination && (route.query.offset || route.query.offset === "0") && !!route.query.size) {
       const { offset, size } = route.query
+
       if (typeof offset === "string" && typeof size === "string") {
-        pagination.page = parseInt(offset) - 1
+        pagination.page = Math.floor(offset / size) + 1
+        pagination.offset = parseInt(offset)
         pagination.perPage = parseInt(size)
       }
+
       pagination.perPage =
         typeof size === "string" && allowPerPageList.includes(parseInt(size)) ? parseInt(size) : allowPerPageList[0]
     }
