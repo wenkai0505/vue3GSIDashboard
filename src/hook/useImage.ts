@@ -50,7 +50,7 @@ export function useImage() {
   const addPaymentLogoDefault = () =>
     new URL(`../assets/images/common/add-payment-logo-default.png`, import.meta.url).href
   const addQrcodeDefault = () => new URL(`../assets/images/common/add-qrcode-default.png`, import.meta.url).href
-  const websiteHomeBannerDefault = (img: string) => new URL(`${img}`, import.meta.url).href
+  const websiteHomeBannerDefault = (img: string) => new URL(img, import.meta.url).href
 
   /*
     import BannerPc from "@/assets/images/common/banner-home-desktop.png"
