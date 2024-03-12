@@ -14,14 +14,14 @@
           square
           hide-pagination
           :rows-per-page-options="[0]"
-          :rows="tableData"
+          :rows="formatTableData.list"
           :columns="tableColumn"
           table-header-class="bg-success"
           row-key="id"
           hide-no-data
         >
           <template #body="props">
-            <q-tr v-if="tableData.length">
+            <q-tr v-if="formatTableData.list.length">
               <q-td key="id" :props="props">
                 {{ props.row.id }}
               </q-td>
@@ -53,11 +53,9 @@
                 {{ props.row.valid_bet_amount }}
               </q-td>
               <q-td key="profit" :props="props">
-                {{ moneyFormat(parseInt(props.row.prize_amount) - parseInt(props.row.bet_amount), 2) }}
+                {{ moneyFormat(props.row.winlose) }}
               </q-td>
-              <q-td key="profit_rate" :props="props">
-                {{ moneyFormat(parseInt(props.row.prize_amount) - parseInt(props.row.bet_amount) / 100, 2) }}
-              </q-td>
+              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.winloseRate, 2) }}% </q-td>
             </q-tr>
 
             <!-- 查無資料 -->
@@ -89,7 +87,8 @@
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
   import { getMemberBetReportDetail } from "@/api/report"
-  import type { GetMemberBetReportDetail } from "@/api/request.type"
+  import * as Request from "@/api/request.type"
+  import * as Response from "@/api/response.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useSearch } from "@/hook/useSearch"
@@ -109,16 +108,30 @@
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMemberBetReportDetail)
 
+  const formatTableData = reactive({
+    list: []
+  })
+
   const currencyId = computed(() => parseInt(route.params.currencyId as string))
   const productId = computed(() => parseInt(route.params.productId as string))
   const memberId = computed(() => parseInt(route.params.memberId as string))
 
-  async function onSubmit(queryForm: GetMemberBetReportDetail) {
+  async function onSubmit(queryForm: Request.GetMemberBetReportDetail) {
     queryForm.currency = currencyId.value
     queryForm.product = productId.value
     queryForm.member_id = memberId.value
 
     await search(queryForm)
+
+    formatTableData.list =
+      tableData.value && tableData.value.length
+        ? tableData.value.map((item: Response.memberBetReportDetailItem) => ({
+            ...item,
+            winlose: parseInt(item.prize_amount) - parseInt(item.bet_amount),
+            winloseRate:
+              ((parseInt(item.prize_amount) - parseInt(item.bet_amount)) / parseInt(item.valid_bet_amount)) * 100 * -1
+          }))
+        : []
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
@@ -208,7 +221,8 @@
       align: "right",
       useSubTotalColumn: true,
       subTotalColumn: "profit_rate",
-      totalColumn: "profit_rate"
+      totalColumn: "profit_rate",
+      appendStringI18nKey: "%"
     }
   ])
 

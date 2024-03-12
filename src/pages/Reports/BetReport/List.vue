@@ -42,9 +42,7 @@
               <q-td key="profit" :props="props">
                 {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
-              <q-td key="profit_rate" :props="props">
-                {{ moneyFormat(props.row.profit_rate, 2) }}
-              </q-td>
+              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
               <q-td key="bonus" :props="props">
                 {{ moneyFormat(props.row.bonus, 2) }}
               </q-td>
@@ -151,40 +149,35 @@
       label: t("table_header.bet_amount"),
       field: "bet_amount",
       sortable: true,
-      align: "right",
-      useSubTotalColumn: false
+      align: "right"
     },
     {
       name: "valid_bet_amount",
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
       sortable: true,
-      align: "right",
-      useSubTotalColumn: false
+      align: "right"
     },
     {
       name: "profit",
       label: t("table_header.winlose_amount"),
       field: "profit",
       sortable: true,
-      align: "right",
-      useSubTotalColumn: false
+      align: "right"
     },
     {
       name: "profit_rate",
       label: t("table_header.winrate_count"),
       field: "profit_rate",
       sortable: true,
-      align: "right",
-      useSubTotalColumn: false
+      align: "right"
     },
     {
       name: "bonus",
       label: t("table_header.event_amount"),
       field: "bonus",
       sortable: true,
-      align: "right",
-      useSubTotalColumn: false
+      align: "right"
     }
   ])
 
