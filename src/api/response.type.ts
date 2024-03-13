@@ -387,6 +387,83 @@ export type GetProductBetReportDetail = {
   }
 }
 
+export type ProductDetail = {
+  bet_amount: string
+  bet_count: number
+  bonus: string
+  currency: string
+  currency_id: number
+  player_count: number
+  product_id: number
+  product_title: string
+  profit: string
+  profit_rate: string
+  valid_bet_amount: string
+  win_count: number
+}
+
+export type GetBetReportProductDetail = {
+  list: ProductDetail[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+  summary: {
+    page: {
+      bet_count: number
+      player_count: number
+      win_count: number
+    }
+    total: {
+      bet_count: number
+      player_count: number
+      win_count: number
+    }
+  }
+}
+
+export type memberBetReportDetailItem = {
+  id: number
+  created_at: string
+  settled_at: string
+  status: number
+  provider_product_id: number
+  product_line_id: number
+  bet_amount: string
+  valid_bet_amount: string
+  prize_amount: string
+  payload: any
+}
+export type GetMemberBetReportDetail = {
+  list: memberBetReportDetailItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+  summary: {
+    page: {
+      bet_amount: string
+      bet_count: number
+      bonus: string
+      profit: string
+      profit_rate: string
+      valid_bet_amount: string
+      win_count: number
+    }
+    total: {
+      bet_amount: string
+      bet_count: number
+      bonus: string
+      profit: string
+      profit_rate: string
+      valid_bet_amount: string
+      win_count: number
+    }
+  }
+}
+
 export type betReportItem = {
   id: number
   currency: string

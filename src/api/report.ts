@@ -648,13 +648,13 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
   const payload = {
     currency_id: params.currency,
     product_id: params.product,
-    start_date: genTimeFormat(params.start, "yyyy-MM-dd"),
-    end_date: genTimeFormat(params.end, "yyyy-MM-dd"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
     offset: params.offset,
     size: params.size
   }
 
-  const res = await get<Response.GetBetReportList>("/product/report/list", payload, {
+  const res = await get<Response.GetBetReportList>("/bet/report/list", payload, {
     name: "getBetReportList"
   })
 
@@ -684,8 +684,8 @@ export const getBetReportDetail = async (params: Request.GetBetReportList) => {
   const payload = {
     currency_id: params.currency,
     product_id: params.product,
-    start_date: genTimeFormat(params.start, "yyyy-MM-dd"),
-    end_date: genTimeFormat(params.end, "yyyy-MM-dd"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
     offset: params.offset,
     size: params.size
   }
@@ -714,6 +714,41 @@ export const getBetReportDetail = async (params: Request.GetBetReportList) => {
   return fakeRes
 }
 
+export const getBetReportProductDetail = async (params: Request.GetBetReportList) => {
+  const { genTimeFormat } = useCommon()
+
+  const payload = {
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
+  }
+
+  const res = await get<Response.GetBetReportProductDetail>("/product/report/list", payload, {
+    name: "getBetReportProductDetail"
+  })
+
+  const fakeRes: Response.BaseResponse<Response.GetBetReportProductDetail> = {
+    code: 0,
+    msg: "",
+    data: res.data,
+    pagination: res.data.pagination,
+    sub_total: {
+      bet_count: res.data.summary.page.bet_count,
+      player_count: res.data.summary.page.player_count,
+      win_count: res.data.summary.page.win_count
+    },
+    total: {
+      bet_count: res.data.summary.total.bet_count,
+      player_count: res.data.summary.total.player_count,
+      win_count: res.data.summary.total.win_count
+    }
+  }
+
+  return fakeRes
+}
+
 export const getMemberBetReportDetail = async (params: Request.GetMemberBetReportDetail) => {
   const { genTimeFormat } = useCommon()
 
@@ -721,17 +756,17 @@ export const getMemberBetReportDetail = async (params: Request.GetMemberBetRepor
     currency_id: params.currency,
     product_id: params.product,
     member_id: params.member_id,
-    start_date: genTimeFormat(params.start, "yyyy-MM-dd"),
-    end_date: genTimeFormat(params.end, "yyyy-MM-dd"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
     offset: params.offset,
     size: params.size
   }
 
-  const res = await get<Response.GetProductBetReportDetail>("/product/report/member/list", payload, {
+  const res = await get<Response.GetMemberBetReportDetail>(`/member/${params.member_id}/wager/list`, payload, {
     name: "getMemberBetReportDetail"
   })
 
-  const fakeRes: Response.BaseResponse<Response.GetProductBetReportDetail> = {
+  const fakeRes: Response.BaseResponse<Response.GetMemberBetReportDetail> = {
     code: 0,
     msg: "",
     data: res.data,
@@ -1003,35 +1038,35 @@ export const getUserReportList = async (params: Request.GetUserReportList) => {
     {
       id: 10,
       date: 1693495184381,
-      online_count: "252,123",
-      register_count: "685.00",
-      login_count: "300.00",
-      pc_login_count: "300.00",
-      android_login_count: "300.00",
-      ios_login_count: "300.00",
-      h5_login_count: "300.00"
+      online_count: "252",
+      register_count: "685",
+      login_count: "300",
+      pc_login_count: "300",
+      android_login_count: "300",
+      ios_login_count: "300",
+      h5_login_count: "300"
     },
     {
       id: 11,
       date: 1693445184381,
-      online_count: "252,123",
-      register_count: "685.00",
-      login_count: "300.00",
-      pc_login_count: "300.00",
-      android_login_count: "300.00",
-      ios_login_count: "300.00",
-      h5_login_count: "300.00"
+      online_count: "420",
+      register_count: "685",
+      login_count: "200",
+      pc_login_count: "220",
+      android_login_count: "300",
+      ios_login_count: "230",
+      h5_login_count: "300"
     },
     {
       id: 12,
       date: 1642495184381,
-      online_count: "252,123",
-      register_count: "685.00",
-      login_count: "300.00",
-      pc_login_count: "300.00",
-      android_login_count: "300.00",
-      ios_login_count: "300.00",
-      h5_login_count: "300.00"
+      online_count: "320",
+      register_count: "685",
+      login_count: "410",
+      pc_login_count: "300",
+      android_login_count: "300",
+      ios_login_count: "300",
+      h5_login_count: "300"
     }
   ]
 

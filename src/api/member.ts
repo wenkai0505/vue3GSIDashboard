@@ -593,6 +593,7 @@ export const getMemberQuotaList = (params: MemberQuotaList) => {
     offset: params.offset,
     size: params.size
   }
+
   return get<Response.GetMemberQuota>("/member_adjustment/list", payload, {
     name: "getMemberQuotaList",
     needToken: true

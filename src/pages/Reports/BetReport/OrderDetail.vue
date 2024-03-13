@@ -1,0 +1,261 @@
+<template>
+  <div class="q-pa-md">
+    <SubPage :action-label-i18n-key="' '" :custom-back-func="onBackTo" class="q-mb-md" />
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+      <template #mainContent>
+        <div v-if="false" class="row q-mb-md justify-start">
+          <q-btn outline color="main-color" @click="onExport">
+            {{ $t("btn.export") }}
+            <q-icon class="q-ml-xs" size="xs" name="archive" />
+          </q-btn>
+        </div>
+
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="formatTableData.list"
+          :columns="tableColumn"
+          table-header-class="bg-success"
+          row-key="id"
+          hide-no-data
+        >
+          <template #body="props">
+            <q-tr v-if="formatTableData.list.length">
+              <q-td key="id" :props="props">
+                {{ props.row.id }}
+              </q-td>
+              <q-td key="created_at" :props="props">
+                {{ props.row.created_at ? genTimeFormat(props.row.created_at) : "-" }}
+              </q-td>
+              <q-td key="settled_at" :props="props">
+                {{ props.row.settled_at ? genTimeFormat(props.row.settled_at) : "-" }}
+              </q-td>
+              <q-td key="status" :props="props">
+                {{
+                  $t(
+                    SETTLEMENT_TYPE.I18nKeys[props.row.status]
+                      ? SETTLEMENT_TYPE.I18nKeys[props.row.status]
+                      : "common.unknow"
+                  )
+                }}
+              </q-td>
+              <q-td key="provider_product_id" :props="props">
+                {{ props.row.provider_product_id }}
+              </q-td>
+              <q-td key="product_line_id" :props="props">
+                {{ props.row.product_line_id }}
+              </q-td>
+              <q-td key="bet_amount" :props="props">
+                {{ props.row.bet_amount }}
+              </q-td>
+              <q-td key="valid_bet_amount" :props="props">
+                {{ props.row.valid_bet_amount }}
+              </q-td>
+              <q-td key="profit" :props="props">
+                {{ moneyFormat(props.row.winlose) }}
+              </q-td>
+              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.winloseRate, 2) }}% </q-td>
+            </q-tr>
+
+            <!-- 查無資料 -->
+            <q-tr v-else>
+              <q-td colspan="99">
+                <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+              </q-td>
+            </q-tr>
+          </template>
+
+          <!-- 本頁總計/搜尋結果總計 -->
+          <template #bottom-row="props">
+            <table-total-comp
+              :columns="props.cols"
+              :table-data="tableData"
+              :sub-total-data="tableSubTotal"
+              :total-data="tableTotal"
+            />
+          </template>
+        </q-table>
+      </template>
+    </query>
+  </div>
+</template>
+
+<script lang="ts" setup>
+  import { CustomQTableProps } from "quasar"
+  import { computed, reactive } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRouter, useRoute } from "vue-router"
+  import { getMemberBetReportDetail } from "@/api/report"
+  import * as Request from "@/api/request.type"
+  import * as Response from "@/api/response.type"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import tableTotalComp from "@/components/tableTotal/Index.vue"
+  import { useSearch } from "@/hook/useSearch"
+  import { useCommon } from "@/hook/useCommon"
+  import SubPage from "layouts/SubPage/Index.vue"
+  import { SETTLEMENT_TYPE } from "@/utils/constants"
+
+  const { t } = useI18n()
+  const route = useRoute()
+  const router = useRouter()
+  const { genTimeFormat, moneyFormat } = useCommon()
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true
+  })
+
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMemberBetReportDetail)
+
+  const formatTableData = reactive({
+    list: []
+  })
+
+  const currencyId = computed(() => parseInt(route.params.currencyId as string))
+  const productId = computed(() => parseInt(route.params.productId as string))
+  const memberId = computed(() => parseInt(route.params.memberId as string))
+
+  async function onSubmit(queryForm: Request.GetMemberBetReportDetail) {
+    queryForm.currency = currencyId.value
+    queryForm.product = productId.value
+    queryForm.member_id = memberId.value
+
+    await search(queryForm)
+
+    formatTableData.list =
+      tableData.value && tableData.value.length
+        ? tableData.value.map((item: Response.memberBetReportDetailItem) => ({
+            ...item,
+            winlose: parseInt(item.prize_amount) - parseInt(item.bet_amount),
+            winloseRate:
+              ((parseInt(item.prize_amount) - parseInt(item.bet_amount)) / parseInt(item.valid_bet_amount)) * 100 * -1
+          }))
+        : []
+  }
+
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
+    {
+      name: "id",
+      label: t("table_header.bet_number"),
+      field: "id",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
+    },
+    {
+      name: "created_at",
+      label: t("table_header.bet_date"),
+      field: "created_at",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
+    },
+    {
+      name: "settled_at",
+      label: t("table_header.end_date"),
+      field: "settled_at",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
+    },
+    {
+      name: "status",
+      label: t("table_header.status"),
+      field: "status",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
+    },
+    {
+      name: "provider_product_id",
+      label: t("table_header.product"),
+      field: "provider_product_id",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
+    },
+    {
+      name: "product_line_id",
+      label: t("table_header.game"),
+      field: "product_line_id",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
+    },
+    {
+      name: "bet_amount",
+      label: t("table_header.bet_amount"),
+      field: "bet_amount",
+      sortable: true,
+      align: "right",
+      useSubTotalColumn: true,
+      subTotalColumn: "bet_amount",
+      totalColumn: "bet_amount"
+    },
+    {
+      name: "valid_bet_amount",
+      label: t("table_header.valid_bet"),
+      field: "valid_bet_amount",
+      sortable: true,
+      align: "right",
+      useSubTotalColumn: true,
+      subTotalColumn: "valid_bet_amount",
+      totalColumn: "valid_bet_amount"
+    },
+    {
+      name: "profit",
+      label: t("table_header.winlose"),
+      field: "profit",
+      sortable: true,
+      align: "right",
+      useSubTotalColumn: true,
+      subTotalColumn: "profit",
+      totalColumn: "profit"
+    },
+    {
+      name: "profit_rate",
+      label: t("table_header.winrate_count"),
+      field: "profit_rate",
+      sortable: true,
+      align: "right",
+      useSubTotalColumn: true,
+      subTotalColumn: "profit_rate",
+      totalColumn: "profit_rate",
+      appendStringI18nKey: "%"
+    }
+  ])
+
+  function onExport() {
+    console.log("onExport")
+  }
+
+  function onBackTo() {
+    const { start, end } = route.query
+    router.push({
+      name: "BetReportMemberDetail",
+      params: {
+        currencyId: currencyId.value,
+        productId: productId.value
+      },
+      query: {
+        start,
+        end
+      }
+    })
+  }
+</script>
+
+<style lang="scss" scoped>
+  .button-area {
+    span {
+      padding-top: 0.2rem;
+    }
+  }
+  ::v-deep(.q-table__sort-icon) {
+    opacity: 1;
+  }
+  ::v-deep(.custom-hide) {
+    display: none;
+  }
+</style>

@@ -917,7 +917,9 @@ export default {
   },
   "settlement_type": {
     "un_settlement": "Un Settlement",
-    "settled": "Settled"
+    "prized": "Prized",
+    "settled": "Settled",
+    "rollback": "Rollback"
   },
   "error_msg": {
     "date_type_is_required": "Please select at least one time type",

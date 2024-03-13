@@ -1365,17 +1365,25 @@ export const routes: RouteRecordRaw[] = [
               },
               {
                 path: "Detail/:currencyId",
-                name: "BetReportCurrencyDetail",
+                name: "BetReportProductDetail",
                 components: {
-                  default: () => import("pages/Reports/BetReport/Detail.vue")
+                  default: () => import("pages/Reports/BetReport/ProductDetail.vue")
                 },
                 meta: {}
               },
               {
-                path: "Detail/:currencyId/:memberId",
+                path: "Detail/:currencyId/:productId",
                 name: "BetReportMemberDetail",
                 components: {
                   default: () => import("pages/Reports/BetReport/MemberDetail.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "Detail/:currencyId/:productId/:memberId",
+                name: "BetReportOrderDetail",
+                components: {
+                  default: () => import("pages/Reports/BetReport/OrderDetail.vue")
                 },
                 meta: {}
               }

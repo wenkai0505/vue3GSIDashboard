@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <SubPage :action-label-i18n-key="currencyId" class="q-mb-md" />
+    <SubPage :action-label-i18n-key="' '" :custom-back-func="onBackTo" class="q-mb-md" />
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div v-if="false" class="row q-mb-md justify-start">
@@ -18,32 +18,35 @@
           :columns="tableColumn"
           table-header-class="bg-success"
           row-key="id"
+          hide-no-data
         >
           <template #body="props">
             <q-tr v-if="tableData.length">
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
+              <q-td key="product_id" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
+                {{ props.row.product_title }}
+                ({{ props.row.product_id }})
+              </q-td>
+              <q-td key="player_count" :props="props">
+                {{ moneyFormat(props.row.player_count, 2) }}
               </q-td>
               <q-td key="bet_count" :props="props">
-                {{ props.row.bet_count }}
+                {{ moneyFormat(props.row.bet_count, 2) }}
               </q-td>
               <q-td key="win_count" :props="props">
-                {{ props.row.win_count }}
+                {{ moneyFormat(props.row.win_count, 2) }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ props.row.bet_amount }}
+                {{ moneyFormat(props.row.bet_amount, 2) }}
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
-                {{ props.row.valid_bet_amount }}
+                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
               <q-td key="profit" :props="props">
-                {{ props.row.profit }}
+                {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
-              <q-td key="profit_rate" :props="props">
-                {{ props.row.profit_rate }}
-              </q-td>
+              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
               <q-td key="bonus" :props="props">
-                {{ props.row.bonus }}
+                {{ moneyFormat(props.row.bonus, 2) }}
               </q-td>
             </q-tr>
 
@@ -75,11 +78,12 @@
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getBetReportDetail } from "@/api/report"
+  import { getBetReportProductDetail } from "@/api/report"
   import type { GetBetReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useSearch } from "@/hook/useSearch"
+  import { useCommon } from "@/hook/useCommon"
   import SubPage from "layouts/SubPage/Index.vue"
 
   const { t } = useI18n()
@@ -91,32 +95,43 @@
     usePagination: true
   })
 
-  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getBetReportDetail)
+  const { moneyFormat } = useCommon()
+
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getBetReportProductDetail)
 
   const currencyId = computed(() => parseInt(route.params.currencyId as string))
 
   async function onSubmit(queryForm: GetBetReportList) {
     queryForm.currency = currencyId.value
-    queryForm.product = 1
 
     await search(queryForm)
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "member_account",
-      label: t("table_header.account"),
-      field: "member_account",
+      name: "product_id",
+      label: t("table_header.product"),
+      field: "product_id",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
     },
     {
+      name: "player_count",
+      label: t("table_header.bet_quantity"),
+      field: "player_count",
+      sortable: true,
+      align: "right",
+      useSubTotalColumn: true,
+      subTotalColumn: "player_count",
+      totalColumn: "player_count"
+    },
+    {
       name: "bet_count",
-      label: t("table_header.order_amount"),
+      label: t("table_header.order_number"),
       field: "bet_count",
       sortable: true,
-      align: "center",
+      align: "right",
       useSubTotalColumn: true,
       subTotalColumn: "bet_count",
       totalColumn: "bet_count"
@@ -126,7 +141,7 @@
       label: t("table_header.jackpot_amount"),
       field: "win_count",
       sortable: true,
-      align: "center",
+      align: "right",
       useSubTotalColumn: true,
       subTotalColumn: "win_count",
       totalColumn: "win_count"
@@ -136,45 +151,35 @@
       label: t("table_header.bet_amount"),
       field: "bet_amount",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "bet_amount",
-      totalColumn: "bet_amount"
+      align: "right"
     },
     {
       name: "valid_bet_amount",
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "valid_bet_amount",
-      totalColumn: "valid_bet_amount"
+      align: "right"
     },
     {
       name: "profit",
       label: t("table_header.winlose_amount"),
       field: "profit",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: false,
-      subTotalColumn: "profit",
-      totalColumn: "profit"
+      align: "right"
     },
     {
       name: "profit_rate",
       label: t("table_header.winrate_count"),
       field: "profit_rate",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: false
+      align: "right"
     },
     {
       name: "bonus",
       label: t("table_header.event_amount"),
       field: "bonus",
       sortable: true,
-      align: "center",
+      align: "right",
       useSubTotalColumn: false,
       subTotalColumn: "bonus",
       totalColumn: "bonus"
@@ -186,12 +191,27 @@
   }
 
   function onAction(row: any) {
-    console.log(row)
+    const { start, end } = route.query
     router.push({
       name: "BetReportMemberDetail",
       params: {
         currencyId: currencyId.value,
-        memberId: row.member_id
+        productId: row.product_id
+      },
+      query: {
+        start,
+        end
+      }
+    })
+  }
+
+  function onBackTo() {
+    const { start, end } = route.query
+    router.push({
+      name: "BetReportList",
+      query: {
+        start,
+        end
       }
     })
   }
