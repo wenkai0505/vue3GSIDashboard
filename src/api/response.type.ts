@@ -67,38 +67,39 @@ export type MemberInformationItem = {
   id: number
   account: string
   password: string
-  recommender: string
+  ref_id: string
   member_level: number
-  member_tag: number
-  enable_or_disable: number
-  last_login_time: number
-  registration_time: number
+  enable_or_disable: boolean
   account_frozen: boolean
+  last_login_time: string
+  registration_time: string
   way_to_register: string
-  last_login_ip: string
-  last_deposit_time: number
-  last_withdrawal_time: number
+  last_ip: string
+  last_deposit_time: string
+  last_withdrawal_time: string
   countryCode: string
   referral_code: string
-  php: number
-  kvnd: number
-  sgd: number
-  myr: number
-  rmb: number
-  thb: number
-  usdt: number
-  idr: number
-  realName?: string
-  nickName?: string
+  PHP: number
+  KVND: number
+  SGD: number
+  MYR: number
+  RMB: number
+  THB: number
+  USDT: number
+  IDR: number
+  real_name?: string
+  nick_name?: string
   birthDay?: number
   gender?: GENDER.Enums
   phone?: string
   email?: string
   communicationSoftware1?: string
   communicationSoftware2?: string
+  label: number[]
   blockDepositTags: number[]
   blockWithdrawalTags: number[]
   blockPromotionTags: number[]
+  agent_id: number
 }
 export type GetMemberInformation = MemberInformationItem[]
 

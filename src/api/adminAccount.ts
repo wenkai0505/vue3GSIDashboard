@@ -6,38 +6,43 @@ import { ERROR_CODE } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/adminAccount"
 import { get, post, put, deleteData } from "@/utils/request"
 
-export const getAdminAccount = async (params: Request.GetAdminAccount) => {
-  console.log("get member list payload:")
-  console.log(params)
-
-  const { member_account, offset, size } = params
-
-  let fakeList = fakeData.AdminAccountList
-
-  const fakeRes: Response.BaseResponse<Response.GetAdminAccount> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
+export const getAdminAccount = (params: Request.GetAdminAccount) => {
+  let enable, is_ban
+  if (params.enableStatus !== undefined) {
+    enable = params.enableStatus === 1 ? true : false
   }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (member_account) {
-    fakeList = fakeList.filter((item) => item.member_account.includes(member_account))
+  if (params.frozenStatus !== undefined) {
+    is_ban = params.frozenStatus === 1 ? true : false
   }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  const payload = {
+    account: params.memberAccount,
+    enabled: enable,
+    is_ban: is_ban,
+    role: params.permissionLevel,
+    name: params.name,
+    phone: params.phone,
+    email: params.email,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.GetAdminAccount>("/subaccount/list", payload, {
+    name: "getMemberList",
+    needToken: true
+  })
 }
-
+export const deleteAdminAccount = (params: Request.GetAdminAccountDetail) =>
+  deleteData<Response.GetAdminAccount>("/subaccount/user/" + params.id, {})
+/*
+export const UpdateAdminAccountEnabled = (params: Request.GetAdminAccount) =>
+  put<Response.GetAdminAccount>(
+    "/agent/" + params.id + "/enabled",
+    {},
+    {
+      name: "updateAgencyManagementStatue",
+      needToken: true
+    }
+  )
+*/
 export const getAdminAccountPermission = (params: Request.GetAdminAccountPermission) =>
   get<Response.GetAdminAccountPermission>("/permission/role/list", params, {
     name: "getAdminAccountPermission",
