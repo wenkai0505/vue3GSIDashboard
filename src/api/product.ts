@@ -5,11 +5,11 @@ import { get, put } from "@/utils/request"
 
 // 產品開關列表
 export const getProductList = async (params: Request.GetProductList) => {
-  return get<Response.GetProductGameSetting>("product/list", params)
+  return get<Response.GetProductGameSetting>("/product/list", params)
 }
 
 export const setProductStstus = async (params: Request.SetProductStatus) => {
-  return put("product/status", params)
+  return put("/product/status", params)
 }
 
 export const getProductGameSetting = async (params: Request.GetProductList) => {
