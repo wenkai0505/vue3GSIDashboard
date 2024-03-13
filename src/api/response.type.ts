@@ -593,16 +593,18 @@ export type adminUserActionLogItem = {
 
 export type GetUserActionLog = adminUserActionLogItem[]
 
-export type productSwitchItem = {
+export type productItem = {
   id: number
-  product_type: string
-  product: string
-  activated_quantity: number
-  personnel_switch: number
-  route_switch: number
+  code: string
+  provider_id: number
+  game_type: number
+  status: number
+  created_at: string
+  updated_at: string
+  quote_count: number
 }
 
-export type GetProductSwitch = productSwitchItem[]
+export type GetProductList = productItem[]
 
 export type productGameSettingItem = {
   id: number

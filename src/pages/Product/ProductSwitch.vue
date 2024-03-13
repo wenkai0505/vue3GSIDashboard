@@ -69,12 +69,11 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
 
-  import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getProductSwitch } from "@/api/product"
-  import type { GetProductSwitch } from "@/api/request.type"
+  import { getProductList } from "@/api/product"
+  import type * as Request from "@/api/request.type"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
 
   const { t } = useI18n()
@@ -91,10 +90,9 @@
     useKeyword: true
   })
 
-  const { search, tableData, totalSize } = useSearch(getProductSwitch)
-  const { genTimeFormat } = useCommon()
+  const { search, tableData, totalSize } = useSearch(getProductList)
 
-  async function onSubmit(queryForm: GetProductSwitch) {
+  async function onSubmit(queryForm: Request.GetProductList) {
     await search(queryForm)
   }
 
@@ -181,54 +179,4 @@
     result = result.concat(dynamicColumn)
     return result
   })
-  // let tableColumn: QTableProps["columns"] = [
-  //   {
-  //     name: "id",
-  //     label: t("table_header.id"),
-  //     field: "id",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "product_type",
-  //     label: t("table_header.product_type"),
-  //     field: "product_type",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "product",
-  //     label: t("table_header.product"),
-  //     field: "product",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "activated_quantity",
-  //     label: t("table_header.activated_quantity"),
-  //     field: "activated_quantity",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "personnel_switch",
-  //     label: t("table_header.personnel_switch"),
-  //     field: "personnel_switch",
-  //     sortable: false,
-  //     align: "center"
-  //   }
-  //   // {
-  //   //   name: "route_switch",
-  //   //   label: t("table_header.route_switch"),
-  //   //   field: "route_switch",
-  //   //   sortable: false,
-  //   //   align: "center"
-  //   // }
-  // ]
-  //判斷不同appMode哪些欄位顯示跟隱藏
-  /*if (appMode != "admin") {
-    queryConfigs.useStatus = false
-    queryConfigs.useDatePicker = false
-    tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
-  }*/
 </script>
