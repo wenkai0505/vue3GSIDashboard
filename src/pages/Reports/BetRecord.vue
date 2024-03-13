@@ -98,7 +98,7 @@
     useCurrency: true,
     useOrderNumber: true,
     useMemberAccount: true,
-    useProductType: true,
+    useGameType: true,
     useProduct: true,
     useDatePicker: true,
     useDateType: true

@@ -71,7 +71,7 @@ export type IQueryConfig = {
   useProduct?: boolean
 
   /** 是否啟用「產品類型」 */
-  useProductType?: boolean
+  useGameType?: boolean
 
   /** 是否啟用「日期類型」 */
   useDateType?: boolean
@@ -213,7 +213,7 @@ export type IQueryParams = {
   sort_by: CONSTANTS.SORT_BY.Enums
   ip?: string
   productName?: string
-  productType?: string
+  gameType?: string
   dateType: CONSTANTS.DATE_TYPE.Enums[]
   memberAccount?: string
   generalAgentAccount?: string

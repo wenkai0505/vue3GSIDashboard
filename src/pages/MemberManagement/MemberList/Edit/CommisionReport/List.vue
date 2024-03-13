@@ -27,7 +27,7 @@
               </q-td>
 
               <q-td key="product_type" :props="props">
-                {{ $t(PRODUCT_TYPE.I18nKeys[props.row.product_type] || "common.unknow") }}
+                {{ $t(GAME_TYPE.I18nKeys[props.row.product_type] || "common.unknow") }}
               </q-td>
               <q-td key="effective_sales_volume" :props="props">
                 {{ props.row.effective_sales_volume }}
@@ -91,7 +91,7 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { CURRENCY_TYPE, PRODUCT_TYPE, REWARD_TYPE, REWARD_STATUS, COMMISSION_GROUP } from "@/utils/constants"
+  import { CURRENCY_TYPE, GAME_TYPE, REWARD_TYPE, REWARD_STATUS, COMMISSION_GROUP } from "@/utils/constants"
 
   const { t } = useI18n()
   const router = useRouter()
@@ -105,7 +105,7 @@
     useDatePicker: true,
     useDateType: true,
     useDistributionStatus: true,
-    useProductType: true,
+    useGameType: true,
     useRewardType: true
   })
 

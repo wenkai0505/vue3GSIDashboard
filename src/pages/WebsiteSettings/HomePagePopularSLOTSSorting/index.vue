@@ -139,8 +139,8 @@
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  import { Enums } from "@/utils/constants/productType"
-  import { EVENT_TYPE, PRODUCT_TYPE } from "@/utils/constants"
+  import { Enums } from "@/utils/constants/gameType"
+  import { EVENT_TYPE, GAME_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
 
   const { t } = useI18n()
@@ -214,7 +214,7 @@
     return imgUrl
   })
   const disabledDrag = ref(true)
-  const gameTypeDropdownList = genEnumToDropdown(Enums, PRODUCT_TYPE.I18nKeys).map((e) => {
+  const gameTypeDropdownList = genEnumToDropdown(Enums, GAME_TYPE.I18nKeys).map((e) => {
     e.label = t(e.label)
     return e
   })

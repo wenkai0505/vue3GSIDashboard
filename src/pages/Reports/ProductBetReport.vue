@@ -89,7 +89,7 @@
     useDatePicker: true,
     useCurrency: true,
     useProduct: true,
-    useProductType: true,
+    useGameType: true,
     useAgentAccount: true
   })
 

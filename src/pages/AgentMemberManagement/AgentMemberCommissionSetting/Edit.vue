@@ -369,9 +369,9 @@
   import { getAgentMemberCommissionSettingDetail } from "@/api/agentMemberManagements"
   import type { GetAgentMemberCommissionSettingDetail, CurrencyAmount } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
-  import { EVENT_TYPE, PRODUCT_TYPE } from "@/utils/constants"
+  import { EVENT_TYPE, GAME_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
-  import { Enums } from "@/utils/constants/productType"
+  import { Enums } from "@/utils/constants/gameType"
   import { SETTLEMENT_CYCLE } from "@/utils/constants"
 
   const { t } = useI18n()
@@ -641,7 +641,7 @@
   const setGameType = (value: number) => {
     formData.game_type = value
   }
-  const gameTypeDropdownList = genEnumToDropdown(Enums, PRODUCT_TYPE.I18nKeys).map((e) => {
+  const gameTypeDropdownList = genEnumToDropdown(Enums, GAME_TYPE.I18nKeys).map((e) => {
     e.label = t(e.label)
     return e
   })

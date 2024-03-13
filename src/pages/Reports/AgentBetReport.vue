@@ -89,7 +89,7 @@
     usePagination: true,
     useAgent: true,
     useCurrency: true,
-    useProductType: true,
+    useGameType: true,
     useProduct: true,
     useDatePicker: true,
     useDateType: true

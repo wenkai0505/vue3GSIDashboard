@@ -100,7 +100,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useCurrency: true,
-    useProductType: true,
+    useGameType: true,
     useProduct: true,
     useBetNumber: true,
     useDatePicker: true,

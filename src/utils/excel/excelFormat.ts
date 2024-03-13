@@ -1,4 +1,4 @@
-import { Enums } from "../constants/productType"
+import { Enums } from "../constants/gameType"
 
 // Assuming Enums and ProductTypes are imported and contain the needed values
 
