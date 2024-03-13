@@ -34,7 +34,7 @@ export const useQueryStore = defineStore("queryStore", {
       currencyList: [] as string[],
       agentDropdownList: [] as string[],
       productNameList: [] as string[],
-      productTypeList: [] as string[],
+      gameTypeList: [] as string[],
       quotaTypeList: [] as Constants.QUOTA_TYPE.Enums[],
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
@@ -131,13 +131,13 @@ export const useQueryStore = defineStore("queryStore", {
         this.productNameList.push(i)
       })
     },
-    getProductTypeList() {
+    getGameTypeList() {
       // 先重置清單
-      this.productTypeList.length = 0
+      this.gameTypeList.length = 0
 
       // 之後改成撈api取得幣別清單
       ;["BBIN", "MG", "PT", "CQ9"].forEach((i) => {
-        this.productTypeList.push(i)
+        this.gameTypeList.push(i)
       })
     },
     getQuotaTypeList() {

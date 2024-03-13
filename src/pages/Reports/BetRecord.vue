@@ -98,8 +98,8 @@
     useCurrency: true,
     useOrderNumber: true,
     useMemberAccount: true,
-    useProductType: true,
-    useProduct: true,
+    useGameType: true,
+    useGameCode: true,
     useDatePicker: true,
     useDateType: true
   })

@@ -81,7 +81,7 @@
     useDateType: true,
     useMemberAccount: true,
     useEnableStatus: true,
-    useProductType: true,
+    useGameType: true,
     useRewardType: true
   })
 

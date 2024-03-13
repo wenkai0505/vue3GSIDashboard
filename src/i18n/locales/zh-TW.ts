@@ -44,9 +44,9 @@ export default {
     "normal": "正常",
     "maintenance": "維護中",
     "slot": "老虎機",
-    "casino": "真人視訊",
-    "poker": "撲克",
-    "fishing": "捕魚",
+    "casino": "視訊",
+    "poker": "棋牌",
+    "fishing": "捕魚機",
     "sport": "體育",
     "esport": "電競",
     "sport_book": "體育",
@@ -221,7 +221,12 @@ export default {
     "warning_amount": "警示額度",
     "game_list": "遊戲清單",
     "please_enter_title": "請輸入標題",
-    "export": "匯出"
+    "export": "匯出",
+    "virtualSport": "虛擬體育",
+    "cardboard": "卡牌",
+    "p2p": "對戰",
+    "other": "其他",
+    "cockFighthing": "鬥雞"
   },
   "pagination": {
     "page": "頁",
@@ -376,6 +381,14 @@ export default {
     "add_banner": "新增Banner",
     "placement_indication": "版位示意",
     "add_note": "新增備註"
+  },
+  "game": {
+    "bingoKitty": "喵喵賓果",
+    "andarBahar": "安達巴哈",
+    "magician": "魔術師",
+    "thorsHammer": "雷神之鎚",
+    "secretScrollOfNinja": "忍法秘傳書",
+    "billionaireParty": "富豪派對"
   },
   "step_label": {
     "add_level": "新增層級",

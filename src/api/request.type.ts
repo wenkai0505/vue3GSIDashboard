@@ -288,15 +288,18 @@ export type GetUserActionLog = BaseRequest & {
   offset: number
   size: number
 }
-export type GetProductSwitch = BaseRequest & {
-  id?: number
-  product_type?: string
-  product?: string
-  activated_quantity?: number
-  personnel_switch?: number
-  route_switch?: number
+
+// TODO: 缺關鍵字欄位
+export type GetProductList = BaseRequest & {
+  game_type?: number
+  code?: string
   offset: number
   size: number
+}
+
+export type SetProductStatus = {
+  product_id: number
+  status: boolean
 }
 
 export type GetProductGameSetting = BaseRequest & {

@@ -44,9 +44,9 @@ export default {
     "normal": "正常",
     "maintenance": "维护中",
     "slot": "老虎机",
-    "casino": "真人视讯",
-    "poker": "扑克",
-    "fishing": "捕鱼",
+    "casino": "视讯",
+    "poker": "棋牌",
+    "fishing": "捕鱼机",
     "sport": "体育",
     "esport": "电竞",
     "sport_book": "体育",
@@ -221,7 +221,12 @@ export default {
     "warning_amount": "警示额度",
     "game_list": "游戏清单",
     "please_enter_title": "请输入内容标题",
-    "export": "汇出"
+    "export": "汇出",
+    "virtualSport": "虚拟体育",
+    "cardboard": "卡牌",
+    "p2p": "对战",
+    "other": "其他",
+    "cockFighthing": "斗鸡"
   },
   "pagination": {
     "page": "页",
@@ -376,6 +381,14 @@ export default {
     "add_banner": "新增Banner",
     "placement_indication": "版位示意",
     "add_note": "新增备注"
+  },
+  "game": {
+    "bingoKitty": "喵喵宾果",
+    "andarBahar": "安达巴哈",
+    "magician": "魔术师",
+    "thorsHammer": "雷神之锤",
+    "secretScrollOfNinja": "忍者秘传书",
+    "billionaireParty": "富豪派对"
   },
   "step_label": {
     "add_level": "新增层级",

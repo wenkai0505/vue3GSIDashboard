@@ -19,11 +19,11 @@
               </q-td>
               <!--產品類型-->
               <q-td key="provider_id" :props="props">
-                {{ props.row.provider_id }}
+                {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums]) }}
               </q-td>
               <!--產品 -->
               <q-td key="game_type" :props="props">
-                {{ props.row.game_type }}
+                {{ $t(GAME_CODE.I18nKeys[props.row.code as GAME_CODE.Enums]) }}
               </q-td>
               <!--啟用代理-->
               <q-td key="quote_count" :props="props">
@@ -34,10 +34,10 @@
                 <q-toggle
                   v-model="props.row.status"
                   color="green"
-                  disable
                   :false-value="0"
                   :true-value="1"
                   keep-color
+                  @update:model-value="updateProductStatus($event, props.row.id)"
                 />
               </q-td>
               <!-- 集成開關 -->
@@ -67,17 +67,17 @@
 <script lang="ts" setup>
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
-
-  import { useCommon } from "@/hook/useCommon"
+  import { QTableProps, useQuasar } from "quasar"
   import { useSearch } from "@/hook/useSearch"
-
-  import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getProductSwitch } from "@/api/product"
-  import type { GetProductSwitch } from "@/api/request.type"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import { getProductList, setProductStstus } from "@/api/product"
+  import type * as Request from "@/api/request.type"
+  import { GAME_TYPE } from "@/utils/constants"
+  import { GAME_CODE } from "@/utils/constants"
 
   const { t } = useI18n()
+  const $q = useQuasar()
 
   let { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
@@ -86,15 +86,16 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useProductType: true,
-    useProduct: true,
+    useGameType: true,
+    useGameCode: true,
     useKeyword: true
   })
 
-  const { search, tableData, totalSize } = useSearch(getProductSwitch)
-  const { genTimeFormat } = useCommon()
+  const { search, tableData, totalSize } = useSearch(getProductList)
 
-  async function onSubmit(queryForm: GetProductSwitch) {
+  let catchQueryForm: Request.GetProductList
+  async function onSubmit(queryForm: Request.GetProductList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -138,14 +139,15 @@
           field: "status",
           sortable: false,
           align: "center"
-        },
-        {
-          name: "route_switch",
-          label: t("table_header.route_switch"),
-          field: "route_switch",
-          sortable: false,
-          align: "center"
         }
+        // TODO: api沒有先隱藏
+        // {
+        //   name: "route_switch",
+        //   label: t("table_header.route_switch"),
+        //   field: "route_switch",
+        //   sortable: false,
+        //   align: "center"
+        // }
       ]
     }
     if (appMode === ENV_MODE_ENUM.GENERAL_AGENT) {
@@ -181,54 +183,30 @@
     result = result.concat(dynamicColumn)
     return result
   })
-  // let tableColumn: QTableProps["columns"] = [
-  //   {
-  //     name: "id",
-  //     label: t("table_header.id"),
-  //     field: "id",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "product_type",
-  //     label: t("table_header.product_type"),
-  //     field: "product_type",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "product",
-  //     label: t("table_header.product"),
-  //     field: "product",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "activated_quantity",
-  //     label: t("table_header.activated_quantity"),
-  //     field: "activated_quantity",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "personnel_switch",
-  //     label: t("table_header.personnel_switch"),
-  //     field: "personnel_switch",
-  //     sortable: false,
-  //     align: "center"
-  //   }
-  //   // {
-  //   //   name: "route_switch",
-  //   //   label: t("table_header.route_switch"),
-  //   //   field: "route_switch",
-  //   //   sortable: false,
-  //   //   align: "center"
-  //   // }
-  // ]
-  //判斷不同appMode哪些欄位顯示跟隱藏
-  /*if (appMode != "admin") {
-    queryConfigs.useStatus = false
-    queryConfigs.useDatePicker = false
-    tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
-  }*/
+
+  const updateProductStatus = async (value: number, product_id: number) => {
+    const payload: Request.SetProductStatus = {
+      product_id,
+      status: value === 1 ? true : false
+    }
+    $q.loading.show()
+    const { code, msg } = await setProductStstus(payload)
+    if (code === 0) {
+      onSubmit(catchQueryForm)
+      $q.notify({
+        color: "green",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 1000
+      })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+    $q.loading.hide()
+  }
 </script>
