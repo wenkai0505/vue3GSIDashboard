@@ -88,7 +88,7 @@
     usePagination: true,
     useDatePicker: true,
     useCurrency: true,
-    useProduct: true,
+    useGameCode: true,
     useGameType: true,
     useAgentAccount: true
   })

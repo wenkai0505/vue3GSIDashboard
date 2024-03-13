@@ -87,7 +87,7 @@
     useAgent: true,
     useCurrency: true,
     useGameType: true,
-    useProduct: true,
+    useGameCode: true,
     useDatePicker: true,
     useDateType: true
   })

@@ -73,6 +73,9 @@ export type IQueryConfig = {
   /** 是否啟用「產品類型」 */
   useGameType?: boolean
 
+  /** 是否啟用「產品」 */
+  useGameCode?: boolean
+
   /** 是否啟用「日期類型」 */
   useDateType?: boolean
 

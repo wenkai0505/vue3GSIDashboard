@@ -101,7 +101,7 @@
     usePagination: true,
     useCurrency: true,
     useGameType: true,
-    useProduct: true,
+    useGameCode: true,
     useBetNumber: true,
     useDatePicker: true,
     useDateType: true

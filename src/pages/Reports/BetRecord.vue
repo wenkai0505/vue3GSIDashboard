@@ -99,7 +99,7 @@
     useOrderNumber: true,
     useMemberAccount: true,
     useGameType: true,
-    useProduct: true,
+    useGameCode: true,
     useDatePicker: true,
     useDateType: true
   })

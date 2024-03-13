@@ -297,6 +297,11 @@ export type GetProductList = BaseRequest & {
   size: number
 }
 
+export type SetProductStatus = {
+  product_id: number
+  status: boolean
+}
+
 export type GetProductGameSetting = BaseRequest & {
   id?: number
   product_type?: string
