@@ -4,7 +4,7 @@
       <div class="row q-col-gutter-md">
         <div class="col-6">
           <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.account") }}</div>
-          <q-input v-model="form.member_account" outlined square :placeholder="$t('common.please_enter_account')" />
+          <q-input v-model="form.account" outlined square :placeholder="$t('common.please_enter_account')" />
         </div>
         <div class="col-6">
           <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.password") }}</div>
@@ -38,7 +38,18 @@
             :placeholder="$t('common.please_enter_content')"
           />
         </div>
-        <div class="col-6 column items-start">
+        <div class="col-4 column items-start">
+          <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.enable_or_disable") }}</div>
+          <q-btn-toggle
+            v-model="form.enabled"
+            toggle-color="main-color"
+            :options="[
+              { label: $t('common.enable'), value: true },
+              { label: $t('common.disable'), value: false }
+            ]"
+          />
+        </div>
+        <div class="col-4 column items-start">
           <div class="text-left q-pl-sm q-pb-sm">{{ $t("query_params.account_status") }}</div>
           <q-btn-toggle
             v-model="form.status"
@@ -49,14 +60,14 @@
             ]"
           />
         </div>
-        <div class="col-6 column items-start">
+        <div class="col-4 column items-start">
           <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.second_verification") }}</div>
           <q-btn-toggle
             v-model="form.verify_binding"
             toggle-color="main-color"
             :options="[
-              { label: $t('common.binding'), value: 0 },
-              { label: $t('common.unbind'), value: 1 }
+              { label: $t('common.binding'), value: 1 },
+              { label: $t('common.unbind'), value: 0 }
             ]"
           />
         </div>
@@ -69,35 +80,52 @@
 </template>
 
 <script lang="ts" setup>
-  import { onMounted, reactive } from "vue"
+  import { onMounted, reactive, defineEmits } from "vue"
   import { useStepper } from "@/hook/useStepper"
-  import type { adminAccountItem } from "@/api/response.type"
+  import type { AddAdminAccount } from "@/api/request.type"
+  import { useQuasar } from "quasar"
+  import { useI18n } from "vue-i18n"
 
   const { nextPrevStep } = useStepper()
+  const emits = defineEmits(["step1Submit"])
+  const $q = useQuasar()
+  const { t } = useI18n()
 
-  const form = reactive<adminAccountItem>({
-    id: 0,
-    member_account: "",
-    name: "",
-    update_time: 0,
-    permission_level: "",
-    permission_content: 0,
-    enable_or_disable: 0,
+  const form = reactive<AddAdminAccount>({
+    account: "xx",
+    password: "xx",
+    enabled: true,
     status: 0,
-    actions: 0,
+    name: "",
     phone: "",
     email: "",
-    password: "",
     remark: "",
-    verify_binding: 0
+    verify_binding: 0,
+    role_id: 0
   })
-
+  function errorMsg(msg: string) {
+    $q.notify({
+      type: "negative",
+      message: t(msg),
+      position: "top",
+      timeout: 1000
+    })
+  }
   onMounted(() => {
     console.log("step1")
   })
 
   function onSubmit() {
     // 檢查欄位規則，不符合則return掉
+    if (form.account === "") {
+      errorMsg("common.please_enter_account")
+      return
+    } else if (form.password === "") {
+      errorMsg("common.please_enter_password")
+      return
+    }
+
+    emits("step1Submit", form)
 
     nextPrevStep(true)
   }

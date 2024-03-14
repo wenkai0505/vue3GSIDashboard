@@ -22,5 +22,8 @@ export default [
   "memberQuotaWithdraw",
   "getMemberQuotaReason",
   "getMemberQuotaMemberSearch",
-  "getMemberQuotaBalance"
+  "getMemberQuotaBalance",
+  "getAdminAccount",
+  "deleteAdminAccount",
+  "addAdminAdminAccount"
 ] as string[]

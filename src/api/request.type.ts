@@ -267,8 +267,19 @@ export type GetAdminAccount = BaseRequest & {
 export type GetAdminAccountDetail = {
   id?: number
 }
-export type GetAdminAccountPermission = BaseRequest & {
-  id?: number
+export type AddAdminAccount = {
+  account: string
+  password: string
+  enabled: boolean
+  status: number
+  name: string
+  phone: string
+  email: string
+  remark: string
+  verify_binding: number
+  role_id: number
+}
+export type GetAdminAccountPermission = {
   name?: string
   offset: number
   size: number

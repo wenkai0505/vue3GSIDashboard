@@ -7,17 +7,10 @@ import * as fakeData from "@/api/fakeData/adminAccount"
 import { get, post, put, deleteData } from "@/utils/request"
 
 export const getAdminAccount = (params: Request.GetAdminAccount) => {
-  let enable, is_ban
-  if (params.enableStatus !== undefined) {
-    enable = params.enableStatus === 1 ? true : false
-  }
-  if (params.frozenStatus !== undefined) {
-    is_ban = params.frozenStatus === 1 ? true : false
-  }
   const payload = {
     account: params.memberAccount,
-    enabled: enable,
-    is_ban: is_ban,
+    enabled: params.enableStatus,
+    is_ban: params.frozenStatus,
     role: params.permissionLevel,
     name: params.name,
     phone: params.phone,
@@ -26,12 +19,25 @@ export const getAdminAccount = (params: Request.GetAdminAccount) => {
     size: params.size
   }
   return get<Response.GetAdminAccount>("/subaccount/list", payload, {
-    name: "getMemberList",
+    name: "getAdminAccount",
     needToken: true
   })
 }
 export const deleteAdminAccount = (params: Request.GetAdminAccountDetail) =>
-  deleteData<Response.GetAdminAccount>("/subaccount/user/" + params.id, {})
+  deleteData<Response.GetAdminAccount>(
+    "/subaccount/user/" + params.id,
+    {},
+    {
+      name: "deleteAdminAccount",
+      needToken: true
+    }
+  )
+export const addAdminAdminAccount = (params: Request.AddAdminAccount) =>
+  post<Response.GetAdminAccount>("/subaccount", params, {
+    name: "addAdminAdminAccount",
+    needToken: true
+  })
+
 /*
 export const UpdateAdminAccountEnabled = (params: Request.GetAdminAccount) =>
   put<Response.GetAdminAccount>(
@@ -44,7 +50,7 @@ export const UpdateAdminAccountEnabled = (params: Request.GetAdminAccount) =>
   )
 */
 export const getAdminAccountPermission = (params: Request.GetAdminAccountPermission) =>
-  get<Response.GetAdminAccountPermission>("/permission/role/list", params, {
+  get<Response.GetAdminAccountPermission & { list: object }>("/permission/role/list", params, {
     name: "getAdminAccountPermission",
     needToken: true
   })
@@ -147,7 +153,10 @@ export type permissionData = {
   id?: number
 }
 export const GetAdminAccountPermissionDetail = async (params: permissionData) => {
-  return get<Response.GetAdminAccountPermission>("/permission/role/" + params.id + "/permission", params)
+  return get<Response.GetAdminAccountPermission & { parent_permission: [] }>(
+    "/permission/role/" + params.id + "/permission",
+    params
+  )
 }
 
 export const UpdateAdminAccountPermissionDetail = (params: permissionData) =>
