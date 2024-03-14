@@ -24,3 +24,7 @@ export const getGeneralAgentList = () =>
   get<Response.GetGeneralAgentList>("/agent/list", undefined, {
     name: "getGeneralAgentList"
   })
+export const getPaymentTypeList = () =>
+  get<Response.GetPaymentTypeList>("payment/type", undefined, {
+    name: "getPaymentTypeList"
+  })

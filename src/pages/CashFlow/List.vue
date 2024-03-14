@@ -19,22 +19,25 @@
               <q-td key="name" :props="props">
                 {{ props.row.name }}
               </q-td>
-              <q-td key="method" :props="props">
-                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.method]) }}
+              <q-td key="type" :props="props">
+                <!-- {{ props.row.type }} -->
+                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.type as FUND_METHOD_TYPE.Enums]) }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency]) }}
+                <!-- {{ props.row.currency }} -->
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency as CURRENCY_TYPE.Enums]) }}
               </q-td>
               <q-td key="service" :props="props">
-                {{ t(SERVICE_TYPE.I18nKeys[props.row.service]) }}
+                {{ $t(transferServiceType(props.row)) }}
+                <!-- {{ t(SERVICE_TYPE.I18nKeys[props.row.service]) }} -->
               </q-td>
-              <q-td key="count" :props="props">
+              <q-td key="master_count" :props="props">
                 <q-btn color="main-color" @click="onDelete(props.row)">
-                  {{ props.row.count }}
+                  {{ props.row.master_count }}
                 </q-btn>
               </q-td>
-              <q-td key="status" :props="props">
-                <q-toggle v-model="props.row.status" color="green" />
+              <q-td key="enable" :props="props">
+                <q-toggle v-model="props.row.enable" color="green" />
               </q-td>
               <q-td key="actions" :props="props">
                 <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
@@ -97,20 +100,22 @@
 </template>
 
 <script lang="ts" setup>
-  import { QTableProps, useQuasar } from "quasar"
   import { reactive, computed } from "vue"
+  import { QTableProps, useQuasar } from "quasar"
+  import { useRouter } from "vue-router"
   import { useI18n } from "vue-i18n"
-  import DialogComp from "@/components/dialogs/index.vue"
-  import { getCashFlowList, getSingleCashFlowList } from "@/api/cashFlow"
-  import type { GetCashFlowList, GetSingleCashFlowList } from "@/api/request.type"
-  import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { getCashFlowList, getSingleCashFlowList } from "@/api/cashFlow"
+  import { getGetewayList } from "@/api/paymentGetway"
+  import type * as Request from "@/api/request.type"
+  import type * as Response from "@/api/response.type"
   import { FUND_METHOD_TYPE, SERVICE_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import type { singleCashFlowItem } from "@/api/response.type"
-  import { useRouter } from "vue-router"
+
   const router = useRouter()
   const { t } = useI18n()
   const $q = useQuasar()
@@ -163,9 +168,11 @@
     useEnableStatus: true
   })
 
-  let { search, tableData, totalSize } = useSearch(getCashFlowList)
+  let { search, tableData, totalSize } = useSearch(getGetewayList)
 
-  async function onSubmit(queryForm: GetCashFlowList) {
+  let catchQueryForm: Request.GetGatewayList
+  async function onSubmit(queryForm: Request.GetGatewayList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -185,9 +192,9 @@
       align: "center"
     },
     {
-      name: "method",
+      name: "type",
       label: t("table_header.fund_method"),
-      field: "method",
+      field: "type",
       sortable: false,
       align: "center"
     },
@@ -206,16 +213,16 @@
       align: "center"
     },
     {
-      name: "count",
+      name: "master_count",
       label: t("table_header.activate_master_agent"),
-      field: "count",
+      field: "master_count",
       sortable: false,
       align: "center"
     },
     {
-      name: "status",
+      name: "enable",
       label: t("table_header.active_disabled"),
-      field: "status",
+      field: "enable",
       sortable: false,
       align: "center"
     },
@@ -234,6 +241,20 @@
       align: "center"
     }
   ])
+
+  const transferServiceType = (item: Response.GatewayItem) => {
+    const { deposit, withdraw } = item
+    if (deposit && withdraw) {
+      return SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositAndWithdrawalFlow]
+    }
+    if (deposit) {
+      return SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow]
+    }
+    if (withdraw) {
+      return SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow]
+    }
+    return ""
+  }
 
   const onAction = (row) => {
     console.log(row)

@@ -18,7 +18,7 @@
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
   import { FUND_METHOD_TYPE } from "@/utils/constants"
-  import { useCommon } from "@/hook/useCommon"
+  import { getPaymentTypeList } from "@/api/common"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -42,13 +42,17 @@
     list: []
   })
 
-  const { numberEnumToArray } = useCommon()
-
-  onMounted(() => {
-    numberEnumToArray(FUND_METHOD_TYPE.Enums).forEach((item) => {
+  onMounted(async () => {
+    const { data } = await getPaymentTypeList()
+    if (!data || !Object.keys(data).length) {
+      dropdownData.list.length = 0
+      return
+    }
+    Object.keys(data).forEach((key) => {
+      const paymentKey = parseInt(key)
       dropdownData.list.push({
-        label: FUND_METHOD_TYPE.I18nKeys[item as keyof typeof FUND_METHOD_TYPE.I18nKeys] || "common.unknow",
-        value: item as number
+        label: FUND_METHOD_TYPE.I18nKeys[paymentKey as keyof typeof FUND_METHOD_TYPE.I18nKeys] ?? key,
+        value: paymentKey
       })
     })
   })

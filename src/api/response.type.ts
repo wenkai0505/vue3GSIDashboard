@@ -31,6 +31,10 @@ export type GetCurrencyList = {
   [key: string]: number
 }
 
+export type GetPaymentTypeList = {
+  [key: string]: string
+}
+
 export type AgentDropDownListItem = {
   id: number
   label: string
@@ -640,7 +644,7 @@ export type adminUserActionLogItem = {
 
 export type GetUserActionLog = adminUserActionLogItem[]
 
-export type productItem = {
+export type ProductItem = {
   id: number
   code: string
   provider_id: number
@@ -651,7 +655,7 @@ export type productItem = {
   quote_count: number
 }
 
-export type GetProductList = productItem[]
+export type GetProductList = ProductItem[]
 
 export type productGameSettingItem = {
   id: number
@@ -853,6 +857,20 @@ export type announcementItem = {
 }
 
 export type GetAnnouncementList = announcementItem[]
+
+export type GatewayItem = {
+  id: number
+  name: string
+  type: number
+  enable: boolean
+  deposit: boolean
+  withdraw: boolean
+  currency: number
+  remark: string
+  master_count: number
+}
+
+export type GetGatewayList = GatewayItem[]
 
 export type cashFlowItem = {
   id: number

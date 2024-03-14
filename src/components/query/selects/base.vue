@@ -30,7 +30,7 @@
      * }[]
      */
     list: {
-      type: Array as PropType<Array<{ label: string; value: number | string }>>,
+      type: Array as PropType<Array<{ label: string; value: number | string | boolean }>>,
       required: true,
       default: () => []
     }
