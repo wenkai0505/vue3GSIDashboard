@@ -103,12 +103,22 @@ export type GetdocumentDownloadList = BaseRequest & {
 }
 
 export type GetCashReportList = BaseRequest & {
-  id?: number
-  date?: number
-  currency?: string
-  deposit_amount: number
-  withdrawal_amount: number
-  total_amount: number
+  id: number
+  currency: number
+  agentAccount: number
+  start: string
+  end: string
+  offset: number
+  size: number
+  total_deposit: string
+  total_withdrawal_amount: string
+  total_entry_exit: string
+}
+
+export type GetCashReportDetail = BaseRequest & {
+  id: number
+  currencyId: number
+  date: string
   offset: number
   size: number
   total_deposit: string

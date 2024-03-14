@@ -1281,10 +1281,18 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               },
               {
-                path: "Detail/:id",
+                path: "Detail/:date/:currencyId",
                 name: "CashReportDetail",
                 components: {
                   default: () => import("pages/Reports/CashReport/Detail.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "Detail/:date/:currencyId/:memberId",
+                name: "CashReportMemberDetail",
+                components: {
+                  default: () => import("pages/Reports/CashReport/MemberDetail.vue")
                 },
                 meta: {}
               }

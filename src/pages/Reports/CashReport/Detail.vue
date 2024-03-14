@@ -1,15 +1,8 @@
 <template>
-  <SubPage :action-label-i18n-key="message" class="q-mt-xl" />
+  <SubPage :action-label-i18n-key="reportTime" :custom-back-func="onBackTo" class="q-mt-xl" />
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
-        </div>
-
         <q-table
           square
           hide-pagination
@@ -21,23 +14,23 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="agent_account" :props="props" class="text-blue">
-                {{ props.row.agent_account }}
+              <q-td key="agent_id" :props="props" class="text-blue cursor-pointer" @click="goMemberDetail(props.row)">
+                {{ props.row.agent_id }}
               </q-td>
-              <q-td key="agent_name" :props="props">
-                {{ props.row.agent_name }}
+              <q-td key="agent_code" :props="props">
+                {{ props.row.agent_code }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency }}
               </q-td>
-              <q-td key="deposit_amount" :props="props">
-                {{ props.row.deposit_amount }}
+              <q-td key="deposit" :props="props">
+                {{ props.row.deposit }}
               </q-td>
-              <q-td key="withdrawal_amount" :props="props">
-                {{ props.row.withdrawal_amount }}
+              <q-td key="withdraw" :props="props">
+                {{ props.row.withdraw }}
               </q-td>
-              <q-td key="total_amount" :props="props">
-                {{ props.row.total_amount }}
+              <q-td key="profit" :props="props">
+                {{ props.row.profit }}
               </q-td>
             </q-tr>
           </template>
@@ -59,48 +52,46 @@
 
 <script lang="ts" setup>
   import { CustomQTableProps } from "quasar"
-  import { computed, reactive } from "vue"
+  import { computed, reactive, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getCashReportDetail } from "@/api/report"
+  import { getCashReportDetail, getCashReportAgentExport } from "@/api/report"
   import type { GetCashReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
-  import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import SubPage from "layouts/SubPage/Index.vue"
+  import { useEnv } from "src/hook/useEnv"
 
   const { t } = useI18n()
   const route = useRoute()
+  const router = useRouter()
+  let { envData } = useEnv()
+  const appMode = envData().VITE_APP_MODE
+
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
-    usePagination: true
+    usePagination: true,
+    useExport: true
   })
 
-  const { search, tableData, totalSize, tableTotal, message } = useSearch(getCashReportDetail)
+  const { search, tableData, totalSize, tableTotal, isSuccess } = useSearch(getCashReportDetail)
 
-  const { genTimeFormat } = useCommon()
-
-  const reportId = computed(() => parseInt(route.params.id as string))
-
-  async function onSubmit(queryForm: GetCashReportList) {
-    queryForm.id = reportId.value
-    await search(queryForm)
-  }
+  const reportTime = computed(() => route.params.date as string)
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "agent_account",
+      name: "agent_id",
       label: t("query_params.agent_account"),
-      field: "agent_account",
+      field: "agent_id",
       sortable: true,
       align: "center"
     },
     {
-      name: "agent_name",
+      name: "agent_code",
       label: t("table_header.agent_name"),
-      field: "agent_name",
+      field: "agent_code",
       sortable: false,
       align: "center"
     },
@@ -112,36 +103,84 @@
       align: "center"
     },
     {
-      name: "deposit_amount",
+      name: "deposit",
       label: t("table_header.deposit_amount"),
-      field: "deposit_amount",
+      field: "deposit",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_deposit"
+      totalColumn: "deposit"
     },
     {
-      name: "withdrawal_amount",
+      name: "withdraw",
       label: t("table_header.withdrawal_amount"),
-      field: "withdrawal_amount",
+      field: "withdraw",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_withdrawal_amount"
+      totalColumn: "withdraw"
     },
     {
-      name: "total_amount",
+      name: "profit",
       label: t("table_header.total_amount"),
-      field: "total_amount",
+      field: "profit",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_entry_exit"
+      totalColumn: "total"
     }
   ])
 
-  function onExport() {
-    console.log("onExport")
+  onMounted(() => {
+    Promise.all([search(route.params)])
+      .then(() => {
+        if (!isSuccess.value) {
+          return
+        }
+      })
+      .catch((e: any) => {
+        // 取得資料失敗則踢回上一頁
+        goBack()
+      })
+  })
+  function goBack() {
+    router.back()
+  }
+  // 匯出
+  const onExport = async () => {
+    try {
+      const response = await getCashReportAgentExport(route.params)
+
+      const blob = await new Blob([response as any], { type: "application/octet-stream" })
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement("a")
+      link.href = url
+      link.download = "export_cash_report.xlsx"
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } catch (error) {
+      console.error("Export request error:", error)
+    }
+  }
+  const goMemberDetail = async (item: cashReportItemDetail) => {
+    if (appMode === "generalAgent") {
+      router.push({
+        name: "CashReportMemberDetail",
+        params: {
+          currencyId: item.currency_id,
+          date: item.date,
+          memberId: item.agent_id
+        }
+      })
+    }
+  }
+  function onBackTo() {
+    console.log(111)
+
+    router.push({
+      name: "CashReportList"
+    })
   }
 </script>
 
