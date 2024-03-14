@@ -273,17 +273,36 @@ export type cashReportDetail = {
   total_amount: number
 }
 
-export type cashReportItem = {
-  id: number
-  date: number
+export type cashReportItemDetail = {
+  date: string
+  currency_id: number
   currency: string
-  deposit_amount: number
-  withdrawal_amount: number
-  total_amount: number
-  detail?: cashReportDetail[]
+  deposit: string
+  withdraw: string
+  profit: string
 }
 
-export type GetCashReportList = cashReportItem[]
+export type GetCashReportItem = {
+  list: cashReportItemDetail[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+  summary: {
+    page: {
+      deposit: string
+      withdraw: string
+      profit: string
+    }
+    total: {
+      deposit: string
+      withdraw: number
+      profit: string
+    }
+  }
+}
+
 export type GetCashDetailList = cashReportDetail[]
 
 export type depositReportItem = {

@@ -5,266 +5,106 @@ import type * as Response from "@/api/response.type"
 import { ERROR_CODE, CURRENCY_TYPE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
 
+// CashReport Level One
 export const getCashReportList = async (params: Request.GetCashReportList) => {
-  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { genTimeFormat } = useCommon()
 
-  let fakeList: Response.GetCashReportList = [
-    {
-      id: 10,
-      date: 1693295184381,
-      currency: "USD",
-      deposit_amount: 3725.64,
-      withdrawal_amount: 2188.2,
-      total_amount: 1537.44
-    },
-    {
-      id: 12,
-      date: 1693495184381,
-      currency: "USD",
-      deposit_amount: 685,
-      withdrawal_amount: 305.64,
-      total_amount: 384.36
-    },
-    {
-      id: 14,
-      date: 1693495184381,
-      currency: "USD",
-      deposit_amount: 685,
-      withdrawal_amount: 300.64,
-      total_amount: 384.36
-    },
-    {
-      id: 15,
-      date: 1693495184381,
-      currency: "USD",
-      deposit_amount: 685,
-      withdrawal_amount: 300.64,
-      total_amount: 384.36
-    },
-    {
-      id: 17,
-      date: 1693495184381,
-      currency: "USD",
-      deposit_amount: 685,
-      withdrawal_amount: 300.64,
-      total_amount: 384.36
-    },
-    {
-      id: 20,
-      date: 1693495184381,
-      currency: "USD",
-      deposit_amount: 685,
-      withdrawal_amount: 300.64,
-      total_amount: 384.36
-    }
-  ]
+  const payload = {
+    currency_id: params.currency,
+    agent_id: params.agentAccount,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
+  }
 
-  const fakeRes: Response.BaseResponse<Response.GetCashReportList> = {
+  const res = await get<Response.GetCashReportItem>("/cash/report/list", payload, {
+    name: "getCashReportList"
+  })
+
+  const fakeRes: Response.BaseResponse<Response.GetCashReportItem> = {
     code: 0,
     msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    },
-    total: {
-      total_deposit: 7150.64,
-      total_withdrawal_amount: 3696.4,
-      total_entry_exit: 3459.24
+    data: {
+      list: res.data.list,
+      pagination: res.data.pagination,
+      sub_total: {
+        bet_count: res.data.summary.page.deposit,
+        bet_amount: res.data.summary.page.withdraw,
+        profit: res.data.summary.page.profit
+      },
+      total: {
+        bet_count: res.data.summary.total.deposit,
+        bet_amount: res.data.summary.total.withdraw,
+        profit: res.data.summary.total.profit
+      }
     }
   }
 
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return fakeRes
 }
-export const getCashReportDetail = async (params: Request.GetCashReportList) => {
-  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
-  let fakeList: Response.GetCashReportList = [
-    {
-      id: 10,
-      date: 1693295184381,
-      currency: "USD",
-      deposit_amount: 3725.64,
-      withdrawal_amount: 2188.2,
-      total_amount: 1537.44,
-      detail: [
-        {
-          agent_account: "a168",
-          agent_name: "168集團",
-          currency: "USD",
-          deposit_amount: 2525.31,
-          withdrawal_amount: 729.4,
-          total_amount: 512.48
-        },
-        {
-          agent_account: "a169",
-          agent_name: "169集團",
-          currency: "USD",
-          deposit_amount: 1000.22,
-          withdrawal_amount: 729.4,
-          total_amount: 512.48
-        },
-        {
-          agent_account: "a167",
-          agent_name: "167集團",
-          currency: "USD",
-          deposit_amount: 200.11,
-          withdrawal_amount: 729.4,
-          total_amount: 512.48
-        }
-      ]
-    },
-    {
-      id: 12,
-      date: 1693495184381,
-      currency: "USD",
-      deposit_amount: 685,
-      withdrawal_amount: 305.64,
-      total_amount: 384.36,
-      detail: [
-        {
-          agent_account: "a168",
-          agent_name: "168集團",
-          currency: "USD",
-          deposit_amount: 685,
-          withdrawal_amount: 305.64,
-          total_amount: 384.36
-        }
-      ]
-    },
-    {
-      id: 14,
-      date: 1693495184381,
-      currency: "USD",
-      deposit_amount: 685,
-      withdrawal_amount: 300.64,
-      total_amount: 384.36,
-      detail: [
-        {
-          agent_account: "a168",
-          agent_name: "168集團",
-          currency: "USD",
-          deposit_amount: 342.5,
-          withdrawal_amount: 150.32,
-          total_amount: 192.18
-        },
-        {
-          agent_account: "a169",
-          agent_name: "169集團",
-          currency: "USD",
-          deposit_amount: 342.5,
-          withdrawal_amount: 150.32,
-          total_amount: 192.18
-        }
-      ]
-    },
-    {
-      id: 15,
-      date: 1693495184381,
-      currency: "USD",
-      deposit_amount: 685,
-      withdrawal_amount: 300.64,
-      total_amount: 384.36,
-      detail: [
-        {
-          agent_account: "a168",
-          agent_name: "168集團",
-          currency: "USD",
-          deposit_amount: 342.5,
-          withdrawal_amount: 150.32,
-          total_amount: 192.18
-        },
-        {
-          agent_account: "a169",
-          agent_name: "169集團",
-          currency: "USD",
-          deposit_amount: 342.5,
-          withdrawal_amount: 150.32,
-          total_amount: 192.18
-        }
-      ]
-    },
-    {
-      id: 17,
-      date: 1693495184381,
-      currency: "USD",
-      deposit_amount: 685,
-      withdrawal_amount: 300.64,
-      total_amount: 384.36,
-      detail: [
-        {
-          agent_account: "a168",
-          agent_name: "168集團",
-          currency: "USD",
-          deposit_amount: 685,
-          withdrawal_amount: 300.64,
-          total_amount: 384.36
-        }
-      ]
-    },
-    {
-      id: 20,
-      date: 1693495184381,
-      currency: "USD",
-      deposit_amount: 685,
-      withdrawal_amount: 300.64,
-      total_amount: 384.36,
-      detail: [
-        {
-          agent_account: "a168",
-          agent_name: "168集團",
-          currency: "USD",
-          deposit_amount: 685,
-          withdrawal_amount: 300.64,
-          total_amount: 384.36
-        }
-      ]
-    }
-  ]
 
-  const fakeRes: Response.BaseResponse<Response.GetCashDetailList> = {
+// CashReport Level One Report Export
+export const getCashReportExport = async (params: Request.GetCashReportList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    agent_id: params.agentAccount,
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd")
+  }
+  const response = await get<any>("/cash/report/list/export", payload, {
+    name: "getCashReportExport",
+    needToken: true,
+    responseType: "blob"
+  })
+  return response
+}
+
+// CashReport Level Two
+export const getCashReportDetail = async (params: Request.GetCashReportDetail) => {
+  const payload = {
+    date: params.date,
+    currency_id: params.currencyId
+  }
+  const res = await get<Response.GetCashReportItem>("/cash/report/agent/list", payload, {
+    name: "getCashReportDetail"
+  })
+
+  const fakeRes: Response.BaseResponse<Response.GetCashReportItem> = {
     code: 0,
     msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    },
-    total: {}
-  }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  if (fakeList.length > 0) {
-    fakeRes.data = fakeList[0].detail?.slice(startCount, endCount)
-    fakeRes.total = {
-      total_deposit: fakeList[0].deposit_amount,
-      total_withdrawal_amount: fakeList[0].withdrawal_amount,
-      total_entry_exit: fakeList[0].total_amount
+    data: {
+      list: res.data.list,
+      pagination: res.data.pagination,
+      sub_total: {
+        bet_count: res.data.summary.page.deposit,
+        bet_amount: res.data.summary.page.withdraw,
+        profit: res.data.summary.page.profit
+      },
+      total: {
+        bet_count: res.data.summary.total.deposit,
+        bet_amount: res.data.summary.total.withdraw,
+        profit: res.data.summary.total.profit
+      }
     }
-    const { genTimeFormat } = useCommon()
-    fakeRes.msg = genTimeFormat(fakeList[0].date, "yyyy-MM-dd") as string
   }
 
-  return await fakeRes
+  return fakeRes
+}
+
+// CashReport Level Two Report Export
+export const getCashReportAgentExport = async (params: Request.GetCashReportDetail) => {
+  const payload = {
+    date: params.date,
+    currency_id: params.currencyId
+  }
+  const response = await get<any>("/cash/report/list/export", payload, {
+    name: "getCashReportAgentExport",
+    needToken: true,
+    responseType: "blob"
+  })
+  return response
 }
 
 export const getDepositReportList = async (params: Request.GetDepositReportList) => {

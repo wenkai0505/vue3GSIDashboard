@@ -45,7 +45,7 @@
 
   onMounted(() => {
     // 之後改成撈api取得幣別清單
-    ;["a001", "a002", "a003", "agent999", "agent888"].forEach((item) => {
+    ;["001", "002", "003", "agent999", "agent888"].forEach((item) => {
       dropdownData.list.push({
         label: item,
         value: item

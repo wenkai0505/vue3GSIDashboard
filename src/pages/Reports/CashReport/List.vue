@@ -1,14 +1,7 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
-        </div>
-
         <q-table
           square
           hide-pagination
@@ -16,7 +9,7 @@
           :rows="tableData"
           :columns="tableColumn"
           table-header-class="bg-success"
-          row-key="id"
+          row-key="date"
         >
           <template #body="props">
             <q-tr>
@@ -27,13 +20,13 @@
                 {{ props.row.currency }}
               </q-td>
               <q-td key="deposit" :props="props">
-                {{ props.row.deposit }}
+                {{ moneyFormat(props.row.deposit, 2) }}
               </q-td>
               <q-td key="withdraw" :props="props">
-                {{ props.row.withdraw }}
+                {{ moneyFormat(props.row.withdraw, 2) }}
               </q-td>
               <q-td key="profit" :props="props">
-                {{ props.row.profit }}
+                {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
             </q-tr>
           </template>
@@ -58,13 +51,16 @@
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter } from "vue-router"
-  import { getCashReportList } from "@/api/report"
+  import { getCurrencyList } from "@/api/common"
+  import { getCashReportList, getCashReportExport } from "@/api/report"
   import type { GetCashReportList } from "@/api/request.type"
-  import type { cashReportItem } from "@/api/response.type"
+  import type { cashReportItemDetail } from "@/api/response.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
+  import { useQueryStore } from "@/stores"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+  const store = useQueryStore()
 
   const { t } = useI18n()
   const router = useRouter()
@@ -75,12 +71,13 @@
     usePagination: true,
     useAgentAccount: true,
     useCurrency: true,
-    useDatePicker: true
+    useDatePicker: true,
+    useExport: true
   })
 
   const { search, tableData, totalSize, tableTotal } = useSearch(getCashReportList)
 
-  const { genTimeFormat } = useCommon()
+  const { genTimeFormat, moneyFormat } = useCommon()
 
   async function onSubmit(queryForm: GetCashReportList) {
     await search(queryForm)
@@ -130,16 +127,40 @@
     }
   ])
 
-  function onExport() {
-    console.log("onExport")
-  }
-  function goDetail(item: cashReportItem) {
+  const goDetail = async (item: cashReportItemDetail) => {
+    store.getCurrencyList()
+    let currency_id = 0
+    store.currencyList.forEach((currency, index) => {
+      if (currency === item.currency) {
+        currency_id = index + 1
+      }
+    })
+
+    // const id = `${item.date}/${currency_id}`
     router.push({
       name: "CashReportDetail",
       params: {
-        id: item.id
+        currencyId: currency_id,
+        date: item.date
       }
     })
+  }
+  // 匯出
+  const onExport = async (params: GetCashReportList) => {
+    try {
+      const response = await getCashReportExport(params)
+
+      const blob = await new Blob([response as any], { type: "application/octet-stream" })
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement("a")
+      link.href = url
+      link.download = "export_cash_report.xlsx"
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } catch (error) {
+      console.error(error)
+    }
   }
 </script>
 

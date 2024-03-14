@@ -48,7 +48,6 @@
             <div v-if="configs.useReset" class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
             </div>
-
             <!-- 查詢 -->
             <div class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="success" class="full-width full-height" @click="onSubmit()">{{ $t("btn.search") }}</q-btn>
@@ -64,7 +63,13 @@
         </q-btn>
       </div>
     </div>
-
+    <!-- 匯出 -->
+    <div v-if="configs.useExport" class="row q-mb-md justify-start">
+      <q-btn outline color="main-color" @click="onExport">
+        {{ $t("btn.export") }}
+        <q-icon class="q-ml-xs" size="xs" name="archive" />
+      </q-btn>
+    </div>
     <slot name="mainContent"></slot>
 
     <Pagination v-if="configs.usePagination" v-bind="pagination" />
@@ -124,7 +129,7 @@
     }
   })
 
-  const emit = defineEmits(["queryUpdate"])
+  const emit = defineEmits(["queryUpdate", "queryExport"])
 
   const queryForm = reactive<Partial<IQueryParams>>({})
 
@@ -363,6 +368,18 @@
         queryForm[fieldName] = resetValues[fieldName] !== undefined ? resetValues[fieldName] : undefined
       }
     })
+  }
+
+  function onExport() {
+    // 過濾掉 undefined、空字串、null，或是空陣列 的參數
+    const filterQueryForm = Object.entries(queryForm).reduce((filteredQuery, [key, value]) => {
+      // 如果 value 不是 undefined、空字符串、null、空数组或数组长度为 0，则保留该参数
+      if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
+        filteredQuery[key] = value
+      }
+      return filteredQuery
+    }, {})
+    emit("queryExport", filterQueryForm)
   }
 
   // 變更頁碼

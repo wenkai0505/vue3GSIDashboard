@@ -13,6 +13,9 @@ export type IQueryConfig = {
   /** 是否啟用「重設」按鈕 */
   useReset?: boolean
 
+  /** 是否啟用「匯出」按鈕 */
+  useExport?: boolean
+
   /** 是否啟用「頁碼」 */
   usePagination?: boolean
 
