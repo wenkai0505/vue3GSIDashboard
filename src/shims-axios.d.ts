@@ -18,5 +18,14 @@ declare module "axios" {
      * 預設為 true
      */
     needToken?: boolean
+
+    /**
+     * 固定的 Api path
+     * @預設 undefined
+     *
+     * @undefined Api path會吃 VITE_APP_BASE_API_PATH 環境變數
+     * @有值時 Api path會改成該值
+     */
+    fixedApiPath?: string
   }
 }

@@ -31,7 +31,7 @@ let { envData } = useEnv()
 
 const { VITE_APP_BASE_API, VITE_APP_BASE_API_PATH, VITE_IS_MOCK, VITE_APP_MOCK_BASE_API_PATH } = envData()
 const instance: AxiosInstance = axios.create({
-  baseURL: `${VITE_APP_BASE_API}${VITE_APP_BASE_API_PATH}`,
+  baseURL: `${VITE_APP_BASE_API}`,
   timeout: 10000,
   headers: {
     "Content-type": "application/json"
@@ -45,7 +45,9 @@ const instance: AxiosInstance = axios.create({
 instance.interceptors.request.use(
   (config) => {
     if (VITE_IS_MOCK && config.name && ~needMockApi.indexOf(config.name)) {
-      config.baseURL = `http://${VITE_APP_MOCK_BASE_API_PATH}${VITE_APP_BASE_API_PATH}`
+      config.baseURL = `http://${VITE_APP_MOCK_BASE_API_PATH}${config.fixedApiPath || VITE_APP_BASE_API_PATH}`
+    } else {
+      config.baseURL += `${config.fixedApiPath || VITE_APP_BASE_API_PATH}`
     }
 
     const { useFormData = false } = config
