@@ -7,22 +7,37 @@
       <div class="row q-col-gutter-md">
         <div class="col-4 p_select">
           <span>{{ $t("query_params.permission_level") }}</span>
-          <q-select v-model="form.permission_content" outlined :options="dropdownData.permissionLevelList" />
+          <q-select
+            v-model="form.role_id"
+            outlined
+            emit-value
+            map-options
+            :options="dropdownData.permissionLevelList"
+            @update:model-value="updateLevel"
+          />
         </div>
       </div>
     </q-card-section>
 
     <q-card-section class="q-pt-xs">
       <div class="row q-col-gutter-md">
-        <div v-for="(item, index) in form.permission_list" :key="index" class="col-6">
-          <div class="custom-box-label">{{ $t("menu." + item.main) }}</div>
-
+        <div v-for="(item, index) in parent_permission.list" :key="item.id" class="col-6">
+          <div class="flex-column-top">
+            <div class="custom-box">
+              <div class="custom-box-label">{{ $t("account_management." + item.name) }}</div>
+            </div>
+          </div>
           <div class="flex-column">
-            <div v-for="(menu, menuIndex) in item.menus" :key="menuIndex" class="custom-box">
-              {{ $t("menu." + menu.name) }}
+            <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.name" class="custom-box">
+              {{ $t("account_management." + menu.name) }}
               <div class="custom-edit">
-                <q-checkbox v-model="menu.edit" :label="$t('common.edit')" color="main-color" />
-                <q-checkbox v-model="menu.check" :label="$t('common.check')" color="main-color" />
+                <span class="btn_green q-mr-md" v-if="menu.actions.edit !== undefined">{{ $t("common.edit") }}</span>
+
+                <span class="btn_green q-mr-md" v-if="menu.actions.view !== undefined">{{ $t("common.check") }}</span>
+
+                <span class="btn_green q-mr-md" v-if="menu.actions.export !== undefined">{{
+                  $t("common.export")
+                }}</span>
               </div>
             </div>
           </div>
@@ -37,91 +52,117 @@
 </template>
 
 <script lang="ts" setup>
-  import { onMounted, reactive } from "vue"
+  import { onMounted, reactive, defineEmits } from "vue"
   import { useQueryStore } from "@/stores"
   import { useI18n } from "vue-i18n"
   import { useStepper } from "@/hook/useStepper"
-  import type { adminAccountItem } from "@/api/response.type"
+  import type { adminAccountItem, adminAccountPermissionItem } from "@/api/response.type"
+  import { GetAdminAccountPermissionDetail, getAdminAccountPermission } from "@/api/adminAccount"
 
   interface IDropdownItem<T> {
     label: string
     value: T
   }
-  interface Permission {
-    main: string
-    editAll: boolean
-    checkAll: boolean
-    menus: { name: string; edit: boolean; check: boolean }[]
-  }
   let dropdownData = reactive({
     permissionLevelList: [] as IDropdownItem<number>[]
   })
 
+  interface Permission {
+    id: number
+    name: string
+    sub_permission: [{ name: string; actions: { edit: string; view: string; export: string } }]
+  }
+
   const store = useQueryStore()
   const { t } = useI18n()
   const { nextPrevStep } = useStepper()
-
-  const form = reactive<
-    adminAccountItem & {
-      phone?: string
-      email?: string
-      password?: string
-      remark?: string
-      verify_binding?: number
-      permission_list?: Permission[]
-    }
-  >({
-    id: 0,
-    account: "",
-    name: "",
-    update_time: 0,
-    permission_level: "",
-    permission_content: 0,
-    enable_or_disable: 0,
-    status: 0,
-    actions: 0,
-    phone: "",
-    email: "",
-    password: "",
-    remark: "",
-    verify_binding: 0,
-    permission_list: [
-      {
-        main: "account_management",
-        editAll: false,
-        checkAll: false,
-        menus: [
-          { name: "backoffice_account", edit: false, check: false },
-          { name: "permission_setting", edit: false, check: false },
-          { name: "user_action_log", edit: false, check: false }
-        ]
-      },
-      {
-        main: "product",
-        editAll: false,
-        checkAll: false,
-        menus: [
-          { name: "product_switch", edit: false, check: false },
-          { name: "game_entrance_settings", edit: false, check: false },
-          { name: "product_maintenance_settings", edit: false, check: false }
-        ]
-      }
-    ] as Permission[]
+  const emits = defineEmits(["step2Submit"])
+  const form = reactive<{ role_id: number }>({
+    role_id: 0
   })
+  /* const fake = reactive([
+    {
+      main: "account_management",
+      editAll: false,
+      checkAll: false,
+      menus: [
+        { name: "backoffice_account", edit: false, check: false },
+        { name: "permission_setting", edit: false, check: false },
+        { name: "user_action_log", edit: false, check: false }
+      ]
+    },
+    {
+      main: "product",
+      editAll: false,
+      checkAll: false,
+      menus: [
+        { name: "product_switch", edit: false, check: false },
+        { name: "game_entrance_settings", edit: false, check: false },
+        { name: "product_maintenance_settings", edit: false, check: false }
+      ]
+    }
+  ] as Permission[])*/
+  let permissionList: adminAccountPermissionItem[] = reactive([])
 
+  //let parent_permission: Permission[] = reactive([])
+
+  const parent_permission = reactive<{
+    list?: Permission[]
+  }>({
+    list: [] as Permission[]
+  })
   onMounted(() => {
-    store.getPermissionLevel()
-    store.permissionLevel.forEach((level) => {
+    //取得權限設定列表
+    getPermissionList()
+  })
+  const getPermissionList = async () => {
+    const sendData = { name: "", offset: 0, size: 100 }
+    const { data } = await getAdminAccountPermission(sendData)
+
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+    /*var test = [
+      {
+        id: 1,
+        name: "finance13",
+        perm_count: 1,
+        status: 1,
+        remark: "report only"
+      }
+    ]*/
+    Object.assign(permissionList, data.list)
+    //取得下拉內容
+    permissionList.forEach((item) => {
       dropdownData.permissionLevelList.push({
-        label: level === "All" ? t("common.all") : level,
-        value: level
+        label: item.name,
+        value: item.id
       })
     })
-  })
+    form.role_id = permissionList[0].id
+
+    //取得該筆的權限內容
+    getPermissionDetail()
+  }
+  const updateLevel = (id: number) => {
+    form.role_id = id
+    //取得該筆的權限內容
+    getPermissionDetail()
+  }
+  const getPermissionDetail = async () => {
+    // console.log(form.role_id)
+    const sendData = { id: form.role_id }
+    const { data } = await GetAdminAccountPermissionDetail(sendData)
+
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+    parent_permission.list = data.parent_permission
+    console.log(parent_permission)
+  }
 
   function onSubmit() {
-    // 檢查欄位規則，不符合則return掉
-
+    emits("step2Submit", form)
     nextPrevStep(true)
   }
 </script>
@@ -184,5 +225,11 @@
   }
   .custom-box:last-child {
     border-bottom: none;
+  }
+  .green {
+    color: #26bf94;
+  }
+  .red {
+    color: #ff4343;
   }
 </style>

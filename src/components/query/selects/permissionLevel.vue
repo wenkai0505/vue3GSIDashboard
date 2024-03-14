@@ -18,6 +18,7 @@
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
   import { useCommon } from "@/hook/useCommon"
+  import { getAdminAccountPermission } from "@/api/common"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -42,12 +43,16 @@
   })
 
   const {} = useCommon()
-
-  onMounted(() => {
-    ;[1, 2, 3, 4, 5, 6].forEach((item) => {
+  onMounted(async () => {
+    const { data } = await getAdminAccountPermission()
+    if (!data || !Object.keys(data).length) {
+      dropdownData.list.length = 0
+      return
+    }
+    data.list.forEach((item) => {
       dropdownData.list.push({
-        label: `${item}`,
-        value: item
+        label: item.name,
+        value: item.id
       })
     })
   })

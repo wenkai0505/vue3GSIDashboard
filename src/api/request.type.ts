@@ -253,22 +253,33 @@ export type MasterAgentBetReportList = BaseRequest & {
 
 export type GetAdminAccount = BaseRequest & {
   id?: number
-  member_account?: string
+  memberAccount?: string
   name?: string
-  update_time?: number
-  permission_level?: string
-  permission_content?: number
-  enable_or_disable?: number
-  status?: number
-  actions?: number
+  enableStatus?: number
+  frozenStatus?: number
+  permissionLevel?: number
+  phone?: number
+  email?: number
   offset: number
   size: number
 }
+
 export type GetAdminAccountDetail = {
-  id: number
-}
-export type GetAdminAccountPermission = BaseRequest & {
   id?: number
+}
+export type AddAdminAccount = {
+  account: string
+  password: string
+  enabled: boolean
+  status: number
+  name: string
+  phone: string
+  email: string
+  remark: string
+  verify_binding: number
+  role_id: number
+}
+export type GetAdminAccountPermission = {
   name?: string
   offset: number
   size: number

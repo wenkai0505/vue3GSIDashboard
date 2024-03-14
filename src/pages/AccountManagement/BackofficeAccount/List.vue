@@ -22,55 +22,62 @@
             <q-tr>
               <!-- NO. -->
               <q-td key="id" :props="props">
-                {{ props.row.id }}
+                <q-btn v-if="props.row.is_sub !== false" class="q-mr-xs" @click="onEdit(props.row)">{{
+                  props.row.id
+                }}</q-btn>
+                <span v-else>{{ props.row.id }}</span>
               </q-td>
               <!--帳號-->
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
+              <q-td key="account" :props="props">
+                {{ props.row.account }}
               </q-td>
               <!--名稱-->
               <q-td key="name" :props="props">
                 {{ props.row.name }}
               </q-td>
               <!--建立時間-->
-              <q-td key="update_time" :props="props">
-                {{ genTimeFormat(props.row.update_time, "yyyy-MM-dd HH:mm") }}
+              <q-td key="created_at" :props="props">
+                <span v-if="props.row.is_sub !== false">{{
+                  format(new Date(props.row.created_at), "yyyy-MM-dd HH:mm:ss")
+                }}</span>
+                <span v-else>--</span>
               </q-td>
+
               <!--權限等級-->
-              <q-td key="permission_level" :props="props">
-                {{ props.row.permission_level }}
+              <q-td key="role_id" :props="props">
+                {{ getPermissionName(props.row.role_id) }}
               </q-td>
               <!--權限內容-->
-              <q-td key="permission_content" :props="props">
+              <q-td key="role_id" :props="props">
                 <q-btn class="q-mr-xs btn-purple" outline @click="openPermissionDialog(props.row)">{{
-                  props.row.permission_content
+                  props.row.role_id
                 }}</q-btn>
               </q-td>
               <!-- 啟/停用 -->
-              <q-td key="enable_or_disable" :props="props">
+              <q-td key="enabled" :props="props">
                 <q-toggle
-                  v-model="props.row.enable_or_disable"
+                  v-if="props.row.is_sub !== false"
+                  v-model="props.row.enabled"
                   color="green"
-                  :false-value="0"
-                  :true-value="1"
+                  :false-value="false"
+                  :true-value="true"
+                  :disable="true"
                   keep-color
                 />
+                <span v-else>--</span>
               </q-td>
               <!--狀態-->
-              <q-td key="status" :props="props">
-                <span v-if="props.row.status == 0" class="status_label status_unfrozen">{{
-                  $t("common.un_frozen")
-                }}</span>
-                <span v-else class="status_label status_frozen">{{ $t("common.frozen") }}</span>
+              <q-td key="is_ban" :props="props">
+                <div v-if="props.row.is_sub !== false">
+                  <span v-if="props.row.is_ban === false" class="status_label status_unfrozen">{{
+                    $t("common.un_frozen")
+                  }}</span>
+                  <span v-else class="status_label status_frozen">{{ $t("common.frozen") }}</span>
+                </div>
+                <span v-else>--</span>
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn v-if="props.row.verify_binding" flat fab-mini color="red" @click="onUnbind(props.row)">
-                  {{ $t("common.unbind") }}
-                </q-btn>
-                <q-btn v-else flat fab-mini color="blue" @click="onBind(props.row)">
-                  {{ $t("common.verify_binding") }}
-                </q-btn>
                 <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
                   {{ $t("btn.edit") }}
                 </q-btn>
@@ -92,13 +99,13 @@
 
   <PermissionDialog v-model="openPermission" />
   <!-- 解綁彈窗 -->
-  <dialog-comp v-model="unbindDialog" :configs="dialogConfigs.unbind" :loading="unbindLoading">
+  <!--<dialog-comp v-model="unbindDialog" :configs="dialogConfigs.unbind" :loading="unbindLoading">
     <template #mainContent>
       <div>
         {{ $t("table_header.unbind_account_content", { account: dialogData.unbind.member_account }) }}
       </div>
     </template>
-  </dialog-comp>
+  </dialog-comp>-->
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
     <template #mainContent>
@@ -108,7 +115,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed } from "vue"
+  import { reactive, ref, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
@@ -118,13 +125,14 @@
   import { useDialog } from "src/hook/useDialog"
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getAdminAccount } from "@/api/adminAccount"
+  import { getAdminAccount, deleteAdminAccount, getAdminAccountPermission } from "@/api/adminAccount"
   import type * as Response from "@/api/response.type"
   import type { GetAdminAccount } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
   import PermissionDialog from "components/dialogs/PermissionDialog.vue"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { format } from "date-fns"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -151,9 +159,37 @@
   const { genTimeFormat } = useCommon()
 
   let catchQueryForm: GetAdminAccount
+  const permissionList = reactive([])
   async function onSubmit(queryForm: GetAdminAccount) {
     catchQueryForm = queryForm
     await search(queryForm)
+  }
+  onMounted(() => {
+    //取得權限設定列表
+    getPermissionList()
+  })
+
+  const getPermissionList = async () => {
+    const { data } = await getAdminAccountPermission()
+
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+    /* var test = [
+      {
+        id: 1,
+        name: "finance13",
+        perm_count: 1,
+        status: 1,
+        remark: "report only"
+      }
+    ]*/
+    Object.assign(permissionList, data.list)
+  }
+
+  const getPermissionName = (roleId: number) => {
+    const role = permissionList.find((item) => item.id === roleId)
+    return role ? role.name : ""
   }
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
@@ -165,9 +201,9 @@
       align: "center"
     },
     {
-      name: "member_account",
+      name: "account",
       label: t("table_header.account"),
-      field: "member_account",
+      field: "account",
       sortable: false,
       align: "center"
     },
@@ -179,37 +215,37 @@
       align: "center"
     },
     {
-      name: "update_time",
+      name: "created_at",
       label: t("table_header.created_date"),
-      field: "update_time",
+      field: "created_at",
       sortable: false,
       align: "center"
     },
     {
-      name: "permission_level",
+      name: "role_id",
       label: t("table_header.permission_level"),
-      field: "permission_level",
+      field: "role_id",
       sortable: false,
       align: "center"
     },
     {
-      name: "permission_content",
+      name: "role_id",
       label: t("table_header.permission_content"),
-      field: "permission_content",
+      field: "role_id",
       sortable: false,
       align: "center"
     },
     {
-      name: "enable_or_disable",
+      name: "enabled",
       label: t("table_header.active_disabled"),
-      field: "enable_or_disable",
+      field: "enabled",
       sortable: false,
       align: "center"
     },
     {
-      name: "status",
+      name: "is_ban",
       label: t("table_header.status"),
-      field: "status",
+      field: "is_ban",
       sortable: false,
       align: "center"
     },
@@ -226,16 +262,9 @@
   /*if (appMode != "admin") {
     queryConfigs.useStatus = false
     queryConfigs.useDatePicker = false
-    tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
+    tableColumn = tableColumn.filter((item) => item.name !== "enabled" && item.name !== "display_target")
   }*/
 
-  function onUnbind(row: Response.adminAccountItem) {
-    dialogData.unbind = row
-    openUnbindDialog(row)
-  }
-  function onBind(row: Response.adminAccountItem) {
-    console.log("onBind", row)
-  }
   function onEdit(row: Response.adminAccountItem) {
     router.push({
       name: "BackofficeAccountListEdit",
@@ -244,10 +273,7 @@
       }
     })
   }
-  function onRemove(row: Response.adminAccountItem) {
-    dialogData.remove = row
-    openRemoveDialog(row)
-  }
+
   function openPermissionDialog(item: GetAdminAccount) {
     openPermission.value = true
   }
@@ -261,11 +287,9 @@
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
   }>({
-    unbind: {
-      dialogLabelI18nKey: "btn.tip",
-      type: DialogType.EDIT,
-      useActions: true,
-      submitFunction: handleUnbind
+    view: {
+      type: DialogType.VIEW,
+      useActions: false
     },
     remove: {
       dialogLabelI18nKey: "btn.tip",
@@ -275,49 +299,53 @@
     }
   })
 
-  const dialogData = reactive({
-    unbind: {} as Response.adminAccountItem,
-    remove: {} as Response.adminAccountItem
+  const dialogData = reactive<{
+    remove: {
+      id?: number
+    }
+    view: {
+      permissionList: any[]
+    }
+  }>({
+    remove: { id: 0 },
+    view: { permissionList: [] }
   })
-
-  const {
-    dialog: unbindDialog,
-    openDialog: openUnbindDialog,
-    loading: unbindLoading,
-    openLoading: openUnbindLoading,
-    closeLoading: closeUnbindLoading
-  } = useDialog()
 
   const {
     dialog: removeDialog,
     openDialog: openRemoveDialog,
     loading: removeLoading,
     openLoading: openRemoveLoading,
-    closeLoading: closeRemoveLoading
+    closeLoading: closeRemoveLoading,
+    closeDialog: closeRemove
   } = useDialog()
 
-  async function handleUnbind() {
-    openUnbindLoading()
-    // call api
-    onSubmit(catchQueryForm)
-    $q.notify({
-      type: "positive",
-      message: t("message.unbind_success"),
-      position: "top",
-      timeout: 300
-    })
-    closeUnbindLoading()
+  function onRemove(row: GetAdminAccount) {
+    dialogData.remove.id = row.id
+    openRemoveDialog(row.id)
   }
+
   async function handleRemove() {
     openRemoveLoading()
-    // call api
-    onSubmit(catchQueryForm)
-    $q.notify({
-      type: "positive",
-      message: t("message.delete_success"),
-      position: "top",
-      timeout: 300
-    })
-    closeRemoveLoading()
+
+    const res = await deleteAdminAccount(dialogData.remove)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+      closeRemoveLoading()
+      closeRemove()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
   }
 </script>

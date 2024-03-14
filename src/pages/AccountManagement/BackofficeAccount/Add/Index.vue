@@ -5,15 +5,15 @@
     <q-card-section>
       <StepperComp :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
         <template #step1>
-          <Step1Comp />
+          <Step1Comp @step1-submit="step1Submit" />
         </template>
 
         <template #step2>
-          <Step2Comp />
+          <Step2Comp @step2-submit="step2Submit" />
         </template>
 
         <template #step3>
-          <Step3Comp />
+          <DoneComp :success-func="SuccessFunc" />
         </template>
       </StepperComp>
     </q-card-section>
@@ -25,7 +25,14 @@
   import StepperComp from "@/components/stepper/Index.vue"
   import Step1Comp from "./Step1.vue"
   import Step2Comp from "./Step2.vue"
-  import Step3Comp from "./Step3.vue"
+  import DoneComp from "@/components/stepper/Done.vue"
+  import { useRouter } from "vue-router"
+  import { onMounted, computed, ref, reactive } from "vue"
+  import { addAdminAdminAccount } from "@/api/adminAccount"
+  import { useQuasar } from "quasar"
+  import { useI18n } from "vue-i18n"
+  import { useStepper } from "@/hook/useStepper"
+  import type { AddAdminAccount } from "@/api/request.type"
 
   // 步驟標頭
   const stepLabelsI18nKey = ["step_label.add_account", "step_label.permission_information", "step_label.finish"]
@@ -36,6 +43,57 @@
     "step_tip.check_permission_information",
     "step_tip.added_successfully"
   ]
+
+  const router = useRouter()
+  // const store = usePromotionStore()
+  const $q = useQuasar()
+  const { t } = useI18n()
+  const { nextPrevStep } = useStepper()
+  let formData = reactive<AddAdminAccount>({
+    account: "",
+    password: "",
+    enabled: true,
+    status: 0,
+    name: "",
+    phone: "",
+    email: "",
+    remark: "",
+    verify_binding: 0,
+    role_id: 0
+  })
+  // 接收從 Step1Comp 提交的表單數據，並將其存儲到父組件的 formData 中
+  const step1Submit = (data: any) => {
+    formData = data
+    console.log(formData)
+  }
+
+  const step2Submit = async (id: number) => {
+    formData.role_id = id
+    console.log(formData)
+
+    const res = await addAdminAdminAccount(formData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 300
+      })
+      nextPrevStep(true)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+  function SuccessFunc() {
+    router.push({
+      name: "BackofficeAccountList"
+    })
+  }
 </script>
 
 <style lang="scss"></style>
