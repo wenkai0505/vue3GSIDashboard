@@ -358,9 +358,9 @@
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
   import { getCommssionDetailList } from "@/api/commissionManagement"
-  import { CURRENCY_TYPE, MEMBER_LEVEL, PRODUCT_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, MEMBER_LEVEL, GAME_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
-  import { Enums } from "@/utils/constants/productType"
+  import { Enums } from "@/utils/constants/gameType"
   import { GameProviderRates, GameProvider, GameTypeSheet, Products } from "@/utils/excel/excelFormat"
   import * as XLSX from "xlsx"
 
@@ -449,7 +449,7 @@
     selectedGameType.value = value
   }
 
-  const gameTypeDropdownList = genEnumToDropdown(Enums, PRODUCT_TYPE.I18nKeys).map((e) => {
+  const gameTypeDropdownList = genEnumToDropdown(Enums, GAME_TYPE.I18nKeys).map((e) => {
     e.label = t(e.label)
     return e
   })

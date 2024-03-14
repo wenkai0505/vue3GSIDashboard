@@ -104,8 +104,8 @@
   import { useStepper } from "@/hook/useStepper"
   import type { CurrencyAmount } from "@/api/response.type"
   import { genEnumToDropdown } from "@/stores/queryStore"
-  import { Enums } from "@/utils/constants/productType"
-  import { PRODUCT_TYPE } from "@/utils/constants"
+  import { Enums } from "@/utils/constants/gameType"
+  import { GAME_TYPE } from "@/utils/constants"
   import { useI18n } from "vue-i18n"
 
   const { nextPrevStep } = useStepper()
@@ -228,7 +228,7 @@
   const setGameType = (value: number) => {
     form.game_type = value
   }
-  const gameTypeDropdownList = genEnumToDropdown(Enums, PRODUCT_TYPE.I18nKeys).map((e) => {
+  const gameTypeDropdownList = genEnumToDropdown(Enums, GAME_TYPE.I18nKeys).map((e) => {
     e.label = t(e.label)
     return e
   })

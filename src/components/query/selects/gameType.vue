@@ -17,7 +17,7 @@
 <script lang="ts" setup>
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
-  import { PRODUCT_TYPE } from "@/utils/constants"
+  import { GAME_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
 
   const props = defineProps({
@@ -45,9 +45,9 @@
   const { numberEnumToArray } = useCommon()
 
   onMounted(() => {
-    numberEnumToArray(PRODUCT_TYPE.Enums).forEach((item) => {
+    numberEnumToArray(GAME_TYPE.Enums).forEach((item) => {
       dropdownData.list.push({
-        label: PRODUCT_TYPE.I18nKeys[item as keyof typeof PRODUCT_TYPE.I18nKeys] || "common.unknow",
+        label: GAME_TYPE.I18nKeys[item as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow",
         value: item as number
       })
     })

@@ -67,8 +67,8 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useProductType: true,
-    useProduct: true,
+    useGameType: true,
+    useGameCode: true,
     useGameName: true,
     useKeyword: true
   })

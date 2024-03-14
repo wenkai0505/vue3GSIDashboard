@@ -44,7 +44,7 @@ export default {
     "normal": "Normal",
     "maintenance": "Maintenance",
     "slot": "Slots",
-    "casino": "Live Casino",
+    "casino": "Casino",
     "poker": "Poker",
     "fishing": "Fishing",
     "sport": "Sport",
@@ -221,7 +221,12 @@ export default {
     "warning_amount": "Warning Amount",
     "game_list": "Game list",
     "please_enter_title": "Please Enter Title",
-    "export": "Export"
+    "export": "Export",
+    "virtualSport": "Virtual sport",
+    "cardboard": "Card board",
+    "p2p": "PvP",
+    "other": "Other",
+    "cockFighthing": "Cock Fight"
   },
   "pagination": {
     "page": "Page",
@@ -376,6 +381,14 @@ export default {
     "add_banner": "Add Banner",
     "placement_indication": "Placemement Indication",
     "add_note": "Add a note"
+  },
+  "game": {
+    "bingoKitty": "Kitty Bingo",
+    "andarBahar": "Andar Bahar ",
+    "magician": "Magician",
+    "thorsHammer": "Thor's Hammer",
+    "secretScrollOfNinja": "Secret Scroll of Ninja",
+    "billionaireParty": "Billionaire Party"
   },
   "step_label": {
     "add_level": "Add level",
