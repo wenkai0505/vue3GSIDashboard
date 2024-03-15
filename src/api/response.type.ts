@@ -872,6 +872,10 @@ export type GatewayItem = {
 
 export type GetGatewayList = GatewayItem[]
 
+export type GatewatItemDetail = GatewayItem & {
+  master_ids: number[]
+}
+
 export type cashFlowItem = {
   id: number
   name: string

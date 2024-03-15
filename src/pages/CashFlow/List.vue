@@ -44,8 +44,8 @@
                 />
               </q-td>
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
+                  {{ $t("btn.edit") }}
                 </q-btn>
               </q-td>
               <q-td key="remark" :props="props">
@@ -123,43 +123,7 @@
   const router = useRouter()
   const { t } = useI18n()
   const $q = useQuasar()
-  const singleCashTableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "id",
-      label: t("table_header.id"),
-      field: "id",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "agent_id",
-      label: t("table_header.master_agent_ID"),
-      field: "agent_id",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "agent_account",
-      label: t("table_header.master_agent_account"),
-      field: "agent_account",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "agent_name",
-      label: t("table_header.master_agent_name"),
-      field: "agent_name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "contact_person",
-      label: t("common.contact_person"),
-      field: "contact_person",
-      sortable: false,
-      align: "center"
-    }
-  ])
+
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -171,14 +135,6 @@
     useAgentAccount: true,
     useEnableStatus: true
   })
-
-  let { search, tableData, totalSize } = useSearch(getGetewayList)
-
-  let catchQueryForm: Request.GetGatewayList
-  async function onSubmit(queryForm: Request.GetGatewayList) {
-    catchQueryForm = queryForm
-    await search(queryForm)
-  }
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
@@ -246,6 +202,52 @@
     }
   ])
 
+  const singleCashTableColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "id",
+      label: t("table_header.id"),
+      field: "id",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "agent_id",
+      label: t("table_header.master_agent_ID"),
+      field: "agent_id",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "agent_account",
+      label: t("table_header.master_agent_account"),
+      field: "agent_account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "agent_name",
+      label: t("table_header.master_agent_name"),
+      field: "agent_name",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "contact_person",
+      label: t("common.contact_person"),
+      field: "contact_person",
+      sortable: false,
+      align: "center"
+    }
+  ])
+
+  let { search, tableData, totalSize } = useSearch(getGetewayList)
+
+  let catchQueryForm: Request.GetGatewayList
+  async function onSubmit(queryForm: Request.GetGatewayList) {
+    catchQueryForm = queryForm
+    await search(queryForm)
+  }
+
   const transferServiceType = (item: Response.GatewayItem) => {
     const { deposit, withdraw } = item
     if (deposit && withdraw) {
@@ -286,9 +288,7 @@
     $q.loading.hide()
   }
 
-  // TODO: go edit
-  const onAction = (row) => {
-    console.log(row)
+  const onEdit = (row: Response.GatewayItem) => {
     router.push({
       name: "CashFlowListEdit",
       params: {

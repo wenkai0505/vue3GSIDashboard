@@ -8,7 +8,7 @@
         <q-card-section>
           <q-separator />
         </q-card-section>
-        <q-card-section class="q-pt-xs">
+        <!-- <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
             <div class="col-12">
               <q-input v-model="form.payer_name" outlined readonly stack-label :label="$t('table_header.payer_name')" />
@@ -31,35 +31,20 @@
               </q-card>
             </q-card-section>
           </div>
+        </q-card-section> -->
+        <q-card-section class="q-pb-xs">
+          <div>{{ $t("query_params.services") }}</div>
         </q-card-section>
         <q-card-section>
-          <div class="q-ml-md q-mt-md">{{ $t("query_params.services") }}</div>
           <div class="row q-col-gutter-md">
             <div class="col-12">
               <q-list bordered class="bg-white no-shadow text-black flex no-border">
-                <q-item v-for="todo in serviceTodos" :key="todo.id">
+                <q-item v-for="service in services" :key="service.id">
                   <q-item-section avatar>
-                    <q-checkbox :id="todo.id" v-model="todo.completed" color="primary" />
+                    <q-checkbox v-model="service.isChecked" color="primary" disable />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
-                    <q-item-label>{{ todo.todo }}</q-item-label>
-                  </q-item-section>
-                </q-item>
-              </q-list>
-            </div>
-          </div>
-        </q-card-section>
-        <q-card-section>
-          <div class="q-ml-md q-mt-md">{{ $t("query_params.fund_method") }}</div>
-          <div class="row q-col-gutter-md">
-            <div class="col-12">
-              <q-list bordered class="bg-white no-shadow text-black flex no-border">
-                <q-item v-for="todo in fundMeethodTodos" :key="todo.id">
-                  <q-item-section avatar>
-                    <q-checkbox :id="todo.id" v-model="todo.completed" color="primary" />
-                  </q-item-section>
-                  <q-item-section class="text-body1 text-wrap">
-                    <q-item-label>{{ todo.todo }}</q-item-label>
+                    <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[service.id as SERVICE_TYPE.Enums]) }}</q-item-label>
                   </q-item-section>
                 </q-item>
               </q-list>
@@ -67,53 +52,73 @@
           </div>
         </q-card-section>
         <q-card-section class="q-pb-xs">
-          <div class="text-h6 text-bold">{{ $t("common.currency_and_limit_settings") }}</div>
+          <div class="">{{ $t("query_params.fund_method") }}</div>
+        </q-card-section>
+        <q-card-section>
+          <div class="row q-col-gutter-md">
+            <div class="col-12">
+              <q-list bordered class="bg-white no-shadow text-black flex no-border">
+                <q-item v-for="fundMethod in fundMethods" :key="fundMethod">
+                  <q-item-section avatar>
+                    <q-checkbox
+                      v-model="gatewatInfo.type"
+                      color="primary"
+                      :true-value="fundMethod"
+                      class="no-indet"
+                      disable
+                    />
+                  </q-item-section>
+                  <q-item-section class="text-body1 text-wrap">
+                    <q-item-label>{{
+                      $t(FUND_METHOD_TYPE.I18nKeys[fundMethod as FUND_METHOD_TYPE.Enums])
+                    }}</q-item-label>
+                  </q-item-section>
+                </q-item>
+              </q-list>
+            </div>
+          </div>
+        </q-card-section>
+        <q-card-section class="q-pb-xs">
+          <div class="text-subtitle2 text-bold">{{ $t("common.currency_and_limit_settings") }}</div>
         </q-card-section>
         <q-card-section class="q-pt-xs">
-          <div class="row q-col-gutter-md q-pt-md q-mb-md">
-            <div class="col-4">
-              <q-input
-                v-model="form.supported_currencies"
-                outlined
-                readonly
-                stack-label
-                :label="$t('common.supported_currencies')"
-              />
+          <!-- TODO: 支援幣別 -->
+          <div class="row q-col-gutter-md q-pt-md q-mb-md items-center">
+            <div>
+              {{ $t("common.supported_currencies") }}
+            </div>
+            <div class="col-3">
+              <q-input v-model="form.supported_currencies" readonly square borderless class="edit-input" />
             </div>
           </div>
-          <div class="row q-col-gutter-md">
-            <div class="col-4">
-              <q-input v-model="form.deposit_limit" outlined readonly stack-label :label="$t('common.deposit_limit')" />
+          <!-- TODO: 限額 -->
+          <div class="row q-col-gutter-sm items-center">
+            <div class="col-6 row q-col-gutter-md items-center">
+              <div>{{ $t("common.deposit_limit") }}</div>
+              <div class="col-4">
+                <q-input v-model="form.deposit_limit" readonly square borderless class="edit-input" />
+              </div>
+              <div class="row items-center justify-center">~</div>
+              <div class="col-4">
+                <q-input v-model="form.deposit_limit" readonly square borderless class="edit-input" />
+              </div>
             </div>
-            <div class="row items-center justify-center">~</div>
-            <div class="col-4">
-              <q-input v-model="form.deposit_limit" outlined readonly stack-label :label="$t('common.deposit_limit')" />
-            </div>
-          </div>
-          <div class="row q-col-gutter-md q-pt-md">
-            <div class="col-4">
-              <q-input
-                v-model="form.withdrawal_limit"
-                outlined
-                readonly
-                stack-label
-                :label="$t('common.withdrawal_limit')"
-              />
-            </div>
-            <div class="row items-center justify-center">~</div>
-            <div class="col-4">
-              <q-input
-                v-model="form.withdrawal_limit"
-                outlined
-                readonly
-                stack-label
-                :label="$t('common.withdrawal_limit')"
-              />
+            <div class="col-6 row q-col-gutter-md items-center">
+              <div>{{ $t("common.withdrawal_limit") }}</div>
+              <div class="col-4">
+                <q-input v-model="form.withdrawal_limit" readonly square borderless class="edit-input" />
+              </div>
+              <div class="row items-center justify-center">~</div>
+              <div class="col-4">
+                <q-input v-model="form.withdrawal_limit" readonly square borderless class="edit-input" />
+              </div>
             </div>
           </div>
+          <div class="row q-col-gutter-md q-pt-md items-center"></div>
         </q-card-section>
+        <!-- TODO: 開放代理 -->
         <q-card-section class="q-pb-xs">
-          <div class="text-h6 text-bold">{{ $t("table_header.activate_master_agent") }}</div>
+          <div class="text-subtitle2 text-bold">{{ $t("table_header.activate_master_agent") }}</div>
         </q-card-section>
         <q-card-section>
           <div class="row q-col-gutter-md">
@@ -131,10 +136,22 @@
             </div>
           </div>
         </q-card-section>
+        <!-- TODO: 備註 -->
+        <q-card-section class="q-pb-xs">
+          <div>{{ $t("table_header.remark") }}</div>
+        </q-card-section>
+        <q-card-section>
+          <div class="row q-col-gutter-md">
+            <div class="col-12">
+              <q-input v-model="text" autogrow square borderless class="edit-input" />
+            </div>
+          </div>
+        </q-card-section>
         <q-card-actions class="q-py-md" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
             {{ $t("btn.cancel") }}
           </q-btn>
+          <!-- TODO: submit -->
           <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{
             $t("btn.check")
           }}</q-btn>
@@ -145,19 +162,35 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, onMounted } from "vue"
+  import { ref, reactive, onMounted, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
 
   import { useSearch } from "@/hook/useSearch"
-  import { getSingleCashFlowList } from "@/api/cashFlow"
+  import { genEnumToArray } from "@/stores/queryStore"
+  import { FUND_METHOD_TYPE, SERVICE_TYPE } from "@/utils/constants"
+  import { getGetewayDetail } from "@/api/paymentGateway"
+  import type * as Response from "@/api/response.type"
 
   import type { cashFlowItem } from "@/api/response.type"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
+
+  const gatewatInfo = ref<Response.GatewatItemDetail>({
+    id: 1,
+    name: "",
+    type: 0,
+    enable: false,
+    deposit: false,
+    withdraw: false,
+    currency: 0,
+    remark: "",
+    master_count: 0,
+    master_ids: []
+  })
 
   const form = reactive<
     cashFlowItem & {
@@ -194,45 +227,29 @@
   function goBack() {
     router.back()
   }
-  const serviceTodos = ref([
-    {
-      id: 1,
-      completed: false,
-      todo: t("common.deposit_flow_type")
-    },
-    {
-      id: 2,
-      completed: false,
-      todo: t("common.withdrawal_flow_type")
-    }
-  ])
-  const fundMeethodTodos = ref([
-    {
-      id: 1,
-      completed: false,
-      todo: t("table_header.money_transfer")
-    },
-    {
-      id: 2,
-      completed: false,
-      todo: "QR Code"
-    },
-    {
-      id: 3,
-      completed: false,
-      todo: t("table_header.electronic_wallet")
-    },
-    {
-      id: 4,
-      completed: false,
-      todo: "Apple pay"
-    },
-    {
-      id: 5,
-      completed: false,
-      todo: "Paypal"
-    }
-  ])
+  // computed
+  const services = computed(() => {
+    const serviceType = genEnumToArray(SERVICE_TYPE.Enums)
+    return serviceType.map((e) => {
+      const result = { id: e, isChecked: false }
+      if (
+        gatewatInfo.value.deposit &&
+        gatewatInfo.value.withdraw &&
+        e === SERVICE_TYPE.Enums.DepositAndWithdrawalFlow
+      ) {
+        result.isChecked = true
+      }
+      if (gatewatInfo.value.deposit && e === SERVICE_TYPE.Enums.DepositFlow) {
+        result.isChecked = true
+      }
+      if (gatewatInfo.value.withdraw && e === SERVICE_TYPE.Enums.WithdrawalFlow) {
+        result.isChecked = true
+      }
+      return result
+    })
+  })
+  const fundMethods = computed(() => genEnumToArray(FUND_METHOD_TYPE.Enums))
+
   const agentTodos = ref([
     {
       id: 1,
@@ -277,24 +294,27 @@
       todo_desc: "Task Item 7 Desc"
     }
   ])
-  const { search, spinShow, isSuccess, tableData } = useSearch(getSingleCashFlowList)
+  const { search, spinShow, isSuccess, tableData } = useSearch(getGetewayDetail)
 
   onMounted(() => {
     const id = route.params.id as string
 
     Promise.all([search({ id: parseInt(id) })])
       .then(() => {
+        gatewatInfo.value.id = tableData.value.id
+        gatewatInfo.value.name = tableData.value.name
+        gatewatInfo.value.type = tableData.value.type
+        gatewatInfo.value.enable = tableData.value.enable
+        gatewatInfo.value.deposit = tableData.value.deposit
+        gatewatInfo.value.withdraw = tableData.value.withdraw
+        gatewatInfo.value.currency = tableData.value.currency
+        gatewatInfo.value.remark = tableData.value.remark
+        gatewatInfo.value.master_count = tableData.value.master_ids.length
+        gatewatInfo.value.master_ids = tableData.value.master_ids
         // 查無資料則踢回上一頁
         if (!isSuccess.value) {
           goBack()
         }
-
-        form.payer_name = tableData.value.payer_name
-        form.enable_or_disable = tableData.value.enable_or_disable
-        form.completed = tableData.value.completed
-        form.supported_currencies = tableData.value.supported_currencies
-        form.deposit_limit = tableData.value.deposit_limit
-        form.withdrawal_limit = tableData.value.withdrawal_limit
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -326,6 +346,7 @@
 
 <style lang="scss" scoped>
   @import "@/css/subPage.scss";
+  @import "@/css/form.scss";
   .enable {
     border: 1px solid #c2c2ca;
     border-radius: 6px;

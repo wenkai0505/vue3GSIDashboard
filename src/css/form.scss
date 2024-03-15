@@ -1,0 +1,16 @@
+.edit-input {
+  border: 0.0625rem solid #c2c2ca;
+  border-radius: 0.25rem;
+  padding: 0.0313rem 0.625rem;
+}
+
+// q-checkbox__inner--indet, q-checkbox__bg
+
+.no-indet {
+  ::v-deep(.q-checkbox__inner--indet) {
+    .q-checkbox__bg {
+      background: transparent;
+      border-color: rgba($color: #000000, $alpha: 0.54);
+    }
+  }
+}

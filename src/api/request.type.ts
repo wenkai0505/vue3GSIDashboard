@@ -460,6 +460,10 @@ export type GetGatewayList = BaseRequest & {
   service?: number
 }
 
+export type GetGatewayDetail = {
+  id: number
+}
+
 export type SetGetewayStstus = {
   id: number
   enable: boolean
