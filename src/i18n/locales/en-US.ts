@@ -66,6 +66,8 @@ export default {
     "not_viewable": "Not Viewable",
     "editable": "Editable",
     "not_editable": "Not Editable",
+    "can_be_remitted": "Can Be Remitted",
+    "not_remittable": "Not Remittable",
     "edit_member_account": "Edit member account",
     "member_info": "Member infos",
     "account_info": "Account infos",
@@ -939,7 +941,8 @@ export default {
     "file_size_exceeds_limit": "File size exceeds limit",
     "form_validate_error_tip": "Please fill in the fields correctly",
     "please_select_member_account": "Please select a member account",
-    "the_amount_greater_than_0": "The amount needs to be greater than 0"
+    "the_amount_greater_than_0": "The amount needs to be greater than 0",
+    "please_check_permissions": "Please check permissions"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
@@ -1144,7 +1147,10 @@ export default {
   },
   "fund_method_type": {
     "money_transfer": "Money Transfer",
-    "electronic_wallet": "Electronic Wallet"
+    "electronic_wallet": "Electronic Wallet",
+    "crypto_wallet": "Crypto Wallet",
+    "apple_pay": "Apple Pay",
+    "paypal": "Paypal"
   },
   "service_type": {
     "deposit_flow": "Deposit Flow",
@@ -1226,7 +1232,30 @@ export default {
     "agent_management": "Agency Management",
     "agent_account_management": "Agent Account",
     "annoucement_management": "Announcement Management",
-    "latest_annoucement": "Newest Announcement"
+    "latest_annoucement": "Newest Announcement",
+    "member_management": "Member management",
+    "member_list": "Member list",
+    "member_level": "Member level",
+    "member_quota": "Member quota",
+    "member_tag_management": "Member tags",
+    "member_level_settings": "Level settings",
+    "member_level_modify": "Level modify",
+    "member_level_history": "Modify history",
+    "send_rewards_list": "Rewards list",
+    "statistic_report": "Report",
+    "cash_report": "Cash Report",
+    "deposit_record_inquiry": "Deposit Record Inquiry",
+    "withdrawal_record_inquiry": "WIthdrawal Record Inquiry",
+    "product_bet_report": "Product Bet Report",
+    "account_flow_report": "Account Flow Report",
+    "master_agent_bet_report": "Master Agent Bet Report",
+    "agent_bet_report": "Agent Bet Report",
+    "bet_report": "Bet Report",
+    "bet_record_inquiry": "Bet Record Inquiry",
+    "user_report": "User Report",
+    "day_report": "Day Report",
+    "file_management": "File Management",
+    "file_download": "Document Download"
   },
   "product": {
     "cq9": "CQ9"

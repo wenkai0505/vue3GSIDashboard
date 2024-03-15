@@ -19,23 +19,20 @@ export const getAdminAccount = (params: Request.GetAdminAccount) => {
     size: params.size
   }
   return get<Response.GetAdminAccount>("/subaccount/list", payload, {
-    name: "getAdminAccount",
-    needToken: true
+    name: "getAdminAccount"
   })
 }
 export const deleteAdminAccount = (params: Request.GetAdminAccountDetail) =>
   deleteData<Response.GetAdminAccount>(
-    "/subaccount/user/" + params.id,
+    `/subaccount/user/${params.id}`,
     {},
     {
-      name: "deleteAdminAccount",
-      needToken: true
+      name: "deleteAdminAccount"
     }
   )
 export const addAdminAdminAccount = (params: Request.AddAdminAccount) =>
   post<Response.GetAdminAccount>("/subaccount", params, {
-    name: "addAdminAdminAccount",
-    needToken: true
+    name: "addAdminAdminAccount"
   })
 
 /*
@@ -51,8 +48,7 @@ export const UpdateAdminAccountEnabled = (params: Request.GetAdminAccount) =>
 */
 export const getAdminAccountPermission = (params: Request.GetAdminAccountPermission) =>
   get<Response.GetAdminAccountPermission & { list: object }>("/permission/role/list", params, {
-    name: "getAdminAccountPermission",
-    needToken: true
+    name: "getAdminAccountPermission"
   })
 
 export const getUserActionLog = async (params: Request.GetUserActionLog) => {
@@ -145,29 +141,41 @@ export const getAccountDetail = async (params: Request.GetAdminAccountDetail) =>
   return await fakeRes
 }
 
-export const GetAdminAccountPermission = async (params: Request.GetAdminAccountPermissionDetail) => {
-  return get<Response.GetAdminAccountPermission>("/permission/user", {})
-}
+export const getAdminAccountPermissionList = (params: Request.GetAdminAccountPermission) =>
+  get<Response.GetAdminAccountPermission & { list: object }>("/permission/all", params, {
+    name: "getAdminAccountPermissionList"
+  })
 
 export type permissionData = {
   id?: number
 }
-export const GetAdminAccountPermissionDetail = async (params: permissionData) => {
+export const getAdminAccountPermissionDetail = async (params: permissionData) => {
   return get<Response.GetAdminAccountPermission & { parent_permission: [] }>(
-    "/permission/role/" + params.id + "/permission",
-    params
+    `/permission/role/${params.id}/permission`,
+    params,
+    {
+      name: "getAdminAccountPermissionDetail"
+    }
   )
 }
 
-export const UpdateAdminAccountPermissionDetail = (params: permissionData) =>
-  put<Response.GetAdminAccountPermission>("/permission/role/" + params.id, params)
+export const updateAdminAccountPermissionDetail = (params: permissionData) =>
+  put<Response.GetAdminAccountPermission>(`/permission/role/${params.id}`, params, {
+    name: "updateAdminAccountPermissionDetail"
+  })
 
 export type permissionStatueData = {
   id: number
   mode: string
 }
-export const UpdateAdminAccountPermissionStatue = (params: permissionStatueData) =>
-  put<Response.GetAdminAccountPermission>("/permission/role/" + params.id + "/" + params.mode, {})
+export const updateAdminAccountPermissionStatue = (params: permissionStatueData) =>
+  put<Response.GetAdminAccountPermission>(
+    `/permission/role/${params.id}/${params.mode}`,
+    {},
+    {
+      name: "updateAdminAccountPermissionStatue"
+    }
+  )
 
 export type permissionAddData = {
   name: string
@@ -177,5 +185,11 @@ export type permissionAddData = {
 export const AddAdminAccountPermission = (params: permissionAddData) =>
   post<Response.GetAdminAccountPermission>("/permission/role", params)
 
-export const DeleteAdminAccountPermission = (params: permissionData) =>
-  deleteData<Response.GetAdminAccountPermission>("/permission/role/" + params.id, {})
+export const deleteAdminAccountPermission = (params: permissionData) =>
+  deleteData<Response.GetAdminAccountPermission>(
+    `/permission/role/${params.id}`,
+    {},
+    {
+      name: "deleteAdminAccountPermission"
+    }
+  )

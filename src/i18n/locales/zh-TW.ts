@@ -66,8 +66,10 @@ export default {
     "not_viewable": "不可查看",
     "editable": "可編輯",
     "not_editable": "不可編輯",
+    "can_be_remitted": "可匯出",
+    "not_remittable": "不可匯出",
     "edit_member_account": "編輯會員帳號",
-    "member_info": " ",
+    "member_info": "會員訊息",
     "account_info": "帳號訊息",
     "edit_account": "編輯帳號",
     "add_permission_level": "新增權限等級",
@@ -939,7 +941,8 @@ export default {
     "file_size_exceeds_limit": "檔案大小超過限制",
     "form_validate_error_tip": "請正確填寫欄位",
     "please_select_member_account": "請選擇會員帳號",
-    "the_amount_greater_than_0": "金額需大於0"
+    "the_amount_greater_than_0": "金額需大於0",
+    "please_check_permissions": "請勾選權限"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1144,7 +1147,10 @@ export default {
   },
   "fund_method_type": {
     "money_transfer": "銀行轉帳",
-    "electronic_wallet": "電子錢包"
+    "electronic_wallet": "電子錢包",
+    "crypto_wallet": "加密貨幣錢包",
+    "apple_pay": "蘋果支付",
+    "paypal": "貝寶"
   },
   "service_type": {
     "deposit_flow": "存款",
@@ -1226,7 +1232,30 @@ export default {
     "agent_management": "代理管理",
     "agent_account_management": "代理帳號管理",
     "annoucement_management": "公告管理",
-    "latest_annoucement": "最新公告"
+    "latest_annoucement": "最新公告",
+    "member_management": "會員管理",
+    "member_list": "會員列表",
+    "member_level": "會員層級",
+    "member_quota": "會員額度調整",
+    "member_tag_management": "會員標籤管理",
+    "member_level_settings": "層級設定",
+    "member_level_modify": "層級異動",
+    "member_level_history": "異動紀錄",
+    "send_rewards_list": "派發清單",
+    "statistic_report": "統計報表",
+    "cash_report": "現金報表",
+    "deposit_record_inquiry": "存款記錄查詢",
+    "withdrawal_record_inquiry": "出款記錄查詢",
+    "product_bet_report": "產品投注報表",
+    "account_flow_report": "帳變明細",
+    "master_agent_bet_report": "總代投注報表",
+    "agent_bet_report": "代理投注報表",
+    "bet_report": "投注報表",
+    "bet_record_inquiry": "投注記錄查詢",
+    "user_report": "用戶報表",
+    "day_report": "每日報表",
+    "file_management": "文件管理",
+    "file_download": "文檔下載"
   },
   "product": {
     "cq9": "CQ9"

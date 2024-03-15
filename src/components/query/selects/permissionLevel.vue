@@ -44,12 +44,13 @@
 
   const {} = useCommon()
   onMounted(async () => {
-    const { data } = await getAdminAccountPermission()
+    const sendData = { name: "", offset: 0, size: 100 }
+    const { data } = await getAdminAccountPermission(sendData)
     if (!data || !Object.keys(data).length) {
       dropdownData.list.length = 0
       return
     }
-    data.list.forEach((item) => {
+    data.list.forEach((item: { name: string; id: number }) => {
       dropdownData.list.push({
         label: item.name,
         value: item.id

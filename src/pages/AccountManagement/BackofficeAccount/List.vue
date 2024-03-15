@@ -126,7 +126,7 @@
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getAdminAccount, deleteAdminAccount, getAdminAccountPermission } from "@/api/adminAccount"
-  import type * as Response from "@/api/response.type"
+  import type { adminAccountPermissionItem } from "@/api/response.type"
   import type { GetAdminAccount } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
   import PermissionDialog from "components/dialogs/PermissionDialog.vue"
@@ -159,7 +159,8 @@
   const { genTimeFormat } = useCommon()
 
   let catchQueryForm: GetAdminAccount
-  const permissionList = reactive([])
+  const permissionList: adminAccountPermissionItem[] = reactive([])
+
   async function onSubmit(queryForm: GetAdminAccount) {
     catchQueryForm = queryForm
     await search(queryForm)
@@ -170,7 +171,8 @@
   })
 
   const getPermissionList = async () => {
-    const { data } = await getAdminAccountPermission()
+    const sendData = { name: "", offset: 0, size: 100 }
+    const { data } = await getAdminAccountPermission(sendData)
 
     if (!data || !Object.keys(data).length) {
       return

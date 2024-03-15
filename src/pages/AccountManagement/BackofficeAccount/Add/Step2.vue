@@ -57,7 +57,7 @@
   import { useI18n } from "vue-i18n"
   import { useStepper } from "@/hook/useStepper"
   import type { adminAccountItem, adminAccountPermissionItem } from "@/api/response.type"
-  import { GetAdminAccountPermissionDetail, getAdminAccountPermission } from "@/api/adminAccount"
+  import { getAdminAccountPermissionDetail, getAdminAccountPermission } from "@/api/adminAccount"
 
   interface IDropdownItem<T> {
     label: string
@@ -152,7 +152,7 @@
   const getPermissionDetail = async () => {
     // console.log(form.role_id)
     const sendData = { id: form.role_id }
-    const { data } = await GetAdminAccountPermissionDetail(sendData)
+    const { data } = await getAdminAccountPermissionDetail(sendData)
 
     if (!data || !Object.keys(data).length) {
       return

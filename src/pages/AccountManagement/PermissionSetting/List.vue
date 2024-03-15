@@ -72,7 +72,62 @@
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
     <template #mainContent>
-      <div>{{ $t("table_header.delete_permission_content") }}</div>
+      <div>{{ $t("table_header.delete_account_content") }}</div>
+    </template>
+  </dialog-comp>
+  <!-- 彈窗 -->
+  <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading">
+    <template #label>
+      <div>{{ $t("table_header.permission_content") }}</div>
+    </template>
+    <template #mainContent>
+      <q-card class="custom-modal">
+        <div class="q-px-sm">
+          <q-scroll-area style="height: 300px">
+            <div
+              class="one-col-grid input-col-grid"
+              v-for="(item, index) in dialogData.view.permissionList"
+              :key="item.id"
+            >
+              <div class="custom-box-label">{{ $t("account_management." + item.name) }}</div>
+
+              <div class="flex-column">
+                <div class="custom-box" v-for="(menu, menuIndex) in item.sub_permission" :key="menu.name">
+                  {{ $t("account_management." + menu.name) }}
+                  <div class="custom-edit">
+                    <template v-if="menu.actions.edit !== undefined">
+                      <span class="btn_green" v-if="menu.actions.edit">{{ $t("common.editable") }}</span
+                      ><span class="btn_red" v-else>{{ $t("common.not_editable") }}</span>
+                    </template>
+                    <template v-if="menu.actions.view !== undefined">
+                      <span class="btn_green" v-if="menu.actions.view">{{ $t("common.available_to_view") }}</span
+                      ><span class="btn_red" v-else>{{ $t("common.not_viewable") }}</span>
+                    </template>
+                    <template v-if="menu.actions.export !== undefined">
+                      <span class="btn_green" v-if="menu.actions.export">{{ $t("common.can_be_remitted") }}</span
+                      ><span class="btn_red" v-else>{{ $t("common.not_remittable") }}</span>
+                    </template>
+                  </div>
+                </div>
+                <!-- <div class="custom-box">
+                {{ $t("menu.permission_setting") }}
+                <div class="custom-edit">
+                  <span class="btn_green">{{ $t("common.available_to_view") }}</span
+                  ><span class="btn_red">{{ $t("common.not_editable") }}</span>
+                </div>
+              </div>
+              <div class="custom-box">
+                {{ $t("menu.user_action_log") }}
+                <div class="custom-edit">
+                  <span class="btn_green">{{ $t("common.available_to_view") }}</span
+                  ><span class="btn_red">{{ $t("common.not_editable") }}</span>
+                </div>
+              </div>-->
+              </div>
+            </div>
+          </q-scroll-area>
+        </div>
+      </q-card>
     </template>
   </dialog-comp>
 </template>
@@ -88,8 +143,13 @@
   import { useRouter } from "vue-router"
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getAdminAccountPermission, UpdateAdminAccountPermissionStatue } from "@/api/adminAccount"
-  import type { GetAdminAccountPermission } from "@/api/request.type"
+  import {
+    getAdminAccountPermission,
+    updateAdminAccountPermissionStatue,
+    deleteAdminAccountPermission,
+    getAdminAccountPermissionDetail
+  } from "@/api/adminAccount"
+  import type { GetAdminAccountPermissionDetail, GetAdminAccountPermission } from "@/api/request.type"
   import type { adminAccountPermissionItem } from "@/api/response.type"
   import { useEnv } from "src/hook/useEnv"
   import PermissionDialog from "components/dialogs/PermissionDialog.vue"
@@ -167,7 +227,6 @@
     console.log("onCopy", row)
   }
   function onEdit(row: adminAccountPermissionItem) {
-    console.log(row.id)
     router.push({
       name: "PermissionSettingListEdit",
       params: {
@@ -175,13 +234,7 @@
       }
     })
   }
-  function onRemove(row: GetAdminAccountPermission) {
-    dialogData.remove = row
-    openRemoveDialog(row)
-  }
-  function openPermissionDialog(item: GetAdminAccountPermission) {
-    openPermission.value = true
-  }
+
   function onAdd() {
     router.push({
       name: "PermissionSettingListAdd"
@@ -198,7 +251,7 @@
     } else {
       sendData.mode = "enable"
     }
-    const res = await UpdateAdminAccountPermissionStatue(sendData)
+    const res = await updateAdminAccountPermissionStatue(sendData)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -212,6 +265,10 @@
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
   }>({
+    view: {
+      type: DialogType.VIEW,
+      useActions: false
+    },
     remove: {
       dialogLabelI18nKey: "btn.tip",
       type: DialogType.EDIT,
@@ -220,28 +277,141 @@
     }
   })
 
-  const dialogData = reactive({
-    remove: {} as GetAdminAccountPermission
+  const dialogData = reactive<{
+    remove: {
+      id?: number
+    }
+    view: {
+      permissionList: any[]
+    }
+  }>({
+    remove: { id: 0 },
+    view: { permissionList: [] }
   })
+
+  const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
+
+  const openPermissionDialog = async (row: GetAdminAccountPermissionDetail) => {
+    //openPermission.value = true
+    //openViewDialog()
+    const sendData = {
+      id: row.id
+    }
+    const res = await getAdminAccountPermissionDetail(sendData)
+    if (res.code === 0) {
+      console.log(res.data.parent_permission)
+      dialogData.view.permissionList = res.data.parent_permission
+      openViewDialog()
+    }
+  }
 
   const {
     dialog: removeDialog,
     openDialog: openRemoveDialog,
     loading: removeLoading,
     openLoading: openRemoveLoading,
-    closeLoading: closeRemoveLoading
+    closeLoading: closeRemoveLoading,
+    closeDialog: closeRemove
   } = useDialog()
+
+  function onRemove(row: GetAdminAccountPermissionDetail) {
+    dialogData.remove.id = row.id
+    openRemoveDialog(row.id)
+  }
 
   async function handleRemove() {
     openRemoveLoading()
-    // call api
-    onSubmit(catchQueryForm)
-    $q.notify({
-      type: "positive",
-      message: t("message.delete_success"),
-      position: "top",
-      timeout: 300
-    })
-    closeRemoveLoading()
+
+    const res = await deleteAdminAccountPermission(dialogData.remove)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+      closeRemoveLoading()
+      closeRemove()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
   }
 </script>
+
+<style style="scss" scoped>
+  .custom-modal {
+    box-shadow: none !important;
+    width: 100%;
+  }
+
+  .custom-modal .title {
+    color: #553b85;
+  }
+
+  .custom-modal label {
+    color: #505050;
+  }
+
+  .one-col-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+    margin-top: 24px;
+  }
+
+  .flex-column {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #c2c2ca;
+    border-radius: 6px;
+  }
+
+  .custom-label {
+    color: black;
+  }
+
+  .custom-box-label {
+    font-family: Noto Sans TC;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0em;
+    text-align: left;
+  }
+
+  .custom-box {
+    border: none;
+    border-radius: 0px;
+    margin-bottom: 4px;
+    padding: 2px 8px;
+    text-align: left;
+    cursor: pointer;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    padding-left: 15px;
+    border-bottom: 1px solid #c2c2ca;
+  }
+  .custom-box:last-child {
+    border-bottom: none;
+  }
+  .custom-edit {
+    display: inline-block;
+    float: right;
+    span {
+      margin-right: 8px;
+    }
+  }
+  .btn_green {
+    color: #26bf94;
+  }
+  .btn_red {
+    color: #ff4343;
+  }
+</style>
