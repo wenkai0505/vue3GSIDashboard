@@ -460,6 +460,11 @@ export type GetGatewayList = BaseRequest & {
   service?: number
 }
 
+export type SetGetewayStstus = {
+  id: number
+  enable: boolean
+}
+
 export type cashFlowItem = {
   id: number
   name: string

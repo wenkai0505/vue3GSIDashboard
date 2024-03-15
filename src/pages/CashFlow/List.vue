@@ -37,7 +37,11 @@
                 </q-btn>
               </q-td>
               <q-td key="enable" :props="props">
-                <q-toggle v-model="props.row.enable" color="green" />
+                <q-toggle
+                  v-model="props.row.enable"
+                  color="green"
+                  @update:model-value="updateGatewayStatus($event, props.row.id)"
+                />
               </q-td>
               <q-td key="actions" :props="props">
                 <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
@@ -110,7 +114,7 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { getCashFlowList, getSingleCashFlowList } from "@/api/cashFlow"
-  import { getGetewayList } from "@/api/paymentGetway"
+  import { getGetewayList, setGetewayStstus } from "@/api/paymentGateway"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { FUND_METHOD_TYPE, SERVICE_TYPE, CURRENCY_TYPE } from "@/utils/constants"
@@ -256,6 +260,33 @@
     return ""
   }
 
+  const updateGatewayStatus = async (enable: boolean, id: number) => {
+    const payload: Request.SetGetewayStstus = {
+      id,
+      enable
+    }
+    $q.loading.show()
+    const { code, msg } = await setGetewayStstus(payload)
+    if (code === 0) {
+      $q.notify({
+        color: "green",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 1000
+      })
+    } else {
+      onSubmit(catchQueryForm)
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+    $q.loading.hide()
+  }
+
+  // TODO: go edit
   const onAction = (row) => {
     console.log(row)
     router.push({
@@ -266,6 +297,7 @@
     })
   }
 
+  // TODO: dialog and wait winnie agent list
   const dialogData = reactive({
     list: {} as singleCashFlowItem
   })

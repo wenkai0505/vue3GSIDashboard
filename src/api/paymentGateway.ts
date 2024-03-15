@@ -31,3 +31,7 @@ export const getGetewayList = async (params: Request.GetGatewayList) => {
   }
   return get<Response.GetGatewayList>("payment/gateway/list", payload)
 }
+
+export const setGetewayStstus = async (params: Request.SetGetewayStstus) => {
+  return put(`payment/gateway/${params.id}/edit`, { enable: params.enable })
+}
