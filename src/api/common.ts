@@ -12,3 +12,15 @@ export const getAdminAccountPermission = (params: Request.GetAdminAccountPermiss
     name: "getAdminAccountPermission",
     needToken: true
   })
+
+// admin
+export const getAdminAgentList = () =>
+  get<Response.GetAdminAgentList>("/master/list", undefined, {
+    name: "getAdminAgentList"
+  })
+
+// generalAgent
+export const getGeneralAgentList = () =>
+  get<Response.GetGeneralAgentList>("/agent/list", undefined, {
+    name: "getGeneralAgentList"
+  })

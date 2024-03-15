@@ -169,6 +169,9 @@ export type IQueryConfig = {
   /** 是否啟用「代理」 */
   useAgentAccount?: boolean
 
+  /** 是否啟用「總代」 */
+  useAdminAgentAccount?: boolean
+
   /** 是否啟用「傭金名稱」 */
   useCommissionName?: boolean
 

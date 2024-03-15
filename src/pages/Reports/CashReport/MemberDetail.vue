@@ -22,27 +22,35 @@
         >
           <template #body="props">
             <q-tr v-if="tableData.length">
-              <q-td key="member_account" :props="props" class="text-blue cursor-pointer">
-                {{ props.row.member_account }}
+              <q-td key="trans_code" :props="props" class="text-blue cursor-pointer">
+                {{ props.row.trans_code }}
               </q-td>
-              <q-td key="bet_count" :props="props">
-                {{ moneyFormat(props.row.bet_count, 2) }}
+              <q-td key="created_at" :props="props">
+                {{ genTimeFormat(props.row.created_at) }}
               </q-td>
-              <q-td key="win_count" :props="props">
-                {{ moneyFormat(props.row.win_count, 2) }}
+              <q-td key="currency" :props="props">
+                {{ props.row.currency_id }}
               </q-td>
-              <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount, 2) }}
+              <q-td key="action_type" :props="props">
+                {{ props.row.action_type }}
               </q-td>
-              <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+              <q-td key="payment_gateway_name" :props="props">
+                {{ props.row.payment_gateway_name }}
               </q-td>
-              <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit, 2) }}
+              <q-td key="payment_type" :props="props">
+                {{ props.row.payment_type }}
               </q-td>
-              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
-              <q-td key="bonus" :props="props">
-                {{ moneyFormat(props.row.bonus, 2) }}
+              <q-td key="deposit_amount" :props="props">
+                {{ moneyFormat(props.row.deposit_amount, 2) }}
+              </q-td>
+              <q-td key="withdraw_amount" :props="props">
+                {{ moneyFormat(props.row.withdraw_amount, 2) }}
+              </q-td>
+              <q-td key="updated_at" :props="props">
+                {{ genTimeFormat(props.row.updated_at) }}
+              </q-td>
+              <q-td key="updated_by" :props="props">
+                {{ props.row.updated_by }}
               </q-td>
             </q-tr>
 
@@ -74,8 +82,7 @@
   import { computed, reactive, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getBetReportDetail } from "@/api/report"
-  import type { GetBetReportList } from "@/api/request.type"
+  import { getAgentCashReportAgentMemberDetail } from "@/api/report"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useSearch } from "@/hook/useSearch"
@@ -91,27 +98,27 @@
     usePagination: true
   })
 
-  const { moneyFormat } = useCommon()
+  const { moneyFormat, genTimeFormat } = useCommon()
 
-  const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(getBetReportDetail)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(
+    getAgentCashReportAgentMemberDetail
+  )
 
-  const currencyId = computed(() => parseInt(route.params.currencyId as string))
-  const date = computed(() => parseInt(route.params.date as string))
   const memberId = computed(() => parseInt(route.params.memberId as string))
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "deposit_and_withdrawal_number",
+      name: "trans_code",
       label: t("table_header.deposit_and_withdrawal_number"),
-      field: "deposit_and_withdrawal_number",
+      field: "trans_code",
       sortable: false,
       align: "center",
       useSubTotalColumn: false
     },
     {
-      name: "application_time",
+      name: "created_at",
       label: t("table_header.application_time"),
-      field: "application_time",
+      field: "created_at",
       sortable: true,
       align: "right",
       useSubTotalColumn: false
@@ -125,59 +132,61 @@
       useSubTotalColumn: false
     },
     {
-      name: "trading_action",
+      name: "action_type",
       label: t("query_params.trading_action"),
-      field: "trading_action",
+      field: "action_type",
       sortable: true,
       align: "right",
       useSubTotalColumn: false
     },
     {
-      name: "payer",
+      name: "payment_gateway_name",
       label: t("query_params.payer"),
-      field: "payer",
+      field: "payment_gateway_name",
       sortable: true,
       align: "right",
       useSubTotalColumn: false
     },
     {
-      name: "fund_method",
+      name: "payment_type",
       label: t("query_params.fund_method"),
-      field: "fund_method",
+      field: "payment_type",
       sortable: true,
       align: "right",
       useSubTotalColumn: false
     },
     {
-      name: "total_deposit",
+      name: "deposit_amount",
       label: t("table_header.total_deposit"),
-      field: "total_deposit",
+      field: "deposit_amount",
       sortable: true,
       align: "right",
       useSubTotalColumn: true,
-      totalColumn: "deposit"
+      subTotalColumn: "total_deposit",
+      totalColumn: "total_deposit"
     },
     {
-      name: "withdrawal_amount",
+      name: "withdraw_amount",
       label: t("table_header.withdrawal_amount"),
-      field: "withdrawal_amount",
+      field: "withdraw_amount",
       sortable: true,
       align: "right",
       useSubTotalColumn: true,
-      totalColumn: "withdrawal"
+      subTotalColumn: "total_withdraw",
+      totalColumn: "total_withdraw"
     },
     {
-      name: "approval_time",
+      name: "updated_at",
       label: t("table_header.approval_time"),
-      field: "approval_time",
+      field: "updated_at",
       sortable: false,
       align: "right",
       useSubTotalColumn: false
     },
     {
-      name: "auditors",
+      name: "updated_by",
       label: t("table_header.auditors"),
-      field: "auditors",
+      field: "updated_by",
       sortable: false,
       align: "right",
       useSubTotalColumn: false
@@ -188,24 +197,29 @@
     console.log("onExport")
   }
 
-  // onMounted(() => {
-  //   Promise.all([search(route.params)])
-  //     .then(() => {
-  //       if (!isSuccess.value) {
-  //         return
-  //       }
-  //     })
-  //     .catch((e: any) => {
-  //       // 取得資料失敗則踢回上一頁
-  //       goBack()
-  //     })
-  // })
+  onMounted(() => {
+    console.log(route.params.memberId, "memberId")
+
+    Promise.all([search(route.params.memberId)])
+      .then(() => {
+        if (!isSuccess.value) {
+          return
+        }
+      })
+      .catch((e: any) => {
+        // 取得資料失敗則踢回上一頁
+        goBack()
+      })
+  })
+  function goBack() {
+    router.back()
+  }
+
   function onBackTo() {
     router.push({
       name: "CashReportDetail",
       params: {
-        currencyId: route.params.currencyId,
-        date: route.params.date
+        memberId: route.params.memberId
       }
     })
   }

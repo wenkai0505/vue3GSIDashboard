@@ -281,6 +281,7 @@ export type cashReportItemDetail = {
   deposit: string
   withdraw: string
   profit: string
+  member_id: number
 }
 
 export type GetCashReportItem = {
@@ -300,6 +301,25 @@ export type GetCashReportItem = {
       deposit: string
       withdraw: number
       profit: string
+    }
+  }
+}
+
+export type GetAgentCashReportAgentMemberItem = {
+  list: cashReportItemDetail[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+  summary: {
+    page: {
+      total_deposit: string
+      total_withdraw: string
+    }
+    total: {
+      total_deposit: string
+      total_withdraw: string
     }
   }
 }
@@ -1319,3 +1339,41 @@ export type MemberPrivateMessageItem = {
 }
 
 export type GetMemberPrivateMessage = MemberPrivateMessageItem[]
+
+export type adminAgentItem = {
+  id?: number
+  agent_code?: string
+  parent_id?: number
+  display_name?: string
+  layer_id?: number
+  title?: string
+  contact?: string
+  mobile?: number
+  email?: string
+  remark?: string
+  enabled?: true
+  is_running?: true
+  created_at?: string
+  is_ban?: boolean
+}
+
+export type GetAdminAgentList = adminAgentItem[]
+
+export type generalAgentItem = {
+  id?: number
+  agent_code?: string
+  parent_id?: number
+  display_name?: string
+  layer_id?: number
+  title?: string
+  contact?: string
+  mobile?: number
+  email?: string
+  remark?: string
+  enabled?: true
+  is_running?: true
+  created_at?: string
+  is_ban?: boolean
+}
+
+export type GetGeneralAgentList = generalAgentItem[]

@@ -55,20 +55,51 @@ export const getCashReportExport = async (params: Request.GetCashReportList) => 
   }
   const response = await get<any>("/cash/report/list/export", payload, {
     name: "getCashReportExport",
-    needToken: true,
     responseType: "blob"
   })
   return response
 }
 
 // CashReport Level Two
-export const getCashReportDetail = async (params: Request.GetCashReportDetail) => {
+// generalAgent
+export const getGeneralAgentCashReportDetail = async (params: Request.GetCashReportDetail) => {
   const payload = {
     date: params.date,
     currency_id: params.currencyId
   }
   const res = await get<Response.GetCashReportItem>("/cash/report/agent/list", payload, {
-    name: "getCashReportDetail"
+    name: "getGeneralAgentCashReportDetail"
+  })
+
+  const fakeRes: Response.BaseResponse<Response.GetCashReportItem> = {
+    code: 0,
+    msg: "",
+    data: {
+      list: res.data.list,
+      pagination: res.data.pagination,
+      sub_total: {
+        bet_count: res.data.summary.page.deposit,
+        bet_amount: res.data.summary.page.withdraw,
+        profit: res.data.summary.page.profit
+      },
+      total: {
+        bet_count: res.data.summary.total.deposit,
+        bet_amount: res.data.summary.total.withdraw,
+        profit: res.data.summary.total.profit
+      }
+    }
+  }
+
+  return fakeRes
+}
+// agent
+export const getAgentCashReportDetail = async (params: Request.GetCashReportDetail) => {
+  const payload = {
+    date: params.date,
+    currency_id: params.currencyId
+  }
+  const res = await get<Response.GetCashReportItem>("/cash/report/member/list", payload, {
+    name: "getAgentCashReportDetail"
   })
 
   const fakeRes: Response.BaseResponse<Response.GetCashReportItem> = {
@@ -94,17 +125,55 @@ export const getCashReportDetail = async (params: Request.GetCashReportDetail) =
 }
 
 // CashReport Level Two Report Export
-export const getCashReportAgentExport = async (params: Request.GetCashReportDetail) => {
+// generalAgent
+export const getGeneralAgentCashReportAgentExport = async (params: Request.GetCashReportDetail) => {
   const payload = {
     date: params.date,
     currency_id: params.currencyId
   }
   const response = await get<any>("/cash/report/list/export", payload, {
-    name: "getCashReportAgentExport",
-    needToken: true,
+    name: "getGeneralAgentCashReportAgentExport",
     responseType: "blob"
   })
   return response
+}
+// agent
+export const getAgentCashReportAgentExport = async (params: Request.GetCashReportDetail) => {
+  const payload = {
+    date: params.date,
+    currency_id: params.currencyId
+  }
+  const response = await get<any>("/cash/report/member/list/export", payload, {
+    name: "getAgentCashReportAgentExport",
+    responseType: "blob"
+  })
+  return response
+}
+
+// CashReport Level Three
+// agent
+export const getAgentCashReportAgentMemberDetail = async (params: Request.GetCashReportDetail) => {
+  const res = await get<Response.GetAgentCashReportAgentMemberItem>(`/member/${params}/transaction/list`, {})
+
+  const fakeRes: Response.BaseResponse<Response.GetAgentCashReportAgentMemberItem> = {
+    code: 0,
+    msg: "",
+    data: {
+      list: res.data.list,
+      pagination: res.data.pagination,
+      sub_total: {
+        total_deposit: res.data.summary.page.total_deposit,
+        total_withdraw: res.data.summary.page.total_withdraw
+      },
+      total: {
+        total_deposit: res.data.summary.total.total_deposit,
+        total_withdraw: res.data.summary.total.total_withdraw
+      }
+    }
+  }
+  console.log(fakeRes, "fakeRes")
+
+  return fakeRes
 }
 
 export const getDepositReportList = async (params: Request.GetDepositReportList) => {
