@@ -42,8 +42,8 @@ export function useSearch(searchFunction?: any) {
       totalSize.value = res.data?.pagination?.total || undefined
       pageSize.value = res.data?.pagination?.size || undefined
       spinShow.value = false
-      tableTotal.value = res.data?.summary?.total || res.total || undefined
-      tableSubTotal.value = res.data?.summary?.page || res.sub_total || undefined
+      tableTotal.value = res.data?.total || res.total || undefined
+      tableSubTotal.value = res.data?.sub_total || res.sub_total || undefined
       message.value = res.message
     })
   }

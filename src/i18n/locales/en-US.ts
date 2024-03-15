@@ -510,7 +510,8 @@ export default {
     "bet_number": "Bet number",
     "type": "Type",
     "display_object_target": "Display Object Target",
-    "trading_action": "Trading Action"
+    "trading_action": "Trading Action",
+    "admin_agent_account": "Admin Agent Account"
   },
   "table_header": {
     "member_account": "Member Account",

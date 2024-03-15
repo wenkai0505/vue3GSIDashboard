@@ -510,7 +510,8 @@ export default {
     "bet_number": "注单编号",
     "type": "类型",
     "display_object_target": "公告对象",
-    "trading_action": "交易动作"
+    "trading_action": "交易动作",
+    "admin_agent_account": "总代"
   },
   "table_header": {
     "member_account": "会员帐号",

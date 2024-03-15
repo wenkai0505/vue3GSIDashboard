@@ -52,11 +52,17 @@
 
 <script lang="ts" setup>
   import { CustomQTableProps } from "quasar"
-  import { computed, reactive, onMounted } from "vue"
+  import { computed, reactive, onMounted, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getCashReportDetail, getCashReportAgentExport } from "@/api/report"
-  import type { GetCashReportList } from "@/api/request.type"
+  import {
+    getGeneralAgentCashReportDetail,
+    getAgentCashReportDetail,
+    getGeneralAgentCashReportAgentExport,
+    getAgentCashReportAgentExport
+  } from "@/api/report"
+  import type { GetCashReportDetail } from "@/api/request.type"
+  import type { cashReportItemDetail } from "@/api/response.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useSearch } from "@/hook/useSearch"
@@ -75,15 +81,31 @@
     usePagination: true,
     useExport: true
   })
-
-  const { search, tableData, totalSize, tableTotal, isSuccess } = useSearch(getCashReportDetail)
+  const tableData = ref([])
+  const totalSize = ref(0)
+  const tableTotal = ref(0)
+  const isSuccess = ref(false)
+  const {
+    search: generalAgentSearch,
+    tableData: generalAgentTableData,
+    totalSize: generalAgentTotalSize,
+    tableTotal: generalAgentTableTotal,
+    isSuccess: generalAgentIsSuccess
+  } = useSearch(getGeneralAgentCashReportDetail)
+  const {
+    search: agentSearch,
+    tableData: agentTableData,
+    totalSize: agentTotalSize,
+    tableTotal: agentTableTotal,
+    isSuccess: agentIsSuccess
+  } = useSearch(getAgentCashReportDetail)
 
   const reportTime = computed(() => route.params.date as string)
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "agent_id",
-      label: t("query_params.agent_account"),
+      label: t("table_header.agent_ID"),
       field: "agent_id",
       sortable: true,
       align: "center"
@@ -131,8 +153,42 @@
     }
   ])
 
+  const handleSearchApi = async (params: GetCashReportDetail) => {
+    if (appMode === "agent") {
+      await agentSearch(params)
+      tableData.value = agentTableData.value
+      totalSize.value = agentTotalSize.value
+      tableTotal.value = agentTableTotal.value
+      isSuccess.value = agentIsSuccess.value
+    }
+    if (appMode === "generalAgent") {
+      await generalAgentSearch(params)
+      tableData.value = generalAgentTableData.value
+      totalSize.value = generalAgentTotalSize.value
+      tableTotal.value = generalAgentTableTotal.value
+      isSuccess.value = generalAgentIsSuccess.value
+    }
+    // 尚缺 admin api 待補
+    if (appMode === "admin") {
+      console.log("admin")
+    }
+  }
+  const handleExportApi = async (params: GetCashReportDetail) => {
+    if (appMode === "agent") {
+      const response = getAgentCashReportAgentExport(params)
+      return response
+    }
+    if (appMode === "generalAgent") {
+      const response = await getGeneralAgentCashReportAgentExport(params)
+      return response
+    }
+    // 尚缺 admin api 待補
+    if (appMode === "admin") {
+      console.log("admin")
+    }
+  }
   onMounted(() => {
-    Promise.all([search(route.params)])
+    Promise.all([handleSearchApi(route.params)])
       .then(() => {
         if (!isSuccess.value) {
           return
@@ -143,14 +199,15 @@
         goBack()
       })
   })
+
   function goBack() {
     router.back()
   }
+
   // 匯出
   const onExport = async () => {
     try {
-      const response = await getCashReportAgentExport(route.params)
-
+      const response = await handleExportApi(route.params)
       const blob = await new Blob([response as any], { type: "application/octet-stream" })
       const url = window.URL.createObjectURL(blob)
       const link = document.createElement("a")
@@ -169,15 +226,12 @@
         name: "CashReportMemberDetail",
         params: {
           currencyId: item.currency_id,
-          date: item.date,
-          memberId: item.agent_id
+          memberId: item.member_id
         }
       })
     }
   }
   function onBackTo() {
-    console.log(111)
-
     router.push({
       name: "CashReportList"
     })

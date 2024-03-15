@@ -60,21 +60,32 @@
   import { useQueryStore } from "@/stores"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+  import { useEnv } from "src/hook/useEnv"
   const store = useQueryStore()
 
   const { t } = useI18n()
   const router = useRouter()
+  let { envData } = useEnv()
+  const appMode = envData().VITE_APP_MODE
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useAgentAccount: true,
-    useCurrency: true,
-    useDatePicker: true,
-    useExport: true
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true,
+      useCurrency: true,
+      useDatePicker: true,
+      useExport: true
+    }
+    // 區分環境
+    if (appMode === "generalAgent") {
+      baseConfig.useAgentAccount = true
+    }
+    if (appMode === "admin") {
+      baseConfig.useAdminAgentAccount = true
+    }
+    return baseConfig
   })
-
   const { search, tableData, totalSize, tableTotal } = useSearch(getCashReportList)
 
   const { genTimeFormat, moneyFormat } = useCommon()
@@ -136,7 +147,6 @@
       }
     })
 
-    // const id = `${item.date}/${currency_id}`
     router.push({
       name: "CashReportDetail",
       params: {

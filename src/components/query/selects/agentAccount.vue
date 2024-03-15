@@ -18,6 +18,7 @@
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
   import { useCommon } from "@/hook/useCommon"
+  import { getGeneralAgentList } from "@/api/common"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -43,12 +44,14 @@
 
   const {} = useCommon()
 
-  onMounted(() => {
+  onMounted(async () => {
+    const { data } = await getGeneralAgentList()
+
     // 之後改成撈api取得幣別清單
-    ;["001", "002", "003", "agent999", "agent888"].forEach((item) => {
+    data.list.forEach((item) => {
       dropdownData.list.push({
-        label: item,
-        value: item
+        label: item.agent_code,
+        value: item.id
       })
     })
   })
