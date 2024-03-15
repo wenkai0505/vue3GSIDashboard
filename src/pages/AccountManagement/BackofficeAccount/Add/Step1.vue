@@ -92,8 +92,8 @@
   const { t } = useI18n()
 
   const form = reactive<AddAdminAccount>({
-    account: "xx",
-    password: "xx",
+    account: "",
+    password: "",
     enabled: true,
     status: 0,
     name: "",

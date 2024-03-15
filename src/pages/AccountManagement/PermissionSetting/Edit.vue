@@ -109,7 +109,7 @@
   import { useQueryStore } from "@/stores"
 
   import { useSearch } from "@/hook/useSearch"
-  import { GetAdminAccountPermissionDetail, UpdateAdminAccountPermissionDetail } from "@/api/adminAccount"
+  import { getAdminAccountPermissionDetail, updateAdminAccountPermissionDetail } from "@/api/adminAccount"
 
   import type { adminAccountPermissionItem } from "@/api/response.type"
   const store = useQueryStore()
@@ -143,7 +143,7 @@
     router.back()
   }
 
-  const { search, spinShow, isSuccess, tableData } = useSearch(GetAdminAccountPermissionDetail)
+  const { search, spinShow, isSuccess, tableData } = useSearch(getAdminAccountPermissionDetail)
 
   onMounted(() => {
     const id = route.params.id as string
@@ -273,7 +273,7 @@
       permission: permission
     }
 
-    const res = await UpdateAdminAccountPermissionDetail(sendData)
+    const res = await updateAdminAccountPermissionDetail(sendData)
     if (res.code === 0) {
       $q.notify({
         type: "positive",

@@ -1,3 +1,5 @@
+perrmissiosetting
+
 <template>
   <SubPage action-label-i18n-key="btn.add" />
 
@@ -28,56 +30,56 @@
 
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
-          <div class="col-6">
+          <div v-for="(item, index) in form.parent_permission" :key="item.id" class="col-6">
             <div class="flex-column-top">
               <div class="custom-box">
-                <div class="custom-box-label"></div>
+                <div class="custom-box-label">{{ $t("account_management." + item.name) }}</div>
                 <div class="custom-edit">
                   <q-checkbox
-                    v-model="editAll"
+                    v-model="item.editAll"
                     :label="$t('btn.select_all')"
                     color="main-color"
-                    @click="AllToggle('edit')"
-                    :class="{ visible: !showAllCheckbox('edit') }"
+                    @click="AllToggle(item.id, 'edit')"
+                    v-if="showAllCheckbox(item.sub_permission, 'edit')"
                   />
                   <q-checkbox
-                    v-model="viewAll"
+                    v-model="item.viewAll"
                     :label="$t('btn.select_all')"
                     color="main-color"
-                    @click="AllToggle('view')"
-                    :class="{ visible: !showAllCheckbox('view') }"
+                    @click="AllToggle(item.id, 'view')"
+                    v-if="showAllCheckbox(item.sub_permission, 'view')"
                   />
                   <q-checkbox
-                    v-model="exportAll"
+                    v-model="item.exportAll"
                     :label="$t('btn.select_all')"
                     color="main-color"
-                    @click="AllToggle('export')"
-                    :class="{ visible: !showAllCheckbox('export') }"
+                    @click="AllToggle(item.id, 'export')"
+                    v-if="showAllCheckbox(item.sub_permission, 'export')"
                   />
                 </div>
               </div>
             </div>
             <div class="flex-column">
-              <div v-for="(menu, menuIndex) in form.parent_permission" :key="menu.name" class="custom-box">
-                {{ $t("account_management." + menu.permission_name) }}
+              <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box">
+                {{ $t("account_management." + menu.name) }}
                 <div class="custom-edit">
                   <q-checkbox
+                    v-if="menu.actions.edit !== undefined"
                     v-model="menu.actions.edit"
                     :label="$t('common.edit')"
                     color="main-color"
-                    :class="{ visible: menu.actions.edit === undefined }"
                   />
                   <q-checkbox
+                    v-if="menu.actions.view !== undefined"
                     v-model="menu.actions.view"
                     :label="$t('common.check')"
                     color="main-color"
-                    :class="{ visible: menu.actions.view === undefined }"
                   />
                   <q-checkbox
+                    v-if="menu.actions.export !== undefined"
                     v-model="menu.actions.export"
                     :label="$t('common.export')"
                     color="main-color"
-                    :class="{ visible: menu.actions.export === undefined }"
                   />
                 </div>
               </div>
@@ -104,7 +106,7 @@
   import { useI18n } from "vue-i18n"
 
   import { useSearch } from "@/hook/useSearch"
-  import { GetAdminAccountPermission, AddAdminAccountPermission } from "@/api/adminAccount"
+  import { getAdminAccountPermissionList, AddAdminAccountPermission } from "@/api/adminAccount"
 
   import type { adminAccountPermissionItem } from "@/api/response.type"
   const router = useRouter()
@@ -143,7 +145,7 @@
     router.back()
   }
 
-  const { search, spinShow, isSuccess, tableData } = useSearch(GetAdminAccountPermission)
+  const { search, spinShow, isSuccess, tableData } = useSearch(getAdminAccountPermissionList)
 
   onMounted(() => {
     Promise.all([search()])
@@ -152,65 +154,78 @@
         if (!isSuccess.value) {
           goBack()
         }
-        form.parent_permission = tableData.value.permission
+        form.parent_permission = tableData.value.parent_permission
+        /* form.parent_permission?.forEach((parent) => {
+
+          parent.editAll = false
+          parent.viewAll = false
+          parent.exportAll = false
+        })*/
         form.parent_permission?.forEach((parent) => {
-          parent.actions.edit = parent.actions.edit !== undefined ? false : parent.actions.edit
-          parent.actions.view = parent.actions.view !== undefined ? false : parent.actions.view
-          parent.actions.export = parent.actions.export !== undefined ? false : parent.actions.export
+          parent.editAll = false
+          parent.viewAll = false
+          parent.exportAll = false
+          parent.sub_permission?.forEach((sub) => {
+            if (sub.actions.edit) {
+              sub.actions.edit = false
+            }
+            if (sub.actions.view) {
+              sub.actions.view = false
+            }
+            if (sub.actions.export) {
+              sub.actions.export = false
+            }
+          })
         })
+        console.log(form.parent_permission)
       })
       .catch((e: any) => {
         goBack()
       })
   })
-  const AllToggle = (mode: string) => {
-    form.parent_permission?.forEach((menu) => {
-      if (mode == "edit" && menu.actions.edit !== undefined) {
-        menu.actions.edit = editAll.value
-      } else if (mode == "view" && menu.actions.view !== undefined) {
-        menu.actions.view = viewAll.value
-      } else if (mode == "export" && menu.actions.export !== undefined) {
-        menu.actions.export = exportAll.value
-      }
-    })
+  const AllToggle = (id: number, mode: string) => {
+    const parentPermission = form.parent_permission?.find((item) => item.id === id)
+    if (parentPermission) {
+      parentPermission.sub_permission.forEach((menu) => {
+        if (mode == "edit") {
+          menu.actions.edit = parentPermission.editAll
+        } else if (mode == "view") {
+          menu.actions.view = parentPermission.viewAll
+        } else if (mode == "export") {
+          menu.actions.export = parentPermission.exportAll
+        }
+      })
+    }
   }
 
   //是否顯示全選
-  const showAllCheckbox = (mode: string) => {
-    return form.parent_permission?.some((menu) => {
-      if (mode == "edit" && menu.actions.edit !== undefined) {
-        return true
-      } else if (mode == "view" && menu.actions.view !== undefined) {
-        return true
-      } else if (mode == "export" && menu.actions.export !== undefined) {
-        return true
-      }
-      return false
-    })
+  const showAllCheckbox = (sub_permission: any, mode: string) => {
+    if (mode == "edit") {
+      return sub_permission.some((menu: any) => menu.actions.edit !== undefined)
+    } else if (mode == "view") {
+      return sub_permission.some((menu: any) => menu.actions.view !== undefined)
+    } else if (mode == "export") {
+      return sub_permission.some((menu: any) => menu.actions.export !== undefined)
+    }
   }
 
   watch(
     form,
     (newValue, oldValue) => {
-      let allEdit = true
-      let allView = true
-      let allExport = true
-      // 如果子复选框都选中，则将全选设置为 true
+      //如果子checkbox都勾選時 要讓全選變true
       newValue.parent_permission?.forEach((parent) => {
-        if (parent.actions.edit !== undefined && !parent.actions.edit) {
-          allEdit = false
-        }
-        if (parent.actions.view !== undefined && !parent.actions.view) {
-          allView = false
-        }
-        if (parent.actions.export !== undefined && !parent.actions.export) {
-          allExport = false
-        }
-
-        // 设置父级的全选状态
-        editAll.value = allEdit
-        viewAll.value = allView
-        exportAll.value = allExport
+        const allEdit = parent.sub_permission.every((menu) => {
+          return menu.actions && menu.actions.edit === true
+        })
+        const allView = parent.sub_permission.every((menu) => {
+          return menu.actions && menu.actions.view === true
+        })
+        const allExport = parent.sub_permission.every((menu) => {
+          return menu.actions && menu.actions.export === true
+        })
+        parent.editAll = allEdit
+        parent.viewAll = allView
+        parent.exportAll = allExport
       })
     },
     { deep: true }
@@ -225,6 +240,28 @@
   const onSubmit = async () => {
     isLoading.value = true
 
+    /* const filteredData = form.parent_permission?.flatMap((item) =>
+      item.sub_permission.filter((sub) => Object.values(sub.actions).some((val) => val === true))
+    )
+    // Map the filtered data into the desired format
+    const permission = filteredData?.map((item) => ({
+      sub_permission_id: item.id,
+      actions: Object.fromEntries(Object.entries(item.actions).filter(([key, value]) => value === true))
+    }))*/
+    const permission: { sub_permission_id: number; actions: Record<string, boolean> }[] = []
+    form.parent_permission.forEach((item) => {
+      item.sub_permission.forEach((subPerm) => {
+        const hasTrue = Object.values(subPerm.actions).includes(true)
+        if (hasTrue) {
+          permission.push({
+            sub_permission_id: subPerm.id,
+            actions: subPerm.actions
+          })
+        }
+      })
+    })
+    console.log(permission)
+
     if (form.name === "") {
       $q.notify({
         type: "negative",
@@ -234,12 +271,16 @@
       })
       isLoading.value = false
       return
+    } else if (permission.length <= 0) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.please_check_permissions"),
+        position: "top",
+        timeout: 300
+      })
+      isLoading.value = false
+      return
     }
-
-    const permission = form.parent_permission?.map((item) => ({
-      sub_permission_id: parseInt(item.sub_permission_id),
-      actions: item.actions
-    }))
 
     const sendData = {
       name: form.name,
@@ -273,26 +314,8 @@
 </script>
 
 <style lang="scss" scoped>
-  @import "@/css/subPage.scss";
   .addWrapper {
     width: 800px;
-  }
-  .p_select {
-    display: flex;
-    span {
-      align-items: center;
-      display: flex;
-      margin-right: 15px;
-    }
-    ::v-deep(.q-select) {
-      width: 55%;
-    }
-  }
-  ::v-deep(.q-textarea .q-field__control) {
-    height: 56px;
-  }
-  ::v-deep(.q-select .q-field__control) {
-    height: 56px;
   }
 
   .bg-transparent {

@@ -8,7 +8,7 @@ export const getCurrencyList = () =>
   })
 
 export const getAdminAccountPermission = (params: Request.GetAdminAccountPermission) =>
-  get<Response.GetAdminAccountPermission>("/permission/role/list", undefined, {
+  get<Response.GetAdminAccountPermission & { list: [] }>("/permission/role/list", undefined, {
     name: "getAdminAccountPermission",
     needToken: true
   })

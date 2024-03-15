@@ -66,6 +66,8 @@ export default {
     "not_viewable": "不可查看",
     "editable": "可编辑",
     "not_editable": "不可编辑",
+    "can_be_remitted": "可汇出",
+    "not_remittable": "不可汇出",
     "edit_member_account": "编辑会员帐号",
     "member_info": "会员讯息",
     "account_info": "帐号讯息",
@@ -939,7 +941,8 @@ export default {
     "file_size_exceeds_limit": "档案大小超过限制",
     "form_validate_error_tip": "请正确填写栏位",
     "please_select_member_account": "请选择会员帐号",
-    "the_amount_greater_than_0": "金额需大于0"
+    "the_amount_greater_than_0": "金额需大于0",
+    "please_check_permissions": "请勾选权限"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1144,7 +1147,10 @@ export default {
   },
   "fund_method_type": {
     "money_transfer": "银行转帐",
-    "electronic_wallet": "电子钱包"
+    "electronic_wallet": "电子钱包",
+    "crypto_wallet": "加密货币钱包",
+    "apple_pay": "苹果支付",
+    "paypal": "贝宝"
   },
   "service_type": {
     "deposit_flow": "存款",
@@ -1226,7 +1232,30 @@ export default {
     "agent_management": "代理管理",
     "agent_account_management": "代理帐号管理",
     "annoucement_management": "公告管理",
-    "latest_annoucement": "最新公告"
+    "latest_annoucement": "最新公告",
+    "member_management": "会员管理",
+    "member_list": "会员列表",
+    "member_level": "会员层级",
+    "member_quota": "会员额度调整",
+    "member_tag_management": "会员标签管理",
+    "member_level_settings": "层级设定",
+    "member_level_modify": "层级异动",
+    "member_level_history": "异动纪录",
+    "send_rewards_list": "派发清单",
+    "statistic_report": "统计报表",
+    "cash_report": "现金报表",
+    "deposit_record_inquiry": "存款记录查询",
+    "withdrawal_record_inquiry": "出款记录查询",
+    "product_bet_report": "产品投注报表",
+    "account_flow_report": "帐变明细",
+    "master_agent_bet_report": "总代投注报表",
+    "agent_bet_report": "代理投注报表",
+    "bet_report": "投注报表",
+    "bet_record_inquiry": "投注记录查询",
+    "user_report": "用户报表",
+    "day_report": "每日报表",
+    "file_management": "文件管理",
+    "file_download": "文档下载"
   },
   "product": {
     "cq9": "CQ9"
