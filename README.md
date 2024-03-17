@@ -79,3 +79,10 @@ feat: axios新增呼叫mock api的判斷
 
 - 新增判斷，於run dev:mock時，判斷api function name並將request proxy到mock server api
 ```
+
+#### 使用方式
+
+```bash
+# 在此專案目錄下，以以下指令將 template 加入 git config
+git config commit.template .\.gitmessage.txt
+```
