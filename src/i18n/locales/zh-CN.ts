@@ -71,7 +71,10 @@ export default {
     "edit_member_account": "编辑会员帐号",
     "member_info": "会员讯息",
     "account_info": "帐号讯息",
+    "edit_permission": "编辑权限",
+    "copy_permission": "复制权限",
     "edit_account": "编辑帐号",
+    "copy_account": "复制帐号",
     "add_permission_level": "新增权限等级",
     "change_password": "修改密码",
     "bind_authenticator": "绑定authenticator",
@@ -784,7 +787,13 @@ export default {
     "website_information_settings": "网站资讯设定",
     "video_settings": "影片设定",
     "floating_chart": "浮动图",
-    "website": "网站"
+    "website": "网站",
+    "total_deposit_amount": "总存款金额",
+    "total_withdrawal_amount": "总提款金额",
+    "total_bet_amount": "总投注金额",
+    "total_effective_bet_amount": "总有效投注金额",
+    "total_profit_and_loss_amount": "总盈亏金额",
+    "total_activity_amount": "总活动金额"
   },
   "message": {
     "success": "成功",
@@ -943,7 +952,10 @@ export default {
     "form_validate_error_tip": "请正确填写栏位",
     "please_select_member_account": "请选择会员帐号",
     "the_amount_greater_than_0": "金额需大于0",
-    "please_check_permissions": "请勾选权限"
+    "please_check_permissions": "请勾选权限",
+    "enter_account_four_characters_error": "帐号请输入四个字以上",
+    "enter_account_forbidden_error": "禁止输入( ) / ' * #等特殊字元",
+    "enter_name_four_characters_error": "名稱请输入四个字以上"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",

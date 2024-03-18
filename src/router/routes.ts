@@ -1432,12 +1432,28 @@ export const routes: RouteRecordRaw[] = [
           {
             path: "/Report/UserReport",
             name: "UserReport",
-            component: () => import("pages/Reports/UserReport.vue"),
+            component: () => import("pages/Reports/UserReport/Index.vue"),
             meta: {
               breadcrumb: [{ name: "用戶報表", i18nKey: "menu.user_report", link: "/Report/UserReport" }],
               icon: "people",
               menuShow: ["admin", "agent", "generalAgent"]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "UserReportList",
+                component: () => import("pages/Reports/UserReport/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Detail/:date/:currencyId",
+                name: "UserReportDetail",
+                components: {
+                  default: () => import("pages/Reports/UserReport/Detail.vue")
+                },
+                meta: {}
+              }
+            ]
           },
           {
             path: "/Report/DayReport/list",

@@ -39,7 +39,12 @@
 
           <!-- 本頁總計/搜尋結果總計 -->
           <template #bottom-row="props">
-            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+            <table-total-comp
+              :columns="props.cols"
+              :table-data="tableData"
+              :sub-total-data="tableSubTotal"
+              :total-data="tableTotal"
+            />
           </template>
         </q-table>
       </template>
@@ -71,7 +76,7 @@
     useExport: true
   })
 
-  const { search, tableData, totalSize, tableTotal, isSuccess } = useSearch(getAgentCashReportDetail)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(getAgentCashReportDetail)
 
   const reportTime = computed(() => route.params.date as string)
 
@@ -97,6 +102,7 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
+      subTotalColumn: "deposit",
       totalColumn: "deposit"
     },
     {
@@ -106,6 +112,7 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
+      subTotalColumn: "withdraw",
       totalColumn: "withdraw"
     },
     {
@@ -115,6 +122,7 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
+      subTotalColumn: "total",
       totalColumn: "total"
     }
   ])

@@ -1,0 +1,178 @@
+<template>
+  <SubPage :action-label-i18n-key="reportTime" class="q-mt-xl" />
+  <div class="q-pa-md">
+    <query v-model:total="totalSize" :configs="queryConfigs">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          table-header-class="bg-success"
+          row-key="id"
+        >
+          <template #body="props">
+            <q-tr>
+              <q-td key="member_id" :props="props" class="text-blue cursor-pointer" @click="goMemberDetail(props.row)">
+                {{ props.row.member_id }}
+              </q-td>
+              <q-td key="currency" :props="props">
+                {{ props.row.currency }}
+              </q-td>
+              <q-td key="deposit" :props="props">
+                {{ props.row.deposit }}
+              </q-td>
+              <q-td key="withdraw" :props="props">
+                {{ props.row.withdraw }}
+              </q-td>
+              <q-td key="profit" :props="props">
+                {{ props.row.profit }}
+              </q-td>
+            </q-tr>
+          </template>
+
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+
+          <!-- 本頁總計/搜尋結果總計 -->
+          <template #bottom-row="props">
+            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+          </template>
+        </q-table>
+      </template>
+    </query>
+  </div>
+</template>
+
+<script lang="ts" setup>
+  import { CustomQTableProps } from "quasar"
+  import { computed, reactive, onMounted } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRouter, useRoute } from "vue-router"
+  import { getAgentCashReportDetail, getAgentCashReportAgentExport } from "@/api/report"
+  import type { GetCashReportDetail } from "@/api/request.type"
+  import type { cashReportItemDetail } from "@/api/response.type"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import tableTotalComp from "@/components/tableTotal/Index.vue"
+  import { useSearch } from "@/hook/useSearch"
+  import SubPage from "layouts/SubPage/Index.vue"
+
+  const { t } = useI18n()
+  const route = useRoute()
+  const router = useRouter()
+
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true
+  })
+
+  const { search, tableData, totalSize, tableTotal, isSuccess } = useSearch(getAgentCashReportDetail)
+
+  const reportTime = computed(() => route.params.date as string)
+
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
+    {
+      name: "currency",
+      label: t("table_header.currency"),
+      field: "currency",
+      sortable: true,
+      align: "center"
+    },
+    {
+      name: "total_deposit_amount",
+      label: t("table_header.total_deposit_amount"),
+      field: "total_deposit_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "total_withdrawal_amount",
+      label: t("table_header.total_withdrawal_amount"),
+      field: "total_withdrawal_amount",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "deposit"
+    },
+    {
+      name: "total_bet_amount",
+      label: t("table_header.total_bet_amount"),
+      field: "total_bet_amount",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "withdraw"
+    },
+    {
+      name: "total_effective_bet_amount",
+      label: t("table_header.total_effective_bet_amount"),
+      field: "total_effective_bet_amount",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "withdraw"
+    },
+    {
+      name: "total_profit_and_loss_amount",
+      label: t("table_header.total_profit_and_loss_amount"),
+      field: "total_profit_and_loss_amount",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "withdraw"
+    },
+    {
+      name: "total_activity_amount",
+      label: t("table_header.total_activity_amount"),
+      field: "total_activity_amount",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "withdraw"
+    },
+    {
+      name: "profit",
+      label: t("table_header.total_amount"),
+      field: "profit",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "total"
+    }
+  ])
+
+  // onMounted(() => {
+  //   Promise.all([search(route.params)])
+  //     .then(() => {
+  //       if (!isSuccess.value) {
+  //         return
+  //       }
+  //     })
+  //     .catch((e: any) => {
+  //       // 取得資料失敗則踢回上一頁
+  //       goBack()
+  //     })
+  // })
+
+  // function goBack() {
+  //   router.back()
+  // }
+</script>
+
+<style lang="scss" scoped>
+  .button-area {
+    span {
+      padding-top: 0.2rem;
+    }
+  }
+  ::v-deep(.q-table__sort-icon) {
+    opacity: 1;
+  }
+  ::v-deep(.custom-hide) {
+    display: none;
+  }
+</style>

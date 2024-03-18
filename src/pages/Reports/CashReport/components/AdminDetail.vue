@@ -1,5 +1,5 @@
 <template>
-  <SubPage :action-label-i18n-key="reportTime" :custom-back-func="onBackTo" class="q-mt-xl" />
+  <SubPage :action-label-i18n-key="reportTime" class="q-mt-xl" />
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport">
       <template #mainContent>
@@ -42,7 +42,12 @@
 
           <!-- 本頁總計/搜尋結果總計 -->
           <template #bottom-row="props">
-            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+            <table-total-comp
+              :columns="props.cols"
+              :table-data="tableData"
+              :sub-total-data="tableSubTotal"
+              :total-data="tableTotal"
+            />
           </template>
         </q-table>
       </template>
@@ -72,7 +77,9 @@
     usePagination: true,
     useExport: true
   })
-  const { search, tableData, totalSize, tableTotal, isSuccess } = useSearch(getGeneralAgentCashReportDetail)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(
+    getGeneralAgentCashReportDetail
+  )
 
   const reportTime = computed(() => route.params.date as string)
 
@@ -105,6 +112,7 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
+      subTotalColumn: "deposit",
       totalColumn: "deposit"
     },
     {
@@ -114,6 +122,7 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
+      subTotalColumn: "withdraw",
       totalColumn: "withdraw"
     },
     {
@@ -123,7 +132,8 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total"
+      subTotalColumn: "profit",
+      totalColumn: "profit"
     }
   ])
 

@@ -71,7 +71,10 @@ export default {
     "edit_member_account": "Edit member account",
     "member_info": "Member infos",
     "account_info": "Account infos",
+    "edit_permission": "Edit Permissions",
+    "copy_permission": "Copy Permissions",
     "edit_account": "Edit Account",
+    "copy_account": "Copy Account",
     "add_permission_level": "Add Permission Level",
     "change_password": "Change Password",
     "bind_authenticator": "Bind Authenticator",
@@ -784,7 +787,13 @@ export default {
     "website_information_settings": "Website Information Settings",
     "video_settings": "Video Settings",
     "floating_chart": "Floating Chart",
-    "website": "Website"
+    "website": "Website",
+    "total_deposit_amount": "Total Deposit Amount",
+    "total_withdrawal_amount": "Total Withdrawal Amount",
+    "total_bet_amount": "Total Bet Amount",
+    "total_effective_bet_amount": "Total Effective Bet Amount",
+    "total_profit_and_loss_amount": "Total Profit And Loss Amount",
+    "total_activity_amount": "Total Activity Amount"
   },
   "message": {
     "success": "Success",
@@ -943,7 +952,10 @@ export default {
     "form_validate_error_tip": "Please fill in the fields correctly",
     "please_select_member_account": "Please select a member account",
     "the_amount_greater_than_0": "The amount needs to be greater than 0",
-    "please_check_permissions": "Please check permissions"
+    "please_check_permissions": "Please check permissions",
+    "enter_account_four_characters_error": "Please enter more than four characters for the account number",
+    "enter_account_forbidden_error": "It is forbidden to enter special characters such as ( ) / ' * #",
+    "enter_name_four_characters_error": "Please enter more than four characters for the name"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
