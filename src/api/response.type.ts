@@ -582,19 +582,16 @@ export type GetMasterAgentBetReportList = masterAgentBetReportItem[]
 
 export type adminAccountItem = {
   id: number
-  member_account: string
+  account: string
   name: string
-  update_time: number
-  permission_level: string
-  permission_content: number
-  enable_or_disable: number
-  status: number
-  actions: number
+  role_id: number
+  enabled: boolean
+  is_ban: boolean
   phone: string
   email: string
   password: string
   remark: string
-  verify_binding: number
+  verify_binding: boolean
 }
 
 export type GetAdminAccount = adminAccountItem[]

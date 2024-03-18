@@ -30,9 +30,19 @@ export const deleteAdminAccount = (params: Request.GetAdminAccountDetail) =>
       name: "deleteAdminAccount"
     }
   )
-export const addAdminAdminAccount = (params: Request.AddAdminAccount) =>
+export const addAdminAccount = (params: Request.AddAdminAccount) =>
   post<Response.GetAdminAccount>("/subaccount", params, {
-    name: "addAdminAdminAccount"
+    name: "addAdminAccount"
+  })
+
+export const getAccountAdminDetail = (params: Request.GetAdminAccountDetail) =>
+  get<Response.GetAdminAccountDetail>(`/subaccount/user/${params.id}/info`, params, {
+    name: "getAccountAdminDetail"
+  })
+
+export const updateAccountAdminDetail = (params: Request.GetAdminAccount) =>
+  put<Response.GetAdminAccountDetail>(`/subaccount/user/${params.id}`, params, {
+    name: "updateAccountAdminDetail"
   })
 
 /*
@@ -126,23 +136,8 @@ export const getUserActionLog = async (params: Request.GetUserActionLog) => {
   return await fakeRes
 }
 
-export const getAccountDetail = async (params: Request.GetAdminAccountDetail) => {
-  const { id } = params
-
-  const fakeList = fakeData.AdminAccountList
-  const selectItem = fakeList.filter((item) => item.id === id)
-
-  const fakeRes: Response.BaseResponse<Response.GetAdminAccountDetail> = {
-    code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    msg: selectItem.length ? "" : "member not exist",
-    data: selectItem.length ? selectItem[0] : undefined
-  }
-
-  return await fakeRes
-}
-
 export const getAdminAccountPermissionList = (params: Request.GetAdminAccountPermission) =>
-  get<Response.GetAdminAccountPermission & { list: object }>("/permission/all", params, {
+  get<Response.GetAdminAccountPermission & { list: object; parent_permission: object }>("/permission/all", params, {
     name: "getAdminAccountPermissionList"
   })
 
@@ -182,8 +177,10 @@ export type permissionAddData = {
   remark: string
   permission: any
 }
-export const AddAdminAccountPermission = (params: permissionAddData) =>
-  post<Response.GetAdminAccountPermission>("/permission/role", params)
+export const addAdminAccountPermission = (params: permissionAddData) =>
+  post<Response.GetAdminAccountPermission>("/permission/role", params, {
+    name: "addAdminAccountPermission"
+  })
 
 export const deleteAdminAccountPermission = (params: permissionData) =>
   deleteData<Response.GetAdminAccountPermission>(

@@ -281,12 +281,12 @@ export type AddAdminAccount = {
   account: string
   password: string
   enabled: boolean
-  status: number
+  is_ban: boolean
   name: string
   phone: string
   email: string
   remark: string
-  verify_binding: number
+  verify_binding: boolean
   role_id: number
 }
 export type GetAdminAccountPermission = {

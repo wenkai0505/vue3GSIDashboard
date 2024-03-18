@@ -13,7 +13,7 @@
         </template>
 
         <template #step3>
-          <DoneComp :success-func="SuccessFunc" />
+          <DoneComp :success-func="SuccessFunc" :showPrev="false" />
         </template>
       </StepperComp>
     </q-card-section>
@@ -28,7 +28,7 @@
   import DoneComp from "@/components/stepper/Done.vue"
   import { useRouter } from "vue-router"
   import { onMounted, computed, ref, reactive } from "vue"
-  import { addAdminAdminAccount } from "@/api/adminAccount"
+  import { addAdminAccount } from "@/api/adminAccount"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useStepper } from "@/hook/useStepper"
@@ -53,12 +53,12 @@
     account: "",
     password: "",
     enabled: true,
-    status: 0,
+    is_ban: false,
     name: "",
     phone: "",
     email: "",
     remark: "",
-    verify_binding: 0,
+    verify_binding: false,
     role_id: 0
   })
   // 接收從 Step1Comp 提交的表單數據，並將其存儲到父組件的 formData 中
@@ -71,7 +71,8 @@
     formData.role_id = id
     console.log(formData)
 
-    const res = await addAdminAdminAccount(formData)
+    const res = await addAdminAccount(formData)
+    console.log(res)
     if (res.code === 0) {
       $q.notify({
         type: "positive",

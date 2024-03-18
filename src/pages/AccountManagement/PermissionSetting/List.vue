@@ -109,20 +109,6 @@
                     </template>
                   </div>
                 </div>
-                <!-- <div class="custom-box">
-                {{ $t("menu.permission_setting") }}
-                <div class="custom-edit">
-                  <span class="btn_green">{{ $t("common.available_to_view") }}</span
-                  ><span class="btn_red">{{ $t("common.not_editable") }}</span>
-                </div>
-              </div>
-              <div class="custom-box">
-                {{ $t("menu.user_action_log") }}
-                <div class="custom-edit">
-                  <span class="btn_green">{{ $t("common.available_to_view") }}</span
-                  ><span class="btn_red">{{ $t("common.not_editable") }}</span>
-                </div>
-              </div>-->
               </div>
             </div>
           </q-scroll-area>
@@ -224,13 +210,20 @@
   }*/
 
   function onCopy(row: adminAccountPermissionItem) {
-    console.log("onCopy", row)
+    router.push({
+      name: "PermissionSettingListEdit",
+      params: {
+        id: row.id,
+        type: "copy"
+      }
+    })
   }
   function onEdit(row: adminAccountPermissionItem) {
     router.push({
       name: "PermissionSettingListEdit",
       params: {
-        id: row.id
+        id: row.id,
+        type: "edit"
       }
     })
   }
