@@ -2,23 +2,19 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { get, put } from "@/utils/request"
 import { SERVICE_TYPE } from "@/utils/constants"
+import { useEnv, ENV_MODE_ENUM } from "@/hook/useEnv"
 
-/*
-export const getProductList = async (params: Request.GetProductList) => {
-  return get<Response.GetProductGameSetting>("/product/list", params)
-}
-*/
+const { appMode } = useEnv()
+
 export const getGatewayList = async (params: Request.GetGatewayList) => {
-  console.log("params", params)
   const payload: Request.GetGatewayList = {
     name: params.name,
     type: params.type,
     enable: params.enable,
-    //TODO:  master_id  等下拉，可能要判斷環境
-    master_id: params.adminAgentAccount,
     offset: params.offset,
     size: params.size
   }
+
   if (params.service === SERVICE_TYPE.Enums.DepositFlow) {
     payload.deposit = true
     payload.withdraw = false
@@ -30,6 +26,13 @@ export const getGatewayList = async (params: Request.GetGatewayList) => {
   if (params.service === SERVICE_TYPE.Enums.DepositAndWithdrawalFlow) {
     payload.deposit = true
     payload.withdraw = true
+  }
+
+  if (appMode === ENV_MODE_ENUM.ADMIN) {
+    payload.master_id = params.adminAgentAccount
+  }
+  if (appMode === ENV_MODE_ENUM.GENERAL_AGENT) {
+    payload.agent_id = params.agentAccount
   }
   return get<Response.BaseList<Response.GetGatewayList>>("payment/gateway/list", payload)
 }
@@ -44,4 +47,8 @@ export const setGatewayInfo = async (params: Request.SetGatewayInfo) => {
 
 export const setGatewayMasterIds = async (params: Request.SetGatewayMasterIds) => {
   return put(`payment/gateway/${params.id}/master/edit`, params)
+}
+
+export const setGatewayAgentIds = async (params: Request.SetGatewayMasterIds) => {
+  return put(`payment/gateway/${params.id}/agent/edit`, params)
 }

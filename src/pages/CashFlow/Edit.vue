@@ -161,7 +161,7 @@
   import { genEnumToArray } from "@/stores/queryStore"
   import { FUND_METHOD_TYPE, SERVICE_TYPE } from "@/utils/constants"
   import { getAdminAgentList, getGeneralAgentList } from "@/api/common"
-  import { getGatewayDetail, setGatewayInfo, setGatewayMasterIds } from "@/api/paymentGateway"
+  import { getGatewayDetail, setGatewayInfo, setGatewayMasterIds, setGatewayAgentIds } from "@/api/paymentGateway"
   import type * as Response from "@/api/response.type"
   import type * as Request from "@/api/request.type"
 
@@ -192,7 +192,9 @@
     currency: 0,
     remark: "",
     master_count: 0,
+    agent_count: 0,
     master_ids: [],
+    agent_ids: [],
     originAgentIds: [],
     resultAgentIds: [],
     disable_agent_ids: [],
@@ -238,11 +240,18 @@
     if (!equals(form.originAgentIds, form.resultAgentIds)) {
       handleAgentId(form.originAgentIds, form.resultAgentIds)
       const payload: Request.SetGatewayMasterIds = {
-        id: gatewayId.value,
-        disable_master_ids: form.disable_agent_ids,
-        enable_master_ids: form.enable_agent_ids
+        id: gatewayId.value
       }
-      tasks.push(setGatewayMasterIds(payload))
+      if (appMode === ENV_MODE_ENUM.ADMIN) {
+        payload.disable_master_ids = form.disable_agent_ids
+        payload.enable_master_ids = form.enable_agent_ids
+        tasks.push(setGatewayMasterIds(payload))
+      }
+      if (appMode === ENV_MODE_ENUM.GENERAL_AGENT) {
+        payload.disable_agent_ids = form.disable_agent_ids
+        payload.enable_agent_ids = form.enable_agent_ids
+        tasks.push(setGatewayAgentIds(payload))
+      }
     }
 
     if (form.remark !== form.editRemark) {
@@ -312,10 +321,15 @@
         form.currency = tableData.value.currency
         form.remark = tableData.value.remark
         form.editRemark = tableData.value.remark
-        form.master_count = tableData.value.master_ids.length
         // TODO: 可能需要判斷環境
-        form.originAgentIds = tableData.value.master_ids
-        form.resultAgentIds = [...tableData.value.master_ids]
+        if (appMode === ENV_MODE_ENUM.ADMIN) {
+          form.originAgentIds = tableData.value.master_ids
+          form.resultAgentIds = [...tableData.value.master_ids]
+        }
+        if (appMode === ENV_MODE_ENUM.GENERAL_AGENT) {
+          form.originAgentIds = tableData.value.agent_ids
+          form.resultAgentIds = [...tableData.value.agent_ids]
+        }
 
         if (results[1]) {
           const { code, data } = results[1]

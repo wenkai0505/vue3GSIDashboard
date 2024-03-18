@@ -33,7 +33,8 @@
               </q-td>
               <q-td key="master_count" :props="props">
                 <q-btn color="main-color" @click="onDialogOpen(props.row)">
-                  {{ props.row.master_count }}
+                  <span v-if="appMode === ENV_MODE_ENUM.ADMIN">{{ props.row.master_count }}</span>
+                  <span v-if="appMode === ENV_MODE_ENUM.GENERAL_AGENT">{{ props.row.agent_count }}</span>
                 </q-btn>
               </q-td>
               <q-td key="enable" :props="props">
@@ -148,71 +149,86 @@
     return baseConfig
   })
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "id",
-      label: "NO.",
-      field: "id",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "name",
-      label: t("table_header.payer_name"),
-      field: "name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "type",
-      label: t("table_header.fund_method"),
-      field: "type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "currency",
-      label: t("table_header.currency"),
-      field: "currency",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "service",
-      label: t("table_header.services"),
-      field: "service",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "master_count",
-      label: t("table_header.activate_master_agent"),
-      field: "master_count",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "enable",
-      label: t("table_header.active_disabled"),
-      field: "enable",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.action"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "remark",
-      label: t("table_header.remark"),
-      field: "remark",
-      sortable: false,
-      align: "center"
+  const tableHeaderAgentTitle = computed(() => {
+    if (appMode === ENV_MODE_ENUM.ADMIN) {
+      return t("table_header.activate_master_agent")
     }
-  ])
+    if (appMode === ENV_MODE_ENUM.GENERAL_AGENT) {
+      return t("common.open_proxy")
+    }
+    return ""
+  })
+
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const column: QTableProps["columns"] = [
+      {
+        name: "id",
+        label: "NO.",
+        field: "id",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "name",
+        label: t("table_header.payer_name"),
+        field: "name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "type",
+        label: t("table_header.fund_method"),
+        field: "type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "currency",
+        label: t("table_header.currency"),
+        field: "currency",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "service",
+        label: t("table_header.services"),
+        field: "service",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "master_count",
+        label: tableHeaderAgentTitle.value,
+        field: "master_count",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "enable",
+        label: t("table_header.active_disabled"),
+        field: "enable",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.action"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+    if (appMode === ENV_MODE_ENUM.ADMIN) {
+      column.push({
+        name: "remark",
+        label: t("table_header.remark"),
+        field: "remark",
+        sortable: false,
+        align: "center"
+      })
+    }
+    return column
+  })
 
   const agentTableColumn = computed<QTableProps["columns"]>(() => [
     {
@@ -319,7 +335,10 @@
   }
 
   const onDialogOpen = async (item: Response.GatewayItem) => {
-    if (item.master_count <= 0) {
+    if (appMode === ENV_MODE_ENUM.ADMIN && item.master_count <= 0) {
+      return
+    }
+    if (appMode === ENV_MODE_ENUM.GENERAL_AGENT && item.agent_count <= 0) {
       return
     }
     $q.loading.show()
@@ -328,8 +347,15 @@
     }
     const { code, data } = await getGatewayDetail(payload)
     if (code === 0) {
-      const { master_ids } = data
-      showAgentList.value = agentList.value.filter((e) => master_ids.includes(e.id as number))
+      const { master_ids, agent_ids } = data
+      let ids: number[] = []
+      if (appMode === ENV_MODE_ENUM.ADMIN) {
+        ids = master_ids
+      }
+      if (appMode === ENV_MODE_ENUM.GENERAL_AGENT) {
+        ids = agent_ids
+      }
+      showAgentList.value = agentList.value.filter((e) => ids.includes(e.id as number))
       showAgentList.value.length > 0 && openGatewayAgentDialog(item)
     }
     $q.loading.hide()

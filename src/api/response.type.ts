@@ -877,12 +877,14 @@ export type GatewayItem = {
   currency: number
   remark: string
   master_count: number
+  agent_count: number
 }
 
 export type GetGatewayList = GatewayItem[]
 
 export type GatewatItemDetail = GatewayItem & {
   master_ids: number[]
+  agent_ids: number[]
 }
 
 export type cashFlowItem = {
