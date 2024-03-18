@@ -14,6 +14,15 @@ import {
   MONITORING_CYCLE
 } from "@/utils/constants"
 
+export type BaseList<T> = {
+  list: T
+  pagination?: {
+    size: number
+    offset: number
+    total: number
+  }
+}
+
 export type BaseResponse<T> = {
   code: number
   msg: string

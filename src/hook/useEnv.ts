@@ -59,9 +59,10 @@ export function useEnv() {
   }
   const envData = () => getModeEnv()
   // const version = () => process.env.VUE_APP_SITE_VERSION
-
+  const appMode = getModeEnv().VITE_APP_MODE
   return {
-    envData
+    envData,
+    appMode
     // isMode,
     // version
   }

@@ -7,7 +7,7 @@
       `"
     >
       <!-- 關閉按鈕 -->
-      <q-card-section v-if="props.showCloseBtn" class="row justify-end q-pb-none">
+      <q-card-section v-if="props.configs.showDialogCloseBtn" class="row justify-end q-pb-none">
         <q-icon size="md" name="close" color="grey" @click="onCancel" class="cursor-pointer" />
       </q-card-section>
 
@@ -16,8 +16,16 @@
         <slot name="label" />
       </q-card-section>
 
-      <q-card-section v-else-if="configs.dialogLabelI18nKey">
+      <q-card-section v-else-if="configs.dialogLabelI18nKey" class="row justify-between">
         <div class="text-h6">{{ $t(configs.dialogLabelI18nKey) }}</div>
+        <q-icon
+          v-if="props.configs.showLabelCloseBtn"
+          size="md"
+          name="close"
+          color="grey"
+          @click="onCancel"
+          class="cursor-pointer"
+        />
       </q-card-section>
 
       <q-separator v-if="props.configs.type !== DialogType.CONFIRM" />

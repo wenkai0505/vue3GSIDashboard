@@ -458,15 +458,23 @@ export type GetGatewayList = BaseRequest & {
   master_id?: number
   // select
   service?: number
+  adminAgentAccount?: number
 }
 
 export type GetGatewayDetail = {
   id: number
 }
 
-export type SetGetewayStstus = {
+export type SetGatewayInfo = {
   id: number
-  enable: boolean
+  enable?: boolean
+  remark?: string
+}
+
+export type SetGatewayMasterIds = {
+  id: number
+  disable_master_ids: number[]
+  enable_master_ids: number[]
 }
 
 export type cashFlowItem = {

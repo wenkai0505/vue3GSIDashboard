@@ -68,7 +68,6 @@ instance.interceptors.request.use(
 
 instance.interceptors.response.use(
   (response) => {
-    console.log("response")
     switch (response.data.code) {
       case "400":
       case "401":

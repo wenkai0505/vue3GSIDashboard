@@ -32,7 +32,7 @@
                 <!-- {{ t(SERVICE_TYPE.I18nKeys[props.row.service]) }} -->
               </q-td>
               <q-td key="master_count" :props="props">
-                <q-btn color="main-color" @click="onDelete(props.row)">
+                <q-btn color="main-color" @click="onDialogOpen(props.row)">
                   {{ props.row.master_count }}
                 </q-btn>
               </q-td>
@@ -62,14 +62,19 @@
     </query>
   </div>
   <!-- 彈窗 -->
-  <dialog-comp v-model="singleCashFlowDialog" :configs="dialogConfigs.list" :loading="singleCashFlowLoading">
+  <dialog-comp
+    v-model="gatewayAgentDialog"
+    :configs="dialogConfigs.list"
+    :loading="gatewayAgentLoading"
+    @hide="onDialogClose"
+  >
     <template #mainContent>
       <q-table
         square
         hide-pagination
         :rows-per-page-options="[0]"
-        :rows="singleCashTableData"
-        :columns="singleCashTableColumn"
+        :rows="showAgentList"
+        :columns="agentTableColumn"
         row-key="id"
         table-header-class="bg-success"
       >
@@ -79,17 +84,14 @@
             <q-td key="id" :props="props">
               {{ props.row.id }}
             </q-td>
-            <q-td key="agent_id" :props="props">
-              {{ props.row.agent_id }}
+            <q-td key="agent_code" :props="props">
+              {{ props.row.agent_code }}
             </q-td>
-            <q-td key="agent_account" :props="props">
-              {{ props.row.agent_account }}
+            <q-td key="title" :props="props">
+              {{ props.row.title }}
             </q-td>
-            <q-td key="agent_name" :props="props">
-              {{ props.row.agent_name }}
-            </q-td>
-            <q-td key="contact_person" :props="props">
-              {{ props.row.contact_person }}
+            <q-td key="contact" :props="props">
+              {{ props.row.contact }}
             </q-td>
           </q-tr>
         </template>
@@ -104,36 +106,46 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed } from "vue"
+  import { reactive, computed, onMounted, ref } from "vue"
   import { QTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
   import { useI18n } from "vue-i18n"
+  import { useEnv, ENV_MODE_ENUM } from "@/hook/useEnv"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  import { getCashFlowList, getSingleCashFlowList } from "@/api/cashFlow"
-  import { getGetewayList, setGetewayStstus } from "@/api/paymentGateway"
+  import { getAdminAgentList, getGeneralAgentList } from "@/api/common"
+  import { getGatewayList, setGatewayInfo, getGatewayDetail } from "@/api/paymentGateway"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { FUND_METHOD_TYPE, SERVICE_TYPE, CURRENCY_TYPE } from "@/utils/constants"
-  import type { singleCashFlowItem } from "@/api/response.type"
 
   const router = useRouter()
   const { t } = useI18n()
   const $q = useQuasar()
+  const { appMode } = useEnv()
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    usePayerName: true,
-    useFundMethod: true,
-    useCurrency: true,
-    useService: true,
-    useAgentAccount: true,
-    useEnableStatus: true
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true,
+      usePayerName: true,
+      useFundMethod: true,
+      useCurrency: true,
+      useService: true,
+      useEnableStatus: true
+    }
+    if (appMode === ENV_MODE_ENUM.ADMIN) {
+      baseConfig.useAdminAgentAccount = true
+    }
+    if (appMode === ENV_MODE_ENUM.GENERAL_AGENT) {
+      baseConfig.useAgentAccount = true
+    }
+
+    return baseConfig
   })
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
@@ -202,7 +214,7 @@
     }
   ])
 
-  const singleCashTableColumn = computed<QTableProps["columns"]>(() => [
+  const agentTableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "id",
       label: t("table_header.id"),
@@ -211,39 +223,48 @@
       align: "center"
     },
     {
-      name: "agent_id",
+      name: "agent_code",
       label: t("table_header.master_agent_ID"),
-      field: "agent_id",
+      field: "agent_code",
       sortable: false,
       align: "center"
     },
     {
-      name: "agent_account",
-      label: t("table_header.master_agent_account"),
-      field: "agent_account",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "agent_name",
+      name: "title",
       label: t("table_header.master_agent_name"),
-      field: "agent_name",
+      field: "title",
       sortable: false,
       align: "center"
     },
     {
-      name: "contact_person",
+      name: "contact",
       label: t("common.contact_person"),
-      field: "contact_person",
+      field: "contact",
       sortable: false,
       align: "center"
     }
   ])
 
-  let { search, tableData, totalSize } = useSearch(getGetewayList)
+  const agentList = ref<Response.GetAdminAgentList>([])
+  const showAgentList = ref<Response.GetAdminAgentList>([])
+
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    list: {
+      // dialogLabelI18nKey: "common.open_proxy", //代理
+      dialogLabelI18nKey: "table_header.activate_master_agent",
+      showLabelCloseBtn: true,
+      type: DialogType.VIEW
+    }
+  })
+
+  const { dialog: gatewayAgentDialog, openDialog: openGatewayAgentDialog, loading: gatewayAgentLoading } = useDialog()
+
+  let { search, tableData, totalSize } = useSearch(getGatewayList)
 
   let catchQueryForm: Request.GetGatewayList
-  async function onSubmit(queryForm: Request.GetGatewayList) {
+  const onSubmit = async (queryForm: Request.GetGatewayList) => {
     catchQueryForm = queryForm
     await search(queryForm)
   }
@@ -263,12 +284,12 @@
   }
 
   const updateGatewayStatus = async (enable: boolean, id: number) => {
-    const payload: Request.SetGetewayStstus = {
+    const payload: Request.SetGatewayInfo = {
       id,
       enable
     }
     $q.loading.show()
-    const { code, msg } = await setGetewayStstus(payload)
+    const { code, msg } = await setGatewayInfo(payload)
     if (code === 0) {
       $q.notify({
         color: "green",
@@ -297,29 +318,38 @@
     })
   }
 
-  // TODO: dialog and wait winnie agent list
-  const dialogData = reactive({
-    list: {} as singleCashFlowItem
-  })
-  const dialogConfigs = reactive<{
-    [key: string]: IDialogConfig
-  }>({
-    list: {
-      dialogLabelI18nKey: "common.open_proxy",
-      type: DialogType.EDIT,
-      useActions: true
+  const onDialogOpen = async (item: Response.GatewayItem) => {
+    if (item.master_count <= 0) {
+      return
+    }
+    $q.loading.show()
+    const payload: Request.GetGatewayDetail = {
+      id: item.id
+    }
+    const { code, data } = await getGatewayDetail(payload)
+    if (code === 0) {
+      const { master_ids } = data
+      showAgentList.value = agentList.value.filter((e) => master_ids.includes(e.id as number))
+      showAgentList.value.length > 0 && openGatewayAgentDialog(item)
+    }
+    $q.loading.hide()
+  }
+
+  const onDialogClose = () => {
+    showAgentList.value = []
+  }
+
+  const getAgentList = async () => {
+    const getListApi = appMode === ENV_MODE_ENUM.ADMIN ? getAdminAgentList : getGeneralAgentList
+    const { code, data } = await getListApi()
+    if (code === 0) {
+      agentList.value = data.list
+    }
+  }
+
+  onMounted(() => {
+    if (appMode !== ENV_MODE_ENUM.AGENT) {
+      getAgentList()
     }
   })
-  let { search: singleCashListSearch, tableData: singleCashTableData } = useSearch(getSingleCashFlowList)
-
-  const {
-    dialog: singleCashFlowDialog,
-    openDialog: openSingleCashFlowDialog,
-    loading: singleCashFlowLoading
-  } = useDialog()
-
-  function onDelete(item) {
-    openSingleCashFlowDialog(item)
-    Promise.all([singleCashListSearch({ id: parseInt(item.id) })])
-  }
 </script>

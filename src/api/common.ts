@@ -15,15 +15,16 @@ export const getAdminAccountPermission = (params: Request.GetAdminAccountPermiss
 
 // admin
 export const getAdminAgentList = () =>
-  get<Response.GetAdminAgentList>("/master/list", undefined, {
+  get<Response.BaseList<Response.GetAdminAgentList>>("/master/list", undefined, {
     name: "getAdminAgentList"
   })
 
 // generalAgent
 export const getGeneralAgentList = () =>
-  get<Response.GetGeneralAgentList>("/agent/list", undefined, {
+  get<Response.BaseList<Response.GetGeneralAgentList>>("/agent/list", undefined, {
     name: "getGeneralAgentList"
   })
+
 export const getPaymentTypeList = () =>
   get<Response.GetPaymentTypeList>("payment/type", undefined, {
     name: "getPaymentTypeList"
