@@ -14,6 +14,7 @@
             map-options
             color="primary"
             style="min-width: 4.6875rem"
+            :option-label="(item) => (item && item.label ? $t(`currency.${item.label}`) : item.value)"
           />
         </div>
       </q-card-section>
@@ -136,7 +137,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, computed, onMounted, onBeforeUnmount } from "vue"
+  import { ref, reactive, computed, onMounted, onBeforeUnmount, watch, watchEffect } from "vue"
   import * as echarts from "echarts/core"
   import { BarChart, LineChart } from "echarts/charts"
   import {
@@ -155,10 +156,11 @@
   import Product from "@/components/dashboard/Product.vue"
   import StatisticsBoard from "@/components/dashboard/StatisticsBoard.vue"
   import { useQueryStore } from "@/stores"
+  import { getCurrencyList, getDashboard } from "@/api/common"
   import { STATISTICS } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useImage } from "@/hook/useImage"
-  import { useRouter } from "vue-router"
+  import { useRoute, useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
 
   const { moneyFormat } = useCommon()
@@ -367,80 +369,139 @@
 
   const store = useQueryStore()
 
-  const statisticsCurrency = ref("")
+  const statisticsCurrency = ref<number>(0)
   let dropdownData = reactive<{
     currencyList: {
       label: string
-      value: string
+      value: number
     }[]
   }>({
     currencyList: []
   })
 
+  async function search() {
+    if (!statisticsCurrency.value) {
+      return
+    }
+    const { code, data } = await getDashboard({
+      currency_id: statisticsCurrency.value,
+      range: 30
+    })
+
+    if (code !== 0) {
+      chartData.list.length = 0
+      return
+    }
+
+    console.log(data)
+    chartData.list = data.chart.map((item) => ({
+      date: item.date,
+      betting: parseInt(item.bet_amount),
+      winloss: parseInt(item.profit),
+      trend: parseInt(item.profit_rate)
+    }))
+
+    resetChartOptions()
+    genDataToChartOptions()
+    chart && chart.setOption(chartOptions)
+    window.addEventListener("resize", resizeHandler)
+  }
+
+  watch(
+    () => statisticsCurrency.value,
+    (newValue) => {
+      if (!newValue) {
+        return
+      }
+
+      const location = {
+        query: Object.assign({}, null, {
+          currency_id: newValue
+        })
+      }
+
+      router.push(location).then(async () => {
+        search()
+      })
+    }
+  )
+
   onMounted(async () => {
     chart = echarts.init(chartRef.value)
 
     // call api 取得圖表資料
-    chartData.list = [
-      {
-        date: "2023-08-01",
-        betting: 13111111,
-        winloss: 7111111,
-        trend: 2
-      },
-      {
-        date: "2023-09-01",
-        betting: 16112095,
-        winloss: 8125499,
-        trend: 2.2
-      },
-      {
-        date: "2023-10-01",
-        betting: 14298572,
-        winloss: 6102957,
-        trend: 3.3
-      },
-      {
-        date: "2023-11-01",
-        betting: 20178511,
-        winloss: 11001258,
-        trend: 4.5
-      },
-      {
-        date: "2023-12-01",
-        betting: 20154829,
-        winloss: 11560982,
-        trend: 6.3
-      },
-      {
-        date: "2024-01-01",
-        betting: 23098127,
-        winloss: 13578923,
-        trend: 10.2
-      },
-      {
-        date: "2024-02-01",
-        betting: 25185029,
-        winloss: 16098247,
-        trend: 20.3
-      }
-    ]
+    const { data: currencyData } = await getCurrencyList()
 
-    resetChartOptions()
-    genDataToChartOptions()
-    chart.setOption(chartOptions)
+    if (!currencyData || !Object.keys(currencyData).length) {
+      return
+    }
 
-    window.addEventListener("resize", resizeHandler)
-
-    await store.getCurrencyList()
-    store.currencyList.forEach((currency) => {
+    Object.keys(currencyData).forEach((item) => {
       dropdownData.currencyList.push({
-        label: currency,
-        value: currency
+        label: item,
+        value: currencyData[item]
       })
     })
 
-    statisticsCurrency.value = dropdownData.currencyList[0].value
+    if (dropdownData.currencyList && dropdownData.currencyList.length) {
+      let { currency_id } = route.query
+      if (currency_id && dropdownData.currencyList.some((item) => item.value === parseInt(currency_id as string))) {
+        statisticsCurrency.value = parseInt(currency_id as string)
+      } else {
+        statisticsCurrency.value = dropdownData.currencyList[0].value
+      }
+    }
+
+    // chartData.list = [
+    //   {
+    //     date: "2023-08-01",
+    //     betting: 13111111,
+    //     winloss: 7111111,
+    //     trend: 2
+    //   },
+    //   {
+    //     date: "2023-09-01",
+    //     betting: 16112095,
+    //     winloss: 8125499,
+    //     trend: 2.2
+    //   },
+    //   {
+    //     date: "2023-10-01",
+    //     betting: 14298572,
+    //     winloss: 6102957,
+    //     trend: 3.3
+    //   },
+    //   {
+    //     date: "2023-11-01",
+    //     betting: 20178511,
+    //     winloss: 11001258,
+    //     trend: 4.5
+    //   },
+    //   {
+    //     date: "2023-12-01",
+    //     betting: 20154829,
+    //     winloss: 11560982,
+    //     trend: 6.3
+    //   },
+    //   {
+    //     date: "2024-01-01",
+    //     betting: 23098127,
+    //     winloss: 13578923,
+    //     trend: 10.2
+    //   },
+    //   {
+    //     date: "2024-02-01",
+    //     betting: 25185029,
+    //     winloss: 16098247,
+    //     trend: 20.3
+    //   }
+    // ]
+
+    // resetChartOptions()
+    // genDataToChartOptions()
+    // chart.setOption(chartOptions)
+
+    // window.addEventListener("resize", resizeHandler)
   })
 
   onBeforeUnmount(() => {
@@ -870,6 +931,7 @@
     }
   })
 
+  const route = useRoute()
   const router = useRouter()
 
   function onDetails(type: RankEnum) {
