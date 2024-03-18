@@ -414,6 +414,9 @@ export type GetBetRecordList = BaseRequest & {
 export type GetUserReportList = BaseRequest & {
   id: number
   date: number
+  agentAccount: number
+  start: number
+  end: number
   online_count: string
   register_count: string
   login_count: string

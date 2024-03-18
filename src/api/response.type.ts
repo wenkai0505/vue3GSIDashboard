@@ -758,7 +758,7 @@ export type accountFlowItem = {
 
 export type GetAccountFlowList = accountFlowItem[]
 
-export type userReportItem = {
+export type userReportItemDetail = {
   id: number
   date: number
   online_count: string
@@ -770,7 +770,34 @@ export type userReportItem = {
   h5_login_count: string
 }
 
-export type GetUserReportList = userReportItem[]
+export type GetUserReportItem = {
+  list: userReportItemDetail[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+  summary: {
+    page: {
+      view_count: string
+      register_count: string
+      login_count: string
+      pc_login_count: string
+      android_login_count: string
+      ios_login_count: string
+      h5_login_count: string
+    }
+    total: {
+      view_count: string
+      register_count: string
+      login_count: string
+      pc_login_count: string
+      android_login_count: string
+      ios_login_count: string
+      h5_login_count: string
+    }
+  }
+}
 
 export type dayReportItem = {
   id: number

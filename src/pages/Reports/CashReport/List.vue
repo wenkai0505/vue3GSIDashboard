@@ -38,7 +38,13 @@
 
           <!-- 本頁總計/搜尋結果總計 -->
           <template #bottom-row="props">
-            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+            <table-total-comp
+              v-if="tableData.length"
+              :columns="props.cols"
+              :table-data="tableData"
+              :total-data="tableTotal"
+              :sub-total-data="tableSubTotal"
+            />
           </template>
         </q-table>
       </template>
@@ -86,7 +92,7 @@
     }
     return baseConfig
   })
-  const { search, tableData, totalSize, tableTotal } = useSearch(getCashReportList)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getCashReportList)
 
   const { genTimeFormat, moneyFormat } = useCommon()
 
@@ -116,6 +122,7 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
+      subTotalColumn: "deposit",
       totalColumn: "deposit"
     },
     {
@@ -125,6 +132,7 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
+      subTotalColumn: "withdraw",
       totalColumn: "withdraw"
     },
     {
@@ -134,6 +142,7 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
+      subTotalColumn: "profit",
       totalColumn: "profit"
     }
   ])

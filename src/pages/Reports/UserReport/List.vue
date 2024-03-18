@@ -1,0 +1,215 @@
+<template>
+  <div class="q-pa-md">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          table-header-class="bg-success"
+          row-key="id"
+        >
+          <template #body="props">
+            <q-tr>
+              <q-td key="date" :props="props" class="text-blue cursor-pointer" @click="goDetail(props.row)">
+                {{ genTimeFormat(props.row.date) }}
+              </q-td>
+              <q-td key="view_count" :props="props">
+                {{ props.row.view_count }}
+              </q-td>
+              <q-td key="register_count" :props="props">
+                {{ props.row.register_count }}
+              </q-td>
+              <q-td key="login_count" :props="props">
+                {{ props.row.login_count }}
+              </q-td>
+              <q-td key="pc_login_count" :props="props">
+                {{ props.row.pc_login_count }}
+              </q-td>
+              <q-td key="android_login_count" :props="props">
+                {{ props.row.android_login_count }}
+              </q-td>
+              <q-td key="ios_login_count" :props="props">
+                {{ props.row.ios_login_count }}
+              </q-td>
+              <q-td key="h5_login_count" :props="props">
+                {{ props.row.h5_login_count }}
+              </q-td>
+            </q-tr>
+          </template>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+
+          <!-- 本頁總計/搜尋結果總計 -->
+          <template #bottom-row="props">
+            <table-total-comp
+              v-if="tableData.length"
+              :columns="props.cols"
+              :table-data="tableData"
+              :sub-total-data="tableSubTotal"
+              :total-data="tableTotal"
+            />
+          </template>
+        </q-table>
+      </template>
+    </query>
+  </div>
+</template>
+
+<script lang="ts" setup>
+  import { QTableProps } from "quasar"
+  import { computed, reactive } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRouter } from "vue-router"
+  import { getUserReportList, getUserReportExport } from "@/api/report"
+  import type { GetUserReportList } from "@/api/request.type"
+  import type { userReportItemDetail } from "@/api/response.type"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import tableTotalComp from "@/components/tableTotal/Index.vue"
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { useQueryStore } from "@/stores"
+  import { useEnv } from "src/hook/useEnv"
+  const { envData } = useEnv()
+  const appMode = envData().VITE_APP_MODE
+  const { t } = useI18n()
+  const router = useRouter()
+
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true,
+      useDatePicker: true,
+      useExport: true
+    }
+    // 區分環境
+    if (appMode === "generalAgent") {
+      baseConfig.useAgentAccount = true
+    }
+    if (appMode === "admin") {
+      baseConfig.useAdminAgentAccount = true
+    }
+    return baseConfig
+  })
+
+  let { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getUserReportList)
+
+  const { genTimeFormat } = useCommon()
+
+  async function onSubmit(queryForm: GetUserReportList) {
+    await search(queryForm)
+  }
+
+  const tableColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "date",
+      label: t("table_header.date"),
+      field: "date",
+      sortable: false,
+      useSubTotalColumn: false,
+      align: "center"
+    },
+    {
+      name: "view_count",
+      label: t("table_header.browse_quantity"),
+      field: "view_count",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "view_count",
+      totalColumn: "view_count"
+    },
+    {
+      name: "register_count",
+      label: t("table_header.register_quantity"),
+      field: "register_count",
+      sortable: false,
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "register_count",
+      totalColumn: "register_count"
+    },
+    {
+      name: "login_count",
+      label: t("table_header.login_quantity"),
+      field: "login_count",
+      sortable: false,
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "login_count",
+      totalColumn: "login_count"
+    },
+    {
+      name: "pc_login_count",
+      label: t("table_header.pc_login"),
+      field: "pc_login_count",
+      sortable: false,
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "pc_login_count",
+      totalColumn: "pc_login_count"
+    },
+    {
+      name: "android_login_count",
+      label: t("table_header.android_login"),
+      field: "android_login_count",
+      sortable: false,
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "android_login_count",
+      totalColumn: "android_login_count"
+    },
+    {
+      name: "ios_login_count",
+      label: t("table_header.ios_login"),
+      field: "ios_login_count",
+      sortable: false,
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "ios_login_count",
+      totalColumn: "ios_login_count"
+    },
+    {
+      name: "h5_login_count",
+      label: t("table_header.h5_login"),
+      field: "h5_login_count",
+      sortable: false,
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "h5_login_count",
+      totalColumn: "h5_login_count"
+    }
+  ])
+
+  const goDetail = async (item: userReportItemDetail) => {
+    router.push({
+      name: "UserReportDetail",
+      params: {
+        date: item.date
+      }
+    })
+  }
+
+  // 匯出
+  const onExport = async (params: GetUserReportList) => {
+    try {
+      const response = await getUserReportExport(params)
+
+      const blob = await new Blob([response as any], { type: "application/octet-stream" })
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement("a")
+      link.href = url
+      link.download = "export_cash_report.xlsx"
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } catch (error) {
+      console.error(error)
+    }
+  }
+</script>

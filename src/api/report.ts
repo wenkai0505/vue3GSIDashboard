@@ -171,8 +171,6 @@ export const getAgentCashReportAgentMemberDetail = async (params: Request.GetCas
       }
     }
   }
-  console.log(fakeRes, "fakeRes")
-
   return fakeRes
 }
 
@@ -940,68 +938,66 @@ export const getAgentBetReportList = async (params: Request.GetAgentBetReportLis
   return await fakeRes
 }
 
+// UserReport Level One
 export const getUserReportList = async (params: Request.GetUserReportList) => {
-  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { genTimeFormat } = useCommon()
 
-  let fakeList: Response.GetUserReportList = [
-    {
-      id: 10,
-      date: 1693495184381,
-      online_count: "252",
-      register_count: "685",
-      login_count: "300",
-      pc_login_count: "300",
-      android_login_count: "300",
-      ios_login_count: "300",
-      h5_login_count: "300"
-    },
-    {
-      id: 11,
-      date: 1693445184381,
-      online_count: "420",
-      register_count: "685",
-      login_count: "200",
-      pc_login_count: "220",
-      android_login_count: "300",
-      ios_login_count: "230",
-      h5_login_count: "300"
-    },
-    {
-      id: 12,
-      date: 1642495184381,
-      online_count: "320",
-      register_count: "685",
-      login_count: "410",
-      pc_login_count: "300",
-      android_login_count: "300",
-      ios_login_count: "300",
-      h5_login_count: "300"
-    }
-  ]
+  const payload = {
+    agent_id: params.agentAccount,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
+  }
 
-  const fakeRes: Response.BaseResponse<Response.GetUserReportList> = {
+  const res = await get<Response.GetUserReportItem>("/traffic/report/list", payload, {
+    name: "getUserReportList"
+  })
+
+  const fakeRes: Response.BaseResponse<Response.GetUserReportItem> = {
     code: 0,
     msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    },
-    total: {
-      total_deposit: total_deposit,
-      total_withdrawal_amount: total_withdrawal_amount,
-      total_entry_exit: total_entry_exit
+    data: {
+      list: res.data.list,
+      pagination: res.data.pagination,
+      sub_total: {
+        view_count: res.data.summary.page.view_count,
+        register_count: res.data.summary.page.register_count,
+        login_count: res.data.summary.page.login_count,
+        pc_login_count: res.data.summary.page.pc_login_count,
+        android_login_count: res.data.summary.page.android_login_count,
+        ios_login_count: res.data.summary.page.ios_login_count,
+        h5_login_count: res.data.summary.page.h5_login_count
+      },
+      total: {
+        view_count: res.data.summary.total.view_count,
+        register_count: res.data.summary.total.register_count,
+        login_count: res.data.summary.total.login_count,
+        pc_login_count: res.data.summary.total.pc_login_count,
+        android_login_count: res.data.summary.total.android_login_count,
+        ios_login_count: res.data.summary.total.ios_login_count,
+        h5_login_count: res.data.summary.total.h5_login_count
+      }
     }
   }
 
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
+  return fakeRes
+}
 
-  fakeRes.pagination!.total = fakeList.length
+// UserReport Level One Report Export
+export const getUserReportExport = async (params: Request.GetUserReportList) => {
+  const { genTimeFormat } = useCommon()
 
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  const payload = {
+    agent_id: params.agentAccount,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd")
+  }
+  const response = await get<any>("/traffic/report/list/export", payload, {
+    name: "getUserReportExport",
+    responseType: "blob"
+  })
+  return response
 }
 
 export const getDayReportList = async (params: Request.GetDayReportList) => {
