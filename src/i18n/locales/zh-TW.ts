@@ -71,7 +71,10 @@ export default {
     "edit_member_account": "編輯會員帳號",
     "member_info": "會員訊息",
     "account_info": "帳號訊息",
+    "edit_permission": "編輯權限",
+    "copy_permission": "複製權限",
     "edit_account": "編輯帳號",
+    "copy_account": "複製帳號",
     "add_permission_level": "新增權限等級",
     "change_password": "修改密碼",
     "bind_authenticator": "綁定authenticator",
@@ -943,7 +946,10 @@ export default {
     "form_validate_error_tip": "請正確填寫欄位",
     "please_select_member_account": "請選擇會員帳號",
     "the_amount_greater_than_0": "金額需大於0",
-    "please_check_permissions": "請勾選權限"
+    "please_check_permissions": "請勾選權限",
+    "enter_account_four_characters_error": "帳號請輸入四個字以上 ",
+    "enter_account_forbidden_error": "禁止輸入( ) / ' * #等特殊字元",
+    "enter_name_four_characters_error": "名稱請輸入四個字以上 "
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

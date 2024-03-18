@@ -44,19 +44,19 @@
             v-model="form.enabled"
             toggle-color="main-color"
             :options="[
-              { label: $t('common.enable'), value: true },
-              { label: $t('common.disable'), value: false }
+              { label: $t('common.enable'), value: false },
+              { label: $t('common.disable'), value: true }
             ]"
           />
         </div>
         <div class="col-4 column items-start">
           <div class="text-left q-pl-sm q-pb-sm">{{ $t("query_params.account_status") }}</div>
           <q-btn-toggle
-            v-model="form.status"
+            v-model="form.is_ban"
             toggle-color="main-color"
             :options="[
-              { label: $t('common.un_frozen'), value: 0 },
-              { label: $t('common.frozen'), value: 1 }
+              { label: $t('common.un_frozen'), value: false },
+              { label: $t('common.frozen'), value: true }
             ]"
           />
         </div>
@@ -66,8 +66,8 @@
             v-model="form.verify_binding"
             toggle-color="main-color"
             :options="[
-              { label: $t('common.binding'), value: 1 },
-              { label: $t('common.unbind'), value: 0 }
+              { label: $t('common.binding'), value: true },
+              { label: $t('common.unbind'), value: false }
             ]"
           />
         </div>
@@ -94,13 +94,13 @@
   const form = reactive<AddAdminAccount>({
     account: "",
     password: "",
-    enabled: true,
-    status: 0,
+    enabled: false,
+    is_ban: false,
     name: "",
     phone: "",
     email: "",
     remark: "",
-    verify_binding: 0,
+    verify_binding: false,
     role_id: 0
   })
   function errorMsg(msg: string) {
@@ -117,8 +117,16 @@
 
   function onSubmit() {
     // 檢查欄位規則，不符合則return掉
+    // 检查是否包含禁止输入的特殊字符
+    const forbiddenChars = /^[a-zA-Z0-9]+$/
     if (form.account === "") {
       errorMsg("common.please_enter_account")
+      return
+    } else if (form.account.length < 4) {
+      errorMsg("error_msg.enter_account_four_characters_error")
+      return
+    } else if (!forbiddenChars.test(form.account)) {
+      errorMsg("error_msg.enter_account_forbidden_error")
       return
     } else if (form.password === "") {
       errorMsg("common.please_enter_password")

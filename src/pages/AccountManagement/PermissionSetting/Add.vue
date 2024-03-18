@@ -7,7 +7,7 @@ perrmissiosetting
   <q-card class="q-pa-md q-mx-auto addWrapper q-px-lg q-py-md">
     <q-form>
       <q-card-section>
-        <div class="text-h5 text-bold text-dark">{{ $t("step_label.add_account") }}</div>
+        <div class="text-h5 text-bold text-dark">{{ $t("common.add_permission_level") }}</div>
       </q-card-section>
       <q-card-section>
         <q-separator />
@@ -15,7 +15,7 @@ perrmissiosetting
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
           <div class="col-6">
-            <div class="q-pl-sm q-pb-sm">{{ $t("table_header.account") }}</div>
+            <div class="q-pl-sm q-pb-sm">{{ $t("table_header.name") }}</div>
             <q-input v-model="form.name" outlined square :placeholder="$t('common.please_enter_content')" />
           </div>
           <div class="col-6">
@@ -60,7 +60,7 @@ perrmissiosetting
               </div>
             </div>
             <div class="flex-column">
-              <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box">
+              <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.name" class="custom-box">
                 {{ $t("account_management." + menu.name) }}
                 <div class="custom-edit">
                   <q-checkbox
@@ -106,7 +106,7 @@ perrmissiosetting
   import { useI18n } from "vue-i18n"
 
   import { useSearch } from "@/hook/useSearch"
-  import { getAdminAccountPermissionList, AddAdminAccountPermission } from "@/api/adminAccount"
+  import { getAdminAccountPermissionList, addAdminAccountPermission } from "@/api/adminAccount"
 
   import type { adminAccountPermissionItem } from "@/api/response.type"
   const router = useRouter()
@@ -127,6 +127,12 @@ perrmissiosetting
     viewAll: boolean
     exportAll: boolean
     sub_permission: { name: string; actions: any }[]
+  }
+  interface SubPermission {
+    id: number
+    name: string
+    layer: number
+    actions: Record<string, boolean>
   }
   const form = reactive<
     adminAccountPermissionItem & {
@@ -177,7 +183,6 @@ perrmissiosetting
             }
           })
         })
-        console.log(form.parent_permission)
       })
       .catch((e: any) => {
         goBack()
@@ -248,37 +253,35 @@ perrmissiosetting
       sub_permission_id: item.id,
       actions: Object.fromEntries(Object.entries(item.actions).filter(([key, value]) => value === true))
     }))*/
+
     const permission: { sub_permission_id: number; actions: Record<string, boolean> }[] = []
-    form.parent_permission.forEach((item) => {
+    form.parent_permission?.forEach((item) => {
       item.sub_permission.forEach((subPerm) => {
-        const hasTrue = Object.values(subPerm.actions).includes(true)
+        const typedSubPerm = subPerm as SubPermission
+        const hasTrue = Object.values(typedSubPerm.actions).includes(true)
         if (hasTrue) {
           permission.push({
-            sub_permission_id: subPerm.id,
-            actions: subPerm.actions
+            sub_permission_id: typedSubPerm.id,
+            actions: typedSubPerm.actions
           })
         }
       })
     })
     console.log(permission)
 
+    const forbiddenChars = /[^a-zA-Z0-9\u4e00-\u9fa5]/
+
     if (form.name === "") {
-      $q.notify({
-        type: "negative",
-        message: t("common.please_enter_account"),
-        position: "top",
-        timeout: 300
-      })
-      isLoading.value = false
+      errorMsg("common.please_enter_name")
+      return
+    } else if (form.name.length < 4) {
+      errorMsg("error_msg.enter_name_four_characters_error")
+      return
+    } else if (forbiddenChars.test(form.name)) {
+      errorMsg("error_msg.enter_account_forbidden_error")
       return
     } else if (permission.length <= 0) {
-      $q.notify({
-        type: "negative",
-        message: t("error_msg.please_check_permissions"),
-        position: "top",
-        timeout: 300
-      })
-      isLoading.value = false
+      errorMsg("error_msg.please_check_permissions")
       return
     }
 
@@ -288,7 +291,7 @@ perrmissiosetting
       permission: permission
     }
 
-    const res = await AddAdminAccountPermission(sendData)
+    const res = await addAdminAccountPermission(sendData)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -309,6 +312,16 @@ perrmissiosetting
       })
     }
 
+    isLoading.value = false
+  }
+
+  function errorMsg(msg: string) {
+    $q.notify({
+      type: "negative",
+      message: t(msg),
+      position: "top",
+      timeout: 1000
+    })
     isLoading.value = false
   }
 </script>

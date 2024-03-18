@@ -12,6 +12,7 @@ export default [
   "deleteAdminAccountPermission",
   "updateAdminAccountPermissionStatue",
   "getAdminAccountPermissionDetail",
+  "addAdminAccountPermission",
   "getGeneralAgencyManagementList",
   "updateAgencyManagementStatue",
   "updateAgencyManagementSiteOperation",
@@ -30,5 +31,7 @@ export default [
   "getMemberQuotaBalance",
   "getAdminAccount",
   "deleteAdminAccount",
-  "addAdminAdminAccount"
+  "addAdminAccount",
+  "getAccountAdminDetail",
+  "updateAccountAdminDetail"
 ] as string[]

@@ -3,34 +3,27 @@
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-form>
         <q-card-section>
-          <div class="text-h5 text-bold text-dark">{{ $t("common.edit_account") }}</div>
+          <div class="text-h5 text-bold text-dark" v-if="type === 'edit'">{{ $t("common.edit_permission") }}</div>
+          <div class="text-h5 text-bold text-dark" v-else>{{ $t("common.copy_permission") }}</div>
         </q-card-section>
         <q-card-section>
           <q-separator />
         </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div class="text-h6 text-bold">{{ $t("common.account_info") }}</div>
-        </q-card-section>
+
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
             <div class="col-6">
-              <q-input v-model="form.name" outlined readonly stack-label :label="$t('table_header.account')" />
+              <q-input v-model="form.name" outlined stack-label :label="$t('table_header.name')" />
             </div>
             <div class="col-6">
-              <q-input
-                v-model="form.remark"
-                outlined
-                stack-label
-                :loading="spinShow"
-                :label="$t('table_header.remark')"
-              />
+              <q-input v-model="form.remark" outlined stack-label :label="$t('table_header.remark')" />
             </div>
           </div>
         </q-card-section>
 
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
-            <div v-for="(item, index) in form.parent_permission" :key="item.id" class="col-6">
+            <div v-for="(item, index) in form.permission_all" :key="item.id" class="col-6">
               <div class="flex-column-top">
                 <div class="custom-box">
                   <div class="custom-box-label">{{ $t("account_management." + item.name) }}</div>
@@ -108,14 +101,18 @@
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores"
 
-  import { useSearch } from "@/hook/useSearch"
-  import { getAdminAccountPermissionDetail, updateAdminAccountPermissionDetail } from "@/api/adminAccount"
+  import {
+    getAdminAccountPermissionDetail,
+    getAdminAccountPermissionList,
+    updateAdminAccountPermissionDetail,
+    addAdminAccountPermission
+  } from "@/api/adminAccount"
 
   import type { adminAccountPermissionItem } from "@/api/response.type"
   const store = useQueryStore()
   const route = useRoute()
   const router = useRouter()
-
+  const type = route.params.type
   const { t } = useI18n()
 
   interface Permission {
@@ -126,9 +123,18 @@
     exportAll: boolean
     sub_permission: { name: string; actions: any }[]
   }
+  interface Parent_permission {
+    id: number
+    name: string
+    editAll: boolean
+    viewAll: boolean
+    exportAll: boolean
+    parent_permission: { name: string; actions: any }[]
+  }
   const form = reactive<
     adminAccountPermissionItem & {
       parent_permission?: Permission[]
+      permission_all?: Permission[]
     }
   >({
     id: 0,
@@ -136,49 +142,77 @@
     perm_count: 0,
     status: 0,
     remark: "",
-    parent_permission: [] as Permission[]
+    parent_permission: [] as Permission[],
+    permission_all: [] as Permission[]
   })
 
-  function goBack() {
-    router.back()
-  }
-
-  const { search, spinShow, isSuccess, tableData } = useSearch(getAdminAccountPermissionDetail)
-
   onMounted(() => {
-    const id = route.params.id as string
-
-    Promise.all([search({ id: parseInt(id) })])
-      .then(() => {
-        // 查無資料則踢回上一頁
-        if (!isSuccess.value) {
+    const id = parseInt(route.params.id as string)
+    const sendData = { name: "", offset: 0, size: 100 }
+    Promise.all([getAdminAccountPermissionList(sendData), getAdminAccountPermissionDetail({ id })])
+      .then(([listResponse, detailResponse]) => {
+        // 檢查所有權限列表的结果
+        if (listResponse.code !== 0) {
           goBack()
+          return
         }
-        form.name = tableData.value.name
-        form.remark = tableData.value.remark
-        form.parent_permission = tableData.value.parent_permission
-        form.parent_permission?.forEach((parent) => {
+        // 檢查該筆資料的詳細
+        if (detailResponse.code !== 0) {
+          goBack()
+          return
+        }
+        form.permission_all = listResponse.data.parent_permission
+        form.permission_all?.sort((a, b) => a.id - b.id)
+        form.permission_all?.forEach((parent) => {
           parent.editAll = false
           parent.viewAll = false
           parent.exportAll = false
-          /* parent.sub_permission.forEach((menu) => {
-            menu.actions = {
-              edit: menu.actions.edit !== undefined ? menu.actions.edit : false,
-              view: menu.actions.view !== undefined ? menu.actions.view : false,
-              export: menu.actions.export !== undefined ? menu.actions.export : false
+          //預設都改成false 沒有勾選的狀態
+          parent.sub_permission?.forEach((sub) => {
+            if (sub.actions.edit) {
+              sub.actions.edit = false
             }
-          })*/
+            if (sub.actions.view) {
+              sub.actions.view = false
+            }
+            if (sub.actions.export) {
+              sub.actions.export = false
+            }
+          })
+        })
+
+        form.name = detailResponse.data.name
+        form.remark = detailResponse.data.remark
+        form.parent_permission = detailResponse.data.parent_permission
+
+        form.parent_permission.forEach((itemB) => {
+          //permission_all找到當前parent_permission數據匹配的項目
+          const itemA = form.permission_all?.find((a) => a.id === itemB.id)
+
+          if (itemA) {
+            itemB.sub_permission.forEach((subItemB) => {
+              // 在 permission_all的子權限中找到與當前 subItemB 數據子項相匹配的項目  有就讓他打勾
+              const subItemA = itemA.sub_permission.find((sa) => sa.id === subItemB.id)
+              if (subItemA && subItemB.actions.edit) {
+                subItemA.actions.edit = true
+              }
+              if (subItemA && subItemB.actions.view) {
+                subItemA.actions.view = true
+              }
+              if (subItemA && subItemB.actions.export) {
+                subItemA.actions.export = true
+              }
+            })
+          }
         })
       })
-
       .catch((e: any) => {
-        // 取得資料失敗則踢回上一頁
         goBack()
       })
   })
 
   const AllToggle = (id: number, mode: string) => {
-    const parentPermission = form.parent_permission?.find((item) => item.id === id)
+    const parentPermission = form.permission_all?.find((item) => item.id === id)
     if (parentPermission) {
       parentPermission.sub_permission.forEach((menu) => {
         if (mode == "edit") {
@@ -207,7 +241,7 @@
     form,
     (newValue, oldValue) => {
       //如果子checkbox都勾選時 要讓全選變true
-      newValue.parent_permission?.forEach((parent) => {
+      newValue.permission_all?.forEach((parent) => {
         const allEdit = parent.sub_permission.every((menu) => {
           return menu.actions && menu.actions.edit === true
         })
@@ -256,38 +290,87 @@
 
     const id = route.params.id as string
 
-    const permission = form.parent_permission
-      ?.map((item) => {
-        return item.sub_permission.map((subItem) => {
-          return {
-            sub_permission_id: subItem.id,
-            actions: subItem.actions
-          }
-        })
+    const permission: { sub_permission_id: number; actions: Record<string, boolean> }[] = []
+    form.permission_all.forEach((item) => {
+      item.sub_permission.forEach((subPerm) => {
+        const hasTrue = Object.values(subPerm.actions).includes(true)
+        if (hasTrue) {
+          permission.push({
+            sub_permission_id: subPerm.id,
+            actions: subPerm.actions
+          })
+        }
       })
-      .flat()
+    })
+
+    const forbiddenChars = /[^a-zA-Z0-9\u4e00-\u9fa5]/
+
+    if (form.name === "") {
+      errorMsg("common.please_enter_name")
+      return
+    } else if (form.name.length < 4) {
+      errorMsg("error_msg.enter_name_four_characters_error")
+      return
+    } else if (forbiddenChars.test(form.name)) {
+      errorMsg("error_msg.enter_account_forbidden_error")
+      return
+    } else if (permission.length <= 0) {
+      errorMsg("error_msg.please_check_permissions")
+      return
+    }
+
     const sendData = {
       id: parseInt(id),
-      Name: form.name,
-      Remark: form.remark,
+      name: form.name,
+      remark: form.remark,
       permission: permission
     }
 
-    const res = await updateAdminAccountPermissionDetail(sendData)
+    let res
+    if (type === "edit") {
+      res = await updateAdminAccountPermissionDetail(sendData)
+    } else {
+      res = await addAdminAccountPermission(sendData)
+    }
+
     if (res.code === 0) {
-      $q.notify({
-        type: "positive",
-        message: t("message.edit_success"),
-        position: "top",
-        timeout: 300
-      })
+      if (type === "edit") {
+        $q.notify({
+          type: "positive",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 300
+        })
+      } else {
+        $q.notify({
+          type: "positive",
+          message: t("message.add_success"),
+          position: "top",
+          timeout: 300
+        })
+      }
+
       setTimeout(() => {
         router.push({ name: "PermissionSettingList" })
         isLoading.value = false
       }, 500)
+    } else {
+      errorMsg(res.msg)
     }
 
     isLoading.value = false
+  }
+  function errorMsg(msg: string) {
+    $q.notify({
+      type: "negative",
+      message: t(msg),
+      position: "top",
+      timeout: 1000
+    })
+    isLoading.value = false
+  }
+  function goBack() {
+    router.back()
   }
 </script>
 

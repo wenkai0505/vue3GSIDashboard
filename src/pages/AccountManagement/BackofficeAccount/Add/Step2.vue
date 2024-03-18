@@ -162,8 +162,7 @@
   }
 
   function onSubmit() {
-    emits("step2Submit", form)
-    nextPrevStep(true)
+    emits("step2Submit", form.role_id)
   }
 </script>
 

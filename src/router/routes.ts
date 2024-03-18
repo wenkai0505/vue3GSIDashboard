@@ -94,7 +94,7 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               },
               {
-                path: "Edit/:id",
+                path: "Edit/:id/:type",
                 name: "PermissionSettingListEdit",
                 components: {
                   layout: () => import("layouts/SubPage/Index.vue"),

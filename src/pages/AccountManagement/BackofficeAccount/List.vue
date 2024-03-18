@@ -22,13 +22,13 @@
             <q-tr>
               <!-- NO. -->
               <q-td key="id" :props="props">
-                <q-btn v-if="props.row.is_sub !== false" class="q-mr-xs" @click="onEdit(props.row)">{{
+                <span v-if="props.row.is_sub !== false" class="q-mr-xs" style="cursor: pointer">{{
                   props.row.id
-                }}</q-btn>
+                }}</span>
                 <span v-else>{{ props.row.id }}</span>
               </q-td>
               <!--帳號-->
-              <q-td key="account" :props="props">
+              <q-td key="account" :props="props" @click="onEdit(props.row)">
                 {{ props.row.account }}
               </q-td>
               <!--名稱-->
@@ -49,8 +49,8 @@
               </q-td>
               <!--權限內容-->
               <q-td key="role_id" :props="props">
-                <q-btn class="q-mr-xs btn-purple" outline @click="openPermissionDialog(props.row)">{{
-                  props.row.role_id
+                <q-btn class="q-mr-xs btn-purple" outline @click="openPermissionDialog(props.row.role_id)">{{
+                  getPermissionContent(props.row.role_id)
                 }}</q-btn>
               </q-td>
               <!-- 啟/停用 -->
@@ -78,10 +78,10 @@
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
+                <q-btn flat fab-mini color="blue" v-if="props.row.is_sub !== false" @click="onEdit(props.row)">
                   {{ $t("btn.edit") }}
                 </q-btn>
-                <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
+                <q-btn flat fab-mini color="red" v-if="props.row.is_sub !== false" @click="onRemove(props.row)">
                   {{ $t("btn.remove") }}
                 </q-btn>
               </q-td>
@@ -96,8 +96,47 @@
       </template>
     </query>
   </div>
+  <!--權限內容彈窗-->
+  <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading">
+    <template #label>
+      <div>{{ $t("table_header.permission_content") }}</div>
+    </template>
+    <template #mainContent>
+      <q-card class="custom-modal">
+        <div class="q-px-sm">
+          <q-scroll-area style="height: 300px">
+            <div
+              class="one-col-grid input-col-grid"
+              v-for="(item, index) in dialogData.view.permissionList"
+              :key="item.id"
+            >
+              <div class="custom-box-label">{{ $t("account_management." + item.name) }}</div>
 
-  <PermissionDialog v-model="openPermission" />
+              <div class="flex-column">
+                <div class="custom-box" v-for="(menu, menuIndex) in item.sub_permission" :key="menu.name">
+                  {{ $t("account_management." + menu.name) }}
+                  <div class="custom-edit">
+                    <template v-if="menu.actions.edit !== undefined">
+                      <span class="btn_green" v-if="menu.actions.edit">{{ $t("common.editable") }}</span
+                      ><span class="btn_red" v-else>{{ $t("common.not_editable") }}</span>
+                    </template>
+                    <template v-if="menu.actions.view !== undefined">
+                      <span class="btn_green" v-if="menu.actions.view">{{ $t("common.available_to_view") }}</span
+                      ><span class="btn_red" v-else>{{ $t("common.not_viewable") }}</span>
+                    </template>
+                    <template v-if="menu.actions.export !== undefined">
+                      <span class="btn_green" v-if="menu.actions.export">{{ $t("common.can_be_remitted") }}</span
+                      ><span class="btn_red" v-else>{{ $t("common.not_remittable") }}</span>
+                    </template>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </q-scroll-area>
+        </div>
+      </q-card>
+    </template>
+  </dialog-comp>
   <!-- 解綁彈窗 -->
   <!--<dialog-comp v-model="unbindDialog" :configs="dialogConfigs.unbind" :loading="unbindLoading">
     <template #mainContent>
@@ -125,9 +164,14 @@
   import { useDialog } from "src/hook/useDialog"
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getAdminAccount, deleteAdminAccount, getAdminAccountPermission } from "@/api/adminAccount"
+  import {
+    getAdminAccount,
+    deleteAdminAccount,
+    getAdminAccountPermission,
+    getAdminAccountPermissionDetail
+  } from "@/api/adminAccount"
   import type { adminAccountPermissionItem } from "@/api/response.type"
-  import type { GetAdminAccount } from "@/api/request.type"
+  import type { GetAdminAccount, GetAdminAccountPermissionDetail } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
   import PermissionDialog from "components/dialogs/PermissionDialog.vue"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -192,6 +236,10 @@
   const getPermissionName = (roleId: number) => {
     const role = permissionList.find((item) => item.id === roleId)
     return role ? role.name : ""
+  }
+  const getPermissionContent = (roleId: number) => {
+    const role = permissionList.find((item) => item.id === roleId)
+    return role ? role.perm_count : 0
   }
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
@@ -267,17 +315,13 @@
     tableColumn = tableColumn.filter((item) => item.name !== "enabled" && item.name !== "display_target")
   }*/
 
-  function onEdit(row: Response.adminAccountItem) {
+  function onEdit(row: GetAdminAccount) {
     router.push({
       name: "BackofficeAccountListEdit",
       params: {
         id: row.id
       }
     })
-  }
-
-  function openPermissionDialog(item: GetAdminAccount) {
-    openPermission.value = true
   }
 
   function onAdd() {
@@ -312,6 +356,19 @@
     remove: { id: 0 },
     view: { permissionList: [] }
   })
+
+  const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
+
+  const openPermissionDialog = async (id: number) => {
+    const sendData = {
+      id: id
+    }
+    const res = await getAdminAccountPermissionDetail(sendData)
+    if (res.code === 0) {
+      dialogData.view.permissionList = res.data.parent_permission
+      openViewDialog()
+    }
+  }
 
   const {
     dialog: removeDialog,
@@ -351,3 +408,75 @@
     }
   }
 </script>
+
+<style style="scss" scoped>
+  .custom-modal {
+    box-shadow: none !important;
+    width: 100%;
+  }
+
+  .custom-modal .title {
+    color: #553b85;
+  }
+
+  .custom-modal label {
+    color: #505050;
+  }
+
+  .one-col-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+    margin-top: 24px;
+  }
+
+  .flex-column {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #c2c2ca;
+    border-radius: 6px;
+  }
+
+  .custom-label {
+    color: black;
+  }
+
+  .custom-box-label {
+    font-family: Noto Sans TC;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: 0em;
+    text-align: left;
+  }
+
+  .custom-box {
+    border: none;
+    border-radius: 0px;
+    margin-bottom: 4px;
+    padding: 2px 8px;
+    text-align: left;
+    cursor: pointer;
+    padding-top: 7px;
+    padding-bottom: 7px;
+    padding-left: 15px;
+    border-bottom: 1px solid #c2c2ca;
+  }
+  .custom-box:last-child {
+    border-bottom: none;
+  }
+  .custom-edit {
+    display: inline-block;
+    float: right;
+    span {
+      margin-right: 8px;
+    }
+  }
+  .btn_green {
+    color: #26bf94;
+  }
+  .btn_red {
+    color: #ff4343;
+  }
+</style>
