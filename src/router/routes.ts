@@ -1446,7 +1446,7 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               },
               {
-                path: "Detail/:date/:currencyId",
+                path: "Detail/:date",
                 name: "UserReportDetail",
                 components: {
                   default: () => import("pages/Reports/UserReport/Detail.vue")

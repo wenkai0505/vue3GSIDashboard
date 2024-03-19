@@ -216,6 +216,7 @@ export type GetMemberBetReportDetail = BaseRequest & {
   product?: number
   start: number
   end: number
+  date: number
   offset: number
   size: number
 }

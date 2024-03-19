@@ -1,5 +1,5 @@
 <template>
-  <SubPage :action-label-i18n-key="reportTime" class="q-mt-xl" />
+  <SubPage :action-label-i18n-key="reportTime" :custom-back-func="onBackTo" class="q-mt-xl" />
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport">
       <template #mainContent>
@@ -20,17 +20,26 @@
               <q-td key="agent_code" :props="props">
                 {{ props.row.agent_code }}
               </q-td>
-              <q-td key="currency" :props="props">
-                {{ props.row.currency }}
+              <q-td key="view_count" :props="props">
+                {{ props.row.view_count }}
               </q-td>
-              <q-td key="deposit" :props="props">
-                {{ props.row.deposit }}
+              <q-td key="register_count" :props="props">
+                {{ props.row.register_count }}
               </q-td>
-              <q-td key="withdraw" :props="props">
-                {{ props.row.withdraw }}
+              <q-td key="login_count" :props="props">
+                {{ props.row.login_count }}
               </q-td>
-              <q-td key="profit" :props="props">
-                {{ props.row.profit }}
+              <q-td key="pc_login_count" :props="props">
+                {{ props.row.pc_login_count }}
+              </q-td>
+              <q-td key="android_login_count" :props="props">
+                {{ props.row.android_login_count }}
+              </q-td>
+              <q-td key="ios_login_count" :props="props">
+                {{ props.row.ios_login_count }}
+              </q-td>
+              <q-td key="h5_login_count" :props="props">
+                {{ props.row.h5_login_count }}
               </q-td>
             </q-tr>
           </template>
@@ -97,9 +106,9 @@
       align: "center"
     },
     {
-      name: "online_count",
+      name: "view_count",
       label: t("table_header.browse_quantity"),
-      field: "online_count",
+      field: "view_count",
       sortable: true,
       align: "center"
     },
@@ -181,6 +190,11 @@
     } catch (error) {
       console.error("Export request error:", error)
     }
+  }
+  function onBackTo() {
+    router.push({
+      name: "UserReportList"
+    })
   }
 </script>
 

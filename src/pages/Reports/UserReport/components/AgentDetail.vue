@@ -1,5 +1,5 @@
 <template>
-  <SubPage :action-label-i18n-key="reportTime" class="q-mt-xl" />
+  <SubPage :action-label-i18n-key="reportTime" :custom-back-func="onBackTo" class="q-mt-xl" />
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs">
       <template #mainContent>
@@ -166,6 +166,11 @@
   // function goBack() {
   //   router.back()
   // }
+  function onBackTo() {
+    router.push({
+      name: "UserReportList"
+    })
+  }
 </script>
 
 <style lang="scss" scoped>
