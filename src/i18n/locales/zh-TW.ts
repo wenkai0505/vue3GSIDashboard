@@ -955,7 +955,8 @@ export default {
     "please_check_permissions": "請勾選權限",
     "enter_account_four_characters_error": "帳號請輸入四個字以上 ",
     "enter_account_forbidden_error": "禁止輸入( ) / ' * #等特殊字元",
-    "enter_name_four_characters_error": "名稱請輸入四個字以上 "
+    "enter_name_four_characters_error": "名稱請輸入四個字以上 ",
+    "enter_pw_six_characters_error": "密碼請輸入六個字以上"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

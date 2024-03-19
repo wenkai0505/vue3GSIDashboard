@@ -36,8 +36,16 @@ export const getMemberList = (params: Request.GetMemberList) => {
     needToken: true
   })
 }
+export const getMemberDetail = (params: Request.GetMemberDetail) =>
+  get<Response.GetMemberList>(
+    "/member/" + params.id + "/info",
+    {},
+    {
+      name: "getMemberDetail"
+    }
+  )
 
-export const updateMemberInfo = (params: Request.GetMemberList) =>
+export const updateMemberInfo = (params: Request.GetMemberDetail) =>
   put<Response.GetMemberList>("/member", params, {
     name: "updateMemberInfo",
 
@@ -766,21 +774,6 @@ export const getMemberTagDetail = async (params: Request.GetMemberDetail) => {
   const selectItem = fakeList.filter((item) => item.id === id)
 
   const fakeRes: Response.BaseResponse<Response.GetMemberTagList> = {
-    code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    msg: selectItem.length ? "" : "member not exist",
-    data: selectItem.length ? selectItem : undefined
-  }
-
-  return await fakeRes
-}
-
-export const getMemberDetail = async (params: Request.GetMemberDetail) => {
-  const { id } = params
-
-  const fakeList = fakeData.memberInformation
-  const selectItem = fakeList.filter((item) => item.id === id)
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberInformation> = {
     code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
     msg: selectItem.length ? "" : "member not exist",
     data: selectItem.length ? selectItem : undefined

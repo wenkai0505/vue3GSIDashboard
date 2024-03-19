@@ -1,4 +1,4 @@
-import { SORT_BY, REWARD_TYPE, EVENT_TYPE } from "@/utils/constants"
+import { SORT_BY, REWARD_TYPE, EVENT_TYPE, GENDER } from "@/utils/constants"
 
 export type BaseRequest = {
   sort: string
@@ -89,7 +89,22 @@ export type GetMemberTagList = BaseRequest & {
 }
 
 export type GetMemberDetail = {
-  id: number
+  id?: number
+  account?: string
+  password?: string
+  ref_id?: number
+  member_level?: number
+  enabled?: boolean
+  block?: boolean
+  //countryCode?: string
+  fullname?: string
+  nickname?: string
+  dob?: string
+  gender?: GENDER.Enums
+  phone?: string
+  email?: string
+  contacts?: { contact1: string; contact12: string }
+  label?: number[]
 }
 
 export type GetdocumentDownloadList = BaseRequest & {
@@ -276,6 +291,14 @@ export type GetAdminAccount = BaseRequest & {
 
 export type GetAdminAccountDetail = {
   id?: number
+  password?: string
+  enabled?: boolean
+  is_ban?: boolean
+  role_id?: number
+  name?: string
+  phone?: string
+  email?: string
+  remark?: string
 }
 export type AddAdminAccount = {
   account: string
