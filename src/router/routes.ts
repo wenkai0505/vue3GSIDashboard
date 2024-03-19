@@ -1353,6 +1353,14 @@ export const routes: RouteRecordRaw[] = [
                   default: () => import("pages/Reports/ProductBetReport/Detail.vue")
                 },
                 meta: {}
+              },
+              {
+                path: "Detail/:id/:memberId",
+                name: "ProductBetReportMemberDetail",
+                components: {
+                  default: () => import("pages/Reports/ProductBetReport/MemberDetail.vue")
+                },
+                meta: {}
               }
             ]
           },

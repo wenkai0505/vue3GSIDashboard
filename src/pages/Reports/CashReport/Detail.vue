@@ -1,7 +1,7 @@
 <template>
   <q-layout>
     <q-page-container>
-      <component :is="cashReperPage" />
+      <component :is="cashReportPage" />
     </q-page-container>
   </q-layout>
 </template>
@@ -12,7 +12,7 @@
   const { envData } = useEnv()
 
   const envMode = computed(() => envData().VITE_APP_MODE)
-  const cashReperPage = computed(() => {
+  const cashReportPage = computed(() => {
     switch (envMode.value) {
       case ENV_MODE_ENUM.ADMIN:
         return defineAsyncComponent(() => import("./components/AdminDetail.vue"))

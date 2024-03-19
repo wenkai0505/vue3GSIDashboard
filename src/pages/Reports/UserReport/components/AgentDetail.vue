@@ -14,20 +14,29 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="member_id" :props="props" class="text-blue cursor-pointer" @click="goMemberDetail(props.row)">
-                {{ props.row.member_id }}
-              </q-td>
-              <q-td key="currency" :props="props">
+              <q-td key="currency" :props="props" class="text-blue cursor-pointer">
                 {{ props.row.currency }}
               </q-td>
-              <q-td key="deposit" :props="props">
-                {{ props.row.deposit }}
+              <q-td key="total_deposit_amount" :props="props">
+                {{ moneyFormat(props.row.total_deposit_amount, 2) }}
               </q-td>
-              <q-td key="withdraw" :props="props">
-                {{ props.row.withdraw }}
+              <q-td key="total_withdrawal_amount" :props="props">
+                {{ moneyFormat(props.row.total_withdrawal_amount, 2) }}
+              </q-td>
+              <q-td key="total_bet_amount" :props="props">
+                {{ moneyFormat(props.row.total_bet_amount, 2) }}
+              </q-td>
+              <q-td key="total_effective_bet_amount" :props="props">
+                {{ moneyFormat(props.row.total_effective_bet_amount, 2) }}
+              </q-td>
+              <q-td key="total_profit_and_loss_amount" :props="props">
+                {{ moneyFormat(props.row.total_profit_and_loss_amount, 2) }}
+              </q-td>
+              <q-td key="total_activity_amount" :props="props">
+                {{ moneyFormat(props.row.total_activity_amount, 2) }}
               </q-td>
               <q-td key="profit" :props="props">
-                {{ props.row.profit }}
+                {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
             </q-tr>
           </template>
@@ -62,6 +71,7 @@
   import type { cashReportItemDetail } from "@/api/response.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
+  import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import SubPage from "layouts/SubPage/Index.vue"
 
@@ -76,6 +86,8 @@
   })
 
   const { search, tableData, totalSize, tableTotal, isSuccess } = useSearch(getAgentCashReportDetail)
+
+  const { moneyFormat } = useCommon()
 
   const reportTime = computed(() => route.params.date as string)
 
@@ -108,45 +120,35 @@
       label: t("table_header.total_bet_amount"),
       field: "total_bet_amount",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: true,
-      totalColumn: "withdraw"
+      align: "center"
     },
     {
       name: "total_effective_bet_amount",
       label: t("table_header.total_effective_bet_amount"),
       field: "total_effective_bet_amount",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: true,
-      totalColumn: "withdraw"
+      align: "center"
     },
     {
       name: "total_profit_and_loss_amount",
       label: t("table_header.total_profit_and_loss_amount"),
       field: "total_profit_and_loss_amount",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: true,
-      totalColumn: "withdraw"
+      align: "center"
     },
     {
       name: "total_activity_amount",
       label: t("table_header.total_activity_amount"),
       field: "total_activity_amount",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: true,
-      totalColumn: "withdraw"
+      align: "center"
     },
     {
       name: "profit",
       label: t("table_header.total_amount"),
       field: "profit",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: true,
-      totalColumn: "total"
+      align: "center"
     }
   ])
 

@@ -24,13 +24,13 @@
                 {{ props.row.currency }}
               </q-td>
               <q-td key="deposit" :props="props">
-                {{ props.row.deposit }}
+                {{ moneyFormat(props.row.deposit, 2) }}
               </q-td>
               <q-td key="withdraw" :props="props">
-                {{ props.row.withdraw }}
+                {{ moneyFormat(props.row.withdraw, 2) }}
               </q-td>
               <q-td key="profit" :props="props">
-                {{ props.row.profit }}
+                {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
             </q-tr>
           </template>
@@ -67,6 +67,7 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useSearch } from "@/hook/useSearch"
   import SubPage from "layouts/SubPage/Index.vue"
+  import { useCommon } from "@/hook/useCommon"
 
   const { t } = useI18n()
   const route = useRoute()
@@ -81,7 +82,7 @@
   const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(
     getGeneralAgentCashReportDetail
   )
-
+  const { moneyFormat } = useCommon()
   const reportTime = computed(() => route.params.date as string)
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [

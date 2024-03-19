@@ -350,61 +350,59 @@ export const getWithdrawalReportList = async (params: Request.GetWithdrawalRepor
   return await fakeRes
 }
 
+// ProductBetReport Level One
 export const getProductBetReportList = async (params: Request.GetProductBetReportList) => {
-  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { genTimeFormat } = useCommon()
 
-  let fakeList: Response.GetProductBetReportList = [
-    {
-      id: 10,
-      product: "WOW",
-      currency: "USD",
-      bet_people_count: 623,
-      order_amount: 2100,
-      jackpot_amount: 400,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 2352464,
-      winrate_count: "9.49%",
-      event_amount: 13564
-    },
-    {
-      id: 11,
-      product: "All Bet",
-      currency: "MYR",
-      bet_people_count: 400,
-      order_amount: 1000,
-      jackpot_amount: 300,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 2352464,
-      winrate_count: "9.49%",
-      event_amount: 13564
-    }
-  ]
+  const payload = {
+    currency_id: params.currency,
+    agent_id: params.agentAccount,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
+  }
+
+  const res = await get<Response.GetProductBetReportList>("/product/report/list", payload, {
+    name: "getProductBetReportList"
+  })
 
   const fakeRes: Response.BaseResponse<Response.GetProductBetReportList> = {
     code: 0,
     msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    },
-    total: {
-      total_bet_people_count: 1023,
-      total_order_amount: 3100,
-      total_jackpot_amount: 700
+    data: {
+      list: res.data.list,
+      pagination: res.data.pagination,
+      sub_total: {
+        player_count: res.data.summary.page.player_count,
+        bet_count: res.data.summary.page.bet_count,
+        win_count: res.data.summary.page.win_count
+      },
+      total: {
+        player_count: res.data.summary.total.player_count,
+        bet_count: res.data.summary.total.bet_count,
+        win_count: res.data.summary.total.win_count
+      }
     }
   }
 
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
+  return fakeRes
+}
 
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+// ProductBetReport Level One Report Export
+export const getProductBetReportExport = async (params: Request.GetProductBetReportList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    agent_id: params.agentAccount,
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd")
+  }
+  const response = await get<any>("/product/report/list/export", payload, {
+    name: "getProductBetReportExport",
+    responseType: "blob"
+  })
+  return response
 }
 
 export const getProductBetReportDetail = async (params: Request.GetProductBetReportList) => {
