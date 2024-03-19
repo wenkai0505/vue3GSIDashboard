@@ -377,7 +377,26 @@ export type productBetReportItem = {
   detail?: productBetReportDetailItem[]
 }
 
-export type GetProductBetReportList = productBetReportItem[]
+export type GetProductBetReportList = {
+  list: productBetReportItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+  summary: {
+    page: {
+      player_count: string
+      bet_count: string
+      win_count: string
+    }
+    total: {
+      player_count: string
+      bet_count: string
+      win_count: string
+    }
+  }
+}
 
 export type productBetReportDetailItem = {
   agent_name: string

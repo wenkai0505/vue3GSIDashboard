@@ -1,14 +1,7 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template v-slot:mainContent>
-        <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
-        </div>
-
         <q-table
           square
           hide-pagination
@@ -20,35 +13,35 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="product" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
-                {{ props.row.product }}
+              <q-td key="product_id" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
+                {{ $t(GAME_TYPE.I18nKeys[props.row.product_id as GAME_TYPE.Enums] || $t("common.unknow")) }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency || $t("common.unknow") }}
               </q-td>
-              <q-td key="bet_people_count" :props="props">
-                {{ props.row.bet_people_count }}
+              <q-td key="player_count" :props="props">
+                {{ props.row.player_count }}
               </q-td>
               <q-td key="order_amount" :props="props">
-                {{ props.row.order_amount }}
+                {{ moneyFormat(props.row.order_amount, 2) }}
               </q-td>
               <q-td key="jackpot_amount" :props="props">
-                {{ props.row.jackpot_amount }}
+                {{ moneyFormat(props.row.jackpot_amount, 2) }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ props.row.bet_amount }}
+                {{ moneyFormat(props.row.bet_amount, 2) }}
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
-                {{ props.row.valid_bet_amount }}
+                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
               <q-td key="winlose_amount" :props="props">
-                {{ props.row.winlose_amount }}
+                {{ moneyFormat(props.row.winlose_amount, 2) }}
               </q-td>
               <q-td key="winrate_count" :props="props">
-                {{ props.row.winrate_count }}
+                {{ moneyFormat(props.row.winrate_count, 2) }}
               </q-td>
               <q-td key="event_amount" :props="props">
-                {{ props.row.event_amount }}
+                {{ moneyFormat(props.row.event_amount, 2) }}
               </q-td>
             </q-tr>
           </template>
@@ -59,7 +52,12 @@
 
           <!-- 本頁總計/搜尋結果總計 -->
           <template #bottom-row="props">
-            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+            <table-total-comp
+              :columns="props.cols"
+              :table-data="tableData"
+              :total-data="tableTotal"
+              :sub-total-data="tableSubTotal"
+            />
           </template>
         </q-table>
       </template>
@@ -71,33 +69,45 @@
   import { CustomQTableProps } from "quasar"
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
-
-  import { getProductBetReportList } from "@/api/report"
+  import { useRouter } from "vue-router"
+  import { getProductBetReportList, getProductBetReportExport } from "@/api/report"
   import type { GetProductBetReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "src/hook/useDialog"
-  import { useRouter } from "vue-router"
+  import { useEnv } from "src/hook/useEnv"
+  import { GAME_TYPE } from "@/utils/constants"
 
-  const { isOpen, openDialog } = useDialog()
+  const { envData } = useEnv()
+  const appMode = envData().VITE_APP_MODE
   const { t } = useI18n()
   const router = useRouter()
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useAgentAccount: true,
-    useCurrency: true,
-    useGameType: true,
-    useGameCode: true,
-    useDatePicker: true
+
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true,
+      useCurrency: true,
+      useGameType: true,
+      useGameCode: true,
+      useDatePicker: true,
+      useExport: true
+    }
+    // 區分環境
+    if (appMode === "generalAgent") {
+      baseConfig.useAgentAccount = true
+    }
+    if (appMode === "admin") {
+      baseConfig.useAdminAgentAccount = true
+    }
+    return baseConfig
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportList)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getProductBetReportList)
 
-  const { genTimeFormat } = useCommon()
+  const { moneyFormat } = useCommon()
 
   async function onSubmit(queryForm: GetProductBetReportList) {
     await search(queryForm)
@@ -105,9 +115,9 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "product",
+      name: "product_id",
       label: t("table_header.product"),
-      field: "product",
+      field: "product_id",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
@@ -121,13 +131,14 @@
       useSubTotalColumn: false
     },
     {
-      name: "bet_people_count",
+      name: "player_count",
       label: t("table_header.bet_quantity"),
-      field: "bet_people_count",
+      field: "player_count",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_bet_people_count"
+      subTotalColumn: "player_count",
+      totalColumn: "player_count"
     },
     {
       name: "order_amount",
@@ -136,7 +147,8 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_order_amount"
+      subTotalColumn: "bet_count",
+      totalColumn: "bet_count"
     },
     {
       name: "jackpot_amount",
@@ -145,7 +157,8 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_jackpot_amount"
+      subTotalColumn: "win_count",
+      totalColumn: "win_count"
     },
     {
       name: "bet_amount",
@@ -195,10 +208,23 @@
         id: row.product
       }
     })
-  } //
+  }
+  // 匯出
+  const onExport = async (params: GetProductBetReportList) => {
+    try {
+      const response = await getProductBetReportExport(params)
 
-  function onExport() {
-    console.log("onExport")
+      const blob = await new Blob([response as any], { type: "application/octet-stream" })
+      const url = window.URL.createObjectURL(blob)
+      const link = document.createElement("a")
+      link.href = url
+      link.download = "export_cash_report.xlsx"
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } catch (error) {
+      console.error(error)
+    }
   }
 </script>
 

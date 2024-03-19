@@ -20,7 +20,9 @@
                 {{ props.row.view_count }}
               </q-td>
               <q-td key="register_count" :props="props">
-                {{ props.row.register_count }}
+                <div :class="appMode === 'agent' ? 'text-blue cursor-pointer' : ''" @click="goMember">
+                  {{ props.row.register_count }}
+                </div>
               </q-td>
               <q-td key="login_count" :props="props">
                 {{ props.row.login_count }}
@@ -211,5 +213,11 @@
     } catch (error) {
       console.error(error)
     }
+  }
+  const goMember = async () => {
+    if (appMode === "agent") return
+    router.push({
+      name: "MemberList"
+    })
   }
 </script>
