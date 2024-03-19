@@ -91,6 +91,9 @@
             <q-td key="title" :props="props">
               {{ props.row.title }}
             </q-td>
+            <q-td key="display_name" :props="props">
+              {{ props.row.display_name }}
+            </q-td>
             <q-td key="contact" :props="props">
               {{ props.row.contact }}
             </q-td>
@@ -230,36 +233,52 @@
     return column
   })
 
-  const agentTableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "id",
-      label: t("table_header.id"),
-      field: "id",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "agent_code",
-      label: t("table_header.master_agent_ID"),
-      field: "agent_code",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "title",
-      label: t("table_header.master_agent_name"),
-      field: "title",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "contact",
-      label: t("common.contact_person"),
-      field: "contact",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  // TODO: 待Raiden確認欄位
+  const agentTableColumn = computed<QTableProps["columns"]>(() => {
+    const headerAgentCode =
+      appMode === ENV_MODE_ENUM.ADMIN ? t("table_header.master_agent_ID") : t("table_header.agent_ID")
+    const headerDisplayName =
+      appMode === ENV_MODE_ENUM.ADMIN ? t("table_header.master_agent_account") : t("table_header.agent_account")
+    const headerTitle =
+      appMode === ENV_MODE_ENUM.ADMIN ? t("table_header.master_agent_name") : t("table_header.agent_name")
+    return [
+      {
+        name: "id",
+        label: t("table_header.id"),
+        field: "id",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "agent_code",
+        label: headerAgentCode,
+        field: "agent_code",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "display_name",
+        label: headerDisplayName,
+        field: "display_name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "title",
+        label: headerTitle,
+        field: "title",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "contact",
+        label: t("common.contact_person"),
+        field: "contact",
+        sortable: false,
+        align: "center"
+      }
+    ]
+  })
 
   const agentList = ref<Response.GetAdminAgentList>([])
   const showAgentList = ref<Response.GetAdminAgentList>([])
@@ -269,7 +288,7 @@
   }>({
     list: {
       // dialogLabelI18nKey: "common.open_proxy", //代理
-      dialogLabelI18nKey: "table_header.activate_master_agent",
+      dialogLabelI18nKey: tableHeaderAgentTitle.value,
       showLabelCloseBtn: true,
       type: DialogType.VIEW
     }

@@ -8,30 +8,33 @@
         <q-card-section>
           <q-separator />
         </q-card-section>
-        <!-- <q-card-section class="q-pt-xs">
+        <q-card-section class="q-pb-xs">
+          <div>{{ $t("table_header.payer_name") }}</div>
+        </q-card-section>
+        <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
             <div class="col-12">
-              <q-input v-model="form.payer_name" outlined readonly stack-label :label="$t('table_header.payer_name')" />
+              <q-input v-model="form.name" readonly square borderless class="edit-input" />
             </div>
             <q-card-section class="text-black q-pa-sm">
               <div class="q-ml-md q-mt-md">{{ $t("query_params.services") }}</div>
               <q-card class="col-3 q-ml-md q-mt-md bg-transparent">
                 <q-card-actions align="left">
                   <q-toggle
-                    v-model="form.enable_or_disable"
-                    :color="form.enable_or_disable ? 'positive' : 'negative'"
-                    :false-value="0"
-                    :true-value="1"
+                    v-model="form.editEnable"
+                    :color="form.editEnable ? 'positive' : 'negative'"
+                    :false-value="false"
+                    :true-value="true"
                     keep-color
                     stack-label
                     :loading="spinShow"
-                    :label="form.enable_or_disable ? $t('common.enable') : $t('common.disable')"
+                    :label="form.editEnable ? $t('common.enable') : $t('common.disable')"
                   />
                 </q-card-actions>
               </q-card>
             </q-card-section>
           </div>
-        </q-card-section> -->
+        </q-card-section>
         <q-card-section class="q-pb-xs">
           <div>{{ $t("query_params.services") }}</div>
         </q-card-section>
@@ -84,6 +87,7 @@
               <CurrencySelect v-model="form.currency" readonly label="" name="currency" class="edit-input no-label" />
             </div>
           </div>
+          <!--限額 -->
           <!-- <div class="row q-col-gutter-sm items-center">
             <div class="col-6 row q-col-gutter-md items-center">
               <div>{{ $t("common.deposit_limit") }}</div>
@@ -181,6 +185,7 @@
       disable_agent_ids: number[]
       enable_agent_ids: number[]
       editRemark?: string
+      editEnable?: boolean
     }
   >({
     id: 1,
@@ -254,10 +259,11 @@
       }
     }
 
-    if (form.remark !== form.editRemark) {
+    if (form.remark !== form.editRemark || form.enable !== form.editEnable) {
       const payload: Request.SetGatewayInfo = {
         id: gatewayId.value,
-        remark: form.editRemark
+        remark: form.editRemark,
+        enable: form.editEnable
       }
       tasks.push(setGatewayInfo(payload))
     }
@@ -316,6 +322,7 @@
         form.name = tableData.value.name
         form.type = tableData.value.type
         form.enable = tableData.value.enable
+        form.editEnable = tableData.value.enable
         form.deposit = tableData.value.deposit
         form.withdraw = tableData.value.withdraw
         form.currency = tableData.value.currency
