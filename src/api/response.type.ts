@@ -887,6 +887,10 @@ export type GatewatItemDetail = GatewayItem & {
   agent_ids: number[]
 }
 
+export type PaymentImage = {
+  image_id: number
+}
+
 export type cashFlowItem = {
   id: number
   name: string

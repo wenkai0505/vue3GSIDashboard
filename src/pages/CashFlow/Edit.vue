@@ -130,17 +130,19 @@
             </div>
           </div>
         </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div>{{ $t("table_header.remark") }}</div>
-        </q-card-section>
-        <q-card-section>
-          <div class="row q-col-gutter-md">
-            <div class="col-12">
-              <q-input v-model="form.editRemark" autogrow square borderless class="edit-input" />
+        <div v-if="appMode === ENV_MODE_ENUM.ADMIN">
+          <q-card-section class="q-pb-xs">
+            <div>{{ $t("table_header.remark") }}</div>
+          </q-card-section>
+          <q-card-section>
+            <div class="row q-col-gutter-md">
+              <div class="col-12">
+                <q-input v-model="form.editRemark" autogrow square borderless class="edit-input" />
+              </div>
             </div>
-          </div>
-        </q-card-section>
-        <q-card-actions class="q-py-md" align="center">
+          </q-card-section>
+        </div>
+        <q-card-actions class="q-py-xl" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="goBack">
             {{ $t("btn.cancel") }}
           </q-btn>

@@ -14,12 +14,13 @@
           <Step2Comp />
         </template>
 
-        <template #step3>
+        <!-- 先拿掉 -->
+        <!-- <template #step3>
           <Step3Comp />
-        </template>
+        </template> -->
 
-        <template #step4>
-          <DoneComp :success-func="SuccessFunc" />
+        <template #step3>
+          <DoneComp :success-func="SuccessFunc" hideBack />
         </template>
       </StepperComp>
     </q-card-section>
@@ -41,7 +42,7 @@
   const stepLabelsI18nKey = [
     "step_label.add_new_payment",
     "step_label.currency_limit_deposit_information",
-    "table_header.block_tags_num",
+    // "table_header.block_tags_num",
     "step_label.finish"
   ]
 
@@ -49,13 +50,13 @@
   const stepTipsI18nKey = [
     "step_tip.set_name_setting",
     "step_tip.set_currency_deposit_information",
-    "step_tip.set_tags_prohibit_distribution",
+    // "step_tip.set_tags_prohibit_distribution",
     "step_tip.added_successfully"
   ]
 
   function SuccessFunc() {
     router.push({
-      name: "MemberList"
+      name: "CashFlowList"
     })
   }
 </script>

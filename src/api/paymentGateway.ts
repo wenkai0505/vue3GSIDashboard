@@ -1,6 +1,6 @@
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { get, put } from "@/utils/request"
+import { get, put, post } from "@/utils/request"
 import { SERVICE_TYPE } from "@/utils/constants"
 import { useEnv, ENV_MODE_ENUM } from "@/hook/useEnv"
 
@@ -51,4 +51,12 @@ export const setGatewayMasterIds = async (params: Request.SetGatewayMasterIds) =
 
 export const setGatewayAgentIds = async (params: Request.SetGatewayMasterIds) => {
   return put(`payment/gateway/${params.id}/agent/edit`, params)
+}
+
+export const uploadPaymentImage = async (params: Request.UploadPaymentImage) => {
+  return post<Response.PaymentImage>("payment/upload/image", params, { useFormData: true })
+}
+
+export const addGatewayItem = async (params: Request.GatewayItemDetail) => {
+  return post("payment/gateway", params)
 }

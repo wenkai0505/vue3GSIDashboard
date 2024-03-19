@@ -2,6 +2,12 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-btn outline color="main-color" @click="onAdd">
+            {{ $t("btn.add") }}
+            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+          </q-btn>
+        </div>
         <q-table
           square
           hide-pagination
@@ -114,6 +120,7 @@
   import { QTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
   import { useI18n } from "vue-i18n"
+  import { useCashFlowStore } from "@/stores"
   import { useEnv, ENV_MODE_ENUM } from "@/hook/useEnv"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -130,6 +137,7 @@
   const { t } = useI18n()
   const $q = useQuasar()
   const { appMode } = useEnv()
+  const cashFlowStore = useCashFlowStore()
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
@@ -233,7 +241,6 @@
     return column
   })
 
-  // TODO: 待Raiden確認欄位
   const agentTableColumn = computed<QTableProps["columns"]>(() => {
     const headerAgentCode =
       appMode === ENV_MODE_ENUM.ADMIN ? t("table_header.master_agent_ID") : t("table_header.agent_ID")
@@ -342,6 +349,13 @@
       })
     }
     $q.loading.hide()
+  }
+
+  const onAdd = () => {
+    cashFlowStore.initGatewayItem()
+    router.push({
+      name: "CashFlowListAdd"
+    })
   }
 
   const onEdit = (row: Response.GatewayItem) => {

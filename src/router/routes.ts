@@ -1133,7 +1133,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
           icon: "money",
-          menuShow: ["admin", "generalAgent"]
+          menuShow: ["admin", "generalAgent", "agent"]
         },
         children: [
           {
@@ -1142,7 +1142,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["admin", "generalAgent"]
+              menuShow: ["admin", "generalAgent", "agent"]
             },
             children: [
               {
@@ -1159,50 +1159,12 @@ export const routes: RouteRecordRaw[] = [
                   default: () => import("pages/CashFlow/Edit.vue")
                 },
                 meta: {}
-              }
-            ]
-          }
-        ]
-      },
-      {
-        path: "/CashflowManagement",
-        redirect: "/CashflowManagement/List/",
-        component: () => import("pages/CashflowManagement/Index.vue"),
-        meta: {
-          breadcrumb: [{ name: "代理金流管理", i18nKey: "menu.cash_flow", link: "/CashflowManagement" }],
-          icon: "money",
-          menuShow: ["agent"]
-        },
-        children: [
-          {
-            path: "/CashflowManagement/List/",
-            component: () => import("pages/CashflowManagement/Index.vue"),
-            meta: {
-              breadcrumb: [{ name: "代理金流管理", i18nKey: "menu.cash_flow", link: "/" }],
-              icon: "insert_chart",
-              menuShow: ["agent"]
-            },
-            children: [
-              {
-                path: "",
-                name: "CashflowManagementList",
-                component: () => import("pages/CashflowManagement/List.vue"),
-                meta: {}
               },
               {
-                path: "Edit/:id",
-                name: "CashflowManagementListEdit",
+                path: "Add",
+                name: "CashFlowListAdd",
                 components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/CashflowManagement/Edit.vue")
-                },
-                meta: {}
-              },
-              {
-                path: "AddCashflowManagement",
-                name: "CashflowManagementListAdd",
-                components: {
-                  default: () => import("pages/CashflowManagement/Add/Index.vue")
+                  default: () => import("pages/CashFlow/Add/Index.vue")
                 },
                 meta: {}
               }

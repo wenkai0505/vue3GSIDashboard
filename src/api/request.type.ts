@@ -481,6 +481,37 @@ export type SetGatewayMasterIds = {
   enable_agent_ids?: number[]
 }
 
+export type UploadPaymentImage = {
+  image: File
+}
+
+export type GatewayItemDetail = {
+  name: string
+  type: number
+  display: boolean
+  deposit: boolean
+  withdraw: boolean
+  currency: number
+  remark: string
+  deposit_min: string
+  deposit_max: string
+  withdraw_min: string
+  withdraw_max: string
+  audit_rate: string
+  fee_type: number
+  fee_amount: string
+  fee_rate: string
+  usdt_rate: string
+  bank_name: string
+  bank_account: string
+  qrcode_image_id: number
+  qrcodeImgUrl?: string
+  qrcodeImgFile?: File
+  logo_image_id?: number
+  logoImgUrl?: string
+  logoImgFile?: File
+}
+
 export type cashFlowItem = {
   id: number
   name: string
