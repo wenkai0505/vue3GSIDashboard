@@ -205,6 +205,7 @@
   ])
   function onAction(row: GetProductBetReportList) {
     const { start, end, currency } = route.query
+
     router.push({
       name: "ProductBetReportDetail",
       params: {
