@@ -1,5 +1,5 @@
 <template>
-  <SubPage :action-label-i18n-key="reportTime" class="q-mt-xl" />
+  <SubPage :action-label-i18n-key="reportTime" class="q-mt-xl" :custom-back-func="onBackTo" />
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport">
       <template #mainContent>
@@ -149,12 +149,19 @@
   //     })
   //     .catch((e: any) => {
   //       // 取得資料失敗則踢回上一頁
-  //       goBack()
+  //       onBackTo()
   //     })
   // })
 
-  function goBack() {
-    router.back()
+  function onBackTo() {
+    const { start, end } = route.query
+    router.push({
+      name: "CashReportList",
+      query: {
+        start,
+        end
+      }
+    })
   }
 
   // 匯出

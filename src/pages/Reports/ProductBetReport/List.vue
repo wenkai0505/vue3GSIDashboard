@@ -53,6 +53,7 @@
           <!-- 本頁總計/搜尋結果總計 -->
           <template #bottom-row="props">
             <table-total-comp
+              v-if="tableData.length"
               :columns="props.cols"
               :table-data="tableData"
               :total-data="tableTotal"
@@ -69,7 +70,7 @@
   import { CustomQTableProps } from "quasar"
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
-  import { useRouter } from "vue-router"
+  import { useRoute, useRouter } from "vue-router"
   import { getProductBetReportList, getProductBetReportExport } from "@/api/report"
   import type { GetProductBetReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
@@ -82,6 +83,7 @@
   const { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
   const { t } = useI18n()
+  const route = useRoute()
   const router = useRouter()
 
   const queryConfigs = computed<IQueryConfig>(() => {
@@ -202,10 +204,15 @@
     }
   ])
   function onAction(row: GetProductBetReportList) {
+    const { start, end } = route.query
     router.push({
       name: "ProductBetReportDetail",
       params: {
         id: row.product
+      },
+      query: {
+        start,
+        end
       }
     })
   }

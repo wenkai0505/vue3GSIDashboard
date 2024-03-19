@@ -66,7 +66,7 @@
   import { QTableProps } from "quasar"
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
-  import { useRouter } from "vue-router"
+  import { useRoute, useRouter } from "vue-router"
   import { getUserReportList, getUserReportExport } from "@/api/report"
   import type { GetUserReportList } from "@/api/request.type"
   import type { userReportItemDetail } from "@/api/response.type"
@@ -79,6 +79,7 @@
   const { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
   const { t } = useI18n()
+  const route = useRoute()
   const router = useRouter()
 
   const queryConfigs = computed<IQueryConfig>(() => {
@@ -189,10 +190,15 @@
   ])
 
   const goDetail = async (item: userReportItemDetail) => {
+    const { start, end } = route.query
     router.push({
       name: "UserReportDetail",
       params: {
         date: item.date
+      },
+      query: {
+        start,
+        end
       }
     })
   }

@@ -166,13 +166,9 @@
   //     })
   //     .catch((e: any) => {
   //       // 取得資料失敗則踢回上一頁
-  //       goBack()
+  //       onBackTo()
   //     })
   // })
-
-  function goBack() {
-    router.back()
-  }
 
   // 匯出
   const onExport = async (params: GetCashReportDetail) => {
@@ -192,8 +188,13 @@
     }
   }
   function onBackTo() {
+    const { start, end } = route.query
     router.push({
-      name: "UserReportList"
+      name: "UserReportList",
+      query: {
+        start,
+        end
+      }
     })
   }
 </script>
