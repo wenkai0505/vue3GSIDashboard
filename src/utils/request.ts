@@ -145,7 +145,7 @@ export const deleteData = async function <T>(
   data: any,
   config?: AxiosRequestConfig
 ): Promise<BaseResponse<T>> {
-  return instance.put(url, data, config)
+  return instance.delete(url, data)
 }
 
 export default instance

@@ -26,12 +26,18 @@
             />
           </div>
           <div class="col-3">
-            <q-input
-              v-model="formData.recommender"
+            <q-select
+              v-model="formData.ref_id"
+              :options="accountOption"
+              use-input
+              hide-selected
+              fill-input
+              map-options
+              input-debounce="0"
+              @filter="filterAccount"
+              @input-value="setAccount"
+              :label="`* ${$t('table_header.recommender')}`"
               outlined
-              stack-label
-              :loading="spinShow"
-              :label="$t('table_header.recommender')"
             />
           </div>
 
@@ -42,7 +48,7 @@
 
             <q-card-actions align="left">
               <!--<q-btn-toggle
-                  v-model="formData.enable_or_disable"
+                  v-model="formData.enabled"
                   toggle-color="main-color"
                   :options="[
                     {
@@ -54,14 +60,14 @@
                 />-->
               <div class="enable">
                 <q-toggle
-                  v-model="formData.enable_or_disable"
-                  :color="formData.enable_or_disable ? 'positive' : 'negative'"
-                  :false-value="0"
-                  :true-value="1"
+                  v-model="formData.enabled"
+                  :color="formData.enabled ? 'positive' : 'negative'"
+                  :false-value="false"
+                  :true-value="true"
                   stack-label
                   map-options
                   :loading="spinShow"
-                  :label="formData.enable_or_disable ? $t('common.enable') : $t('common.disable')"
+                  :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
                 />
               </div>
             </q-card-actions>
@@ -73,7 +79,7 @@
 
             <q-card-actions align="left">
               <q-btn-toggle
-                v-model="formData.account_frozen"
+                v-model="formData.is_ban"
                 toggle-color="main-color"
                 map-options
                 :options="[
@@ -86,14 +92,14 @@
 
           <!-- <div class="col-6 col-md-3 col-lg-auto">
               <q-toggle
-                v-model="formData.enable_or_disable"
-                :color="formData.enable_or_disable ? 'positive' : 'negative'"
+                v-model="formData.enabled"
+                :color="formData.enabled ? 'positive' : 'negative'"
                 :false-value="0"
                 :true-value="1"
 
                 stack-label
                 :loading="spinShow"
-                :label="formData.enable_or_disable ? $t('common.enable') : $t('common.disable')"
+                :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
               />
             </div>-->
         </div>
@@ -108,19 +114,19 @@
       <q-card-section class="q-pt-xs">
         <div class="col-12">
           <SelectAllOptionGroup
-            :parent-value="formData.blockDepositTags"
+            :parent-value="formData.label"
             :group-options="depositTags"
             :select-all-label="$t('member_tag_type.deposit')"
             @update:parentValue="handelBlockDepositTags"
           />
           <SelectAllOptionGroup
-            :parent-value="formData.blockWithdrawalTags"
+            :parent-value="formData.label"
             :group-options="withdrawalTags"
             :select-all-label="$t('member_tag_type.withdraw')"
             @update:parentValue="handelBlockWithDrawalTags"
           />
           <SelectAllOptionGroup
-            :parent-value="formData.blockPromotionTags"
+            :parent-value="formData.label"
             :group-options="promotionTags"
             :select-all-label="$t('member_tag_type.promotion')"
             @update:parentValue="handelBlockPromotionTags"
@@ -136,11 +142,11 @@
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
           <div class="col-3">
-            <q-input v-model="formData.realName" outlined stack-label :label="$t('table_header.real_name')" />
+            <q-input v-model="formData.real_name" outlined stack-label :label="$t('table_header.real_name')" />
           </div>
           <div class="col-3">
             <q-input
-              v-model="formData.nickName"
+              v-model="formData.nick_name"
               outlined
               stack-label
               :loading="spinShow"
@@ -148,11 +154,11 @@
             />
           </div>
           <div class="col-3">
-            <q-input v-model="formatBirthDay" outlined stack-label :label="$t('table_header.birthday')">
+            <q-input v-model="formData.birthDay" outlined stack-label :label="$t('table_header.birthday')">
               <template #prepend>
                 <q-icon name="event" class="cursor-pointer">
                   <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                    <q-date v-model="formatBirthDay" mask="YYYY-MM-DD">
+                    <q-date v-model="formData.birthDay" mask="YYYY-MM-DD">
                       <div class="row items-center justify-end">
                         <q-btn v-close-popup label="Close" color="primary" flat />
                       </div>
@@ -172,8 +178,8 @@
               map-options
             />
           </div>
-          <div class="col-4 q-flex">
-            <q-select
+          <div class="col-3 q-flex">
+            <!-- <q-select
               v-model="formData.countryCode"
               :label="$t('common.country_code')"
               outlined
@@ -181,7 +187,7 @@
               :options="countryCode"
               style="width: 28%"
               class="q-mr-xs"
-            />
+            />-->
 
             <q-input
               v-model="formData.phone"
@@ -189,39 +195,39 @@
               outlined
               stack-label
               :label="$t('table_header.phone_number')"
-              style="width: 50%"
+              style="width: 100%"
               class="q-mr-xs"
             >
-              <template #append>
+              <!--<template #append>
                 <span class="verified">{{ $t("common.verified") }}</span>
-              </template>
+              </template>-->
             </q-input>
 
-            <q-btn outline color="main-color" style="height: 54px">
+            <!--<q-btn outline color="main-color" style="height: 54px">
               {{ $t("btn.lift") }}
-            </q-btn>
+            </q-btn>-->
           </div>
-          <div class="col-4 q-flex">
+          <div class="col-3 q-flex">
             <q-input
               v-model="formData.email"
               bottom-slots
               outlined
               stack-label
               :label="$t('table_header.email')"
-              style="width: 80%"
+              style="width: 100%"
               class="q-mr-xs"
             >
-              <template #append>
+              <!--<template #append>
                 <span class="verified">{{ $t("common.verified") }}</span>
-              </template>
+              </template>-->
             </q-input>
 
-            <q-btn outline color="main-color" style="height: 54px">
+            <!--<q-btn outline color="main-color" style="height: 54px">
               {{ $t("btn.verify") }}
-            </q-btn>
+            </q-btn>-->
           </div>
 
-          <div class="col-2">
+          <div class="col-3">
             <q-input
               v-model="formData.communicationSoftware1"
               outlined
@@ -230,7 +236,7 @@
               :label="`${$t('table_header.communication_software')}1`"
             />
           </div>
-          <div class="col-2">
+          <div class="col-3">
             <q-input
               v-model="formData.communicationSoftware2"
               outlined
@@ -245,7 +251,7 @@
         square
         hide-pagination
         :rows-per-page-options="[0]"
-        :rows="tableData"
+        :rows="form"
         :columns="tableColumn"
         row-key="id"
         table-header-class="bg-success"
@@ -265,29 +271,29 @@
             <q-th>{{ props.cols[5].label }}</q-th>
 
             <q-th
-              >{{ props.cols[6].label }}<q-btn icon="content_copy" size="sm" flat dense @click="onCopy(props.row)"
+              >{{ props.cols[6].label }}<q-btn icon="content_copy" size="sm" flat dense @click="onCopy(props.cols[6])"
             /></q-th>
           </q-tr>
         </template>
         <template #body="props">
           <q-tr>
             <q-td key="registration_time" :props="props">
-              {{ genTimeFormat(props.row.registration_time, "yyyy-MM-dd HH:mm") }}
+              {{ props.row.registration_time }}
             </q-td>
             <q-td key="way_to_register" :props="props">
               {{ props.row.way_to_register }}
             </q-td>
             <q-td key="last_login_time" :props="props">
-              {{ genTimeFormat(props.row.last_login_time, "yyyy-MM-dd HH:mm") }}
+              {{ props.row.last_login_time }}
             </q-td>
-            <q-td key="last_login_ip" :props="props">
-              {{ props.row.last_login_ip }}
+            <q-td key="last_ip" :props="props">
+              {{ props.row.last_ip }}
             </q-td>
             <q-td key="last_deposit_time" :props="props">
-              {{ genTimeFormat(props.row.last_deposit_time, "yyyy-MM-dd HH:mm") }}
+              {{ (props.row.last_deposit_time, "yyyy-MM-dd HH:mm") }}
             </q-td>
             <q-td key="last_withdrawal_time" :props="props">
-              {{ genTimeFormat(props.row.last_withdrawal_time, "yyyy-MM-dd HH:mm") }}
+              {{ (props.row.last_withdrawal_time, "yyyy-MM-dd HH:mm") }}
             </q-td>
             <q-td key="referral_code" :props="props">
               {{ props.row.referral_code }}
@@ -305,36 +311,36 @@
         square
         hide-pagination
         :rows-per-page-options="[0]"
-        :rows="tableData"
+        :rows="currency"
         :columns="balanceTableColumn"
         row-key="id"
         table-header-class="bg-success"
       >
         <template #body="props">
           <q-tr>
-            <q-td key="php" :props="props">
-              {{ props.row.php }}
+            <q-td key="PHP" :props="props">
+              {{ props.row.PHP }}
             </q-td>
-            <q-td key="kvnd" :props="props">
-              {{ props.row.kvnd }}
+            <q-td key="KVND" :props="props">
+              {{ props.row.KVND }}
             </q-td>
-            <q-td key="sgd" :props="props">
-              {{ props.row.sgd }}
+            <q-td key="SGD" :props="props">
+              {{ props.row.SGD }}
             </q-td>
-            <q-td key="myr" :props="props">
-              {{ props.row.myr }}
+            <q-td key="MYR" :props="props">
+              {{ props.row.MYR }}
             </q-td>
-            <q-td key="rmb" :props="props">
-              {{ props.row.rmb }}
+            <q-td key="RMB" :props="props">
+              {{ props.row.RMB }}
             </q-td>
-            <q-td key="thb" :props="props">
-              {{ props.row.thb }}
+            <q-td key="THB" :props="props">
+              {{ props.row.THB }}
             </q-td>
-            <q-td key="usdt" :props="props">
-              {{ props.row.usdt }}
+            <q-td key="USDT" :props="props">
+              {{ props.row.USDT }}
             </q-td>
-            <q-td key="idr" :props="props">
-              {{ props.row.idr }}
+            <q-td key="IDR" :props="props">
+              {{ props.row.IDR }}
             </q-td>
           </q-tr>
         </template>
@@ -357,56 +363,62 @@
   import { useI18n } from "vue-i18n"
 
   import { useSearch } from "@/hook/useSearch"
-  import { getMemberDetail } from "@/api/member"
+  import { getMemberDetail, updateMemberInfo, getMemberQuotaMemberSearch } from "@/api/member"
   import { GENDER } from "@/utils/constants"
   import { QTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
 
   import type { GetMemberInformation } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
+  import { format } from "date-fns"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const { genTimeFormat } = useCommon()
+  const { genTimeFormat, moneyFormat } = useCommon()
 
   const form = reactive<GetMemberInformation>([
     {
       id: 0,
       account: "",
       password: "",
-      recommender: "",
-      last_login_time: 0,
-      registration_time: 0,
+      ref_id: "",
       member_level: 0,
-      member_tag: 0,
-      enable_or_disable: 0,
-      account_frozen: false,
-      countryCode: "",
+      enabled: false,
+      is_ban: false,
+      last_login_time: "",
+      registration_time: "",
       way_to_register: "",
-      last_login_ip: "",
-      last_deposit_time: 0,
-      last_withdrawal_time: 0,
+      last_ip: "",
+      last_deposit_time: "",
+      last_withdrawal_time: "",
+      countryCode: "+886",
       referral_code: "",
-      php: 0,
-      kvnd: 0,
-      sgd: 0,
-      myr: 0,
-      rmb: 0,
-      thb: 0,
-      usdt: 0,
-      idr: 0,
-      realName: "",
-      nickName: "",
+      real_name: "",
+      nick_name: "",
       birthDay: undefined,
       gender: GENDER.Enums.Unknow,
       phone: "",
       email: "",
       communicationSoftware1: "",
       communicationSoftware2: "",
+      label: [],
       blockDepositTags: [],
       blockWithdrawalTags: [],
-      blockPromotionTags: []
+      blockPromotionTags: [],
+      agent_id: 0
+    }
+  ])
+  const currency = reactive([
+    {
+      PHP: 0,
+      KVND: 0,
+      SGD: 0,
+      MYR: 0,
+      RMB: 0,
+      THB: 0,
+      USDT: 0,
+      IDR: 0
     }
   ])
 
@@ -418,6 +430,9 @@
   const [formData] = form
   const formatBirthDay = ref("")
   onMounted(() => {
+    //搜尋會員
+    getMember("")
+
     const id = route.params.id as string
 
     Promise.all([search({ id: parseInt(id) })])
@@ -426,38 +441,36 @@
         if (!isSuccess.value) {
           goBack()
         }
-        let data = tableData.value[0]
+        let data = tableData.value
         formData.account = data.account
         formData.password = data.password
-        formData.recommender = data.recommender
-        formData.last_login_time = data.last_login_time
-        formData.registration_time = data.registration_time
+        formData.ref_id = data.ref_id
+        formData.last_login_time = format(new Date(data.last_login.Time), "yyyy-MM-dd HH:mm:ss")
+        formData.registration_time = format(new Date(data.created_at), "yyyy-MM-dd HH:mm:ss")
         formData.member_level = data.member_level
-        formData.member_tag = data.member_tag
-        formData.enable_or_disable = data.enable_or_disable
-        formData.account_frozen = data.account_frozen
-        formData.realName = data.realName
-        formData.nickName = data.nickName
-        formData.birthDay = data.birthDay
+        formData.label = data.label
+        formData.enabled = data.enabled
+        formData.is_ban = data.block
+        formData.real_name = data.real_name
+        formData.nick_name = data.nickname
+        formData.birthDay = format(new Date(data.date_of_birth), "yyyy-MM-dd")
         formData.gender = data.gender
         formData.phone = data.phone
         formData.email = data.email
-        formData.communicationSoftware1 = data.communicationSoftware1
-        formData.communicationSoftware2 = data.communicationSoftware2
-        formData.countryCode = data.countryCode
+        formData.communicationSoftware1 = data.contacts.contact1
+        formData.communicationSoftware2 = data.contacts.contact2
+        // formData.countryCode = data.countryCode
         formData.way_to_register = data.way_to_register
-        formData.last_login_ip = data.last_login_ip
-        formData.last_deposit_time = data.last_deposit_time
-        formData.last_withdrawal_time = data.last_withdrawal_time
+        formData.last_ip = data.last_ip.String
+        formData.last_deposit_time = data.last_deposit_at == null ? data.last_deposit_at : ""
+        formData.last_withdrawal_time = data.last_withdrawal_at == null ? data.last_withdrawal_at : ""
         formData.referral_code = data.referral_code
-        formData.php = data.php
-        formData.kvnd = data.kvnd
-        formData.sgd = data.sgd
-        formData.rmb = data.rmb
-        formData.thb = data.thb
-        formData.usdt = data.usdt
-        formData.idr = data.idr
-        formatBirthDay.value = genTimeFormat(data.birthDay!, "yyyy-MM-dd") as string
+        //formData.agent_id = data.agent_id
+        formData.label = data.labels !== null ? data.labels : []
+
+        data.wallets.forEach((wallet: { currency: keyof (typeof currency)[0]; balance: number }) => {
+          currency[0][wallet.currency] = moneyFormat(wallet.balance, 2) as unknown as number
+        })
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -471,17 +484,17 @@
     { label: t("block_dispatch_tag.deposit_prohibited_help2"), value: 3 }
   ])
   const withdrawalTags = computed(() => [
-    { label: t("block_dispatch_tag.withdrawal_prohibited"), value: 0 },
-    { label: t("block_dispatch_tag.withdrawals_prohibited_bank_card"), value: 1 },
-    { label: t("block_dispatch_tag.withdrawals_prohibited_gcash"), value: 2 },
-    { label: t("block_dispatch_tag.withdrawals_prohibited_help2"), value: 3 }
+    { label: t("block_dispatch_tag.withdrawal_prohibited"), value: 4 },
+    { label: t("block_dispatch_tag.withdrawals_prohibited_bank_card"), value: 5 },
+    { label: t("block_dispatch_tag.withdrawals_prohibited_gcash"), value: 6 },
+    { label: t("block_dispatch_tag.withdrawals_prohibited_help2"), value: 7 }
   ])
   const promotionTags = computed(() => [
-    { label: t("block_dispatch_tag.distribution_prohibited_rebate"), value: 0 },
-    { label: t("block_dispatch_tag.distribution_prohibited_referral"), value: 1 },
-    { label: t("block_dispatch_tag.distribution_prohibited_promotions"), value: 2 },
-    { label: t("block_dispatch_tag.distribution_prohibited_vip_upgrade"), value: 3 },
-    { label: t("block_dispatch_tag.distribution_prohibited_relief_funds"), value: 4 }
+    { label: t("block_dispatch_tag.distribution_prohibited_rebate"), value: 7 },
+    { label: t("block_dispatch_tag.distribution_prohibited_referral"), value: 8 },
+    { label: t("block_dispatch_tag.distribution_prohibited_promotions"), value: 9 },
+    { label: t("block_dispatch_tag.distribution_prohibited_vip_upgrade"), value: 10 },
+    { label: t("block_dispatch_tag.distribution_prohibited_relief_funds"), value: 11 }
   ])
   const handelBlockDepositTags = (value: []) => {
     formData.blockDepositTags = value
@@ -499,95 +512,65 @@
     },
     {
       label: t("common.woman"),
-      value: 2
+      value: 0
     }
   ])
   const countryCode = ref(["+886", "+86"])
 
-  const memberTag = reactive([
-    {
-      title: "deposit",
-      check: false,
-      children: [
-        { name: "tag", check: false },
-        { name: "tag", check: false },
-        { name: "tag", check: false }
-      ]
-    },
-    {
-      title: "withdraw",
-      check: false,
-      children: [
-        { name: "tag", check: false },
-        { name: "tag", check: false },
-        { name: "tag", check: false }
-      ]
-    },
-    {
-      title: "betting",
-      check: false,
-      children: [
-        { name: "tag", check: false },
-        { name: "tag", check: false },
-        { name: "tag", check: false }
-      ]
-    }
-  ])
-
   const balanceTableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "php",
+      name: "PHP",
       label: "PHP",
-      field: "php",
+      field: "PHP",
       sortable: false,
       align: "center"
     },
     {
-      name: "kvnd",
+      name: "KVND",
       label: "KVND",
-      field: "kvnd",
+      field: "KVND",
       sortable: false,
       align: "center"
     },
     {
-      name: "sgd",
+      name: "SGD",
       label: "SGD",
-      field: "sgd",
+      field: "SGD",
       sortable: false,
       align: "center"
     },
     {
-      name: "myr",
+      name: "MYR",
       label: "MYR",
-      field: "myr",
+      field: "MYR",
       sortable: false,
       align: "center"
     },
     {
-      name: "rmb",
+      name: "RMB",
       label: "RMB",
-      field: "rmb",
+      field: "RMB",
       sortable: false,
       align: "center"
     },
     {
-      name: "thb",
+      name: "THB",
       label: "THB",
-      field: "thb",
+      field: "THB",
       sortable: false,
       align: "center"
     },
     {
-      name: "usdt",
+      name: "USDT",
       label: "USDT",
-      field: "usdt",
+      field: "USDT",
       sortable: false,
       align: "center"
     },
     {
-      name: "idr",
+      name: "IDR",
       label: "IDR",
-      field: "idr",
+      field: "IDR",
       sortable: false,
       align: "center"
     }
@@ -615,9 +598,9 @@
       align: "center"
     },
     {
-      name: "last_login_ip",
+      name: "last_ip",
       label: t("table_header.last_login_ip"),
-      field: "last_login_ip",
+      field: "last_ip",
       sortable: false,
       align: "center"
     },
@@ -649,27 +632,97 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
-  function onSubmit() {
+  const onSubmit = async () => {
     isLoading.value = true
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
 
-    // 待確定修改後是否退回到會員列表
-    setTimeout(() => {
+    if (!formData.password || formData.password.length < 6) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.enter_pw_six_characters_error"),
+        position: "top",
+        timeout: 1000
+      })
+      isLoading.value = false
+      return
+    }
+    const id = route.params.id as string
+    const mergedTags = [...formData.blockDepositTags, ...formData.blockWithdrawalTags, ...formData.blockPromotionTags]
+
+    const sendData = {
+      id: parseInt(id),
+      account: formData.account,
+      password: formData.password,
+      ref_id: (formData.ref_id as unknown as { label: string; value: number }).value,
+      member_level: formData.member_level,
+      enabled: formData.enabled,
+      block: formData.is_ban,
+      fullname: formData.real_name,
+      nickname: formData.nick_name,
+      dob: format(formData.birthDay, "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+      gender: (formData.gender as unknown as { label: string; value: number }).value,
+      phone: formData.phone,
+      email: formData.email,
+      contacts: { contact1: formData.communicationSoftware1, contact2: formData.communicationSoftware2 },
+      label: mergedTags
+    }
+
+    const res = await updateMemberInfo(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
       router.push({ name: "MemberList" })
       isLoading.value = false
-    }, 500)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+      isLoading.value = false
+    }
   }
-  function onCopy(row: GetMemberInformation) {
+  function onCopy(row: string) {
+    console.log(row)
     $q.notify({
       type: "positive",
       message: t("message.copy_completed"),
       position: "top",
       timeout: 300
+    })
+  }
+  const accountOption = ref([])
+  const filterAccount = (val: string, update: Function, abort: Function) => {
+    update(() => {
+      const needle = val.toLowerCase()
+      getMember(needle)
+      //accountOption.value = stringOptions.value.filter((v) => v.toLowerCase().indexOf(needle) > -1)
+    })
+  }
+  //搜尋會員
+  const getMember = async (name: string | "") => {
+    const sendData = {
+      account: name + "%",
+      offset: 0,
+      size: 100
+    }
+    const { data } = await getMemberQuotaMemberSearch(sendData)
+    if (!data || !Object.keys(data).length) {
+      accountOption.value.length = 0
+      return
+    }
+    accountOption.value.length = 0
+    data.list.forEach((item: any) => {
+      const newItem = {
+        label: item.account,
+        value: item.id
+      }
+      // 将新对象添加到 accountOption 数组中
+      accountOption.value.push(newItem as never)
     })
   }
 </script>

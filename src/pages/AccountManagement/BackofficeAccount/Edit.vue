@@ -14,13 +14,7 @@
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
             <div class="col-6">
-              <q-input
-                v-model="form.member_account"
-                outlined
-                readonly
-                stack-label
-                :label="$t('table_header.account')"
-              />
+              <q-input v-model="form.account" outlined readonly stack-label :label="$t('table_header.account')" />
             </div>
             <div class="col-6">
               <q-input
@@ -83,13 +77,13 @@
                 />-->
                 <div class="enable">
                   <q-toggle
-                    v-model="form.enable_or_disable"
-                    :color="form.enable_or_disable ? 'positive' : 'negative'"
-                    :false-value="0"
-                    :true-value="1"
+                    v-model="form.enabled"
+                    :color="form.enabled ? 'positive' : 'negative'"
+                    :false-value="false"
+                    :true-value="true"
                     stack-label
                     :loading="spinShow"
-                    :label="form.enable_or_disable ? $t('common.enable') : $t('common.disable')"
+                    :label="form.enabled ? $t('common.enable') : $t('common.disable')"
                   />
                 </div>
               </q-card-actions>
@@ -101,11 +95,11 @@
 
               <q-card-actions align="left">
                 <q-btn-toggle
-                  v-model="form.status"
+                  v-model="form.is_ban"
                   toggle-color="main-color"
                   :options="[
-                    { label: t('common.un_frozen'), value: 0 },
-                    { label: t('common.frozen'), value: 1 }
+                    { label: $t('common.un_frozen'), value: false },
+                    { label: $t('common.frozen'), value: true }
                   ]"
                 />
               </q-card-actions>
@@ -120,8 +114,8 @@
                   v-model="form.verify_binding"
                   toggle-color="main-color"
                   :options="[
-                    { label: t('common.binding'), value: 0 },
-                    { label: t('common.unbind'), value: 1 }
+                    { label: t('common.binding'), value: true },
+                    { label: t('common.unbind'), value: false }
                   ]"
                 />
               </q-card-actions>
@@ -151,22 +145,41 @@
           <div class="row q-col-gutter-md">
             <div class="col-4 p_select">
               <span>{{ $t("query_params.permission_level") }}</span>
-              <q-select v-model="form.permission_content" outlined :options="dropdownData.permissionLevelList" />
+              <q-select
+                v-model="form.role_id"
+                outlined
+                emit-value
+                map-options
+                :options="dropdownData.permissionLevelList"
+                @update:model-value="updateLevel"
+              />
             </div>
           </div>
         </q-card-section>
 
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
-            <div v-for="(item, index) in form.permission_list" :key="index" class="col-6">
-              <div class="custom-box-label">{{ $t("menu." + item.main) }}</div>
-
+            <div v-for="(item, index) in parent_permission.list" :key="item.id" class="col-6">
+              <div class="flex-column-top">
+                <div class="custom-box">
+                  <div class="custom-box-label">{{ $t("account_management." + item.name) }}</div>
+                </div>
+              </div>
               <div class="flex-column">
-                <div v-for="(menu, menuIndex) in item.menus" :key="menuIndex" class="custom-box">
-                  {{ $t("menu." + menu.name) }}
+                <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.name" class="custom-box">
+                  {{ $t("account_management." + menu.name) }}
                   <div class="custom-edit">
-                    <q-checkbox v-model="menu.edit" :label="$t('common.edit')" color="main-color" />
-                    <q-checkbox v-model="menu.check" :label="$t('common.check')" color="main-color" />
+                    <span class="btn_green q-mr-md" v-if="menu.actions.edit !== undefined">{{
+                      $t("common.edit")
+                    }}</span>
+
+                    <span class="btn_green q-mr-md" v-if="menu.actions.view !== undefined">{{
+                      $t("common.check")
+                    }}</span>
+
+                    <span class="btn_green q-mr-md" v-if="menu.actions.export !== undefined">{{
+                      $t("common.export")
+                    }}</span>
                   </div>
                 </div>
               </div>
@@ -194,136 +207,161 @@
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores"
 
-  import { useSearch } from "@/hook/useSearch"
-  import { getAccountDetail } from "@/api/adminAccount"
+  import {
+    getAccountAdminDetail,
+    getAdminAccountPermission,
+    getAdminAccountPermissionDetail,
+    updateAccountAdminDetail
+  } from "@/api/adminAccount"
 
-  import type { adminAccountItem } from "@/api/response.type"
+  import type { adminAccountItem, adminAccountPermissionItem } from "@/api/response.type"
   const store = useQueryStore()
   const route = useRoute()
   const router = useRouter()
+  const spinShow = ref(false)
   const { t } = useI18n()
   interface IDropdownItem<T> {
     label: string
     value: T
   }
+
   interface Permission {
-    main: string
-    editAll: boolean
-    checkAll: boolean
-    menus: { name: string; edit: boolean; check: boolean }[]
+    id: number
+    name: string
+    sub_permission: [{ name: string; actions: { edit: string; view: string; export: string } }]
   }
+
   let dropdownData = reactive({
     permissionLevelList: [] as IDropdownItem<number>[]
   })
   const checkBox = ref(false)
-  const form = reactive<
-    adminAccountItem & {
-      phone?: string
-      email?: string
-      password?: string
-      remark?: string
-      verify_binding?: number
-      permission_list?: Permission[]
-    }
-  >({
+  const form = reactive<adminAccountItem>({
     id: 0,
     account: "",
     name: "",
-    update_time: 0,
-    permission_level: "",
-    permission_content: 0,
-    enable_or_disable: 0,
-    status: 0,
-    actions: 0,
+    role_id: 0,
+    enabled: false,
+    is_ban: false,
     phone: "",
     email: "",
     password: "",
     remark: "",
-    verify_binding: 0,
-    permission_list: [
-      {
-        main: "account_management",
-        editAll: false,
-        checkAll: false,
-        menus: [
-          { name: "backoffice_account", edit: false, check: false },
-          { name: "permission_setting", edit: false, check: false },
-          { name: "user_action_log", edit: false, check: false }
-        ]
-      },
-      {
-        main: "product",
-        editAll: false,
-        checkAll: false,
-        menus: [
-          { name: "product_switch", edit: false, check: false },
-          { name: "game_entrance_settings", edit: false, check: false },
-          { name: "product_maintenance_settings", edit: false, check: false }
-        ]
-      }
-    ] as Permission[]
+    verify_binding: false
   })
 
   function goBack() {
     router.back()
   }
-
-  const { search, spinShow, isSuccess, tableData } = useSearch(getAccountDetail)
-
+  let permissionList: adminAccountPermissionItem[] = reactive([])
+  const parent_permission = reactive<{
+    list?: Permission[]
+  }>({
+    list: [] as Permission[]
+  })
   onMounted(() => {
-    const id = route.params.id as string
-    store.getPermissionLevel()
-    store.permissionLevel.forEach((level) => {
-      dropdownData.permissionLevelList.push({
-        label: level === "All" ? t("common.all") : level,
-        value: level
-      })
-    })
+    const id = parseInt(route.params.id as string)
+    const sendData = { name: "", offset: 0, size: 100 }
 
-    Promise.all([search({ id: parseInt(id) })])
-      .then(() => {
-        // 查無資料則踢回上一頁
-        if (!isSuccess.value) {
-          goBack()
-        }
-        form.member_account = tableData.value.member_account
-        form.name = tableData.value.name
-        form.update_time = tableData.value.update_time
-        form.permission_level = tableData.value.permission_level
-        form.permission_content = tableData.value.permission_content
-        form.enable_or_disable = tableData.value.enable_or_disable
-        form.status = tableData.value.status
-        form.phone = tableData.value.phone
-        form.email = tableData.value.email
-        form.password = tableData.value.password
-        form.remark = tableData.value.remark
-        form.verify_binding = tableData.value.verify_binding
+    Promise.all([getAccountAdminDetail({ id }), getAdminAccountPermission(sendData)])
+      .then(([detailResponse, permissionResponse]) => {
+        form.id = detailResponse.data.id
+        form.account = detailResponse.data.account
+        form.password = detailResponse.data.password
+        form.name = detailResponse.data.name
+        form.phone = detailResponse.data.phone
+        form.email = detailResponse.data.email
+        form.remark = detailResponse.data.remark
+        form.enabled = detailResponse.data.enabled
+        form.is_ban = detailResponse.data.is_ban
+        form.verify_binding = detailResponse.data.verify_binding
+
+        Object.assign(permissionList, permissionResponse.data.list)
+        //取得下拉內容
+        permissionList.forEach((item) => {
+          dropdownData.permissionLevelList.push({
+            label: item.name,
+            value: item.id
+          })
+        })
+
+        //form.role_id = permissionList[0].id
+        form.role_id = detailResponse.data.role_id
+        //取得該筆的權限內容
+        getPermissionDetail()
       })
       .catch((e: any) => {
-        // 取得資料失敗則踢回上一頁
         goBack()
       })
   })
+  const updateLevel = (id: number) => {
+    form.role_id = id
+    //取得該筆的權限內容
+    getPermissionDetail()
+  }
+  const getPermissionDetail = async () => {
+    // console.log(form.role_id)
+    const sendData = { id: form.role_id }
+    const { data } = await getAdminAccountPermissionDetail(sendData)
 
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+    parent_permission.list = data.parent_permission
+    parent_permission.list?.sort((a, b) => a.id - b.id)
+  }
   function onCancel() {
     router.push({ name: "BackofficeAccountList" })
   }
 
   const $q = useQuasar()
   const isLoading = ref(false)
-  function onSubmit() {
+  const onSubmit = async () => {
     isLoading.value = true
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
 
-    setTimeout(() => {
-      router.push({ name: "BackofficeAccountList" })
+    if (form.password && form.password.length < 6) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.enter_pw_six_characters_error"),
+        position: "top",
+        timeout: 1000
+      })
       isLoading.value = false
-    }, 500)
+      return
+    }
+    const sendData = {
+      id: form.id,
+      password: form.password,
+      enabled: form.enabled,
+      is_ban: form.is_ban,
+      role_id: form.role_id,
+      name: form.name,
+      phone: form.phone,
+      email: form.email,
+      remark: form.remark
+    }
+
+    const res = await updateAccountAdminDetail(sendData)
+    console.log(res)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      setTimeout(() => {
+        router.push({ name: "BackofficeAccountList" })
+        isLoading.value = false
+      }, 500)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+      isLoading.value = false
+    }
   }
 </script>
 

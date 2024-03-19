@@ -955,7 +955,8 @@ export default {
     "please_check_permissions": "Please check permissions",
     "enter_account_four_characters_error": "Please enter more than four characters for the account number",
     "enter_account_forbidden_error": "It is forbidden to enter special characters such as ( ) / ' * #",
-    "enter_name_four_characters_error": "Please enter more than four characters for the name"
+    "enter_name_four_characters_error": "Please enter more than four characters for the name",
+    "enter_pw_six_characters_error": "Please enter more than six characters for the password"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",

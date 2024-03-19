@@ -69,8 +69,8 @@ export type MemberInformationItem = {
   password: string
   ref_id: string
   member_level: number
-  enable_or_disable: boolean
-  account_frozen: boolean
+  enabled: boolean
+  is_ban: boolean
   last_login_time: string
   registration_time: string
   way_to_register: string
@@ -79,17 +79,9 @@ export type MemberInformationItem = {
   last_withdrawal_time: string
   countryCode: string
   referral_code: string
-  PHP: number
-  KVND: number
-  SGD: number
-  MYR: number
-  RMB: number
-  THB: number
-  USDT: number
-  IDR: number
   real_name?: string
   nick_name?: string
-  birthDay?: number
+  birthDay?: string
   gender?: GENDER.Enums
   phone?: string
   email?: string
@@ -609,7 +601,6 @@ export type GetAdminAccountDetail = adminAccountItem & {
   email?: string
   password?: string
   remark?: string
-  verify_binding?: number
 }
 
 export type GetAdminAccountPermission = adminAccountPermissionItem[]
