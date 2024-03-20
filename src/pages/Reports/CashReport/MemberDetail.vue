@@ -1,7 +1,7 @@
 <template>
   <div class="q-pa-md">
     <SubPage :action-label-i18n-key="' '" :custom-back-func="onBackTo" class="q-mb-md" />
-    <query v-model:total="totalSize" :configs="queryConfigs">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div v-if="false" class="row q-mb-md justify-start">
           <q-btn outline color="main-color" @click="onExport">
@@ -85,6 +85,7 @@
   import { useRouter, useRoute } from "vue-router"
   import { getAgentCashReportAgentMemberDetail } from "@/api/report"
   import query, { IQueryConfig } from "@/components/query/common.vue"
+  import type { GetCashReportDetail } from "@/api/request.type"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useCommon } from "@/hook/useCommon"
@@ -198,22 +199,10 @@
     console.log("onExport")
   }
 
-  onMounted(() => {
-    console.log(route.params.memberId, "memberId")
-
-    Promise.all([search(route.params.memberId)])
-      .then(() => {
-        if (!isSuccess.value) {
-          return
-        }
-      })
-      .catch((e: any) => {
-        // 取得資料失敗則踢回上一頁
-        goBack()
-      })
-  })
-  function goBack() {
-    router.back()
+  async function onSubmit(queryForm: GetCashReportDetail) {
+    const params = route.params
+    const payload = { ...queryForm, ...params }
+    await search(payload)
   }
 
   function onBackTo() {

@@ -125,6 +125,7 @@ export type GetCashReportList = BaseRequest & {
 export type GetCashReportDetail = BaseRequest & {
   id: number
   currencyId: number
+  memberId: number
   date: string
   offset: number
   size: number

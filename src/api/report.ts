@@ -153,7 +153,7 @@ export const getAgentCashReportAgentExport = async (params: Request.GetCashRepor
 // CashReport Level Three
 // agent
 export const getAgentCashReportAgentMemberDetail = async (params: Request.GetCashReportDetail) => {
-  const res = await get<Response.GetAgentCashReportAgentMemberItem>(`/member/${params}/transaction/list`, {})
+  const res = await get<Response.GetAgentCashReportAgentMemberItem>(`/member/${params.memberId}/transaction/list`, {})
 
   const fakeRes: Response.BaseResponse<Response.GetAgentCashReportAgentMemberItem> = {
     code: 0,
