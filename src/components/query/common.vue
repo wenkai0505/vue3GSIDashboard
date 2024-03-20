@@ -24,7 +24,6 @@
                 <q-option-group
                   v-model="queryForm.dateType"
                   :options="dropdownData.dateTypeList"
-                  type="checkbox"
                   color="primary"
                   inline
                 />
@@ -82,25 +81,25 @@
 </script>
 
 <script lang="ts" setup>
-  import { useCommon } from "@/hook/useCommon"
-  import { useQueryStore } from "@/stores"
-  import { storeToRefs } from "pinia"
-  import { useQuasar } from "quasar"
-  import { equals } from "ramda"
-  import { PropType, defineProps, nextTick, onMounted, onUnmounted, reactive, ref, watchEffect, toRef } from "vue"
-  import { useI18n } from "vue-i18n"
-  import { useRoute, useRouter } from "vue-router"
-  import { EventBusKey } from "@/symbols"
-  import { injectStrict } from "@/utils/injectTyped"
-  import queryInput from "@/components/query/input.vue"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
-  import dynamicComponent from "@/components/query/dynamicComponent.vue"
-  import Pagination, {
-    IPaginationResults,
-    IPaginationSettings,
-    allowPerPageList
-  } from "@/components/query/pagination.vue"
-  import * as CONSTANTS from "@/utils/constants"
+import dynamicComponent from "@/components/query/dynamicComponent.vue"
+import queryInput from "@/components/query/input.vue"
+import Pagination, {
+  IPaginationResults,
+  IPaginationSettings,
+  allowPerPageList
+} from "@/components/query/pagination.vue"
+import { useCommon } from "@/hook/useCommon"
+import { useQueryStore } from "@/stores"
+import { EventBusKey } from "@/symbols"
+import * as CONSTANTS from "@/utils/constants"
+import { injectStrict } from "@/utils/injectTyped"
+import { storeToRefs } from "pinia"
+import { useQuasar } from "quasar"
+import { equals } from "ramda"
+import { PropType, defineProps, nextTick, onMounted, onUnmounted, reactive, ref, watchEffect } from "vue"
+import { useI18n } from "vue-i18n"
+import { useRoute, useRouter } from "vue-router"
 
   const $q = useQuasar()
   const route = useRoute()
@@ -185,15 +184,15 @@
       queryForm.end = new Date(`${dateTimeSelector.to} 23:59:59.999`).valueOf()
     }
 
-    if (props.configs.useDateType && !queryForm?.dateType?.length) {
-      $q.notify({
-        type: "negative",
-        message: t("error_msg.date_type_is_required"),
-        position: "top",
-        timeout: 300
-      })
-      return
-    }
+    // if (props.configs.useDateType && !queryForm?.dateType?.length) {
+    //   $q.notify({
+    //     type: "negative",
+    //     message: t("error_msg.date_type_is_required"),
+    //     position: "top",
+    //     timeout: 300
+    //   })
+    //   return
+    // }
 
     // 過濾掉 undefined、空字串、null，或是空陣列 的參數
     const filterQueryForm = Object.entries(queryForm).reduce((filteredQuery, [key, value]) => {
@@ -471,22 +470,28 @@
         })
       })
 
-      const { dateType } = route.query
-      if (Array.isArray(dateType)) {
-        dateType.forEach((queryItem) => {
-          if (dropdownData.dateTypeList.find((dateTypeItem) => dateTypeItem.value === parseInt(queryItem as any))) {
-            queryForm.dateType.push(parseInt(queryItem as any))
-          }
-        })
-      } else if (
-        typeof dateType === "string" &&
-        dropdownData.dateTypeList.find((dateTypeItem) => dateTypeItem.value === parseInt(dateType))
-      ) {
-        queryForm.dateType.push(parseInt(dateType))
-      } else {
-        // 必填，初始時預設帶入第一個
-        queryForm.dateType.push(dropdownData.dateTypeList[0].value)
+      if (route.query.dateType) {
+        queryForm.dateType = Number(route.query.dateType)
+        return
       }
+      queryForm.dateType = dropdownData.dateTypeList[0].value
+
+      // (queryForm.dateType as any).push(dropdownData.dateTypeList[0].value)
+      // if (Array.isArray(dateType)) {
+      //   dateType.forEach((queryItem) => {
+      //     if (dropdownData.dateTypeList.find((dateTypeItem) => dateTypeItem.value === parseInt(queryItem as any))) {
+      //       queryForm.dateType.push(parseInt(queryItem as any))
+      //     }
+      //   })
+      // } else if (
+      //   typeof dateType === "string" &&
+      //   dropdownData.dateTypeList.find((dateTypeItem) => dateTypeItem.value === parseInt(dateType))
+      // ) {
+      //   queryForm.dateType.push(parseInt(dateType))
+      // } else {
+      //   // 必填，初始時預設帶入第一個
+      //   queryForm.dateType.push(dropdownData.dateTypeList[0].value)
+      // }
     }
 
     if (props.configs.submitOnLoaded) {

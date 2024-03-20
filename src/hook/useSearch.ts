@@ -1,7 +1,4 @@
-import { ref } from "vue"
-import { useRouter } from "vue-router"
-import { getCurrentInstance } from "vue"
-import { ERROR_CODE } from "@/utils/constants"
+import { getCurrentInstance, ref } from "vue"
 
 export function useSearch(searchFunction?: any) {
   // const router = useRouter()

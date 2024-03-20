@@ -223,7 +223,7 @@ export type IQueryParams = {
   ip?: string
   productName?: string
   gameType?: string
-  dateType: CONSTANTS.DATE_TYPE.Enums[]
+  dateType?: number
   memberAccount?: string
   generalAgentAccount?: string
   status?: CONSTANTS.STATUS.Enums

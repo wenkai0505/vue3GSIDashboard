@@ -53,34 +53,34 @@
 
           <!-- 本頁總計/搜尋結果總計 -->
           <template #bottom-row="props">
-            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+            <table-total-comp
+              v-if="tableData.length"
+              :columns="props.cols"
+              :table-data="tableData"
+              :sub-total-data="tableSubTotal"
+              :total-data="tableTotal"
+            />
           </template>
         </q-table>
       </template>
     </query>
-    <q-card-actions class="q-py-md" align="center">
-      <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
-        {{ $t("btn.cancel") }}
-      </q-btn>
-      <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
-    </q-card-actions>
   </div>
 </template>
 
 <script lang="ts" setup>
-  import { useRouter } from "vue-router"
-  import { CustomQTableProps, QTableProps } from "quasar"
-  import { reactive, computed, ref } from "vue"
-  import { useI18n } from "vue-i18n"
-
   import { getMemberTransactionReport } from "@/api/member"
   import type { GetMemberTransactionReport } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { CURRENCY_TYPE, WALLET_TYPE, SERVICE_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, SERVICE_TYPE, WALLET_TYPE } from "@/utils/constants"
+  import { CustomQTableProps } from "quasar"
+  import { computed, reactive, ref } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRoute, useRouter } from "vue-router"
   const { t } = useI18n()
+  const route = useRoute()
   const router = useRouter()
   const isLoading = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
@@ -95,13 +95,15 @@
     useTransactionNumber: true
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getMemberTransactionReport)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(getMemberTransactionReport)
+
   console.log(tableTotal, "tableTotal")
 
   const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetMemberTransactionReport) {
-    await search(queryForm)
+    const id = route.params.id as string
+    await search({ ...queryForm, ...{ id: parseInt(id) } })
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
@@ -180,6 +182,25 @@
       align: "center"
     }
   ])
+
+  // onMounted(() => {
+  //   const id = route.params.id as string
+
+  //   Promise.all([search({ id: parseInt(id) })])
+  //     .then(() => {
+  //       if (!isSuccess.value) {
+  //         return
+  //       }
+  //     })
+  //     .catch((e: any) => {
+  //       // 取得資料失敗則踢回上一頁
+  //       // goBack()
+  //     })
+  // })
+
+  function goBack() {
+    router.back()
+  }
 
   function onCancel() {
     router.push({ name: "MemberList" })

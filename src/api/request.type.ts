@@ -1,4 +1,4 @@
-import { SORT_BY, REWARD_TYPE, EVENT_TYPE, GENDER } from "@/utils/constants"
+import { EVENT_TYPE, GENDER, REWARD_TYPE, SORT_BY } from "@/utils/constants"
 
 export type BaseRequest = {
   sort?: string
@@ -599,21 +599,14 @@ export type GetVirtualCurrencyItem = BaseRequest & {
 
 export type GetMemberTransactionReport = BaseRequest & {
   id: number
-  deposit_and_withdrawal_number: string
-  application_time: number
-  currency: string
-  motion: number
-  payment_provider: string
-  fund_method: number
-  withdrawal_amounts: string
-  total_deposits: string
-  approval_time: number
-  auditors: string
-  deposit_amount: number
-  withdrawal_amount: number
-  total_amount: number
-  total_deposit_amount: string
-  total_withdrawal_amount: string
+  currency: number
+  paymentType: number
+  tradingActionType: number
+  transactionNumber: number
+  start: string
+  end: string
+  offset: number
+  size: number
 }
 
 export type GetMemberBettingReport = BaseRequest & {
