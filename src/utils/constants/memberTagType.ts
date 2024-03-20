@@ -5,11 +5,11 @@ export enum Enums {
   /** 出款標籤 */
   Withdraw,
 
-  /** 投注標籤 */
-  Betting,
-
   /** 優惠標籤 */
   Promotion,
+
+  /** 投注標籤 */
+  Betting,
 
   /** 其他 */
   Other

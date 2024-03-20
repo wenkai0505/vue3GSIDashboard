@@ -233,7 +233,7 @@ export type MemberTagItem = {
   id: number
   member_tag_type: number
   name: string
-  status: number
+  enabled: boolean
   remark: string
 }
 

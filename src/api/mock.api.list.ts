@@ -22,6 +22,7 @@ export default [
   "getProductBetReportList",
   "getMemberList",
   "getMemberDetail",
+  "addMemberAccount",
   "updateMemberInfo",
   "getMemberQuotaList",
   "memberQuotaDeposit",
@@ -33,5 +34,11 @@ export default [
   "deleteAdminAccount",
   "addAdminAccount",
   "getAccountAdminDetail",
-  "updateAccountAdminDetail"
+  "updateAccountAdminDetail",
+  "getMemberTagList",
+  "updateMemberTagStatue",
+  "deleteMemberTag",
+  "addMemberTag",
+  "updateMemberTag",
+  "getMemberTagDetail"
 ] as string[]
