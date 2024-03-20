@@ -409,11 +409,21 @@ export type GetProductBetReportList = {
       player_count: string
       bet_count: string
       win_count: string
+      bet_amount: string
+      valid_bet_amount: string
+      profit: string
+      profit_rate: string
+      bonus: string
     }
     total: {
       player_count: string
       bet_count: string
       win_count: string
+      bet_amount: string
+      valid_bet_amount: string
+      profit: string
+      profit_rate: string
+      bonus: string
     }
   }
 }

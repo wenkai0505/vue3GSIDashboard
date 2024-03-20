@@ -184,6 +184,9 @@ export type GetProductBetReportList = BaseRequest & {
   agentAccount: number
   product_type?: string
   product?: string
+  product_id?: number
+  currency_id?: number
+  member_id?: number
   currency?: number
   date: string
   offset: number
