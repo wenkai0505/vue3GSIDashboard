@@ -473,6 +473,16 @@ export type SetGatewayInfo = {
   remark?: string
 }
 
+export type SetAgentGatewayInfo = {
+  id?: number
+  name?: string
+  deposit?: boolean
+  withdraw?: boolean
+  currency?: number
+  display?: boolean
+  remark?: string
+}
+
 export type SetGatewayMasterIds = {
   id: number
   disable_master_ids?: number[]
@@ -485,14 +495,14 @@ export type UploadPaymentImage = {
   image: File
 }
 
-export type GatewayItemDetail = {
+export type GatewayBankInfo = {
+  id?: number
   name: string
-  type: number
-  display: boolean
-  deposit: boolean
-  withdraw: boolean
-  currency: number
-  remark: string
+  account: string
+  image_id: number
+}
+export type GatewayConfig = {
+  id?: number
   deposit_min: string
   deposit_max: string
   withdraw_min: string
@@ -502,6 +512,16 @@ export type GatewayItemDetail = {
   fee_amount: string
   fee_rate: string
   usdt_rate: string
+}
+
+export type GatewayItemDetail = GatewayConfig & {
+  name: string
+  type: number
+  display: boolean
+  deposit: boolean
+  withdraw: boolean
+  currency: number
+  remark: string
   bank_name: string
   bank_account: string
   qrcode_image_id: number

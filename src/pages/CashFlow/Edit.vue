@@ -8,56 +8,82 @@
         <q-card-section>
           <q-separator />
         </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div>{{ $t("table_header.payer_name") }}</div>
-        </q-card-section>
-        <q-card-section class="q-pt-xs">
+        <!-- TODO: api no logo img -->
+        <q-card-section class="q-pt-xs q-mt-md">
+          <div class="text-subtitle2 text-bold q-pb-md">{{ $t("edit_form.front_end_information") }}</div>
+          <div class="q-pb-xs">{{ $t("table_header.payer_name") }}</div>
           <div class="row q-col-gutter-md">
-            <div class="col-12">
-              <q-input v-model="form.name" readonly square borderless class="edit-input" />
+            <div class="col-11">
+              <q-input v-model="form.name" dense square borderless class="edit-input" :readonly="!customizePayment" />
             </div>
-            <q-card-section class="text-black q-pa-sm">
-              <div class="q-ml-md q-mt-md">{{ $t("query_params.services") }}</div>
-              <q-card class="col-3 q-ml-md q-mt-md bg-transparent">
-                <q-card-actions align="left">
-                  <q-toggle
-                    v-model="form.editEnable"
-                    :color="form.editEnable ? 'positive' : 'negative'"
-                    :false-value="false"
-                    :true-value="true"
-                    keep-color
-                    stack-label
-                    :loading="spinShow"
-                    :label="form.editEnable ? $t('common.enable') : $t('common.disable')"
-                  />
-                </q-card-actions>
-              </q-card>
-            </q-card-section>
           </div>
         </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div>{{ $t("query_params.services") }}</div>
+        <q-card-section v-if="isAgentMode" class="row text-black q-pa-sm">
+          <div class="col-12 q-ml-md q-mt-md">
+            {{ $t("edit_form.front_end_display") }}
+          </div>
+          <q-card class="col-3 q-ml-md q-mt-md bg-transparent">
+            <q-card-actions align="left">
+              <q-toggle
+                v-model="form.display"
+                :color="form.display ? 'positive' : 'negative'"
+                :false-value="false"
+                :true-value="true"
+                keep-color
+                stack-label
+                :loading="spinShow"
+                :label="form.display ? $t('common.enable') : $t('common.disable')"
+              />
+            </q-card-actions>
+          </q-card>
+        </q-card-section>
+        <q-card-section v-else class="row text-black q-pa-sm">
+          <div class="col-12 q-ml-md q-mt-md">
+            <span v-if="isGeneralAgentMode">{{ $t("table_header.agent") }}</span>
+            {{ $t("table_header.active_disabled") }}
+          </div>
+          <q-card class="col-3 q-ml-md q-mt-md bg-transparent">
+            <q-card-actions align="left">
+              <q-toggle
+                v-model="form.enable"
+                :color="form.enable ? 'positive' : 'negative'"
+                :false-value="false"
+                :true-value="true"
+                keep-color
+                stack-label
+                :loading="spinShow"
+                :label="form.enable ? $t('common.enable') : $t('common.disable')"
+              />
+            </q-card-actions>
+          </q-card>
         </q-card-section>
         <q-card-section>
+          <div class="q-pb-xs">{{ $t("query_params.services") }}</div>
           <div class="row q-col-gutter-md">
             <div class="col-12">
               <q-list bordered class="bg-white no-shadow text-black flex no-border">
-                <q-item v-for="service in services" :key="service.id">
+                <q-item>
                   <q-item-section avatar>
-                    <q-checkbox v-model="service.isChecked" color="primary" disable />
+                    <q-checkbox v-model="form.deposit" color="primary" :disable="!customizePayment" />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
-                    <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[service.id as SERVICE_TYPE.Enums]) }}</q-item-label>
+                    <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow]) }}</q-item-label>
+                  </q-item-section>
+                </q-item>
+                <q-item>
+                  <q-item-section avatar>
+                    <q-checkbox v-model="form.withdraw" color="primary" :disable="!customizePayment" />
+                  </q-item-section>
+                  <q-item-section class="text-body1 text-wrap">
+                    <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow]) }}</q-item-label>
                   </q-item-section>
                 </q-item>
               </q-list>
             </div>
           </div>
         </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div class="">{{ $t("query_params.fund_method") }}</div>
-        </q-card-section>
         <q-card-section>
+          <div class="q-pb-xs">{{ $t("query_params.fund_method") }}</div>
           <div class="row q-col-gutter-md">
             <div class="col-12">
               <q-list bordered class="bg-white no-shadow text-black flex no-border">
@@ -75,46 +101,182 @@
             </div>
           </div>
         </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div class="text-subtitle2 text-bold">{{ $t("common.currency_and_limit_settings") }}</div>
-        </q-card-section>
-        <q-card-section class="q-pt-xs">
+        <q-card-section class="q-pt-md">
+          <div class="text-subtitle2 text-bold q-pb-xs">{{ $t("common.currency_and_limit_settings") }}</div>
           <div class="row q-col-gutter-md q-pt-md q-mb-md items-center">
             <div>
               {{ $t("common.supported_currencies") }}
             </div>
             <div class="col-3">
-              <CurrencySelect v-model="form.currency" readonly label="" name="currency" class="edit-input no-label" />
+              <CurrencySelect
+                v-model="form.currency"
+                :readonly="!customizePayment"
+                label=""
+                name="currency"
+                class="edit-input no-label"
+              />
             </div>
           </div>
-          <!--限額 -->
-          <!-- <div class="row q-col-gutter-sm items-center">
-            <div class="col-6 row q-col-gutter-md items-center">
-              <div>{{ $t("common.deposit_limit") }}</div>
-              <div class="col-4">
-                <q-input v-model="form.deposit_limit" readonly square borderless class="edit-input" />
+          <div v-if="isAgentMode">
+            <div class="row q-col-gutter-md items-center">
+              <div class="col-6 row q-col-gutter-md items-center">
+                <div>{{ $t("common.deposit_limit") }}</div>
+                <div class="col-4">
+                  <q-number
+                    v-model="config.deposit_min"
+                    :options="generalOptions"
+                    dense
+                    square
+                    borderless
+                    class="edit-input"
+                  />
+                </div>
+                <div class="row items-center justify-center">~</div>
+                <div class="col-4">
+                  <q-number
+                    v-model="config.deposit_max"
+                    :options="generalOptions"
+                    dense
+                    square
+                    borderless
+                    class="edit-input"
+                  />
+                </div>
               </div>
-              <div class="row items-center justify-center">~</div>
-              <div class="col-4">
-                <q-input v-model="form.deposit_limit" readonly square borderless class="edit-input" />
+              <div class="col-6 row q-col-gutter-md items-center">
+                <div>{{ $t("common.withdrawal_limit") }}</div>
+                <div class="col-4">
+                  <q-number
+                    v-model="config.withdraw_min"
+                    :options="generalOptions"
+                    dense
+                    square
+                    borderless
+                    class="edit-input"
+                  />
+                </div>
+                <div class="row items-center justify-center">~</div>
+                <div class="col-4">
+                  <q-number
+                    v-model="config.withdraw_max"
+                    :options="generalOptions"
+                    dense
+                    square
+                    borderless
+                    class="edit-input q-ml-md"
+                  />
+                </div>
+              </div>
+              <div class="col-6 row q-col-gutter-md items-center">
+                <div>{{ $t("edit_form.audit_ratio") }}</div>
+                <div>
+                  <q-number
+                    v-model="config.audit_rate"
+                    :options="generalOptions"
+                    dense
+                    square
+                    borderless
+                    class="edit-input"
+                  />
+                </div>
+                <div>{{ $t("edit_form.multiple") }}</div>
+              </div>
+              <div class="col-6 row q-col-gutter-md q-mt-md">
+                <div class="q-pt-lg">{{ $t("edit_form.management_fees") }}</div>
+                <div class="col-10">
+                  <div class="row item-center">
+                    <q-radio v-model="config.fee_type" :val="1" :label="$t('edit_form.fixed_amount')" class="col-3" />
+                    <q-number
+                      v-model="config.fee_amount"
+                      :options="generalOptions"
+                      dense
+                      square
+                      borderless
+                      class="edit-input q-mx-md col-5"
+                    />
+                  </div>
+                  <div class="row item-center q-mt-md">
+                    <q-radio v-model="config.fee_type" :val="2" :label="$t('edit_form.ratio')" class="col-3" />
+                    <q-number
+                      v-model="config.fee_rate"
+                      :options="generalOptions"
+                      dense
+                      square
+                      borderless
+                      class="edit-input q-mx-md col-5"
+                    />
+                    <span class="custom-font-size q-ml-xs custom-span">%</span>
+                  </div>
+                </div>
+              </div>
+              <div v-if="customizePayment" class="col-6 row q-col-gutter-md items-center">
+                <div class="q-mr-sm">{{ $t("edit_form.usdt_rate") }}</div>
+                <div>
+                  <q-number
+                    v-model="config.usdt_rate"
+                    :options="generalOptions"
+                    dense
+                    square
+                    borderless
+                    class="edit-input"
+                  />
+                </div>
               </div>
             </div>
-            <div class="col-6 row q-col-gutter-md items-center">
-              <div>{{ $t("common.withdrawal_limit") }}</div>
-              <div class="col-4">
-                <q-input v-model="form.withdrawal_limit" readonly square borderless class="edit-input" />
-              </div>
-              <div class="row items-center justify-center">~</div>
-              <div class="col-4">
-                <q-input v-model="form.withdrawal_limit" readonly square borderless class="edit-input" />
-              </div>
+          </div>
+        </q-card-section>
+        <q-card-section class="q-pt-md">
+          <div class="text-subtitle2 text-bold q-pb-xs">{{ $t("edit_form.deposit_information") }}</div>
+          <div class="row q-col-gutter-md q-pt-md q-mb-md items-center">
+            <div>
+              {{ $t("edit_form.branch_name") }}
             </div>
-          </div> -->
+            <div class="col-3">
+              <q-input
+                v-model="bankInfo.name"
+                square
+                borderless
+                dense
+                class="edit-input q-ml-md"
+                :placeholder="$t('common.please_enter_content')"
+              />
+            </div>
+          </div>
+          <div class="row q-col-gutter-md q-pt-md q-mb-md items-center">
+            <div>
+              {{ $t("edit_form.bank_account") }}
+            </div>
+            <div class="col-3">
+              <q-input
+                v-model="bankInfo.account"
+                square
+                borderless
+                dense
+                class="edit-input q-ml-md"
+                :placeholder="$t('common.please_enter_content')"
+              />
+            </div>
+          </div>
+          <div class="row q-col-gutter-md q-pt-md q-mb-md">
+            <div>QR Code</div>
+            <div class="col-3">
+              <PreviewImage
+                :parentImage="bankInfo.qrcodeImgUrl"
+                :defaultImage="addQrcodeDefault()"
+                :aspectRatio="'100/100'"
+                @update:modelValue="updateImgUrl"
+                @update:imgFile="updateImgFile"
+              />
+            </div>
+            <div class="row items-end">
+              <q-btn outline color="red" icon-right="delete_outline" class="q-ml-md" @click="deleteImage">{{
+                $t("common.delete")
+              }}</q-btn>
+            </div>
+          </div>
         </q-card-section>
-        <q-card-section class="q-pb-xs">
-          <div class="text-subtitle2 text-bold">{{ $t("table_header.activate_master_agent") }}</div>
-        </q-card-section>
-        <q-card-section>
+        <q-card-section v-if="isAdminMode || isGeneralAgentMode">
+          <div class="text-subtitle2 text-boldq-pb-xs">{{ $t("table_header.activate_master_agent") }}</div>
           <div class="row q-col-gutter-md">
             <div class="col-12">
               <q-list bordered class="bg-white no-shadow text-black flex no-border row">
@@ -130,23 +292,27 @@
             </div>
           </div>
         </q-card-section>
-        <div v-if="appMode === ENV_MODE_ENUM.ADMIN">
-          <q-card-section class="q-pb-xs">
-            <div>{{ $t("table_header.remark") }}</div>
-          </q-card-section>
-          <q-card-section>
-            <div class="row q-col-gutter-md">
-              <div class="col-12">
-                <q-input v-model="form.editRemark" autogrow square borderless class="edit-input" />
-              </div>
+        <q-card-section v-if="isAdminMode || customizePayment">
+          <div class="q-pb-xs">{{ $t("table_header.remark") }}</div>
+          <div class="row q-col-gutter-md">
+            <div class="col-12">
+              <q-input v-model="form.remark" autogrow square borderless class="edit-input" />
             </div>
-          </q-card-section>
-        </div>
+          </div>
+        </q-card-section>
         <q-card-actions class="q-py-xl" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="goBack">
             {{ $t("btn.cancel") }}
           </q-btn>
-          <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{
+          <q-btn
+            v-if="isAgentMode"
+            color="main-color"
+            class="btnSubmit"
+            :loading="isLoading"
+            @click="handleAgentSubmitClick"
+            >{{ $t("btn.check") }}</q-btn
+          >
+          <q-btn v-else color="main-color" class="btnSubmit" :loading="isLoading" @click="handleSubmitClick">{{
             $t("btn.check")
           }}</q-btn>
         </q-card-actions>
@@ -162,32 +328,48 @@
   import { useI18n } from "vue-i18n"
   import { equals } from "ramda"
   import { useSearch } from "@/hook/useSearch"
-  import { useEnv, ENV_MODE_ENUM } from "@/hook/useEnv"
+  import { useEnv } from "@/hook/useEnv"
+  import { useImage } from "@/hook/useImage"
   import CurrencySelect from "@/components/query/selects/currency.vue"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { genEnumToArray } from "@/stores/queryStore"
   import { FUND_METHOD_TYPE, SERVICE_TYPE } from "@/utils/constants"
   import { getAdminAgentList, getGeneralAgentList } from "@/api/common"
-  import { getGatewayDetail, setGatewayInfo, setGatewayMasterIds, setGatewayAgentIds } from "@/api/paymentGateway"
+  import {
+    getGatewayDetail,
+    setGatewayInfo,
+    setGatewayMasterIds,
+    setGatewayAgentIds,
+    setAgentGatewayInfo,
+    setGatewayConfig,
+    setGatewayBank,
+    uploadPaymentImage
+  } from "@/api/paymentGateway"
   import type * as Response from "@/api/response.type"
-  import type * as Request from "@/api/request.type"
+  import * as Request from "@/api/request.type"
 
   const route = useRoute()
   const router = useRouter()
   const $q = useQuasar()
   const { t } = useI18n()
-  const { appMode } = useEnv()
+  const { isAdminMode, isGeneralAgentMode, isAgentMode } = useEnv()
 
+  const customizePayment = computed(() => form.type === 1)
   const isLoading = ref(false)
   const gatewayId = ref(0)
 
+  const generalOptions = {
+    min: 0,
+    minimumFractionDigits: "2"
+  }
+
+  type agentGatewayInfoKeys = keyof Request.SetAgentGatewayInfo
   const form = reactive<
     Response.GatewatItemDetail & {
       originAgentIds: number[]
       resultAgentIds: number[]
       disable_agent_ids: number[]
       enable_agent_ids: number[]
-      editRemark?: string
-      editEnable?: boolean
     }
   >({
     id: 1,
@@ -195,6 +377,7 @@
     type: 0,
     enable: false,
     deposit: false,
+    display: false,
     withdraw: false,
     currency: 0,
     remark: "",
@@ -208,22 +391,44 @@
     enable_agent_ids: []
   })
 
-  const services = computed(() => {
-    const serviceType = genEnumToArray(SERVICE_TYPE.Enums)
-    return serviceType.map((e) => {
-      const result = { id: e, isChecked: false }
-      if (form.deposit && form.withdraw && e === SERVICE_TYPE.Enums.DepositAndWithdrawalFlow) {
-        result.isChecked = true
-      }
-      if (form.deposit && e === SERVICE_TYPE.Enums.DepositFlow) {
-        result.isChecked = true
-      }
-      if (form.withdraw && e === SERVICE_TYPE.Enums.WithdrawalFlow) {
-        result.isChecked = true
-      }
-      return result
-    })
+  type configKeys = keyof Request.GatewayConfig
+  const config = reactive<Request.GatewayConfig>({
+    deposit_min: "0.00",
+    deposit_max: "0.00",
+    withdraw_min: "0.00",
+    withdraw_max: "0.00",
+    audit_rate: "0.00",
+    fee_type: 1,
+    fee_amount: "0.00",
+    fee_rate: "0.00",
+    usdt_rate: "0.00"
   })
+
+  const { addQrcodeDefault } = useImage()
+  type bankInfoKeys = keyof Request.GatewayBankInfo
+  const bankInfo = reactive<
+    Request.GatewayBankInfo & {
+      qrcodeImgUrl: string
+      qrcodeImgFile?: File
+    }
+  >({
+    name: "",
+    account: "",
+    image_id: 0,
+    qrcodeImgUrl: "",
+    qrcodeImgFile: undefined
+  })
+
+  const updateImgFile = (value: File) => {
+    bankInfo.qrcodeImgFile = value
+  }
+  const updateImgUrl = (value: string) => {
+    bankInfo.qrcodeImgUrl = value
+  }
+  const deleteImage = () => {
+    bankInfo.qrcodeImgUrl = ""
+    bankInfo.qrcodeImgFile = undefined
+  }
 
   const fundMethods = computed(() => genEnumToArray(FUND_METHOD_TYPE.Enums))
 
@@ -241,7 +446,110 @@
     router.push({ name: "CashFlowList" })
   }
 
-  const onSubmit = async () => {
+  const handleAgentSubmitClick = async () => {
+    if (!form.currency) {
+      $q.notify({
+        type: "negative",
+        message: `${t("table_header.please_select")}${t("edit_form.currency")}`,
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+    if (!form.deposit && !form.withdraw) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.deposit_withdraw_is_required"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+    if (bankInfo.qrcodeImgFile) {
+      const payload: Request.UploadPaymentImage = {
+        image: bankInfo.qrcodeImgFile
+      }
+      const { code, data, msg } = await uploadPaymentImage(payload)
+      if (code !== 0) {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        return
+      }
+      bankInfo.image_id = data.image_id
+    }
+    const tasks: Promise<any>[] = []
+
+    const agentGatewayInfoColumn: agentGatewayInfoKeys[] = [
+      "name",
+      "deposit",
+      "withdraw",
+      "currency",
+      "display",
+      "remark"
+    ]
+    const checkFormEdit = agentGatewayInfoColumn.map((e) => form[e] !== tableData.value.config[e]).includes(true)
+
+    if (checkFormEdit) {
+      const payload: Request.SetAgentGatewayInfo = {
+        id: gatewayId.value,
+        name: form.name,
+        deposit: form.deposit,
+        withdraw: form.withdraw,
+        currency: form.currency,
+        display: form.display,
+        remark: form.remark
+      }
+      tasks.push(setAgentGatewayInfo(payload))
+    }
+
+    const configColumn: configKeys[] = [
+      "deposit_min",
+      "deposit_max",
+      "withdraw_min",
+      "withdraw_max",
+      "audit_rate",
+      "fee_type",
+      "fee_amount",
+      "fee_rate",
+      "usdt_rate"
+    ]
+    const checkConfigEdit = configColumn.map((e) => config[e] !== tableData.value.config[e]).includes(true)
+    if (checkConfigEdit) {
+      const payload: Request.GatewayConfig = {
+        id: form.id,
+        deposit_min: config.deposit_min,
+        deposit_max: config.deposit_max,
+        withdraw_min: config.withdraw_min,
+        withdraw_max: config.withdraw_max,
+        audit_rate: config.audit_rate,
+        fee_type: config.fee_type,
+        fee_amount: config.fee_amount,
+        fee_rate: config.fee_rate,
+        usdt_rate: config.usdt_rate
+      }
+      tasks.push(setGatewayConfig(payload))
+    }
+
+    const bankInfoColumn: bankInfoKeys[] = ["name", "account", "image_id"]
+    const checkBankInfoEdit = bankInfoColumn.map((e) => bankInfo[e] !== tableData.value.bank_info[e]).includes(true)
+    if (checkBankInfoEdit) {
+      const payload: Request.GatewayBankInfo = {
+        id: form.id,
+        name: bankInfo.name,
+        account: bankInfo.account,
+        image_id: bankInfo.image_id
+      }
+      tasks.push(setGatewayBank(payload))
+    }
+
+    onSubmit(tasks)
+  }
+
+  const handleSubmitClick = () => {
     const tasks: Promise<any>[] = []
 
     if (!equals(form.originAgentIds, form.resultAgentIds)) {
@@ -249,27 +557,30 @@
       const payload: Request.SetGatewayMasterIds = {
         id: gatewayId.value
       }
-      if (appMode === ENV_MODE_ENUM.ADMIN) {
+      if (isAdminMode) {
         payload.disable_master_ids = form.disable_agent_ids
         payload.enable_master_ids = form.enable_agent_ids
         tasks.push(setGatewayMasterIds(payload))
       }
-      if (appMode === ENV_MODE_ENUM.GENERAL_AGENT) {
+      if (isGeneralAgentMode) {
         payload.disable_agent_ids = form.disable_agent_ids
         payload.enable_agent_ids = form.enable_agent_ids
         tasks.push(setGatewayAgentIds(payload))
       }
     }
 
-    if (form.remark !== form.editRemark || form.enable !== form.editEnable) {
+    if (form.remark !== tableData.value.remark || form.enable !== tableData.value.enable) {
       const payload: Request.SetGatewayInfo = {
         id: gatewayId.value,
-        remark: form.editRemark,
-        enable: form.editEnable
+        remark: form.remark,
+        enable: form.enable
       }
       tasks.push(setGatewayInfo(payload))
     }
+    onSubmit(tasks)
+  }
 
+  const onSubmit = async (tasks: Promise<any>[]) => {
     if (tasks.length > 0) {
       isLoading.value = true
       Promise.all(tasks)
@@ -311,10 +622,10 @@
 
     const tasks: Promise<any>[] = [search({ id: gatewayId.value })]
 
-    if (appMode === ENV_MODE_ENUM.ADMIN) {
+    if (isAdminMode) {
       tasks.push(getAdminAgentList())
     }
-    if (appMode === ENV_MODE_ENUM.GENERAL_AGENT) {
+    if (isGeneralAgentMode) {
       tasks.push(getGeneralAgentList())
     }
 
@@ -324,20 +635,32 @@
         form.name = tableData.value.name
         form.type = tableData.value.type
         form.enable = tableData.value.enable
-        form.editEnable = tableData.value.enable
         form.deposit = tableData.value.deposit
         form.withdraw = tableData.value.withdraw
         form.currency = tableData.value.currency
         form.remark = tableData.value.remark
-        form.editRemark = tableData.value.remark
-        // TODO: 可能需要判斷環境
-        if (appMode === ENV_MODE_ENUM.ADMIN) {
+        if (isAdminMode) {
           form.originAgentIds = tableData.value.master_ids
           form.resultAgentIds = [...tableData.value.master_ids]
         }
-        if (appMode === ENV_MODE_ENUM.GENERAL_AGENT) {
+        if (isGeneralAgentMode) {
           form.originAgentIds = tableData.value.agent_ids
           form.resultAgentIds = [...tableData.value.agent_ids]
+        }
+        if (isAgentMode) {
+          form.display = tableData.value.display
+          config.deposit_min = tableData.value.config.deposit_min
+          config.deposit_max = tableData.value.config.deposit_max
+          config.withdraw_min = tableData.value.config.withdraw_min
+          config.withdraw_max = tableData.value.config.withdraw_max
+          config.audit_rate = tableData.value.config.audit_rate
+          config.fee_type = tableData.value.config.fee_type
+          config.fee_amount = tableData.value.config.fee_amount
+          config.fee_rate = tableData.value.config.fee_rate
+          config.usdt_rate = tableData.value.config.usdt_rate
+          bankInfo.name = tableData.value.bank_info.name
+          bankInfo.account = tableData.value.bank_info.account
+          bankInfo.image_id = tableData.value.bank_info.image_id
         }
 
         if (results[1]) {

@@ -60,9 +60,15 @@ export function useEnv() {
   const envData = () => getModeEnv()
   // const version = () => process.env.VUE_APP_SITE_VERSION
   const appMode = getModeEnv().VITE_APP_MODE
+  const isAdminMode = appMode === ENV_MODE_ENUM.ADMIN
+  const isGeneralAgentMode = appMode === ENV_MODE_ENUM.GENERAL_AGENT
+  const isAgentMode = appMode === ENV_MODE_ENUM.AGENT
   return {
     envData,
-    appMode
+    appMode,
+    isAdminMode,
+    isGeneralAgentMode,
+    isAgentMode
     // isMode,
     // version
   }

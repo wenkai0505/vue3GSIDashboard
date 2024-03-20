@@ -872,6 +872,7 @@ export type GatewayItem = {
   name: string
   type: number
   enable: boolean
+  display: boolean
   deposit: boolean
   withdraw: boolean
   currency: number

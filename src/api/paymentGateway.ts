@@ -2,9 +2,9 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { get, put, post } from "@/utils/request"
 import { SERVICE_TYPE } from "@/utils/constants"
-import { useEnv, ENV_MODE_ENUM } from "@/hook/useEnv"
+import { useEnv } from "@/hook/useEnv"
 
-const { appMode } = useEnv()
+const { isAdminMode, isGeneralAgentMode } = useEnv()
 
 export const getGatewayList = async (params: Request.GetGatewayList) => {
   const payload: Request.GetGatewayList = {
@@ -28,10 +28,10 @@ export const getGatewayList = async (params: Request.GetGatewayList) => {
     payload.withdraw = true
   }
 
-  if (appMode === ENV_MODE_ENUM.ADMIN) {
+  if (isAdminMode) {
     payload.master_id = params.adminAgentAccount
   }
-  if (appMode === ENV_MODE_ENUM.GENERAL_AGENT) {
+  if (isGeneralAgentMode) {
     payload.agent_id = params.agentAccount
   }
   return get<Response.BaseList<Response.GetGatewayList>>("payment/gateway/list", payload)
@@ -59,4 +59,16 @@ export const uploadPaymentImage = async (params: Request.UploadPaymentImage) => 
 
 export const addGatewayItem = async (params: Request.GatewayItemDetail) => {
   return post("payment/gateway", params)
+}
+
+export const setAgentGatewayInfo = async (params: Request.SetAgentGatewayInfo) => {
+  return put(`payment/gateway/${params.id}/edit`, params)
+}
+
+export const setGatewayConfig = async (params: Request.GatewayConfig) => {
+  return put(`payment/gateway/${params.id}/edit/config`, params)
+}
+
+export const setGatewayBank = async (params: Request.GatewayBankInfo) => {
+  return put(`payment/gateway/${params.id}/edit/bank`, params)
 }

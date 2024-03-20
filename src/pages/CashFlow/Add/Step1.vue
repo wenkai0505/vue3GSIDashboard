@@ -144,7 +144,7 @@
     if (!form.value.deposit && !form.value.withdraw) {
       $q.notify({
         type: "negative",
-        message: t("edit_form.deposit_withdraw_is_required"),
+        message: t("error_msg.deposit_withdraw_is_required"),
         position: "top",
         timeout: 1000
       })
