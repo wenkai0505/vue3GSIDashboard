@@ -40,7 +40,6 @@
             map-options
             input-debounce="0"
             @filter="filterAccount"
-            @input-value="setAccount"
             :label="`* ${$t('table_header.recommender')}`"
             outlined
           />
@@ -55,7 +54,6 @@
               :true-value="true"
               stack-label
               map-options
-              :loading="spinShow"
               :label="form.enabled ? $t('common.enable') : $t('common.disable')"
             />
           </div>
