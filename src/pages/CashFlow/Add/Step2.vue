@@ -1,0 +1,336 @@
+<template>
+  <q-card class="no-shadow bg-transparent add_card">
+    <q-card-section>
+      <div class="text-h6 text-bold">{{ $t("edit_form.currency_and_limit_settings") }}</div>
+    </q-card-section>
+    <q-card-section>
+      <div class="row q-col-gutter-md">
+        <div class="row items-center col-6 p_select">
+          <span>{{ $t("edit_form.currency") }}</span>
+          <div class="col-6">
+            <CurrencySelect v-model="form.currency" label="" name="currency" class="edit-input no-label q-ml-md" />
+          </div>
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section>
+      <div class="row q-col-gutter-md">
+        <div class="row items-center col-6 p_select">
+          <span>{{ $t("edit_form.deposit_limit") }}</span>
+          <q-number
+            v-model="form.deposit_min"
+            :options="generalOptions"
+            dense
+            square
+            borderless
+            class="edit-input q-ml-md"
+          />
+          <span class="q-mx-sm">~</span>
+          <q-number
+            v-model="form.deposit_max"
+            :options="generalOptions"
+            dense
+            square
+            borderless
+            class="edit-input q-ml-md"
+          />
+        </div>
+        <div class="row items-center col-6 p_select">
+          <span>{{ $t("edit_form.withdrawal_limit") }}</span>
+          <q-number
+            v-model="form.withdraw_min"
+            :options="generalOptions"
+            dense
+            square
+            borderless
+            class="edit-input q-ml-md"
+          />
+          <span class="q-mx-sm">~</span>
+          <q-number
+            v-model="form.withdraw_max"
+            :options="generalOptions"
+            dense
+            square
+            borderless
+            class="edit-input q-ml-md"
+          />
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section>
+      <div class="row custom">
+        <div class="row items-center col-6 p_select">
+          <span>{{ $t("edit_form.audit_ratio") }}</span>
+          <q-number
+            v-model="form.audit_rate"
+            :options="generalOptions"
+            dense
+            square
+            borderless
+            class="edit-input q-mx-md"
+          />
+          <span>{{ $t("edit_form.multiple") }}</span>
+        </div>
+        <div class="row col-6 item-center">
+          <span class="q-pt-md q-ml-sm q-mr-md">{{ $t("edit_form.management_fees") }}</span>
+          <div class="col-10">
+            <div class="row item-center">
+              <q-radio v-model="form.fee_type" :val="1" :label="$t('edit_form.fixed_amount')" class="col-3" />
+              <q-number
+                v-model="form.fee_amount"
+                :options="generalOptions"
+                dense
+                square
+                borderless
+                class="edit-input q-mx-md col-5"
+              />
+            </div>
+            <div class="row item-center q-mt-md">
+              <q-radio v-model="form.fee_type" :val="2" :label="$t('edit_form.ratio')" class="col-3" />
+              <q-number
+                v-model="form.fee_rate"
+                :options="generalOptions"
+                dense
+                square
+                borderless
+                class="edit-input q-mx-md col-5"
+              />
+              <span class="custom-font-size q-ml-xs custom-span">%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section>
+      <div class="row">
+        <div class="row items-center col-6 p_select">
+          <span>{{ $t("edit_form.usdt_rate") }}</span>
+          <q-number
+            v-model="form.usdt_rate"
+            :options="generalOptions"
+            dense
+            square
+            borderless
+            class="edit-input q-ml-md"
+          />
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section>
+      <div class="text-h6 text-bold">{{ $t("edit_form.deposit_information") }}</div>
+    </q-card-section>
+    <q-card-section>
+      <div class="row">
+        <div class="row items-center col-6 p_select">
+          <span>{{ $t("edit_form.branch_name") }}</span>
+          <q-input
+            v-model="form.bank_name"
+            square
+            borderless
+            dense
+            class="edit-input q-ml-md"
+            :placeholder="$t('common.please_enter_content')"
+          />
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section>
+      <div class="row">
+        <div class="row items-center col-6 p_select">
+          <span>{{ $t("edit_form.bank_account") }}</span>
+          <q-input
+            v-model="form.bank_account"
+            square
+            borderless
+            dense
+            class="edit-input q-ml-md"
+            :placeholder="$t('common.please_enter_content')"
+          />
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section>
+      <div>QR Code</div>
+      <div class="row">
+        <div class="col-2">
+          <PreviewImage
+            :parentImage="form.qrcodeImgUrl"
+            :defaultImage="addQrcodeDefault()"
+            :aspectRatio="'100/100'"
+            @update:modelValue="updateImgUrl"
+            @update:imgFile="updateImgFile"
+          />
+        </div>
+        <div class="row items-end">
+          <q-btn outline color="red" icon-right="delete_outline" class="q-ml-md" @click="deleteImage">{{
+            $t("common.delete")
+          }}</q-btn>
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section>
+      <span>{{ $t("edit_form.remark") }}</span>
+      <q-input
+        v-model="form.remark"
+        autogrow
+        square
+        borderless
+        dense
+        class="edit-input"
+        :placeholder="t('common.please_enter_content')"
+      />
+    </q-card-section>
+    <q-card-section align="center" class="q-mt-xl">
+      <q-btn color="main-color" class="q-px-xl" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
+      <q-btn class="q-ml-md q-px-xl" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
+    </q-card-section>
+  </q-card>
+</template>
+
+<script lang="ts" setup>
+  import { useI18n } from "vue-i18n"
+  import { useQuasar } from "quasar"
+  import { storeToRefs } from "pinia"
+  import { useCashFlowStore } from "@/stores"
+  import { useStepper } from "@/hook/useStepper"
+  import { useImage } from "@/hook/useImage"
+  import { uploadPaymentImage, addGatewayItem } from "@/api/paymentGateway"
+  import type * as Request from "@/api/request.type"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import CurrencySelect from "@/components/query/selects/currency.vue"
+
+  const { nextPrevStep } = useStepper()
+  const { t } = useI18n()
+  const $q = useQuasar()
+  const cashFlowStore = useCashFlowStore()
+
+  const { gatewayItem: form } = storeToRefs(cashFlowStore)
+  const generalOptions = {
+    min: 0,
+    minimumFractionDigits: "2"
+  }
+  // 上傳圖片
+  const { addQrcodeDefault } = useImage()
+  const updateImgFile = (value: File) => {
+    form.value.qrcodeImgFile = value
+  }
+  const updateImgUrl = (value: string) => {
+    form.value.qrcodeImgUrl = value
+  }
+  const deleteImage = () => {
+    form.value.qrcodeImgUrl = ""
+    form.value.qrcodeImgFile = undefined
+  }
+
+  const showErrorMsg = (msg: string) => {
+    $q.notify({
+      type: "negative",
+      message: msg,
+      position: "top",
+      timeout: 1000
+    })
+  }
+
+  const canSendApi = (): boolean => {
+    if (!form.value.currency) {
+      const msg = `${t("table_header.please_select")}${t("edit_form.currency")}`
+      showErrorMsg(msg)
+      return false
+    }
+    if (!form.value.deposit_min || !form.value.deposit_max) {
+      const msg = `${t("table_header.please_enter")}${t("edit_form.deposit_limit")}`
+      showErrorMsg(msg)
+      return false
+    }
+    if (!form.value.withdraw_min || !form.value.withdraw_max) {
+      const msg = `${t("table_header.please_enter")}${t("edit_form.withdrawal_limit")}`
+      showErrorMsg(msg)
+      return false
+    }
+    if (!form.value.fee_amount) {
+      const msg = `${t("table_header.please_enter")}${t("edit_form.management_fees")}${t("edit_form.fixed_amount")}`
+      showErrorMsg(msg)
+      return false
+    }
+    if (!form.value.fee_rate) {
+      const msg = `${t("table_header.please_enter")}${t("edit_form.management_fees")}${t("edit_form.ratio")}`
+      showErrorMsg(msg)
+      return false
+    }
+    if (!form.value.audit_rate) {
+      const msg = `${t("table_header.please_enter")}${t("edit_form.audit_ratio")}`
+      showErrorMsg(msg)
+      return false
+    }
+    if (!form.value.usdt_rate) {
+      const msg = `${t("table_header.please_enter")}${t("edit_form.usdt_rate")}`
+      showErrorMsg(msg)
+      return false
+    }
+    if (!form.value.bank_name) {
+      const msg = `${t("table_header.please_enter")}${t("edit_form.branch_name")}`
+      showErrorMsg(msg)
+      return false
+    }
+    if (!form.value.bank_account) {
+      const msg = `${t("table_header.please_enter")}${t("edit_form.bank_account")}`
+      showErrorMsg(msg)
+      return false
+    }
+    if (!form.value.qrcode_image_id && !form.value.qrcodeImgFile) {
+      const msg = t("error_msg.qrcode_image_is_required")
+      showErrorMsg(msg)
+      return false
+    }
+    return true
+  }
+
+  const onSubmit = async () => {
+    if (!canSendApi()) {
+      return
+    }
+
+    if (form.value.qrcodeImgFile) {
+      const payload: Request.UploadPaymentImage = {
+        image: form.value.qrcodeImgFile
+      }
+      const { code, data, msg } = await uploadPaymentImage(payload)
+      if (code !== 0) {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        return
+      }
+      form.value.qrcode_image_id = data.image_id
+    }
+    const payload: Request.GatewayItemDetail = {
+      ...form.value
+    }
+    delete payload.qrcodeImgUrl
+    delete payload.qrcodeImgFile
+    delete payload.logoImgUrl
+    delete payload.logoImgFile
+
+    const { code, msg } = await addGatewayItem(payload)
+    if (code !== 0) {
+      showErrorMsg(msg)
+      return
+    }
+
+    nextPrevStep(true)
+  }
+</script>
+
+<style lang="scss" scoped>
+  @import "@/css/form.scss";
+  .add_card {
+    width: 1100px;
+    margin: 0 auto;
+    .custom-span {
+      line-height: 1.8rem;
+    }
+  }
+</style>

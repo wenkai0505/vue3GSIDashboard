@@ -14,6 +14,15 @@ import {
   MONITORING_CYCLE
 } from "@/utils/constants"
 
+export type BaseList<T> = {
+  list: T
+  pagination?: {
+    size: number
+    offset: number
+    total: number
+  }
+}
+
 export type BaseResponse<T> = {
   code: number
   msg: string
@@ -29,6 +38,10 @@ export type BaseResponse<T> = {
 
 export type GetCurrencyList = {
   [key: string]: number
+}
+
+export type GetPaymentTypeList = {
+  [key: string]: string
 }
 
 export type AgentDropDownListItem = {
@@ -640,7 +653,7 @@ export type adminUserActionLogItem = {
 
 export type GetUserActionLog = adminUserActionLogItem[]
 
-export type productItem = {
+export type ProductItem = {
   id: number
   code: string
   provider_id: number
@@ -651,7 +664,7 @@ export type productItem = {
   quote_count: number
 }
 
-export type GetProductList = productItem[]
+export type GetProductList = ProductItem[]
 
 export type productGameSettingItem = {
   id: number
@@ -853,6 +866,33 @@ export type announcementItem = {
 }
 
 export type GetAnnouncementList = announcementItem[]
+
+export type GatewayItem = {
+  id: number
+  name: string
+  type: number
+  enable: boolean
+  display: boolean
+  deposit: boolean
+  withdraw: boolean
+  currency: number
+  remark: string
+  master_count: number
+  agent_count: number
+  operational_status: boolean
+  logo_image_id: number
+}
+
+export type GetGatewayList = GatewayItem[]
+
+export type GatewatItemDetail = GatewayItem & {
+  master_ids: number[]
+  agent_ids: number[]
+}
+
+export type PaymentImage = {
+  image_id: number
+}
 
 export type cashFlowItem = {
   id: number

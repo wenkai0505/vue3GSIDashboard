@@ -25,10 +25,11 @@
       <span>檔案大小： </span>
       <span>{{ detail.tipTwoSize }}</span>
     </div>
-    <div v-if="imgUrl" class="preview-image-icon">
+    <!-- TODO: 網站設定用，視情境調整  -->
+    <!-- <div v-if="imgUrl" class="preview-image-icon">
       <q-btn icon="replay" size="sm" color="green" class="q-ml-sm" flat dense />
       <q-btn icon="delete" size="sm" color="red" class="q-ml-sm" flat dense />
-    </div>
+    </div> -->
   </div>
 </template>
 
@@ -105,12 +106,15 @@
       }
     }
   }
-  const emit = defineEmits(["update:modelValue"])
+  const emit = defineEmits(["update:modelValue", "update:imgFile"])
   watch(parentImage, (newValue) => {
     imgUrl.value = newValue
   })
   watch(imgUrl, (newValue) => {
     emit("update:modelValue", newValue)
+  })
+  watch(imgFile, (newValue) => {
+    emit("update:imgFile", newValue)
   })
 
   function preventDefaults(e: Event) {

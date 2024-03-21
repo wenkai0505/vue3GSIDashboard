@@ -230,15 +230,5 @@
 </script>
 
 <style lang="scss" scoped>
-  // 調整disable樣式
-  .drag-container {
-    opacity: 1 !important;
-    .drag-icon {
-      font-size: 30px;
-      cursor: pointer !important;
-    }
-  }
-  ::v-deep([disabled]) * {
-    cursor: default !important;
-  }
+  @import "@/css/dragTable.scss";
 </style>

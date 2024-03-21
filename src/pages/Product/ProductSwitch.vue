@@ -192,7 +192,6 @@
     $q.loading.show()
     const { code, msg } = await setProductStstus(payload)
     if (code === 0) {
-      onSubmit(catchQueryForm)
       $q.notify({
         color: "green",
         message: t("message.edit_success"),
@@ -200,6 +199,7 @@
         timeout: 1000
       })
     } else {
+      onSubmit(catchQueryForm)
       $q.notify({
         type: "negative",
         message: msg,

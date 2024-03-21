@@ -36,7 +36,7 @@
   const dropdownData = reactive<{
     list: {
       label: string
-      value: number
+      value: boolean
     }[]
   }>({
     list: []
@@ -48,7 +48,7 @@
     numberEnumToArray(STATUS.Enums).forEach((item) => {
       dropdownData.list.push({
         label: STATUS.I18nKeys[item as keyof typeof STATUS.I18nKeys] || "common.unknow",
-        value: item as number
+        value: !!item
       })
     })
   })

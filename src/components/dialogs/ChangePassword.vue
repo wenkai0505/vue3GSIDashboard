@@ -4,7 +4,6 @@
     :configs="dialogConfig"
     :loading="changePasswordDialogLoading"
     :disable="!canSend"
-    showCloseBtn
     width="500px"
     @hide="initFormData"
   >
@@ -174,7 +173,8 @@
   const dialogConfig: IDialogConfig = {
     type: DialogType.CONFIRM,
     useActions: true,
-    submitFunction: onSubmit
+    submitFunction: onSubmit,
+    showDialogCloseBtn: true
   }
 
   defineExpose({ openChangePasswordDialog })

@@ -8,6 +8,12 @@ export interface IDialogConfig {
   /** 彈窗類型 */
   type?: DialogType
 
+  /** 彈窗關閉按鈕 */
+  showDialogCloseBtn?: boolean
+
+  /** 標題列關閉按鈕 */
+  showLabelCloseBtn?: boolean
+
   /** 送出的 Function */
   submitFunction?: () => void
 }

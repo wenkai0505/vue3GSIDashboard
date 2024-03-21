@@ -50,10 +50,9 @@
       dropdownData.list.length = 0
       return
     }
-
     Object.keys(data).forEach((key) => {
       dropdownData.list.push({
-        label: CURRENCY_TYPE.I18nKeys[key as keyof typeof CURRENCY_TYPE.I18nKeys] ?? key,
+        label: CURRENCY_TYPE.I18nKeys[data[key] as keyof typeof CURRENCY_TYPE.I18nKeys] ?? key,
         value: data[key]
       })
     })
