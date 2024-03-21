@@ -8,7 +8,6 @@
         <q-card-section>
           <q-separator />
         </q-card-section>
-        <!-- TODO: api no logo img -->
         <q-card-section class="q-pt-xs q-mt-md">
           <div class="text-subtitle2 text-bold q-pb-md">{{ $t("edit_form.front_end_information") }}</div>
           <div class="row q-col-gutter-md">
