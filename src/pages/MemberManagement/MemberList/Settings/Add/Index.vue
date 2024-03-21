@@ -7,15 +7,15 @@
     <q-card-section>
       <StepperComp :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
         <template #step1>
-          <Step1Comp />
+          <Step1Comp @step1-submit="step1Submit" />
         </template>
 
         <template #step2>
-          <Step2Comp />
+          <Step2Comp @step2-submit="step2Submit" />
         </template>
 
         <template #step3>
-          <DoneComp :success-func="SuccessFunc" />
+          <DoneComp :success-func="SuccessFunc" :showPrev="false" />
         </template>
       </StepperComp>
     </q-card-section>
@@ -29,6 +29,12 @@
   import Step1Comp from "@/pages/MemberManagement/MemberList/Settings/Add/Step1.vue"
   import Step2Comp from "@/pages/MemberManagement/MemberList/Settings/Add/Step2.vue"
   import DoneComp from "@/components/stepper/Done.vue"
+  import { addMemberAccount } from "@/api/member"
+  import { useQuasar } from "quasar"
+  import { useI18n } from "vue-i18n"
+  import { useStepper } from "@/hook/useStepper"
+  import type { GetMemberDetail } from "@/api/request.type"
+  import { reactive } from "vue"
 
   const router = useRouter()
 
@@ -41,7 +47,52 @@
     "step_tip.check_the_membership_tab",
     "step_tip.added_successfully"
   ]
+  const $q = useQuasar()
+  const { t } = useI18n()
+  const { nextPrevStep } = useStepper()
+  let formData = reactive<GetMemberDetail>({
+    account: "",
+    password: "",
+    ref_id: 0,
+    member_level: 0,
+    enabled: true,
+    block: false,
+    fullname: "",
+    nickname: "",
+    dob: "",
+    gender: 0,
+    phone: "",
+    email: "",
+    contacts: { contact1: "", contact2: "" },
+    label: []
+  })
 
+  // 接收從 Step1Comp 提交的表單數據，並將其存儲到父組件的 formData 中
+  const step1Submit = (data: any) => {
+    formData = data
+    console.log(formData)
+  }
+  const step2Submit = async (data: object) => {
+    console.log(data)
+
+    const res = await addMemberAccount(formData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 300
+      })
+      nextPrevStep(true)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
   function SuccessFunc() {
     router.push({
       name: "MemberList"

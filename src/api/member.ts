@@ -51,14 +51,9 @@ export const updateMemberInfo = (params: Request.GetMemberDetail) =>
 
     needToken: true
   })
+
 export const addMemberAccount = (params: Request.GetMemberDetail) => {
-  const payload = {
-    type: params.memberTagType,
-    enabled: params.enableStatus,
-    name: params.name,
-    remark: params.remark
-  }
-  return post<Response.GetMemberList>("/label", payload, {
+  return post<Response.GetMemberList>("/member", params, {
     name: "addMemberAccount"
   })
 }

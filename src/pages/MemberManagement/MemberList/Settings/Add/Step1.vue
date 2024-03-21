@@ -8,7 +8,7 @@
             outlined
             stack-label
             :label="$t('table_header.account')"
-            :placeholder="$t('step_input_tip.account')"
+            :placeholder="$t('step_input_tip.member_account')"
           />
         </div>
         <div class="col-6">
@@ -17,7 +17,7 @@
             outlined
             stack-label
             :label="$t('table_header.password')"
-            :placeholder="$t('step_input_tip.password')"
+            :placeholder="$t('step_input_tip.member_pw')"
           />
         </div>
         <div class="col-6">
@@ -32,35 +32,36 @@
 
         <div class="col-6">
           <q-select
-            v-model="form.recommender"
-            outlined
-            :options="[
-              { label: 'Eric', value: '0' },
-              { label: 'Tom', value: '1' }
-            ]"
+            v-model="form.ref_id"
+            :options="accountOption"
+            use-input
+            hide-selected
+            fill-input
             map-options
-            :label="$t('table_header.recommender')"
+            input-debounce="0"
+            @filter="filterAccount"
+            :label="`* ${$t('table_header.recommender')}`"
+            outlined
           />
         </div>
         <div class="col-6">
           <span>{{ $t("table_header.enable_or_disable") }}</span>
           <div class="enable">
             <q-toggle
-              v-model="form.enable_or_disable"
-              :color="form.enable_or_disable ? 'positive' : 'negative'"
-              :false-value="0"
-              :true-value="1"
+              v-model="form.enabled"
+              :color="form.enabled ? 'positive' : 'negative'"
+              :false-value="false"
+              :true-value="true"
               stack-label
               map-options
-              :loading="spinShow"
-              :label="form.enable_or_disable ? $t('common.enable') : $t('common.disable')"
+              :label="form.enabled ? $t('common.enable') : $t('common.disable')"
             />
           </div>
         </div>
         <div class="col-6">
           <span style="display: block">{{ $t("table_header.status") }}</span>
           <q-btn-toggle
-            v-model="form.account_frozen"
+            v-model="form.block"
             toggle-color="main-color"
             map-options
             :options="[
@@ -72,7 +73,7 @@
 
         <div class="col-6">
           <q-input
-            v-model="form.real_name"
+            v-model="form.fullname"
             outlined
             stack-label
             :label="$t('table_header.real_name')"
@@ -81,7 +82,7 @@
         </div>
         <div class="col-6">
           <q-input
-            v-model="form.nick_name"
+            v-model="form.nickname"
             outlined
             stack-label
             :label="$t('table_header.nick_name')"
@@ -91,7 +92,7 @@
 
         <div class="col-6">
           <q-input
-            v-model="form.birthDay"
+            v-model="form.dob"
             outlined
             stack-label
             :label="$t('table_header.birthday')"
@@ -100,7 +101,7 @@
             <template #prepend>
               <q-icon name="event" class="cursor-pointer">
                 <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                  <q-date v-model="form.birthDay" mask="YYYY-MM-DD">
+                  <q-date v-model="form.dob" mask="YYYY-MM-DD">
                     <div class="row items-center justify-end">
                       <q-btn v-close-popup label="Close" color="primary" flat />
                     </div>
@@ -123,14 +124,14 @@
 
         <div class="col-6">
           <div class="q-flex">
-            <q-select
+            <!-- <q-select
               v-model="form.countryCode"
               :label="$t('common.country_code')"
               outlined
               stack-label
               :options="countryCode"
               class="q-mr-xs"
-            />
+            />-->
 
             <q-input
               v-model="form.phone"
@@ -155,7 +156,7 @@
         </div>
         <div class="col-6">
           <q-input
-            v-model="form.communication_software1"
+            v-model="form.contacts.contact1"
             outlined
             stack-label
             :label="$t('table_header.communication_software') + 1"
@@ -164,7 +165,7 @@
         </div>
         <div class="col-6">
           <q-input
-            v-model="form.communication_software2"
+            v-model="form.contacts.contact2"
             outlined
             stack-label
             :label="$t('table_header.communication_software') + 2"
@@ -181,39 +182,43 @@
 </template>
 
 <script lang="ts" setup>
-  import { onMounted, reactive, ref } from "vue"
+  import { onMounted, reactive, ref, defineEmits } from "vue"
   import { useStepper } from "@/hook/useStepper"
+  import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores"
+  import { getMemberQuotaMemberSearch } from "@/api/member"
+  import { format } from "date-fns"
 
   const { nextPrevStep } = useStepper()
+  const emits = defineEmits(["step1Submit"])
+  const $q = useQuasar()
   const { t } = useI18n()
   const store = useQueryStore()
-
+  interface IDropdownItem<T> {
+    label: number
+    value: T
+  }
   let dropdownData = reactive({
     memberLevelList: [] as IDropdownItem<number>[]
   })
   const form = reactive({
-    id: 0,
     account: "",
     password: "",
-    recommender: "0",
-    last_login_time: 0,
-    registration_time: 0,
-    member_level: "",
-    member_tag: 0,
-    enable_or_disable: 0,
-    account_frozen: false,
-    countryCode: "+86",
-    realName: "",
-    nickName: "",
-    birthDay: undefined,
-    gender: 1,
+    ref_id: 0,
+    member_level: 1,
+    enabled: true,
+    block: false,
+    fullname: "",
+    nickname: "",
+    dob: "",
+    gender: 0,
     phone: "",
     email: "",
-    communicationSoftware1: "",
-    communicationSoftware2: ""
+    contacts: { contact1: "", contact2: "" },
+    label: [1]
   })
+
   onMounted(() => {
     store.getMemberLevel()
     store.memberLevel.forEach((level) => {
@@ -222,7 +227,47 @@
         value: level
       })
     })
+    //搜尋會員
+    getMember("")
   })
+
+  const countryCode = ref(["+886", "+86"])
+
+  //8~20个字符，開頭不是 0，且不包含特殊字符
+  const accountReg = /^(?!0)[A-Za-z1-9][A-Za-z0-9]{7,19}$/
+  //8~20字內，至少包含1個大寫字母，1個小寫字母和1個號碼
+  const passwordReg = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)[A-Za-z\d]{8,20}$/
+  function onSubmit() {
+    if (form.account === "") {
+      errorMsg("common.please_enter_account")
+      return
+    } else if (!accountReg.test(form.account)) {
+      errorMsg("error_msg.enter_member_account_forbidden_error")
+      return
+    } else if (form.password === "") {
+      errorMsg("common.please_enter_password")
+      return
+    } else if (!passwordReg.test(form.password)) {
+      errorMsg("error_msg.enter_member_pw_forbidden_error")
+      return
+    }
+    if (form.ref_id !== 0) {
+      form.ref_id = (form.ref_id as unknown as { label: string; value: number }).value
+    }
+
+    if (form.dob !== "" && form.dob !== undefined) {
+      form.dob = format(new Date(form.dob), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    } else {
+      form.dob = format(new Date(), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    }
+
+    form.gender = (form.gender as unknown as { label: string; value: number }).value
+
+    emits("step1Submit", form)
+
+    nextPrevStep(true)
+  }
+
   const genderList = ref([
     {
       label: t("common.man"),
@@ -230,15 +275,50 @@
     },
     {
       label: t("common.woman"),
-      value: 2
+      value: 0
     }
   ])
-  const countryCode = ref(["+886", "+86"])
+  function errorMsg(msg: string) {
+    $q.notify({
+      type: "negative",
+      message: t(msg),
+      position: "top",
+      timeout: 1000
+    })
+  }
+  const accountOption = ref([])
+  const filterAccount = (val: string, update: Function, abort: Function) => {
+    update(() => {
+      const needle = val.toLowerCase()
+      if (needle === "") {
+        form.ref_id = 0
+      }
 
-  function onSubmit() {
-    // 檢查欄位規則，不符合則return掉
-
-    nextPrevStep(true)
+      getMember(needle)
+      //accountOption.value = stringOptions.value.filter((v) => v.toLowerCase().indexOf(needle) > -1)
+    })
+  }
+  //搜尋會員
+  const getMember = async (name: string | "") => {
+    const sendData = {
+      account: name + "%",
+      offset: 0,
+      size: 100
+    }
+    const { data } = await getMemberQuotaMemberSearch(sendData)
+    if (!data || !Object.keys(data).length) {
+      accountOption.value.length = 0
+      return
+    }
+    accountOption.value.length = 0
+    data.list.forEach((item: any) => {
+      const newItem = {
+        label: item.account,
+        value: item.id
+      }
+      // 将新对象添加到 accountOption 数组中
+      accountOption.value.push(newItem as never)
+    })
   }
 </script>
 
