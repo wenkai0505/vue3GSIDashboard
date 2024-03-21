@@ -166,6 +166,7 @@
     }
 
     const sendData = {
+      id: parseInt(route.params.id as string),
       memberTagType: form.memberTagType,
       name: form.name,
       enableStatus: form.enableStatus,
