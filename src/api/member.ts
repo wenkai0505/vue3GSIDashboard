@@ -6,11 +6,9 @@ import {
   GIFT_TYPE,
   MEMBER_LEVEL,
   MEMBER_LEVEL_MODIFY_TYPE,
-  MEMBER_TAG_TYPE,
   REWARD_STATUS,
   REWARD_TYPE,
-  SITE_MESSAGE_TYPE,
-  STATUS
+  SITE_MESSAGE_TYPE
 } from "@/utils/constants"
 
 import * as fakeData from "@/api/fakeData/member"
@@ -831,20 +829,36 @@ export const getVirtualCurrencyList = async (params: Request.GetVirtualCurrencyI
 }
 
 export const getMemberTransactionReport = async (params: Request.GetMemberTransactionReport) => {
-  const payload = {
+  interface TransactionPayload {
+    currency_id: number
+    payment_type: number
+    action_type: number
+    code: number
+    offset: number
+    size: number
+    start_date?: string
+    end_date?: string
+    updated_start?: string
+    updated_end?: string
+  }
+  const payload: TransactionPayload = {
     currency_id: params.currency,
     payment_type: params.paymentType,
     action_type: params.tradingActionType,
     code: params.transactionNumber,
-    start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    // updated_start: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    // updated_end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     offset: params.offset,
     size: params.size
   }
 
-  return get<Response.GetMemberList>("/member/" + params.id + "/transaction/list", payload, {
+  if (params.dateType === 1) {
+    payload.start_date = format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    payload.end_date = format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+  } else {
+    payload.updated_start = format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    payload.updated_end = format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+  }
+
+  return get<Response.GetMemberTransactionReport>("/member/" + params.id + "/transaction/list", payload, {
     name: "EditTransactionReport"
   })
 }

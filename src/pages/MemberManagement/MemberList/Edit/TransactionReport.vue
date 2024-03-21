@@ -29,7 +29,7 @@
                 {{ props.row.payment_gateway_name }}
               </q-td>
               <q-td key="payment_type" :props="props">
-                {{ props.row.payment_type }}
+                {{ dropdownData.paymentTypeList.filter((item) => item.value === props.row.payment_type)[0].label }}
               </q-td>
               <q-td key="withdraw_amount" :props="props">
                 {{ props.row.withdraw_amount }}
@@ -68,7 +68,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { getCurrencyList } from "@/api/common"
+  import { getCurrencyList, getPaymentTypeList } from "@/api/common"
   import { getMemberTransactionReport } from "@/api/member"
   import type { GetMemberTransactionReport } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
@@ -97,6 +97,7 @@
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(getMemberTransactionReport)
 
+  debugger
   console.log(tableTotal, "tableTotal")
 
   const { genTimeFormat } = useCommon()
@@ -156,7 +157,8 @@
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_deposit_amount"
+      subTotalColumn: "total_deposit",
+      totalColumn: "total_deposit"
     },
     {
       name: "deposit_amount",
@@ -165,7 +167,8 @@
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_withdrawal_amount"
+      subTotalColumn: "total_withdraw",
+      totalColumn: "total_withdraw"
     },
     {
       name: "verified_date",
@@ -188,8 +191,13 @@
       label: string
       value: number
     }[]
+    paymentTypeList: {
+      label: string
+      value: number
+    }[]
   }>({
-    currencyList: []
+    currencyList: [],
+    paymentTypeList: []
   })
 
   //取得幣別
@@ -209,6 +217,24 @@
     }
   }
 
+  //取得交易類型
+  const getPaymentType = async () => {
+    const { data } = await getPaymentTypeList()
+
+    if (!data || !Object.keys(data).length) {
+      dropdownData.paymentTypeList.length = 0
+      return
+    }
+    for (const [value, label] of Object.entries(data)) {
+      const newItem = {
+        label: label,
+        value: Number(value)
+      }
+      dropdownData.paymentTypeList.push(newItem as never)
+      debugger
+    }
+  }
+
   function goBack() {
     router.back()
   }
@@ -218,7 +244,8 @@
   }
 
   onMounted(() => {
-    getCurrency()
+    getCurrency() // 幣種
+    getPaymentType() // 交易類型
   })
 </script>
 

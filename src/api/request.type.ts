@@ -599,6 +599,7 @@ export type GetVirtualCurrencyItem = BaseRequest & {
 
 export type GetMemberTransactionReport = BaseRequest & {
   id: number
+  dateType: number
   currency: number
   paymentType: number
   tradingActionType: number
