@@ -879,6 +879,8 @@ export type GatewayItem = {
   remark: string
   master_count: number
   agent_count: number
+  operational_status: boolean
+  logo_image_id: number
 }
 
 export type GetGatewayList = GatewayItem[]

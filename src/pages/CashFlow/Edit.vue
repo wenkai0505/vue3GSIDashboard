@@ -11,10 +11,27 @@
         <!-- TODO: api no logo img -->
         <q-card-section class="q-pt-xs q-mt-md">
           <div class="text-subtitle2 text-bold q-pb-md">{{ $t("edit_form.front_end_information") }}</div>
-          <div class="q-pb-xs">{{ $t("table_header.payer_name") }}</div>
           <div class="row q-col-gutter-md">
-            <div class="col-11">
+            <div class="col-6">
+              <div class="q-pb-xs">{{ $t("table_header.payer_name") }}</div>
               <q-input v-model="form.name" dense square borderless class="edit-input" :readonly="!customizePayment" />
+            </div>
+            <div v-if="isAgentMode && customizePayment" class="col-6">
+              <div class="q-pb-xs">LOGO</div>
+              <PreviewImage
+                :parentImage="form.logoImgUrl"
+                :defaultImage="addPaymentLogoDefault()"
+                :aspectRatio="'200/80'"
+                @update:modelValue="updateLogoImgUrl"
+                @update:imgFile="updateLogoImgFile"
+                :maxFileSize="10240000"
+              />
+              <div class="row justify-evenly items-center q-mt-md">
+                <div>{{ $t("edit_form.add_payment_logo_tip") }}</div>
+                <q-btn outline color="red" icon-right="delete_outline" @click="deleteLogoImage">{{
+                  $t("common.delete")
+                }}</q-btn>
+              </div>
             </div>
           </div>
         </q-card-section>
@@ -225,7 +242,7 @@
             </div>
           </div>
         </q-card-section>
-        <q-card-section class="q-pt-md">
+        <q-card-section v-if="isAgentMode && customizePayment" class="q-pt-md">
           <div class="text-subtitle2 text-bold q-pb-xs">{{ $t("edit_form.deposit_information") }}</div>
           <div class="row q-col-gutter-md q-pt-md q-mb-md items-center">
             <div>
@@ -264,12 +281,12 @@
                 :parentImage="bankInfo.qrcodeImgUrl"
                 :defaultImage="addQrcodeDefault()"
                 :aspectRatio="'100/100'"
-                @update:modelValue="updateImgUrl"
-                @update:imgFile="updateImgFile"
+                @update:modelValue="updateQrcodeImgUrl"
+                @update:imgFile="updateQrcodeImgFile"
               />
             </div>
             <div class="row items-end">
-              <q-btn outline color="red" icon-right="delete_outline" class="q-ml-md" @click="deleteImage">{{
+              <q-btn outline color="red" icon-right="delete_outline" class="q-ml-md" @click="deleteQrcodeImage">{{
                 $t("common.delete")
               }}</q-btn>
             </div>
@@ -343,7 +360,8 @@
     setAgentGatewayInfo,
     setGatewayConfig,
     setGatewayBank,
-    uploadPaymentImage
+    uploadPaymentImage,
+    getPaymentImage
   } from "@/api/paymentGateway"
   import type * as Response from "@/api/response.type"
   import * as Request from "@/api/request.type"
@@ -370,6 +388,8 @@
       resultAgentIds: number[]
       disable_agent_ids: number[]
       enable_agent_ids: number[]
+      logoImgUrl: string
+      logoImgFile?: File
     }
   >({
     id: 1,
@@ -388,7 +408,11 @@
     originAgentIds: [],
     resultAgentIds: [],
     disable_agent_ids: [],
-    enable_agent_ids: []
+    enable_agent_ids: [],
+    operational_status: false,
+    logo_image_id: 0,
+    logoImgUrl: "",
+    logoImgFile: undefined
   })
 
   type configKeys = keyof Request.GatewayConfig
@@ -404,7 +428,7 @@
     usdt_rate: "0.00"
   })
 
-  const { addQrcodeDefault } = useImage()
+  const { addQrcodeDefault, addPaymentLogoDefault } = useImage()
   type bankInfoKeys = keyof Request.GatewayBankInfo
   const bankInfo = reactive<
     Request.GatewayBankInfo & {
@@ -419,15 +443,27 @@
     qrcodeImgFile: undefined
   })
 
-  const updateImgFile = (value: File) => {
+  const updateLogoImgFile = (value: File) => {
+    form.logoImgFile = value
+  }
+  const updateLogoImgUrl = (value: string) => {
+    form.logoImgUrl = value
+  }
+  const deleteLogoImage = () => {
+    form.logoImgUrl = ""
+    form.logoImgFile = undefined
+    form.logo_image_id = 0
+  }
+  const updateQrcodeImgFile = (value: File) => {
     bankInfo.qrcodeImgFile = value
   }
-  const updateImgUrl = (value: string) => {
+  const updateQrcodeImgUrl = (value: string) => {
     bankInfo.qrcodeImgUrl = value
   }
-  const deleteImage = () => {
+  const deleteQrcodeImage = () => {
     bankInfo.qrcodeImgUrl = ""
     bankInfo.qrcodeImgFile = undefined
+    bankInfo.image_id = 0
   }
 
   const fundMethods = computed(() => genEnumToArray(FUND_METHOD_TYPE.Enums))
@@ -446,7 +482,7 @@
     router.push({ name: "CashFlowList" })
   }
 
-  const handleAgentSubmitClick = async () => {
+  const canSendApi = (): boolean => {
     if (!form.currency) {
       $q.notify({
         type: "negative",
@@ -454,7 +490,7 @@
         position: "top",
         timeout: 1000
       })
-      return
+      return false
     }
     if (!form.deposit && !form.withdraw) {
       $q.notify({
@@ -463,6 +499,31 @@
         position: "top",
         timeout: 1000
       })
+      return false
+    }
+    if (!form.logo_image_id && !form.logoImgFile) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.logo_image_is_required"),
+        position: "top",
+        timeout: 1000
+      })
+      return false
+    }
+    if (!bankInfo.image_id && !bankInfo.qrcodeImgFile) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.qrcode_image_is_required"),
+        position: "top",
+        timeout: 1000
+      })
+      return false
+    }
+    return true
+  }
+
+  const handleAgentSubmitClick = async () => {
+    if (!canSendApi()) {
       return
     }
     if (bankInfo.qrcodeImgFile) {
@@ -481,6 +542,22 @@
       }
       bankInfo.image_id = data.image_id
     }
+    if (form.logoImgFile) {
+      const payload: Request.UploadPaymentImage = {
+        image: form.logoImgFile
+      }
+      const { code, data, msg } = await uploadPaymentImage(payload)
+      if (code !== 0) {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        return
+      }
+      form.logo_image_id = data.image_id
+    }
     const tasks: Promise<any>[] = []
 
     const agentGatewayInfoColumn: agentGatewayInfoKeys[] = [
@@ -489,19 +566,23 @@
       "withdraw",
       "currency",
       "display",
-      "remark"
+      "remark",
+      "logo_image_id"
     ]
-    const checkFormEdit = agentGatewayInfoColumn.map((e) => form[e] !== tableData.value.config[e]).includes(true)
+    const checkFormEdit = agentGatewayInfoColumn.map((e) => form[e] !== tableData.value[e]).includes(true)
 
     if (checkFormEdit) {
-      const payload: Request.SetAgentGatewayInfo = {
+      let payload: Request.SetAgentGatewayInfo = {
         id: gatewayId.value,
-        name: form.name,
-        deposit: form.deposit,
-        withdraw: form.withdraw,
-        currency: form.currency,
-        display: form.display,
-        remark: form.remark
+        display: form.display
+      }
+      if (customizePayment.value) {
+        payload.name = form.name
+        payload.deposit = form.deposit
+        payload.withdraw = form.withdraw
+        payload.currency = form.currency
+        payload.remark = form.remark
+        payload.logo_image_id = form.logo_image_id
       }
       tasks.push(setAgentGatewayInfo(payload))
     }
@@ -630,7 +711,7 @@
     }
 
     Promise.all(tasks)
-      .then((results) => {
+      .then(async (results) => {
         form.id = tableData.value.id
         form.name = tableData.value.name
         form.type = tableData.value.type
@@ -649,6 +730,7 @@
         }
         if (isAgentMode) {
           form.display = tableData.value.display
+          form.logo_image_id = tableData.value.logo_image_id
           config.deposit_min = tableData.value.config.deposit_min
           config.deposit_max = tableData.value.config.deposit_max
           config.withdraw_min = tableData.value.config.withdraw_min
@@ -661,6 +743,16 @@
           bankInfo.name = tableData.value.bank_info.name
           bankInfo.account = tableData.value.bank_info.account
           bankInfo.image_id = tableData.value.bank_info.image_id
+
+          if (tableData.value.logo_image_id) {
+            const blob = await getPaymentImage(tableData.value.logo_image_id)
+            form.logoImgUrl = URL.createObjectURL(blob as any)
+          }
+
+          if (tableData.value.bank_info.image_id) {
+            const blob = await getPaymentImage(tableData.value.bank_info.image_id)
+            bankInfo.qrcodeImgUrl = URL.createObjectURL(blob as any)
+          }
         }
 
         if (results[1]) {
@@ -678,6 +770,7 @@
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
+        console.log("err", e)
         goBack()
       })
   })

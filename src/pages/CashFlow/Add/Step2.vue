@@ -277,11 +277,11 @@
       showErrorMsg(msg)
       return false
     }
-    // if (!form.value.qrcode_image_id && !form.value.qrcodeImgFile) {
-    //   const msg = t("edit_form.qrcode_image_is_required")
-    //   showErrorMsg(msg)
-    //   return false
-    // }
+    if (!form.value.qrcode_image_id && !form.value.qrcodeImgFile) {
+      const msg = t("error_msg.qrcode_image_is_required")
+      showErrorMsg(msg)
+      return false
+    }
     return true
   }
 
@@ -311,7 +311,6 @@
     }
     delete payload.qrcodeImgUrl
     delete payload.qrcodeImgFile
-    delete payload.logo_image_id
     delete payload.logoImgUrl
     delete payload.logoImgFile
 

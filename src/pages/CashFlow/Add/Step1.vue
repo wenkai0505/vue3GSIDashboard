@@ -153,7 +153,7 @@
     if (!form.value.logo_image_id && !form.value.logoImgFile) {
       $q.notify({
         type: "negative",
-        message: t("edit_form.logo_image_is_required"),
+        message: t("error_msg.logo_image_is_required"),
         position: "top",
         timeout: 1000
       })

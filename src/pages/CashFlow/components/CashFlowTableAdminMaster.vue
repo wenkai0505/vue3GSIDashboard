@@ -26,9 +26,8 @@
         <q-td key="service" :props="props">
           {{ $t(transferServiceType(props.row)) }}
         </q-td>
-        <!-- TODO: 等後端欄位 -->
-        <q-td key="operating_status" :props="props">
-          <span v-if="props.row.operating_status">{{ $t("table_header.active") }}</span>
+        <q-td key="operational_status" :props="props">
+          <span v-if="props.row.operational_status">{{ $t("table_header.active") }}</span>
           <span v-else>{{ $t("table_header.inactive") }}</span>
         </q-td>
         <q-td key="master_count" :props="props">
@@ -161,9 +160,9 @@
     if (isGeneralAgentMode) {
       dynamicColumn = [
         {
-          name: "operating_status",
+          name: "operational_status",
           label: t("table_header.operating_status"),
-          field: "operating_status",
+          field: "operational_status",
           sortable: false,
           align: "center"
         },

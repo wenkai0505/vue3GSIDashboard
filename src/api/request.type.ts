@@ -481,6 +481,7 @@ export type SetAgentGatewayInfo = {
   currency?: number
   display?: boolean
   remark?: string
+  logo_image_id?: number
 }
 
 export type SetGatewayMasterIds = {

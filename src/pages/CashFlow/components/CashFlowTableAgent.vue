@@ -29,8 +29,7 @@
           {{ $t(transferServiceType(item)) }}
         </td>
         <td>
-          <!-- TODO: 確定後端欄位 -->
-          <span v-if="item.enable">{{ $t("table_header.active") }}</span>
+          <span v-if="item.operational_status">{{ $t("table_header.active") }}</span>
           <span v-else>{{ $t("table_header.inactive") }}</span>
         </td>
         <td>
@@ -109,9 +108,9 @@
         align: "center"
       },
       {
-        name: "operating_status",
+        name: "operational_status",
         label: t("table_header.operating_status"),
-        field: "operating_status",
+        field: "operational_status",
         sortable: false,
         align: "center"
       },

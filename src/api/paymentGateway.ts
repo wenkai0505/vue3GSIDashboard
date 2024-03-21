@@ -72,3 +72,7 @@ export const setGatewayConfig = async (params: Request.GatewayConfig) => {
 export const setGatewayBank = async (params: Request.GatewayBankInfo) => {
   return put(`payment/gateway/${params.id}/edit/bank`, params)
 }
+
+export const getPaymentImage = async (id: number) => {
+  return get(`payment/image/${id}`, null, { name: "getPaymentImage", responseType: "blob" })
+}
