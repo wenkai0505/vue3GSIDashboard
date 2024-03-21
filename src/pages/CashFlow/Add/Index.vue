@@ -20,7 +20,7 @@
         </template> -->
 
         <template #step3>
-          <DoneComp :success-func="SuccessFunc" hideBack />
+          <DoneComp :success-func="SuccessFunc" :show-prev="false" />
         </template>
       </StepperComp>
     </q-card-section>
