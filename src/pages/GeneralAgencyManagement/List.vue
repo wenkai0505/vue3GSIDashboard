@@ -45,11 +45,11 @@
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props">
+                <q-btn v-if="props.row.is_ban" flat fab-mini color="red">
+                  {{ $t("common.unbind") }}
+                </q-btn>
                 <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
-                </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
                 </q-btn>
               </q-td>
             </q-tr>

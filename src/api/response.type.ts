@@ -715,6 +715,7 @@ export type productMaintenSettingItem = {
 }
 
 export type GetProductMaintenSetting = productMaintenSettingItem[]
+
 export type generalAgencyManagementListItem = {
   id: number
   master_agent_ID: string
@@ -725,24 +726,32 @@ export type generalAgencyManagementListItem = {
   active: number
 }
 
-export type GetGeneralAgencyManagementList = generalAgencyManagementListItem[]
+export type GetGeneralAgencyManagementList = {
+  list: generalAgencyManagementListItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+}
 
-export type singleGeneralAgencyManagementListItem = {
+export type GetSingleGeneralAgencyManagementItem = {
   id: number
   master_agent_ID: string
   master_agent_account: string
   master_agent_name: string
+  password: string
+  confirm_password: string
   contact_person: string
   phone: string
   email: string
   remark: string
-  enable_or_disable: boolean
-  account_frozen: boolean
-  binding: boolean
-  currency: []
+  enable_or_disable: number
+  account_frozen: number
+  binding: number
+  currency: CURRENCY_TYPE.Enums
+  product: []
 }
-
-export type GetSingleGeneralAgencyManagementListItem = singleGeneralAgencyManagementListItem[]
 
 export type agencyOperationsManagementListItem = {
   id: number

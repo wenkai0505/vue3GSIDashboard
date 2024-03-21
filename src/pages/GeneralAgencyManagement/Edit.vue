@@ -26,10 +26,10 @@
               <q-input
                 v-model="form.master_agent_account"
                 outlined
-                type="password"
                 stack-label
                 :loading="spinShow"
                 :label="$t('table_header.master_agent_account')"
+                disable
               />
             </div>
             <div class="col-6">
@@ -99,10 +99,10 @@
               <q-toggle
                 v-model="form.enable_or_disable"
                 :color="form.enable_or_disable ? 'positive' : 'negative'"
-                :false-value="0"
-                :true-value="1"
-                keep-color
+                :false-value="false"
+                :true-value="true"
                 stack-label
+                map-options
                 :loading="spinShow"
                 :label="form.enable_or_disable ? $t('common.enable') : $t('common.disable')"
               />
@@ -111,8 +111,8 @@
               <q-toggle
                 v-model="form.account_frozen"
                 :color="form.account_frozen ? 'negative' : 'positive'"
-                :false-value="0"
-                :true-value="1"
+                :false-value="false"
+                :true-value="true"
                 keep-color
                 stack-label
                 :loading="spinShow"
@@ -123,8 +123,8 @@
               <q-toggle
                 v-model="form.binding"
                 :color="form.binding ? 'negative' : 'positive'"
-                :false-value="0"
-                :true-value="1"
+                :false-value="false"
+                :true-value="true"
                 keep-color
                 stack-label
                 :loading="spinShow"
@@ -139,24 +139,14 @@
         <q-card-section class="q-pb-xs">
           <div class="text-h6 text-bold">{{ $t("common.available_currencies") }}</div>
         </q-card-section>
-        <q-card-section class="q-pt-xs">
-          <div class="row q-col-gutter-md">
-            <div class="col-12">
-              <q-list bordered class="bg-white no-shadow text-black flex no-border">
-                <q-item v-for="todo in todos" :key="todo.id">
-                  <q-item-section avatar>
-                    <q-checkbox :id="todo.id" v-model="todo.completed" color="primary" />
-                  </q-item-section>
-                  <q-item-section
-                    class="text-body1 text-wrap"
-                    :style="todo.completed ? { textDecoration: 'line-through' } : {}"
-                  >
-                    <q-item-label>{{ todo.todo }}</q-item-label>
-                  </q-item-section>
-                </q-item>
-              </q-list>
-            </div>
-          </div>
+        <q-card-section class="q-pb-xs">
+          <!-- 可開幣別 -->
+          <SelectAllOptionGroup
+            :parent-value="form.currency"
+            :group-options="currencyTags"
+            :select-all-label="$t('btn.select_all')"
+            @update:parentValue="handelCurrencyTags"
+          />
         </q-card-section>
         <q-card-section>
           <q-separator />
@@ -164,24 +154,14 @@
         <q-card-section class="q-pb-xs">
           <div class="text-h6 text-bold">{{ $t("table_header.product_setting") }}</div>
         </q-card-section>
-        <q-card-section class="q-pt-xs">
-          <div class="row q-col-gutter-md">
-            <div class="col-12">
-              <q-list bordered class="bg-white no-shadow text-black flex no-border">
-                <q-item v-for="todo in todos" :key="todo.id">
-                  <q-item-section avatar>
-                    <q-checkbox :id="todo.id" v-model="todo.completed" color="primary" />
-                  </q-item-section>
-                  <q-item-section
-                    class="text-body1 text-wrap"
-                    :style="todo.completed ? { textDecoration: 'line-through' } : {}"
-                  >
-                    <q-item-label>{{ todo.todo }}</q-item-label>
-                  </q-item-section>
-                </q-item>
-              </q-list>
-            </div>
-          </div>
+        <q-card-section class="q-pb-xs">
+          <!-- 产品设定 -->
+          <SelectAllOptionGroup
+            :parent-value="form.product"
+            :group-options="currencyTags"
+            :select-all-label="$t('btn.select_all')"
+            @update:parentValue="handelCurrencyTags"
+          />
         </q-card-section>
         <q-card-actions class="q-py-md" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
@@ -197,23 +177,22 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, onMounted } from "vue"
+  import { ref, reactive, computed, onMounted } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
 
   import { useSearch } from "@/hook/useSearch"
-  import { getMemberDetail } from "@/api/member"
-  import { GENDER } from "@/utils/constants"
-
-  import type { generalAgencyItem } from "@/api/response.type"
-
+  import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
+  import { getSingleGeneralAgencyManagement, UpdateSingleGeneralAgencyManagement } from "@/api/generalAgencyManagement"
+  import type { GetSingleGeneralAgencyManagement } from "@/api/request.type"
+  import type { GetSingleGeneralAgencyManagementItem } from "@/api/response.type"
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
 
   const form = reactive<
-    generalAgencyItem & {
+    GetSingleGeneralAgencyManagementItem & {
       id?: number
       master_agent_ID?: string
       master_agent_account?: string
@@ -227,6 +206,8 @@
       enable_or_disable?: number
       account_frozen?: number
       binding?: number
+      currency?: []
+      product?: []
     }
   >({
     id: 0,
@@ -241,57 +222,38 @@
     remark: "",
     enable_or_disable: 0,
     account_frozen: 0,
-    binding: ""
+    binding: 0,
+    currency: [],
+    product: []
   })
+  const currencyValues: { [key: string]: number } = {
+    PHP: 1,
+    KVND: 2,
+    SGD: 3,
+    MYR: 4,
+    CNY: 5,
+    THB: 6,
+    USD: 7,
+    KRW: 8,
+    HKD: 9,
+    IDR: 10
+  }
+  const currencyTags = computed(() =>
+    Object.keys(currencyValues).map((key) => {
+      const label = key
+      const value = currencyValues[key]
+      return { label, value }
+    })
+  )
 
+  const handelCurrencyTags = (value: string[]) => {
+    form.currency = value
+    console.log(value, "value")
+  }
   function goBack() {
     router.back()
   }
-  const todos = ref([
-    {
-      id: 1,
-      completed: false,
-      todo: "Task Item 1",
-      todo_desc: "Task Item 1 Desc"
-    },
-    {
-      id: 2,
-      completed: false,
-      todo: "Task Item 2",
-      todo_desc: "Task Item 2 Desc"
-    },
-    {
-      id: 3,
-      completed: false,
-      todo: "Task Item 3",
-      todo_desc: "Task Item 3 Desc"
-    },
-    {
-      id: 4,
-      completed: false,
-      todo: "Task Item 4",
-      todo_desc: "Task Item 4 Desc"
-    },
-    {
-      id: 5,
-      completed: false,
-      todo: "Task Item 5",
-      todo_desc: "Task Item 5 Desc"
-    },
-    {
-      id: 6,
-      completed: false,
-      todo: "Task Item 6",
-      todo_desc: "Task Item 6 Desc"
-    },
-    {
-      id: 7,
-      completed: false,
-      todo: "Task Item 7",
-      todo_desc: "Task Item 7 Desc"
-    }
-  ])
-  const { search, spinShow, isSuccess, tableData } = useSearch(getMemberDetail)
+  const { search, spinShow, isSuccess, tableData } = useSearch(getSingleGeneralAgencyManagement)
 
   onMounted(() => {
     const id = route.params.id as string
@@ -303,9 +265,17 @@
           goBack()
         }
 
-        form.master_agent_ID = tableData.value.master_agent_ID
-        form.master_agent_account = tableData.value.master_agent_account
-        form.master_agent_name = tableData.value.master_agent_name
+        form.master_agent_ID = tableData.value.agent_code
+        form.master_agent_account = tableData.value.display_name
+        form.master_agent_name = tableData.value.title
+        form.contact_person = tableData.value.contact
+        form.phone = tableData.value.mobile
+        form.email = tableData.value.email
+        form.remark = tableData.value.remark
+        form.enable_or_disable = tableData.value.enabled
+        form.account_frozen = tableData.value.is_ban
+        form.binding = tableData.value.unbind_2fa
+        form.currency = tableData.value.currency_ids
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -319,19 +289,31 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
-  function onSubmit() {
-    isLoading.value = true
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
 
-    setTimeout(() => {
+  const onSubmit = async () => {
+    isLoading.value = true
+    const id = route.params.id as string
+    const params = { ...form, id }
+
+    const res = await UpdateSingleGeneralAgencyManagement(params)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
       router.push({ name: "GeneralAgencyManagementList" })
       isLoading.value = false
-    }, 500)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+      isLoading.value = false
+    }
   }
 </script>
 
