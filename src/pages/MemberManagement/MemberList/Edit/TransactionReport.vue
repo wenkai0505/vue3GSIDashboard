@@ -28,20 +28,20 @@
               <q-td key="payment_gateway_name" :props="props">
                 {{ props.row.payment_gateway_name }}
               </q-td>
-              <q-td key="fund_method" :props="props">
-                {{ t(WALLET_TYPE.I18nKeys[props.row.fund_method] || "common.unknow") }}
+              <q-td key="payment_type" :props="props">
+                {{ props.row.payment_type }}
               </q-td>
-              <q-td key="withdrawal_amounts" :props="props">
-                {{ props.row.withdrawal_amounts }}
+              <q-td key="withdraw_amount" :props="props">
+                {{ props.row.withdraw_amount }}
               </q-td>
-              <q-td key="total_deposits" :props="props">
-                {{ props.row.total_deposits }}
+              <q-td key="deposit_amount" :props="props">
+                {{ props.row.deposit_amount }}
               </q-td>
-              <q-td key="approval_time" :props="props">
-                {{ genTimeFormat(props.row.approval_time) }}
+              <q-td key="verified_date" :props="props">
+                {{ genTimeFormat(props.row.verified_date) }}
               </q-td>
-              <q-td key="auditors" :props="props">
-                {{ props.row.auditors }}
+              <q-td key="operator" :props="props">
+                {{ props.row.operator }}
               </q-td>
             </q-tr>
           </template>
@@ -75,7 +75,6 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { WALLET_TYPE } from "@/utils/constants"
   import { CustomQTableProps } from "quasar"
   import { computed, onMounted, reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
@@ -144,41 +143,41 @@
       align: "center"
     },
     {
-      name: "fund_method",
+      name: "payment_type",
       label: t("table_header.fund_method"),
-      field: "fund_method",
+      field: "payment_type",
       sortable: false,
       align: "center"
     },
     {
-      name: "withdrawal_amounts",
+      name: "withdraw_amount",
       label: t("table_header.withdrawal_amount"),
-      field: "withdrawal_amount",
+      field: "withdraw_amount",
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
       totalColumn: "total_deposit_amount"
     },
     {
-      name: "total_deposits",
+      name: "deposit_amount",
       label: t("table_header.total_deposit"),
-      field: "total_amount",
+      field: "deposit_amount",
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
       totalColumn: "total_withdrawal_amount"
     },
     {
-      name: "approval_time",
+      name: "verified_date",
       label: t("table_header.approval_time"),
-      field: "approval_time",
+      field: "verified_date",
       sortable: false,
       align: "center"
     },
     {
-      name: "auditors",
+      name: "operator",
       label: t("table_header.auditors"),
-      field: "auditors",
+      field: "operator",
       sortable: false,
       align: "center"
     }
