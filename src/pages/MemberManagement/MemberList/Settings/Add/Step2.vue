@@ -33,13 +33,15 @@
 </template>
 
 <script lang="ts" setup>
-  import { onMounted, reactive, computed } from "vue"
+  import { onMounted, reactive, computed, defineEmits } from "vue"
   import { useStepper } from "@/hook/useStepper"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import { useI18n } from "vue-i18n"
+  import { getMemberTagList } from "@/api/member"
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
+  const emits = defineEmits(["step2Submit"])
 
   const form = reactive({ blockDepositTags: [], blockWithdrawalTags: [], blockPromotionTags: [] })
   onMounted(() => {})
@@ -72,8 +74,6 @@
     form.blockPromotionTags = value
   }
   function onSubmit() {
-    // 檢查欄位規則，不符合則return掉
-
-    nextPrevStep(true)
+    emits("step2Submit", form)
   }
 </script>
