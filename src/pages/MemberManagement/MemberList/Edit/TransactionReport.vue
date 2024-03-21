@@ -13,20 +13,20 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="deposit_and_withdrawal_number" :props="props">
-                {{ props.row.deposit_and_withdrawal_number }}
+              <q-td key="trans_code" :props="props">
+                {{ props.row.trans_code }}
               </q-td>
-              <q-td key="application_time" :props="props">
-                {{ genTimeFormat(props.row.application_time) }}
+              <q-td key="created_at" :props="props">
+                {{ genTimeFormat(props.row.created_at) }}
               </q-td>
-              <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
+              <q-td key="currency_id" :props="props">
+                {{ dropdownData.currencyList.filter((item) => item.value === props.row.currency_id)[0].label }}
               </q-td>
-              <q-td key="motion" :props="props">
-                {{ $t(SERVICE_TYPE.I18nKeys[props.row.motion] || "common.unknow") }}
+              <q-td key="action_type" :props="props">
+                {{ props.row.action_type }}
               </q-td>
-              <q-td key="payment_provider" :props="props">
-                {{ props.row.payment_provider }}
+              <q-td key="payment_gateway_name" :props="props">
+                {{ props.row.payment_gateway_name }}
               </q-td>
               <q-td key="fund_method" :props="props">
                 {{ t(WALLET_TYPE.I18nKeys[props.row.fund_method] || "common.unknow") }}
@@ -68,15 +68,16 @@
 </template>
 
 <script lang="ts" setup>
+  import { getCurrencyList } from "@/api/common"
   import { getMemberTransactionReport } from "@/api/member"
   import type { GetMemberTransactionReport } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { CURRENCY_TYPE, SERVICE_TYPE, WALLET_TYPE } from "@/utils/constants"
+  import { WALLET_TYPE } from "@/utils/constants"
   import { CustomQTableProps } from "quasar"
-  import { computed, reactive, ref } from "vue"
+  import { computed, onMounted, reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
   const { t } = useI18n()
@@ -108,37 +109,37 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "deposit_and_withdrawal_number",
+      name: "trans_code",
       label: t("table_header.deposit_and_withdrawal_number"),
-      field: "deposit_and_withdrawal_number",
+      field: "trans_code",
       sortable: false,
       align: "center"
     },
     {
-      name: "application_time",
+      name: "created_at",
       label: t("table_header.application_time"),
-      field: "application_time",
+      field: "created_at",
       sortable: false,
       align: "center"
     },
     {
-      name: "currency",
+      name: "currency_id",
       label: t("table_header.currency"),
-      field: "currency",
+      field: "currency_id",
       sortable: false,
       align: "center"
     },
     {
-      name: "motion",
+      name: "action_type",
       label: t("table_header.motion"),
-      field: "motion",
+      field: "action_type",
       sortable: false,
       align: "center"
     },
     {
-      name: "payment_provider",
+      name: "payment_gateway_name",
       label: t("table_header.payment_provider"),
-      field: "payment_provider",
+      field: "payment_gateway_name",
       sortable: false,
       align: "center"
     },
@@ -183,20 +184,31 @@
     }
   ])
 
-  // onMounted(() => {
-  //   const id = route.params.id as string
+  const dropdownData = reactive<{
+    currencyList: {
+      label: string
+      value: number
+    }[]
+  }>({
+    currencyList: []
+  })
 
-  //   Promise.all([search({ id: parseInt(id) })])
-  //     .then(() => {
-  //       if (!isSuccess.value) {
-  //         return
-  //       }
-  //     })
-  //     .catch((e: any) => {
-  //       // 取得資料失敗則踢回上一頁
-  //       // goBack()
-  //     })
-  // })
+  //取得幣別
+  const getCurrency = async () => {
+    const { data } = await getCurrencyList()
+
+    if (!data || !Object.keys(data).length) {
+      dropdownData.currencyList.length = 0
+      return
+    }
+    for (const [currency, value] of Object.entries(data)) {
+      const newItem = {
+        label: currency,
+        value: value
+      }
+      dropdownData.currencyList.push(newItem as never)
+    }
+  }
 
   function goBack() {
     router.back()
@@ -205,6 +217,10 @@
   function onCancel() {
     router.push({ name: "MemberList" })
   }
+
+  onMounted(() => {
+    getCurrency()
+  })
 </script>
 
 <style lang="scss" scoped>
