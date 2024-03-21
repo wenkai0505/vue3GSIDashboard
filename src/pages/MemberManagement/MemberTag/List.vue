@@ -26,8 +26,8 @@
               </q-td>
 
               <!-- 標籤類型 -->
-              <q-td key="member_tag_type" :props="props">
-                {{ $t(MEMBER_TAG_TYPE.I18nKeys[props.row.member_tag_type] || "common.unknow") }}
+              <q-td key="type" :props="props">
+                {{ $t(MEMBER_TAG_TYPE.I18nKeys[props.row.type] || "common.unknow") }}
               </q-td>
 
               <!-- 標籤名稱 -->
@@ -36,14 +36,14 @@
               </q-td>
 
               <!-- 啟/停用 -->
-              <q-td key="status" :props="props">
+              <q-td key="enabled" :props="props">
                 <q-toggle
-                  v-model="props.row.status"
+                  v-model="props.row.enabled"
                   color="green"
-                  disable
-                  :false-value="0"
-                  :true-value="1"
+                  :false-value="false"
+                  :true-value="true"
                   keep-color
+                  @click="updateStatus(props.row)"
                 />
               </q-td>
 
@@ -52,7 +52,7 @@
                 <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onAction(props.row)">
+                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
                 </q-btn>
               </q-td>
@@ -72,12 +72,18 @@
       </template>
     </query>
   </div>
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+    <template #mainContent>
+      <div>{{ $t("table_header.delete_membertag_content") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
+  import { QTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
 
   import { useCommon } from "@/hook/useCommon"
@@ -85,12 +91,14 @@
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { MEMBER_TAG_TYPE } from "@/utils/constants"
-  import { getMemberTagList } from "@/api/member"
+  import { getMemberTagList, updateMemberTagStatue, deleteMemberTag } from "@/api/member"
   import type { GetMemberTagList } from "@/api/request.type"
   import type { MemberTagItem } from "@/api/response.type"
-
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   const { t } = useI18n()
   const router = useRouter()
+  const $q = useQuasar()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -101,9 +109,10 @@
   })
 
   const { search, tableData, totalSize } = useSearch(getMemberTagList)
-  const { genTimeFormat, moneyFormat } = useCommon()
+  let catchQueryForm: GetMemberTagList
 
   async function onSubmit(queryForm: GetMemberTagList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -116,9 +125,9 @@
       align: "center"
     },
     {
-      name: "member_tag_type",
+      name: "type",
       label: t("table_header.tag_type"),
-      field: "member_tag_type",
+      field: "type",
       sortable: false,
       align: "center"
     },
@@ -130,9 +139,9 @@
       align: "center"
     },
     {
-      name: "status",
+      name: "enabled",
       label: t("table_header.status"),
-      field: "status",
+      field: "enabled",
       sortable: false,
       align: "center"
     },
@@ -152,6 +161,83 @@
     }
   ])
 
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    remove: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRemove
+    }
+  })
+
+  const dialogData = reactive<{
+    remove: {
+      id?: number
+    }
+  }>({
+    remove: { id: 0 }
+  })
+  const {
+    dialog: removeDialog,
+    openDialog: openRemoveDialog,
+    loading: removeLoading,
+    openLoading: openRemoveLoading,
+    closeLoading: closeRemoveLoading,
+    closeDialog: closeRemove
+  } = useDialog()
+
+  function onRemove(row: GetMemberTagList) {
+    dialogData.remove.id = row.id
+    openRemoveDialog(row.id)
+  }
+
+  async function handleRemove() {
+    openRemoveLoading()
+
+    const res = await deleteMemberTag(dialogData.remove)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+      closeRemoveLoading()
+      closeRemove()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+  }
+
+  const updateStatus = async (row: GetMemberTagList) => {
+    let sendData = {
+      id: row.id,
+      enabled: true
+    }
+    if (row.enabled === false) {
+      sendData.enabled = false
+    } else {
+      sendData.enabled = true
+    }
+
+    const res = await updateMemberTagStatue(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
   function onAdd() {
     router.push({
       name: "MemberTagListAdd"

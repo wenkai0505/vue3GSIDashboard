@@ -446,7 +446,9 @@ export default {
   },
   "step_input_tip": {
     "account": "请输入ID,小写英数4字内",
-    "password": "请输入6-12英数混和字元"
+    "password": "请输入6-12英数混和字元",
+    "member_account": "请输入8~20字内，禁止开头为0及( ) / ' * #等特殊字元",
+    "member_pw": "请输入8~20字内，至少包含1个大写字母，1个小写字母和1个号码"
   },
   "query_params": {
     "member_account": "会员帐号",
@@ -690,6 +692,7 @@ export default {
     "delete_account": "删除帐号",
     "delete_account_content": "此操作将永久删除帐号，是否继续？",
     "delete_permission_content": "此操作将永久删除权限，是否继续？",
+    "delete_membertag_content": "此操作将永久删除标签，是否继续？",
     "authenticate_account": "绑定帐号",
     "authenticate_account_content": "此操作将解锁这帐号的Google Authenticator，是否继续？",
     "unbind_account_content": "此操作将解綁 {account} 的Google Authenticator，是否继续？",
@@ -698,6 +701,7 @@ export default {
     "second_verification": "二次验证",
     "copy": "复制",
     "please_select": "请选择",
+    "please_enter": "请输入",
     "showing": "显示",
     "confirm_password": "确认密码",
     "product_setting": "产品设定",
@@ -955,8 +959,13 @@ export default {
     "please_check_permissions": "请勾选权限",
     "enter_account_four_characters_error": "帐号请输入四个字以上",
     "enter_account_forbidden_error": "禁止输入( ) / ' * #等特殊字元",
+    "enter_member_account_forbidden_error": "帐号请输入8~20字内，禁止开头为0及( ) / ' * #等特殊字元",
+    "enter_member_pw_forbidden_error": "密码请输入8~20字内，至少包含1个大写字母，1个小写字母和1个号码",
     "enter_name_four_characters_error": "名稱请输入四个字以上",
-    "enter_pw_six_characters_error": "密码请输入六个字以上"
+    "enter_pw_six_characters_error": "密码请输入六个字以上",
+    "deposit_withdraw_is_required": "请至少选择一个服务",
+    "logo_image_is_required": "请上传Logo图片",
+    "qrcode_image_is_required": "请上传QR Code图片"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",

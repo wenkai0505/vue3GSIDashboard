@@ -446,7 +446,9 @@ export default {
   },
   "step_input_tip": {
     "account": "Please enter your ID, within 4 characters in lowercase letters",
-    "password": "Please enter 6-12 alphanumeric characters"
+    "password": "Please enter 6-12 alphanumeric characters",
+    "member_account": "Please enter  within 8 to 20 characters. Special characters starting with 0 and ( ) / ' * # are prohibited.",
+    "member_pw": "Please enter  within 8 to 20 characters, including at least 1 uppercase letter, 1 lowercase letter and 1 number"
   },
   "query_params": {
     "member_account": "Member account",
@@ -690,6 +692,7 @@ export default {
     "delete_account": "Delete account",
     "delete_account_content": "Are you sure you want to delete this account permanently?",
     "delete_permission_content": "Are you sure you want to delete this permission permanently?",
+    "delete_membertag_content": "This action will permanently delete the label. Do you want to continue?",
     "authenticate_account": "Account authentication",
     "authenticate_account_content": "Are you sure you want to unlock the Google Authentication of this account?",
     "unbind_account_content": "Are you sure you want to unbind the Google Authentication of {account}?",
@@ -698,6 +701,7 @@ export default {
     "second_verification": "Second Verification",
     "copy": "Copy",
     "please_select": "Please Select",
+    "please_enter": "Please Enter",
     "showing": "Showing",
     "confirm_password": "Confirm password",
     "product_setting": "Product setting",
@@ -955,8 +959,13 @@ export default {
     "please_check_permissions": "Please check permissions",
     "enter_account_four_characters_error": "Please enter more than four characters for the account number",
     "enter_account_forbidden_error": "It is forbidden to enter special characters such as ( ) / ' * #",
+    "enter_member_account_forbidden_error": "Please enter the account number within 8 to 20 characters. Special characters starting with 0 and ( ) / ' * # are prohibited.",
+    "enter_member_pw_forbidden_error": "Please enter the password within 8 to 20 characters, including at least 1 uppercase letter, 1 lowercase letter and 1 number",
     "enter_name_four_characters_error": "Please enter more than four characters for the name",
-    "enter_pw_six_characters_error": "Please enter more than six characters for the password"
+    "enter_pw_six_characters_error": "Please enter more than six characters for the password",
+    "deposit_withdraw_is_required": "Please select at least one service",
+    "logo_image_is_required": "Please upload a logo image",
+    "qrcode_image_is_required": "Please upload QR Code image"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",

@@ -51,6 +51,17 @@ export const updateMemberInfo = (params: Request.GetMemberDetail) =>
 
     needToken: true
   })
+export const addMemberAccount = (params: Request.GetMemberDetail) => {
+  const payload = {
+    type: params.memberTagType,
+    enabled: params.enableStatus,
+    name: params.name,
+    remark: params.remark
+  }
+  return post<Response.GetMemberList>("/label", payload, {
+    name: "addMemberAccount"
+  })
+}
 
 export const getMemberLevelSettings = async (params: Request.GetMemberLevelSettings) => {
   const { offset, size } = params
@@ -656,132 +667,66 @@ export const MemberQuotaWithdraw = (params: quotaDeposit) =>
   })
 //會員額度調整 end
 
-export const getMemberTagList = async (params: Request.GetMemberTagList) => {
-  const { offset, size } = params
+//會員標籤管理
 
-  const fakeList: Response.GetMemberTagList = [
-    {
-      id: 1,
-      member_tag_type: MEMBER_TAG_TYPE.Enums.Deposit,
-      name: "禁止入款",
-      status: STATUS.Enums.Enable,
-      remark: "系統預設"
-    },
-    {
-      id: 2,
-      member_tag_type: MEMBER_TAG_TYPE.Enums.Withdraw,
-      name: "禁止出款",
-      status: STATUS.Enums.Disable,
-      remark: "系統預設"
-    },
-    {
-      id: 3,
-      member_tag_type: MEMBER_TAG_TYPE.Enums.Promotion,
-      name: "禁止派發優惠",
-      status: STATUS.Enums.Enable,
-      remark: "系統預設"
-    },
-    {
-      id: 4,
-      member_tag_type: MEMBER_TAG_TYPE.Enums.Betting,
-      name: "疑似惡意玩家",
-      status: STATUS.Enums.Enable,
-      remark: "系統預設"
-    },
-    {
-      id: 5,
-      member_tag_type: MEMBER_TAG_TYPE.Enums.Other,
-      name: "自訂內容",
-      status: STATUS.Enums.Disable,
-      remark: "自訂內容"
-    },
-    {
-      id: 6,
-      member_tag_type: MEMBER_TAG_TYPE.Enums.Other,
-      name: "自訂內容",
-      status: STATUS.Enums.Enable,
-      remark: "自訂內容"
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberTagList> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
+export const getMemberTagList = (params: Request.GetMemberTagList) => {
+  const payload = {
+    type: params.memberTagType,
+    enabled: params.enableStatus,
+    title: params.name,
+    offset: params.offset,
+    size: params.size
   }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return get<Response.GetMemberTagList>("/label/list", payload, {
+    name: "getAdminAccount"
+  })
 }
+export const updateMemberTagStatue = (params: Request.GetMemberTagList) =>
+  put<Response.GetMemberTagList>(`/label/${params.id}/enabled`, params, {
+    name: "updateMemberTagStatue"
+  })
 
-export const getMemberTagDetail = async (params: Request.GetMemberDetail) => {
-  const { id } = params
-
-  const fakeList: Response.GetMemberTagList = [
+export const deleteMemberTag = (params: Request.GetMemberTagList) =>
+  deleteData<Response.GetMemberTagList>(
+    `/label/${params.id}`,
+    {},
     {
-      id: 1,
-      member_tag_type: MEMBER_TAG_TYPE.Enums.Deposit,
-      name: "禁止入款",
-      status: STATUS.Enums.Enable,
-      remark: "系統預設"
-    },
-    {
-      id: 2,
-      member_tag_type: MEMBER_TAG_TYPE.Enums.Withdraw,
-      name: "禁止出款",
-      status: STATUS.Enums.Disable,
-      remark: "系統預設"
-    },
-    {
-      id: 3,
-      member_tag_type: MEMBER_TAG_TYPE.Enums.Promotion,
-      name: "禁止派發優惠",
-      status: STATUS.Enums.Enable,
-      remark: "系統預設"
-    },
-    {
-      id: 4,
-      member_tag_type: MEMBER_TAG_TYPE.Enums.Betting,
-      name: "疑似惡意玩家",
-      status: STATUS.Enums.Enable,
-      remark: "系統預設"
-    },
-    {
-      id: 5,
-      member_tag_type: MEMBER_TAG_TYPE.Enums.Other,
-      name: "自訂內容",
-      status: STATUS.Enums.Disable,
-      remark: "自訂內容"
-    },
-    {
-      id: 6,
-      member_tag_type: MEMBER_TAG_TYPE.Enums.Other,
-      name: "自訂內容",
-      status: STATUS.Enums.Enable,
-      remark: "自訂內容"
+      name: "deleteMemberTag"
     }
-  ]
-  const selectItem = fakeList.filter((item) => item.id === id)
+  )
 
-  const fakeRes: Response.BaseResponse<Response.GetMemberTagList> = {
-    code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    msg: selectItem.length ? "" : "member not exist",
-    data: selectItem.length ? selectItem : undefined
+export const addMemberTag = (params: Request.GetMemberTagList) => {
+  const payload = {
+    type: params.memberTagType,
+    enabled: params.enableStatus,
+    name: params.name,
+    remark: params.remark
   }
-
-  return await fakeRes
+  return post<Response.GetMemberTagList>("/label", payload, {
+    name: "addMemberTag"
+  })
 }
-
+export const updateMemberTag = (params: Request.GetMemberTagList) => {
+  const payload = {
+    type: params.memberTagType,
+    enabled: params.enableStatus,
+    name: params.name,
+    remark: params.remark
+  }
+  return put<Response.GetMemberTagList>(`/label/${params.id}`, payload, {
+    name: "updateMemberTag"
+  })
+}
+export const getMemberTagDetail = (params: Request.GetMemberTagList) => {
+  return get<Response.GetMemberTagList>(
+    `/label/${params.id}`,
+    {},
+    {
+      name: "getMemberTagDetail"
+    }
+  )
+}
+//會員標籤 end
 export const getMemberLevel = async (params: Request.GetMemberDetail) => {
   const { id } = params
 

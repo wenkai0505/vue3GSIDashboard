@@ -81,11 +81,20 @@ export type GetMemberQuota = BaseRequest & {
 }
 
 export type GetMemberTagList = BaseRequest & {
-  member_tag_type?: number
-  status?: number
+  id?: number
+  memberTagType?: number
+  enableStatus?: boolean
   name?: string
+  remark?: string
   offset: number
   size: number
+}
+export type GetMemberTagDetail = BaseRequest & {
+  id?: number
+  memberTagType?: number
+  enableStatus?: boolean
+  name?: string
+  remark?: string
 }
 
 export type GetMemberDetail = {
@@ -103,7 +112,7 @@ export type GetMemberDetail = {
   gender?: GENDER.Enums
   phone?: string
   email?: string
-  contacts?: { contact1: string; contact12: string }
+  contacts?: { contact1: string; contact2: string }
   label?: number[]
 }
 
