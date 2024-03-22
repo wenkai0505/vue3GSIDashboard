@@ -153,7 +153,7 @@ export const getAgentCashReportAgentExport = async (params: Request.GetCashRepor
 // CashReport Level Three
 // agent
 export const getAgentCashReportAgentMemberDetail = async (params: Request.GetCashReportDetail) => {
-  const res = await get<Response.GetAgentCashReportAgentMemberItem>(`/member/${params}/transaction/list`, {})
+  const res = await get<Response.GetAgentCashReportAgentMemberItem>(`/member/${params.memberId}/transaction/list`, {})
 
   const fakeRes: Response.BaseResponse<Response.GetAgentCashReportAgentMemberItem> = {
     code: 0,
@@ -405,149 +405,86 @@ export const getProductBetReportExport = async (params: Request.GetProductBetRep
   return response
 }
 
-export const getProductBetReportDetail = async (params: Request.GetProductBetReportList) => {
-  const { id, offset, size } = params
+export const getProductBetReportAgentDetail = async (params: Request.GetProductBetReportList) => {
+  const { moneyFormat } = useCommon()
+  const payload = {
+    product_id: params.id,
+    currency_id: params.currency_id
+  }
+  const res = await get<Response.GetProductBetReportList>("/product/report/member/list", payload, {
+    name: "getProductBetReportAgentDetail"
+  })
 
-  let fakeList: Response.GetProductBetReportList = [
-    {
-      id: 10,
-      product: "WOW",
-      currency: "USD",
-      bet_people_count: 623,
-      order_amount: 2100,
-      jackpot_amount: 400,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 2352464,
-      winrate_count: "9.49%",
-      event_amount: 13564,
-      detail: [
-        {
-          member_account: "n001",
-          agent_name: "澳門銀河娛樂城",
-          bet_count: 200,
-          order_amount: 1000,
-          bonus: 100,
-          bet_amount: 9000,
-          valid_bet_amount: 1357,
-          profit: 2468,
-          win_count: "9.49%",
-          profit_rate: 3000
-        },
-        {
-          member_account: "n002",
-          agent_name: "澳門銀河娛樂城",
-          bet_count: 100,
-          order_amount: 1500,
-          bonus: 200,
-          bet_amount: 6000,
-          valid_bet_amount: 5000,
-          profit: 3000,
-          win_count: "9.49%",
-          profit_rate: 20000
-        },
-        {
-          member_account: "n003",
-          agent_name: "澳門銀河娛樂城",
-          bet_count: 323,
-          order_amount: 600,
-          bonus: 100,
-          bet_amount: 3000,
-          valid_bet_amount: 5000,
-          profit: 5000,
-          win_count: "9.49%",
-          profit_rate: 35466
-        }
-      ]
-    },
-    {
-      id: 11,
-      product: "All Bet",
-      currency: "MYR",
-      bet_people_count: 400,
-      order_amount: 1000,
-      jackpot_amount: 300,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 2352464,
-      winrate_count: "9.49%",
-      event_amount: 13564,
-      detail: [
-        {
-          member_account: "n001",
-          agent_name: "澳門銀河娛樂城",
-          bet_count: 200,
-          order_amount: 1000,
-          bonus: 100,
-          bet_amount: 9000,
-          valid_bet_amount: 1357,
-          profit: 2468,
-          win_count: "9.49%",
-          profit_rate: 3000
-        },
-        {
-          member_account: "n002",
-          agent_name: "澳門銀河娛樂城",
-          bet_count: 100,
-          order_amount: 1500,
-          bonus: 200,
-          bet_amount: 6000,
-          valid_bet_amount: 5000,
-          profit: 3000,
-          win_count: "9.49%",
-          profit_rate: 20000
-        },
-        {
-          member_account: "n003",
-          agent_name: "澳門銀河娛樂城",
-          bet_count: 323,
-          order_amount: 600,
-          bonus: 100,
-          bet_amount: 3000,
-          valid_bet_amount: 5000,
-          profit: 5000,
-          win_count: "9.49%",
-          profit_rate: 35466
-        }
-      ]
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetProductBetReportDetail> = {
+  const fakeRes: Response.BaseResponse<Response.GetProductBetReportList> = {
     code: 0,
     msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    },
-    total: {}
-  }
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  if (fakeList.length > 0) {
-    fakeRes.data = fakeList[0].detail?.slice(startCount, endCount)
-    fakeRes.total = {
-      total_bet_people_count: 623,
-      total_order_amount: 3100,
-      total_jackpot_amount: 400
+    data: {
+      list: res.data.list,
+      pagination: res.data.pagination,
+      sub_total: {
+        bet_count: res.data.summary.page.bet_count,
+        win_count: res.data.summary.page.win_count,
+        bet_amount: res.data.summary.page.bet_amount,
+        valid_bet_amount: res.data.summary.page.valid_bet_amount,
+        profit: res.data.summary.page.profit,
+        profit_rate: moneyFormat(res.data.summary.page.profit_rate, 2),
+        bonus: res.data.summary.page.bonus
+      },
+      total: {
+        bet_count: res.data.summary.total.bet_count,
+        win_count: res.data.summary.total.win_count,
+        bet_amount: res.data.summary.total.bet_amount,
+        valid_bet_amount: res.data.summary.page.valid_bet_amount,
+        profit: res.data.summary.page.profit,
+        profit_rate: moneyFormat(res.data.summary.page.profit_rate, 2),
+        bonus: res.data.summary.page.bonus
+      }
     }
   }
 
-  return await fakeRes
+  return fakeRes
 }
 
-export const getBetReportList = async (params: Request.GetBetReportList) => {
-  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+export const getProductBetReportGeneralAgentDetail = async (params: Request.GetProductBetReportList) => {
+  const { moneyFormat } = useCommon()
+  const payload = {
+    product_id: params.id,
+    currency_id: params.currency_id
+  }
+  const res = await get<Response.GetProductBetReportList>("/agent/report/list", payload, {
+    name: "getProductBetReportGeneralAgentDetail"
+  })
 
+  const fakeRes: Response.BaseResponse<Response.GetProductBetReportList> = {
+    code: 0,
+    msg: "",
+    data: {
+      list: res.data.list,
+      pagination: res.data.pagination,
+      sub_total: {
+        bet_count: res.data.summary.page.bet_count,
+        win_count: res.data.summary.page.win_count,
+        bet_amount: res.data.summary.page.bet_amount,
+        valid_bet_amount: res.data.summary.page.valid_bet_amount,
+        profit: res.data.summary.page.profit,
+        profit_rate: moneyFormat(res.data.summary.page.profit_rate, 2),
+        bonus: res.data.summary.page.bonus
+      },
+      total: {
+        bet_count: res.data.summary.total.bet_count,
+        win_count: res.data.summary.total.win_count,
+        bet_amount: res.data.summary.total.bet_amount,
+        valid_bet_amount: res.data.summary.page.valid_bet_amount,
+        profit: res.data.summary.page.profit,
+        profit_rate: moneyFormat(res.data.summary.page.profit_rate, 2),
+        bonus: res.data.summary.page.bonus
+      }
+    }
+  }
+
+  return fakeRes
+}
+export const getBetReportList = async (params: Request.GetBetReportList) => {
   const { genTimeFormat } = useCommon()
 
   const payload = {
@@ -655,7 +592,7 @@ export const getBetReportProductDetail = async (params: Request.GetBetReportList
 }
 
 export const getMemberBetReportDetail = async (params: Request.GetMemberBetReportDetail) => {
-  const { genTimeFormat } = useCommon()
+  const { genTimeFormat, moneyFormat } = useCommon()
 
   const payload = {
     currency_id: params.currency,
@@ -679,12 +616,18 @@ export const getMemberBetReportDetail = async (params: Request.GetMemberBetRepor
     sub_total: {
       bet_count: res.data.summary.page.bet_count,
       bet_amount: res.data.summary.page.bet_amount,
-      profit: res.data.summary.page.profit
+      profit: res.data.summary.page.profit,
+      valid_bet_amount: res.data.summary.page.valid_bet_amount,
+      profit_rate: moneyFormat(res.data.summary.page.profit_rate, 2),
+      bonus: res.data.summary.page.bonus
     },
     total: {
       bet_count: res.data.summary.total.bet_count,
       bet_amount: res.data.summary.total.bet_amount,
-      profit: res.data.summary.total.profit
+      profit: res.data.summary.total.profit,
+      valid_bet_amount: res.data.summary.total.valid_bet_amount,
+      profit_rate: moneyFormat(res.data.summary.total.profit_rate, 2),
+      bonus: res.data.summary.total.bonus
     }
   }
 

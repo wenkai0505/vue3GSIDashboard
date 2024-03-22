@@ -286,7 +286,8 @@ import { useRoute, useRouter } from "vue-router"
     "announcementType",
     "documentType",
     "displayObjectType",
-    "tradingActionType"
+    "tradingActionType",
+    "accountStatus"
   ]
   // 映射配置和相應的name值
   const configToNameMap: { [key: string]: string } = {

@@ -56,7 +56,7 @@
   import { CustomQTableProps } from "quasar"
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
-  import { useRouter } from "vue-router"
+  import { useRoute, useRouter } from "vue-router"
   import { getCurrencyList } from "@/api/common"
   import { getCashReportList, getCashReportExport } from "@/api/report"
   import type { GetCashReportList } from "@/api/request.type"
@@ -70,6 +70,7 @@
   const store = useQueryStore()
 
   const { t } = useI18n()
+  const route = useRoute()
   const router = useRouter()
   let { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
@@ -155,12 +156,16 @@
         currency_id = index + 1
       }
     })
-
+    const { start, end } = route.query
     router.push({
       name: "CashReportDetail",
       params: {
         currencyId: currency_id,
         date: item.date
+      },
+      query: {
+        start,
+        end
       }
     })
   }

@@ -125,6 +125,7 @@ export type GetCashReportList = BaseRequest & {
 export type GetCashReportDetail = BaseRequest & {
   id: number
   currencyId: number
+  memberId: number
   date: string
   offset: number
   size: number
@@ -184,6 +185,9 @@ export type GetProductBetReportList = BaseRequest & {
   agentAccount: number
   product_type?: string
   product?: string
+  product_id?: number
+  currency_id?: number
+  member_id?: number
   currency?: number
   date: string
   offset: number
@@ -348,11 +352,32 @@ export type GetProductMaintenSetting = BaseRequest & {
 export type GetGeneralAgencyManagementList = BaseRequest & {
   id?: number
   display_name?: string
+  genaralAgentAccount?: string
   enabled?: boolean
+  enable?: boolean
   is_ban?: boolean
+  accountStatus?: boolean
   title?: string
+  masterAgentName?: string
+  mobile?: string
+  phone?: string
+  email?: string
+}
+
+export type GetSingleGeneralAgencyManagement = BaseRequest & {
+  id?: number
+  password?: string
+  confirm_password?: string
+  master_agent_name?: string
+  contact_person?: string
   mobile?: string
   email?: string
+  phone?: string
+  remark?: string
+  enable_or_disable?: boolean
+  account_frozen?: boolean
+  binding?: boolean
+  currency?: string
 }
 
 export type GetAgencyOperationsManagementList = BaseRequest & {

@@ -1,7 +1,7 @@
 <template>
   <SubPage :action-label-i18n-key="reportTime" :custom-back-func="onBackTo" class="q-mt-xl" />
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport" @query-update="onSubmit">
       <template #mainContent>
         <q-table
           square
@@ -84,7 +84,8 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useExport: true
+    // 目前沒有功能暫時隱藏
+    useExport: false
   })
   const { search, tableData, totalSize, tableTotal, isSuccess } = useSearch(getGeneralAgentCashReportDetail)
 
@@ -157,21 +158,10 @@
   ])
 
   // 尚缺 admin env api
-  // onMounted(() => {
-  //   Promise.all([search(route.params)])
-  //     .then(() => {
-  //       if (!isSuccess.value) {
-  //         return
-  //       }
-  //     })
-  //     .catch((e: any) => {
-  //       // 取得資料失敗則踢回上一頁
-  //       goBack()
-  //     })
-  // })
-
-  function goBack() {
-    router.back()
+  async function onSubmit(queryForm: GetCashReportDetail) {
+    const params = route.params
+    const payload = { ...queryForm, ...params }
+    // await search(payload)
   }
 
   // 匯出
@@ -192,8 +182,13 @@
     }
   }
   function onBackTo() {
+    const { start, end } = route.query
     router.push({
-      name: "UserReportList"
+      name: "UserReportList",
+      query: {
+        start,
+        end
+      }
     })
   }
 </script>

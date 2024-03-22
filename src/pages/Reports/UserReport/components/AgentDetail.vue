@@ -1,7 +1,7 @@
 <template>
   <SubPage :action-label-i18n-key="reportTime" :custom-back-func="onBackTo" class="q-mt-xl" />
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <q-table
           square
@@ -152,25 +152,20 @@
     }
   ])
 
-  // onMounted(() => {
-  //   Promise.all([search(route.params)])
-  //     .then(() => {
-  //       if (!isSuccess.value) {
-  //         return
-  //       }
-  //     })
-  //     .catch((e: any) => {
-  //       // 取得資料失敗則踢回上一頁
-  //       goBack()
-  //     })
-  // })
+  async function onSubmit(queryForm: GetCashReportDetail) {
+    const params = route.params
+    const payload = { ...queryForm, ...params }
+    await search(payload)
+  }
 
-  // function goBack() {
-  //   router.back()
-  // }
   function onBackTo() {
+    const { start, end } = route.query
     router.push({
-      name: "UserReportList"
+      name: "UserReportList",
+      query: {
+        start,
+        end
+      }
     })
   }
 </script>

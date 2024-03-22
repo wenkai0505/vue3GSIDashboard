@@ -1,7 +1,7 @@
 <template>
   <SubPage :action-label-i18n-key="reportTime" :custom-back-func="onBackTo" class="q-mt-xl" />
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport" @query-update="onSubmit">
       <template #mainContent>
         <q-table
           square
@@ -70,7 +70,7 @@
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
   import { getUserReportAgentList, getUserReportAgentExport } from "@/api/report"
-  import type { GetCashReportDetail } from "@/api/request.type"
+  import type { GetUserReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useSearch } from "@/hook/useSearch"
@@ -157,21 +157,10 @@
     }
   ])
 
-  onMounted(() => {
-    Promise.all([search(route.params)])
-      .then(() => {
-        if (!isSuccess.value) {
-          return
-        }
-      })
-      .catch((e: any) => {
-        // 取得資料失敗則踢回上一頁
-        goBack()
-      })
-  })
-
-  function goBack() {
-    router.back()
+  async function onSubmit(queryForm: GetUserReportList) {
+    const params = route.params
+    const payload = { ...queryForm, ...params }
+    await search(payload)
   }
 
   // 匯出
@@ -192,8 +181,13 @@
     }
   }
   function onBackTo() {
+    const { start, end } = route.query
     router.push({
-      name: "UserReportList"
+      name: "UserReportList",
+      query: {
+        start,
+        end
+      }
     })
   }
 </script>
