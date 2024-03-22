@@ -109,6 +109,9 @@
   const emit = defineEmits(["update:modelValue", "update:imgFile"])
   watch(parentImage, (newValue) => {
     imgUrl.value = newValue
+    if (!newValue) {
+      imgFile.value = undefined
+    }
   })
   watch(imgUrl, (newValue) => {
     emit("update:modelValue", newValue)

@@ -50,6 +50,7 @@ export function useImage() {
   const addPaymentLogoDefault = () =>
     new URL(`../assets/images/common/add-payment-logo-default.png`, import.meta.url).href
   const addQrcodeDefault = () => new URL(`../assets/images/common/add-qrcode-default.png`, import.meta.url).href
+  const addAvatarDefault = () => new URL(`../assets/images/common/add-avatar-default.png`, import.meta.url).href
   const websiteHomeBannerDefault = (img: string) => new URL(img, import.meta.url).href
 
   /*
@@ -70,6 +71,7 @@ export function useImage() {
     promotionEventBanner,
     addPaymentLogoDefault,
     addQrcodeDefault,
+    addAvatarDefault,
     websiteHomeBannerDefault,
     bannerHomeDesktop,
     bannerHomeMobile,

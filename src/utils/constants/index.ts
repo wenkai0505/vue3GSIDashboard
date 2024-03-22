@@ -49,3 +49,4 @@ export * as TIER_WHEN_DEPOSITING_TYPE from "@/utils/constants/tierWhenDepositing
 export * as TRADING_ACTION_TYPE from "@/utils/constants/tradingActionType"
 export * as WALLET_TYPE from "@/utils/constants/wallet"
 export * as WITHDRAW_STATUS from "@/utils/constants/withdrawStatus"
+export * as LANGUAGE_TYPE from "@/utils/constants/languageType"

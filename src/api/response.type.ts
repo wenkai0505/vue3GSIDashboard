@@ -11,7 +11,8 @@ import {
   MONITORING_TYPE,
   REWARD_STATUS,
   REWARD_TYPE,
-  SITE_MESSAGE_TYPE
+  SITE_MESSAGE_TYPE,
+  LANGUAGE_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -108,6 +109,10 @@ export type MemberInformationItem = {
 }
 export type GetMemberInformation = MemberInformationItem[]
 
+export type MemberLevelLangTitle = {
+  [key in LANGUAGE_TYPE.Enums]: string
+}
+
 export type CurrencyValue = {
   [key: string]: string | number
 }
@@ -119,13 +124,14 @@ export type WithdrawLimit = {
 export type SingleWithdrawLimit = {
   [key: string]: WithdrawLimit
 }
+
 export type MemberLevelItem = {
   id: number
   agent_id: number
   name: string
   img: string
   remark: string
-  lang: object
+  lang: MemberLevelLangTitle
   promotion_valid_bet: CurrencyValue
   promotion_deposit: CurrencyValue
   promotion_bonus: CurrencyValue
@@ -162,21 +168,6 @@ export type DepositAndWithdrawalItem = {
 }
 
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
-
-export type MemberLevelSettings = {
-  id: number
-  type: number
-  level_name: string
-  validate_bet: number
-  deposit_amount: number
-  level_up_reward: number
-  birthday_reward: number
-  withdraw_limit_min: number
-  withdraw_limit_max: number
-  withdraw_count: number
-  remark: string
-}
-export type GetMemberLevelSetings = MemberLevelSettings[]
 
 export type MemberLevelModifyItem = {
   id: number

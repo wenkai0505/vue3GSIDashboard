@@ -572,6 +572,7 @@
   import { useI18n } from "vue-i18n"
   import { useRouter } from "vue-router"
   import { clone } from "ramda"
+  import { useMemberLevelStore } from "@/stores"
 
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -594,6 +595,7 @@
   const { moneyFormat, genTimeFormat, roundTo } = useCommon()
   const router = useRouter()
   const $q = useQuasar()
+  const memberLevetStore = useMemberLevelStore()
 
   const { search, tableData, totalSize } = useSearch(getMemberLevelSettings)
 
@@ -762,12 +764,13 @@
   })
 
   function onAdd() {
+    memberLevetStore.initMemberLevelItem()
     router.push({
       name: "AddMemberLevelSetting"
     })
   }
 
-  function onEdit(item: Response.MemberLevelSettings) {
+  function onEdit(item: Response.MemberLevelItem) {
     router.push({
       name: "EditMemberLevelSetting",
       params: {
@@ -797,7 +800,7 @@
     closeLoading: closeDeleteLoading
   } = useDialog()
 
-  function onDelete(item: Response.MemberLevelSettings) {
+  function onDelete(item: Response.MemberLevelItem) {
     dialogData.delete.id = item.id
     openDeleteDialog(item)
   }

@@ -1,4 +1,4 @@
-import { EVENT_TYPE, GENDER, REWARD_TYPE, SORT_BY } from "@/utils/constants"
+import { SORT_BY, REWARD_TYPE, EVENT_TYPE, GENDER, LANGUAGE_TYPE } from "@/utils/constants"
 
 export type BaseRequest = {
   sort?: string
@@ -17,18 +17,35 @@ export type GetMemberList = BaseRequest & {
 
 export type GetMemberLevelSettings = BaseRequest
 
+export type MemberLevelLangTitle = {
+  [key in LANGUAGE_TYPE.Enums]: string
+}
+
+export type CurrencyValue = {
+  [key: string]: string | number
+}
+
+export type WithdrawLimit = {
+  min: string | number
+  max: string | number
+}
+export type SingleWithdrawLimit = {
+  [key: string]: WithdrawLimit
+}
+
 export type AddMemberLevel = {
   name: string
-  lang: object
-  promotion_valid_bet: object
-  promotion_bonus: object
-  promotion_birthday_bonus: object
-  promotion_deposit: object
-  single_withdraw_limit: object
-  total_withdraw_limit: object
-  withdraw_count: object
-  deposit_method: object
-  withdraw_method: object
+  img: string
+  lang: MemberLevelLangTitle
+  promotion_valid_bet: CurrencyValue
+  promotion_bonus: CurrencyValue
+  promotion_birthday_bonus: CurrencyValue
+  promotion_deposit: CurrencyValue
+  single_withdraw_limit: SingleWithdrawLimit
+  total_withdraw_limit: CurrencyValue
+  withdraw_count: CurrencyValue
+  deposit_method: CurrencyValue
+  withdraw_method: CurrencyValue
   remark: string
 }
 
