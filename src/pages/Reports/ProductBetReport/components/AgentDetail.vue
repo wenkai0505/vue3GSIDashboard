@@ -94,7 +94,7 @@
     useExport: false
   })
 
-  const { search, tableData, totalSize, tableTotal, message } = useSearch(getBetReportDetail)
+  const { search, tableData, totalSize, tableTotal } = useSearch(getBetReportDetail)
   const { moneyFormat } = useCommon()
   const productId = computed(() => parseInt(route.params.id as string))
   const currencyId = computed(() => parseInt(route.params.currencyId as string))
