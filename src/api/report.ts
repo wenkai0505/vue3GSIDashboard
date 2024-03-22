@@ -445,6 +445,45 @@ export const getProductBetReportAgentDetail = async (params: Request.GetProductB
   return fakeRes
 }
 
+export const getProductBetReportGeneralAgentDetail = async (params: Request.GetProductBetReportList) => {
+  const { moneyFormat } = useCommon()
+  const payload = {
+    product_id: params.id,
+    currency_id: params.currency_id
+  }
+  const res = await get<Response.GetProductBetReportList>("/agent/report/list", payload, {
+    name: "getProductBetReportGeneralAgentDetail"
+  })
+
+  const fakeRes: Response.BaseResponse<Response.GetProductBetReportList> = {
+    code: 0,
+    msg: "",
+    data: {
+      list: res.data.list,
+      pagination: res.data.pagination,
+      sub_total: {
+        bet_count: res.data.summary.page.bet_count,
+        win_count: res.data.summary.page.win_count,
+        bet_amount: res.data.summary.page.bet_amount,
+        valid_bet_amount: res.data.summary.page.valid_bet_amount,
+        profit: res.data.summary.page.profit,
+        profit_rate: moneyFormat(res.data.summary.page.profit_rate, 2),
+        bonus: res.data.summary.page.bonus
+      },
+      total: {
+        bet_count: res.data.summary.total.bet_count,
+        win_count: res.data.summary.total.win_count,
+        bet_amount: res.data.summary.total.bet_amount,
+        valid_bet_amount: res.data.summary.page.valid_bet_amount,
+        profit: res.data.summary.page.profit,
+        profit_rate: moneyFormat(res.data.summary.page.profit_rate, 2),
+        bonus: res.data.summary.page.bonus
+      }
+    }
+  }
+
+  return fakeRes
+}
 export const getBetReportList = async (params: Request.GetBetReportList) => {
   const { genTimeFormat } = useCommon()
 

@@ -20,6 +20,9 @@
               <q-td key="agent_name" :props="props">
                 {{ props.row.agent_name }}
               </q-td>
+              <q-td key="bet_people_count" :props="props">
+                {{ moneyFormat(props.row.player_count, 2) }}
+              </q-td>
               <q-td key="bet_count" :props="props">
                 {{ moneyFormat(props.row.bet_count, 2) }}
               </q-td>
@@ -69,7 +72,7 @@
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getProductBetReportAgentDetail } from "@/api/report"
+  import { getProductBetReportGeneralAgentDetail } from "@/api/report"
   import type { GetProductBetReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
@@ -89,8 +92,16 @@
     useExport: false
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportAgentDetail)
+  const { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportGeneralAgentDetail)
 
+  const productId = computed(() => parseInt(route.params.productId as string))
+  const currencyId = computed(() => parseInt(route.params.currencyId as string))
+
+  async function onSubmit(queryForm: GetProductBetReportList) {
+    queryForm.product = productId.value
+    queryForm.currency = currencyId.value
+    await search(queryForm)
+  }
   const { moneyFormat } = useCommon()
 
   const message = computed(() => {
