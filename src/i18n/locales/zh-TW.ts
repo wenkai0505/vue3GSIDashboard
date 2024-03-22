@@ -857,10 +857,13 @@ export default {
     "customer_service": "客服指導",
     "api_file": "API文件相關"
   },
-  "report_type": {
-    "electronic": "電子錢包",
-    "apple_pay": "Apple Pay",
-    "money_transfer": "銀行轉帳"
+  "action_type": {
+    "deposit": "存款",
+    "withdrawal": "出款",
+    "adjusment_deposit": "人工存款",
+    "adjusment_withdrawal": "人工扣款",
+    "transfer": "遊戲交易",
+    "withdrawal_rejected": "出款拒絕"
   },
   "currency": {
     "AED": "阿聯迪拉姆",

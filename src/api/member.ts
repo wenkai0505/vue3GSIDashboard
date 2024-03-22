@@ -1,25 +1,20 @@
-import AdminRequest from "../utils/adminRequest"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import {
-  STATUS,
-  MEMBER_LEVEL,
-  MEMBER_LEVEL_MODIFY_TYPE,
-  REWARD_TYPE,
-  QUOTA_TYPE,
-  QUOTA_MODIFY_REASON,
-  MEMBER_TAG_TYPE,
+  COMMISSION_GROUP,
   CURRENCY_TYPE,
   GIFT_TYPE,
+  MEMBER_LEVEL,
+  MEMBER_LEVEL_MODIFY_TYPE,
   REWARD_STATUS,
-  COMMISSION_GROUP,
+  REWARD_TYPE,
   SITE_MESSAGE_TYPE
 } from "@/utils/constants"
 
-import { ERROR_CODE } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/member"
+import { ERROR_CODE } from "@/utils/constants"
+import { get, post, put } from "@/utils/request"
 import { format } from "date-fns"
-import { get, post, put, deleteData } from "@/utils/request"
 
 export const getMemberList = (params: Request.GetMemberList) => {
   const payload = {
@@ -834,133 +829,38 @@ export const getVirtualCurrencyList = async (params: Request.GetVirtualCurrencyI
 }
 
 export const getMemberTransactionReport = async (params: Request.GetMemberTransactionReport) => {
-  const { id, offset, size, total_deposit_amount, total_withdrawal_amount } = params
-
-  let fakeList: Response.GetMemberTransactionReport = [
-    {
-      id: 10,
-      deposit_and_withdrawal_number: "B2023082800001",
-      application_time: 1693295184381,
-      currency: "USD",
-      motion: 1,
-      payment_provider: "Bigpayz Internet Banking",
-      fund_method: 1,
-      withdrawal_amounts: "--",
-      total_deposits: "300.64",
-      approval_time: 1693295184381,
-      auditors: "Mike",
-      deposit_amount: 0,
-      withdrawal_amount: 0,
-      total_amount: 300.64
-    },
-    {
-      id: 11,
-      deposit_and_withdrawal_number: "B2023082800001",
-      application_time: 1693295184381,
-      currency: "USD",
-      motion: 1,
-      payment_provider: "A+pay",
-      fund_method: 2,
-      withdrawal_amounts: "--",
-      total_deposits: "685.00",
-      approval_time: 1693295184381,
-      auditors: "自動審核",
-      deposit_amount: 0,
-      withdrawal_amount: 0,
-      total_amount: 685.0
-    },
-    {
-      id: 12,
-      deposit_and_withdrawal_number: "B2023082800001",
-      application_time: 1693295184381,
-      currency: "USD",
-      motion: 1,
-      payment_provider: "Help2Pay",
-      fund_method: 3,
-      withdrawal_amounts: "--",
-      total_deposits: "685.00",
-      approval_time: 1693295184381,
-      auditors: "Andy",
-      deposit_amount: 0,
-      withdrawal_amount: 0,
-      total_amount: 655.0
-    },
-    {
-      id: 13,
-      deposit_and_withdrawal_number: "B2023082800001",
-      application_time: 1693295184381,
-      currency: "USD",
-      motion: 2,
-      payment_provider: "GSPAY",
-      fund_method: 1,
-      withdrawal_amounts: "300.64",
-      total_deposits: "--",
-      approval_time: 1693295184381,
-      auditors: "Jones",
-      deposit_amount: 0,
-      withdrawal_amount: 300.64,
-      total_amount: 10
-    },
-    {
-      id: 14,
-      deposit_and_withdrawal_number: "B2023082800001",
-      application_time: 1693295184381,
-      currency: "USD",
-      motion: 2,
-      payment_provider: "GSPAY THB",
-      fund_method: 3,
-      withdrawal_amounts: "300.64",
-      total_deposits: "--",
-      approval_time: 1693295184381,
-      auditors: "自動審核",
-      deposit_amount: 0,
-      withdrawal_amount: 300.64,
-      total_amount: 10
-    },
-    {
-      id: 15,
-      deposit_and_withdrawal_number: "B2023082800001",
-      application_time: 1693295184381,
-      currency: "USD",
-      motion: 2,
-      payment_provider: "Tongspay USDT",
-      fund_method: 3,
-      withdrawal_amounts: "300.64",
-      total_deposits: "--",
-      approval_time: 1693295184381,
-      auditors: "自動審核",
-      deposit_amount: 0,
-      withdrawal_amount: 300.64,
-      total_amount: 10
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberTransactionReport> = {
-    code: 0,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    },
-    total: {
-      total_deposit_amount: 901.92,
-      total_withdrawal_amount: 1670.64
-    }
+  interface TransactionPayload {
+    currency_id: number
+    payment_type: number
+    action_type: number
+    code: number
+    offset: number
+    size: number
+    start_date?: string
+    end_date?: string
+    updated_start?: string
+    updated_end?: string
+  }
+  const payload: TransactionPayload = {
+    currency_id: params.currency,
+    payment_type: params.paymentType,
+    action_type: params.tradingActionType,
+    code: params.transactionNumber,
+    offset: params.offset,
+    size: params.size
   }
 
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
+  if (params.dateType === 1) {
+    payload.start_date = format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    payload.end_date = format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+  } else {
+    payload.updated_start = format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    payload.updated_end = format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'")
   }
 
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return get<Response.GetMemberTransactionReport>("/member/" + params.id + "/transaction/list", payload, {
+    name: "EditTransactionReport"
+  })
 }
 
 export const getMemberLevelDetail = async (params: Request.GetMemberLevelDetail) => {

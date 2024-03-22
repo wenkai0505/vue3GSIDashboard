@@ -13,35 +13,35 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="deposit_and_withdrawal_number" :props="props">
-                {{ props.row.deposit_and_withdrawal_number }}
+              <q-td key="trans_code" :props="props">
+                {{ props.row.trans_code }}
               </q-td>
-              <q-td key="application_time" :props="props">
-                {{ genTimeFormat(props.row.application_time) }}
+              <q-td key="created_at" :props="props">
+                {{ genTimeFormat(props.row.created_at) }}
               </q-td>
-              <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
+              <q-td key="currency_id" :props="props">
+                {{ dropdownData.currencyList.filter((item) => item.value === props.row.currency_id)[0].label }}
               </q-td>
-              <q-td key="motion" :props="props">
-                {{ $t(SERVICE_TYPE.I18nKeys[props.row.motion] || "common.unknow") }}
+              <q-td key="action_type" :props="props">
+                {{ $t(store.actionTypeList.filter((item) => item.value === props.row.action_type)[0].label) }}
               </q-td>
-              <q-td key="payment_provider" :props="props">
-                {{ props.row.payment_provider }}
+              <q-td key="payment_gateway_name" :props="props">
+                {{ props.row.payment_gateway_name }}
               </q-td>
-              <q-td key="fund_method" :props="props">
-                {{ t(WALLET_TYPE.I18nKeys[props.row.fund_method] || "common.unknow") }}
+              <q-td key="payment_type" :props="props">
+                {{ dropdownData.paymentTypeList.filter((item) => item.value === props.row.payment_type)[0].label }}
               </q-td>
-              <q-td key="withdrawal_amounts" :props="props">
-                {{ props.row.withdrawal_amounts }}
+              <q-td key="withdraw_amount" :props="props">
+                {{ props.row.withdraw_amount }}
               </q-td>
-              <q-td key="total_deposits" :props="props">
-                {{ props.row.total_deposits }}
+              <q-td key="deposit_amount" :props="props">
+                {{ props.row.deposit_amount }}
               </q-td>
-              <q-td key="approval_time" :props="props">
-                {{ genTimeFormat(props.row.approval_time) }}
+              <q-td key="verified_date" :props="props">
+                {{ genTimeFormat(props.row.verified_date) }}
               </q-td>
-              <q-td key="auditors" :props="props">
-                {{ props.row.auditors }}
+              <q-td key="operator" :props="props">
+                {{ props.row.operator }}
               </q-td>
             </q-tr>
           </template>
@@ -53,34 +53,36 @@
 
           <!-- 本頁總計/搜尋結果總計 -->
           <template #bottom-row="props">
-            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+            <table-total-comp
+              v-if="tableData.length"
+              :columns="props.cols"
+              :table-data="tableData"
+              :sub-total-data="tableSubTotal"
+              :total-data="tableTotal"
+            />
           </template>
         </q-table>
       </template>
     </query>
-    <q-card-actions class="q-py-md" align="center">
-      <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
-        {{ $t("btn.cancel") }}
-      </q-btn>
-      <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
-    </q-card-actions>
   </div>
 </template>
 
 <script lang="ts" setup>
-  import { useRouter } from "vue-router"
-  import { CustomQTableProps, QTableProps } from "quasar"
-  import { reactive, computed, ref } from "vue"
-  import { useI18n } from "vue-i18n"
-
+  import { getCurrencyList, getPaymentTypeList } from "@/api/common"
   import { getMemberTransactionReport } from "@/api/member"
   import type { GetMemberTransactionReport } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { CURRENCY_TYPE, WALLET_TYPE, SERVICE_TYPE } from "@/utils/constants"
+  import { useQueryStore } from "@/stores"
+  import { CustomQTableProps } from "quasar"
+  import { computed, onMounted, reactive, ref } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRoute, useRouter } from "vue-router"
   const { t } = useI18n()
+  const store = useQueryStore()
+  const route = useRoute()
   const router = useRouter()
   const isLoading = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
@@ -95,95 +97,158 @@
     useTransactionNumber: true
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getMemberTransactionReport)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(getMemberTransactionReport)
+
   console.log(tableTotal, "tableTotal")
 
   const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetMemberTransactionReport) {
-    await search(queryForm)
+    const id = route.params.id as string
+    await search({ ...queryForm, ...{ id: parseInt(id) } })
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "deposit_and_withdrawal_number",
+      name: "trans_code",
       label: t("table_header.deposit_and_withdrawal_number"),
-      field: "deposit_and_withdrawal_number",
+      field: "trans_code",
       sortable: false,
       align: "center"
     },
     {
-      name: "application_time",
+      name: "created_at",
       label: t("table_header.application_time"),
-      field: "application_time",
+      field: "created_at",
       sortable: false,
       align: "center"
     },
     {
-      name: "currency",
+      name: "currency_id",
       label: t("table_header.currency"),
-      field: "currency",
+      field: "currency_id",
       sortable: false,
       align: "center"
     },
     {
-      name: "motion",
+      name: "action_type",
       label: t("table_header.motion"),
-      field: "motion",
+      field: "action_type",
       sortable: false,
       align: "center"
     },
     {
-      name: "payment_provider",
+      name: "payment_gateway_name",
       label: t("table_header.payment_provider"),
-      field: "payment_provider",
+      field: "payment_gateway_name",
       sortable: false,
       align: "center"
     },
     {
-      name: "fund_method",
+      name: "payment_type",
       label: t("table_header.fund_method"),
-      field: "fund_method",
+      field: "payment_type",
       sortable: false,
       align: "center"
     },
     {
-      name: "withdrawal_amounts",
+      name: "withdraw_amount",
       label: t("table_header.withdrawal_amount"),
-      field: "withdrawal_amount",
+      field: "withdraw_amount",
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_deposit_amount"
+      subTotalColumn: "total_deposit",
+      totalColumn: "total_deposit"
     },
     {
-      name: "total_deposits",
+      name: "deposit_amount",
       label: t("table_header.total_deposit"),
-      field: "total_amount",
+      field: "deposit_amount",
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_withdrawal_amount"
+      subTotalColumn: "total_withdraw",
+      totalColumn: "total_withdraw"
     },
     {
-      name: "approval_time",
+      name: "verified_date",
       label: t("table_header.approval_time"),
-      field: "approval_time",
+      field: "verified_date",
       sortable: false,
       align: "center"
     },
     {
-      name: "auditors",
+      name: "operator",
       label: t("table_header.auditors"),
-      field: "auditors",
+      field: "operator",
       sortable: false,
       align: "center"
     }
   ])
 
+  const dropdownData = reactive<{
+    currencyList: {
+      label: string
+      value: number
+    }[]
+    paymentTypeList: {
+      label: string
+      value: number
+    }[]
+  }>({
+    currencyList: [],
+    paymentTypeList: []
+  })
+
+  //取得幣別
+  const getCurrency = async () => {
+    const { data } = await getCurrencyList()
+
+    if (!data || !Object.keys(data).length) {
+      dropdownData.currencyList.length = 0
+      return
+    }
+    for (const [currency, value] of Object.entries(data)) {
+      const newItem = {
+        label: currency,
+        value: value
+      }
+      dropdownData.currencyList.push(newItem as never)
+    }
+  }
+
+  //取得交易類型
+  const getPaymentType = async () => {
+    const { data } = await getPaymentTypeList()
+
+    if (!data || !Object.keys(data).length) {
+      dropdownData.paymentTypeList.length = 0
+      return
+    }
+    for (const [value, label] of Object.entries(data)) {
+      const newItem = {
+        label: label,
+        value: Number(value)
+      }
+      dropdownData.paymentTypeList.push(newItem as never)
+    }
+  }
+
+  function goBack() {
+    router.back()
+  }
+
   function onCancel() {
     router.push({ name: "MemberList" })
   }
+
+  onMounted(() => {
+    getCurrency() // 幣種
+    getPaymentType() // 交易類型
+    store.getActionTypeList()
+    console.log(store.actionTypeList)
+  })
 </script>
 
 <style lang="scss" scoped>

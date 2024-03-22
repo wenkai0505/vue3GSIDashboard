@@ -857,10 +857,13 @@ export default {
     "customer_service": "Customer Service",
     "api_file": "API File"
   },
-  "report_type": {
-    "electronic": "Electronic Wallet",
-    "apple_pay": "Apple Pay",
-    "money_transfer": "Money Transfer"
+  "action_type": {
+    "deposit": "deposit",
+    "withdrawal": "withdrawal",
+    "adjusment_deposit": "Manual Deposit",
+    "adjusment_withdrawal": "Manual Withdrawal",
+    "transfer": "Game Trading",
+    "withdrawal_rejected": "Withdrawal Refused"
   },
   "currency": {
     "AED": "AED",

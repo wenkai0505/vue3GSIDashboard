@@ -32,6 +32,7 @@ export const useQueryStore = defineStore("queryStore", {
       memberTagType: [] as Constants.MEMBER_TAG_TYPE.Enums[],
       memberLevel: [] as Constants.MEMBER_LEVEL.Enums[],
       currencyList: [] as string[],
+      actionTypeList: [] as Array<{ label: string; value: number }>,
       agentDropdownList: [] as string[],
       productNameList: [] as string[],
       gameTypeList: [] as string[],
@@ -112,6 +113,19 @@ export const useQueryStore = defineStore("queryStore", {
       ;["PHP", "KVND", "SGD", "MYR", "CNY", "THB", "USD", "KRW", "HKD", "IDR"].forEach((i) => {
         this.currencyList.push(i)
       })
+    },
+    getActionTypeList() {
+      // 先重置清單
+      this.actionTypeList.length = 0
+
+      this.actionTypeList = [
+        { value: 1, label: Constants.ACTION_TYPE.I18nKeys[1] },
+        { value: 2, label: Constants.ACTION_TYPE.I18nKeys[2] },
+        { value: 3, label: Constants.ACTION_TYPE.I18nKeys[3] },
+        { value: 4, label: Constants.ACTION_TYPE.I18nKeys[4] },
+        { value: 5, label: Constants.ACTION_TYPE.I18nKeys[5] },
+        { value: 6, label: Constants.ACTION_TYPE.I18nKeys[6] }
+      ]
     },
     getAgentDropdownList() {
       // 先重置清單
