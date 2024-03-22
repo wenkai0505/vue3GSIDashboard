@@ -23,7 +23,7 @@
                 {{ dropdownData.currencyList.filter((item) => item.value === props.row.currency_id)[0].label }}
               </q-td>
               <q-td key="action_type" :props="props">
-                {{ props.row.action_type }}
+                {{ $t(store.actionTypeList.filter((item) => item.value === props.row.action_type)[0].label) }}
               </q-td>
               <q-td key="payment_gateway_name" :props="props">
                 {{ props.row.payment_gateway_name }}
@@ -75,11 +75,13 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+  import { useQueryStore } from "@/stores"
   import { CustomQTableProps } from "quasar"
   import { computed, onMounted, reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
   const { t } = useI18n()
+  const store = useQueryStore()
   const route = useRoute()
   const router = useRouter()
   const isLoading = ref(false)
@@ -246,6 +248,8 @@
   onMounted(() => {
     getCurrency() // 幣種
     getPaymentType() // 交易類型
+    store.getActionTypeList()
+    console.log(store.actionTypeList)
   })
 </script>
 
