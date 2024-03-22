@@ -470,11 +470,8 @@ import { useRoute, useRouter } from "vue-router"
         })
       })
 
-      if (route.query.dateType) {
-        queryForm.dateType = Number(route.query.dateType)
-        return
-      }
-      queryForm.dateType = dropdownData.dateTypeList[0].value
+      if (route.query.dateType) queryForm.dateType = Number(route.query.dateType)
+      else queryForm.dateType = dropdownData.dateTypeList[0].value
 
       // (queryForm.dateType as any).push(dropdownData.dateTypeList[0].value)
       // if (Array.isArray(dateType)) {
