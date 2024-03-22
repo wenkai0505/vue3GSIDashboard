@@ -99,7 +99,6 @@
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(getMemberTransactionReport)
 
-  debugger
   console.log(tableTotal, "tableTotal")
 
   const { genTimeFormat } = useCommon()
@@ -233,7 +232,6 @@
         value: Number(value)
       }
       dropdownData.paymentTypeList.push(newItem as never)
-      debugger
     }
   }
 
