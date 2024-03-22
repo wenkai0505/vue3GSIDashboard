@@ -1,15 +1,8 @@
 <template>
   <SubPage :action-label-i18n-key="message" :custom-back-func="onBackTo" class="q-mt-xl" />
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
-        </div>
-
         <q-table
           square
           hide-pagination
@@ -79,7 +72,7 @@
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getProductBetReportAgentDetail } from "@/api/report"
+  import { getBetReportDetail } from "@/api/report"
   import type { GetProductBetReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
@@ -96,17 +89,19 @@
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
-    usePagination: true
+    usePagination: true,
+    // 目前沒有功能暫時隱藏
+    useExport: false
   })
 
-  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getProductBetReportAgentDetail)
+  const { search, tableData, totalSize, tableTotal, message } = useSearch(getBetReportDetail)
   const { moneyFormat } = useCommon()
-  const product_id = computed(() => parseInt(route.params.productId as string))
+  const productId = computed(() => parseInt(route.params.id as string))
   const currencyId = computed(() => parseInt(route.params.currencyId as string))
 
   async function onSubmit(queryForm: GetProductBetReportList) {
-    queryForm.id = product_id.value
-    queryForm.currency_id = currencyId.value
+    queryForm.product = productId.value
+    queryForm.currency = currencyId.value
     await search(queryForm)
   }
 

@@ -1,7 +1,7 @@
 <template>
   <div class="q-pa-md">
-    <SubPage :action-label-i18n-key="message" :custom-back-func="onBackTo" class="q-mb-md" />
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <SubPage :action-label-i18n-key="' '" :custom-back-func="onBackTo" class="q-mb-md" />
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport">
       <template #mainContent>
         <q-table
           square
@@ -88,8 +88,6 @@
   import { computed, reactive, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import type { GetProductBetReportList } from "@/api/request.type"
-  import * as Response from "@/api/response.type"
   import { getMemberBetReportDetail } from "@/api/report"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
@@ -105,7 +103,8 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useExport: true
+    // 目前沒有功能暫時隱藏
+    useExport: false
   })
 
   const { moneyFormat, genTimeFormat } = useCommon()

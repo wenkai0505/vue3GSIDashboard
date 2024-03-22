@@ -1,15 +1,8 @@
 <template>
   <div class="q-pa-md">
     <SubPage :action-label-i18n-key="' '" :custom-back-func="onBackTo" class="q-mb-md" />
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport">
       <template #mainContent>
-        <div v-if="false" class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
-        </div>
-
         <q-table
           square
           hide-pagination
@@ -97,7 +90,9 @@
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
-    usePagination: true
+    usePagination: true,
+    // 目前沒有功能暫時隱藏
+    useExport: false
   })
 
   const { moneyFormat, genTimeFormat } = useCommon()

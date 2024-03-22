@@ -84,7 +84,8 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useExport: true
+    // 目前沒有功能暫時隱藏
+    useExport: false
   })
   const { search, tableData, totalSize, tableTotal, isSuccess } = useSearch(getGeneralAgentCashReportDetail)
 
