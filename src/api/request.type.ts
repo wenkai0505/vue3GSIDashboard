@@ -17,6 +17,21 @@ export type GetMemberList = BaseRequest & {
 
 export type GetMemberLevelSettings = BaseRequest
 
+export type AddMemberLevel = {
+  name: string
+  lang: object
+  promotion_valid_bet: object
+  promotion_bonus: object
+  promotion_birthday_bonus: object
+  promotion_deposit: object
+  single_withdraw_limit: object
+  total_withdraw_limit: object
+  withdraw_count: object
+  deposit_method: object
+  withdraw_method: object
+  remark: string
+}
+
 export type GetDepositAndWithdrawalList = BaseRequest & {
   member_account?: string
 }
@@ -478,6 +493,7 @@ export type GetGatewayList = BaseRequest & {
   name: string
   type: number
   enable: boolean
+  currency: number
   deposit?: boolean
   withdraw?: boolean
   master_id?: number

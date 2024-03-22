@@ -10,6 +10,7 @@ export const getGatewayList = async (params: Request.GetGatewayList) => {
   const payload: Request.GetGatewayList = {
     name: params.name,
     type: params.type,
+    currency: params.currency,
     enable: params.enable,
     offset: params.offset,
     size: params.size

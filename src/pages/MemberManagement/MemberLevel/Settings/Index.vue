@@ -512,61 +512,47 @@
       <template #body="props">
         <q-tr :props="props">
           <!-- 層級名稱 -->
-          <q-td>{{ props.row.level_name }}</q-td>
+          <q-td>{{ props.row.name }}</q-td>
 
           <!-- 有效投注 -->
-          <q-td>{{
-            checkForbiddenType(props.row, [MEMBER_LEVEL.Enums.Initial, MEMBER_LEVEL.Enums.Black])
-              ? moneyFormat(props.row.validate_bet)
-              : "-"
-          }}</q-td>
+          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_valid_bet)) }}</q-td>
 
           <!-- 存款金額 -->
-          <q-td>{{
-            checkForbiddenType(props.row, [MEMBER_LEVEL.Enums.Initial, MEMBER_LEVEL.Enums.Black])
-              ? moneyFormat(props.row.deposit_amount)
-              : "-"
-          }}</q-td>
+          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_deposit)) }}</q-td>
 
           <!-- 晉級禮金 -->
-          <q-td>{{ moneyFormat(props.row.level_up_reward) }}</q-td>
+          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_bonus)) }}</q-td>
 
           <!-- 生日禮金 -->
-          <q-td>{{ moneyFormat(props.row.birthday_reward) }}</q-td>
+          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_birthday_bonus)) }}</q-td>
 
           <!-- 取款限額 -->
           <q-td>{{
-            checkForbiddenType(props.row, [MEMBER_LEVEL.Enums.Black])
-              ? `${moneyFormat(props.row.withdraw_limit_min)} - ${moneyFormat(props.row.withdraw_limit_max)}`
-              : 0
+            `${moneyFormat(getDynamicCurrencySingleWithdraw(props.row.single_withdraw_limit).min)} - ${moneyFormat(
+              getDynamicCurrencySingleWithdraw(props.row.single_withdraw_limit).max
+            )}`
           }}</q-td>
 
           <!-- 取款次數 -->
-          <q-td>{{ moneyFormat(props.row.withdraw_count) }}</q-td>
+          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.withdraw_count)) }}</q-td>
 
           <!-- 備註 -->
           <q-td>{{ props.row.remark }}</q-td>
 
           <!-- 功能 -->
           <q-td>
-            <!-- 允許 -->
-            <template v-if="checkForbiddenType(props.row, [MEMBER_LEVEL.Enums.Initial])">
-              <!-- 編輯 -->
-              <q-btn flat fab-mini icon="settings" color="secondary" @click="onEdit(props.row)">
-                <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
-              </q-btn>
-
-              <!-- 刪除 -->
-              <q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
-                <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
-              </q-btn>
-            </template>
-
-            <!-- 不允許 -->
-            <template v-else>
-              <q-btn flat fab-mini icon="settings" color="secondary" disabled />
-              <q-btn flat fab-mini icon="delete" color="grey" disabled />
-            </template>
+            <!-- 編輯 -->
+            <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
+              {{ $t("btn.edit") }}
+            </q-btn>
+            <!-- 複製 -->
+            <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
+              {{ $t("btn.copy") }}
+            </q-btn>
+            <!-- 刪除 TODO: 判斷是否為系統預設 -->
+            <q-btn flat fab-mini color="red" @click="onDelete(props.row)">
+              {{ $t("common.delete") }}
+            </q-btn>
           </q-td>
         </q-tr>
       </template>
@@ -598,11 +584,11 @@
     SEND_TYPE,
     LEVEL_UP_CONDITION_SINCE,
     PROTECT_LEVEL,
-    BLOCK_TAG
+    BLOCK_TAG,
+    CURRENCY_TYPE
   } from "@/utils/constants"
-  import { getMemberLevelSettings } from "@/api/member"
-
-  import { MemberLevelSettings } from "@/api/response.type"
+  import { getMemberLevelSettings } from "@/api/memberLevel"
+  import type * as Response from "@/api/response.type"
 
   const { t } = useI18n()
   const { moneyFormat, genTimeFormat, roundTo } = useCommon()
@@ -775,22 +761,13 @@
     cycleSettings.halfYear = dropdownData.months[0].value
   })
 
-  /**
-   * 檢查該層級的類型
-   * @param item 個別 item
-   * @param forbiddenTypeLits 欲禁用的層級類型
-   */
-  function checkForbiddenType(item: MemberLevelSettings, forbiddenTypeLits: MEMBER_LEVEL.Enums[]) {
-    return forbiddenTypeLits.length && !~forbiddenTypeLits.indexOf(item.type)
-  }
-
   function onAdd() {
     router.push({
       name: "AddMemberLevelSetting"
     })
   }
 
-  function onEdit(item: MemberLevelSettings) {
+  function onEdit(item: Response.MemberLevelSettings) {
     router.push({
       name: "EditMemberLevelSetting",
       params: {
@@ -820,7 +797,7 @@
     closeLoading: closeDeleteLoading
   } = useDialog()
 
-  function onDelete(item: MemberLevelSettings) {
+  function onDelete(item: Response.MemberLevelSettings) {
     dialogData.delete.id = item.id
     openDeleteDialog(item)
   }
@@ -837,6 +814,33 @@
     })
 
     closeDeleteLoading()
+  }
+
+  function getDynamicCurrencyValue(data: Response.CurrencyValue) {
+    if ("MYR" in data) {
+      return data["MYR"]
+    } else {
+      // 没有 MYR 的值，则取第一个值
+      for (const key in data) {
+        return data[key]
+      }
+    }
+    return ""
+  }
+
+  function getDynamicCurrencySingleWithdraw(data: Response.SingleWithdrawLimit) {
+    if ("MYR" in data) {
+      return data["MYR"]
+    } else {
+      // 没有 MYR 的值，则取第一个值
+      for (const key in data) {
+        return data[key]
+      }
+    }
+    return {
+      min: "",
+      max: ""
+    }
   }
 </script>
 
