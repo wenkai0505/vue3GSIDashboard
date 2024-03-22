@@ -1,4 +1,4 @@
-import { get, put } from "@/utils/request"
+import { get, put, post } from "@/utils/request"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 
@@ -42,5 +42,12 @@ export const UpdateSingleGeneralAgencyManagement = (params: Request.GetSingleGen
 
   return put<Response.GetSingleGeneralAgencyManagementItem>("/master/" + params.id, payload, {
     name: "UpdateSingleGeneralAgencyManagement"
+  })
+}
+
+export const AddSingleGeneralAgencyManagement = (params: statueData) => {
+  return post<Response.GetGeneralAgencyManagementList>("/master", params, {
+    name: "addAgencyManagement",
+    needToken: true
   })
 }

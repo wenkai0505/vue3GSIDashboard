@@ -248,7 +248,6 @@
 
   const handelCurrencyTags = (value: string[]) => {
     form.currency = value
-    console.log(value, "value")
   }
   function goBack() {
     router.back()

@@ -2,19 +2,15 @@
   <SubPage action-label-i18n-key="btn.add" />
   <q-card class="q-pa-md no-shadow bg-transparent addWrapper">
     <q-card-section class="add-container">
-      <StepperComp
-        v-if="store.promotionItem.event_type !== EVENT_TYPE.Enums.CustomizeBonus"
-        :step-labels-i18n-key="stepLabelsI18nKey"
-        :step-tips-i18n-key="stepTipsI18nKey"
-      >
+      <StepperComp :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
         <template #step1>
-          <Step1Comp />
+          <Step1Comp @step1-submit="step1Submit" />
         </template>
         <template v-slot="step2">
-          <Step2Comp />
+          <Step2Comp @step2-submit="step2Submit" />
         </template>
         <template #step3>
-          <Step3Comp />
+          <Step3Comp @step3-submit="step3Submit" />
         </template>
         <template #step4>
           <DoneComp :success-func="SuccessFunc" />
@@ -26,8 +22,7 @@
 
 <script lang="ts" setup>
   import { useRouter } from "vue-router"
-  import { onMounted, computed } from "vue"
-  import { usePromotionStore } from "@/stores"
+  import { onMounted, computed, ref } from "vue"
   import { EVENT_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
   import StepperComp from "@/components/stepper/Index.vue"
@@ -36,8 +31,47 @@
   import Step3Comp from "./Step3.vue"
   import DoneComp from "@/components/stepper/Done.vue"
 
-  const store = usePromotionStore()
+  import { AddSingleGeneralAgencyManagement } from "@/api/generalAgencyManagement"
+  import { useQuasar } from "quasar"
+  import { useI18n } from "vue-i18n"
+  import { useStepper } from "@/hook/useStepper"
+
   const router = useRouter()
+  const $q = useQuasar()
+  const { t } = useI18n()
+  const formData = ref({})
+  const { nextPrevStep } = useStepper()
+
+  // 接收從 Step1Comp 提交的表單數據，並將其存儲到父組件的 formData 中
+  const step1Submit = (data: any) => {
+    formData.value = data
+    nextPrevStep(true)
+  }
+
+  const step2Submit = (data: any) => {
+    formData.value = { ...formData.value, ...data }
+    nextPrevStep(true)
+  }
+
+  const step3Submit = async (data: any) => {
+    const res = await AddSingleGeneralAgencyManagement(formData.value)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 300
+      })
+      nextPrevStep(true)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
   // computed 區分event type
   // 步驟標頭
   const stepLabelsI18nKey = computed(() => {
@@ -64,10 +98,6 @@
     } else {
       return ["step_tip.set_add_promotion", "step_tip.added_successfully"]
     }
-  })
-
-  onMounted(() => {
-    store.initAddPormotionItem()
   })
 
   function SuccessFunc() {
