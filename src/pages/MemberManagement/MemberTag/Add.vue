@@ -19,6 +19,7 @@
                 stack-label
                 :options="dropdownData.memberTagTypeList"
                 map-options
+                emit-value
               />
             </div>
 
@@ -70,7 +71,7 @@
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores"
   import { MEMBER_TAG_TYPE } from "@/utils/constants"
-  import type { GetMemberTagList } from "@/api/request.type"
+  import type { GetMemberTagDetail } from "@/api/request.type"
   import { addMemberTag } from "@/api/member"
 
   const store = useQueryStore()
@@ -86,7 +87,7 @@
     memberTagTypeList: [] as IDropdownItem<number>[]
   })
   const checkBox = ref(false)
-  const form = reactive<GetMemberTagList>({
+  const form = reactive<GetMemberTagDetail>({
     id: 0,
     memberTagType: 1,
     enableStatus: true,

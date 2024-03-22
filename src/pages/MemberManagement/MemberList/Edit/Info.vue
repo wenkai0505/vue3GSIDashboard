@@ -35,7 +35,6 @@
               map-options
               input-debounce="0"
               @filter="filterAccount"
-              @input-value="setAccount"
               :label="`* ${$t('table_header.recommender')}`"
               outlined
             />
@@ -112,25 +111,8 @@
         <div class="text-h6 text-bold">{{ $t("table_header.member_tag") }}</div>
       </q-card-section>
       <q-card-section class="q-pt-xs">
-        <div class="col-12">
-          <SelectAllOptionGroup
-            :parent-value="formData.label"
-            :group-options="depositTags"
-            :select-all-label="$t('member_tag_type.deposit')"
-            @update:parentValue="handelBlockDepositTags"
-          />
-          <SelectAllOptionGroup
-            :parent-value="formData.label"
-            :group-options="withdrawalTags"
-            :select-all-label="$t('member_tag_type.withdraw')"
-            @update:parentValue="handelBlockWithDrawalTags"
-          />
-          <SelectAllOptionGroup
-            :parent-value="formData.label"
-            :group-options="promotionTags"
-            :select-all-label="$t('member_tag_type.promotion')"
-            @update:parentValue="handelBlockPromotionTags"
-          />
+        <div class="col-12" v-if="!spinShow">
+          <memberTagOption :parent-value="formData.label" @update:labelValue="handelBlockTags" />
         </div>
       </q-card-section>
       <q-card-section>
@@ -370,19 +352,21 @@
 
   import type { GetMemberInformation } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
+  import memberTagOption from "@/components/forms/memberTagOption.vue"
+
   import { format } from "date-fns"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
   const { genTimeFormat, moneyFormat } = useCommon()
-
+  const labelLoaded = ref(false)
   const form = reactive<GetMemberInformation>([
     {
       id: 0,
       account: "",
       password: "",
-      ref_id: "",
+      ref_id: 0,
       member_level: 0,
       enabled: false,
       is_ban: false,
@@ -428,7 +412,7 @@
 
   const { search, spinShow, isSuccess, tableData } = useSearch(getMemberDetail)
   const [formData] = form
-  const formatBirthDay = ref("")
+
   onMounted(() => {
     //搜尋會員
     getMember("")
@@ -448,7 +432,6 @@
         formData.last_login_time = format(new Date(data.last_login.Time), "yyyy-MM-dd HH:mm:ss")
         formData.registration_time = format(new Date(data.created_at), "yyyy-MM-dd HH:mm:ss")
         formData.member_level = data.member_level
-        formData.label = data.label
         formData.enabled = data.enabled
         formData.is_ban = data.block
         formData.real_name = data.real_name
@@ -467,7 +450,6 @@
         formData.referral_code = data.referral_code
         //formData.agent_id = data.agent_id
         formData.label = data.labels !== null ? data.labels : []
-
         data.wallets.forEach((wallet: { currency: keyof (typeof currency)[0]; balance: number }) => {
           currency[0][wallet.currency] = moneyFormat(wallet.balance, 2) as unknown as number
         })
@@ -477,34 +459,12 @@
         goBack()
       })
   })
-  const depositTags = computed(() => [
-    { label: t("block_dispatch_tag.deposit_prohibited"), value: 0 },
-    { label: t("block_dispatch_tag.deposit_prohibited_apay"), value: 1 },
-    { label: t("block_dispatch_tag.deposit_prohibited_gcash"), value: 2 },
-    { label: t("block_dispatch_tag.deposit_prohibited_help2"), value: 3 }
-  ])
-  const withdrawalTags = computed(() => [
-    { label: t("block_dispatch_tag.withdrawal_prohibited"), value: 4 },
-    { label: t("block_dispatch_tag.withdrawals_prohibited_bank_card"), value: 5 },
-    { label: t("block_dispatch_tag.withdrawals_prohibited_gcash"), value: 6 },
-    { label: t("block_dispatch_tag.withdrawals_prohibited_help2"), value: 7 }
-  ])
-  const promotionTags = computed(() => [
-    { label: t("block_dispatch_tag.distribution_prohibited_rebate"), value: 7 },
-    { label: t("block_dispatch_tag.distribution_prohibited_referral"), value: 8 },
-    { label: t("block_dispatch_tag.distribution_prohibited_promotions"), value: 9 },
-    { label: t("block_dispatch_tag.distribution_prohibited_vip_upgrade"), value: 10 },
-    { label: t("block_dispatch_tag.distribution_prohibited_relief_funds"), value: 11 }
-  ])
-  const handelBlockDepositTags = (value: []) => {
-    formData.blockDepositTags = value
+
+  const handelBlockTags = (value: []) => {
+    formData.label = value
+    console.log(formData.label)
   }
-  const handelBlockWithDrawalTags = (value: []) => {
-    formData.blockWithdrawalTags = value
-  }
-  const handelBlockPromotionTags = (value: []) => {
-    formData.blockPromotionTags = value
-  }
+
   const genderList = ref([
     {
       label: t("common.man"),
@@ -632,13 +592,15 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
+  //8~20字內，至少包含1個大寫字母，1個小寫字母和1個號碼
+  const passwordReg = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)[A-Za-z\d]{8,20}$/
   const onSubmit = async () => {
     isLoading.value = true
 
-    if (!formData.password || formData.password.length < 6) {
+    if (!passwordReg.test(formData.password)) {
       $q.notify({
         type: "negative",
-        message: t("error_msg.enter_pw_six_characters_error"),
+        message: t("error_msg.enter_member_pw_forbidden_error"),
         position: "top",
         timeout: 1000
       })
@@ -646,7 +608,6 @@
       return
     }
     const id = route.params.id as string
-    const mergedTags = [...formData.blockDepositTags, ...formData.blockWithdrawalTags, ...formData.blockPromotionTags]
 
     const sendData = {
       id: parseInt(id),
@@ -658,12 +619,15 @@
       block: formData.is_ban,
       fullname: formData.real_name,
       nickname: formData.nick_name,
-      dob: format(formData.birthDay, "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+      dob: format(formData.birthDay || new Date(), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
       gender: (formData.gender as unknown as { label: string; value: number }).value,
       phone: formData.phone,
       email: formData.email,
-      contacts: { contact1: formData.communicationSoftware1, contact2: formData.communicationSoftware2 },
-      label: mergedTags
+      contacts: {
+        contact1: formData.communicationSoftware1 || "",
+        contact2: formData.communicationSoftware2 || ""
+      },
+      label: formData.label
     }
 
     const res = await updateMemberInfo(sendData)
@@ -699,6 +663,9 @@
   const filterAccount = (val: string, update: Function, abort: Function) => {
     update(() => {
       const needle = val.toLowerCase()
+      if (needle === "") {
+        formData.ref_id = 0
+      }
       getMember(needle)
       //accountOption.value = stringOptions.value.filter((v) => v.toLowerCase().indexOf(needle) > -1)
     })

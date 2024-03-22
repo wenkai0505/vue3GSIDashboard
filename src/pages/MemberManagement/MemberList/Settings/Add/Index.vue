@@ -68,12 +68,12 @@
   })
 
   // 接收從 Step1Comp 提交的表單數據，並將其存儲到父組件的 formData 中
-  const step1Submit = (data: any) => {
+  const step1Submit = (data: GetMemberDetail) => {
     formData = data
     console.log(formData)
   }
-  const step2Submit = async (data: object) => {
-    console.log(data)
+  const step2Submit = async (data: number[]) => {
+    formData.label = data
 
     const res = await addMemberAccount(formData)
     if (res.code === 0) {

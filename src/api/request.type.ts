@@ -266,7 +266,7 @@ export type GetAdminAccount = BaseRequest & {
   id?: number
   memberAccount?: string
   name?: string
-  enableStatus?: number
+  enable?: number
   frozenStatus?: number
   permissionLevel?: number
   phone?: number

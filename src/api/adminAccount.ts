@@ -9,7 +9,7 @@ import { get, post, put, deleteData } from "@/utils/request"
 export const getAdminAccount = (params: Request.GetAdminAccount) => {
   const payload = {
     account: params.memberAccount,
-    enabled: params.enableStatus,
+    enabled: params.enable,
     is_ban: params.frozenStatus,
     role: params.permissionLevel,
     name: params.name,
@@ -18,6 +18,7 @@ export const getAdminAccount = (params: Request.GetAdminAccount) => {
     offset: params.offset,
     size: params.size
   }
+
   return get<Response.GetAdminAccount>("/subaccount/list", payload, {
     name: "getAdminAccount"
   })
