@@ -667,7 +667,7 @@ export const getMemberTagList = (params: Request.GetMemberTagList) => {
     offset: params.offset,
     size: params.size
   }
-  return get<Response.GetMemberTagList>("/label/list", payload, {
+  return get<Response.MemberTagItem>("/label/list", payload, {
     name: "getAdminAccount"
   })
 }
@@ -685,7 +685,7 @@ export const deleteMemberTag = (params: Request.GetMemberTagList) =>
     }
   )
 
-export const addMemberTag = (params: Request.GetMemberTagList) => {
+export const addMemberTag = (params: Request.GetMemberTagDetail) => {
   const payload = {
     type: params.memberTagType,
     enabled: params.enableStatus,
@@ -696,7 +696,7 @@ export const addMemberTag = (params: Request.GetMemberTagList) => {
     name: "addMemberTag"
   })
 }
-export const updateMemberTag = (params: Request.GetMemberTagList) => {
+export const updateMemberTag = (params: Request.GetMemberTagDetail) => {
   const payload = {
     type: params.memberTagType,
     enabled: params.enableStatus,

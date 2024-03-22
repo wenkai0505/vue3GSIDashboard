@@ -44,8 +44,8 @@
             v-model="form.enabled"
             toggle-color="main-color"
             :options="[
-              { label: $t('common.enable'), value: false },
-              { label: $t('common.disable'), value: true }
+              { label: $t('common.enable'), value: true },
+              { label: $t('common.disable'), value: false }
             ]"
           />
         </div>

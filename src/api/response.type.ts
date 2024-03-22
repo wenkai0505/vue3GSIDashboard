@@ -80,7 +80,7 @@ export type MemberInformationItem = {
   id: number
   account: string
   password: string
-  ref_id: string
+  ref_id: number
   member_level: number
   enabled: boolean
   is_ban: boolean
@@ -242,12 +242,19 @@ export type MemberQuotaItem = {
 
 export type GetMemberQuota = MemberQuotaItem[]
 
+export type TagItem = {
+  type: number
+  name: string
+  id: number
+}
+
 export type MemberTagItem = {
   id: number
   member_tag_type: number
   name: string
   enabled: boolean
   remark: string
+  list: TagItem[]
 }
 
 export type GetMemberTagList = MemberTagItem[]

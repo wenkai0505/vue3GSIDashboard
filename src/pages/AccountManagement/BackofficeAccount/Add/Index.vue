@@ -69,8 +69,6 @@
 
   const step2Submit = async (id: number) => {
     formData.role_id = id
-    console.log(formData)
-
     const res = await addAdminAccount(formData)
     console.log(res)
     if (res.code === 0) {
