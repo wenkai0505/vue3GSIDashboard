@@ -546,7 +546,7 @@
               {{ $t("btn.edit") }}
             </q-btn>
             <!-- 複製 -->
-            <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
+            <q-btn flat fab-mini color="blue" @click="onCopy(props.row)">
               {{ $t("btn.copy") }}
             </q-btn>
             <!-- 刪除 TODO: 判斷是否為系統預設 -->
@@ -588,7 +588,7 @@
     BLOCK_TAG,
     CURRENCY_TYPE
   } from "@/utils/constants"
-  import { getMemberLevelSettings } from "@/api/memberLevel"
+  import { getMemberLevelSettings, getMemberLevelDetail } from "@/api/memberLevel"
   import type * as Response from "@/api/response.type"
 
   const { t } = useI18n()
@@ -770,6 +770,24 @@
     })
   }
 
+  async function onCopy(item: Response.MemberLevelItem) {
+    $q.loading.show()
+    const { code, data, msg } = await getMemberLevelDetail(item.id)
+    if (code === 0) {
+      await memberLevetStore.copyMemberLevelItem(data)
+      router.push({
+        name: "AddMemberLevelSetting"
+      })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+    $q.loading.hide()
+  }
   function onEdit(item: Response.MemberLevelItem) {
     router.push({
       name: "EditMemberLevelSetting",
@@ -800,6 +818,7 @@
     closeLoading: closeDeleteLoading
   } = useDialog()
 
+  // TODO: 缺api
   function onDelete(item: Response.MemberLevelItem) {
     dialogData.delete.id = item.id
     openDeleteDialog(item)

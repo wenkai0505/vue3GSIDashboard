@@ -26,8 +26,8 @@ export type CurrencyValue = {
 }
 
 export type WithdrawLimit = {
-  min: string
-  max: string
+  min: string | number
+  max: string | number
 }
 export type SingleWithdrawLimit = {
   [key: string]: WithdrawLimit
@@ -47,6 +47,10 @@ export type AddMemberLevel = {
   deposit_method: CurrencyValue
   withdraw_method: CurrencyValue
   remark: string
+}
+
+export type updateMemberLevel = AddMemberLevel & {
+  id: number
 }
 
 export type GetDepositAndWithdrawalList = BaseRequest & {

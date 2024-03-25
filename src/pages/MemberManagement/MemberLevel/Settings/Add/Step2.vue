@@ -30,6 +30,7 @@
                 <!-- 有效投注 -->
                 <td key="valid_betting">
                   <q-number
+                    v-if="form.promotion_valid_bet[item.value]"
                     v-model="form.promotion_valid_bet[item.value]"
                     :options="generalOptions"
                     outlined
@@ -44,6 +45,7 @@
                 <!-- 存款金額 -->
                 <td key="deposit_amount">
                   <q-number
+                    v-if="form.promotion_deposit[item.value]"
                     v-model="form.promotion_deposit[item.value]"
                     :options="generalOptions"
                     outlined
@@ -185,18 +187,21 @@
   import { useMemberLevelStore } from "@/stores"
   import { useStepper } from "@/hook/useStepper"
   import { useCommon } from "@/hook/useCommon"
+  import { useForm } from "@/hook/useForm"
   import { CURRENCY_TYPE } from "@/utils/constants"
   import { addMemberLevelSettings } from "@/api/memberLevel"
+  import type * as Request from "@/api/request.type"
 
   const $q = useQuasar()
   const { t } = useI18n()
   const { nextPrevStep } = useStepper()
+  const { convertValuesToNumber } = useForm()
   const memberLevelStore = useMemberLevelStore()
   const { memberLevelItem: form } = storeToRefs(memberLevelStore)
 
   const generalOptions = {
     min: 0,
-    precision: "2",
+    precision: "0",
     nullValue: "0"
   }
   const { enumToArray } = useCommon()
@@ -211,24 +216,10 @@
     })
   })
 
-  const canSendApi = (): boolean => {
-    return true
-  }
-  function convertValuesToNumber(obj: any): any {
-    for (const key in obj) {
-      if (typeof obj[key] === "object") {
-        obj[key] = convertValuesToNumber(obj[key])
-      } else {
-        obj[key] = parseFloat(obj[key])
-      }
-    }
-    return obj
-  }
-
   async function onSubmit() {
     // TODO: 先移除存取款方式，所以在step2 call api
     const withdrawCount = convertValuesToNumber(form.value.withdraw_count)
-    const payload = {
+    const payload: Request.AddMemberLevel = {
       name: form.value.name,
       img: form.value.img,
       lang: form.value.lang,

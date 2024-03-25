@@ -53,6 +53,21 @@ export const useMemberLevelStore = defineStore("memberLevelStore", {
           max: "0"
         }
       })
+    },
+    async copyMemberLevelItem(item: Response.MemberLevelItem) {
+      this.memberLevelItem.name = item.name
+      this.memberLevelItem.img = item.img
+      this.memberLevelItem.lang = item.lang
+      this.memberLevelItem.promotion_valid_bet = item.promotion_valid_bet
+      this.memberLevelItem.promotion_bonus = item.promotion_bonus
+      this.memberLevelItem.promotion_birthday_bonus = item.promotion_birthday_bonus
+      this.memberLevelItem.promotion_deposit = item.promotion_deposit
+      this.memberLevelItem.single_withdraw_limit = item.single_withdraw_limit
+      this.memberLevelItem.total_withdraw_limit = item.total_withdraw_limit
+      this.memberLevelItem.withdraw_count = item.withdraw_count
+      this.memberLevelItem.deposit_method = item.deposit_method
+      this.memberLevelItem.withdraw_method = item.withdraw_method
+      this.memberLevelItem.remark = item.remark
     }
   },
   persist: true

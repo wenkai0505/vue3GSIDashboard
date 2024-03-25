@@ -27,8 +27,20 @@ export const getMemberLevelSettings = async () => {
   })
 }
 
+export const getMemberLevelDetail = async (levelID: number) => {
+  return get<Response.MemberLevelItem>(`member/level/${levelID}`, null, {
+    name: "getMemberLevelDetail"
+  })
+}
+
 export const addMemberLevelSettings = async (params: Request.AddMemberLevel) => {
   return post("member/level", params, {
     name: "addMemberLevelSettings"
+  })
+}
+
+export const updateMemberLevelSettings = async (params: Request.updateMemberLevel) => {
+  return put(`member/level/${params.id}`, params, {
+    name: "updateMemberLevelSettings"
   })
 }
