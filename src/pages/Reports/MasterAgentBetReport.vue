@@ -73,6 +73,7 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { QTableProps } from "quasar"
+  import { useI18n } from "vue-i18n"
   import { computed, reactive } from "vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
 
@@ -90,7 +91,7 @@
     // 目前沒有功能暫時隱藏
     useExport: false
   })
-
+  const { t } = useI18n()
   const { moneyFormat } = useCommon()
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMasterAgentBetReportList)
 
@@ -101,28 +102,28 @@
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "master_id",
-      label: "總代帳號",
+      label: t("query_params.general_agent_account"),
       field: "master_agent_account",
       sortable: false,
       align: "center"
     },
     {
       name: "master_code",
-      label: "總代名稱",
+      label: t("table_header.master_agent_name"),
       field: "master_agent_name",
       sortable: false,
       align: "center"
     },
     {
       name: "currency",
-      label: "幣別",
+      label: t("table_header.currency"),
       field: "currency",
       sortable: false,
       align: "center"
     },
     {
       name: "player_count",
-      label: "下注人數",
+      label: t("table_header.bet_quantity"),
       field: "bet_people_count",
       sortable: false,
       align: "center",
@@ -132,7 +133,7 @@
     },
     {
       name: "bet_count",
-      label: "單量",
+      label: t("table_header.order_amount"),
       field: "quantity_count",
       sortable: false,
       align: "center",
@@ -142,7 +143,7 @@
     },
     {
       name: "win_count",
-      label: "中獎數",
+      label: t("table_header.jackpot_amount"),
       field: "jackpot_count",
       sortable: false,
       align: "center",
@@ -152,35 +153,35 @@
     },
     {
       name: "bet_amount",
-      label: "投注金額",
+      label: t("table_header.bet_amount"),
       field: "bet_amount",
       sortable: false,
       align: "center"
     },
     {
       name: "valid_bet_amount",
-      label: "有效投注",
+      label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
       sortable: false,
       align: "center"
     },
     {
       name: "profit",
-      label: "盈虧",
+      label: t("table_header.winlose_amount"),
       field: "winlose_amount",
       sortable: false,
       align: "center"
     },
     {
       name: "profit_rate",
-      label: "盈虧比",
+      label: t("table_header.winrate_count"),
       field: "winrate_count",
       sortable: false,
       align: "center"
     },
     {
       name: "bonus",
-      label: "活動獎金",
+      label: t("table_header.event_amount"),
       field: "event_amount",
       sortable: false,
       align: "center"

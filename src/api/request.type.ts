@@ -233,29 +233,25 @@ export type GetBetReportDetail = BaseRequest & {
   id: number
 }
 
-export type GetAgentBetReportList = BaseRequest & {
+export type MasterAgentBetReportList = BaseRequest & {
   id: number
-  bet_number?: number
-  member_account?: string
-  bet_date: string
-  end_date: string
-  status?: number
-  currency?: number
+  adminAgentAccount?: string
+  product_type?: string
   product?: string
-  games?: string
-  bet_amount?: string
-  valid_bet_amount?: string
-  winrate_count?: string
-  winlose_amount?: string
-  event_amount?: string
+  start: string
+  end: string
+  currency?: number
+  date: string
+  master_agent_account?: string
+  agent_account?: string
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
 }
 
-export type MasterAgentBetReportList = BaseRequest & {
+export type GetAgentBetReportList = BaseRequest & {
   id: number
-  adminAgentAccount?: string
+  agentAccount?: string
   product_type?: string
   product?: string
   start: string

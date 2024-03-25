@@ -1,14 +1,7 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
-        </div>
-
         <q-table
           square
           hide-pagination
@@ -20,38 +13,36 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="master_agent_account" :props="props">
-                {{ props.row.master_agent_account }}
+              <q-td key="agent_id" :props="props">
+                {{ props.row.agent_id }}
               </q-td>
-              <q-td key="master_agent_name" :props="props">
-                {{ props.row.master_agent_name }}
+              <q-td key="agent_code" :props="props">
+                {{ props.row.agent_code }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
+                {{ $t(props.row.currency || "common.unknow") }}
               </q-td>
-              <q-td key="bet_people_count" :props="props">
-                {{ props.row.bet_people_count }}
+              <q-td key="player_count" :props="props">
+                {{ props.row.player_count }}
               </q-td>
-              <q-td key="quantity_count" :props="props">
-                {{ props.row.quantity_count }}
+              <q-td key="bet_count" :props="props">
+                {{ moneyFormat(props.row.bet_count, 2) }}
               </q-td>
-              <q-td key="jackpot_count" :props="props">
-                {{ props.row.jackpot_count }}
+              <q-td key="win_count" :props="props">
+                {{ moneyFormat(props.row.win_count, 2) }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ props.row.bet_amount }}
+                {{ moneyFormat(props.row.bet_amount, 2) }}
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
-                {{ props.row.valid_bet_amount }}
+                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
-              <q-td key="winlose_amount" :props="props">
-                {{ props.row.winlose_amount }}
+              <q-td key="profit" :props="props">
+                {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
-              <q-td key="winrate_count" :props="props">
-                {{ props.row.winrate_count }}
-              </q-td>
-              <q-td key="event_amount" :props="props">
-                {{ props.row.event_amount }}
+              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
+              <q-td key="bonus" :props="props">
+                {{ moneyFormat(props.row.bonus, 2) }}
               </q-td>
             </q-tr>
           </template>
@@ -61,7 +52,13 @@
           </template>
           <!-- 本頁總計/搜尋結果總計 -->
           <template #bottom-row="props">
-            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+            <table-total-comp
+              v-if="tableData.length"
+              :columns="props.cols"
+              :table-data="tableData"
+              :sub-total-data="tableSubTotal"
+              :total-data="tableTotal"
+            />
           </template>
         </q-table>
       </template>
@@ -70,34 +67,35 @@
 </template>
 
 <script lang="ts" setup>
-  import { GetMasterAgentBetReportList } from "@/api/report"
+  import { getAgentBetReportList } from "@/api/report"
   import { MasterAgentBetReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { CURRENCY_TYPE } from "@/utils/constants"
   import { QTableProps } from "quasar"
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
 
   const { t } = useI18n()
+  const { moneyFormat } = useCommon()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useAgent: true,
+    useAgentAccount: true,
     useCurrency: true,
     useGameType: true,
     useGameCode: true,
     useDatePicker: true,
-    useDateType: true
+    // 目前報表只有結算時間 暫時隱藏選項
+    // useDateType: true,
+    // 目前沒有功能暫時隱藏
+    useExport: false
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(GetMasterAgentBetReportList)
-
-  const { genTimeFormat } = useCommon()
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getAgentBetReportList)
 
   async function onSubmit(queryForm: MasterAgentBetReportList) {
     await search(queryForm)
@@ -105,95 +103,90 @@
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "master_agent_account",
+      name: "agent_id",
       label: t("table_header.agent_account"),
-      field: "master_agent_account",
+      field: "agent_id",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: false
+      align: "center"
     },
     {
-      name: "master_agent_name",
+      name: "agent_code",
       label: t("table_header.agent_name"),
-      field: "master_agent_name",
+      field: "agent_code",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: false
+      align: "center"
     },
     {
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: false
+      align: "center"
     },
     {
-      name: "bet_people_count",
+      name: "player_count",
       label: t("table_header.bet_quantity"),
       field: "bet_people_count",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_bet_people_count"
+      subTotalColumn: "bet_count",
+      totalColumn: "bet_count"
     },
     {
-      name: "quantity_count",
+      name: "bet_count",
       label: t("table_header.order_amount"),
       field: "quantity_count",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_order_amount"
+      subTotalColumn: "player_count",
+      totalColumn: "player_count"
     },
     {
-      name: "jackpot_count",
+      name: "win_count",
       label: t("table_header.jackpot_amount"),
       field: "jackpot_count",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_jackpot_amount"
+      subTotalColumn: "win_count",
+      totalColumn: "win_count"
     },
     {
       name: "bet_amount",
       label: t("table_header.bet_amount"),
       field: "bet_amount",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: false
+      align: "center"
     },
     {
       name: "valid_bet_amount",
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: false
+      align: "center"
     },
     {
-      name: "winlose_amount",
+      name: "profit",
       label: t("table_header.winlose_amount"),
       field: "winlose_amount",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: false
+      align: "center"
     },
     {
-      name: "winrate_count",
+      name: "profit_rate",
       label: t("table_header.winrate_count"),
       field: "winrate_count",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: false
+      align: "center"
     },
     {
-      name: "event_amount",
+      name: "bonus",
       label: t("table_header.event_amount"),
       field: "event_amount",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: false
+      align: "center"
     }
   ])
 

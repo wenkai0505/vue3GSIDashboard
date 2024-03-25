@@ -650,89 +650,27 @@ export const getMasterAgentBetReportList = async (params: Request.MasterAgentBet
   })
 }
 
+// agentBetReport
+export const getAgentBetReportList = async (params: Request.GetAgentBetReportList) => {
+  const { genTimeFormat } = useCommon()
+
+  let payload = {
+    agent_id: params.agentAccount,
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.GetAgentBetReportList>("/agent/report/list", payload, {
+    name: "getAgentBetReportList"
+  })
+}
+
 export const getBetRecordList = async (params: Request.GetBetRecordList) => {
   const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
 
   let fakeList: Response.GetBetRecordList = [
-    {
-      id: 10,
-      bet_number: "202308125213501011",
-      member_account: "mike16888",
-      bet_date: 1693495184381,
-      end_date: 1693495184381,
-      status: 0,
-      currency: 0,
-      product: "WOW",
-      games: "狂暴野牛",
-      bet_amount: "27,126,985.64",
-      valid_bet_amount: "24,774,521.54",
-      winrate_count: "2,352,464.10",
-      winlose_amount: "9.49%",
-      event_amount: "0.00"
-    },
-    {
-      id: 11,
-      bet_number: "202308125213501011",
-      member_account: "mike16888",
-      bet_date: 1693495184381,
-      end_date: 1693495184381,
-      status: 1,
-      currency: 0,
-      product: "WOW",
-      games: "狂暴野牛",
-      bet_amount: "27,126,985.64",
-      valid_bet_amount: "24,774,521.54",
-      winrate_count: "2,352,464.10",
-      winlose_amount: "9.49%",
-      event_amount: "0.00"
-    },
-    {
-      id: 12,
-      bet_number: "202308125213501011",
-      member_account: "mike16888",
-      bet_date: 1693495184381,
-      end_date: 1693495184381,
-      status: 0,
-      currency: 0,
-      product: "WOW",
-      games: "奧林匹斯之鍊",
-      bet_amount: "27,126,985.64",
-      valid_bet_amount: "24,774,521.54",
-      winrate_count: "2,352,464.10",
-      winlose_amount: "9.49%",
-      event_amount: "0.00"
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetBetRecordList> = {
-    code: 0,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    },
-    total: {
-      total_deposit: total_deposit,
-      total_withdrawal_amount: total_withdrawal_amount,
-      total_entry_exit: total_entry_exit
-    }
-  }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
-}
-
-export const getAgentBetReportList = async (params: Request.GetAgentBetReportList) => {
-  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
-
-  let fakeList: Response.GetAgentBetReportList = [
     {
       id: 10,
       bet_number: "202308125213501011",

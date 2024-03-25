@@ -621,6 +621,25 @@ export type masterAgentBetReportItem = {
 
 export type GetMasterAgentBetReportList = masterAgentBetReportItem[]
 
+export type agentBetReportItem = {
+  id: number
+  agent_id: string
+  agent_code: string
+  agent_title: string
+  currency_id: number
+  currency: CURRENCY_TYPE.Enums
+  player_count: number
+  bet_count: number
+  win_count: number
+  bet_amount: number
+  valid_bet_amount: number
+  profit: number
+  profit_rate: string
+  bonus: number
+}
+
+export type GetAgentBetReportList = agentBetReportItem[]
+
 export type adminAccountItem = {
   id: number
   account: string
