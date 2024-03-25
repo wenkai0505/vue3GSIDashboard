@@ -14,12 +14,13 @@
           <Step2Comp />
         </template>
 
-        <template #step3>
+        <!-- TODO: 後端要求先跳過此流程 -->
+        <!-- <template #step3>
           <Step3Comp />
-        </template>
+        </template> -->
 
-        <template #step4>
-          <DoneComp :success-func="SuccessFunc" />
+        <template #step3>
+          <DoneComp :success-func="SuccessFunc" :showPrev="false" />
         </template>
       </StepperComp>
     </q-card-section>
@@ -41,7 +42,7 @@
   const stepLabelsI18nKey = [
     "step_label.add_level",
     "step_label.level_up_setting",
-    "step_label.withdraw_deposit_setting",
+    // "step_label.withdraw_deposit_setting",
     "step_label.finish"
   ]
 
@@ -49,7 +50,7 @@
   const stepTipsI18nKey = [
     "step_tip.input_level_info",
     "step_tip.set_level_up_condition",
-    "step_tip.choose_withdraw_deposit_way",
+    // "step_tip.choose_withdraw_deposit_way",
     "step_tip.added_successfully"
   ]
 

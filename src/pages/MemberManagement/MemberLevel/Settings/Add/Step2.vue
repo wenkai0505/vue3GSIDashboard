@@ -5,39 +5,33 @@
         <!-- 晉級設置 -->
         <div class="col-12 q-mb-md">
           <div class="text-bold q-mb-md text-left">{{ $t("common.promotion_settings") }}</div>
-          <q-table
-            square
-            hide-pagination
-            :rows-per-page-options="[0]"
-            :rows="dataModel.level_up_settings"
-            row-key="currency"
-            table-header-class="bg-success"
-          >
-            <template #header="props">
-              <q-tr :props="props">
-                <q-th rowspan="2">{{ $t("table_header.currency") }}</q-th>
-                <q-th colspan="2">{{ $t("table_header.level_up_condition") }}</q-th>
-                <q-th colspan="2">{{ $t("table_header.level_up_offer") }}</q-th>
-              </q-tr>
-              <q-tr>
-                <q-th>{{ $t("table_header.validate_bet") }}</q-th>
-                <q-th>{{ $t("table_header.deposit_amount") }}</q-th>
-                <q-th>{{ $t("table_header.level_up_reward") }}</q-th>
-                <q-th>{{ $t("table_header.birthday_reward") }}</q-th>
-              </q-tr>
-            </template>
+          <q-markup-table square separator="none">
+            <thead class="bg-success">
+              <tr>
+                <th rowspan="2">{{ $t("table_header.currency") }}</th>
+                <th colspan="2">{{ $t("table_header.level_up_condition") }}</th>
+                <th colspan="2">{{ $t("table_header.level_up_offer") }}</th>
+              </tr>
+              <tr>
+                <th>{{ $t("table_header.validate_bet") }}</th>
+                <th>{{ $t("table_header.deposit_amount") }}</th>
+                <th>{{ $t("table_header.level_up_reward") }}</th>
+                <th>{{ $t("table_header.birthday_reward") }}</th>
+              </tr>
+            </thead>
 
-            <template #body="props">
-              <q-tr>
+            <tbody>
+              <tr v-for="item in currencyList" :key="item.value">
                 <!-- 幣別 -->
-                <q-td key="currency" :props="props">
-                  {{ props.row.currency ? $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") : "" }}
-                </q-td>
+                <td>
+                  {{ item.label }}
+                </td>
 
                 <!-- 有效投注 -->
-                <q-td key="valid_betting" :props="props">
-                  <q-input
-                    v-model.number="props.row.valid_betting"
+                <td key="valid_betting">
+                  <q-number
+                    v-model="form.promotion_valid_bet[item.value]"
+                    :options="generalOptions"
                     outlined
                     dense
                     hide-bottom-space
@@ -45,12 +39,13 @@
                     borderless
                     :placeholder="$t('common.please_enter_content')"
                   />
-                </q-td>
+                </td>
 
                 <!-- 存款金額 -->
-                <q-td key="deposit_amount" :props="props">
-                  <q-input
-                    v-model.number="props.row.deposit_amount"
+                <td key="deposit_amount">
+                  <q-number
+                    v-model="form.promotion_deposit[item.value]"
+                    :options="generalOptions"
                     outlined
                     dense
                     hide-bottom-space
@@ -58,12 +53,13 @@
                     borderless
                     :placeholder="$t('common.please_enter_content')"
                   />
-                </q-td>
+                </td>
 
                 <!-- 晉級禮金 -->
-                <q-td key="level_up_reward" :props="props">
-                  <q-input
-                    v-model.number="props.row.level_up_reward"
+                <q-td key="level_up_reward">
+                  <q-number
+                    v-model="form.promotion_bonus[item.value]"
+                    :options="generalOptions"
                     outlined
                     dense
                     hide-bottom-space
@@ -74,9 +70,10 @@
                 </q-td>
 
                 <!-- 生日禮金 -->
-                <q-td key="birthday_reward" :props="props">
-                  <q-input
-                    v-model.number="props.row.birthday_reward"
+                <q-td key="birthday_reward">
+                  <q-number
+                    v-model="form.promotion_birthday_bonus[item.value]"
+                    :options="generalOptions"
                     outlined
                     dense
                     hide-bottom-space
@@ -85,72 +82,66 @@
                     :placeholder="$t('common.please_enter_content')"
                   />
                 </q-td>
-              </q-tr>
-            </template>
-          </q-table>
+              </tr>
+            </tbody>
+          </q-markup-table>
         </div>
 
         <!-- 取款設置 -->
         <div class="col-12 q-mb-md">
           <div class="text-bold q-mb-md text-left">{{ $t("table_header.withdrawal_settings") }}</div>
-          <q-table
-            square
-            hide-pagination
-            :rows-per-page-options="[0]"
-            :rows="dataModel.withdraw_settings"
-            row-key="currency"
-            table-header-class="bg-success"
-          >
-            <template #header="props">
-              <q-tr :props="props">
-                <q-th rowspan="2">{{ $t("table_header.currency") }}</q-th>
-                <q-th colspan="3">{{ $t("table_header.withdraw_limit_by_day") }}</q-th>
-              </q-tr>
-              <q-tr>
-                <q-th>{{ $t("table_header.withdraw_limit_amount_by_single") }}</q-th>
-                <q-th>{{ $t("table_header.withdraw_single_day_limit") }}</q-th>
-                <q-th>{{ $t("table_header.withdraw_count") }}</q-th>
-              </q-tr>
-            </template>
+          <q-markup-table square separator="none">
+            <thead class="bg-success">
+              <tr>
+                <th rowspan="2">{{ $t("table_header.currency") }}</th>
+                <th colspan="3">{{ $t("table_header.withdraw_limit_by_day") }}</th>
+              </tr>
+              <tr>
+                <th>{{ $t("table_header.withdraw_limit_amount_by_single") }}</th>
+                <th>{{ $t("table_header.withdraw_single_day_limit") }}</th>
+                <th>{{ $t("table_header.withdraw_count") }}</th>
+              </tr>
+            </thead>
 
-            <template #body="props">
-              <q-tr>
+            <tbody>
+              <tr v-for="item in currencyList" :key="item.value">
                 <!-- 幣別 -->
-                <q-td key="currency" :props="props">
-                  {{ props.row.currency ? $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") : "" }}
-                </q-td>
+                <td key="currency">
+                  {{ item.label }}
+                </td>
 
                 <!-- 單次取款限額 -->
-                <q-td key="single_limit_min" :props="props" style="min-width: 12rem">
+                <td key="single_limit_min" style="min-width: 12rem">
                   <div class="row items-center">
-                    <q-input
-                      v-model.number="props.row.single_limit_min"
+                    <q-number
+                      v-model="form.single_withdraw_limit[item.value].min"
+                      :options="generalOptions"
                       outlined
                       dense
                       hide-bottom-space
                       outline
                       borderless
-                      class="col"
                       :placeholder="$t('common.please_enter_content')"
                     />
                     <span class="q-mx-sm">-</span>
-                    <q-input
-                      v-model.number="props.row.single_limit_max"
+                    <q-number
+                      v-model="form.single_withdraw_limit[item.value].max"
+                      :options="generalOptions"
                       outlined
                       dense
                       hide-bottom-space
                       outline
                       borderless
-                      class="col"
                       :placeholder="$t('common.please_enter_content')"
                     />
                   </div>
-                </q-td>
+                </td>
 
                 <!-- 單日累積上限 -->
-                <q-td key="single_day_limit" :props="props">
-                  <q-input
-                    v-model.number="props.row.single_day_limit"
+                <td key="single_day_limit">
+                  <q-number
+                    v-model="form.total_withdraw_limit[item.value]"
+                    :options="generalOptions"
                     outlined
                     dense
                     hide-bottom-space
@@ -158,12 +149,13 @@
                     borderless
                     :placeholder="$t('common.please_enter_content')"
                   />
-                </q-td>
+                </td>
 
                 <!-- 取款次數 -->
-                <q-td key="withdraw_num" :props="props">
-                  <q-input
-                    v-model.number="props.row.withdraw_num"
+                <td key="withdraw_num">
+                  <q-number
+                    v-model="form.withdraw_count[item.value]"
+                    :options="generalOptions"
                     outlined
                     dense
                     hide-bottom-space
@@ -171,10 +163,10 @@
                     borderless
                     :placeholder="$t('common.please_enter_content')"
                   />
-                </q-td>
-              </q-tr>
-            </template>
-          </q-table>
+                </td>
+              </tr>
+            </tbody>
+          </q-markup-table>
         </div>
       </div>
     </q-card-section>
@@ -186,62 +178,81 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, onMounted } from "vue"
+  import { computed } from "vue"
+  import { useQuasar } from "quasar"
+  import { useI18n } from "vue-i18n"
+  import { storeToRefs } from "pinia"
+  import { useMemberLevelStore } from "@/stores"
   import { useStepper } from "@/hook/useStepper"
   import { useCommon } from "@/hook/useCommon"
   import { CURRENCY_TYPE } from "@/utils/constants"
+  import { addMemberLevelSettings } from "@/api/memberLevel"
 
-  const dataModel = reactive<{
-    level_up_settings: {
-      currency: CURRENCY_TYPE.Enums
-      valid_betting: number | undefined
-      deposit_amount: number | undefined
-      level_up_reward: number | undefined
-      birthday_reward: number | undefined
-    }[]
-    withdraw_settings: {
-      currency: CURRENCY_TYPE.Enums
-      single_limit_min: number | undefined
-      single_limit_max: number | undefined
-      single_day_limit: number | undefined
-      withdraw_num: number | undefined
-    }[]
-  }>({
-    level_up_settings: [],
-    withdraw_settings: []
-  })
-
+  const $q = useQuasar()
+  const { t } = useI18n()
   const { nextPrevStep } = useStepper()
+  const memberLevelStore = useMemberLevelStore()
+  const { memberLevelItem: form } = storeToRefs(memberLevelStore)
 
-  onMounted(() => {
-    console.log("step2")
-    initial()
+  const generalOptions = {
+    min: 0,
+    precision: "2",
+    nullValue: "0"
+  }
+  const { enumToArray } = useCommon()
+  const currencyList = computed(() => {
+    const currencies: CURRENCY_TYPE.Enums[] = enumToArray(CURRENCY_TYPE.Enums)
+
+    return currencies.map((e) => {
+      const currencyId = CURRENCY_TYPE.Enums[e] as any as CURRENCY_TYPE.Enums
+      const label = t(CURRENCY_TYPE.I18nKeys[currencyId as CURRENCY_TYPE.Enums])
+      const value = e
+      return { label, value }
+    })
   })
 
-  const { enumToArray } = useCommon()
-
-  function initial() {
-    Object.values(CURRENCY_TYPE.Enums).forEach((item) => {
-      dataModel.level_up_settings.push({
-        currency: item,
-        valid_betting: undefined,
-        deposit_amount: undefined,
-        level_up_reward: undefined,
-        birthday_reward: undefined
-      })
-      dataModel.withdraw_settings.push({
-        currency: item,
-        single_limit_min: undefined,
-        single_limit_max: undefined,
-        single_day_limit: undefined,
-        withdraw_num: undefined
-      })
-    })
+  const canSendApi = (): boolean => {
+    return true
+  }
+  function convertValuesToNumber(obj: any): any {
+    for (const key in obj) {
+      if (typeof obj[key] === "object") {
+        obj[key] = convertValuesToNumber(obj[key])
+      } else {
+        obj[key] = parseFloat(obj[key])
+      }
+    }
+    return obj
   }
 
-  function onSubmit() {
-    // 檢查欄位規則，不符合則return掉
-
-    nextPrevStep(true)
+  async function onSubmit() {
+    // TODO: 先移除存取款方式，所以在step2 call api
+    const withdrawCount = convertValuesToNumber(form.value.withdraw_count)
+    const payload = {
+      name: form.value.name,
+      img: form.value.img,
+      lang: form.value.lang,
+      promotion_valid_bet: form.value.promotion_valid_bet,
+      promotion_bonus: form.value.promotion_bonus,
+      promotion_birthday_bonus: form.value.promotion_birthday_bonus,
+      promotion_deposit: form.value.promotion_deposit,
+      single_withdraw_limit: form.value.single_withdraw_limit,
+      total_withdraw_limit: form.value.total_withdraw_limit,
+      withdraw_count: withdrawCount,
+      deposit_method: form.value.deposit_method,
+      withdraw_method: form.value.withdraw_method,
+      remark: form.value.remark
+    }
+    const { code, msg } = await addMemberLevelSettings(payload)
+    if (code === 0) {
+      nextPrevStep(true)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
   }
 </script>

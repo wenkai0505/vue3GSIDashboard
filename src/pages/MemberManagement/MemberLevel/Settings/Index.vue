@@ -820,6 +820,8 @@
   }
 
   function getDynamicCurrencyValue(data: Response.CurrencyValue) {
+    if (!data) return ""
+
     if ("MYR" in data) {
       return data["MYR"]
     } else {
@@ -832,6 +834,12 @@
   }
 
   function getDynamicCurrencySingleWithdraw(data: Response.SingleWithdrawLimit) {
+    if (!data)
+      return {
+        min: "",
+        max: ""
+      }
+
     if ("MYR" in data) {
       return data["MYR"]
     } else {

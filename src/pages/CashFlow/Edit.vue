@@ -363,7 +363,7 @@
     getPaymentImage
   } from "@/api/paymentGateway"
   import type * as Response from "@/api/response.type"
-  import * as Request from "@/api/request.type"
+  import type * as Request from "@/api/request.type"
 
   const route = useRoute()
   const router = useRouter()

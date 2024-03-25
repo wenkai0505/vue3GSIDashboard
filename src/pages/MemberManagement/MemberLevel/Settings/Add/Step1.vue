@@ -3,7 +3,7 @@
     <q-card-section align="center" style="max-width: 32.5rem" class="q-mx-auto">
       <div class="text-bold q-mb-md text-left">*{{ $t("table_header.level_name") }}</div>
       <div class="col-12 row q-col-gutter-md">
-        <div class="col-12 col-sm languageTabsWrapper">
+        <div class="col-12 col-sm q-mt-md languageTabsWrapper">
           <q-tabs
             v-model="language.current"
             dense
@@ -89,7 +89,8 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed } from "vue"
+  import { reactive, computed, watch } from "vue"
+  import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
   import { useMemberLevelStore } from "@/stores"
@@ -98,6 +99,7 @@
   import { useImage } from "@/hook/useImage"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
 
+  const $q = useQuasar()
   const { t } = useI18n()
   const memberLevelStore = useMemberLevelStore()
   const { addAvatarDefault } = useImage()
@@ -128,10 +130,48 @@
     form.value.img = value
   }
 
+  const canSendApi = (): boolean => {
+    if (!form.value.name) {
+      $q.notify({
+        type: "negative",
+        message: `${t("table_header.please_enter")}${t("table_header.level_name")}`,
+        position: "top",
+        timeout: 1000
+      })
+      return false
+    }
+    if (!form.value.img) {
+      $q.notify({
+        type: "negative",
+        message: `${t("table_header.please_select")}${t("common.vip_avatar")}`,
+        position: "top",
+        timeout: 1000
+      })
+      return false
+    }
+    return true
+  }
+
   function onSubmit() {
-    // 檢查欄位規則，不符合則return掉
+    if (!canSendApi()) {
+      return
+    }
     nextPrevStep(true)
   }
+
+  watch(form.value.lang, (newValue) => {
+    if (newValue["zh-tw"]) {
+      form.value.name = newValue["zh-tw"]
+    } else {
+      for (const key in newValue) {
+        const langKey = key as any as LANGUAGE_TYPE.Enums
+        if (newValue[langKey]) {
+          form.value.name = newValue[langKey]
+          return
+        }
+      }
+    }
+  })
 </script>
 
 <style lang="scss" scoped>

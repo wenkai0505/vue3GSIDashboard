@@ -23,13 +23,16 @@
       </div>
     </div>
     <div class="q-mt-md">
-      <q-checkbox
-        v-if="!hideSelectAll"
-        v-model="selectAll"
-        :label="checkboxLabel"
-        :disable="readOnly"
-        @update:model-value="toggleSelectAll"
-      />
+      <div class="row justify-start q-pt-md">
+        <q-checkbox
+          v-if="!hideSelectAll"
+          v-model="selectAll"
+          :label="checkboxLabel"
+          :disable="readOnly"
+          @update:model-value="toggleSelectAll"
+        />
+      </div>
+
       <div class="row">
         <q-checkbox
           v-for="item in groupOptions"

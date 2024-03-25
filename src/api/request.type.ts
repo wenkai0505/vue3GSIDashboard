@@ -22,12 +22,12 @@ export type MemberLevelLangTitle = {
 }
 
 export type CurrencyValue = {
-  [key: string]: string | number
+  [key: string]: string | number | null
 }
 
 export type WithdrawLimit = {
-  min: string | number
-  max: string | number
+  min: string
+  max: string
 }
 export type SingleWithdrawLimit = {
   [key: string]: WithdrawLimit
