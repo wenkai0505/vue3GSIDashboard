@@ -633,92 +633,21 @@ export const getMemberBetReportDetail = async (params: Request.GetMemberBetRepor
 
   return fakeRes
 }
+// masterAgentBetReportList
+export const getMasterAgentBetReportList = async (params: Request.MasterAgentBetReportList) => {
+  const { genTimeFormat } = useCommon()
 
-export const GetMasterAgentBetReportList = async (params: Request.MasterAgentBetReportList) => {
-  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
-
-  let fakeList: Response.GetMasterAgentBetReportList = [
-    {
-      id: 10,
-      master_agent_account: "n001",
-      master_agent_name: "澳門銀河娛樂城",
-      currency: CURRENCY_TYPE.Enums.USD,
-      bet_people_count: 623,
-      quantity_count: 1623,
-      jackpot_count: 105,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 13579,
-      winrate_count: "9.49%",
-      event_amount: 8388
-    },
-    {
-      id: 11,
-      master_agent_account: "n002",
-      master_agent_name: "輝煌娛樂城",
-      currency: CURRENCY_TYPE.Enums.SGD,
-      bet_people_count: 623,
-      quantity_count: 1623,
-      jackpot_count: 105,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 13579,
-      winrate_count: "9.49%",
-      event_amount: 8388
-    },
-    {
-      id: 12,
-      master_agent_account: "n003",
-      master_agent_name: "亞博娛樂城",
-      currency: CURRENCY_TYPE.Enums.MYR,
-      bet_people_count: 623,
-      quantity_count: 1623,
-      jackpot_count: 105,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 13579,
-      winrate_count: "9.49%",
-      event_amount: 8388
-    },
-    {
-      id: 13,
-      master_agent_account: "n004",
-      master_agent_name: "米勒娛樂城",
-      currency: CURRENCY_TYPE.Enums.IDR,
-      bet_people_count: 623,
-      quantity_count: 1623,
-      jackpot_count: 105,
-      bet_amount: 27126985,
-      valid_bet_amount: 2352464,
-      winlose_amount: 13579,
-      winrate_count: "9.49%",
-      event_amount: 8388
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetMasterAgentBetReportList> = {
-    code: 0,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    },
-    total: {
-      total_bet_people_count: 2492,
-      total_order_amount: 6492,
-      total_jackpot_amount: 420
-    }
+  let payload = {
+    master_id: params.adminAgentAccount,
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
   }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return get<Response.GetMasterAgentBetReportList>("/master/report/list", payload, {
+    name: "getMasterAgentBetReportList"
+  })
 }
 
 export const getBetRecordList = async (params: Request.GetBetRecordList) => {

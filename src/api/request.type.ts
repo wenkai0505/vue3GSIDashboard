@@ -255,8 +255,11 @@ export type GetAgentBetReportList = BaseRequest & {
 
 export type MasterAgentBetReportList = BaseRequest & {
   id: number
+  adminAgentAccount?: string
   product_type?: string
   product?: string
+  start: string
+  end: string
   currency?: number
   date: string
   master_agent_account?: string

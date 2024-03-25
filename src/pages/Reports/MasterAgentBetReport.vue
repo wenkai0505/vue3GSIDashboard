@@ -1,14 +1,7 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
-        </div>
-
         <q-table
           square
           hide-pagination
@@ -20,44 +13,52 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="master_agent_account" :props="props">
-                {{ props.row.master_agent_account }}
+              <q-td key="master_id" :props="props">
+                {{ props.row.master_id }}
               </q-td>
-              <q-td key="master_agent_name" :props="props">
-                {{ props.row.master_agent_name }}
+              <q-td key="master_code" :props="props">
+                {{ props.row.master_code }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
+                {{ $t(props.row.currency || "common.unknow") }}
               </q-td>
-              <q-td key="bet_people_count" :props="props">
-                {{ props.row.bet_people_count }}
+              <q-td key="player_count" :props="props">
+                {{ props.row.player_count }}
               </q-td>
-              <q-td key="quantity_count" :props="props">
-                {{ props.row.quantity_count }}
+              <q-td key="bet_count" :props="props">
+                {{ moneyFormat(props.row.bet_count, 2) }}
               </q-td>
-              <q-td key="jackpot_count" :props="props">
-                {{ props.row.jackpot_count }}
+              <q-td key="win_count" :props="props">
+                {{ moneyFormat(props.row.win_count, 2) }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ props.row.bet_amount }}
+                {{ moneyFormat(props.row.bet_amount, 2) }}
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
-                {{ props.row.valid_bet_amount }}
+                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
-              <q-td key="winlose_amount" :props="props">
-                {{ props.row.winlose_amount }}
+              <q-td key="profit" :props="props">
+                {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
-              <q-td key="winrate_count" :props="props">
-                {{ props.row.winrate_count }}
-              </q-td>
-              <q-td key="event_amount" :props="props">
-                {{ props.row.event_amount }}
+              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
+              <q-td key="bonus" :props="props">
+                {{ moneyFormat(props.row.bonus, 2) }}
               </q-td>
             </q-tr>
           </template>
           <!-- 查無資料 -->
           <template #no-data>
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+          <!-- 本頁總計/搜尋結果總計 -->
+          <template #bottom-row="props">
+            <table-total-comp
+              v-if="tableData.length"
+              :columns="props.cols"
+              :table-data="tableData"
+              :sub-total-data="tableSubTotal"
+              :total-data="tableTotal"
+            />
           </template>
         </q-table>
       </template>
@@ -66,35 +67,32 @@
 </template>
 
 <script lang="ts" setup>
-  import { GetMasterAgentBetReportList } from "@/api/report"
+  import { getMasterAgentBetReportList } from "@/api/report"
   import { MasterAgentBetReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { CURRENCY_TYPE } from "@/utils/constants"
   import { QTableProps } from "quasar"
-  import { useDialog } from "src/hook/useDialog"
   import { computed, reactive } from "vue"
-  import { useI18n } from "vue-i18n"
-  const { isOpen, openDialog } = useDialog()
-  const { t } = useI18n()
+  import tableTotalComp from "@/components/tableTotal/Index.vue"
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useGeneralAgentAccount: true,
-    useAgent: true,
+    useAdminAgentAccount: true,
     useCurrency: true,
     useGameType: true,
     useGameCode: true,
     useDatePicker: true,
-    useDateType: true
+    // 目前報表只有結算時間 暫時隱藏選項
+    // useDateType: true,
+    // 目前沒有功能暫時隱藏
+    useExport: false
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(GetMasterAgentBetReportList)
-
-  const { genTimeFormat } = useCommon()
+  const { moneyFormat } = useCommon()
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMasterAgentBetReportList)
 
   async function onSubmit(queryForm: MasterAgentBetReportList) {
     await search(queryForm)
@@ -102,14 +100,14 @@
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "master_agent_account",
+      name: "master_id",
       label: "總代帳號",
       field: "master_agent_account",
       sortable: false,
       align: "center"
     },
     {
-      name: "master_agent_name",
+      name: "master_code",
       label: "總代名稱",
       field: "master_agent_name",
       sortable: false,
@@ -123,25 +121,34 @@
       align: "center"
     },
     {
-      name: "bet_people_count",
+      name: "player_count",
       label: "下注人數",
       field: "bet_people_count",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "bet_count",
+      totalColumn: "bet_count"
     },
     {
-      name: "quantity_count",
+      name: "bet_count",
       label: "單量",
       field: "quantity_count",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "player_count",
+      totalColumn: "player_count"
     },
     {
-      name: "jackpot_count",
+      name: "win_count",
       label: "中獎數",
       field: "jackpot_count",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "win_count",
+      totalColumn: "win_count"
     },
     {
       name: "bet_amount",
@@ -158,21 +165,21 @@
       align: "center"
     },
     {
-      name: "winlose_amount",
+      name: "profit",
       label: "盈虧",
       field: "winlose_amount",
       sortable: false,
       align: "center"
     },
     {
-      name: "winrate_count",
+      name: "profit_rate",
       label: "盈虧比",
       field: "winrate_count",
       sortable: false,
       align: "center"
     },
     {
-      name: "event_amount",
+      name: "bonus",
       label: "活動獎金",
       field: "event_amount",
       sortable: false,
