@@ -13,7 +13,7 @@ import {
 
 import * as fakeData from "@/api/fakeData/member"
 import { ERROR_CODE } from "@/utils/constants"
-import { get, post, put } from "@/utils/request"
+import { get, post, put, deleteData } from "@/utils/request"
 import { format } from "date-fns"
 
 export const getMemberList = (params: Request.GetMemberList) => {

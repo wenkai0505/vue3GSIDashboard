@@ -1,13 +1,25 @@
 import AdminRequest from "../utils/adminRequest"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { get, post, put, deleteData } from "@/utils/request"
+import { get, post, put } from "@/utils/request"
 
-export const getAgencyManagementList = (params: Request.GetAgencyManagementList) =>
-  get<Response.GetGeneralAgencyManagementList>("/agent/list", params, {
-    name: "getGeneralAgencyManagementList",
-    needToken: true
+export const getAgencyManagementList = (params: Request.GetAgencyManagementList) => {
+  const payload = {
+    display_name: params.agentName,
+    agent_code: params.agent,
+    enabled: params.enable,
+    is_running: params.siteOperationType,
+    is_ban: params.accountStatus,
+    email: params.email,
+    mobile: params.phone,
+    offset: params.offset,
+    size: params.size
+  }
+
+  return get<Response.GetGeneralAgencyManagementList>("/agent/list", payload, {
+    name: "getGeneralAgencyManagementList"
   })
+}
 
 export type statueData = {
   id: number
@@ -41,7 +53,7 @@ export const GetAgencyManagementDetail = (params: statueData) =>
       needToken: true
     }
   )
-export const UpdateAgencyManagementDetail = (params: Request.GetAgencyManagementList) =>
+export const UpdateAgencyManagementDetail = (params: Request.GetAgencyManagementDetail) =>
   put<Response.GetGeneralAgencyManagementList>("/agent/" + params.id, params, {
     name: "updateAgencyManagementDetail",
     needToken: true

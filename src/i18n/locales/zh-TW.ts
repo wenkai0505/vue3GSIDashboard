@@ -28,6 +28,8 @@ export default {
     "detail": "明細",
     "manual_deposit": "人工存款",
     "manual_withdraw": "人工提現",
+    "bet_date": "投注日期",
+    "settle_date": "結算日期",
     "apply_date": "申請日期",
     "review_date": "核准日期",
     "auto_deposit": "自動存款",
@@ -186,6 +188,8 @@ export default {
     "open_proxy": "開放代理",
     "edit_event": "編輯活動",
     "please_enter_agent_id": "請輸入代理ID",
+    "agent_id_limited_to_4": "限制英數4字內，禁止輸入( ) / ' * #等特殊字元",
+    "please_enter_agent_account": "請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元",
     "please_enter_account": "請輸入帳號",
     "please_enter_password": "請輸入密碼",
     "please_enter_recaptcha": "請輸入動態驗證碼",
@@ -209,7 +213,7 @@ export default {
     "distribute_detail": "有阻擋標籤的會員不會派發",
     "add_payment": "新增支付",
     "show_member_account": "檢視會員帳號",
-    "please_confirm_your_password": "請確認密碼",
+    "please_confirm_your_password": "請輸入確認密碼",
     "confirm_password_error": "密碼與確認密碼不同",
     "please_enter_agency_account_number": "請輸入代理帳號",
     "please_enter_contact_person": "請輸入聯絡人",
@@ -968,7 +972,10 @@ export default {
     "enter_pw_six_characters_error": "密碼請輸入六個字以上",
     "deposit_withdraw_is_required": "請至少選擇一個服務",
     "logo_image_is_required": "請上傳Logo圖片",
-    "qrcode_image_is_required": "請上傳QR Code圖片"
+    "qrcode_image_is_required": "請上傳QR Code圖片",
+    "the_agent_id_limited_to_4": "代理ID限制英數4字內，禁止輸入( ) / ' * #等特殊字元",
+    "enter_agent_account_error": "帳號請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元",
+    "enter_agent_password_error": "密碼請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

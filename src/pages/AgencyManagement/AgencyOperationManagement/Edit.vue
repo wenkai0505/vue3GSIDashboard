@@ -33,6 +33,7 @@
                 stack-label
                 :loading="spinShow"
                 :label="$t('table_header.password')"
+                type="password"
               />
             </div>
             <div class="col-6">
@@ -42,6 +43,7 @@
                 stack-label
                 :loading="spinShow"
                 :label="$t('table_header.confirm_password')"
+                type="password"
               />
             </div>
             <div class="col-4">
@@ -119,7 +121,7 @@
             </div>
             <div class="col-4">
               <span style="display: block">{{ $t("table_header.two_factor_auth") }}</span>
-              <q-btn-toggle
+              <!-- <q-btn-toggle
                 v-model="form.unbind_2fa"
                 toggle-color="main-color"
                 map-options
@@ -127,7 +129,8 @@
                   { label: t('common.binding'), value: false },
                   { label: t('common.not_bound'), value: true }
                 ]"
-              />
+              />-->
+              <q-btn color="primary" :label="$t('common.unbind')" @click="onUnbind" />
             </div>
             <!--<div class="col-4 col-md-3 col-lg-auto">
               <q-toggle
@@ -253,7 +256,7 @@
       return { label, value }
     })
   )
-  const handelCurrencyTags = (value: string[]) => {
+  const handelCurrencyTags = (value: number[]) => {
     form.currency_ids = value
   }
   const { search, spinShow, isSuccess, tableData } = useSearch(GetAgencyManagementDetail)
@@ -302,10 +305,12 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
+  const rule = /^[a-zA-Z0-9]{4,}$/
 
   const onSubmit = async () => {
     isLoading.value = true
     const id = route.params.id as string
+
     const sendData = {
       id: parseInt(id),
       password: form.password,
@@ -318,6 +323,15 @@
       is_ban: form.is_ban,
       unbind_2fa: form.unbind_2fa,
       currency_ids: form.currency_ids
+    }
+    if (form.password !== "") {
+      if (!rule.test(form.password)) {
+        errorMsg("error_msg.enter_agent_password_error")
+        return
+      } else if (form.confirm_password !== form.password) {
+        errorMsg("common.confirm_password_error")
+        return
+      }
     }
     const res = await UpdateAgencyManagementDetail(sendData)
     if (res.code === 0) {
@@ -339,6 +353,16 @@
       isLoading.value = false
     }
   }
+  function errorMsg(msg: string) {
+    $q.notify({
+      type: "negative",
+      message: t(msg),
+      position: "top",
+      timeout: 1000
+    })
+    isLoading.value = false
+  }
+  const onUnbind = async () => {}
 </script>
 
 <style lang="scss" scoped>

@@ -658,15 +658,32 @@ export type GetMemberBettingReport = BaseRequest & {
 
 export type GetAgencyManagementList = BaseRequest & {
   id: number
-  agent_ID: string
-  agent_account: string
-  agent_name: string
+  agent: string
+  agentAccount: string
+  agentName: string
   contact_person: string
   created_on: number
   frontend_URL: string
-  site_operation: number
-  enable_or_disable: number
+  siteOperationType: number
+  enable: number
   verify_binding: number
+  phone: string
+  email: string
+  accountStatus: number
+}
+
+export type GetAgencyManagementDetail = {
+  id: number
+  password: string
+  title: string
+  contact: string
+  mobile: string
+  email: string
+  remark: string
+  enabled: boolean
+  is_ban: boolean
+  unbind_2fa: boolean
+  currency_ids: number[]
 }
 
 export type GetMemberLevelDetail = {
