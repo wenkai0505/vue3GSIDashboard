@@ -697,6 +697,7 @@ export default {
     "delete_account_content": "Are you sure you want to delete this account permanently?",
     "delete_permission_content": "Are you sure you want to delete this permission permanently?",
     "delete_membertag_content": "This action will permanently delete the label. Do you want to continue?",
+    "unbind_msg": "This operation will unbind, do you want to continue?",
     "authenticate_account": "Account authentication",
     "authenticate_account_content": "Are you sure you want to unlock the Google Authentication of this account?",
     "unbind_account_content": "Are you sure you want to unbind the Google Authentication of {account}?",

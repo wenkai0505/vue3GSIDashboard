@@ -697,6 +697,7 @@ export default {
     "delete_account_content": "此操作將永久刪除帳號，是否繼續？",
     "delete_permission_content": "此操作將永久刪除權限，是否繼續？",
     "delete_membertag_content": "此操作將永久刪除標籤，是否繼續？",
+    "unbind_msg": "此操作將永久刪除標籤，是否繼續？",
     "authenticate_account": "綁定帳號",
     "authenticate_account_content": "此操作將解鎖這帳號的Google Authenticator，是否繼續？",
     "unbind_account_content": "此操作將解綁 {account} 的Google Authenticator，是否繼續？",

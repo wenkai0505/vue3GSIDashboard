@@ -183,6 +183,12 @@
       </q-form>
     </q-card>
   </div>
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="unbindDialog" :configs="dialogConfigs.unbind" :loading="unbindLoading">
+    <template #mainContent>
+      <div>{{ $t("table_header.unbind_msg") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -197,6 +203,10 @@
 
   import type { agencyManagementListItem } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
+
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { useDialog } from "src/hook/useDialog"
 
   const route = useRoute()
   const router = useRouter()
@@ -362,7 +372,62 @@
     })
     isLoading.value = false
   }
-  const onUnbind = async () => {}
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    unbind: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleUnbind
+    }
+  })
+
+  const dialogData = reactive<{
+    unbind: {
+      id?: number
+    }
+  }>({
+    unbind: { id: 0 }
+  })
+  const {
+    dialog: unbindDialog,
+    openDialog: openUnbindDialog,
+    loading: unbindLoading,
+    openLoading: openUnbindLoading,
+    closeLoading: closeUnbindLoading,
+    closeDialog: closeUnbind
+  } = useDialog()
+
+  function onUnbind() {
+    const id = parseInt(route.params.id as string)
+    dialogData.unbind.id = id
+    openUnbindDialog(id)
+  }
+
+  async function handleUnbind() {
+    /* openUnbindLoading()
+
+    const res = await deleteAdminAccount(dialogData.unbind)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+      closeUnbindLoading()
+      closeUnbind()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }*/
+  }
 </script>
 
 <style lang="scss" scoped>
