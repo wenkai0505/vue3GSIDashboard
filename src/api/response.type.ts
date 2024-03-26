@@ -1099,7 +1099,19 @@ export type generalPromotionListItem = {
   auditMultiple: number
 }
 
-export type GetPromotionList = generalPromotionListItem[]
+export type GetPromotionListItem = {
+  id: number
+  sorts: number
+  title: string
+  type: number
+  auto_payout: boolean
+  start_date: string
+  end_date: string
+  currencies: string[]
+  enable: boolean
+}
+
+export type GetPromotionList = GetPromotionListItem[]
 
 export type generalPromotionReviewListItem = {
   id: number

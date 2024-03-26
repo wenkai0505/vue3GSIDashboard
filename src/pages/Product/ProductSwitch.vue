@@ -190,23 +190,28 @@
       status: value === 1 ? true : false
     }
     $q.loading.show()
-    const { code, msg } = await setProductStstus(payload)
-    if (code === 0) {
-      $q.notify({
-        color: "green",
-        message: t("message.edit_success"),
-        position: "top",
-        timeout: 1000
-      })
-    } else {
-      onSubmit(catchQueryForm)
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 1000
-      })
+    try {
+      const { code, msg } = await setProductStstus(payload)
+      if (code === 0) {
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      } else {
+        onSubmit(catchQueryForm)
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.loading.hide()
     }
+
     $q.loading.hide()
   }
 </script>

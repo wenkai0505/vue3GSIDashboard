@@ -82,24 +82,24 @@
 
 <script lang="ts" setup>
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
-import dynamicComponent from "@/components/query/dynamicComponent.vue"
-import queryInput from "@/components/query/input.vue"
-import Pagination, {
-  IPaginationResults,
-  IPaginationSettings,
-  allowPerPageList
-} from "@/components/query/pagination.vue"
-import { useCommon } from "@/hook/useCommon"
-import { useQueryStore } from "@/stores"
-import { EventBusKey } from "@/symbols"
-import * as CONSTANTS from "@/utils/constants"
-import { injectStrict } from "@/utils/injectTyped"
-import { storeToRefs } from "pinia"
-import { useQuasar } from "quasar"
-import { equals } from "ramda"
-import { PropType, defineProps, nextTick, onMounted, onUnmounted, reactive, ref, watchEffect } from "vue"
-import { useI18n } from "vue-i18n"
-import { useRoute, useRouter } from "vue-router"
+  import dynamicComponent from "@/components/query/dynamicComponent.vue"
+  import queryInput from "@/components/query/input.vue"
+  import Pagination, {
+    IPaginationResults,
+    IPaginationSettings,
+    allowPerPageList
+  } from "@/components/query/pagination.vue"
+  import { useCommon } from "@/hook/useCommon"
+  import { useQueryStore } from "@/stores"
+  import { EventBusKey } from "@/symbols"
+  import * as CONSTANTS from "@/utils/constants"
+  import { injectStrict } from "@/utils/injectTyped"
+  import { storeToRefs } from "pinia"
+  import { useQuasar } from "quasar"
+  import { equals } from "ramda"
+  import { PropType, defineProps, nextTick, onMounted, onUnmounted, reactive, ref, watchEffect } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRoute, useRouter } from "vue-router"
 
   const $q = useQuasar()
   const route = useRoute()
@@ -325,8 +325,8 @@ import { useRoute, useRouter } from "vue-router"
     useFrontendStatus: "frontendStatus",
     useAgentStatus: "agentStatus",
     useGameName: "gameName",
-    useEventName: "eventName",
-    useEventType: "eventType",
+    useEventName: "title",
+    useEventType: "type",
     useDistributionStatus: "distributionStatus",
     useCommissionGroup: "commissionGroup",
     useRewardType: "rewardType",

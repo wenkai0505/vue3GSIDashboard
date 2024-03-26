@@ -199,22 +199,26 @@
       enable
     }
     $q.loading.show()
-    const { code, msg } = await setGatewayInfo(payload)
-    if (code === 0) {
-      $q.notify({
-        color: "green",
-        message: t("message.edit_success"),
-        position: "top",
-        timeout: 1000
-      })
-    } else {
-      onSubmit(catchQueryForm)
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 1000
-      })
+    try {
+      const { code, msg } = await setGatewayInfo(payload)
+      if (code === 0) {
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      } else {
+        onSubmit(catchQueryForm)
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.loading.hide()
     }
     $q.loading.hide()
   }
@@ -224,22 +228,26 @@
       display
     }
     $q.loading.show()
-    const { code, msg } = await setAgentGatewayInfo(payload)
-    if (code === 0) {
-      $q.notify({
-        color: "green",
-        message: t("message.edit_success"),
-        position: "top",
-        timeout: 1000
-      })
-    } else {
-      onSubmit(catchQueryForm)
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 1000
-      })
+    try {
+      const { code, msg } = await setAgentGatewayInfo(payload)
+      if (code === 0) {
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      } else {
+        onSubmit(catchQueryForm)
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.loading.hide()
     }
     $q.loading.hide()
   }
@@ -259,21 +267,25 @@
       return
     }
     $q.loading.show()
-    const payload: Request.GetGatewayDetail = {
-      id: item.id
-    }
-    const { code, data } = await getGatewayDetail(payload)
-    if (code === 0) {
-      const { master_ids, agent_ids } = data
-      let ids: number[] = []
-      if (isAdminMode) {
-        ids = master_ids
+    try {
+      const payload: Request.GetGatewayDetail = {
+        id: item.id
       }
-      if (isGeneralAgentMode) {
-        ids = agent_ids
+      const { code, data } = await getGatewayDetail(payload)
+      if (code === 0) {
+        const { master_ids, agent_ids } = data
+        let ids: number[] = []
+        if (isAdminMode) {
+          ids = master_ids
+        }
+        if (isGeneralAgentMode) {
+          ids = agent_ids
+        }
+        showAgentList.value = agentList.value.filter((e) => ids.includes(e.id as number))
+        showAgentList.value.length > 0 && openGatewayAgentDialog(item)
       }
-      showAgentList.value = agentList.value.filter((e) => ids.includes(e.id as number))
-      showAgentList.value.length > 0 && openGatewayAgentDialog(item)
+    } catch (error) {
+      $q.loading.hide()
     }
     $q.loading.hide()
   }

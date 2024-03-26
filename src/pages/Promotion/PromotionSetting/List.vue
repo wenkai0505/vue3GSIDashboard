@@ -24,7 +24,7 @@
           >
             <tr v-for="item in tableData">
               <td>
-                {{ item.id }}
+                {{ item.sorts }}
                 <!-- 事件判斷drag status -->
                 <q-icon
                   name="menu"
@@ -35,15 +35,22 @@
                   @touchend="disabledDrag = true"
                 />
               </td>
-              <td>{{ item.event_info[currentLanguageKey]?.event_name }}</td>
-              <td>{{ $t(EVENT_TYPE.I18nKeys[item.event_type as EVENT_TYPE.Enums]) }}</td>
-              <td>{{ $t(REWARD_TYPE.I18nKeys[item.distribution_type as REWARD_TYPE.Enums]) }}</td>
+              <!-- TODO: api error -->
+              <td>{{ item.title }}</td>
+              <td>{{ $t(EVENT_TYPE.I18nKeys[item.type as EVENT_TYPE.Enums]) }}</td>
+              <td>{{ $t(REWARD_TYPE.I18nKeys[convertRewardType(item.auto_payout)]) }}</td>
               <td>
-                {{ item.event_start }} -
-                {{ item.event_end }}
+                {{ item.start_date }} -
+                {{ item.end_date }}
               </td>
-              <td>{{ item.currency.join("、") }}</td>
-              <td><q-toggle v-model="item.active" color="green" /></td>
+              <td>{{ item.currencies.join("、") }}</td>
+              <td>
+                <q-toggle
+                  v-model="item.enable"
+                  color="green"
+                  @update:model-value="updatePromotionStatus($event, item.id)"
+                />
+              </td>
               <td>
                 <q-btn color="green" class="q-mr-xs" @click="onAction(item)">{{ $t("btn.edit") }}</q-btn>
                 <q-btn color="red" @click="onDelete(item)">{{ $t("common.delete") }}</q-btn>
@@ -73,59 +80,59 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
-  import { getPromotionList } from "@/api/promotion"
-  import type { GetPromotionList } from "@/api/request.type"
-  import type { generalPromotionListItem } from "@/api/response.type"
+  import { getPromotionList, updatePromotionItem, deletePromotionItem } from "@/api/promotion"
+  import type * as Request from "@/api/request.type"
+  import type * as Response from "@/api/response.type"
   import { EVENT_TYPE, REWARD_TYPE } from "@/utils/constants"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
+  const router = useRouter()
   const { t } = useI18n()
   const $q = useQuasar()
   const store = usePromotionStore()
   const languageStore = useLanguageStore()
+  const {
+    dialog: deleteDialog,
+    openDialog: openDeleteDialog,
+    closeDialog: closDeleteDialog,
+    loading: deleteLoading,
+    openLoading: openDeleteLoading,
+    closeLoading: closeDeleteLoading
+  } = useDialog()
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useEventName: true,
-    useEventType: true,
-    useCurrency: true,
-    useEnableStatus: true,
-    useDatePicker: true,
-    customDateTimeLabelI18nKey: "query_params.event_time"
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    delete: {
+      dialogLabelI18nKey: "common.delete",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleDelete
+    }
   })
-
-  let { search, tableData, totalSize } = useSearch(getPromotionList)
-
-  let catchQueryForm: GetPromotionList
-  async function onSubmit(queryForm: GetPromotionList) {
-    catchQueryForm = queryForm
-    await search(queryForm)
-  }
-
+  const dialogDataId = ref(0)
   const disabledDrag = ref(true)
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "promotion_id",
+      name: "sorts",
       label: t("table_header.order"),
-      field: "promotion_id",
+      field: "sorts",
       sortable: false,
       align: "center"
     },
     {
-      name: "event_name",
+      name: "title",
       label: t("query_params.event_name"),
-      field: "event_name",
+      field: "title",
       sortable: false,
       align: "center"
     },
     {
-      name: "event_type",
+      name: "type",
       label: t("query_params.event_type"),
-      field: "event_type",
+      field: "type",
       sortable: false,
       align: "center"
     },
@@ -144,16 +151,16 @@
       align: "center"
     },
     {
-      name: "currency",
+      name: "currencies",
       label: t("table_header.currency"),
-      field: "currency",
+      field: "currencies",
       sortable: false,
       align: "center"
     },
     {
-      name: "active",
+      name: "enable",
       label: t("table_header.active_disabled"),
-      field: "active",
+      field: "enable",
       sortable: false,
       align: "center"
     },
@@ -168,14 +175,71 @@
   ])
 
   const currentLanguageKey = computed<string>(() => languageStore.currentLanguageOption.i18nKey)
-  const router = useRouter()
-  const onAction = (row: generalPromotionListItem) => {
+
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useEventName: true,
+    useEventType: true,
+    useCurrency: true,
+    useEnableStatus: true,
+    useDatePicker: true,
+    customDateTimeLabelI18nKey: "query_params.event_time"
+  })
+  let { search, tableData, totalSize } = useSearch(getPromotionList)
+  let catchQueryForm: Request.GetPromotionList
+  async function onSubmit(queryForm: Request.GetPromotionList) {
+    catchQueryForm = queryForm
+    await search(queryForm)
+  }
+
+  function onAction(row: Response.generalPromotionListItem) {
     router.push({
       name: "PromotionSettingEdit",
       params: {
         id: row.id
       }
     })
+  }
+  function convertRewardType(isAutoPayout: boolean): REWARD_TYPE.Enums {
+    if (isAutoPayout) {
+      return REWARD_TYPE.Enums.Auto
+    } else {
+      return REWARD_TYPE.Enums.Manual
+    }
+  }
+
+  // TODO: wait api
+  async function updatePromotionStatus(show: boolean, promotion_id: number) {
+    console.log("updatePromotionStatus", show, promotion_id)
+    const payload: Request.UpdatePromotionItem = {
+      id: promotion_id,
+      show: show
+    }
+    $q.loading.show()
+    try {
+      const { code, msg } = await updatePromotionItem(payload)
+      if (code === 0) {
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      } else {
+        onSubmit(catchQueryForm)
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.loading.hide()
+    }
+    $q.loading.hide()
   }
 
   function onAdd() {
@@ -184,49 +248,41 @@
     })
   }
   async function onDragEnd() {
+    // TODO: call api
     await store.setPromotionList(tableData.value)
     onSubmit(catchQueryForm)
   }
-  const {
-    dialog: deleteDialog,
-    openDialog: openDeleteDialog,
-    loading: deleteLoading,
-    openLoading: openDeleteLoading,
-    closeLoading: closeDeleteLoading
-  } = useDialog()
-  const dialogConfigs = reactive<{
-    [key: string]: IDialogConfig
-  }>({
-    delete: {
-      dialogLabelI18nKey: "common.delete",
-      type: DialogType.EDIT,
-      useActions: true,
-      submitFunction: handleDelete
-    }
-  })
-  const dialogDataId = ref(0)
-  function onDelete(item: generalPromotionListItem) {
+
+  function onDelete(item: Response.generalPromotionListItem) {
     dialogDataId.value = item.id
     openDeleteDialog(item)
   }
   async function handleDelete() {
     openDeleteLoading()
-    // call api
-    await store.removePromotionListById(dialogDataId.value)
-    onSubmit(catchQueryForm)
-    $q.notify({
-      type: "positive",
-      message: t("message.delete_success"),
-      position: "top",
-      timeout: 300
-    })
+    try {
+      const { code, msg } = await deletePromotionItem(dialogDataId.value)
+      if (code === 0) {
+        onSubmit(catchQueryForm)
+        $q.notify({
+          type: "positive",
+          message: t("message.delete_success"),
+          position: "top",
+          timeout: 300
+        })
+      } else {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
+      closeDeleteLoading()
+    }
     closeDeleteLoading()
+    closDeleteDialog()
   }
-  onMounted(async () => {
-    await store.initPromotionList()
-    await store.initPormotionItem()
-    await store.initPromotionReviewList()
-  })
 </script>
 
 <style lang="scss" scoped>

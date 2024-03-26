@@ -1,4 +1,4 @@
-import { SORT_BY, REWARD_TYPE, EVENT_TYPE, GENDER, LANGUAGE_TYPE } from "@/utils/constants"
+import { SORT_BY, REWARD_TYPE, EVENT_TYPE, GENDER, LANGUAGE_TYPE, CURRENCY_TYPE, PROMO_TIME } from "@/utils/constants"
 
 export type BaseRequest = {
   sort?: string
@@ -616,16 +616,52 @@ export type cashFlowItem = {
 export type GetCashFlowList = cashFlowItem[]
 
 export type GetPromotionList = BaseRequest & {
-  id: number
-  eventName: string
-  eventType: EVENT_TYPE.Enums
-  distributionType: REWARD_TYPE.Enums
-  start: number
-  end: number
-  currency: string
-  status: string
-  distributionStatus: number
+  title?: string
+  type?: EVENT_TYPE.Enums
+  currency_id?: CURRENCY_TYPE.Enums
+  enable?: boolean
+  start_date?: string
+  end_date?: string
+  currency?: CURRENCY_TYPE.Enums
+  start?: number
+  end?: number
 }
+
+export type PromotionInfo = {
+  lang: LANGUAGE_TYPE.Enums
+  title: string
+  content: string
+  image: string
+}
+
+export type PromotionRewardItem = {
+  currency: string
+  condition: number
+  type: number
+  amount: number
+  limit: number
+}
+
+export type AddPromotionItem = {
+  type?: EVENT_TYPE.Enums
+  category?: number
+  offer_type?: PROMO_TIME.Enums
+  show?: boolean
+  start_date?: string
+  end_date?: string
+  allow_same_ip?: boolean
+  auto_payout?: boolean
+  audit_rate?: number
+  info?: PromotionInfo[]
+  block_label_ids?: number[]
+  member_levels?: number[]
+  reward?: PromotionRewardItem[]
+}
+
+export type UpdatePromotionItem = AddPromotionItem & {
+  id: number
+}
+
 export type GetMonitoringSettingList = BaseRequest & {
   id: number
 }
