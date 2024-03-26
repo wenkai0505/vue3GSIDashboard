@@ -54,28 +54,57 @@
       </tr>
     </VueDraggableNext>
   </q-markup-table>
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading" />
 </template>
 
 <script lang="ts" setup>
-  import { ref, computed, defineEmits } from "vue"
-  import { QTableProps } from "quasar"
+  import { ref, computed, defineEmits, reactive, PropType } from "vue"
+  import { QTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
   import { useI18n } from "vue-i18n"
-  import { VueDraggableNext } from "vue-draggable-next"
+  import { useDialog } from "@/hook/useDialog"
+  import { deletePaymentGateway } from "@/api/paymentGateway"
   import type * as Response from "@/api/response.type"
+  import type * as Request from "@/api/request.type"
   import { FUND_METHOD_TYPE, SERVICE_TYPE, CURRENCY_TYPE } from "@/utils/constants"
+  import { VueDraggableNext } from "vue-draggable-next"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
   const props = defineProps({
     tableData: {
       type: Array<Response.GatewayItem>,
       required: true,
       default: () => []
+    },
+    catchQueryForm: {
+      type: Object as PropType<Request.GetGatewayList>,
+      required: true,
+      default: () => ({})
     }
   })
-  const emit = defineEmits(["update:gatewayStatue", "openDialog"])
+  const emit = defineEmits(["update:gatewayStatue", "reSearch"])
 
+  const $q = useQuasar()
   const router = useRouter()
   const { t } = useI18n()
+  const {
+    dialog: deleteDialog,
+    openDialog: openDeleteDialog,
+    closeDialog: closeDeleteDialog,
+    loading: deleteLoading,
+    openLoading: openDeleteLoading,
+    closeLoading: closeDeleteLoading
+  } = useDialog()
+  const dialogConfigs = reactive<{ delete: IDialogConfig }>({
+    delete: {
+      dialogLabelI18nKey: "common.sure_to_delete_member_level",
+      type: DialogType.CONFIRM,
+      useActions: true,
+      submitFunction: handleDelete
+    }
+  })
 
   const disabledDrag = ref(true)
   const tableColumn = computed<QTableProps["columns"]>(() => {
@@ -139,6 +168,11 @@
     ]
     return column
   })
+  const dialogData = reactive({
+    delete: {
+      id: 0
+    }
+  })
 
   const transferServiceType = (item: Response.GatewayItem) => {
     const { deposit, withdraw } = item
@@ -167,12 +201,38 @@
     })
   }
 
-  const onDelete = (row: Response.GatewayItem) => {
-    console.log("onDelete call api", row)
+  const onDelete = async (row: Response.GatewayItem) => {
+    dialogData.delete.id = row.id
+    openDeleteDialog(row)
   }
 
   const onDragEnd = () => {
     console.log("onDragEnd call api", props.tableData)
+  }
+
+  async function handleDelete() {
+    openDeleteLoading()
+
+    const { code, msg } = await deletePaymentGateway(dialogData.delete.id)
+    if (code === 0) {
+      emit("reSearch", props.catchQueryForm)
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+
+    closeDeleteLoading()
+    closeDeleteDialog()
   }
 </script>
 
