@@ -14,11 +14,11 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="agent_id" :props="props">
-                {{ props.row.agent_id }}
+              <q-td key="master_id" :props="props">
+                {{ props.row.master_id }}
               </q-td>
-              <q-td key="agent_code" :props="props">
-                {{ props.row.agent_code }}
+              <q-td key="master_code" :props="props">
+                {{ props.row.master_code }}
               </q-td>
               <q-td key="view_count" :props="props">
                 {{ props.row.view_count }}
@@ -56,6 +56,7 @@
               :columns="props.cols"
               :table-data="tableData"
               :total-data="tableTotal"
+              :sub-total-data="tableSubTotal"
             />
           </template>
         </q-table>
@@ -69,8 +70,8 @@
   import { computed, reactive, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getGeneralAgentCashReportDetail, getGeneralAgentCashReportAgentExport } from "@/api/report"
-  import type { GetCashReportDetail } from "@/api/request.type"
+  import { getUserReportAdminList, getGeneralAgentCashReportAgentExport } from "@/api/report"
+  import type { GetUserReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useSearch } from "@/hook/useSearch"
@@ -87,22 +88,22 @@
     // 目前沒有功能暫時隱藏
     useExport: false
   })
-  const { search, tableData, totalSize, tableTotal, isSuccess } = useSearch(getGeneralAgentCashReportDetail)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(getUserReportAdminList)
 
   const reportTime = computed(() => route.params.date as string)
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "agent_id",
+      name: "master_id",
       label: t("table_header.master_agent_ID"),
-      field: "agent_id",
+      field: "master_id",
       sortable: false,
       align: "center"
     },
     {
-      name: "agent_code",
+      name: "master_code",
       label: t("table_header.master_agent_name"),
-      field: "agent_code",
+      field: "master_code",
       sortable: true,
       align: "center"
     },
@@ -111,68 +112,87 @@
       label: t("table_header.browse_quantity"),
       field: "view_count",
       sortable: true,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "view_count",
+      totalColumn: "view_count"
     },
     {
       name: "register_count",
       label: t("table_header.register_quantity"),
       field: "register_count",
       sortable: true,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "register_count",
+      totalColumn: "register_count"
     },
     {
       name: "login_count",
       label: t("table_header.login_quantity"),
       field: "login_count",
       sortable: true,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "login_count",
+      totalColumn: "login_count"
     },
     {
       name: "pc_login_count",
       label: t("table_header.pc_login"),
       field: "pc_login_count",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "pc_login_count",
+      totalColumn: "pc_login_count"
     },
     {
       name: "android_login_count",
       label: t("table_header.android_login"),
       field: "android_login_count",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "android_login_count",
+      totalColumn: "android_login_count"
     },
     {
       name: "ios_login_count",
       label: t("table_header.ios_login"),
       field: "ios_login_count",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "ios_login_count",
+      totalColumn: "ios_login_count"
     },
     {
       name: "h5_login_count",
       label: t("table_header.h5_login"),
       field: "h5_login_count",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "h5_login_count",
+      totalColumn: "h5_login_count"
     }
   ])
 
-  // 尚缺 admin env api
-  async function onSubmit(queryForm: GetCashReportDetail) {
+  async function onSubmit(queryForm: GetUserReportList) {
     const params = route.params
     const payload = { ...queryForm, ...params }
-    // await search(payload)
+    await search(payload)
   }
 
   // 匯出
-  const onExport = async (params: GetCashReportDetail) => {
+  const onExport = async (params: GetUserReportList) => {
     try {
       // const response = getGeneralAgentCashReportAgentExport(params)
-      // const blob = await new Blob([response as any], { type: "application/octet-stream" })
-      // const url = window.URL.createObjectURL(blob)
+      // const url = window.URL.createObjectURL(response as any)
       // const link = document.createElement("a")
       // link.href = url
-      // link.download = "export_cash_report.xlsx"
+      // link.download = "export_user_report.xlsx"
       // document.body.appendChild(link)
       // link.click()
       // document.body.removeChild(link)

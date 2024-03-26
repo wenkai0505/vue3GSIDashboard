@@ -67,6 +67,7 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
+  const { isAdminMode, isGeneralAgentMode } = useEnv()
   const store = useQueryStore()
 
   const { t } = useI18n()
@@ -85,10 +86,10 @@
       useExport: true
     }
     // 區分環境
-    if (appMode === "generalAgent") {
+    if (isGeneralAgentMode) {
       baseConfig.useAgentAccount = true
     }
-    if (appMode === "admin") {
+    if (isAdminMode) {
       baseConfig.useAdminAgentAccount = true
     }
     return baseConfig
@@ -173,9 +174,7 @@
   const onExport = async (params: GetCashReportList) => {
     try {
       const response = await getCashReportExport(params)
-
-      const blob = await new Blob([response as any], { type: "application/octet-stream" })
-      const url = window.URL.createObjectURL(blob)
+      const url = window.URL.createObjectURL(response as any)
       const link = document.createElement("a")
       link.href = url
       link.download = "export_cash_report.xlsx"

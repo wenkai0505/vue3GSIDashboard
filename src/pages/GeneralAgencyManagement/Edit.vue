@@ -20,6 +20,7 @@
                 readonly
                 stack-label
                 :label="$t('table_header.master_agent_ID')"
+                disable
               />
             </div>
             <div class="col-6">
@@ -120,7 +121,7 @@
               />
             </div>
             <div class="col-4 col-md-3 col-lg-auto">
-              <q-toggle
+              <!-- <q-toggle
                 v-model="form.binding"
                 :color="form.binding ? 'negative' : 'positive'"
                 :false-value="false"
@@ -129,7 +130,9 @@
                 stack-label
                 :loading="spinShow"
                 :label="form.binding ? $t('common.binding') : $t('common.not_bound')"
-              />
+              /> -->
+
+              <q-btn color="primary" :label="$t('common.unbind')" @click="onUnbind" />
             </div>
           </div>
         </q-card-section>
@@ -314,6 +317,7 @@
       isLoading.value = false
     }
   }
+  const onUnbind = async () => {}
 </script>
 
 <style lang="scss" scoped>

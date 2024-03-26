@@ -942,7 +942,8 @@ export const getUserReportExport = async (params: Request.GetUserReportList) => 
 }
 
 // UserReport Level Two
-export const getUserReportAgentList = async (params: Request.GetUserReportList) => {
+// GeneralAgentDetail
+export const getUserReportGeneralAgentList = async (params: Request.GetUserReportList) => {
   const { genTimeFormat } = useCommon()
 
   const payload = {
@@ -950,7 +951,7 @@ export const getUserReportAgentList = async (params: Request.GetUserReportList) 
   }
 
   const res = await get<Response.GetUserReportItem>("/traffic/report/agent/list", payload, {
-    name: "getUserReportAgentList"
+    name: "getUserReportGeneralAgentList"
   })
 
   const fakeRes: Response.BaseResponse<Response.GetUserReportItem> = {
@@ -984,18 +985,43 @@ export const getUserReportAgentList = async (params: Request.GetUserReportList) 
 }
 
 // UserReport Level Two Report Export
-export const getUserReportAgentExport = async (params: Request.GetUserReportList) => {
+export const getUserReportGeneralAgentExport = async (params: Request.GetUserReportList) => {
   const { genTimeFormat } = useCommon()
 
   const payload = {
     date: genTimeFormat(params.date as any, "yyyy-MM-dd")
   }
 
-  const response = await get<any>("/traffic/report/agent/list/export", payload, {
-    name: "getUserReportAgentExport",
+  const response = await get<Response.GetUserReportItem>("/traffic/report/agent/list/export", payload, {
+    name: "getUserReportGeneralAgentExport",
     responseType: "blob"
   })
   return response
+}
+
+// UserReport Level Two
+// admin
+export const getUserReportAdminList = async (params: Request.GetUserReportList) => {
+  const { genTimeFormat } = useCommon()
+
+  const payload = {
+    date: genTimeFormat(params.date as any, "yyyy-MM-dd")
+  }
+  return await get<Response.GetUserReportItem>("/traffic/report/master/list", payload, {
+    name: "getUserReportAdminList"
+  })
+}
+
+// agent
+export const getUserReportAgentList = async (params: Request.GetUserReportList) => {
+  const { genTimeFormat } = useCommon()
+
+  const payload = {
+    date: genTimeFormat(params.date as any, "yyyy-MM-dd")
+  }
+  return await get<Response.GetUserReportItem>("/cash/report", payload, {
+    name: "getUserReportAgentList"
+  })
 }
 
 export const getDayReportList = async (params: Request.GetDayReportList) => {

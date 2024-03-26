@@ -80,11 +80,10 @@
   import { useEnv } from "src/hook/useEnv"
   import { GAME_TYPE } from "@/utils/constants"
 
-  const { envData } = useEnv()
-  const appMode = envData().VITE_APP_MODE
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
+  const { isAdminMode, isGeneralAgentMode, isAgentMode } = useEnv()
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
@@ -98,10 +97,11 @@
       useExport: true
     }
     // 區分環境
-    if (appMode === "generalAgent") {
+    // 區分環境
+    if (isGeneralAgentMode) {
       baseConfig.useAgentAccount = true
     }
-    if (appMode === "admin") {
+    if (isAdminMode) {
       baseConfig.useAdminAgentAccount = true
     }
     return baseConfig
@@ -223,12 +223,10 @@
   const onExport = async (params: GetProductBetReportList) => {
     try {
       const response = await getProductBetReportExport(params)
-
-      const blob = await new Blob([response as any], { type: "application/octet-stream" })
-      const url = window.URL.createObjectURL(blob)
+      const url = window.URL.createObjectURL(response as any)
       const link = document.createElement("a")
       link.href = url
-      link.download = "export_cash_report.xlsx"
+      link.download = "export_product_report.xlsx"
       document.body.appendChild(link)
       link.click()
       document.body.removeChild(link)
