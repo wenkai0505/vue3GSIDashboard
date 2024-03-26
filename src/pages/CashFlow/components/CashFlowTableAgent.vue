@@ -99,7 +99,7 @@
   } = useDialog()
   const dialogConfigs = reactive<{ delete: IDialogConfig }>({
     delete: {
-      dialogLabelI18nKey: "common.sure_to_delete_member_level",
+      dialogLabelI18nKey: "common.sure_to_delete_payment_gateway",
       type: DialogType.CONFIRM,
       useActions: true,
       submitFunction: handleDelete
