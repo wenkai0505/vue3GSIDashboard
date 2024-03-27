@@ -662,6 +662,11 @@ export type UpdatePromotionItem = AddPromotionItem & {
   id: number
 }
 
+export type UpdatePromotionItemStatus = {
+  id: number
+  enabled: boolean
+}
+
 export type GetMonitoringSettingList = BaseRequest & {
   id: number
 }

@@ -25,6 +25,10 @@ export const getPromotionList = async (params: Request.GetPromotionList) => {
   return get<Response.BaseList<Response.GetPromotionList>>("promotions/list", payload, { name: "getPromotionList" })
 }
 
+export const updatePromotionItemStatus = async (params: Request.UpdatePromotionItemStatus) => {
+  return put(`promotions/${params.id}/enabled`, params, { name: "updatePromotionItemStatus" })
+}
+
 export const updatePromotionItem = async (params: Request.UpdatePromotionItem) => {
   return put(`promotions/${params.id}`, params, { name: "updatePromotionItem" })
 }

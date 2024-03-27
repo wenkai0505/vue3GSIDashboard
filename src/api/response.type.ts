@@ -1108,7 +1108,7 @@ export type GetPromotionListItem = {
   start_date: string
   end_date: string
   currencies: string[]
-  enable: boolean
+  enabled: boolean
 }
 
 export type GetPromotionList = GetPromotionListItem[]

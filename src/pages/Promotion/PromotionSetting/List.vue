@@ -36,17 +36,17 @@
                 />
               </td>
               <!-- TODO: api error -->
-              <td>{{ item.title }}</td>
+              <td>{{ getDynamicLangValue(item.title) }}</td>
               <td>{{ $t(EVENT_TYPE.I18nKeys[item.type as EVENT_TYPE.Enums]) }}</td>
               <td>{{ $t(REWARD_TYPE.I18nKeys[convertRewardType(item.auto_payout)]) }}</td>
               <td>
-                {{ item.start_date }} -
-                {{ item.end_date }}
+                {{ format(new Date(item.start_date), "yyyy-MM-dd") }} -
+                {{ format(new Date(item.end_date), "yyyy-MM-dd") }}
               </td>
               <td>{{ item.currencies.join("、") }}</td>
               <td>
                 <q-toggle
-                  v-model="item.enable"
+                  v-model="item.enabled"
                   color="green"
                   @update:model-value="updatePromotionStatus($event, item.id)"
                 />
@@ -74,16 +74,17 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
+  import { format } from "date-fns"
   import { VueDraggableNext } from "vue-draggable-next"
   import { useLanguageStore } from "src/stores/languageStore"
   import { usePromotionStore } from "@/stores"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
-  import { getPromotionList, updatePromotionItem, deletePromotionItem } from "@/api/promotion"
+  import { getPromotionList, updatePromotionItemStatus, deletePromotionItem } from "@/api/promotion"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
-  import { EVENT_TYPE, REWARD_TYPE } from "@/utils/constants"
+  import { EVENT_TYPE, REWARD_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
@@ -158,9 +159,9 @@
       align: "center"
     },
     {
-      name: "enable",
+      name: "enabled",
       label: t("table_header.active_disabled"),
-      field: "enable",
+      field: "enabled",
       sortable: false,
       align: "center"
     },
@@ -210,16 +211,28 @@
     }
   }
 
-  // TODO: wait api
-  async function updatePromotionStatus(show: boolean, promotion_id: number) {
-    console.log("updatePromotionStatus", show, promotion_id)
-    const payload: Request.UpdatePromotionItem = {
+  function getDynamicLangValue(data: Response.MemberLevelLangTitle): string {
+    if (!data) return ""
+    const nowLang = languageStore.currentLanguage as LANGUAGE_TYPE.Enums
+    if (nowLang in data) {
+      return data[nowLang]
+    } else {
+      // 没有 MYR 的值，则取第一个值
+      for (const key in data) {
+        return data[key as LANGUAGE_TYPE.Enums]
+      }
+    }
+    return ""
+  }
+
+  async function updatePromotionStatus(enabled: boolean, promotion_id: number) {
+    const payload: Request.UpdatePromotionItemStatus = {
       id: promotion_id,
-      show: show
+      enabled
     }
     $q.loading.show()
     try {
-      const { code, msg } = await updatePromotionItem(payload)
+      const { code, msg } = await updatePromotionItemStatus(payload)
       if (code === 0) {
         $q.notify({
           color: "green",
