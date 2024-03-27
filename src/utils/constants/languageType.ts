@@ -1,10 +1,11 @@
+// 對應 src/i18n/language-utils => availableLanguages key
 export enum Enums {
-  EN = "en",
-  TH = "th",
-  ID = "id",
-  VI = "vi",
-  CN = "zh-cn",
-  TW = "zh-tw"
+  EN = "en-US",
+  TH = "th-TH",
+  ID = "id-ID",
+  VI = "vi-VN",
+  CN = "zh-CN",
+  TW = "zh-TW"
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {

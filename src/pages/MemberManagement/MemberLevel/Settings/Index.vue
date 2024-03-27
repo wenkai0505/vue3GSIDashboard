@@ -512,7 +512,7 @@
       <template #body="props">
         <q-tr :props="props">
           <!-- 層級名稱 -->
-          <q-td>{{ props.row.name }}</q-td>
+          <q-td>{{ getDynamicLangValue(props.row.lang) }}</q-td>
 
           <!-- 有效投注 -->
           <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_valid_bet)) }}</q-td>
@@ -549,8 +549,7 @@
             <q-btn flat fab-mini color="blue" @click="onCopy(props.row)">
               {{ $t("btn.copy") }}
             </q-btn>
-            <!-- 刪除 TODO: 判斷是否為系統預設 -->
-            <q-btn flat fab-mini color="red" @click="onDelete(props.row)">
+            <q-btn v-if="!props.row.is_default" flat fab-mini color="red" @click="onDelete(props.row)">
               {{ $t("common.delete") }}
             </q-btn>
           </q-td>
@@ -572,23 +571,21 @@
   import { useI18n } from "vue-i18n"
   import { useRouter } from "vue-router"
   import { clone } from "ramda"
-  import { useMemberLevelStore } from "@/stores"
-
+  import { useMemberLevelStore, useLanguageStore } from "@/stores"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import {
-    MEMBER_LEVEL,
     SETTLEMENT_CYCLE,
     SEND_TYPE,
     LEVEL_UP_CONDITION_SINCE,
     PROTECT_LEVEL,
     BLOCK_TAG,
-    CURRENCY_TYPE
+    LANGUAGE_TYPE
   } from "@/utils/constants"
-  import { getMemberLevelSettings, getMemberLevelDetail } from "@/api/memberLevel"
+  import { getMemberLevelSettings, getMemberLevelDetail, deleteMemberLevelSettings } from "@/api/memberLevel"
   import type * as Response from "@/api/response.type"
 
   const { t } = useI18n()
@@ -596,6 +593,7 @@
   const router = useRouter()
   const $q = useQuasar()
   const memberLevetStore = useMemberLevelStore()
+  const languageStore = useLanguageStore()
 
   const { search, tableData, totalSize } = useSearch(getMemberLevelSettings)
 
@@ -813,29 +811,55 @@
   const {
     dialog: deleteDialog,
     openDialog: openDeleteDialog,
+    closeDialog: closeDeleteDialog,
     loading: deleteLoading,
     openLoading: openDeleteLoading,
     closeLoading: closeDeleteLoading
   } = useDialog()
 
-  // TODO: 缺api
   function onDelete(item: Response.MemberLevelItem) {
     dialogData.delete.id = item.id
     openDeleteDialog(item)
   }
 
-  function handleDelete() {
+  async function handleDelete() {
     openDeleteLoading()
 
-    // call api
-    $q.notify({
-      type: "positive",
-      message: t("message.delete_success"),
-      position: "top",
-      timeout: 300
-    })
+    const { code, msg } = await deleteMemberLevelSettings(dialogData.delete.id)
+
+    if (code === 0) {
+      await search()
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 300
+      })
+    }
 
     closeDeleteLoading()
+    closeDeleteDialog()
+  }
+
+  function getDynamicLangValue(data: Response.MemberLevelLangTitle): string {
+    if (!data) return ""
+    const nowLang = languageStore.currentLanguage as LANGUAGE_TYPE.Enums
+    if (nowLang in data) {
+      return data[nowLang]
+    } else {
+      // 没有 MYR 的值，则取第一个值
+      for (const key in data) {
+        return data[key as LANGUAGE_TYPE.Enums]
+      }
+    }
+    return ""
   }
 
   function getDynamicCurrencyValue(data: Response.CurrencyValue) {

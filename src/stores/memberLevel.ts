@@ -13,16 +13,15 @@ export const useMemberLevelStore = defineStore("memberLevelStore", {
   actions: {
     initMemberLevelItem() {
       this.memberLevelItem = {
-        name: "",
         remark: "",
         img: "",
         lang: {
-          en: "",
-          th: "",
-          id: "",
-          vi: "",
-          "zh-cn": "",
-          "zh-tw": ""
+          "en-US": "",
+          "th-TH": "",
+          "id-ID": "",
+          "vi-VN": "",
+          "zh-CN": "",
+          "zh-TW": ""
         },
         promotion_valid_bet: {},
         promotion_deposit: {},
@@ -55,7 +54,6 @@ export const useMemberLevelStore = defineStore("memberLevelStore", {
       })
     },
     async copyMemberLevelItem(item: Response.MemberLevelItem) {
-      this.memberLevelItem.name = item.name
       this.memberLevelItem.img = item.img
       this.memberLevelItem.lang = item.lang
       this.memberLevelItem.promotion_valid_bet = item.promotion_valid_bet

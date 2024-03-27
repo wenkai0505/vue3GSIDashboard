@@ -128,7 +128,6 @@ export type SingleWithdrawLimit = {
 export type MemberLevelItem = {
   id: number
   agent_id: number
-  name: string
   img: string
   remark: string
   lang: MemberLevelLangTitle
@@ -141,6 +140,7 @@ export type MemberLevelItem = {
   withdraw_count: CurrencyValue
   deposit_method: CurrencyValue
   withdraw_method: CurrencyValue
+  is_default: boolean
 }
 export type GetMemberLevelList = MemberLevelItem[]
 

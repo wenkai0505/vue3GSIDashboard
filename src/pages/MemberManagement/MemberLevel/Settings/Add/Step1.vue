@@ -89,7 +89,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed, watch } from "vue"
+  import { reactive, computed } from "vue"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
@@ -131,15 +131,6 @@
   }
 
   const canSendApi = (): boolean => {
-    if (!form.value.name) {
-      $q.notify({
-        type: "negative",
-        message: `${t("table_header.please_enter")}${t("table_header.level_name")}`,
-        position: "top",
-        timeout: 1000
-      })
-      return false
-    }
     if (!form.value.img) {
       $q.notify({
         type: "negative",
@@ -158,20 +149,6 @@
     }
     nextPrevStep(true)
   }
-
-  watch(form.value.lang, (newValue) => {
-    if (newValue["zh-tw"]) {
-      form.value.name = newValue["zh-tw"]
-    } else {
-      for (const key in newValue) {
-        const langKey = key as any as LANGUAGE_TYPE.Enums
-        if (newValue[langKey]) {
-          form.value.name = newValue[langKey]
-          return
-        }
-      }
-    }
-  })
 </script>
 
 <style lang="scss" scoped>

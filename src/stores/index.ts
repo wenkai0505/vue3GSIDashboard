@@ -7,6 +7,7 @@ export * from "@/stores/queryStore"
 export * from "@/stores/promotionStore"
 export * from "@/stores/cashflowStore"
 export * from "@/stores/memberLevel"
+export * from "@/stores/languageStore"
 
 /*
  * When adding new properties to stores, you should also

@@ -416,16 +416,15 @@
   const memberLevelId = ref(0)
   const loading = ref(false)
   const form = reactive<Request.AddMemberLevel>({
-    name: "",
     remark: "",
     img: "",
     lang: {
-      en: "",
-      th: "",
-      id: "",
-      vi: "",
-      "zh-cn": "",
-      "zh-tw": ""
+      "en-US": "",
+      "th-TH": "",
+      "id-ID": "",
+      "vi-VN": "",
+      "zh-CN": "",
+      "zh-TW": ""
     },
     promotion_valid_bet: {},
     promotion_deposit: {},
@@ -568,15 +567,6 @@
   }
 
   const canSendApi = (): boolean => {
-    if (!form.name) {
-      $q.notify({
-        type: "negative",
-        message: `${t("table_header.please_enter")}${t("table_header.level_name")}`,
-        position: "top",
-        timeout: 1000
-      })
-      return false
-    }
     if (!form.img) {
       $q.notify({
         type: "negative",
@@ -596,7 +586,6 @@
     const withdrawCount = convertValuesToNumber(form.withdraw_count)
     const payload: Request.updateMemberLevel = {
       id: memberLevelId.value,
-      name: form.name,
       img: form.img,
       lang: form.lang,
       promotion_valid_bet: form.promotion_valid_bet,
@@ -658,30 +647,10 @@
   //   dataModel.withdrawSettings.thirdPayList = value
   // }
 
-  watch(
-    () => form.lang,
-    (newValue) => {
-      console.log("newValue", newValue)
-      if (newValue["zh-tw"]) {
-        form.name = newValue["zh-tw"]
-      } else {
-        for (const key in newValue) {
-          const langKey = key as any as LANGUAGE_TYPE.Enums
-          if (newValue[langKey]) {
-            form.name = newValue[langKey]
-            return
-          }
-        }
-      }
-    },
-    { deep: true }
-  )
-
   onMounted(async () => {
     memberLevelId.value = parseInt(route.params.id as string)
     await search(memberLevelId.value)
 
-    form.name = tableData.value.name
     form.remark = tableData.value.remark
     form.img = tableData.value.img
     form.lang = tableData.value.lang

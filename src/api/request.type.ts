@@ -34,7 +34,6 @@ export type SingleWithdrawLimit = {
 }
 
 export type AddMemberLevel = {
-  name: string
   img: string
   lang: MemberLevelLangTitle
   promotion_valid_bet: CurrencyValue
