@@ -35,8 +35,13 @@
     <q-card-section class="q-pb-xs">
       <div class="row tab-container">
         <div class="col-6">
-          <q-tabs v-model="selectTab" class="justify-start">
-            <q-tab v-for="item in languageTabs" :key="item" :name="item" :label="$t(`common.${item}`)" />
+          <q-tabs v-model="language.current" class="justify-start">
+            <q-tab
+              v-for="item in form.info"
+              :key="item.lang"
+              :name="item.lang"
+              :label="$t(LANGUAGE_TYPE.I18nKeys[item.lang])"
+            />
           </q-tabs>
         </div>
 
@@ -44,8 +49,8 @@
           <span>{{ $t("edit_form.apply_to_other_languages") }}</span>
           <div class="col-4">
             <q-select
-              v-model="applyLanguage"
-              :options="languageDropdownList"
+              v-model="language.apply"
+              :options="language.list"
               class="edit-input"
               borderless
               dense
@@ -59,27 +64,27 @@
           </div>
         </div>
       </div>
-      <q-tab-panels v-model="selectTab" animated class="q-mt-md">
-        <q-tab-panel v-for="item in languageTabs" :name="item" class="q-px-none">
+      <q-tab-panels v-model="language.current" animated class="q-mt-md">
+        <q-tab-panel v-for="item in form.info" :name="item.lang" class="q-px-none">
           <div class="row q-col-gutter-xl">
             <div class="col-6">
               <div>{{ $t("query_params.event_name") }}</div>
-              <q-input v-model="form.event_info[item].event_name" square borderless class="edit-input" />
+              <q-input v-model="item.title" square borderless dense class="edit-input" />
               <div class="q-mt-lg q-mb-xs">{{ $t("edit_form.promotion_event_banner") }}</div>
               <div class="row no-wrap">
                 <div class="col-9 q-pt-xs">
                   <PreviewImage
-                    :parentImage="form.event_info[item].img_url"
+                    :parentImage="item.image"
                     :defaultImage="promotionEventBanner()"
                     :aspectRatio="'236/132'"
-                    @update:modelValue="updateImgUrl"
+                    @update:modelValue="updateImgUrl($event, item)"
                     imageToBase64
                     :maxFileSize="204800"
                   />
                 </div>
                 <div class="col-3">
                   <div class="column justify-end q-pl-md fit">
-                    <q-btn class="q-mt-xs" color="red-5" @click="deleteImage">{{ $t("common.delete") }}</q-btn>
+                    <q-btn class="q-mt-xs" color="red-5" @click="deleteImage(item)">{{ $t("common.delete") }}</q-btn>
                   </div>
                 </div>
               </div>
@@ -87,7 +92,7 @@
             <div class="col-6">
               <div>{{ $t("edit_form.detailed_description_page") }}</div>
               <div>
-                <Editor :model-value="form.event_info[item].description" @update:model-value="handelEditor" />
+                <Editor :model-value="item.content" @update:model-value="handelEditor($event, item)" />
               </div>
             </div>
           </div>
@@ -104,7 +109,7 @@
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("query_params.event_type") }}</div>
           <q-select
-            v-model="form.event_type"
+            v-model="form.type"
             :options="eventTypeDropdownList"
             class="edit-input"
             borderless
@@ -119,8 +124,8 @@
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("edit_form.front_end_type") }}</div>
           <q-select
-            v-model="form.rewardType"
-            :options="frontEndRewardDropdownList"
+            v-model="form.category"
+            :options="categoryDropdownList"
             class="edit-input"
             borderless
             dense
@@ -131,10 +136,10 @@
           />
         </div>
         <!-- 前端顯示 - 存款優惠 -->
-        <div v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
+        <div v-if="form.type === EVENT_TYPE.Enums.DepositBonus" class="col-2">
           <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
           <q-btn-toggle
-            v-model="form.frentEndDisplay"
+            v-model="form.show"
             toggle-color="primary"
             text-color="primary"
             size="16px"
@@ -159,10 +164,10 @@
           />
         </div>
         <!-- 優惠次數 -->
-        <div v-if="form.event_type === EVENT_TYPE.Enums.DepositBonus" class="col-4">
+        <div v-if="form.type === EVENT_TYPE.Enums.DepositBonus" class="col-4">
           <div class="q-pb-xs">{{ $t("promo_time.promo_time_title") }}</div>
           <q-select
-            v-model="form.promoTime"
+            v-model="form.offer_type"
             :options="PromoTimeDropdownList"
             class="edit-input"
             borderless
@@ -174,10 +179,10 @@
           />
         </div>
         <!-- 前端顯示 - 自訂優惠 -->
-        <div v-if="form.event_type === EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
+        <div v-if="form.type === EVENT_TYPE.Enums.RegisterBonus" class="col-2">
           <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
           <q-btn-toggle
-            v-model="form.frentEndDisplay"
+            v-model="form.show"
             toggle-color="primary"
             text-color="primary"
             size="16px"
@@ -188,28 +193,27 @@
           />
         </div>
         <!-- 派發方式 -->
-        <div v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
+        <div class="col-2">
           <div>{{ $t("query_params.distribution_type") }}</div>
           <div class="q-pt-sm">
-            <q-radio v-model="form.distribution_type" :val="1" :label="$t('reward_type.auto')" />
-            <q-radio v-model="form.distribution_type" :val="2" :label="$t('reward_type.manual')" />
+            <q-option-group v-model="form.auto_payout" :options="autoPayoutOptions" color="primary" inline />
           </div>
         </div>
 
         <!-- 稽核倍數 -->
-        <div v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
+        <div class="col-2">
           <div>{{ $t("edit_form.audit_multiple") }}</div>
           <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-            <q-btn size="md" square flat @click="form.auditMultiple -= auditMultipleStep">-</q-btn>
+            <q-btn size="md" square flat @click="subStep">-</q-btn>
             <q-number
-              v-model="form.auditMultiple"
+              v-model="form.audit_rate"
               :options="generalOptions"
               dense
               borderless
               square
               class="audit-multiple"
             />
-            <q-btn size="md" square flat @click="form.auditMultiple += auditMultipleStep">+</q-btn>
+            <q-btn size="md" square flat @click="addStep">+</q-btn>
           </div>
         </div>
       </div>
@@ -223,11 +227,15 @@
   import { storeToRefs } from "pinia"
   import { useLanguageStore } from "src/stores/languageStore"
   import { useI18n } from "vue-i18n"
+  import { format } from "date-fns"
   import { useQuasar, QFile } from "quasar"
   import { useImage } from "@/hook/useImage"
-  import type { generalPromotionListItem, i18nKeys } from "@/api/response.type"
+  import { useDecimal } from "@/hook/useDecimal"
+  import type * as Request from "@/api/request.type"
+  import type * as Response from "@/api/response.type"
+  import { getPromotions, getPromotionDetail } from "@/api/promotion"
   import { genEnumToDropdown } from "@/stores/queryStore"
-  import { EVENT_TYPE, FRONT_END_REWARD_TYPE, PROMO_TIME } from "@/utils/constants"
+  import { EVENT_TYPE, PROMO_TIME, LANGUAGE_TYPE, CATEGORY_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
@@ -235,64 +243,107 @@
   const slots = useSlots()
   const { t } = useI18n()
   const $q = useQuasar()
+  const { preciseAdd, preciseSubtract } = useDecimal()
   const languageStore = useLanguageStore()
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
   // 沿用設定
   const inheritEventId = ref(1)
-
+  const promotionList = ref<Response.GetPromotionList>([])
   const promotionDropdownList = computed(() => {
-    return store.promotionList.map((e: generalPromotionListItem) => {
-      const languageKey = languageStore.currentLanguageOption.i18nKey as i18nKeys
+    return promotionList.value.map((e) => {
       const value = e.id
-      const label = e.event_info[languageKey].event_name
+      const label = getDynamicLangValue(e.title)
       return {
         value,
         label
       }
     })
   })
-  const copyPromotion = () => {
-    const eventId = inheritEventId.value
-    const filterEvent = store.promotionList.filter((e: generalPromotionListItem) => e.id === eventId)
-    if (filterEvent.length > 0) {
-      const event = { ...filterEvent[0] }
-      event.id = form.value.id
-      store.formatPromotionItem(event)
-      formatDateTimeSelector(event)
-
+  const copyPromotion = async () => {
+    const { code, msg, data } = await getPromotionDetail(inheritEventId.value)
+    if (code === 0) {
+      form.value.type = data.type
+      form.value.category = data.category
+      form.value.offer_type = data.offer_type
+      form.value.show = data.show
+      form.value.start_date = format(new Date(data.start_date), "yyyy-MM-dd")
+      form.value.end_date = format(new Date(data.end_date), "yyyy-MM-dd")
+      form.value.allow_same_ip = data.allow_same_ip
+      form.value.auto_payout = data.auto_payout
+      form.value.audit_rate = parseFloat(data.audit_rate)
+      form.value.info = data.details.map((e) => {
+        delete e.promotions_id
+        return e
+      })
+      form.value.block_label_ids = data.block_lebel.map((e) => e.label_id)
+      form.value.member_levels = data.member_level.map((e) => e.level_id)
+      form.value.reward = data.reward.map((e) => {
+        return {
+          currency: CURRENCY_TYPE.Enums[e.currency_id],
+          condition: parseFloat(e.condition),
+          type: e.type,
+          amount: parseFloat(e.amount),
+          limit: parseFloat(e.limit)
+        }
+      })
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
         position: "top",
-        timeout: 300
+        timeout: 1000
+      })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
       })
     }
   }
-  const formatDateTimeSelector = (data: generalPromotionListItem) => {
-    dateTimeSelector.from = data.event_start
-    dateTimeSelector.to = data.event_end
+  function getDynamicLangValue(data: Response.PromotionLangTitle): string {
+    if (!data) return ""
+    const nowLang = languageStore.currentLanguage as LANGUAGE_TYPE.Enums
+    if (nowLang in data) {
+      return data[nowLang]
+    } else {
+      // 没有 MYR 的值，则取第一个值
+      for (const key in data) {
+        return data[key as LANGUAGE_TYPE.Enums]
+      }
+    }
+    return ""
   }
-
   // 多語系（套用）
-  const selectTab = ref<i18nKeys>("english")
-  const applyLanguage = ref<i18nKeys>("english")
-  const languageTabs: i18nKeys[] = ["english", "thai", "india", "vietnam", "simple", "traditional"]
-  const languageDropdownList = computed(() =>
-    languageTabs.map((e) => {
-      const label = t(`common.${e}`)
+  const languageList = computed(() => {
+    const languageList = Object.values(LANGUAGE_TYPE.Enums)
+    return languageList.map((e) => {
+      const label = t(`${LANGUAGE_TYPE.I18nKeys[e]}`)
       const value = e
       return {
         label,
         value
       }
     })
-  )
+  })
+  const language = reactive({
+    list: languageList,
+    current: languageList.value[0].value,
+    apply: languageList.value[0].value
+  })
+
   const applyToOtherLanguage = () => {
-    const fromLanguage = selectTab.value
-    const toLanguage = applyLanguage.value
+    const fromLanguage = language.current
+    const toLanguage = language.apply
     if (fromLanguage !== toLanguage) {
-      form.value.event_info[toLanguage] = { ...form.value.event_info[fromLanguage] }
+      const fromIndex = form.value.info?.findIndex((e) => e.lang === fromLanguage) as number
+      const toIndex = form.value.info?.findIndex((e) => e.lang === toLanguage) as number
+      if (form.value.info) {
+        form.value.info[toIndex].title = form.value.info[fromIndex].title
+        form.value.info[toIndex].content = form.value.info[fromIndex].content
+        form.value.info[toIndex].image = form.value.info[fromIndex].image
+      }
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -301,17 +352,24 @@
       })
     }
   }
+
+  const formatDateTimeSelector = (data: Request.AddPromotionItem) => {
+    dateTimeSelector.from = data.start_date
+    dateTimeSelector.to = data.end_date
+  }
+
   // 上傳圖片
   const { promotionEventBanner } = useImage()
-  const updateImgUrl = (value: string) => {
-    form.value.event_info[selectTab.value].img_url = value
+  const updateImgUrl = (value: string, item: Request.PromotionInfo) => {
+    item.image = value
   }
-  const deleteImage = () => {
-    form.value.event_info[selectTab.value].img_url = ""
+  const deleteImage = (item: Request.PromotionInfo) => {
+    item.image = ""
+    console.log("form", form.value)
   }
   // 編輯器
-  const handelEditor = (value: string) => {
-    form.value.event_info[selectTab.value].description = value
+  const handelEditor = (value: string, item: Request.PromotionInfo) => {
+    item.content = value
   }
   // 活動類型
   const eventTypeDropdownList = computed(() =>
@@ -321,8 +379,8 @@
     })
   )
   // 會員分類
-  const frontEndRewardDropdownList = computed(() =>
-    genEnumToDropdown(FRONT_END_REWARD_TYPE.Enums, FRONT_END_REWARD_TYPE.I18nKeys).map((e) => {
+  const categoryDropdownList = computed(() =>
+    genEnumToDropdown(CATEGORY_TYPE.Enums, CATEGORY_TYPE.I18nKeys).map((e) => {
       e.label = t(e.label)
       return e
     })
@@ -349,21 +407,47 @@
       return e
     })
   )
+  // 自動派發
+  const autoPayoutOptions = computed(() => [
+    {
+      label: t("reward_type.auto"),
+      value: true
+    },
+    {
+      label: t("reward_type.manual"),
+      value: false
+    }
+  ])
+
   // 稽核倍數
   const auditMultipleStep = 0.01
   const generalOptions = {
     min: 0,
-    minimumFractionDigits: "2"
+    precision: "2"
   }
+  function addStep() {
+    form.value.audit_rate = preciseAdd(form.value.audit_rate, auditMultipleStep)
+  }
+  function subStep() {
+    form.value.audit_rate = preciseSubtract(form.value.audit_rate, auditMultipleStep)
+  }
+
   watch(form, (newValue) => {
     formatDateTimeSelector(newValue)
   })
   watch(dateTimeSelector, (newValue) => {
-    form.value.event_start = newValue.from || ""
-    form.value.event_end = newValue.to || ""
+    form.value.start_date = newValue.from || ""
+    form.value.end_date = newValue.to || ""
   })
-  onMounted(() => {
+  onMounted(async () => {
     formatDateTimeSelector(form.value)
+    const { code, data } = await getPromotions()
+    if (code === 0) {
+      promotionList.value = [...data.list]
+      if (data.list.length > 0) {
+        inheritEventId.value = data.list[0].id
+      }
+    }
   })
 </script>
 

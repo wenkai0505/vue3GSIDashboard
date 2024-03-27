@@ -6,7 +6,7 @@
   <q-card class="q-pa-md no-shadow bg-transparent addWrapper">
     <q-card-section class="add-container">
       <StepperComp
-        v-if="store.promotionItem.event_type !== EVENT_TYPE.Enums.CustomizeBonus"
+        v-if="store.promotionItem.type === EVENT_TYPE.Enums.DepositBonus"
         :step-labels-i18n-key="stepLabelsI18nKeyDepositBonus"
         :step-tips-i18n-key="stepTipsI18nKeyDepositBonus"
       >
@@ -77,9 +77,7 @@
   ]
   const stepTipsI18nKeyCustomizeBonus = ["step_tip.set_add_promotion", "step_tip.added_successfully"]
 
-  onMounted(() => {
-    store.initAddPormotionItem()
-  })
+  onMounted(() => {})
 </script>
 
 <style lang="scss" scoped>

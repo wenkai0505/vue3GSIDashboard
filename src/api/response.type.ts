@@ -12,7 +12,9 @@ import {
   REWARD_STATUS,
   REWARD_TYPE,
   SITE_MESSAGE_TYPE,
-  LANGUAGE_TYPE
+  LANGUAGE_TYPE,
+  CATEGORY_TYPE,
+  PROMO_TIME
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -1099,11 +1101,13 @@ export type generalPromotionListItem = {
   auditMultiple: number
 }
 
+export type PromotionLangTitle = MemberLevelLangTitle
+
 export type GetPromotionListItem = {
   id: number
   sorts: number
-  title: string
-  type: number
+  title: PromotionLangTitle
+  type: EVENT_TYPE.Enums
   auto_payout: boolean
   start_date: string
   end_date: string
@@ -1112,6 +1116,55 @@ export type GetPromotionListItem = {
 }
 
 export type GetPromotionList = GetPromotionListItem[]
+
+export type PromotionDetail = {
+  promotions_id?: number
+  lang: LANGUAGE_TYPE.Enums
+  title: string
+  content: string
+  image: string
+}
+
+export type PromotionRewardItem = {
+  promotions_id: number
+  currency_id: number
+  condition: string
+  type: number
+  amount: string
+  limit: string
+}
+
+export type PromotionBlockLebel = {
+  promotions_id: number
+  label_id: number
+}
+
+export type PromotionMemberLevel = {
+  promotions_id: number
+  level_id: number
+}
+
+export type GetPromotionDetail = {
+  id: number
+  agent_id: number
+  sorts: number
+  type: EVENT_TYPE.Enums
+  category: CATEGORY_TYPE.Enums
+  offer_type: PROMO_TIME.Enums
+  enabled: boolean
+  show: boolean
+  start_date: string
+  end_date: string
+  allow_same_ip: boolean
+  auto_payout: boolean
+  audit_rate: string
+  created_at: string
+  updated_at: string
+  details: PromotionDetail[]
+  reward: PromotionRewardItem[]
+  block_lebel: PromotionBlockLebel[]
+  member_level: PromotionMemberLevel[]
+}
 
 export type generalPromotionReviewListItem = {
   id: number

@@ -25,17 +25,16 @@
             <tr v-for="item in tableData">
               <td>
                 {{ item.sorts }}
-                <!-- 事件判斷drag status -->
-                <q-icon
+                <!-- TODO: 事件判斷drag status -->
+                <!-- <q-icon
                   name="menu"
                   class="drag-icon"
                   @mouseenter="disabledDrag = false"
                   @mouseleave="disabledDrag = true"
                   @touchstart="disabledDrag = false"
                   @touchend="disabledDrag = true"
-                />
+                /> -->
               </td>
-              <!-- TODO: api error -->
               <td>{{ getDynamicLangValue(item.title) }}</td>
               <td>{{ $t(EVENT_TYPE.I18nKeys[item.type as EVENT_TYPE.Enums]) }}</td>
               <td>{{ $t(REWARD_TYPE.I18nKeys[convertRewardType(item.auto_payout)]) }}</td>
@@ -76,8 +75,7 @@
   import { useRouter } from "vue-router"
   import { format } from "date-fns"
   import { VueDraggableNext } from "vue-draggable-next"
-  import { useLanguageStore } from "src/stores/languageStore"
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore, useLanguageStore } from "@/stores"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -91,7 +89,7 @@
   const router = useRouter()
   const { t } = useI18n()
   const $q = useQuasar()
-  const store = usePromotionStore()
+  const promotionStore = usePromotionStore()
   const languageStore = useLanguageStore()
   const {
     dialog: deleteDialog,
@@ -175,8 +173,6 @@
     }
   ])
 
-  const currentLanguageKey = computed<string>(() => languageStore.currentLanguageOption.i18nKey)
-
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -211,7 +207,7 @@
     }
   }
 
-  function getDynamicLangValue(data: Response.MemberLevelLangTitle): string {
+  function getDynamicLangValue(data: Response.PromotionLangTitle): string {
     if (!data) return ""
     const nowLang = languageStore.currentLanguage as LANGUAGE_TYPE.Enums
     if (nowLang in data) {
@@ -255,15 +251,15 @@
     $q.loading.hide()
   }
 
-  function onAdd() {
+  async function onAdd() {
+    await promotionStore.initPormotionItem()
     router.push({
       name: "PromotionSettingAdd"
     })
   }
   async function onDragEnd() {
     // TODO: call api
-    await store.setPromotionList(tableData.value)
-    onSubmit(catchQueryForm)
+    // onSubmit(catchQueryForm)
   }
 
   function onDelete(item: Response.generalPromotionListItem) {

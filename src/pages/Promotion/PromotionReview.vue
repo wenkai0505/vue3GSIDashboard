@@ -236,7 +236,6 @@
   async function handleDistribute() {
     openDistributeLoading()
     // call api
-    await store.distributePromotion(dialogDataId.value)
     onSubmit(catchQueryForm)
     $q.notify({
       type: "positive",
@@ -262,7 +261,6 @@
   async function handleReject() {
     openRejectLoading()
     // call api
-    await store.rejectPromotion(dialogDataId.value)
     onSubmit(catchQueryForm)
     $q.notify({
       type: "positive",

@@ -1,4 +1,13 @@
-import { SORT_BY, REWARD_TYPE, EVENT_TYPE, GENDER, LANGUAGE_TYPE, CURRENCY_TYPE, PROMO_TIME } from "@/utils/constants"
+import {
+  SORT_BY,
+  REWARD_TYPE,
+  EVENT_TYPE,
+  GENDER,
+  LANGUAGE_TYPE,
+  CURRENCY_TYPE,
+  PROMO_TIME,
+  CATEGORY_TYPE
+} from "@/utils/constants"
 
 export type BaseRequest = {
   sort?: string
@@ -643,19 +652,19 @@ export type PromotionRewardItem = {
 }
 
 export type AddPromotionItem = {
-  type?: EVENT_TYPE.Enums
-  category?: number
-  offer_type?: PROMO_TIME.Enums
-  show?: boolean
-  start_date?: string
-  end_date?: string
-  allow_same_ip?: boolean
-  auto_payout?: boolean
-  audit_rate?: number
-  info?: PromotionInfo[]
-  block_label_ids?: number[]
-  member_levels?: number[]
-  reward?: PromotionRewardItem[]
+  type: EVENT_TYPE.Enums
+  category: CATEGORY_TYPE.Enums
+  offer_type: PROMO_TIME.Enums
+  show: boolean
+  start_date: string
+  end_date: string
+  allow_same_ip: boolean
+  auto_payout: boolean
+  audit_rate: number
+  info: PromotionInfo[]
+  block_label_ids: number[]
+  member_levels: number[]
+  reward: PromotionRewardItem[]
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {
