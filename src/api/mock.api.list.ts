@@ -13,6 +13,7 @@ export default [
   "updateAdminAccountPermissionStatue",
   "getAdminAccountPermissionDetail",
   "addAdminAccountPermission",
+  "updateAccountAdminUnBind",
   "getGeneralAgencyManagementList",
   "updateAgencyManagementStatue",
   "updateAgencyManagementSiteOperation",

@@ -45,7 +45,10 @@ export const updateAccountAdminDetail = (params: Request.GetAdminAccountDetail) 
   put<Response.GetAdminAccountDetail>(`/subaccount/user/${params.id}`, params, {
     name: "updateAccountAdminDetail"
   })
-
+export const updateAccountAdminUnBind = (params: Request.GetAdminAccountDetail) =>
+  put<Response.GetAdminAccountDetail>(`/subaccount/user/${params.id}/unbind`, params, {
+    name: "updateAccountAdminUnBind"
+  })
 /*
 export const UpdateAdminAccountEnabled = (params: Request.GetAdminAccount) =>
   put<Response.GetAdminAccount>(

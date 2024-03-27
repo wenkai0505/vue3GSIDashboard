@@ -109,7 +109,7 @@
                 <div>{{ $t("common.verify_binding") }}</div>
               </q-card-section>
 
-              <q-card-actions align="left">
+              <!-- <q-card-actions align="left">
                 <q-btn-toggle
                   v-model="form.verify_binding"
                   toggle-color="main-color"
@@ -118,7 +118,8 @@
                     { label: t('common.unbind'), value: false }
                   ]"
                 />
-              </q-card-actions>
+              </q-card-actions>-->
+              <q-btn color="primary" :label="$t('common.unbind')" @click="onUnbind" />
             </q-card>
 
             <!-- <div class="col-6 col-md-3 col-lg-auto">
@@ -198,6 +199,12 @@
       </q-form>
     </q-card>
   </div>
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="unbindDialog" :configs="dialogConfigs.unbind" :loading="unbindLoading">
+    <template #mainContent>
+      <div>{{ $t("table_header.unbind_msg") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -211,10 +218,14 @@
     getAccountAdminDetail,
     getAdminAccountPermission,
     getAdminAccountPermissionDetail,
-    updateAccountAdminDetail
+    updateAccountAdminDetail,
+    updateAccountAdminUnBind
   } from "@/api/adminAccount"
 
   import type { adminAccountItem, adminAccountPermissionItem } from "@/api/response.type"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { useDialog } from "src/hook/useDialog"
   const store = useQueryStore()
   const route = useRoute()
   const router = useRouter()
@@ -361,6 +372,61 @@
         timeout: 300
       })
       isLoading.value = false
+    }
+  }
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    unbind: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleUnbind
+    }
+  })
+
+  const dialogData = reactive<{
+    unbind: {
+      id?: number
+    }
+  }>({
+    unbind: { id: 0 }
+  })
+  const {
+    dialog: unbindDialog,
+    openDialog: openUnbindDialog,
+    loading: unbindLoading,
+    openLoading: openUnbindLoading,
+    closeLoading: closeUnbindLoading,
+    closeDialog: closeUnbind
+  } = useDialog()
+
+  function onUnbind() {
+    const id = parseInt(route.params.id as string)
+    dialogData.unbind.id = id
+    openUnbindDialog(id)
+  }
+
+  async function handleUnbind() {
+    openUnbindLoading()
+
+    const res = await updateAccountAdminUnBind(dialogData.unbind)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.unbind_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeUnbindLoading()
+      closeUnbind()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
     }
   }
 </script>

@@ -21,6 +21,7 @@
               v-model="formData.member_level"
               outlined
               stack-label
+              readonly
               :loading="spinShow"
               :label="$t('table_header.member_level')"
             />
@@ -161,15 +162,15 @@
             />
           </div>
           <div class="col-3 q-flex">
-            <!-- <q-select
-              v-model="formData.countryCode"
+            <q-select
+              v-model="formData.country"
               :label="$t('common.country_code')"
               outlined
               stack-label
               :options="countryCode"
               style="width: 28%"
               class="q-mr-xs"
-            />-->
+            />
 
             <q-input
               v-model="formData.phone"
@@ -177,7 +178,7 @@
               outlined
               stack-label
               :label="$t('table_header.phone_number')"
-              style="width: 100%"
+              style="width: 72%"
               class="q-mr-xs"
             >
               <!--<template #append>
@@ -376,7 +377,7 @@
       last_ip: "",
       last_deposit_time: "",
       last_withdrawal_time: "",
-      countryCode: "+886",
+      country: "+886",
       referral_code: "",
       real_name: "",
       nick_name: "",
@@ -442,7 +443,7 @@
         formData.email = data.email
         formData.communicationSoftware1 = data.contacts.contact1
         formData.communicationSoftware2 = data.contacts.contact2
-        // formData.countryCode = data.countryCode
+        formData.country = data.country
         formData.way_to_register = data.way_to_register
         formData.last_ip = data.last_ip.String
         formData.last_deposit_time = data.last_deposit_at == null ? data.last_deposit_at : ""
@@ -597,7 +598,7 @@
   const onSubmit = async () => {
     isLoading.value = true
 
-    if (!passwordReg.test(formData.password)) {
+    if (formData.password && !passwordReg.test(formData.password)) {
       $q.notify({
         type: "negative",
         message: t("error_msg.enter_member_pw_forbidden_error"),
@@ -607,6 +608,7 @@
       isLoading.value = false
       return
     }
+
     const id = route.params.id as string
 
     const sendData = {
@@ -627,7 +629,8 @@
         contact1: formData.communicationSoftware1 || "",
         contact2: formData.communicationSoftware2 || ""
       },
-      label: formData.label
+      label: formData.label,
+      country: formData.country
     }
 
     const res = await updateMemberInfo(sendData)

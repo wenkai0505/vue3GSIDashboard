@@ -90,7 +90,7 @@ export type MemberInformationItem = {
   last_ip: string
   last_deposit_time: string
   last_withdrawal_time: string
-  countryCode: string
+  country: string
   referral_code: string
   real_name?: string
   nick_name?: string
