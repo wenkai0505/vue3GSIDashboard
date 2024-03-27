@@ -18,30 +18,9 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
     size: params.size
   }
 
-  const res = await get<Response.GetCashReportItem>("/cash/report/list", payload, {
+  return await get<Response.GetCashReportItem>("/cash/report/list", payload, {
     name: "getCashReportList"
   })
-
-  const fakeRes: Response.BaseResponse<Response.GetCashReportItem> = {
-    code: 0,
-    msg: "",
-    data: {
-      list: res.data.list,
-      pagination: res.data.pagination,
-      sub_total: {
-        bet_count: res.data.summary.page.deposit,
-        bet_amount: res.data.summary.page.withdraw,
-        profit: res.data.summary.page.profit
-      },
-      total: {
-        bet_count: res.data.summary.total.deposit,
-        bet_amount: res.data.summary.total.withdraw,
-        profit: res.data.summary.total.profit
-      }
-    }
-  }
-
-  return fakeRes
 }
 
 // CashReport Level One Report Export
@@ -67,30 +46,9 @@ export const getGeneralAgentCashReportDetail = async (params: Request.GetCashRep
     date: params.date,
     currency_id: params.currencyId
   }
-  const res = await get<Response.GetCashReportItem>("/cash/report/agent/list", payload, {
+  return await get<Response.GetCashReportItem>("/cash/report/agent/list", payload, {
     name: "getGeneralAgentCashReportDetail"
   })
-
-  const fakeRes: Response.BaseResponse<Response.GetCashReportItem> = {
-    code: 0,
-    msg: "",
-    data: {
-      list: res.data.list,
-      pagination: res.data.pagination,
-      sub_total: {
-        bet_count: res.data.summary.page.deposit,
-        bet_amount: res.data.summary.page.withdraw,
-        profit: res.data.summary.page.profit
-      },
-      total: {
-        bet_count: res.data.summary.total.deposit,
-        bet_amount: res.data.summary.total.withdraw,
-        profit: res.data.summary.total.profit
-      }
-    }
-  }
-
-  return fakeRes
 }
 // agent
 export const getAgentCashReportDetail = async (params: Request.GetCashReportDetail) => {
@@ -98,30 +56,9 @@ export const getAgentCashReportDetail = async (params: Request.GetCashReportDeta
     date: params.date,
     currency_id: params.currencyId
   }
-  const res = await get<Response.GetCashReportItem>("/cash/report/member/list", payload, {
+  return await get<Response.GetCashReportItem>("/cash/report/member/list", payload, {
     name: "getAgentCashReportDetail"
   })
-
-  const fakeRes: Response.BaseResponse<Response.GetCashReportItem> = {
-    code: 0,
-    msg: "",
-    data: {
-      list: res.data.list,
-      pagination: res.data.pagination,
-      sub_total: {
-        bet_count: res.data.summary.page.deposit,
-        bet_amount: res.data.summary.page.withdraw,
-        profit: res.data.summary.page.profit
-      },
-      total: {
-        bet_count: res.data.summary.total.deposit,
-        bet_amount: res.data.summary.total.withdraw,
-        profit: res.data.summary.total.profit
-      }
-    }
-  }
-
-  return fakeRes
 }
 
 // CashReport Level Two Report Export
@@ -153,25 +90,7 @@ export const getAgentCashReportAgentExport = async (params: Request.GetCashRepor
 // CashReport Level Three
 // agent
 export const getAgentCashReportAgentMemberDetail = async (params: Request.GetCashReportDetail) => {
-  const res = await get<Response.GetAgentCashReportAgentMemberItem>(`/member/${params.memberId}/transaction/list`, {})
-
-  const fakeRes: Response.BaseResponse<Response.GetAgentCashReportAgentMemberItem> = {
-    code: 0,
-    msg: "",
-    data: {
-      list: res.data.list,
-      pagination: res.data.pagination,
-      sub_total: {
-        total_deposit: res.data.summary.page.total_deposit,
-        total_withdraw: res.data.summary.page.total_withdraw
-      },
-      total: {
-        total_deposit: res.data.summary.total.total_deposit,
-        total_withdraw: res.data.summary.total.total_withdraw
-      }
-    }
-  }
-  return fakeRes
+  return await get<Response.GetAgentCashReportAgentMemberItem>(`/member/${params.memberId}/transaction/list`, {})
 }
 
 export const getDepositReportList = async (params: Request.GetDepositReportList) => {
@@ -363,30 +282,9 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
     size: params.size
   }
 
-  const res = await get<Response.GetProductBetReportList>("/product/report/list", payload, {
+  return await get<Response.GetProductBetReportList>("/product/report/list", payload, {
     name: "getProductBetReportList"
   })
-
-  const fakeRes: Response.BaseResponse<Response.GetProductBetReportList> = {
-    code: 0,
-    msg: "",
-    data: {
-      list: res.data.list,
-      pagination: res.data.pagination,
-      sub_total: {
-        player_count: res.data.summary.page.player_count,
-        bet_count: res.data.summary.page.bet_count,
-        win_count: res.data.summary.page.win_count
-      },
-      total: {
-        player_count: res.data.summary.total.player_count,
-        bet_count: res.data.summary.total.bet_count,
-        win_count: res.data.summary.total.win_count
-      }
-    }
-  }
-
-  return fakeRes
 }
 
 // ProductBetReport Level One Report Export
@@ -411,78 +309,19 @@ export const getProductBetReportAgentDetail = async (params: Request.GetProductB
     product_id: params.id,
     currency_id: params.currency_id
   }
-  const res = await get<Response.GetProductBetReportList>("/product/report/member/list", payload, {
+  return await get<Response.GetProductBetReportList>("/product/report/member/list", payload, {
     name: "getProductBetReportAgentDetail"
   })
-
-  const fakeRes: Response.BaseResponse<Response.GetProductBetReportList> = {
-    code: 0,
-    msg: "",
-    data: {
-      list: res.data.list,
-      pagination: res.data.pagination,
-      sub_total: {
-        bet_count: res.data.summary.page.bet_count,
-        win_count: res.data.summary.page.win_count,
-        bet_amount: res.data.summary.page.bet_amount,
-        valid_bet_amount: res.data.summary.page.valid_bet_amount,
-        profit: res.data.summary.page.profit,
-        profit_rate: moneyFormat(res.data.summary.page.profit_rate, 2),
-        bonus: res.data.summary.page.bonus
-      },
-      total: {
-        bet_count: res.data.summary.total.bet_count,
-        win_count: res.data.summary.total.win_count,
-        bet_amount: res.data.summary.total.bet_amount,
-        valid_bet_amount: res.data.summary.page.valid_bet_amount,
-        profit: res.data.summary.page.profit,
-        profit_rate: moneyFormat(res.data.summary.page.profit_rate, 2),
-        bonus: res.data.summary.page.bonus
-      }
-    }
-  }
-
-  return fakeRes
 }
 
 export const getProductBetReportGeneralAgentDetail = async (params: Request.GetProductBetReportList) => {
-  const { moneyFormat } = useCommon()
   const payload = {
     product_id: params.id,
     currency_id: params.currency_id
   }
-  const res = await get<Response.GetProductBetReportList>("/agent/report/list", payload, {
+  return await get<Response.GetProductBetReportList>("/agent/report/list", payload, {
     name: "getProductBetReportGeneralAgentDetail"
   })
-
-  const fakeRes: Response.BaseResponse<Response.GetProductBetReportList> = {
-    code: 0,
-    msg: "",
-    data: {
-      list: res.data.list,
-      pagination: res.data.pagination,
-      sub_total: {
-        bet_count: res.data.summary.page.bet_count,
-        win_count: res.data.summary.page.win_count,
-        bet_amount: res.data.summary.page.bet_amount,
-        valid_bet_amount: res.data.summary.page.valid_bet_amount,
-        profit: res.data.summary.page.profit,
-        profit_rate: moneyFormat(res.data.summary.page.profit_rate, 2),
-        bonus: res.data.summary.page.bonus
-      },
-      total: {
-        bet_count: res.data.summary.total.bet_count,
-        win_count: res.data.summary.total.win_count,
-        bet_amount: res.data.summary.total.bet_amount,
-        valid_bet_amount: res.data.summary.page.valid_bet_amount,
-        profit: res.data.summary.page.profit,
-        profit_rate: moneyFormat(res.data.summary.page.profit_rate, 2),
-        bonus: res.data.summary.page.bonus
-      }
-    }
-  }
-
-  return fakeRes
 }
 export const getBetReportList = async (params: Request.GetBetReportList) => {
   const { genTimeFormat } = useCommon()
@@ -496,28 +335,9 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
     size: params.size
   }
 
-  const res = await get<Response.GetBetReportList>("/bet/report/list", payload, {
+  return await get<Response.GetBetReportList>("/bet/report/list", payload, {
     name: "getBetReportList"
   })
-
-  const fakeRes: Response.BaseResponse<Response.GetBetReportList> = {
-    code: 0,
-    msg: "",
-    data: res.data,
-    pagination: res.data.pagination,
-    sub_total: {
-      bet_count: res.data.summary.page.bet_count,
-      bet_amount: res.data.summary.page.bet_amount,
-      profit: res.data.summary.page.profit
-    },
-    total: {
-      bet_count: res.data.summary.total.bet_count,
-      bet_amount: res.data.summary.total.bet_amount,
-      profit: res.data.summary.total.profit
-    }
-  }
-
-  return fakeRes
 }
 
 export const getBetReportDetail = async (params: Request.GetBetReportList) => {
@@ -532,28 +352,9 @@ export const getBetReportDetail = async (params: Request.GetBetReportList) => {
     size: params.size
   }
 
-  const res = await get<Response.GetProductBetReportDetail>("/product/report/member/list", payload, {
+  return await get<Response.GetProductBetReportDetail>("/product/report/member/list", payload, {
     name: "getBetReportDetail"
   })
-
-  const fakeRes: Response.BaseResponse<Response.GetProductBetReportDetail> = {
-    code: 0,
-    msg: "",
-    data: res.data,
-    pagination: res.data.pagination,
-    sub_total: {
-      bet_count: res.data.summary.page.bet_count,
-      bet_amount: res.data.summary.page.bet_amount,
-      profit: res.data.summary.page.profit
-    },
-    total: {
-      bet_count: res.data.summary.total.bet_count,
-      bet_amount: res.data.summary.total.bet_amount,
-      profit: res.data.summary.total.profit
-    }
-  }
-
-  return fakeRes
 }
 
 export const getBetReportProductDetail = async (params: Request.GetBetReportList) => {
@@ -567,28 +368,9 @@ export const getBetReportProductDetail = async (params: Request.GetBetReportList
     size: params.size
   }
 
-  const res = await get<Response.GetBetReportProductDetail>("/product/report/list", payload, {
+  return await get<Response.GetBetReportProductDetail>("/product/report/list", payload, {
     name: "getBetReportProductDetail"
   })
-
-  const fakeRes: Response.BaseResponse<Response.GetBetReportProductDetail> = {
-    code: 0,
-    msg: "",
-    data: res.data,
-    pagination: res.data.pagination,
-    sub_total: {
-      bet_count: res.data.summary.page.bet_count,
-      player_count: res.data.summary.page.player_count,
-      win_count: res.data.summary.page.win_count
-    },
-    total: {
-      bet_count: res.data.summary.total.bet_count,
-      player_count: res.data.summary.total.player_count,
-      win_count: res.data.summary.total.win_count
-    }
-  }
-
-  return fakeRes
 }
 
 export const getMemberBetReportDetail = async (params: Request.GetMemberBetReportDetail) => {
@@ -604,34 +386,9 @@ export const getMemberBetReportDetail = async (params: Request.GetMemberBetRepor
     size: params.size
   }
 
-  const res = await get<Response.GetMemberBetReportDetail>(`/member/${params.member_id}/wager/list`, payload, {
+  return await get<Response.GetMemberBetReportDetail>(`/member/${params.member_id}/wager/list`, payload, {
     name: "getMemberBetReportDetail"
   })
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberBetReportDetail> = {
-    code: 0,
-    msg: "",
-    data: res.data,
-    pagination: res.data.pagination,
-    sub_total: {
-      bet_count: res.data.summary.page.bet_count,
-      bet_amount: res.data.summary.page.bet_amount,
-      profit: res.data.summary.page.profit,
-      valid_bet_amount: res.data.summary.page.valid_bet_amount,
-      profit_rate: moneyFormat(res.data.summary.page.profit_rate, 2),
-      bonus: res.data.summary.page.bonus
-    },
-    total: {
-      bet_count: res.data.summary.total.bet_count,
-      bet_amount: res.data.summary.total.bet_amount,
-      profit: res.data.summary.total.profit,
-      valid_bet_amount: res.data.summary.total.valid_bet_amount,
-      profit_rate: moneyFormat(res.data.summary.total.profit_rate, 2),
-      bonus: res.data.summary.total.bonus
-    }
-  }
-
-  return fakeRes
 }
 
 export const GetMasterAgentBetReportList = async (params: Request.MasterAgentBetReportList) => {
@@ -891,38 +648,9 @@ export const getUserReportList = async (params: Request.GetUserReportList) => {
     size: params.size
   }
 
-  const res = await get<Response.GetUserReportItem>("/traffic/report/list", payload, {
+  return await get<Response.GetUserReportItem>("/traffic/report/list", payload, {
     name: "getUserReportList"
   })
-
-  const fakeRes: Response.BaseResponse<Response.GetUserReportItem> = {
-    code: 0,
-    msg: "",
-    data: {
-      list: res.data.list,
-      pagination: res.data.pagination,
-      sub_total: {
-        view_count: res.data.summary.page.view_count,
-        register_count: res.data.summary.page.register_count,
-        login_count: res.data.summary.page.login_count,
-        pc_login_count: res.data.summary.page.pc_login_count,
-        android_login_count: res.data.summary.page.android_login_count,
-        ios_login_count: res.data.summary.page.ios_login_count,
-        h5_login_count: res.data.summary.page.h5_login_count
-      },
-      total: {
-        view_count: res.data.summary.total.view_count,
-        register_count: res.data.summary.total.register_count,
-        login_count: res.data.summary.total.login_count,
-        pc_login_count: res.data.summary.total.pc_login_count,
-        android_login_count: res.data.summary.total.android_login_count,
-        ios_login_count: res.data.summary.total.ios_login_count,
-        h5_login_count: res.data.summary.total.h5_login_count
-      }
-    }
-  }
-
-  return fakeRes
 }
 
 // UserReport Level One Report Export
@@ -950,38 +678,9 @@ export const getUserReportGeneralAgentList = async (params: Request.GetUserRepor
     date: genTimeFormat(params.date as any, "yyyy-MM-dd")
   }
 
-  const res = await get<Response.GetUserReportItem>("/traffic/report/agent/list", payload, {
+  return await get<Response.GetUserReportItem>("/traffic/report/agent/list", payload, {
     name: "getUserReportGeneralAgentList"
   })
-
-  const fakeRes: Response.BaseResponse<Response.GetUserReportItem> = {
-    code: 0,
-    msg: "",
-    data: {
-      list: res.data.list,
-      pagination: res.data.pagination,
-      sub_total: {
-        view_count: res.data.summary.page.view_count,
-        register_count: res.data.summary.page.register_count,
-        login_count: res.data.summary.page.login_count,
-        pc_login_count: res.data.summary.page.pc_login_count,
-        android_login_count: res.data.summary.page.android_login_count,
-        ios_login_count: res.data.summary.page.ios_login_count,
-        h5_login_count: res.data.summary.page.h5_login_count
-      },
-      total: {
-        view_count: res.data.summary.total.view_count,
-        register_count: res.data.summary.total.register_count,
-        login_count: res.data.summary.total.login_count,
-        pc_login_count: res.data.summary.total.pc_login_count,
-        android_login_count: res.data.summary.total.android_login_count,
-        ios_login_count: res.data.summary.total.ios_login_count,
-        h5_login_count: res.data.summary.total.h5_login_count
-      }
-    }
-  }
-
-  return fakeRes
 }
 
 // UserReport Level Two Report Export

@@ -126,8 +126,8 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      subTotalColumn: "total",
-      totalColumn: "total"
+      subTotalColumn: "profit",
+      totalColumn: "profit"
     }
   ])
 

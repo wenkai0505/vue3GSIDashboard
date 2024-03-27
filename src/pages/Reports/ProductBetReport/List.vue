@@ -37,9 +37,7 @@
               <q-td key="winlose_amount" :props="props">
                 {{ moneyFormat(props.row.winlose_amount, 2) }}
               </q-td>
-              <q-td key="winrate_count" :props="props">
-                {{ moneyFormat(props.row.winrate_count, 2) }}
-              </q-td>
+              <q-td key="winrate_count" :props="props"> {{ moneyFormat(props.row.winrate_count, 2) }}% </q-td>
               <q-td key="event_amount" :props="props">
                 {{ moneyFormat(props.row.event_amount, 2) }}
               </q-td>
@@ -96,7 +94,6 @@
       useDatePicker: true,
       useExport: true
     }
-    // 區分環境
     // 區分環境
     if (isGeneralAgentMode) {
       baseConfig.useAgentAccount = true
