@@ -30,7 +30,9 @@ export const getCashReportExport = async (params: Request.GetCashReportList) => 
     agent_id: params.agentAccount,
     currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd")
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
   }
   const response = await get<any>("/cash/report/list/export", payload, {
     name: "getCashReportExport",
@@ -44,7 +46,9 @@ export const getCashReportExport = async (params: Request.GetCashReportList) => 
 export const getGeneralAgentCashReportDetail = async (params: Request.GetCashReportDetail) => {
   const payload = {
     date: params.date,
-    currency_id: params.currencyId
+    currency_id: params.currencyId,
+    offset: params.offset,
+    size: params.size
   }
   return await get<Response.GetCashReportItem>("/cash/report/agent/list", payload, {
     name: "getGeneralAgentCashReportDetail"
@@ -54,7 +58,9 @@ export const getGeneralAgentCashReportDetail = async (params: Request.GetCashRep
 export const getAgentCashReportDetail = async (params: Request.GetCashReportDetail) => {
   const payload = {
     date: params.date,
-    currency_id: params.currencyId
+    currency_id: params.currencyId,
+    offset: params.offset,
+    size: params.size
   }
   return await get<Response.GetCashReportItem>("/cash/report/member/list", payload, {
     name: "getAgentCashReportDetail"
@@ -66,7 +72,9 @@ export const getAgentCashReportDetail = async (params: Request.GetCashReportDeta
 export const getGeneralAgentCashReportAgentExport = async (params: Request.GetCashReportDetail) => {
   const payload = {
     date: params.date,
-    currency_id: params.currencyId
+    currency_id: params.currencyId,
+    offset: params.offset,
+    size: params.size
   }
   const response = await get<any>("/cash/report/list/export", payload, {
     name: "getGeneralAgentCashReportAgentExport",
@@ -78,7 +86,9 @@ export const getGeneralAgentCashReportAgentExport = async (params: Request.GetCa
 export const getAgentCashReportAgentExport = async (params: Request.GetCashReportDetail) => {
   const payload = {
     date: params.date,
-    currency_id: params.currencyId
+    currency_id: params.currencyId,
+    offset: params.offset,
+    size: params.size
   }
   const response = await get<any>("/cash/report/member/list/export", payload, {
     name: "getAgentCashReportAgentExport",
@@ -294,7 +304,9 @@ export const getProductBetReportExport = async (params: Request.GetProductBetRep
     agent_id: params.agentAccount,
     currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd")
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
   }
   const response = await get<any>("/product/report/list/export", payload, {
     name: "getProductBetReportExport",
@@ -307,7 +319,9 @@ export const getProductBetReportAgentDetail = async (params: Request.GetProductB
   const { moneyFormat } = useCommon()
   const payload = {
     product_id: params.id,
-    currency_id: params.currency_id
+    currency_id: params.currency_id,
+    offset: params.offset,
+    size: params.size
   }
   return await get<Response.GetProductBetReportList>("/product/report/member/list", payload, {
     name: "getProductBetReportAgentDetail"
@@ -660,7 +674,9 @@ export const getUserReportExport = async (params: Request.GetUserReportList) => 
   const payload = {
     agent_id: params.agentAccount,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd")
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
   }
   const response = await get<any>("/traffic/report/list/export", payload, {
     name: "getUserReportExport",
@@ -675,7 +691,9 @@ export const getUserReportGeneralAgentList = async (params: Request.GetUserRepor
   const { genTimeFormat } = useCommon()
 
   const payload = {
-    date: genTimeFormat(params.date as any, "yyyy-MM-dd")
+    date: genTimeFormat(params.date as any, "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
   }
 
   return await get<Response.GetUserReportItem>("/traffic/report/agent/list", payload, {
@@ -688,7 +706,9 @@ export const getUserReportGeneralAgentExport = async (params: Request.GetUserRep
   const { genTimeFormat } = useCommon()
 
   const payload = {
-    date: genTimeFormat(params.date as any, "yyyy-MM-dd")
+    date: genTimeFormat(params.date as any, "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
   }
 
   const response = await get<Response.GetUserReportItem>("/traffic/report/agent/list/export", payload, {
@@ -704,7 +724,9 @@ export const getUserReportAdminList = async (params: Request.GetUserReportList) 
   const { genTimeFormat } = useCommon()
 
   const payload = {
-    date: genTimeFormat(params.date as any, "yyyy-MM-dd")
+    date: genTimeFormat(params.date as any, "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
   }
   return await get<Response.GetUserReportItem>("/traffic/report/master/list", payload, {
     name: "getUserReportAdminList"
@@ -716,7 +738,9 @@ export const getUserReportAgentList = async (params: Request.GetUserReportList) 
   const { genTimeFormat } = useCommon()
 
   const payload = {
-    date: genTimeFormat(params.date as any, "yyyy-MM-dd")
+    date: genTimeFormat(params.date as any, "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
   }
   return await get<Response.GetUserReportItem>("/cash/report", payload, {
     name: "getUserReportAgentList"
