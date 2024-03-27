@@ -4,6 +4,7 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { ERROR_CODE, CURRENCY_TYPE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
+import { format } from "date-fns"
 
 // CashReport Level One
 export const getCashReportList = async (params: Request.GetCashReportList) => {
@@ -600,8 +601,16 @@ export const getMemberBetReportDetail = async (params: Request.GetMemberBetRepor
     member_id: params.member_id,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    code: params.betNumber,
     offset: params.offset,
     size: params.size
+  }
+  if (params.dateType === 1) {
+    payload.start_date = format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    payload.end_date = format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+  } else {
+    payload.settled_start = format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    payload.settled_end = format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'")
   }
 
   const res = await get<Response.GetMemberBetReportDetail>(`/member/${params.member_id}/wager/list`, payload, {

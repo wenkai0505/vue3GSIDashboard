@@ -227,6 +227,10 @@ export type GetMemberBetReportDetail = BaseRequest & {
   date: number
   offset: number
   size: number
+  betNumber: number
+  dateType: number
+  settled_start: string
+  settled_end: string
 }
 
 export type GetBetReportDetail = BaseRequest & {
@@ -637,6 +641,7 @@ export type GetMemberTransactionReport = BaseRequest & {
 
 export type GetMemberBettingReport = BaseRequest & {
   id: number
+  member_id: string
   bet_number: string
   bet_date: number
   settlement_date: number
