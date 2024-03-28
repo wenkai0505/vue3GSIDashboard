@@ -14,6 +14,7 @@
         <div class="col-6">
           <q-input
             v-model="form.password"
+            type="password"
             outlined
             stack-label
             :label="$t('table_header.password')"
@@ -26,6 +27,7 @@
             outlined
             :options="dropdownData.memberLevelList"
             map-options
+            emit-value
             :label="$t('table_header.member_level')"
           />
         </div>
@@ -124,14 +126,14 @@
 
         <div class="col-6">
           <div class="q-flex">
-            <!-- <q-select
-              v-model="form.countryCode"
+            <q-select
+              v-model="form.country"
               :label="$t('common.country_code')"
               outlined
               stack-label
               :options="countryCode"
               class="q-mr-xs"
-            />-->
+            />
 
             <q-input
               v-model="form.phone"
@@ -202,6 +204,8 @@
   let dropdownData = reactive({
     memberLevelList: [] as IDropdownItem<number>[]
   })
+  const countryCode = ref(["+886", "+86"])
+
   const form = reactive({
     account: "",
     password: "",
@@ -216,7 +220,8 @@
     phone: "",
     email: "",
     contacts: { contact1: "", contact2: "" },
-    label: [1]
+    label: [],
+    country: countryCode.value[0]
   })
 
   onMounted(() => {
@@ -230,8 +235,6 @@
     //搜尋會員
     getMember("")
   })
-
-  const countryCode = ref(["+886", "+86"])
 
   //8~20个字符，開頭不是 0，且不包含特殊字符
   const accountReg = /^(?!0)[A-Za-z1-9][A-Za-z0-9]{7,19}$/
@@ -271,11 +274,11 @@
   const genderList = ref([
     {
       label: t("common.man"),
-      value: 1
+      value: 0
     },
     {
       label: t("common.woman"),
-      value: 0
+      value: 1
     }
   ])
   function errorMsg(msg: string) {

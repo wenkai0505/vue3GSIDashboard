@@ -125,7 +125,6 @@ export type GetMemberDetail = {
   member_level?: number
   enabled?: boolean
   block?: boolean
-  //countryCode?: string
   fullname?: string
   nickname?: string
   dob?: string
@@ -134,6 +133,7 @@ export type GetMemberDetail = {
   email?: string
   contacts?: { contact1: string; contact2: string }
   label?: number[]
+  country?: string
 }
 
 export type GetdocumentDownloadList = BaseRequest & {

@@ -64,7 +64,8 @@
     phone: "",
     email: "",
     contacts: { contact1: "", contact2: "" },
-    label: []
+    label: [],
+    country: ""
   })
 
   // 接收從 Step1Comp 提交的表單數據，並將其存儲到父組件的 formData 中

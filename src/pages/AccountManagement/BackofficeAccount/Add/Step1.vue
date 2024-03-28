@@ -60,7 +60,7 @@
             ]"
           />
         </div>
-        <div class="col-4 column items-start">
+        <!-- <div class="col-4 column items-start">
           <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.second_verification") }}</div>
           <q-btn-toggle
             v-model="form.verify_binding"
@@ -70,7 +70,7 @@
               { label: $t('common.unbind'), value: false }
             ]"
           />
-        </div>
+        </div>-->
       </div>
     </q-card-section>
     <q-card-section align="center" class="q-mt-xl">

@@ -134,7 +134,7 @@
           <q-table
             square
             hide-pagination
-            :rows="dialogAccountData"
+            :rows="dialogMemberData"
             :columns="dialogAccountColumn"
             row-key="trans_code"
             table-header-class="bg-success"
@@ -280,16 +280,17 @@
             input-debounce="0"
             @filter="filterAccount"
             @input-value="setAccount"
+            @update:model-value="getMemberInfo('add')"
             :label="`* ${$t('query_params.member_account')}`"
             outlined
           />
         </div>
 
-        <div class="col-12">
+        <div class="col-12" v-if="dialogMemberData[0].id !== 0">
           <q-table
             square
             hide-pagination
-            :rows="dialogAccountData"
+            :rows="dialogMemberData"
             :columns="dialogAccountColumn"
             row-key="trans_code"
             table-header-class="bg-success"
@@ -299,18 +300,16 @@
                 <!-- 會員層級 -->
                 <q-td key="member_level" :props="props"> VIP {{ props.row.member_level }} </q-td>
                 <!-- 啟/停用 -->
-                <q-td key="enable_or_disable" :props="props">
-                  <span v-if="props.row.enable_or_disable == 0">{{ $t("common.enable") }}</span>
+                <q-td key="enable" :props="props">
+                  <span v-if="props.row.enable == 1">{{ $t("common.enable") }}</span>
                   <span v-else>{{ $t("common.disable") }}</span>
                 </q-td>
                 <!--會員標籤-->
                 <q-td key="member_tag" :props="props">
                   <div class="q-pt-md">
-                    <p v-if="props.row.member_tag[0] !== 0" class="color_blue">{{ $t("common.deposit_prohibited") }}</p>
-                    <p v-if="props.row.member_tag[1] !== 0" class="color_blue">
-                      {{ $t("common.withdrawal_prohibite") }}
+                    <p v-for="(item, Index) in props.row.member_tag" :key="item.id">
+                      {{ item.name }}
                     </p>
-                    <p v-if="props.row.member_tag[2] !== 0" class="color_blue">{{ $t("common.receiving_offers") }}</p>
                   </div>
                 </q-td>
               </q-tr>
@@ -399,8 +398,11 @@
     getMemberQuotaReason,
     getMemberQuotaBalance,
     MemberQuotaDeposit,
-    MemberQuotaWithdraw
+    MemberQuotaWithdraw,
+    getMemberDetail,
+    getMemberTagList
   } from "@/api/member"
+
   import { getCurrencyList } from "@/api/common"
   import { getPromotionList } from "@/api/promotion"
   import type { GetMemberQuota } from "@/api/request.type"
@@ -441,6 +443,15 @@
 
     await search(queryForm)
   }
+
+  const dialogMemberData = reactive([
+    {
+      id: 0,
+      member_level: 0,
+      enable: 0,
+      member_tag: [] as Tag[]
+    }
+  ])
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
@@ -523,9 +534,9 @@
       align: "center"
     },
     {
-      name: "enable_or_disable",
+      name: "enable",
       label: t("table_header.enable_or_disable"),
-      field: "enable_or_disable",
+      field: "enable",
       sortable: false,
       align: "center"
     },
@@ -585,14 +596,6 @@
     }
   ])
 
-  const dialogAccountData = ref([
-    {
-      id: 1,
-      member_level: 0,
-      enable_or_disable: 0,
-      member_tag: [1, 1, 1]
-    }
-  ])
   const dropdownData = reactive<{
     currencyList: {
       label: string
@@ -651,6 +654,8 @@
     getReason()
     //搜尋會員
     getMember("")
+    //取得會員標籤
+    getMemberTag()
   })
 
   const errorMsg = (msg: string) => {
@@ -684,7 +689,7 @@
     dialogData.add.amount = 0
     dialogData.add.promotion_id = 1
     dialogData.add.remark = ""
-
+    dialogMemberData[0].id = 0
     openAddDialog()
   }
 
@@ -751,6 +756,7 @@
     dialogData.edit.promotion_id = item.promotion_id
     dialogData.edit.remark = item.remark
     getMemberBalance(item.member_id, item.currency_id)
+    dialogMemberData[0].id = 0
     openEditDialog(item)
   }
 
@@ -858,6 +864,48 @@
     }
     const res = await getMemberQuotaBalance(sendData)
     balance.value = res.code === 0 ? res.data.balance : 0
+  }
+
+  //取得該會員的詳細
+  const memberData = reactive({ id: 0, member_level: 0, enable: 0, labels: [] })
+  interface Tag {
+    id: number
+  }
+
+  let memberFilterTag: Tag[]
+  const getMemberInfo = async (mode: string) => {
+    let id = 0
+    if (mode === "add") {
+      id = dialogData.add.member_id["value"]
+    }
+    const sendData = {
+      id: id
+    }
+    const res = await getMemberDetail(sendData)
+    Object.assign(memberData, res.data)
+    dialogMemberData[0].id = memberData.id
+    dialogMemberData[0].member_level = memberData.member_level
+    dialogMemberData[0].enable = memberData.enable
+    const memberTagIds = memberData.labels as number[]
+    //會員標籤
+    memberFilterTag = memberTag.filter((tag) => memberTagIds.includes(tag.id))
+    dialogMemberData[0].member_tag = memberFilterTag
+  }
+
+  //取得所有會員標籤
+
+  const memberTag: Tag[] = reactive([])
+
+  const getMemberTag = async () => {
+    const sendData = {
+      enableStatus: true,
+      offset: 0,
+      size: 100
+    }
+    const res = await getMemberTagList(sendData)
+
+    Object.assign(memberTag, res.data.list)
+    console.log(memberTag)
   }
 
   function onExport() {
