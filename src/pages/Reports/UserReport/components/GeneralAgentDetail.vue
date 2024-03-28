@@ -56,6 +56,7 @@
               :columns="props.cols"
               :table-data="tableData"
               :total-data="tableTotal"
+              :sub-total-data="tableSubTotal"
             />
           </template>
         </q-table>
@@ -69,7 +70,7 @@
   import { computed, reactive, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getUserReportAgentList, getUserReportAgentExport } from "@/api/report"
+  import { getUserReportGeneralAgentList, getUserReportGeneralAgentExport } from "@/api/report"
   import type { GetUserReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
@@ -87,7 +88,8 @@
     useExport: true
   })
 
-  const { search, tableData, totalSize, tableTotal, isSuccess } = useSearch(getUserReportAgentList)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } =
+    useSearch(getUserReportGeneralAgentList)
 
   const reportTime = computed(() => route.params.date as string)
 
@@ -111,49 +113,70 @@
       label: t("table_header.browse_quantity"),
       field: "view_count",
       sortable: true,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "view_count",
+      totalColumn: "view_count"
     },
     {
       name: "register_count",
       label: t("table_header.register_quantity"),
       field: "register_count",
       sortable: true,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "register_count",
+      totalColumn: "register_count"
     },
     {
       name: "login_count",
       label: t("table_header.login_quantity"),
       field: "login_count",
       sortable: true,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "login_count",
+      totalColumn: "login_count"
     },
     {
       name: "pc_login_count",
       label: t("table_header.pc_login"),
       field: "pc_login_count",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "pc_login_count",
+      totalColumn: "pc_login_count"
     },
     {
       name: "android_login_count",
       label: t("table_header.android_login"),
       field: "android_login_count",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "android_login_count",
+      totalColumn: "android_login_count"
     },
     {
       name: "ios_login_count",
       label: t("table_header.ios_login"),
       field: "ios_login_count",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "ios_login_count",
+      totalColumn: "ios_login_count"
     },
     {
       name: "h5_login_count",
       label: t("table_header.h5_login"),
       field: "h5_login_count",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "h5_login_count",
+      totalColumn: "h5_login_count"
     }
   ])
 
@@ -167,12 +190,11 @@
   const onExport = async () => {
     try {
       const payload = route.params
-      const response = await getUserReportAgentExport(payload)
-      const blob = await new Blob([response as any], { type: "application/octet-stream" })
-      const url = window.URL.createObjectURL(blob)
+      const response = await getUserReportGeneralAgentExport(payload)
+      const url = window.URL.createObjectURL(response as any)
       const link = document.createElement("a")
       link.href = url
-      link.download = "export_cash_report.xlsx"
+      link.download = "export_user_report.xlsx"
       document.body.appendChild(link)
       link.click()
       document.body.removeChild(link)

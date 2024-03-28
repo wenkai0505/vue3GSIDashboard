@@ -17,8 +17,8 @@
               <q-td key="agent_id" :props="props">
                 {{ props.row.agent_id }}
               </q-td>
-              <q-td key="agent_name" :props="props">
-                {{ props.row.agent_name }}
+              <q-td key="agent_code" :props="props">
+                {{ props.row.agent_code }}
               </q-td>
               <q-td key="bet_people_count" :props="props">
                 {{ props.row.bet_people_count }}
@@ -38,9 +38,7 @@
               <q-td key="profit" :props="props">
                 {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
-              <q-td key="profit_rate" :props="props">
-                {{ moneyFormat(props.row.profit_rate, 2) }}
-              </q-td>
+              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
               <q-td key="bonus" :props="props">
                 {{ moneyFormat(props.row.bonus, 2) }}
               </q-td>
@@ -117,9 +115,9 @@
       useSubTotalColumn: false
     },
     {
-      name: "agent_name",
+      name: "agent_code",
       label: t("table_header.agent_name"),
-      field: "agent_name",
+      field: "agent_code",
       sortable: true,
       align: "center",
       useSubTotalColumn: false

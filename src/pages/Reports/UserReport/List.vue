@@ -20,7 +20,7 @@
                 {{ props.row.view_count }}
               </q-td>
               <q-td key="register_count" :props="props">
-                <div :class="appMode === 'agent' ? 'text-blue cursor-pointer' : ''" @click="goMember">
+                <div :class="isAgentMode ? 'text-blue cursor-pointer' : ''" @click="goMember">
                   {{ props.row.register_count }}
                 </div>
               </q-td>
@@ -82,6 +82,8 @@
   const route = useRoute()
   const router = useRouter()
 
+  const { isAdminMode, isGeneralAgentMode, isAgentMode } = useEnv()
+
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
@@ -91,10 +93,10 @@
       useExport: true
     }
     // 區分環境
-    if (appMode === "generalAgent") {
+    if (isGeneralAgentMode) {
       baseConfig.useAgentAccount = true
     }
-    if (appMode === "admin") {
+    if (isAdminMode) {
       baseConfig.useAdminAgentAccount = true
     }
     return baseConfig
@@ -207,12 +209,10 @@
   const onExport = async (params: GetUserReportList) => {
     try {
       const response = await getUserReportExport(params)
-
-      const blob = await new Blob([response as any], { type: "application/octet-stream" })
-      const url = window.URL.createObjectURL(blob)
+      const url = window.URL.createObjectURL(response as any)
       const link = document.createElement("a")
       link.href = url
-      link.download = "export_cash_report.xlsx"
+      link.download = "export_user_report.xlsx"
       document.body.appendChild(link)
       link.click()
       document.body.removeChild(link)
@@ -221,7 +221,7 @@
     }
   }
   const goMember = async () => {
-    if (appMode === "agent") return
+    if (!isAgentMode) return
     router.push({
       name: "MemberList"
     })

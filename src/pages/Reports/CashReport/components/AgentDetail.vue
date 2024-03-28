@@ -126,8 +126,8 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      subTotalColumn: "total",
-      totalColumn: "total"
+      subTotalColumn: "profit",
+      totalColumn: "profit"
     }
   ])
 
@@ -141,8 +141,7 @@
   const onExport = async (params: GetCashReportDetail) => {
     try {
       const response = await getAgentCashReportAgentExport(params)
-      const blob = await new Blob([response as any], { type: "application/octet-stream" })
-      const url = window.URL.createObjectURL(blob)
+      const url = window.URL.createObjectURL(response as any)
       const link = document.createElement("a")
       link.href = url
       link.download = "export_cash_report.xlsx"

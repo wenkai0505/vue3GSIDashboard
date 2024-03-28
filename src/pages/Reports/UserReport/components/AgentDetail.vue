@@ -14,7 +14,7 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="currency" :props="props" class="text-blue cursor-pointer">
+              <q-td key="currency" :props="props">
                 {{ props.row.currency }}
               </q-td>
               <q-td key="total_deposit_amount" :props="props">
@@ -45,16 +45,6 @@
           <template #no-data>
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
           </template>
-
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp
-              v-if="tableData.length"
-              :columns="props.cols"
-              :table-data="tableData"
-              :total-data="tableTotal"
-            />
-          </template>
         </q-table>
       </template>
     </query>
@@ -66,11 +56,9 @@
   import { computed, reactive, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getAgentCashReportDetail, getAgentCashReportAgentExport } from "@/api/report"
-  import type { GetCashReportDetail } from "@/api/request.type"
-  import type { cashReportItemDetail } from "@/api/response.type"
+  import { getUserReportAgentList } from "@/api/report"
+  import type { GetUserReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import SubPage from "layouts/SubPage/Index.vue"
@@ -85,7 +73,7 @@
     usePagination: true
   })
 
-  const { search, tableData, totalSize, tableTotal, isSuccess } = useSearch(getAgentCashReportDetail)
+  const { search, tableData, totalSize, tableTotal, isSuccess } = useSearch(getUserReportAgentList)
 
   const { moneyFormat } = useCommon()
 
@@ -152,7 +140,7 @@
     }
   ])
 
-  async function onSubmit(queryForm: GetCashReportDetail) {
+  async function onSubmit(queryForm: GetUserReportList) {
     const params = route.params
     const payload = { ...queryForm, ...params }
     await search(payload)
