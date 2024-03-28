@@ -1,11 +1,12 @@
 import { get, post, put, deleteData } from "@/utils/request"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { ERROR_CODE, CURRENCY_TYPE } from "@/utils/constants"
+import { ERROR_CODE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
 import { usePromotionStore } from "@/stores"
 import { useLanguageStore } from "src/stores/languageStore"
 import type { I18nTab } from "@/api/response.type"
+import { format } from "date-fns"
 
 type i18nKeys = keyof I18nTab<undefined>
 const store = usePromotionStore()
@@ -42,7 +43,36 @@ export const deletePromotionItem = async (id: number) => {
 }
 
 export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
-  return post(`promotions`, params, { name: "AddPromotionItem" })
+  const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
+  const endDate = format(new Date(params.end_date), "yyyy-MM-dd")
+  const payload: Request.AddPromotionItem = {
+    type: params.type,
+    category: params.category,
+    offer_type: params.offer_type,
+    show: params.show,
+    start_date: startDate,
+    end_date: endDate,
+    allow_same_ip: params.allow_same_ip,
+    auto_payout: params.auto_payout,
+    audit_rate: parseFloat(params.audit_rate as any as string),
+    info: params.info,
+    block_label_ids: params.block_label_ids,
+    member_levels: params.member_levels,
+    reward: params.reward
+  }
+  payload.reward = params.reward.map((e) => {
+    const rewardObj: Request.PromotionRewardItem = {
+      currency: e.currency,
+      amount: parseFloat(e.amount as any as string),
+      condition: parseFloat(e.condition as any as string),
+      type: params.rewardType as PROMOTION_REWARD_TYPE.Enums
+    }
+    if (e.limit !== "") {
+      rewardObj.limit = parseFloat(e.limit as any as string)
+    }
+    return rewardObj
+  })
+  return post(`promotions`, payload, { name: "AddPromotionItem" })
 }
 
 export const getPromotionReviewList = async (params: Request.GetPromotionList) => {

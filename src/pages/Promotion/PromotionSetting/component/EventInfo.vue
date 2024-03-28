@@ -524,7 +524,8 @@
         currency: newValue.currency,
         amount: parseFloat(newValue.amount),
         type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
-        condition: 0
+        condition: 0,
+        limit: ""
       }
       form.value.reward[0] = rewardItem
     },

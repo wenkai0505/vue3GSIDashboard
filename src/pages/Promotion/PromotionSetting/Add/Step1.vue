@@ -60,25 +60,7 @@
       return
     }
     if (form.value.type === EVENT_TYPE.Enums.RegisterBonus) {
-      // call add api
-      const startDate = format(new Date(form.value.start_date), "yyyy-MM-dd")
-      const endDate = format(new Date(form.value.end_date), "yyyy-MM-dd")
-      const payload: Request.AddPromotionItem = {
-        type: form.value.type,
-        category: form.value.category,
-        offer_type: form.value.offer_type,
-        show: form.value.show,
-        start_date: startDate,
-        end_date: endDate,
-        allow_same_ip: form.value.allow_same_ip,
-        auto_payout: form.value.auto_payout,
-        audit_rate: parseFloat(form.value.audit_rate as any as string),
-        info: form.value.info,
-        block_label_ids: form.value.block_label_ids,
-        member_levels: form.value.member_levels,
-        reward: form.value.reward
-      }
-      const { code, msg } = await AddPromotionItem(payload)
+      const { code, msg } = await AddPromotionItem(form.value)
       if (code !== 0) {
         $q.notify({
           type: "negative",
