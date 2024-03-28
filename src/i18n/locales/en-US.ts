@@ -146,6 +146,7 @@ export default {
     "edit_withdrawal_method": "Edited withdrawal method",
     "sure_to_delete_withdrawal_method": "Are you sure you want to delete this withdrawal method",
     "sure_to_delete_member_level": "Are you sure you want to delete this membership level",
+    "sure_to_delete_payment_gateway": "Are you sure you want to delete this payment gateway",
     "template": "Template",
     "agent_information": "Agent information",
     "allow_skip": "Can skip a level",

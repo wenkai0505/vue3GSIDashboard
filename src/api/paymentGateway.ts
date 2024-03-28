@@ -1,17 +1,16 @@
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { get, put, post } from "@/utils/request"
+import { get, put, post, deleteData } from "@/utils/request"
 import { SERVICE_TYPE } from "@/utils/constants"
 import { useEnv } from "@/hook/useEnv"
 
-const { isAdminMode, isGeneralAgentMode } = useEnv()
+const { isAdminMode, isGeneralAgentMode, isAgentMode } = useEnv()
 
 export const getGatewayList = async (params: Request.GetGatewayList) => {
   const payload: Request.GetGatewayList = {
     name: params.name,
     type: params.type,
     currency: params.currency,
-    enable: params.enable,
     offset: params.offset,
     size: params.size
   }
@@ -31,49 +30,58 @@ export const getGatewayList = async (params: Request.GetGatewayList) => {
 
   if (isAdminMode) {
     payload.master_id = params.adminAgentAccount
+    payload.enable = params.enable
   }
   if (isGeneralAgentMode) {
     payload.agent_id = params.agentAccount
+    payload.enable = params.enable
   }
-  return get<Response.BaseList<Response.GetGatewayList>>("payment/gateway/list", payload)
+  if (isAgentMode) {
+    payload.display = params.enable
+  }
+  return get<Response.BaseList<Response.GetGatewayList>>("payment/gateway/list", payload, { name: "getGatewayList" })
 }
 
 export const getGatewayDetail = async (params: Request.GetGatewayDetail) => {
-  return get<Response.GatewatItemDetail>(`payment/gateway/${params.id}`, null)
+  return get<Response.GatewatItemDetail>(`payment/gateway/${params.id}`, null, { name: "getGatewayDetail" })
 }
 
 export const setGatewayInfo = async (params: Request.SetGatewayInfo) => {
-  return put(`payment/gateway/${params.id}/edit`, params)
+  return put(`payment/gateway/${params.id}/edit`, params, { name: "setGatewayInfo" })
 }
 
 export const setGatewayMasterIds = async (params: Request.SetGatewayMasterIds) => {
-  return put(`payment/gateway/${params.id}/master/edit`, params)
+  return put(`payment/gateway/${params.id}/master/edit`, params, { name: "setGatewayMasterIds" })
 }
 
 export const setGatewayAgentIds = async (params: Request.SetGatewayMasterIds) => {
-  return put(`payment/gateway/${params.id}/agent/edit`, params)
+  return put(`payment/gateway/${params.id}/agent/edit`, params, { name: "setGatewayAgentIds" })
 }
 
 export const uploadPaymentImage = async (params: Request.UploadPaymentImage) => {
-  return post<Response.PaymentImage>("payment/upload/image", params, { useFormData: true })
+  return post<Response.PaymentImage>("payment/upload/image", params, { useFormData: true, name: "uploadPaymentImage" })
 }
 
 export const addGatewayItem = async (params: Request.GatewayItemDetail) => {
-  return post("payment/gateway", params)
+  return post("payment/gateway", params, { name: "addGatewayItem" })
 }
 
 export const setAgentGatewayInfo = async (params: Request.SetAgentGatewayInfo) => {
-  return put(`payment/gateway/${params.id}/edit`, params)
+  return put(`payment/gateway/${params.id}/edit`, params, { name: "setAgentGatewayInfo" })
 }
 
 export const setGatewayConfig = async (params: Request.GatewayConfig) => {
-  return put(`payment/gateway/${params.id}/edit/config`, params)
+  return put(`payment/gateway/${params.id}/edit/config`, params, { name: "setGatewayConfig" })
 }
 
 export const setGatewayBank = async (params: Request.GatewayBankInfo) => {
-  return put(`payment/gateway/${params.id}/edit/bank`, params)
+  return put(`payment/gateway/${params.id}/edit/bank`, params, { name: "setGatewayBank" })
 }
 
 export const getPaymentImage = async (id: number) => {
   return get(`payment/image/${id}`, null, { name: "getPaymentImage", responseType: "blob" })
+}
+
+export const deletePaymentGateway = async (id: number) => {
+  return deleteData(`payment/gateway/${id}`, null, { name: "deletePaymentGateway" })
 }

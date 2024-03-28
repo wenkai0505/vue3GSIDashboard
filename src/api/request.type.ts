@@ -512,13 +512,13 @@ export type GetGatewayList = BaseRequest & {
   id?: number
   name: string
   type: number
-  enable: boolean
   currency: number
+  enable?: boolean
+  display?: boolean
   deposit?: boolean
   withdraw?: boolean
   master_id?: number
   agent_id?: number
-  // select
   service?: number
   adminAgentAccount?: number
   agentAccount?: number

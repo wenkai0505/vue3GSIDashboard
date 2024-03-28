@@ -11,8 +11,9 @@
         <CashFlowTableAgent
           v-if="isAgentMode"
           :tableData="tableData"
+          :catchQueryForm="catchQueryForm"
           @update:gateway-statue="updateAgentGatewayStatus"
-          @open-dialog="onDialogOpen"
+          @re-search="onSubmit"
         />
         <CashFlowTableAdminMaster
           v-else

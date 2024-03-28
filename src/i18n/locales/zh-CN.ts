@@ -146,6 +146,7 @@ export default {
     "edit_withdrawal_method": "编辑取款方式",
     "sure_to_delete_withdrawal_method": "确定删除此取款方式吗",
     "sure_to_delete_member_level": "确定删除此会员层级吗",
+    "sure_to_delete_payment_gateway": "确定删除此支付方式吗",
     "template": "版型",
     "agent_information": "代理资讯",
     "allow_skip": "可跳级",
