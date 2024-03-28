@@ -15,6 +15,7 @@ import * as fakeData from "@/api/fakeData/member"
 import { ERROR_CODE } from "@/utils/constants"
 import { get, post, put, deleteData } from "@/utils/request"
 import { format } from "date-fns"
+import { useCommon } from "@/hook/useCommon"
 
 export const getMemberList = (params: Request.GetMemberList) => {
   const payload = {
@@ -655,6 +656,27 @@ export const MemberQuotaWithdraw = (params: quotaDeposit) =>
     name: "memberQuotaWithdraw",
     needToken: true
   })
+export type GetPromotionList = {
+  currency: number
+}
+export const getPromotionList = async (params: GetPromotionList) => {
+  const payload = {
+    currency_id: params.currency
+  }
+  return get<Response.BaseList<Response.GetPromotionList>>("promotions/list", payload, { name: "getPromotionList" })
+}
+export type GetPromotionDetail = {
+  id: number
+}
+export const getPromotionDetail = async (params: GetPromotionDetail) => {
+  return get<Response.GetPromotionList & { audit_rate: number }>(
+    `/promotions/${params.id}`,
+    {},
+    {
+      name: "getPromotionDetail"
+    }
+  )
+}
 //會員額度調整 end
 
 //會員標籤管理

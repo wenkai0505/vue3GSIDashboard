@@ -355,17 +355,17 @@
         </div>
 
         <!--活動-->
-        <!-- <div class="col-12">
+        <div class="col-12" v-if="dialogData.add.type === 'deposit'">
           <q-select
-            v-model="dialogData.add.promotion"
-            :options="promotionDropdownList"
-            dense
+            v-model="dialogData.add.promotion_id"
+            :options="dropdownData.promotions"
+            :label="`${$t('common.matching_offer')}`"
             emit-value
-            :label="`* ${$t('common.matching_offer')}`"
             map-options
             outlined
+            @update:model-value="getPromotionInfo()"
           />
-        </div>-->
+        </div>
         <!-- 備註 -->
         <div class="col-12">
           <q-input
@@ -375,6 +375,37 @@
             outlined
             :label="`${$t('table_header.remark')}`"
           />
+        </div>
+        <div class="col-12 q-mb-sm">
+          <q-card-section style="padding: 0">
+            <q-separator />
+          </q-card-section>
+          <div class="q-pb-md q-pt-md">{{ $t("btn.modify_detail") }}</div>
+
+          <q-table
+            square
+            hide-pagination
+            :rows="dialogModifyData"
+            :columns="dialogModifyColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="deposit_project" :props="props"> {{ props.row.deposit_project }} </q-td>
+                <q-td key="deposits" :props="props"> {{ props.row.deposits }} </q-td>
+                <q-td key="audit_multiple" :props="props"> {{ props.row.audit_multiple }} </q-td>
+                <q-td key="audit" :props="props"> {{ props.row.audit }} </q-td>
+              </q-tr>
+            </template>
+            <template #bottom-row="props">
+              <q-tr :props="props">
+                <q-td v-for="col in dialogModifyColumn" :key="col.name">
+                  {{ isTotalColumn(col.name) ? sumTotal(col.name) : $t("common.total") }}
+                </q-td>
+              </q-tr>
+            </template>
+          </q-table>
         </div>
       </div>
     </template>
@@ -400,11 +431,13 @@
     MemberQuotaDeposit,
     MemberQuotaWithdraw,
     getMemberDetail,
-    getMemberTagList
+    getMemberTagList,
+    getPromotionList,
+    getPromotionDetail
   } from "@/api/member"
 
   import { getCurrencyList } from "@/api/common"
-  import { getPromotionList } from "@/api/promotion"
+  //import { getPromotionList } from "@/api/promotion"
   import type { GetMemberQuota } from "@/api/request.type"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -612,21 +645,8 @@
   }>({
     currencyList: [],
     modifyReason: [],
-    promotions: []
+    promotions: [{ label: "", value: 0 }]
   })
-
-  /* const { search: searchPromotionList, tableData: promotionList } = useSearch(getPromotionList)
-  const promotionDropdownList = computed(() => {
-    return promotionList.value.map((e: generalPromotionListItem) => {
-      const languageKey = languageStore.currentLanguageOption.i18nKey as i18nKeys
-      const value = e.id
-      const label = e.event_info[languageKey].event_name
-      return {
-        value,
-        label
-      }
-    })
-  })*/
 
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
@@ -687,7 +707,7 @@
     dialogData.add.currency_id = 2
     dialogData.add.reason_id = 1
     dialogData.add.amount = 0
-    dialogData.add.promotion_id = 1
+    dialogData.add.promotion_id = 0
     dialogData.add.remark = ""
     dialogMemberData[0].id = 0
     openAddDialog()
@@ -864,8 +884,45 @@
     }
     const res = await getMemberQuotaBalance(sendData)
     balance.value = res.code === 0 ? res.data.balance : 0
+    getPromotion(currency)
   }
 
+  //取得活動列表
+  const getPromotion = async (currency: number) => {
+    const sendData = {
+      currency: currency
+      /*enable:true,
+      start: "2024-01-01",
+      end: format(new Date(), "yyyy-MM-dd")*/
+    }
+    const { data } = await getPromotionList(sendData)
+
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+    dropdownData.promotions.length = 0
+    dropdownData.promotions.push({ label: "", value: 0 })
+    data.list.forEach((item) => {
+      const newItem = {
+        label: item.title[languageStore.currentLanguage.toLowerCase()],
+        value: item.id
+      }
+      dropdownData.promotions.push(newItem)
+    })
+  }
+
+  //取得活動的稽核倍數
+  const audit_rate = ref(0)
+  const getPromotionInfo = async () => {
+    const sendData = {
+      id: dialogData.add.promotion_id
+    }
+    const { data } = await getPromotionDetail(sendData)
+    audit_rate.value = data.audit_rate
+    console.log(audit_rate.value)
+  }
+
+  const totalCalculation = () => {}
   //取得該會員的詳細
   const memberData = reactive({ id: 0, member_level: 0, enable: 0, labels: [] })
   interface Tag {
@@ -886,7 +943,8 @@
     dialogMemberData[0].id = memberData.id
     dialogMemberData[0].member_level = memberData.member_level
     dialogMemberData[0].enable = memberData.enable
-    const memberTagIds = memberData.labels as number[]
+    const memberTagIds = memberData.labels ? (memberData.labels as number[]) : []
+
     //會員標籤
     memberFilterTag = memberTag.filter((tag) => memberTagIds.includes(tag.id))
     dialogMemberData[0].member_tag = memberFilterTag
