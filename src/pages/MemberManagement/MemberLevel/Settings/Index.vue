@@ -854,7 +854,7 @@
 
   function getDynamicLangValue(data: Response.MemberLevelLangTitle): string {
     if (!data) return ""
-    const nowLang = languageStore.currentLanguage as LANGUAGE_TYPE.Enums
+    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
     if (nowLang in data) {
       return data[nowLang]
     } else {

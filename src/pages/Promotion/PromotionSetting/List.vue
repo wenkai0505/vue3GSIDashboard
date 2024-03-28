@@ -209,7 +209,7 @@
 
   function getDynamicLangValue(data: Response.PromotionLangTitle): string {
     if (!data) return ""
-    const nowLang = languageStore.currentLanguage as LANGUAGE_TYPE.Enums
+    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
     if (nowLang in data) {
       return data[nowLang]
     } else {
