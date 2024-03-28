@@ -25,10 +25,6 @@ export const getPromotionList = async (params: Request.GetPromotionList) => {
   return get<Response.BaseList<Response.GetPromotionList>>("promotions/list", payload, { name: "getPromotionList" })
 }
 
-export const getPromotions = async () => {
-  return get<Response.BaseList<Response.GetPromotionList>>("promotions/list", null, { name: "getPromotions" })
-}
-
 export const getPromotionDetail = async (id: number) => {
   return get<Response.GetPromotionDetail>(`promotions/${id}`, null, { name: "getPromotionDetail" })
 }
@@ -43,6 +39,10 @@ export const updatePromotionItem = async (params: Request.UpdatePromotionItem) =
 
 export const deletePromotionItem = async (id: number) => {
   return deleteData(`promotions/${id}`, null, { name: "deletePromotionItem" })
+}
+
+export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
+  return post(`promotions`, params, { name: "AddPromotionItem" })
 }
 
 export const getPromotionReviewList = async (params: Request.GetPromotionList) => {

@@ -6,7 +6,8 @@ import {
   LANGUAGE_TYPE,
   CURRENCY_TYPE,
   PROMO_TIME,
-  CATEGORY_TYPE
+  CATEGORY_TYPE,
+  PROMOTION_REWARD_TYPE
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -646,9 +647,9 @@ export type PromotionInfo = {
 export type PromotionRewardItem = {
   currency: string
   condition: number
-  type: number
+  type: PROMOTION_REWARD_TYPE.Enums
   amount: number
-  limit: number
+  limit?: number
 }
 
 export type AddPromotionItem = {

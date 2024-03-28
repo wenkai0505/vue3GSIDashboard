@@ -19,11 +19,11 @@ export const usePromotionStore = defineStore("promotionStore", {
       this.promotionItem = {
         type: EVENT_TYPE.Enums.DepositBonus,
         category: CATEGORY_TYPE.Enums.NewMember,
-        offer_type: PROMO_TIME.Enums.EveryTime,
+        offer_type: PROMO_TIME.Enums.Once,
         show: false,
         start_date: "",
         end_date: "",
-        allow_same_ip: false,
+        allow_same_ip: true,
         auto_payout: false,
         audit_rate: 0,
         info: [

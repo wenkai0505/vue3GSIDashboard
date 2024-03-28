@@ -14,7 +14,8 @@ import {
   SITE_MESSAGE_TYPE,
   LANGUAGE_TYPE,
   CATEGORY_TYPE,
-  PROMO_TIME
+  PROMO_TIME,
+  PROMOTION_REWARD_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -1129,7 +1130,7 @@ export type PromotionRewardItem = {
   promotions_id: number
   currency_id: number
   condition: string
-  type: number
+  type: PROMOTION_REWARD_TYPE.Enums
   amount: string
   limit: string
 }

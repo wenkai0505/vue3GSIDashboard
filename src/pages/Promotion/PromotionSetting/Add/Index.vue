@@ -23,7 +23,7 @@
           <Step4Comp />
         </template>
         <template #step5>
-          <Step5Comp />
+          <DoneComp :success-func="SuccessFunc" :show-prev="false" />
         </template>
       </StepperComp>
       <StepperComp
@@ -35,7 +35,7 @@
           <Step1Comp />
         </template>
         <template #step2>
-          <Step5Comp />
+          <DoneComp :success-func="SuccessFunc" :show-prev="false" />
         </template>
       </StepperComp>
     </q-card-section>
@@ -43,7 +43,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { onMounted } from "vue"
+  import { useRouter } from "vue-router"
   import { usePromotionStore } from "@/stores"
   import { EVENT_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
@@ -52,9 +52,9 @@
   import Step2Comp from "./Step2.vue"
   import Step3Comp from "./Step3.vue"
   import Step4Comp from "./Step4.vue"
-  import Step5Comp from "./Step5.vue"
   import DoneComp from "@/components/stepper/Done.vue"
 
+  const router = useRouter()
   const store = usePromotionStore()
 
   // computed 區分event type
@@ -75,9 +75,13 @@
     "step_tip.set_amount_setting",
     "step_tip.added_successfully"
   ]
-  const stepTipsI18nKeyCustomizeBonus = ["step_tip.set_add_promotion", "step_tip.added_successfully"]
+  const stepTipsI18nKeyCustomizeBonus = ["step_tip.set_promotion_info", "step_tip.added_successfully"]
 
-  onMounted(() => {})
+  function SuccessFunc() {
+    router.push({
+      name: "PromotionSettingList"
+    })
+  }
 </script>
 
 <style lang="scss" scoped>

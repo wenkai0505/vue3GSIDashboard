@@ -136,7 +136,7 @@
           />
         </div>
         <!-- 前端顯示 - 存款優惠 -->
-        <div v-if="form.type === EVENT_TYPE.Enums.DepositBonus" class="col-2">
+        <div class="col-2">
           <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
           <q-btn-toggle
             v-model="form.show"
@@ -147,6 +147,18 @@
               { label: $t('edit_form.show'), value: true },
               { label: $t('edit_form.do_not_show'), value: false }
             ]"
+          />
+        </div>
+        <!-- 同IP重複派發 -->
+        <div v-if="form.type === EVENT_TYPE.Enums.RegisterBonus" class="col-2">
+          <div class="q-pb-xs">{{ $t("edit_form.allow_same_ip") }}</div>
+          <q-toggle
+            v-model="form.allow_same_ip"
+            color="green"
+            :label="$t('edit_form.prohibit')"
+            :true-value="false"
+            :false-value="true"
+            size="xl"
           />
         </div>
       </div>
@@ -178,8 +190,38 @@
             rounded
           />
         </div>
-        <!-- 前端顯示 - 自訂優惠 -->
-        <div v-if="form.type === EVENT_TYPE.Enums.RegisterBonus" class="col-2">
+        <!-- 派發金額 -->
+        <div v-if="form.type === EVENT_TYPE.Enums.RegisterBonus" class="col-4">
+          <div class="q-pb-xs">{{ $t("edit_form.distribution_amount") }}</div>
+          <div class="row q-gutter-sm">
+            <div class="col-5">
+              <q-select
+                v-model="reward.currency"
+                :options="currencyDropdown.list"
+                class="edit-input"
+                borderless
+                dense
+                emit-value
+                map-options
+                standout="bg-white text-black"
+                rounded
+              />
+            </div>
+            <div class="col-6">
+              <q-number
+                v-model="reward.amount"
+                :options="{ min: 0, precision: '0' }"
+                dense
+                square
+                borderless
+                class="edit-input"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- TODO:自訂 前端顯示 - 自訂優惠 -->
+        <!-- <div v-if="form.type === EVENT_TYPE.Enums.RegisterBonus" class="col-2">
           <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
           <q-btn-toggle
             v-model="form.show"
@@ -191,7 +233,7 @@
               { label: $t('edit_form.do_not_show'), value: false }
             ]"
           />
-        </div>
+        </div> -->
         <!-- 派發方式 -->
         <div class="col-2">
           <div>{{ $t("query_params.distribution_type") }}</div>
@@ -222,7 +264,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed, Ref, useSlots, watch, onMounted } from "vue"
+  import { reactive, ref, computed, useSlots, watch, onMounted, watchEffect } from "vue"
   import { usePromotionStore } from "@/stores"
   import { storeToRefs } from "pinia"
   import { useLanguageStore } from "src/stores/languageStore"
@@ -233,9 +275,17 @@
   import { useDecimal } from "@/hook/useDecimal"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
-  import { getPromotions, getPromotionDetail } from "@/api/promotion"
+  import { getPromotionList, getPromotionDetail } from "@/api/promotion"
+  import { getCurrencyList } from "@/api/common"
   import { genEnumToDropdown } from "@/stores/queryStore"
-  import { EVENT_TYPE, PROMO_TIME, LANGUAGE_TYPE, CATEGORY_TYPE, CURRENCY_TYPE } from "@/utils/constants"
+  import {
+    EVENT_TYPE,
+    PROMO_TIME,
+    LANGUAGE_TYPE,
+    CATEGORY_TYPE,
+    CURRENCY_TYPE,
+    PROMOTION_REWARD_TYPE
+  } from "@/utils/constants"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
@@ -248,9 +298,17 @@
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
   // 沿用設定
-  const inheritEventId = ref(1)
+  const inheritEventId = ref(0)
   const promotionList = ref<Response.GetPromotionList>([])
   const promotionDropdownList = computed(() => {
+    if (promotionList.value.length === 0) {
+      return [
+        {
+          value: 0,
+          label: ""
+        }
+      ]
+    }
     return promotionList.value.map((e) => {
       const value = e.id
       const label = getDynamicLangValue(e.title)
@@ -304,7 +362,7 @@
   }
   function getDynamicLangValue(data: Response.PromotionLangTitle): string {
     if (!data) return ""
-    const nowLang = languageStore.currentLanguage as LANGUAGE_TYPE.Enums
+    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
     if (nowLang in data) {
       return data[nowLang]
     } else {
@@ -365,7 +423,6 @@
   }
   const deleteImage = (item: Request.PromotionInfo) => {
     item.image = ""
-    console.log("form", form.value)
   }
   // 編輯器
   const handelEditor = (value: string, item: Request.PromotionInfo) => {
@@ -431,6 +488,33 @@
   function subStep() {
     form.value.audit_rate = preciseSubtract(form.value.audit_rate, auditMultipleStep)
   }
+  // 派發金額
+  const reward = reactive<{
+    currency: string
+    amount: string
+  }>({ currency: "", amount: "0" })
+  const currencyDropdown = reactive<{
+    list: {
+      label: string
+      value: string
+    }[]
+  }>({
+    list: []
+  })
+
+  async function getCurrencyDropdown() {
+    const { data } = await getCurrencyList()
+    if (!data || !Object.keys(data).length) {
+      currencyDropdown.list.length = 0
+      return
+    }
+    Object.keys(data).forEach((key) => {
+      currencyDropdown.list.push({
+        label: t(CURRENCY_TYPE.I18nKeys[data[key] as keyof typeof CURRENCY_TYPE.I18nKeys] ?? key),
+        value: key
+      })
+    })
+  }
 
   watch(form, (newValue) => {
     formatDateTimeSelector(newValue)
@@ -439,14 +523,40 @@
     form.value.start_date = newValue.from || ""
     form.value.end_date = newValue.to || ""
   })
-  onMounted(async () => {
-    formatDateTimeSelector(form.value)
-    const { code, data } = await getPromotions()
+  watch(
+    reward,
+    (newValue) => {
+      const rewardItem: Request.PromotionRewardItem = {
+        currency: newValue.currency,
+        amount: parseFloat(newValue.amount),
+        type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
+        condition: 0
+      }
+      form.value.reward[0] = rewardItem
+    },
+    { deep: true }
+  )
+  watchEffect(async () => {
+    // 沿用設定
+    const payload = {
+      type: form.value.type
+    }
+    const { code, data } = await getPromotionList(payload)
     if (code === 0) {
       promotionList.value = [...data.list]
       if (data.list.length > 0) {
         inheritEventId.value = data.list[0].id
+      } else {
+        inheritEventId.value = 0
       }
+    }
+  })
+  onMounted(async () => {
+    formatDateTimeSelector(form.value)
+    getCurrencyDropdown()
+    if (form.value.reward.length > 0) {
+      reward.currency = form.value.reward[0].currency
+      reward.amount = `${form.value.reward[0].amount}`
     }
   })
 </script>
