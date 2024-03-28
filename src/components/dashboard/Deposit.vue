@@ -25,8 +25,8 @@
         <template #body="props">
           <q-tr>
             <!-- 站點 -->
-            <q-td key="siteName" :props="props">
-              {{ props.row.siteName }}
+            <q-td key="agent_title" :props="props">
+              {{ props.row.agent_title }}
             </q-td>
 
             <!-- 存款 -->
@@ -35,10 +35,15 @@
             </q-td>
 
             <!-- 淨出入 -->
-            <q-td key="winlose" :props="props">
-              {{ moneyFormat(props.row.winlose) }}
+            <q-td key="profit" :props="props">
+              {{ moneyFormat(props.row.profit) }}
             </q-td>
           </q-tr>
+        </template>
+
+        <!-- 查無資料 -->
+        <template #no-data>
+          <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
         </template>
       </q-table>
     </q-card-section>
@@ -51,14 +56,11 @@
   import { useI18n } from "vue-i18n"
   import { useRouter } from "vue-router"
   import { useCommon } from "@/hook/useCommon"
+  import * as Response from "@/api/response.type"
 
   interface IDatas {
     label: string
-    list: {
-      siteName: string
-      deposit: number
-      winlose: number
-    }[]
+    list: Response.CashRankItem[]
   }
 
   const { moneyFormat } = useCommon()
@@ -79,9 +81,9 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "siteName",
+      name: "agent_title",
       label: t("table_header.site"),
-      field: "siteName",
+      field: "agent_title",
       sortable: false,
       align: "center"
     },
@@ -93,9 +95,9 @@
       align: "center"
     },
     {
-      name: "winlose",
+      name: "profit",
       label: t("table_header.net_deposit"),
-      field: "winlose",
+      field: "profit",
       sortable: false,
       align: "center"
     }

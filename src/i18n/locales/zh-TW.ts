@@ -1004,16 +1004,16 @@ export default {
     "customize_bonus": "自訂優惠",
     "rescue_bonus": "救援金"
   },
+  "category_type": {
+    "new_member": "新人優惠",
+    "mixed_offers": "綜合優惠"
+  },
   "distribution_type": {
     "auto_distribution": "自動派發",
     "manual_distribution": "人工派發",
     "distributed": "已派發",
     "not_distributed": "未派發",
     "rejected": "已拒絕"
-  },
-  "front_end_reward_type": {
-    "deposit_reward": "儲值獎勵",
-    "customize_reward": "自訂獎勵"
   },
   "promo_time": {
     "promo_time_title": "優惠次數",
@@ -1294,5 +1294,10 @@ export default {
   },
   "product": {
     "cq9": "CQ9"
+  },
+  "chart_header": {
+    "total_betting": "總投注",
+    "total_winloss": "盈虧",
+    "total_trend": "走勢"
   }
 };

@@ -25,25 +25,30 @@
         <template #body="props">
           <q-tr>
             <!-- 站點 -->
-            <q-td key="siteName" :props="props">
-              {{ props.row.siteName }}
+            <q-td key="agent_title" :props="props">
+              {{ props.row.agent_title }}
             </q-td>
 
             <!-- 瀏覽數 -->
-            <q-td key="viewer" :props="props">
-              {{ moneyFormat(props.row.viewer) }}
+            <q-td key="view_count" :props="props">
+              {{ moneyFormat(props.row.view_count) }}
             </q-td>
 
             <!-- 登入數 -->
-            <q-td key="login" :props="props">
-              {{ moneyFormat(props.row.login) }}
+            <q-td key="login_count" :props="props">
+              {{ moneyFormat(props.row.login_count) }}
             </q-td>
 
             <!-- 下注人數 -->
-            <q-td key="betting" :props="props">
-              {{ moneyFormat(props.row.betting) }}
+            <q-td key="bet_count" :props="props">
+              {{ moneyFormat(props.row.bet_count) }}
             </q-td>
           </q-tr>
+        </template>
+
+        <!-- 查無資料 -->
+        <template #no-data>
+          <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
         </template>
       </q-table>
     </q-card-section>
@@ -56,15 +61,11 @@
   import { useI18n } from "vue-i18n"
   import { useRouter } from "vue-router"
   import { useCommon } from "@/hook/useCommon"
+  import * as Response from "@/api/response.type"
 
   interface IDatas {
     label: string
-    list: {
-      siteName: string
-      viewer: number
-      login: number
-      betting: number
-    }[]
+    list: Response.TrafficRankItem[]
   }
 
   const { moneyFormat } = useCommon()
@@ -85,30 +86,30 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "siteName",
+      name: "agent_title",
       label: t("table_header.site"),
-      field: "siteName",
+      field: "agent_title",
       sortable: false,
       align: "center"
     },
     {
-      name: "viewer",
+      name: "view_count",
       label: t("table_header.browse_quantity"),
-      field: "viewer",
+      field: "view_count",
       sortable: false,
       align: "center"
     },
     {
-      name: "login",
+      name: "login_count",
       label: t("table_header.login_quantity"),
-      field: "login",
+      field: "login_count",
       sortable: false,
       align: "center"
     },
     {
-      name: "betting",
+      name: "bet_count",
       label: t("table_header.bet_quantity"),
-      field: "betting",
+      field: "bet_count",
       sortable: false,
       align: "center"
     }
