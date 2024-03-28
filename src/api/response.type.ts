@@ -1172,7 +1172,7 @@ export type agencyManagementListItem = {
   unbind_2fa: boolean
   created_at: string
   user_id: number
-  currency_ids: []
+  currency_ids: number[]
   productTag: []
 }
 
