@@ -1004,16 +1004,16 @@ export default {
     "customize_bonus": "Customize Bonus",
     "rescue_bonus": "Rescue Bonus"
   },
+  "category_type": {
+    "new_member": "New Member",
+    "mixed_offers": "Mixed Offers"
+  },
   "distribution_type": {
     "auto_distribution": "Auto Distribution",
     "manual_distribution": "Manual Distribution",
     "distributed": "Distributed",
     "not_distributed": "Not Distributed",
     "rejected": "Rejected"
-  },
-  "front_end_reward_type": {
-    "deposit_reward": "Deposit Reward",
-    "customize_reward": "Customize Rreward"
   },
   "promo_time": {
     "promo_time_title": "Promo Times",
@@ -1294,5 +1294,10 @@ export default {
   },
   "product": {
     "cq9": "CQ9"
+  },
+  "chart_header": {
+    "total_betting": "total bet",
+    "total_winloss": "Profit and loss",
+    "total_trend": "trend"
   }
 };

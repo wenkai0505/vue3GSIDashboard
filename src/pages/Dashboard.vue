@@ -33,7 +33,7 @@
 
       <!-- 圖表 e-chart -->
       <q-card-section class="q-pa-md">
-        <div ref="chartRef" class="q-mt-md" :resizable="true" autoresize style="height: 450px"></div>
+        <div ref="chartRef" class="q-mt-md" :resizable="true" autoresize style="width: 100%; height: 450px"></div>
       </q-card-section>
     </q-card>
 
@@ -137,7 +137,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, computed, onMounted, onBeforeUnmount, watch, watchEffect } from "vue"
+  import { ref, reactive, computed, onMounted, onBeforeUnmount, watch, watchEffect, nextTick } from "vue"
   import * as echarts from "echarts/core"
   import { BarChart, LineChart } from "echarts/charts"
   import {
@@ -148,6 +148,7 @@
     LegendComponent
   } from "echarts/components"
   import { CanvasRenderer } from "echarts/renderers"
+  import { useI18n } from "vue-i18n"
 
   import Supplier from "@/components/dashboard/Supplier.vue"
   import Traffic from "@/components/dashboard/Traffic.vue"
@@ -163,12 +164,15 @@
   import { useRoute, useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
 
+  import * as Response from "@/api/response.type"
+
   const { moneyFormat } = useCommon()
+  const { t } = useI18n()
 
   enum ChartColumn {
-    Betting = "betting",
-    Winloss = "winloss",
-    Trend = "trend"
+    Betting = "總投注",
+    Winloss = "盈虧",
+    Trend = "走勢"
   }
 
   const { statisticsImg } = useImage()
@@ -228,9 +232,9 @@
       }
     },
     toolbox: {
-      show: true,
+      show: false,
       orient: "horizontal",
-      left: "center",
+      left: "right",
       top: "top",
       feature: {
         dataView: { show: false, readOnly: true },
@@ -255,13 +259,10 @@
       {
         id: ChartColumn.Betting,
         type: "value",
-        name: "總投注",
+        name: ChartColumn.Betting,
         nameTextStyle: {
           color: "#F32B57"
         },
-        min: 0,
-        max: 30000000,
-        interval: 5000000,
         axisLabel: {
           formatter: "$ {value}"
         }
@@ -269,13 +270,10 @@
       {
         id: ChartColumn.Winloss,
         type: "value",
-        name: "盈虧 %",
+        name: ChartColumn.Winloss,
         nameTextStyle: {
           color: "#17B039"
         },
-        min: 0,
-        max: 30,
-        interval: 5,
         axisLabel: {
           formatter: "{value} %"
         }
@@ -284,7 +282,7 @@
     series: [
       {
         id: ChartColumn.Betting,
-        name: "投注",
+        name: ChartColumn.Betting,
         type: "bar",
         barWidth: "16",
         itemStyle: {
@@ -300,7 +298,7 @@
       },
       {
         id: ChartColumn.Winloss,
-        name: "盈虧",
+        name: ChartColumn.Winloss,
         type: "bar",
         barWidth: "16",
         itemStyle: {
@@ -316,7 +314,7 @@
       },
       {
         id: ChartColumn.Trend,
-        name: "走勢",
+        name: ChartColumn.Trend,
         type: "line",
         yAxisIndex: 1,
         symbol: "emptyCircle",
@@ -370,6 +368,8 @@
   const store = useQueryStore()
 
   const statisticsCurrency = ref<number>(0)
+  const statisticsRangeList = ref<number[]>([7, 14, 30])
+  const statisticsRange = ref<number>(7)
   let dropdownData = reactive<{
     currencyList: {
       label: string
@@ -379,33 +379,95 @@
     currencyList: []
   })
 
+  const isLoading = ref(false)
   async function search() {
+    console.log(statisticsCurrency.value)
     if (!statisticsCurrency.value) {
       return
     }
+
+    isLoading.value = true
     const { code, data } = await getDashboard({
       currency_id: statisticsCurrency.value,
       range: 30
     })
+    isLoading.value = false
 
     if (code !== 0) {
       chartData.list.length = 0
       return
     }
 
-    console.log(data)
-    chartData.list = data.chart.map((item) => ({
-      date: item.date,
-      betting: parseInt(item.bet_amount),
-      winloss: parseInt(item.profit),
-      trend: parseInt(item.profit_rate)
-    }))
+    if (!Object.keys(data).length) {
+      return
+    }
 
-    resetChartOptions()
-    genDataToChartOptions()
-    chart && chart.setOption(chartOptions)
-    window.addEventListener("resize", resizeHandler)
+    Object.keys(data).forEach((key) => {
+      formatApiDatas({
+        statisticsKey: key,
+        data
+      })
+    })
   }
+
+  function formatApiDatas(options: { statisticsKey: string; data: Response.GetDashboard }) {
+    switch (options.statisticsKey) {
+      case "chart":
+        // echart 資料
+        chartData.list = options.data.chart.map((item) => ({
+          date: item.date,
+          betting: parseInt(item.bet_amount),
+          winloss: parseInt(item.profit),
+          trend: parseInt(item.profit_rate)
+        }))
+
+        resetChartOptions()
+        genDataToChartOptions()
+        chart && chart.setOption(chartOptions)
+        break
+      case "traffic_data":
+        // 今日流量
+        rankBoardData[STATISTICS.Enums.TodayViewer].quota =
+          options.data.traffic_data && options.data.traffic_data.length ? options.data.traffic_data[0].view_count : 0
+        rankBoardData[STATISTICS.Enums.TodayLogin].quota =
+          options.data.traffic_data && options.data.traffic_data.length ? options.data.traffic_data[0].login_count : 0
+        rankBoardData[STATISTICS.Enums.TodayBettingNumber].quota =
+          options.data.traffic_data && options.data.traffic_data.length ? options.data.traffic_data[0].bet_count : 0
+        break
+      case "cash_data":
+        // 今日存提款
+        rankBoardData[STATISTICS.Enums.TodayDeposit].quota =
+          options.data.cash_data && options.data.cash_data.length ? parseInt(options.data.cash_data[0].deposit) : 0
+        rankBoardData[STATISTICS.Enums.TodayWithdraw].quota =
+          options.data.cash_data && options.data.cash_data.length ? parseInt(options.data.cash_data[0].withdraw) : 0
+        break
+      case "product_data":
+        // 今日熱門供應商
+        rankTableData[RankEnum.Supplier].list = options.data.product_data
+        break
+      case "traffic_rank":
+        // 今日流量排行
+        rankTableData[RankEnum.Traffic].list = options.data.traffic_rank
+        break
+      case "cash_rank":
+        // 今日存款排行
+        rankTableData[RankEnum.Deposit].list = options.data.cash_rank
+        break
+      case "bet_rank":
+        // 今日投注排行
+        rankTableData[RankEnum.Betting].list = options.data.bet_rank
+        break
+      case "product_rank":
+        // 今日熱門產品
+        rankTableData[RankEnum.Product].list = options.data.product_rank
+        break
+      default:
+    }
+  }
+
+  watchEffect(() => {
+    window.addEventListener("resize", resizeHandler)
+  })
 
   watch(
     () => statisticsCurrency.value,
@@ -451,57 +513,6 @@
         statisticsCurrency.value = dropdownData.currencyList[0].value
       }
     }
-
-    // chartData.list = [
-    //   {
-    //     date: "2023-08-01",
-    //     betting: 13111111,
-    //     winloss: 7111111,
-    //     trend: 2
-    //   },
-    //   {
-    //     date: "2023-09-01",
-    //     betting: 16112095,
-    //     winloss: 8125499,
-    //     trend: 2.2
-    //   },
-    //   {
-    //     date: "2023-10-01",
-    //     betting: 14298572,
-    //     winloss: 6102957,
-    //     trend: 3.3
-    //   },
-    //   {
-    //     date: "2023-11-01",
-    //     betting: 20178511,
-    //     winloss: 11001258,
-    //     trend: 4.5
-    //   },
-    //   {
-    //     date: "2023-12-01",
-    //     betting: 20154829,
-    //     winloss: 11560982,
-    //     trend: 6.3
-    //   },
-    //   {
-    //     date: "2024-01-01",
-    //     betting: 23098127,
-    //     winloss: 13578923,
-    //     trend: 10.2
-    //   },
-    //   {
-    //     date: "2024-02-01",
-    //     betting: 25185029,
-    //     winloss: 16098247,
-    //     trend: 20.3
-    //   }
-    // ]
-
-    // resetChartOptions()
-    // genDataToChartOptions()
-    // chart.setOption(chartOptions)
-
-    // window.addEventListener("resize", resizeHandler)
   })
 
   onBeforeUnmount(() => {
@@ -512,9 +523,13 @@
   // 重置資料
   function resetChartOptions() {
     const currentXAxisIndex = chartOptions.xAxis.findIndex((xAxisItem) => xAxisItem.type === "category")
-    const currentSeriesBettingIndex = chartOptions.series.findIndex((seriesItem) => seriesItem.id === "betting")
-    const currentSeriesWinlossIndex = chartOptions.series.findIndex((seriesItem) => seriesItem.id === "winloss")
-    const currentSeriesTrendIndex = chartOptions.series.findIndex((seriesItem) => seriesItem.id === "trend")
+    const currentSeriesBettingIndex = chartOptions.series.findIndex(
+      (seriesItem) => seriesItem.id === ChartColumn.Betting
+    )
+    const currentSeriesWinlossIndex = chartOptions.series.findIndex(
+      (seriesItem) => seriesItem.id === ChartColumn.Winloss
+    )
+    const currentSeriesTrendIndex = chartOptions.series.findIndex((seriesItem) => seriesItem.id === ChartColumn.Trend)
 
     chartOptions.xAxis[currentXAxisIndex].data.length = 0
     chartOptions.series[currentSeriesBettingIndex].data.length = 0
@@ -525,9 +540,13 @@
   // 往echart塞入資料
   function genDataToChartOptions() {
     const currentXAxisIndex = chartOptions.xAxis.findIndex((xAxisItem) => xAxisItem.type === "category")
-    const currentSeriesBettingIndex = chartOptions.series.findIndex((seriesItem) => seriesItem.id === "betting")
-    const currentSeriesWinlossIndex = chartOptions.series.findIndex((seriesItem) => seriesItem.id === "winloss")
-    const currentSeriesTrendIndex = chartOptions.series.findIndex((seriesItem) => seriesItem.id === "trend")
+    const currentSeriesBettingIndex = chartOptions.series.findIndex(
+      (seriesItem) => seriesItem.id === ChartColumn.Betting
+    )
+    const currentSeriesWinlossIndex = chartOptions.series.findIndex(
+      (seriesItem) => seriesItem.id === ChartColumn.Winloss
+    )
+    const currentSeriesTrendIndex = chartOptions.series.findIndex((seriesItem) => seriesItem.id === ChartColumn.Trend)
 
     // 塞資料
     chartData.list.forEach((item) => {
@@ -573,311 +592,35 @@
     /** 今日存提款統計板 */
     TodayDepositWithdraw = "todayDepositWithdraw"
   }
-  const rankTableData = reactive({
+  const rankTableData = reactive<{
+    [key in typeof RankEnum as string]: {
+      label: string
+      list:
+        | Response.GetDashboard["traffic_rank"]
+        | Response.GetDashboard["cash_rank"]
+        | Response.GetDashboard["bet_rank"]
+        | Response.GetDashboard["product_rank"]
+    }
+  }>({
     [RankEnum.Traffic]: {
       label: "reward_type.today_traffic_ranking",
-      list: [
-        {
-          siteName: "澳門銀河娛樂城",
-          viewer: 98870,
-          login: 88870,
-          betting: 88870
-        },
-        {
-          siteName: "輝煌娛樂城",
-          viewer: 88870,
-          login: 78870,
-          betting: 78870
-        },
-        {
-          siteName: "亞博娛樂城",
-          viewer: 78870,
-          login: 68870,
-          betting: 68870
-        },
-        {
-          siteName: "米勒娛樂城",
-          viewer: 68870,
-          login: 58870,
-          betting: 58870
-        },
-        {
-          siteName: "新葡京娛樂城",
-          viewer: 58870,
-          login: 48870,
-          betting: 48870
-        },
-        {
-          siteName: "迪拜皇宮娛樂城",
-          viewer: 48870,
-          login: 38870,
-          betting: 38870
-        },
-        {
-          siteName: "九州娛樂城",
-          viewer: 38870,
-          login: 28870,
-          betting: 28870
-        },
-        {
-          siteName: "K8娛樂城",
-          viewer: 28870,
-          login: 18870,
-          betting: 18870
-        },
-        {
-          siteName: "必發娛樂城",
-          viewer: 18870,
-          login: 8870,
-          betting: 8870
-        },
-        {
-          siteName: "99彩票",
-          viewer: 9870,
-          login: 6870,
-          betting: 6870
-        }
-      ]
+      list: []
     },
     [RankEnum.Deposit]: {
       label: "reward_type.today_deposit_ranking",
-      list: [
-        {
-          siteName: "澳門銀河娛樂城",
-          deposit: 98870,
-          winlose: 88870
-        },
-        {
-          siteName: "輝煌娛樂城",
-          deposit: 88870,
-          winlose: 78870
-        },
-        {
-          siteName: "亞博娛樂城",
-          deposit: 78870,
-          winlose: 68870
-        },
-        {
-          siteName: "米勒娛樂城",
-          deposit: 68870,
-          winlose: 58870
-        },
-        {
-          siteName: "新葡京娛樂城",
-          deposit: 58870,
-          winlose: 48870
-        },
-        {
-          siteName: "迪拜皇宮娛樂城",
-          deposit: 48870,
-          winlose: 38870
-        },
-        {
-          siteName: "九州娛樂城",
-          deposit: 38870,
-          winlose: 28870
-        },
-        {
-          siteName: "K8娛樂城",
-          deposit: 28870,
-          winlose: 18870
-        },
-        {
-          siteName: "必發娛樂城",
-          deposit: 18870,
-          winlose: 8870
-        },
-        {
-          siteName: "99彩票",
-          deposit: 9870,
-          winlose: 6870
-        }
-      ]
+      list: []
     },
     [RankEnum.Betting]: {
       label: "reward_type.today_bet_ranking",
-      list: [
-        {
-          siteName: "澳門銀河娛樂城",
-          betting: 98870,
-          winlose: 88870
-        },
-        {
-          siteName: "輝煌娛樂城",
-          betting: 88870,
-          winlose: 78870
-        },
-        {
-          siteName: "亞博娛樂城",
-          betting: 78870,
-          winlose: 68870
-        },
-        {
-          siteName: "米勒娛樂城",
-          betting: 68870,
-          winlose: 58870
-        },
-        {
-          siteName: "新葡京娛樂城",
-          betting: 58870,
-          winlose: 48870
-        },
-        {
-          siteName: "迪拜皇宮娛樂城",
-          betting: 48870,
-          winlose: 38870
-        },
-        {
-          siteName: "九州娛樂城",
-          betting: 38870,
-          winlose: 28870
-        },
-        {
-          siteName: "K8娛樂城",
-          betting: 28870,
-          winlose: 18870
-        },
-        {
-          siteName: "必發娛樂城",
-          betting: 18870,
-          winlose: 8870
-        },
-        {
-          siteName: "99彩票",
-          betting: 9870,
-          winlose: 6870
-        }
-      ]
+      list: []
     },
     [RankEnum.Product]: {
       label: "reward_type.today_hot_product",
-      list: [
-        {
-          product: "WOW",
-          bettingCount: 98870,
-          validCount: 88870,
-          winlose: 88870
-        },
-        {
-          product: "AG",
-          bettingCount: 88870,
-          validCount: 78870,
-          winlose: 78870
-        },
-        {
-          product: "PT",
-          bettingCount: 78870,
-          validCount: 68870,
-          winlose: 68870
-        },
-        {
-          product: "PP",
-          bettingCount: 68870,
-          validCount: 58870,
-          winlose: 58870
-        },
-        {
-          product: "PG",
-          bettingCount: 58870,
-          validCount: 48870,
-          winlose: 48870
-        },
-        {
-          product: "BBIN",
-          bettingCount: 48870,
-          validCount: 38870,
-          winlose: 38870
-        },
-        {
-          product: "EVO",
-          bettingCount: 38870,
-          validCount: 28870,
-          winlose: 28870
-        },
-        {
-          product: "KY",
-          bettingCount: 28870,
-          validCount: 18870,
-          winlose: 18870
-        },
-        {
-          product: "LEG",
-          bettingCount: 18870,
-          validCount: 8870,
-          winlose: 8870
-        },
-        {
-          product: "BNG",
-          bettingCount: 9870,
-          validCount: 6870,
-          winlose: 6870
-        }
-      ]
+      list: []
     },
     [RankEnum.Supplier]: {
       label: "reward_type.today_hot_supplier",
-      list: [
-        {
-          supplier: "WOW",
-          bettingCount: 98870,
-          validCount: 88870,
-          winlose: 88870
-        },
-        {
-          supplier: "AG",
-          bettingCount: 88870,
-          validCount: 78870,
-          winlose: 78870
-        },
-        {
-          supplier: "PT",
-          bettingCount: 78870,
-          validCount: 68870,
-          winlose: 68870
-        },
-        {
-          supplier: "PP",
-          bettingCount: 68870,
-          validCount: 58870,
-          winlose: 58870
-        },
-        {
-          supplier: "PG",
-          bettingCount: 58870,
-          validCount: 48870,
-          winlose: 48870
-        },
-        {
-          supplier: "BBIN",
-          bettingCount: 48870,
-          validCount: 38870,
-          winlose: 38870
-        },
-        {
-          supplier: "EVO",
-          bettingCount: 38870,
-          validCount: 28870,
-          winlose: 28870
-        },
-        {
-          supplier: "KY",
-          bettingCount: 28870,
-          validCount: 18870,
-          winlose: 18870
-        },
-        {
-          supplier: "LEG",
-          bettingCount: 18870,
-          validCount: 8870,
-          winlose: 8870
-        },
-        {
-          supplier: "BNG",
-          bettingCount: 9870,
-          validCount: 6870,
-          winlose: 6870
-        }
-      ]
+      list: []
     }
   })
   const rankBoardData = reactive({
@@ -886,48 +629,48 @@
       icon: STATISTICS.Enums.TodayViewer,
       bgColor: "deep-purple-2",
       color: "deep-purple-6",
-      quota: 12123,
-      percentage: -2.5
+      quota: 0,
+      percentage: 0
     },
     [STATISTICS.Enums.TodayLogin]: {
       label: "statistics_label.today_login",
       icon: STATISTICS.Enums.TodayLogin,
       bgColor: "green-2",
       color: "green-8",
-      quota: 2123,
-      percentage: 112.5
+      quota: 0,
+      percentage: 0
     },
     [STATISTICS.Enums.TodayBettingNumber]: {
       label: "statistics_label.betting_number",
       icon: STATISTICS.Enums.TodayBettingNumber,
       bgColor: "orange-2",
       color: "deep-orange-7",
-      quota: 851123,
-      percentage: 112.5
+      quota: 0,
+      percentage: 0
     },
     [STATISTICS.Enums.TodayDeposit]: {
       label: "statistics_label.deposit",
       icon: STATISTICS.Enums.TodayDeposit,
       bgColor: "deep-purple-2",
       color: "deep-purple-6",
-      quota: 12123,
-      percentage: -2.5
+      quota: 0,
+      percentage: 0
     },
     [STATISTICS.Enums.TodayWithdraw]: {
       label: "statistics_label.withdraw",
       icon: STATISTICS.Enums.TodayWithdraw,
       bgColor: "green-2",
       color: "green-8",
-      quota: 2123,
-      percentage: 112.5
+      quota: 0,
+      percentage: 0
     },
     [STATISTICS.Enums.TodayWinlose]: {
       label: "statistics_label.winlose",
       icon: STATISTICS.Enums.TodayWinlose,
       bgColor: "orange-2",
       color: "deep-orange-7",
-      quota: 851213,
-      percentage: 112.5
+      quota: 0,
+      percentage: 0
     }
   })
 
@@ -949,3 +692,16 @@
     }
   }
 </script>
+<style lang="scss" scoped>
+  .chartNoData,
+  .chartLoading {
+    display: flex;
+    height: 450px;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: #999;
+    line-height: 1.5rem;
+    padding-bottom: 50px;
+  }
+</style>

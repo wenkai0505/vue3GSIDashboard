@@ -30,62 +30,193 @@ export const getPaymentTypeList = () =>
     name: "getPaymentTypeList"
   })
 
-// export const getDashboard = (params: Request.GetDashboard) =>
-//   get<Response.GetCurrencyList>("/dashboard", params, {
-//     name: "getDashboard"
-//   })
+export const getDashboard = (params: Request.GetDashboard) =>
+  get<Response.GetDashboard>("/dashboard", params, {
+    name: "getDashboard"
+  })
 
-export const getDashboard = (params: Request.GetDashboard) => ({
-  code: 0,
-  msg: "success",
-  data: {
-    chart: [
-      {
-        date: "2024-03-18",
-        bet_amount: "33",
-        profit: "22",
-        profit_rate: "66.66666667"
-      },
-      {
-        date: "2024-03-17",
-        bet_amount: "111111",
-        profit: "-11111",
-        profit_rate: "-9.99991"
-      },
-      {
-        date: "2024-03-15",
-        bet_amount: "333",
-        profit: "222",
-        profit_rate: "66.66666667"
-      }
-    ],
-    traffic_data: [
-      {
-        agent_id: 0,
-        agent_code: "",
-        agent_title: "",
-        view_count: 0,
-        login_count: 0,
-        bet_count: 6
-      }
-    ],
-    cash_data: [
-      {
-        agent_id: 0,
-        agent_code: "",
-        agent_title: "",
-        deposit: "0",
-        profit: "0"
-      }
-    ],
-    product_data: [
-      {
-        product_id: 2,
-        product_title: "",
-        player_count: 5,
-        valid_bet_amount: "33",
-        profit: "22"
-      }
-    ]
-  }
-})
+// 代理端 dashboard 假資料
+// export const getDashboard = (params: Request.GetDashboard) => ({
+//   code: 0,
+//   msg: "success",
+//   data: {
+//     chart: [
+//       {
+//         date: "2024-03-18",
+//         bet_amount: "33",
+//         profit: "22",
+//         profit_rate: "66.66666667"
+//       },
+//       {
+//         date: "2024-03-17",
+//         bet_amount: "111111",
+//         profit: "-11111",
+//         profit_rate: "-9.99991"
+//       },
+//       {
+//         date: "2024-03-15",
+//         bet_amount: "333",
+//         profit: "222",
+//         profit_rate: "66.66666667"
+//       }
+//     ],
+//     traffic_data: [
+//       {
+//         view_count: 99,
+//         login_count: 0,
+//         bet_count: 6
+//       }
+//     ],
+//     cash_data: [
+//       {
+//         deposit: "990",
+//         profit: "150"
+//       }
+//     ],
+//     product_data: []
+//   }
+// })
+
+// 總代端 dashboard 假資料
+// export const getDashboard = (params: Request.GetDashboard) => ({
+//   code: 0,
+//   msg: "success",
+//   data: {
+//     chart: [
+//       {
+//         date: "2024-03-18",
+//         bet_amount: "33",
+//         profit: "22",
+//         profit_rate: "66.66666667"
+//       },
+//       {
+//         date: "2024-03-17",
+//         bet_amount: "111111",
+//         profit: "-11111",
+//         profit_rate: "-9.99991"
+//       },
+//       {
+//         date: "2024-03-15",
+//         bet_amount: "333",
+//         profit: "222",
+//         profit_rate: "66.66666667"
+//       }
+//     ],
+//     traffic_rank: [
+//       {
+//         agent_id: 2,
+//         agent_code: "",
+//         agent_title: "test2",
+//         view_count: 2,
+//         login_count: 65,
+//         bet_count: 888
+//       },
+//       {
+//         agent_id: 2002,
+//         agent_code: "",
+//         agent_title: "test2002",
+//         view_count: 112,
+//         login_count: 52,
+//         bet_count: 78232
+//       },
+//       {
+//         agent_id: 2003,
+//         agent_code: "",
+//         agent_title: "test2003",
+//         view_count: 166,
+//         login_count: 754,
+//         bet_count: 123474
+//       },
+//       {
+//         agent_id: 2004,
+//         agent_code: "",
+//         agent_title: "test2004",
+//         view_count: 1823,
+//         login_count: 1231,
+//         bet_count: 971209
+//       },
+//       {
+//         agent_id: 2005,
+//         agent_code: "",
+//         agent_title: "test2005",
+//         view_count: 1225,
+//         login_count: 669,
+//         bet_count: 11098
+//       },
+//       {
+//         agent_id: 2006,
+//         agent_code: "",
+//         agent_title: "test2006",
+//         view_count: 19225,
+//         login_count: 12045,
+//         bet_count: 57782124
+//       },
+//       {
+//         agent_id: 2007,
+//         agent_code: "",
+//         agent_title: "test2007",
+//         view_count: 62098,
+//         login_count: 34712,
+//         bet_count: 102985
+//       },
+//       {
+//         agent_id: 2008,
+//         agent_code: "",
+//         agent_title: "test2008",
+//         view_count: 143231,
+//         login_count: 57190,
+//         bet_count: 2098732
+//       },
+//       {
+//         agent_id: 2009,
+//         agent_code: "",
+//         agent_title: "test2009",
+//         view_count: 59578,
+//         login_count: 20395,
+//         bet_count: 1209854
+//       },
+//       {
+//         agent_id: 2011,
+//         agent_code: "",
+//         agent_title: "test2011",
+//         view_count: 259871,
+//         login_count: 12098,
+//         bet_count: 3589011
+//       },
+//       {
+//         agent_id: 2012,
+//         agent_code: "",
+//         agent_title: "test2012",
+//         view_count: 5098112,
+//         login_count: 309812,
+//         bet_count: 509812094
+//       },
+//       {
+//         agent_id: 2013,
+//         agent_code: "",
+//         agent_title: "test2013",
+//         view_count: 559781,
+//         login_count: 89514,
+//         bet_count: 5982348
+//       }
+//     ],
+//     cash_rank: [
+//       {
+//         agent_id: 2002,
+//         agent_code: "",
+//         agent_title: "test2002",
+//         deposit: "1598092",
+//         profit: "498712"
+//       },
+//       {
+//         agent_id: 2013,
+//         agent_code: "",
+//         agent_title: "test2013",
+//         deposit: "509871",
+//         profit: "6591872"
+//       }
+//     ],
+//     bet_rank: [],
+//     product_rank: []
+//   }
+// })

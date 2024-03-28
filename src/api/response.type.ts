@@ -41,6 +41,76 @@ export type GetCurrencyList = {
   [key: string]: number
 }
 
+export type ChartItem = {
+  date: string
+  bet_amount: string
+  profit: string
+  profit_rate: string
+}
+
+export type TrafficDataItem = {
+  view_count: number
+  login_count: number
+  bet_count: number
+}
+
+export type TrafficRankItem = {
+  agent_id: number
+  agent_code: string
+  agent_title: string
+  view_count: number
+  login_count: number
+  bet_count: number
+}
+
+export type CashDataItem = {
+  deposit: string
+  profit: string
+}
+
+export type CashRankItem = {
+  agent_id: number
+  agent_code: string
+  agent_title: string
+  deposit: string
+  profit: string
+}
+
+export type BetRankItem = {
+  agent_id: number
+  agent_code: string
+  agent_title: string
+  valid_bet_amount: string
+  profit: string
+}
+
+export type ProductDataItem = {
+  product_id: number
+  product_title: string
+  player_count: number
+  valid_bet_amount: string
+  profit: string
+}
+
+export type ProductRankItem = {
+  product_id: number
+  product_title: string
+  bet_count: number
+  valid_bet_amount: string
+  profit: string
+}
+
+export type GetDashboard = {
+  chart: ChartItem[]
+  traffic_data: TrafficDataItem[]
+  cash_data: CashDataItem[]
+  product_data: ProductDataItem[]
+  traffic_rank: TrafficRankItem[]
+  cash_rank: CashRankItem[]
+  bet_rank: BetRankItem[]
+  product_rank: ProductRankItem[]
+}
+
 export type GetPaymentTypeList = {
   [key: string]: string
 }
