@@ -13,14 +13,14 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="bet_number" :props="props">
-                {{ props.row.bet_number }}
+              <q-td key="code" :props="props">
+                {{ props.row.code }}
               </q-td>
-              <q-td key="bet_date" :props="props">
-                {{ genTimeFormat(props.row.bet_date) }}
+              <q-td key="created_at" :props="props">
+                {{ genTimeFormat(props.row.created_at) }}
               </q-td>
-              <q-td key="settlement_date" :props="props">
-                {{ genTimeFormat(props.row.settlement_date) }}
+              <q-td key="settled_at" :props="props">
+                {{ genTimeFormat(props.row.settled_at) }}
               </q-td>
               <q-td key="status" :props="props">
                 {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status] || "common.unknow") }}
@@ -28,26 +28,26 @@
               <q-td key="currency" :props="props">
                 {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
               </q-td>
-              <q-td key="product" :props="props">
-                {{ props.row.product }}
+              <q-td key="provider_product_id" :props="props">
+                {{ props.row.provider_product_id }}
               </q-td>
-              <q-td key="game" :props="props">
-                {{ props.row.game }}
+              <q-td key="game_type" :props="props">
+                {{ props.row.game_type }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount) }}
+                {{ moneyFormat(props.row.bet_amount, 2) }}
               </q-td>
-              <q-td key="validate_bet" :props="props">
-                {{ moneyFormat(props.row.validate_bet) }}
+              <q-td key="valid_bet_amount" :props="props">
+                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
-              <q-td key="winlose" :props="props">
-                {{ moneyFormat(props.row.winlose) }}
+              <q-td key="profit" :props="props">
+                {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
-              <q-td key="winrate_count" :props="props">
-                {{ props.row.winrate_count }}
+              <q-td key="profit_rate" :props="props">
+                {{ moneyFormat(props.row.profit_rate, 2) }}
               </q-td>
-              <q-td key="event_amount" :props="props">
-                {{ props.row.event_amount }}
+              <q-td key="bonus" :props="props">
+                {{ moneyFormat(props.row.bonus, 2) }}
               </q-td>
               <!-- 明細 -->
               <q-td key="detail" :props="props">
@@ -65,7 +65,13 @@
 
           <!-- 本頁總計/搜尋結果總計 -->
           <template #bottom-row="props">
-            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+            <table-total-comp
+              v-if="tableData.length"
+              :columns="props.cols"
+              :table-data="tableData"
+              :total-data="tableTotal"
+              :sub-total-data="tableSubTotal"
+            />
           </template>
         </q-table>
       </template>
@@ -80,20 +86,19 @@
 </template>
 
 <script lang="ts" setup>
-  import { useRouter } from "vue-router"
   import { CustomQTableProps, QTableProps } from "quasar"
   import { reactive, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
 
-  import { getMemberBettingReport } from "@/api/member"
+  import { getMemberBetReportDetail } from "@/api/report"
   import type { GetMemberBettingReport } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { CURRENCY_TYPE, SETTLEMENT_TYPE } from "@/utils/constants"
+  import { useRoute, useRouter } from "vue-router"
   const { t } = useI18n()
-  const router = useRouter()
   const isLoading = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -107,34 +112,37 @@
     useDateType: true
   })
 
+  const route = useRoute()
+  const router = useRouter()
   const { moneyFormat } = useCommon()
-  const { search, tableData, totalSize, tableTotal } = useSearch(getMemberBettingReport)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMemberBetReportDetail)
 
   const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetMemberBettingReport) {
+    queryForm.member_id = route.params.id
     await search(queryForm)
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "bet_number",
+      name: "code",
       label: t("table_header.bet_number"),
-      field: "bet_number",
+      field: "code",
       sortable: false,
       align: "center"
     },
     {
-      name: "bet_date",
+      name: "created_at",
       label: t("table_header.bet_date"),
-      field: "bet_date",
+      field: "created_at",
       sortable: false,
       align: "center"
     },
     {
-      name: "settlement_date",
+      name: "settled_at",
       label: t("table_header.settlement_date"),
-      field: "settlement_date",
+      field: "settled_at",
       sortable: false,
       align: "center"
     },
@@ -153,16 +161,16 @@
       align: "center"
     },
     {
-      name: "product",
+      name: "provider_product_id",
       label: t("table_header.product"),
-      field: "product",
+      field: "provider_product_id",
       sortable: false,
       align: "center"
     },
     {
-      name: "game",
+      name: "game_type",
       label: t("table_header.game"),
-      field: "game",
+      field: "game_type",
       sortable: false,
       align: "center"
     },
@@ -173,41 +181,48 @@
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_bet_amount"
+      totalColumn: "bet_amount",
+      subTotalColumn: "bet_amount"
     },
     {
-      name: "validate_bet",
+      name: "valid_bet_amount",
       label: t("table_header.validate_bet"),
-      field: "validate_bet",
+      field: "valid_bet_amount",
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_validate_bet"
+      totalColumn: "valid_bet_amount",
+      subTotalColumn: "valid_bet_amount"
     },
     {
-      name: "winlose",
+      name: "profit",
       label: t("table_header.winlose"),
-      field: "winlose",
+      field: "profit",
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_winlose"
+      totalColumn: "profit",
+      subTotalColumn: "profit"
     },
     {
-      name: "winrate_count",
+      name: "profit_rate",
       label: t("table_header.winrate_count"),
-      field: "winrate_count",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "event_amount",
-      label: t("table_header.event_amount"),
-      field: "total_amount",
+      field: "profit_rate",
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_bonus"
+      totalColumn: "profit_rate",
+      subTotalColumn: "profit_rate"
+    },
+    {
+      name: "bonus",
+      label: t("table_header.event_amount"),
+      field: "bonus",
+      sortable: false,
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "bonus",
+      subTotalColumn: "bonus"
     },
     {
       name: "detail",
