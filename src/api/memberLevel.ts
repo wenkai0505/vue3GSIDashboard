@@ -1,0 +1,33 @@
+import type * as Request from "@/api/request.type"
+import type * as Response from "@/api/response.type"
+import { get, post, put, deleteData } from "@/utils/request"
+
+export const getMemberLevelSettings = async () => {
+  return get<Response.GetMemberLevelList>("member/levels", null, {
+    name: "getMemberLevelSettings"
+  })
+}
+
+export const getMemberLevelDetail = async (levelID: number) => {
+  return get<Response.MemberLevelItem>(`member/level/${levelID}`, null, {
+    name: "getMemberLevelDetail"
+  })
+}
+
+export const addMemberLevelSettings = async (params: Request.AddMemberLevel) => {
+  return post("member/level", params, {
+    name: "addMemberLevelSettings"
+  })
+}
+
+export const updateMemberLevelSettings = async (params: Request.updateMemberLevel) => {
+  return put(`member/level/${params.id}`, params, {
+    name: "updateMemberLevelSettings"
+  })
+}
+
+export const deleteMemberLevelSettings = async (levelID: number) => {
+  return deleteData(`member/level/${levelID}`, null, {
+    name: "deleteMemberLevelSettings"
+  })
+}

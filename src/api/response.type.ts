@@ -11,7 +11,8 @@ import {
   MONITORING_TYPE,
   REWARD_STATUS,
   REWARD_TYPE,
-  SITE_MESSAGE_TYPE
+  SITE_MESSAGE_TYPE,
+  LANGUAGE_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -108,22 +109,40 @@ export type MemberInformationItem = {
 }
 export type GetMemberInformation = MemberInformationItem[]
 
+export type MemberLevelLangTitle = {
+  [key in LANGUAGE_TYPE.Enums]: string
+}
+
+export type CurrencyValue = {
+  [key: string]: string | number
+}
+
+export type WithdrawLimit = {
+  min: string | number
+  max: string | number
+}
+export type SingleWithdrawLimit = {
+  [key: string]: WithdrawLimit
+}
+
 export type MemberLevelItem = {
   id: number
-  type: string
-  title: string
+  agent_id: number
+  img: string
   remark: string
-  promotion: object
-  withdrawal_setting: object
-  withdrawal_limit: object
-  deposit_bank_card: number[]
-  deposit_electronic_wallet: number[]
-  deposit_third_payment: number[]
-  withdraw_bank_card: number[]
-  withdraw_electronic_wallet: number[]
-  withdraw_third_payment: number[]
+  lang: MemberLevelLangTitle
+  promotion_valid_bet: CurrencyValue
+  promotion_deposit: CurrencyValue
+  promotion_bonus: CurrencyValue
+  promotion_birthday_bonus: CurrencyValue
+  single_withdraw_limit: SingleWithdrawLimit
+  total_withdraw_limit: CurrencyValue
+  withdraw_count: CurrencyValue
+  deposit_method: CurrencyValue
+  withdraw_method: CurrencyValue
+  is_default: boolean
 }
-export type GetMemberLevel = MemberLevelItem[]
+export type GetMemberLevelList = MemberLevelItem[]
 
 export type DepositAndWithdrawalItem = {
   id: number
@@ -149,21 +168,6 @@ export type DepositAndWithdrawalItem = {
 }
 
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
-
-export type MemberLevelSettings = {
-  id: number
-  type: number
-  level_name: string
-  validate_bet: number
-  deposit_amount: number
-  level_up_reward: number
-  birthday_reward: number
-  withdraw_limit_min: number
-  withdraw_limit_max: number
-  withdraw_count: number
-  remark: string
-}
-export type GetMemberLevelSetings = MemberLevelSettings[]
 
 export type MemberLevelModifyItem = {
   id: number

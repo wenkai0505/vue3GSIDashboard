@@ -512,61 +512,46 @@
       <template #body="props">
         <q-tr :props="props">
           <!-- 層級名稱 -->
-          <q-td>{{ props.row.level_name }}</q-td>
+          <q-td>{{ getDynamicLangValue(props.row.lang) }}</q-td>
 
           <!-- 有效投注 -->
-          <q-td>{{
-            checkForbiddenType(props.row, [MEMBER_LEVEL.Enums.Initial, MEMBER_LEVEL.Enums.Black])
-              ? moneyFormat(props.row.validate_bet)
-              : "-"
-          }}</q-td>
+          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_valid_bet)) }}</q-td>
 
           <!-- 存款金額 -->
-          <q-td>{{
-            checkForbiddenType(props.row, [MEMBER_LEVEL.Enums.Initial, MEMBER_LEVEL.Enums.Black])
-              ? moneyFormat(props.row.deposit_amount)
-              : "-"
-          }}</q-td>
+          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_deposit)) }}</q-td>
 
           <!-- 晉級禮金 -->
-          <q-td>{{ moneyFormat(props.row.level_up_reward) }}</q-td>
+          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_bonus)) }}</q-td>
 
           <!-- 生日禮金 -->
-          <q-td>{{ moneyFormat(props.row.birthday_reward) }}</q-td>
+          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_birthday_bonus)) }}</q-td>
 
           <!-- 取款限額 -->
           <q-td>{{
-            checkForbiddenType(props.row, [MEMBER_LEVEL.Enums.Black])
-              ? `${moneyFormat(props.row.withdraw_limit_min)} - ${moneyFormat(props.row.withdraw_limit_max)}`
-              : 0
+            `${moneyFormat(getDynamicCurrencySingleWithdraw(props.row.single_withdraw_limit).min)} - ${moneyFormat(
+              getDynamicCurrencySingleWithdraw(props.row.single_withdraw_limit).max
+            )}`
           }}</q-td>
 
           <!-- 取款次數 -->
-          <q-td>{{ moneyFormat(props.row.withdraw_count) }}</q-td>
+          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.withdraw_count)) }}</q-td>
 
           <!-- 備註 -->
           <q-td>{{ props.row.remark }}</q-td>
 
           <!-- 功能 -->
           <q-td>
-            <!-- 允許 -->
-            <template v-if="checkForbiddenType(props.row, [MEMBER_LEVEL.Enums.Initial])">
-              <!-- 編輯 -->
-              <q-btn flat fab-mini icon="settings" color="secondary" @click="onEdit(props.row)">
-                <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
-              </q-btn>
-
-              <!-- 刪除 -->
-              <q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
-                <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
-              </q-btn>
-            </template>
-
-            <!-- 不允許 -->
-            <template v-else>
-              <q-btn flat fab-mini icon="settings" color="secondary" disabled />
-              <q-btn flat fab-mini icon="delete" color="grey" disabled />
-            </template>
+            <!-- 編輯 -->
+            <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
+              {{ $t("btn.edit") }}
+            </q-btn>
+            <!-- 複製 -->
+            <q-btn flat fab-mini color="blue" @click="onCopy(props.row)">
+              {{ $t("btn.copy") }}
+            </q-btn>
+            <q-btn v-if="!props.row.is_default" flat fab-mini color="red" @click="onDelete(props.row)">
+              {{ $t("common.delete") }}
+            </q-btn>
           </q-td>
         </q-tr>
       </template>
@@ -586,28 +571,29 @@
   import { useI18n } from "vue-i18n"
   import { useRouter } from "vue-router"
   import { clone } from "ramda"
-
+  import { useMemberLevelStore, useLanguageStore } from "@/stores"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import {
-    MEMBER_LEVEL,
     SETTLEMENT_CYCLE,
     SEND_TYPE,
     LEVEL_UP_CONDITION_SINCE,
     PROTECT_LEVEL,
-    BLOCK_TAG
+    BLOCK_TAG,
+    LANGUAGE_TYPE
   } from "@/utils/constants"
-  import { getMemberLevelSettings } from "@/api/member"
-
-  import { MemberLevelSettings } from "@/api/response.type"
+  import { getMemberLevelSettings, getMemberLevelDetail, deleteMemberLevelSettings } from "@/api/memberLevel"
+  import type * as Response from "@/api/response.type"
 
   const { t } = useI18n()
   const { moneyFormat, genTimeFormat, roundTo } = useCommon()
   const router = useRouter()
   const $q = useQuasar()
+  const memberLevetStore = useMemberLevelStore()
+  const languageStore = useLanguageStore()
 
   const { search, tableData, totalSize } = useSearch(getMemberLevelSettings)
 
@@ -775,22 +761,32 @@
     cycleSettings.halfYear = dropdownData.months[0].value
   })
 
-  /**
-   * 檢查該層級的類型
-   * @param item 個別 item
-   * @param forbiddenTypeLits 欲禁用的層級類型
-   */
-  function checkForbiddenType(item: MemberLevelSettings, forbiddenTypeLits: MEMBER_LEVEL.Enums[]) {
-    return forbiddenTypeLits.length && !~forbiddenTypeLits.indexOf(item.type)
-  }
-
   function onAdd() {
+    memberLevetStore.initMemberLevelItem()
     router.push({
       name: "AddMemberLevelSetting"
     })
   }
 
-  function onEdit(item: MemberLevelSettings) {
+  async function onCopy(item: Response.MemberLevelItem) {
+    $q.loading.show()
+    const { code, data, msg } = await getMemberLevelDetail(item.id)
+    if (code === 0) {
+      await memberLevetStore.copyMemberLevelItem(data)
+      router.push({
+        name: "AddMemberLevelSetting"
+      })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+    $q.loading.hide()
+  }
+  function onEdit(item: Response.MemberLevelItem) {
     router.push({
       name: "EditMemberLevelSetting",
       params: {
@@ -815,28 +811,90 @@
   const {
     dialog: deleteDialog,
     openDialog: openDeleteDialog,
+    closeDialog: closeDeleteDialog,
     loading: deleteLoading,
     openLoading: openDeleteLoading,
     closeLoading: closeDeleteLoading
   } = useDialog()
 
-  function onDelete(item: MemberLevelSettings) {
+  function onDelete(item: Response.MemberLevelItem) {
     dialogData.delete.id = item.id
     openDeleteDialog(item)
   }
 
-  function handleDelete() {
+  async function handleDelete() {
     openDeleteLoading()
 
-    // call api
-    $q.notify({
-      type: "positive",
-      message: t("message.delete_success"),
-      position: "top",
-      timeout: 300
-    })
+    const { code, msg } = await deleteMemberLevelSettings(dialogData.delete.id)
+
+    if (code === 0) {
+      await search()
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 300
+      })
+    }
 
     closeDeleteLoading()
+    closeDeleteDialog()
+  }
+
+  function getDynamicLangValue(data: Response.MemberLevelLangTitle): string {
+    if (!data) return ""
+    const nowLang = languageStore.currentLanguage as LANGUAGE_TYPE.Enums
+    if (nowLang in data) {
+      return data[nowLang]
+    } else {
+      // 没有 MYR 的值，则取第一个值
+      for (const key in data) {
+        return data[key as LANGUAGE_TYPE.Enums]
+      }
+    }
+    return ""
+  }
+
+  function getDynamicCurrencyValue(data: Response.CurrencyValue) {
+    if (!data) return ""
+
+    if ("MYR" in data) {
+      return data["MYR"]
+    } else {
+      // 没有 MYR 的值，则取第一个值
+      for (const key in data) {
+        return data[key]
+      }
+    }
+    return ""
+  }
+
+  function getDynamicCurrencySingleWithdraw(data: Response.SingleWithdrawLimit) {
+    if (!data)
+      return {
+        min: "",
+        max: ""
+      }
+
+    if ("MYR" in data) {
+      return data["MYR"]
+    } else {
+      // 没有 MYR 的值，则取第一个值
+      for (const key in data) {
+        return data[key]
+      }
+    }
+    return {
+      min: "",
+      max: ""
+    }
   }
 </script>
 

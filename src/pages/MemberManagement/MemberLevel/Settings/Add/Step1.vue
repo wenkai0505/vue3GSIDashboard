@@ -3,7 +3,7 @@
     <q-card-section align="center" style="max-width: 32.5rem" class="q-mx-auto">
       <div class="text-bold q-mb-md text-left">*{{ $t("table_header.level_name") }}</div>
       <div class="col-12 row q-col-gutter-md">
-        <div class="col-12 col-sm languageTabsWrapper">
+        <div class="col-12 col-sm q-mt-md languageTabsWrapper">
           <q-tabs
             v-model="language.current"
             dense
@@ -15,18 +15,18 @@
             <q-tab
               v-for="(lang, key) in language.list"
               :key="key"
-              :name="lang"
-              :label="lang"
+              :name="lang.value"
+              :label="lang.label"
               class="q-px-none"
               content-class="languageTabItem"
             />
           </q-tabs>
 
           <q-tab-panels v-model="language.current" animated swipeable class="bg-transparent">
-            <q-tab-panel v-for="(lang, key) in language.list" :name="lang" :label="lang" class="q-px-none">
+            <q-tab-panel v-for="(lang, key) in language.list" :name="lang.value" :label="lang.label" class="q-px-none">
               <div class="text-h6">
                 <q-input
-                  v-model.trim="dataModel.levelName[lang]"
+                  v-model.trim="form.lang[language.current]"
                   outlined
                   dense
                   hide-bottom-space
@@ -43,8 +43,13 @@
           <div class="label text-left">{{ $t("common.vip_avatar") }}</div>
           <div class="row q-pt-none" style="padding-top: 0.3125rem; align-items: center; display: flex">
             <div class="q-mr-md avatarImg">
-              <q-icon name="cloud_upload" />
-              <!-- <q-img /> -->
+              <PreviewImage
+                :parentImage="form.img"
+                :defaultImage="addAvatarDefault()"
+                :aspectRatio="'52/52'"
+                @update:modelValue="updateImgUrl"
+                imageToBase64
+              />
             </div>
             <div class="col q-mr-md text-left avatarTips">
               *{{ $t("common.vip_avatar_tip_1") }}
@@ -64,7 +69,7 @@
         <div class="col-12 col-sm">
           <div class="label text-left">{{ $t("table_header.remark") }}</div>
           <q-input
-            v-model="dataModel.remark"
+            v-model="form.remark"
             borderless
             dense
             hide-bottom-space
@@ -84,38 +89,64 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, onMounted } from "vue"
+  import { reactive, computed } from "vue"
+  import { useQuasar } from "quasar"
+  import { useI18n } from "vue-i18n"
+  import { storeToRefs } from "pinia"
+  import { useMemberLevelStore } from "@/stores"
   import { useStepper } from "@/hook/useStepper"
+  import { LANGUAGE_TYPE } from "@/utils/constants"
+  import { useImage } from "@/hook/useImage"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
 
-  let languageList = ["英", "泰", "印", "越", "簡", "繁"]
+  const $q = useQuasar()
+  const { t } = useI18n()
+  const memberLevelStore = useMemberLevelStore()
+  const { addAvatarDefault } = useImage()
+  const { nextPrevStep } = useStepper()
+  const { memberLevelItem: form } = storeToRefs(memberLevelStore)
+
+  const languageList = computed(() => {
+    const languageList = Object.values(LANGUAGE_TYPE.Enums)
+    return languageList.map((e) => {
+      const label = t(`${LANGUAGE_TYPE.I18nKeys[e]}`)
+      const value = e
+      return {
+        label,
+        value
+      }
+    })
+  })
   const language = reactive({
     list: languageList,
-    current: languageList[0]
-  })
-
-  const dataModel = reactive<{
-    levelName: {
-      [key: string]: string
-    }
-    remark: string
-  }>({
-    levelName: {},
-    remark: ""
+    current: languageList.value[0].value
   })
 
   function onDeleteAvatar() {
-    console.log("delete avatar")
+    form.value.img = ""
   }
 
-  const { nextPrevStep } = useStepper()
+  function updateImgUrl(value: string) {
+    form.value.img = value
+  }
 
-  onMounted(() => {
-    console.log("step1")
-  })
+  const canSendApi = (): boolean => {
+    if (!form.value.img) {
+      $q.notify({
+        type: "negative",
+        message: `${t("table_header.please_select")}${t("common.vip_avatar")}`,
+        position: "top",
+        timeout: 1000
+      })
+      return false
+    }
+    return true
+  }
 
   function onSubmit() {
-    // 檢查欄位規則，不符合則return掉
-
+    if (!canSendApi()) {
+      return
+    }
     nextPrevStep(true)
   }
 </script>
