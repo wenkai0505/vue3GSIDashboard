@@ -649,7 +649,7 @@ export type PromotionRewardItem = {
   condition: number
   type: PROMOTION_REWARD_TYPE.Enums
   amount: number
-  limit?: number
+  limit?: number | string
 }
 
 export type AddPromotionItem = {
@@ -666,6 +666,7 @@ export type AddPromotionItem = {
   block_label_ids: number[]
   member_levels: number[]
   reward: PromotionRewardItem[]
+  rewardType?: PROMOTION_REWARD_TYPE.Enums
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {

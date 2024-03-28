@@ -208,14 +208,7 @@
               />
             </div>
             <div class="col-6">
-              <q-number
-                v-model="reward.amount"
-                :options="{ min: 0, precision: '0' }"
-                dense
-                square
-                borderless
-                class="edit-input"
-              />
+              <q-number v-model="reward.amount" :options="generalOptions" dense square borderless class="edit-input" />
             </div>
           </div>
         </div>
@@ -480,7 +473,8 @@
   const auditMultipleStep = 0.01
   const generalOptions = {
     min: 0,
-    precision: "2"
+    precision: "2",
+    nullValue: 0
   }
   function addStep() {
     form.value.audit_rate = preciseAdd(form.value.audit_rate, auditMultipleStep)

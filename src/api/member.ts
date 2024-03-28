@@ -1,5 +1,5 @@
 import type * as Request from "@/api/request.type"
-import type * as Response from "@/api/response.type"
+import * as Response from "@/api/response.type"
 import {
   COMMISSION_GROUP,
   CURRENCY_TYPE,
@@ -659,6 +659,18 @@ export const MemberQuotaWithdraw = (params: quotaDeposit) =>
 
 //會員標籤管理
 
+export const getMemberTags = (params: Request.GetMemberTagList) => {
+  const payload = {
+    type: params.memberTagType,
+    enabled: params.enableStatus,
+    title: params.name,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.BaseList<Response.MemberTags[]>>("/label/list", payload, {
+    name: "getMemberTags"
+  })
+}
 export const getMemberTagList = (params: Request.GetMemberTagList) => {
   const payload = {
     type: params.memberTagType,

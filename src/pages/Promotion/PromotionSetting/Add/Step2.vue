@@ -17,7 +17,6 @@
   const { nextPrevStep } = useStepper()
 
   function onSubmit() {
-    // 檢查欄位規則，不符合則return掉
     nextPrevStep(true)
   }
 </script>

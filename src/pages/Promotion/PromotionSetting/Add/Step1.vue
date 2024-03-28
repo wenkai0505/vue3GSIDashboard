@@ -10,8 +10,8 @@
 <script lang="ts" setup>
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { storeToRefs } from "pinia"
   import { format } from "date-fns"
+  import { storeToRefs } from "pinia"
   import { usePromotionStore } from "@/stores"
   import { EVENT_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
   import { useStepper } from "@/hook/useStepper"

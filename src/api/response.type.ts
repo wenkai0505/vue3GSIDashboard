@@ -15,7 +15,8 @@ import {
   LANGUAGE_TYPE,
   CATEGORY_TYPE,
   PROMO_TIME,
-  PROMOTION_REWARD_TYPE
+  PROMOTION_REWARD_TYPE,
+  MEMBER_TAG_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -323,6 +324,14 @@ export type TagItem = {
   type: number
   name: string
   id: number
+}
+
+export type MemberTags = {
+  id: number
+  name: string
+  type: MEMBER_TAG_TYPE.Enums
+  remark: string
+  enabled: boolean
 }
 
 export type MemberTagItem = {

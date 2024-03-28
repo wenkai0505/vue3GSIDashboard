@@ -1,4 +1,11 @@
-import { DISTRIBUTION_STATUS, EVENT_TYPE, CATEGORY_TYPE, PROMO_TIME, LANGUAGE_TYPE } from "@/utils/constants"
+import {
+  DISTRIBUTION_STATUS,
+  EVENT_TYPE,
+  CATEGORY_TYPE,
+  PROMO_TIME,
+  LANGUAGE_TYPE,
+  PROMOTION_REWARD_TYPE
+} from "@/utils/constants"
 import { defineStore } from "pinia"
 import type { generalPromotionListItem, GetPromotionList, GetPromotionReviewList } from "@/api/response.type"
 import { date } from "quasar"
@@ -66,7 +73,8 @@ export const usePromotionStore = defineStore("promotionStore", {
         ],
         block_label_ids: [],
         member_levels: [],
-        reward: []
+        reward: [],
+        rewardType: PROMOTION_REWARD_TYPE.Enums.FixedAmount
       }
     },
     formatPromotionItem(item: generalPromotionListItem) {
