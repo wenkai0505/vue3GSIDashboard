@@ -327,7 +327,7 @@
     useGameName: "gameName",
     useEventName: "title",
     useEventType: "type",
-    useDistributionStatus: "distributionStatus",
+    useDistributionStatus: "status",
     useCommissionGroup: "commissionGroup",
     useRewardType: "rewardType",
     useMonitoringType: "monitoringType",

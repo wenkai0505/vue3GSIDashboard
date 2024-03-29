@@ -16,7 +16,8 @@ import {
   CATEGORY_TYPE,
   PROMO_TIME,
   PROMOTION_REWARD_TYPE,
-  MEMBER_TAG_TYPE
+  MEMBER_TAG_TYPE,
+  DISTRIBUTION_STATUS
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -1176,22 +1177,35 @@ export type GetPromotionDetail = {
   member_level: PromotionMemberLevel[]
 }
 
-export type generalPromotionReviewListItem = {
+export type PromotionReviewBlockLabel = {
   id: number
-  settle_start: string
-  settle_end: string
-  event_type: EVENT_TYPE.Enums
-  event_name: string
-  member_account: string
-  currency: string
-  reward_amount: number
-  distribution_type: REWARD_TYPE.Enums
-  tag: number
+  name: string
+  type: MEMBER_TAG_TYPE.Enums
   remark: string
-  status: number
 }
 
-export type GetPromotionReviewList = generalPromotionReviewListItem[]
+export type GetPromotionReviewItem = {
+  id: number
+  promotion_id: number
+  promotion_title: string
+  promotion_type: EVENT_TYPE.Enums
+  member_id: number
+  member_account: string
+  currency_id: CURRENCY_TYPE.Enums
+  start_date: string
+  end_date: string
+  is_auto: boolean
+  amount: string
+  audit_rate: string
+  client_ip: string
+  reason: number
+  status: DISTRIBUTION_STATUS.Enums
+  block_label_count: number
+  currency: string
+  block_label: PromotionReviewBlockLabel[]
+}
+
+export type GetPromotionReviewList = GetPromotionReviewItem[]
 
 export type monitoringSettingItem = {
   id: number

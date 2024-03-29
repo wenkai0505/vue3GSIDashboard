@@ -7,7 +7,8 @@ import {
   CURRENCY_TYPE,
   PROMO_TIME,
   CATEGORY_TYPE,
-  PROMOTION_REWARD_TYPE
+  PROMOTION_REWARD_TYPE,
+  DISTRIBUTION_STATUS
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -676,6 +677,18 @@ export type UpdatePromotionItem = AddPromotionItem & {
 export type UpdatePromotionItemStatus = {
   id: number
   enabled: boolean
+}
+
+export type GetPromotionReviewList = BaseRequest & {
+  title?: string
+  type?: EVENT_TYPE.Enums
+  currency_id?: CURRENCY_TYPE.Enums
+  status?: DISTRIBUTION_STATUS.Enums
+  start_date?: string
+  end_date?: string
+  currency?: CURRENCY_TYPE.Enums
+  start?: number
+  end?: number
 }
 
 export type GetMonitoringSettingList = BaseRequest & {

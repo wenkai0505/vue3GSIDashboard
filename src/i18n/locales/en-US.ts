@@ -803,7 +803,8 @@ export default {
     "total_bet_amount": "Total Bet Amount",
     "total_effective_bet_amount": "Total Effective Bet Amount",
     "total_profit_and_loss_amount": "Total Profit And Loss Amount",
-    "total_activity_amount": "Total Activity Amount"
+    "total_activity_amount": "Total Activity Amount",
+    "no_distribute_reason": "Reason for not being distributed"
   },
   "message": {
     "success": "Success",
@@ -1020,6 +1021,10 @@ export default {
     "every_time": "Every Deposit",
     "only_once": "Only Once",
     "only_first_time": "First Deposit Only"
+  },
+  "auto_payout_reason": {
+    "same_ip": "Repeated registration with the same IP",
+    "block_label": "Label Blocking"
   },
   "edit_form": {
     "front_end_type": "Front End Type",

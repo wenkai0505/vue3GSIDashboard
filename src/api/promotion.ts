@@ -104,48 +104,28 @@ export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
   return post(`promotions`, payload, { name: "AddPromotionItem" })
 }
 
-export const getPromotionReviewList = async (params: Request.GetPromotionList) => {
-  const { start, end, currency, eventName, eventType, distributionStatus, offset, size } = params
-  let fakeList: Response.GetPromotionReviewList = store.promotionReviewList
-
-  const fakeRes: Response.BaseResponse<Response.GetPromotionReviewList> = {
-    code: 0,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
+export const getPromotionReviewList = async (params: Request.GetPromotionReviewList) => {
+  const { genTimeFormat } = useCommon()
+  const payload: Request.GetPromotionReviewList = {
+    title: params.title,
+    type: params.type,
+    currency_id: params.currency,
+    status: params.status,
+    start_date: genTimeFormat(params.start as number, "yyyy-MM-dd"),
+    end_date: genTimeFormat(params.end as number, "yyyy-MM-dd")
   }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (start && end) {
-    fakeList = fakeList.filter((item) => {
-      const settleStart = new Date(item.settle_start).getTime()
-      const settleEnd = new Date(item.settle_end).getTime()
-      return start <= settleEnd && settleStart <= end
-    })
-  }
-
-  if (currency) {
-    fakeList = fakeList.filter((item) => item.currency === currency)
-  }
-  if (eventName) {
-    fakeList = fakeList.filter((item) => item.event_name.includes(eventName))
-  }
-  if (eventType) {
-    fakeList = fakeList.filter((item) => item.event_type === eventType)
-  }
-
-  if (distributionStatus) {
-    fakeList = fakeList.filter((item) => item.status === distributionStatus)
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return get<Response.BaseList<Response.GetPromotionReviewList>>("promotions/review/list", payload, {
+    name: "getPromotionReviewList"
+  })
 }
+
+export const rejectPromotionReviewItem = async (id: number) => {
+  return put(`promotions/review/${id}/reject`, undefined, { name: "rejectPromotionReviewItem" })
+}
+
+export const passPromotionReviewItem = async (id: number) => {
+  return put(`promotions/review/${id}/pass`, undefined, { name: "passPromotionReviewItem" })
+}
+
+// /v1/agent/promotions/review/1/reject
+// /v1/agent/promotions/review/1/pass
