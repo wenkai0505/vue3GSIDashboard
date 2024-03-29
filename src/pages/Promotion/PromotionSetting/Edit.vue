@@ -39,11 +39,11 @@
   import { format } from "date-fns"
   import { storeToRefs } from "pinia"
   import { usePromotionStore } from "@/stores"
-  import { useEnv } from "src/hook/useEnv"
   import { useSearch } from "@/hook/useSearch"
   import { getPromotionDetail, updatePromotionItem } from "@/api/promotion"
   import type * as Response from "@/api/response.type"
   import { CURRENCY_TYPE, EVENT_TYPE } from "@/utils/constants"
+  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import EventInfo from "./component/EventInfo.vue"
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
@@ -59,8 +59,6 @@
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const { envData } = useEnv()
-  const { VITE_APP_BASE_API } = envData()
 
   const showComponent = ref(false)
   function goBack() {
@@ -90,7 +88,7 @@
         form.value.info = tableData.value.details.map((e: Response.PromotionDetail) => {
           delete e.promotions_id
           if (e.image.includes("uploads")) {
-            e.image = `${VITE_APP_BASE_API}/${e.image}`
+            e.image = relativeToAbsoluteResource(e.image).href
           }
           return e
         })
