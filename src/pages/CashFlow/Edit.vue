@@ -744,13 +744,17 @@
           bankInfo.image_id = tableData.value.bank_info.image_id
 
           if (tableData.value.logo_image_id) {
-            const blob = await getPaymentImage(tableData.value.logo_image_id)
-            form.logoImgUrl = URL.createObjectURL(blob as any)
+            const { code, data } = await getPaymentImage(tableData.value.logo_image_id)
+            if (code === 0) {
+              form.logoImgUrl = data
+            }
           }
 
           if (tableData.value.bank_info.image_id) {
-            const blob = await getPaymentImage(tableData.value.bank_info.image_id)
-            bankInfo.qrcodeImgUrl = URL.createObjectURL(blob as any)
+            const { code, data } = await getPaymentImage(tableData.value.logo_image_id)
+            if (code === 0) {
+              bankInfo.qrcodeImgUrl = data
+            }
           }
         }
 

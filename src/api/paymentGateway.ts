@@ -79,7 +79,7 @@ export const setGatewayBank = async (params: Request.GatewayBankInfo) => {
 }
 
 export const getPaymentImage = async (id: number) => {
-  return get(`payment/image/${id}`, null, { name: "getPaymentImage", responseType: "blob" })
+  return get<string>(`payment/image/${id}`, null, { name: "getPaymentImage" })
 }
 
 export const deletePaymentGateway = async (id: number) => {
