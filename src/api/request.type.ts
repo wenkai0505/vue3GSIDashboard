@@ -670,7 +670,7 @@ export type AddPromotionItem = {
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {
-  id: number
+  id?: number
 }
 
 export type UpdatePromotionItemStatus = {

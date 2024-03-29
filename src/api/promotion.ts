@@ -35,7 +35,36 @@ export const updatePromotionItemStatus = async (params: Request.UpdatePromotionI
 }
 
 export const updatePromotionItem = async (params: Request.UpdatePromotionItem) => {
-  return put(`promotions/${params.id}`, params, { name: "updatePromotionItem" })
+  const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
+  const endDate = format(new Date(params.end_date), "yyyy-MM-dd")
+  const payload: Request.UpdatePromotionItem = {
+    type: params.type,
+    category: params.category,
+    offer_type: params.offer_type,
+    show: params.show,
+    start_date: startDate,
+    end_date: endDate,
+    allow_same_ip: params.allow_same_ip,
+    auto_payout: params.auto_payout,
+    audit_rate: parseFloat(params.audit_rate as any as string),
+    info: params.info,
+    block_label_ids: params.block_label_ids,
+    member_levels: params.member_levels,
+    reward: params.reward
+  }
+  payload.reward = params.reward.map((e) => {
+    const rewardObj: Request.PromotionRewardItem = {
+      currency: e.currency,
+      amount: parseFloat(e.amount as any as string),
+      condition: parseFloat(e.condition as any as string),
+      type: params.rewardType as PROMOTION_REWARD_TYPE.Enums
+    }
+    if (e.limit !== "") {
+      rewardObj.limit = parseFloat(e.limit as any as string)
+    }
+    return rewardObj
+  })
+  return put(`promotions/${params.id}`, payload, { name: "updatePromotionItem" })
 }
 
 export const deletePromotionItem = async (id: number) => {

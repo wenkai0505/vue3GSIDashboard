@@ -7,22 +7,16 @@ import {
   PROMOTION_REWARD_TYPE
 } from "@/utils/constants"
 import { defineStore } from "pinia"
-import type { generalPromotionListItem, GetPromotionList, GetPromotionReviewList } from "@/api/response.type"
-import { date } from "quasar"
 import type * as Request from "@/api/request.type"
 
 export const usePromotionStore = defineStore("promotionStore", {
   state: () => {
     return {
-      promotionItem: {} as Request.AddPromotionItem
+      promotionItem: {} as Request.UpdatePromotionItem
     }
   },
   actions: {
     initPormotionItem() {
-      // const timeStamp = Date.now()
-      // const today = date.formatDate(timeStamp, "YYYY-MM-DD")
-      // const tomorrowTimeStamp = date.addToDate(timeStamp, { days: 1 })
-      // const tomorrow = date.formatDate(tomorrowTimeStamp, "YYYY-MM-DD")
       this.promotionItem = {
         type: EVENT_TYPE.Enums.DepositBonus,
         category: CATEGORY_TYPE.Enums.NewMember,
@@ -76,9 +70,6 @@ export const usePromotionStore = defineStore("promotionStore", {
         reward: [],
         rewardType: PROMOTION_REWARD_TYPE.Enums.FixedAmount
       }
-    },
-    formatPromotionItem(item: generalPromotionListItem) {
-      // this.promotionItem = item
     }
   },
   persist: true

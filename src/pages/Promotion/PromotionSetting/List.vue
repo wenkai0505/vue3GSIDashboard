@@ -24,7 +24,7 @@
           >
             <tr v-for="item in tableData">
               <td>
-                {{ item.sorts }}
+                {{ item.id }}
                 <!-- TODO: 事件判斷drag status -->
                 <!-- <q-icon
                   name="menu"

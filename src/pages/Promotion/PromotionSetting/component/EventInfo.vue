@@ -264,6 +264,7 @@
   import { useI18n } from "vue-i18n"
   import { format } from "date-fns"
   import { useQuasar, QFile } from "quasar"
+  import { useEnv } from "src/hook/useEnv"
   import { useImage } from "@/hook/useImage"
   import { useDecimal } from "@/hook/useDecimal"
   import type * as Request from "@/api/request.type"
@@ -289,6 +290,8 @@
   const { preciseAdd, preciseSubtract } = useDecimal()
   const languageStore = useLanguageStore()
   const store = usePromotionStore()
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   const { promotionItem: form } = storeToRefs(store)
   // 沿用設定
   const inheritEventId = ref(0)
@@ -325,6 +328,9 @@
       form.value.audit_rate = parseFloat(data.audit_rate)
       form.value.info = data.details.map((e) => {
         delete e.promotions_id
+        if (e.image.includes("uploads")) {
+          e.image = `${VITE_APP_BASE_API}/${e.image}`
+        }
         return e
       })
       form.value.block_label_ids = data.block_lebel.map((e) => e.label_id)
@@ -407,6 +413,12 @@
   const formatDateTimeSelector = (data: Request.AddPromotionItem) => {
     dateTimeSelector.from = data.start_date
     dateTimeSelector.to = data.end_date
+  }
+  const formatReward = (data: Request.AddPromotionItem) => {
+    if (form.value.reward.length > 0) {
+      reward.currency = data.reward[0].currency
+      reward.amount = `${data.reward[0].amount}`
+    }
   }
 
   // 上傳圖片
@@ -510,9 +522,13 @@
     })
   }
 
-  watch(form, (newValue) => {
-    formatDateTimeSelector(newValue)
-  })
+  watch(
+    form,
+    (newValue) => {
+      formatDateTimeSelector(newValue)
+    },
+    { deep: true }
+  )
   watch(dateTimeSelector, (newValue) => {
     form.value.start_date = newValue.from || ""
     form.value.end_date = newValue.to || ""
@@ -548,11 +564,8 @@
   })
   onMounted(async () => {
     formatDateTimeSelector(form.value)
+    formatReward(form.value)
     getCurrencyDropdown()
-    if (form.value.reward.length > 0) {
-      reward.currency = form.value.reward[0].currency
-      reward.amount = `${form.value.reward[0].amount}`
-    }
   })
 </script>
 
