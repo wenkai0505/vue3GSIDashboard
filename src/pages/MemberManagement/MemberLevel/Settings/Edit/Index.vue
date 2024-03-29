@@ -419,12 +419,12 @@
     remark: "",
     img: "",
     lang: {
-      "en-US": "",
-      "th-TH": "",
-      "id-ID": "",
-      "vi-VN": "",
-      "zh-CN": "",
-      "zh-TW": ""
+      en: "",
+      th: "",
+      id: "",
+      vi: "",
+      "zh-cn": "",
+      "zh-tw": ""
     },
     promotion_valid_bet: {},
     promotion_deposit: {},

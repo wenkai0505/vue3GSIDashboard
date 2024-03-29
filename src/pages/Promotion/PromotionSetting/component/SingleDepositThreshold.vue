@@ -1,22 +1,16 @@
 <template>
-  <q-card-section class="q-pb-xs" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
+  <q-card-section class="q-pb-xs">
     <div class="text-subtitle2 text-bold">{{ $t("edit_form.single_deposit_threshold") }}</div>
     <q-markup-table square separator="none">
       <thead class="bg-success">
         <tr>
-          <th v-for="item in currencyList">{{ item }}</th>
+          <th v-for="item in form.reward" :key="item.currency">{{ item.currency }}</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td v-for="item in currencyList">
-            <q-number
-              v-model="form.singleDepositThreshold[item].money"
-              :options="generalOptions"
-              dense
-              borderless
-              square
-            />
+          <td v-for="item in form.reward" :key="item.currency">
+            <q-number v-model="item.condition" :options="generalOptions" dense borderless square />
           </td>
         </tr>
       </tbody>
@@ -27,14 +21,10 @@
 <script lang="ts" setup>
   import { usePromotionStore } from "@/stores"
   import { storeToRefs } from "pinia"
-  import { EVENT_TYPE } from "@/utils/constants"
-  import type { CurrencyAmount } from "@/api/response.type"
 
-  const store = usePromotionStore()
-  const { promotionItem: form } = storeToRefs(store)
+  const promotionStore = usePromotionStore()
+  const { promotionItem: form } = storeToRefs(promotionStore)
 
-  type currencyKeys = keyof CurrencyAmount<undefined>
-  const currencyList: currencyKeys[] = ["PHP", "KVND", "SGD", "MYR", "CNY", "THB", "USD", "KRW", "HKD", "IDR"]
   const generalOptions = {
     min: 0,
     minimumFractionDigits: "2"

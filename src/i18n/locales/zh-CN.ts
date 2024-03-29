@@ -803,7 +803,8 @@ export default {
     "total_bet_amount": "总投注金额",
     "total_effective_bet_amount": "总有效投注金额",
     "total_profit_and_loss_amount": "总盈亏金额",
-    "total_activity_amount": "总活动金额"
+    "total_activity_amount": "总活动金额",
+    "no_distribute_reason": "未派发原因"
   },
   "message": {
     "success": "成功",
@@ -1020,6 +1021,10 @@ export default {
     "every_time": "每次存款",
     "only_once": "仅限一次",
     "only_first_time": "仅限首存"
+  },
+  "auto_payout_reason": {
+    "same_ip": "同IP重复注册",
+    "block_label": "标签阻挡"
   },
   "edit_form": {
     "front_end_type": "会员端分类",

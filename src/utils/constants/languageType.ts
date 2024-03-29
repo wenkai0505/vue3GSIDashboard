@@ -1,11 +1,23 @@
-// 對應 src/i18n/language-utils => availableLanguages key
+// 對應 src/i18n/language-utils => availableLanguages backend key
+/* backend key
+  英語：en
+  泰語：th
+  越南：vi
+  簡體中文：zh-cn
+  繁體中文：zh-tw
+  菲律宾: fil
+  印尼：id
+  印度：hi
+  西班牙：es
+  巴西：pt-br
+ */
 export enum Enums {
-  EN = "en-US",
-  TH = "th-TH",
-  ID = "id-ID",
-  VI = "vi-VN",
-  CN = "zh-CN",
-  TW = "zh-TW"
+  EN = "en",
+  TH = "th",
+  ID = "id",
+  VI = "vi",
+  CN = "zh-cn",
+  TW = "zh-tw"
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {

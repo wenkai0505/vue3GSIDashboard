@@ -770,19 +770,23 @@
 
   async function onCopy(item: Response.MemberLevelItem) {
     $q.loading.show()
-    const { code, data, msg } = await getMemberLevelDetail(item.id)
-    if (code === 0) {
-      await memberLevetStore.copyMemberLevelItem(data)
-      router.push({
-        name: "AddMemberLevelSetting"
-      })
-    } else {
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 1000
-      })
+    try {
+      const { code, data, msg } = await getMemberLevelDetail(item.id)
+      if (code === 0) {
+        await memberLevetStore.copyMemberLevelItem(data)
+        router.push({
+          name: "AddMemberLevelSetting"
+        })
+      } else {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.loading.hide()
     }
     $q.loading.hide()
   }
@@ -850,7 +854,7 @@
 
   function getDynamicLangValue(data: Response.MemberLevelLangTitle): string {
     if (!data) return ""
-    const nowLang = languageStore.currentLanguage as LANGUAGE_TYPE.Enums
+    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
     if (nowLang in data) {
       return data[nowLang]
     } else {

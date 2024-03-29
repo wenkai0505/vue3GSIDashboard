@@ -129,6 +129,10 @@ module.exports = configure(function (ctx) {
         // 其他變數...
       },
       proxy: {
+        "/uploads": {
+          target: "https://api-stagingagent.gsiwl.com",
+          changeOrigin: true
+        },
         // with options
         "/api": {
           target: `${process.env.VITE_APP_BASE_API}`,

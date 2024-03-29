@@ -1,45 +1,53 @@
 <template>
   <!-- 優惠金額設定 -->
-  <q-card-section v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus" class="q-pb-xs">
+  <q-card-section class="q-pb-xs">
     <div class="text-subtitle2 text-bold">{{ $t("edit_form.siscount_amount_setting") }}</div>
     <!-- 固定金額 -->
-    <q-radio v-model="promotionAmountType" val="money" :label="$t('edit_form.fixed_amount')" />
+    <q-radio
+      v-model="form.rewardType"
+      :val="PROMOTION_REWARD_TYPE.Enums.FixedAmount"
+      :label="$t('edit_form.fixed_amount')"
+    />
     <q-markup-table square separator="none">
       <thead class="bg-success">
         <tr>
-          <th v-for="item in currencyList" :key="item">{{ item }}</th>
+          <th v-for="item in form.reward" :key="item.currency">{{ item.currency }}</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td v-for="item in currencyList" :key="item">
-            <q-number v-model="form.promotionAmount[item].money" :options="generalOptions" dense borderless square />
+          <td v-for="item in form.reward" :key="item.currency">
+            <q-number v-model="item.amount" :options="generalOptions" dense borderless square />
           </td>
         </tr>
       </tbody>
     </q-markup-table>
     <!-- 依倍率計算 -->
-    <q-radio v-model="promotionAmountType" val="multiple" :label="$t('edit_form.calculated_based_on_magnification')" />
+    <q-radio
+      v-model="form.rewardType"
+      :val="PROMOTION_REWARD_TYPE.Enums.Magnification"
+      :label="$t('edit_form.calculated_based_on_magnification')"
+    />
     <q-markup-table square separator="none">
       <thead class="bg-success">
         <tr>
           <th width="80px"></th>
-          <th v-for="item in currencyList" :key="item">{{ item }}</th>
+          <th v-for="item in form.reward" :key="item.currency">{{ item.currency }}</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td>{{ $t("edit_form.magnification") }}</td>
-          <td v-for="item in currencyList">
-            <q-number v-model="form.promotionAmount[item].multiple" :options="optionsParcent" dense borderless square />
+          <td v-for="item in form.reward" :key="item.currency">
+            <q-number v-model="item.amount" :options="optionsParcent" dense borderless square />
           </td>
         </tr>
         <tr>
           <td>{{ $t("edit_form.upper_limit") }}</td>
-          <td v-for="item in currencyList" :key="item">
+          <td v-for="item in form.reward" :key="item.currency">
             <q-number
-              v-model="form.promotionAmount[item].max"
-              :options="generalOptions"
+              v-model="item.limit"
+              :options="optionsLimit"
               dense
               borderless
               square
@@ -53,27 +61,29 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref } from "vue"
   import { usePromotionStore } from "@/stores"
   import { storeToRefs } from "pinia"
-  import { EVENT_TYPE } from "@/utils/constants"
-  import type { CurrencyAmount } from "@/api/response.type"
+  import { EVENT_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
 
-  const promotionAmountType = ref("money")
-  type currencyKeys = keyof CurrencyAmount<undefined>
-  const currencyList: currencyKeys[] = ["PHP", "KVND", "SGD", "MYR", "CNY", "THB", "USD", "KRW", "HKD", "IDR"]
   const generalOptions = {
     min: 0,
-    minimumFractionDigits: "2"
+    minimumFractionDigits: "2",
+    nullValue: 0
+  }
+  const optionsLimit = {
+    min: 0,
+    minimumFractionDigits: "2",
+    nullValue: ""
   }
   const optionsParcent = {
     suffix: "%",
     min: 0,
     max: 100,
-    minimumFractionDigits: "2"
+    minimumFractionDigits: "2",
+    nullValue: 0
   }
 </script>
 

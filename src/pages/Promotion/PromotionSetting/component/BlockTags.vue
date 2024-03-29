@@ -1,21 +1,21 @@
 <template>
-  <q-card-section class="q-pb-xs" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
+  <q-card-section class="q-pb-xs">
     <!-- 阻擋派發標籤 -->
     <SelectAllOptionGroup
-      :parentValue="form.blockDepositTags"
+      :parentValue="checkTags.deposit"
       :group-options="depositTags"
       @update:parentValue="handelBlockDepositTags"
       :selectAllLabel="$t('member_tag_type.deposit')"
       :title="$t('edit_form.block_dispatch_tag_title')"
     />
     <SelectAllOptionGroup
-      :parentValue="form.blockWithdrawalTags"
+      :parentValue="checkTags.withdrawal"
       :group-options="withdrawalTags"
       @update:parentValue="handelBlockWithDrawalTags"
       :selectAllLabel="$t('member_tag_type.withdraw')"
     />
     <SelectAllOptionGroup
-      :parentValue="form.blockPromotionTags"
+      :parentValue="checkTags.promotion"
       :group-options="promotionTags"
       @update:parentValue="handelBlockPromotionTags"
       :selectAllLabel="$t('member_tag_type.promotion')"
@@ -24,47 +24,109 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed } from "vue"
+  import { computed, onMounted, reactive, watch, ref } from "vue"
   import { usePromotionStore } from "@/stores"
   import { storeToRefs } from "pinia"
-  import { useI18n } from "vue-i18n"
-  import { EVENT_TYPE } from "@/utils/constants"
+  import { getMemberTags } from "@/api/member"
+  import type * as Response from "@/api/response.type"
+  import { MEMBER_TAG_TYPE } from "@/utils/constants"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
 
-  const { t } = useI18n()
-  const store = usePromotionStore()
-  const { promotionItem: form } = storeToRefs(store)
+  const promotionStore = usePromotionStore()
+  const { promotionItem: form } = storeToRefs(promotionStore)
 
-  const depositTags = computed(() => [
-    { label: t("block_dispatch_tag.deposit_prohibited"), value: 0 },
-    { label: t("block_dispatch_tag.deposit_prohibited_apay"), value: 1 },
-    { label: t("block_dispatch_tag.deposit_prohibited_gcash"), value: 2 },
-    { label: t("block_dispatch_tag.deposit_prohibited_help2"), value: 3 }
-  ])
+  const checkTags = reactive<{
+    deposit: number[]
+    withdrawal: number[]
+    promotion: number[]
+  }>({
+    deposit: [],
+    withdrawal: [],
+    promotion: []
+  })
+  const memberTags = reactive<{
+    list: Response.MemberTags[]
+  }>({ list: [] })
 
-  const withdrawalTags = computed(() => [
-    { label: t("block_dispatch_tag.withdrawal_prohibited"), value: 0 },
-    { label: t("block_dispatch_tag.withdrawals_prohibited_bank_card"), value: 1 },
-    { label: t("block_dispatch_tag.withdrawals_prohibited_gcash"), value: 2 },
-    { label: t("block_dispatch_tag.withdrawals_prohibited_help2"), value: 3 }
-  ])
-  const promotionTags = computed(() => [
-    { label: t("block_dispatch_tag.distribution_prohibited_rebate"), value: 0 },
-    { label: t("block_dispatch_tag.distribution_prohibited_referral"), value: 1 },
-    { label: t("block_dispatch_tag.distribution_prohibited_promotions"), value: 2 },
-    { label: t("block_dispatch_tag.distribution_prohibited_vip_upgrade"), value: 3 },
-    { label: t("block_dispatch_tag.distribution_prohibited_relief_funds"), value: 4 }
-  ])
+  const depositTags = computed(() => {
+    const tags = memberTags.list.filter((e) => e.type === MEMBER_TAG_TYPE.Enums.Deposit)
+    return tags.map((e) => {
+      const label = e.name
+      const value = e.id
+      return {
+        label,
+        value
+      }
+    })
+  })
+  const withdrawalTags = computed(() => {
+    const tags = memberTags.list.filter((e) => e.type === MEMBER_TAG_TYPE.Enums.Withdraw)
+    return tags.map((e) => {
+      const label = e.name
+      const value = e.id
+      return {
+        label,
+        value
+      }
+    })
+  })
+  const promotionTags = computed(() => {
+    const tags = memberTags.list.filter((e) => e.type === MEMBER_TAG_TYPE.Enums.Promotion)
+    return tags.map((e) => {
+      const label = e.name
+      const value = e.id
+      return {
+        label,
+        value
+      }
+    })
+  })
 
   const handelBlockDepositTags = (value: number[]) => {
-    form.value.blockDepositTags = value
+    checkTags.deposit = value
   }
   const handelBlockWithDrawalTags = (value: number[]) => {
-    form.value.blockWithdrawalTags = value
+    checkTags.withdrawal = value
   }
   const handelBlockPromotionTags = (value: number[]) => {
-    form.value.blockPromotionTags = value
+    checkTags.promotion = value
   }
+
+  watch(
+    checkTags,
+    (newValue) => {
+      form.value.block_label_ids = newValue.deposit.concat(newValue.withdrawal, newValue.promotion)
+    },
+    { deep: true }
+  )
+
+  onMounted(async () => {
+    const payload = {
+      offset: 0,
+      size: 10000
+    }
+    const { data } = await getMemberTags(payload)
+
+    if (!data || !data.list.length) {
+      memberTags.list.length = 0
+      return
+    }
+    const enableTags = data.list.filter((e) => e.enabled === true)
+    memberTags.list = enableTags
+    enableTags.forEach((tag) => {
+      if (form.value.block_label_ids.includes(tag.id)) {
+        if (tag.type === MEMBER_TAG_TYPE.Enums.Deposit) {
+          checkTags.deposit.push(tag.id)
+        }
+        if (tag.type === MEMBER_TAG_TYPE.Enums.Withdraw) {
+          checkTags.withdrawal.push(tag.id)
+        }
+        if (tag.type === MEMBER_TAG_TYPE.Enums.Promotion) {
+          checkTags.promotion.push(tag.id)
+        }
+      }
+    })
+  })
 </script>
 
 <style lang="scss" scoped></style>

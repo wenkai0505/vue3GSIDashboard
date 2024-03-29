@@ -12,7 +12,12 @@ import {
   REWARD_STATUS,
   REWARD_TYPE,
   SITE_MESSAGE_TYPE,
-  LANGUAGE_TYPE
+  LANGUAGE_TYPE,
+  CATEGORY_TYPE,
+  PROMO_TIME,
+  PROMOTION_REWARD_TYPE,
+  MEMBER_TAG_TYPE,
+  DISTRIBUTION_STATUS
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -320,6 +325,14 @@ export type TagItem = {
   type: number
   name: string
   id: number
+}
+
+export type MemberTags = {
+  id: number
+  name: string
+  type: MEMBER_TAG_TYPE.Enums
+  remark: string
+  enabled: boolean
 }
 
 export type MemberTagItem = {
@@ -1099,24 +1112,100 @@ export type generalPromotionListItem = {
   auditMultiple: number
 }
 
-export type GetPromotionList = generalPromotionListItem[]
+export type PromotionLangTitle = MemberLevelLangTitle
 
-export type generalPromotionReviewListItem = {
+export type GetPromotionListItem = {
   id: number
-  settle_start: string
-  settle_end: string
-  event_type: EVENT_TYPE.Enums
-  event_name: string
-  member_account: string
-  currency: string
-  reward_amount: number
-  distribution_type: REWARD_TYPE.Enums
-  tag: number
-  remark: string
-  status: number
+  sorts: number
+  title: PromotionLangTitle
+  type: EVENT_TYPE.Enums
+  auto_payout: boolean
+  start_date: string
+  end_date: string
+  currencies: string[]
+  enabled: boolean
 }
 
-export type GetPromotionReviewList = generalPromotionReviewListItem[]
+export type GetPromotionList = GetPromotionListItem[]
+
+export type PromotionDetail = {
+  promotions_id?: number
+  lang: LANGUAGE_TYPE.Enums
+  title: string
+  content: string
+  image: string
+}
+
+export type PromotionRewardItem = {
+  promotions_id: number
+  currency_id: number
+  condition: string
+  type: PROMOTION_REWARD_TYPE.Enums
+  amount: string
+  limit: string
+}
+
+export type PromotionBlockLebel = {
+  promotions_id: number
+  label_id: number
+}
+
+export type PromotionMemberLevel = {
+  promotions_id: number
+  level_id: number
+}
+
+export type GetPromotionDetail = {
+  id: number
+  agent_id: number
+  sorts: number
+  type: EVENT_TYPE.Enums
+  category: CATEGORY_TYPE.Enums
+  offer_type: PROMO_TIME.Enums
+  enabled: boolean
+  show: boolean
+  start_date: string
+  end_date: string
+  allow_same_ip: boolean
+  auto_payout: boolean
+  audit_rate: string
+  created_at: string
+  updated_at: string
+  details: PromotionDetail[]
+  reward: PromotionRewardItem[]
+  block_lebel: PromotionBlockLebel[]
+  member_level: PromotionMemberLevel[]
+}
+
+export type PromotionReviewBlockLabel = {
+  id: number
+  name: string
+  type: MEMBER_TAG_TYPE.Enums
+  remark: string
+}
+
+export type GetPromotionReviewItem = {
+  id: number
+  promotion_id: number
+  promotion_title: string
+  promotion_type: EVENT_TYPE.Enums
+  member_id: number
+  member_account: string
+  currency_id: CURRENCY_TYPE.Enums
+  start_date: string
+  end_date: string
+  is_auto: boolean
+  amount: string
+  audit_rate: string
+  client_ip: string
+  reason: number
+  status: DISTRIBUTION_STATUS.Enums
+  block_label_count: number
+  currency: string
+  block_label: PromotionReviewBlockLabel[]
+}
+
+export type GetPromotionReviewList = GetPromotionReviewItem[]
 
 export type monitoringSettingItem = {
   id: number

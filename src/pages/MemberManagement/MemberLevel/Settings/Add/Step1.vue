@@ -97,6 +97,7 @@
   import { useStepper } from "@/hook/useStepper"
   import { LANGUAGE_TYPE } from "@/utils/constants"
   import { useImage } from "@/hook/useImage"
+  import type * as Request from "@/api/request.type"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
 
   const $q = useQuasar()
@@ -130,6 +131,21 @@
     form.value.img = value
   }
 
+  function checkLangValidity(lang: Request.MemberLevelLangTitle): boolean {
+    for (let key in lang) {
+      const langKey = key as LANGUAGE_TYPE.Enums
+      if (lang.hasOwnProperty(key) && lang[langKey] === "") {
+        $q.notify({
+          type: "negative",
+          message: `${t("error_msg.form_validate_error_tip")} (${t(LANGUAGE_TYPE.I18nKeys[langKey])})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+    }
+    return true
+  }
   const canSendApi = (): boolean => {
     if (!form.value.img) {
       $q.notify({
@@ -138,6 +154,9 @@
         position: "top",
         timeout: 1000
       })
+      return false
+    }
+    if (!checkLangValidity(form.value.lang)) {
       return false
     }
     return true

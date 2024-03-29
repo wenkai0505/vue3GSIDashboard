@@ -14,14 +14,14 @@
           <template #body="props">
             <q-tr>
               <q-td key="settle_cycle" :props="props">
-                {{ genTimeFormat(props.row.settle_start, "yyyy-MM-dd") }} -
-                {{ genTimeFormat(props.row.settle_end, "yyyy-MM-dd") }}
+                {{ genTimeFormat(props.row.start_date, "yyyy-MM-dd") }} -
+                {{ genTimeFormat(props.row.end_date, "yyyy-MM-dd") }}
               </q-td>
               <q-td key="event_type" :props="props">
-                {{ $t(EVENT_TYPE.I18nKeys[props.row.event_type as EVENT_TYPE.Enums]) }}
+                {{ $t(EVENT_TYPE.I18nKeys[props.row.promotion_type as EVENT_TYPE.Enums]) }}
               </q-td>
               <q-td key="event_name" :props="props">
-                {{ props.row.event_name }}
+                {{ props.row.promotion_title }}
               </q-td>
               <q-td key="member_account" :props="props">
                 {{ props.row.member_account }}
@@ -30,22 +30,23 @@
                 {{ props.row.currency }}
               </q-td>
               <q-td key="reward_amount" :props="props">
-                {{ props.row.reward_amount }}
+                {{ props.row.amount }}
               </q-td>
               <q-td key="distribution_type" :props="props">
-                {{ $t(REWARD_TYPE.I18nKeys[props.row.distribution_type as REWARD_TYPE.Enums]) }}
+                <span v-if="props.row.is_auto">{{ $t(REWARD_TYPE.I18nKeys[REWARD_TYPE.Enums.Auto]) }}</span>
+                <span v-else>{{ $t(REWARD_TYPE.I18nKeys[REWARD_TYPE.Enums.Manual]) }}</span>
               </q-td>
               <q-td key="tag" :props="props">
-                {{ props.row.tag }}
+                {{ props.row.block_label_count }}
               </q-td>
-              <q-td key="remark" :props="props">
-                {{ props.row.remark }}
+              <q-td key="reason" :props="props">
+                {{ $t(AUTO_PAYOUT_REASON.I18nKeys[props.row.reason as AUTO_PAYOUT_REASON.Enums]) }}
               </q-td>
               <q-td key="status" :props="props">
                 {{ $t(DISTRIBUTION_STATUS.I18nKeys[props.row.status as DISTRIBUTION_STATUS.Enums]) }}
               </q-td>
 
-              <!-- 編輯 -->
+              <!-- 操作 -->
               <q-td key="operate" :props="props">
                 <q-btn
                   color="green"
@@ -91,10 +92,10 @@
   import { useDialog } from "@/hook/useDialog"
   import { usePromotionStore } from "@/stores"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getPromotionReviewList } from "@/api/promotion"
+  import { getPromotionReviewList, rejectPromotionReviewItem, passPromotionReviewItem } from "@/api/promotion"
   import type { GetPromotionList } from "@/api/request.type"
   import type { generalPromotionListItem } from "@/api/response.type"
-  import { EVENT_TYPE, REWARD_TYPE, DISTRIBUTION_STATUS } from "@/utils/constants"
+  import { EVENT_TYPE, REWARD_TYPE, DISTRIBUTION_STATUS, AUTO_PAYOUT_REASON } from "@/utils/constants"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
@@ -110,7 +111,6 @@
     useEventType: true,
     useCurrency: true,
     useDistributionStatus: true,
-    useEnableStatus: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "query_params.query_scope"
   })
@@ -182,9 +182,9 @@
       align: "center"
     },
     {
-      name: "remark",
-      label: t("table_header.remark"),
-      field: "remark",
+      name: "reason",
+      label: t("table_header.no_distribute_reason"),
+      field: "reason",
       sortable: false,
       align: "center"
     },
@@ -224,6 +224,7 @@
   const {
     dialog: distributeDialog,
     openDialog: openDistributeDialog,
+    closeDialog: closeDistributeDialog,
     loading: distributeLoading,
     openLoading: openDistributeLoading,
     closeLoading: closeDistributeLoading
@@ -235,8 +236,23 @@
   }
   async function handleDistribute() {
     openDistributeLoading()
-    // call api
-    await store.distributePromotion(dialogDataId.value)
+    const { code, msg } = await passPromotionReviewItem(dialogDataId.value)
+    if (code !== 0) {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+    onSubmit(catchQueryForm)
+    $q.notify({
+      type: "positive",
+      message: t("message.distribute_success"),
+      position: "top",
+      timeout: 1000
+    })
     onSubmit(catchQueryForm)
     $q.notify({
       type: "positive",
@@ -244,12 +260,14 @@
       position: "top",
       timeout: 300
     })
+    closeDistributeDialog()
     closeDistributeLoading()
   }
 
   const {
     dialog: rejectDialog,
     openDialog: openRejectDialog,
+    closeDialog: closeRejectDialog,
     loading: rejectLoading,
     openLoading: openRejectLoading,
     closeLoading: closeRejectLoading
@@ -261,15 +279,24 @@
   }
   async function handleReject() {
     openRejectLoading()
-    // call api
-    await store.rejectPromotion(dialogDataId.value)
+    const { code, msg } = await rejectPromotionReviewItem(dialogDataId.value)
+    if (code !== 0) {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
     onSubmit(catchQueryForm)
     $q.notify({
       type: "positive",
       message: t("message.distribute_success"),
       position: "top",
-      timeout: 300
+      timeout: 1000
     })
+    closeRejectDialog()
     closeRejectLoading()
   }
 </script>

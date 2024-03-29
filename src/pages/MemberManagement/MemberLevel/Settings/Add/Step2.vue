@@ -205,6 +205,7 @@
     nullValue: "0"
   }
   const { enumToArray } = useCommon()
+  // TODO: 轉call api才對，才能對應代理的幣別
   const currencyList = computed(() => {
     const currencies: CURRENCY_TYPE.Enums[] = enumToArray(CURRENCY_TYPE.Enums)
 
@@ -220,7 +221,6 @@
     // TODO: 先移除存取款方式，所以在step2 call api
     const withdrawCount = convertValuesToNumber(form.value.withdraw_count)
     const payload: Request.AddMemberLevel = {
-      name: form.value.name,
       img: form.value.img,
       lang: form.value.lang,
       promotion_valid_bet: form.value.promotion_valid_bet,

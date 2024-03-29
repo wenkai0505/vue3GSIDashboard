@@ -698,7 +698,7 @@ export default {
     "delete_account_content": "此操作將永久刪除帳號，是否繼續？",
     "delete_permission_content": "此操作將永久刪除權限，是否繼續？",
     "delete_membertag_content": "此操作將永久刪除標籤，是否繼續？",
-    "unbind_msg": "此操作將永久刪除標籤，是否繼續？",
+    "unbind_msg": "此操作將解除綁定，是否繼續？",
     "authenticate_account": "綁定帳號",
     "authenticate_account_content": "此操作將解鎖這帳號的Google Authenticator，是否繼續？",
     "unbind_account_content": "此操作將解綁 {account} 的Google Authenticator，是否繼續？",
@@ -803,7 +803,8 @@ export default {
     "total_bet_amount": "總投注金額",
     "total_effective_bet_amount": "總有效投注金額",
     "total_profit_and_loss_amount": "總盈虧金額",
-    "total_activity_amount": "總活動金額"
+    "total_activity_amount": "總活動金額",
+    "no_distribute_reason": "未派發原因"
   },
   "message": {
     "success": "成功",
@@ -1020,6 +1021,10 @@ export default {
     "every_time": "每次存款",
     "only_once": "僅限一次",
     "only_first_time": "僅限首存"
+  },
+  "auto_payout_reason": {
+    "same_ip": "同IP重複註冊",
+    "block_label": "標籤阻擋"
   },
   "edit_form": {
     "front_end_type": "會員端分類",

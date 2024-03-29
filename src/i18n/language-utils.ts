@@ -6,6 +6,18 @@ export interface LanguageOption {
   path: string
 }
 
+/* backend key
+  英語：en
+  泰語：th
+  越南：vi
+  簡體中文：zh-cn
+  繁體中文：zh-tw
+  菲律宾: fil
+  印尼：id
+  印度：hi
+  西班牙：es
+  巴西：pt-br
+ */
 export const availableLanguages = [
   {
     label: "English",
@@ -13,7 +25,8 @@ export const availableLanguages = [
     path: "../assets/images/common/flag-en-big.png",
     imgFile: "flag-en-big.png",
     key: "en_US",
-    i18nKey: "english"
+    i18nKey: "english",
+    backendKey: "en"
   },
   {
     label: "中文（简体）",
@@ -21,7 +34,8 @@ export const availableLanguages = [
     path: "../assets/images/common/china.png",
     imgFile: "china.png",
     key: "zh_CN",
-    i18nKey: "simple"
+    i18nKey: "simple",
+    backendKey: "zh-cn"
   },
   {
     label: "中文（繁體）",
@@ -29,6 +43,7 @@ export const availableLanguages = [
     path: "../assets/images/common/taiwan.png",
     imgFile: "taiwan.png",
     key: "zh_TW",
-    i18nKey: "traditional"
+    i18nKey: "traditional",
+    backendKey: "zh-tw"
   }
 ]

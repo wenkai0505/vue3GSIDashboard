@@ -10,14 +10,40 @@
 </template>
 
 <script lang="ts" setup>
+  import { useQuasar } from "quasar"
+  import { useI18n } from "vue-i18n"
+  import { storeToRefs } from "pinia"
+  import { format } from "date-fns"
+  import { usePromotionStore } from "@/stores"
   import { useStepper } from "@/hook/useStepper"
+  import { AddPromotionItem } from "@/api/promotion"
   import SingleDepositThreshold from "@/pages/Promotion/PromotionSetting/component/SingleDepositThreshold.vue"
   import PromotionAmount from "@/pages/Promotion/PromotionSetting/component/PromotionAmount.vue"
 
+  const $q = useQuasar()
+  const { t } = useI18n()
+  const promotionStore = usePromotionStore()
+  const { promotionItem: form } = storeToRefs(promotionStore)
   const { nextPrevStep } = useStepper()
 
-  function onSubmit() {
-    // 檢查欄位規則，不符合則return掉
+  async function onSubmit() {
+    const { code, msg } = await AddPromotionItem(form.value)
+    if (code !== 0) {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else {
+      $q.notify({
+        color: "green",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 1000
+      })
+    }
     nextPrevStep(true)
   }
 </script>

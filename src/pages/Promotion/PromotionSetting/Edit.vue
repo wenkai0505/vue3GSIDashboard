@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-md">
+  <div v-if="showComponent" class="q-pa-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-form>
         <EventInfo>
@@ -8,12 +8,15 @@
           </template>
         </EventInfo>
         <q-separator class="q-my-md" />
-        <BlockTags />
-        <MemberLevelTags />
-        <CurrencyTags />
-        <DepositMethodTags />
-        <SingleDepositThreshold />
-        <PromotionAmount />
+        <!-- 各種優惠不同介面，自行引入模塊 -->
+        <div v-if="form.type === EVENT_TYPE.Enums.DepositBonus">
+          <BlockTags />
+          <MemberLevelTags />
+          <CurrencyTags />
+          <DepositMethodTags />
+          <SingleDepositThreshold />
+          <PromotionAmount />
+        </div>
 
         <q-card-actions class="q-mt-xl q-py-md" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md col-3" size="20px" @click="onCancel">
@@ -33,10 +36,14 @@
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { usePromotionStore } from "@/stores"
+  import { format } from "date-fns"
   import { storeToRefs } from "pinia"
+  import { usePromotionStore } from "@/stores"
+  import { useEnv } from "src/hook/useEnv"
   import { useSearch } from "@/hook/useSearch"
-  import { getPromotionDetail } from "@/api/promotion"
+  import { getPromotionDetail, updatePromotionItem } from "@/api/promotion"
+  import type * as Response from "@/api/response.type"
+  import { CURRENCY_TYPE, EVENT_TYPE } from "@/utils/constants"
   import EventInfo from "./component/EventInfo.vue"
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
@@ -45,14 +52,17 @@
   import SingleDepositThreshold from "./component/SingleDepositThreshold.vue"
   import PromotionAmount from "./component/PromotionAmount.vue"
 
-  const store = usePromotionStore()
-  store.initPormotionItem()
-  const { promotionItem: form } = storeToRefs(store)
+  const promotionStore = usePromotionStore()
+  promotionStore.initPormotionItem()
+  const { promotionItem: form } = storeToRefs(promotionStore)
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
 
+  const showComponent = ref(false)
   function goBack() {
     router.back()
   }
@@ -61,13 +71,41 @@
   onMounted(() => {
     const id = route.params.id as string
 
-    Promise.all([search({ id: parseInt(id) })])
+    Promise.all([search(parseInt(id))])
       .then(() => {
         // 查無資料則踢回上一頁
         if (!isSuccess.value) {
           goBack()
         }
-        store.formatPromotionItem(tableData.value)
+        form.value.id = tableData.value.id
+        form.value.type = tableData.value.type
+        form.value.category = tableData.value.category
+        form.value.offer_type = tableData.value.offer_type
+        form.value.show = tableData.value.show
+        form.value.start_date = format(new Date(tableData.value.start_date), "yyyy-MM-dd")
+        form.value.end_date = format(new Date(tableData.value.end_date), "yyyy-MM-dd")
+        form.value.allow_same_ip = tableData.value.allow_same_ip
+        form.value.auto_payout = tableData.value.auto_payout
+        form.value.audit_rate = tableData.value.audit_rate
+        form.value.info = tableData.value.details.map((e: Response.PromotionDetail) => {
+          delete e.promotions_id
+          if (e.image.includes("uploads")) {
+            e.image = `${VITE_APP_BASE_API}/${e.image}`
+          }
+          return e
+        })
+        form.value.block_label_ids = tableData.value.block_lebel.map((e: Response.PromotionBlockLebel) => e.label_id)
+        form.value.member_levels = tableData.value.member_level.map((e: Response.PromotionMemberLevel) => e.level_id)
+        form.value.reward = tableData.value.reward.map((e: Response.PromotionRewardItem) => {
+          return {
+            currency: CURRENCY_TYPE.Enums[e.currency_id],
+            condition: parseFloat(e.condition),
+            type: e.type,
+            amount: parseFloat(e.amount),
+            limit: parseFloat(e.limit)
+          }
+        })
+        showComponent.value = true
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -82,13 +120,23 @@
   const isLoading = ref(false)
   async function onSubmit() {
     isLoading.value = true
-    await store.updatePromotionItem(form.value)
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
+    const { code, msg } = await updatePromotionItem(form.value)
+    if (code !== 0) {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 1000
+      })
+    }
 
     setTimeout(() => {
       router.push({ name: "PromotionSettingList" })
