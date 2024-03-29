@@ -7,6 +7,11 @@ export type BaseRequest = {
   size?: number
 }
 
+export type GetDashboard = {
+  currency_id: number
+  range: number
+}
+
 export type GetMemberList = BaseRequest & {
   memberAccount?: string
   enableStatus?: number

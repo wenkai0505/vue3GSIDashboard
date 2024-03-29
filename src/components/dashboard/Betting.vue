@@ -25,20 +25,25 @@
         <template #body="props">
           <q-tr>
             <!-- 站點 -->
-            <q-td key="siteName" :props="props">
-              {{ props.row.siteName }}
+            <q-td key="agent_title" :props="props">
+              {{ props.row.agent_title }}
             </q-td>
 
             <!-- 投注金額 -->
-            <q-td key="betting" :props="props">
-              {{ moneyFormat(props.row.betting) }}
+            <q-td key="valid_bet_amount" :props="props">
+              {{ moneyFormat(props.row.valid_bet_amount) }}
             </q-td>
 
             <!-- 盈虧 -->
-            <q-td key="winlose" :props="props">
-              {{ moneyFormat(props.row.winlose) }}
+            <q-td key="profit" :props="props">
+              {{ moneyFormat(props.row.profit) }}
             </q-td>
           </q-tr>
+        </template>
+
+        <!-- 查無資料 -->
+        <template #no-data>
+          <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
         </template>
       </q-table>
     </q-card-section>
@@ -52,14 +57,11 @@
   import { useRouter } from "vue-router"
   import { useCommon } from "@/hook/useCommon"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
+  import * as Response from "@/api/response.type"
 
   interface IDatas {
     label: string
-    list: {
-      siteName: string
-      betting: number
-      winlose: number
-    }[]
+    list: Response.BetRankItem[]
   }
 
   const { moneyFormat } = useCommon()
@@ -80,23 +82,23 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "siteName",
+      name: "agent_title",
       label: t("table_header.site"),
-      field: "siteName",
+      field: "agent_title",
       sortable: false,
       align: "center"
     },
     {
-      name: "betting",
+      name: "valid_bet_amount",
       label: t("table_header.bet_amount"),
-      field: "betting",
+      field: "valid_bet_amount",
       sortable: false,
       align: "center"
     },
     {
-      name: "winlose",
+      name: "profit",
       label: t("table_header.winlose"),
-      field: "winlose",
+      field: "profit",
       sortable: false,
       align: "center"
     }

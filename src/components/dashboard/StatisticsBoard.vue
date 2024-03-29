@@ -7,11 +7,11 @@
         <div class="text-subtitle2 text-bold">{{ $t(datas.label || "common.unknow") }}</div>
         <div class="text-h6 row" :class="`text-${datas.color}`">
           {{ datas.quota >= 0 ? "+" : "-" }}$
-          <span v-number-animation>
+          <span>
             {{ moneyFormat(datas.quota) }}
           </span>
           <q-space style="min-width: 1.25rem" />
-          <div class="q-px-xs percentageWrapper">
+          <div v-if="false" class="q-px-xs percentageWrapper">
             {{ datas.percentage >= 0 ? "+" : "" }}
             <span v-number-animation>{{ moneyFormat(datas.percentage) }}</span>
             %
@@ -28,6 +28,7 @@
   import { useI18n } from "vue-i18n"
   import { useCommon } from "@/hook/useCommon"
   import { useImage } from "@/hook/useImage"
+  import { STATISTICS } from "@/utils/constants"
 
   interface IDatas {
     label: string

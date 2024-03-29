@@ -25,25 +25,30 @@
         <template #body="props">
           <q-tr>
             <!-- 供應商 -->
-            <q-td key="supplier" :props="props">
-              {{ props.row.supplier }}
+            <q-td key="product_title" :props="props">
+              {{ props.row.product_title }}
             </q-td>
 
             <!-- 投注人數 -->
-            <q-td key="bettingCount" :props="props">
-              {{ moneyFormat(props.row.bettingCount) }}
+            <q-td key="player_count" :props="props">
+              {{ moneyFormat(props.row.player_count) }}
             </q-td>
 
             <!-- 有效投注 -->
-            <q-td key="validCount" :props="props">
-              {{ moneyFormat(props.row.validCount) }}
+            <q-td key="valid_bet_amount" :props="props">
+              {{ moneyFormat(props.row.valid_bet_amount) }}
             </q-td>
 
             <!-- 盈虧 -->
-            <q-td key="winlose" :props="props">
-              {{ moneyFormat(props.row.winlose) }}
+            <q-td key="profit" :props="props">
+              {{ moneyFormat(props.row.profit) }}
             </q-td>
           </q-tr>
+        </template>
+
+        <!-- 查無資料 -->
+        <template #no-data>
+          <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
         </template>
       </q-table>
     </q-card-section>
@@ -56,15 +61,11 @@
   import { useI18n } from "vue-i18n"
   import { useRouter } from "vue-router"
   import { useCommon } from "@/hook/useCommon"
+  import * as Response from "@/api/response.type"
 
   interface IDatas {
     label: string
-    list: {
-      supplier: string
-      bettingCount: number
-      validCount: number
-      winlose: number
-    }[]
+    list: Response.ProductDataItem[]
   }
 
   const { moneyFormat } = useCommon()
@@ -85,30 +86,30 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "supplier",
+      name: "product_title",
       label: t("table_header.supplier"),
-      field: "supplier",
+      field: "product_title",
       sortable: false,
       align: "center"
     },
     {
-      name: "bettingCount",
+      name: "player_count",
       label: t("table_header.betting_count"),
-      field: "bettingCount",
+      field: "player_count",
       sortable: false,
       align: "center"
     },
     {
-      name: "validCount",
+      name: "valid_bet_amount",
       label: t("table_header.validate_bet"),
-      field: "validCount",
+      field: "valid_bet_amount",
       sortable: false,
       align: "center"
     },
     {
-      name: "winlose",
+      name: "profit",
       label: t("table_header.winlose"),
-      field: "winlose",
+      field: "profit",
       sortable: false,
       align: "center"
     }
