@@ -28,6 +28,8 @@ export default {
     "detail": "明细",
     "manual_deposit": "人工存款",
     "manual_withdraw": "人工提现",
+    "bet_date": "投注日期",
+    "settle_date": "结算日期",
     "apply_date": "申请日期",
     "review_date": "核准日期",
     "auto_deposit": "自动存款",
@@ -144,6 +146,7 @@ export default {
     "edit_withdrawal_method": "编辑取款方式",
     "sure_to_delete_withdrawal_method": "确定删除此取款方式吗",
     "sure_to_delete_member_level": "确定删除此会员层级吗",
+    "sure_to_delete_payment_gateway": "确定删除此支付方式吗",
     "template": "版型",
     "agent_information": "代理资讯",
     "allow_skip": "可跳级",
@@ -186,6 +189,8 @@ export default {
     "open_proxy": "开放代理",
     "edit_event": "编辑活动",
     "please_enter_agent_id": "请输入代理ID",
+    "agent_id_limited_to_4": "限制英数4字内，禁止输入( ) / ' * #等特殊字元",
+    "please_enter_agent_account": "请输入四个字以上 ，禁止输入( ) / ' * #等特殊字元",
     "please_enter_account": "请输入帐号",
     "please_enter_password": "请输入密码",
     "please_enter_recaptcha": "请输入动态验证码",
@@ -209,13 +214,13 @@ export default {
     "distribute_detail": "有阻挡标签的会员不会派发",
     "add_payment": "新增支付",
     "show_member_account": "检视会员帐号",
-    "please_confirm_your_password": "请确认密码",
+    "please_confirm_your_password": "请输入确认密码",
     "confirm_password_error": "密码与确认密码不同",
     "please_enter_agency_account_number": "请输入代理账号",
     "please_enter_contact_person": "请输入联络人",
     "home_page_new_banner_title": "首页最新横幅标题",
     "launched": "已上架",
-    "edit_ip_whitelist": "新增/编辑 IP白名单",
+    "edit_ip_whitelist": "编辑IP白名单",
     "ip_input": "IP输入",
     "ip_tip": "以断行方式区隔每组IP",
     "edit_site_message": "新增/编辑站内信",
@@ -231,7 +236,9 @@ export default {
     "cardboard": "卡牌",
     "p2p": "对战",
     "other": "其他",
-    "cockFighthing": "斗鸡"
+    "cockFighthing": "斗鸡",
+    "add_ip_whitelist": "新增IP白名单",
+    "please_enter_ip": "请输入IP"
   },
   "pagination": {
     "page": "页",
@@ -693,6 +700,7 @@ export default {
     "delete_account_content": "此操作将永久删除帐号，是否继续？",
     "delete_permission_content": "此操作将永久删除权限，是否继续？",
     "delete_membertag_content": "此操作将永久删除标签，是否继续？",
+    "unbind_msg": "此操作将解除绑定，是否继续？",
     "authenticate_account": "绑定帐号",
     "authenticate_account_content": "此操作将解锁这帐号的Google Authenticator，是否继续？",
     "unbind_account_content": "此操作将解綁 {account} 的Google Authenticator，是否继续？",
@@ -797,7 +805,8 @@ export default {
     "total_bet_amount": "总投注金额",
     "total_effective_bet_amount": "总有效投注金额",
     "total_profit_and_loss_amount": "总盈亏金额",
-    "total_activity_amount": "总活动金额"
+    "total_activity_amount": "总活动金额",
+    "no_distribute_reason": "未派发原因"
   },
   "message": {
     "success": "成功",
@@ -968,7 +977,10 @@ export default {
     "enter_pw_six_characters_error": "密码请输入六个字以上",
     "deposit_withdraw_is_required": "请至少选择一个服务",
     "logo_image_is_required": "请上传Logo图片",
-    "qrcode_image_is_required": "请上传QR Code图片"
+    "qrcode_image_is_required": "请上传QR Code图片",
+    "the_agent_id_limited_to_4": "代理ID限制英数4字内，禁止输入( ) / ' * #等特殊字元",
+    "enter_agent_account_error": "帐号请输入四个字以上 ，禁止输入( ) / ' * #等特殊字元",
+    "enter_agent_password_error": "密码请输入四个字以上 ，禁止输入( ) / ' * #等特殊字元"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -995,6 +1007,10 @@ export default {
     "customize_bonus": "自订优惠",
     "rescue_bonus": "救援金"
   },
+  "category_type": {
+    "new_member": "新人优惠",
+    "mixed_offers": "综合优惠"
+  },
   "distribution_type": {
     "auto_distribution": "自动派发",
     "manual_distribution": "人工派发",
@@ -1002,15 +1018,15 @@ export default {
     "not_distributed": "未派发",
     "rejected": "已拒绝"
   },
-  "front_end_reward_type": {
-    "deposit_reward": "储值奖励",
-    "customize_reward": "自订奖励"
-  },
   "promo_time": {
     "promo_time_title": "优惠次数",
     "every_time": "每次存款",
     "only_once": "仅限一次",
     "only_first_time": "仅限首存"
+  },
+  "auto_payout_reason": {
+    "same_ip": "同IP重复注册",
+    "block_label": "标签阻挡"
   },
   "edit_form": {
     "front_end_type": "会员端分类",
@@ -1285,5 +1301,10 @@ export default {
   },
   "product": {
     "cq9": "CQ9"
+  },
+  "chart_header": {
+    "total_betting": "总投注",
+    "total_winloss": "盈亏",
+    "total_trend": "走势"
   }
 };

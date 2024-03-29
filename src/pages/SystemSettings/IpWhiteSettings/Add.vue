@@ -3,7 +3,7 @@
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md" style="width: 880px">
       <q-form>
         <q-card-section>
-          <div class="text-h5 text-bold text-dark">{{ $t("common.edit_ip_whitelist") }}</div>
+          <div class="text-h5 text-bold text-dark">{{ $t("common.add_ip_whitelist") }}</div>
         </q-card-section>
         <q-card-section>
           <q-separator />
@@ -11,7 +11,7 @@
 
         <q-card-section class="q-pt-lg">
           <div class="row q-col-gutter-md">
-            <div class="col-10">
+            <!-- <div class="col-10">
               <q-input
                 v-model="form.group_name"
                 outlined
@@ -19,8 +19,8 @@
                 stack-label
                 :label="$t('table_header.group_name')"
               />
-            </div>
-            <div class="col-2">
+            </div> -->
+            <!-- <div class="col-2">
               <div class="enable">
                 <q-toggle
                   v-model="form.enable_or_disable"
@@ -31,14 +31,14 @@
                   :label="form.enable_or_disable ? $t('common.enable') : $t('common.disable')"
                 />
               </div>
-            </div>
+            </div> -->
 
             <div class="col-12 q-pt-xl">
               <q-input v-model="form.remark" type="textarea" outlined stack-label :label="$t('table_header.remark')" />
             </div>
             <div class="col-12 q-pt-xl">
-              <p>{{ $t("common.ip_input") }}</p>
-              <q-input v-model="form.ip_list" type="textarea" outlined stack-label :label="$t('common.ip_tip')" />
+              <!-- <p>{{ $t("common.ip_input") }}</p> -->
+              <q-input v-model="form.ip_list" outlined stack-label :label="$t('common.ip_input')" />
             </div>
           </div>
         </q-card-section>
@@ -63,6 +63,7 @@
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores"
   import type { IpWhiteListItem } from "@/api/response.type"
+  import { addIpWhiteList } from "@/api/systemSettings"
   const store = useQueryStore()
   const route = useRoute()
   const router = useRouter()
@@ -84,7 +85,6 @@
 
   onMounted(() => {
     const id = route.params.id as string
-    store.getMemberTagType()
   })
 
   function onCancel() {
@@ -93,19 +93,57 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
-  function onSubmit() {
+  const onSubmit = async () => {
     isLoading.value = true
-    $q.notify({
-      type: "positive",
-      message: t("message.add_success"),
-      position: "top",
-      timeout: 300
-    })
 
-    setTimeout(() => {
+    if (form.ip_list === "") {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_ip"),
+        position: "top",
+        timeout: 1000
+      })
+      isLoading.value = false
+      return
+    }
+
+    const sendData = {
+      ip: form.ip_list,
+      remark: form.remark
+    }
+
+    const res = await addIpWhiteList(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 300
+      })
       router.push({ name: "IpWhiteList" })
       isLoading.value = false
-    }, 500)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+
+    isLoading.value = false
+
+    // $q.notify({
+    //   type: "positive",
+    //   message: t("message.add_success"),
+    //   position: "top",
+    //   timeout: 300
+    // })
+
+    // setTimeout(() => {
+    //   router.push({ name: "IpWhiteList" })
+    //   isLoading.value = false
+    // }, 500)
   }
 </script>
 

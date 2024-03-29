@@ -28,6 +28,8 @@ export default {
     "detail": "明細",
     "manual_deposit": "人工存款",
     "manual_withdraw": "人工提現",
+    "bet_date": "投注日期",
+    "settle_date": "結算日期",
     "apply_date": "申請日期",
     "review_date": "核准日期",
     "auto_deposit": "自動存款",
@@ -144,6 +146,7 @@ export default {
     "edit_withdrawal_method": "編輯取款方式",
     "sure_to_delete_withdrawal_method": "確定刪除此取款方式嗎",
     "sure_to_delete_member_level": "確定刪除此會員層級嗎",
+    "sure_to_delete_payment_gateway": "確定刪除此支付方式嗎",
     "template": "版型",
     "agent_information": "代理資訊",
     "allow_skip": "可跳級",
@@ -186,6 +189,8 @@ export default {
     "open_proxy": "開放代理",
     "edit_event": "編輯活動",
     "please_enter_agent_id": "請輸入代理ID",
+    "agent_id_limited_to_4": "限制英數4字內，禁止輸入( ) / ' * #等特殊字元",
+    "please_enter_agent_account": "請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元",
     "please_enter_account": "請輸入帳號",
     "please_enter_password": "請輸入密碼",
     "please_enter_recaptcha": "請輸入動態驗證碼",
@@ -209,13 +214,13 @@ export default {
     "distribute_detail": "有阻擋標籤的會員不會派發",
     "add_payment": "新增支付",
     "show_member_account": "檢視會員帳號",
-    "please_confirm_your_password": "請確認密碼",
+    "please_confirm_your_password": "請輸入確認密碼",
     "confirm_password_error": "密碼與確認密碼不同",
     "please_enter_agency_account_number": "請輸入代理帳號",
     "please_enter_contact_person": "請輸入聯絡人",
     "home_page_new_banner_title": "首頁最新橫幅標題",
     "launched": "已上架",
-    "edit_ip_whitelist": "新增/編輯 IP白名單",
+    "edit_ip_whitelist": "編輯IP白名單",
     "ip_input": "IP輸入",
     "ip_tip": "以斷行方式區隔每組IP",
     "edit_site_message": "新增/編輯站內信",
@@ -231,7 +236,9 @@ export default {
     "cardboard": "卡牌",
     "p2p": "對戰",
     "other": "其他",
-    "cockFighthing": "鬥雞"
+    "cockFighthing": "鬥雞",
+    "add_ip_whitelist": "新增IP白名單",
+    "please_enter_ip": "請輸入IP"
   },
   "pagination": {
     "page": "頁",
@@ -693,6 +700,7 @@ export default {
     "delete_account_content": "此操作將永久刪除帳號，是否繼續？",
     "delete_permission_content": "此操作將永久刪除權限，是否繼續？",
     "delete_membertag_content": "此操作將永久刪除標籤，是否繼續？",
+    "unbind_msg": "此操作將解除綁定，是否繼續？",
     "authenticate_account": "綁定帳號",
     "authenticate_account_content": "此操作將解鎖這帳號的Google Authenticator，是否繼續？",
     "unbind_account_content": "此操作將解綁 {account} 的Google Authenticator，是否繼續？",
@@ -797,7 +805,8 @@ export default {
     "total_bet_amount": "總投注金額",
     "total_effective_bet_amount": "總有效投注金額",
     "total_profit_and_loss_amount": "總盈虧金額",
-    "total_activity_amount": "總活動金額"
+    "total_activity_amount": "總活動金額",
+    "no_distribute_reason": "未派發原因"
   },
   "message": {
     "success": "成功",
@@ -968,7 +977,10 @@ export default {
     "enter_pw_six_characters_error": "密碼請輸入六個字以上",
     "deposit_withdraw_is_required": "請至少選擇一個服務",
     "logo_image_is_required": "請上傳Logo圖片",
-    "qrcode_image_is_required": "請上傳QR Code圖片"
+    "qrcode_image_is_required": "請上傳QR Code圖片",
+    "the_agent_id_limited_to_4": "代理ID限制英數4字內，禁止輸入( ) / ' * #等特殊字元",
+    "enter_agent_account_error": "帳號請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元",
+    "enter_agent_password_error": "密碼請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -995,6 +1007,10 @@ export default {
     "customize_bonus": "自訂優惠",
     "rescue_bonus": "救援金"
   },
+  "category_type": {
+    "new_member": "新人優惠",
+    "mixed_offers": "綜合優惠"
+  },
   "distribution_type": {
     "auto_distribution": "自動派發",
     "manual_distribution": "人工派發",
@@ -1002,15 +1018,15 @@ export default {
     "not_distributed": "未派發",
     "rejected": "已拒絕"
   },
-  "front_end_reward_type": {
-    "deposit_reward": "儲值獎勵",
-    "customize_reward": "自訂獎勵"
-  },
   "promo_time": {
     "promo_time_title": "優惠次數",
     "every_time": "每次存款",
     "only_once": "僅限一次",
     "only_first_time": "僅限首存"
+  },
+  "auto_payout_reason": {
+    "same_ip": "同IP重複註冊",
+    "block_label": "標籤阻擋"
   },
   "edit_form": {
     "front_end_type": "會員端分類",
@@ -1285,5 +1301,10 @@ export default {
   },
   "product": {
     "cq9": "CQ9"
+  },
+  "chart_header": {
+    "total_betting": "總投注",
+    "total_winloss": "盈虧",
+    "total_trend": "走勢"
   }
 };

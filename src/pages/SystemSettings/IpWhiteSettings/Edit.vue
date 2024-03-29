@@ -11,7 +11,7 @@
 
         <q-card-section class="q-pt-lg">
           <div class="row q-col-gutter-md">
-            <div class="col-10">
+            <!-- <div class="col-10">
               <q-input
                 v-model="form.group_name"
                 outlined
@@ -31,14 +31,14 @@
                   :label="form.enable_or_disable ? $t('common.enable') : $t('common.disable')"
                 />
               </div>
-            </div>
+            </div> -->
 
             <div class="col-12 q-pt-xl">
               <q-input v-model="form.remark" type="textarea" outlined stack-label :label="$t('table_header.remark')" />
             </div>
             <div class="col-12 q-pt-xl">
-              <p>{{ $t("common.ip_input") }}</p>
-              <q-input v-model="form.ip_list" type="textarea" outlined stack-label :label="$t('common.ip_tip')" />
+              <!-- <p>{{ $t("common.ip_input") }}</p> -->
+              <q-input v-model="form.ip_list" outlined stack-label :label="$t('common.ip_input')" />
             </div>
           </div>
         </q-card-section>
@@ -64,7 +64,7 @@
   import { useQueryStore } from "@/stores"
 
   import { useSearch } from "@/hook/useSearch"
-  import { getIpWhiteList } from "@/api/systemSettings"
+  import { getIpWhiteListDetail, updateIpWhiteListDetail } from "@/api/systemSettings"
 
   import type { IpWhiteListItem } from "@/api/response.type"
   const store = useQueryStore()
@@ -86,11 +86,10 @@
     router.back()
   }
 
-  const { search, spinShow, isSuccess, tableData } = useSearch(getIpWhiteList)
+  const { search, spinShow, isSuccess, tableData } = useSearch(getIpWhiteListDetail)
 
   onMounted(() => {
     const id = route.params.id as string
-    store.getMemberTagType()
 
     Promise.all([search({ id: parseInt(id) })])
       .then(() => {
@@ -98,10 +97,10 @@
         if (!isSuccess.value) {
           goBack()
         }
-        form.group_name = tableData.value[0].group_name
-        form.enable_or_disable = tableData.value[0].enable_or_disable
-        form.remark = tableData.value[0].remark
-        form.ip_list = tableData.value[0].ip_list
+        // form.group_name = tableData.value[0].group_name
+        // form.enable_or_disable = tableData.value[0].enable_or_disable
+        form.remark = tableData.value.remark
+        form.ip_list = tableData.value.ip_address
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -115,19 +114,45 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
-  function onSubmit() {
+  const onSubmit = async () => {
     isLoading.value = true
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
+    // $q.notify({
+    //   type: "positive",
+    //   message: t("message.edit_success"),
+    //   position: "top",
+    //   timeout: 300
+    // })
 
-    setTimeout(() => {
+    // setTimeout(() => {
+    //   router.push({ name: "IpWhiteList" })
+    //   isLoading.value = false
+    // }, 500)
+    const id = route.params.id as string
+    const sendData = {
+      id: parseInt(id),
+      remark: form.remark,
+      ip: form.ip_list
+    }
+    console.log(sendData)
+    const res = await updateIpWhiteListDetail(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
       router.push({ name: "IpWhiteList" })
       isLoading.value = false
-    }, 500)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+      isLoading.value = false
+    }
   }
 </script>
 

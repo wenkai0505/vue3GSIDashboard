@@ -28,6 +28,8 @@ export default {
     "detail": "Detail",
     "manual_deposit": "Manual deposit",
     "manual_withdraw": "Manual withdrawal",
+    "bet_date": "Bet Date",
+    "settle_date": "Settle Date",
     "apply_date": "Apply Date",
     "review_date": "Review Date",
     "auto_deposit": "Automatic deposit",
@@ -144,6 +146,7 @@ export default {
     "edit_withdrawal_method": "Edited withdrawal method",
     "sure_to_delete_withdrawal_method": "Are you sure you want to delete this withdrawal method",
     "sure_to_delete_member_level": "Are you sure you want to delete this membership level",
+    "sure_to_delete_payment_gateway": "Are you sure you want to delete this payment gateway",
     "template": "Template",
     "agent_information": "Agent information",
     "allow_skip": "Can skip a level",
@@ -186,6 +189,8 @@ export default {
     "open_proxy": "Open Proxy",
     "edit_event": "Edit Event",
     "please_enter_agent_id": "Please enter agent ID",
+    "agent_id_limited_to_4": "Limit to 4 alphanumeric characters. It is prohibited to enter special characters such as ( ) / ' * #",
+    "please_enter_agent_account": "Please enter more than four characters. Special characters such as ( ) / ' * # are prohibited.",
     "please_enter_account": "Please enter your account",
     "please_enter_password": "Please enter password",
     "please_enter_recaptcha": "Please enter the dynamic verification code",
@@ -209,13 +214,13 @@ export default {
     "distribute_detail": "Members with blocking tags will not be distributed",
     "add_payment": "Add Payment",
     "show_member_account": "View member account",
-    "please_confirm_your_password": "Please Confirm Your Password",
+    "please_confirm_your_password": "Please enter the confirmation password",
     "confirm_password_error": "Password and confirm password are different",
     "please_enter_agency_account_number": "Please Enter Agency Account Number",
     "please_enter_contact_person": "Please Enter Contact Person",
     "home_page_new_banner_title": "Home Page New Banner Title",
     "launched": "Launched",
-    "edit_ip_whitelist": "Add/Edit IP Whitelist",
+    "edit_ip_whitelist": "Edit IP Whitelist",
     "ip_input": "IP input",
     "ip_tip": "Separate each group of IPs with line breaks",
     "edit_site_message": "Add/Edit Site Message",
@@ -231,7 +236,9 @@ export default {
     "cardboard": "Card board",
     "p2p": "PvP",
     "other": "Other",
-    "cockFighthing": "Cock Fight"
+    "cockFighthing": "Cock Fight",
+    "add_ip_whitelist": "Add IP Whitelist",
+    "please_enter_ip": "Please Enter IP"
   },
   "pagination": {
     "page": "Page",
@@ -693,6 +700,7 @@ export default {
     "delete_account_content": "Are you sure you want to delete this account permanently?",
     "delete_permission_content": "Are you sure you want to delete this permission permanently?",
     "delete_membertag_content": "This action will permanently delete the label. Do you want to continue?",
+    "unbind_msg": "This operation will unbind, do you want to continue?",
     "authenticate_account": "Account authentication",
     "authenticate_account_content": "Are you sure you want to unlock the Google Authentication of this account?",
     "unbind_account_content": "Are you sure you want to unbind the Google Authentication of {account}?",
@@ -797,7 +805,8 @@ export default {
     "total_bet_amount": "Total Bet Amount",
     "total_effective_bet_amount": "Total Effective Bet Amount",
     "total_profit_and_loss_amount": "Total Profit And Loss Amount",
-    "total_activity_amount": "Total Activity Amount"
+    "total_activity_amount": "Total Activity Amount",
+    "no_distribute_reason": "Reason for not being distributed"
   },
   "message": {
     "success": "Success",
@@ -968,7 +977,10 @@ export default {
     "enter_pw_six_characters_error": "Please enter more than six characters for the password",
     "deposit_withdraw_is_required": "Please select at least one service",
     "logo_image_is_required": "Please upload a logo image",
-    "qrcode_image_is_required": "Please upload QR Code image"
+    "qrcode_image_is_required": "Please upload QR Code image",
+    "the_agent_id_limited_to_4": "The agent ID is limited to 4 alphanumeric characters, and special characters such as ( ) / ' * # are prohibited.",
+    "enter_agent_account_error": "Please enter more than four characters for the account number. Special characters such as ( ) / ' * # are prohibited.",
+    "enter_agent_password_error": "Please enter more than four characters for the password. Special characters such as ( ) / ' * # are prohibited."
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
@@ -995,6 +1007,10 @@ export default {
     "customize_bonus": "Customize Bonus",
     "rescue_bonus": "Rescue Bonus"
   },
+  "category_type": {
+    "new_member": "New Member",
+    "mixed_offers": "Mixed Offers"
+  },
   "distribution_type": {
     "auto_distribution": "Auto Distribution",
     "manual_distribution": "Manual Distribution",
@@ -1002,15 +1018,15 @@ export default {
     "not_distributed": "Not Distributed",
     "rejected": "Rejected"
   },
-  "front_end_reward_type": {
-    "deposit_reward": "Deposit Reward",
-    "customize_reward": "Customize Rreward"
-  },
   "promo_time": {
     "promo_time_title": "Promo Times",
     "every_time": "Every Deposit",
     "only_once": "Only Once",
     "only_first_time": "First Deposit Only"
+  },
+  "auto_payout_reason": {
+    "same_ip": "Repeated registration with the same IP",
+    "block_label": "Label Blocking"
   },
   "edit_form": {
     "front_end_type": "Front End Type",
@@ -1285,5 +1301,10 @@ export default {
   },
   "product": {
     "cq9": "CQ9"
+  },
+  "chart_header": {
+    "total_betting": "total bet",
+    "total_winloss": "Profit and loss",
+    "total_trend": "trend"
   }
 };
