@@ -64,3 +64,8 @@ export const AddAgencyManagement = (params: statueData) =>
     name: "addAgencyManagement",
     needToken: true
   })
+
+export const UpdateAgencyManagementUnbind = (params: Request.statueData) =>
+  put<Response.GetGeneralAgencyManagementList>(`/agent/${params.id}/unbind`, params, {
+    name: "updateAgencyManagementUnbind"
+  })
