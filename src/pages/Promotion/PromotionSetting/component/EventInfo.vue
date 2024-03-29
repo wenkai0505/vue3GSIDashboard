@@ -283,6 +283,7 @@
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
 
   const slots = useSlots()
   const { t } = useI18n()
@@ -316,7 +317,7 @@
   })
   // TODO: 救命
   const getInfoImage = (item: Response.PromotionDetail) => {
-    fetch(`/${item.image}`, { mode: "no-cors" })
+    fetch(relativeToAbsoluteResource(item.image).href, { mode: "no-cors" })
       .then((response) => response.blob())
       .then((blob) => {
         var reader = new FileReader()
