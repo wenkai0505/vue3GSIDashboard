@@ -220,7 +220,7 @@ export default {
     "please_enter_contact_person": "Please Enter Contact Person",
     "home_page_new_banner_title": "Home Page New Banner Title",
     "launched": "Launched",
-    "edit_ip_whitelist": "Add/Edit IP Whitelist",
+    "edit_ip_whitelist": "Edit IP Whitelist",
     "ip_input": "IP input",
     "ip_tip": "Separate each group of IPs with line breaks",
     "edit_site_message": "Add/Edit Site Message",
@@ -236,7 +236,9 @@ export default {
     "cardboard": "Card board",
     "p2p": "PvP",
     "other": "Other",
-    "cockFighthing": "Cock Fight"
+    "cockFighthing": "Cock Fight",
+    "add_ip_whitelist": "Add IP Whitelist",
+    "please_enter_ip": "Please Enter IP"
   },
   "pagination": {
     "page": "Page",

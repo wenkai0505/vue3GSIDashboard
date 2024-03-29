@@ -22,11 +22,11 @@
             <q-tr>
               <!-- 群組名稱. -->
               <q-td key="group_name" :props="props">
-                {{ props.row.group_name }}
+                {{ props.row.ip_address }}
               </q-td>
               <!-- 日期 -->
               <q-td key="creation_date" :props="props">
-                {{ genTimeFormat(props.row.creation_date) }}
+                {{ genTimeFormat(props.row.created_at) }}
               </q-td>
 
               <!-- 功能 -->
@@ -72,7 +72,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getIpWhiteList } from "@/api/systemSettings"
+  import { getIpWhiteList, deleteIpWhiteList } from "@/api/systemSettings"
   import type { GetIpWhiteList } from "@/api/request.type"
   import type { IpWhiteListItem } from "@/api/response.type"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -170,14 +170,23 @@
 
   async function handleRemove() {
     openRemoveLoading()
-    // call api
-    //onSubmit(catchQueryForm)
-    $q.notify({
-      type: "positive",
-      message: t("message.delete_success"),
-      position: "top",
-      timeout: 300
-    })
-    closeRemoveLoading()
+    const res = await deleteIpWhiteList(dialogData.remove)
+    // if (res.code === 0) {
+    //   $q.notify({
+    //     type: "positive",
+    //     message: t("message.delete_success"),
+    //     position: "top",
+    //     timeout: 300
+    //   })
+    //   onSubmit(catchQueryForm)
+    //   closeRemoveLoading()
+    // } else {
+    //   $q.notify({
+    //     type: "negative",
+    //     message: res.msg,
+    //     position: "top",
+    //     timeout: 1000
+    //   })
+    // }
   }
 </script>

@@ -881,10 +881,7 @@ export type GetAgentMemberCommissionReportDetail = BaseRequest & {
 
 export type GetIpWhiteList = BaseRequest & {
   id?: number
-  group_name?: string
-  creation_date?: number
-  enable_or_disable?: number
-  actions?: number
+  ip?: string
   remark?: string
 }
 

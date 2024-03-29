@@ -220,7 +220,7 @@ export default {
     "please_enter_contact_person": "請輸入聯絡人",
     "home_page_new_banner_title": "首頁最新橫幅標題",
     "launched": "已上架",
-    "edit_ip_whitelist": "新增/編輯 IP白名單",
+    "edit_ip_whitelist": "編輯IP白名單",
     "ip_input": "IP輸入",
     "ip_tip": "以斷行方式區隔每組IP",
     "edit_site_message": "新增/編輯站內信",
@@ -236,7 +236,9 @@ export default {
     "cardboard": "卡牌",
     "p2p": "對戰",
     "other": "其他",
-    "cockFighthing": "鬥雞"
+    "cockFighthing": "鬥雞",
+    "add_ip_whitelist": "新增IP白名單",
+    "please_enter_ip": "請輸入IP"
   },
   "pagination": {
     "page": "頁",

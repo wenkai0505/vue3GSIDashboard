@@ -220,7 +220,7 @@ export default {
     "please_enter_contact_person": "请输入联络人",
     "home_page_new_banner_title": "首页最新横幅标题",
     "launched": "已上架",
-    "edit_ip_whitelist": "新增/编辑 IP白名单",
+    "edit_ip_whitelist": "编辑IP白名单",
     "ip_input": "IP输入",
     "ip_tip": "以断行方式区隔每组IP",
     "edit_site_message": "新增/编辑站内信",
@@ -236,7 +236,9 @@ export default {
     "cardboard": "卡牌",
     "p2p": "对战",
     "other": "其他",
-    "cockFighthing": "斗鸡"
+    "cockFighthing": "斗鸡",
+    "add_ip_whitelist": "新增IP白名单",
+    "please_enter_ip": "请输入IP"
   },
   "pagination": {
     "page": "页",

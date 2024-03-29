@@ -42,5 +42,10 @@ export default [
   "deleteMemberTag",
   "addMemberTag",
   "updateMemberTag",
-  "getMemberTagDetail"
+  "addIpWhiteList",
+  "getMemberTagDetail",
+  "getIpWhiteList",
+  "getIpWhiteListDetail",
+  "updateIpWhiteListDetail",
+  "deleteIpWhiteListItem"
 ] as string[]
