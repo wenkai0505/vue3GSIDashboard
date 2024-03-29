@@ -314,6 +314,21 @@
       }
     })
   })
+  // TODO: 救命
+  const getInfoImage = (item: Response.PromotionDetail) => {
+    fetch(`/${item.image}`, { mode: "no-cors" })
+      .then((response) => response.blob())
+      .then((blob) => {
+        var reader = new FileReader()
+        reader.onload = function () {
+          var base64data = reader.result
+          console.log("base64data", base64data)
+          item.image = base64data as string
+        }
+        reader.readAsDataURL(blob)
+      })
+      .catch((error) => console.error("发生错误:", error))
+  }
   const copyPromotion = async () => {
     const { code, msg, data } = await getPromotionDetail(inheritEventId.value)
     if (code === 0) {
@@ -329,7 +344,10 @@
       form.value.info = data.details.map((e) => {
         delete e.promotions_id
         if (e.image.includes("uploads")) {
-          e.image = `${VITE_APP_BASE_API}/${e.image}`
+          // TODO: 救命
+          // VITE_APP_BASE_API
+          // 可顯示圖片 img src : https://api-stagingagent.gsiwl.com/uploads/promotions/10_en.png
+          getInfoImage(e)
         }
         return e
       })
