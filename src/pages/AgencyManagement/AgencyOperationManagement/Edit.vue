@@ -199,7 +199,11 @@
 
   import { useSearch } from "@/hook/useSearch"
 
-  import { GetAgencyManagementDetail, UpdateAgencyManagementDetail } from "@/api/agencyManagement"
+  import {
+    GetAgencyManagementDetail,
+    UpdateAgencyManagementDetail,
+    UpdateAgencyManagementUnbind
+  } from "@/api/agencyManagement"
 
   import type { agencyManagementListItem } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
@@ -334,7 +338,7 @@
       unbind_2fa: form.unbind_2fa,
       currency_ids: form.currency_ids
     }
-    if (form.password !== "") {
+    if (form.password) {
       if (!rule.test(form.password)) {
         errorMsg("error_msg.enter_agent_password_error")
         return
@@ -406,17 +410,16 @@
   }
 
   async function handleUnbind() {
-    /* openUnbindLoading()
+    openUnbindLoading()
 
-    const res = await deleteAdminAccount(dialogData.unbind)
+    const res = await UpdateAgencyManagementUnbind(dialogData.unbind)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
-        message: t("message.delete_success"),
+        message: t("message.unbind_success"),
         position: "top",
         timeout: 300
       })
-      onSubmit(catchQueryForm)
       closeUnbindLoading()
       closeUnbind()
     } else {
@@ -426,7 +429,7 @@
         position: "top",
         timeout: 1000
       })
-    }*/
+    }
   }
 </script>
 

@@ -658,10 +658,12 @@ export const MemberQuotaWithdraw = (params: quotaDeposit) =>
   })
 export type GetPromotionList = {
   currency: number
+  enable: boolean
 }
 export const getPromotionList = async (params: GetPromotionList) => {
   const payload = {
     currency_id: params.currency
+    //enable: params.enable
   }
   return get<Response.BaseList<Response.GetPromotionList>>("promotions/list", payload, { name: "getPromotionList" })
 }
@@ -669,7 +671,7 @@ export type GetPromotionDetail = {
   id: number
 }
 export const getPromotionDetail = async (params: GetPromotionDetail) => {
-  return get<Response.GetPromotionList & { audit_rate: number }>(
+  return get<Response.GetPromotionList & { audit_rate: number; currency_id: number; reward: []; details: [] }>(
     `/promotions/${params.id}`,
     {},
     {

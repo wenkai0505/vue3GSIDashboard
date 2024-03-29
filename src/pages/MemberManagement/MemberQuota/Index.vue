@@ -144,18 +144,16 @@
                 <!-- 會員層級 -->
                 <q-td key="member_level" :props="props"> VIP {{ props.row.member_level }} </q-td>
                 <!-- 啟/停用 -->
-                <q-td key="enable_or_disable" :props="props">
-                  <span v-if="props.row.enable_or_disable === 0">{{ $t("common.enable") }}</span>
+                <q-td key="enable" :props="props">
+                  <span v-if="props.row.enable == 1">{{ $t("common.enable") }}</span>
                   <span v-else>{{ $t("common.disable") }}</span>
                 </q-td>
                 <!--會員標籤-->
                 <q-td key="member_tag" :props="props">
                   <div class="q-pt-md">
-                    <p v-if="props.row.member_tag[0] !== 0" class="color_blue">{{ $t("common.deposit_prohibited") }}</p>
-                    <p v-if="props.row.member_tag[1] !== 0" class="color_blue">
-                      {{ $t("common.withdrawal_prohibite") }}
+                    <p v-for="(item, Index) in props.row.member_tag" :key="item.id">
+                      {{ item.name }}
                     </p>
-                    <p v-if="props.row.member_tag[2] !== 0" class="color_blue">{{ $t("common.receiving_offers") }}</p>
                   </div>
                 </q-td>
               </q-tr>
@@ -172,6 +170,7 @@
             :label="`* ${$t('common.currency')}`"
             map-options
             outlined
+            disable
             @update:model-value="getMemberBalance(dialogData.edit.member_id, dialogData.edit.currency_id)"
           />
           <div class="q-mt-md">{{ $t("common.current_balance") }} : {{ balance }}</div>
@@ -187,6 +186,7 @@
             :label="`* ${$t('table_header.modify_reason')}`"
             map-options
             outlined
+            disable
           />
         </div>
         <!-- 異動金額 -->
@@ -197,6 +197,7 @@
             class=""
             outlined
             :label="`* ${$t('table_header.modify_amount')}`"
+            disable
           />
         </div>
 
@@ -219,6 +220,7 @@
             class=""
             outlined
             :label="`${$t('table_header.remark')}`"
+            disable
           />
         </div>
         <!--佔無資料 隱藏-->
@@ -341,6 +343,7 @@
             :label="`* ${$t('table_header.modify_reason')}`"
             map-options
             outlined
+            @update:model-value="changeReason"
           />
         </div>
         <!-- 異動金額 -->
@@ -351,6 +354,7 @@
             class=""
             outlined
             :label="`* ${$t('table_header.modify_amount')}`"
+            @update:modelValue="handleAmountChange"
           />
         </div>
 
@@ -376,7 +380,7 @@
             :label="`${$t('table_header.remark')}`"
           />
         </div>
-        <div class="col-12 q-mb-sm">
+        <div class="col-12 q-mb-sm dialog" v-if="dialogData.add.type === 'deposit'">
           <q-card-section style="padding: 0">
             <q-separator />
           </q-card-section>
@@ -441,7 +445,7 @@
   import type { GetMemberQuota } from "@/api/request.type"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import DialogComp from "@/components/dialogs/index.vue"
-  import type { MemberQuotaItem, EditQuota, generalPromotionListItem, I18nTab } from "@/api/response.type"
+  import type { MemberQuotaItem, EditQuota, I18nTab } from "@/api/response.type"
   import { format } from "date-fns"
   import { useLanguageStore } from "src/stores/languageStore"
 
@@ -464,7 +468,6 @@
   })
 
   const balance = ref(0)
-  const tableTotal = reactive({ total_deposit: 1537.44, total_entry_exit: 1537.44, total_withdrawal_amount: 1537.44 })
 
   const { genTimeFormat, moneyFormat } = useCommon()
 
@@ -614,18 +617,10 @@
 
   const dialogModifyData = ref([
     {
-      id: 1,
-      deposit_project: t("common.abnormal_compensation"),
-      deposits: 1000,
+      deposit_project: "",
+      deposits: 0,
       audit_multiple: 1.0,
-      audit: 1200
-    },
-    {
-      id: 2,
-      deposit_project: t("common.abnormal_compensation"),
-      deposits: 1300,
-      audit_multiple: 1.0,
-      audit: 1400
+      audit: 0
     }
   ])
 
@@ -660,14 +655,12 @@
     edit: {
       dialogLabelI18nKey: "",
       type: DialogType.EDIT,
-      useActions: true,
+      useActions: false,
       submitFunction: handleEdit
     }
   })
 
   onMounted(() => {
-    // 活動
-    //searchPromotionList()
     //取得幣別
     getCurrency()
     //取得異動原因
@@ -709,20 +702,52 @@
     dialogData.add.amount = 0
     dialogData.add.promotion_id = 0
     dialogData.add.remark = ""
+
+    //會員詳細
     dialogMemberData[0].id = 0
+
+    //預設異動明細的存入項目
+    dialogModifyData.value = [
+      {
+        deposit_project: t(
+          QUOTA_MODIFY_REASON.I18nKeys[dialogData.add.reason_id as keyof typeof QUOTA_MODIFY_REASON.I18nKeys]
+        ),
+        deposits: 0,
+        audit_multiple: 1.0,
+        audit: 0
+      }
+    ]
+    //重置活動下拉資料
+    dropdownData.promotions.length = 0
+    dropdownData.promotions.push({ label: "", value: 0 })
+
+    //餘額規0
+    balance.value = 0
+
     openAddDialog()
   }
 
-  //搜尋會員
+  const getTotalAudit = () => {
+    if (dialogModifyData.value.length === 1) {
+      return dialogModifyData.value[0].audit
+    }
 
+    return dialogModifyData.value.reduce((total, item) => total + item.audit, 0)
+  }
   async function handleAdd() {
     openAddLoading()
+    let amount = 0
+    if (dialogData.add.type === "deposit") {
+      amount = getTotalAudit()
+    } else {
+      amount = dialogData.add.amount
+    }
     const sendData = {
       member_id: dialogData.add.member_id["value"],
       currency_id: dialogData.add.currency_id,
       reason_id: dialogData.add.reason_id,
-      amount: dialogData.add.amount,
-      //promotion_id: dialogData.add.promotion_id,
+      amount: amount,
+      promotion_id: dialogData.add.promotion_id,
       remark: dialogData.add.remark
       //trans_code: ""
     }
@@ -776,13 +801,14 @@
     dialogData.edit.promotion_id = item.promotion_id
     dialogData.edit.remark = item.remark
     getMemberBalance(item.member_id, item.currency_id)
+    getMemberInfo("edit")
     dialogMemberData[0].id = 0
     openEditDialog(item)
   }
 
   const sumTotal = (columnName: string) => {
     // 在這裡計算總和
-    return dialogModifyData.value.reduce((sum, rows: any) => sum + rows[columnName], 0)
+    return dialogModifyData.value.reduce((sum, rows: any) => sum + parseFloat(rows[columnName]), 0)
   }
 
   const isTotalColumn = (columnName: string) => {
@@ -890,8 +916,9 @@
   //取得活動列表
   const getPromotion = async (currency: number) => {
     const sendData = {
-      currency: currency
-      /*enable:true,
+      currency: currency,
+      enable: true
+      /*
       start: "2024-01-01",
       end: format(new Date(), "yyyy-MM-dd")*/
     }
@@ -911,18 +938,56 @@
     })
   }
 
-  //取得活動的稽核倍數
-  const audit_rate = ref(0)
+  //取得活動的稽核倍數跟金額
   const getPromotionInfo = async () => {
+    //如果不要選活動
+    if (dialogData.add.promotion_id === 0) {
+      dialogModifyData.value.splice(-1, 1)
+      return
+    }
+
     const sendData = {
       id: dialogData.add.promotion_id
     }
     const { data } = await getPromotionDetail(sendData)
-    audit_rate.value = data.audit_rate
-    console.log(audit_rate.value)
+    if (data) {
+      if (dialogModifyData.value.length > 1) {
+        dialogModifyData.value.splice(-1, 1)
+      }
+      const fliter_reward = data.reward.filter(
+        (item: { currency_id: number }) => item.currency_id === dialogData.add.currency_id
+      )
+      const fliter_title = data.details.find(
+        (item: { lang: string }) => item.lang === languageStore.currentLanguage.toLowerCase()
+      ) as { title: string } | undefined
+
+      if (fliter_title && fliter_reward.length > 0) {
+        const amount = parseInt((fliter_reward[0] as { amount: string }).amount)
+        const title = fliter_title.title
+
+        dialogModifyData.value.push({
+          deposit_project: title,
+          deposits: amount,
+          audit_multiple: data.audit_rate,
+          audit: amount * data.audit_rate
+        })
+      }
+    }
   }
 
-  const totalCalculation = () => {}
+  //金額輸入計算
+  const handleAmountChange = () => {
+    dialogModifyData.value[0].deposits = dialogData.add.amount || 0
+    dialogModifyData.value[0].audit = dialogModifyData.value[0].deposits * dialogModifyData.value[0].audit_multiple
+  }
+
+  //變更原因
+  const changeReason = () => {
+    dialogModifyData.value[0].deposit_project = t(
+      QUOTA_MODIFY_REASON.I18nKeys[dialogData.add.reason_id as keyof typeof QUOTA_MODIFY_REASON.I18nKeys]
+    )
+  }
+
   //取得該會員的詳細
   const memberData = reactive({ id: 0, member_level: 0, enable: 0, labels: [] })
   interface Tag {
@@ -934,6 +999,8 @@
     let id = 0
     if (mode === "add") {
       id = dialogData.add.member_id["value"]
+    } else if (mode === "edit") {
+      id = dialogData.edit.member_id
     }
     const sendData = {
       id: id
@@ -978,9 +1045,14 @@
     console.log("withdraw")
   }
 </script>
-<style>
+<style lang="scss" scoped>
   .order_btn {
     cursor: pointer;
     color: #1673d0;
+  }
+  .dialog {
+    ::v-deep(.q-table tbody td) {
+      text-align: right;
+    }
   }
 </style>
