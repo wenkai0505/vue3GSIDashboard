@@ -283,6 +283,7 @@
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
 
   const slots = useSlots()
   const { t } = useI18n()
@@ -314,15 +315,13 @@
       }
     })
   })
-  // TODO: 救命
   const getInfoImage = (item: Response.PromotionDetail) => {
-    fetch(`/${item.image}`, { mode: "no-cors" })
+    fetch(relativeToAbsoluteResource(item.image).href, { mode: "no-cors" })
       .then((response) => response.blob())
       .then((blob) => {
         var reader = new FileReader()
         reader.onload = function () {
           var base64data = reader.result
-          console.log("base64data", base64data)
           item.image = base64data as string
         }
         reader.readAsDataURL(blob)
@@ -343,13 +342,12 @@
       form.value.audit_rate = parseFloat(data.audit_rate)
       form.value.info = data.details.map((e) => {
         delete e.promotions_id
-        if (e.image.includes("uploads")) {
-          // TODO: 救命
-          // VITE_APP_BASE_API
-          // 可顯示圖片 img src : https://api-stagingagent.gsiwl.com/uploads/promotions/10_en.png
-          getInfoImage(e)
-        }
         return e
+      })
+      form.value.info.forEach(async (e) => {
+        if (e.image.includes("uploads")) {
+          await getInfoImage(e)
+        }
       })
       form.value.block_label_ids = data.block_lebel.map((e) => e.label_id)
       form.value.member_levels = data.member_level.map((e) => e.level_id)
