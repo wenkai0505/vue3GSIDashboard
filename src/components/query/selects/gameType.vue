@@ -18,7 +18,7 @@
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
   import { GAME_TYPE } from "@/utils/constants"
-  import { useCommon } from "@/hook/useCommon"
+  import { getProductGameType } from "@/api/product"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -42,14 +42,19 @@
     list: []
   })
 
-  const { numberEnumToArray } = useCommon()
-
-  onMounted(() => {
-    numberEnumToArray(GAME_TYPE.Enums).forEach((item) => {
-      dropdownData.list.push({
-        label: GAME_TYPE.I18nKeys[item as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow",
-        value: item as number
-      })
+  onMounted(async () => {
+    const { data } = await getProductGameType()
+    if (!data || !data.length) {
+      dropdownData.list.length = 0
+      return
+    }
+    dropdownData.list = data.map((e) => {
+      const label = GAME_TYPE.I18nKeys[e.id as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow"
+      const value = e.id
+      return {
+        label,
+        value
+      }
     })
   })
 </script>

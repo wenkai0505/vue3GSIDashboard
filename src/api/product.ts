@@ -3,9 +3,51 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { get, put } from "@/utils/request"
 
+// 產品類型下拉
+export const getProductGameType = async (params?: Request.GetProductGameType) => {
+  return {
+    code: 0,
+    msg: "success",
+    data: [
+      {
+        id: 1,
+        game_type: "SLOT"
+      },
+      {
+        id: 2,
+        game_type: "LIVE_CASINO"
+      },
+      {
+        id: 12,
+        game_type: "POKER"
+      }
+    ]
+  }
+  // return get<Response.ProductGameTypeList>("product/game_type/dropdown", params)
+}
+
+export const getProductDropdown = async (params?: Request.GetProductGameType) => {
+  return {
+    code: 0,
+    msg: "success",
+    data: [
+      {
+        product_code: 1148,
+        product_name: "WOW Gaming",
+        game_type: "SLOT"
+      },
+      {
+        product_code: 1009,
+        product_name: "CQ9",
+        game_type: "SLOT"
+      }
+    ]
+  }
+  // return get<Response.ProductDropdownList>("product/dropdown", params)
+}
 // 產品開關列表
 export const getProductList = async (params: Request.GetProductList) => {
-  return get<Response.GetProductGameSetting>("/product/list", params)
+  return get<Response.GetProductList>("/product/list", params)
 }
 
 export const setProductStstus = async (params: Request.SetProductStatus) => {

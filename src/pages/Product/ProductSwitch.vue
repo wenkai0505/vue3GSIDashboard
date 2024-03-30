@@ -17,17 +17,13 @@
               <q-td key="id" :props="props">
                 {{ props.row.id }}
               </q-td>
-              <!--產品類型-->
-              <q-td key="provider_id" :props="props">
-                {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums]) }}
-              </q-td>
               <!--產品 -->
               <q-td key="game_type" :props="props">
-                {{ $t(GAME_CODE.I18nKeys[props.row.code as GAME_CODE.Enums]) }}
+                {{ props.row.code }}
               </q-td>
               <!--啟用代理-->
               <q-td key="quote_count" :props="props">
-                {{ props.row.quote_count }}
+                <span class="text-blue">{{ props.row.quote_count }}</span>
               </q-td>
               <!--入口開關 -->
               <q-td key="status" :props="props">
@@ -41,15 +37,9 @@
                 />
               </q-td>
               <!-- 集成開關 -->
-              <q-td key="route_switch" :props="props">
-                <q-toggle
-                  v-model="props.row.route_switch"
-                  color="green"
-                  disable
-                  :false-value="0"
-                  :true-value="1"
-                  keep-color
-                />
+              <q-td key="is_active" :props="props">
+                <span v-if="props.row.is_active" class="text-blue">{{ $t("common.is_open") }}</span>
+                <span v-else class="text-red">{{ $t("common.is_close") }}</span>
               </q-td>
             </q-tr>
           </template>
@@ -69,26 +59,33 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar } from "quasar"
   import { useSearch } from "@/hook/useSearch"
-  import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
+  import { useEnv } from "src/hook/useEnv"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getProductList, setProductStstus } from "@/api/product"
   import type * as Request from "@/api/request.type"
-  import { GAME_TYPE } from "@/utils/constants"
-  import { GAME_CODE } from "@/utils/constants"
 
   const { t } = useI18n()
   const $q = useQuasar()
 
-  let { envData } = useEnv()
-  const appMode = envData().VITE_APP_MODE
+  let { isAdminMode, isGeneralAgentMode, isAgentMode } = useEnv()
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useGameType: true,
-    useGameCode: true,
-    useKeyword: true
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true
+    }
+    if (isAdminMode || isGeneralAgentMode) {
+      baseConfig.useGameCode = true
+      baseConfig.useKeyword = true
+    }
+    if (isAgentMode) {
+      baseConfig.useGameType = true
+      baseConfig.useGameCode = true
+      baseConfig.useKeyword = true
+    }
+
+    return baseConfig
   })
 
   const { search, tableData, totalSize } = useSearch(getProductList)
@@ -109,13 +106,6 @@
         align: "center"
       },
       {
-        name: "provider_id",
-        label: t("table_header.product_type"),
-        field: "provider_id",
-        sortable: false,
-        align: "center"
-      },
-      {
         name: "game_type",
         label: t("table_header.product"),
         field: "game_type",
@@ -124,7 +114,32 @@
       }
     ]
     let dynamicColumn: QTableProps["columns"] = []
-    if (appMode === ENV_MODE_ENUM.ADMIN) {
+    if (isAdminMode) {
+      dynamicColumn = [
+        {
+          name: "quote_count",
+          label: t("table_header.activated_quantity"),
+          field: "quote_count",
+          sortable: false,
+          align: "center"
+        },
+        {
+          name: "status",
+          label: t("table_header.personnel_switch"),
+          field: "status",
+          sortable: false,
+          align: "center"
+        },
+        {
+          name: "is_active",
+          label: t("table_header.route_switch"),
+          field: "is_active",
+          sortable: false,
+          align: "center"
+        }
+      ]
+    }
+    if (isGeneralAgentMode) {
       dynamicColumn = [
         {
           name: "quote_count",
@@ -140,40 +155,14 @@
           sortable: false,
           align: "center"
         }
-        // TODO: api沒有先隱藏
-        // {
-        //   name: "route_switch",
-        //   label: t("table_header.route_switch"),
-        //   field: "route_switch",
-        //   sortable: false,
-        //   align: "center"
-        // }
       ]
     }
-    if (appMode === ENV_MODE_ENUM.GENERAL_AGENT) {
+    if (isAgentMode) {
       dynamicColumn = [
         {
-          name: "activated_quantity",
-          label: t("table_header.activated_quantity"),
-          field: "activated_quantity",
-          sortable: false,
-          align: "center"
-        },
-        {
-          name: "personnel_switch",
+          name: "status",
           label: t("table_header.personnel_switch"),
-          field: "personnel_switch",
-          sortable: false,
-          align: "center"
-        }
-      ]
-    }
-    if (appMode === ENV_MODE_ENUM.AGENT) {
-      dynamicColumn = [
-        {
-          name: "personnel_switch",
-          label: t("table_header.personnel_switch"),
-          field: "personnel_switch",
+          field: "status",
           sortable: false,
           align: "center"
         }

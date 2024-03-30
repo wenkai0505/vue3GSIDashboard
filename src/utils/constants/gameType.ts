@@ -19,7 +19,7 @@ export enum Enums {
   // 撲克
   Poker = 12
 }
-// TODO: 翻譯待處理
+
 export const I18nKeys: Record<Enums, string> = {
   [Enums.Slot]: "common.slot",
   [Enums.LiveCasino]: "common.casino",

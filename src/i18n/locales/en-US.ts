@@ -238,7 +238,9 @@ export default {
     "other": "Other",
     "cockFighthing": "Cock Fight",
     "add_ip_whitelist": "Add IP Whitelist",
-    "please_enter_ip": "Please Enter IP"
+    "please_enter_ip": "Please Enter IP",
+    "is_open": "Turn On",
+    "is_close": "Closure"
   },
   "pagination": {
     "page": "Page",

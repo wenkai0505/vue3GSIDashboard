@@ -18,7 +18,7 @@
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
   import { GAME_CODE } from "@/utils/constants"
-  import { useCommon } from "@/hook/useCommon"
+  import { getProductDropdown } from "@/api/product"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -36,20 +36,26 @@
   const dropdownData = reactive<{
     list: {
       label: string
-      value: string
+      value: number
     }[]
   }>({
     list: []
   })
 
-  const { stringEnumToArray } = useCommon()
+  onMounted(async () => {
+    const { data } = await getProductDropdown()
 
-  onMounted(() => {
-    stringEnumToArray(GAME_CODE.Enums).forEach((item) => {
-      dropdownData.list.push({
-        label: GAME_CODE.I18nKeys[item as keyof typeof GAME_CODE.I18nKeys] || "common.unknow",
-        value: item as string
-      })
+    if (!data || !data.length) {
+      dropdownData.list.length = 0
+      return
+    }
+    dropdownData.list = data.map((e) => {
+      const label = e.product_name
+      const value = e.product_code
+      return {
+        label,
+        value
+      }
     })
   })
 </script>

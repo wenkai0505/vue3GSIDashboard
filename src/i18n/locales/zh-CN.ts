@@ -238,7 +238,9 @@ export default {
     "other": "其他",
     "cockFighthing": "斗鸡",
     "add_ip_whitelist": "新增IP白名单",
-    "please_enter_ip": "请输入IP"
+    "please_enter_ip": "请输入IP",
+    "is_open": "开启",
+    "is_close": "关闭"
   },
   "pagination": {
     "page": "页",

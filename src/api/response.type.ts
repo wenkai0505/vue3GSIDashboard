@@ -776,6 +776,20 @@ export type adminUserActionLogItem = {
 
 export type GetUserActionLog = adminUserActionLogItem[]
 
+export type ProductGameType = {
+  id: number
+  game_type: string
+}
+export type ProductGameTypeList = ProductGameType[]
+
+export type ProductDropdown = {
+  product_code: number
+  product_name: string
+  game_type: string
+}
+export type ProductDropdownList = ProductDropdown[]
+
+// TODO: 待文檔修正（產品入口開關）
 export type ProductItem = {
   id: number
   code: string

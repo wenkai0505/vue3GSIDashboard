@@ -373,6 +373,11 @@ export type GetUserActionLog = BaseRequest & {
   actions?: number
 }
 
+export type GetProductGameType = {
+  game_type?: number
+  currency?: number
+}
+
 // TODO: 缺關鍵字欄位
 export type GetProductList = BaseRequest & {
   game_type?: number
