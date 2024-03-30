@@ -19,7 +19,7 @@
               </q-td>
               <!--產品 -->
               <q-td key="game_type" :props="props">
-                {{ props.row.code }}
+                {{ props.row.name }}
               </q-td>
               <!--啟用代理-->
               <q-td key="quote_count" :props="props">

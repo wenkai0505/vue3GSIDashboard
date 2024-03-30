@@ -792,10 +792,13 @@ export type ProductDropdownList = ProductDropdown[]
 // TODO: 待文檔修正（產品入口開關）
 export type ProductItem = {
   id: number
+  name: string
   code: string
+  currency_id: number
   provider_id: number
   game_type: number
   status: number
+  is_active: boolean
   created_at: string
   updated_at: string
   quote_count: number

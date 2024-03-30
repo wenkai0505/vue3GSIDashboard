@@ -1,36 +1,38 @@
 export enum Enums {
   /** 老虎機 */
-  Slot = 1,
+  SLOT = 1,
   /** 真人 */
-  LiveCasino = 2,
+  LIVECASINO = 2,
   /** 體育 */
-  Sportbook = 3,
-  VirtualSport = 4,
+  SPORTBOOK = 3,
+  VIRTUALSPORT = 4,
   // 彩票
-  Lottery = 5,
-  Cardboard = 6,
+  LOTTERY = 5,
+  CARDBOARD = 6,
   P2P = 7,
   // 捕魚
-  Fishing = 8,
-  Other = 9,
-  CockFighthing = 10,
+  FISHING = 8,
+  // 其他
+  OTHER = 9,
+  // 鬥雞
+  COCKFIGHTHING = 10,
   // 電競
-  Esport = 11,
+  ESPORT = 11,
   // 撲克
-  Poker = 12
+  POKER = 12
 }
 
 export const I18nKeys: Record<Enums, string> = {
-  [Enums.Slot]: "common.slot",
-  [Enums.LiveCasino]: "common.casino",
-  [Enums.Sportbook]: "common.sport",
-  [Enums.VirtualSport]: "common.virtualSport",
-  [Enums.Lottery]: "common.lottery",
-  [Enums.Cardboard]: "common.cardboard",
+  [Enums.SLOT]: "common.slot",
+  [Enums.LIVECASINO]: "common.casino",
+  [Enums.SPORTBOOK]: "common.sport",
+  [Enums.VIRTUALSPORT]: "common.virtualSport",
+  [Enums.LOTTERY]: "common.lottery",
+  [Enums.CARDBOARD]: "common.cardboard",
   [Enums.P2P]: "common.p2p",
-  [Enums.Fishing]: "common.fishing",
-  [Enums.Other]: "common.other",
-  [Enums.CockFighthing]: "common.cockFighthing",
-  [Enums.Esport]: "common.esport",
-  [Enums.Poker]: "common.poker"
+  [Enums.FISHING]: "common.fishing",
+  [Enums.OTHER]: "common.other",
+  [Enums.COCKFIGHTHING]: "common.cockFighthing",
+  [Enums.ESPORT]: "common.esport",
+  [Enums.POKER]: "common.poker"
 }
