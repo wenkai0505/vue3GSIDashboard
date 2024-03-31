@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
+        <div v-if="false" class="row q-mb-md justify-start">
           <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="archive" />
@@ -20,55 +20,68 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="bet_number" :props="props">
-                {{ props.row.bet_number }}
+              <q-td key="code" :props="props">
+                {{ props.row.code }}
               </q-td>
               <q-td key="member_account" :props="props">
                 {{ props.row.member_account }}
               </q-td>
-              <q-td key="bet_date" :props="props">
-                {{ genTimeFormat(props.row.bet_date) }}
+              <q-td key="created_at" :props="props">
+                {{ genTimeFormat(props.row.created_at) }}
               </q-td>
-              <q-td key="end_date" :props="props">
-                {{ genTimeFormat(props.row.end_date) }}
+              <q-td key="settled_at" :props="props">
+                {{ genTimeFormat(props.row.settled_at) }}
               </q-td>
-              <q-td key="status" :props="props">
-                {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status]) }}
+              <q-td key="status_title" :props="props">
+                <!-- {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status]) }} -->
+                {{ props.row.status_title }}
               </q-td>
-              <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
+              <q-td key="currency_id" :props="props">
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id] || "common.unknow") }}
               </q-td>
-              <q-td key="product" :props="props">
-                {{ props.row.product }}
+              <q-td key="product_title" :props="props">
+                {{ props.row.product_title }}
               </q-td>
-              <q-td key="games" :props="props">
-                {{ props.row.games }}
+              <q-td key="game_title" :props="props">
+                {{ props.row.game_title }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ props.row.bet_amount }}
+                {{ moneyFormat(props.row.bet_amount) }}
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
-                {{ props.row.valid_bet_amount }}
+                {{ moneyFormat(props.row.valid_bet_amount) }}
               </q-td>
-              <q-td key="winlose_amount" :props="props">
-                {{ props.row.winlose_amount }}
+              <q-td key="profit" :props="props">
+                {{ moneyFormat(props.row.profit) }}
               </q-td>
-              <q-td key="winrate_count" :props="props">
-                {{ props.row.winrate_count }}
+              <q-td key="profit_rate" :props="props">
+                {{ moneyFormat((parseInt(props.row.profit) / parseInt(props.row.valid_bet_amount)) * 100 * -1, 2) }}%
               </q-td>
               <q-td key="event_amount" :props="props">
-                {{ props.row.event_amount }}
+                {{ props.row.event_amount || "-" }}
               </q-td>
               <q-td key="detail" :props="props">
-                <q-btn color="primary" @click="handleOpenDialog()">
+                <q-btn color="primary" @click="handleDetails()">
                   <span>{{ $t("common.detail") }}</span>
                 </q-btn>
               </q-td>
             </q-tr>
           </template>
+
           <!-- 查無資料 -->
           <template #no-data>
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+
+          <!-- 本頁總計/搜尋結果總計 -->
+          <template #bottom-row="props">
+            <table-total-comp
+              v-if="tableData.length"
+              :columns="props.cols"
+              :table-data="tableData"
+              :total-data="tableTotal"
+              :sub-total-data="tableSubTotal"
+            />
           </template>
         </q-table>
       </template>
@@ -77,18 +90,17 @@
 </template>
 
 <script lang="ts" setup>
-  import { QTableProps } from "quasar"
+  import { CustomQTableProps } from "quasar"
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
 
   import { getBetRecordList } from "@/api/report"
   import type { GetBetRecordList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
+  import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { CURRENCY_TYPE, SETTLEMENT_TYPE } from "@/utils/constants"
-  import { useDialog } from "src/hook/useDialog"
-  const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
@@ -104,19 +116,19 @@
     useDateType: true
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getBetRecordList)
+  const { search, tableData, totalSize, tableSubTotal, tableTotal } = useSearch(getBetRecordList)
 
-  const { genTimeFormat } = useCommon()
+  const { genTimeFormat, moneyFormat } = useCommon()
 
   async function onSubmit(queryForm: GetBetRecordList) {
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "bet_number",
+      name: "code",
       label: t("table_header.bet_number"),
-      field: "bet_number",
+      field: "code",
       sortable: false,
       align: "center"
     },
@@ -128,44 +140,44 @@
       align: "center"
     },
     {
-      name: "bet_date",
+      name: "created_at",
       label: t("table_header.bet_date"),
-      field: "bet_date",
+      field: "created_at",
       sortable: false,
       align: "center"
     },
     {
-      name: "end_date",
+      name: "settled_at",
       label: t("table_header.end_date"),
-      field: "end_date",
+      field: "settled_at",
       sortable: false,
       align: "center"
     },
     {
-      name: "status",
+      name: "status_title",
       label: t("table_header.status"),
-      field: "status",
+      field: "status_title",
       sortable: false,
       align: "center"
     },
     {
-      name: "currency",
+      name: "currency_id",
       label: t("table_header.currency"),
-      field: "currency",
+      field: "currency_id",
       sortable: false,
       align: "center"
     },
     {
-      name: "product",
+      name: "product_title",
       label: t("table_header.product"),
-      field: "product",
+      field: "product_title",
       sortable: false,
       align: "center"
     },
     {
-      name: "games",
+      name: "game_title",
       label: t("table_header.game"),
-      field: "games",
+      field: "game_title",
       sortable: false,
       align: "center"
     },
@@ -174,26 +186,35 @@
       label: t("table_header.bet_amount"),
       field: "bet_amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "bet_amount",
+      subTotalColumn: "bet_amount"
     },
     {
       name: "valid_bet_amount",
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "valid_bet_amount",
+      subTotalColumn: "valid_bet_amount"
     },
     {
-      name: "winlose_amount",
+      name: "profit",
       label: t("table_header.winlose_amount"),
-      field: "winlose_amount",
+      field: "profit",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "profit",
+      subTotalColumn: "profit"
     },
     {
-      name: "winrate_count",
+      name: "profit_rate",
       label: t("table_header.winrate_count"),
-      field: "winrate_count",
+      field: "profit_rate",
       sortable: false,
       align: "center"
     },
@@ -213,9 +234,9 @@
     }
   ])
 
-  function handleOpenDialog() {
-    console.log("handleOpenDialog")
-    isOpen.value = true
+  // TODO: 待確認如何實作點擊展示明細
+  function handleDetails() {
+    console.log("details")
   }
   function onExport() {}
 </script>

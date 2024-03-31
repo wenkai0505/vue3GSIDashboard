@@ -464,23 +464,14 @@ export type GetAccountFlowList = BaseRequest & {
 }
 
 export type GetBetRecordList = BaseRequest & {
-  id: number
-  bet_number: string
-  member_account: string
-  bet_date: number
-  end_date: number
-  status: number
-  currency: number
-  product: string
-  games: string
-  bet_amount: string
-  valid_bet_amount: string
-  winrate_count: string
-  winlose_amount: string
-  event_amount: string
-  total_deposit: string
-  total_withdrawal_amount: string
-  total_entry_exit: string
+  currency?: number
+  dateType?: number
+  start?: number
+  end?: number
+  gameCode?: string
+  gameType?: number
+  memberAccount?: string
+  orderNumber?: string
 }
 
 export type GetUserReportList = BaseRequest & {

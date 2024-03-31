@@ -1,14 +1,13 @@
 export enum Enums {
   /** 申請日 */
-  Apply = 1,
+  Apply = 0,
 
   /** 核准日 */
-  Review = 2
+  Review = 1
 }
 
-export const I18nKeys: Record<Enums | 0, string> = {
+export const I18nKeys: Record<Enums, string> = {
   /** 未定義(全部) */
-  0: "common.all",
   [Enums.Apply]: "common.apply_date",
   [Enums.Review]: "common.review_date"
 }

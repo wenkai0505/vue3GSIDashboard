@@ -6,6 +6,7 @@ export default [
   "getBetReportList",
   "getBetReportProductDetail",
   "getMemberBetReportDetail",
+  "getBetRecordList",
   "getGeneralAgencyManagement",
   "getAdminAccountPermission",
   "getAdminAccountPermissionList",
