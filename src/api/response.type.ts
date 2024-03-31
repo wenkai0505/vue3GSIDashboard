@@ -889,7 +889,7 @@ export type betRecordItem = {
   event_amount: string
 }
 
-export type GetBetRcordList = betRecordItem[]
+export type GetBetRecordList = betRecordItem[]
 
 export type accountFlowItem = {
   id: number
