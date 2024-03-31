@@ -32,7 +32,6 @@
                   color="green"
                   :false-value="0"
                   :true-value="1"
-                  keep-color
                   @update:model-value="updateProductStatus($event, props.row.id)"
                 />
               </q-td>
@@ -57,7 +56,7 @@
 <script lang="ts" setup>
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps, useQuasar } from "quasar"
+  import { CustomQTableProps, useQuasar } from "quasar"
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
   import query, { IQueryConfig } from "@/components/query/common.vue"
@@ -77,14 +76,12 @@
     }
     if (isAdminMode || isGeneralAgentMode) {
       baseConfig.useGameCode = true
-      baseConfig.useKeyword = true
     }
     if (isAgentMode) {
       baseConfig.useGameType = true
       baseConfig.useGameCode = true
-      baseConfig.useKeyword = true
     }
-
+    baseConfig.useKeyword = true
     return baseConfig
   })
 
@@ -96,8 +93,8 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => {
-    let result: QTableProps["columns"] = [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    let result: CustomQTableProps["columns"] = [
       {
         name: "id",
         label: t("table_header.id"),
@@ -113,7 +110,7 @@
         align: "center"
       }
     ]
-    let dynamicColumn: QTableProps["columns"] = []
+    let dynamicColumn: CustomQTableProps["columns"] = []
     if (isAdminMode) {
       dynamicColumn = [
         {

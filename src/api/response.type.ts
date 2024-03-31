@@ -17,7 +17,8 @@ import {
   PROMO_TIME,
   PROMOTION_REWARD_TYPE,
   MEMBER_TAG_TYPE,
-  DISTRIBUTION_STATUS
+  DISTRIBUTION_STATUS,
+  GAME_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -805,6 +806,24 @@ export type ProductItem = {
 }
 
 export type GetProductList = ProductItem[]
+
+export type GameItem = {
+  id: number
+  default_game_id: number
+  agent_id: number
+  name: string
+  code: string
+  product_id: number
+  product_code: number
+  game_type: GAME_TYPE.Enums
+  image: string
+  status: number
+  payload: string
+  created_at: string
+  updated_at: string
+}
+
+export type GameList = GameItem[]
 
 export type productGameSettingItem = {
   id: number

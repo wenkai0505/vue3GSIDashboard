@@ -71,7 +71,7 @@
 <script lang="ts" setup>
   import { reactive, ref, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps, useQuasar } from "quasar"
+  import { CustomQTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
   import { format } from "date-fns"
   import { VueDraggableNext } from "vue-draggable-next"
@@ -113,7 +113,7 @@
   const dialogDataId = ref(0)
   const disabledDrag = ref(true)
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "sorts",
       label: t("table_header.order"),

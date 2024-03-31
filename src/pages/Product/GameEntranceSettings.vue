@@ -3,10 +3,10 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start q-gutter-xs top_control_bar">
-          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(1)">{{
+          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(true)">{{
             $t("btn.batch_open")
           }}</q-btn>
-          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(0)">{{
+          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(false)">{{
             $t("btn.batch_close")
           }}</q-btn>
         </div>
@@ -24,11 +24,11 @@
           <template #body-cell-personnel_switch="props">
             <q-td :props="props">
               <q-toggle
-                v-model="props.row.personnel_switch"
+                v-model="props.row.status"
                 color="green"
                 :false-value="0"
                 :true-value="1"
-                keep-color
+                @update:model-value="updateGameStatus($event, props.row.id)"
               />
             </q-td>
           </template>
@@ -44,85 +44,89 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed } from "vue"
+  import { ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
-
-  import { useCommon } from "@/hook/useCommon"
+  import { CustomQTableProps, useQuasar } from "quasar"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "src/hook/useDialog"
-
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getProductGameSetting } from "@/api/product"
-  import type { GetProductGameSetting } from "@/api/request.type"
+  import { getGameList, setGameStstus } from "@/api/game"
+  import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { useEnv } from "src/hook/useEnv"
 
+  const $q = useQuasar()
   const { t } = useI18n()
   const selected = ref<Response.GetProductGameSetting>([])
-  let { envData } = useEnv()
-  const appMode = envData().VITE_APP_MODE
+  let { isAgentMode } = useEnv()
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useGameType: true,
-    useGameCode: true,
-    useGameName: true,
-    useKeyword: true
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true
+    }
+    if (isAgentMode) {
+      baseConfig.useGameType = true
+    }
+    baseConfig.useGameCode = true
+    baseConfig.useGameName = true
+    baseConfig.useKeyword = true
+
+    return baseConfig
   })
 
-  const { search, tableData, totalSize } = useSearch(getProductGameSetting)
-  const { genTimeFormat } = useCommon()
+  const { search, tableData, totalSize } = useSearch(getGameList)
 
-  async function onSubmit(queryForm: GetProductGameSetting) {
+  let catchQueryForm: Request.GetGameList
+  async function onSubmit(queryForm: Request.GetGameList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
+    // {
+    //   name: "product_type",
+    //   label: t("table_header.product_type"),
+    //   field: "product_type",
+    //   sortable: false,
+    //   align: "center"
+    // },
     {
-      name: "product_type",
-      label: t("table_header.product_type"),
-      field: "product_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "product",
+      name: "name",
       label: t("table_header.product"),
-      field: "product",
+      field: "name",
       sortable: false,
       align: "center"
     },
     {
-      name: "game_code",
+      name: "code",
       label: t("table_header.game_code"),
-      field: "game_code",
+      field: "code",
       sortable: false,
       align: "center"
     },
-    {
-      name: "chinese_simplified",
-      label: t("table_header.chinese_simplified"),
-      field: "chinese_simplified",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "chinese_traditional",
-      label: t("table_header.chinese_traditional"),
-      field: "chinese_traditional",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "english",
-      label: t("table_header.english"),
-      field: "english",
-      sortable: false,
-      align: "center"
-    },
+    // TODO: 找pm、後端
+    // {
+    //   name: "chinese_simplified",
+    //   label: t("table_header.chinese_simplified"),
+    //   field: "chinese_simplified",
+    //   sortable: false,
+    //   align: "center"
+    // },
+    // {
+    //   name: "chinese_traditional",
+    //   label: t("table_header.chinese_traditional"),
+    //   field: "chinese_traditional",
+    //   sortable: false,
+    //   align: "center"
+    // },
+    // {
+    //   name: "english",
+    //   label: t("table_header.english"),
+    //   field: "english",
+    //   sortable: false,
+    //   align: "center"
+    // },
     {
       name: "personnel_switch",
       label: t("table_header.personnel_switch"),
@@ -132,18 +136,76 @@
     }
   ])
 
-  //判斷不同appMode哪些欄位顯示跟隱藏
-  /*if (appMode != "admin") {
-    queryConfigs.useStatus = false
-    queryConfigs.useDatePicker = false
-    tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
-  }*/
+  const updateGameStatus = async (value: number, id: number) => {
+    const payload: Request.SetGameStatus = {
+      id,
+      status: value === 1 ? true : false
+    }
+    $q.loading.show()
+    try {
+      const { code, msg } = await setGameStstus(payload)
+      if (code === 0) {
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      } else {
+        onSubmit(catchQueryForm)
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+      }
+    } catch (error) {
+      $q.loading.hide()
+    }
 
-  function batchSwitchSelected(isOpen: number) {
-    console.log(selected.value)
+    $q.loading.hide()
+  }
+
+  function batchSwitchSelected(status: boolean) {
+    const tasks: Promise<any>[] = []
+
+    $q.loading.show()
     selected.value.forEach((e) => {
-      e.personnel_switch = isOpen
+      const payload: Request.SetGameStatus = {
+        id: e.id,
+        status
+      }
+      tasks.push(setGameStstus(payload))
     })
+    Promise.all(tasks)
+      .then(async (result) => {
+        console.log("result", result)
+        const allApiSuccess = result.filter((e) => e.code !== 0)
+        if (allApiSuccess.length) {
+          $q.notify({
+            color: "green",
+            message: t("message.edit_success"),
+            position: "top",
+            timeout: 1000
+          })
+        } else {
+          allApiSuccess.forEach((e) => {
+            $q.notify({
+              type: "negative",
+              message: e.msg,
+              position: "top",
+              timeout: 1000
+            })
+          })
+          onSubmit(catchQueryForm)
+        }
+        $q.loading.hide()
+      })
+      .catch((e: any) => {
+        console.log("err", e)
+        $q.loading.hide()
+      })
   }
 </script>
 <style>

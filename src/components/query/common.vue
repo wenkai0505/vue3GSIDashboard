@@ -263,6 +263,7 @@
     "product",
     "gameType",
     "gameCode",
+    "gameName",
     "monitoringType",
     "rewardType",
     "pageLog",
