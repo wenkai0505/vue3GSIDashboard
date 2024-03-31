@@ -33,7 +33,7 @@ export const getMemberList = (params: Request.GetMemberList) => {
   })
 }
 export const getMemberDetail = (params: Request.GetMemberDetail) =>
-  get<Response.GetMemberList>(
+  get<Response.GetMemberList & { member_level: number }>(
     "/member/" + params.id + "/info",
     {},
     {
