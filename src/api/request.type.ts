@@ -382,6 +382,8 @@ export type GetProductGameType = {
 export type GetProductList = BaseRequest & {
   game_type?: number
   code?: string
+  title?: string
+  keyword?: string
 }
 
 export type SetProductStatus = {

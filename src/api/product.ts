@@ -12,7 +12,14 @@ export const getProductDropdown = async (params?: Request.GetProductGameType) =>
 }
 // 產品開關列表
 export const getProductList = async (params: Request.GetProductList) => {
-  return get<Response.GetProductList>("/product/list", params)
+  const payload: Request.GetProductList = {
+    offset: params?.offset,
+    size: params?.size,
+    title: params?.keyword,
+    code: params?.code,
+    game_type: params?.game_type
+  }
+  return get<Response.GetProductList>("/product/list", payload)
 }
 
 export const setProductStstus = async (params: Request.SetProductStatus) => {
