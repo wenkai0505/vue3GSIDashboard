@@ -409,63 +409,48 @@
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.deposit_method_settings") }}</div>
       </q-card-section>
-      <!--
-      <q-card-section class="q-pt-xs">
+
+      <q-card-section class="q-pt-xs" v-if="!spinShow">
+        <!--
         <SelectAllOptionGroup
           :parentValue="formData.deposit_bank_card"
           :group-options="bankCardTags"
           :read-only="readOnly"
           @update:parentValue="handelBankCardTags"
           :selectAllLabel="$t('table_header.bank_card')"
-        />
-        <SelectAllOptionGroup
-          :parentValue="formData.deposit_electronic_wallet"
-          :group-options="electronicWalletTags"
-          :read-only="readOnly"
-          @update:parentValue="handelElectronicWalletTags"
-          :selectAllLabel="$t('table_header.electronic_wallet')"
-        />
-        <SelectAllOptionGroup
-          :parentValue="formData.deposit_third_payment"
-          :group-options="thirdPaymentTags"
-          :read-only="readOnly"
-          @update:parentValue="handelThirdPaymentTags"
-          :selectAllLabel="$t('table_header.third_party_payment')"
-        />
+        />-->
+        <div v-for="(label, value) in typeList" :key="value">
+          <SelectAllOptionGroup
+            :parentValue="formData.deposit_label"
+            :group-options="getDepositList(value)"
+            :read-only="readOnly"
+            @update:parentValue="handelDepositTags"
+            :selectAllLabel="label"
+          />
+        </div>
       </q-card-section>
 
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.withdrawal_method_settings") }}</div>
       </q-card-section>
       <q-card-section class="q-pt-xs">
-        <SelectAllOptionGroup
-          :parentValue="formData.withdraw_bank_card"
-          :group-options="bankCardTags"
-          :read-only="readOnly"
-          @update:parentValue="handelWithdrawBankCardTags"
-          :selectAllLabel="$t('table_header.bank_card')"
-        />
-        <SelectAllOptionGroup
-          :parentValue="formData.withdraw_electronic_wallet"
-          :group-options="electronicWalletTags"
-          :read-only="readOnly"
-          @update:parentValue="handelWithdrawElectronicWalletTags"
-          :selectAllLabel="$t('table_header.electronic_wallet')"
-        />
-        <SelectAllOptionGroup
-          :parentValue="formData.withdraw_third_payment"
-          :group-options="thirdPaymentTags"
-          :read-only="readOnly"
-          @update:parentValue="handelWithdrawThirdPaymentTags"
-          :selectAllLabel="$t('table_header.third_party_payment')"
-        />
+        <div v-for="(label, value) in typeList" :key="value">
+          <SelectAllOptionGroup
+            :parentValue="formData.withdraw_label"
+            :group-options="getWithdrawList(value)"
+            :read-only="readOnly"
+            @update:parentValue="handelWithdrawTags"
+            :selectAllLabel="label"
+          />
+        </div>
       </q-card-section>
+
       <q-card-actions v-if="!readOnly" class="q-py-md" align="center">
         <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
           {{ $t("btn.cancel") }}
         </q-btn>
         <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
-      </q-card-actions>-->
+      </q-card-actions>
     </q-form>
   </q-card>
 </template>
@@ -477,9 +462,8 @@
   import { useI18n } from "vue-i18n"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { getMemberLevel, getMemberDetail } from "@/api/member"
+  import { getMemberLevel, getMemberDetail, getPaymentTypeList, getGatewayList } from "@/api/member"
   import { QTableProps } from "quasar"
-
   import type { MemberInfoLevelItem } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
 
@@ -489,7 +473,8 @@
   const router = useRouter()
   const { t } = useI18n()
   const default_limit = ref(0)
-  const readOnly = ref(false)
+  const readOnly = ref(true)
+  const spinShow = ref(true)
   const languageList = computed(() => {
     const languageList = Object.values(LANGUAGE_TYPE.Enums)
     return languageList.map((e) => {
@@ -563,7 +548,9 @@
       withdraw_bank_card: { USD: "10%" },
       withdraw_electronic_wallet: { USD: "10%" },
       withdraw_third_payment: { USD: "10%" },
-      withdraw_audit_ratio: { USD: "10%" }
+      withdraw_audit_ratio: { USD: "10%" },
+      deposit_label: [1, 2],
+      withdraw_label: [3, 4]
     }
   ])
 
@@ -571,25 +558,127 @@
     router.back()
   }
 
-  const { search, spinShow, isSuccess, tableData } = useSearch(getMemberLevel)
   const [formData] = form
-  onMounted(() => {
-    getMemberInfo(parseInt(route.params.id as string))
-      .then((memberLevelValue) => {
-        return Promise.all([search({ id: memberLevelValue })])
-      })
-      .then(() => {
-        if (!isSuccess.value) {
-          // return
-        }
-        let data = tableData.value[0]
-        formData.remark = data.remark
-      })
-      .catch((e: any) => {
-        // 取得資料失敗則踢回上一頁
-        // goBack()
-      })
+  let typeList = reactive({})
+  let depositList = reactive([])
+  let withdrawList = reactive([])
+  onMounted(async () => {
+    try {
+      const memberLevel = await getMemberInfo(parseInt(route.params.id as string))
+      typeList = await getTypeList()
+
+      //待API完成
+      /*const getTypeDetailPromises = Object.keys(typeList).map((id) => getTypeDetail(id))
+      await Promise.all(getTypeDetailPromises)*/
+      /*測試用*/
+      const getTypeDetailPromises = await getTypeDetail(1)
+
+      await getMemberLevelDetail(memberLevel)
+    } catch (error) {
+      // 取得資料失敗則踢回上一頁
+      //goBack()
+    }
   })
+  //取得充值提款的支付類型列表
+  const getTypeList = async () => {
+    try {
+      //const list = await getPaymentTypeList()
+      //假資料
+      const list = {
+        "1": "銀行轉帳",
+        "2": "電子錢包",
+        "3": "第三方支付"
+      }
+      return list
+    } catch (error) {
+      // 處理錯誤
+      throw error
+    }
+  }
+  //取得該筆存提款的清單(用支付類型列表來取得
+  const getTypeDetail = async (id: number) => {
+    try {
+      //const detail = await getGatewayList(id)
+      //假資料
+      const detail = [
+        {
+          id: 1,
+          name: "農民銀行",
+          type: 1,
+          display: true,
+          deposit: true,
+          withdraw: true,
+          currency: 1,
+          operational_status: false
+        },
+        {
+          id: 2,
+          name: "匯豐銀行",
+          type: 1,
+          display: true,
+          deposit: true,
+          withdraw: true,
+          currency: 1,
+          operational_status: false
+        },
+        {
+          id: 3,
+          name: "GC錢包",
+          type: 2,
+          display: true,
+          deposit: true,
+          withdraw: true,
+          currency: 1,
+          operational_status: false
+        },
+        {
+          id: 4,
+          name: "GO PAY",
+          type: 3,
+          display: true,
+          deposit: true,
+          withdraw: true,
+          currency: 1,
+          operational_status: false
+        }
+      ]
+      //整理出充值跟提款各要顯示的列表
+      detail.forEach((item) => {
+        if (item.deposit && item.withdraw) {
+          depositList.push(item)
+          withdrawList.push(item)
+        } else if (item.deposit) {
+          depositList.push(item)
+        } else if (item.withdraw) {
+          withdrawList.push(item)
+        }
+      })
+
+      return detail
+    } catch (error) {
+      // 處理錯誤
+      throw error
+    }
+  }
+  //取得層級資料
+  const getMemberLevelDetail = async (id: number) => {
+    try {
+      const sendData = {
+        id: id
+      }
+      const { data } = await getMemberLevel(sendData)
+      spinShow.value = false
+
+      if (!data || !Object.keys(data).length) {
+        //goBack()
+        return
+      }
+      formData.remark = "OK"
+    } catch (error) {
+      // 處理錯誤
+    }
+  }
+
   const getMemberInfo = async (id: number) => {
     const sendData = {
       id: id
@@ -599,37 +688,30 @@
       goBack()
       return
     }
-    /* memberLevel.value = data.member_level
-    console.log(memberLevel.value)*/
+
     return data.member_level
   }
-  const bankCardTags = computed(() => [
-    { label: t("bank_card.farmers"), value: 0 },
-    { label: t("bank_card.hsbc"), value: 1 },
-    { label: t("bank_card.mega"), value: 2 },
-    { label: t("bank_card.tcb"), value: 3 },
-    { label: t("bank_card.rakuten"), value: 4 },
-    { label: t("bank_card.international"), value: 5 }
-  ])
-  const electronicWalletTags = computed(() => [
-    { label: t("electronic_wallet.gc"), value: 0 },
-    { label: t("electronic_wallet.btc"), value: 1 },
-    { label: t("electronic_wallet.go"), value: 2 },
-    { label: t("electronic_wallet.alipay"), value: 3 },
-    { label: t("electronic_wallet.line"), value: 4 },
-    { label: t("electronic_wallet.tg"), value: 5 },
-    { label: t("electronic_wallet.ul"), value: 6 }
-  ])
-  const thirdPaymentTags = computed(() => [
-    { label: "GC PAY", value: 0 },
-    { label: "BTC PAY", value: 1 },
-    { label: "GO PAY", value: 2 },
-    { label: "A+ PAY", value: 3 },
-    { label: "LINE PAY", value: 4 },
-    { label: "TG PAY", value: 5 },
-    { label: "U PAY", value: 6 }
-  ])
+  //選出充值各type的值
+  const getDepositList = (type: number) => {
+    const filteredData = depositList.filter((item) => item.type === parseInt(type))
+    const transformedData = filteredData.map(({ id, name }) => ({ label: name, value: id }))
+    return transformedData
+  }
 
+  const getWithdrawList = (type: number) => {
+    const filteredData = withdrawList.filter((item) => item.type === parseInt(type))
+    const transformedData = filteredData.map(({ id, name }) => ({ label: name, value: id }))
+    return transformedData
+  }
+
+  const handelDepositTags = (value: number[]) => {
+    console.log(value)
+    //formData.deposit_label = value
+  }
+  const handelWithdrawTags = (value: number[]) => {
+    console.log(value)
+    //formData.deposit_label = value
+  }
   const promotionTableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "currency",
@@ -760,41 +842,41 @@
   }
 
   /*const $q = useQuasar()
-  const isLoading = ref(false)
-  function onSubmit() {
-    isLoading.value = true
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
+    const isLoading = ref(false)
+    function onSubmit() {
+      isLoading.value = true
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
 
-    // 待確定修改後是否退回到會員列表
-    setTimeout(() => {
-      router.push({ name: "MemberList" })
-      isLoading.value = false
-    }, 500)
-  }*/
+      // 待確定修改後是否退回到會員列表
+      setTimeout(() => {
+        router.push({ name: "MemberList" })
+        isLoading.value = false
+      }, 500)
+    }*/
 
   /* const handelBankCardTags = (value: number[]) => {
-    formData.deposit_bank_card = value
-  }
-  const handelElectronicWalletTags = (value: number[]) => {
-    formData.deposit_electronic_wallet = value
-  }
-  const handelThirdPaymentTags = (value: number[]) => {
-    formData.deposit_third_payment = value
-  }
-  const handelWithdrawBankCardTags = (value: number[]) => {
-    formData.withdraw_bank_card = value
-  }
-  const handelWithdrawElectronicWalletTags = (value: number[]) => {
-    formData.withdraw_electronic_wallet = value
-  }
-  const handelWithdrawThirdPaymentTags = (value: number[]) => {
-    formData.withdraw_third_payment = value
-  }*/
+      formData.deposit_bank_card = value
+    }
+    const handelElectronicWalletTags = (value: number[]) => {
+      formData.deposit_electronic_wallet = value
+    }
+    const handelThirdPaymentTags = (value: number[]) => {
+      formData.deposit_third_payment = value
+    }
+    const handelWithdrawBankCardTags = (value: number[]) => {
+      formData.withdraw_bank_card = value
+    }
+    const handelWithdrawElectronicWalletTags = (value: number[]) => {
+      formData.withdraw_electronic_wallet = value
+    }
+    const handelWithdrawThirdPaymentTags = (value: number[]) => {
+      formData.withdraw_third_payment = value
+    }*/
 </script>
 
 <style lang="scss" scoped>
