@@ -1102,7 +1102,8 @@ export default {
     "every": "每",
     "add_payment_logo_tip": "*圖片尺寸200*80 px 檔案大小10MB以內",
     "send_time": "發送時間",
-    "specify_announcement_object": "指定公告對象"
+    "specify_announcement_object": "指定公告對象",
+    "drawing_bank": "出款銀行"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

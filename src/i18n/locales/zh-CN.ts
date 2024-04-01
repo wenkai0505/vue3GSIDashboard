@@ -1102,7 +1102,8 @@ export default {
     "every": "每",
     "add_payment_logo_tip": "*图片尺寸200*80 px 档案大小10MB以内",
     "send_time": "发送时间",
-    "specify_announcement_object": "指定公告对象"
+    "specify_announcement_object": "指定公告对象",
+    "drawing_bank": "出款银行"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

@@ -9,12 +9,16 @@
           <q-separator />
         </q-card-section>
         <q-card-section class="q-pt-xs q-mt-md">
-          <div class="text-subtitle2 text-bold q-pb-md">{{ $t("edit_form.front_end_information") }}</div>
+          <div v-if="customizePayment" class="text-subtitle2 text-bold q-pb-md">
+            {{ $t("edit_form.front_end_information") }}
+          </div>
           <div class="row q-col-gutter-md">
+            <!-- 支付商名稱 -->
             <div class="col-6">
               <div class="q-pb-xs">{{ $t("table_header.payer_name") }}</div>
               <q-input v-model="form.name" dense square borderless class="edit-input" :readonly="!customizePayment" />
             </div>
+            <!-- LOGO -->
             <div v-if="isAgentMode && customizePayment" class="col-6">
               <div class="q-pb-xs">LOGO</div>
               <PreviewImage
@@ -34,6 +38,7 @@
             </div>
           </div>
         </q-card-section>
+        <!-- 啟停用 -->
         <q-card-section v-if="isAgentMode" class="row text-black q-pa-sm">
           <div class="col-12 q-ml-md q-mt-md">
             {{ $t("edit_form.front_end_display") }}
@@ -73,6 +78,7 @@
             </q-card-actions>
           </q-card>
         </q-card-section>
+        <!-- 服務 -->
         <q-card-section>
           <div class="q-pb-xs">{{ $t("query_params.services") }}</div>
           <div class="row q-col-gutter-md">
@@ -98,6 +104,14 @@
             </div>
           </div>
         </q-card-section>
+        <!-- 出款銀行 -->
+        <q-card-section v-if="!customizePayment">
+          <div class="text-subtitle2 text-bold q-pb-md">{{ $t("edit_form.drawing_bank") }}</div>
+          <div class="row q-col-gutter-md text-weight-regular">
+            <div v-for="bank in tableData.support_bank" class="col-3">{{ bank }}</div>
+          </div>
+        </q-card-section>
+        <!-- 金流類型 -->
         <q-card-section>
           <div class="q-pb-xs">{{ $t("query_params.fund_method") }}</div>
           <div class="row q-col-gutter-md">
@@ -117,6 +131,7 @@
             </div>
           </div>
         </q-card-section>
+        <!-- 幣別及限額設定 -->
         <q-card-section class="q-pt-md">
           <div class="text-subtitle2 text-bold q-pb-xs">{{ $t("common.currency_and_limit_settings") }}</div>
           <div class="row q-col-gutter-md q-pt-md q-mb-md items-center">
@@ -241,6 +256,7 @@
             </div>
           </div>
         </q-card-section>
+        <!-- 存款資訊 -->
         <q-card-section v-if="isAgentMode && customizePayment" class="q-pt-md">
           <div class="text-subtitle2 text-bold q-pb-xs">{{ $t("edit_form.deposit_information") }}</div>
           <div class="row q-col-gutter-md q-pt-md q-mb-md items-center">
@@ -291,6 +307,7 @@
             </div>
           </div>
         </q-card-section>
+        <!-- 開放代理 -->
         <q-card-section v-if="isAdminMode || isGeneralAgentMode">
           <div class="text-subtitle2 text-boldq-pb-xs">{{ $t("table_header.activate_master_agent") }}</div>
           <div class="row q-col-gutter-md">
@@ -308,6 +325,7 @@
             </div>
           </div>
         </q-card-section>
+        <!-- 備註 -->
         <q-card-section v-if="isAdminMode || customizePayment">
           <div class="q-pb-xs">{{ $t("table_header.remark") }}</div>
           <div class="row q-col-gutter-md">
