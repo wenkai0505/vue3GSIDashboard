@@ -591,8 +591,7 @@
       }
       return list
     } catch (error) {
-      // 處理錯誤
-      throw error
+      //goBack()
     }
   }
   //取得該筆存提款的清單(用支付類型列表來取得
@@ -656,8 +655,7 @@
 
       return detail
     } catch (error) {
-      // 處理錯誤
-      throw error
+      // goBack()
     }
   }
   //取得層級資料
@@ -675,7 +673,7 @@
       }
       formData.remark = "OK"
     } catch (error) {
-      // 處理錯誤
+      // goBack()
     }
   }
 
