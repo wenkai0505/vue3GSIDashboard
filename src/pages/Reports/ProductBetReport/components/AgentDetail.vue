@@ -72,6 +72,7 @@
   import { useRouter, useRoute } from "vue-router"
   import { getBetReportDetail } from "@/api/report"
   import type { GetProductBetReportList } from "@/api/request.type"
+  import type { ProductDetail } from "@/api/response.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useSearch } from "@/hook/useSearch"
@@ -194,7 +195,7 @@
     return `${productId}(${currency_title})`
   })
 
-  const goMemberDetail = async (item) => {
+  const goMemberDetail = async (item: ProductDetail) => {
     const { start, end, currency_title } = route.query
     router.push({
       name: "ProductBetReportMemberDetail",

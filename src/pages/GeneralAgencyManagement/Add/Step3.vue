@@ -11,7 +11,7 @@
 
 <script lang="ts" setup>
   import { useStepper } from "@/hook/useStepper"
-  import GameTags from "@/pages/AgencyManagement/AgencyOperationManagement/component/GameTags.vue"
+  import GameTags from "@/pages/GeneralAgencyManagement/component/GameTags.vue"
   import { reactive, defineEmits } from "vue"
 
   const emits = defineEmits(["step3Submit"])

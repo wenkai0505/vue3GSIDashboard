@@ -96,7 +96,7 @@
   const currencyId = computed(() => parseInt(route.params.currencyId as string))
 
   async function onSubmit(queryForm: GetProductBetReportList) {
-    queryForm.product = productId.value
+    queryForm.product_id = productId.value
     queryForm.currency = currencyId.value
     await search(queryForm)
   }

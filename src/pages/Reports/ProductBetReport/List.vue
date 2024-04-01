@@ -13,8 +13,8 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="product_id" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
-                {{ $t(GAME_TYPE.I18nKeys[props.row.product_id as GAME_TYPE.Enums] || $t("common.unknow")) }}
+              <q-td key="product_code" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
+                {{ $t(GAME_TYPE.I18nKeys[props.row.product_code as GAME_TYPE.Enums] || $t("common.unknow")) }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency || $t("common.unknow") }}
@@ -114,9 +114,9 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "product_id",
+      name: "product_code",
       label: t("table_header.product"),
-      field: "product_id",
+      field: "product_code",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
@@ -206,7 +206,7 @@
     router.push({
       name: "ProductBetReportDetail",
       params: {
-        productId: row.product_id,
+        productId: row.product_code,
         currencyId: row.currency_id
       },
       query: {

@@ -11,7 +11,7 @@
 
 <script lang="ts" setup>
   import { useStepper } from "@/hook/useStepper"
-  import CurrencyTags from "@/pages/AgencyManagement/AgencyOperationManagement/component/CurrencyTags.vue"
+  import CurrencyTags from "@/pages/GeneralAgencyManagement/component/CurrencyTags.vue"
   import { reactive, defineEmits } from "vue"
 
   const { nextPrevStep } = useStepper()

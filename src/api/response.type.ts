@@ -560,6 +560,7 @@ export type ProductDetail = {
   bet_count: number
   bonus: string
   currency: string
+  member_id: number
   currency_id: number
   player_count: number
   product_id: number
