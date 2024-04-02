@@ -1,5 +1,12 @@
 <template>
-  <q-table square hide-pagination :rows-per-page-options="[0]" :rows="tableData" :columns="tableColumn" row-key="id">
+  <q-table
+    square
+    hide-pagination
+    :rows-per-page-options="[0]"
+    :rows="props.tableData"
+    :columns="tableColumn"
+    row-key="id"
+  >
     <template #body="props">
       <q-tr>
         <!-- 異動日期 -->
@@ -17,7 +24,12 @@
 
         <!-- 異動方式 -->
         <q-td key="modify_type" :props="props">
-          {{ $t(MEMBER_LEVEL_MODIFY_TYPE.I18nKeys[props.row.member_level] || "common.unknow") }}
+          {{
+            $t(
+              MEMBER_LEVEL_MODIFY_TYPE.I18nKeys[props.row.member_level as MEMBER_LEVEL_MODIFY_TYPE.Enums] ||
+                "common.unknow"
+            )
+          }}
         </q-td>
 
         <!-- 生日 -->

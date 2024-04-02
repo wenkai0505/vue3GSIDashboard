@@ -85,6 +85,8 @@ export type GetMemberLevelHistory = BaseRequest & {
   member_level?: number
   start?: number
   end?: number
+  offset?: number
+  size?: number
 }
 
 export type GetMemberLevelHistoryDetails = BaseRequest &
