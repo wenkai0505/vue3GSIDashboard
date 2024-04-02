@@ -69,7 +69,21 @@ export type updateMemberLevel = AddMemberLevel & {
 }
 
 export type GetDepositAndWithdrawalList = BaseRequest & {
-  member_account?: string
+  depositNumber?: string
+  memberAccount?: string
+  paymentType?: number
+  payer?: number
+  tierWhenDepositing?: number
+  currency?: number
+  firstDeposit?: number
+  saveStatus?: number
+  operator?: string
+  start: number
+  end: number
+  dateType: number
+}
+export type GetDepositAndWithdrawalDetail = {
+  id?: number
 }
 
 export type GetMemberLevelModify = BaseRequest & {
