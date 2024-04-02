@@ -808,7 +808,8 @@ export default {
     "total_effective_bet_amount": "Total Effective Bet Amount",
     "total_profit_and_loss_amount": "Total Profit And Loss Amount",
     "total_activity_amount": "Total Activity Amount",
-    "no_distribute_reason": "Reason for not being distributed"
+    "no_distribute_reason": "Reason for not being distributed",
+    "bank_card_name": "Bank card name"
   },
   "message": {
     "success": "Success",
