@@ -156,7 +156,7 @@
   import Betting from "@/components/dashboard/Betting.vue"
   import Product from "@/components/dashboard/Product.vue"
   import StatisticsBoard from "@/components/dashboard/StatisticsBoard.vue"
-  import { useQueryStore } from "@/stores"
+  import { useQueryStore } from "@/stores/queryStore"
   import { getCurrencyList, getDashboard } from "@/api/common"
   import { STATISTICS } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"

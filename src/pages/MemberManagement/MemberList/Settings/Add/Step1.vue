@@ -188,7 +188,7 @@
   import { useStepper } from "@/hook/useStepper"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { useQueryStore } from "@/stores"
+  import { useQueryStore } from "@/stores/queryStore"
   import { getMemberQuotaMemberSearch } from "@/api/member"
   import { format } from "date-fns"
 

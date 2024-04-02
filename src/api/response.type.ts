@@ -807,6 +807,15 @@ export type ProductItem = {
 
 export type GetProductList = ProductItem[]
 
+export type GameNameItem = {
+  id: number
+  game_code: string
+  game_name: string
+  product_code: number
+  game_type: string
+}
+export type GameNameList = GameNameItem[]
+
 export type GameItem = {
   id: number
   default_game_id: number

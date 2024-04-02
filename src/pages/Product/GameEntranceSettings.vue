@@ -21,6 +21,11 @@
           table-header-class="bg-success"
           selection="multiple"
         >
+          <template #body-cell-product="props">
+            <q-td :props="props">
+              {{ queryStore.productCodeMap[props.row.product_code] }}
+            </q-td>
+          </template>
           <template #body-cell-personnel_switch="props">
             <q-td :props="props">
               <q-toggle
@@ -28,7 +33,7 @@
                 color="green"
                 :false-value="0"
                 :true-value="1"
-                @update:model-value="updateGameStatus($event, props.row.id)"
+                @update:model-value="updateGameStatus($event, [props.row.id])"
               />
             </q-td>
           </template>
@@ -47,6 +52,7 @@
   import { ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps, useQuasar } from "quasar"
+  import { useQueryStore } from "@/stores/queryStore"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getGameList, setGameStstus } from "@/api/game"
@@ -58,6 +64,7 @@
   const { t } = useI18n()
   const selected = ref<Response.GetProductGameSetting>([])
   let { isAgentMode } = useEnv()
+  const queryStore = useQueryStore()
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
@@ -68,8 +75,7 @@
     if (isAgentMode) {
       baseConfig.useGameType = true
     }
-    baseConfig.useGameCode = true
-    baseConfig.useGameName = true
+    baseConfig.useGameCodeName = true
     baseConfig.useKeyword = true
 
     return baseConfig
@@ -84,17 +90,10 @@
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    // {
-    //   name: "product_type",
-    //   label: t("table_header.product_type"),
-    //   field: "product_type",
-    //   sortable: false,
-    //   align: "center"
-    // },
     {
-      name: "name",
+      name: "product",
       label: t("table_header.product"),
-      field: "name",
+      field: "product",
       sortable: false,
       align: "center"
     },
@@ -105,28 +104,13 @@
       sortable: false,
       align: "center"
     },
-    // TODO: 找pm、後端
-    // {
-    //   name: "chinese_simplified",
-    //   label: t("table_header.chinese_simplified"),
-    //   field: "chinese_simplified",
-    //   sortable: false,
-    //   align: "center"
-    // },
-    // {
-    //   name: "chinese_traditional",
-    //   label: t("table_header.chinese_traditional"),
-    //   field: "chinese_traditional",
-    //   sortable: false,
-    //   align: "center"
-    // },
-    // {
-    //   name: "english",
-    //   label: t("table_header.english"),
-    //   field: "english",
-    //   sortable: false,
-    //   align: "center"
-    // },
+    {
+      name: "name",
+      label: t("table_header.game_name"),
+      field: "name",
+      sortable: false,
+      align: "center"
+    },
     {
       name: "personnel_switch",
       label: t("table_header.personnel_switch"),
@@ -136,9 +120,9 @@
     }
   ])
 
-  const updateGameStatus = async (value: number, id: number) => {
+  const updateGameStatus = async (value: number, ids: number[]) => {
     const payload: Request.SetGameStatus = {
-      id,
+      ids,
       status: value === 1 ? true : false
     }
     $q.loading.show()
@@ -152,7 +136,6 @@
           timeout: 1000
         })
       } else {
-        onSubmit(catchQueryForm)
         $q.notify({
           type: "negative",
           message: msg,
@@ -160,6 +143,7 @@
           timeout: 1000
         })
       }
+      onSubmit(catchQueryForm)
     } catch (error) {
       $q.loading.hide()
     }
@@ -168,44 +152,9 @@
   }
 
   function batchSwitchSelected(status: boolean) {
-    const tasks: Promise<any>[] = []
-
-    $q.loading.show()
-    selected.value.forEach((e) => {
-      const payload: Request.SetGameStatus = {
-        id: e.id,
-        status
-      }
-      tasks.push(setGameStstus(payload))
-    })
-    Promise.all(tasks)
-      .then(async (result) => {
-        console.log("result", result)
-        const allApiSuccess = result.filter((e) => e.code !== 0)
-        if (allApiSuccess.length) {
-          $q.notify({
-            color: "green",
-            message: t("message.edit_success"),
-            position: "top",
-            timeout: 1000
-          })
-        } else {
-          allApiSuccess.forEach((e) => {
-            $q.notify({
-              type: "negative",
-              message: e.msg,
-              position: "top",
-              timeout: 1000
-            })
-          })
-          onSubmit(catchQueryForm)
-        }
-        $q.loading.hide()
-      })
-      .catch((e: any) => {
-        console.log("err", e)
-        $q.loading.hide()
-      })
+    const ids = selected.value.map((e) => e.id)
+    const numberStatus = status ? 1 : 0
+    updateGameStatus(numberStatus, ids)
   }
 </script>
 <style>

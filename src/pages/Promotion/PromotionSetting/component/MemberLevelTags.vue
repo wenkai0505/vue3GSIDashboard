@@ -12,7 +12,8 @@
 
 <script lang="ts" setup>
   import { computed, onMounted, reactive } from "vue"
-  import { usePromotionStore, useLanguageStore } from "@/stores"
+  import { useLanguageStore } from "@/stores/languageStore"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import { storeToRefs } from "pinia"
   import { useI18n } from "vue-i18n"
   import { getMemberLevelSettings } from "@/api/memberLevel"

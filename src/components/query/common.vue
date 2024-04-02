@@ -12,6 +12,17 @@
                   v-model="queryForm[configToNameMap[config]]"
                 />
               </div>
+              <div v-else-if="config === 'useGameCodeName'" class="col-12 col-sm-6 col-md-6 col-lg-2">
+                <div class="row col-12 q-col-gutter-md">
+                  <GameCode v-model="queryForm.gameCode" class="col-12 col-sm-6" />
+                  <GameName
+                    v-model="queryForm.gameName"
+                    :isUseGameCode="true"
+                    :gameCode="queryForm.gameCode"
+                    class="col-12 col-sm-6"
+                  />
+                </div>
+              </div>
               <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper">
                 <DateTimePicker
                   :label="configs.customDateTimeLabelI18nKey"
@@ -90,7 +101,7 @@
     allowPerPageList
   } from "@/components/query/pagination.vue"
   import { useCommon } from "@/hook/useCommon"
-  import { useQueryStore } from "@/stores"
+  import { useQueryStore } from "@/stores/queryStore"
   import { EventBusKey } from "@/symbols"
   import * as CONSTANTS from "@/utils/constants"
   import { injectStrict } from "@/utils/injectTyped"
@@ -100,6 +111,8 @@
   import { PropType, defineProps, nextTick, onMounted, onUnmounted, reactive, ref, watchEffect } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
+  import GameCode from "@/components/query/selects/gameCode.vue"
+  import GameName from "@/components/query/selects/gameName.vue"
 
   const $q = useQuasar()
   const route = useRoute()

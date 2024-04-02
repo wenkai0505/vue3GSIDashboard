@@ -38,7 +38,7 @@
   import { useI18n } from "vue-i18n"
   import { format } from "date-fns"
   import { storeToRefs } from "pinia"
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import { useSearch } from "@/hook/useSearch"
   import { getPromotionDetail, updatePromotionItem } from "@/api/promotion"
   import type * as Response from "@/api/response.type"

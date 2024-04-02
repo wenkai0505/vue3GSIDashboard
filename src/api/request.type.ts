@@ -378,7 +378,12 @@ export type GetProductGameType = {
   currency?: number
 }
 
-// TODO: 缺關鍵字欄位
+export type GetGameNameDropdown = {
+  product_code?: number
+  game_type?: number
+  currency_id?: number
+}
+
 export type GetProductList = BaseRequest & {
   game_type?: number
   code?: string
@@ -392,16 +397,17 @@ export type SetProductStatus = {
 }
 
 export type GetGameList = BaseRequest & {
-  id?: number
-  gameName?: number
+  ids?: string
+  gameName?: number[]
+  name?: string
   keyword?: string
-  code?: string | number
-  product_id?: string | number
+  gameCode?: number
+  product_code?: number
   game_type?: number
 }
 
 export type SetGameStatus = {
-  id: number
+  ids: number[]
   status: boolean
 }
 

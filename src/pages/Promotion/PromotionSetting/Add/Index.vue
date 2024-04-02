@@ -44,7 +44,7 @@
 
 <script lang="ts" setup>
   import { useRouter } from "vue-router"
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import { EVENT_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
   import StepperComp from "@/components/stepper/Index.vue"

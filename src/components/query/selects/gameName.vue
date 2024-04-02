@@ -1,7 +1,6 @@
 <template>
   <!-- 產品類型 -->
   <querySelect
-    v-if="dropdownData.list.length"
     v-bind="attrs"
     v-model="model"
     :name="name"
@@ -11,13 +10,15 @@
     rounded
     :label="$t('query_params.game_name')"
     :list="dropdownData.list"
+    multiple
   />
 </template>
 
 <script lang="ts" setup>
-  import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
+  import { defineProps, defineModel, useAttrs, reactive, onMounted, watchEffect } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
-  import { getGameList } from "@/api/game"
+  import { getGameNameDropdown } from "@/api/game"
+  import type * as Request from "@/api/request.type"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -25,12 +26,22 @@
       type: [String],
       required: true,
       default: () => ""
+    },
+    gameCode: {
+      type: Number,
+      required: false,
+      default: 0
+    },
+    isUseGameCode: {
+      type: Boolean,
+      required: false,
+      default: false
     }
   })
 
   const attrs = useAttrs()
 
-  const model = defineModel<string | number | undefined>()
+  const model = defineModel<string[] | number[] | undefined>()
 
   const dropdownData = reactive<{
     list: {
@@ -41,20 +52,37 @@
     list: []
   })
 
-  onMounted(async () => {
-    // TODO: 討論比數過大問題
-    const { data } = await getGameList({ size: 100000 })
-    if (!data || !data.list.length) {
+  async function geneeateGameNameList(payload?: Request.GetGameNameDropdown) {
+    const { data } = await getGameNameDropdown(payload)
+    if (!data || !data.length) {
+      model.value = undefined
       dropdownData.list.length = 0
       return
     }
-    dropdownData.list = data.list.map((e) => {
-      const label = e.name
+    dropdownData.list = data.map((e) => {
+      const label = e.game_name
       const value = e.id
       return {
         label,
         value
       }
     })
+  }
+
+  watchEffect(() => {
+    if (props.isUseGameCode && props.gameCode) {
+      const payload = {
+        product_code: props.gameCode
+      }
+      geneeateGameNameList(payload)
+    }
+    if (model.value && model.value.length > 0 && typeof model.value[0] === "string") {
+      model.value = model.value.map((e) => parseInt(e as string))
+    }
+  })
+  onMounted(async () => {
+    if (!props.isUseGameCode) {
+      geneeateGameNameList()
+    }
   })
 </script>

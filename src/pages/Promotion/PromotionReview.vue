@@ -95,7 +95,7 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getPromotionReviewList, rejectPromotionReviewItem, passPromotionReviewItem } from "@/api/promotion"
   import type { GetPromotionList } from "@/api/request.type"

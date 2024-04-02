@@ -420,7 +420,7 @@
   import { reactive, computed, ref, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
-  import { useQueryStore } from "@/stores"
+  import { useQueryStore } from "@/stores/queryStore"
   import { useQuasar } from "quasar"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -540,12 +540,12 @@
       align: "right"
     },
     /* {
-      name: "check_amount",
-      label: t("table_header.check_amount"),
-      field: "check_amount",
-      sortable: false,
-      align: "center"
-    },*/
+        name: "check_amount",
+        label: t("table_header.check_amount"),
+        field: "check_amount",
+        sortable: false,
+        align: "center"
+      },*/
     {
       name: "updated_by",
       label: t("table_header.operator"),
@@ -919,8 +919,8 @@
       currency: currency,
       enable: true
       /*
-      start: "2024-01-01",
-      end: format(new Date(), "yyyy-MM-dd")*/
+        start: "2024-01-01",
+        end: format(new Date(), "yyyy-MM-dd")*/
     }
     const { data } = await getPromotionList(sendData)
 

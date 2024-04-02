@@ -99,7 +99,7 @@
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { useQueryStore } from "@/stores"
+  import { useQueryStore } from "@/stores/queryStore"
 
   import {
     getAdminAccountPermissionDetail,
@@ -259,25 +259,25 @@
     { deep: true }
   )
   /*watch(
-    () => form.parent_permission?.map((group: any) => ({ editAll: group.editAll, checkAll: group.checkAll })),
-    (newValues, oldValues) => {
-      newValues?.forEach((newVal: any, index: any) => {
-        // 只在主選單發生變化時更新子選單
-        if (newVal.editAll !== (oldValues && oldValues[index]?.editAll)) {
-          form.parent_permission[index].menus.forEach((menu: any) => {
-            menu.edit = newVal.editAll
-          })
-        }
+      () => form.parent_permission?.map((group: any) => ({ editAll: group.editAll, checkAll: group.checkAll })),
+      (newValues, oldValues) => {
+        newValues?.forEach((newVal: any, index: any) => {
+          // 只在主選單發生變化時更新子選單
+          if (newVal.editAll !== (oldValues && oldValues[index]?.editAll)) {
+            form.parent_permission[index].menus.forEach((menu: any) => {
+              menu.edit = newVal.editAll
+            })
+          }
 
-        if (newVal.checkAll !== (oldValues && oldValues[index]?.checkAll)) {
-          form.parent_permission[index].menus.forEach((menu: any) => {
-            menu.check = newVal.checkAll
-          })
-        }
-      })
-    },
-    { deep: true }
-  )*/
+          if (newVal.checkAll !== (oldValues && oldValues[index]?.checkAll)) {
+            form.parent_permission[index].menus.forEach((menu: any) => {
+              menu.check = newVal.checkAll
+            })
+          }
+        })
+      },
+      { deep: true }
+    )*/
 
   function onCancel() {
     router.push({ name: "PermissionSettingList" })

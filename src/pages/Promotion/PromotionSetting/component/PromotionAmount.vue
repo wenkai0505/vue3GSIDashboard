@@ -61,7 +61,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import { storeToRefs } from "pinia"
   import { EVENT_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
 

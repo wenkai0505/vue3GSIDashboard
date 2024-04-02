@@ -184,7 +184,7 @@
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
-  import { useMemberLevelStore } from "@/stores"
+  import { useMemberLevelStore } from "@/stores/memberLevel"
   import { useStepper } from "@/hook/useStepper"
   import { useForm } from "@/hook/useForm"
   import { CURRENCY_TYPE } from "@/utils/constants"

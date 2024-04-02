@@ -76,7 +76,7 @@
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
   import { useI18n } from "vue-i18n"
-  import { useCashFlowStore } from "@/stores"
+  import { useCashFlowStore } from "@/stores/cashflowStore"
   import { useEnv } from "@/hook/useEnv"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"

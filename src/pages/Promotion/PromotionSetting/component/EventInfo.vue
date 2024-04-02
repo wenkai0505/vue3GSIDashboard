@@ -258,7 +258,7 @@
 
 <script lang="ts" setup>
   import { reactive, ref, computed, useSlots, watch, onMounted, watchEffect } from "vue"
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import { storeToRefs } from "pinia"
   import { useLanguageStore } from "src/stores/languageStore"
   import { useI18n } from "vue-i18n"

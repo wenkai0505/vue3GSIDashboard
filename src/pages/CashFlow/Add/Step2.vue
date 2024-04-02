@@ -191,7 +191,7 @@
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
   import { storeToRefs } from "pinia"
-  import { useCashFlowStore } from "@/stores"
+  import { useCashFlowStore } from "@/stores/cashflowStore"
   import { useStepper } from "@/hook/useStepper"
   import { useImage } from "@/hook/useImage"
   import { uploadPaymentImage, addGatewayItem } from "@/api/paymentGateway"

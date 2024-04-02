@@ -12,7 +12,7 @@
   import { useI18n } from "vue-i18n"
   import { format } from "date-fns"
   import { storeToRefs } from "pinia"
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import { EVENT_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
   import { useStepper } from "@/hook/useStepper"
   import type * as Request from "@/api/request.type"

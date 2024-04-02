@@ -14,7 +14,7 @@
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
   import { format } from "date-fns"
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import { useStepper } from "@/hook/useStepper"
   import { AddPromotionItem } from "@/api/promotion"
   import SingleDepositThreshold from "@/pages/Promotion/PromotionSetting/component/SingleDepositThreshold.vue"

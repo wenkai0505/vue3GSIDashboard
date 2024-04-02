@@ -75,7 +75,7 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useQueryStore } from "@/stores"
+  import { useQueryStore } from "@/stores/queryStore"
   import { CustomQTableProps } from "quasar"
   import { computed, onMounted, reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"

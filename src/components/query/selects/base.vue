@@ -38,7 +38,7 @@
 
   const attrs = useAttrs()
 
-  let model = defineModel<(typeof props.list)[number]["value"]>()
+  let model = defineModel<(typeof props.list)[number]["value"] | string[] | number[]>()
 
   const route = useRoute()
 
