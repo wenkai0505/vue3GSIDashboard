@@ -241,6 +241,8 @@ export type GetProductBetReportList = BaseRequest & {
   member_id?: number
   currency?: number
   date: string
+  gameType?: string
+  gameCode?: number
   offset: number
   size: number
   start?: number
@@ -280,6 +282,8 @@ export type GetMemberBetReportDetail = BaseRequest & {
   size: number
   betNumber: number
   dateType: number
+  gameType?: string
+  gameCode?: number
   settled_start: string
   settled_end: string
 }
@@ -299,6 +303,8 @@ export type MasterAgentBetReportList = BaseRequest & {
   date: string
   master_agent_account?: string
   agent_account?: string
+  gameType?: string
+  gameCode?: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -315,6 +321,8 @@ export type GetAgentBetReportList = BaseRequest & {
   date: string
   master_agent_account?: string
   agent_account?: string
+  gameType?: string
+  gameCode?: number
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
@@ -459,6 +467,7 @@ export type GetSingleGeneralAgencyManagement = BaseRequest & {
   account_frozen?: boolean
   binding?: boolean
   currency?: string
+  product?: string[]
 }
 
 export type GetAgencyOperationsManagementList = BaseRequest & {

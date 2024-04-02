@@ -163,7 +163,7 @@
             :parent-value="form.product"
             :group-options="currencyTags"
             :select-all-label="$t('btn.select_all')"
-            @update:parentValue="handelCurrencyTags"
+            @update:parentValue="handleProductTags"
           />
         </q-card-section>
         <q-card-actions class="q-py-md" align="center">
@@ -194,30 +194,12 @@
   const router = useRouter()
   const { t } = useI18n()
 
-  const form = reactive<
-    GetSingleGeneralAgencyManagementItem & {
-      id?: number
-      master_agent_ID?: string
-      master_agent_account?: string
-      master_agent_name?: string
-      password?: string
-      confirm_password?: string
-      contact_person?: string
-      phone?: string
-      email?: string
-      remark?: string
-      enable_or_disable?: number
-      account_frozen?: number
-      binding?: number
-      currency?: []
-      product?: []
-    }
-  >({
+  const form = reactive<GetSingleGeneralAgencyManagementItem>({
     id: 0,
     master_agent_ID: "",
     master_agent_account: "",
-    password: "",
     master_agent_name: "",
+    password: "",
     confirm_password: "",
     contact_person: "",
     phone: "",
@@ -229,6 +211,7 @@
     currency: [],
     product: []
   })
+
   const currencyValues: { [key: string]: number } = {
     PHP: 1,
     KVND: 2,
@@ -249,8 +232,11 @@
     })
   )
 
-  const handelCurrencyTags = (value: string[]) => {
+  const handelCurrencyTags = (value: number[]) => {
     form.currency = value
+  }
+  const handleProductTags = (value: number[]) => {
+    form.product = value
   }
   function goBack() {
     router.back()
@@ -277,7 +263,8 @@
         form.enable_or_disable = tableData.value.enabled
         form.account_frozen = tableData.value.is_ban
         form.binding = tableData.value.unbind_2fa
-        form.currency = tableData.value.currency_ids
+        form.currency = tableData.value.currency_list
+        form.product = tableData.value.product_code_list
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁

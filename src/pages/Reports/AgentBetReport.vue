@@ -68,7 +68,7 @@
 
 <script lang="ts" setup>
   import { getAgentBetReportList } from "@/api/report"
-  import { MasterAgentBetReportList } from "@/api/request.type"
+  import { GetAgentBetReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -97,7 +97,7 @@
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getAgentBetReportList)
 
-  async function onSubmit(queryForm: MasterAgentBetReportList) {
+  async function onSubmit(queryForm: GetAgentBetReportList) {
     await search(queryForm)
   }
 

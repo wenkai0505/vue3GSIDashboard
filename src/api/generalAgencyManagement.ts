@@ -37,7 +37,8 @@ export const UpdateSingleGeneralAgencyManagement = (params: Request.GetSingleGen
     enabled: params.enable_or_disable,
     is_ban: params.account_frozen,
     unbind_2fa: params.binding,
-    currency_ids: params.currency
+    currency_list: params.currency,
+    product_code_list: params.product
   }
 
   return put<Response.GetSingleGeneralAgencyManagementItem>("/master/" + params.id, payload, {
@@ -45,7 +46,7 @@ export const UpdateSingleGeneralAgencyManagement = (params: Request.GetSingleGen
   })
 }
 
-export const AddSingleGeneralAgencyManagement = (params: statueData) => {
+export const AddSingleGeneralAgencyManagement = (params: Request.GetSingleGeneralAgencyManagement) => {
   return post<Response.GetGeneralAgencyManagementList>("/master", params, {
     name: "addAgencyManagement",
     needToken: true

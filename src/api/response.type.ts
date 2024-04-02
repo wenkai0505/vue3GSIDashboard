@@ -901,8 +901,8 @@ export type GetSingleGeneralAgencyManagementItem = {
   enable_or_disable: number
   account_frozen: number
   binding: number
-  currency: CURRENCY_TYPE.Enums
-  product: []
+  currency: number[]
+  product: number[]
 }
 
 export type agencyOperationsManagementListItem = {
