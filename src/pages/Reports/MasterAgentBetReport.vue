@@ -72,7 +72,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { QTableProps } from "quasar"
+  import { CustomQTableProps } from "quasar"
   import { useI18n } from "vue-i18n"
   import { computed, reactive } from "vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
@@ -99,7 +99,7 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "master_id",
       label: t("query_params.general_agent_account"),

@@ -82,10 +82,8 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "src/hook/useDialog"
   import { useRoute, useRouter } from "vue-router"
 
-  const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()

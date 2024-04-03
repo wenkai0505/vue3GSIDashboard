@@ -63,7 +63,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { QTableProps } from "quasar"
+  import { CustomQTableProps } from "quasar"
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
@@ -110,7 +110,7 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "date",
       label: t("table_header.date"),

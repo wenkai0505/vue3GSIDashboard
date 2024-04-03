@@ -1,7 +1,7 @@
 <template>
   <div>
-    <div v-if="title" class="title-container q-mt-xs row q-col-gutter-md items-center">
-      <div class="text-subtitle2 text-bold">{{ title }}</div>
+    <div class="title-container q-mt-xs row q-col-gutter-md items-center">
+      <div v-if="title" class="text-subtitle2 text-bold">{{ title }}</div>
       <div v-if="showSelecAllNextToTitle">
         <q-radio
           v-model="selectAllRadio"

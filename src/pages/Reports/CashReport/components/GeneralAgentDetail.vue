@@ -58,7 +58,7 @@
 
 <script lang="ts" setup>
   import { CustomQTableProps } from "quasar"
-  import { computed, reactive, onMounted } from "vue"
+  import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
   import { getGeneralAgentCashReportDetail, getGeneralAgentCashReportAgentExport } from "@/api/report"

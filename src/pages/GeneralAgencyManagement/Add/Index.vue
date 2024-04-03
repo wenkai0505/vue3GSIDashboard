@@ -6,7 +6,7 @@
         <template #step1>
           <Step1Comp @step1-submit="step1Submit" />
         </template>
-        <template v-slot="step2">
+        <template #step2>
           <Step2Comp @step2-submit="step2Submit" />
         </template>
         <template #step3>
