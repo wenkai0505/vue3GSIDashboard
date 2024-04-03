@@ -71,6 +71,7 @@ export type TrafficRankItem = {
 
 export type CashDataItem = {
   deposit: string
+  withdraw: string
   profit: string
 }
 

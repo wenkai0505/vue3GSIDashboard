@@ -33,6 +33,20 @@
 
       <!-- 圖表 e-chart -->
       <q-card-section class="q-pa-md">
+        <div class="q-px-xl">
+          <q-btn
+            v-for="(range, key) in statisticsRangeList"
+            :key="key"
+            color="main-color"
+            class="q-mr-md"
+            :flat="range !== statisticsRange"
+            :text-color="range === statisticsRange ? 'white' : 'main-color'"
+            :label="$t('common.num_day', { num: range })"
+            style="min-width: 5rem"
+            rounded
+            @click="statisticsRange = range"
+          />
+        </div>
         <div ref="chartRef" class="q-mt-md" :resizable="true" autoresize style="width: 100%; height: 450px"></div>
       </q-card-section>
     </q-card>
@@ -183,8 +197,8 @@
       icon: STATISTICS.Enums
       color: string
       bgColor: string
-      quota: number
-      percentage: number
+      quota: string
+      percentage: string
     }
   }>({
     [STATISTICS.Enums.TodayBetting]: {
@@ -192,32 +206,32 @@
       icon: STATISTICS.Enums.TodayBetting,
       bgColor: "pink",
       color: "deep-pink",
-      quota: 168512123,
-      percentage: 112.5
+      quota: "0",
+      percentage: "0"
     },
     [STATISTICS.Enums.TodayWinloss]: {
       label: "statistics_label.today_winloss",
       icon: STATISTICS.Enums.TodayWinloss,
       bgColor: "green-2",
       color: "green-8",
-      quota: 8512123,
-      percentage: 112.5
+      quota: "0",
+      percentage: "0"
     },
     [STATISTICS.Enums.YesterdayBetting]: {
       label: "statistics_label.yesterday_betting",
       icon: STATISTICS.Enums.YesterdayBetting,
       bgColor: "deep-purple-2",
       color: "deep-purple-6",
-      quota: 12123,
-      percentage: -2.5
+      quota: "0",
+      percentage: "0"
     },
     [STATISTICS.Enums.YesterdayWinloss]: {
       label: "statistics_label.yesterday_winloss",
       icon: STATISTICS.Enums.YesterdayWinloss,
       bgColor: "teal-2",
       color: "teal-5",
-      quota: 2123,
-      percentage: 112.5
+      quota: "0",
+      percentage: "0"
     }
   })
 
@@ -381,15 +395,13 @@
 
   const isLoading = ref(false)
   async function search() {
-    console.log(statisticsCurrency.value)
-    if (!statisticsCurrency.value) {
+    if (!statisticsCurrency.value || !statisticsRange.value) {
       return
     }
-
     isLoading.value = true
     const { code, data } = await getDashboard({
       currency_id: statisticsCurrency.value,
-      range: 30
+      range: statisticsRange.value
     })
     isLoading.value = false
 
@@ -413,6 +425,20 @@
   function formatApiDatas(options: { statisticsKey: string; data: Response.GetDashboard }) {
     switch (options.statisticsKey) {
       case "chart":
+        // 今日、昨日數據
+        if (options.data.chart.length) {
+          const [todayInfo, yesterdayInfo] = options.data.chart.slice(0, 2)
+          statisticsData[STATISTICS.Enums.TodayBetting].quota = todayInfo?.bet_amount ?? "0"
+          statisticsData[STATISTICS.Enums.TodayWinloss].quota = todayInfo?.profit ?? "0"
+          statisticsData[STATISTICS.Enums.YesterdayBetting].quota = yesterdayInfo?.bet_amount ?? "0"
+          statisticsData[STATISTICS.Enums.YesterdayWinloss].quota = yesterdayInfo?.profit ?? "0"
+        } else {
+          statisticsData[STATISTICS.Enums.TodayBetting].quota = "0"
+          statisticsData[STATISTICS.Enums.TodayWinloss].quota = "0"
+          statisticsData[STATISTICS.Enums.YesterdayBetting].quota = "0"
+          statisticsData[STATISTICS.Enums.YesterdayWinloss].quota = "0"
+        }
+
         // echart 資料
         chartData.list = options.data.chart.map((item) => ({
           date: item.date,
@@ -471,14 +497,35 @@
 
   watch(
     () => statisticsCurrency.value,
-    (newValue) => {
+    (newValue, oldValue) => {
       if (!newValue) {
         return
       }
 
       const location = {
         query: Object.assign({}, null, {
-          currency_id: newValue
+          currency_id: newValue,
+          range: statisticsRange.value
+        })
+      }
+
+      router.push(location).then(async () => {
+        search()
+      })
+    }
+  )
+
+  watch(
+    () => statisticsRange.value,
+    (newValue, oldValue) => {
+      if (!newValue) {
+        return
+      }
+
+      const location = {
+        query: Object.assign({}, null, {
+          currency_id: statisticsCurrency.value,
+          range: newValue
         })
       }
 
@@ -512,6 +559,13 @@
       } else {
         statisticsCurrency.value = dropdownData.currencyList[0].value
       }
+    }
+
+    let { range } = route.query
+    if (range && statisticsRangeList.value.some((item) => item === parseInt(range as string))) {
+      statisticsRange.value = parseInt(range as string)
+    } else {
+      statisticsRange.value = statisticsRangeList.value[0]
     }
   })
 
@@ -600,6 +654,7 @@
         | Response.GetDashboard["cash_rank"]
         | Response.GetDashboard["bet_rank"]
         | Response.GetDashboard["product_rank"]
+        | Response.GetDashboard["product_data"]
     }
   }>({
     [RankEnum.Traffic]: {

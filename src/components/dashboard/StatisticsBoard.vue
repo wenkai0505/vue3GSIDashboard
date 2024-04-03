@@ -6,13 +6,13 @@
         <q-img class="q-mb-sm" :src="statisticsImg(datas.icon)" width="1.875rem" ratio="1" />
         <div class="text-subtitle2 text-bold">{{ $t(datas.label || "common.unknow") }}</div>
         <div class="text-h6 row" :class="`text-${datas.color}`">
-          {{ datas.quota >= 0 ? "+" : "-" }}$
+          {{ parseInt(datas.quota) >= 0 ? "+" : "-" }}$
           <span>
-            {{ moneyFormat(datas.quota) }}
+            {{ moneyFormat(Math.abs(parseInt(datas.quota))) }}
           </span>
           <q-space style="min-width: 1.25rem" />
           <div v-if="false" class="q-px-xs percentageWrapper">
-            {{ datas.percentage >= 0 ? "+" : "" }}
+            {{ parseInt(datas.percentage) >= 0 ? "+" : "" }}
             <span v-number-animation>{{ moneyFormat(datas.percentage) }}</span>
             %
           </div>
@@ -32,11 +32,11 @@
 
   interface IDatas {
     label: string
-    icon: string
+    icon: STATISTICS.Enums
     color: string
     bgColor: string
-    quota: number
-    percentage: number
+    quota: string
+    percentage: string
   }
 
   const { statisticsImg } = useImage()
@@ -53,8 +53,8 @@
           icon: STATISTICS.Enums.TodayBetting,
           bgColor: "grey",
           color: "grey",
-          quota: 0,
-          percentage: 0
+          quota: "0",
+          percentage: "0"
         }
       }
     }
