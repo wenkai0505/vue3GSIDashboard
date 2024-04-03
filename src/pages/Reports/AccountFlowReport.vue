@@ -1,14 +1,7 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
-        </div>
-
         <q-table
           square
           hide-pagination
@@ -20,8 +13,8 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="account_flow_number" :props="props">
-                {{ props.row.account_flow_number }}
+              <q-td key="trans_code" :props="props">
+                {{ props.row.trans_code }}
               </q-td>
               <q-td key="member_account" :props="props">
                 <q-btn
@@ -33,54 +26,49 @@
                   :label="props.row.member_account"
                 />
               </q-td>
-              <q-td key="account_flow_time" :props="props">
-                {{ props.row.account_flow_time }}
+              <q-td key="updated_at" :props="props">
+                {{ genTimeFormat(props.row.updated_at) }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency }}
               </q-td>
-              <q-td key="account_flow_type" :props="props">
-                {{ props.row.account_flow_type }}
+              <q-td key="wallet_trans_type_id" :props="props">
+                {{ props.row.wallet_trans_type_id }}
               </q-td>
-              <q-td key="account_flow_object" :props="props">
+              <q-td key="member_name" :props="props">
                 <q-btn
-                  @click="onAction('account_flow_object', props.row)"
+                  @click="onAction('member_name', props.row)"
                   flat
                   text
                   :ripple="false"
                   color="blue"
-                  :label="props.row.account_flow_object.label"
+                  :label="props.row.member_name.label"
                 />
               </q-td>
               <q-td key="amount" :props="props">
                 {{ props.row.amount }}
               </q-td>
-              <q-td key="account_flow_before_amount" :props="props">
-                {{ props.row.account_flow_before_amount }}
+              <q-td key="before_balance" :props="props">
+                {{ props.row.before_balance }}
               </q-td>
-              <q-td key="account_flow_after_amount" :props="props">
-                {{ props.row.account_flow_after_amount }}
-              </q-td>
-              <q-td key="ip" :props="props">
-                {{ props.row.ip }}
-              </q-td>
-              <q-td key="audit" :props="props">
-                {{ props.row.audit }}
-              </q-td>
-              <q-td key="actual_deposit" :props="props">
-                {{ props.row.actual_deposit }}
-              </q-td>
-              <q-td key="save_status" :props="props">
-                {{ props.row.save_status }}
-              </q-td>
-              <q-td key="approval_time" :props="props">
-                {{ genTimeFormat(props.row.approval_time) }}
+              <q-td key="after_balance" :props="props">
+                {{ props.row.after_balance }}
               </q-td>
             </q-tr>
           </template>
           <!-- 查無資料 -->
           <template #no-data>
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+          <!-- 本頁總計/搜尋結果總計 -->
+          <template #bottom-row="props">
+            <table-total-comp
+              v-if="tableData.length"
+              :columns="props.cols"
+              :table-data="tableData"
+              :sub-total-data="tableSubTotal"
+              :total-data="tableTotal"
+            />
           </template>
         </q-table>
       </template>
@@ -89,7 +77,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { QTableProps } from "quasar"
+  import { CustomQTableProps } from "quasar"
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
 
@@ -99,9 +87,8 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "src/hook/useDialog"
   import { useRoute, useRouter } from "vue-router"
-  const { isOpen, openDialog } = useDialog()
+  import tableTotalComp from "@/components/tableTotal/Index.vue"
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
@@ -112,10 +99,11 @@
     useCurrency: true,
     useDatePicker: true,
     useAccountFlowType: true,
-    useIp: true
+    // 目前沒有功能暫時隱藏
+    useExport: false
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getAccountFlowList)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getAccountFlowList)
 
   const { genTimeFormat } = useCommon()
 
@@ -123,11 +111,11 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "account_flow_number",
+      name: "trans_code",
       label: t("table_header.account_flow_number"),
-      field: "account_flow_number",
+      field: "trans_code",
       sortable: false,
       align: "center"
     },
@@ -135,34 +123,34 @@
       name: "member_account",
       label: t("table_header.member_account"),
       field: "member_account",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
-      name: "account_flow_time",
+      name: "updated_at",
       label: t("table_header.account_flow_time"),
-      field: "account_flow_time",
-      sortable: false,
+      field: "updated_at",
+      sortable: true,
       align: "center"
     },
     {
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
-      name: "account_flow_type",
+      name: "wallet_trans_type_id",
       label: t("table_header.account_flow_type"),
-      field: "account_flow_type",
+      field: "wallet_trans_type_id",
       sortable: false,
       align: "center"
     },
     {
-      name: "account_flow_object",
+      name: "member_name",
       label: t("table_header.account_flow_object"),
-      field: "account_flow_object",
+      field: "member_name",
       sortable: false,
       align: "center"
     },
@@ -170,28 +158,24 @@
       name: "amount",
       label: t("table_header.amount"),
       field: "amount",
-      sortable: false,
-      align: "center"
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "amount",
+      totalColumn: "amount"
     },
     {
-      name: "account_flow_before_amount",
+      name: "before_balance",
       label: t("table_header.account_flow_before_amount"),
-      field: "account_flow_before_amount",
-      sortable: false,
+      field: "before_balance",
+      sortable: true,
       align: "center"
     },
     {
-      name: "account_flow_after_amount",
+      name: "after_balance",
       label: t("table_header.account_flow_after_amount"),
-      field: "account_flow_after_amount",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "ip",
-      label: "IP",
-      field: "ip",
-      sortable: false,
+      field: "after_balance",
+      sortable: true,
       align: "center"
     }
   ])
