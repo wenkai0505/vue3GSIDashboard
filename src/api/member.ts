@@ -344,14 +344,14 @@ export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistor
     msg: "",
     data: [],
     pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
+      size: size === undefined ? 1 : size,
+      offset: offset === undefined || offset === 0 ? 1 : offset,
       total: 0
     }
   }
 
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
+  const startCount = (((fakeRes.pagination?.offset ?? 0) || 0) - 1) * (size === undefined ? 1 : size)
+  const endCount = ((fakeRes.pagination?.offset ?? 0) || 0) * (size === undefined ? 1 : size)
 
   fakeRes.pagination!.total = fakeList.length
 

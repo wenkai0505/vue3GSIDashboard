@@ -70,12 +70,14 @@
       page: 1,
       perPage: 10,
       total: 0,
+      offset: 1,
       onPagination: onListPagination
     },
     details: {
       page: 1,
       perPage: 10,
       total: 0,
+      offset: 1,
       onPagination: onDetailsPagination
     }
   })
@@ -106,9 +108,11 @@
 
   let cacheQuery = {}
   async function onSubmit(queryForm: GetMemberLevelHistory) {
-    selector.id = 0
-    cacheQuery = queryForm
-    await search({ ...queryForm, ...pagination.list })
+    console.log(queryForm)
+    await search({
+      ...queryForm,
+      size: pagination.list.perPage
+    })
     pagination.list.total = totalSize.value
   }
 
