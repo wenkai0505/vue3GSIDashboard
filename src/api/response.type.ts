@@ -223,28 +223,50 @@ export type GetMemberLevelList = MemberLevelItem[]
 
 export type DepositAndWithdrawalItem = {
   id: number
-  account: string
-  number: number
-  name: string
-  tier_when_depositing: string
-  fund_method: number
-  payment_provider: string
+  member_id: number
+  member_account: string
+  member_name: string
+  level_id: number
+  level_name: string
+  payment_gateway_name: string
+  payment_type: number
   currency: string
-  deposit_currency: string
-  expense_deductions: string
-  discount: string
-  audit: string
-  actual_deposit: string
-  first_deposit: number
-  save_status: number
-  member_tag: number
-  actions: number
+  amount: number
+  deduction_fee: number
+  promotion_amount: number
+  audit_amount: number
+  actual_amount: number
+  is_first: boolean
+  status: number
+  submit_date: number
+  verified_date: number
   review_date: string
-  date_of_application: string
   operator: string
+  trans_code: string
 }
 
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
+
+export type DepositAndWithdrawalDetailItem = {
+  id: number
+  member_id: number
+  level_id: number
+  payment_type: number
+  payment_gateway_name: string
+  currency: string
+  amount: number
+  deduction_fee: number
+  promotion_amount: number
+  audit_amount: number
+  actual_amount: number
+  is_first: boolean
+  status: number
+  verified_date: number
+  submit_date: number
+  review_date: string
+  operator: string
+  trans_code: string
+}
 
 export type MemberLevelModifyItem = {
   id: number
@@ -1402,7 +1424,7 @@ export type agencyManagementListItem = {
   created_at: string
   user_id: number
   currency_ids: number[]
-  productTag: []
+  product_code_list: []
 }
 
 export type GetAgencyManagementList = agencyManagementListItem[]

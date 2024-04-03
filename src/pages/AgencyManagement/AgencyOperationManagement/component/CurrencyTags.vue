@@ -3,7 +3,7 @@
     <!-- 可開幣別 -->
     <SelectAllOptionGroup
       :parent-value="form.currency"
-      :group-options="currencyTags"
+      :group-options="currencyList"
       @update:parentValue="handelCurrencyTags"
       :title="$t('common.available_currencies')"
       :itemButtonStyle="itemButtonStyle"
@@ -14,12 +14,13 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, defineEmits } from "vue"
-  import { usePromotionStore } from "@/stores/promotionStore"
+  import { computed, defineEmits, reactive, onMounted } from "vue"
+  import { usePromotionStore } from "@/stores"
   import { storeToRefs } from "pinia"
-  import { EVENT_TYPE } from "@/utils/constants"
+  import { EVENT_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import type { CurrencyAmount } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
+  import { getCurrencyList } from "@/api/common"
 
   const props = defineProps({
     itemButtonStyle: {
@@ -56,14 +57,25 @@
     HKD: 9,
     IDR: 10
   }
+  onMounted(() => {
+    getCurrency()
+  })
+  const currencyList = reactive([])
+  const getCurrency = async () => {
+    const { data } = await getCurrencyList()
 
-  const currencyTags = computed(() =>
-    Object.keys(currencyValues).map((key) => {
-      const label = key
-      const value = currencyValues[key]
-      return { label, value }
-    })
-  )
+    if (!data || !Object.keys(data).length) {
+      currencyList.length = 0
+      return
+    }
+    for (const [currency, value] of Object.entries(data)) {
+      const newItem = {
+        label: CURRENCY_TYPE.I18nKeys[currency as keyof typeof CURRENCY_TYPE.I18nKeys] ?? currency,
+        value: value
+      }
+      currencyList.push(newItem as never)
+    }
+  }
 
   const handelCurrencyTags = (value: string[]) => {
     form.value.currency = value
