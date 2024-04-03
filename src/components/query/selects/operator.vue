@@ -44,7 +44,7 @@
   const {} = useCommon()
 
   onMounted(() => {
-    ;["admin", "jack", "andy", "jones", "kevin"].forEach((item) => {
+    ;["system"].forEach((item) => {
       dropdownData.list.push({
         label: item,
         value: item

@@ -20,54 +20,53 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="number" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">
-                  {{ props.row.number }}
-                </q-btn>
+              <q-td key="id" :props="props">
+                <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.id }}</q-btn>
               </q-td>
-              <q-td key="account" :props="props">
+              <q-td key="member_account" :props="props" @click="onOpenDetail(props.row)">
                 <q-btn flat fab-mini color="blue">
-                  {{ props.row.account }}
+                  {{ props.row.member_account }}
                 </q-btn>
               </q-td>
-              <q-td key="name" :props="props">
-                {{ props.row.name }}
+              <q-td key="member_name" :props="props">
+                {{ props.row.member_name }}
               </q-td>
-              <q-td key="tier_when_depositing" :props="props">
-                {{ props.row.tier_when_depositing }}
+              <q-td key="level_name" :props="props">
+                {{ props.row.level_name }}
               </q-td>
-              <q-td key="fund_method" :props="props">
-                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.fund_method]) }}
+              <q-td key="payment_type" :props="props">
+                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type]) }}
               </q-td>
-              <q-td key="payment_provider" :props="props">
-                {{ props.row.payment_provider }}
+              <q-td key="payment_gateway_name" :props="props">
+                {{ props.row.payment_gateway_name }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency }}
               </q-td>
-              <q-td key="deposit_currency" :props="props">
-                {{ props.row.deposit_currency }}
+              <q-td key="amount" :props="props">
+                {{ props.row.amount }}
               </q-td>
-              <q-td key="expense_deductions" :props="props">
-                {{ props.row.expense_deductions }}
+              <q-td key="deduction_fee" :props="props">
+                {{ props.row.deduction_fee }}
               </q-td>
-              <q-td key="discount" :props="props">
-                {{ props.row.discount }}
+              <q-td key="promotion_amount" :props="props">
+                {{ props.row.promotion_amount }}
               </q-td>
-              <q-td key="audit" :props="props">
-                {{ props.row.audit }}
+              <q-td key="audit_amount" :props="props">
+                {{ props.row.audit_amount }}
               </q-td>
-              <q-td key="actual_deposit" :props="props">
-                {{ props.row.actual_deposit }}
+              <q-td key="actual_amount" :props="props">
+                {{ props.row.actual_amount }}
               </q-td>
-              <q-td key="first_deposit" :props="props">
-                {{ $t(FIRST_DEPOSIT_TYPE.I18nKeys[props.row.first_deposit] || "common.unknow") }}
+              <q-td key="is_first" :props="props">
+                <span v-if="props.row.first_deposit"> Y </span>
+                <span v-else> N </span>
               </q-td>
-              <q-td key="save_status" :props="props">
-                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.save_status]) }}
+              <q-td key="status" :props="props">
+                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status]) }}
               </q-td>
-              <q-td key="member_tag" :props="props">
-                {{ props.row.member_tag }}
+              <q-td key="label_count" :props="props">
+                {{ props.row.label_count }}
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props">
@@ -75,11 +74,11 @@
                 <q-btn color="red">{{ $t("btn.reject") }}</q-btn>
               </q-td>
               <!-- 審核日期 -->
-              <q-td key="review_date" :props="props">
-                {{ genTimeFormat(props.row.review_date) }}
+              <q-td key="verified_date" :props="props">
+                {{ genTimeFormat(props.row.verified_date) }}
               </q-td>
-              <q-td key="date_of_application" :props="props">
-                {{ genTimeFormat(props.row.date_of_application) }}
+              <q-td key="submit_date" :props="props">
+                {{ genTimeFormat(props.row.submit_date) }}
               </q-td>
               <q-td key="operator" :props="props">
                 {{ props.row.operator }}
@@ -365,20 +364,22 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed, ref } from "vue"
+  import { reactive, computed, ref, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar } from "quasar"
-  import { FUND_METHOD_TYPE, SAVE_STATUS_TYPE, FIRST_DEPOSIT_TYPE } from "@/utils/constants"
+  import { FUND_METHOD_TYPE, SAVE_STATUS_TYPE, FIRST_DEPOSIT_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import { SORT_BY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getDepositAndWithdrawalList } from "@/api/depositAndwithdrawal"
   import type { GetDepositAndWithdrawalList } from "@/api/request.type"
   import type { DepositAndWithdrawalItem } from "@/api/response.type"
   import DialogComp from "@/components/dialogs/index.vue"
+  import { getWithdrawsitListFake, getDepositList, getDepositDetail } from "@/api/depositAndwithdrawal"
+  import { getMemberDetail, getMemberTagList } from "@/api/member"
+  import memberTagOption from "@/components/forms/memberTagOption.vue"
   const { t } = useI18n()
   const $q = useQuasar()
   const queryConfigs = reactive<IQueryConfig>({
@@ -398,20 +399,16 @@
     useDateType: true
   })
 
-  let { search, tableData, totalSize } = useSearch(getDepositAndWithdrawalList)
-  const { genTimeFormat } = useCommon()
+  let { search, tableData, totalSize } = useSearch(getWithdrawsitListFake)
+  const { genTimeFormat, moneyFormat } = useCommon()
 
   async function onSubmit(queryForm: GetDepositAndWithdrawalList) {
     await search(queryForm)
   }
-  const dialogMemberData = ref([
-    {
-      account: "andy00123",
-      content: "黃金 VIP",
-      enable_or_disable: t("common.enable"),
-      member_tag: [1, 1, 1]
-    }
-  ])
+  onMounted(() => {
+    //取得所有標籤
+    getMemberTag()
+  })
   const dialogCashFlowData = ref([
     {
       currency: "MYR",
@@ -462,44 +459,44 @@
   ])
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "number",
-      label: t("table_header.withdrawal_number"),
-      field: "number",
+      name: "id",
+      label: t("table_header.deposit_number"),
+      field: "id",
       sortable: false,
       align: "center"
     },
     {
-      name: "account",
+      name: "member_account",
       label: t("table_header.member_account"),
-      field: "account",
+      field: "member_account",
       sortable: false,
       align: "center"
     },
     {
-      name: "name",
+      name: "member_name",
       label: t("table_header.member_name"),
-      field: "name",
+      field: "member_name",
       sortable: false,
       align: "center"
     },
     {
-      name: "tier_when_depositing",
-      label: t("table_header.tier_when_withdrawal"),
-      field: "tier_when_depositing",
+      name: "level_name",
+      label: t("table_header.tier_when_depositing"),
+      field: "level_name",
       sortable: false,
       align: "center"
     },
     {
-      name: "fund_method",
+      name: "payment_type",
       label: t("table_header.fund_method"),
-      field: "fund_method",
+      field: "payment_type",
       sortable: false,
       align: "center"
     },
     {
-      name: "payment_provider",
+      name: "payment_gateway_name",
       label: t("table_header.payment_provider"),
-      field: "payment_provider",
+      field: "payment_gateway_name",
       sortable: false,
       align: "center"
     },
@@ -511,44 +508,58 @@
       align: "center"
     },
     {
-      name: "deposit_currency",
-      label: t("table_header.withdrawal_currency"),
-      field: "deposit_currency",
+      name: "amount",
+      label: t("table_header.deposit_currency"),
+      field: "amount",
       sortable: false,
       align: "center"
     },
     {
-      name: "expense_deductions",
+      name: "deduction_fee",
       label: t("table_header.expense_deductions"),
-      field: "expense_deductions",
+      field: "deduction_fee",
       sortable: false,
       align: "center"
     },
     {
-      name: "actual_deposit",
-      label: t("table_header.actual_withdrawal"),
-      field: "actual_deposit",
+      name: "promotion_amount",
+      label: t("table_header.discount"),
+      field: "promotion_amount",
       sortable: false,
       align: "center"
     },
     {
-      name: "first_deposit",
-      label: t("table_header.first_withdrawal"),
-      field: "first_deposit",
+      name: "audit_amount",
+      label: t("table_header.audit"),
+      field: "audit_amount",
       sortable: false,
       align: "center"
     },
     {
-      name: "save_status",
-      label: t("table_header.save_withdrawal_status"),
-      field: "save_status",
+      name: "actual_amount",
+      label: t("table_header.actual_deposit"),
+      field: "actual_amount",
       sortable: false,
       align: "center"
     },
     {
-      name: "member_tag",
+      name: "is_first",
+      label: t("table_header.first_deposit"),
+      field: "is_first",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "status",
+      label: t("table_header.save_status"),
+      field: "status",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "label_count",
       label: t("table_header.member_tag"),
-      field: "member_tag",
+      field: "label_count",
       sortable: false,
       align: "center"
     },
@@ -560,16 +571,16 @@
       align: "center"
     },
     {
-      name: "review_date",
+      name: "verified_date",
       label: t("table_header.review_date"),
-      field: "review_date",
+      field: "verified_date",
       sortable: false,
       align: "center"
     },
     {
-      name: "date_of_application",
+      name: "submit_date",
       label: t("table_header.date_of_application"),
-      field: "date_of_application",
+      field: "submit_date",
       sortable: false,
       align: "center"
     },
@@ -654,7 +665,7 @@
     promote_tag: false
   })
   const dialogData = reactive({
-    detail: {},
+    detail: {} as DepositAndWithdrawalItem,
     edit: {}
   })
   const dialogConfigs = reactive<{
@@ -712,10 +723,74 @@
     closeLoading: closeDetailLoading
   } = useDialog()
 
-  function onOpenDetail(row) {
-    dialogData.detail.number = row.number
+  function onOpenDetail(row: DepositAndWithdrawalItem) {
+    dialogData.detail.id = row.id
+    dialogData.detail.member_id = 0
+    getDepositInfo(row.id)
 
     openDetailDialog()
+  }
+  //取得該筆存款詳細內容
+  const getDepositInfo = async (id: number) => {
+    const sendData = {
+      id: id
+    }
+    const { data } = await getDepositDetail(sendData)
+
+    dialogData.detail.member_id = data.member_id
+    dialogData.detail.trans_code = data.trans_code
+    //紀錄存款時的層級
+    dialogMemberData[0].member_level = data.level_id
+    getMemberInfo(dialogData.detail.member_id)
+
+    console.log(data)
+  }
+
+  const memberData = reactive({ id: 0, account: "", member_level: 0, enable: 0, labels: [] })
+  const dialogMemberData = reactive([
+    {
+      id: 0,
+      account: "",
+      member_level: 0,
+      enable: 0,
+      member_tag: [] as Tag[]
+    }
+  ])
+  interface Tag {
+    id: number
+  }
+
+  let memberFilterTag: Tag[]
+  const getMemberInfo = async (id: number) => {
+    const sendData = {
+      id: id
+    }
+    const res = await getMemberDetail(sendData)
+
+    Object.assign(memberData, res.data)
+    dialogMemberData[0].id = memberData.id
+    dialogMemberData[0].account = memberData.account
+    //dialogMemberData[0].member_level = memberData.member_level
+    dialogMemberData[0].enable = memberData.enable
+
+    const memberTagIds = memberData.labels ? (memberData.labels as number[]) : []
+
+    //會員標籤
+    memberFilterTag = memberTag.filter((tag) => memberTagIds.includes(tag.id))
+    dialogMemberData[0].member_tag = memberFilterTag
+  }
+
+  //取得所有會員標籤
+  const memberTag: Tag[] = reactive([])
+  const getMemberTag = async () => {
+    const sendData = {
+      enableStatus: true,
+      offset: 0,
+      size: 100
+    }
+    const res = await getMemberTagList(sendData)
+
+    Object.assign(memberTag, res.data.list)
   }
 
   function handleOpenDetail() {
@@ -731,6 +806,10 @@
     })
 
     closeDetailLoading()
+  }
+  const handelBlockTags = (value: []) => {
+    formData.label = value
+    console.log(formData.label)
   }
 </script>
 

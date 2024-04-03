@@ -238,7 +238,9 @@ export default {
     "other": "其他",
     "cockFighthing": "鬥雞",
     "add_ip_whitelist": "新增IP白名單",
-    "please_enter_ip": "請輸入IP"
+    "please_enter_ip": "請輸入IP",
+    "is_open": "開啟",
+    "is_close": "關閉"
   },
   "pagination": {
     "page": "頁",
@@ -776,6 +778,7 @@ export default {
     "member_details": "會員明細",
     "cash_flow_details": "金流明細",
     "withdrawal_details": "出款明細",
+    "deposit_details": "存款明细",
     "private_remark": "內部備註",
     "cash_flow_project": "金流項目",
     "apply_template": "套用範本",
@@ -806,7 +809,8 @@ export default {
     "total_effective_bet_amount": "總有效投注金額",
     "total_profit_and_loss_amount": "總盈虧金額",
     "total_activity_amount": "總活動金額",
-    "no_distribute_reason": "未派發原因"
+    "no_distribute_reason": "未派發原因",
+    "bank_card_name": "銀行卡名稱"
   },
   "message": {
     "success": "成功",
@@ -1100,7 +1104,8 @@ export default {
     "every": "每",
     "add_payment_logo_tip": "*圖片尺寸200*80 px 檔案大小10MB以內",
     "send_time": "發送時間",
-    "specify_announcement_object": "指定公告對象"
+    "specify_announcement_object": "指定公告對象",
+    "drawing_bank": "出款銀行"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

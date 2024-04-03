@@ -153,10 +153,11 @@
           <!-- 可開幣別 -->
           <SelectAllOptionGroup
             :parent-value="form.currency_ids"
-            :group-options="currencyTags"
+            :group-options="currencyList"
             :select-all-label="$t('btn.select_all')"
             :title="$t('common.available_currencies')"
             @update:parentValue="handelCurrencyTags"
+            v-if="!spinShow"
           />
         </q-card-section>
 
@@ -166,7 +167,7 @@
 
         <q-card-section class="q-pb-xs">
           <SelectAllOptionGroup
-            :parent-value="form.productTag"
+            :parent-value="form.product_code_list"
             :group-options="productTag"
             :title="$t('table_header.product_setting')"
             @update:parentValue="handelproductTag"
@@ -207,15 +208,17 @@
 
   import type { agencyManagementListItem } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
+  import { CURRENCY_TYPE } from "@/utils/constants"
 
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
+  import { getCurrencyList } from "@/api/common"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-
+  const tagLoading = ref(false)
   const form = reactive<agencyManagementListItem>({
     id: 0,
     agent_code: "",
@@ -236,7 +239,7 @@
     created_at: "",
     user_id: 0,
     currency_ids: [],
-    productTag: []
+    product_code_list: []
   })
 
   function goBack() {
@@ -263,6 +266,23 @@
     HKD: 9,
     IDR: 10
   }
+  //取得幣別
+  const currencyList = reactive([])
+  const getCurrency = async () => {
+    const { data } = await getCurrencyList()
+
+    if (!data || !Object.keys(data).length) {
+      currencyList.length = 0
+      return
+    }
+    for (const [currency, value] of Object.entries(data)) {
+      const newItem = {
+        label: CURRENCY_TYPE.I18nKeys[currency as keyof typeof CURRENCY_TYPE.I18nKeys] ?? currency,
+        value: value
+      }
+      currencyList.push(newItem as never)
+    }
+  }
   const currencyTags = computed(() =>
     Object.keys(currencyValues).map((key) => {
       const label = key
@@ -277,7 +297,7 @@
 
   onMounted(() => {
     const id = route.params.id as string
-
+    getCurrency()
     Promise.all([search({ id: parseInt(id) })])
       .then(() => {
         // 查無資料則踢回上一頁
@@ -302,7 +322,7 @@
         form.currency_ids = tableData.value.currency_ids
         form.is_ban = tableData.value.is_ban
         form.unbind_2fa = tableData.value.unbind_2fa
-        form.productTag = tableData.value.productTag
+        form.product_code_list = tableData.value.product_code_list
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -310,7 +330,7 @@
       })
   })
   const handelproductTag = (value: []) => {
-    form.productTag = value
+    form.product_code_list = value
   }
 
   function onCancel() {
@@ -336,7 +356,8 @@
       enabled: form.enabled,
       is_ban: form.is_ban,
       unbind_2fa: form.unbind_2fa,
-      currency_ids: form.currency_ids
+      currency_ids: form.currency_ids,
+      product_code_list: form.product_code_list
     }
     if (form.password) {
       if (!rule.test(form.password)) {

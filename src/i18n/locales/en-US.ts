@@ -238,7 +238,9 @@ export default {
     "other": "Other",
     "cockFighthing": "Cock Fight",
     "add_ip_whitelist": "Add IP Whitelist",
-    "please_enter_ip": "Please Enter IP"
+    "please_enter_ip": "Please Enter IP",
+    "is_open": "Turn On",
+    "is_close": "Closure"
   },
   "pagination": {
     "page": "Page",
@@ -776,6 +778,7 @@ export default {
     "member_details": "Member Details",
     "cash_flow_details": "Cash Flow Details",
     "withdrawal_details": "Withdrawal Details",
+    "deposit_details": "Deposit Details",
     "private_remark": "Internal Remarks",
     "cash_flow_project": "Cash Flow Project",
     "apply_template": "Apply Template",
@@ -806,7 +809,8 @@ export default {
     "total_effective_bet_amount": "Total Effective Bet Amount",
     "total_profit_and_loss_amount": "Total Profit And Loss Amount",
     "total_activity_amount": "Total Activity Amount",
-    "no_distribute_reason": "Reason for not being distributed"
+    "no_distribute_reason": "Reason for not being distributed",
+    "bank_card_name": "Bank card name"
   },
   "message": {
     "success": "Success",
@@ -1100,7 +1104,8 @@ export default {
     "every": "Every",
     "add_payment_logo_tip": "*Picture size 200*80 px file size within 10MB",
     "send_time": "Send Time",
-    "specify_announcement_object": "Specify Announcement Object"
+    "specify_announcement_object": "Specify Announcement Object",
+    "drawing_bank": "Drawing Bank"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
