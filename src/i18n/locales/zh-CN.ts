@@ -808,7 +808,8 @@ export default {
     "total_effective_bet_amount": "总有效投注金额",
     "total_profit_and_loss_amount": "总盈亏金额",
     "total_activity_amount": "总活动金额",
-    "no_distribute_reason": "未派发原因"
+    "no_distribute_reason": "未派发原因",
+    "bank_card_name": "银行卡名称"
   },
   "message": {
     "success": "成功",

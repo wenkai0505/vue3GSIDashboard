@@ -786,100 +786,11 @@ export const getMemberLevel = async (params: Request.GetMemberDetail) => {
   return await fakeRes
 }
 
-export const getBankSettingList = async (params: Request.GetBankSettingItem) => {
-  const fakeList: Response.GetBankSettingList = [
-    {
-      id: 1,
-      bank: "Paypro",
-      card_number: "005121-0054-11233-22",
-      currency: CURRENCY_TYPE.Enums.USD,
-      account_name: "Lin OOO",
-      created_on: 1685548800000,
-      frequently_used_accounts: "- - -"
-    },
-    {
-      id: 2,
-      bank: "Paypro",
-      card_number: "005121-0054-11233-22",
-      currency: CURRENCY_TYPE.Enums.USD,
-      account_name: "Lin OOO",
-      created_on: 1685548800000,
-      frequently_used_accounts: "- - -"
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetBankSettingList> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: []
-  }
-
-  fakeRes.data = fakeList
-  return await fakeRes
-}
-
-export const getElectronicWalletList = async (params: Request.GetElectronicWalletItem) => {
-  const fakeList: Response.GetElectronicWalletList = [
-    {
-      id: 1,
-      payment_provider: "Paypro",
-      wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
-      currency: CURRENCY_TYPE.Enums.MYR,
-      verify_information: "依電子錢包規格而定",
-      created_on: 1685548800000,
-      frequently_used_accounts: "- - -"
-    },
-    {
-      id: 4,
-      payment_provider: "Paypro",
-      wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
-      currency: CURRENCY_TYPE.Enums.SGD,
-      verify_information: "依電子錢包規格而定",
-      created_on: 1685548800000,
-      frequently_used_accounts: "- - -"
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetElectronicWalletList> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: []
-  }
-
-  fakeRes.data = fakeList
-  return await fakeRes
-}
-
-export const getVirtualCurrencyList = async (params: Request.GetVirtualCurrencyItem) => {
-  const fakeList: Response.GetVirtualCurrencyList = [
-    {
-      id: 1,
-      withdrawal_wallet: "Paypro",
-      wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
-      currency: CURRENCY_TYPE.Enums.IDR,
-      verify_information: "依電子錢包規格而定",
-      created_on: 1685548800000,
-      frequently_used_accounts: "- - -"
-    },
-    {
-      id: 2,
-      withdrawal_wallet: "Paypro",
-      wallet_address: "JipaXjfpqAJipaXjfpqAJipaXjfpqA",
-      currency: CURRENCY_TYPE.Enums.TWD,
-      verify_information: "依電子錢包規格而定",
-      created_on: 1685548800000,
-      frequently_used_accounts: "- - -"
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetVirtualCurrencyList> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: []
-  }
-
-  fakeRes.data = fakeList
-  return await fakeRes
+// 會員資訊-取款設定
+export const getWithdrawSettingList = async (params: Request.GetBankSettingItem) => {
+  return await get<Response.GetBetReportList>(`/withdraw/member/${params.id}/bank_card`, {
+    name: "getWithdrawSettingList"
+  })
 }
 
 export const getMemberTransactionReport = async (params: Request.GetMemberTransactionReport) => {

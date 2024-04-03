@@ -28,8 +28,8 @@
               <q-td key="currency" :props="props">
                 {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
               </q-td>
-              <q-td key="provider_product_id" :props="props">
-                {{ props.row.provider_product_id }}
+              <q-td key="product_code" :props="props">
+                {{ props.row.product_code }}
               </q-td>
               <q-td key="game_type" :props="props">
                 {{ props.row.game_type }}
@@ -86,7 +86,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { CustomQTableProps, QTableProps } from "quasar"
+  import { CustomQTableProps } from "quasar"
   import { reactive, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
 
@@ -120,7 +120,7 @@
   const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetMemberBettingReport) {
-    queryForm.member_id = route.params.id
+    queryForm.member_id = route.params.id as string
     await search(queryForm)
   }
 
@@ -161,9 +161,9 @@
       align: "center"
     },
     {
-      name: "provider_product_id",
+      name: "product_code",
       label: t("table_header.product"),
-      field: "provider_product_id",
+      field: "product_code",
       sortable: false,
       align: "center"
     },
