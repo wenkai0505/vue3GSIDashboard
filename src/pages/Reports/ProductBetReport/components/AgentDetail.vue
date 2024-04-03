@@ -93,7 +93,7 @@
     useExport: false
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getBetReportDetail)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getBetReportDetail)
   const { moneyFormat } = useCommon()
   const productId = computed(() => parseInt(route.params.productId as string))
   const currencyId = computed(() => parseInt(route.params.currencyId as string))
@@ -206,7 +206,8 @@
       query: {
         start,
         end,
-        currency_title: currency_title
+        currency_title: currency_title,
+        member_account: item.member_account
       }
     })
   }
