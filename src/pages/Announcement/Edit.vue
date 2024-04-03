@@ -158,7 +158,7 @@
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { useQueryStore } from "@/stores"
+  import { useQueryStore } from "@/stores/queryStore"
   import { useImage } from "@/hook/useImage"
   import { useSearch } from "@/hook/useSearch"
   import { getAnnouncementDetail } from "@/api/announcement"

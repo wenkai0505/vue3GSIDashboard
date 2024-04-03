@@ -158,7 +158,7 @@
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { useQueryStore } from "@/stores"
+  import { useQueryStore } from "@/stores/queryStore"
   import { useImage } from "@/hook/useImage"
   import { ANNOUNCEMENT_TYPE, ANNOUNCEMENT_OBJECT } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"

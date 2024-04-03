@@ -66,7 +66,7 @@
 
 <script lang="ts" setup>
   import { computed, defineEmits } from "vue"
-  import { QTableProps } from "quasar"
+  import { CustomQTableProps } from "quasar"
   import { useRouter } from "vue-router"
   import { useI18n } from "vue-i18n"
   import { useEnv, ENV_MODE_ENUM } from "@/hook/useEnv"
@@ -86,8 +86,8 @@
   const { t } = useI18n()
   const { appMode, isAdminMode, isGeneralAgentMode } = useEnv()
 
-  const tableColumn = computed<QTableProps["columns"]>(() => {
-    const column: QTableProps["columns"] = [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const column: CustomQTableProps["columns"] = [
       {
         name: "id",
         label: "NO.",
@@ -124,7 +124,7 @@
         align: "center"
       }
     ]
-    let dynamicColumn: QTableProps["columns"] = []
+    let dynamicColumn: CustomQTableProps["columns"] = []
     if (isAdminMode) {
       dynamicColumn = [
         {

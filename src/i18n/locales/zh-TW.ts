@@ -238,7 +238,9 @@ export default {
     "other": "其他",
     "cockFighthing": "鬥雞",
     "add_ip_whitelist": "新增IP白名單",
-    "please_enter_ip": "請輸入IP"
+    "please_enter_ip": "請輸入IP",
+    "is_open": "開啟",
+    "is_close": "關閉"
   },
   "pagination": {
     "page": "頁",
@@ -1100,7 +1102,8 @@ export default {
     "every": "每",
     "add_payment_logo_tip": "*圖片尺寸200*80 px 檔案大小10MB以內",
     "send_time": "發送時間",
-    "specify_announcement_object": "指定公告對象"
+    "specify_announcement_object": "指定公告對象",
+    "drawing_bank": "出款銀行"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

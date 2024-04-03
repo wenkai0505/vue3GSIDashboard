@@ -1,5 +1,7 @@
 import * as Constants from "@/utils/constants"
 import { defineStore } from "pinia"
+import type * as Response from "@/api/response.type"
+import { getProductDropdown } from "@/api/product"
 
 /**
  * 暫時用來產假 enum 資料
@@ -19,6 +21,15 @@ export function genEnumToDropdown(enums: Record<string, number | string>, i18nKe
       value
     }
   })
+}
+
+export type DropdownType = {
+  label: string
+  value: string | number
+}
+
+export type DropdownMap = {
+  [key: number]: string
 }
 
 export const useQueryStore = defineStore("queryStore", {
@@ -43,7 +54,9 @@ export const useQueryStore = defineStore("queryStore", {
       productList: [] as string[],
       eventTypeList: [] as Constants.EVENT_TYPE.Enums[],
       distributionStatusList: [] as Constants.DISTRIBUTION_STATUS.Enums[],
-      monitorTypeList: [] as Constants.MONITORING_TYPE.Enums[]
+      monitorTypeList: [] as Constants.MONITORING_TYPE.Enums[],
+      productDropdown: [] as DropdownType[],
+      productCodeMap: {} as DropdownMap
     }
   },
   actions: {
@@ -220,6 +233,30 @@ export const useQueryStore = defineStore("queryStore", {
       // 之後改成撈api取得監控類別
       genEnumToArray(Constants.MONITORING_TYPE.Enums).forEach((i) => {
         this.monitorTypeList.push(i as Constants.MONITORING_TYPE.Enums)
+      })
+    },
+    async getProductDropdownList() {
+      if (this.productDropdown.length) {
+        return
+      }
+
+      const { data } = await getProductDropdown()
+      if (!data || !data.length) {
+        this.productDropdown.length = 0
+        return
+      }
+
+      this.productDropdown = data.map((e) => {
+        const label = e.product_name
+        const value = e.product_code
+        return {
+          label,
+          value
+        }
+      })
+
+      data.map((e) => {
+        this.productCodeMap[e.product_code] = e.product_name
       })
     }
   },

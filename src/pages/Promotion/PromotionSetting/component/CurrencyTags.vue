@@ -17,7 +17,7 @@
 <script lang="ts" setup>
   import { computed, onMounted, reactive, ref, watch } from "vue"
   import { useI18n } from "vue-i18n"
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import { storeToRefs } from "pinia"
   import { EVENT_TYPE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
   import { getCurrencyList } from "@/api/common"

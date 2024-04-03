@@ -53,7 +53,7 @@
 
 <script lang="ts" setup>
   import { onMounted, reactive, defineEmits } from "vue"
-  import { useQueryStore } from "@/stores"
+  import { useQueryStore } from "@/stores/queryStore"
   import { useI18n } from "vue-i18n"
   import { useStepper } from "@/hook/useStepper"
   import type { adminAccountItem, adminAccountPermissionItem } from "@/api/response.type"
@@ -81,27 +81,27 @@
     role_id: 0
   })
   /* const fake = reactive([
-    {
-      main: "account_management",
-      editAll: false,
-      checkAll: false,
-      menus: [
-        { name: "backoffice_account", edit: false, check: false },
-        { name: "permission_setting", edit: false, check: false },
-        { name: "user_action_log", edit: false, check: false }
-      ]
-    },
-    {
-      main: "product",
-      editAll: false,
-      checkAll: false,
-      menus: [
-        { name: "product_switch", edit: false, check: false },
-        { name: "game_entrance_settings", edit: false, check: false },
-        { name: "product_maintenance_settings", edit: false, check: false }
-      ]
-    }
-  ] as Permission[])*/
+      {
+        main: "account_management",
+        editAll: false,
+        checkAll: false,
+        menus: [
+          { name: "backoffice_account", edit: false, check: false },
+          { name: "permission_setting", edit: false, check: false },
+          { name: "user_action_log", edit: false, check: false }
+        ]
+      },
+      {
+        main: "product",
+        editAll: false,
+        checkAll: false,
+        menus: [
+          { name: "product_switch", edit: false, check: false },
+          { name: "game_entrance_settings", edit: false, check: false },
+          { name: "product_maintenance_settings", edit: false, check: false }
+        ]
+      }
+    ] as Permission[])*/
   let permissionList: adminAccountPermissionItem[] = reactive([])
 
   //let parent_permission: Permission[] = reactive([])
@@ -123,14 +123,14 @@
       return
     }
     /*var test = [
-      {
-        id: 1,
-        name: "finance13",
-        perm_count: 1,
-        status: 1,
-        remark: "report only"
-      }
-    ]*/
+        {
+          id: 1,
+          name: "finance13",
+          perm_count: 1,
+          status: 1,
+          remark: "report only"
+        }
+      ]*/
     Object.assign(permissionList, data.list)
     //取得下拉內容
     permissionList.forEach((item) => {

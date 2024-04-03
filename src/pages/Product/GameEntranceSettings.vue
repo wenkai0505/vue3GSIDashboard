@@ -3,10 +3,10 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start q-gutter-xs top_control_bar">
-          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(1)">{{
+          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(true)">{{
             $t("btn.batch_open")
           }}</q-btn>
-          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(0)">{{
+          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(false)">{{
             $t("btn.batch_close")
           }}</q-btn>
         </div>
@@ -21,14 +21,19 @@
           table-header-class="bg-success"
           selection="multiple"
         >
+          <template #body-cell-product="props">
+            <q-td :props="props">
+              {{ queryStore.productCodeMap[props.row.product_code] }}
+            </q-td>
+          </template>
           <template #body-cell-personnel_switch="props">
             <q-td :props="props">
               <q-toggle
-                v-model="props.row.personnel_switch"
+                v-model="props.row.status"
                 color="green"
                 :false-value="0"
                 :true-value="1"
-                keep-color
+                @update:model-value="updateGameStatus($event, [props.row.id])"
               />
             </q-td>
           </template>
@@ -44,50 +49,47 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed } from "vue"
+  import { ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
-
-  import { useCommon } from "@/hook/useCommon"
+  import { CustomQTableProps, useQuasar } from "quasar"
+  import { useQueryStore } from "@/stores/queryStore"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "src/hook/useDialog"
-
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getProductGameSetting } from "@/api/product"
-  import type { GetProductGameSetting } from "@/api/request.type"
+  import { getGameList, setGameStstus } from "@/api/game"
+  import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { useEnv } from "src/hook/useEnv"
 
+  const $q = useQuasar()
   const { t } = useI18n()
   const selected = ref<Response.GetProductGameSetting>([])
-  let { envData } = useEnv()
-  const appMode = envData().VITE_APP_MODE
+  let { isAgentMode } = useEnv()
+  const queryStore = useQueryStore()
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useGameType: true,
-    useGameCode: true,
-    useGameName: true,
-    useKeyword: true
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true
+    }
+    if (isAgentMode) {
+      baseConfig.useGameType = true
+    }
+    baseConfig.useGameCodeName = true
+    baseConfig.useKeyword = true
+
+    return baseConfig
   })
 
-  const { search, tableData, totalSize } = useSearch(getProductGameSetting)
-  const { genTimeFormat } = useCommon()
+  const { search, tableData, totalSize } = useSearch(getGameList)
 
-  async function onSubmit(queryForm: GetProductGameSetting) {
+  let catchQueryForm: Request.GetGameList
+  async function onSubmit(queryForm: Request.GetGameList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "product_type",
-      label: t("table_header.product_type"),
-      field: "product_type",
-      sortable: false,
-      align: "center"
-    },
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "product",
       label: t("table_header.product"),
@@ -96,30 +98,16 @@
       align: "center"
     },
     {
-      name: "game_code",
+      name: "code",
       label: t("table_header.game_code"),
-      field: "game_code",
+      field: "code",
       sortable: false,
       align: "center"
     },
     {
-      name: "chinese_simplified",
-      label: t("table_header.chinese_simplified"),
-      field: "chinese_simplified",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "chinese_traditional",
-      label: t("table_header.chinese_traditional"),
-      field: "chinese_traditional",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "english",
-      label: t("table_header.english"),
-      field: "english",
+      name: "name",
+      label: t("table_header.game_name"),
+      field: "name",
       sortable: false,
       align: "center"
     },
@@ -132,18 +120,41 @@
     }
   ])
 
-  //判斷不同appMode哪些欄位顯示跟隱藏
-  /*if (appMode != "admin") {
-    queryConfigs.useStatus = false
-    queryConfigs.useDatePicker = false
-    tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
-  }*/
+  const updateGameStatus = async (value: number, ids: number[]) => {
+    const payload: Request.SetGameStatus = {
+      ids,
+      status: value === 1 ? true : false
+    }
+    $q.loading.show()
+    try {
+      const { code, msg } = await setGameStstus(payload)
+      if (code === 0) {
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      } else {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+      }
+      onSubmit(catchQueryForm)
+    } catch (error) {
+      $q.loading.hide()
+    }
 
-  function batchSwitchSelected(isOpen: number) {
-    console.log(selected.value)
-    selected.value.forEach((e) => {
-      e.personnel_switch = isOpen
-    })
+    $q.loading.hide()
+  }
+
+  function batchSwitchSelected(status: boolean) {
+    const ids = selected.value.map((e) => e.id)
+    const numberStatus = status ? 1 : 0
+    updateGameStatus(numberStatus, ids)
   }
 </script>
 <style>

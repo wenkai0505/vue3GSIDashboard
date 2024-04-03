@@ -60,7 +60,7 @@
 
 <script lang="ts" setup>
   import { ref, computed, defineEmits, reactive, PropType } from "vue"
-  import { QTableProps, useQuasar } from "quasar"
+  import { CustomQTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
   import { useI18n } from "vue-i18n"
   import { useDialog } from "@/hook/useDialog"
@@ -107,8 +107,8 @@
   })
 
   const disabledDrag = ref(true)
-  const tableColumn = computed<QTableProps["columns"]>(() => {
-    const column: QTableProps["columns"] = [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const column: CustomQTableProps["columns"] = [
       {
         name: "id",
         label: "NO.",

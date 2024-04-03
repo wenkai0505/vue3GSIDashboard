@@ -15,7 +15,7 @@
 
 <script lang="ts" setup>
   import { computed, defineEmits } from "vue"
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import { storeToRefs } from "pinia"
   import { EVENT_TYPE } from "@/utils/constants"
   import type { CurrencyAmount } from "@/api/response.type"

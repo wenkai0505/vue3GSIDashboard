@@ -180,16 +180,16 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed } from "vue"
+  import { computed, onMounted, ref } from "vue"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
-  import { useMemberLevelStore } from "@/stores"
+  import { useMemberLevelStore } from "@/stores/memberLevel"
   import { useStepper } from "@/hook/useStepper"
-  import { useCommon } from "@/hook/useCommon"
   import { useForm } from "@/hook/useForm"
   import { CURRENCY_TYPE } from "@/utils/constants"
   import { addMemberLevelSettings } from "@/api/memberLevel"
+  import { getCurrencyList } from "@/api/common"
   import type * as Request from "@/api/request.type"
 
   const $q = useQuasar()
@@ -204,22 +204,33 @@
     precision: "0",
     nullValue: "0"
   }
-  const { enumToArray } = useCommon()
-  // TODO: 轉call api才對，才能對應代理的幣別
-  const currencyList = computed(() => {
-    const currencies: CURRENCY_TYPE.Enums[] = enumToArray(CURRENCY_TYPE.Enums)
 
-    return currencies.map((e) => {
+  const currencies = ref<CURRENCY_TYPE.Enums[]>([])
+  const currencyList = computed(() =>
+    currencies.value.map((e) => {
       const currencyId = CURRENCY_TYPE.Enums[e] as any as CURRENCY_TYPE.Enums
-      const label = t(CURRENCY_TYPE.I18nKeys[currencyId as CURRENCY_TYPE.Enums])
+      const label = t(CURRENCY_TYPE.I18nKeys[currencyId])
       const value = e
-      return { label, value }
+      return {
+        label,
+        value
+      }
     })
-  })
+  )
 
   async function onSubmit() {
     // TODO: 先移除存取款方式，所以在step2 call api
     const withdrawCount = convertValuesToNumber(form.value.withdraw_count)
+    currencyList.value.forEach((currency) => {
+      const key = currency.value
+      form.value.promotion_valid_bet[key] = parseFloat(form.value.promotion_valid_bet[key] as string)
+      form.value.promotion_bonus[key] = parseFloat(form.value.promotion_bonus[key] as string)
+      form.value.promotion_birthday_bonus[key] = parseFloat(form.value.promotion_birthday_bonus[key] as string)
+      form.value.promotion_deposit[key] = parseFloat(form.value.promotion_deposit[key] as string)
+      form.value.total_withdraw_limit[key] = parseFloat(form.value.total_withdraw_limit[key] as string)
+      form.value.withdraw_count[key] = parseFloat(form.value.withdraw_count[key] as string)
+    })
+
     const payload: Request.AddMemberLevel = {
       img: form.value.img,
       lang: form.value.lang,
@@ -246,4 +257,15 @@
       })
     }
   }
+
+  onMounted(async () => {
+    const { data } = await getCurrencyList()
+    if (!data || !Object.keys(data).length) {
+      currencies.value = []
+      return
+    }
+    const currencyList = Object.keys(data) as any as CURRENCY_TYPE.Enums[]
+    await memberLevelStore.initCurrencyValue(currencyList)
+    currencies.value = currencyList
+  })
 </script>

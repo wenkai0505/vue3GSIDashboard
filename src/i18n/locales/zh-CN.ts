@@ -238,7 +238,9 @@ export default {
     "other": "其他",
     "cockFighthing": "斗鸡",
     "add_ip_whitelist": "新增IP白名单",
-    "please_enter_ip": "请输入IP"
+    "please_enter_ip": "请输入IP",
+    "is_open": "开启",
+    "is_close": "关闭"
   },
   "pagination": {
     "page": "页",
@@ -1100,7 +1102,8 @@ export default {
     "every": "每",
     "add_payment_logo_tip": "*图片尺寸200*80 px 档案大小10MB以内",
     "send_time": "发送时间",
-    "specify_announcement_object": "指定公告对象"
+    "specify_announcement_object": "指定公告对象",
+    "drawing_bank": "出款银行"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

@@ -373,14 +373,41 @@ export type GetUserActionLog = BaseRequest & {
   actions?: number
 }
 
-// TODO: 缺關鍵字欄位
+export type GetProductGameType = {
+  game_type?: number
+  currency?: number
+}
+
+export type GetGameNameDropdown = {
+  product_code?: number
+  game_type?: number
+  currency_id?: number
+}
+
 export type GetProductList = BaseRequest & {
   game_type?: number
   code?: string
+  title?: string
+  keyword?: string
 }
 
 export type SetProductStatus = {
   product_id: number
+  status: boolean
+}
+
+export type GetGameList = BaseRequest & {
+  ids?: string
+  gameName?: number[]
+  name?: string
+  keyword?: string
+  gameCode?: number
+  product_code?: number
+  game_type?: number
+}
+
+export type SetGameStatus = {
+  ids: number[]
   status: boolean
 }
 

@@ -1,7 +1,7 @@
 <template>
   <!-- 產品 -->
   <querySelect
-    v-if="dropdownData.list.length"
+    v-if="queryStore.productDropdown.length"
     v-bind="attrs"
     v-model="model"
     :name="name"
@@ -10,15 +10,18 @@
     standout="bg-white text-black"
     rounded
     :label="$t('query_params.product')"
-    :list="dropdownData.list"
+    :list="queryStore.productDropdown"
   />
 </template>
 
 <script lang="ts" setup>
-  import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
+  import { defineProps, defineModel, useAttrs, reactive, onMounted, watchEffect } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
   import { GAME_CODE } from "@/utils/constants"
-  import { useCommon } from "@/hook/useCommon"
+  import { getProductDropdown } from "@/api/product"
+  import { useQueryStore } from "@/stores/queryStore"
+
+  const queryStore = useQueryStore()
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -33,23 +36,13 @@
 
   const model = defineModel<string | number | undefined>()
 
-  const dropdownData = reactive<{
-    list: {
-      label: string
-      value: string
-    }[]
-  }>({
-    list: []
+  watchEffect(() => {
+    if (typeof model.value === "string") {
+      model.value = parseInt(model.value)
+    }
   })
 
-  const { stringEnumToArray } = useCommon()
-
-  onMounted(() => {
-    stringEnumToArray(GAME_CODE.Enums).forEach((item) => {
-      dropdownData.list.push({
-        label: GAME_CODE.I18nKeys[item as keyof typeof GAME_CODE.I18nKeys] || "common.unknow",
-        value: item as string
-      })
-    })
+  onMounted(async () => {
+    await queryStore.getProductDropdownList()
   })
 </script>

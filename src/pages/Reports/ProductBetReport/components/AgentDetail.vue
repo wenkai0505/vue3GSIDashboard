@@ -76,7 +76,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useSearch } from "@/hook/useSearch"
-  import { useQueryStore } from "@/stores"
+  import { useQueryStore } from "@/stores/queryStore"
   import SubPage from "layouts/SubPage/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { GAME_TYPE } from "@/utils/constants"

@@ -79,6 +79,9 @@ export type IQueryConfig = {
   /** 是否啟用「產品」 */
   useGameCode?: boolean
 
+  /** 是否啟用連動「產品、遊戲名稱」 */
+  useGameCodeName?: boolean
+
   /** 是否啟用「日期類型」 */
   useDateType?: boolean
 
@@ -258,7 +261,8 @@ export type IQueryParams = {
   frontendStatus?: number
   agentStatus?: number
   product?: string
-  gameName?: string
+  gameCode?: number
+  gameName?: string[]
   eventName?: string
   eventType?: CONSTANTS.EVENT_TYPE.Enums
   distributionStatus?: CONSTANTS.DISTRIBUTION_STATUS.Enums

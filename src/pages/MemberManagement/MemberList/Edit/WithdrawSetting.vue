@@ -350,7 +350,7 @@
   import { useDialog } from "@/hook/useDialog"
   import { getBankSettingList, getElectronicWalletList, getVirtualCurrencyList } from "@/api/member"
   import DialogComp from "@/components/dialogs/index.vue"
-  import { useQueryStore } from "@/stores"
+  import { useQueryStore } from "@/stores/queryStore"
   import { WITHDRAW_STATUS, CURRENCY_TYPE } from "@/utils/constants"
 
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"

@@ -238,7 +238,9 @@ export default {
     "other": "Other",
     "cockFighthing": "Cock Fight",
     "add_ip_whitelist": "Add IP Whitelist",
-    "please_enter_ip": "Please Enter IP"
+    "please_enter_ip": "Please Enter IP",
+    "is_open": "Turn On",
+    "is_close": "Closure"
   },
   "pagination": {
     "page": "Page",
@@ -1100,7 +1102,8 @@ export default {
     "every": "Every",
     "add_payment_logo_tip": "*Picture size 200*80 px file size within 10MB",
     "send_time": "Send Time",
-    "specify_announcement_object": "Specify Announcement Object"
+    "specify_announcement_object": "Specify Announcement Object",
+    "drawing_bank": "Drawing Bank"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

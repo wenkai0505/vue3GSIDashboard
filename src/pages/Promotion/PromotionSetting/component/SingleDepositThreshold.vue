@@ -19,7 +19,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import { storeToRefs } from "pinia"
 
   const promotionStore = usePromotionStore()

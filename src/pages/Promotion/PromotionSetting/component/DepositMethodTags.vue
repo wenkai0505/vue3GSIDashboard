@@ -28,7 +28,7 @@
 
 <script lang="ts" setup>
   import { computed } from "vue"
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import { storeToRefs } from "pinia"
   import { useI18n } from "vue-i18n"
   import { EVENT_TYPE } from "@/utils/constants"

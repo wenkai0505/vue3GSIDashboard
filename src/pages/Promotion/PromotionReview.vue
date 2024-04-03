@@ -91,11 +91,11 @@
 <script lang="ts" setup>
   import { reactive, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps, useQuasar } from "quasar"
+  import { CustomQTableProps, useQuasar } from "quasar"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getPromotionReviewList, rejectPromotionReviewItem, passPromotionReviewItem } from "@/api/promotion"
   import type { GetPromotionList } from "@/api/request.type"
@@ -129,7 +129,7 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "settle_cycle",
       label: t("table_header.settle_cycle"),

@@ -92,7 +92,7 @@
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
-  import { useCashFlowStore } from "@/stores"
+  import { useCashFlowStore } from "@/stores/cashflowStore"
   import { useStepper } from "@/hook/useStepper"
   import { useImage } from "@/hook/useImage"
   import { genEnumToArray } from "@/stores/queryStore"

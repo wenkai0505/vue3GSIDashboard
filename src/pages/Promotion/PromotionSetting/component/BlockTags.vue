@@ -25,7 +25,7 @@
 
 <script lang="ts" setup>
   import { computed, onMounted, reactive, watch, ref } from "vue"
-  import { usePromotionStore } from "@/stores"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import { storeToRefs } from "pinia"
   import { getMemberTags } from "@/api/member"
   import type * as Response from "@/api/response.type"

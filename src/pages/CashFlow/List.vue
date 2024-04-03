@@ -73,10 +73,10 @@
 
 <script lang="ts" setup>
   import { reactive, computed, onMounted, ref } from "vue"
-  import { QTableProps, useQuasar } from "quasar"
+  import { CustomQTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
   import { useI18n } from "vue-i18n"
-  import { useCashFlowStore } from "@/stores"
+  import { useCashFlowStore } from "@/stores/cashflowStore"
   import { useEnv } from "@/hook/useEnv"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -127,7 +127,7 @@
     return ""
   })
 
-  const agentTableColumn = computed<QTableProps["columns"]>(() => {
+  const agentTableColumn = computed<CustomQTableProps["columns"]>(() => {
     const headerAgentCode = isAdminMode ? t("table_header.master_agent_ID") : t("table_header.agent_ID")
     const headerDisplayName = isAdminMode ? t("table_header.master_agent_account") : t("table_header.agent_account")
     const headerTitle = isAdminMode ? t("table_header.master_agent_name") : t("table_header.agent_name")

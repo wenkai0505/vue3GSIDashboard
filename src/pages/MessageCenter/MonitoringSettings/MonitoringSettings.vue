@@ -546,7 +546,7 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { MONITORING_TYPE, MONITORING_CYCLE } from "@/utils/constants"
-  import { useQueryStore } from "@/stores"
+  import { useQueryStore } from "@/stores/queryStore"
 
   const { t } = useI18n()
 

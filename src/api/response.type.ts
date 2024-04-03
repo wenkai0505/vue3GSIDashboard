@@ -17,7 +17,8 @@ import {
   PROMO_TIME,
   PROMOTION_REWARD_TYPE,
   MEMBER_TAG_TYPE,
-  DISTRIBUTION_STATUS
+  DISTRIBUTION_STATUS,
+  GAME_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -777,18 +778,62 @@ export type adminUserActionLogItem = {
 
 export type GetUserActionLog = adminUserActionLogItem[]
 
+export type ProductGameType = {
+  id: number
+  game_type: string
+}
+export type ProductGameTypeList = ProductGameType[]
+
+export type ProductDropdown = {
+  product_code: number
+  product_name: string
+  game_type: string
+}
+export type ProductDropdownList = ProductDropdown[]
+
+// TODO: 待文檔修正（產品入口開關）
 export type ProductItem = {
   id: number
+  name: string
   code: string
+  currency_id: number
   provider_id: number
   game_type: number
   status: number
+  is_active: boolean
   created_at: string
   updated_at: string
   quote_count: number
 }
 
 export type GetProductList = ProductItem[]
+
+export type GameNameItem = {
+  id: number
+  game_code: string
+  game_name: string
+  product_code: number
+  game_type: string
+}
+export type GameNameList = GameNameItem[]
+
+export type GameItem = {
+  id: number
+  default_game_id: number
+  agent_id: number
+  name: string
+  code: string
+  product_id: number
+  product_code: number
+  game_type: GAME_TYPE.Enums
+  image: string
+  status: number
+  payload: string
+  created_at: string
+  updated_at: string
+}
+
+export type GameList = GameItem[]
 
 export type productGameSettingItem = {
   id: number
