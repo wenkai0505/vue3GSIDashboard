@@ -56,6 +56,8 @@
   }
 
   const step3Submit = async (data: any) => {
+    formData.value = { ...formData.value, ...data }
+
     const res = await AddAgencyManagement(formData.value)
     if (res.code === 0) {
       $q.notify({

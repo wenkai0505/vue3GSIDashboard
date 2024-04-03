@@ -70,8 +70,8 @@
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props">
-                <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.pass") }}</q-btn>
-                <q-btn color="red">{{ $t("btn.reject") }}</q-btn>
+                <q-btn color="green" class="q-mr-xs" @click="onConfirm(props.row)">{{ $t("btn.pass") }}</q-btn>
+                <q-btn color="red" @click="onReject(props.row)">{{ $t("btn.reject") }}</q-btn>
               </q-td>
               <!-- 審核日期 -->
               <q-td key="verified_date" :props="props">
@@ -104,66 +104,9 @@
         <span>{{ $t("common.sends_a_deposit_request_detail_three") }}</span>
       </div>
       <span>{{ $t("common.tag_choice") }}</span>
-      <div class="row q-col-gutter-md">
+      <div class="row" style="width: 430px">
         <div class="col-12">
-          <q-item>
-            <q-item-section avatar>
-              <q-checkbox v-model="form.deposit_tag" color="primary" />
-            </q-item-section>
-            <q-item-section class="text-body1 text-wrap">
-              <q-item-label>{{ $t("common.deposit_tag") }}</q-item-label>
-            </q-item-section>
-          </q-item>
-          <q-list bordered class="bg-white no-shadow text-black flex no-border">
-            <q-item v-for="tag in depositTags" :key="tag.id">
-              <q-item-section avatar>
-                <q-checkbox :id="tag.id" v-model="tag.completed" color="primary" />
-              </q-item-section>
-              <q-item-section class="text-body1 text-wrap">
-                <q-item-label>{{ tag.title }}</q-item-label>
-              </q-item-section>
-            </q-item>
-          </q-list>
-        </div>
-        <div class="col-12">
-          <q-item>
-            <q-item-section avatar>
-              <q-checkbox v-model="form.withdraw_tag" color="primary" />
-            </q-item-section>
-            <q-item-section class="text-body1 text-wrap">
-              <q-item-label>{{ $t("common.withdraw_tag") }}</q-item-label>
-            </q-item-section>
-          </q-item>
-          <q-list bordered class="bg-white no-shadow text-black flex no-border">
-            <q-item v-for="tag in withdrawTags" :key="tag.id">
-              <q-item-section avatar>
-                <q-checkbox :id="tag.id" v-model="tag.completed" color="primary" />
-              </q-item-section>
-              <q-item-section class="text-body1 text-wrap">
-                <q-item-label>{{ tag.title }}</q-item-label>
-              </q-item-section>
-            </q-item>
-          </q-list>
-        </div>
-        <div class="col-12">
-          <q-item>
-            <q-item-section avatar>
-              <q-checkbox v-model="form.promote_tag" color="primary" />
-            </q-item-section>
-            <q-item-section class="text-body1 text-wrap">
-              <q-item-label>{{ $t("common.promote_tag") }}</q-item-label>
-            </q-item-section>
-          </q-item>
-          <q-list bordered class="bg-white no-shadow text-black flex no-border">
-            <q-item v-for="tag in promoteTags" :key="tag.id">
-              <q-item-section avatar>
-                <q-checkbox :id="tag.id" v-model="tag.completed" color="primary" />
-              </q-item-section>
-              <q-item-section class="text-body1 text-wrap">
-                <q-item-label>{{ tag.title }}</q-item-label>
-              </q-item-section>
-            </q-item>
-          </q-list>
+          <memberTagOption :parent-value="tagLabel" @update:labelValue="handelBlockTags" />
         </div>
       </div>
     </template>
@@ -175,7 +118,7 @@
       <div class="row q-col-gutter-md">
         <div class="col-12 q-mb-sm">
           <div class="q-pb-md q-pt-md">
-            {{ $t("table_header.withdrawal_number") }}
+            {{ $t("table_header.deposit_number") }}
             <span class="text-blue">{{ dialogData.detail.trans_code }}</span>
           </div>
           <q-card-section style="padding: 0">
@@ -283,7 +226,7 @@
             </template>
           </q-table>
           <div class="q-my-md">
-            {{ $t("table_header.withdrawal_details") }}
+            {{ $t("table_header.deposit_details") }}
           </div>
           <q-table
             square
@@ -334,8 +277,8 @@
           <div class="row q-col-gutter-sm">
             <div class="col-8">
               <q-select
-                v-model="dialogData.detail.template"
-                :options="['template1', 'template2', 'template3', 'template4']"
+                v-model="dialogData.detail.remark_template"
+                :options="templateOption"
                 emit-value
                 :label="`* ${$t('table_header.apply_template')}`"
                 map-options
@@ -343,19 +286,19 @@
               />
             </div>
             <div class="col-4">
-              <q-btn outline color="main-color" @click="onAdd">
+              <q-btn outline color="main-color" @click="changeTemplate">
                 {{ $t("btn.apply") }}
               </q-btn>
             </div>
-          </div>
-          <div class="row q-col-gutter-sm q-py-sm">
-            <q-input
-              v-model="dialogData.detail.remark"
-              outlined
-              stack-label
-              type="textarea"
-              :label="$t('table_header.remark')"
-            />
+            <div class="col-12">
+              <q-input
+                v-model="dialogData.detail.remark"
+                outlined
+                stack-label
+                type="textarea"
+                :label="$t('table_header.remark')"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -374,13 +317,20 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useDialog } from "@/hook/useDialog"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  import { getDepositListFake, getDepositList, getDepositDetail } from "@/api/depositAndwithdrawal"
+  import {
+    getDepositListFake,
+    getDepositList,
+    getDepositDetail,
+    getRemarkList,
+    depositConfirm,
+    depositReject
+  } from "@/api/depositAndwithdrawal"
   import type { GetDepositAndWithdrawalList } from "@/api/request.type"
   import type { DepositAndWithdrawalItem } from "@/api/response.type"
   import DialogComp from "@/components/dialogs/index.vue"
 
   import { getMemberDetail, getMemberTagList } from "@/api/member"
-  import { getCurrencyList } from "@/api/common"
+  import memberTagOption from "@/components/forms/memberTagOption.vue"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -411,16 +361,17 @@
   async function onSubmit(queryForm: GetDepositAndWithdrawalList) {
     await search(queryForm)
   }
-  const form = reactive({
-    deposit_tag: false,
-    withdraw_tag: false,
-    promote_tag: false
-  })
+
+  //標籤 後端尚未提供
+  const tagLabel = ref([])
   onMounted(() => {
     //取得幣別
     //getCurrency()
     //取得所有標籤
     getMemberTag()
+
+    //取得remark
+    getRemarkTemplate()
   })
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
@@ -648,6 +599,7 @@
   function onOpenDetail(row: DepositAndWithdrawalItem) {
     dialogData.detail.id = row.id
     dialogData.detail.member_id = 0
+
     getDepositInfo(row.id)
 
     openDetailDialog()
@@ -681,6 +633,9 @@
 
     dialogData.detail.member_id = data.member_id
     dialogData.detail.trans_code = data.trans_code
+    dialogData.detail.remark_template = 0
+    dialogData.detail.remark = ""
+
     //紀錄存款時的層級
     dialogMemberData[0].member_level = data.level_id
 
@@ -690,6 +645,7 @@
     dialogBankData[0].currency = data.currency
     dialogBankData[0].payment_type = t(FUND_METHOD_TYPE.I18nKeys[data.payment_type as Enums])
     dialogBankData[0].payment_gateway_name = data.payment_gateway_name
+    //缺銀行帳號
     dialogBankData[0].bank_account = "123456"
 
     //彈窗存款明細
@@ -765,90 +721,71 @@
 
     closeDetailLoading()
   }
-
-  //取得幣別
-  /*const currencyList: { label: string; value: number }[] = []
-  const getCurrency = async () => {
-    const { data } = await getCurrencyList()
-
-    if (!data || !Object.keys(data).length) {
-      return
+  const templateOption = ref([
+    {
+      label: "",
+      value: 0
     }
-    for (const [currency, value] of Object.entries(data)) {
-      const newItem = {
-        label: CURRENCY_TYPE.I18nKeys[currency as keyof typeof CURRENCY_TYPE.I18nKeys] ?? currency,
-        value: value
+  ])
+  const templateData = ref([])
+  //remark樣板
+  const getRemarkTemplate = async () => {
+    //正式
+    //const { data } = await getRemarkList()
+    const data = [
+      {
+        id: 2,
+        title: "Example Payment",
+        desc: "Example Payment"
       }
-      currencyList.push(newItem as never)
+    ]
+    for (const item of data) {
+      const newItem = {
+        label: item.title,
+        value: item.id
+      }
+      templateOption.value.push(newItem)
     }
-  }*/
+    templateData.value = data
+  }
+
+  const changeTemplate = () => {
+    dialogData.detail.remark = templateData.value.find((item) => item.id === dialogData.detail.remark_template).desc
+  }
+
+  const handelBlockTags = (value: []) => {
+    //formData.label = value
+  }
+  const onConfirm = async (row: GetDepositAndWithdrawalList) => {
+    let sendData = {
+      id: row.id
+    }
+    const res = await depositConfirm(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.success"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+  const onReject = async (row: GetDepositAndWithdrawalList) => {
+    let sendData = {
+      id: row.id
+    }
+    const res = await depositReject(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.success"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
   function onExport() {
     console.log("onExport")
   }
-  const depositTags = ref([
-    {
-      id: 1,
-      completed: false,
-      title: "禁止入款"
-    },
-    {
-      id: 2,
-      completed: false,
-      title: "禁止XXX PAY入款"
-    },
-    {
-      id: 3,
-      completed: false,
-      title: "禁止GCASH入款"
-    },
-    {
-      id: 4,
-      completed: false,
-      title: "禁止Help2Pay入款"
-    }
-  ])
-  const withdrawTags = ref([
-    {
-      id: 1,
-      completed: false,
-      title: "禁止出款"
-    },
-    {
-      id: 2,
-      completed: false,
-      title: "禁止XXX PAY出款"
-    },
-    {
-      id: 3,
-      completed: false,
-      title: "禁止GCASH出款"
-    },
-    {
-      id: 4,
-      completed: false,
-      title: "禁止Help2Pay出款"
-    }
-  ])
-  const promoteTags = ref([
-    {
-      id: 1,
-      completed: false,
-      title: "禁止出款"
-    },
-    {
-      id: 2,
-      completed: false,
-      title: "禁止XXX PAY出款"
-    },
-    {
-      id: 3,
-      completed: false,
-      title: "禁止GCASH出款"
-    },
-    {
-      id: 4,
-      completed: false,
-      title: "禁止Help2Pay出款"
-    }
-  ])
 </script>

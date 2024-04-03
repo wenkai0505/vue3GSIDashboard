@@ -48,5 +48,8 @@ export default [
   "getIpWhiteList",
   "getIpWhiteListDetail",
   "updateIpWhiteListDetail",
-  "deleteIpWhiteListItem"
+  "deleteIpWhiteListItem",
+  "depositConfirm",
+  "depositReject",
+  "getRemarkList"
 ] as string[]

@@ -184,3 +184,22 @@ export const getWithdrawsitListFake = async (params: Request.GetDepositAndWithdr
   //   params: filterParams
   // })
 }
+
+export const depositConfirm = (params: Request.GetDepositAndWithdrawalDetail) =>
+  put<Response.GetMemberTagList>(`/deposit_entry/${params.id}/confirm`, params, {
+    name: "depositConfirm"
+  })
+export const depositReject = (params: Request.GetDepositAndWithdrawalDetail) =>
+  put<Response.GetMemberTagList>(`/deposit_entry/${params.id}/reject`, params, {
+    name: "depositReject"
+  })
+
+export const getRemarkList = () => {
+  return get<Response.GetDepositAndWithdrawalList>(
+    "/remark/list",
+    {},
+    {
+      name: "getRemarkList"
+    }
+  )
+}
