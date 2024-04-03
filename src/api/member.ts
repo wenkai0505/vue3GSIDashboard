@@ -33,7 +33,7 @@ export const getMemberList = (params: Request.GetMemberList) => {
   })
 }
 export const getMemberDetail = (params: Request.GetMemberDetail) =>
-  get<Response.GetMemberList>(
+  get<Response.GetMemberList & { member_level: number }>(
     "/member/" + params.id + "/info",
     {},
     {
@@ -53,6 +53,24 @@ export const addMemberAccount = (params: Request.GetMemberDetail) => {
     name: "addMemberAccount"
   })
 }
+
+export const getPaymentTypeList = (params: Request.GetMemberDetail) =>
+  get<Response.GetMemberList>(
+    "/member/" + params.id + "/info",
+    {},
+    {
+      name: "getPaymentTypeList"
+    }
+  )
+
+export const getGatewayList = (params: Request.GetMemberDetail) =>
+  get<Response.GetMemberList>(
+    "/member/" + params.id + "/info",
+    {},
+    {
+      name: "getGatewayList"
+    }
+  )
 
 export const getMemberLevelSettings = async (params: Request.GetMemberLevelSettings) => {
   const { offset, size } = params

@@ -1681,3 +1681,23 @@ export type generalAgentItem = {
 }
 
 export type GetGeneralAgentList = generalAgentItem[]
+
+export type MemberInfoLevelItem = {
+  lang: MemberLevelLangTitle
+  remark: string
+  promotion_valid_bet: CurrencyValue
+  promotion_bonus: CurrencyValue
+  promotion_birthday_bonus: CurrencyValue
+  promotion_deposit: CurrencyValue
+  deposit_bank_card: CurrencyValue
+  deposit_electronic_wallet: CurrencyValue
+  deposit_third_payment: CurrencyValue
+  deposit_audit_ratio: CurrencyValue
+  single_withdraw_limit: SingleWithdrawLimit
+  total_withdraw_limit: CurrencyValue
+  withdraw_count: CurrencyValue
+  withdraw_bank_card: CurrencyValue
+  withdraw_electronic_wallet: CurrencyValue
+  withdraw_third_payment: CurrencyValue
+  withdraw_audit_ratio: CurrencyValue
+}[]
