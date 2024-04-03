@@ -14,7 +14,6 @@
 </template>
 
 <script lang="ts" setup>
-
   import { computed, defineEmits, reactive, onMounted } from "vue"
   import { usePromotionStore } from "@/stores"
   import { storeToRefs } from "pinia"
