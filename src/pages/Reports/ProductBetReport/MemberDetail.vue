@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <SubPage :action-label-i18n-key="' '" :custom-back-func="onBackTo" class="q-mb-md" />
+    <SubPage :action-label-i18n-key="message" :custom-back-func="onBackTo" class="q-mb-md" />
     <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport" @query-update="onSubmit">
       <template #mainContent>
         <q-table
@@ -33,11 +33,11 @@
                   )
                 }}
               </q-td>
-              <q-td key="provider_product_id" :props="props">
-                {{ props.row.provider_product_id }}
+              <q-td key="product_code" :props="props">
+                {{ props.row.product_code }}
               </q-td>
-              <q-td key="product_line_id" :props="props">
-                {{ props.row.product_line_id }}
+              <q-td key="game_type" :props="props">
+                {{ props.row.game_type }}
               </q-td>
               <q-td key="bet_amount" :props="props">
                 {{ props.row.bet_amount }}
@@ -89,6 +89,8 @@
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
   import { getMemberBetReportDetail } from "@/api/report"
+  import type { GetProductBetReportList } from "@/api/request.type"
+  import type { memberBetReportDetailItem } from "@/api/response.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useSearch } from "@/hook/useSearch"
@@ -149,17 +151,17 @@
       useSubTotalColumn: false
     },
     {
-      name: "provider_product_id",
+      name: "product_code",
       label: t("table_header.product"),
-      field: "provider_product_id",
+      field: "product_code",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
     },
     {
-      name: "product_line_id",
+      name: "game_type",
       label: t("table_header.game"),
-      field: "product_line_id",
+      field: "game_type",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
@@ -226,8 +228,8 @@
   ])
   const message = computed(() => {
     const productId = GAME_TYPE.I18nKeys[route.params.productId as GAME_TYPE.Enums]
-    const { currency_title } = route.query
-    return `${productId}(${currency_title})`
+    const { currency_title, member_account } = route.query
+    return `${productId}(${currency_title}) / ${member_account}`
   })
 
   function onExport() {
@@ -247,7 +249,7 @@
 
     formatTableData.list =
       tableData.value && tableData.value.length
-        ? tableData.value.map((item: Response.memberBetReportDetailItem) => ({
+        ? tableData.value.map((item: memberBetReportDetailItem) => ({
             ...item,
             winlose: parseInt(item.prize_amount) - parseInt(item.bet_amount),
             winloseRate:

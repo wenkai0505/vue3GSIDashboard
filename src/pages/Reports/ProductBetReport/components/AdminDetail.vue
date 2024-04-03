@@ -14,17 +14,17 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="agent_id" :props="props">
-                {{ props.row.agent_id }}
+              <q-td key="master_id" :props="props">
+                {{ props.row.master_id }}
               </q-td>
-              <q-td key="agent_code" :props="props">
-                {{ props.row.agent_code }}
+              <q-td key="master_code" :props="props">
+                {{ props.row.master_code }}
               </q-td>
-              <q-td key="bet_people_count" :props="props">
-                {{ props.row.bet_people_count }}
+              <q-td key="player_count" :props="props">
+                {{ props.row.player_count }}
               </q-td>
-              <q-td key="order_amount" :props="props">
-                {{ moneyFormat(props.row.order_amount, 2) }}
+              <q-td key="bet_count" :props="props">
+                {{ moneyFormat(props.row.bet_count, 2) }}
               </q-td>
               <q-td key="win_count" :props="props">
                 {{ moneyFormat(props.row.win_count, 2) }}
@@ -57,6 +57,7 @@
               :columns="props.cols"
               :table-data="tableData"
               :total-data="tableTotal"
+              :sub-total-data="tableSubTotal"
             />
           </template>
         </q-table>
@@ -70,7 +71,7 @@
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getProductBetReportAgentDetail } from "@/api/report"
+  import { getMasterAgentBetReportList } from "@/api/report"
   import type { GetProductBetReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
@@ -90,7 +91,7 @@
     useExport: false
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportAgentDetail)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMasterAgentBetReportList)
 
   const { moneyFormat } = useCommon()
 
@@ -100,36 +101,35 @@
     return `${productId}(${currency_title})`
   })
 
-  // async function onSubmit(queryForm: GetProductBetReportList) {
-  //   queryForm.id = reportId.value
-  //   await search(queryForm)
-  // }
+  async function onSubmit(queryForm: GetProductBetReportList) {
+    queryForm.id = route.params.productId as string
+    await search(queryForm)
+  }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "agent_id",
+      name: "master_id",
       label: t("table_header.master_agent_ID"),
-      field: "agent_id",
+      field: "master_id",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: false
+      align: "center"
     },
     {
-      name: "agent_code",
+      name: "master_code",
       label: t("table_header.agent_name"),
-      field: "agent_code",
-      sortable: true,
-      align: "center",
-      useSubTotalColumn: false
+      field: "master_code",
+      sortable: false,
+      align: "center"
     },
     {
-      name: "bet_people_count",
+      name: "player_count",
       label: t("table_header.bet_quantity"),
-      field: "bet_people_count",
-      sortable: true,
+      field: "player_count",
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_bet_people_count"
+      subTotalColumn: "player_count",
+      totalColumn: "player_count"
     },
     {
       name: "bet_count",
@@ -138,7 +138,8 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_order_amount"
+      subTotalColumn: "bet_count",
+      totalColumn: "bet_count"
     },
     {
       name: "win_count",
@@ -155,51 +156,36 @@
       label: t("table_header.bet_amount"),
       field: "bet_amount",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "bet_amount",
-      totalColumn: "bet_amount"
+      align: "center"
     },
     {
       name: "valid_bet_amount",
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
       sortable: true,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "valid_bet_amount",
-      totalColumn: "valid_bet_amount"
+      align: "center"
     },
     {
       name: "profit",
       label: t("table_header.winlose_amount"),
       field: "profit",
-      sortable: true,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "profit",
-      totalColumn: "profit"
+      sortable: false,
+      align: "center"
     },
     {
       name: "profit_rate",
       label: t("table_header.winrate_count"),
       field: "profit_rate",
-      sortable: true,
+      sortable: false,
       align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "profit_rate",
-      totalColumn: "profit_rate",
-      appendStringI18nKey: "%"
+      useSubTotalColumn: true
     },
     {
       name: "bonus",
       label: t("table_header.event_amount"),
       field: "bonus",
-      sortable: true,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "bonus",
-      totalColumn: "bonus"
+      sortable: false,
+      align: "center"
     }
   ])
   function onExport() {

@@ -57,6 +57,7 @@
               :columns="props.cols"
               :table-data="tableData"
               :total-data="tableTotal"
+              :sub-total-data="tableSubTotal"
             />
           </template>
         </q-table>
@@ -90,7 +91,7 @@
     useExport: false
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getProductBetReportGeneralAgentDetail)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getProductBetReportGeneralAgentDetail)
 
   const productId = computed(() => parseInt(route.params.productId as string))
   const currencyId = computed(() => parseInt(route.params.currencyId as string))

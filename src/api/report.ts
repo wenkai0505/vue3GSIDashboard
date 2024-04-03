@@ -283,10 +283,11 @@ export const getWithdrawalReportList = async (params: Request.GetWithdrawalRepor
 // ProductBetReport Level One
 export const getProductBetReportList = async (params: Request.GetProductBetReportList) => {
   const { genTimeFormat } = useCommon()
+
   const payload = {
     currency_id: params.currency,
-    game_type: params.gameCode,
-    product_code: params.gameType,
+    game_type: params.code,
+    product_code: params.game_type,
     agent_id: params.agentAccount,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
@@ -401,8 +402,8 @@ export const getMemberBetReportDetail = async (params: Request.GetMemberBetRepor
     settled_start: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
     settled_end: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
     code: params.betNumber,
-    game_type: params.gameCode,
-    product_code: params.gameType,
+    game_type: params.code,
+    product_code: params.game_type,
     offset: params.offset,
     size: params.size
   }
@@ -431,8 +432,8 @@ export const getMasterAgentBetReportList = async (params: Request.MasterAgentBet
     currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
-    game_type: params.gameCode,
-    product_code: params.gameType,
+    game_type: params.code,
+    product_code: params.game_type,
     offset: params.offset,
     size: params.size
   }
@@ -450,8 +451,8 @@ export const getAgentBetReportList = async (params: Request.GetAgentBetReportLis
     currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
-    game_type: params.gameCode,
-    product_code: params.gameType,
+    game_type: params.code,
+    product_code: params.game_type,
     offset: params.offset,
     size: params.size
   }
@@ -467,8 +468,8 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
     currency_id: params.currency,
     code: params.orderNumber,
     member_account: params.memberAccount,
-    game_type: params.gameCode,
-    product_id: params.gameType,
+    game_type: params.code,
+    product_id: params.game_type,
     date_type: params.dateType,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
@@ -628,61 +629,20 @@ export const getDayReportList = async (params: Request.GetDayReportList) => {
 }
 
 export const getAccountFlowList = async (params: Request.GetAccountFlowList) => {
-  const { id, offset, size } = params
+  const { genTimeFormat } = useCommon()
 
-  let fakeList: Response.GetAccountFlowList = [
-    {
-      id: 10,
-      member_account: "Steve",
-      account_flow_type: "下注",
-      account_flow_time: "2023-01-01 21:45:25",
-      account_flow_number: "1123",
-      account_flow_object: {
-        label: "WOW-大紅包",
-        key_number: 2132515881
-      },
-      account_flow_before_amount: "12,100",
-      account_flow_after_amount: "12,100",
-      amount: "19,100",
-      ip: "192.168.1.1",
-      currency: "CNY"
-    },
-    {
-      id: 11,
-      member_account: "Blues",
-      account_flow_type: "存款",
-      account_flow_time: "2023-01-01 21:45:25",
-      account_flow_number: "1124",
-      account_flow_object: {
-        label: "WOW-大紅包",
-        key_number: 2132515882
-      },
-      account_flow_before_amount: "17,100",
-      account_flow_after_amount: "19,100",
-      amount: "452,100",
-      ip: "192.168.1.5",
-      currency: "USD"
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetAccountFlowList> = {
-    code: 0,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
+  const payload = {
+    member_account: params.memberAccount,
+    currency_id: params.currency,
+    wallet_trans_type_id: params.accountFlowType,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    offset: params.offset,
+    size: params.size
   }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return await get<Response.GetAccountFlowList>("/wallet_trans/list", payload, {
+    name: "getAccountFlowList"
+  })
 }
 
 export const getDayReportDateDetail = async (params: Request.GetDayReportDetail) => {
