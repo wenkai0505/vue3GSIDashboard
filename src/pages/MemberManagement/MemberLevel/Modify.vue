@@ -33,32 +33,33 @@
 
               <!-- 會員帳號 -->
               <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
+                {{ props.row.account }}
               </q-td>
 
               <!-- 推薦人 -->
               <q-td key="recommender" :props="props">
-                {{ props.row.recommender }}
+                {{ props.row.ref_account === null || props.row.ref_account === "" ? "-" : props.row.ref_account }}
               </q-td>
 
               <!-- 會員層級 -->
               <q-td key="member_level" :props="props">
-                {{ $t(MEMBER_LEVEL.I18nKeys[props.row.member_level] || "common.unknow") }}
+                <!-- {{ $t(MEMBER_LEVEL.I18nKeys[props.row.member_level as MEMBER_LEVEL.Enums] || "common.unknow") }} -->
+                {{ props.row.member_level }}
               </q-td>
 
               <!-- 生日 -->
               <q-td key="birthday" :props="props">
-                {{ props.row.birthday }}
+                {{ props.row.date_of_birth }}
               </q-td>
 
               <!-- 會員標籤 -->
               <q-td key="member_tag" :props="props">
-                {{ props.row.member_tag }}
+                {{ props.row.labels }}
               </q-td>
 
               <!-- 啟/停用 -->
               <q-td key="member_status" :props="props">
-                <q-btn v-if="props.row.member_status === STATUS.Enums.Enable" flat color="positive" :ripple="false">
+                <!-- <q-btn v-if="props.row.enabled === STATUS.Enums.Enable" flat color="positive" :ripple="false">
                   {{ $t("common.enable") }}
                 </q-btn>
                 <q-btn
@@ -68,7 +69,12 @@
                   :ripple="false"
                 >
                   {{ $t("common.disable") }}
-                </q-btn>
+                </q-btn> -->
+                {{
+                  props.row.enabled === true
+                    ? $t(STATUS.I18nKeys[STATUS.Enums.Enable as STATUS.Enums])
+                    : $t(STATUS.I18nKeys[STATUS.Enums.Disable as STATUS.Enums])
+                }}
               </q-td>
 
               <!-- 調整層級 -->
@@ -265,7 +271,7 @@
   import { STATUS, MEMBER_LEVEL } from "@/utils/constants"
 
   import { getMemberLevelModify } from "@/api/member"
-  import type { GetMemberList } from "@/api/request.type"
+  import type { GetMemberLevelModify } from "@/api/request.type"
   import type { MemberLevelModifyItem } from "@/api/response.type"
 
   enum BATCH_EDIT_TYPE {
@@ -293,7 +299,7 @@
 
   let { search, tableData, totalSize } = useSearch(getMemberLevelModify)
 
-  async function onSubmit(queryForm: GetMemberList) {
+  async function onSubmit(queryForm: GetMemberLevelModify) {
     await search(queryForm)
   }
 

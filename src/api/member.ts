@@ -189,260 +189,300 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
   // })
 }
 
-export const getMemberLevelModify = async (params: Request.GetMemberLevelModify) => {
-  const { member_account, status, offset, size } = params
+// export const getMemberLevelList = () =>
+//   get<Response.GetMemberLevelList>("/member/levels", undefined, {
+//     name: "getMemberLevelList"
+//   })
 
-  let fakeList: Response.GetMemberLevelModify = [
-    {
-      id: 10,
-      member_account: "Jack001",
-      recommender: "apple001",
-      member_level: MEMBER_LEVEL.Enums.Normal,
-      birthday: "07-28",
-      member_tag: 3,
-      member_status: 1
-    },
-    {
-      id: 11,
-      member_account: "mick01",
-      recommender: "apple001",
-      member_level: MEMBER_LEVEL.Enums.Diamond,
-      birthday: "07-28",
-      member_tag: 0,
-      member_status: 1
-    },
-    {
-      id: 12,
-      member_account: "andy001",
-      recommender: "apple001",
-      member_level: MEMBER_LEVEL.Enums.Gold,
-      birthday: "07-28",
-      member_tag: 1,
-      member_status: 1
-    },
-    {
-      id: 13,
-      member_account: "ccaaf001",
-      recommender: "apple001",
-      member_level: MEMBER_LEVEL.Enums.Platinum,
-      birthday: "07-28",
-      member_tag: 5,
-      member_status: 1
-    },
-    {
-      id: 14,
-      member_account: "nash854554",
-      recommender: "apple001",
-      member_level: MEMBER_LEVEL.Enums.Normal,
-      birthday: "07-28",
-      member_tag: 6,
-      member_status: 2
-    },
-    {
-      id: 15,
-      member_account: "kobe666",
-      recommender: "apple001",
-      member_level: MEMBER_LEVEL.Enums.Normal,
-      birthday: "07-28",
-      member_tag: 2,
-      member_status: 2
-    }
-  ]
+// export const getMemberLevelModify = async (params: Request.GetMemberLevelModify) => {
+//   const { member_account, status, offset, size } = params
 
-  const fakeRes: Response.BaseResponse<Response.GetMemberLevelModify> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
+//   let fakeList: Response.GetMemberLevelModify = [
+//     {
+//       id: 10,
+//       member_account: "Jack001",
+//       recommender: "apple001",
+//       member_level: MEMBER_LEVEL.Enums.Normal,
+//       birthday: "07-28",
+//       member_tag: 3,
+//       member_status: 1
+//     },
+//     {
+//       id: 11,
+//       member_account: "mick01",
+//       recommender: "apple001",
+//       member_level: MEMBER_LEVEL.Enums.Diamond,
+//       birthday: "07-28",
+//       member_tag: 0,
+//       member_status: 1
+//     },
+//     {
+//       id: 12,
+//       member_account: "andy001",
+//       recommender: "apple001",
+//       member_level: MEMBER_LEVEL.Enums.Gold,
+//       birthday: "07-28",
+//       member_tag: 1,
+//       member_status: 1
+//     },
+//     {
+//       id: 13,
+//       member_account: "ccaaf001",
+//       recommender: "apple001",
+//       member_level: MEMBER_LEVEL.Enums.Platinum,
+//       birthday: "07-28",
+//       member_tag: 5,
+//       member_status: 1
+//     },
+//     {
+//       id: 14,
+//       member_account: "nash854554",
+//       recommender: "apple001",
+//       member_level: MEMBER_LEVEL.Enums.Normal,
+//       birthday: "07-28",
+//       member_tag: 6,
+//       member_status: 2
+//     },
+//     {
+//       id: 15,
+//       member_account: "kobe666",
+//       recommender: "apple001",
+//       member_level: MEMBER_LEVEL.Enums.Normal,
+//       birthday: "07-28",
+//       member_tag: 2,
+//       member_status: 2
+//     }
+//   ]
+
+//   const fakeRes: Response.BaseResponse<Response.GetMemberLevelModify> = {
+//     code: ERROR_CODE.Enums.Success,
+//     msg: "",
+//     data: [],
+//     pagination: {
+//       size: size,
+//       offset: offset === 0 ? 1 : offset,
+//       total: 0
+//     }
+//   }
+
+//   const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+//   const endCount = (fakeRes.pagination?.offset ?? 1) * size
+
+//   if (member_account) {
+//     fakeList = fakeList.filter((item) => item.member_account.includes(member_account))
+//   }
+
+//   if (status) {
+//     fakeList = fakeList.filter((item) => item.member_status === status)
+//   }
+
+//   fakeRes.pagination!.total = fakeList.length
+
+//   fakeRes.data = fakeList.slice(startCount, endCount)
+//   return await fakeRes
+// }
+
+export const getMemberLevelModify = (params: Request.GetMemberLevelModify) => {
+  const payload = {
+    account: params.memberAccount,
+    ref_account: params.recommender,
+    // 暂时先不设置会员层级搜索条件（由于会员层级选项有问题）
+    // member_level: params.memberLevel,
+    label: params.memberTag,
+    enabled: params.member_status
   }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (member_account) {
-    fakeList = fakeList.filter((item) => item.member_account.includes(member_account))
-  }
-
-  if (status) {
-    fakeList = fakeList.filter((item) => item.member_status === status)
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return get<Response.GetMemberLevelModify>("/member/level/member", payload, {
+    name: "getMemberLevelModify"
+  })
 }
+
+// export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistory) => {
+//   const { offset, size } = params
+
+//   const fakeList: Response.GetMemberLevelHistory = [
+//     {
+//       id: 10,
+//       modify_date: 1692417720000,
+//       operator: "apple001",
+//       member_level: 1,
+//       modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Single,
+//       modify_reason: "客服調整"
+//     },
+//     {
+//       id: 11,
+//       modify_date: 1692417720000,
+//       operator: "apple001",
+//       member_level: 1,
+//       modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.FileImport,
+//       modify_reason: "客服調整"
+//     },
+//     {
+//       id: 12,
+//       modify_date: 1692417720000,
+//       operator: "apple001",
+//       member_level: 1,
+//       modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.FileImport,
+//       modify_reason: "客服調整"
+//     },
+//     {
+//       id: 13,
+//       modify_date: 1692417720000,
+//       operator: "apple001",
+//       member_level: 1,
+//       modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Multi,
+//       modify_reason: "客服調整"
+//     },
+//     {
+//       id: 14,
+//       modify_date: 1692417720000,
+//       operator: "apple001",
+//       member_level: 1,
+//       modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Multi,
+//       modify_reason: "客服調整"
+//     },
+//     {
+//       id: 15,
+//       modify_date: 1692417720000,
+//       operator: "apple001",
+//       member_level: 1,
+//       modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Multi,
+//       modify_reason: "客服調整"
+//     },
+//     {
+//       id: 16,
+//       modify_date: 1692417720000,
+//       operator: "apple001",
+//       member_level: 1,
+//       modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Multi,
+//       modify_reason: "客服調整"
+//     }
+//   ]
+
+//   const fakeRes: Response.BaseResponse<Response.GetMemberLevelHistory> = {
+//     code: ERROR_CODE.Enums.Success,
+//     msg: "",
+//     data: [],
+//     pagination: {
+//       size: size === undefined ? 1 : size,
+//       offset: offset === undefined || offset === 0 ? 1 : offset,
+//       total: 0
+//     }
+//   }
+
+//   const startCount = (((fakeRes.pagination?.offset ?? 0) || 0) - 1) * (size === undefined ? 1 : size)
+//   const endCount = ((fakeRes.pagination?.offset ?? 0) || 0) * (size === undefined ? 1 : size)
+
+//   fakeRes.pagination!.total = fakeList.length
+
+//   fakeRes.data = fakeList.slice(startCount, endCount)
+//   return await fakeRes
+// }
 
 export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistory) => {
-  const { offset, size } = params
-
-  const fakeList: Response.GetMemberLevelHistory = [
-    {
-      id: 10,
-      modify_date: 1692417720000,
-      operator: "apple001",
-      member_level: 1,
-      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Single,
-      modify_reason: "客服調整"
-    },
-    {
-      id: 11,
-      modify_date: 1692417720000,
-      operator: "apple001",
-      member_level: 1,
-      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.FileImport,
-      modify_reason: "客服調整"
-    },
-    {
-      id: 12,
-      modify_date: 1692417720000,
-      operator: "apple001",
-      member_level: 1,
-      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.FileImport,
-      modify_reason: "客服調整"
-    },
-    {
-      id: 13,
-      modify_date: 1692417720000,
-      operator: "apple001",
-      member_level: 1,
-      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Multi,
-      modify_reason: "客服調整"
-    },
-    {
-      id: 14,
-      modify_date: 1692417720000,
-      operator: "apple001",
-      member_level: 1,
-      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Multi,
-      modify_reason: "客服調整"
-    },
-    {
-      id: 15,
-      modify_date: 1692417720000,
-      operator: "apple001",
-      member_level: 1,
-      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Multi,
-      modify_reason: "客服調整"
-    },
-    {
-      id: 16,
-      modify_date: 1692417720000,
-      operator: "apple001",
-      member_level: 1,
-      modify_type: MEMBER_LEVEL_MODIFY_TYPE.Enums.Multi,
-      modify_reason: "客服調整"
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberLevelHistory> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size === undefined ? 1 : size,
-      offset: offset === undefined || offset === 0 ? 1 : offset,
-      total: 0
-    }
+  const payload = {
+    account: params.memberAccount
+    // 暂时先不设置会员层级搜索条件（由于会员层级选项有问题）
+    // member_level: params.memberLevel,
   }
-
-  const startCount = (((fakeRes.pagination?.offset ?? 0) || 0) - 1) * (size === undefined ? 1 : size)
-  const endCount = ((fakeRes.pagination?.offset ?? 0) || 0) * (size === undefined ? 1 : size)
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return get<Response.GetMemberLevelHistory>("/member/change_level_log", payload, {
+    name: "getMemberLevelHistory"
+  })
 }
 
+// export const getMemberLevelHistoryDetails = async (params: Request.GetMemberLevelHistoryDetails) => {
+//   const { offset, size } = params
+
+//   const fakeList: Response.GetMemberLevelHistoryDetails = [
+//     {
+//       id: 1,
+//       member_account: "Jack001",
+//       recommender: "apple001",
+//       member_origin_level: MEMBER_LEVEL.Enums.Silver,
+//       member_level: MEMBER_LEVEL.Enums.Gold,
+//       birthday: 775353600000,
+//       member_tag: 3,
+//       status: true
+//     },
+//     {
+//       id: 2,
+//       member_account: "mick01",
+//       recommender: "apple001",
+//       member_origin_level: MEMBER_LEVEL.Enums.Initial,
+//       member_level: MEMBER_LEVEL.Enums.Silver,
+//       birthday: 482889600000,
+//       member_tag: 0,
+//       status: false
+//     },
+//     {
+//       id: 3,
+//       member_account: "andy001",
+//       recommender: "apple001",
+//       member_origin_level: MEMBER_LEVEL.Enums.Diamond,
+//       member_level: MEMBER_LEVEL.Enums.Platinum,
+//       birthday: 966384000000,
+//       member_tag: 0,
+//       status: true
+//     },
+//     {
+//       id: 4,
+//       member_account: "ccaaf001",
+//       recommender: "apple001",
+//       member_origin_level: MEMBER_LEVEL.Enums.Diamond,
+//       member_level: MEMBER_LEVEL.Enums.Platinum,
+//       birthday: 966384000000,
+//       member_tag: 2,
+//       status: true
+//     },
+//     {
+//       id: 5,
+//       member_account: "nash854554",
+//       recommender: "apple001",
+//       member_origin_level: MEMBER_LEVEL.Enums.Diamond,
+//       member_level: MEMBER_LEVEL.Enums.Platinum,
+//       birthday: 966384000000,
+//       member_tag: 1,
+//       status: false
+//     },
+//     {
+//       id: 6,
+//       member_account: "kobe666",
+//       recommender: "apple001",
+//       member_origin_level: MEMBER_LEVEL.Enums.Diamond,
+//       member_level: MEMBER_LEVEL.Enums.Platinum,
+//       birthday: 966384000000,
+//       member_tag: 4,
+//       status: true
+//     }
+//   ]
+
+//   const fakeRes: Response.BaseResponse<Response.GetMemberLevelHistoryDetails> = {
+//     code: ERROR_CODE.Enums.Success,
+//     msg: "",
+//     data: [],
+//     pagination: {
+//       size: size,
+//       offset: offset === 0 ? 1 : offset,
+//       total: 0
+//     }
+//   }
+
+//   const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+//   const endCount = (fakeRes.pagination?.offset ?? 1) * size
+
+//   fakeRes.pagination!.total = fakeList.length
+
+//   fakeRes.data = fakeList.slice(startCount, endCount)
+//   return await fakeRes
+// }
+
 export const getMemberLevelHistoryDetails = async (params: Request.GetMemberLevelHistoryDetails) => {
-  const { offset, size } = params
-
-  const fakeList: Response.GetMemberLevelHistoryDetails = [
+  return get<Response.GetPromotionList & { audit_rate: number; currency_id: number; reward: []; details: [] }>(
+    `/promotions/${params.id}`,
+    {},
     {
-      id: 1,
-      member_account: "Jack001",
-      recommender: "apple001",
-      member_origin_level: MEMBER_LEVEL.Enums.Silver,
-      member_level: MEMBER_LEVEL.Enums.Gold,
-      birthday: 775353600000,
-      member_tag: 3,
-      status: true
-    },
-    {
-      id: 2,
-      member_account: "mick01",
-      recommender: "apple001",
-      member_origin_level: MEMBER_LEVEL.Enums.Initial,
-      member_level: MEMBER_LEVEL.Enums.Silver,
-      birthday: 482889600000,
-      member_tag: 0,
-      status: false
-    },
-    {
-      id: 3,
-      member_account: "andy001",
-      recommender: "apple001",
-      member_origin_level: MEMBER_LEVEL.Enums.Diamond,
-      member_level: MEMBER_LEVEL.Enums.Platinum,
-      birthday: 966384000000,
-      member_tag: 0,
-      status: true
-    },
-    {
-      id: 4,
-      member_account: "ccaaf001",
-      recommender: "apple001",
-      member_origin_level: MEMBER_LEVEL.Enums.Diamond,
-      member_level: MEMBER_LEVEL.Enums.Platinum,
-      birthday: 966384000000,
-      member_tag: 2,
-      status: true
-    },
-    {
-      id: 5,
-      member_account: "nash854554",
-      recommender: "apple001",
-      member_origin_level: MEMBER_LEVEL.Enums.Diamond,
-      member_level: MEMBER_LEVEL.Enums.Platinum,
-      birthday: 966384000000,
-      member_tag: 1,
-      status: false
-    },
-    {
-      id: 6,
-      member_account: "kobe666",
-      recommender: "apple001",
-      member_origin_level: MEMBER_LEVEL.Enums.Diamond,
-      member_level: MEMBER_LEVEL.Enums.Platinum,
-      birthday: 966384000000,
-      member_tag: 4,
-      status: true
+      name: "getPromotionDetail"
     }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberLevelHistoryDetails> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
-  }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  )
 }
 
 export const getMemberLevelRewardList = async (params: Request.GetMemberLevelRewardList) => {
