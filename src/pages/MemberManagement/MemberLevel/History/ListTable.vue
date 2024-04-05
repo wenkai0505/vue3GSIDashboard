@@ -11,7 +11,7 @@
       <q-tr>
         <!-- 異動日期 -->
         <q-td key="modify_date" :props="props">
-          {{ genTimeFormat(props.row.modify_date, "yyyy-MM-dd HH:mm") }}
+          {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm") }}
         </q-td>
 
         <!-- 操作人 -->
@@ -25,16 +25,13 @@
         <!-- 異動方式 -->
         <q-td key="modify_type" :props="props">
           {{
-            $t(
-              MEMBER_LEVEL_MODIFY_TYPE.I18nKeys[props.row.member_level as MEMBER_LEVEL_MODIFY_TYPE.Enums] ||
-                "common.unknow"
-            )
+            $t(MEMBER_LEVEL_MODIFY_TYPE.I18nKeys[props.row.type as MEMBER_LEVEL_MODIFY_TYPE.Enums] || "common.unknow")
           }}
         </q-td>
 
         <!-- 生日 -->
         <q-td key="modify_reason" :props="props">
-          {{ props.row.modify_reason }}
+          {{ props.row.reason }}
         </q-td>
 
         <!-- 異動明細 -->

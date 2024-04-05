@@ -87,15 +87,15 @@ export type GetDepositAndWithdrawalDetail = {
 }
 
 export type GetMemberLevelModify = BaseRequest & {
-  member_account?: string
+  memberAccount?: string
   recommender?: string
-  member_level?: number
-  member_tag?: number
+  memberLevel?: number
+  memberTag?: number
   member_status?: number
 }
 
 export type GetMemberLevelHistory = BaseRequest & {
-  member_account?: string
+  memberAccount?: string
   member_level?: number
   start?: number
   end?: number

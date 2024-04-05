@@ -51,5 +51,6 @@ export default [
   "deleteIpWhiteListItem",
   "depositConfirm",
   "depositReject",
-  "getRemarkList"
+  "getRemarkList",
+  "getMemberLevelModify"
 ] as string[]

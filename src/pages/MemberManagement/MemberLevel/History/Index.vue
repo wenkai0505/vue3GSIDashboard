@@ -108,7 +108,6 @@
 
   let cacheQuery = {}
   async function onSubmit(queryForm: GetMemberLevelHistory) {
-    console.log(queryForm)
     await search({
       ...queryForm,
       size: pagination.list.perPage
