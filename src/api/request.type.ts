@@ -178,6 +178,7 @@ export type GetCashReportList = BaseRequest & {
   id: number
   currency: number
   agentAccount: number
+  adminAgentAccount?: string
   start: string
   end: string
   offset: number
@@ -250,8 +251,10 @@ export type GetProductBetReportList = BaseRequest & {
   agentAccount: number
   product_type?: string
   product?: string
+  product_id?: number
   product_code?: number
   currency_id?: number
+  adminAgentAccount?: string
   member_id?: number
   currency?: number
   date: string
@@ -274,7 +277,7 @@ export type GetBetReportList = BaseRequest & {
   id: number
   currency?: number
   currency_id?: number
-  product?: number
+  product_id?: number
   start: number
   end: number
   date: string
@@ -526,10 +529,15 @@ export type GetBetRecordList = BaseRequest & {
   orderNumber?: string
 }
 
+export type GetUserReportGeneralAgentExport = {
+  date: string
+}
+
 export type GetUserReportList = BaseRequest & {
   id: number
   date: number
   agentAccount: number
+  adminAgentAccount?: string
   start: number
   end: number
   online_count: string

@@ -14,7 +14,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="product_code" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
-                {{ $t(GAME_TYPE.I18nKeys[props.row.product_code as GAME_TYPE.Enums] || $t("common.unknow")) }}
+                {{ queryStore.productCodeMap[props.row.product_code] }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency || $t("common.unknow") }}
@@ -76,11 +76,11 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
-  import { GAME_TYPE } from "@/utils/constants"
-
+  import { useQueryStore } from "@/stores/queryStore"
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
+  const queryStore = useQueryStore()
   const { isAdminMode, isGeneralAgentMode, isAgentMode } = useEnv()
 
   const queryConfigs = computed<IQueryConfig>(() => {

@@ -495,7 +495,7 @@ export type GetWithdrawalReportList = withdrawalReportItem[]
 
 export type productBetReportItem = {
   id: number
-  product: string
+  product: number
   currency: string
   bet_people_count: number
   order_amount: number

@@ -102,7 +102,7 @@
   })
 
   async function onSubmit(queryForm: GetProductBetReportList) {
-    queryForm.id = route.params.productId as string
+    queryForm.id = Number(route.params.productId as string)
     await search(queryForm)
   }
 
