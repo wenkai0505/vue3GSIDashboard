@@ -24,7 +24,9 @@ export const useEnvInfoStore = defineStore("envInfo", () => {
   // 預設資料
   const envInfo: stateType = reactive({
     version: "1.0.0",
-    mode: ENV_MODE_ENUM.ADMIN,
+    baseApi: "",
+    apiPath: "/v1/agent",
+    mode: ENV_MODE_ENUM.AGENT,
     VITE_IS_MOCK: !!process.env.VITE_IS_MOCK,
     VITE_APP_MOCK_BASE_API_PATH: process.env.VITE_APP_MOCK_BASE_API_PATH || ""
   })

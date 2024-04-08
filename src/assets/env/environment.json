@@ -1,1 +1,1 @@
-{ "version": "1.0.0", "mode": "admin" }
+{"mode":"generalAgent","baseApi":"https://api-stagingagent.gsiwl.com","apiPath":"/v1/master","version":"1.0.0"}
