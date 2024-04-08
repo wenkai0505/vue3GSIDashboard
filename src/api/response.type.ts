@@ -455,18 +455,17 @@ export type depositReportItem = {
   agent_account: string
   agent_name: string
   member_account: string
-  date: number
-  currency: number
-  payment_provider: string
-  fund_method: number
-  deposit_amount: string
-  deposit_currency: string
-  expense_deductions: string
-  discount: string
-  audit: string
-  actual_deposit: string
-  save_status: string
-  approval_time: number
+  submit_date: string
+  currency: string
+  payment_gateway_name: string
+  payment_type: number
+  amount: string
+  deduction_fee: string
+  promotion_amount: string
+  audit_amount: string
+  actual_amount: string
+  status: number
+  verified_date: string
 }
 
 export type GetDepositReportList = depositReportItem[]
@@ -479,16 +478,16 @@ export type withdrawalReportItem = {
   agent_account: string
   agent_name: string
   member_account: string
-  application_time: number
-  currency: number
-  payment_provider: string
-  fund_method: number
-  withdrawal_currency: string
-  deduct_amount: string
-  actual_withdrawal: string
-  discount: string
-  save_withdrawal_status: string
-  approval_time: number
+  submit_date: string
+  currency: string
+  payment_gateway_name: string
+  payment_type: number
+  amount: string
+  deduction_fee: string
+  actual_amount: string
+  promotion_amount: string
+  status: number
+  verified_date: string
 }
 
 export type GetWithdrawalReportList = withdrawalReportItem[]

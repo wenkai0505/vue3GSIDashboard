@@ -32,41 +32,41 @@
               <q-td key="member_account" :props="props">
                 {{ props.row.member_account }}
               </q-td>
-              <q-td key="date" :props="props">
-                {{ props.row.date }}
+              <q-td key="submit_date" :props="props">
+                {{ genTimeFormat(props.row.submit_date) }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
+                {{ props.row.currency }}
               </q-td>
-              <q-td key="payment_provider" :props="props">
-                {{ props.row.payment_provider }}
+              <q-td key="payment_gateway_name" :props="props">
+                {{ props.row.payment_gateway_name }}
               </q-td>
-              <q-td key="fund_method" :props="props">
-                {{ t(WALLET_TYPE.I18nKeys[props.row.fund_method] || "common.unknow") }}
+              <q-td key="payment_type" :props="props">
+                {{ t(WALLET_TYPE.I18nKeys[props.row.payment_type as WALLET_TYPE.Enums] || "common.unknow") }}
               </q-td>
-              <q-td key="deposit_amount" :props="props">
-                {{ props.row.deposit_amount }}
+              <q-td key="amount" :props="props">
+                {{ props.row.amount }}
               </q-td>
-              <q-td key="deposit_currency" :props="props">
-                {{ props.row.deposit_currency }}
-              </q-td>
-              <q-td key="expense_deductions" :props="props">
-                {{ props.row.expense_deductions }}
+              <q-td key="deduction_fee" :props="props">
+                {{ props.row.deduction_fee }}
               </q-td>
               <q-td key="discount" :props="props">
                 {{ props.row.discount }}
               </q-td>
-              <q-td key="audit" :props="props">
-                {{ props.row.audit }}
+              <q-td key="promotion_amount" :props="props">
+                {{ props.row.promotion_amount }}
               </q-td>
-              <q-td key="actual_deposit" :props="props">
-                {{ props.row.actual_deposit }}
+              <q-td key="audit_amount" :props="props">
+                {{ props.row.audit_amount }}
               </q-td>
-              <q-td key="save_status" :props="props">
-                {{ props.row.save_status }}
+              <q-td key="actual_amount" :props="props">
+                {{ props.row.actual_amount }}
               </q-td>
-              <q-td key="approval_time" :props="props">
-                {{ genTimeFormat(props.row.approval_time) }}
+              <q-td key="status" :props="props">
+                {{ t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}
+              </q-td>
+              <q-td key="verified_date" :props="props">
+                {{ genTimeFormat(props.row.verified_date) }}
               </q-td>
             </q-tr>
           </template>
@@ -90,9 +90,8 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { CURRENCY_TYPE, WALLET_TYPE } from "@/utils/constants"
+  import { SAVE_STATUS_TYPE, WALLET_TYPE } from "@/utils/constants"
   import { useDialog } from "src/hook/useDialog"
-  const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
@@ -146,9 +145,9 @@
       align: "center"
     },
     {
-      name: "date",
+      name: "submit_date",
       label: t("table_header.application_time"),
-      field: "date",
+      field: "submit_date",
       sortable: false,
       align: "center"
     },
@@ -160,65 +159,65 @@
       align: "center"
     },
     {
-      name: "payment_provider",
+      name: "payment_gateway_name",
       label: t("table_header.payment_provider"),
-      field: "payment_provider",
+      field: "payment_gateway_name",
       sortable: false,
       align: "center"
     },
     {
-      name: "fund_method",
+      name: "payment_type",
       label: t("table_header.fund_method"),
-      field: "fund_method",
+      field: "payment_type",
       sortable: false,
       align: "center"
     },
     {
-      name: "deposit_currency",
+      name: "amount",
       label: t("table_header.deposit_currency"),
-      field: "deposit_currency",
+      field: "amount",
       sortable: false,
       align: "center"
     },
     {
-      name: "expense_deductions",
+      name: "deduction_fee",
       label: t("table_header.expense_deductions"),
-      field: "expense_deductions",
+      field: "deduction_fee",
       sortable: false,
       align: "center"
     },
     {
-      name: "discount",
+      name: "promotion_amount",
       label: t("table_header.discount"),
-      field: "discount",
+      field: "promotion_amount",
       sortable: false,
       align: "center"
     },
     {
-      name: "audit",
+      name: "audit_amount",
       label: t("table_header.audit"),
-      field: "audit",
+      field: "audit_amount",
       sortable: false,
       align: "center"
     },
     {
-      name: "actual_deposit",
+      name: "actual_amount",
       label: t("table_header.actual_deposit"),
-      field: "actual_deposit",
+      field: "actual_amount",
       sortable: false,
       align: "center"
     },
     {
-      name: "save_status",
+      name: "status",
       label: t("table_header.save_status"),
-      field: "save_status",
+      field: "status",
       sortable: false,
       align: "center"
     },
     {
-      name: "approval_time",
+      name: "verified_date",
       label: t("table_header.approval_time"),
-      field: "approval_time",
+      field: "verified_date",
       sortable: false,
       align: "center"
     }
