@@ -1,11 +1,11 @@
-import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from "axios"
+import axios, { AxiosInstance, AxiosRequestConfig } from "axios"
 import { useRouterStore } from "src/stores/routerStore"
 // import { ComponentInternalInstance, getCurrentInstance } from 'vue';
 // import { Modal } from 'view-ui-plus';
-import Vrouter from "../router" // 直接從路由引入路由對象
 import type { BaseResponse } from "@/api/response.type"
-import { useEnv } from "src/hook/useEnv"
 import needMockApi from "src/api/mock.api.list"
+import { useEnv } from "src/hook/useEnv"
+import Vrouter from "../router" // 直接從路由引入路由對象
 
 // 目前後端資料格式尚未修正為BaseResponse格式, 所以先開後門允許string
 interface Error<T> {

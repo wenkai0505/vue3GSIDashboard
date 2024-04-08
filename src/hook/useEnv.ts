@@ -1,4 +1,4 @@
-import { useEnvInfoStore, ENV_MODE_ENUM } from "src/stores/envStore"
+import { ENV_MODE_ENUM, useEnvInfoStore } from "src/stores/envStore"
 
 export { ENV_MODE_ENUM }
 
@@ -13,48 +13,14 @@ export function useEnv() {
     const { envInfo } = useEnvInfoStore()
     //console.log(import.meta.env)
     const { VITE_IS_MOCK, VITE_APP_MOCK_BASE_API_PATH } = envInfo
-    switch (envInfo.mode) {
-      case ENV_MODE_ENUM.AGENT:
-        return {
-          VITE_APP_TITLE: "Quasar Core",
-          VITE_APP_BASE_API: "https://api-stagingagent.gsiwl.com",
-          VITE_APP_BASE_API_PATH: "/v1/agent",
-          VITE_IS_MOCK: VITE_IS_MOCK,
-          VITE_APP_MOCK_BASE_API_PATH,
-          VITE_APP_MODE: ENV_MODE_ENUM.AGENT,
-          VITE_APP_SITE_VERSION: "0.0.0"
-        }
-      case ENV_MODE_ENUM.GENERAL_AGENT:
-        return {
-          VITE_APP_TITLE: "Quasar Core",
-          VITE_APP_BASE_API: "https://api-stagingagent.gsiwl.com",
-          VITE_APP_BASE_API_PATH: "/v1/master",
-          VITE_IS_MOCK: VITE_IS_MOCK,
-          VITE_APP_MOCK_BASE_API_PATH,
-          VITE_APP_MODE: ENV_MODE_ENUM.GENERAL_AGENT,
-          VITE_APP_SITE_VERSION: "0.0.0"
-        }
-      case ENV_MODE_ENUM.ADMIN:
-        return {
-          VITE_APP_TITLE: "Quasar Core",
-          VITE_APP_BASE_API: "https://api-stagingsys.gsiwl.com",
-          VITE_APP_BASE_API_PATH: "/v1/system",
-          VITE_IS_MOCK: VITE_IS_MOCK,
-          VITE_APP_MOCK_BASE_API_PATH,
-          VITE_APP_MODE: ENV_MODE_ENUM.ADMIN,
-          VITE_APP_SITE_VERSION: "0.0.0"
-        }
-
-      default:
-        return {
-          VITE_APP_TITLE: "Quasar Core",
-          VITE_APP_BASE_API: "https://api-stagingsys.gsiwl.com",
-          VITE_APP_BASE_API_PATH: "/v1/system",
-          VITE_IS_MOCK: VITE_IS_MOCK,
-          VITE_APP_MOCK_BASE_API_PATH,
-          VITE_APP_MODE: ENV_MODE_ENUM.ADMIN,
-          VITE_APP_SITE_VERSION: "0.0.0"
-        }
+    return {
+      VITE_APP_TITLE: "Quasar Core",
+      VITE_APP_SITE_VERSION: envInfo.version,
+      VITE_APP_BASE_API: envInfo.baseApi,
+      VITE_APP_BASE_API_PATH: envInfo.apiPath,
+      VITE_APP_MODE: envInfo.mode,
+      VITE_IS_MOCK: VITE_IS_MOCK,
+      VITE_APP_MOCK_BASE_API_PATH
     }
   }
   const envData = () => getModeEnv()
