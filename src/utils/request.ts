@@ -29,8 +29,6 @@ let responseErrorData: Error<object>
 
 let { envData } = useEnv()
 
-debugger
-
 const { VITE_APP_BASE_API, VITE_APP_BASE_API_PATH, VITE_IS_MOCK, VITE_APP_MOCK_BASE_API_PATH } = envData()
 const instance: AxiosInstance = axios.create({
   baseURL: `${VITE_APP_BASE_API}`,
