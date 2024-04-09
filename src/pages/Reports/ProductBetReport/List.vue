@@ -77,6 +77,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
   import { useQueryStore } from "@/stores/queryStore"
+
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
@@ -212,7 +213,7 @@
       query: {
         start,
         end,
-        currency_title: row.currency
+        currency_title: queryStore.productCodeMap[row.product_code]
       }
     })
   }
