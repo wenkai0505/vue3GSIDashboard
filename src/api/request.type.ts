@@ -25,7 +25,7 @@ export type GetDashboard = {
 
 export type GetMemberList = BaseRequest & {
   memberAccount?: string
-  enableStatus?: number
+  enable?: number
   frozenStatus?: number
   recommender?: string
   memberTag?: number
@@ -133,7 +133,7 @@ export type GetMemberQuota = BaseRequest & {
 export type GetMemberTagList = BaseRequest & {
   id?: number
   memberTagType?: number
-  enableStatus?: boolean
+  enable?: boolean
   name?: string
   remark?: string
   offset: number

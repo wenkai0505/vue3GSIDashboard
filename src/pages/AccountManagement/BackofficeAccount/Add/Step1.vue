@@ -13,7 +13,7 @@
             outlined
             square
             type="password"
-            :placeholder="$t('common.please_enter_password')"
+            :placeholder="$t('step_input_tip.member_pw')"
           />
         </div>
         <div class="col-6">
@@ -114,7 +114,8 @@
   onMounted(() => {
     console.log("step1")
   })
-
+  //8~20字內，至少包含1個大寫字母，1個小寫字母和1個號碼
+  const passwordReg = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)[A-Za-z\d]{8,20}$/
   function onSubmit() {
     // 檢查欄位規則，不符合則return掉
     // 检查是否包含禁止输入的特殊字符
@@ -130,6 +131,9 @@
       return
     } else if (form.password === "") {
       errorMsg("common.please_enter_password")
+      return
+    } else if (!passwordReg.test(form.password)) {
+      errorMsg("error_msg.enter_member_pw_forbidden_error")
       return
     }
 

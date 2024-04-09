@@ -2,6 +2,7 @@ import * as Constants from "@/utils/constants"
 import { defineStore } from "pinia"
 import type * as Response from "@/api/response.type"
 import { getProductDropdown } from "@/api/product"
+import { getCurrencyList } from "@/api/common"
 
 /**
  * 暫時用來產假 enum 資料
@@ -42,7 +43,7 @@ export const useQueryStore = defineStore("queryStore", {
       withdrawStatus: [] as Constants.WITHDRAW_STATUS.Enums[],
       memberTagType: [] as Constants.MEMBER_TAG_TYPE.Enums[],
       memberLevel: [] as Constants.MEMBER_LEVEL.Enums[],
-      currencyList: [] as string[],
+      currencyList: [] as Array<{ label: string; value: number }>,
       actionTypeList: [] as Array<{ label: string; value: number }>,
       agentDropdownList: [] as string[],
       productNameList: [] as string[],
@@ -118,15 +119,24 @@ export const useQueryStore = defineStore("queryStore", {
         this.withdrawStatus.push(i as Constants.WITHDRAW_STATUS.Enums)
       })
     },
-    getCurrencyList() {
-      // 先重置清單
-      this.currencyList.length = 0
-
-      // 之後改成撈api取得幣別清單
-      ;["PHP", "KVND", "SGD", "MYR", "CNY", "THB", "USD", "KRW", "HKD", "IDR"].forEach((i) => {
-        this.currencyList.push(i)
-      })
+    async getCurrencyList() {
+      if (this.currencyList.length) {
+        return
+      }
+      const { data } = await getCurrencyList()
+      if (!data || Object.keys(data).length === 0) {
+        this.currencyList.length = 0
+        return
+      }
+      for (const [currency, value] of Object.entries(data)) {
+        const newItem = {
+          label: currency,
+          value: value
+        }
+        this.currencyList.push(newItem as never)
+      }
     },
+
     getActionTypeList() {
       // 先重置清單
       this.actionTypeList.length = 0
