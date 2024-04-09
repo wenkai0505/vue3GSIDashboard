@@ -29,10 +29,10 @@
                 {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
               </q-td>
               <q-td key="product_code" :props="props">
-                {{ props.row.product_code }}
+                {{ queryStore.productCodeMap[props.row.product_code] }}
               </q-td>
               <q-td key="game_type" :props="props">
-                {{ props.row.game_type }}
+                {{ queryStore.gameTypeList[props.row.game_type] }}
               </q-td>
               <q-td key="bet_amount" :props="props">
                 {{ moneyFormat(props.row.bet_amount, 2) }}
@@ -98,6 +98,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { CURRENCY_TYPE, SETTLEMENT_TYPE } from "@/utils/constants"
   import { useRoute, useRouter } from "vue-router"
+  import { useQueryStore } from "@/stores/queryStore"
   const { t } = useI18n()
   const isLoading = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
@@ -115,6 +116,7 @@
   const route = useRoute()
   const router = useRouter()
   const { moneyFormat } = useCommon()
+  const queryStore = useQueryStore()
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMemberBetReportDetail)
 
   const { genTimeFormat } = useCommon()

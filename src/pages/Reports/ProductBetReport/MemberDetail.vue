@@ -34,10 +34,10 @@
                 }}
               </q-td>
               <q-td key="product_code" :props="props">
-                {{ props.row.product_code }}
+                {{ queryStore.productCodeMap[props.row.product_code] }}
               </q-td>
               <q-td key="game_type" :props="props">
-                {{ props.row.game_type }}
+                {{ queryStore.gameTypeList[props.row.game_type] }}
               </q-td>
               <q-td key="bet_amount" :props="props">
                 {{ props.row.bet_amount }}
@@ -97,10 +97,12 @@
   import { useCommon } from "@/hook/useCommon"
   import SubPage from "layouts/SubPage/Index.vue"
   import { GAME_TYPE, SETTLEMENT_TYPE } from "@/utils/constants"
+  import { useQueryStore } from "@/stores/queryStore"
 
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
+  const queryStore = useQueryStore()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
