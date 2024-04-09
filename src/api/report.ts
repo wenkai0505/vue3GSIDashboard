@@ -68,6 +68,19 @@ export const getAgentCashReportDetail = async (params: Request.GetCashReportDeta
   })
 }
 
+// admin
+export const getAdminCashReportDetail = async (params: Request.GetCashReportDetail) => {
+  const payload = {
+    date: params.date,
+    currency_id: params.currencyId,
+    offset: params.offset,
+    size: params.size
+  }
+  return await get<Response.GetCashReportItem>("/cash/report/master/list", payload, {
+    name: "getAdminCashReportDetail"
+  })
+}
+
 // CashReport Level Two Report Export
 // generalAgent
 export const getGeneralAgentCashReportAgentExport = async (params: Request.GetCashReportDetail) => {

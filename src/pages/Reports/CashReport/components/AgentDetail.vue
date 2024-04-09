@@ -26,8 +26,8 @@
               <q-td key="withdraw" :props="props">
                 {{ moneyFormat(props.row.withdraw) }}
               </q-td>
-              <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit) }}
+              <q-td key="net" :props="props">
+                {{ moneyFormat(props.row.net) }}
               </q-td>
             </q-tr>
           </template>
@@ -120,14 +120,14 @@
       totalColumn: "withdraw"
     },
     {
-      name: "profit",
+      name: "net",
       label: t("table_header.total_amount"),
-      field: "profit",
+      field: "net",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      subTotalColumn: "profit",
-      totalColumn: "profit"
+      subTotalColumn: "net",
+      totalColumn: "net"
     }
   ])
 

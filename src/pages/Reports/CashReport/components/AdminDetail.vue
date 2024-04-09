@@ -29,8 +29,8 @@
               <q-td key="withdraw" :props="props">
                 {{ moneyFormat(props.row.withdraw, 2) }}
               </q-td>
-              <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit, 2) }}
+              <q-td key="net" :props="props">
+                {{ moneyFormat(props.row.net, 2) }}
               </q-td>
             </q-tr>
           </template>
@@ -58,10 +58,10 @@
 
 <script lang="ts" setup>
   import { CustomQTableProps } from "quasar"
-  import { computed, reactive, onMounted } from "vue"
+  import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getGeneralAgentCashReportDetail, getGeneralAgentCashReportAgentExport } from "@/api/report"
+  import { getAdminCashReportDetail, getGeneralAgentCashReportAgentExport } from "@/api/report"
   import type { GetCashReportDetail } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
@@ -80,9 +80,7 @@
     // 目前沒有功能暫時隱藏
     useExport: false
   })
-  const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(
-    getGeneralAgentCashReportDetail
-  )
+  const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(getAdminCashReportDetail)
   const { moneyFormat } = useCommon()
   const reportTime = computed(() => route.params.date as string)
 
@@ -129,14 +127,14 @@
       totalColumn: "withdraw"
     },
     {
-      name: "profit",
+      name: "net",
       label: t("table_header.total_amount"),
-      field: "profit",
+      field: "net",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      subTotalColumn: "profit",
-      totalColumn: "profit"
+      subTotalColumn: "net",
+      totalColumn: "net"
     }
   ])
 
