@@ -20,7 +20,7 @@ import { useCommon } from "@/hook/useCommon"
 export const getMemberList = (params: Request.GetMemberList) => {
   const payload = {
     account: params.memberAccount,
-    enabled: params.enableStatus,
+    enabled: params.enable,
     block: params.frozenStatus,
     ref_account: params.recommender,
     label: params.memberTag,
@@ -744,7 +744,7 @@ export const getPromotionDetail = async (params: GetPromotionDetail) => {
 export const getMemberTags = (params: Request.GetMemberTagList) => {
   const payload = {
     type: params.memberTagType,
-    enabled: params.enableStatus,
+    enabled: params.enable,
     title: params.name,
     offset: params.offset,
     size: params.size
@@ -756,7 +756,7 @@ export const getMemberTags = (params: Request.GetMemberTagList) => {
 export const getMemberTagList = (params: Request.GetMemberTagList) => {
   const payload = {
     type: params.memberTagType,
-    enabled: params.enableStatus,
+    enabled: params.enable,
     title: params.name,
     offset: params.offset,
     size: params.size

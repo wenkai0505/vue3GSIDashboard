@@ -53,7 +53,7 @@
               <!-- 幣別 -->
               <q-td key="currency_id" :props="props">
                 {{
-                  dropdownData.currencyList
+                  store.currencyList
                     .find((item) => item.value === props.row.currency_id)
                     ?.label.replace("currency.", "")
                 }}
@@ -163,9 +163,9 @@
         <!-- 幣別 -->
         <div class="col-12">
           <q-select
+            v-if="store.currencyList.length"
             v-model="dialogData.edit.currency_id"
-            :options="dropdownData.currencyList"
-            :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
+            :options="store.currencyList"
             emit-value
             :label="`* ${$t('common.currency')}`"
             map-options
@@ -277,6 +277,8 @@
             v-model="dialogData.add.member_id"
             :options="accountOption"
             use-input
+            emit-value
+            map-options
             hide-selected
             fill-input
             input-debounce="0"
@@ -321,14 +323,14 @@
         <!-- 幣別 -->
         <div class="col-12">
           <q-select
+            v-if="store.currencyList.length"
             v-model="dialogData.add.currency_id"
-            :options="dropdownData.currencyList"
-            :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
+            :options="store.currencyList"
             emit-value
             :label="`* ${$t('common.currency')}`"
             map-options
             outlined
-            @update:model-value="getMemberBalance(dialogData.add.member_id['value'], dialogData.add.currency_id)"
+            @update:model-value="getMemberBalance(dialogData.add.member_id, dialogData.add.currency_id)"
           />
           <div class="q-mt-md">{{ $t("common.current_balance") }} : {{ balance }}</div>
         </div>
@@ -440,7 +442,6 @@
     getPromotionDetail
   } from "@/api/member"
 
-  import { getCurrencyList } from "@/api/common"
   //import { getPromotionList } from "@/api/promotion"
   import type { GetMemberQuota } from "@/api/request.type"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
@@ -660,9 +661,8 @@
     }
   })
 
-  onMounted(() => {
-    //取得幣別
-    getCurrency()
+  onMounted(async () => {
+    //await store.getCurrencyList()
     //取得異動原因
     getReason()
     //搜尋會員
@@ -743,7 +743,7 @@
       amount = dialogData.add.amount
     }
     const sendData = {
-      member_id: dialogData.add.member_id["value"],
+      member_id: dialogData.add.member_id,
       currency_id: dialogData.add.currency_id,
       reason_id: dialogData.add.reason_id,
       amount: amount,
@@ -860,22 +860,7 @@
       accountOption.value.push(newItem as never)
     })
   }
-  //取得幣別
-  const getCurrency = async () => {
-    const { data } = await getCurrencyList()
 
-    if (!data || !Object.keys(data).length) {
-      dropdownData.currencyList.length = 0
-      return
-    }
-    for (const [currency, value] of Object.entries(data)) {
-      const newItem = {
-        label: CURRENCY_TYPE.I18nKeys[currency as keyof typeof CURRENCY_TYPE.I18nKeys] ?? currency,
-        value: value
-      }
-      dropdownData.currencyList.push(newItem as never)
-    }
-  }
   //取得異動原因
   const getReason = async () => {
     const { data } = await getMemberQuotaReason()
@@ -998,7 +983,7 @@
   const getMemberInfo = async (mode: string) => {
     let id = 0
     if (mode === "add") {
-      id = dialogData.add.member_id["value"]
+      id = dialogData.add.member_id
     } else if (mode === "edit") {
       id = dialogData.edit.member_id
     }
@@ -1030,7 +1015,6 @@
     const res = await getMemberTagList(sendData)
 
     Object.assign(memberTag, res.data.list)
-    console.log(memberTag)
   }
 
   function onExport() {
