@@ -243,6 +243,8 @@ export type DepositAndWithdrawalItem = {
   review_date: string
   operator: string
   trans_code: string
+  remark_template: number
+  remark: string
 }
 
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]

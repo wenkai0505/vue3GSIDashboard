@@ -727,7 +727,7 @@
       value: 0
     }
   ])
-  const templateData = ref([])
+  const templateData = ref([] as { id: number; title: string; desc: string }[])
   //remark樣板
   const getRemarkTemplate = async () => {
     //正式
@@ -750,13 +750,18 @@
   }
 
   const changeTemplate = () => {
-    dialogData.detail.remark = templateData.value.find((item) => item.id === dialogData.detail.remark_template).desc
+    for (const item of templateData.value) {
+      if (item.id === dialogData.detail.remark_template) {
+        dialogData.detail.remark = item.desc
+        break
+      }
+    }
   }
 
   const handelBlockTags = (value: []) => {
     //formData.label = value
   }
-  const onConfirm = async (row: GetDepositAndWithdrawalList) => {
+  const onConfirm = async (row: DepositAndWithdrawalItem) => {
     let sendData = {
       id: row.id
     }
@@ -770,7 +775,7 @@
       })
     }
   }
-  const onReject = async (row: GetDepositAndWithdrawalList) => {
+  const onReject = async (row: DepositAndWithdrawalItem) => {
     let sendData = {
       id: row.id
     }
