@@ -153,11 +153,11 @@
           <!-- 可開幣別 -->
           <SelectAllOptionGroup
             :parent-value="form.currency_ids"
-            :group-options="currencyList"
+            :group-options="queryStore.currencyList"
             :select-all-label="$t('btn.select_all')"
             :title="$t('common.available_currencies')"
             @update:parentValue="handelCurrencyTags"
-            v-if="!spinShow"
+            v-if="queryStore.currencyList.length"
           />
         </q-card-section>
 
@@ -165,7 +165,7 @@
           <q-separator />
         </q-card-section>
 
-        <q-card-section class="q-pb-xs">
+        <q-card-section class="q-pb-xs" v-if="!spinShow">
           <SelectAllOptionGroup
             :parent-value="form.product_code_list"
             :group-options="productTag"
@@ -214,7 +214,9 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
   import { getCurrencyList } from "@/api/common"
+  import { useQueryStore } from "@/stores/queryStore"
 
+  const queryStore = useQueryStore()
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
@@ -245,59 +247,55 @@
   function goBack() {
     router.back()
   }
-  const productTag = computed(() => [
-    { label: "WOW", value: 0 },
-    { label: "PG", value: 1 },
-    { label: "PP", value: 2 },
-    { label: "JDB", value: 3 },
-    { label: "TB", value: 4 },
-    { label: "CQ9", value: 5 }
-  ])
 
-  const currencyValues: { [key: string]: number } = {
-    PHP: 1,
-    KVND: 2,
-    SGD: 3,
-    MYR: 4,
-    CNY: 5,
-    THB: 6,
-    USD: 7,
-    KRW: 8,
-    HKD: 9,
-    IDR: 10
+  interface GameTag {
+    label: string
+    value: number
   }
-  //取得幣別
-  const currencyList = reactive([])
-  const getCurrency = async () => {
-    const { data } = await getCurrencyList()
+  const productTag = reactive<GameTag[]>([])
 
-    if (!data || !Object.keys(data).length) {
-      currencyList.length = 0
-      return
-    }
-    for (const [currency, value] of Object.entries(data)) {
-      const newItem = {
-        label: CURRENCY_TYPE.I18nKeys[currency as keyof typeof CURRENCY_TYPE.I18nKeys] ?? currency,
-        value: value
-      }
-      currencyList.push(newItem as never)
-    }
-  }
-  const currencyTags = computed(() =>
-    Object.keys(currencyValues).map((key) => {
-      const label = key
-      const value = currencyValues[key]
-      return { label, value }
-    })
-  )
   const handelCurrencyTags = (value: number[]) => {
     form.currency_ids = value
   }
   const { search, spinShow, isSuccess, tableData } = useSearch(GetAgencyManagementDetail)
 
-  onMounted(() => {
+  onMounted(async () => {
     const id = route.params.id as string
-    getCurrency()
+    //getCurrency()
+    await queryStore.getCurrencyList()
+    //正式 之後要把productTag改成 queryStore.productDropdown
+    //await queryStore.getProductDropdownList()
+    //假資料
+    const data = [
+      {
+        label: "WOW Gaming",
+        value: 1
+      },
+      {
+        label: "CQ9",
+        value: 2
+      },
+      {
+        label: "PG",
+        value: 3
+      },
+      {
+        label: "TP",
+        value: 4
+      },
+      {
+        label: "BNG",
+        value: 5
+      }
+    ]
+    data.forEach((item) => {
+      productTag.push({
+        label: item.label,
+        value: item.value
+      })
+    })
+    console.log(productTag)
+
     Promise.all([search({ id: parseInt(id) })])
       .then(() => {
         // 查無資料則踢回上一頁
