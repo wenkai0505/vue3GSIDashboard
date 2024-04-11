@@ -202,6 +202,20 @@ export function useCommon() {
     return returnArr
   }
 
+  function copyToClipboard(text: string) {
+    const input = document.createElement("input")
+
+    input.value = text
+    document.body.appendChild(input)
+    input.select()
+    // 貼上動作
+    navigator.clipboard.writeText(text).catch((err) => {
+      console.error("Error", err)
+    })
+
+    document.body.removeChild(input)
+  }
+
   return {
     arrMove,
     enumToArray,
@@ -216,6 +230,7 @@ export function useCommon() {
     roundDown,
     roundTo,
     genWeeks,
-    genMonths
+    genMonths,
+    copyToClipboard
   }
 }

@@ -40,19 +40,19 @@ module.exports = {
   // 正式站
   prod_admin: {
     mode: 'admin',
-    baseApi: 'https://api-sys.gpsriowdl.com/',
+    baseApi: 'https://api-sys.gpsriowdl.com',
     apiPath: '/v1/system',
     version: '1.0.0',
   },
   prod_agent: {
     mode: 'agent',
-    baseApi: 'https://api-agent.gpsriowdl.com/',
+    baseApi: 'https://api-agent.gpsriowdl.com',
     apiPath: '/v1/agent',
     version: '1.0.0',
   },
   prod_general_agent: {
     mode: 'generalAgent',
-    baseApi: 'https://api-agent.gpsriowdl.com/',
+    baseApi: 'https://api-agent.gpsriowdl.com',
     apiPath: '/v1/master',
     version: '1.0.0',
   },
