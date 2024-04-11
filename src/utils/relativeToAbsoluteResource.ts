@@ -7,7 +7,9 @@
  * @returns 轉換後資源的絕對位址
  */
 export default function (resourceUrl: string | URL): URL {
-  const { VITE_DEV_RESOURCE_DOMAIN } = process.env
+  // process.env不可使用解構，必須直接引用process.env內的變數
+  // https://github.com/quasarframework/quasar/issues/16889
+  const VITE_DEV_RESOURCE_DOMAIN = process.env.VITE_DEV_RESOURCE_DOMAIN
   const baseUrl = process.env.DEV && VITE_DEV_RESOURCE_DOMAIN ? VITE_DEV_RESOURCE_DOMAIN : window.location.origin
   const url = new URL(resourceUrl, baseUrl)
   return url
