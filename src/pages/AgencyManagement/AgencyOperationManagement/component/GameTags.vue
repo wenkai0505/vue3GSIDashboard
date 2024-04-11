@@ -2,9 +2,9 @@
   <q-card-section class="q-pb-xs">
     <SelectAllOptionGroup
       openSelectIcon
-      :parentValue="form.sport"
-      :group-options="sportTags"
-      @update:parentValue="handleSportTags"
+      :parentValue="form.gameTag"
+      :group-options="productTag"
+      @update:parentValue="handleproductTag"
       :itemButtonStyle="itemButtonStyle"
       :hideSelectAll="!hideSelectAll"
       :showSelecAllNextToTitle="showSelecAllNextToTitle"
@@ -13,8 +13,12 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, ref } from "vue"
+  import { computed, ref, onMounted, reactive, defineEmits } from "vue"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
+  import { useQueryStore } from "@/stores/queryStore"
+
+  const queryStore = useQueryStore()
+
   const props = defineProps({
     itemButtonStyle: {
       type: Boolean,
@@ -33,28 +37,54 @@
     }
   })
   const form = ref({
-    sport: [] as number[]
+    gameTag: [] as number[]
   })
 
-  const sportTags = computed(() => [
-    {
-      label: "WOW",
-      value: 0,
-      iconLink: new URL("./../../../../assets/svg/game_wow.svg", import.meta.url)
-    },
-    { label: "PP", value: 1, iconLink: new URL("./../../../../assets/svg/game_pp.svg", import.meta.url) },
-    { label: "PG", value: 2, iconLink: new URL("./../../../../assets/svg/game_pg.svg", import.meta.url) },
-    { label: "TP", value: 3, iconLink: new URL("./../../../../assets/svg/game_tp.svg", import.meta.url) },
-    { label: "JDB", value: 4, iconLink: new URL("./../../../../assets/svg/game_jdb.svg", import.meta.url) },
-    { label: "MG", value: 5, iconLink: new URL("./../../../../assets/svg/game_mg.svg", import.meta.url) },
-    { label: "CQ9", value: 6, iconLink: new URL("./../../../../assets/svg/game_cq9.svg", import.meta.url) },
-    { label: "BNG", value: 7, iconLink: new URL("./../../../../assets/svg/game_bng.svg", import.meta.url) },
-    { label: "AG", value: 8, iconLink: new URL("./../../../../assets/svg/game_ag.svg", import.meta.url) },
-    { label: "BBIN", value: 9, iconLink: new URL("./../../../../assets/svg/game_bbin.svg", import.meta.url) }
-  ])
+  interface GameTag {
+    label: string
+    value: number
+    iconLink: URL
+  }
+  const productTag = reactive<GameTag[]>([])
+  onMounted(async () => {
+    //正式
+    //await queryStore.getProductDropdownList()
+    //測試
+    const data = [
+      {
+        label: "WOW Gaming",
+        value: 1
+      },
+      {
+        label: "CQ9",
+        value: 2
+      },
+      {
+        label: "PG",
+        value: 3
+      },
+      {
+        label: "TP",
+        value: 4
+      },
+      {
+        label: "BNG",
+        value: 5
+      }
+    ]
+    data.forEach((item) => {
+      productTag.push({
+        label: item.label,
+        value: item.value,
+        iconLink: new URL(`./../../../../assets/svg/game_${item.label}.svg`, import.meta.url)
+      })
+    })
+  })
+  const emit = defineEmits(["update:parentTagValue"])
 
-  const handleSportTags = (value: number[]) => {
-    form.value.sport = value
+  const handleproductTag = (value: number[]) => {
+    form.value.gameTag = value
+    emit("update:parentTagValue", value)
   }
 </script>
 

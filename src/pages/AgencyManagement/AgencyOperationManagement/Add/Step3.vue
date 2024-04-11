@@ -1,13 +1,13 @@
 <template>
   <q-card class="no-shadow bg-transparent add_card">
     <!-- 調整樣式成button checkbox -->
-    <!--<GameTags itemButtonStyle showSelecAllNextToTitle />-->
-    <SelectAllOptionGroup
+    <GameTags itemButtonStyle showSelecAllNextToTitle @update:parentTagValue="handelproductTag" />
+    <!-- <SelectAllOptionGroup
       :parent-value="form.product_code_list"
       :group-options="productTag"
       :title="$t('table_header.product_setting')"
       @update:parentValue="handelproductTag"
-    />
+    />-->
     <q-card-section align="center" class="q-mt-xl">
       <q-btn color="main-color q-px-xl" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
       <q-btn class="q-ml-md q-px-xl" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
@@ -25,21 +25,19 @@
 
   const { nextPrevStep } = useStepper()
   const form = reactive({ product_code_list: [] })
-  const productTag = computed(() => [
+  /*const productTag = computed(() => [
     { label: "WOW", value: 0 },
     { label: "PG", value: 1 },
     { label: "PP", value: 2 },
     { label: "JDB", value: 3 },
     { label: "TB", value: 4 },
     { label: "CQ9", value: 5 }
-  ])
+  ])*/
   const handelproductTag = (value: []) => {
     form.product_code_list = value
+    console.log(form.product_code_list)
   }
   function onSubmit() {
-    console.log(form.product_code_list)
     emits("step3Submit", form)
-
-    // 檢查欄位規則，不符合則return掉
   }
 </script>

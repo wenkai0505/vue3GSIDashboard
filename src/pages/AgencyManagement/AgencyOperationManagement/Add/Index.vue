@@ -2,11 +2,7 @@
   <SubPage action-label-i18n-key="btn.add" />
   <q-card class="q-pa-md no-shadow bg-transparent addWrapper">
     <q-card-section class="add-container">
-      <StepperComp
-        v-if="store.promotionItem.event_type !== EVENT_TYPE.Enums.CustomizeBonus"
-        :step-labels-i18n-key="stepLabelsI18nKey"
-        :step-tips-i18n-key="stepTipsI18nKey"
-      >
+      <StepperComp :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
         <template #step1>
           <Step1Comp @step1-submit="step1Submit" />
         </template>
@@ -27,7 +23,6 @@
 <script lang="ts" setup>
   import { useRouter } from "vue-router"
   import { onMounted, computed, ref } from "vue"
-  import { usePromotionStore } from "@/stores/promotionStore"
   import { EVENT_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
   import StepperComp from "@/components/stepper/Index.vue"
@@ -41,7 +36,6 @@
   import { useStepper } from "@/hook/useStepper"
 
   const router = useRouter()
-  const store = usePromotionStore()
   const $q = useQuasar()
   const { t } = useI18n()
   const formData = ref({})
