@@ -338,7 +338,6 @@
 
   import { getMemberDetail, getMemberTagList } from "@/api/member"
   import memberTagOption from "@/components/forms/memberTagOption.vue"
-  import { copyToClipboard } from "@/hook/useCopyToClipboard"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -364,7 +363,7 @@
   //假資料
   let { search, tableData, totalSize } = useSearch(getDepositListFake)
 
-  const { genTimeFormat, moneyFormat } = useCommon()
+  const { genTimeFormat, moneyFormat, copyToClipboard } = useCommon()
 
   async function onSubmit(queryForm: GetDepositAndWithdrawalList) {
     await search(queryForm)
