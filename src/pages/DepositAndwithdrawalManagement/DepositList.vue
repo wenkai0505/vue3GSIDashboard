@@ -220,7 +220,14 @@
                 </q-td>
                 <q-td key="content" :props="props">
                   {{ props.row.bank_account }}
-                  <q-btn icon="content_copy" size="sm" color="primary" flat dense />
+                  <q-btn
+                    icon="content_copy"
+                    size="sm"
+                    color="primary"
+                    flat
+                    dense
+                    @click="copyToClipboard(props.row.bank_account)"
+                  />
                 </q-td>
               </q-tr>
             </template>
@@ -331,6 +338,7 @@
 
   import { getMemberDetail, getMemberTagList } from "@/api/member"
   import memberTagOption from "@/components/forms/memberTagOption.vue"
+  import { copyToClipboard } from "@/hook/useCopyToClipboard"
 
   const { t } = useI18n()
   const $q = useQuasar()

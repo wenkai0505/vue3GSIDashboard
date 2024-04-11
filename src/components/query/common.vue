@@ -32,12 +32,7 @@
               </div>
               <!-- 日期類型(申請日期/核准日期) -->
               <div v-else-if="config === 'useDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
-                <q-option-group
-                  v-model="queryForm.dateType"
-                  :options="dropdownData.dateTypeList"
-                  color="primary"
-                  inline
-                />
+                <q-option-group v-model="queryForm.dateType" :options="dateTypeList" color="primary" inline />
               </div>
               <div v-else-if="resetFields.includes(config)" :key="config" :class="initialEveryColumnClass">
                 <queryInput
@@ -108,7 +103,7 @@
   import { storeToRefs } from "pinia"
   import { useQuasar } from "quasar"
   import { equals } from "ramda"
-  import { PropType, defineProps, nextTick, onMounted, onUnmounted, reactive, ref, watchEffect } from "vue"
+  import { PropType, defineProps, nextTick, onMounted, onUnmounted, reactive, ref, watchEffect, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
   import GameCode from "@/components/query/selects/gameCode.vue"
@@ -476,43 +471,27 @@
       }
     }
 
-    if (props.configs.useDateType) {
-      await store.getDateType()
-      store.dateType.forEach((status) => {
-        dropdownData.dateTypeList.push({
-          label: t((CONSTANTS.DATE_TYPE.I18nKeys as any)[status] || "common.unknow"),
-          value: status
-        })
-      })
-
-      if (route.query.dateType) queryForm.dateType = Number(route.query.dateType)
-      else queryForm.dateType = dropdownData.dateTypeList[0].value
-
-      // (queryForm.dateType as any).push(dropdownData.dateTypeList[0].value)
-      // if (Array.isArray(dateType)) {
-      //   dateType.forEach((queryItem) => {
-      //     if (dropdownData.dateTypeList.find((dateTypeItem) => dateTypeItem.value === parseInt(queryItem as any))) {
-      //       queryForm.dateType.push(parseInt(queryItem as any))
-      //     }
-      //   })
-      // } else if (
-      //   typeof dateType === "string" &&
-      //   dropdownData.dateTypeList.find((dateTypeItem) => dateTypeItem.value === parseInt(dateType))
-      // ) {
-      //   queryForm.dateType.push(parseInt(dateType))
-      // } else {
-      //   // 必填，初始時預設帶入第一個
-      //   queryForm.dateType.push(dropdownData.dateTypeList[0].value)
-      // }
-    }
-
     if (props.configs.submitOnLoaded) {
       nextTick(() => {
         handleSubmit()
       })
     }
   })
+  // 日期類型(申請日期/核准日期)
+  const dateTypeList = computed(() => {
+    if (!props.configs.useDateType) {
+      return []
+    }
 
+    const list: IDropdownItem<CONSTANTS.DATE_TYPE.Enums>[] = []
+    store.dateType.forEach((status) => {
+      list.push({
+        label: t((CONSTANTS.DATE_TYPE.I18nKeys as any)[status] || "common.unknow"),
+        value: status
+      })
+    })
+    return list
+  })
   onUnmounted(() => {
     eventbus.off("toggleVisibles")
   })
