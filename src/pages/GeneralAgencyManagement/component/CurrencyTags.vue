@@ -1,5 +1,5 @@
 <template>
-  <q-card-section v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus" class="q-pb-xs">
+  <q-card-section class="q-pb-xs">
     <!-- 可開幣別 -->
     <SelectAllOptionGroup
       :parent-value="form.currency"
@@ -15,12 +15,14 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed } from "vue"
-  import { usePromotionStore } from "@/stores/promotionStore"
-  import { storeToRefs } from "pinia"
-  import { EVENT_TYPE } from "@/utils/constants"
-  import type { CurrencyAmount } from "@/api/response.type"
+  import { computed, onMounted, reactive, ref } from "vue"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
+  import { getCurrencyList } from "@/api/common"
+
+  interface newItemType {
+    label?: string
+    value?: number
+  }
 
   const props = defineProps({
     itemButtonStyle: {
@@ -40,20 +42,38 @@
     }
   })
 
-  const store = usePromotionStore()
-  const { promotionItem: form } = storeToRefs(store)
+  const form = ref({
+    currency: [] as number[]
+  })
 
-  type currencyKeys = keyof CurrencyAmount<undefined>
-  const currencyList: currencyKeys[] = ["PHP", "KVND", "SGD", "MYR", "CNY", "THB", "USD", "KRW", "HKD", "IDR"]
+  onMounted(() => {
+    getCurrency()
+  })
+  const currencyList = reactive<newItemType[]>([])
+  const getCurrency = async () => {
+    const { data } = await getCurrencyList()
+
+    if (!data || !Object.keys(data).length) {
+      currencyList.length = 0
+      return
+    }
+    for (const [currency, value] of Object.entries(data)) {
+      const newItem = {
+        label: currency,
+        value: value
+      } as newItemType
+      currencyList.push(newItem)
+    }
+  }
   const currencyTags = computed(() =>
     currencyList.map((e) => {
-      const label = e
-      const value = e
+      const label = e.label
+      const value = e.value
       return { label, value }
     })
   )
 
-  const handelCurrencyTags = (value: string[]) => {
+  const handelCurrencyTags = (value: number[]) => {
     form.value.currency = value
   }
 </script>

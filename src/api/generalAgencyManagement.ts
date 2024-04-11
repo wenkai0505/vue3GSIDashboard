@@ -25,7 +25,7 @@ export const getSingleGeneralAgencyManagement = async (params: Request.GetSingle
   })
 }
 
-export const UpdateSingleGeneralAgencyManagement = (params: Request.GetSingleGeneralAgencyManagement) => {
+export const UpdateSingleGeneralAgencyManagement = (params: Request.UpdateSingleGeneralAgencyManagement) => {
   const payload = {
     password: params.password,
     confirm_password: params.confirm_password,
@@ -40,6 +40,7 @@ export const UpdateSingleGeneralAgencyManagement = (params: Request.GetSingleGen
     currency_list: params.currency,
     product_code_list: params.product
   }
+  console.log(params, "params")
 
   return put<Response.GetSingleGeneralAgencyManagementItem>("/master/" + params.id, payload, {
     name: "UpdateSingleGeneralAgencyManagement"

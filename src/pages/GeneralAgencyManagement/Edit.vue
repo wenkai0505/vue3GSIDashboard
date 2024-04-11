@@ -188,11 +188,17 @@
   import { useSearch } from "@/hook/useSearch"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import { getSingleGeneralAgencyManagement, UpdateSingleGeneralAgencyManagement } from "@/api/generalAgencyManagement"
-  import type { GetSingleGeneralAgencyManagement } from "@/api/request.type"
   import type { GetSingleGeneralAgencyManagementItem } from "@/api/response.type"
+  import { getCurrencyList } from "@/api/common"
+
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
+
+  interface newItemType {
+    label?: string
+    value?: number
+  }
 
   const form = reactive<GetSingleGeneralAgencyManagementItem>({
     id: 0,
@@ -212,22 +218,27 @@
     product: []
   })
 
-  const currencyValues: { [key: string]: number } = {
-    PHP: 1,
-    KVND: 2,
-    SGD: 3,
-    MYR: 4,
-    CNY: 5,
-    THB: 6,
-    USD: 7,
-    KRW: 8,
-    HKD: 9,
-    IDR: 10
+  const currencyList = reactive<newItemType[]>([])
+  const productTag = reactive<newItemType[]>([])
+  const getCurrency = async () => {
+    const { data } = await getCurrencyList()
+
+    if (!data || !Object.keys(data).length) {
+      currencyList.length = 0
+      return
+    }
+    for (const [currency, value] of Object.entries(data)) {
+      const newItem = {
+        label: currency,
+        value: value
+      } as newItemType
+      currencyList.push(newItem)
+    }
   }
   const currencyTags = computed(() =>
-    Object.keys(currencyValues).map((key) => {
-      const label = key
-      const value = currencyValues[key]
+    currencyList.map((e) => {
+      const label = e.label
+      const value = e.value
       return { label, value }
     })
   )
@@ -244,6 +255,38 @@
   const { search, spinShow, isSuccess, tableData } = useSearch(getSingleGeneralAgencyManagement)
 
   onMounted(() => {
+    // 幣別
+    getCurrency()
+    //假資料
+    const data = [
+      {
+        label: "WOW Gaming",
+        value: 1
+      },
+      {
+        label: "CQ9",
+        value: 2
+      },
+      {
+        label: "PG",
+        value: 3
+      },
+      {
+        label: "TP",
+        value: 4
+      },
+      {
+        label: "BNG",
+        value: 5
+      }
+    ]
+    data.forEach((item) => {
+      productTag.push({
+        label: item.label,
+        value: item.value
+      })
+    })
+    console.log(productTag)
     const id = route.params.id as string
 
     Promise.all([search({ id: parseInt(id) })])

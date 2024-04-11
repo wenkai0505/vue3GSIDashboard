@@ -487,6 +487,24 @@ export type GetSingleGeneralAgencyManagement = BaseRequest & {
   product?: string[]
 }
 
+export type UpdateSingleGeneralAgencyManagement = BaseRequest & {
+  id?: string
+  account_frozen?: boolean
+  binding?: boolean
+  confirm_password?: string
+  contact_person?: string
+  currency?: string[]
+  product?: string[]
+  email?: string
+  phone?: string
+  enable_or_disable?: boolean
+  master_agent_name?: string
+  master_agent_account?: string
+  master_agent_ID?: string
+  password?: string
+  remark?: string
+}
+
 export type GetAgencyOperationsManagementList = BaseRequest & {
   id: number
   master_agent_name: string
