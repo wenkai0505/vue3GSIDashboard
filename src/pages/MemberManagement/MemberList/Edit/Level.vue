@@ -585,9 +585,9 @@
       //const list = await getPaymentTypeList()
       //假資料
       const list = {
-        "1": "銀行轉帳",
-        "2": "電子錢包",
-        "3": "第三方支付"
+        "1": t("table_header.money_transfer"),
+        "2": t("table_header.electronic_wallet"),
+        "3": t("table_header.third_party_payment")
       }
       return list
     } catch (error) {
@@ -602,7 +602,7 @@
       const detail = [
         {
           id: 1,
-          name: "農民銀行",
+          name: t("bank_card.farmers"),
           type: 1,
           display: true,
           deposit: true,
@@ -612,7 +612,7 @@
         },
         {
           id: 2,
-          name: "匯豐銀行",
+          name: t("bank_card.hsbc"),
           type: 1,
           display: true,
           deposit: true,
@@ -622,7 +622,7 @@
         },
         {
           id: 3,
-          name: "GC錢包",
+          name: t("electronic_wallet.gc"),
           type: 2,
           display: true,
           deposit: true,
@@ -632,7 +632,7 @@
         },
         {
           id: 4,
-          name: "GO PAY",
+          name: t("electronic_wallet.go"),
           type: 3,
           display: true,
           deposit: true,

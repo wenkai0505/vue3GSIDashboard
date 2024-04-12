@@ -45,7 +45,7 @@
                   style="width: 50%"
                 />
                 <div class="d-flex">
-                  <label>每周</label>
+                  <label>{{ $t("common.every_week") }}</label>
                   <q-select v-model="selectedTimeSlot" :options="timeSlots" dense outlined />
                 </div>
               </div>
@@ -58,12 +58,11 @@
                   style="width: 50%"
                 />
                 <div class="d-flex">
-                  <label>每月</label>
+                  <label>{{ $t("common.every_month") }}</label>
                   <q-select v-model="selectedMonth" :options="months" dense outlined />
-                  <label>日</label>
+                  <label>{{ $t("common.day") }}</label>
                 </div>
               </div>
-
               <div>
                 <q-radio
                   v-model="serviceTime"
@@ -72,9 +71,9 @@
                   style="width: 50%"
                 />
                 <div class="d-flex">
-                  <label>每01，04，07，10月</label>
+                  <label>{{ $t("common.every_season_tip") }}</label>
                   <q-select v-model="selectedSeason" :options="seasons" dense outlined />
-                  <label>日</label>
+                  <label>{{ $t("common.day") }}</label>
                 </div>
               </div>
               <div>
@@ -85,9 +84,9 @@
                   style="width: 50%"
                 />
                 <div class="d-flex">
-                  <label>每01，07月</label>
+                  <label>{{ $t("common.every_half_tip") }}</label>
                   <q-select v-model="selectedHalfYear" :options="halfYears" dense outlined />
-                  <label>日</label>
+                  <label>{{ $t("common.day") }}</label>
                 </div>
               </div>
             </div>
