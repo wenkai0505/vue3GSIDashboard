@@ -6,33 +6,59 @@
   <q-card class="q-pa-md no-shadow bg-transparent addWrapper">
     <q-card-section class="add-container">
       <StepperComp
-        v-if="store.promotionItem.type === EVENT_TYPE.Enums.DepositBonus"
-        :step-labels-i18n-key="stepLabelsI18nKeyDepositBonus"
-        :step-tips-i18n-key="stepTipsI18nKeyDepositBonus"
+        v-if="promotionItem.type === EVENT_TYPE.Enums.DepositBonus"
+        :step-labels-i18n-key="stepLabels"
+        :step-tips-i18n-key="stepTips"
       >
         <template #step1>
-          <Step1Comp />
+          <StepEventInfo />
         </template>
-        <template v-slot="step2">
-          <Step2Comp />
+        <template #step2>
+          <StepTags />
         </template>
         <template #step3>
-          <Step3Comp />
+          <StepCurrency />
         </template>
         <template #step4>
-          <Step4Comp />
+          <StepPromotionAmount />
         </template>
         <template #step5>
           <DoneComp :success-func="SuccessFunc" :show-prev="false" />
         </template>
       </StepperComp>
+
       <StepperComp
-        v-else
-        :step-labels-i18n-key="stepLabelsI18nKeyCustomizeBonus"
-        :step-tips-i18n-key="stepTipsI18nKeyCustomizeBonus"
+        v-if="promotionItem.type === EVENT_TYPE.Enums.BetBonus"
+        :step-labels-i18n-key="stepLabels"
+        :step-tips-i18n-key="stepTips"
       >
         <template #step1>
-          <Step1Comp />
+          <StepEventInfo />
+        </template>
+        <template #step2>
+          <StepTags />
+        </template>
+        <template #step3>
+          <StepCurrency />
+        </template>
+        <template #step4>
+          <StepPromotionAmount />
+        </template>
+        <template #step5>
+          <DoneComp :success-func="SuccessFunc" :show-prev="false" />
+        </template>
+      </StepperComp>
+
+      <StepperComp
+        v-if="
+          promotionItem.type === EVENT_TYPE.Enums.RegisterBonus ||
+          promotionItem.type === EVENT_TYPE.Enums.CustomizeBonus
+        "
+        :step-labels-i18n-key="stepLabels"
+        :step-tips-i18n-key="stepTips"
+      >
+        <template #step1>
+          <StepEventInfo />
         </template>
         <template #step2>
           <DoneComp :success-func="SuccessFunc" :show-prev="false" />
@@ -43,39 +69,69 @@
 </template>
 
 <script lang="ts" setup>
+  import { computed } from "vue"
   import { useRouter } from "vue-router"
   import { usePromotionStore } from "@/stores/promotionStore"
   import { EVENT_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
   import StepperComp from "@/components/stepper/Index.vue"
-  import Step1Comp from "./Step1.vue"
-  import Step2Comp from "./Step2.vue"
-  import Step3Comp from "./Step3.vue"
-  import Step4Comp from "./Step4.vue"
+  import StepEventInfo from "./StepEventInfo.vue"
+  import StepTags from "./StepTags.vue"
+  import StepCurrency from "./StepCurrency.vue"
+  import StepPromotionAmount from "./StepPromotionAmount.vue"
   import DoneComp from "@/components/stepper/Done.vue"
 
   const router = useRouter()
-  const store = usePromotionStore()
+  const promotionStore = usePromotionStore()
+  const { promotionItem } = promotionStore
 
-  // computed 區分event type
-  // 步驟標頭
-  const stepLabelsI18nKeyDepositBonus = [
-    "step_label.add_promotion",
-    "step_label.block_tag_member_level",
-    "step_label.currency_deposit_method",
-    "step_label.amount_setting",
-    "step_label.finish"
-  ]
-  const stepLabelsI18nKeyCustomizeBonus = ["step_label.add_promotion", "step_label.finish"]
-  // 步驟概述
-  const stepTipsI18nKeyDepositBonus = [
-    "step_tip.set_promotion_info",
-    "step_tip.set_block_tag_member_level",
-    "step_tip.set_currency_deposit_method",
-    "step_tip.set_amount_setting",
-    "step_tip.added_successfully"
-  ]
-  const stepTipsI18nKeyCustomizeBonus = ["step_tip.set_promotion_info", "step_tip.added_successfully"]
+  const stepLabels = computed(() => {
+    if (promotionItem.type === EVENT_TYPE.Enums.DepositBonus) {
+      return [
+        "step_label.add_promotion",
+        "step_label.block_tag_member_level",
+        "step_label.currency_deposit_method",
+        "step_label.amount_setting",
+        "step_label.finish"
+      ]
+    }
+
+    if (promotionItem.type === EVENT_TYPE.Enums.BetBonus) {
+      return [
+        "step_label.add_promotion",
+        "step_label.block_tag_member_level",
+        "step_label.currency_deposit_method",
+        "step_label.amount_setting",
+        "step_label.finish"
+      ]
+    }
+
+    return ["step_label.add_promotion", "step_label.finish"]
+  })
+
+  const stepTips = computed(() => {
+    if (promotionItem.type === EVENT_TYPE.Enums.DepositBonus) {
+      return [
+        "step_tip.set_promotion_info",
+        "step_tip.set_block_tag_member_level",
+        "step_tip.set_currency_deposit_method",
+        "step_tip.set_amount_setting",
+        "step_tip.added_successfully"
+      ]
+    }
+
+    if (promotionItem.type === EVENT_TYPE.Enums.BetBonus) {
+      return [
+        "step_tip.set_promotion_info",
+        "step_tip.set_block_tag_member_level",
+        "step_tip.set_currency_deposit_method",
+        "step_tip.set_amount_setting",
+        "step_tip.added_successfully"
+      ]
+    }
+
+    return ["step_tip.set_promotion_info", "step_tip.added_successfully"]
+  })
 
   function SuccessFunc() {
     router.push({

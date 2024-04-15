@@ -1,10 +1,10 @@
 import {
-  DISTRIBUTION_STATUS,
   EVENT_TYPE,
   CATEGORY_TYPE,
   PROMO_TIME,
   LANGUAGE_TYPE,
-  PROMOTION_REWARD_TYPE
+  PROMOTION_REWARD_TYPE,
+  SETTLEMENT_CYCLE
 } from "@/utils/constants"
 import { defineStore } from "pinia"
 import type * as Request from "@/api/request.type"
@@ -68,7 +68,9 @@ export const usePromotionStore = defineStore("promotionStore", {
         block_label_ids: [],
         member_levels: [],
         reward: [],
-        rewardType: PROMOTION_REWARD_TYPE.Enums.FixedAmount
+        rewardType: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
+        settlement_type: SETTLEMENT_CYCLE.Enums.Daily,
+        settlement_week: 1
       }
     }
   },

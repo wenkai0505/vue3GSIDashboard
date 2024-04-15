@@ -8,7 +8,8 @@ import {
   PROMO_TIME,
   CATEGORY_TYPE,
   PROMOTION_REWARD_TYPE,
-  DISTRIBUTION_STATUS
+  DISTRIBUTION_STATUS,
+  SETTLEMENT_CYCLE
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -748,6 +749,8 @@ export type AddPromotionItem = {
   member_levels: number[]
   reward: PromotionRewardItem[]
   rewardType?: PROMOTION_REWARD_TYPE.Enums
+  settlement_type?: SETTLEMENT_CYCLE.Enums
+  settlement_week?: number
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {
