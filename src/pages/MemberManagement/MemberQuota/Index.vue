@@ -1,13 +1,8 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template #mainContent>
-        <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="file_upload" />
-          </q-btn>
-
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+      <template v-slot:mainContent>
+        <div class="row q-mb-md justify-end">
           <q-btn outline color="amber-9" class="q-ml-md" @click="onAdd('deposit')">
             {{ $t("btn.manual_deposit") }}
             <q-icon class="q-ml-xs" size="xs" name="savings" />
@@ -439,14 +434,16 @@
     getMemberDetail,
     getMemberTagList,
     getPromotionList,
-    getPromotionDetail
+    getPromotionDetail,
+    getQuotaExport
   } from "@/api/member"
 
   //import { getPromotionList } from "@/api/promotion"
-  import type { GetMemberQuota } from "@/api/request.type"
+  import type { GetMemberQuota, MemberQuotaList } from "@/api/request.type"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import DialogComp from "@/components/dialogs/index.vue"
   import type { MemberQuotaItem, EditQuota, I18nTab } from "@/api/response.type"
+
   import { format } from "date-fns"
   import { useLanguageStore } from "src/stores/languageStore"
 
@@ -465,6 +462,7 @@
     useQuotaModifyReason: true,
     useOrderNumber: true,
     useDatePicker: true,
+    useExport: true,
     customDateTimeLabelI18nKey: "query_params.modify_time"
   })
 
@@ -1017,16 +1015,20 @@
     Object.assign(memberTag, res.data.list)
   }
 
-  function onExport() {
-    console.log("export")
-  }
-
-  function onDeposit() {
-    console.log("deposit")
-  }
-
-  function onWithdraw() {
-    console.log("withdraw")
+  // 匯出
+  const onExport = async (params: MemberQuotaList) => {
+    try {
+      const response = await getQuotaExport(params)
+      const url = window.URL.createObjectURL(response as any)
+      const link = document.createElement("a")
+      link.href = url
+      link.download = "export_Quota_Export.xlsx"
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } catch (error) {
+      console.error(error)
+    }
   }
 </script>
 <style lang="scss" scoped>

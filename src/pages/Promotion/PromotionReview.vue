@@ -2,6 +2,12 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onDistributeAll">
+            {{ $t("btn.distribute_all") }}
+          </q-btn>
+        </div>
+        *
         <q-table
           square
           hide-pagination
@@ -97,7 +103,12 @@
   import { useDialog } from "@/hook/useDialog"
   import { usePromotionStore } from "@/stores/promotionStore"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getPromotionReviewList, rejectPromotionReviewItem, passPromotionReviewItem } from "@/api/promotion"
+  import {
+    getPromotionReviewList,
+    rejectPromotionReviewItem,
+    passPromotionReviewItem,
+    passPromotionReviewItemAll
+  } from "@/api/promotion"
   import type { GetPromotionList } from "@/api/request.type"
   import type { generalPromotionListItem } from "@/api/response.type"
   import { EVENT_TYPE, REWARD_TYPE, DISTRIBUTION_STATUS, AUTO_PAYOUT_REASON } from "@/utils/constants"
@@ -303,6 +314,38 @@
     })
     closeRejectDialog()
     closeRejectLoading()
+  }
+  interface DataItem {
+    id: number
+    status: number
+    block_label_count: number
+    block_label: any[]
+  }
+  async function onDistributeAll() {
+    const filteredData = tableData.value.filter((item: DataItem) => item.block_label_count === 0 && item.status === 0)
+    const ids = filteredData.map((item: DataItem) => item.id)
+
+    const sendData = {
+      ids: ids
+    }
+    /*待API完成
+    const { code, msg } = await passPromotionReviewItemAll(sendData)
+    if (code !== 0) {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+    onSubmit(catchQueryForm)*/
+    $q.notify({
+      type: "positive",
+      message: t("message.distribute_success"),
+      position: "top",
+      timeout: 1000
+    })
   }
 </script>
 

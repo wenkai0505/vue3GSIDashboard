@@ -129,6 +129,17 @@ export type GetMemberQuota = BaseRequest & {
   currency?: string
   order_number?: string
 }
+export type MemberQuotaList = {
+  memberAccount?: string
+  quotaType?: number
+  quotaModifyReason?: number
+  currency?: string
+  orderNumber?: string
+  start?: string
+  end?: string
+  offset: number
+  size: number
+}
 
 export type GetMemberTagList = BaseRequest & {
   id?: number
