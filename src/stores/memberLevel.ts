@@ -1,8 +1,7 @@
 import { defineStore } from "pinia"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { useCommon } from "@/hook/useCommon"
-import { CURRENCY_TYPE } from "@/utils/constants"
+import { useQueryStore } from "@/stores/queryStore"
 
 export const useMemberLevelStore = defineStore("memberLevelStore", {
   state: () => {
@@ -34,34 +33,37 @@ export const useMemberLevelStore = defineStore("memberLevelStore", {
         withdraw_method: {}
       }
     },
-    async initCurrencyValue(currencies: CURRENCY_TYPE.Enums[]) {
-      currencies.forEach((e) => {
-        if (!this.memberLevelItem.promotion_valid_bet[e]) {
-          this.memberLevelItem.promotion_valid_bet[e] = "0"
+    async initCurrencyValue() {
+      const queryStore = useQueryStore()
+      await queryStore.getCurrencyList()
+      queryStore.currencyList.forEach((e) => {
+        const key = e.label
+        if (!this.memberLevelItem.promotion_valid_bet[key]) {
+          this.memberLevelItem.promotion_valid_bet[key] = "0"
         }
-        if (!this.memberLevelItem.promotion_bonus[e]) {
-          this.memberLevelItem.promotion_bonus[e] = "0"
+        if (!this.memberLevelItem.promotion_bonus[key]) {
+          this.memberLevelItem.promotion_bonus[key] = "0"
         }
-        if (!this.memberLevelItem.promotion_birthday_bonus[e]) {
-          this.memberLevelItem.promotion_birthday_bonus[e] = "0"
+        if (!this.memberLevelItem.promotion_birthday_bonus[key]) {
+          this.memberLevelItem.promotion_birthday_bonus[key] = "0"
         }
-        if (!this.memberLevelItem.promotion_deposit[e]) {
-          this.memberLevelItem.promotion_deposit[e] = "0"
+        if (!this.memberLevelItem.promotion_deposit[key]) {
+          this.memberLevelItem.promotion_deposit[key] = "0"
         }
-        if (!this.memberLevelItem.total_withdraw_limit[e]) {
-          this.memberLevelItem.total_withdraw_limit[e] = "0"
+        if (!this.memberLevelItem.total_withdraw_limit[key]) {
+          this.memberLevelItem.total_withdraw_limit[key] = "0"
         }
-        if (!this.memberLevelItem.withdraw_count[e]) {
-          this.memberLevelItem.withdraw_count[e] = "0"
+        if (!this.memberLevelItem.withdraw_count[key]) {
+          this.memberLevelItem.withdraw_count[key] = "0"
         }
-        if (!this.memberLevelItem.deposit_method[e]) {
-          this.memberLevelItem.deposit_method[e] = "0"
+        if (!this.memberLevelItem.deposit_method[key]) {
+          this.memberLevelItem.deposit_method[key] = "0"
         }
-        if (!this.memberLevelItem.withdraw_method[e]) {
-          this.memberLevelItem.withdraw_method[e] = "0"
+        if (!this.memberLevelItem.withdraw_method[key]) {
+          this.memberLevelItem.withdraw_method[key] = "0"
         }
-        if (!this.memberLevelItem.single_withdraw_limit[e]) {
-          this.memberLevelItem.single_withdraw_limit[e] = {
+        if (!this.memberLevelItem.single_withdraw_limit[key]) {
+          this.memberLevelItem.single_withdraw_limit[key] = {
             min: "0",
             max: "0"
           }
