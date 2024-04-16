@@ -245,7 +245,9 @@ export default {
     "add_ip_whitelist": "Add IP Whitelist",
     "please_enter_ip": "Please Enter IP",
     "is_open": "Turn On",
-    "is_close": "Closure"
+    "is_close": "Closure",
+    "threshold": "Threshold",
+    "bonus": "Bonus"
   },
   "pagination": {
     "page": "Page",
@@ -1111,7 +1113,8 @@ export default {
     "add_payment_logo_tip": "*Picture size 200*80 px file size within 10MB",
     "send_time": "Send Time",
     "specify_announcement_object": "Specify Announcement Object",
-    "drawing_bank": "Drawing Bank"
+    "drawing_bank": "Drawing Bank",
+    "betting_thresholds_and_bonuses": "Effective betting thresholds and bonuses"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

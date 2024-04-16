@@ -245,7 +245,9 @@ export default {
     "add_ip_whitelist": "新增IP白名单",
     "please_enter_ip": "请输入IP",
     "is_open": "开启",
-    "is_close": "关闭"
+    "is_close": "关闭",
+    "threshold": "门槛",
+    "bonus": "奖金"
   },
   "pagination": {
     "page": "页",
@@ -1111,7 +1113,8 @@ export default {
     "add_payment_logo_tip": "*图片尺寸200*80 px 档案大小10MB以内",
     "send_time": "发送时间",
     "specify_announcement_object": "指定公告对象",
-    "drawing_bank": "出款银行"
+    "drawing_bank": "出款银行",
+    "betting_thresholds_and_bonuses": "有效投注门槛及奖金"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

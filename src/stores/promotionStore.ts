@@ -72,7 +72,8 @@ export const usePromotionStore = defineStore("promotionStore", {
         settlement_type: SETTLEMENT_CYCLE.Enums.Daily,
         settlement_week: 1,
         game_type: [],
-        product_code: []
+        product_code: [],
+        levelData: []
       }
     }
   },
