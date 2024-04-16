@@ -57,7 +57,7 @@ export default {
     "select_date": "選擇日期",
     "yesterday": "昨天",
     "today": "今天",
-    "num_day": "{num}天",
+    "num_day": "{num} 天",
     "these_two_days": "這兩日",
     "these_three_days": "這三日",
     "this_week": "本周",
@@ -200,6 +200,10 @@ export default {
     "please_enter_email": "請輸入Email",
     "please_enter_agent_name": "請輸入代理名稱",
     "copy_right": "版權所有",
+    "sure_to_distribute_all_event": "確認全部派發？",
+    "this_offer_blocked_tip1": "此筆優惠因",
+    "this_offer_blocked_tip2": "阻擋派發，請問是否仍要派發",
+    "sure_to_distribute_all_tip": "有阻擋標籤的會員不會派發",
     "sure_to_distribute_event": "請問確認派發此活動獎勵？",
     "distributed_cannot_cancel": "＊派發後無法取消",
     "suto_to_reject_event": "請問確認拒絕派發此活動獎勵？",
@@ -1009,6 +1013,7 @@ export default {
   "event_type": {
     "deposit_bonus": "存款優惠",
     "register_bonus": "註冊獎金",
+    "bet_bonus": "投注優惠",
     "customize_bonus": "自訂優惠",
     "rescue_bonus": "救援金"
   },

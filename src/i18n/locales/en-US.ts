@@ -200,6 +200,10 @@ export default {
     "please_enter_email": "Please enter your Email",
     "please_enter_agent_name": "Please enter agent name",
     "copy_right": "Copyright",
+    "sure_to_distribute_all_event": "Confirm all dispatch?",
+    "this_offer_blocked_tip1": "This offer is blocked from being distributed due to",
+    "this_offer_blocked_tip2": "Do you still want to distribute it?",
+    "sure_to_distribute_all_tip": "Members with blocking tags will not be distributed",
     "sure_to_distribute_event": "Could you please confirm the distribution of rewards for this event?",
     "distributed_cannot_cancel": "＊Cannot be canceled after distribution",
     "suto_to_reject_event": "Please confirm your refusal to distribute rewards for this event?",
@@ -1009,6 +1013,7 @@ export default {
   "event_type": {
     "deposit_bonus": "Deposit Bonus",
     "register_bonus": "Register Bonus",
+    "bet_bonus": "Betting Bonus",
     "customize_bonus": "Customize Bonus",
     "rescue_bonus": "Rescue Bonus"
   },

@@ -57,7 +57,7 @@ export default {
     "select_date": "选择日期",
     "yesterday": "昨天",
     "today": "今天",
-    "num_day": "{num}天",
+    "num_day": "{num} 天",
     "these_two_days": "这两日",
     "these_three_days": "这三日",
     "this_week": "本周",
@@ -200,6 +200,10 @@ export default {
     "please_enter_email": "请输入Email",
     "please_enter_agent_name": "请输入代理名称",
     "copy_right": "版权所有",
+    "sure_to_distribute_all_event": "确认全部派发？",
+    "this_offer_blocked_tip1": "此笔优惠因",
+    "this_offer_blocked_tip2": "阻挡派发，请问是否仍要派发",
+    "sure_to_distribute_all_tip": "有阻挡标签的会员不会派发",
     "sure_to_distribute_event": "请问确认派发此活动奖励？",
     "distributed_cannot_cancel": "＊派发后无法取消",
     "suto_to_reject_event": "请问确认拒绝派发此活动奖励？",
@@ -1009,6 +1013,7 @@ export default {
   "event_type": {
     "deposit_bonus": "存款优惠",
     "register_bonus": "注册奖金",
+    "bet_bonus": "投注优惠",
     "customize_bonus": "自订优惠",
     "rescue_bonus": "救援金"
   },
