@@ -102,7 +102,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useCurrency: true,
-    usePaymentType: true,
+    useFundMethod: true,
     useSaveStatus: true,
     useDepositNumber: true,
     useMemberAccount: true,
@@ -115,7 +115,6 @@
   const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetDepositReportList) {
-    console.log(tableTotal)
     await search(queryForm)
   }
 
@@ -179,8 +178,8 @@
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      subTotalColumn: "amount",
-      totalColumn: "amount"
+      subTotalColumn: "deduction_fee",
+      totalColumn: "deduction_fee"
     },
     {
       name: "promotion_amount",
@@ -189,8 +188,8 @@
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      subTotalColumn: "deduction_fee",
-      totalColumn: "deduction_fee"
+      subTotalColumn: "promotion_amount",
+      totalColumn: "promotion_amount"
     },
     {
       name: "audit_amount",
@@ -199,8 +198,8 @@
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      subTotalColumn: "promotion_amount",
-      totalColumn: "promotion_amount"
+      subTotalColumn: "audit_amount",
+      totalColumn: "audit_amount"
     },
     {
       name: "actual_amount",
@@ -209,8 +208,8 @@
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      subTotalColumn: "audit_amount",
-      totalColumn: "audit_amount"
+      subTotalColumn: "actual_amount",
+      totalColumn: "actual_amount"
     },
     {
       name: "status",
