@@ -749,8 +749,10 @@ export type AddPromotionItem = {
   member_levels: number[]
   reward: PromotionRewardItem[]
   rewardType?: PROMOTION_REWARD_TYPE.Enums
-  settlement_type?: SETTLEMENT_CYCLE.Enums
-  settlement_week?: number
+  settlement_type: SETTLEMENT_CYCLE.Enums
+  settlement_week: number
+  game_type: number[]
+  product_code: number[]
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {

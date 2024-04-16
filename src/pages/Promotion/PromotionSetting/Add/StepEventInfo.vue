@@ -54,8 +54,6 @@
     return true
   }
   async function onSubmit() {
-    console.log("form.value", form.value)
-    return
     // 檢查欄位規則，不符合則return掉
     if (!canSendApi()) {
       return

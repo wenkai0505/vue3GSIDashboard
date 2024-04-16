@@ -38,6 +38,7 @@
         <template #step2>
           <StepTags />
         </template>
+        <!-- TODO: 有效投注門檻及獎金、產品設定-->
         <template #step3>
           <StepCurrency />
         </template>
@@ -95,7 +96,7 @@
         "step_label.finish"
       ]
     }
-
+    // TODO: 找pm確認label title
     if (promotionItem.type === EVENT_TYPE.Enums.BetBonus) {
       return [
         "step_label.add_promotion",
@@ -119,7 +120,7 @@
         "step_tip.added_successfully"
       ]
     }
-
+    // TODO: 找pm確認label tip
     if (promotionItem.type === EVENT_TYPE.Enums.BetBonus) {
       return [
         "step_tip.set_promotion_info",
