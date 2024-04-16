@@ -220,7 +220,14 @@
                 </q-td>
                 <q-td key="content" :props="props">
                   {{ props.row.bank_account }}
-                  <q-btn icon="content_copy" size="sm" color="primary" flat dense />
+                  <q-btn
+                    icon="content_copy"
+                    size="sm"
+                    color="primary"
+                    flat
+                    dense
+                    @click="copyToClipboard(props.row.bank_account)"
+                  />
                 </q-td>
               </q-tr>
             </template>
@@ -357,7 +364,7 @@
   //假資料
   let { search, tableData, totalSize } = useSearch(getWithdrawsitListFake)
 
-  const { genTimeFormat, moneyFormat } = useCommon()
+  const { genTimeFormat, moneyFormat, copyToClipboard } = useCommon()
 
   async function onSubmit(queryForm: GetDepositAndWithdrawalList) {
     await search(queryForm)

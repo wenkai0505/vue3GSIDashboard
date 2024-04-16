@@ -60,11 +60,11 @@
               <q-td key="event_amount" :props="props">
                 {{ props.row.event_amount || "-" }}
               </q-td>
-              <q-td key="detail" :props="props">
+              <!-- <q-td key="detail" :props="props">
                 <q-btn color="primary" @click="handleDetails()">
                   <span>{{ $t("common.detail") }}</span>
                 </q-btn>
-              </q-td>
+              </q-td> -->
             </q-tr>
           </template>
 
@@ -224,14 +224,14 @@
       field: "event_amount",
       sortable: false,
       align: "center"
-    },
-    {
-      name: "detail",
-      label: t("table_header.detail"),
-      field: "detail",
-      sortable: false,
-      align: "center"
     }
+    // {
+    //   name: "detail",
+    //   label: t("table_header.detail"),
+    //   field: "detail",
+    //   sortable: false,
+    //   align: "center"
+    // }
   ])
 
   // TODO: 待確認如何實作點擊展示明細
