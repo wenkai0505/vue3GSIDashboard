@@ -117,107 +117,125 @@ export const getAgentCashReportAgentMemberDetail = async (params: Request.GetCas
   return await get<Response.GetAgentCashReportAgentMemberItem>(`/member/${params.memberId}/transaction/list`, {})
 }
 
+// export const getDepositReportList = async (params: Request.GetDepositReportList) => {
+// const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+
+// let fakeList: Response.GetDepositReportList = [
+//   {
+//     id: 10,
+//     deposit_number: "B2023082800001",
+//     agent_account: "a001",
+//     agent_name: "澳門銀河娛樂城",
+//     member_account: "Jack001",
+//     submit_date: "2024-03-26T07:35:34Z",
+//     currency: "USD",
+//     payment_gateway_name: "Bigpayz Internet Banking",
+//     payment_type: 1,
+//     amount: "300",
+//     deduction_fee: "3",
+//     promotion_amount: "300",
+//     audit_amount: "0",
+//     actual_amount: "594",
+//     status: 1,
+//     verified_date: "2024-04-01T07:21:52Z"
+//   },
+//   {
+//     id: 12,
+//     deposit_number: "B2023082800002",
+//     agent_account: "a001",
+//     agent_name: "澳門銀河娛樂城",
+//     member_account: "Jack001",
+//     submit_date: "2024-03-26T07:35:34Z",
+//     currency: "USD",
+//     payment_gateway_name: "Bigpayz Internet Banking",
+//     payment_type: 1,
+//     amount: "10000",
+//     deduction_fee: "100",
+//     promotion_amount: "5000",
+//     audit_amount: "0",
+//     actual_amount: "14900",
+//     status: 1,
+//     verified_date: "2024-04-01T07:21:52Z"
+//   },
+//   {
+//     id: 10,
+//     deposit_number: "B2023082800003",
+//     agent_account: "a001",
+//     agent_name: "澳門銀河娛樂城",
+//     member_account: "Jack001",
+//     submit_date: "2024-03-26T07:35:34Z",
+//     currency: "USD",
+//     payment_gateway_name: "Bigpayz Internet Banking",
+//     payment_type: 2,
+//     amount: "500",
+//     deduction_fee: "5",
+//     promotion_amount: "0",
+//     audit_amount: "0",
+//     actual_amount: "495",
+//     status: 2,
+//     verified_date: "2024-04-01T07:21:52Z"
+//   },
+//   {
+//     id: 10,
+//     deposit_number: "B2023082800004",
+//     agent_account: "a001",
+//     agent_name: "澳門銀河娛樂城",
+//     member_account: "Jack001",
+//     submit_date: "2024-03-26T07:35:34Z",
+//     currency: "USD",
+//     payment_gateway_name: "Bigpayz Internet Banking",
+//     payment_type: 3,
+//     amount: "1000",
+//     deduction_fee: "10",
+//     promotion_amount: "0",
+//     audit_amount: "0",
+//     actual_amount: "990",
+//     status: 3,
+//     verified_date: "2024-04-01T07:21:52Z"
+//   }
+// ]
+
+// const fakeRes: Response.BaseResponse<Response.GetDepositReportList> = {
+//   code: 0,
+//   msg: "",
+//   data: [],
+//   pagination: {
+//     size: size,
+//     offset: offset === 0 ? 1 : offset,
+//     total: 0
+//   },
+//   total: {
+//     total_deposit: total_deposit,
+//     total_withdrawal_amount: total_withdrawal_amount,
+//     total_entry_exit: total_entry_exit
+//   }
+// }
+
+// const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
+// const endCount = (fakeRes.pagination?.offset ?? 1) * size
+
+// fakeRes.pagination!.total = fakeList.length
+
+// fakeRes.data = fakeList.slice(startCount, endCount)
+// return await fakeRes
+// }
+
 export const getDepositReportList = async (params: Request.GetDepositReportList) => {
-  const { id, offset, size, total_deposit, total_withdrawal_amount, total_entry_exit } = params
+  const { genTimeFormat } = useCommon()
 
-  let fakeList: Response.GetDepositReportList = [
-    {
-      id: 10,
-      deposit_number: "B2023082800001",
-      agent_account: "a001",
-      agent_name: "澳門銀河娛樂城",
-      member_account: "Jack001",
-      submit_date: "2024-03-26T07:35:34Z",
-      currency: "USD",
-      payment_gateway_name: "Bigpayz Internet Banking",
-      payment_type: 1,
-      amount: "300",
-      deduction_fee: "3",
-      promotion_amount: "300",
-      audit_amount: "0",
-      actual_amount: "594",
-      status: 1,
-      verified_date: "2024-04-01T07:21:52Z"
-    },
-    {
-      id: 12,
-      deposit_number: "B2023082800002",
-      agent_account: "a001",
-      agent_name: "澳門銀河娛樂城",
-      member_account: "Jack001",
-      submit_date: "2024-03-26T07:35:34Z",
-      currency: "USD",
-      payment_gateway_name: "Bigpayz Internet Banking",
-      payment_type: 1,
-      amount: "10000",
-      deduction_fee: "100",
-      promotion_amount: "5000",
-      audit_amount: "0",
-      actual_amount: "14900",
-      status: 1,
-      verified_date: "2024-04-01T07:21:52Z"
-    },
-    {
-      id: 10,
-      deposit_number: "B2023082800003",
-      agent_account: "a001",
-      agent_name: "澳門銀河娛樂城",
-      member_account: "Jack001",
-      submit_date: "2024-03-26T07:35:34Z",
-      currency: "USD",
-      payment_gateway_name: "Bigpayz Internet Banking",
-      payment_type: 2,
-      amount: "500",
-      deduction_fee: "5",
-      promotion_amount: "0",
-      audit_amount: "0",
-      actual_amount: "495",
-      status: 2,
-      verified_date: "2024-04-01T07:21:52Z"
-    },
-    {
-      id: 10,
-      deposit_number: "B2023082800004",
-      agent_account: "a001",
-      agent_name: "澳門銀河娛樂城",
-      member_account: "Jack001",
-      submit_date: "2024-03-26T07:35:34Z",
-      currency: "USD",
-      payment_gateway_name: "Bigpayz Internet Banking",
-      payment_type: 3,
-      amount: "1000",
-      deduction_fee: "10",
-      promotion_amount: "0",
-      audit_amount: "0",
-      actual_amount: "990",
-      status: 3,
-      verified_date: "2024-04-01T07:21:52Z"
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetDepositReportList> = {
-    code: 0,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    },
-    total: {
-      total_deposit: total_deposit,
-      total_withdrawal_amount: total_withdrawal_amount,
-      total_entry_exit: total_entry_exit
-    }
+  const payload = {
+    id: params.depositNumber,
+    currency_id: params.currency,
+    member_account: params.memberAccount,
+    status: params.saveStatus,
+    date_type: params.dateType + 1,
+    start_date: genTimeFormat(params.start),
+    end_date: genTimeFormat(params.end)
   }
 
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return await get<Response.GetDepositReportList>("/deposit_entry/history/list", payload, {
+    name: "getDepositReportList"
+  })
 }
 
 export const getWithdrawalReportList = async (params: Request.GetWithdrawalReportList) => {

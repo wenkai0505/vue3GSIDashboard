@@ -220,10 +220,10 @@ export type GetCashReportDetail = BaseRequest & {
 
 export type GetDepositReportList = BaseRequest & {
   id: number
-  deposit_number: number
+  depositNumber: number
   agent_account: string
   agent_name: string
-  member_account: string
+  memberAccount: string
   date: string
   currency: number
   payment_provider: number
@@ -239,6 +239,17 @@ export type GetDepositReportList = BaseRequest & {
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
+  paymentType: string
+  saveStatus: string
+  dateType: number
+  start: number
+  end: number
+  total_amount: string
+  total_deduction_fee: string
+  total_discount: string
+  total_promotion_amount: string
+  total_audit_amount: string
+  total_actual_amount: string
 }
 
 export type GetWithdrawalReportList = BaseRequest & {
