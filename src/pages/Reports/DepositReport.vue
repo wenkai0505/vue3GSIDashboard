@@ -70,7 +70,12 @@
           </template>
 
           <template #bottom-row="props">
-            <table-total-comp :columns="props.cols" :table-data="tableData" :totalData="tableTotal" />
+            <table-total-comp
+              :columns="props.cols"
+              :table-data="tableData"
+              :total-data="tableTotal"
+              :sub-total-data="tableSubTotal"
+            />
           </template>
         </q-table>
       </template>
@@ -162,35 +167,50 @@
       label: t("table_header.deposit_currency"),
       field: "amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "amount",
+      totalColumn: "amount"
     },
     {
       name: "deduction_fee",
       label: t("table_header.expense_deductions"),
       field: "deduction_fee",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "amount",
+      totalColumn: "amount"
     },
     {
       name: "promotion_amount",
       label: t("table_header.discount"),
       field: "promotion_amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "deduction_fee",
+      totalColumn: "deduction_fee"
     },
     {
       name: "audit_amount",
       label: t("table_header.audit"),
       field: "audit_amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "promotion_amount",
+      totalColumn: "promotion_amount"
     },
     {
       name: "actual_amount",
       label: t("table_header.actual_deposit"),
       field: "actual_amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "audit_amount",
+      totalColumn: "audit_amount"
     },
     {
       name: "status",
