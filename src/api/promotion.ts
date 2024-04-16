@@ -127,5 +127,9 @@ export const passPromotionReviewItem = async (id: number) => {
   return put(`promotions/review/${id}/pass`, undefined, { name: "passPromotionReviewItem" })
 }
 
+export const passPromotionReviewItemAll = async (id: number) => {
+  //return put(`promotions/review/${id}/pass`, undefined, { name: "passPromotionReviewItem" })
+}
+
 // /v1/agent/promotions/review/1/reject
 // /v1/agent/promotions/review/1/pass

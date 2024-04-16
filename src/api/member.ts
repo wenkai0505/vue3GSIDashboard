@@ -638,18 +638,8 @@ export const getMemberLevelRewardDetails = async (params: Request.GetMemberLevel
 }
 
 //會員額度調整
-export type MemberQuotaList = {
-  memberAccount?: string
-  quotaType?: number
-  quotaModifyReason?: number
-  currency?: string
-  orderNumber?: string
-  start?: string
-  end?: string
-  offset: number
-  size: number
-}
-export const getMemberQuotaList = (params: MemberQuotaList) => {
+
+export const getMemberQuotaList = (params: Request.MemberQuotaList) => {
   const payload = {
     account: params.memberAccount,
     type: params.quotaType,
@@ -667,6 +657,26 @@ export const getMemberQuotaList = (params: MemberQuotaList) => {
     needToken: true
   })
 }
+
+export const getQuotaExport = async (params: Request.MemberQuotaList) => {
+  const payload = {
+    account: params.memberAccount,
+    type: params.quotaType,
+    reason_id: params.quotaModifyReason,
+    currency_id: params.currency,
+    trans_code: params.orderNumber,
+    start: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    offset: params.offset,
+    size: params.size
+  }
+  const response = await get<any>("/member_adjustment/export", payload, {
+    name: "getQuotaExport",
+    responseType: "blob"
+  })
+  return response
+}
+
 export type GetMemberSearch = {
   account?: string
   offset: number
@@ -718,6 +728,7 @@ export type GetPromotionList = {
   currency: number
   enable: boolean
 }
+
 export const getPromotionList = async (params: GetPromotionList) => {
   const payload = {
     currency_id: params.currency
@@ -737,6 +748,7 @@ export const getPromotionDetail = async (params: GetPromotionDetail) => {
     }
   )
 }
+
 //會員額度調整 end
 
 //會員標籤管理

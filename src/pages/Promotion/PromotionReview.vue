@@ -2,6 +2,13 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onDistributeAll()">
+            {{ $t("btn.distribute_all") }}
+          </q-btn>
+          <span style="align-items: center" class="q-flex"> {{ $t("common.sure_to_distribute_all_tip") }}</span>
+        </div>
+
         <q-table
           square
           hide-pagination
@@ -48,13 +55,7 @@
 
               <!-- 操作 -->
               <q-td key="operate" :props="props">
-                <q-btn
-                  color="green"
-                  class="q-mr-xs"
-                  :disable="props.row.status !== DISTRIBUTION_STATUS.Enums.NotDistributed"
-                  @click="onDistribute(props.row)"
-                  >{{ $t("btn.distribute") }}</q-btn
-                >
+                <q-btn color="green" class="q-mr-xs" @click="onDistribute(props.row)">{{ $t("btn.distribute") }}</q-btn>
                 <q-btn
                   color="red"
                   :disable="props.row.status !== DISTRIBUTION_STATUS.Enums.NotDistributed"
@@ -75,15 +76,27 @@
   </div>
   <!-- 派發彈窗 -->
   <dialog-comp v-model="distributeDialog" :configs="dialogConfigs.distribute" :loading="distributeLoading">
-    <template #mainContent>
+    <template #mainContent v-if="dialogReason === ''">
       <div>{{ $t("common.sure_to_distribute_event") }}</div>
       <div class="distribute-tip">{{ $t("common.distributed_cannot_cancel") }}</div>
+    </template>
+    <template #mainContent v-else>
+      <span>{{ $t("common.this_offer_blocked_tip1") }}</span>
+      <span class="distribute-tip">{{ dialogReason }}</span>
+      <span>{{ $t("common.this_offer_blocked_tip2") }}</span>
     </template>
   </dialog-comp>
   <!-- 拒絕彈窗 -->
   <dialog-comp v-model="rejectDialog" :configs="dialogConfigs.reject" :loading="rejectLoading">
     <template #mainContent>
       <div>{{ $t("common.suto_to_reject_event") }}</div>
+    </template>
+  </dialog-comp>
+
+  <!-- 全部派發 -->
+  <dialog-comp v-model="distributeAllDialog" :configs="dialogConfigs.distributeAll" :loading="distributeAllLoading">
+    <template #mainContent>
+      <div>{{ $t("common.sure_to_distribute_all_event") }}</div>
     </template>
   </dialog-comp>
 </template>
@@ -97,7 +110,12 @@
   import { useDialog } from "@/hook/useDialog"
   import { usePromotionStore } from "@/stores/promotionStore"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getPromotionReviewList, rejectPromotionReviewItem, passPromotionReviewItem } from "@/api/promotion"
+  import {
+    getPromotionReviewList,
+    rejectPromotionReviewItem,
+    passPromotionReviewItem,
+    passPromotionReviewItemAll
+  } from "@/api/promotion"
   import type { GetPromotionList } from "@/api/request.type"
   import type { generalPromotionListItem } from "@/api/response.type"
   import { EVENT_TYPE, REWARD_TYPE, DISTRIBUTION_STATUS, AUTO_PAYOUT_REASON } from "@/utils/constants"
@@ -222,9 +240,16 @@
       type: DialogType.EDIT,
       useActions: true,
       submitFunction: handleReject
+    },
+    distributeAll: {
+      dialogLabelI18nKey: "btn.distribute",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleDistributeAll
     }
   })
   const dialogDataId = ref(0)
+  const dialogReason = ref("")
 
   const {
     dialog: distributeDialog,
@@ -235,8 +260,20 @@
     closeLoading: closeDistributeLoading
   } = useDialog()
 
+  interface BlockLabel {
+    name: string
+  }
   function onDistribute(item: generalPromotionListItem) {
     dialogDataId.value = item.id
+    dialogReason.value = ""
+    const filteredData = tableData.value.filter((items: DataItem) => items.id === dialogDataId.value)
+
+    if (filteredData[0].block_label.length > 0) {
+      let tip = filteredData[0].block_label.map((label: BlockLabel) => label.name)
+      console.log(tip)
+      dialogReason.value = tip.join(", ")
+    }
+
     openDistributeDialog(item)
   }
   async function handleDistribute() {
@@ -303,6 +340,55 @@
     })
     closeRejectDialog()
     closeRejectLoading()
+  }
+  interface DataItem {
+    id: number
+    status: number
+    block_label_count: number
+    block_label: any[]
+  }
+
+  const {
+    dialog: distributeAllDialog,
+    openDialog: openDistributeAllDialog,
+    closeDialog: closeDistributeAllDialog,
+    loading: distributeAllLoading,
+    openLoading: openDistributeAllLoading,
+    closeLoading: closeDistributeAllLoading
+  } = useDialog()
+
+  function onDistributeAll() {
+    openDistributeAllDialog()
+  }
+
+  async function handleDistributeAll() {
+    const filteredData = tableData.value.filter((item: DataItem) => item.block_label_count === 0 && item.status === 0)
+    const ids = filteredData.map((item: DataItem) => item.id)
+
+    const sendData = {
+      ids: ids
+    }
+    openDistributeAllLoading()
+    /*待API完成
+        const { code, msg } = await passPromotionReviewItemAll(sendData)
+        if (code !== 0) {
+          $q.notify({
+            type: "negative",
+            message: msg,
+            position: "top",
+            timeout: 1000
+          })
+          return
+        }
+        onSubmit(catchQueryForm)*/
+    $q.notify({
+      type: "positive",
+      message: t("message.distribute_success"),
+      position: "top",
+      timeout: 1000
+    })
+    closeDistributeAllLoading()
+    closeDistributeAllDialog()
   }
 </script>
 
