@@ -8,7 +8,7 @@
           </q-btn>
           <span style="align-items: center" class="q-flex"> {{ $t("common.sure_to_distribute_all_tip") }}</span>
         </div>
-        *
+
         <q-table
           square
           hide-pagination
