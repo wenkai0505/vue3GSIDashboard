@@ -247,7 +247,11 @@ export default {
     "is_open": "Turn On",
     "is_close": "Closure",
     "threshold": "Threshold",
-    "bonus": "Bonus"
+    "bonus": "Bonus",
+    "product_type": "Product Type",
+    "product_code": "Designated Product",
+    "enter_keywords": "Enter keywords",
+    "no_statistics": "Blank = no statistics"
   },
   "pagination": {
     "page": "Page",
@@ -433,7 +437,8 @@ export default {
     "product_setting": "Product setting",
     "available_currencies": "Available currencies",
     "add_new_payment": "Add new payment",
-    "currency_limit_deposit_information": "Currency and limit, deposit information"
+    "currency_limit_deposit_information": "Currency and limit, deposit information",
+    "effective_betting": "Effective betting thresholds and bonuses"
   },
   "step_tip": {
     "input_level_info": "Set basic level information",
@@ -458,7 +463,9 @@ export default {
     "set_general_agent_currencies": "Set The Currencies That Can Be Opened By The General Agent's Sites",
     "set_name_setting": "Set name and service settings",
     "set_currency_deposit_information": "Set currency and deposit information",
-    "set_tags_prohibit_distribution": "Set tags to prohibit distribution"
+    "set_tags_prohibit_distribution": "Set tags to prohibit distribution",
+    "betting_thresholds_and_bonuses": "Effective betting thresholds and bonuses",
+    "set_betting_thresholds_and_bonuses": "Set Effective betting thresholds and bonuses"
   },
   "step_input_tip": {
     "account": "Please enter your ID, within 4 characters in lowercase letters",
@@ -532,7 +539,8 @@ export default {
     "type": "Type",
     "display_object_target": "Display Object Target",
     "trading_action": "Trading Action",
-    "admin_agent_account": "Admin Agent Account"
+    "admin_agent_account": "Admin Agent Account",
+    "group_name": "Group name"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -1113,8 +1121,7 @@ export default {
     "add_payment_logo_tip": "*Picture size 200*80 px file size within 10MB",
     "send_time": "Send Time",
     "specify_announcement_object": "Specify Announcement Object",
-    "drawing_bank": "Drawing Bank",
-    "betting_thresholds_and_bonuses": "Effective betting thresholds and bonuses"
+    "drawing_bank": "Drawing Bank"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
