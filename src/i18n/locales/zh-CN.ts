@@ -245,7 +245,13 @@ export default {
     "add_ip_whitelist": "新增IP白名单",
     "please_enter_ip": "请输入IP",
     "is_open": "开启",
-    "is_close": "关闭"
+    "is_close": "关闭",
+    "threshold": "门槛",
+    "bonus": "奖金",
+    "product_type": "产品类型",
+    "product_code": "指定产品",
+    "enter_keywords": "输入关键字",
+    "no_statistics": "空白=不统计"
   },
   "pagination": {
     "page": "页",
@@ -431,7 +437,8 @@ export default {
     "product_setting": "产品设定",
     "available_currencies": "可开币别",
     "add_new_payment": "新增支付",
-    "currency_limit_deposit_information": "币别及限额、存款资讯"
+    "currency_limit_deposit_information": "币别及限额、存款资讯",
+    "effective_betting": "有效投注门槛及奖金"
   },
   "step_tip": {
     "input_level_info": "设定层级基本资料",
@@ -456,7 +463,9 @@ export default {
     "set_general_agent_currencies": "设定该总代旗下站点可开放的币别",
     "set_name_setting": "设定名称及服务设定",
     "set_currency_deposit_information": "设定币别、存款资讯",
-    "set_tags_prohibit_distribution": "设定要禁止派发的标签"
+    "set_tags_prohibit_distribution": "设定要禁止派发的标签",
+    "betting_thresholds_and_bonuses": "有效投注门槛及奖金",
+    "set_betting_thresholds_and_bonuses": "设定有效投注门槛及奖金"
   },
   "step_input_tip": {
     "account": "请输入ID,小写英数4字内",
@@ -530,7 +539,8 @@ export default {
     "type": "类型",
     "display_object_target": "公告对象",
     "trading_action": "交易动作",
-    "admin_agent_account": "总代"
+    "admin_agent_account": "总代",
+    "group_name": "群組名稱"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -826,7 +836,9 @@ export default {
     "distribute_success": "派发成功",
     "reject_success": "拒绝成功",
     "copy_completed": "复制完成",
-    "unbind_success": "解綁成功"
+    "unbind_success": "解綁成功",
+    "distributed_success": "派发成功",
+    "distributed_failed": "派发失败"
   },
   "member_level": {
     "modify_by_single": "单笔异动",

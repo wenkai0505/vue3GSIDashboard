@@ -3,7 +3,7 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start m-12-t">
-          <q-btn outline color="main-color">
+          <q-btn outline color="main-color" @click="onDistributeAll">
             {{ $t("btn.distribute_all") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
@@ -72,28 +72,20 @@
 <script lang="ts" setup>
   import { reactive, ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
-  import { useRouter } from "vue-router"
+  import { CustomQTableProps, useQuasar } from "quasar"
+  import { useRoute, useRouter } from "vue-router"
   import { REWARD_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getCommssionDetail } from "@/api/commissionManagement"
-
+  import { getCommssionDetail, postCommssionDetailDistributeAll } from "@/api/commissionManagement"
+  import type { postCommssionDistributeAll } from "@/api/request.type"
+  const $q = useQuasar()
+  const route = useRoute()
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useCommissionGroup: true,
-    useCurrency: true,
-    useDatePicker: true,
-    useMemberAccount: true,
-    useEnableStatus: true,
-    useRewardType: true,
-    useReset: true
+    usePagination: true
   })
 
   let { search, tableData, totalSize } = useSearch(getCommssionDetail)
@@ -103,8 +95,7 @@
     await search(queryForm)
   }
 
-  const disabledDrag = ref(true)
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "member_account",
       label: t("query_params.member_account"),
@@ -128,7 +119,7 @@
     },
     {
       name: "ratio",
-      label: t("edit_form.ratio"),
+      label: t("table_header.ratio"),
       field: "ratio",
       sortable: false,
       align: "center"
@@ -160,27 +151,38 @@
       field: "status",
       sortable: false,
       align: "center"
+    },
+    {
+      name: "actions",
+      label: t("table_header.actions"),
+      field: "actions",
+      sortable: false,
+      align: "center"
     }
   ])
 
-  const router = useRouter()
-  const onAction = (row: any) => {
-    router.push({
-      name: "CommissionDetail",
-      params: {
-        id: row.id
-      }
-    })
-  }
-
-  function onAdd() {
-    router.push({
-      name: "CommissionSettingAdd"
-    })
-  }
-
-  function onDragEnd() {
-    console.log("drag end call api", tableData.value)
+  async function onDistributeAll() {
+    const payload: postCommssionDistributeAll = {
+      id: route.params.id as string,
+      currency_id: route.query.currency as string,
+      dispatch_type: route.query.rewardType as string
+    }
+    try {
+      await postCommssionDetailDistributeAll(payload)
+      $q.notify({
+        type: "positive",
+        message: t("message.distributed_success"),
+        position: "top",
+        timeout: 300
+      })
+    } catch {
+      $q.notify({
+        type: "negative",
+        message: t("message.distributed_failed"),
+        position: "top",
+        timeout: 300
+      })
+    }
   }
 </script>
 

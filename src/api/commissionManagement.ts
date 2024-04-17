@@ -1,6 +1,50 @@
 import { REWARD_TYPE } from "@/utils/constants"
-import AdminRequest from "../utils/adminRequest"
+import type * as Request from "@/api/request.type"
+import type * as Response from "@/api/response.type"
+import { get, post } from "@/utils/request"
 
+// CommissionDetail
+export const getCommissionDetailList = async (params: Request.GetCommissionDetailList) => {
+  const payload = {
+    group_name: params.group_name,
+    currency_id: params.currency,
+    start_date: params.start,
+    end_date: params.end,
+    dispatch_type: params.rewardType,
+    offset: params.offset,
+    size: params.size
+  }
+  return await get<Response.GetCommissionDetailList>("/rebate/event/list", payload, {
+    name: "getCommissionDetailList"
+  })
+}
+
+export const getCommssionDetailDetail = async (params: any) => {
+  const payload = {
+    group_name: params.group_name,
+    currency_id: params.currency,
+    start_date: params.start,
+    end_date: params.end,
+    offset: params.offset,
+    size: params.size
+  }
+  return await get<Response.GetCommissionDetailList>(`/rebate/event/${id}/entry/list`, payload, {
+    name: "getCommssionDetailDetail"
+  })
+}
+
+// 全部派發
+export const postCommssionDetailDistributeAll = async (params: Request.postCommssionDistributeAll) => {
+  const payload = {
+    currency_id: params.currency_id,
+    dispatch_type: Number(params.dispatch_type)
+  }
+  return post(`/rebate/event/${params.id}/dispatch/batch`, payload, {
+    name: "postCommssionDetailDistributeAll"
+  })
+}
+
+// CommissionSetting
 export const getCommssionList = async (params: any) => {
   console.log("get commission list payload:")
   console.log(params)

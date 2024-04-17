@@ -1037,3 +1037,17 @@ export type GetMemberPrivateMessage = BaseRequest & {
   send_time: number
   status: string
 }
+
+export type GetCommissionDetailList = BaseRequest & {
+  group_name?: string
+  currency?: string
+  rewardType?: number
+  start: number
+  end: number
+}
+
+export type postCommssionDistributeAll = BaseRequest & {
+  id?: string
+  currency_id?: string
+  dispatch_type?: string
+}
