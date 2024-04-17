@@ -22,8 +22,8 @@
         />
       </div>
     </div>
-    <div class="q-mt-md">
-      <div class="row justify-start q-pt-md">
+    <div :class="{ 'q-mt-md': topStyle }">
+      <div class="row justify-start" :class="{ 'q-pt-md': topStyle }">
         <q-checkbox
           v-if="!hideSelectAll"
           v-model="selectAll"
@@ -107,6 +107,11 @@
       type: String,
       required: false,
       default: ""
+    },
+    topStyle: {
+      type: Boolean,
+      required: false,
+      default: true
     }
   })
   const { parentValue, groupOptions, selectAllLabel } = toRefs(props)

@@ -32,23 +32,28 @@
   const { promotionItem } = promotionStore
 
   async function onSubmit() {
-    const { code, msg } = await AddPromotionItem(form.value)
-    if (code !== 0) {
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 1000
-      })
-      return
+    if (promotionItem.type !== EVENT_TYPE.Enums.BetBonus) {
+      const { code, msg } = await AddPromotionItem(form.value)
+      if (code !== 0) {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        return
+      } else {
+        $q.notify({
+          color: "green",
+          message: t("message.add_success"),
+          position: "top",
+          timeout: 1000
+        })
+      }
+      nextPrevStep(true)
     } else {
-      $q.notify({
-        color: "green",
-        message: t("message.add_success"),
-        position: "top",
-        timeout: 1000
-      })
+      //投注優惠後面還有產品設定
+      nextPrevStep(true)
     }
-    nextPrevStep(true)
   }
 </script>

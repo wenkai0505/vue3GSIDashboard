@@ -1,26 +1,40 @@
 <template>
   <!-- 優惠金額設定 -->
   <q-card-section class="q-pb-xs">
-    <div class="text-subtitle2 text-bold">{{ $t("edit_form.betting_thresholds_and_bonuses") }}</div>
+    <div class="text-subtitle2 text-bold">{{ $t("step_tip.betting_thresholds_and_bonuses") }}</div>
 
     <q-markup-table square separator="none">
       <thead class="bg-success">
         <tr>
           <th width="80px"></th>
-          <th v-for="item in currencyList">{{ item }}</th>
+          <th v-for="item in checkCurreny">{{ item }}</th>
         </tr>
       </thead>
       <tbody>
         <tr v-for="(lvData, lvKey) in form.levelData" :key="lvKey">
           <td>LV {{ lvData.level }}</td>
-          <td v-for="item in lvData.currency" :key="item.currency">
+          <td v-for="(item, index) in lvData.currency" :key="item.currency">
             <div class="threshold">
               {{ $t("common.threshold") }} :
-              <q-number v-model="item.condition" :options="generalOptions" dense borderless square />
+              <q-input
+                v-model="item.condition"
+                dense
+                borderless
+                square
+                :placeholder="$t('common.no_statistics')"
+                @update:model-value="handleInput(lvKey, index, 'condition')"
+              />
             </div>
             <div class="threshold">
               {{ $t("common.bonus") }} :
-              <q-number v-model="item.amount" :options="generalOptions" dense borderless square />
+              <q-input
+                v-model="item.amount"
+                dense
+                borderless
+                square
+                :placeholder="$t('common.no_statistics')"
+                @update:model-value="handleInput(lvKey, index, 'amount')"
+              />
             </div>
           </td>
         </tr>
@@ -60,14 +74,10 @@
     minimumFractionDigits: "2",
     nullValue: 0
   }
-  const checkCurreny = reactive<{
-    list: string[]
-  }>({ list: [] })
-  const currencyList = ref<CURRENCY_TYPE.Enums[]>([])
 
-  const lv_settings = reactive<
-    { level: number; currencies: { currency: string; condition: number; amount: number }[] }[]
-  >([])
+  const checkCurreny = ref<CURRENCY_TYPE.Enums[]>([])
+  type CurrencyList = { [currency: string]: number }
+  const currencyList = ref<CurrencyList>({})
 
   interface RewardItem {
     promotions_id: number
@@ -76,18 +86,19 @@
     type: number
     amount: string
     limit: string | number | undefined
-    level: number // 添加 level 属性
+    level: number
   }
 
   onMounted(async () => {
     const { data } = await getCurrencyList()
-    if (!data || !Object.keys(data).length) {
-      checkCurreny.list = []
-      return
-    }
-    currencyList.value = Object.keys(data) as any as CURRENCY_TYPE.Enums[]
+
+    checkCurreny.value = Object.keys(data) as any as CURRENCY_TYPE.Enums[]
+
+    currencyList.value = data
+
     let count = 0
     const countedLevels = new Set<number>()
+    //如果是編輯頁
     if (form.value.reward.length != 0) {
       form.value.reward.forEach((item: any) => {
         const level = item.level
@@ -97,17 +108,20 @@
         }
       })
     } else {
+      //預設5筆
       count = 5
     }
+
     if (form.value.levelData.length === 0) {
       for (let lv = 1; lv <= count; lv++) {
-        const currencies: { currency: string; condition: number; amount: number }[] = []
+        const currencies: { currency: string; currency_id: number; condition: string; amount: string }[] = []
 
-        Object.entries(currencyList.value).forEach(([currency, value]) => {
+        Object.entries(data).forEach(([currency, value]) => {
           const rewardObj = {
             currency: currency,
-            condition: 0,
-            amount: 0
+            currency_id: value,
+            condition: "",
+            amount: ""
           }
           currencies.push(rewardObj)
         })
@@ -123,9 +137,7 @@
       form.value.reward.forEach((item: any) => {
         const targetLevel = form.value.levelData.find((setting) => setting.level === item.level)
         if (targetLevel) {
-          const targetCurrency = targetLevel.currency.find(
-            (currency: any) => currency.currency === item.currency_id.toString()
-          )
+          const targetCurrency = targetLevel.currency.find((currency: any) => currency.currency_id === item.currency_id)
           if (targetCurrency) {
             targetCurrency.condition = item.condition
             targetCurrency.amount = item.amount
@@ -136,27 +148,36 @@
   })
 
   const addLv = () => {
-    const currencies: { currency: string; condition: number; amount: number }[] = []
+    const currencies: { currency: string; currency_id: number; condition: string; amount: string }[] = []
     // 内部循环：遍历每个货币
     Object.entries(currencyList.value).forEach(([currency, value]) => {
       // 创建包含货币信息的对象
       const rewardObj = {
         currency: currency,
-        condition: 0,
-        amount: 0
+        currency_id: value,
+        condition: "",
+        amount: ""
       }
 
       currencies.push(rewardObj)
     })
 
-    lv_settings.push({
-      level: lv_settings.length + 1,
-      currencies: currencies
+    form.value.levelData.push({
+      level: form.value.levelData.length + 1,
+      currency: currencies
     })
   }
   const minusLv = () => {
-    if (lv_settings.length > 0) {
-      lv_settings.pop() // 刪除最後一個 lv 對象
+    if (form.value.levelData.length > 0) {
+      form.value.levelData.pop() // 刪除最後一個 lv 對象
+    }
+  }
+
+  const handleInput = (lvKey: number, index: number, field: string) => {
+    const inputValue = form.value.levelData[lvKey].currency[index][field]
+    if (inputValue.trim() !== "") {
+      //console.log(`Input value ${field} is not empty:`, inputValue)
+    } else {
     }
   }
 </script>

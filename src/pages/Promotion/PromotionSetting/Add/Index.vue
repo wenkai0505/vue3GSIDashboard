@@ -40,11 +40,9 @@
         </template>
         <!-- TODO: 有效投注門檻及獎金、產品設定-->
         <template #step3>
-          <StepCurrency />
-        </template>
-        <template #step4>
           <StepPromotionAmount />
         </template>
+        <template #step4><StepProduct /></template>
         <template #step5>
           <DoneComp :success-func="SuccessFunc" :show-prev="false" />
         </template>
@@ -80,6 +78,8 @@
   import StepTags from "./StepTags.vue"
   import StepCurrency from "./StepCurrency.vue"
   import StepPromotionAmount from "./StepPromotionAmount.vue"
+  import StepProduct from "./StepProduct.vue"
+
   import DoneComp from "@/components/stepper/Done.vue"
 
   const router = useRouter()
@@ -101,8 +101,8 @@
       return [
         "step_label.add_promotion",
         "step_label.block_tag_member_level",
-        "step_label.currency_deposit_method",
-        "step_label.amount_setting",
+        "step_label.effective_betting",
+        "step_label.product_setting",
         "step_label.finish"
       ]
     }
@@ -125,8 +125,8 @@
       return [
         "step_tip.set_promotion_info",
         "step_tip.set_block_tag_member_level",
-        "step_tip.set_currency_deposit_method",
-        "step_tip.set_amount_setting",
+        "step_tip.set_betting_thresholds_and_bonuses",
+        "step_tip.set_product_setting",
         "step_tip.added_successfully"
       ]
     }

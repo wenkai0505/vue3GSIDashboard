@@ -728,15 +728,15 @@ export type PromotionInfo = {
 
 export type PromotionRewardItem = {
   currency: string
-  condition: number
+  condition: number | string
   type: PROMOTION_REWARD_TYPE.Enums
-  amount: number
+  amount: number | string
   limit?: number | string
   level: number
 }
 export type PromotionLevelItem = {
   level: number
-  currency: { currency: string; condition: number; amount: number }[]
+  currency: { currency: string; currency_id: number; condition: string; amount: string }[]
 }
 export type AddPromotionItem = {
   type: EVENT_TYPE.Enums
