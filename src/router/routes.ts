@@ -670,7 +670,7 @@ export const routes: RouteRecordRaw[] = [
         children: [
           {
             path: "/SystemSettings/NoteSettings",
-            component: () => import("pages/SystemSettings/NoteSettings/index.vue"),
+            component: () => import("pages/SystemSettings/NoteSettings/Index.vue"),
             meta: {
               breadcrumb: [{ name: "備註設置", i18nKey: "menu.note_settings", link: "/SystemSettings/NoteSettings" }],
               icon: "toggle_on",
@@ -1427,7 +1427,7 @@ export const routes: RouteRecordRaw[] = [
           },
           {
             path: "/Report/DayReport/list",
-            component: () => import("pages/Reports/DayReport/index.vue"),
+            component: () => import("pages/Reports/DayReport/Index.vue"),
             meta: {
               breadcrumb: [{ name: "每日報表", i18nKey: "menu.day_report", link: "/Report/DayReport" }],
               icon: "people",
@@ -1523,7 +1523,7 @@ export const routes: RouteRecordRaw[] = [
       // },
       // {
       //   path: "/Announcement",
-      //   component: () => import("pages/Announcement/index.vue"),
+      //   component: () => import("pages/Announcement/Index.vue"),
       //   meta: {
       //     breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/Announcement" }],
       //     icon: "announcement",
@@ -1573,7 +1573,7 @@ export const routes: RouteRecordRaw[] = [
       },
       {
         path: "/DocumentDownload",
-        component: () => import("pages/DocumentDownload/index.vue"),
+        component: () => import("pages/DocumentDownload/Index.vue"),
         meta: {
           breadcrumb: [{ name: "文檔下載", i18nKey: "menu.document_download", link: "/DocumentDownload" }],
           icon: "document",
@@ -1605,7 +1605,7 @@ export const routes: RouteRecordRaw[] = [
   {
     path: "/MemberCenter",
     name: "MemberCenter",
-    component: () => import("pages/MemberCenter/index.vue")
+    component: () => import("pages/MemberCenter/Index.vue")
   }
 ]
 
