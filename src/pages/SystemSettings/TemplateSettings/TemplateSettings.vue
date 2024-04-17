@@ -63,7 +63,7 @@
       <q-card-section class="content" :class="platform">
         <q-img :src="tempImage[platform].imgUrl"></q-img>
         <div class="mask">
-          <img class="mask-magnifier" src="~assets/images/common/icon-magnifier.png" alt="" @click="onShow" />
+          <img class="mask-magnifier" src="~assets/images/common/Icon-magnifier.png" alt="" @click="onShow" />
         </div>
       </q-card-section>
       <q-card-section align="center">
