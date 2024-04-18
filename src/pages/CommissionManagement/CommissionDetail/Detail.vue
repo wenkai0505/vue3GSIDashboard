@@ -36,8 +36,8 @@
               </q-td>
 
               <!-- 比例 -->
-              <q-td key="rebate_ratio" :props="props">
-                {{ props.row.rebate_ratio }}
+              <q-td key="rebate_rate" :props="props">
+                {{ props.row.rebate_rate }}
               </q-td>
               <!-- 佣金金額 -->
               <q-td key="amount" :props="props">
@@ -143,9 +143,9 @@
       align: "center"
     },
     {
-      name: "rebate_ratio",
+      name: "rebate_rate",
       label: t("table_header.ratio"),
-      field: "rebate_ratio",
+      field: "rebate_rate",
       sortable: false,
       align: "center"
     },
