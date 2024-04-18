@@ -58,7 +58,7 @@
   import { reactive, ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps } from "quasar"
-  import { useRouter } from "vue-router"
+  import { useRoute, useRouter } from "vue-router"
   import { REWARD_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -86,7 +86,6 @@
 
   async function onSubmit(queryForm: any) {
     status.value = queryForm
-    console.log(status.value, "[status.value]")
     await search(queryForm)
   }
 
@@ -142,9 +141,10 @@
     }
   ])
 
+  const route = useRoute()
   const router = useRouter()
   const onAction = (row: any) => {
-    console.log(row, "row")
+    const { start, end } = route.query
     const { currency, rewardType } = status.value
     router.push({
       name: "CommissionDetail",
@@ -153,7 +153,9 @@
       },
       query: {
         currency,
-        rewardType
+        rewardType,
+        start,
+        end
       }
     })
   }

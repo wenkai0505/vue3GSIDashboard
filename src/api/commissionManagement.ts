@@ -28,7 +28,7 @@ export const getCommssionDetailDetail = async (params: any) => {
     offset: params.offset,
     size: params.size
   }
-  return await get<Response.GetCommissionDetailList>(`/rebate/event/${id}/entry/list`, payload, {
+  return await get<Response.GetCommissionDetailList>(`/rebate/event/${params.id}/entry/list`, payload, {
     name: "getCommssionDetailDetail"
   })
 }
@@ -42,6 +42,17 @@ export const postCommssionDetailDistributeAll = async (params: Request.postComms
   return post(`/rebate/event/${params.id}/dispatch/batch`, payload, {
     name: "postCommssionDetailDistributeAll"
   })
+}
+
+// 強制派發
+export const postCommssionDetailMandatoryDistribution = async (params: Request.postCommssionMandatoryDistribution) => {
+  return post(
+    `/rebate/event/${params.event_id}/entry/${params.entry_id}`,
+    {},
+    {
+      name: "postCommssionDetailMandatoryDistribution"
+    }
+  )
 }
 
 // CommissionSetting

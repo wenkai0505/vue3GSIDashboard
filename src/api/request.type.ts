@@ -1051,3 +1051,9 @@ export type postCommssionDistributeAll = BaseRequest & {
   currency_id?: string
   dispatch_type?: string
 }
+
+export type postCommssionMandatoryDistribution = BaseRequest & {
+  id?: string
+  event_id?: string
+  entry_id?: string
+}
