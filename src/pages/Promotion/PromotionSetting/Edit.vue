@@ -17,6 +17,12 @@
           <SingleDepositThreshold />
           <PromotionAmount />
         </div>
+        <div v-if="form.type === EVENT_TYPE.Enums.BetBonus">
+          <BlockTags />
+          <MemberLevelTags />
+          <PromotionlevelAmount />
+          <Product />
+        </div>
 
         <q-card-actions class="q-mt-xl q-py-md" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md col-3" size="20px" @click="onCancel">
@@ -51,6 +57,8 @@
   import DepositMethodTags from "./component/DepositMethodTags.vue"
   import SingleDepositThreshold from "./component/SingleDepositThreshold.vue"
   import PromotionAmount from "./component/PromotionAmount.vue"
+  import PromotionlevelAmount from "./component/PromotionlevelAmount.vue"
+  import Product from "./component/Product.vue"
 
   const promotionStore = usePromotionStore()
   promotionStore.initPormotionItem()
@@ -61,6 +69,7 @@
   const { t } = useI18n()
 
   const showComponent = ref(false)
+
   function goBack() {
     router.back()
   }
@@ -68,7 +77,6 @@
   const { search, spinShow, isSuccess, tableData } = useSearch(getPromotionDetail)
   onMounted(() => {
     const id = route.params.id as string
-
     Promise.all([search(parseInt(id))])
       .then(() => {
         // 查無資料則踢回上一頁

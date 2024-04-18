@@ -133,9 +133,10 @@
     }
 
     //如果是編輯頁要把資料塞回去顯示在頁面上
-    if (form.value.reward.length != 0) {
+    if (form.value.reward.length > 0) {
       form.value.reward.forEach((item: any) => {
         const targetLevel = form.value.levelData.find((setting) => setting.level === item.level)
+
         if (targetLevel) {
           const targetCurrency = targetLevel.currency.find((currency: any) => currency.currency_id === item.currency_id)
           if (targetCurrency) {
