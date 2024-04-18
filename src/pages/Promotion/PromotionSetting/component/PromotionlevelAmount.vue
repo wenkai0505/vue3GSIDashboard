@@ -1,0 +1,228 @@
+<template>
+  <!-- 優惠金額設定 -->
+  <q-card-section class="q-pb-xs">
+    <div class="text-subtitle2 text-bold">{{ $t("step_tip.betting_thresholds_and_bonuses") }}</div>
+
+    <q-markup-table square separator="none">
+      <thead class="bg-success">
+        <tr>
+          <th width="80px"></th>
+          <th v-for="item in checkCurreny">{{ item }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="(lvData, lvKey) in form.levelData" :key="lvKey">
+          <td>LV {{ lvData.level }}</td>
+          <td v-for="(item, index) in lvData.currency" :key="item.currency">
+            <div class="threshold">
+              {{ $t("common.threshold") }} :
+              <q-input
+                v-model="item.condition"
+                dense
+                borderless
+                square
+                :placeholder="$t('common.no_statistics')"
+                @update:model-value="handleInput(lvKey, index, 'condition')"
+              />
+            </div>
+            <div class="threshold">
+              {{ $t("common.bonus") }} :
+              <q-input
+                v-model="item.amount"
+                dense
+                borderless
+                square
+                :placeholder="$t('common.no_statistics')"
+                @update:model-value="handleInput(lvKey, index, 'amount')"
+              />
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </q-markup-table>
+    <div class="d-flex q-pt-md q-pb-lg" style="text-align: center">
+      <q-btn outline color="main-color" icon="add" align="center" class="q-mr-md add_btn" @click="addLv"> </q-btn>
+      <q-btn outline color="main-color" icon="remove" align="center" class="add_btn" @click="minusLv"> </q-btn>
+    </div>
+  </q-card-section>
+</template>
+
+<script lang="ts" setup>
+  import { usePromotionStore } from "@/stores/promotionStore"
+  import { computed, onMounted, reactive, ref, watch } from "vue"
+  import { storeToRefs } from "pinia"
+  import { EVENT_TYPE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
+  import { getCurrencyList } from "@/api/common"
+  import type * as Request from "@/api/request.type"
+
+  const store = usePromotionStore()
+  const { promotionItem: form } = storeToRefs(store)
+  const generalOptions = {
+    min: 0,
+    minimumFractionDigits: "2",
+    nullValue: 0
+  }
+  const optionsLimit = {
+    min: 0,
+    minimumFractionDigits: "2",
+    nullValue: ""
+  }
+  const optionsParcent = {
+    suffix: "%",
+    min: 0,
+    max: 100,
+    minimumFractionDigits: "2",
+    nullValue: 0
+  }
+
+  const checkCurreny = ref<CURRENCY_TYPE.Enums[]>([])
+  type CurrencyList = { [currency: string]: number }
+  const currencyList = ref<CurrencyList>({})
+
+  interface RewardItem {
+    promotions_id: number
+    currency_id: number
+    condition: string
+    type: number
+    amount: string
+    limit: string | number | undefined
+    level: number
+  }
+
+  onMounted(async () => {
+    const { data } = await getCurrencyList()
+
+    checkCurreny.value = Object.keys(data) as any as CURRENCY_TYPE.Enums[]
+
+    currencyList.value = data
+
+    let count = 0
+    const countedLevels = new Set<number>()
+    //如果是編輯頁
+    if (form.value.reward.length != 0) {
+      form.value.reward.forEach((item: any) => {
+        const level = item.level
+        if (!countedLevels.has(level)) {
+          countedLevels.add(level)
+          count++
+        }
+      })
+    } else {
+      //預設5筆
+      count = 5
+    }
+
+    if (form.value.levelData.length === 0) {
+      for (let lv = 1; lv <= count; lv++) {
+        const currencies: { currency: string; currency_id: number; condition: string; amount: string }[] = []
+
+        Object.entries(data).forEach(([currency, value]) => {
+          const rewardObj = {
+            currency: currency,
+            currency_id: value,
+            condition: "",
+            amount: ""
+          }
+          currencies.push(rewardObj)
+        })
+        form.value.levelData.push({
+          level: lv,
+          currency: currencies
+        })
+      }
+    }
+
+    //如果是編輯頁要把資料塞回去顯示在頁面上
+    if (form.value.reward.length > 0) {
+      form.value.reward.forEach((item: any) => {
+        const targetLevel = form.value.levelData.find((setting) => setting.level === item.level)
+
+        if (targetLevel) {
+          const targetCurrency = targetLevel.currency.find((currency: any) => currency.currency_id === item.currency_id)
+          if (targetCurrency) {
+            targetCurrency.condition = item.condition
+            targetCurrency.amount = item.amount
+          }
+        }
+      })
+    }
+  })
+
+  const addLv = () => {
+    const currencies: { currency: string; currency_id: number; condition: string; amount: string }[] = []
+    // 内部循环：遍历每个货币
+    Object.entries(currencyList.value).forEach(([currency, value]) => {
+      // 创建包含货币信息的对象
+      const rewardObj = {
+        currency: currency,
+        currency_id: value,
+        condition: "",
+        amount: ""
+      }
+
+      currencies.push(rewardObj)
+    })
+
+    form.value.levelData.push({
+      level: form.value.levelData.length + 1,
+      currency: currencies
+    })
+  }
+  const minusLv = () => {
+    if (form.value.levelData.length > 0) {
+      form.value.levelData.pop() // 刪除最後一個 lv 對象
+    }
+  }
+
+  const handleInput = (lvKey: number, index: number, field: string) => {
+    const inputValue = form.value.levelData[lvKey].currency[index][field]
+    if (inputValue.trim() !== "") {
+      //console.log(`Input value ${field} is not empty:`, inputValue)
+    } else {
+    }
+  }
+</script>
+
+<style lang="scss" scoped>
+  .q-markup-table.q-table__container {
+    thead {
+      tr {
+        th {
+          border: none !important;
+          text-align: end;
+          padding: 0;
+          padding-right: 5px;
+        }
+      }
+    }
+
+    tbody {
+      tr {
+        &:hover {
+          background-color: #fff !important;
+        }
+        background-color: #fff !important;
+        td {
+          padding: 0 !important;
+          border-right: none !important;
+          border-bottom: 1px solid #666 !important;
+
+          ::v-deep(.q-field__control) {
+            &::before {
+              border: 0 !important;
+            }
+            padding-right: 5px;
+          }
+          ::v-deep(input.q-field__input) {
+            text-align: end;
+          }
+        }
+      }
+    }
+  }
+  .threshold {
+    width: 70px;
+    display: flex;
+    align-items: center;
+  }
+</style>

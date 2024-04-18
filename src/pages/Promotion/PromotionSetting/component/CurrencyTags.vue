@@ -15,14 +15,13 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, onMounted, reactive, ref, watch } from "vue"
+  import { computed, onMounted, reactive, watch } from "vue"
   import { useI18n } from "vue-i18n"
+  import { useQueryStore } from "@/stores/queryStore"
   import { usePromotionStore } from "@/stores/promotionStore"
   import { storeToRefs } from "pinia"
-  import { EVENT_TYPE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
-  import { getCurrencyList } from "@/api/common"
+  import { CURRENCY_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
   import type * as Request from "@/api/request.type"
-  import type { CurrencyAmount } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
 
   const { t } = useI18n()
@@ -44,18 +43,17 @@
     }
   })
 
+  const queryStore = useQueryStore()
   const promotionStore = usePromotionStore()
   const { promotionItem: form } = storeToRefs(promotionStore)
 
   const checkCurreny = reactive<{
     list: string[]
   }>({ list: [] })
-  const currencyList = ref<CURRENCY_TYPE.Enums[]>([])
   const currencyTags = computed(() =>
-    currencyList.value.map((e) => {
-      const currencyId = CURRENCY_TYPE.Enums[e] as any as CURRENCY_TYPE.Enums
-      const label = t(CURRENCY_TYPE.I18nKeys[currencyId])
-      const value = e
+    queryStore.currencyList.map((e) => {
+      const label = t(CURRENCY_TYPE.I18nKeys[e.value as CURRENCY_TYPE.Enums])
+      const value = e.label
       return {
         label,
         value
@@ -93,12 +91,7 @@
   )
 
   onMounted(async () => {
-    const { data } = await getCurrencyList()
-    if (!data || !Object.keys(data).length) {
-      currencyList.value = []
-      return
-    }
-    currencyList.value = Object.keys(data) as any as CURRENCY_TYPE.Enums[]
+    await queryStore.getCurrencyList()
     checkCurreny.list = form.value.reward.map((e) => e.currency)
   })
 </script>

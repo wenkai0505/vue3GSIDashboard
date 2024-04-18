@@ -245,7 +245,13 @@ export default {
     "add_ip_whitelist": "新增IP白名單",
     "please_enter_ip": "請輸入IP",
     "is_open": "開啟",
-    "is_close": "關閉"
+    "is_close": "關閉",
+    "threshold": "門檻",
+    "bonus": "獎金",
+    "product_type": "產品類型",
+    "product_code": "指定產品",
+    "enter_keywords": "輸入關鍵字",
+    "no_statistics": "空白=不統計"
   },
   "pagination": {
     "page": "頁",
@@ -431,7 +437,8 @@ export default {
     "product_setting": "產品設定",
     "available_currencies": "可開幣別",
     "add_new_payment": "新增支付",
-    "currency_limit_deposit_information": "幣別及限額、存款資訊"
+    "currency_limit_deposit_information": "幣別及限額、存款資訊",
+    "effective_betting": "有效投注門檻及獎金"
   },
   "step_tip": {
     "input_level_info": "設定層級基本資料",
@@ -456,7 +463,9 @@ export default {
     "set_general_agent_currencies": "設定該總代旗下站點可開放的幣別",
     "set_name_setting": "設定名稱及服務設定",
     "set_currency_deposit_information": "設定幣別、存款資訊",
-    "set_tags_prohibit_distribution": "設定要禁止派發的標籤"
+    "set_tags_prohibit_distribution": "設定要禁止派發的標籤",
+    "betting_thresholds_and_bonuses": "有效投注門檻及獎金",
+    "set_betting_thresholds_and_bonuses": "設定有效投注門檻及獎金"
   },
   "step_input_tip": {
     "account": "請輸入ID,小寫英數4字內",
@@ -530,7 +539,8 @@ export default {
     "type": "類型",
     "display_object_target": "公告對象",
     "trading_action": "交易動作",
-    "admin_agent_account": "總代"
+    "admin_agent_account": "總代",
+    "group_name": "群組名稱"
   },
   "table_header": {
     "member_account": "會員帳號",

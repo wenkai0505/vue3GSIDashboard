@@ -136,7 +136,7 @@
           />
         </div>
         <!-- 前端顯示 - 存款優惠 -->
-        <div class="col-2">
+        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
           <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
           <q-btn-toggle
             v-model="form.show"
@@ -212,9 +212,42 @@
             </div>
           </div>
         </div>
+        <!-- 結算週期 -->
+        <div v-if="form.type === EVENT_TYPE.Enums.BetBonus" class="col-4">
+          <div class="q-pb-xs">{{ $t("table_header.settle_cycle") }}</div>
+          <div class="q-pt-sm">
+            <div class="row items-center col-12">
+              <q-radio v-model="form.settlement_type" :val="1" :label="$t('settlement_cycle.daily')" />
+              <div class="q-ml-md">
+                <q-icon name="schedule" class="q-mr-xs" />
+                00:00
+                <span class="q-mx-sm">-</span>
+                <q-icon name="schedule" class="q-mr-xs" />
+                23:59
+              </div>
+            </div>
+            <div class="row items-center col-12">
+              <q-radio v-model="form.settlement_type" :val="2" :label="$t('settlement_cycle.weekly')" />
+              <div class="q-ml-md row items-center">
+                <span class="">{{ $t("common.every_week") }}</span>
+                <q-select
+                  v-model="form.settlement_week"
+                  :options="weekDropdownList"
+                  class="edit-input q-ml-md"
+                  borderless
+                  dense
+                  emit-value
+                  map-options
+                  standout="bg-white text-black"
+                  rounded
+                />
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <!-- TODO:自訂 前端顯示 - 自訂優惠 -->
-        <!-- <div v-if="form.type === EVENT_TYPE.Enums.RegisterBonus" class="col-2">
+        <!-- 前端顯示 - 存款優惠 -->
+        <div v-if="form.type === EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
           <div class="q-pb-xs">{{ $t("edit_form.front_end_display") }}</div>
           <q-btn-toggle
             v-model="form.show"
@@ -226,9 +259,9 @@
               { label: $t('edit_form.do_not_show'), value: false }
             ]"
           />
-        </div> -->
+        </div>
         <!-- 派發方式 -->
-        <div class="col-2">
+        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
           <div>{{ $t("query_params.distribution_type") }}</div>
           <div class="q-pt-sm">
             <q-option-group v-model="form.auto_payout" :options="autoPayoutOptions" color="primary" inline />
@@ -236,7 +269,7 @@
         </div>
 
         <!-- 稽核倍數 -->
-        <div class="col-2">
+        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
           <div>{{ $t("edit_form.audit_multiple") }}</div>
           <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
             <q-btn size="md" square flat @click="subStep">-</q-btn>
@@ -263,10 +296,10 @@
   import { useLanguageStore } from "src/stores/languageStore"
   import { useI18n } from "vue-i18n"
   import { format } from "date-fns"
-  import { useQuasar, QFile } from "quasar"
-  import { useEnv } from "src/hook/useEnv"
+  import { useQuasar } from "quasar"
   import { useImage } from "@/hook/useImage"
   import { useDecimal } from "@/hook/useDecimal"
+  import { useCommon } from "@/hook/useCommon"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { getPromotionList, getPromotionDetail } from "@/api/promotion"
@@ -289,14 +322,15 @@
   const { t } = useI18n()
   const $q = useQuasar()
   const { preciseAdd, preciseSubtract } = useDecimal()
+  const { genWeeksStartSun } = useCommon()
+
   const languageStore = useLanguageStore()
   const store = usePromotionStore()
-  const { envData } = useEnv()
-  const { VITE_APP_BASE_API } = envData()
   const { promotionItem: form } = storeToRefs(store)
   // 沿用設定
   const inheritEventId = ref(0)
   const promotionList = ref<Response.GetPromotionList>([])
+
   const promotionDropdownList = computed(() => {
     if (promotionList.value.length === 0) {
       return [
@@ -315,6 +349,17 @@
       }
     })
   })
+  const weekDropdownList = computed(() => {
+    const weeks = genWeeksStartSun()
+    return weeks.map((e) => {
+      const label = t(e.label)
+      return {
+        label,
+        value: e.value
+      }
+    })
+  })
+
   const getInfoImage = (item: Response.PromotionDetail) => {
     fetch(relativeToAbsoluteResource(item.image).href, { mode: "no-cors" })
       .then((response) => response.blob())

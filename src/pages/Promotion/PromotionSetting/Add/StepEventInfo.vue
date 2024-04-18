@@ -10,7 +10,6 @@
 <script lang="ts" setup>
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { format } from "date-fns"
   import { storeToRefs } from "pinia"
   import { usePromotionStore } from "@/stores/promotionStore"
   import { EVENT_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
@@ -59,7 +58,7 @@
     if (!canSendApi()) {
       return
     }
-    if (form.value.type === EVENT_TYPE.Enums.RegisterBonus) {
+    if (form.value.type === EVENT_TYPE.Enums.RegisterBonus || form.value.type === EVENT_TYPE.Enums.CustomizeBonus) {
       const { code, msg } = await AddPromotionItem(form.value)
       if (code !== 0) {
         $q.notify({

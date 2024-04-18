@@ -7,7 +7,12 @@ export const getProductGameType = async (params?: Request.GetProductGameType) =>
   return get<Response.ProductGameTypeList>("product/game_type/dropdown", params)
 }
 
-export const getProductDropdown = async (params?: Request.GetProductGameType) => {
+export type productGameCode = {
+  only_actived?: boolean
+  currency?: number
+  game_type?: number
+}
+export const getProductDropdown = async (params?: productGameCode) => {
   return get<Response.ProductDropdownList>("product/dropdown", params)
 }
 // 產品開關列表

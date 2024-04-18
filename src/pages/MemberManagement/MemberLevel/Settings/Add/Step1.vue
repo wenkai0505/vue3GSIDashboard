@@ -162,10 +162,11 @@
     return true
   }
 
-  function onSubmit() {
+  async function onSubmit() {
     if (!canSendApi()) {
       return
     }
+    await memberLevelStore.initCurrencyValue()
     nextPrevStep(true)
   }
 </script>

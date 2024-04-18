@@ -8,7 +8,7 @@
           </template>
         </EventInfo>
         <q-separator class="q-my-md" />
-        <!-- 各種優惠不同介面，自行引入模塊 -->
+        <!-- TODO:各種優惠不同介面，自行引入模塊 -->
         <div v-if="form.type === EVENT_TYPE.Enums.DepositBonus">
           <BlockTags />
           <MemberLevelTags />
@@ -16,6 +16,12 @@
           <DepositMethodTags />
           <SingleDepositThreshold />
           <PromotionAmount />
+        </div>
+        <div v-if="form.type === EVENT_TYPE.Enums.BetBonus">
+          <BlockTags />
+          <MemberLevelTags />
+          <PromotionlevelAmount />
+          <Product />
         </div>
 
         <q-card-actions class="q-mt-xl q-py-md" align="center">
@@ -51,6 +57,8 @@
   import DepositMethodTags from "./component/DepositMethodTags.vue"
   import SingleDepositThreshold from "./component/SingleDepositThreshold.vue"
   import PromotionAmount from "./component/PromotionAmount.vue"
+  import PromotionlevelAmount from "./component/PromotionlevelAmount.vue"
+  import Product from "./component/Product.vue"
 
   const promotionStore = usePromotionStore()
   promotionStore.initPormotionItem()
@@ -61,6 +69,7 @@
   const { t } = useI18n()
 
   const showComponent = ref(false)
+
   function goBack() {
     router.back()
   }
@@ -68,7 +77,6 @@
   const { search, spinShow, isSuccess, tableData } = useSearch(getPromotionDetail)
   onMounted(() => {
     const id = route.params.id as string
-
     Promise.all([search(parseInt(id))])
       .then(() => {
         // 查無資料則踢回上一頁

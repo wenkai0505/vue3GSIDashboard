@@ -8,7 +8,8 @@ import {
   PROMO_TIME,
   CATEGORY_TYPE,
   PROMOTION_REWARD_TYPE,
-  DISTRIBUTION_STATUS
+  DISTRIBUTION_STATUS,
+  SETTLEMENT_CYCLE
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -727,12 +728,16 @@ export type PromotionInfo = {
 
 export type PromotionRewardItem = {
   currency: string
-  condition: number
+  condition: number | string
   type: PROMOTION_REWARD_TYPE.Enums
-  amount: number
+  amount: number | string
   limit?: number | string
+  level: number
 }
-
+export type PromotionLevelItem = {
+  level: number
+  currency: { currency: string; currency_id: number; condition: string; amount: string }[]
+}
 export type AddPromotionItem = {
   type: EVENT_TYPE.Enums
   category: CATEGORY_TYPE.Enums
@@ -748,6 +753,11 @@ export type AddPromotionItem = {
   member_levels: number[]
   reward: PromotionRewardItem[]
   rewardType?: PROMOTION_REWARD_TYPE.Enums
+  settlement_type: SETTLEMENT_CYCLE.Enums
+  settlement_week: number
+  game_type: number[]
+  product_code: number[]
+  levelData: PromotionLevelItem[]
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {

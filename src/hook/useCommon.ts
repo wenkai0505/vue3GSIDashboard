@@ -189,6 +189,41 @@ export function useCommon() {
   }
 
   /**
+   * 產生週陣列
+   * @params useFull: true: 週日、週一、週二...等
+   * @params useFull: false: 日、一、二...等
+   */
+  function genWeeksStartSun(useFull = false): { label: string; value: number }[] {
+    const weekendLabelI18nKey = useFull
+      ? [
+          "week_full.sunday",
+          "week_full.monday",
+          "week_full.tuesday",
+          "week_full.wednesday",
+          "week_full.thursday",
+          "week_full.friday",
+          "week_full.saturday"
+        ]
+      : [
+          "week_abridge.sunday",
+          "week_abridge.monday",
+          "week_abridge.tuesday",
+          "week_abridge.wednesday",
+          "week_abridge.thursday",
+          "week_abridge.friday",
+          "week_abridge.saturday"
+        ]
+    let returnArr = []
+    for (let i = 1; i <= 7; i++) {
+      returnArr.push({
+        label: weekendLabelI18nKey[i - 1],
+        value: i
+      })
+    }
+    return returnArr
+  }
+
+  /**
    * 產生 01~30
    */
   function genMonths() {
@@ -230,6 +265,7 @@ export function useCommon() {
     roundDown,
     roundTo,
     genWeeks,
+    genWeeksStartSun,
     genMonths,
     copyToClipboard
   }
