@@ -1,5 +1,7 @@
 import { REWARD_TYPE } from "@/utils/constants"
-import AdminRequest from "../utils/adminRequest"
+import type * as Request from "@/api/request.type"
+import type * as Response from "@/api/response.type"
+import { get, post } from "@/utils/request"
 
 // CommissionDetail
 export const getCommissionDetailList = async (params: Request.GetCommissionDetailList) => {

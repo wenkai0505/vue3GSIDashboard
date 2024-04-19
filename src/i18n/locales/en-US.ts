@@ -838,7 +838,9 @@ export default {
     "distribute_success": "Distributed Success",
     "reject_success": "Reject Success",
     "copy_completed": "Copy completed",
-    "unbind_success": "Unbind success"
+    "unbind_success": "Unbind success",
+    "distributed_success": "Distributed successfully",
+    "distributed_failed": "Distribution failed"
   },
   "member_level": {
     "modify_by_single": "Single change",

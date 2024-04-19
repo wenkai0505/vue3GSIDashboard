@@ -362,7 +362,8 @@
     useAnnouncementType: "announcementType",
     useDocumentType: "documentType",
     useDisplayObjectType: "displayObjectType",
-    useTradingActionType: "tradingActionType"
+    useTradingActionType: "tradingActionType",
+    useGroupName: "groupName"
   }
   const resetFields = Object.keys(configToNameMap)
 

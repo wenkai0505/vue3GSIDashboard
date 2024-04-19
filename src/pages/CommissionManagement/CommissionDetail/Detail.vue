@@ -1,9 +1,10 @@
 <template>
+  <SubPage :action-label-i18n-key="'common.detail'" class="q-mt-xl" :custom-back-func="onBackTo" />
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start m-12-t">
-          <q-btn outline color="main-color">
+          <q-btn outline color="main-color" @click="onDistributeAll">
             {{ $t("btn.distribute_all") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
@@ -20,8 +21,8 @@
           <template #body="props">
             <q-tr>
               <!-- 会员账号 -->
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
+              <q-td key="member_name" :props="props">
+                {{ props.row.member_name }}
               </q-td>
 
               <!-- 币别 -->
@@ -30,31 +31,44 @@
               </q-td>
 
               <!-- 有效投注 -->
-              <q-td key="validate_bet" :props="props">
-                {{ moneyFormat(props.row.validate_bet) }}
+              <q-td key="valid_bet" :props="props">
+                {{ moneyFormat(props.row.valid_bet) }}
               </q-td>
 
               <!-- 比例 -->
-              <q-td key="ratio" :props="props">
-                {{ props.row.ratio }}
+              <q-td key="rebate_rate" :props="props">
+                {{ props.row.rebate_rate }}
               </q-td>
-              <!-- 派發人數 -->
-              <q-td key="commission_amount" :props="props">
-                {{ moneyFormat(props.row.commission_amount) }}
+              <!-- 佣金金額 -->
+              <q-td key="amount" :props="props">
+                {{ moneyFormat(props.row.amount) }}
               </q-td>
 
               <!-- 阻擋派發標籤 -->
-              <q-td key="block_send_tag" :props="props">
-                {{ props.row.block_send_tag }}
+              <q-td key="block_label_count" :props="props">
+                {{ props.row.block_label_count }}
               </q-td>
 
-              <q-td key="dispatch_date" :props="props">
-                {{ genTimeFormat(props.row.dispatch_date, "yyyy-MM-dd HH:mm") }}
+              <q-td key="dispatch_at" :props="props">
+                {{ genTimeFormat(props.row.dispatch_at, "yyyy-MM-dd HH:mm") }}
               </q-td>
-
-              <!-- 状态 -->
+              <!-- 狀態 -->
               <q-td key="status" :props="props">
-                {{ props.row.status }}
+                {{ $t(REWARD_STATUS.I18nKeys[props.row.status] || "common.unknow") }}
+              </q-td>
+              <!-- 功能 -->
+              <q-td key="actions" :props="props">
+                <q-btn
+                  v-if="props.row.status"
+                  color="success"
+                  class="q-mr-md"
+                  @click="onMandatoryDistribution(props.row)"
+                >
+                  {{ $t("btn.force_send") }}
+                </q-btn>
+                <q-btn v-else color="success" outline class="q-mr-md">
+                  {{ $t("btn.force_send") }}
+                </q-btn>
               </q-td>
             </q-tr>
           </template>
@@ -70,45 +84,47 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed } from "vue"
+  import { reactive, ref, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
-  import { useRouter } from "vue-router"
+  import { CustomQTableProps, useQuasar } from "quasar"
+  import { useRoute, useRouter } from "vue-router"
   import { REWARD_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getCommssionDetail } from "@/api/commissionManagement"
-
+  import {
+    getCommssionDetailDetail,
+    postCommssionDetailDistributeAll,
+    postCommssionDetailMandatoryDistribution
+  } from "@/api/commissionManagement"
+  import type { postCommssionDistributeAll, postCommssionMandatoryDistribution } from "@/api/request.type"
+  import type { GetCommissionDetailList } from "@/api/response.type"
+  import { REWARD_STATUS } from "@/utils/constants"
+  import SubPage from "layouts/SubPage/Index.vue"
+  const $q = useQuasar()
+  const route = useRoute()
+  const router = useRouter()
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
-    usePagination: true,
-    useCommissionGroup: true,
-    useCurrency: true,
-    useDatePicker: true,
-    useMemberAccount: true,
-    useEnableStatus: true,
-    useRewardType: true,
-    useReset: true
+    usePagination: true
   })
 
-  let { search, tableData, totalSize } = useSearch(getCommssionDetail)
+  let { search, tableData, totalSize } = useSearch(getCommssionDetailDetail)
   const { genTimeFormat, moneyFormat } = useCommon()
 
-  async function onSubmit(queryForm: any) {
+  async function onSubmit(queryForm) {
+    queryForm.id = route.params.id
     await search(queryForm)
   }
 
-  const disabledDrag = ref(true)
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "member_account",
+      name: "member_name",
       label: t("query_params.member_account"),
-      field: "member_account",
+      field: "member_name",
       sortable: false,
       align: "center"
     },
@@ -120,37 +136,37 @@
       align: "center"
     },
     {
-      name: "validate_bet",
+      name: "valid_bet",
       label: t("table_header.validate_bet"),
-      field: "validate_bet",
+      field: "valid_bet",
       sortable: false,
       align: "center"
     },
     {
-      name: "ratio",
-      label: t("edit_form.ratio"),
-      field: "ratio",
+      name: "rebate_rate",
+      label: t("table_header.ratio"),
+      field: "rebate_rate",
       sortable: false,
       align: "center"
     },
     {
-      name: "commission_amount",
+      name: "amount",
       label: t("table_header.commission_amount"),
-      field: "commission_amount",
+      field: "amount",
       sortable: false,
       align: "center"
     },
     {
-      name: "block_send_tag",
+      name: "block_label_count",
       label: t("common.block_send_tag"),
-      field: "block_send_tag",
+      field: "block_label_count",
       sortable: false,
       align: "center"
     },
     {
-      name: "dispatch_date",
+      name: "dispatch_at",
       label: t("table_header.dispatch_date"),
-      field: "dispatch_date",
+      field: "dispatch_at",
       sortable: false,
       align: "center"
     },
@@ -160,27 +176,70 @@
       field: "status",
       sortable: false,
       align: "center"
+    },
+    {
+      name: "actions",
+      label: t("table_header.actions"),
+      field: "actions",
+      sortable: false,
+      align: "center"
     }
   ])
 
-  const router = useRouter()
-  const onAction = (row: any) => {
+  async function onDistributeAll() {
+    const payload: postCommssionDistributeAll = {
+      id: route.params.id as string,
+      currency_id: route.query.currency as string,
+      dispatch_type: route.query.rewardType as string
+    }
+    try {
+      await postCommssionDetailDistributeAll(payload)
+      $q.notify({
+        type: "positive",
+        message: t("message.distributed_success"),
+        position: "top",
+        timeout: 300
+      })
+    } catch {
+      $q.notify({
+        type: "negative",
+        message: t("message.distributed_failed"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+  async function onMandatoryDistribution(row: GetCommissionDetailList) {
+    const payload: postCommssionMandatoryDistribution = {
+      event_id: row.event_id,
+      entry_id: row.id
+    }
+    try {
+      await postCommssionDetailMandatoryDistribution(payload)
+      $q.notify({
+        type: "positive",
+        message: t("message.distributed_success"),
+        position: "top",
+        timeout: 300
+      })
+    } catch {
+      $q.notify({
+        type: "negative",
+        message: t("message.distributed_failed"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+  function onBackTo() {
+    const { start, end } = route.query
     router.push({
-      name: "CommissionDetail",
-      params: {
-        id: row.id
+      name: "CommissionDetailList",
+      query: {
+        start,
+        end
       }
     })
-  }
-
-  function onAdd() {
-    router.push({
-      name: "CommissionSettingAdd"
-    })
-  }
-
-  function onDragEnd() {
-    console.log("drag end call api", tableData.value)
   }
 </script>
 

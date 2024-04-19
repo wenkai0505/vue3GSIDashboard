@@ -838,7 +838,9 @@ export default {
     "distribute_success": "派发成功",
     "reject_success": "拒绝成功",
     "copy_completed": "复制完成",
-    "unbind_success": "解綁成功"
+    "unbind_success": "解綁成功",
+    "distributed_success": "派发成功",
+    "distributed_failed": "派发失败"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
