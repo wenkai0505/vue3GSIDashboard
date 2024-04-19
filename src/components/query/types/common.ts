@@ -217,6 +217,9 @@ export type IQueryConfig = {
   /**交易動作**/
   useTradingActionType?: boolean
 
+  /**群組名稱**/
+  useGroupName?: boolean
+
   [key: string]: boolean | string | undefined // 添加索引签名
 }
 

@@ -455,11 +455,11 @@ export const routes: RouteRecordRaw[] = [
               {
                 path: "Detail/:id",
                 name: "CommissionDetail",
-                components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/CommissionManagement/CommissionDetail/Detail.vue")
-                },
-                meta: {}
+                component: () => import("pages/CommissionManagement/CommissionDetail/Detail.vue"),
+                meta: {
+                  backRouteName: "CommissionDetail",
+                  disableTabs: true
+                }
               }
             ]
           }
