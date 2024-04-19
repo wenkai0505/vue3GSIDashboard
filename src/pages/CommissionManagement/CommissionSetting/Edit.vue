@@ -9,184 +9,169 @@
           <q-separator />
         </q-card-section>
         <q-card-section>
-          <div class="row justify-between q-pb-xs q-col-gutter-md">
-            <q-tabs v-model="form.tab">
-              <q-tab
-                v-for="item in currencyDropdownList"
-                :key="item.value"
-                :name="item.value"
-                :label="item.label"
-              ></q-tab>
-            </q-tabs>
+          <div class="row col-12 col-sm languageTabsWrapper">
+            <div class="col-6">
+              <q-tabs
+                v-model="language.current"
+                dense
+                class="bg-transparent text-grey-8"
+                active-color="main-color"
+                content-class="languageTab"
+                outside-arrows
+              >
+                <q-tab
+                  v-for="(lang, key) in language.list"
+                  :key="key"
+                  :name="lang.value"
+                  :label="lang.label"
+                  class="q-px-none"
+                  content-class="languageTabItem"
+                />
+              </q-tabs>
+
+              <q-tab-panels v-model="language.current" animated swipeable>
+                <q-tab-panel
+                  v-for="(lang, key) in language.list"
+                  :name="lang.value"
+                  :label="lang.value"
+                  class="q-px-none"
+                >
+                  <div class="text-h6">
+                    <q-input
+                      v-model.trim="language.current"
+                      outlined
+                      dense
+                      hide-bottom-space
+                      outline
+                      borderless
+                      disable
+                      :placeholder="$t('common.please_enter_content')"
+                    />
+                  </div>
+                </q-tab-panel>
+              </q-tab-panels>
+            </div>
           </div>
+          <!-- 結算週期 -->
+          <div class="text-bold row items-baseline q-mb-md">
+            <div class="col-6">
+              <div class="q-pt-sm">
+                {{ $t("table_header.settle_cycle") }}
+              </div>
+              <div class="radio-group">
+                <div>
+                  <q-radio
+                    v-model="formData.settlement_cycle"
+                    val="allday"
+                    :label="$t('settlement_cycle.daily')"
+                    class="q-radio-w q-mr-md"
+                  />
+                  <div class="d-flex">
+                    <label>00:00 - 23:59</label>
+                  </div>
+                </div>
+                <div>
+                  <q-radio
+                    v-model="formData.settlement_cycle"
+                    val="everyWeek"
+                    :label="$t('settlement_cycle.weekly')"
+                    class="q-radio-w q-mr-md"
+                  />
+                  <div class="d-flex">
+                    <label>{{ $t("edit_form.weekly") }}</label>
+                    <q-select v-model="formData.every_week" :options="weekList" map-options dense outlined />
+                  </div>
+                </div>
 
-          <div class="row q-pb-xs q-col-gutter-md">
-            <q-input
-              v-model="form.commission_group_name"
-              outlined
-              stack-label
-              :label="$t('common.please_enter_content')"
-              style="width: 100%"
-            />
-          </div>
-          <div class="d-center" style="margin-top: 1.2em">
-            <div class="radio-group">
-              <div>
-                <q-radio v-model="serviceTime" val="allday" :label="$t('settlement_cycle.daily')" style="width: 50%" />
-                <div class="d-flex">
-                  <label>00:00 - 23:59</label>
+                <div>
+                  <q-radio
+                    v-model="formData.settlement_cycle"
+                    val="everyMounth"
+                    :label="$t('settlement_cycle.monthly')"
+                    class="q-radio-w q-mr-md"
+                  />
+                  <div class="d-flex">
+                    <label>{{ $t("edit_form.per_month") }}</label>
+                    <q-select v-model="formData.every_mounth" :options="dayList" map-options dense outlined />
+                    <label>{{ $t("edit_form.day") }}</label>
+                  </div>
                 </div>
-              </div>
-              <div>
-                <q-radio
-                  v-model="serviceTime"
-                  val="timeslot"
-                  :label="$t('settlement_cycle.weekly')"
-                  style="width: 50%"
-                />
-                <div class="d-flex">
-                  <label>每周</label>
-                  <q-select v-model="selectedTimeSlot" :options="timeSlots" dense outlined />
-                </div>
-              </div>
 
-              <div>
-                <q-radio
-                  v-model="serviceTime"
-                  val="specificdate"
-                  :label="$t('settlement_cycle.monthly')"
-                  style="width: 50%"
-                />
-                <div class="d-flex">
-                  <label>每月</label>
-                  <q-select v-model="selectedMonth" :options="months" dense outlined />
-                  <label>日</label>
+                <div>
+                  <q-radio
+                    v-model="formData.settlement_cycle"
+                    val="season"
+                    :label="$t('settlement_cycle.sessionly')"
+                    class="q-radio-w q-mr-md"
+                  />
+                  <div class="d-flex">
+                    <label>{{ $t("edit_form.every") }}01，04，07，10{{ $t("edit_form.month") }}</label>
+                    <q-select v-model="formData.season" :options="dayList" map-options dense outlined />
+                    <label>{{ $t("edit_form.day") }}</label>
+                  </div>
                 </div>
-              </div>
-
-              <div>
-                <q-radio
-                  v-model="serviceTime"
-                  val="datedtime"
-                  :label="$t('settlement_cycle.sessionly')"
-                  style="width: 50%"
-                />
-                <div class="d-flex">
-                  <label>每01，04，07，10月</label>
-                  <q-select v-model="selectedSeason" :options="seasons" dense outlined />
-                  <label>日</label>
-                </div>
-              </div>
-              <div>
-                <q-radio
-                  v-model="serviceTime"
-                  val="irregular"
-                  :label="$t('settlement_cycle.half_year')"
-                  style="width: 50%"
-                />
-                <div class="d-flex">
-                  <label>每01，07月</label>
-                  <q-select v-model="selectedHalfYear" :options="halfYears" dense outlined />
-                  <label>日</label>
+                <div>
+                  <q-radio
+                    v-model="formData.settlement_cycle"
+                    val="halfYear"
+                    :label="$t('settlement_cycle.half_year')"
+                    class="q-radio-w q-mr-md"
+                  />
+                  <div class="d-flex">
+                    <label>{{ $t("edit_form.every") }}01，07{{ $t("edit_form.month") }}</label>
+                    <q-select v-model="formData.half_year" :options="dayList" map-options dense outlined />
+                    <label>{{ $t("edit_form.day") }}</label>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="other-group">
-              <div>
-                <label>{{ $t("common.effective_time") }}</label>
-                <div class="d-flex">
-                  <q-input v-model="form.date" outlined stack-label :label="$t('common.select_date')">
-                    <template v-slot:prepend>
-                      <q-icon name="event" color="main-color" />
-                    </template>
-                  </q-input>
+            <div class="col-4">
+              <div class="q-pt-sm">
+                <div>
+                  <label>{{ $t("common.effective_time") }}</label>
+                  <div class="d-flex">
+                    <q-input v-model="formData.effect_time" outlined stack-label :label="$t('common.select_date')">
+                      <template #prepend>
+                        <q-icon name="event" color="main-color" />
+                      </template>
+                    </q-input>
+                  </div>
                 </div>
-              </div>
-              <div>
-                <label>{{ $t("query_params.distribution_type") }}</label>
-                <div class="d-flex">
-                  <q-radio v-model="form.method" val="auto" :label="$t('reward_type.auto')" style="width: 50%" />
-                  <q-radio v-model="form.method" val="manual" :label="$t('reward_type.manual')" style="width: 50%" />
+                <div class="q-pt-md">
+                  <label>{{ $t("query_params.distribution_type") }}</label>
+                  <div class="d-flex">
+                    <q-radio v-model="formData.reward_type" val="1" :label="$t('reward_type.auto')" />
+                    <q-radio
+                      v-model="formData.reward_type"
+                      val="2"
+                      :label="$t('reward_type.manual')"
+                      style="width: 50%"
+                    />
+                  </div>
                 </div>
-              </div>
-              <div>
-                <label>{{ $t("edit_form.audit_multiple") }}</label>
-                <div class="row q-col-gutter-md items-center">
-                  <!-- TODO: 封裝numeric input -->
-                  <q-input v-model="form.audit_multiple" type="number" class="col-6" outlined stack-label />
-                  <span>{{ $t("edit_form.multiple") }}</span>
+                <div class="q-pt-md">
+                  <label>{{ $t("edit_form.audit_multiple") }}</label>
+
+                  <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
+                    <q-btn size="md" square flat @click="formData.audit_multiple -= auditMultipleStep">-</q-btn>
+                    <q-number
+                      v-model="formData.audit_multiple"
+                      :options="generalOptions"
+                      dense
+                      borderless
+                      square
+                      class="audit-multiple"
+                    />
+                    <q-btn size="md" square flat @click="formData.audit_multiple += auditMultipleStep">+</q-btn>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </q-card-section>
         <q-card-section>
-          <div class="d-center container">
-            <div>
-              <q-card-section class="q-pb-xs">
-                <div class="text-h6 text-bold title">{{ $t("common.distribute_membership_levels") }}</div>
-              </q-card-section>
-              <q-card-section class="q-pt-xs">
-                <div class="row q-col-gutter-md" v-for="(item, index) in memberLevelTag" :key="index">
-                  <q-checkbox
-                    :model-value="isAllLevelChecked(index)"
-                    @update:model-value="setAllLevelChecks($event, index)"
-                    :label="'All'"
-                    color="main-color"
-                  />
-                  <div class="col-12 q-pt-xs q-pb-xs d-flex">
-                    <div v-for="(children, menuIndex) in item.children" :key="menuIndex" class="q-mr-lg">
-                      <q-checkbox v-model="children.check" :label="children.name.toString()" color="main-color" />
-                    </div>
-                  </div>
-                </div>
-              </q-card-section>
-            </div>
-            <div>
-              <q-card-section class="q-pb-xs">
-                <div class="text-h6 text-bold title">{{ $t("edit_form.block_dispatch_tag_title") }}</div>
-              </q-card-section>
-              <q-card-section class="q-pt-xs">
-                <div class="row q-col-gutter-md" v-for="(item, index) in memberBlockTag" :key="index">
-                  <q-checkbox
-                    :model-value="isAllChecked(index)"
-                    @update:model-value="setAllChecks($event, index)"
-                    :label="item.title"
-                    color="main-color"
-                  />
-                  <div class="col-12 q-pt-xs q-pb-xs d-flex">
-                    <div v-for="(children, menuIndex) in item.children" :key="menuIndex" class="q-mr-lg">
-                      <q-checkbox
-                        v-model="children.check"
-                        :label="$t(`block_tag.${children.name}`)"
-                        color="main-color"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </q-card-section>
-            </div>
-            <div>
-              <q-card-section class="q-pb-xs">
-                <div class="text-h6 text-bold title">{{ $t("common.available_currencies") }}</div>
-              </q-card-section>
-              <q-card-section class="q-pt-xs">
-                <div class="row q-col-gutter-md" v-for="(item, index) in currencyTag" :key="index">
-                  <q-checkbox
-                    :model-value="isAllCurrencyChecked(index)"
-                    @update:model-value="setAllCurrencyChecks($event, index)"
-                    :label="'All'"
-                    color="main-color"
-                  />
-                  <div class="col-12 q-pt-xs q-pb-xs d-flex">
-                    <div v-for="(children, menuIndex) in item.children" :key="menuIndex" class="q-mr-lg">
-                      <q-checkbox v-model="children.check" :label="children.name.toString()" color="main-color" />
-                    </div>
-                  </div>
-                </div>
-              </q-card-section>
-            </div>
-          </div>
+          <MemberLevelTags />
+          <BlockTags />
         </q-card-section>
 
         <q-card-section>
@@ -206,8 +191,6 @@
               <template v-slot:body="props">
                 <q-tr :key="props.row.id">
                   <q-td v-for="col in tableColumn" :key="col.name">
-                    <!-- Use 'type="number"' to ensure only numeric input -->
-                    <!-- Use '.number' modifier on v-model to ensure the value is always a number -->
                     <q-input
                       type="number"
                       v-model.number="props.row[col.field as any]"
@@ -259,18 +242,6 @@
 
             <div class="other-group">
               <div class="row items-center d-flex direction">
-                <!-- TODO: 封裝numeric input -->
-                <span>{{ $t("edit_form.import_settings") }}</span>
-                <q-input v-model="excelFile" readonly type="text" class="col-6" outlined stack-label />
-                <q-btn outline color="main-color" @click="uploadExcel">
-                  {{ $t("edit_form.import") }}
-                  <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
-                </q-btn>
-                <a class="download" @click="exportToExcel">{{ $t("edit_form.download_sample_file") }}</a>
-              </div>
-
-              <div class="row items-center d-flex direction">
-                <!-- TODO: 封裝numeric input -->
                 <span>{{ $t("edit_form.set_by_category") }}</span>
                 <q-btn
                   outline
@@ -290,10 +261,12 @@
                   stack-label
                   @update:model-value="updateRatesByGameType"
                 />
+                <q-btn color="main-color" class="q-mr-md">
+                  {{ $t("btn.settings") }}
+                </q-btn>
               </div>
 
               <div class="row items-center d-flex direction">
-                <!-- TODO: 封裝numeric input -->
                 <span>{{ $t("edit_form.set_by_currency") }}</span>
 
                 <q-btn
@@ -314,10 +287,13 @@
                   stack-label
                   @update:model-value="updateRatesByCurrency"
                 />
+                <q-btn color="main-color" class="q-mr-md">
+                  {{ $t("btn.settings") }}
+                </q-btn>
               </div>
             </div>
 
-            <div>
+            <!-- <div>
               <q-card-section>
                 <q-btn
                   outline
@@ -334,6 +310,56 @@
               <q-card-section>
                 <q-table :rows="displayedData" :columns="columns" row-key="providerName" flat />
               </q-card-section>
+            </div> -->
+            <div class="row tableWrapper">
+              <div class="col-12">
+                <q-tabs
+                  v-model="filteredGameType.current"
+                  dense
+                  class="bg-transparent text-grey-8"
+                  active-color="main-color"
+                  content-class="languageTab"
+                  outside-arrows
+                >
+                  <q-tab
+                    outline
+                    color="main-color"
+                    class="b-radius-30 q-mr-md"
+                    v-for="item in filteredGameType.list"
+                    :key="item.value"
+                    :name="item.value"
+                    :label="item.label"
+                  />
+                </q-tabs>
+
+                <q-tab-panels v-model="filteredGameType.current" animated swipeable>
+                  <q-tab-panel
+                    v-for="item in filteredGameType.list"
+                    :name="item.value"
+                    :label="item.value"
+                    class="q-px-none"
+                  >
+                    <q-table :rows="displayedData" :columns="columns" row-key="providerName" flat>
+                      <template v-slot:body="props">
+                        <q-tr :key="props.row.provider">
+                          <q-td v-if="props.row.provider">
+                            {{ props.row.provider }}
+                          </q-td>
+                          <q-td v-if="props.row.providerName" v-for="col in columns.length - 1" :key="col.name">
+                            <q-input
+                              type="number"
+                              v-model.number="props.row[col.field as any]"
+                              class="col-6"
+                              outlined
+                              stack-label
+                            />
+                          </q-td>
+                        </q-tr>
+                      </template>
+                    </q-table>
+                  </q-tab-panel>
+                </q-tab-panels>
+              </div>
             </div>
           </q-card-section>
           <div></div>
@@ -354,18 +380,16 @@
 <script lang="ts" setup>
   import { ref, reactive, onMounted, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
-  import { useQuasar, QTableProps } from "quasar"
+  import { CustomQTableProps } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
   import { getCommssionDetailList } from "@/api/commissionManagement"
-  import { CURRENCY_TYPE, MEMBER_LEVEL, GAME_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, MEMBER_LEVEL, GAME_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/gameType"
-  import { GameProviderRates, GameProvider, GameTypeSheet, Products } from "@/utils/excel/excelFormat"
-  import * as XLSX from "xlsx"
-
-  const excelFile = ref("")
-
+  import { GameProviderRates, GameProvider, GameTypeSheet, Products, SETTLEMENT_CYCLE } from "@/utils/excel/excelFormat"
+  import BlockTags from "./component/BlockTags.vue"
+  import MemberLevelTags from "./component/MemberLevelTags.vue"
   const categoryPercent = ref(0)
   const categoryCurrency = ref(0)
   const selectedGameType = ref(1)
@@ -392,7 +416,82 @@
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
+  const form = reactive<GetAgentMemberCommissionSettingDetail>([
+    {
+      id: 1,
+      commission_name: "",
+      settlement_cycle: "allday",
+      every_week: 1,
+      every_mounth: 1,
+      season: 1,
+      half_year: 1,
+      effect_time: 0,
+      reward_type: 1,
+      audit_multiple: 1,
+      blockDepositTags: [],
+      blockWithdrawalTags: [],
+      blockPromotionTags: [],
+      memberLevelTags: [],
+      currency: [],
+      promotionAmount: {
+        PHP: { money: 1, multiple: 10, max: "" },
+        KVND: { money: 1, multiple: 10, max: "" },
+        SGD: { money: 1, multiple: 10, max: "" },
+        MYR: { money: 1, multiple: 10, max: "" },
+        CNY: { money: 1, multiple: 10, max: "" },
+        THB: { money: 1, multiple: 10, max: "" },
+        USD: { money: 1, multiple: 10, max: "" },
+        KRW: { money: 1, multiple: 10, max: "" },
+        HKD: { money: 1, multiple: 10, max: "" },
+        IDR: { money: 1, multiple: 10, max: "" }
+      },
+      game_type: 1,
+      lv: 1,
+      audit_multiple_lv: 1,
+      other_type: 1,
+      lv_settings: [
+        {
+          lv: "lv1",
+          currencies: [
+            { name: "PHP", multiple: 0 },
+            { name: "KVND", multiple: 0 },
+            { name: "SGD", multiple: 0 },
+            { name: "MYR", multiple: 0 },
+            { name: "CNY", multiple: 0 },
+            { name: "THB", multiple: 0 },
+            { name: "USD", multiple: 0 },
+            { name: "KRW", multiple: 0 },
+            { name: "HKD", multiple: 0 },
+            { name: "IDR", multiple: 0 }
+          ]
+        },
+        {
+          lv: "lv2",
+          currencies: [
+            { name: "PHP", multiple: 0 },
+            { name: "KVND", multiple: 0 },
+            { name: "SGD", multiple: 0 },
+            { name: "MYR", multiple: 0 },
+            { name: "CNY", multiple: 0 },
+            { name: "THB", multiple: 0 },
+            { name: "USD", multiple: 0 },
+            { name: "KRW", multiple: 0 },
+            { name: "HKD", multiple: 0 },
+            { name: "IDR", multiple: 0 }
+          ]
+        }
+      ]
+    }
+  ])
+  const [formData] = form
+  const gameTypeDropdownList = genEnumToDropdown(Enums, GAME_TYPE.I18nKeys).map((e) => {
+    e.label = t(e.label)
+    return e
+  })
 
+  const filteredGameTypeDropdownList = computed(() => {
+    return gameTypeDropdownList.filter((item) => item.value !== 0)
+  })
   const createDefaultRates = (): GameProviderRates => ({
     PHP: 0.0,
     KVND: 0.0,
@@ -411,89 +510,32 @@
       rates: createDefaultRates()
     }))
   }
-
-  const generateGameTypeSheets = (): GameTypeSheet[] => {
-    return Object.values(Enums)
-      .filter((value): value is Enums => typeof value === "number" && value > 0)
-      .map((gameType) => ({
-        gameType,
-        providers: generateGameProviders()
-      }))
-  }
-
-  const exportToExcel = () => {
-    const workbook = XLSX.utils.book_new()
-    const gameTypeSheets = generateGameTypeSheets()
-    gameTypeSheets.forEach((sheet) => {
-      const worksheetData = sheet.providers.map((provider) => ({
-        "Provider Name": provider.providerName,
-        ...provider.rates
-      }))
-      const worksheet = XLSX.utils.json_to_sheet(worksheetData)
-      XLSX.utils.book_append_sheet(workbook, worksheet, Enums[sheet.gameType])
-    })
-    XLSX.writeFile(workbook, "Sample.xlsx")
-  }
-
-  allGameTypeSheets.push(...generateGameTypeSheets())
-
-  const setCurrency = (value: any) => {
-    categoryPercent.value = 0
-    categoryPercent.value = 0
-    selectedSetCurrency.value = value
-  }
-
-  const setGameType = (value: any) => {
-    categoryPercent.value = 0
-    categoryPercent.value = 0
-    selectedGameType.value = value
-  }
-
-  const gameTypeDropdownList = genEnumToDropdown(Enums, GAME_TYPE.I18nKeys).map((e) => {
-    e.label = t(e.label)
-    return e
-  })
-
-  const filteredGameTypeDropdownList = computed(() => {
-    return gameTypeDropdownList.filter((item) => item.value !== 0)
-  })
-
-  const generateDefaultAllData = () => {
-    const defaultAllData = generateGameTypeSheets()
-    return defaultAllData
-  }
-
-  allData.value = generateDefaultAllData()
-
   const displayedData = computed(() => {
     // This will now react to changes in `selectedGameType` as well as any mutations to `allData`.
     return allData.value.find((sheet) => sheet.gameType === selectedGameType.value)?.providers || []
   })
 
-  const updateRatesByGameType = () => {
-    const gameTypeSheet = allData.value.find((sheet) => sheet.gameType === selectedGameType.value)
-    if (gameTypeSheet) {
-      gameTypeSheet.providers.forEach((provider) => {
-        // This assumes you want to set the same rate for all currencies for the selected game type
-        Object.keys(provider.rates).forEach((currency) => {
-          provider.rates[currency] = categoryPercent.value
-        })
-      })
-    }
-  }
-
-  const updateRatesByCurrency = () => {
-    allData.value.forEach((sheet) => {
-      sheet.providers.forEach((provider) => {
-        if (provider.rates.hasOwnProperty(selectedSetCurrency.value)) {
-          provider.rates[selectedSetCurrency.value] = categoryCurrency.value
-        }
-      })
+  const languageList = computed(() => {
+    const languageList = Object.values(LANGUAGE_TYPE.Enums)
+    return languageList.map((e) => {
+      const label = t(`${LANGUAGE_TYPE.I18nKeys[e]}`)
+      const value = e
+      return {
+        label,
+        value
+      }
     })
-  }
-
-  // Set up your table columns
-  const columns = computed<QTableProps["columns"]>(() => [
+  })
+  const language = reactive({
+    list: languageList,
+    current: languageList.value[0].value
+  })
+  const filteredGameType = reactive({
+    list: filteredGameTypeDropdownList,
+    current: filteredGameTypeDropdownList.value[0].value
+  })
+  // // Set up your table columns
+  const columns = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "providerName",
       required: true,
@@ -574,192 +616,7 @@
     return e
   })
 
-  const levelDropdownList = genEnumToDropdown(MEMBER_LEVEL.Enums, MEMBER_LEVEL.I18nKeys).map((e) => {
-    e.label = t(e.label)
-    return e
-  })
-
-  const memberBlockTag = reactive([
-    {
-      title: "Deposit",
-      check: false,
-      children: [
-        { name: "deposit", check: false },
-        { name: "xxxpay", check: false },
-        { name: "tag_a", check: false },
-        { name: "tag_b", check: false },
-        { name: "tag_c", check: false }
-      ]
-    },
-    {
-      title: "Withdrawal",
-      check: false,
-      children: [
-        { name: "deposit", check: false },
-        { name: "xxxpay", check: false },
-        { name: "tag_a", check: false },
-        { name: "tag_b", check: false },
-        { name: "tag_c", check: false }
-      ]
-    },
-    {
-      title: "Promotion",
-      check: false,
-      children: [
-        { name: "deposit", check: false },
-        { name: "xxxpay", check: false },
-        { name: "tag_a", check: false },
-        { name: "tag_b", check: false },
-        { name: "tag_c", check: false }
-      ]
-    }
-  ])
-
-  const memberLevelTag = reactive([
-    {
-      title: "Member level",
-      check: false,
-      children: levelDropdownList.map((item) => ({
-        name: item.label,
-        check: false
-      }))
-    }
-  ])
-
-  const currencyTag = reactive([
-    {
-      title: "Currency",
-      check: false,
-      children: currencyDropdownList.map((currency) => ({
-        name: currency.label,
-        check: false
-      }))
-    }
-  ])
-
-  function isAllChecked(index: number) {
-    return memberBlockTag[index].children.every((child) => child.check)
-  }
-
-  function setAllChecks(checked: boolean, index: number) {
-    memberBlockTag[index].children.forEach((child) => {
-      child.check = checked
-    })
-  }
-
-  function isAllLevelChecked(index: number) {
-    return memberLevelTag[index].children.every((child) => child.check)
-  }
-
-  function setAllLevelChecks(checked: boolean, index: number) {
-    memberLevelTag[index].children.forEach((child) => {
-      child.check = checked
-    })
-  }
-
-  function isAllCurrencyChecked(index: number) {
-    return currencyTag[index].children.every((child) => child.check)
-  }
-
-  function setAllCurrencyChecks(checked: boolean, index: number) {
-    currencyTag[index].children.forEach((child) => {
-      child.check = checked
-    })
-  }
-
-  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
-    from: undefined,
-    to: undefined
-  })
-
-  function uploadExcel() {
-    const inputElement = document.createElement("input")
-    inputElement.type = "file"
-    inputElement.style.display = "none"
-    inputElement.onchange = (event) => {
-      const target = event.target as HTMLInputElement
-      const file = target.files ? target.files[0] : null
-      if (file) {
-        updateProviderDataFromExcel(file)
-        excelFile.value = file.name
-      }
-
-      inputElement.remove()
-    }
-
-    inputElement.click()
-  }
-
-  function updateProviderDataFromExcel(file: File): void {
-    const reader = new FileReader()
-    reader.onload = (event: ProgressEvent<FileReader>) => {
-      if (event.target?.result) {
-        const data: string = event.target.result.toString()
-        const workbook = XLSX.read(data, { type: "binary" })
-        const gameTypeSheets = generateGameTypeSheets()
-        const updatedData: GameTypeSheet[] = []
-
-        gameTypeSheets.forEach((sheet) => {
-          const worksheetName = Enums[sheet.gameType] || "defaultWorksheetName"
-          const worksheet = workbook.Sheets[worksheetName]
-          if (worksheet) {
-            const providerData = sheet.providers
-            const range = XLSX.utils.decode_range(worksheet["!ref"] != undefined ? worksheet["!ref"] : "")
-            for (let R = range.s.r + 1; R <= range.e.r; ++R) {
-              const providerName = worksheet[XLSX.utils.encode_cell({ r: R, c: 0 })]?.v as string
-
-              // Initialize rates with default values
-              const rates: GameProviderRates = {
-                PHP: 0, // Default rate, adjust as necessary
-                KVND: 0,
-                SGD: 0,
-                MYR: 0,
-                CNY: 0,
-                THB: 0,
-                USD: 0,
-                IDR: 0
-                // Initialize any other currencies required by GameProviderRates
-              }
-
-              // Update rates with values from Excel
-              // Assuming `columns` is an array of objects with a `name` property
-              for (let C = 1; C <= range.e.c; ++C) {
-                // Check if the column at index C exists and has a name property
-                if (columns.value != undefined && columns.value[C]) {
-                  const currency = columns.value[C].name
-                  // Proceed to access the worksheet cell and assign rate
-                  const cell = worksheet[XLSX.utils.encode_cell({ r: R, c: C })]
-                  if (cell && typeof cell.v === "number") {
-                    rates[currency] = cell.v
-                  }
-                } else {
-                  // Handle the case where columns.value[C] is undefined
-                  // Maybe log a warning or assign a default value
-                  console.warn(`Column at index ${C} is undefined.`)
-                }
-              }
-
-              // Find the provider and update their rates
-              const provider = providerData.find((p) => p.providerName === providerName)
-              if (provider) {
-                provider.rates = rates
-              }
-            }
-            // Push the updated sheet back to the updatedData array
-            updatedData.push(sheet)
-          }
-        })
-
-        // Update the allData ref with the updated data
-        allData.value = updatedData
-      }
-    }
-    reader.readAsBinaryString(file)
-  }
-
-  const form = reactive<any>({})
-
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "PHP",
       label: "PHP",
@@ -817,7 +674,6 @@
       align: "center"
     }
   ])
-
   function goBack() {
     router.back()
   }
@@ -846,36 +702,181 @@
         goBack()
       })
   })
-
-  function onCancel() {
-    router.push({ name: "CommissionSettingList" })
+  const generateGameTypeSheets = (): GameTypeSheet[] => {
+    return Object.values(Enums)
+      .filter((value): value is Enums => typeof value === "number" && value > 0)
+      .map((gameType) => ({
+        gameType,
+        providers: generateGameProviders()
+      }))
   }
 
-  const $q = useQuasar()
-  const isLoading = ref(false)
-  function onSubmit() {
-    isLoading.value = true
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
+  allGameTypeSheets.push(...generateGameTypeSheets())
 
-    setTimeout(() => {
-      router.push({ name: "CommissionSettingList" })
-      isLoading.value = false
-    }, 500)
+  const generateDefaultAllData = () => {
+    const defaultAllData = generateGameTypeSheets()
+    return defaultAllData
   }
-  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
-    if (!newValue) {
-      dateTimeSelector.from = undefined
-      dateTimeSelector.to = undefined
-      return
+
+  allData.value = generateDefaultAllData()
+
+  const updateRatesByGameType = () => {
+    const gameTypeSheet = allData.value.find((sheet) => sheet.gameType === selectedGameType.value)
+    if (gameTypeSheet) {
+      gameTypeSheet.providers.forEach((provider) => {
+        // This assumes you want to set the same rate for all currencies for the selected game type
+        Object.keys(provider.rates).forEach((currency) => {
+          provider.rates[currency] = categoryPercent.value
+        })
+      })
     }
-    dateTimeSelector.from = newValue.from
-    dateTimeSelector.to = newValue.to
   }
+  const setCurrency = (value: any) => {
+    categoryPercent.value = 0
+    categoryPercent.value = 0
+    selectedSetCurrency.value = value
+  }
+
+  const setGameType = (value: any) => {
+    categoryPercent.value = 0
+    categoryPercent.value = 0
+    selectedGameType.value = value
+  }
+  const updateRatesByCurrency = () => {
+    allData.value.forEach((sheet) => {
+      sheet.providers.forEach((provider) => {
+        if (provider.rates.hasOwnProperty(selectedSetCurrency.value)) {
+          provider.rates[selectedSetCurrency.value] = categoryCurrency.value
+        }
+      })
+    })
+  }
+  // const levelDropdownList = genEnumToDropdown(MEMBER_LEVEL.Enums, MEMBER_LEVEL.I18nKeys).map((e) => {
+  //   e.label = t(e.label)
+  //   return e
+  // })
+
+  // const memberBlockTag = reactive([
+  //   {
+  //     title: "Deposit",
+  //     check: false,
+  //     children: [
+  //       { name: "deposit", check: false },
+  //       { name: "xxxpay", check: false },
+  //       { name: "tag_a", check: false },
+  //       { name: "tag_b", check: false },
+  //       { name: "tag_c", check: false }
+  //     ]
+  //   },
+  //   {
+  //     title: "Withdrawal",
+  //     check: false,
+  //     children: [
+  //       { name: "deposit", check: false },
+  //       { name: "xxxpay", check: false },
+  //       { name: "tag_a", check: false },
+  //       { name: "tag_b", check: false },
+  //       { name: "tag_c", check: false }
+  //     ]
+  //   },
+  //   {
+  //     title: "Promotion",
+  //     check: false,
+  //     children: [
+  //       { name: "deposit", check: false },
+  //       { name: "xxxpay", check: false },
+  //       { name: "tag_a", check: false },
+  //       { name: "tag_b", check: false },
+  //       { name: "tag_c", check: false }
+  //     ]
+  //   }
+  // ])
+
+  // const memberLevelTag = reactive([
+  //   {
+  //     title: "Member level",
+  //     check: false,
+  //     children: levelDropdownList.map((item) => ({
+  //       name: item.label,
+  //       check: false
+  //     }))
+  //   }
+  // ])
+
+  // const currencyTag = reactive([
+  //   {
+  //     title: "Currency",
+  //     check: false,
+  //     children: currencyDropdownList.map((currency) => ({
+  //       name: currency.label,
+  //       check: false
+  //     }))
+  //   }
+  // ])
+
+  // // function isAllChecked(index: number) {
+  // //   return memberBlockTag[index].children.every((child) => child.check)
+  // // }
+
+  // // function setAllChecks(checked: boolean, index: number) {
+  // //   memberBlockTag[index].children.forEach((child) => {
+  // //     child.check = checked
+  // //   })
+  // // }
+
+  // // function isAllLevelChecked(index: number) {
+  // //   return memberLevelTag[index].children.every((child) => child.check)
+  // // }
+
+  // function setAllLevelChecks(checked: boolean, index: number) {
+  //   memberLevelTag[index].children.forEach((child) => {
+  //     child.check = checked
+  //   })
+  // }
+
+  // function isAllCurrencyChecked(index: number) {
+  //   return currencyTag[index].children.every((child) => child.check)
+  // }
+
+  // function setAllCurrencyChecks(checked: boolean, index: number) {
+  //   currencyTag[index].children.forEach((child) => {
+  //     child.check = checked
+  //   })
+  // }
+
+  // const dateTimeSelector = reactive<{ from?: string; to?: string }>({
+  //   from: undefined,
+  //   to: undefined
+  // })
+  // function onCancel() {
+  //   router.push({ name: "CommissionSettingList" })
+  // }
+
+  // const $q = useQuasar()
+  // const isLoading = ref(false)
+  // function onSubmit() {
+  //   isLoading.value = true
+  //   $q.notify({
+  //     type: "positive",
+  //     message: t("message.edit_success"),
+  //     position: "top",
+  //     timeout: 300
+  //   })
+
+  //   setTimeout(() => {
+  //     router.push({ name: "CommissionSettingList" })
+  //     isLoading.value = false
+  //   }, 500)
+  // }
+  // const onUpdateDateTime = (newValue: { from: string; to: string }) => {
+  //   if (!newValue) {
+  //     dateTimeSelector.from = undefined
+  //     dateTimeSelector.to = undefined
+  //     return
+  //   }
+  //   dateTimeSelector.from = newValue.from
+  //   dateTimeSelector.to = newValue.to
+  // }
 </script>
 
 <style scoped>
@@ -911,10 +912,6 @@
     flex-direction: column;
   }
 
-  .other-group {
-    width: 60%;
-  }
-
   .other-group > * {
     display: flex;
     flex-direction: column;
@@ -936,6 +933,12 @@
   .bg-main-color {
     background: #6e39cb !important;
     color: white !important;
+  }
+  .tableWrapper {
+    .q-tab--active {
+      background: #6e39cb !important;
+      color: white !important;
+    }
   }
 
   .b-radius-30 {

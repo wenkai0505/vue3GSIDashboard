@@ -19,38 +19,33 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="group_name" :props="props">
-                {{ props.row.group_name }}
+              <q-td key="name" :props="props">
+                {{ props.row.name }}
               </q-td>
-              <q-td key="settle_cycle" :props="props">
-                {{ genTimeFormat(props.row.settle_cycle_start, "yyyy-MM-dd HH:mm") }}
-                <span v-if="props.row.settle_cycle_end">
-                  ~{{ genTimeFormat(props.row.settle_cycle_end, "yyyy-MM-dd HH:mm") }}
-                </span>
+              <q-td key="period_type" :props="props">
+                {{ props.row.period_type }}
               </q-td>
-
-              <!-- 派發人數 -->
-              <q-td key="commission_group" :props="props">
-                {{ props.row.commission_group }}
+              <q-td key="valid_time" :props="props">
+                {{ genTimeFormat(props.row.start_at, "yyyy-MM-dd HH:mm") }} ~
+                {{ genTimeFormat(props.row.end_at, "yyyy-MM-dd HH:mm") }}
               </q-td>
 
-              <!-- 派發人數 -->
-              <q-td key="reward_count" :props="props">
-                {{ moneyFormat(props.row.reward_count) }}
-              </q-td>
-
-              <!-- 阻擋派發人數 -->
-              <q-td key="block_reward_count" :props="props">
-                {{ moneyFormat(props.row.block_count) }}
-              </q-td>
-
-              <!-- 派發方式 -->
               <q-td key="reward_type" :props="props">
-                {{ $t(REWARD_TYPE.I18nKeys[props.row.distribute_type] || "common.unknow") }}
+                {{ $t(REWARD_TYPE.I18nKeys[props.row.reward_type] || "common.unknow") }}
+              </q-td>
+              <q-td key="level_names" :props="props">
+                {{ props.row.level_names }}
+              </q-td>
+              <q-td key="member_count" :props="props">
+                {{ props.row.member_count }}
               </q-td>
 
-              <q-td key="status" :props="props">
-                <q-toggle v-model="props.row.status" color="green" :false-value="0" :true-value="1" keep-color />
+              <q-td key="block_label_count" :props="props">
+                {{ props.row.block_label_count }}
+              </q-td>
+
+              <q-td key="enable" :props="props">
+                <q-toggle v-model="props.row.enable" color="green" :false-value="0" :true-value="1" keep-color />
               </q-td>
 
               <!-- 編輯 -->
@@ -75,7 +70,7 @@
 <script lang="ts" setup>
   import { reactive, ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
+  import { CustomQTableProps } from "quasar"
   import { useRouter } from "vue-router"
   import { REWARD_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
@@ -83,61 +78,46 @@
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getCommssionList } from "@/api/commissionManagement"
-
+  import { useLanguageStore } from "@/stores/languageStore"
   const { t } = useI18n()
-
+  const languageStore = useLanguageStore()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useCommissionGroup: true,
-    useCurrency: true,
+    useGroupName: true,
     useRewardType: true,
     useEnableStatus: true,
     useDatePicker: true
   })
-
+  // 暫時用測試中 api
   let { search, tableData, totalSize } = useSearch(getCommssionList)
   const { genTimeFormat, moneyFormat } = useCommon()
 
   async function onSubmit(queryForm: any) {
+    queryForm.lang = selectedLanguage.value
     await search(queryForm)
   }
-
-  const disabledDrag = ref(true)
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const selectedLanguage = ref(languageStore.currentLanguage)
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "group_name",
+      name: "name",
       label: t("table_header.group_name"),
-      field: "group_name",
+      field: "name",
       sortable: false,
       align: "center"
     },
     {
-      name: "settle_cycle",
+      name: "period_type",
       label: t("table_header.settle_cycle"),
-      field: "settle_cycle",
+      field: "period_type",
       sortable: false,
       align: "center"
     },
     {
-      name: "commission_group",
-      label: t("table_header.commission_group"),
-      field: "commission_group",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "reward_count",
-      label: t("table_header.reward_count"),
-      field: "reward_count",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "block_reward_count",
-      label: t("table_header.block_reward_count"),
-      field: "block_reward_count",
+      name: "valid_time",
+      label: t("table_header.valid_time"),
+      field: "valid_time",
       sortable: false,
       align: "center"
     },
@@ -149,9 +129,30 @@
       align: "center"
     },
     {
-      name: "status",
-      label: t("table_header.status"),
-      field: "status",
+      name: "level_names",
+      label: t("table_header.binding_level"),
+      field: "level_names",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "member_count",
+      label: t("table_header.number_of_members"),
+      field: "member_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "block_label_count",
+      label: t("table_header.block_label"),
+      field: "block_label_count",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "enable",
+      label: t("table_header.active_disabled"),
+      field: "enable",
       sortable: false,
       align: "center"
     },
@@ -178,10 +179,6 @@
     router.push({
       name: "CommissionSettingAdd"
     })
-  }
-
-  function onDragEnd() {
-    console.log("drag end call api", tableData.value)
   }
 </script>
 

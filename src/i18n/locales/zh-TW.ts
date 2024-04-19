@@ -825,7 +825,9 @@ export default {
     "total_profit_and_loss_amount": "總盈虧金額",
     "total_activity_amount": "總活動金額",
     "no_distribute_reason": "未派發原因",
-    "bank_card_name": "銀行卡名稱"
+    "bank_card_name": "銀行卡名稱",
+    "binding_level": "綁定層級",
+    "block_label": "阻擋標籤"
   },
   "message": {
     "success": "成功",

@@ -1750,3 +1750,42 @@ export type MemberInfoLevelItem = {
   withdraw_third_payment: CurrencyValue
   withdraw_audit_ratio: CurrencyValue
 }[]
+
+export type commissionDetailListItem = {
+  id: number
+  period: string
+  group_id: number
+  group_name: string
+  dispatch_count: number
+  block_count: number
+  active: number
+}
+
+export type GetCommissionDetailList = {
+  list: commissionDetailListItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+}
+
+export type commissionSettingListItem = {
+  id: number
+  name: string
+  valid_time: string
+  reward_type: number
+  level_names: string
+  member_count: number
+  block_label_count: number
+  enable: boolean
+}
+
+export type GetCommissionSettingList = {
+  list: commissionSettingListItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+}

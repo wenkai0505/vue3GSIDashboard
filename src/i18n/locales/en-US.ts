@@ -825,7 +825,9 @@ export default {
     "total_profit_and_loss_amount": "Total Profit And Loss Amount",
     "total_activity_amount": "Total Activity Amount",
     "no_distribute_reason": "Reason for not being distributed",
-    "bank_card_name": "Bank card name"
+    "bank_card_name": "Bank card name",
+    "binding_level": "Binding level",
+    "block_label": "block label"
   },
   "message": {
     "success": "Success",
