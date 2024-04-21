@@ -2,7 +2,7 @@
   <q-card-section class="q-pb-xs">
     <!-- 派發會員層級 -->
     <SelectAllOptionGroup
-      :parentValue="form.member_levels"
+      :parentValue="parentValue"
       :group-options="memberLevels.list"
       @update:parentValue="handelMemberLevelTags"
       :title="$t('common.distribute_membership_levels')"
@@ -11,10 +11,8 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, onMounted, reactive } from "vue"
+  import { computed, onMounted, reactive, ref } from "vue"
   import { useLanguageStore } from "@/stores/languageStore"
-  import { usePromotionStore } from "@/stores/promotionStore"
-  import { storeToRefs } from "pinia"
   import { useI18n } from "vue-i18n"
   import { getMemberLevelSettings } from "@/api/memberLevel"
   import type * as Response from "@/api/response.type"
@@ -23,9 +21,13 @@
 
   const { t } = useI18n()
   const languageStore = useLanguageStore()
-  const store = usePromotionStore()
-  const { promotionItem: form } = storeToRefs(store)
-
+  const props = defineProps({
+    parentValue: {
+      type: Array<any>,
+      required: true,
+      default: () => ({})
+    }
+  })
   const memberLevels = reactive<{
     list: {
       label: string
@@ -42,8 +44,9 @@
     { label: t("membership_level.diamond_vip"), value: 5 }
   ])
 
+  const emit = defineEmits(["update:parentValue"])
   const handelMemberLevelTags = (value: number[]) => {
-    form.value.member_levels = value
+    emit("update:parentValue", value)
   }
 
   function getDynamicLangValue(data: Response.MemberLevelLangTitle): string {

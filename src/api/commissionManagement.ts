@@ -1,7 +1,7 @@
 import { REWARD_TYPE } from "@/utils/constants"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { get, post } from "@/utils/request"
+import { get, post, put } from "@/utils/request"
 
 // CommissionDetail
 export const getCommissionDetailList = async (params: Request.GetCommissionDetailList) => {
@@ -70,6 +70,26 @@ export const getCommssionSettingList = async (params: Request.GetCommissionSetti
   return await get<Response.GetCommissionSettingList>("/rebate/group/list", payload, {
     name: "GetCommissionSettingList"
   })
+}
+
+export const getCommssionSettingSingleList = async (params: Request.GetCommissionSettingList) => {
+  return await get<Response.GetCommissionSettingList>(
+    `/rebate/group/${params.id}`,
+    {},
+    {
+      name: "getCommssionSettingSingleList"
+    }
+  )
+}
+
+export const updateCommssionSetting = async (params: Request.GetCommissionSettingList) => {
+  return await put<Response.GetCommissionSettingList>(
+    `/rebate/group/${params.id}`,
+    {},
+    {
+      name: "updateCommssionSetting"
+    }
+  )
 }
 
 export const getCommssionList = async (params: any) => {
@@ -181,19 +201,83 @@ export const getCommssionDetail = async (params: any) => {
 export const getCommssionDetailList = async (params: any) => {
   const { member_account, offset, size } = params
 
-  let fakeList: any = [
-    {
-      id: 1, // unique identifier for the row
-      PHP: 123.45,
-      KVND: 678.9,
-      SGD: 234.56,
-      MYR: 345.67,
-      CNY: 456.78,
-      THB: 567.89,
-      USD: 678.9,
-      IDR: 789.01
-    }
-  ]
+  let fakeList: any = {
+    // {
+    //   id: 1, // unique identifier for the row
+    //   PHP: 123.45,
+    //   KVND: 678.9,
+    //   SGD: 234.56,
+    //   MYR: 345.67,
+    //   CNY: 456.78,
+    //   THB: 567.89,
+    //   USD: 678.9,
+    //   IDR: 789.01
+    // }
+    distribution_threshold: [
+      {
+        currency_id: 2,
+        threshold: "1000.0020"
+      },
+      {
+        currency_id: 4,
+        threshold: "1000.0020"
+      },
+      {
+        currency_id: 6,
+        threshold: "1000.0020"
+      }
+    ],
+    dispatch_amount_limit: [
+      {
+        currency_id: 2,
+        amount: "1000.0020"
+      },
+      {
+        currency_id: 4,
+        amount: "1000.0020"
+      }
+    ],
+    level_ids: [1, 12],
+    label_ids: [1, 10],
+    rebate_rate_config: [
+      {
+        game_type: 1,
+        product_id: 1,
+        currency_id: 2,
+        rate: "0.01"
+      },
+      {
+        game_type: 1,
+        product_id: 1,
+        currency_id: 4,
+        rate: "0.02"
+      },
+      {
+        game_type: 1,
+        product_id: 2,
+        currency_id: 2,
+        rate: "0.03"
+      },
+      {
+        game_type: 1,
+        product_id: 2,
+        currency_id: 4,
+        rate: "0.04"
+      },
+      {
+        game_type: 2,
+        product_id: 1,
+        currency_id: 2,
+        rate: "0.05"
+      },
+      {
+        game_type: 2,
+        product_id: 1,
+        currency_id: 4,
+        rate: "0.06"
+      }
+    ]
+  }
 
   const fakeRes: any = {
     code: 0,
@@ -216,6 +300,5 @@ export const getCommssionDetailList = async (params: any) => {
   fakeRes.pagination!.total = fakeList.length
 
   fakeRes.data = fakeList
-  console.log(fakeRes.data)
   return await fakeRes
 }

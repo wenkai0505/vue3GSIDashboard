@@ -2,22 +2,22 @@
   <q-card-section class="q-pb-xs">
     <!-- 阻擋派發標籤 -->
     <SelectAllOptionGroup
-      :parentValue="checkTags.deposit"
+      :parentValue="parentValue"
       :group-options="depositTags"
       @update:parentValue="handelBlockDepositTags"
       :selectAllLabel="$t('member_tag_type.deposit')"
       :title="$t('edit_form.block_dispatch_tag_title')"
     />
     <SelectAllOptionGroup
-      :parentValue="checkTags.withdrawal"
+      :parentValue="parentValue"
       :group-options="withdrawalTags"
-      @update:parentValue="handelBlockWithDrawalTags"
+      @update:parentValue="handelBlockDepositTags"
       :selectAllLabel="$t('member_tag_type.withdraw')"
     />
     <SelectAllOptionGroup
-      :parentValue="checkTags.promotion"
+      :parentValue="parentValue"
       :group-options="promotionTags"
-      @update:parentValue="handelBlockPromotionTags"
+      @update:parentValue="handelBlockDepositTags"
       :selectAllLabel="$t('member_tag_type.promotion')"
     />
   </q-card-section>
@@ -25,25 +25,19 @@
 
 <script lang="ts" setup>
   import { computed, onMounted, reactive, watch, ref } from "vue"
-  import { usePromotionStore } from "@/stores/promotionStore"
-  import { storeToRefs } from "pinia"
   import { getMemberTags } from "@/api/member"
   import type * as Response from "@/api/response.type"
   import { MEMBER_TAG_TYPE } from "@/utils/constants"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
 
-  const promotionStore = usePromotionStore()
-  const { promotionItem: form } = storeToRefs(promotionStore)
-
-  const checkTags = reactive<{
-    deposit: number[]
-    withdrawal: number[]
-    promotion: number[]
-  }>({
-    deposit: [],
-    withdrawal: [],
-    promotion: []
+  const props = defineProps({
+    parentValue: {
+      type: Array<any>,
+      required: true,
+      default: () => ({})
+    }
   })
+
   const memberTags = reactive<{
     list: Response.MemberTags[]
   }>({ list: [] })
@@ -81,24 +75,10 @@
       }
     })
   })
-
+  const emit = defineEmits(["update:parentValue"])
   const handelBlockDepositTags = (value: number[]) => {
-    checkTags.deposit = value
+    emit("update:parentValue", value)
   }
-  const handelBlockWithDrawalTags = (value: number[]) => {
-    checkTags.withdrawal = value
-  }
-  const handelBlockPromotionTags = (value: number[]) => {
-    checkTags.promotion = value
-  }
-
-  watch(
-    checkTags,
-    (newValue) => {
-      form.value.block_label_ids = newValue.deposit.concat(newValue.withdrawal, newValue.promotion)
-    },
-    { deep: true }
-  )
 
   onMounted(async () => {
     const payload = {
@@ -114,15 +94,15 @@
     const enableTags = data.list.filter((e) => e.enabled === true)
     memberTags.list = enableTags
     enableTags.forEach((tag) => {
-      if (form.value.block_label_ids.includes(tag.id)) {
+      if (props.parentValue.includes(tag.id)) {
         if (tag.type === MEMBER_TAG_TYPE.Enums.Deposit) {
-          checkTags.deposit.push(tag.id)
+          props.parentValue.push(tag.id)
         }
         if (tag.type === MEMBER_TAG_TYPE.Enums.Withdraw) {
-          checkTags.withdrawal.push(tag.id)
+          props.parentValue.push(tag.id)
         }
         if (tag.type === MEMBER_TAG_TYPE.Enums.Promotion) {
-          checkTags.promotion.push(tag.id)
+          props.parentValue.push(tag.id)
         }
       }
     })
