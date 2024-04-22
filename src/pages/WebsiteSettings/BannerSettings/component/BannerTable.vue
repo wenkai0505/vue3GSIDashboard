@@ -12,6 +12,7 @@
         <img :src="bannerImg" alt="" class="mock-img" />
       </div>
     </div>
+
     <q-table
       square
       hide-pagination
@@ -28,16 +29,11 @@
             <q-icon name="menu" style="font-size: 1.5em" @click="props.expand = !props.expand" />
           </q-td>
           <q-td key="title">
-            <q-input
-              v-model="props.row.original_title"
-              outlined
-              :label="$t('common.home_page_new_banner_title')"
-              readonly
-            />
+            <q-input v-model="props.row.title" outlined :label="$t('common.home_page_new_banner_title')" readonly />
           </q-td>
           <q-td key="time" class="main-date-field">
             <q-input
-              :model-value="`${props.row.original_date.from} - ${props.row.original_date.to}`"
+              :model-value="`${props.row.date.from} - ${props.row.date.to}`"
               outlined
               :label="$t('table_header.display_time')"
               readonly
@@ -45,7 +41,7 @@
               <template #append>
                 <q-icon name="event" class="cursor-pointer">
                   <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                    <q-date v-model="props.row.original_date" range>
+                    <q-date v-model="props.row.date" range>
                       <div class="row items-center justify-end">
                         <q-btn v-close-popup label="Close" color="primary" flat />
                       </div>
@@ -60,7 +56,7 @@
             <div class="row no-wrap">
               <span class="uploader-language-code">EN</span>
               <PreviewImage
-                :parent-image="props.row.bannerImg.EN"
+                :parent-image="props.row.imgPath.en"
                 :default-image="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
                 :aspect-ratio="'270/70'"
                 disabled
@@ -96,14 +92,14 @@
             </q-input>
           </q-td>
           <q-td key="image_preview" class="image-preview_expanded_row">
-            <div v-for="item in languageArray" :key="item" class="row no-wrap">
-              <span class="uploader-language-code">{{ item }}</span>
-              <div @click="setBannerImgPosition(props.row.id, item)">
+            <div v-for="(item, key) in props.row.imgPath" :key="item" class="row no-wrap">
+              <span class="uploader-language-code">{{ key }}</span>
+              <div>
                 <PreviewImage
-                  :parent-image="props.row.bannerImg[item]"
+                  :parent-image="item"
                   :default-image="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
                   :aspect-ratio="'270/70'"
-                  @update:modelValue="updateImgUrl"
+                  @update:modelValue="updateListImgUrl($event, item)"
                   :max-file-size="512000"
                 />
               </div>
@@ -146,7 +142,7 @@
               <template #append>
                 <q-icon name="event" class="cursor-pointer">
                   <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                    <q-date v-model="newBannerForm.date" range>
+                    <q-date v-model="newBannerForm.date" range mask="YYYY-MM-DD">
                       <div class="row items-center justify-end">
                         <q-btn v-close-popup label="Close" color="primary" flat />
                       </div>
@@ -157,21 +153,22 @@
             </q-input>
           </q-td>
           <q-td key="image_preview" class="image-preview_expanded_row">
-            <div v-for="item in languageArray" :key="item" class="row no-wrap">
-              <span class="uploader-language-code">{{ item }}</span>
-              <div @click="setNewBannerImgPosition(item)">
+            <div v-for="item in newBannerForm.images" :key="item.lang" class="row no-wrap">
+              <span class="uploader-language-code">{{ item.lang }}</span>
+              <div>
                 <PreviewImage
-                  :parent-image="newBannerForm.bannerImg[item]"
+                  :parent-image="item.image"
                   :default-image="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
                   :aspect-ratio="'270/70'"
-                  @update:modelValue="updateNewBannerImgUrl"
+                  @update:modelValue="updateImgUrl($event, item)"
+                  imageToBase64
                   :max-file-size="512000"
                 />
               </div>
             </div>
           </q-td>
           <q-td key="actions" class="actions-field">
-            <q-btn outline class="row bg-primary text-white" @click="onSave(), onCancel()">
+            <q-btn outline class="row bg-primary text-white" @click="onSave()">
               {{ $t("btn.add") }}
             </q-btn>
             <q-btn outline color="main-color" class="row" @click="onCancel">
@@ -202,22 +199,34 @@
   import { useQuasar } from "quasar"
   import { useImage } from "@/hook/useImage"
   import { useDialog } from "@/hook/useDialog"
+  import { VueDraggableNext } from "vue-draggable-next"
+  import { useCommon } from "@/hook/useCommon"
 
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { LANGUAGE_TYPE } from "@/utils/constants"
+  import { addBannerSetting, getBannerSettingList } from "@/api/webSiteSetting"
+  import { format } from "date-fns"
+  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
 
   const { t } = useI18n()
 
+  async function onDragEnd() {}
+
+  onMounted(() => {
+    getBannerList()
+  })
+
   const showNewBanner = ref(false)
   type TypeDate = {
-    from: string
-    to: string
+    from: string | undefined
+    to: string | undefined
   }
   type TypeBannerImg = {
-    EN: string
-    CN: string
-    TW: string
+    en: string
+    th: string
+    ID: string
     VN: string
     IN: string
     TH: string
@@ -230,23 +239,49 @@
     date: TypeDate
     original_date: TypeDate
     launched: boolean
-    bannerImg: TypeBannerImg
+    images: {}
   }
-  const newBannerForm = ref<TypeBannerForm>({
-    id: 0,
+
+  type TypeNewBannerForm = {
+    title: string
+    date: TypeDate
+    images: Array<{
+      lang: string
+      image: string
+    }>
+  }
+  const { genTimeFormat } = useCommon()
+
+  const nowDate = genTimeFormat(new Date(), "yyyy-MM-dd")
+  const newBannerForm = ref<TypeNewBannerForm>({
     title: "",
-    original_title: "",
-    date: { from: "", to: "" },
-    original_date: { from: "", to: "" },
-    launched: false,
-    bannerImg: {
-      EN: "",
-      CN: "",
-      TW: "",
-      VN: "",
-      IN: "",
-      TH: ""
-    }
+    date: { from: nowDate, to: nowDate },
+    images: [
+      {
+        lang: LANGUAGE_TYPE.Enums.EN,
+        image: ""
+      },
+      {
+        lang: LANGUAGE_TYPE.Enums.TH,
+        image: ""
+      },
+      {
+        lang: LANGUAGE_TYPE.Enums.ID,
+        image: ""
+      },
+      {
+        lang: LANGUAGE_TYPE.Enums.VI,
+        image: ""
+      },
+      {
+        lang: LANGUAGE_TYPE.Enums.CN,
+        image: ""
+      },
+      {
+        lang: LANGUAGE_TYPE.Enums.TW,
+        image: ""
+      }
+    ]
   })
 
   const route = useRoute()
@@ -301,56 +336,25 @@
     }
   ])
 
-  const tableData = ref([
-    {
-      id: 1,
-      title: "Home Banner 1",
-      original_title: "Home Banner 1",
-      date: { from: "2024/01/01", to: "2024/02/29" },
-      original_date: { from: "2024/01/01", to: "2024/02/29" },
-      launched: true,
-      bannerImg: {
-        EN: "",
-        CN: "",
-        TW: "",
-        VN: "",
-        IN: "",
-        TH: ""
-      }
-    },
-    {
-      id: 2,
-      title: "Home Banner 2",
-      original_title: "Home Banner 2",
-      date: { from: "2024/02/01", to: "2024/02/29" },
-      original_date: { from: "2024/02/01", to: "2024/02/29" },
-      launched: true,
-      bannerImg: {
-        EN: "",
-        CN: "",
-        TW: "",
-        VN: "",
-        IN: "",
-        TH: ""
-      }
-    },
-    {
-      id: 3,
-      title: "Home Banner 3",
-      original_title: "Home Banner 3",
-      date: { from: "2024/03/01", to: "2024/03/31" },
-      original_date: { from: "2024/03/01", to: "2024/03/31" },
-      launched: false,
-      bannerImg: {
-        EN: "",
-        CN: "",
-        TW: "",
-        VN: "",
-        IN: "",
-        TH: ""
-      }
-    }
-  ])
+  type BannerSetting = {
+    id: number
+    sorts: number
+    title: string
+    start_date: string
+    end_date: string
+    enabled: boolean
+    position: number
+    game_type: number
+    product_code: number
+    image_json: Record<string, string>
+    created_at: string
+    created_by: number
+    updated_at: string
+    updated_by: number
+  }
+
+  type BannerSettingList = BannerSetting[]
+  const tableData = ref<BannerSettingList>([])
 
   const languageArray: TypeBannerImgKeys[] = ["EN", "CN", "TW", "VN", "IN", "TH"]
   const bannerUploadId = ref(0)
@@ -361,11 +365,11 @@
     bannerUploadId.value = id
     bannerUploadLnaguage.value = language
   }
-  const updateImgUrl = (value: string) => {
-    const filterTableData = tableData.value.filter((e) => e.id === bannerUploadId.value)
-    if (filterTableData.length > 0) {
-      filterTableData[0].bannerImg[bannerUploadLnaguage.value] = value
-    }
+  const updateImgUrl = (value: string, item: { lang: string; image: string }) => {
+    item.image = value
+  }
+  const deleteImage = (item: { lang: string; image: string }) => {
+    item.image = ""
   }
   const removeBanner = (id: number, language: TypeBannerImgKeys) => {
     const filterTableData = tableData.value.filter((e) => e.id === id)
@@ -374,26 +378,105 @@
     }
   }
 
-  const setNewBannerImgPosition = (language: TypeBannerImgKeys) => {
-    newBannerUploadLnaguage.value = language
+  const updateListImgUrl = (value: string, item: { lang: string; image: string }) => {
+    //item.image = value
   }
-  const updateNewBannerImgUrl = (value: string) => {
-    newBannerForm.value.bannerImg[newBannerUploadLnaguage.value] = value
-  }
+
   const $q = useQuasar()
-  const onSave = () => {
-    console.log(newBannerForm.value)
-    newBannerForm.value.original_title = newBannerForm.value.title
-    newBannerForm.value.original_date = newBannerForm.value.date
-    const newId = Math.max(...tableData.value.map((e) => e.id)) + 1
-    newBannerForm.value.id = newId
-    tableData.value.push({ ...newBannerForm.value })
+
+  const getBannerList = async () => {
+    const sendData = {
+      position: 1
+    }
+    const { code, msg, data } = await getBannerSettingList(sendData)
+    if (code !== 0) {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else {
+      const imgPath = Object.keys(data[0].image_json).reduce((acc, key) => {
+        const relativePath = data[0].image_json[key]
+        const absolutePath = relativeToAbsoluteResource(relativePath)
+        acc[key] = absolutePath["href"]
+        return acc
+      }, {})
+
+      tableData.value = data.map((item) => ({
+        ...item,
+        imgPath,
+        date: {
+          from: format(new Date(item.start_date), "yyyy-MM-dd"),
+          to: format(new Date(item.end_date), "yyyy-MM-dd")
+        }
+      }))
+      console.log(tableData.value)
+    }
+  }
+
+  const errorMsg = (err: string) => {
     $q.notify({
-      type: "positive",
-      message: t("message.success"),
+      color: "green",
+      message: t(err),
       position: "top",
-      timeout: 300
+      timeout: 1000
     })
+  }
+  const onSave = async () => {
+    if (newBannerForm.value.title === "") {
+      errorMsg("common.please_enter_title")
+      return
+    } else if (newBannerForm.value.date.from === "" || newBannerForm.value.date.to === "") {
+      errorMsg("error_msg.please_enter_date")
+      return
+    }
+
+    for (const imageObj of newBannerForm.value.images) {
+      if (imageObj.image === "") {
+        errorMsg("error_msg.pictures_not_uploaded")
+        // console.error(`Image for language '${imageObj.lang}' is empty.`)
+        return
+      }
+    }
+    const images = (newBannerForm.value.images as Array<{ lang: string; image: string }>).reduce(
+      (acc, { lang, image }) => {
+        acc[lang] = image
+        return acc
+      },
+      {} as Record<string, string>
+    )
+
+    //const images = newBannerForm.value.images.map(({ lang, image }) => ({ lang, image }))
+    const sendData = {
+      title: newBannerForm.value.title,
+      start_date: newBannerForm.value.date.from,
+      end_date: newBannerForm.value.date.to,
+      position: 1,
+      images
+    }
+    const { code, msg } = await addBannerSetting(sendData)
+    if (code !== 0) {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else {
+      $q.notify({
+        color: "green",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 1000
+      })
+      onCancel()
+    }
+
+    console.log(sendData)
   }
 
   const onAction = () => {
@@ -401,23 +484,39 @@
   }
 
   const onCancel = () => {
-    newBannerForm.value = {
-      id: 0,
-      title: "",
-      original_title: "",
-      date: { from: "", to: "" },
-      original_date: { from: "", to: "" },
-      launched: false,
-      bannerImg: {
-        EN: "",
-        CN: "",
-        TW: "",
-        VN: "",
-        IN: "",
-        TH: ""
-      }
-    }
+    resetNewBanner()
     showNewBanner.value = false
+  }
+
+  const resetNewBanner = () => {
+    newBannerForm.value.title = ""
+    newBannerForm.value.date = { from: nowDate, to: nowDate }
+    newBannerForm.value.images = [
+      {
+        lang: LANGUAGE_TYPE.Enums.EN,
+        image: ""
+      },
+      {
+        lang: LANGUAGE_TYPE.Enums.TH,
+        image: ""
+      },
+      {
+        lang: LANGUAGE_TYPE.Enums.ID,
+        image: ""
+      },
+      {
+        lang: LANGUAGE_TYPE.Enums.VI,
+        image: ""
+      },
+      {
+        lang: LANGUAGE_TYPE.Enums.CN,
+        image: ""
+      },
+      {
+        lang: LANGUAGE_TYPE.Enums.TW,
+        image: ""
+      }
+    ]
   }
 
   const {
@@ -454,10 +553,6 @@
     })
     closeDeleteLoading()
   }
-
-  onMounted(() => {
-    console.log("call api")
-  })
 </script>
 
 <style lang="scss" scoped>

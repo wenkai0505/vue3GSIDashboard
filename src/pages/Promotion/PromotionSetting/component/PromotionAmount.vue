@@ -39,7 +39,7 @@
         <tr>
           <td>{{ $t("edit_form.magnification") }}</td>
           <td v-for="item in form.reward" :key="item.currency">
-            <q-number v-model="item.amount" :options="optionsParcent" dense borderless square />
+            <q-number v-model="item.amount" :options="optionsLimit" dense borderless square />
           </td>
         </tr>
         <tr>

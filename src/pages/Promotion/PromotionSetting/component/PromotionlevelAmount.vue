@@ -16,23 +16,25 @@
           <td v-for="(item, index) in lvData.currency" :key="item.currency">
             <div class="threshold">
               {{ $t("common.threshold") }} :
-              <q-input
+              <q-number
                 v-model="item.condition"
                 dense
                 borderless
                 square
                 :placeholder="$t('common.no_statistics')"
+                :options="optionsLimit"
                 @update:model-value="handleInput(lvKey, index, 'condition')"
               />
             </div>
             <div class="threshold">
               {{ $t("common.bonus") }} :
-              <q-input
+              <q-number
                 v-model="item.amount"
                 dense
                 borderless
                 square
-                :placeholder="$t('common.no_statistics')"
+                :options="generalOptions"
+                :disable="!isAmountEnabled(item.condition)"
                 @update:model-value="handleInput(lvKey, index, 'amount')"
               />
             </div>
@@ -79,16 +81,6 @@
   type CurrencyList = { [currency: string]: number }
   const currencyList = ref<CurrencyList>({})
 
-  interface RewardItem {
-    promotions_id: number
-    currency_id: number
-    condition: string
-    type: number
-    amount: string
-    limit: string | number | undefined
-    level: number
-  }
-
   onMounted(async () => {
     const { data } = await getCurrencyList()
 
@@ -99,7 +91,8 @@
     let count = 0
     const countedLevels = new Set<number>()
     //如果是編輯頁
-    if (form.value.reward.length != 0) {
+
+    if (form.value.reward.length > 0) {
       form.value.reward.forEach((item: any) => {
         const level = item.level
         if (!countedLevels.has(level)) {
@@ -111,7 +104,6 @@
       //預設5筆
       count = 5
     }
-
     if (form.value.levelData.length === 0) {
       for (let lv = 1; lv <= count; lv++) {
         const currencies: { currency: string; currency_id: number; condition: string; amount: string }[] = []
@@ -140,8 +132,10 @@
         if (targetLevel) {
           const targetCurrency = targetLevel.currency.find((currency: any) => currency.currency_id === item.currency_id)
           if (targetCurrency) {
-            targetCurrency.condition = item.condition
-            targetCurrency.amount = item.amount
+            const condition = item.condition !== "0" ? parseFloat(item.condition) : ""
+            const amount = item.amount !== "0" ? parseFloat(item.amount) : ""
+            targetCurrency.condition = condition
+            targetCurrency.amount = amount
           }
         }
       })
@@ -177,9 +171,16 @@
   const handleInput = (lvKey: number, index: number, field: string) => {
     const inputValue = form.value.levelData[lvKey].currency[index][field]
     if (inputValue.trim() !== "") {
+      form.value.levelData[lvKey].currency[index]["amount"]
       //console.log(`Input value ${field} is not empty:`, inputValue)
     } else {
     }
+  }
+
+  const isAmountEnabled = (condition: number | string) => {
+    const conditionValue = typeof condition === "string" ? parseFloat(condition) : condition
+
+    return !isNaN(conditionValue) && conditionValue !== null && conditionValue !== ""
   }
 </script>
 

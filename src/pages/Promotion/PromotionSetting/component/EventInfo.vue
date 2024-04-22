@@ -389,22 +389,40 @@
         delete e.promotions_id
         return e
       })
-      form.value.info.forEach(async (e) => {
+      /*form.value.info.forEach(async (e) => {
         if (e.image.includes("uploads")) {
           await getInfoImage(e)
         }
+      })*/
+      form.value.info = data.details.map((e: Response.PromotionDetail) => {
+        delete e.promotions_id
+        if (e.image.includes("uploads")) {
+          e.image = relativeToAbsoluteResource(e.image).href
+        }
+        return e
       })
       form.value.block_label_ids = data.block_lebel.map((e) => e.label_id)
       form.value.member_levels = data.member_level.map((e) => e.level_id)
-      form.value.reward = data.reward.map((e) => {
-        return {
-          currency: CURRENCY_TYPE.Enums[e.currency_id],
-          condition: parseFloat(e.condition),
-          type: e.type,
-          amount: parseFloat(e.amount),
-          limit: parseFloat(e.limit)
-        }
-      })
+
+      if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
+        form.value.reward = data.reward.map((e) => {
+          return {
+            currency: CURRENCY_TYPE.Enums[e.currency_id],
+            condition: parseFloat(e.condition),
+            type: e.type,
+            amount: parseFloat(e.amount),
+            limit: parseFloat(e.limit)
+          }
+        })
+      } else {
+        //投注優惠
+        form.value.settlement_type = data.settlement_type
+        form.value.settlement_week = data.settlement_week
+        form.value.game_type = JSON.parse(data.game_type_json)
+        form.value.product_code = JSON.parse(data.product_code_json)
+        form.value.reward = data.reward
+      }
+
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -597,14 +615,16 @@
   watch(
     reward,
     (newValue) => {
-      const rewardItem: Request.PromotionRewardItem = {
-        currency: newValue.currency,
-        amount: parseFloat(newValue.amount),
-        type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
-        condition: 0,
-        limit: ""
+      if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
+        const rewardItem: Request.PromotionRewardItem = {
+          currency: newValue.currency,
+          amount: parseFloat(newValue.amount),
+          type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
+          condition: 0,
+          limit: ""
+        }
+        form.value.reward[0] = rewardItem
       }
-      form.value.reward[0] = rewardItem
     },
     { deep: true }
   )

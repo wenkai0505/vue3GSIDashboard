@@ -1,7 +1,7 @@
 import { get, post, put, deleteData } from "@/utils/request"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { ERROR_CODE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
+import { ERROR_CODE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE, EVENT_TYPE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
 import { usePromotionStore } from "@/stores/promotionStore"
 import { useLanguageStore } from "src/stores/languageStore"
@@ -52,18 +52,54 @@ export const updatePromotionItem = async (params: Request.UpdatePromotionItem) =
     member_levels: params.member_levels,
     reward: params.reward
   }
-  payload.reward = params.reward.map((e) => {
-    const rewardObj: Request.PromotionRewardItem = {
-      currency: e.currency,
-      amount: parseFloat(e.amount as any as string),
-      condition: parseFloat(e.condition as any as string),
-      type: params.rewardType as PROMOTION_REWARD_TYPE.Enums
+  if (params.type !== EVENT_TYPE.Enums.BetBonus) {
+    payload.reward = params.reward.map((e) => {
+      const rewardObj: Request.PromotionRewardItem = {
+        currency: e.currency,
+        amount: parseFloat(e.amount as any as string),
+        condition: parseFloat(e.condition as any as string),
+        type: params.rewardType as PROMOTION_REWARD_TYPE.Enums
+      }
+      if (e.limit !== "") {
+        rewardObj.limit = parseFloat(e.limit as any as string)
+      }
+      return rewardObj
+    })
+  } else {
+    if (params.choice_game_type === 1) {
+      payload.game_type = params.game_type
+      payload.product_code = []
+    } else {
+      payload.product_code = params.product_code
+      payload.game_type = []
     }
-    if (e.limit !== "") {
-      rewardObj.limit = parseFloat(e.limit as any as string)
-    }
-    return rewardObj
-  })
+    payload.settlement_type = params.settlement_type
+    payload.settlement_week = params.settlement_week
+    payload.reward = []
+    params.levelData.forEach((item) => {
+      item.currency.forEach((currency: any) => {
+        if (currency.condition !== "" || currency.amount !== "") {
+          const rewardItem = {
+            currency: currency.currency,
+            condition: currency.condition !== "" ? parseFloat(currency.condition) : 0,
+            amount: currency.amount !== "" ? parseFloat(currency.amount) : 0,
+            level: item.level
+          }
+          payload.reward.push(
+            rewardItem as {
+              currency: string
+              condition: number | string
+              type: PROMOTION_REWARD_TYPE.Enums
+              amount: number | string
+              limit?: string | number | undefined
+              level: number
+            }
+          )
+        }
+      })
+    })
+  }
+
   return put(`promotions/${params.id}`, payload, { name: "updatePromotionItem" })
 }
 
@@ -89,18 +125,30 @@ export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
     member_levels: params.member_levels,
     reward: params.reward
   }
-  payload.reward = params.reward.map((e) => {
-    const rewardObj: Request.PromotionRewardItem = {
-      currency: e.currency,
-      amount: parseFloat(e.amount as any as string),
-      condition: parseFloat(e.condition as any as string),
-      type: params.rewardType as PROMOTION_REWARD_TYPE.Enums
+  if (params.type !== EVENT_TYPE.Enums.BetBonus) {
+    payload.reward = params.reward.map((e) => {
+      const rewardObj: Request.PromotionRewardItem = {
+        currency: e.currency,
+        amount: parseFloat(e.amount as any as string),
+        condition: parseFloat(e.condition as any as string),
+        type: params.rewardType as PROMOTION_REWARD_TYPE.Enums
+      }
+      if (e.limit !== "") {
+        rewardObj.limit = parseFloat(e.limit as any as string)
+      }
+      return rewardObj
+    })
+  } else {
+    if (params.choice_game_type === 1) {
+      payload.game_type = params.game_type
+      payload.product_code = []
+    } else {
+      payload.product_code = params.product_code
+      payload.game_type = []
     }
-    if (e.limit !== "") {
-      rewardObj.limit = parseFloat(e.limit as any as string)
-    }
-    return rewardObj
-  })
+    payload.settlement_type = params.settlement_type
+    payload.settlement_week = params.settlement_week
+  }
   return post(`promotions`, payload, { name: "AddPromotionItem" })
 }
 

@@ -1,9 +1,7 @@
 <template>
   <q-card-section class="q-pb-xs">
-    <label>
-      <input type="radio" :value="1" v-model="selectedOption" @change="handleChange" />
-      {{ $t("common.product_type") }}
-    </label>
+    <q-radio v-model="form.choice_game_type" :val="1" :label="$t('common.product_type')" />
+
     <SelectAllOptionGroup
       :parent-value="form.game_type"
       :group-options="productType"
@@ -11,10 +9,8 @@
       @update:parentValue="handelproductType"
       class="q-mb-md"
     />
-    <label>
-      <input type="radio" :value="2" v-model="selectedOption" @change="handleChange" />
-      {{ $t("common.product_code") }}
-    </label>
+
+    <q-radio v-model="form.choice_game_type" :val="2" :label="$t('common.product_code')" />
     <q-input
       outlined
       bottom-slots
@@ -59,7 +55,6 @@
   }
   const $q = useQuasar()
 
-  const selectedOption = ref(1)
   const search = ref("")
   const productType = reactive<GameType[]>([])
   const productCode = reactive<GameType[]>([])
@@ -82,28 +77,23 @@
         })
         ProductCodeSearch.push(...productCode)
         //編輯時判斷哪個有資料
-        if (form.value.game_type.length > 0) {
-          selectedOption.value = 1
-        } else if (form.value.product_code.length > 0) {
-          selectedOption.value = 2
+        if (form.value && Array.isArray(form.value.game_type) && form.value.game_type.length > 0) {
+          form.value.choice_game_type = 1
+        } else if (form.value && Array.isArray(form.value.product_code) && form.value.product_code.length > 0) {
+          form.value.choice_game_type = 2
         }
       })
       .catch((e: any) => {})
   })
   const handelproductType = (value: []) => {
     form.value.game_type = value
+    form.value.choice_game_type = 1
   }
   const handelproductCode = (value: []) => {
     form.value.product_code = value
+    form.value.choice_game_type = 2
   }
 
-  function handleChange() {
-    if (selectedOption.value === 1) {
-      form.value.product_code = []
-    } else {
-      form.value.game_type = []
-    }
-  }
   const handleInput = () => {
     ProductCodeSearch.length = 0 // Clear the array before filtering
     const keyword = search.value.trim().toLowerCase()
