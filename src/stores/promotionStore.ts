@@ -74,7 +74,8 @@ export const usePromotionStore = defineStore("promotionStore", {
         game_type: [],
         product_code: [],
         levelData: [],
-        choice_game_type: 1
+        choice_game_type: 1,
+        show_component: true
       }
     }
   },

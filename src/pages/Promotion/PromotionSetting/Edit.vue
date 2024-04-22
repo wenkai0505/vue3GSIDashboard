@@ -9,7 +9,7 @@
         </EventInfo>
         <q-separator class="q-my-md" />
         <!-- TODO:各種優惠不同介面，自行引入模塊 -->
-        <div v-if="form.type === EVENT_TYPE.Enums.DepositBonus">
+        <div v-if="form.type === EVENT_TYPE.Enums.DepositBonus && form.show_component">
           <BlockTags />
           <MemberLevelTags />
           <CurrencyTags />
@@ -17,7 +17,7 @@
           <SingleDepositThreshold />
           <PromotionAmount />
         </div>
-        <div v-if="form.type === EVENT_TYPE.Enums.BetBonus">
+        <div v-if="form.type === EVENT_TYPE.Enums.BetBonus && form.show_component">
           <BlockTags />
           <PromotionlevelAmount />
           <Product />

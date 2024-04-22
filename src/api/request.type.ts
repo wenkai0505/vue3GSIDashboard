@@ -759,6 +759,7 @@ export type AddPromotionItem = {
   product_code?: number[]
   levelData: PromotionLevelItem[]
   choice_game_type: number
+  show_component: boolean
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {

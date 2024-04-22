@@ -374,6 +374,7 @@
       .catch((error) => console.error("发生错误:", error))
   }
   const copyPromotion = async () => {
+    form.value.show_component = false
     const { code, msg, data } = await getPromotionDetail(inheritEventId.value)
     if (code === 0) {
       form.value.type = data.type
@@ -422,7 +423,7 @@
         form.value.product_code = JSON.parse(data.product_code_json)
         form.value.reward = data.reward
       }
-
+      form.value.show_component = true
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
