@@ -73,7 +73,9 @@ export const usePromotionStore = defineStore("promotionStore", {
         settlement_week: 1,
         game_type: [],
         product_code: [],
-        levelData: []
+        levelData: [],
+        choice_game_type: 1,
+        show_component: true
       }
     }
   },

@@ -18,7 +18,8 @@ import {
   PROMOTION_REWARD_TYPE,
   MEMBER_TAG_TYPE,
   DISTRIBUTION_STATUS,
-  GAME_TYPE
+  GAME_TYPE,
+  SETTLEMENT_CYCLE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -1246,6 +1247,10 @@ export type GetPromotionDetail = {
   reward: PromotionRewardItem[]
   block_lebel: PromotionBlockLebel[]
   member_level: PromotionMemberLevel[]
+  settlement_type: SETTLEMENT_CYCLE.Enums
+  settlement_week: number
+  game_type_json: string
+  product_code_json: string
 }
 
 export type PromotionReviewBlockLabel = {

@@ -9,17 +9,16 @@
         </EventInfo>
         <q-separator class="q-my-md" />
         <!-- TODO:各種優惠不同介面，自行引入模塊 -->
-        <div v-if="form.type === EVENT_TYPE.Enums.DepositBonus">
+        <div v-if="form.type === EVENT_TYPE.Enums.DepositBonus && form.show_component">
           <BlockTags />
           <MemberLevelTags />
           <CurrencyTags />
-          <DepositMethodTags />
+          <!--<DepositMethodTags />-->
           <SingleDepositThreshold />
           <PromotionAmount />
         </div>
-        <div v-if="form.type === EVENT_TYPE.Enums.BetBonus">
+        <div v-if="form.type === EVENT_TYPE.Enums.BetBonus && form.show_component">
           <BlockTags />
-          <MemberLevelTags />
           <PromotionlevelAmount />
           <Product />
         </div>
@@ -102,15 +101,25 @@
         })
         form.value.block_label_ids = tableData.value.block_lebel.map((e: Response.PromotionBlockLebel) => e.label_id)
         form.value.member_levels = tableData.value.member_level.map((e: Response.PromotionMemberLevel) => e.level_id)
-        form.value.reward = tableData.value.reward.map((e: Response.PromotionRewardItem) => {
-          return {
-            currency: CURRENCY_TYPE.Enums[e.currency_id],
-            condition: parseFloat(e.condition),
-            type: e.type,
-            amount: parseFloat(e.amount),
-            limit: parseFloat(e.limit)
-          }
-        })
+        if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
+          form.value.reward = tableData.value.reward.map((e: Response.PromotionRewardItem) => {
+            return {
+              currency: CURRENCY_TYPE.Enums[e.currency_id],
+              condition: parseFloat(e.condition),
+              type: e.type,
+              amount: parseFloat(e.amount),
+              limit: parseFloat(e.limit)
+            }
+          })
+        } else {
+          //投注優惠
+          form.value.reward = tableData.value.reward
+          form.value.settlement_type = tableData.value.settlement_type
+          form.value.settlement_week = tableData.value.settlement_week
+          form.value.game_type = JSON.parse(tableData.value.game_type_json)
+          form.value.product_code = JSON.parse(tableData.value.product_code_json)
+        }
+
         showComponent.value = true
       })
       .catch((e: any) => {
@@ -126,6 +135,7 @@
   const isLoading = ref(false)
   async function onSubmit() {
     isLoading.value = true
+
     const { code, msg } = await updatePromotionItem(form.value)
     if (code !== 0) {
       $q.notify({

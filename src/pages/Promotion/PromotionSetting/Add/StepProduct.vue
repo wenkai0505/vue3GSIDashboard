@@ -16,25 +16,28 @@
   import { PROMOTION_REWARD_TYPE } from "@/utils/constants"
   import { useStepper } from "@/hook/useStepper"
   import { storeToRefs } from "pinia"
-
+  import { useI18n } from "vue-i18n"
   import { AddPromotionItem } from "@/api/promotion"
   import Product from "@/pages/Promotion/PromotionSetting/component/Product.vue"
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
 
+  const { t } = useI18n()
+
   const { nextPrevStep } = useStepper()
 
   const $q = useQuasar()
 
   async function onSubmit() {
+    form.value.reward = []
     form.value.levelData.forEach((item) => {
       item.currency.forEach((currency: any) => {
         if (currency.condition !== "" || currency.amount !== "") {
           const rewardItem = {
             currency: currency.currency,
-            condition: currency.condition !== "" ? parseFloat(currency.condition) : "",
-            amount: currency.amount !== "" ? parseFloat(currency.amount) : "",
+            condition: currency.condition !== "" ? parseFloat(currency.condition) : 0,
+            amount: currency.amount !== "" ? parseFloat(currency.amount) : 0,
             level: item.level
           }
           form.value.reward.push(
