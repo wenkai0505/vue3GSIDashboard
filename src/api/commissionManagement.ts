@@ -241,7 +241,7 @@ export const getCommssionDetailList = async (params: any) => {
     label_ids: [1, 10],
     rebate_rate_config: [
       {
-        game_type: 1,
+        game_type: 0,
         product_id: 1,
         currency_id: 2,
         rate: "0.01"

@@ -288,7 +288,7 @@
                   {{ item.label }}
                 </q-btn>
                 <q-input v-model="categoryPercent" type="number" outlined stack-label />
-                <q-btn color="main-color" class="q-mr-md">
+                <q-btn color="main-color" class="q-mr-md" @click="onSetting">
                   {{ $t("btn.settings") }}
                 </q-btn>
               </div>
@@ -338,7 +338,6 @@
                     :label="item.label"
                   />
                 </q-tabs>
-
                 <q-tab-panels v-model="filteredGameType.current" animated swipeable>
                   <q-tab-panel
                     v-for="item in filteredGameType.list"
@@ -347,25 +346,36 @@
                     :label="item.value"
                     class="q-px-none"
                   >
-                    <q-table :rows="displayedData" :columns="formatGameTableColumn" row-key="providerName" flat>
-                      <template v-slot:body="props">
-                        <q-tr :key="props.row.provider">
-                          <q-td v-if="props.row.provider">
-                            {{ props.row.provider }}
-                          </q-td>
-                          <q-td v-for="col in formatTableData.rebateRateConfigList" :key="col.name">
-                            {{ col }}
-                            <q-input
-                              type="number"
-                              v-model.number="formData.rebate_rate_config"
-                              class="col-6"
-                              outlined
-                              stack-label
-                            />
-                          </q-td>
-                        </q-tr>
-                      </template>
-                    </q-table>
+                    <div v-for="(rebateRateList, index) in formatTableData.rebateRateConfigList">
+                      {{ formatTableData.rebateRateConfigList }}
+                      <q-table
+                        v-show="index + 1 === item.value"
+                        :rows="rebateRateList.result"
+                        :columns="formatGameTableColumn"
+                        row-key="id"
+                        flat
+                      >
+                        <template v-slot:body="props">
+                          <q-tr>
+                            <q-td key="provider_name">
+                              {{ props.row.product_name }}
+                            </q-td>
+                            <q-td
+                              v-for="(col, idx) in formatGameTableColumn.length - 1"
+                              :key="props.row.currencyRate[idx]"
+                            >
+                              <q-input
+                                type="number"
+                                v-model.number="props.row.currencyRate[idx].rate"
+                                class="col-6"
+                                outlined
+                                stack-label
+                              />
+                            </q-td>
+                          </q-tr>
+                        </template>
+                      </q-table>
+                    </div>
                   </q-tab-panel>
                 </q-tab-panels>
               </div>
@@ -518,7 +528,7 @@
       .sort((a, b) => (a.name as number) - (b.name as number))
   })
   const formatGameTableColumn = computed(() => {
-    const providerName = "Provider Name"
+    const providerName = "provider_name"
     const gameColumns = currencyDropdownList.map((currency) => {
       return {
         name: currency.value,
@@ -573,7 +583,6 @@
         // goBack()
       })
   })
-
   const initTable = () => {
     // 派發门槛（有效投注）
     formatTableData.distributionThresholdList = formatTableColumn.value.map((column) => {
@@ -600,21 +609,63 @@
       }
     })
     // 佣金比例設定
-    formatTableData.rebateRateConfigList = formatGameTableColumn.value.slice(1).map((column) => {
-      const currency_id = column.name
-      const rebateRateConfigItem = form.rebate_rate_config.find((item) => item.currency_id === currency_id)
-      const currency_name = column.label
-      const game_type = rebateRateConfigItem ? parseFloat(rebateRateConfigItem.game_type) : 0
-      const product_id = rebateRateConfigItem ? parseFloat(rebateRateConfigItem.product_id) : 0
-      const rate = rebateRateConfigItem ? parseFloat(rebateRateConfigItem.rate) : 0
-      return {
-        game_type,
-        product_id,
-        currency_id,
-        currency_name: currency_name,
-        rate: rate
-      }
-    })
+    let result = []
+
+    if (formatGameTableColumn.value.length !== 0) {
+      formatGameTableColumn.value.forEach((column) => {
+        const currency_id = column.name
+        const currency_name = column.label
+
+        Object.values(Products).forEach((product, idx) => {
+          const rebateRateConfigItem = form.rebate_rate_config.find(
+            (item) => item.currency_id === currency_id && item.product_name === product
+          )
+          const game_type = rebateRateConfigItem ? parseFloat(rebateRateConfigItem.game_type) : 0
+          const product_id = rebateRateConfigItem ? parseFloat(rebateRateConfigItem.product_id) : idx + 1
+          const rate = rebateRateConfigItem ? parseFloat(rebateRateConfigItem.rate) : 0
+
+          const index = result.findIndex((item) => item.product_name === product)
+
+          if (index !== -1) {
+            result[index].currencyRate.push({
+              currencyId: currency_id,
+              currency_name,
+              rate
+            })
+          } else {
+            result.push({
+              game_type: game_type || 0,
+              product_name: product,
+              product_id: product_id || idx + 1,
+              currencyRate: [
+                {
+                  currencyId: currency_id,
+                  currency_name,
+                  rate
+                }
+              ]
+            })
+          }
+        })
+      })
+
+      formatTableData.rebateRateConfigList = filteredGameType.list.map((item) => {
+        const formatResult = result.map((res) => {
+          const clonedResult = { ...res }
+          if (clonedResult.currencyRate.length > 0) {
+            clonedResult.currencyRate = clonedResult.currencyRate.slice(1)
+          }
+          return clonedResult
+        })
+
+        return {
+          ...item,
+          result: formatResult
+        }
+      })
+
+      console.log(formatTableData.rebateRateConfigList, "result")
+    }
   }
   const setCurrency = (value: any) => {
     categoryPercent.value = 0
@@ -634,44 +685,7 @@
       })
     })
   }
-
-  const generateGameProviders = () => {
-    return Object.values(Products).map((provider, index) => ({
-      provider,
-      provider_id: index,
-      rates: formatTableData.rebateRateConfigList
-    }))
-  }
-
-  const generateGameTypeSheets = () => {
-    return Object.values(Enums)
-      .filter((value): value is Enums => typeof value === "number" && value > 0)
-      .map((gameType) => ({
-        gameType,
-        providers: generateGameProviders()
-      }))
-  }
-  const displayedData = computed(() => {
-    // This will now react to changes in `selectedGameType` as well as any mutations to `allData`.
-    // allData.value = generateGameTypeSheets()
-    return generateGameTypeSheets().find((sheet) => sheet.gameType === selectedGameType.value)?.providers || []
-  })
-  console.log(displayedData, "displayedData")
-  // allGameTypeSheets.push(...generateGameTypeSheets())
-
-  // const updateRatesByGameType = () => {
-  //   const gameTypeSheet = allData.value.find((sheet) => sheet.gameType === selectedGameType.value)
-  //   if (gameTypeSheet) {
-  //     gameTypeSheet.providers.forEach((provider) => {
-  //       // This assumes you want to set the same rate for all currencies for the selected game type
-  //       Object.keys(provider.rates).forEach((currency) => {
-  //         provider.rates[currency] = categoryPercent.value
-  //       })
-  //     })
-  //   }
-  // }
   const [formData] = form
-  console.log(formData, "formData")
   const handelMemberLevelTags = (value: number[]) => {
     formData.level_ids = value
   }
@@ -686,7 +700,7 @@
   function onCancel() {
     router.push({ name: "CommissionSettingList" })
   }
-
+  function onSetting() {}
   const $q = useQuasar()
   const isLoading = ref(false)
   function onSubmit() {
@@ -719,6 +733,7 @@
     })
     // 0~6, 0表示星期日
     formData.days_of_week = cycleSettings.week - 1
+    formData.rebate_rate_config = formatTableData.rebateRateConfigList
     console.log(formData, "formData")
   }
 </script>
