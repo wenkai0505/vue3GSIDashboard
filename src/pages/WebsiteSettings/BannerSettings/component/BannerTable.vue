@@ -12,6 +12,119 @@
         <img :src="bannerImg" alt="" class="mock-img" />
       </div>
     </div>
+    <q-markup-table square>
+      <thead class="bg-success">
+        <tr>
+          <th v-for="item in tableColumn">{{ item.label }}</th>
+        </tr>
+      </thead>
+      <VueDraggableNext class="drag-container" :list="tableData" tag="tbody" @end="onDragEnd">
+        <tr v-for="item in tableData">
+          <td key="id">
+            {{ item.sorts }}
+            <q-icon name="menu" style="font-size: 1.5em" @click="item.expand = !item.expand" />
+          </td>
+          <td key="title">
+            <q-input v-model="item.title" outlined :label="$t('common.home_page_new_banner_title')" readonly />
+          </td>
+          <td key="time" class="main-date-field">
+            <q-input
+              :model-value="`${item.date.from} - ${item.date.to}`"
+              outlined
+              :label="$t('table_header.display_time')"
+              readonly
+            >
+              <template #append>
+                <q-icon name="event" class="cursor-pointer">
+                  <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                    <q-date v-model="item.date" range>
+                      <div class="row items-center justify-end">
+                        <q-btn v-close-popup label="Close" color="primary" flat />
+                      </div>
+                    </q-date>
+                  </q-popup-proxy>
+                </q-icon>
+              </template>
+            </q-input>
+            <span v-if="item.launched" class="reminder-text">{{ $t("common.launched") }}</span>
+          </td>
+          <td key="image_preview" class="image-preview_expanded_row">
+            <div class="row no-wrap">
+              <span class="uploader-language-code">EN</span>
+              <PreviewImage
+                :parent-image="item.imgPath.en"
+                :default-image="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
+                :aspect-ratio="'270/70'"
+                disabled
+              />
+            </div>
+          </td>
+          <td key="actions">
+            <q-btn color="red" :label="$t('common.delete')" @click="onDelete(item.id)" />
+          </td>
+        </tr>
+
+        <tr v-for="item in tableData" v-show="item.expand">
+          <td key="id" />
+          <td key="title">
+            <q-input v-model="item.title" outlined :label="$t('common.home_page_new_banner_title')" />
+          </td>
+          <td key="time">
+            <q-input
+              :model-value="`${item.date.from} - ${item.date.to}`"
+              outlined
+              :label="$t('table_header.display_time')"
+            >
+              <template #append>
+                <q-icon name="event" class="cursor-pointer">
+                  <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                    <q-date v-model="item.date" range mask="YYYY-MM-DD">
+                      <div class="row items-center justify-end">
+                        <q-btn v-close-popup label="Close" color="primary" flat />
+                      </div>
+                    </q-date>
+                  </q-popup-proxy>
+                </q-icon>
+              </template>
+            </q-input>
+          </td>
+          <td key="image_preview" class="image-preview_expanded_row">
+            <div v-for="(imgitem, key) in item.imgPath" :key="imgitem" class="row no-wrap">
+              <span class="uploader-language-code">{{ key }}</span>
+              <div>
+                <PreviewImage
+                  :parent-image="imgitem"
+                  :default-image="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
+                  :aspect-ratio="'270/70'"
+                  @update:modelValue="updateListImgUrl($event, item.id, key)"
+                  :max-file-size="512000"
+                  imageToBase64
+                />
+              </div>
+              <div class="q-ml-sm column justify-center">
+                <q-icon
+                  name="restart_alt"
+                  size="xs"
+                  color="green"
+                  class="cursor-pointer"
+                  @click="reLoadImg(item.id, key)"
+                />
+                <q-icon
+                  name="delete_outline"
+                  size="xs"
+                  color="red"
+                  class="q-mt-sm cursor-pointer"
+                  @click="removeBanner(item.id, key)"
+                />
+              </div>
+            </div>
+          </td>
+          <td key="actions">
+            <q-btn color="green" class="q-mr-xs" @click="onUpdate(item.id)">{{ $t("btn.save") }}</q-btn>
+          </td>
+        </tr>
+      </VueDraggableNext>
+    </q-markup-table>
 
     <q-table
       square
@@ -25,7 +138,7 @@
       <template #body="props">
         <q-tr>
           <q-td key="id" :props="props">
-            {{ props.row.id }}
+            {{ props.row.sorts }}
             <q-icon name="menu" style="font-size: 1.5em" @click="props.expand = !props.expand" />
           </q-td>
           <q-td key="title">
@@ -67,6 +180,7 @@
             <q-btn color="red" :label="$t('common.delete')" @click="onDelete(props.row.id)" />
           </q-td>
         </q-tr>
+
         <q-tr v-show="props.expand" :props="props">
           <q-td key="id" />
           <q-td key="title">
@@ -81,7 +195,7 @@
               <template #append>
                 <q-icon name="event" class="cursor-pointer">
                   <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                    <q-date v-model="props.row.date" range :no-unset="true">
+                    <q-date v-model="props.row.date" range mask="YYYY-MM-DD">
                       <div class="row items-center justify-end">
                         <q-btn v-close-popup label="Close" color="primary" flat />
                       </div>
@@ -99,8 +213,9 @@
                   :parent-image="item"
                   :default-image="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
                   :aspect-ratio="'270/70'"
-                  @update:modelValue="updateListImgUrl($event, item)"
+                  @update:modelValue="updateListImgUrl($event, props.row.id, key)"
                   :max-file-size="512000"
+                  imageToBase64
                 />
               </div>
               <div class="q-ml-sm column justify-center">
@@ -109,20 +224,20 @@
                   size="xs"
                   color="green"
                   class="cursor-pointer"
-                  @click="removeBanner(props.row.id, item)"
+                  @click="reLoadImg(props.row.id, key)"
                 />
                 <q-icon
                   name="delete_outline"
                   size="xs"
                   color="red"
                   class="q-mt-sm cursor-pointer"
-                  @click="removeBanner(props.row.id, item)"
+                  @click="removeBanner(props.row.id, key)"
                 />
               </div>
             </div>
           </q-td>
           <q-td key="actions">
-            <q-btn color="green" class="q-mr-xs" @click="onSave">{{ $t("btn.save") }}</q-btn>
+            <q-btn color="green" class="q-mr-xs" @click="onUpdate(props.row.id)">{{ $t("btn.save") }}</q-btn>
           </q-td>
         </q-tr>
       </template>
@@ -192,7 +307,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, ref, reactive, onMounted } from "vue"
+  import { computed, ref, reactive, onMounted, nextTick } from "vue"
   import { QTableProps } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useRoute } from "vue-router"
@@ -206,17 +321,26 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { LANGUAGE_TYPE } from "@/utils/constants"
-  import { addBannerSetting, getBannerSettingList } from "@/api/webSiteSetting"
+  import {
+    addBannerSetting,
+    getBannerSettingList,
+    deleteBannerSettingList,
+    updateBannerSetting
+  } from "@/api/webSiteSetting"
   import { format } from "date-fns"
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
 
   const { t } = useI18n()
 
-  async function onDragEnd() {}
+  async function onDragEnd() {
+    await nextTick()
+    console.log(tableData.value)
+  }
 
   onMounted(() => {
     getBannerList()
   })
+  const disabledDrag = ref(false)
 
   const showNewBanner = ref(false)
   type TypeDate = {
@@ -309,7 +433,7 @@
     return imgUrl
   })
   const tableColumn = computed<QTableProps["columns"]>(() => [
-    { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
+    { name: "id", label: t("table_header.sequence"), field: "id", sortable: false, align: "left" },
     { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
     {
       name: "time",
@@ -347,39 +471,35 @@
     game_type: number
     product_code: number
     image_json: Record<string, string>
+    imgPath: Record<string, string>
     created_at: string
     created_by: number
     updated_at: string
     updated_by: number
+    date: TypeDate
   }
 
   type BannerSettingList = BannerSetting[]
   const tableData = ref<BannerSettingList>([])
 
-  const languageArray: TypeBannerImgKeys[] = ["EN", "CN", "TW", "VN", "IN", "TH"]
-  const bannerUploadId = ref(0)
-  const bannerUploadLnaguage = ref<TypeBannerImgKeys>("EN")
-  const newBannerUploadLnaguage = ref<TypeBannerImgKeys>("EN")
-  // 上傳圖片
-  const setBannerImgPosition = (id: number, language: TypeBannerImgKeys) => {
-    bannerUploadId.value = id
-    bannerUploadLnaguage.value = language
-  }
   const updateImgUrl = (value: string, item: { lang: string; image: string }) => {
     item.image = value
   }
-  const deleteImage = (item: { lang: string; image: string }) => {
-    item.image = ""
-  }
-  const removeBanner = (id: number, language: TypeBannerImgKeys) => {
-    const filterTableData = tableData.value.filter((e) => e.id === id)
-    if (filterTableData.length > 0) {
-      filterTableData[0].bannerImg[language] = ""
+
+  const removeBanner = (id: number, language: number) => {
+    const row = tableData.value.find((row) => row.id === id)
+    if (row) {
+      row.imgPath[language] = ""
     }
   }
 
-  const updateListImgUrl = (value: string, item: { lang: string; image: string }) => {
-    //item.image = value
+  const reLoadImg = (id: number, language: number) => {}
+
+  const updateListImgUrl = (value: string, id: number, language: number) => {
+    const row = tableData.value.find((row) => row.id === id)
+    if (row) {
+      row.imgPath[language] = value
+    }
   }
 
   const $q = useQuasar()
@@ -398,22 +518,26 @@
       })
       return
     } else {
-      const imgPath = Object.keys(data[0].image_json).reduce((acc, key) => {
-        const relativePath = data[0].image_json[key]
-        const absolutePath = relativeToAbsoluteResource(relativePath)
-        acc[key] = absolutePath["href"]
-        return acc
-      }, {})
+      tableData.value.length = 0
+      if (data && Array.isArray(data) && data.length > 0) {
+        const imgPath = Object.keys(data[0].image_json).reduce((acc: Record<string, string>, key) => {
+          const relativePath = data[0].image_json[key]
+          const absolutePath = relativeToAbsoluteResource(relativePath)
+          acc[key] = absolutePath["href"]
+          return acc
+        }, {})
 
-      tableData.value = data.map((item) => ({
-        ...item,
-        imgPath,
-        date: {
-          from: format(new Date(item.start_date), "yyyy-MM-dd"),
-          to: format(new Date(item.end_date), "yyyy-MM-dd")
-        }
-      }))
-      console.log(tableData.value)
+        tableData.value = data.map((item) => ({
+          ...item,
+          imgPath,
+          date: {
+            from: format(new Date(item.start_date), "yyyy-MM-dd"),
+            to: format(new Date(item.end_date), "yyyy-MM-dd")
+          },
+          expand: false
+        }))
+        console.log(tableData.value)
+      }
     }
   }
 
@@ -473,6 +597,7 @@
         position: "top",
         timeout: 1000
       })
+      getBannerList()
       onCancel()
     }
 
@@ -518,10 +643,56 @@
       }
     ]
   }
+  const onUpdate = async (id: number) => {
+    const row = tableData.value.find((row) => row.id === id)
+    if (row) {
+      if (row.title === "") {
+        errorMsg("common.please_enter_title")
+        return
+      } else if (row.date.from === "" || row.date.to === "") {
+        errorMsg("error_msg.please_enter_date")
+        return
+      }
+      for (const [key, value] of Object.entries(row.imgPath)) {
+        if (value === "") {
+          errorMsg("error_msg.pictures_not_uploaded")
+          return
+        }
+      }
+      const sendData = {
+        id: id,
+        title: row.title,
+        start_date: row.date.from,
+        end_date: row.date.to,
+        position: 1,
+        images: row.imgPath
+      }
+      console.log(sendData)
 
+      const { code, msg } = await updateBannerSetting(sendData)
+      if (code !== 0) {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        return
+      } else {
+        $q.notify({
+          color: "green",
+          message: t("message.add_success"),
+          position: "top",
+          timeout: 1000
+        })
+        getBannerList()
+      }
+    }
+  }
   const {
     dialog: deleteDialog,
     openDialog: openDeleteDialog,
+    closeDialog: closDeleteDialog,
     loading: deleteLoading,
     openLoading: openDeleteLoading,
     closeLoading: closeDeleteLoading
@@ -543,15 +714,25 @@
   }
   async function handleDelete() {
     openDeleteLoading()
-    // call api
-    tableData.value = tableData.value.filter((e) => e.id !== dialogDataId.value)
-    $q.notify({
-      type: "positive",
-      message: t("message.delete_success"),
-      position: "top",
-      timeout: 300
-    })
+    const { code, msg } = await deleteBannerSettingList(dialogDataId.value)
+    if (code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      getBannerList()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 300
+      })
+    }
     closeDeleteLoading()
+    closDeleteDialog()
   }
 </script>
 
@@ -575,7 +756,7 @@
   }
 
   ::v-deep(.image-preview_expanded_row > .row > .uploader-language-code) {
-    width: 20px;
+    width: 45px;
   }
 
   ::v-deep(.reminder-text) {

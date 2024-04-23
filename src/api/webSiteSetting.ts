@@ -1,6 +1,6 @@
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { get, put, post } from "@/utils/request"
+import { get, put, post, deleteData } from "@/utils/request"
 
 type TypeNewBannerForm = {
   title: string
@@ -26,14 +26,29 @@ type BannerSetting = {
   position: number
   game_type: number
   product_code: number
-  image_json: Record<string, string> // 使用 Record 類型表示語言到圖像 URL 的映射
+  image_json: Record<string, string>
   created_at: string
   created_by: number
   updated_at: string
   updated_by: number
 }
+type BannerSettingResponse = {
+  data: BannerSetting[]
+  code: number
+  msg: string
+}
 export const getBannerSettingList = async (params: { position: number }) => {
-  return get<BannerSetting>(`/banners/list/${params.position}`, null, {
+  return get<BannerSettingResponse>(`/banners/list/${params.position}`, null, {
     name: "getBannerSettingList"
+  })
+}
+
+export const deleteBannerSettingList = async (id: number) => {
+  return deleteData(`banners/${id}`, null, { name: "deleteBannerSettingList" })
+}
+
+export const updateBannerSetting = async (params: permissionData) => {
+  return put(`/banners/${params.id}`, params, {
+    name: "updateBannerSetting"
   })
 }
