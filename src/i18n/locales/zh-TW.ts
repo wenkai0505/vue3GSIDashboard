@@ -166,6 +166,7 @@ export default {
     "sure_to_delete_event": "請問確認刪除此活動？",
     "sure_to_delete_banner": "請問確認刪除此Banner？",
     "sure_to_force_send_reward": "確認要強制派發嗎",
+    "sure_to_delete_commission_settings": "確定要刪除佣金設定嗎",
     "edit_member_level": "編輯層級",
     "vip_avatar": "VIP頭像",
     "vip_avatar_tip_1": "圖片尺寸150*150px",
@@ -1003,7 +1004,9 @@ export default {
     "qrcode_image_is_required": "請上傳QR Code圖片",
     "the_agent_id_limited_to_4": "代理ID限制英數4字內，禁止輸入( ) / ' * #等特殊字元",
     "enter_agent_account_error": "帳號請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元",
-    "enter_agent_password_error": "密碼請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元"
+    "enter_agent_password_error": "密碼請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元",
+    "pictures_not_uploaded": "有圖片未上傳",
+    "please_enter_date": "請輸入日期"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

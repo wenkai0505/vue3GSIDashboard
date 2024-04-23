@@ -1069,11 +1069,12 @@ export type postCommssionMandatoryDistribution = BaseRequest & {
 }
 
 export type GetCommissionSettingList = BaseRequest & {
-  group_name?: string
+  id?: number
+  groupName?: string
   rewardType?: number
   dispatch_type?: number
   enable?: boolean
   lang?: string
-  start_date?: number
-  end_date?: number
+  start?: number
+  end?: number
 }

@@ -52,7 +52,7 @@
               <q-td key="actions" :props="props">
                 <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.edit") }}</q-btn>
                 <q-btn color="secondary" class="q-mr-xs" @click="onAdd">{{ $t("btn.copy") }}</q-btn>
-                <q-btn color="red" class="q-mr-xs" @click="onTagSetting">{{ $t("common.delete") }}</q-btn>
+                <q-btn color="red" class="q-mr-xs" @click="onDelete(props.row)">{{ $t("common.delete") }}</q-btn>
               </q-td>
             </q-tr>
           </template>
@@ -65,21 +65,26 @@
       </template>
     </query>
   </div>
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading" />
 </template>
 
 <script lang="ts" setup>
   import { reactive, ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { CustomQTableProps } from "quasar"
+  import { CustomQTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
   import { REWARD_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getCommssionList } from "@/api/commissionManagement"
+  import { getCommssionSettingList, deleteCommssionSetting } from "@/api/commissionManagement"
   import { useLanguageStore } from "@/stores/languageStore"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   const { t } = useI18n()
+  const $q = useQuasar()
   const languageStore = useLanguageStore()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -91,7 +96,7 @@
     useDatePicker: true
   })
   // 暫時用測試中 api
-  let { search, tableData, totalSize } = useSearch(getCommssionList)
+  let { search, tableData, totalSize } = useSearch(getCommssionSettingList)
   const { genTimeFormat, moneyFormat } = useCommon()
 
   async function onSubmit(queryForm: any) {
@@ -179,6 +184,57 @@
     router.push({
       name: "CommissionSettingAdd"
     })
+  }
+  const {
+    dialog: deleteDialog,
+    openDialog: openDeleteDialog,
+    closeDialog: closeDeleteDialog,
+    loading: deleteLoading,
+    openLoading: openDeleteLoading,
+    closeLoading: closeDeleteLoading
+  } = useDialog()
+  const dialogConfigs = reactive<{ delete: IDialogConfig }>({
+    delete: {
+      dialogLabelI18nKey: "common.sure_to_delete_commission_settings",
+      type: DialogType.CONFIRM,
+      useActions: true,
+      submitFunction: handleDelete
+    }
+  })
+  const dialogData = reactive({
+    delete: {
+      id: 0
+    }
+  })
+  const onDelete = (row: any) => {
+    dialogData.delete.id = row.id
+    openDeleteDialog(row)
+  }
+  async function handleDelete() {
+    openDeleteLoading()
+    console.log(dialogData, "dialogData")
+    let params = {
+      id: dialogData.delete.id as number
+    }
+    const { code, msg } = await deleteCommssionSetting(params)
+    if (code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+
+    closeDeleteLoading()
+    closeDeleteDialog()
   }
 </script>
 

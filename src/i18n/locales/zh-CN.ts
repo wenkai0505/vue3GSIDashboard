@@ -166,6 +166,7 @@ export default {
     "sure_to_delete_event": "请问确认删除此活动？",
     "sure_to_delete_banner": "请问确认删除此Banner？",
     "sure_to_force_send_reward": "确认要强制派发吗",
+    "sure_to_delete_commission_settings": "确定要删除佣金设定吗",
     "edit_member_level": "编辑层级",
     "vip_avatar": "VIP头像",
     "vip_avatar_tip_1": "图片尺寸150*150px",
@@ -1003,7 +1004,9 @@ export default {
     "qrcode_image_is_required": "请上传QR Code图片",
     "the_agent_id_limited_to_4": "代理ID限制英数4字内，禁止输入( ) / ' * #等特殊字元",
     "enter_agent_account_error": "帐号请输入四个字以上 ，禁止输入( ) / ' * #等特殊字元",
-    "enter_agent_password_error": "密码请输入四个字以上 ，禁止输入( ) / ' * #等特殊字元"
+    "enter_agent_password_error": "密码请输入四个字以上 ，禁止输入( ) / ' * #等特殊字元",
+    "pictures_not_uploaded": "有图片未上传",
+    "please_enter_date": "请输入日期"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
