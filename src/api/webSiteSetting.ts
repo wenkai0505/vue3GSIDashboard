@@ -37,8 +37,8 @@ type BannerSettingResponse = {
   code: number
   msg: string
 }
-export const getBannerSettingList = async (params: { position: number }) => {
-  return get<BannerSettingResponse>(`/banners/list/${params.position}`, null, {
+export const getBannerSettingList = async (position: number) => {
+  return get<BannerSettingResponse>(`/banners/list/${position}`, null, {
     name: "getBannerSettingList"
   })
 }
@@ -47,8 +47,14 @@ export const deleteBannerSettingList = async (id: number) => {
   return deleteData(`banners/${id}`, null, { name: "deleteBannerSettingList" })
 }
 
-export const updateBannerSetting = async (params: permissionData) => {
+export const updateBannerSetting = async (params: BannerSetting) => {
   return put(`/banners/${params.id}`, params, {
     name: "updateBannerSetting"
+  })
+}
+
+export const updateBannerSettingSort = async (params: { ids: number[]; sorts: number[] }) => {
+  return put("/banners/sorts", params, {
+    name: "updateBannerSettingSort"
   })
 }
