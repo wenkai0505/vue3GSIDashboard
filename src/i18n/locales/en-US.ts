@@ -166,6 +166,7 @@ export default {
     "sure_to_delete_event": "Please confirm to delete this event？",
     "sure_to_delete_banner": "Please confirm to delete this banner？",
     "sure_to_force_send_reward": "Are you sure you want to force distribution?",
+    "sure_to_delete_commission_settings": "Are you sure you want to delete commission settings?",
     "edit_member_level": "Edited member level",
     "vip_avatar": "VIP avatar",
     "vip_avatar_tip_1": "Image size 150*150px",
@@ -825,7 +826,9 @@ export default {
     "total_profit_and_loss_amount": "Total Profit And Loss Amount",
     "total_activity_amount": "Total Activity Amount",
     "no_distribute_reason": "Reason for not being distributed",
-    "bank_card_name": "Bank card name"
+    "bank_card_name": "Bank card name",
+    "binding_level": "Binding level",
+    "block_label": "block label"
   },
   "message": {
     "success": "Success",
@@ -1001,7 +1004,9 @@ export default {
     "qrcode_image_is_required": "Please upload QR Code image",
     "the_agent_id_limited_to_4": "The agent ID is limited to 4 alphanumeric characters, and special characters such as ( ) / ' * # are prohibited.",
     "enter_agent_account_error": "Please enter more than four characters for the account number. Special characters such as ( ) / ' * # are prohibited.",
-    "enter_agent_password_error": "Please enter more than four characters for the password. Special characters such as ( ) / ' * # are prohibited."
+    "enter_agent_password_error": "Please enter more than four characters for the password. Special characters such as ( ) / ' * # are prohibited.",
+    "pictures_not_uploaded": "There are pictures not uploaded",
+    "please_enter_date": "Please enter date"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",

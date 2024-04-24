@@ -1069,3 +1069,14 @@ export type postCommssionMandatoryDistribution = BaseRequest & {
   event_id?: string
   entry_id?: string
 }
+
+export type GetCommissionSettingList = BaseRequest & {
+  id?: number
+  groupName?: string
+  rewardType?: number
+  dispatch_type?: number
+  enable?: boolean
+  lang?: string
+  start?: number
+  end?: number
+}

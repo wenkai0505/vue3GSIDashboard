@@ -1774,3 +1774,23 @@ export type GetCommissionDetailList = {
     total: number
   }
 }
+
+export type commissionSettingListItem = {
+  id: number
+  name: string
+  valid_time: string
+  reward_type: number
+  level_names: string
+  member_count: number
+  block_label_count: number
+  enable: boolean
+}
+
+export type GetCommissionSettingList = {
+  list: commissionSettingListItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+}

@@ -1,7 +1,6 @@
-import { REWARD_TYPE } from "@/utils/constants"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { get, post } from "@/utils/request"
+import { get, post, put, deleteData } from "@/utils/request"
 
 // CommissionDetail
 export const getCommissionDetailList = async (params: Request.GetCommissionDetailList) => {
@@ -56,151 +55,50 @@ export const postCommssionDetailMandatoryDistribution = async (params: Request.p
 }
 
 // CommissionSetting
-export const getCommssionList = async (params: any) => {
-  console.log("get commission list payload:")
-  console.log(params)
-
-  const { member_account, offset, size } = params
-
-  let fakeList: any = [
-    {
-      id: 10,
-      group_name: "群组1",
-      settle_cycle_start: 1685548800000,
-      settle_cycle_end: 0,
-      commission_group: "黃金VIP",
-      reward_count: 1036,
-      birthday_count: 132,
-      block_count: 7,
-      distribute_type: REWARD_TYPE.Enums.Auto
-    },
-    {
-      id: 10,
-      group_name: "群组2",
-      settle_cycle_start: 1685548800000,
-      settle_cycle_end: 0,
-      commission_group: "黃金VIP",
-      reward_count: 1036,
-      birthday_count: 132,
-      block_count: 7,
-      distribute_type: REWARD_TYPE.Enums.Auto
-    },
-    {
-      id: 10,
-      group_name: "群组3",
-      settle_cycle_start: 1685548800000,
-      settle_cycle_end: 0,
-      commission_group: "黃金VIP",
-      reward_count: 1036,
-      birthday_count: 132,
-      block_count: 7,
-      distribute_type: REWARD_TYPE.Enums.Auto
-    }
-  ]
-
-  const fakeRes: any = {
-    code: 0,
-    message: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
+export const getCommssionSettingList = async (params: Request.GetCommissionSettingList) => {
+  const payload = {
+    group_name: params.groupName,
+    start_date: params.start,
+    end_date: params.end,
+    dispatch_type: params.rewardType,
+    enable: params.enable,
+    lang: params.lang,
+    offset: params.offset,
+    size: params.size
   }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (member_account) {
-    fakeList = fakeList.filter((item: any) => item.account.includes(member_account))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return await get<Response.GetCommissionSettingList>("/rebate/group/list", payload, {
+    name: "GetCommissionSettingList"
+  })
 }
 
-export const getCommssionDetail = async (params: any) => {
-  const { member_account, offset, size } = params
-
-  let fakeList: any = [
+export const getCommssionSettingSingleList = async (params: Request.GetCommissionSettingList) => {
+  return await get<Response.GetCommissionSettingList>(
+    `/rebate/group/${params.id}`,
+    {},
     {
-      id: 10,
-      member_account: "会员1",
-      currency: "MYR",
-      validate_bet: 1685548800000,
-      ratio: 0,
-      commission_amount: 1036,
-      block_send_tag: 132,
-      dispatch_date: "2023-08-02 13:55:12",
-      status: "Active"
+      name: "getCommssionSettingSingleList"
     }
-  ]
-
-  const fakeRes: any = {
-    code: 0,
-    message: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
-  }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (member_account) {
-    fakeList = fakeList.filter((item: any) => item.account.includes(member_account))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  )
 }
 
-export const getCommssionDetailList = async (params: any) => {
-  const { member_account, offset, size } = params
+export const updateCommssionSetting = async (params: Request.GetCommissionSettingList) => {
+  return await put<Response.GetCommissionSettingList>(`/rebate/group/${params.id}`, params, {
+    name: "updateCommssionSetting"
+  })
+}
 
-  let fakeList: any = [
+export const deleteCommssionSetting = async (params: Request.GetCommissionSettingList) => {
+  return await deleteData<Response.GetCommissionSettingList>(
+    `/rebate/group/${params.id}`,
+    {},
     {
-      id: 1, // unique identifier for the row
-      PHP: 123.45,
-      KVND: 678.9,
-      SGD: 234.56,
-      MYR: 345.67,
-      CNY: 456.78,
-      THB: 567.89,
-      USD: 678.9,
-      IDR: 789.01
+      name: "deleteCommssionSetting"
     }
-  ]
+  )
+}
 
-  const fakeRes: any = {
-    code: 0,
-    message: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
-  }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (member_account) {
-    fakeList = fakeList.filter((item: any) => item.account.includes(member_account))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList
-  console.log(fakeRes.data)
-  return await fakeRes
+export const postCommssionSetting = async (params: Request.GetCommissionSettingList) => {
+  return await post<Response.GetCommissionSettingList>(`/rebate/group`, params, {
+    name: "postCommssionSetting"
+  })
 }
