@@ -211,7 +211,7 @@
     formData.agentId = ""
     formData.account = ""
     formData.password = ""
-    formData.recaptch = ""
+    formData.recaptcha = ""
 
     agentIdRef.value.resetValidation()
     accountRef.value.resetValidation()

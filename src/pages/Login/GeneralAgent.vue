@@ -11,6 +11,23 @@
             <div class="row items-center justify-center q-mx-auto" style="width: 17.375rem">
               <h5 class="col-12 text-center text-bold q-mt-none q-mb-md">{{ $t("btn.login") }}</h5>
 
+              <!-- 总代ID -->
+              <q-input
+                ref="agentIdRef"
+                v-model.trim="formData.agentId"
+                outlined
+                dense
+                :placeholder="$t('common.please_enter_general_agent_id')"
+                lazy-rules
+                color="primary"
+                class="col-12 q-mb-xs"
+                :rules="[(val) => !!val || '不得為空']"
+              >
+                <template #prepend>
+                  <q-icon name="group" color="primary" />
+                </template>
+              </q-input>
+
               <!-- 帳號 -->
               <q-input
                 ref="accountRef"
@@ -111,6 +128,7 @@
     }
   })
 
+  const agentIdRef = ref()
   const accountRef = ref()
   const passwordRef = ref()
   const recaptchaRef = ref()
@@ -120,7 +138,8 @@
   const formData = reactive({
     account: "",
     password: "",
-    recaptcha: ""
+    recaptcha: "",
+    agentId: ""
   })
 
   const { loginLogoImg } = useImage()
@@ -130,11 +149,17 @@
   const onSubmit = async () => {
     // const userInfoStore = useUserInfoStore()
     // let { userInfo } = storeToRefs(store)
+    agentIdRef.value.validate()
     accountRef.value.validate()
     passwordRef.value.validate()
     recaptchaRef.value.validate()
 
-    if (accountRef.value.hasError || passwordRef.value.hasError || recaptchaRef.value.hasError) {
+    if (
+      agentIdRef.value.hasError ||
+      accountRef.value.hasError ||
+      passwordRef.value.hasError ||
+      recaptchaRef.value.hasError
+    ) {
       return $q.notify({
         color: "red-5",
         textColor: "white",
@@ -147,7 +172,7 @@
     const sendData: LoginData = {
       username: formData.account,
       password: formData.password,
-      agent_code: formData.recaptcha
+      agent_code: formData.agentId
     }
 
     loading.value = true
