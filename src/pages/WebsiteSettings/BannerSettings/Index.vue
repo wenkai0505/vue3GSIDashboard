@@ -45,10 +45,10 @@
         routerName: "PCHome",
         i18nKey: "menu.pc_home"
       },
-      {
+      /* {
         routerName: "MobileHome",
         i18nKey: "menu.mobile_home"
-      },
+      },*/
       {
         routerName: "ProductLobby",
         i18nKey: "menu.product_lobby"
