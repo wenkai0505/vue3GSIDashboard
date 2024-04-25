@@ -605,9 +605,10 @@ export type GetAnnouncementList = BaseRequest & {
   object: number
   keyword: string
   content: string
-  announcementType:
+  announcementType: number
+  displayObjectType: number
   time: number
-  enable_disable: number
+  enable: number
   start: number
   end: number
 }

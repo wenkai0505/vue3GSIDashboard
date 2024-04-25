@@ -129,12 +129,13 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { ANNOUNCEMENT_OBJECT, ANNOUNCEMENT_TYPE } from "@/utils/constants"
-  import { useRouter } from "vue-router"
+  import { useRoute, useRouter } from "vue-router"
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
   const { t } = useI18n()
+  const route = useRoute()
   const router = useRouter()
   const $q = useQuasar()
 
@@ -280,16 +281,26 @@
     closeDetail()
   }
   function onEdit(row: GetAnnouncementList) {
+    const { start, end } = route.query
     router.push({
       name: "AnnouncementEdit",
       params: {
         id: row.id
+      },
+      query: {
+        start,
+        end
       }
     })
   }
   function onAdd() {
+    const { start, end } = route.query
     router.push({
-      name: "AnnouncementAdd"
+      name: "AnnouncementAdd",
+      query: {
+        start,
+        end
+      }
     })
   }
 </script>

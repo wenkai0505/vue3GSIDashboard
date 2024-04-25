@@ -1208,10 +1208,7 @@ export const routes: RouteRecordRaw[] = [
               {
                 path: "AnnouncementAdd",
                 name: "AnnouncementAdd",
-                components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/Announcement/Add.vue")
-                },
+                component: () => import("pages/Announcement/Add.vue"),
                 meta: {}
               }
             ]
