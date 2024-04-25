@@ -253,7 +253,8 @@ export default {
     "product_code": "指定产品",
     "enter_keywords": "输入关键字",
     "no_statistics": "空白=不统计",
-    "please_enter_general_agent_id": "请输入总代ID"
+    "please_enter_general_agent_id": "请输入总代ID",
+    "sure_to_delete_announcement": "确定删除此公告吗"
   },
   "pagination": {
     "page": "页",

@@ -603,10 +603,13 @@ export type GetAnnouncementList = BaseRequest & {
   id: number
   type: number
   object: number
-  title: string
+  keyword: string
   content: string
+  announcementType:
   time: number
   enable_disable: number
+  start: number
+  end: number
 }
 
 export type GetGatewayList = BaseRequest & {

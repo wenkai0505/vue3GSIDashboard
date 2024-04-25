@@ -253,7 +253,8 @@ export default {
     "product_code": "Designated Product",
     "enter_keywords": "Enter keywords",
     "no_statistics": "Blank = no statistics",
-    "please_enter_general_agent_id": "Please enter general agent ID"
+    "please_enter_general_agent_id": "Please enter general agent ID",
+    "sure_to_delete_announcement": "Are you sure you want to delete this announcement?"
   },
   "pagination": {
     "page": "Page",

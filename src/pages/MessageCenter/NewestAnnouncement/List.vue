@@ -16,19 +16,25 @@
               <q-td key="id" :props="props">
                 {{ props.row.id }}
               </q-td>
-              <q-td key="type" :props="props">
-                {{ $t(ANNOUNCEMENT_TYPE.I18nKeys[props.row.type as ANNOUNCEMENT_TYPE.Enums] || "common.unknow") }}
+              <q-td key="announcement_type" :props="props">
+                {{
+                  $t(
+                    ANNOUNCEMENT_TYPE.I18nKeys[props.row.announcement_type as ANNOUNCEMENT_TYPE.Enums] ||
+                      "common.unknow"
+                  )
+                }}
               </q-td>
               <q-td key="title" :props="props">
                 {{ props.row.title }}
               </q-td>
-              <q-td key="content" :props="props">
+              <q-td key="desc" :props="props">
                 <q-btn flat fab-mini color="blue" @click="onRemove(props.row)">
-                  {{ props.row.content }}
+                  {{ props.row.desc }}
                 </q-btn>
               </q-td>
               <q-td key="time" :props="props">
-                {{ genTimeFormat(props.row.time) }}
+                {{ genTimeFormat(props.row.announcement_start_time) }} ~
+                {{ genTimeFormat(props.row.announcement_end_time) }}
               </q-td>
             </q-tr>
           </template>
@@ -46,24 +52,27 @@
       <div>{{ $t("account_management.latest_annoucement") }}</div>
     </template>
     <template #mainContent>
-      <div class="announcement-dialog q-px-sm">
+      <div class="announcement-dialog q-px-sm" v-for="(item, index) in dialogData.remove" :key="index">
         <div class="dialog-item">
-          <span class="dialog-item-title">類型</span>
-          <div class="dialog-item-content">遊戲消息</div>
-        </div>
-        <div class="dialog-item">
-          <span class="dialog-item-title">公告時間</span>
-          <div class="dialog-item-content">2023-01-01 13:59:11</div>
-        </div>
-        <div class="dialog-item">
-          <span class="dialog-item-title">類型</span>
-          <div class="dialog-item-content">08/22 WOW Gaming上線[OOOO]</div>
-        </div>
-        <div class="dialog-item">
-          <span class="dialog-item-title">內容</span>
+          <span class="dialog-item-title">{{ t("table_header.type") }}</span>
           <div class="dialog-item-content">
-            08/22 WOW Gaming上線[OOOO]08/22 OW Gaming上線[OOOOW GaminWOW....08/22 WOW Gaming上線[OOOO]08/22 OW08/22 WOW
-            Gaming上線[OOOO]08/22 OW Gaming上線[OOOOW GaminWOW....08/22 WOW Gaming上線[OOOO]08/22 OW
+            {{ $t(ANNOUNCEMENT_TYPE.I18nKeys[item.announcement_type as ANNOUNCEMENT_TYPE.Enums] || "common.unknow") }}
+          </div>
+        </div>
+        <div class="dialog-item">
+          <span class="dialog-item-title">{{ t("table_header.announcement_time") }}</span>
+          <div class="dialog-item-content">{{ item.announcement_start_time }} ~ {{ item.announcement_end_time }}</div>
+        </div>
+        <div class="dialog-item">
+          <span class="dialog-item-title">{{ t("table_header.type") }}</span>
+          <div class="dialog-item-content">
+            {{ item.title }}
+          </div>
+        </div>
+        <div class="dialog-item">
+          <span class="dialog-item-title">{{ t("table_header.content") }}</span>
+          <div class="dialog-item-content">
+            {{ item.desc }}
           </div>
         </div>
       </div>
@@ -72,12 +81,13 @@
 </template>
 
 <script lang="ts" setup>
-  import { QTableProps, useQuasar } from "quasar"
+  import { CustomQTableProps, useQuasar } from "quasar"
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
 
-  import { getAnnouncementList } from "@/api/announcement"
+  import { getAnnouncementList, getAnnouncementDetail } from "@/api/announcement"
   import type { GetAnnouncementList } from "@/api/request.type"
+  import type { GetAnnouncementListDialog } from "@/api/response.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -95,8 +105,8 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
+    useAnnouncementType: true,
     useKeyword: true,
-    useEnableStatus: true,
     useDatePicker: true
   })
 
@@ -108,11 +118,17 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     { name: "id", label: t("table_header.id"), field: "id", sortable: true, align: "left" },
-    { name: "type", label: t("table_header.type"), field: "type", sortable: true, align: "left" },
+    {
+      name: "announcement_type",
+      label: t("table_header.type"),
+      field: "announcement_type",
+      sortable: true,
+      align: "left"
+    },
     { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
-    { name: "content", label: t("table_header.content"), field: "content", sortable: false, align: "center" },
+    { name: "desc", label: t("table_header.content"), field: "desc", sortable: false, align: "center" },
     {
       name: "time",
       label: t("table_header.announcement_time"),
@@ -129,45 +145,30 @@
       submitFunction: handleRemove
     }
   })
-  function onRemove(row: GetAnnouncementList) {
-    dialogData.remove = row
+  async function onRemove(row: GetAnnouncementList) {
+    const { data } = await getAnnouncementDetail(row)
+    dialogData.remove = data
     openRemoveDialog(row)
   }
   const dialogData = reactive<{
-    remove: {}
+    remove: GetAnnouncementListDialog
   }>({
-    remove: {}
+    remove: []
   })
   const {
     dialog: removeDialog,
     openDialog: openRemoveDialog,
     loading: removeLoading,
     openLoading: openRemoveLoading,
-    closeLoading: closeRemoveLoading
+    closeLoading: closeRemoveLoading,
+    closeDialog: closeRemove
   } = useDialog()
 
   async function handleRemove() {
     openRemoveLoading()
-    $q.notify({
-      type: "positive",
-      message: t("message.delete_success"),
-      position: "top",
-      timeout: 300
-    })
+
     closeRemoveLoading()
-  }
-  function onEdit(row: GetAnnouncementList) {
-    router.push({
-      name: "AnnouncementEdit",
-      params: {
-        id: row.id
-      }
-    })
-  }
-  function onAdd() {
-    router.push({
-      name: "AnnouncementAdd"
-    })
+    closeRemove()
   }
 </script>
 
