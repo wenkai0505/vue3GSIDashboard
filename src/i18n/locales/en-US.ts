@@ -252,7 +252,8 @@ export default {
     "product_type": "Product Type",
     "product_code": "Designated Product",
     "enter_keywords": "Enter keywords",
-    "no_statistics": "Blank = no statistics"
+    "no_statistics": "Blank = no statistics",
+    "please_enter_general_agent_id": "Please enter general agent ID"
   },
   "pagination": {
     "page": "Page",
@@ -1006,7 +1007,8 @@ export default {
     "enter_agent_account_error": "Please enter more than four characters for the account number. Special characters such as ( ) / ' * # are prohibited.",
     "enter_agent_password_error": "Please enter more than four characters for the password. Special characters such as ( ) / ' * # are prohibited.",
     "pictures_not_uploaded": "There are pictures not uploaded",
-    "please_enter_date": "Please enter date"
+    "please_enter_date": "Please enter date",
+    "lower_than_the_previous_level": "The threshold amount cannot be lower than the previous level"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",

@@ -252,7 +252,8 @@ export default {
     "product_type": "产品类型",
     "product_code": "指定产品",
     "enter_keywords": "输入关键字",
-    "no_statistics": "空白=不统计"
+    "no_statistics": "空白=不统计",
+    "please_enter_general_agent_id": "请输入总代ID"
   },
   "pagination": {
     "page": "页",
@@ -1006,7 +1007,8 @@ export default {
     "enter_agent_account_error": "帐号请输入四个字以上 ，禁止输入( ) / ' * #等特殊字元",
     "enter_agent_password_error": "密码请输入四个字以上 ，禁止输入( ) / ' * #等特殊字元",
     "pictures_not_uploaded": "有图片未上传",
-    "please_enter_date": "请输入日期"
+    "please_enter_date": "请输入日期",
+    "lower_than_the_previous_level": "门槛金额不可低于上一级"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",

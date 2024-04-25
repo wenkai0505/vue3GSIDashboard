@@ -252,7 +252,8 @@ export default {
     "product_type": "產品類型",
     "product_code": "指定產品",
     "enter_keywords": "輸入關鍵字",
-    "no_statistics": "空白=不統計"
+    "no_statistics": "空白=不統計",
+    "please_enter_general_agent_id": "請輸入總代ID"
   },
   "pagination": {
     "page": "頁",
@@ -1006,7 +1007,8 @@ export default {
     "enter_agent_account_error": "帳號請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元",
     "enter_agent_password_error": "密碼請輸入四個字以上 ，禁止輸入( ) / ' * #等特殊字元",
     "pictures_not_uploaded": "有圖片未上傳",
-    "please_enter_date": "請輸入日期"
+    "please_enter_date": "請輸入日期",
+    "lower_than_the_previous_level": "門檻金額不可低於上一級"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
