@@ -33,8 +33,8 @@
       </div>
     </template>
 
-    <template #after>
-      <BannerTable />
+    <template #after v-if="loading">
+      <BannerTable :position="3" :gameCode="gameCode" :productCode="productCode" />
     </template>
   </q-splitter>
 </template>
@@ -45,6 +45,9 @@
   import BannerTable from "./component/BannerTable.vue"
 
   const splitterModel = ref(100)
+  const gameCode = ref("")
+  const productCode = ref("")
+  const loading = ref(false)
   const route = useRoute()
   const router = useRouter()
 
@@ -137,6 +140,17 @@
     console.log("route.name", route.name)
     console.log("gameType", gameType)
     console.log("supplierType", supplierType)
+
+    if (Array.isArray(gameType)) {
+      gameCode.value = gameType[0]
+    } else {
+      gameCode.value = gameType
+    }
+    if (Array.isArray(supplierType)) {
+      productCode.value = supplierType[0]
+    } else {
+      productCode.value = supplierType
+    }
     if (route.name === routeName && !gameType && !supplierType) {
       router
         .push({
@@ -148,10 +162,10 @@
           supplierTabs.selector = supplierTabs.list[0].supplierType
         })
     } else {
-      console.log("aaa")
       gameTypeTabs.selector = gameType as string
       supplierTabs.selector = supplierType as string
     }
+    loading.value = true
   })
 </script>
 

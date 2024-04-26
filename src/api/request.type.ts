@@ -1076,3 +1076,16 @@ export type GetCommissionSettingList = BaseRequest & {
   start?: number
   end?: number
 }
+
+export type TypeNewBannerForm = {
+  title: string
+  start_date: string
+  end_date: string
+  images: {
+    lang: string
+    image: string
+  }
+  position: number
+  game_type?: string
+  product_code?: string
+}
