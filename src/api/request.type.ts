@@ -402,11 +402,12 @@ export type GetAdminAccountPermissionDetail = {
 
 export type GetUserActionLog = BaseRequest & {
   id?: number
-  account?: string
+  memberAccount?: string
   name?: string
   pageLog?: string
-  operation?: string
-  update_time?: number
+  start?: number
+  end?: number
+  keyword?: string
   actions?: number
 }
 
@@ -992,13 +993,8 @@ export type GetMemberRemarkList = BaseRequest & {
 }
 
 export type GetMemberOperationReportList = BaseRequest & {
-  id?: number
-  project?: string
-  motion?: string
-  content?: string
-  creation_date?: number
-  ip?: string
-  device?: string
+  start?: number
+  end?: number
 }
 
 export type GetMemberCommisionReport = BaseRequest & {

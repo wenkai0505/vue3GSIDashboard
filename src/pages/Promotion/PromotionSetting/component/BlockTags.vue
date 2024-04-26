@@ -2,6 +2,7 @@
   <q-card-section class="q-pb-xs">
     <!-- 阻擋派發標籤 -->
     <SelectAllOptionGroup
+      v-if="depositTags.length > 0"
       :parentValue="checkTags.deposit"
       :group-options="depositTags"
       @update:parentValue="handelBlockDepositTags"
@@ -9,16 +10,32 @@
       :title="$t('edit_form.block_dispatch_tag_title')"
     />
     <SelectAllOptionGroup
+      v-if="withdrawalTags.length > 0"
       :parentValue="checkTags.withdrawal"
       :group-options="withdrawalTags"
       @update:parentValue="handelBlockWithDrawalTags"
       :selectAllLabel="$t('member_tag_type.withdraw')"
     />
     <SelectAllOptionGroup
+      v-if="promotionTags.length > 0"
       :parentValue="checkTags.promotion"
       :group-options="promotionTags"
       @update:parentValue="handelBlockPromotionTags"
       :selectAllLabel="$t('member_tag_type.promotion')"
+    />
+    <SelectAllOptionGroup
+      v-if="betTags.length > 0"
+      :parentValue="checkTags.bet"
+      :group-options="betTags"
+      @update:parentValue="handelBlockBetTags"
+      :selectAllLabel="$t('member_tag_type.betting')"
+    />
+    <SelectAllOptionGroup
+      v-if="otherTags.length > 0"
+      :parentValue="checkTags.other"
+      :group-options="otherTags"
+      @update:parentValue="handelBlockOtherTags"
+      :selectAllLabel="$t('member_tag_type.other')"
     />
   </q-card-section>
 </template>
@@ -39,10 +56,14 @@
     deposit: number[]
     withdrawal: number[]
     promotion: number[]
+    bet: number[]
+    other: number[]
   }>({
     deposit: [],
     withdrawal: [],
-    promotion: []
+    promotion: [],
+    bet: [],
+    other: []
   })
   const memberTags = reactive<{
     list: Response.MemberTags[]
@@ -81,6 +102,29 @@
       }
     })
   })
+  const betTags = computed(() => {
+    const tags = memberTags.list.filter((e) => e.type === MEMBER_TAG_TYPE.Enums.Betting)
+    return tags.map((e) => {
+      const label = e.name
+      const value = e.id
+      return {
+        label,
+        value
+      }
+    })
+  })
+
+  const otherTags = computed(() => {
+    const tags = memberTags.list.filter((e) => e.type === MEMBER_TAG_TYPE.Enums.Other)
+    return tags.map((e) => {
+      const label = e.name
+      const value = e.id
+      return {
+        label,
+        value
+      }
+    })
+  })
 
   const handelBlockDepositTags = (value: number[]) => {
     checkTags.deposit = value
@@ -90,6 +134,12 @@
   }
   const handelBlockPromotionTags = (value: number[]) => {
     checkTags.promotion = value
+  }
+  const handelBlockBetTags = (value: number[]) => {
+    checkTags.bet = value
+  }
+  const handelBlockOtherTags = (value: number[]) => {
+    checkTags.other = value
   }
 
   watch(
@@ -102,6 +152,7 @@
 
   onMounted(async () => {
     const payload = {
+      enableStatus: true,
       offset: 0,
       size: 10000
     }
@@ -123,6 +174,12 @@
         }
         if (tag.type === MEMBER_TAG_TYPE.Enums.Promotion) {
           checkTags.promotion.push(tag.id)
+        }
+        if (tag.type === MEMBER_TAG_TYPE.Enums.Betting) {
+          checkTags.bet.push(tag.id)
+        }
+        if (tag.type === MEMBER_TAG_TYPE.Enums.Other) {
+          checkTags.other.push(tag.id)
         }
       }
     })

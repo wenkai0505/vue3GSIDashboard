@@ -5,6 +5,7 @@ import type * as Response from "@/api/response.type"
 import { ERROR_CODE } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/adminAccount"
 import { get, post, put, deleteData } from "@/utils/request"
+import { format } from "date-fns"
 
 export const getAdminAccount = (params: Request.GetAdminAccount) => {
   const payload = {
@@ -65,79 +66,21 @@ export const getAdminAccountPermission = (params: Request.GetAdminAccountPermiss
     name: "getAdminAccountPermission"
   })
 
-export const getUserActionLog = async (params: Request.GetUserActionLog) => {
-  const { id, offset, size } = params
-
-  let fakeList: Response.GetUserActionLog = [
-    {
-      id: 1,
-      account: "admin",
-      name: "test1",
-      pageLog: "總代帳號管理",
-      operation: "新增總代帳號",
-      update_time: 1685548800000,
-      actions: 1
-    },
-    {
-      id: 2,
-      account: "admin",
-      name: "test1",
-      pageLog: "代理帳號管理",
-      operation: "新增代理帳號[帳號  202301020001]",
-      update_time: 1685548800000,
-      actions: 1
-    },
-    {
-      id: 3,
-      account: "admin",
-      name: "test1",
-      pageLog: "會員管理",
-      operation: "新增會員帳號",
-      update_time: 1685548800000,
-      actions: 1
-    },
-    {
-      id: 4,
-      account: "admin",
-      name: "test1",
-      pageLog: "產品開關",
-      operation: "新增遊戲",
-      update_time: 1685548800000,
-      actions: 1
-    },
-    {
-      id: 5,
-      account: "admin",
-      name: "test1",
-      pageLog: "總代帳號管理",
-      operation: "新增總代帳號",
-      update_time: 1685548800000,
-      actions: 1
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetUserActionLog> = {
-    code: 0,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
+export const getUserActionLog = (params: Request.GetUserActionLog) => {
+  const payload = {
+    account: params.memberAccount,
+    username: params.name,
+    page_id: params.pageLog,
+    start_date: format(Number(params.start), "yyyy-MM-dd"),
+    end_date: format(Number(params.end), "yyyy-MM-dd"),
+    keyword: params.keyword,
+    offset: params.offset,
+    size: params.size
   }
 
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return get<Response.GetUserActionLog>("/operation_log/list", payload, {
+    name: "getUserActionLog"
+  })
 }
 
 export const getAdminAccountPermissionList = (params: Request.GetAdminAccountPermission) =>

@@ -18,20 +18,20 @@
                 {{ props.row.account }}
               </q-td>
               <!--名稱-->
-              <q-td key="name" :props="props">
-                {{ props.row.name }}
+              <q-td key="Username" :props="props">
+                {{ props.row.Username }}
               </q-td>
               <!--頁  -->
-              <q-td key="pageLog" :props="props">
-                {{ props.row.pageLog }}
+              <q-td key="page_id" :props="props">
+                {{ props.row.page_id }}
               </q-td>
               <!--紀錄-->
-              <q-td key="operation" :props="props">
-                {{ props.row.operation }}
+              <q-td key="content" :props="props">
+                {{ props.row.content }}
               </q-td>
               <!--建立時間-->
-              <q-td key="update_time" :props="props">
-                {{ genTimeFormat(props.row.update_time, "yyyy-MM-dd HH:mm") }}
+              <q-td key="created_at" :props="props">
+                {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm") }}
               </q-td>
             </q-tr>
           </template>
@@ -53,14 +53,12 @@
 
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "src/hook/useDialog"
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getUserActionLog } from "@/api/adminAccount"
   import type { GetUserActionLog } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
 
-  const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
   let { envData } = useEnv()
@@ -94,43 +92,32 @@
       align: "center"
     },
     {
-      name: "name",
+      name: "Username",
       label: t("table_header.name"),
-      field: "name",
+      field: "Username",
       sortable: false,
       align: "center"
     },
     {
-      name: "pageLog",
+      name: "page_id",
       label: t("table_header.page"),
-      field: "pageLog",
+      field: "page_id",
       sortable: false,
       align: "center"
     },
     {
-      name: "operation",
+      name: "content",
       label: t("table_header.record"),
-      field: "operation",
+      field: "content",
       sortable: false,
       align: "center"
     },
     {
-      name: "update_time",
+      name: "created_at",
       label: t("table_header.date"),
-      field: "update_time",
+      field: "created_at",
       sortable: false,
       align: "center"
     }
   ])
-
-  //判斷不同appMode哪些欄位顯示跟隱藏
-  /*if (appMode != "admin") {
-    queryConfigs.useStatus = false
-    queryConfigs.useDatePicker = false
-    tableColumn = tableColumn.filter((item) => item.name !== "enable_or_disable" && item.name !== "display_target")
-  }*/
-  function handleOpenDialog() {
-    console.log("handleOpenDialog")
-    isOpen.value = true
-  }
 </script>

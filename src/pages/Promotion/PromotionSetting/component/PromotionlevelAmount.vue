@@ -34,7 +34,7 @@
                 borderless
                 square
                 :options="generalOptions"
-                :disable="!isAmountEnabled(item.condition)"
+                :disable="!isAmountEnabled(item.condition, lvKey, index, 'amount')"
                 @update:model-value="handleInput(lvKey, index, 'amount')"
               />
             </div>
@@ -56,6 +56,8 @@
   import { EVENT_TYPE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
   import { getCurrencyList } from "@/api/common"
   import type * as Request from "@/api/request.type"
+  import { useQuasar } from "quasar"
+  import { useI18n } from "vue-i18n"
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
@@ -76,6 +78,8 @@
     minimumFractionDigits: "2",
     nullValue: 0
   }
+  const $q = useQuasar()
+  const { t } = useI18n()
 
   const checkCurreny = ref<CURRENCY_TYPE.Enums[]>([])
   type CurrencyList = { [currency: string]: number }
@@ -101,8 +105,8 @@
         }
       })
     } else {
-      //預設5筆
-      count = 5
+      //預設1筆
+      count = 1
     }
     if (form.value.levelData.length === 0) {
       for (let lv = 1; lv <= count; lv++) {
@@ -171,14 +175,34 @@
   const handleInput = (lvKey: number, index: number, field: string) => {
     const inputValue = form.value.levelData[lvKey].currency[index][field]
     if (inputValue.trim() !== "") {
-      form.value.levelData[lvKey].currency[index]["amount"]
-      //console.log(`Input value ${field} is not empty:`, inputValue)
+      // 遍歷所有等級
+      for (let i = 0; i < form.value.levelData.length; i++) {
+        if (i !== lvKey) {
+          // 比較其他等級的 condition
+          const otherCondition = form.value.levelData[i].currency[index].condition
+
+          // 比較當前等級的 condition 值與其他等級的 condition 值
+          if ((lvKey > i && inputValue < otherCondition) || (lvKey < i && inputValue > otherCondition)) {
+            $q.notify({
+              color: "green",
+              message: t("error_msg.lower_than_the_previous_level"),
+              position: "top",
+              timeout: 1000
+            })
+            return // 結束函數執行，防止其他代碼繼續執行
+          }
+        }
+      }
     } else {
     }
   }
 
-  const isAmountEnabled = (condition: number | string) => {
+  const isAmountEnabled = (condition: number | string, lvKey: number, index: number, field: string) => {
     const conditionValue = typeof condition === "string" ? parseFloat(condition) : condition
+
+    if (!!isNaN(conditionValue) && conditionValue !== null && conditionValue !== "") {
+      form.value.levelData[lvKey].currency[index]["amount"] = ""
+    }
 
     return !isNaN(conditionValue) && conditionValue !== null && conditionValue !== ""
   }
