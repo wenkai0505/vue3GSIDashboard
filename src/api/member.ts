@@ -1108,135 +1108,28 @@ export const getMemberOperationReportList = async (params: Request.GetMemberOper
   return await fakeRes
 }
 
-export const getMemberCommisionReportList = async (params: Request.GetMemberCommisionReport) => {
-  const { id, offset, size } = params
-
-  let fakeList: Response.GetMemberCommisionReport = [
-    {
-      id: 1,
-      settlement_date: 1693295184381,
-      commission_group: COMMISSION_GROUP.Enums.Default,
-      settle_cycle: "每日結算",
-      currency: CURRENCY_TYPE.Enums.TWD,
-      product_type: 1,
-      effective_sales_volume: 13579,
-      ratio: 1,
-      commission_amount: 13579,
-      reward_type: 1,
-      dispatch_date: 1693295184381,
-      status: REWARD_STATUS.Enums.Done,
-      member_tag: "佣金黑名單"
-    },
-    {
-      id: 2,
-      settlement_date: 1693295184381,
-      commission_group: COMMISSION_GROUP.Enums.Default,
-      settle_cycle: "每日結算",
-      currency: CURRENCY_TYPE.Enums.USD,
-      product_type: 1,
-      effective_sales_volume: 13579,
-      ratio: 1,
-      commission_amount: 13579,
-      reward_type: 1,
-      dispatch_date: 1693295184381,
-      status: REWARD_STATUS.Enums.Done,
-      member_tag: ""
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberCommisionReport> = {
-    code: 0,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    },
-    total: {
-      total_ratio_amount: 2,
-      total_commission_amount: 27158
-    }
+export const getMemberCommissionReportList = async (params: Request.GetMemberCommisionReport) => {
+  const payload = {
+    group_name: params.commissionGroup,
+    currency_id: params.currency,
+    start_date: params.start,
+    end_date: params.end,
+    status: params.status,
+    game_type: params.game_type,
+    dispatch_type: params.rewardType,
+    offset: params.offset,
+    size: params.size,
+    lang: params.lang
   }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return await get<Response.GetCommissionDetailList>(`/member/${params.id}/rebate/list`, payload, {
+    name: "getMemberCommissionReportList"
+  })
 }
 
 export const getMemberCommisionReportDetail = async (params: Request.GetMemberCommisionReportDetail) => {
-  const { id, offset, size } = params
-
-  let fakeList: Response.GetMemberCommisionReportDetail = [
-    {
-      id: 1,
-      bet_number: "202308125213501011",
-      bet_date: 1693295184381,
-      settlement_date: 1693295184381,
-      status: 2,
-      currency: CURRENCY_TYPE.Enums.TWD,
-      product: "WOW",
-      game: "狂暴野牛",
-      bet_amount: 13579,
-      validate_bet: 13579,
-      winlose: 13579,
-      winrate_count: "9.49%",
-      event_amount: 0.0
-    },
-    {
-      id: 2,
-      bet_number: "202308125213501011",
-      bet_date: 1693295184381,
-      settlement_date: 1693295184381,
-      status: 2,
-      currency: CURRENCY_TYPE.Enums.USD,
-      product: "WOW",
-      game: "狂暴野牛",
-      bet_amount: 13579,
-      validate_bet: 13579,
-      winlose: 13579,
-      winrate_count: "9.49%",
-      event_amount: 0
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberCommisionReportDetail> = {
-    code: 0,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    },
-    total: {
-      total_deposit_amount: 13579,
-      total_bet_amount: 13579,
-      total_validate_bet: 13579,
-      total_winlose: 13579,
-      total_winrate_count: 9.49,
-      total_bonus: 0.0
-    }
-  }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id === parseInt(id.toString()))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return await get<Response.GetCommissionDetailList>(`/member/${params.id}/rebate/list`, payload, {
+    name: "getMemberCommisionReportDetail"
+  })
 }
 
 export const getMemberPrivateMessage = async (params: Request.GetMemberPrivateMessage) => {
