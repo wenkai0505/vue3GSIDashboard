@@ -1,4 +1,5 @@
 <template>
+  <SubPage :action-label-i18n-key="'btn.add'" class="q-mt-xl" :custom-back-func="onBackTo" />
   <div class="q-pa-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-form>
@@ -15,7 +16,7 @@
               <q-select v-model="form.type" :options="typeDropdownList" dense emit-value map-options outlined />
             </div>
             <div class="col-6">
-              <q-select v-model="form.object" :options="objectDropdownList" dense emit-value map-options outlined />
+              <q-select v-model="form.target" :options="objectDropdownList" dense emit-value map-options outlined />
             </div>
             <div class="col-6">
               <q-input
@@ -47,13 +48,13 @@
                 <q-card-actions align="left">
                   <div class="enable">
                     <q-toggle
-                      v-model="form.enable_disable"
-                      :color="form.enable_disable ? 'positive' : 'negative'"
+                      v-model="form.enabled"
+                      :color="form.enabled ? 'positive' : 'negative'"
                       :false-value="0"
                       :true-value="1"
                       stack-label
                       :loading="spinShow"
-                      :label="form.enable_disable ? $t('common.enable') : $t('common.disable')"
+                      :label="form.enabled ? $t('common.enable') : $t('common.disable')"
                     />
                   </div>
                 </q-card-actions>
@@ -62,12 +63,12 @@
           </div>
         </q-card-section>
 
-        <q-card-section class="q-pb-lg">
+        <q-card-section class="q-pb-xs">
           <div class="text-h6 text-bold">{{ $t("edit_form.specify_announcement_object") }}</div>
         </q-card-section>
         <q-card-section class="q-pt-xs">
           <div class="row">
-            <div class="col-12">
+            <!-- <div class="col-12">
               <q-option-group
                 name="accepted_genres"
                 v-model="form.announcement_object"
@@ -77,29 +78,13 @@
                 inline
                 dense
               />
-            </div>
-            <div class="col-4">
+            </div> -->
+            <div class="col-12">
               <SelectAllOptionGroup
-                :parent-value="form.agent_name_group1"
+                :parent-value="form.agent_name_group"
                 :group-options="agentNameId"
                 :select-all-label="$t('table_header.master_agent_name')"
-                @update:parentValue="handelAgentNameIdGroup1"
-              />
-            </div>
-            <div class="col-4">
-              <SelectAllOptionGroup
-                :parent-value="form.agent_name_group2"
-                :group-options="agentNameId"
-                :select-all-label="$t('table_header.master_agent_name')"
-                @update:parentValue="handelAgentNameIdGroup2"
-              />
-            </div>
-            <div class="col-4">
-              <SelectAllOptionGroup
-                :parent-value="form.agent_name_group3"
-                :group-options="agentNameId"
-                :select-all-label="$t('table_header.master_agent_name')"
-                @update:parentValue="handelAgentNameIdGroup3"
+                @update:parentValue="handelAgentNameIdGroup"
               />
             </div>
             <div class="col-12 q-pt-lg">
@@ -112,7 +97,7 @@
               />
             </div>
             <div class="col-12 q-pt-lg">
-              <Editor :model-value="form.content" @update:model-value="handelEditor" />
+              <Editor :model-value="form.desc" @update:model-value="handelEditor" />
             </div>
             <div class="col-12 q-pt-lg">
               <div class="imgUpload">
@@ -166,8 +151,9 @@
   import SelectAllOptionGroup from "@/components/forms/AnnouncementOptionGroup.vue"
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import { addAnnouncementDetail } from "@/api/announcement"
+  import SubPage from "layouts/SubPage/Index.vue"
 
-  const store = useQueryStore()
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
@@ -185,15 +171,13 @@
   const form = reactive({
     id: 0,
     type: 1,
-    object: 1,
+    target: 1,
     title: "",
-    content: "",
+    desc: "",
     time: "",
-    enable_disable: 0,
+    enabled: 0,
     announcement_object: [],
-    agent_name_group1: [],
-    agent_name_group2: [],
-    agent_name_group3: [],
+    agent_name_group: [],
     img_url: ""
   })
 
@@ -233,19 +217,28 @@
     { label: t("table_header.agent_name"), value: 2 },
     { label: t("table_header.agent_name"), value: 3 }
   ])
-  const handelAgentNameIdGroup1 = (value: []) => {
-    form.agent_name_group1 = value
-  }
-  const handelAgentNameIdGroup2 = (value: []) => {
-    form.agent_name_group2 = value
-  }
-  const handelAgentNameIdGroup3 = (value: []) => {
-    form.agent_name_group3 = value
+  const handelAgentNameIdGroup = (value) => {
+    const selectedAgents = []
+    value.forEach((groupObj) => {
+      const groupValues = Object.values(groupObj)
+      groupValues.forEach((group) => {
+        const child = group.child
+        if (child && Array.isArray(child)) {
+          child.forEach((agentItem) => {
+            if (agentItem.groupValue === true) {
+              selectedAgents.push(agentItem.id)
+            }
+          })
+        }
+      })
+    })
+    form.agent_name_group = selectedAgents
+    return selectedAgents
   }
 
   // 編輯器
   const handelEditor = (value: string) => {
-    form.content = value
+    form.desc = value
   }
   // 上傳圖片
   const { promotionEventBanner } = useImage()
@@ -256,27 +249,46 @@
     form.img_url = ""
   }
 
-  onMounted(() => {})
-
   function onCancel() {
     router.push({ name: "AnnouncementList" })
   }
 
   const $q = useQuasar()
   const isLoading = ref(false)
-  function onSubmit() {
+  async function onSubmit() {
     isLoading.value = true
-    $q.notify({
-      type: "positive",
-      message: t("message.add_success"),
-      position: "top",
-      timeout: 300
-    })
+    const { code, msg } = await addAnnouncementDetail(form)
+    if (code !== 0) {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else {
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 1000
+      })
+    }
 
     setTimeout(() => {
       router.push({ name: "AnnouncementList" })
       isLoading.value = false
     }, 500)
+  }
+  function onBackTo() {
+    const { start, end } = route.query
+    router.push({
+      name: "AnnouncementList",
+      query: {
+        start,
+        end
+      }
+    })
   }
 </script>
 

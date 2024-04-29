@@ -1178,7 +1178,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/" }],
           icon: "announcement",
-          menuShow: ["admin", "generalAgent"]
+          menuShow: ["admin"]
         },
         children: [
           {
@@ -1187,7 +1187,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["admin", "generalAgent"]
+              menuShow: ["admin"]
             },
             children: [
               {
@@ -1208,13 +1208,30 @@ export const routes: RouteRecordRaw[] = [
               {
                 path: "AnnouncementAdd",
                 name: "AnnouncementAdd",
-                components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/Announcement/Add.vue")
-                },
+                component: () => import("pages/Announcement/Add.vue"),
                 meta: {}
               }
             ]
+          }
+        ]
+      },
+      {
+        path: "/MessageCenter",
+        redirect: "/MessageCenter/NewestAnnouncement",
+        meta: {
+          breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/" }],
+          icon: "announcement",
+          menuShow: ["generalAgent"]
+        },
+        children: [
+          {
+            path: "",
+            component: () => import("pages/MessageCenter/NewestAnnouncement/List.vue"),
+            meta: {
+              breadcrumb: [{ name: "最新公告", i18nKey: "menu.newest_announcement", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["generalAgent"]
+            }
           }
         ]
       },
@@ -1531,8 +1548,8 @@ export const routes: RouteRecordRaw[] = [
       //   }
       // },
       {
-        path: "/MessageCenter",
-        redirect: "/MessageCenter/NewestAnnouncement",
+        path: "/MessageAgentCenter",
+        redirect: "/MessageAgentCenter/AgentNewestAnnouncement/",
         meta: {
           breadcrumb: [{ name: "訊息中心", i18nKey: "menu.message_center", link: "/MessageCenter" }],
           icon: "announcement",
@@ -1540,12 +1557,11 @@ export const routes: RouteRecordRaw[] = [
         },
         children: [
           {
-            path: "/MessageCenter/NewestAnnouncement",
-            component: () => import("pages//MessageCenter/NewestAnnouncement/NewestAnnouncement.vue"),
+            path: "/MessageAgentCenter/AgentNewestAnnouncement/",
+            component: () => import("pages/MessageCenter/AgentNewestAnnouncement/List.vue"),
             meta: {
-              breadcrumb: [
-                { name: "最新公告", i18nKey: "menu.newest_announcement", link: "/MessageCenter/NewestAnnouncement" }
-              ],
+              breadcrumb: [{ name: "最新公告", i18nKey: "menu.newest_announcement", link: "/" }],
+              icon: "announcement",
               menuShow: ["agent"]
             }
           },

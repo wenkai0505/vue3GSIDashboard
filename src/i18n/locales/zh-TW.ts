@@ -253,7 +253,8 @@ export default {
     "product_code": "指定產品",
     "enter_keywords": "輸入關鍵字",
     "no_statistics": "空白=不統計",
-    "please_enter_general_agent_id": "請輸入總代ID"
+    "please_enter_general_agent_id": "請輸入總代ID",
+    "sure_to_delete_announcement": "確定刪除此公告嗎"
   },
   "pagination": {
     "page": "頁",

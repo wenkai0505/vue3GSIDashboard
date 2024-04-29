@@ -1057,19 +1057,29 @@ export type GetDayReportRegistDetailList = dayReportRegistDetailItem[]
 export type announcementItem = {
   id: number
   type: ANNOUNCEMENT_TYPE.Enums
-  object: ANNOUNCEMENT_OBJECT.Enums
+  target: ANNOUNCEMENT_OBJECT.Enums
   title: string
-  content: string
+  desc: string
   time: number
-  enable_disable: number
+  enabled: number
   announcement_object: number[]
-  agent_name_group1: number[]
-  agent_name_group2: number[]
-  agent_name_group3: number[]
+  agent_name_group: number[]
   img_url: string
 }
 
 export type GetAnnouncementList = announcementItem[]
+
+export type announcementDialogItem = {
+  id: number
+  announcement_type: ANNOUNCEMENT_TYPE.Enums
+  title: string
+  desc: string
+  time: number
+  announcement_start_time: string
+  announcement_end_time: string
+}
+
+export type GetAnnouncementListDialog = announcementDialogItem[]
 
 export type GatewayItem = {
   id: number

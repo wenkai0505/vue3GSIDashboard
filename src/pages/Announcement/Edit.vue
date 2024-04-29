@@ -15,7 +15,7 @@
               <q-select v-model="form.type" :options="typeDropdownList" dense emit-value map-options outlined />
             </div>
             <div class="col-6">
-              <q-select v-model="form.object" :options="objectDropdownList" dense emit-value map-options outlined />
+              <q-select v-model="form.target" :options="objectDropdownList" dense emit-value map-options outlined />
             </div>
             <div class="col-6">
               <q-input
@@ -47,13 +47,13 @@
                 <q-card-actions align="left">
                   <div class="enable">
                     <q-toggle
-                      v-model="form.enable_disable"
-                      :color="form.enable_disable ? 'positive' : 'negative'"
+                      v-model="form.enabled"
+                      :color="form.enabled ? 'positive' : 'negative'"
                       :false-value="0"
                       :true-value="1"
                       stack-label
                       :loading="spinShow"
-                      :label="form.enable_disable ? $t('common.enable') : $t('common.disable')"
+                      :label="form.enabled ? $t('common.enable') : $t('common.disable')"
                     />
                   </div>
                 </q-card-actions>
@@ -62,12 +62,12 @@
           </div>
         </q-card-section>
 
-        <q-card-section class="q-pb-lg">
+        <q-card-section class="q-pb-xs">
           <div class="text-h6 text-bold">{{ $t("edit_form.specify_announcement_object") }}</div>
         </q-card-section>
         <q-card-section class="q-pt-xs">
           <div class="row">
-            <div class="col-12">
+            <!-- <div class="col-12">
               <q-option-group
                 name="accepted_genres"
                 v-model="form.announcement_object"
@@ -77,29 +77,13 @@
                 inline
                 dense
               />
-            </div>
-            <div class="col-4">
+            </div> -->
+            <div class="col-12">
               <SelectAllOptionGroup
-                :parent-value="form.agent_name_group1"
+                :parent-value="form.agent_name_group"
                 :group-options="agentNameId"
                 :select-all-label="$t('table_header.master_agent_name')"
-                @update:parentValue="handelAgentNameIdGroup1"
-              />
-            </div>
-            <div class="col-4">
-              <SelectAllOptionGroup
-                :parent-value="form.agent_name_group2"
-                :group-options="agentNameId"
-                :select-all-label="$t('table_header.master_agent_name')"
-                @update:parentValue="handelAgentNameIdGroup2"
-              />
-            </div>
-            <div class="col-4">
-              <SelectAllOptionGroup
-                :parent-value="form.agent_name_group3"
-                :group-options="agentNameId"
-                :select-all-label="$t('table_header.master_agent_name')"
-                @update:parentValue="handelAgentNameIdGroup3"
+                @update:parentValue="handelAgentNameIdGroup"
               />
             </div>
             <div class="col-12 q-pt-lg">
@@ -112,7 +96,7 @@
               />
             </div>
             <div class="col-12 q-pt-lg">
-              <Editor :model-value="form.content" @update:model-value="handelEditor" />
+              <Editor :model-value="form.desc" @update:model-value="handelEditor" />
             </div>
             <div class="col-12 q-pt-lg">
               <div class="imgUpload">
@@ -161,7 +145,7 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { useImage } from "@/hook/useImage"
   import { useSearch } from "@/hook/useSearch"
-  import { getAnnouncementDetail } from "@/api/announcement"
+  import { getAnnouncementDetail, updateAnnouncementDetail } from "@/api/announcement"
   import type { announcementItem } from "@/api/response.type"
   import { useCommon } from "@/hook/useCommon"
   import { ANNOUNCEMENT_TYPE, ANNOUNCEMENT_OBJECT } from "@/utils/constants"
@@ -171,7 +155,6 @@
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
 
-  const store = useQueryStore()
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
@@ -190,15 +173,13 @@
   const form = reactive<announcementItem>({
     id: 0,
     type: 1,
-    object: 1,
+    target: 1,
     title: "",
-    content: "",
-    time: 0,
-    enable_disable: 0,
+    desc: "",
+    time: "",
+    enabled: 0,
     announcement_object: [],
-    agent_name_group1: [],
-    agent_name_group2: [],
-    agent_name_group3: [],
+    agent_name_group: [],
     img_url: ""
   })
 
@@ -238,30 +219,38 @@
     { label: t("table_header.agent_name"), value: 2 },
     { label: t("table_header.agent_name"), value: 3 }
   ])
-  const handelAgentNameIdGroup1 = (value: []) => {
-    form.agent_name_group1 = value
+  const handelAgentNameIdGroup = (value) => {
+    const selectedAgents = []
+    value.forEach((groupObj) => {
+      const groupValues = Object.values(groupObj)
+      groupValues.forEach((group) => {
+        const child = group.child
+        if (child && Array.isArray(child)) {
+          child.forEach((agentItem) => {
+            if (agentItem.groupValue === true) {
+              selectedAgents.push(agentItem.id)
+            }
+          })
+        }
+      })
+    })
+    form.agent_name_group = selectedAgents
+    return selectedAgents
   }
-  const handelAgentNameIdGroup2 = (value: []) => {
-    form.agent_name_group2 = value
-  }
-  const handelAgentNameIdGroup3 = (value: []) => {
-    form.agent_name_group3 = value
-  }
-
   // 編輯器
   const handelEditor = (value: string) => {
-    form.content = value
+    form.desc = value
   }
   // 上傳圖片
   const { promotionEventBanner } = useImage()
   const updateImgUrl = (value: string) => {
     form.img_url = value
   }
+
   const deleteImage = () => {
     form.img_url = ""
   }
   const { search, spinShow, isSuccess, tableData } = useSearch(getAnnouncementDetail)
-
   onMounted(() => {
     const id = route.params.id as string
 
@@ -271,13 +260,15 @@
         if (!isSuccess.value) {
           goBack()
         }
-        console.log(tableData)
         form.type = tableData.value.type
-        form.object = tableData.value.object
+        form.target = tableData.value.target
         form.title = tableData.value.title
-        form.content = tableData.value.content
-        form.time = genTimeFormat(tableData.value.time, "yyyy-MM-dd") as any
-        form.enable_disable = tableData.value.enable_disable
+        form.desc = tableData.value.desc
+        form.agent_name_group = tableData.value.target_agent
+        form.time = genTimeFormat(tableData.value.announcement_start_time, "yyyy-MM-dd") as any
+        form.enabled = tableData.value.enabled
+        form.img_url = tableData.value.file_path
+        form.id = Number(route.params.id)
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -291,14 +282,25 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
-  function onSubmit() {
+  async function onSubmit() {
     isLoading.value = true
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
+    const { code, msg } = await updateAnnouncementDetail(form)
+    if (code !== 0) {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 1000
+      })
+    }
 
     setTimeout(() => {
       router.push({ name: "AnnouncementList" })

@@ -3,37 +3,43 @@
     <div v-if="title" class="title-container q-mt-xs row q-col-gutter-md items-center">
       <div class="text-subtitle2 text-bold">{{ title }}</div>
     </div>
-    <div class="q-mt-md">
-      <q-btn flat fab-mini icon="expand_more" @click="toggleGroupOptions"></q-btn>
-      <q-checkbox
-        v-if="!hideSelectAll"
-        v-model="selectAll"
-        :label="checkboxLabel"
-        :disable="readOnly"
-        @update:model-value="toggleSelectAll"
-      />
-      <div class="row q-ml-xl" v-show="showGroupOptions">
-        <q-checkbox
-          v-for="item in groupOptions"
-          :key="item.value"
-          v-model="groupValue"
-          :label="item.label"
-          :val="item.value"
-          :disable="readOnly"
-          :class="{ 'button-style': itemButtonStyle }"
-          class="q-mr-lg w-100"
-        >
-          <img v-if="openSelectIcon" :src="item.iconLink" />
-        </q-checkbox>
+    <div class="q-mt-md row">
+      <div class="col-4" v-for="item in adminGroup" :key="item.id">
+        <q-btn flat fab-mini icon="expand_more" @click="toggleGroupOptions(item)"></q-btn>
+        <div v-show="item.showGroupOptions">
+          <q-checkbox
+            v-if="!hideSelectAll"
+            v-model="item.selectAll"
+            :label="`${item.title}(${item.agent_code})`"
+            :disable="readOnly"
+            @update:model-value="toggleSelectAll(item)"
+          />
+          <div class="row q-ml-xl" v-for="agent in agentGroup[item.id]">
+            <q-checkbox
+              v-for="agentItem in agent.child"
+              :key="agentItem.id"
+              v-model="agentItem.groupValue"
+              :label="agentItem.title"
+              :val="agentItem.id"
+              :disable="readOnly"
+              :class="{ 'button-style': itemButtonStyle }"
+              class="q-mr-lg w-100"
+              @update:model-value="handleAgentItemChange(agentItem)"
+            >
+              <img v-if="openSelectIcon" :src="item.iconLink" />
+            </q-checkbox>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
-  import { watch, ref, computed, watchEffect, toRefs, defineEmits } from "vue"
+  import { watch, ref, computed, toRefs, defineEmits, onMounted, watchEffect } from "vue"
   import { QOptionGroupProps } from "quasar"
   import { useI18n } from "vue-i18n"
+  import { getAnnouncementMasterList, getAnnouncementAgentList } from "@/api/announcement"
 
   type QOptionGroupOptions = QOptionGroupProps["options"]
   const props = defineProps({
@@ -92,49 +98,67 @@
   const groupValue = ref(parentValue.value)
   const selectAll = ref(false)
   const selectAllRadio = ref("")
-
+  const adminGroup = ref([])
+  const agentGroup = ref([])
   const { t } = useI18n()
-  const checkboxLabel = computed(() => {
-    if (selectAllLabel.value) {
-      return selectAllLabel.value
-    }
-    return t("btn.select_all")
+  onMounted(async () => {
+    const { data: adminList } = await getAnnouncementMasterList()
+    const { data: agentList } = await getAnnouncementAgentList()
+    adminGroup.value = adminList.list.map((item) => {
+      return { ...item, showGroupOptions: true }
+    })
+    agentGroup.value = restructureList(agentList.list)
   })
 
-  const toggleSelectAll = (value: boolean) => {
-    if (value) {
-      groupValue.value = groupOptions.value?.map((e) => e.value) as Array<any>
-    } else {
-      groupValue.value = []
-    }
-  }
-  const showGroupOptions = ref(true)
+  function restructureList(list: any[]) {
+    const restructuredList: any[] = []
+    list.forEach((item) => {
+      const parentId = item.parent_id
+      const parentIndex = restructuredList.findIndex((entry) => entry[parentId])
+      if (parentIndex !== -1) {
+        restructuredList[parentIndex][parentId].child.push({
+          id: item.id,
+          agent_code: item.agent_code,
+          title: item.title,
+          groupValue: ref(false)
+        })
+      } else {
+        const parentObj: any = {}
+        parentObj[parentId] = {
+          parent_id: parentId,
+          child: [
+            {
+              id: item.id,
+              agent_code: item.agent_code,
+              title: item.title,
+              groupValue: ref(false)
+            }
+          ]
+        }
+        restructuredList.push(parentObj)
+      }
+    })
 
-  const toggleGroupOptions = () => {
-    showGroupOptions.value = !showGroupOptions.value
+    return restructuredList
+  }
+  const toggleSelectAll = (item: any) => {
+    const agents = agentGroup.value[item.id][item.id]
+    if (agents) {
+      agents.child.map((agentItem: any) => {
+        agentItem.groupValue = item.selectAll
+      })
+    }
+    emit("update:parentValue", agentGroup.value)
+  }
+
+  const toggleGroupOptions = (item) => {
+    item.showGroupOptions = !item.showGroupOptions
   }
 
   const emit = defineEmits(["update:parentValue"])
-  watch(parentValue, (newValue) => {
-    groupValue.value = newValue
-  })
-
-  watch(groupValue, (newValue) => {
-    emit("update:parentValue", newValue)
-  })
-  watchEffect(() => {
-    const hasAllOptions = groupOptions.value?.every((e) => groupValue.value.includes(e.value))
-    if (hasAllOptions) {
-      selectAll.value = true
-      selectAllRadio.value = "true"
-    } else {
-      selectAll.value = false
-      selectAllRadio.value = ""
-    }
-    if (groupValue.value.length === 0) {
-      selectAllRadio.value = "false"
-    }
-  })
+  const handleAgentItemChange = () => {
+    emit("update:parentValue", agentGroup.value)
+  }
 </script>
 
 <style lang="scss" scoped>
