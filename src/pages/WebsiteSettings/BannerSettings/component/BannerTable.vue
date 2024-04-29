@@ -205,7 +205,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, ref, reactive, onMounted, nextTick } from "vue"
+  import { computed, ref, reactive, onMounted, nextTick, toRefs } from "vue"
   import { QTableProps } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useRoute } from "vue-router"
@@ -228,6 +228,27 @@
   } from "@/api/webSiteSetting"
   import { format } from "date-fns"
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
+  import { number } from "echarts"
+  import type { TypeNewBannerForm } from "@/api/request.type"
+
+  const props = defineProps({
+    position: {
+      type: Number,
+      required: false,
+      default: 1
+    },
+    gameCode: {
+      type: String,
+      required: true,
+      default: ""
+    },
+    productCode: {
+      type: String,
+      required: true,
+      default: ""
+    }
+  })
+  const { position, gameCode, productCode } = toRefs(props)
 
   const { t } = useI18n()
 
@@ -239,9 +260,7 @@
   async function onDragEnd() {
     await nextTick()
 
-    tableData.value = sortByEdit(tableData.value)
-
-    console.log(tableData.value)
+    //tableData.value = sortByEdit(tableData.value)
 
     const sortedData = updateSortsAndGenerateOutput(tableData.value)
 
@@ -266,6 +285,9 @@
         position: "top",
         timeout: 1000
       })
+      tableData.value.length = 0
+      cloneTableData.value.length = 0
+      getBannerList()
     }
   }
   function sortByEdit(data: any) {
@@ -333,35 +355,6 @@
     }
   }
 
-  /* function updateSortsAndGenerateOutput(data: any[]): { ids: number[]; sorts: number[] } {
-    // 创建一个 set，用于存储唯一的 id
-    const idsSet = new Set<number>()
-    // 创建一个映射，用于跟踪每个 id 的首次出现的索引
-    const idFirstOccurrence = new Map<number, number>()
-
-    data = data.filter((item) => !item.edit)
-    // 遍历原始数据
-    data.forEach((item, index) => {
-      const id = item.id
-      // 如果 id 不在 set 中，则添加到 set 中，并记录首次出现的索引
-      if (!idsSet.has(id)) {
-        idsSet.add(id)
-        idFirstOccurrence.set(id, index)
-      }
-    })
-    // 将 id set 转换为数组
-    const idsArray = Array.from(idsSet)
-    // 从映射中获取每个 id 的首次出现的索引，并将其逆序排序
-    const sortsArray = idsArray.map((id) => idFirstOccurrence.get(id) as number)
-    sortsArray.sort((a, b) => b - a) // 按降序排序
-
-    // 返回 ids 和 sorts 数组
-    return {
-      ids: idsArray,
-      sorts: sortsArray
-    }
-  }*/
-
   onMounted(() => {
     getBannerList()
   })
@@ -372,37 +365,18 @@
     from: string | undefined
     to: string | undefined
   }
-  type TypeBannerImg = {
-    en: string
-    th: string
-    ID: string
-    VN: string
-    IN: string
-    TH: string
-  }
-  type TypeBannerImgKeys = keyof TypeBannerImg
-  type TypeBannerForm = {
-    id: number
-    title: string
-    original_title: string
-    date: TypeDate
-    original_date: TypeDate
-    launched: boolean
-    images: {}
-  }
 
-  type TypeNewBannerForm = {
+  const { genTimeFormat } = useCommon()
+
+  const nowDate = genTimeFormat(new Date(), "yyyy-MM-dd")
+  const newBannerForm = ref<{
     title: string
     date: TypeDate
     images: Array<{
       lang: string
       image: string
     }>
-  }
-  const { genTimeFormat } = useCommon()
-
-  const nowDate = genTimeFormat(new Date(), "yyyy-MM-dd")
-  const newBannerForm = ref<TypeNewBannerForm>({
+  }>({
     title: "",
     date: { from: nowDate, to: nowDate },
     images: [
@@ -557,8 +531,30 @@
 
   const $q = useQuasar()
 
+  type BannerParamType = {
+    position: number
+    game_type?: string
+    product_code?: string
+  }
+  const getBannerParam = (): BannerParamType => {
+    const baseData = { position: position.value }
+    const additionalData: { [key: string]: any } = {}
+
+    if (position.value >= 2) {
+      additionalData.game_type = gameCode.value
+    }
+
+    if (position.value >= 3) {
+      additionalData.product_code = productCode.value
+    }
+
+    return { ...baseData, ...additionalData }
+  }
+
   const getBannerList = async () => {
-    const { code, msg, data } = await getBannerSettingList(1)
+    let sendData = getBannerParam()
+
+    const { code, msg, data } = await getBannerSettingList(sendData)
     if (code !== 0) {
       $q.notify({
         type: "negative",
@@ -569,6 +565,7 @@
       return
     } else {
       tableData.value.length = 0
+      cloneTableData.value.length = 0
       if (data && Array.isArray(data) && data.length > 0) {
         cloneTableData.value = data.map((item) => {
           // 使用 reduce 函数为每个项目的 image_json 创建独立的 imgPath 映射
@@ -611,7 +608,7 @@
     })
   }
   const onSave = async () => {
-    if (newBannerForm.value.title === "") {
+    /*if (newBannerForm.value.title === "") {
       errorMsg("common.please_enter_title")
       return
     } else if (newBannerForm.value.date.from === "" || newBannerForm.value.date.to === "") {
@@ -625,7 +622,7 @@
         // console.error(`Image for language '${imageObj.lang}' is empty.`)
         return
       }
-    }
+    }*/
     const images = (newBannerForm.value.images as Array<{ lang: string; image: string }>).reduce(
       (acc, { lang, image }) => {
         acc[lang] = image
@@ -635,13 +632,22 @@
     )
 
     //const images = newBannerForm.value.images.map(({ lang, image }) => ({ lang, image }))
-    const sendData = {
+    let param = getBannerParam()
+
+    const sendData: TypeNewBannerForm = {
       title: newBannerForm.value.title,
-      start_date: newBannerForm.value.date.from,
-      end_date: newBannerForm.value.date.to,
-      position: 1,
+      start_date: newBannerForm.value.date.from || "",
+      end_date: newBannerForm.value.date.to || "",
       images
     }
+    sendData.position = param.position
+    if (param.game_type !== undefined) {
+      sendData.game_type = param.game_type
+    }
+    if (param.product_code !== undefined) {
+      sendData.product_code = param.product_code
+    }
+
     const { code, msg } = await addBannerSetting(sendData)
     if (code !== 0) {
       $q.notify({

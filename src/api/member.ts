@@ -1058,54 +1058,17 @@ export const getMemberRemarkList = async (params: Request.GetMemberRemarkList) =
   return await fakeRes
 }
 
-export const getMemberOperationReportList = async (params: Request.GetMemberOperationReportList) => {
-  const fakeList: Response.GetMemberOperationReportList = [
-    {
-      id: 1,
-      project: "會員中心",
-      motion: "管理中心",
-      content: "刪除 取款銀行卡，[OOO銀行][65565-85411-021211]",
-      creation_date: 1685548800000,
-      ip: "180.111.52.2 (美國)",
-      device: "Windows / Chrome"
-    },
-    {
-      id: 2,
-      project: "會員中心",
-      motion: "管理中心",
-      content: "刪除 取款銀行卡，[OOO銀行][65565-85411-021211]",
-      creation_date: 1685548800000,
-      ip: "180.111.52.2 (美國)",
-      device: "Windows / Chrome"
-    },
-    {
-      id: 3,
-      project: "會員中心",
-      motion: "管理中心",
-      content: "刪除 取款銀行卡，[OOO銀行][65565-85411-021211]",
-      creation_date: 1685548800000,
-      ip: "180.111.52.2 (美國)",
-      device: "Windows / Chrome"
-    },
-    {
-      id: 4,
-      project: "會員中心",
-      motion: "管理中心",
-      content: "刪除 取款銀行卡，[OOO銀行][65565-85411-021211]",
-      creation_date: 1685548800000,
-      ip: "180.111.52.2 (美國)",
-      device: "Windows / Chrome"
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberOperationReportList> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: []
+export const getMemberOperationReportList = (params: Request.GetMemberOperationReportList) => {
+  const payload = {
+    start_date: format(Number(params.start), "yyyy-MM-dd"),
+    end_date: format(Number(params.end), "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
   }
 
-  fakeRes.data = fakeList
-  return await fakeRes
+  return get<Response.GetUserActionLog>("/operation_log/list", payload, {
+    name: "getUserActionLog"
+  })
 }
 
 export const getMemberCommissionReportList = async (params: Request.GetMemberCommisionReport) => {

@@ -25,8 +25,8 @@
       </div>
     </template>
 
-    <template #after>
-      <BannerTable />
+    <template #after v-if="loading">
+      <BannerTable :position="2" :gameCode="gameCode" />
     </template>
   </q-splitter>
 </template>
@@ -37,6 +37,8 @@
   import BannerTable from "./component/BannerTable.vue"
 
   const splitterModel = ref(100)
+  const gameCode = ref("")
+  const loading = ref(false)
   const route = useRoute()
   const router = useRouter()
 
@@ -81,6 +83,11 @@
 
   onMounted(() => {
     const { gameType } = route.params
+    if (Array.isArray(gameType)) {
+      gameCode.value = gameType[0]
+    } else {
+      gameCode.value = gameType
+    }
     if (route.name === routeName && !gameType) {
       router
         .push({
@@ -91,6 +98,7 @@
           tabs.selector = "slot"
         })
     }
+    loading.value = true
   })
 </script>
 

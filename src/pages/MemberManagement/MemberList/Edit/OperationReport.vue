@@ -23,8 +23,8 @@
                 {{ props.row.content }}
               </q-td>
 
-              <q-td key="creation_date" :props="props">
-                {{ genTimeFormat(props.row.creation_date) }}
+              <q-td key="created_at" :props="props">
+                {{ genTimeFormat(props.row.created_at) }}
               </q-td>
               <q-td key="ip" :props="props">
                 {{ props.row.ip }}
@@ -70,10 +70,10 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useCurrency: true,
-    useBetNumber: true,
-    useDatePicker: true,
-    useDateType: true
+    /*useCurrency: true,
+    useBetNumber: true,*/
+    useDatePicker: true
+    //useDateType: true
   })
 
   const { search, tableData, totalSize, tableTotal } = useSearch(getMemberOperationReportList)
@@ -108,9 +108,9 @@
       align: "center"
     },
     {
-      name: "creation_date",
+      name: "created_at",
       label: t("table_header.time"),
-      field: "creation_date",
+      field: "created_at",
       sortable: false,
       align: "center"
     },

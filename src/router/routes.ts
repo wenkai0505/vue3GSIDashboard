@@ -750,15 +750,16 @@ export const routes: RouteRecordRaw[] = [
               {
                 path: "PCHome",
                 name: "PCHome",
-                component: () => import("pages/WebsiteSettings/BannerSettings/component/BannerTable.vue"),
+                component: () => import("pages/WebsiteSettings/BannerSettings/PcHome.vue"),
                 meta: {}
               },
+              /*
               {
                 path: "MobileHome",
                 name: "MobileHome",
                 component: () => import("pages/WebsiteSettings/BannerSettings/component/BannerTable.vue"),
                 meta: {}
-              },
+              },*/
               {
                 path: "ProductLobby/:gameType?",
                 name: "ProductLobby",

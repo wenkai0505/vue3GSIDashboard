@@ -2,17 +2,7 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { get, put, post, deleteData } from "@/utils/request"
 
-type TypeNewBannerForm = {
-  title: string
-  start_date: string
-  end_date: string
-  position: number
-  images: {
-    lang: string
-    image: string
-  }
-}
-export const addBannerSetting = (params: TypeNewBannerForm) =>
+export const addBannerSetting = (params: Request.TypeNewBannerForm) =>
   post("/banners", params, {
     name: "addBannerSetting"
   })
@@ -37,8 +27,14 @@ type BannerSettingResponse = {
   code: number
   msg: string
 }
-export const getBannerSettingList = async (position: number) => {
-  return get<BannerSettingResponse>(`/banners/list/${position}`, null, {
+
+type BannerGameType = {
+  position: number
+  game_type?: string
+  product_code?: string
+}
+export const getBannerSettingList = async (params: BannerGameType) => {
+  return get<BannerSettingResponse>(`/banners/list/${params.position}`, params, {
     name: "getBannerSettingList"
   })
 }
