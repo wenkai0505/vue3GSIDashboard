@@ -14,33 +14,33 @@
           <template #body="props">
             <q-tr>
               <q-td key="settlement_date" :props="props">
-                {{ genTimeFormat(props.row.settlement_date, "yyyy-MM-dd") }}
+                {{ genTimeFormat(props.row.settled_at, "yyyy-MM-dd") }}
               </q-td>
-              <q-td key="commission_group" :props="props">
-                {{ $t(COMMISSION_GROUP.I18nKeys[props.row.commission_group] || "common.unknow") }}
+              <q-td key="group_name" :props="props">
+                {{ props.row.group_name }}
               </q-td>
-              <q-td key="settle_cycle" :props="props">
-                {{ props.row.settle_cycle }}
+              <q-td key="period_type" :props="props">
+                {{ $t(COMMISSION_GROUP.Enums[props.row.period_type] || "common.unknow") }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
               </q-td>
 
-              <q-td key="product_type" :props="props">
-                {{ $t(GAME_TYPE.I18nKeys[props.row.product_type] || "common.unknow") }}
+              <q-td key="game_type" :props="props">
+                {{ $t(GAME_TYPE.I18nKeys[props.row.game_type] || "common.unknow") }}
               </q-td>
-              <q-td key="effective_sales_volume" :props="props">
-                {{ props.row.effective_sales_volume }}
+              <q-td key="valid_bat" :props="props">
+                {{ moneyFormat(props.row.valid_bat) }}
               </q-td>
-              <q-td key="ratio" :props="props"> {{ props.row.ratio }}% </q-td>
-              <q-td key="commission_amount" :props="props">
-                {{ props.row.commission_amount }}
+              <q-td key="rate" :props="props"> {{ props.row.rate }}% </q-td>
+              <q-td key="amount" :props="props">
+                {{ moneyFormat(props.row.amount) }}
               </q-td>
-              <q-td key="reward_type" :props="props">
-                {{ $t(REWARD_TYPE.I18nKeys[props.row.reward_type] || "common.unknow") }}
+              <q-td key="dispatch_type" :props="props">
+                {{ $t(REWARD_TYPE.I18nKeys[props.row.dispatch_type] || "common.unknow") }}
               </q-td>
-              <q-td key="dispatch_date" :props="props">
-                {{ genTimeFormat(props.row.dispatch_date, "yyyy-MM-dd HH:mm") }}
+              <q-td key="dispatch_at" :props="props">
+                {{ genTimeFormat(props.row.dispatch_at, "yyyy-MM-dd HH:mm") }}
               </q-td>
               <q-td key="status" :props="props">
                 {{ $t(REWARD_STATUS.I18nKeys[props.row.status] || "common.unknow") }}
@@ -65,7 +65,13 @@
 
           <!-- 本頁總計/搜尋結果總計 -->
           <template #bottom-row="props">
-            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
+            <table-total-comp
+              v-if="tableData.length"
+              :columns="props.cols"
+              :table-data="tableData"
+              :sub-total-data="tableSubTotal"
+              :total-data="tableTotal"
+            />
           </template>
         </q-table>
       </template>
@@ -80,12 +86,12 @@
 </template>
 
 <script lang="ts" setup>
-  import { useRouter } from "vue-router"
+  import { useRoute, useRouter } from "vue-router"
   import { CustomQTableProps, QTableProps } from "quasar"
   import { reactive, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
 
-  import { getMemberCommisionReportList } from "@/api/member"
+  import { getMemberCommissionReportList } from "@/api/member"
   import type { GetMemberCommisionReport } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
@@ -94,6 +100,7 @@
   import { CURRENCY_TYPE, GAME_TYPE, REWARD_TYPE, REWARD_STATUS, COMMISSION_GROUP } from "@/utils/constants"
 
   const { t } = useI18n()
+  const route = useRoute()
   const router = useRouter()
   const isLoading = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
@@ -103,96 +110,106 @@
     useCommissionGroup: true,
     useCurrency: true,
     useDatePicker: true,
-    useDateType: true,
+    // 暫時隱藏
+    // useDateType: true,
     useDistributionStatus: true,
     useGameType: true,
     useRewardType: true
   })
 
-  const { moneyFormat } = useCommon()
-  const { search, tableData, totalSize, tableTotal } = useSearch(getMemberCommisionReportList)
-
-  const { genTimeFormat } = useCommon()
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMemberCommissionReportList)
+  const { moneyFormat, genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetMemberCommisionReport) {
+    queryForm.id = Number(route.params.id as string)
     await search(queryForm)
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "settlement_date",
+      name: "settled_at",
       label: t("table_header.settlement_date"),
-      field: "settlement_date",
+      field: "settled_at",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: false
     },
     {
-      name: "commission_group",
+      name: "group_name",
       label: t("table_header.commission_group"),
-      field: "commission_group",
+      field: "group_name",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: false
     },
     {
-      name: "settle_cycle",
+      name: "period_type",
       label: t("table_header.settle_cycle"),
-      field: "settle_cycle",
+      field: "period_type",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: false
     },
     {
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: false
     },
     {
-      name: "product_type",
+      name: "game_type",
       label: t("table_header.product_type"),
-      field: "product_type ",
+      field: "game_type ",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: false
     },
     {
-      name: "effective_sales_volume",
+      name: "valid_bat",
       label: t("table_header.effective_sales_volume"),
-      field: "effective_sales_volume",
+      field: "valid_bat",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: false
     },
     {
-      name: "ratio",
+      name: "rate",
       label: t("table_header.ratio"),
-      field: "ratio",
+      field: "rate",
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_ratio_amount",
+      subTotalColumn: "rate",
+      totalColumn: "rate",
       appendStringI18nKey: "%"
     },
     {
-      name: "commission_amount",
+      name: "amount",
       label: t("table_header.commission_amount"),
-      field: "commission_amount",
+      field: "amount",
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      totalColumn: "total_commission_amount"
+      subTotalColumn: "amount",
+      totalColumn: "amount"
     },
     {
-      name: "reward_type",
+      name: "dispatch_type",
       label: t("table_header.reward_type"),
-      field: "reward_type",
+      field: "dispatch_type",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: false
     },
     {
-      name: "dispatch_date",
+      name: "dispatch_at",
       label: t("table_header.dispatch_date"),
-      field: "dispatch_date",
+      field: "dispatch_at",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: false
     },
 
     {
@@ -209,25 +226,29 @@
       field: "detail",
       sortable: false,
       align: "center"
-    },
-    {
-      name: "member_tag",
-      label: t("table_header.member_tag"),
-      field: "member_tag",
-      sortable: false,
-      align: "center"
     }
+    // {
+    //   name: "member_tag",
+    //   label: t("table_header.member_tag"),
+    //   field: "member_tag",
+    //   sortable: false,
+    //   align: "center"
+    // }
   ])
 
   function onCancel() {
     router.push({ name: "MemberList" })
   }
   function onAction(row: GetMemberCommisionReport) {
-    // window.open("https://i.imgur.com/PEEY4jc.png", "_blank")
+    const { start, end } = route.query
     router.push({
       name: "EditCommisionReportDetail",
       params: {
         id: row.id
+      },
+      query: {
+        start,
+        end
       }
     })
   }

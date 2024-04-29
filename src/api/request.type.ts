@@ -999,20 +999,17 @@ export type GetMemberOperationReportList = BaseRequest & {
 
 export type GetMemberCommisionReport = BaseRequest & {
   id: number
-  settlement_date: number
-  commission_group: number
-  settle_cycle: string
+  commissionGroup: number
   currency: number
-  product_type: number
-  effective_sales_volume: number
-  ratio: number
+  game_type: number
   commission_amount: number
   reward_type: number
-  dispatch_date: number
   status: number
   member_tag: string
-  total_ratio_amount: number
-  total_commission_amount: number
+  start: number
+  end: number
+  rewardType: number
+  lang?: string
 }
 
 export type GetMemberCommisionReportDetail = BaseRequest & {
