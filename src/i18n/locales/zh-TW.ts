@@ -830,7 +830,11 @@ export default {
     "no_distribute_reason": "未派發原因",
     "bank_card_name": "銀行卡名稱",
     "binding_level": "綁定層級",
-    "block_label": "阻擋標籤"
+    "block_label": "阻擋標籤",
+    "game_type": "遊戲類型",
+    "distribution_level": "派發等級",
+    "promotion_calculation_method": "晉級計算方式",
+    "number_of_withdrawals": "每日取款次數"
   },
   "message": {
     "success": "成功",
@@ -1131,7 +1135,12 @@ export default {
     "add_payment_logo_tip": "*圖片尺寸200*80 px 檔案大小10MB以內",
     "send_time": "發送時間",
     "specify_announcement_object": "指定公告對象",
-    "drawing_bank": "出款銀行"
+    "drawing_bank": "出款銀行",
+    "repeat_distribution": "重複派發",
+    "collection_period": "領取期限",
+    "after_distribution": "派發後",
+    "automatically_receive": "自動領取",
+    "gift_money": "禮金"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1337,5 +1346,13 @@ export default {
     "total_betting": "總投注",
     "total_winloss": "盈虧",
     "total_trend": "走勢"
+  },
+  "repeat_distribution_type": {
+    "repeat": "重複",
+    "not_repeating": "不重複"
+  },
+  "level_up_type": {
+    "achieved_in_all_currencies": "全幣別達成",
+    "single_currency_achieved": "單一幣別達成"
   }
 };

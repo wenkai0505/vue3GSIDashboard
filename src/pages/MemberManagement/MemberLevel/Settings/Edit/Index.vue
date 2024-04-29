@@ -81,6 +81,19 @@
             </div>
           </div>
           <div class="col-12 col-sm">
+            <div class="label text-left">{{ $t("table_header.distribution_level") }}</div>
+            <q-select
+              v-model="form.distribution_level"
+              :options="[1, 2, 3, 4, 5, 6]"
+              dense
+              outlined
+              emit-value
+              map-options
+              color="primary"
+              style="max-width: 31.25rem; padding-top: 0.625rem"
+            />
+          </div>
+          <div class="col-12 col-sm">
             <div class="label text-left">{{ $t("table_header.remark") }}</div>
             <q-input
               v-model="form.remark"
@@ -104,6 +117,10 @@
           <!-- 晉級設置 -->
           <div class="col-12 col-md-6 q-mb-md">
             <div class="text-bold q-mb-md text-left">{{ $t("common.promotion_settings") }}</div>
+            <div class="row items-center">
+              <div class="text-bold q-mb-md text-left">{{ $t("table_header.promotion_calculation_method") }}</div>
+              <q-option-group v-model="form.level_up_tags" :options="levelUpTags" color="primary" class="row q-mb-md" />
+            </div>
             <q-markup-table square separator="none">
               <thead thead class="bg-success">
                 <tr>
@@ -189,6 +206,27 @@
           <!-- 取款設置 -->
           <div class="col-12 col-md-6 q-mb-md">
             <div class="text-bold q-mb-md text-left">{{ $t("table_header.withdrawal_settings") }}</div>
+            <div class="row items-center">
+              <div class="text-bold q-mb-md text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
+              <div class="col">
+                <q-input
+                  v-model.number="form.ratio"
+                  outlined
+                  dense
+                  hide-bottom-space
+                  style="max-width: 10rem"
+                  class="text-center q-mb-md"
+                >
+                  <template #before>
+                    <q-btn round dense flat icon="remove" @click="addRatio(-1)" />
+                  </template>
+
+                  <template #after>
+                    <q-btn round dense flat icon="add" @click="addRatio(1)" />
+                  </template>
+                </q-input>
+              </div>
+            </div>
             <q-markup-table square separator="none">
               <thead class="bg-success">
                 <tr>
@@ -198,7 +236,6 @@
                 <tr>
                   <th>{{ $t("table_header.withdraw_limit_amount_by_single") }}</th>
                   <th>{{ $t("table_header.withdraw_single_day_limit") }}</th>
-                  <th>{{ $t("table_header.withdraw_count") }}</th>
                 </tr>
               </thead>
 
@@ -242,20 +279,6 @@
                   <td key="single_day_limit">
                     <q-number
                       v-model="form.total_withdraw_limit[item.value]"
-                      :options="generalOptions"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      :placeholder="$t('common.please_enter_content')"
-                    />
-                  </td>
-
-                  <!-- 取款次數 -->
-                  <td key="withdraw_num">
-                    <q-number
-                      v-model="form.withdraw_count[item.value]"
                       :options="generalOptions"
                       outlined
                       dense
@@ -366,7 +389,7 @@
   import { useForm } from "@/hook/useForm"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import SubPage from "layouts/SubPage/Index.vue"
-  import { CURRENCY_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, LANGUAGE_TYPE, LEVEL_UP_TYPE } from "@/utils/constants"
   import { getMemberLevelDetail, updateMemberLevelSettings } from "@/api/memberLevel"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import type * as Request from "@/api/request.type"
@@ -426,6 +449,9 @@
       "zh-cn": "",
       "zh-tw": ""
     },
+    ratio: 0,
+    level_up_tags: 0,
+    distribution_level: 0,
     promotion_valid_bet: {},
     promotion_deposit: {},
     promotion_bonus: {},
@@ -437,6 +463,9 @@
     withdraw_method: {}
   })
 
+  function addRatio(num: number) {
+    form.ratio += num
+  }
   // const bankList = computed(() => [
   //   {
   //     label: "銀行1",
@@ -565,6 +594,14 @@
   function updateImgUrl(value: string) {
     form.img = value
   }
+  const levelUpTags = computed(() =>
+    Object.values(LEVEL_UP_TYPE.Enums)
+      .filter((v) => !isNaN(Number(v)))
+      .map((item) => ({
+        label: t(LEVEL_UP_TYPE.I18nKeys[item as keyof typeof LEVEL_UP_TYPE.I18nKeys]),
+        value: item
+      }))
+  )
 
   const canSendApi = (): boolean => {
     if (!form.img) {

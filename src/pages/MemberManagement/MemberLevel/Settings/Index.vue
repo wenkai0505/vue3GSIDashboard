@@ -76,7 +76,7 @@
                 </template>
 
                 <!-- 月結算 -->
-                <template v-slot:label-2="opt">
+                <!-- <template v-slot:label-2="opt">
                   <div class="row items-center text-left" style="min-width: 15rem">
                     <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
                     <div class="col row items-center q-ml-xl">
@@ -94,10 +94,10 @@
                       {{ $t("common.day") }}
                     </div>
                   </div>
-                </template>
+                </template> -->
 
                 <!-- 季結算 -->
-                <template v-slot:label-3="opt">
+                <!-- <template v-slot:label-3="opt">
                   <div class="row items-center text-left" style="min-width: 15rem">
                     <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
                     <div class="col row items-center q-ml-xl">
@@ -115,10 +115,10 @@
                       {{ $t("common.day") }}
                     </div>
                   </div>
-                </template>
+                </template> -->
 
                 <!-- 半年結算 -->
-                <template v-slot:label-4="opt">
+                <!-- <template v-slot:label-4="opt">
                   <div class="row items-center text-left" style="min-width: 15rem">
                     <div class="text-weight-bold">{{ opt.label }}</div>
                     <div class="col row items-center q-ml-xl">
@@ -136,22 +136,8 @@
                       {{ $t("common.day") }}
                     </div>
                   </div>
-                </template>
+                </template> -->
               </q-option-group>
-            </div>
-          </div>
-
-          <!-- 派發方式 -->
-          <div class="text-bold row items-baseline q-mb-md">
-            <div class="col-3 col-sm-1">{{ $t("table_header.reward_type") }}</div>
-            <div class="col">
-              <q-option-group
-                v-model="levelSettings.sendType"
-                color="primary"
-                :options="sendTypeList"
-                :disable="!allowEdit"
-                inline
-              />
             </div>
           </div>
 
@@ -277,13 +263,62 @@
             </div>
           </div>
 
-          <!-- 保級時間 -->
+          <!-- 派發方式 -->
           <div class="text-bold row items-baseline q-mb-md">
-            <div class="col-3 col-sm-1">{{ $t("common.protect_level_time") }}</div>
+            <div class="col-3 col-sm-1">{{ $t("table_header.reward_type") }}</div>
             <div class="col">
+              <q-option-group
+                v-model="levelSettings.sendType"
+                color="primary"
+                :options="sendTypeList"
+                :disable="!allowEdit"
+                inline
+              />
+            </div>
+          </div>
+
+          <!-- 重複派發 -->
+          <div class="text-bold row items-baseline q-mb-md">
+            <div class="col-3 col-sm-1">{{ $t("edit_form.repeat_distribution") }}</div>
+            <div class="col">
+              <q-option-group
+                v-model="levelSettings.repeatDistributionType"
+                color="primary"
+                :options="repeatDistributionTypeList"
+                :disable="!allowEdit"
+                inline
+              />
+            </div>
+          </div>
+
+          <!-- 領取期限 -->
+          <div class="text-bold row items-center q-mb-md">
+            <div class="col-sm-1">{{ $t("edit_form.collection_period") }}</div>
+            <div class="row items-center">
+              {{ $t("edit_form.after_distribution") }}
+              <q-input
+                v-model.number="levelSettings.period"
+                outlined
+                dense
+                hide-bottom-space
+                :disable="!allowEdit"
+                style="max-width: 10rem"
+                class="text-center"
+              >
+                <template #before>
+                  <q-btn round dense flat icon="remove" :disable="!allowEdit" @click="addPeriod(-0.01)" />
+                </template>
+
+                <template #after>
+                  <q-btn round dense flat icon="add" :disable="!allowEdit" @click="addPeriod(0.01)" />
+                </template>
+              </q-input>
+              <span>{{ $t("edit_form.day") }}，{{ $t("edit_form.automatically_receive") }}</span>
+            </div>
+            <div class="q-px-md">
               <q-select
-                v-model="levelSettings.protectLevel"
-                :options="protectLevelList"
+                v-model="levelSettings.periodCurrency"
+                :options="currencyTags"
                 dense
                 outlined
                 emit-value
@@ -293,6 +328,7 @@
                 style="max-width: 10rem"
               />
             </div>
+            <span>{{ $t("edit_form.gift_money") }}</span>
           </div>
 
           <!-- 稽核倍率 -->
@@ -476,7 +512,18 @@
       </q-form>
     </q-card>
 
-    <div class="row q-mb-md justify-start">
+    <div class="row q-mb-md justify-between">
+      <q-select
+        v-model="levelSettings.currentCurrency"
+        :options="currencyTags"
+        dense
+        outlined
+        emit-value
+        map-options
+        color="primary"
+        style="max-width: 10rem"
+        @update:modelValue="onCurrentCurrencyList"
+      />
       <q-btn outline color="main-color" @click="onAdd">
         {{ $t("btn.add_level") }}
         <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
@@ -493,6 +540,7 @@
     >
       <template #header="props">
         <q-tr :props="props">
+          <q-th rowspan="2">{{ $t("table_header.distribution_level") }}</q-th>
           <q-th rowspan="2">{{ $t("table_header.level_name") }}</q-th>
           <q-th colspan="2">{{ $t("table_header.level_up_condition") }}</q-th>
           <q-th colspan="2">{{ $t("table_header.level_up_offer") }}</q-th>
@@ -511,6 +559,8 @@
       </template>
       <template #body="props">
         <q-tr :props="props">
+          <!-- 派發等級 -->
+          <q-td>{{ getDynamicLangValue(props.row.level) }}</q-td>
           <!-- 層級名稱 -->
           <q-td>{{ getDynamicLangValue(props.row.lang) }}</q-td>
 
@@ -584,10 +634,12 @@
     LEVEL_UP_CONDITION_SINCE,
     PROTECT_LEVEL,
     BLOCK_TAG,
-    LANGUAGE_TYPE
+    LANGUAGE_TYPE,
+    REPEAT_DISTRIBUTION_TYPE
   } from "@/utils/constants"
   import { getMemberLevelSettings, getMemberLevelDetail, deleteMemberLevelSettings } from "@/api/memberLevel"
   import type * as Response from "@/api/response.type"
+  import { getCurrencyList } from "@/api/common"
 
   const { t } = useI18n()
   const { moneyFormat, genTimeFormat, roundTo } = useCommon()
@@ -602,6 +654,7 @@
   const levelSettings = reactive({
     settlementCycle: SETTLEMENT_CYCLE.Enums.Daily,
     sendType: SEND_TYPE.Enums.Auto,
+    repeatDistributionType: REPEAT_DISTRIBUTION_TYPE.Enums.repeat,
     levelUpCondition: {
       validBetting: {
         status: true,
@@ -617,6 +670,8 @@
     skip: true,
     protectLevel: PROTECT_LEVEL.Enums.Never,
     ratio: 0,
+    period: 0,
+    periodCurrency: 0,
     blockSendTags: {
       withdraw: {
         status: true,
@@ -644,8 +699,39 @@
         status: true,
         list: [BLOCK_TAG.Enums.Deposit]
       }
-    }
+    },
+    currentCurrency: 0
   })
+
+  interface newItemType {
+    label?: string
+    value?: number
+  }
+
+  const currencyList = reactive<newItemType[]>([])
+
+  const getCurrency = async () => {
+    const { data } = await getCurrencyList()
+
+    if (!data || !Object.keys(data).length) {
+      currencyList.length = 0
+      return
+    }
+    for (const [currency, value] of Object.entries(data)) {
+      const newItem = {
+        label: currency,
+        value: value
+      } as newItemType
+      currencyList.push(newItem)
+    }
+  }
+  const currencyTags = computed(() =>
+    currencyList.map((e) => {
+      const label = e.label
+      const value = e.value
+      return { label, value }
+    })
+  )
 
   const settlementCycleList = computed(() =>
     Object.values(SETTLEMENT_CYCLE.Enums)
@@ -654,6 +740,7 @@
         label: t(SETTLEMENT_CYCLE.I18nKeys[item as keyof typeof SETTLEMENT_CYCLE.I18nKeys]),
         value: item
       }))
+      .slice(0, 3)
   )
 
   const sendTypeList = computed(() =>
@@ -661,6 +748,15 @@
       .filter((v) => !isNaN(Number(v)))
       .map((item) => ({
         label: t(SEND_TYPE.I18nKeys[item as keyof typeof SEND_TYPE.I18nKeys]),
+        value: item
+      }))
+  )
+
+  const repeatDistributionTypeList = computed(() =>
+    Object.values(REPEAT_DISTRIBUTION_TYPE.Enums)
+      .filter((v) => !isNaN(Number(v)))
+      .map((item) => ({
+        label: t(REPEAT_DISTRIBUTION_TYPE.I18nKeys[item as keyof typeof REPEAT_DISTRIBUTION_TYPE.I18nKeys]),
         value: item
       }))
   )
@@ -716,6 +812,10 @@
     levelSettings.ratio = roundTo((levelSettings.ratio += num), 2)
   }
 
+  function addPeriod(num: number) {
+    levelSettings.period = roundTo((levelSettings.period += num), 2)
+  }
+
   let cacheLevelSettings: Partial<typeof levelSettings> = {}
   function onSettings() {
     cacheLevelSettings = clone(levelSettings)
@@ -730,7 +830,7 @@
   }
 
   const loading = ref(false)
-  function onSave() {
+  async function onSave() {
     loading.value = true
     setTimeout(() => {
       loading.value = false
@@ -745,6 +845,10 @@
       allowEdit.value = false
     }, 1000)
   }
+  async function onCurrentCurrencyList() {
+    console.log(levelSettings.currentCurrency, "num,")
+    await search()
+  }
 
   watchEffect(() => {
     if (!levelSettings.ratio || isNaN(levelSettings.ratio) || levelSettings.ratio < 0) {
@@ -754,6 +858,8 @@
 
   onMounted(async () => {
     console.log("on settings")
+    getCurrency()
+
     await search()
 
     cycleSettings.week = dropdownData.weeks[0].value

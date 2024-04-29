@@ -830,7 +830,11 @@ export default {
     "no_distribute_reason": "未派发原因",
     "bank_card_name": "银行卡名称",
     "binding_level": "绑定层级",
-    "block_label": "阻挡标签"
+    "block_label": "阻挡标签",
+    "game_type": "游戏类型",
+    "distribution_level": "派发等级",
+    "promotion_calculation_method": "晋级计算方式",
+    "number_of_withdrawals": "每日取款次数"
   },
   "message": {
     "success": "成功",
@@ -1131,7 +1135,12 @@ export default {
     "add_payment_logo_tip": "*图片尺寸200*80 px 档案大小10MB以内",
     "send_time": "发送时间",
     "specify_announcement_object": "指定公告对象",
-    "drawing_bank": "出款银行"
+    "drawing_bank": "出款银行",
+    "repeat_distribution": "重复派发",
+    "collection_period": "领取期限",
+    "after_distribution": "派发后",
+    "automatically_receive": "自动领取",
+    "gift_money": "礼金"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1337,5 +1346,13 @@ export default {
     "total_betting": "总投注",
     "total_winloss": "盈亏",
     "total_trend": "走势"
+  },
+  "repeat_distribution_type": {
+    "repeat": "重复",
+    "not_repeating": "不重复"
+  },
+  "level_up_type": {
+    "achieved_in_all_currencies": "全币别达成",
+    "single_currency_achieved": "单一币别达成"
   }
 };

@@ -830,7 +830,11 @@ export default {
     "no_distribute_reason": "Reason for not being distributed",
     "bank_card_name": "Bank card name",
     "binding_level": "Binding level",
-    "block_label": "block label"
+    "block_label": "block label",
+    "game_type": "game type",
+    "distribution_level": "Distribution level",
+    "promotion_calculation_method": "Promotion calculation method",
+    "number_of_withdrawals": "Number of withdrawals per day"
   },
   "message": {
     "success": "Success",
@@ -1131,7 +1135,12 @@ export default {
     "add_payment_logo_tip": "*Picture size 200*80 px file size within 10MB",
     "send_time": "Send Time",
     "specify_announcement_object": "Specify Announcement Object",
-    "drawing_bank": "Drawing Bank"
+    "drawing_bank": "Drawing Bank",
+    "repeat_distribution": "Repeat distribution",
+    "collection_period": "Collection period",
+    "after_distribution": "After distribution",
+    "automatically_receive": "Automatically receive",
+    "gift_money": "gift money"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -1337,5 +1346,13 @@ export default {
     "total_betting": "total bet",
     "total_winloss": "Profit and loss",
     "total_trend": "trend"
+  },
+  "repeat_distribution_type": {
+    "repeat": "repeat",
+    "not_repeating": "Not repeating"
+  },
+  "level_up_type": {
+    "achieved_in_all_currencies": "Achieved in all currencies",
+    "single_currency_achieved": "Single currency achieved"
   }
 };
