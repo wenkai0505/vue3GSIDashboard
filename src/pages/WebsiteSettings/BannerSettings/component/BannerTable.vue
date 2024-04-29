@@ -238,14 +238,14 @@
       default: 1
     },
     gameCode: {
-      type: String,
+      type: Number,
       required: true,
-      default: ""
+      default: 0
     },
     productCode: {
-      type: String,
+      type: Number,
       required: true,
-      default: ""
+      default: 0
     }
   })
   const { position, gameCode, productCode } = toRefs(props)
@@ -290,7 +290,7 @@
       getBannerList()
     }
   }
-  function sortByEdit(data: any) {
+  /*function sortByEdit(data: any) {
     let A: BannerSetting[] = []
     let B: BannerSetting[] = []
 
@@ -323,7 +323,7 @@
     })
 
     return result
-  }
+  }*/
   function updateSortsAndGenerateOutput(data: any[]): { ids: number[]; sorts: number[] } {
     // 创建一个 set，用于存储唯一的 id
     const idsSet = new Set<number>()
@@ -413,7 +413,7 @@
   const bannerImg = computed(() => {
     let imgUrl = ""
     switch (route.name) {
-      case "PCHome":
+      case "Home":
         imgUrl = bannerHomeDesktop()
         break
       case "MobileHome":
@@ -588,6 +588,17 @@
           }
         })
 
+        //API無提供 遊戲大廳跟產品大廳的分類參數
+        if (gameCode.value !== 0 && productCode.value !== 0) {
+          //遊戲大廳
+          cloneTableData.value = cloneTableData.value.filter(
+            (item) => item.game_type === gameCode.value && item.product_code === productCode.value
+          )
+        } else if (gameCode.value !== 0 && productCode.value === 0) {
+          //產品大廳
+          cloneTableData.value = cloneTableData.value.filter((item) => item.game_type === gameCode.value)
+        }
+
         cloneTableData.value.forEach((item) => {
           tableData.value.push(item)
           const copiedItem = { ...item }
@@ -664,6 +675,8 @@
         position: "top",
         timeout: 1000
       })
+      tableData.value.length = 0
+      cloneTableData.value.length = 0
       getBannerList()
       onCancel()
     }

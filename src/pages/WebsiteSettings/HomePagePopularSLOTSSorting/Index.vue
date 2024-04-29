@@ -195,7 +195,7 @@
   const bannerImg = computed(() => {
     let imgUrl = ""
     switch (route.name) {
-      case "PCHome":
+      case "Home":
         imgUrl = bannerHomeDesktop()
         break
       case "MobileHome":

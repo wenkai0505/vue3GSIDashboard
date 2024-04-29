@@ -42,8 +42,8 @@
   const tabs = reactive({
     list: [
       {
-        routerName: "PCHome",
-        i18nKey: "menu.pc_home"
+        routerName: "Home",
+        i18nKey: "menu.home"
       },
       /* {
         routerName: "MobileHome",
@@ -62,7 +62,7 @@
   })
 
   onMounted(() => {
-    if (route.name === "PCHome") {
+    if (route.name === "Home") {
       router
         .push({
           name: tabs.list[0].routerName

@@ -414,6 +414,7 @@ export type GetUserActionLog = BaseRequest & {
 export type GetProductGameType = {
   game_type?: number
   currency?: number
+  only_actived?: boolean
 }
 
 export type GetGameNameDropdown = {

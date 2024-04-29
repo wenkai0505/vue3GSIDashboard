@@ -14,9 +14,9 @@
           <q-route-tab
             v-for="(tab, key) in tabs.list"
             :key="key"
-            :to="{ name: routeName, params: { gameType: tab.gamtType } }"
-            :label="$t(`common.${tab.i18nKey}` || 'common.unknow')"
-            :name="tab.gamtType"
+            :to="{ name: routeName, params: { gameType: tab.gameType } }"
+            :label="tab.i18nKey"
+            :name="tab.gameType"
             content-class="q-py-xs tabLabel"
             class="tabItem q-mx-xs"
             :ripple="false"
@@ -35,67 +35,46 @@
   import { ref, onMounted, reactive } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import BannerTable from "./component/BannerTable.vue"
+  import { useQueryStore } from "@/stores/queryStore"
+  import * as CONSTANTS from "@/utils/constants"
+  import { useI18n } from "vue-i18n"
+
+  const store = useQueryStore()
+  const { t } = useI18n()
 
   const splitterModel = ref(100)
-  const gameCode = ref("")
+
+  const gameCode = ref(0)
   const loading = ref(false)
   const route = useRoute()
   const router = useRouter()
 
   const routeName = "ProductLobby"
   const tabs = reactive({
-    list: [
-      {
-        gamtType: "slot",
-        i18nKey: "slot"
-      },
-      {
-        gamtType: "casino",
-        i18nKey: "casino"
-      },
-      {
-        gamtType: "poker",
-        i18nKey: "poker"
-      },
-      {
-        gamtType: "fishing",
-        i18nKey: "fishing"
-      },
-      {
-        gamtType: "esport",
-        i18nKey: "esport"
-      },
-      {
-        gamtType: "sport_book",
-        i18nKey: "sport_book"
-      },
-      {
-        gamtType: "cock_fight",
-        i18nKey: "cock_fight"
-      },
-      {
-        gamtType: "lottery",
-        i18nKey: "lottery"
-      }
-    ],
+    list: [] as { gameType: string; i18nKey: string | number }[],
     selector: ""
   })
 
-  onMounted(() => {
+  onMounted(async () => {
+    await store.getGameTypeList()
+
+    tabs.list = store.gameTypeList.map((item) => ({
+      gameType: item.label,
+      i18nKey: t((CONSTANTS.GAME_TYPE.I18nKeys as any)[item.value] || "common.unknow")
+    }))
+
     const { gameType } = route.params
-    if (Array.isArray(gameType)) {
-      gameCode.value = gameType[0]
-    } else {
-      gameCode.value = gameType
-    }
+    const filteredItem = store.gameTypeList.filter((item) => item.label === gameType)[0]
+    gameCode.value = filteredItem ? Number(filteredItem.value) : 0
+
     if (route.name === routeName && !gameType) {
       router
         .push({
           name: routeName,
-          params: { gameType: "slot" }
+          params: { gameType: tabs.list[0].gameType }
         })
         .then(() => {
-          tabs.selector = "slot"
+          tabs.selector = tabs.list[0].gameType
         })
     }
     loading.value = true
