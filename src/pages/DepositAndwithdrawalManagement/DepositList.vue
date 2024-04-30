@@ -358,10 +358,10 @@
     useDateType: true
   })
   //正式
-  //let { search, tableData, totalSize } = useSearch(getDepositList)
+  let { search, tableData, totalSize } = useSearch(getDepositList)
 
   //假資料
-  let { search, tableData, totalSize } = useSearch(getDepositListFake)
+  //let { search, tableData, totalSize } = useSearch(getDepositListFake)
 
   const { genTimeFormat, moneyFormat, copyToClipboard } = useCommon()
 
