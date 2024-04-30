@@ -328,7 +328,6 @@
   import type { DepositAndWithdrawalItem } from "@/api/response.type"
   import DialogComp from "@/components/dialogs/index.vue"
   import {
-    getWithdrawsitListFake,
     getWithdrawsList,
     getWithdrawDetail,
     getRemarkList,
@@ -360,9 +359,6 @@
 
   //正式
   let { search, tableData, totalSize } = useSearch(getWithdrawsList)
-
-  //假資料
-  //let { search, tableData, totalSize } = useSearch(getWithdrawsitListFake)
 
   const { genTimeFormat, moneyFormat, copyToClipboard } = useCommon()
 

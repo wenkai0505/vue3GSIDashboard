@@ -325,7 +325,6 @@
   import { useDialog } from "@/hook/useDialog"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import {
-    getDepositListFake,
     getDepositList,
     getDepositDetail,
     getRemarkList,
@@ -359,9 +358,6 @@
   })
   //正式
   let { search, tableData, totalSize } = useSearch(getDepositList)
-
-  //假資料
-  //let { search, tableData, totalSize } = useSearch(getDepositListFake)
 
   const { genTimeFormat, moneyFormat, copyToClipboard } = useCommon()
 
