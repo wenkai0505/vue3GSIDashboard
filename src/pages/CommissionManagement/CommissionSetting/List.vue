@@ -20,7 +20,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="name" :props="props">
-                {{ props.row.name }}
+                {{ props.row.name?.[locale.toLocaleLowerCase()] }}
               </q-td>
               <q-td key="period_type" :props="props">
                 {{ props.row.period_type }}
@@ -34,7 +34,7 @@
                 {{ $t(REWARD_TYPE.I18nKeys[props.row.reward_type] || "common.unknow") }}
               </q-td>
               <q-td key="level_names" :props="props">
-                {{ props.row.level_names }}
+                {{ handleLevelNames(props.row.level_names) }}
               </q-td>
               <q-td key="member_count" :props="props">
                 {{ props.row.member_count }}
@@ -80,12 +80,10 @@
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getCommssionSettingList, deleteCommssionSetting } from "@/api/commissionManagement"
-  import { useLanguageStore } from "@/stores/languageStore"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const $q = useQuasar()
-  const languageStore = useLanguageStore()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -100,10 +98,8 @@
   const { genTimeFormat, moneyFormat } = useCommon()
 
   async function onSubmit(queryForm: any) {
-    queryForm.lang = selectedLanguage.value
     await search(queryForm)
   }
-  const selectedLanguage = ref(languageStore.currentLanguage)
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "name",
@@ -235,6 +231,23 @@
 
     closeDeleteLoading()
     closeDeleteDialog()
+  }
+  const handleLevelNames = (names: { [key: string]: string } | undefined) => {
+    let result: string[] = []
+    if (names) {
+      if (typeof names === "object") {
+        Object.values(names).forEach((level: any) => {
+          if (level?.[locale.value.toLocaleLowerCase()]) {
+            result.push(level?.[locale.value.toLocaleLowerCase()])
+          } else {
+            result.push("")
+          }
+        })
+      } else {
+        result = []
+      }
+    }
+    return result.join("")
   }
 </script>
 
