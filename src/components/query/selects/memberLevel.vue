@@ -1,7 +1,7 @@
 <template>
   <!-- 會員層級 -->
   <querySelect
-    v-if="dropdownData.list.length"
+    v-if="store.memberLevel.length"
     v-bind="attrs"
     v-model="model"
     :name="name"
@@ -10,7 +10,7 @@
     standout="bg-white text-black"
     rounded
     :label="$t('query_params.member_level')"
-    :list="dropdownData.list"
+    :list="store.memberLevel"
   />
 </template>
 
@@ -19,6 +19,7 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { MEMBER_LEVEL } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
+  import { useQueryStore } from "@/stores/queryStore"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -28,6 +29,8 @@
       default: () => ""
     }
   })
+
+  const store = useQueryStore()
 
   const attrs = useAttrs()
 
@@ -43,13 +46,7 @@
   })
 
   const { numberEnumToArray } = useCommon()
-
-  onMounted(() => {
-    numberEnumToArray(MEMBER_LEVEL.Enums).forEach((item) => {
-      dropdownData.list.push({
-        label: MEMBER_LEVEL.I18nKeys[item as keyof typeof MEMBER_LEVEL.I18nKeys] || "common.unknow",
-        value: item as number
-      })
-    })
+  onMounted(async () => {
+    await store.getMemberLevel()
   })
 </script>
