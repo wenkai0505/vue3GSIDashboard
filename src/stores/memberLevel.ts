@@ -30,7 +30,22 @@ export const useMemberLevelStore = defineStore("memberLevelStore", {
         total_withdraw_limit: {},
         withdraw_count: {},
         deposit_method: {},
-        withdraw_method: {}
+        withdraw_method: {},
+        // 預寫 等後端api
+        // 派發等級
+        distribution_level: 0,
+        // 晉級計算方式
+        level_up_tags: 0,
+        // 每日取款次數
+        ratio: 0,
+        // 存款方式設置
+        depositBankList: [],
+        depositElectronWalletList: [],
+        depositThirdPayList: [],
+        // 出款方式設置
+        withdrawBankList: [],
+        withdrawElectronWalletList: [],
+        withdrawThirdPayList: []
       }
     },
     async initCurrencyValue() {

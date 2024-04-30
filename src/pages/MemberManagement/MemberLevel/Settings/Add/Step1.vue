@@ -67,6 +67,21 @@
       </div>
       <div class="row q-col-gutter-md">
         <div class="col-12 col-sm">
+          <div class="label text-left">{{ $t("table_header.distribution_level") }}</div>
+          <q-select
+            v-model="form.distribution_level"
+            :options="levelList"
+            dense
+            outlined
+            emit-value
+            map-options
+            color="primary"
+            style="max-width: 31.25rem; padding-top: 0.625rem"
+          />
+        </div>
+      </div>
+      <div class="row q-col-gutter-md">
+        <div class="col-12 col-sm">
           <div class="label text-left">{{ $t("table_header.remark") }}</div>
           <q-input
             v-model="form.remark"
@@ -95,13 +110,15 @@
   import { storeToRefs } from "pinia"
   import { useMemberLevelStore } from "@/stores/memberLevel"
   import { useStepper } from "@/hook/useStepper"
-  import { LANGUAGE_TYPE } from "@/utils/constants"
+  import { useCommon } from "@/hook/useCommon"
+  import { LANGUAGE_TYPE, MEMBER_LEVEL } from "@/utils/constants"
   import { useImage } from "@/hook/useImage"
   import type * as Request from "@/api/request.type"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
 
   const $q = useQuasar()
   const { t } = useI18n()
+  const { enumToArray } = useCommon()
   const memberLevelStore = useMemberLevelStore()
   const { addAvatarDefault } = useImage()
   const { nextPrevStep } = useStepper()
@@ -131,6 +148,14 @@
     form.value.img = value
   }
 
+  const levelList = computed(() =>
+    enumToArray(MEMBER_LEVEL.Enums).map((item) => ({
+      label: MEMBER_LEVEL.I18nKeys[MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]]
+        ? t(MEMBER_LEVEL.I18nKeys[MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]])
+        : t("common.unknow"),
+      value: MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]
+    }))
+  )
   function checkLangValidity(lang: Request.MemberLevelLangTitle): boolean {
     for (let key in lang) {
       const langKey = key as LANGUAGE_TYPE.Enums
