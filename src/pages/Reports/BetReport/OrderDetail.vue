@@ -40,11 +40,11 @@
                   )
                 }}
               </q-td>
-              <q-td key="provider_product_id" :props="props">
-                {{ props.row.provider_product_id }}
+              <q-td key="product_title" :props="props">
+                {{ props.row.product_title }}
               </q-td>
-              <q-td key="product_line_id" :props="props">
-                {{ props.row.product_line_id }}
+              <q-td key="game_title" :props="props">
+                {{ props.row.game_title }}
               </q-td>
               <q-td key="bet_amount" :props="props">
                 {{ props.row.bet_amount }}
@@ -113,12 +113,12 @@
   })
 
   const currencyId = computed(() => parseInt(route.params.currencyId as string))
-  const productId = computed(() => parseInt(route.params.productId as string))
+  const productCode = computed(() => parseInt(route.params.productCode as string))
   const memberId = computed(() => parseInt(route.params.memberId as string))
 
   async function onSubmit(queryForm: Request.GetMemberBetReportDetail) {
     queryForm.currency = currencyId.value
-    queryForm.product = productId.value
+    queryForm.product_code = productCode.value
     queryForm.member_id = memberId.value
 
     await search(queryForm)
@@ -168,17 +168,17 @@
       useSubTotalColumn: false
     },
     {
-      name: "provider_product_id",
+      name: "product_title",
       label: t("table_header.product"),
-      field: "provider_product_id",
+      field: "product_title",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
     },
     {
-      name: "product_line_id",
+      name: "game_title",
       label: t("table_header.game"),
-      field: "product_line_id",
+      field: "game_title",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
@@ -236,7 +236,7 @@
       name: "BetReportMemberDetail",
       params: {
         currencyId: currencyId.value,
-        productId: productId.value
+        productCode: productCode.value
       },
       query: {
         start,

@@ -22,9 +22,9 @@
         >
           <template #body="props">
             <q-tr v-if="tableData.length">
-              <q-td key="product_id" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
+              <q-td key="product_code" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
                 {{ props.row.product_title }}
-                ({{ props.row.product_id }})
+                ({{ props.row.product_code }})
               </q-td>
               <q-td key="player_count" :props="props">
                 {{ moneyFormat(props.row.player_count, 2) }}
@@ -109,9 +109,9 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "product_id",
+      name: "product_code",
       label: t("table_header.product"),
-      field: "product_id",
+      field: "product_code",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
@@ -196,7 +196,7 @@
       name: "BetReportMemberDetail",
       params: {
         currencyId: currencyId.value,
-        productId: row.product_id
+        productCode: row.product_code
       },
       query: {
         start,
