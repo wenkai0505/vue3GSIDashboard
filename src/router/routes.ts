@@ -739,17 +739,17 @@ export const routes: RouteRecordRaw[] = [
             path: "/WebsiteSettings/BannerSettings",
             name: "BannerSettings",
             component: () => import("pages/WebsiteSettings/BannerSettings/Index.vue"),
-            redirect: "/WebsiteSettings/BannerSettings/PCHome",
+            redirect: "/WebsiteSettings/BannerSettings/Home",
             meta: {
               breadcrumb: [
-                { name: "banner設定", i18nKey: "menu.banner_settings", link: "/WebsiteSettings/BannerSettings/PCHome" }
+                { name: "banner設定", i18nKey: "menu.banner_settings", link: "/WebsiteSettings/BannerSettings/Home" }
               ],
               menuShow: ["agent"]
             },
             children: [
               {
-                path: "PCHome",
-                name: "PCHome",
+                path: "Home",
+                name: "Home",
                 component: () => import("pages/WebsiteSettings/BannerSettings/PcHome.vue"),
                 meta: {}
               },

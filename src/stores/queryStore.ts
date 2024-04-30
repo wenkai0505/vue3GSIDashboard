@@ -1,7 +1,7 @@
 import * as Constants from "@/utils/constants"
 import { defineStore } from "pinia"
 import type * as Response from "@/api/response.type"
-import { getProductDropdown } from "@/api/product"
+import { getProductDropdown, getProductGameType } from "@/api/product"
 import { getCurrencyList } from "@/api/common"
 
 /**
@@ -47,7 +47,7 @@ export const useQueryStore = defineStore("queryStore", {
       actionTypeList: [] as Array<{ label: string; value: number }>,
       agentDropdownList: [] as string[],
       productNameList: [] as string[],
-      gameTypeList: [] as string[],
+      gameTypeList: [] as DropdownType[],
       quotaTypeList: [] as Constants.QUOTA_TYPE.Enums[],
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
@@ -159,22 +159,24 @@ export const useQueryStore = defineStore("queryStore", {
         this.agentDropdownList.push(i)
       })
     },
-    getProductNameList() {
-      // 先重置清單
-      this.productNameList.length = 0
+    async getGameTypeList() {
+      if (this.gameTypeList.length) {
+        return
+      }
+      const { data } = await getProductGameType({ only_actived: true })
+      if (!data || !data.length) {
+        this.gameTypeList.length = 0
+        return
+      }
+      const sortedData = data.sort((a, b) => a.id - b.id)
 
-      // 之後改成撈api取得幣別清單
-      ;["slot", "casino", "sport", "porker"].forEach((i) => {
-        this.productNameList.push(i)
-      })
-    },
-    getGameTypeList() {
-      // 先重置清單
-      this.gameTypeList.length = 0
-
-      // 之後改成撈api取得幣別清單
-      ;["BBIN", "MG", "PT", "CQ9"].forEach((i) => {
-        this.gameTypeList.push(i)
+      this.gameTypeList = sortedData.map((e) => {
+        const label = e.game_type
+        const value = e.id
+        return {
+          label,
+          value
+        }
       })
     },
     getQuotaTypeList() {

@@ -1,14 +1,14 @@
 <template>
   <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
-    <template #before>
+    <template #before v-if="loading">
       <div v-if="!route.meta.disableTabs" class="q-px-md">
-        <q-tabs v-model="gameTypeTabs.selector" indicator-color="main" class="text-grey game-type-tabs">
-          <q-tab
-            v-for="tab in gameTypeTabs.list"
-            :key="tab.gamtType"
-            :name="tab.gamtType"
-            :label="$t(`common.${tab.i18nKey}` || 'common.unknow')"
-          />
+        <q-tabs
+          v-model="gameTypeTabs.selector"
+          indicator-color="main"
+          class="text-grey game-type-tabs"
+          @click="changeGameType()"
+        >
+          <q-tab v-for="tab in gameTypeTabs.list" :key="tab.gameType" :name="tab.gameType" :label="tab.i18nKey" />
         </q-tabs>
         <q-tabs
           v-model="supplierTabs.selector"
@@ -22,9 +22,9 @@
           <q-route-tab
             v-for="(tab, key) in supplierTabs.list"
             :key="key"
-            :to="{ name: routeName, params: { gameType: gameTypeTabs.selector, supplierType: tab.supplierType } }"
-            :label="tab.i18nKey || $t('common.unknow')"
-            :name="tab.supplierType"
+            :to="{ name: routeName, params: { gameType: gameTypeTabs.selector, supplierType: tab.productName } }"
+            :label="tab.productName || $t('common.unknow')"
+            :name="tab.productName"
             content-class="q-py-xs tabLabel"
             class="tabItem q-mx-xs"
             :ripple="false"
@@ -40,126 +40,91 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, onMounted, reactive } from "vue"
+  import { ref, onMounted, reactive, watch } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import BannerTable from "./component/BannerTable.vue"
+  import { useQueryStore } from "@/stores/queryStore"
+  import * as CONSTANTS from "@/utils/constants"
+  import { useI18n } from "vue-i18n"
+  import { getProductDropdown } from "@/api/product"
+
+  const store = useQueryStore()
+  const { t } = useI18n()
 
   const splitterModel = ref(100)
-  const gameCode = ref("")
-  const productCode = ref("")
+  const gameTypes = ref("")
+  const productTypes = ref("")
+  const gameCode = ref(0)
+  const productCode = ref(0)
   const loading = ref(false)
   const route = useRoute()
   const router = useRouter()
 
   const routeName = "GameLobby"
   const gameTypeTabs = reactive({
-    list: [
-      {
-        gamtType: "slot",
-        i18nKey: "slot"
-      },
-      {
-        gamtType: "casino",
-        i18nKey: "casino"
-      },
-      {
-        gamtType: "poker",
-        i18nKey: "poker"
-      },
-      {
-        gamtType: "fishing",
-        i18nKey: "fishing"
-      },
-      {
-        gamtType: "esport",
-        i18nKey: "esport"
-      },
-      {
-        gamtType: "sport_book",
-        i18nKey: "sport_book"
-      },
-      {
-        gamtType: "cock_fight",
-        i18nKey: "cock_fight"
-      },
-      {
-        gamtType: "lottery",
-        i18nKey: "lottery"
-      }
-    ],
+    list: [] as { gameType: string; i18nKey: string | number }[],
     selector: ""
   })
   const supplierTabs = reactive({
-    list: [
-      {
-        supplierType: "wow",
-        i18nKey: "WOW Gaming"
-      },
-      {
-        supplierType: "pg",
-        i18nKey: "PG"
-      },
-      {
-        supplierType: "poker",
-        i18nKey: "Poker"
-      },
-      {
-        supplierType: "bbin",
-        i18nKey: "BBIN"
-      },
-      {
-        supplierType: "pp",
-        i18nKey: "PP"
-      },
-      {
-        supplierType: "ag",
-        i18nKey: "AG"
-      },
-      {
-        supplierType: "pt",
-        i18nKey: "PT"
-      },
-      {
-        supplierType: "mg",
-        i18nKey: "MG"
-      },
-      {
-        supplierType: "cq9",
-        i18nKey: "CQ9"
-      },
-      {
-        supplierType: "ne",
-        i18nKey: "NE"
-      }
-    ],
+    list: [] as { supplierType: string; productName: string; productCode: number }[],
     selector: ""
   })
+  const supplierData = reactive({
+    list: [] as { supplierType: string; productName: string; productCode: number }[]
+  })
 
-  onMounted(() => {
+  onMounted(async () => {
+    await store.getGameTypeList()
+
+    gameTypeTabs.list = store.gameTypeList.map((item) => ({
+      gameType: item.label,
+      i18nKey: t((CONSTANTS.GAME_TYPE.I18nKeys as any)[item.value] || "common.unknow")
+    }))
+    await store.getProductDropdownList()
+
+    const { data } = await getProductDropdown({ only_actived: true })
+    supplierData.list = data.map((item) => ({
+      supplierType: item.game_type,
+      productName: item.product_name,
+      productCode: item.product_code
+    }))
+
     const { gameType, supplierType } = route.params
-    console.log("route.name", route.name)
-    console.log("gameType", gameType)
-    console.log("supplierType", supplierType)
 
     if (Array.isArray(gameType)) {
-      gameCode.value = gameType[0]
+      gameTypes.value = gameType[0]
     } else {
-      gameCode.value = gameType
+      gameTypes.value = gameType
     }
     if (Array.isArray(supplierType)) {
-      productCode.value = supplierType[0]
+      productTypes.value = supplierType[0]
     } else {
-      productCode.value = supplierType
+      productTypes.value = supplierType
     }
+    //分類type跟取得目前選的產品Code
+    if (gameTypes.value !== undefined && productTypes.value !== undefined) {
+      supplierTabs.list = supplierData.list.filter((item) => item.supplierType === gameType)
+      let pData = supplierData.list.filter(
+        (item) => item.productName === productTypes.value && item.supplierType === gameType
+      )
+      productCode.value = pData[0].productCode
+
+      const filteredItem = store.gameTypeList.filter((item) => item.label === gameTypes.value)[0]
+      gameCode.value = filteredItem ? Number(filteredItem.value) : 0
+    }
+    /* console.log(supplierTabs.list)
+    console.log(gameType + ":" + supplierType)*/
+
     if (route.name === routeName && !gameType && !supplierType) {
+      supplierTabs.list = supplierData.list.filter((item) => item.supplierType === gameTypeTabs.list[0].gameType)
       router
         .push({
           name: routeName,
-          params: { gameType: gameTypeTabs.list[0].gamtType, supplierType: supplierTabs.list[0].supplierType }
+          params: { gameType: gameTypeTabs.list[0].gameType, supplierType: supplierTabs.list[0].productName }
         })
         .then(() => {
-          gameTypeTabs.selector = gameTypeTabs.list[0].gamtType
-          supplierTabs.selector = supplierTabs.list[0].supplierType
+          gameTypeTabs.selector = gameTypeTabs.list[0].gameType
+          supplierTabs.selector = supplierTabs.list[0].productName
         })
     } else {
       gameTypeTabs.selector = gameType as string
@@ -167,6 +132,14 @@
     }
     loading.value = true
   })
+
+  const changeGameType = () => {
+    supplierTabs.list = supplierData.list.filter((item) => item.supplierType === gameTypeTabs.selector)
+    router.push({
+      name: routeName,
+      params: { gameType: gameTypeTabs.selector, supplierType: supplierTabs.list[0].productName }
+    })
+  }
 </script>
 
 <style lang="scss" scoped>
