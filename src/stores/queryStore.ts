@@ -3,7 +3,8 @@ import { defineStore } from "pinia"
 import type * as Response from "@/api/response.type"
 import { getProductDropdown, getProductGameType } from "@/api/product"
 import { getCurrencyList } from "@/api/common"
-
+import { getMemberLevelSettings } from "@/api/memberLevel"
+import { useLanguageStore } from "@/stores/languageStore"
 /**
  * 暫時用來產假 enum 資料
  * @param enums
@@ -42,7 +43,7 @@ export const useQueryStore = defineStore("queryStore", {
       depositStatus: [] as Constants.DEPOSIT_STATUS.Enums[],
       withdrawStatus: [] as Constants.WITHDRAW_STATUS.Enums[],
       memberTagType: [] as Constants.MEMBER_TAG_TYPE.Enums[],
-      memberLevel: [] as Constants.MEMBER_LEVEL.Enums[],
+      memberLevel: [] as DropdownType[],
       currencyList: [] as Array<{ label: string; value: number }>,
       actionTypeList: [] as Array<{ label: string; value: number }>,
       agentDropdownList: [] as string[],
@@ -83,15 +84,40 @@ export const useQueryStore = defineStore("queryStore", {
         this.memberTagType.push(i as Constants.MEMBER_TAG_TYPE.Enums)
       })
     },
-    getMemberLevel() {
-      // 先重置清單
-      this.memberLevel.length = 0
+    async getMemberLevel() {
+      if (this.memberLevel.length) {
+        return
+      }
+      const { data } = await getMemberLevelSettings()
+      if (!data || Object.keys(data).length === 0) {
+        this.memberLevel.length = 0
+        return
+      }
 
-      // 之後改成撈api取得會員層級列表
-      genEnumToArray(Constants.MEMBER_LEVEL.Enums).forEach((i) => {
-        this.memberLevel.push(i as Constants.MEMBER_LEVEL.Enums)
+      this.memberLevel = data.map((e) => {
+        const label = this.getDynamicLangValue(e.lang)
+        const value = e.id
+        return {
+          label,
+          value
+        }
       })
     },
+    getDynamicLangValue(data: Response.MemberLevelLangTitle): string {
+      if (!data) return ""
+      const languageStore = useLanguageStore()
+      const nowLang = languageStore.currentLanguageOption.backendKey as Constants.LANGUAGE_TYPE.Enums
+      if (nowLang in data) {
+        return data[nowLang]
+      } else {
+        // 没有 MYR 的值，则取第一个值
+        for (const key in data) {
+          return data[key as Constants.LANGUAGE_TYPE.Enums]
+        }
+      }
+      return ""
+    },
+
     getDepositStatus() {
       // 先重置清單
       this.depositStatus.length = 0

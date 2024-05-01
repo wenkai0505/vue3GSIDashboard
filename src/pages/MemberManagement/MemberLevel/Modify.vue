@@ -104,12 +104,16 @@
       <!-- 當前層級 -->
       <div class="row q-col-gutter-md items-baseline q-mb-md">
         <div class="col-12 col-sm-6">* {{ $t("table_header.current_level") }}</div>
-        <div class="col-12 col-sm-6">
+        <!--<div class="col-12 col-sm-6">
           {{
             dialogData.singleEdit.originLevel
               ? $t(MEMBER_LEVEL.I18nKeys[dialogData.singleEdit.originLevel] || "common.unknow")
               : $t("common.unknow")
           }}
+
+        </div>-->
+        <div class="col-12 col-sm-6">
+          {{ dialogData.singleEdit.originLevel }}
         </div>
       </div>
 
@@ -127,7 +131,7 @@
         <div class="col-12 col-sm-6">
           <q-select
             v-model="dialogData.singleEdit.level"
-            :options="levelList"
+            :options="queryStore.memberLevel"
             dense
             outlined
             emit-value
@@ -162,7 +166,7 @@
         <div v-if="modifyMemberList && modifyMemberList.length" class="col-12 col-sm-6">
           <q-select
             v-model="dialogData.batchEdit.selectedEditMember"
-            :options="modifyMemberList"
+            :options="queryStore.memberLevel"
             dense
             outlined
             emit-value
@@ -174,7 +178,7 @@
       </div>
 
       <!-- 上傳異動名單 -->
-      <div class="row q-col-gutter-md items-baseline">
+      <!--<div class="row q-col-gutter-md items-baseline">
         <div class="col-12 col-sm-6">
           <q-radio
             v-model="dialogData.batchEdit.batchEditType"
@@ -201,7 +205,7 @@
           <q-btn dense class="q-my-xs" color="blue-7" flat label="下載範例檔案" />
           <div class="text-red-13">上傳檔案請使用xlsx檔案</div>
         </div>
-      </div>
+      </div>-->
 
       <!-- 按鈕組 -->
       <div class="row items-center justify-end q-mt-md">
@@ -258,7 +262,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed } from "vue"
+  import { reactive, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar } from "quasar"
 
@@ -270,9 +274,10 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { STATUS, MEMBER_LEVEL } from "@/utils/constants"
 
-  import { getMemberLevelModify } from "@/api/member"
+  import { getMemberLevelModify, updateMemberLevelModify, updateMemberLevelModifyBatch } from "@/api/member"
   import type { GetMemberLevelModify } from "@/api/request.type"
   import type { MemberLevelModifyItem } from "@/api/response.type"
+  import { useQueryStore } from "@/stores/queryStore"
 
   enum BATCH_EDIT_TYPE {
     /** 已選會員異動 */
@@ -284,6 +289,12 @@
 
   const { t } = useI18n()
   const { enumToArray } = useCommon()
+
+  const queryStore = useQueryStore()
+
+  onMounted(async () => {
+    await queryStore.getMemberLevel()
+  })
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -298,8 +309,10 @@
   })
 
   let { search, tableData, totalSize } = useSearch(getMemberLevelModify)
+  let catchQueryForm: GetMemberLevelModify
 
   async function onSubmit(queryForm: GetMemberLevelModify) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -410,7 +423,7 @@
       id: number
       reason: string
       batchEditType: BATCH_EDIT_TYPE
-      selectedEditMember: number
+      selectedEditMember: string | number
       files: any[]
       uploadList: { memberAccount: string; status: boolean; direction: string }[]
     }
@@ -457,27 +470,43 @@
 
     dialogData.batchEdit.reason = ""
     dialogData.batchEdit.files = []
-    dialogData.batchEdit.selectedEditMember = modifyMemberList.value[0].value
+    dialogData.batchEdit.selectedEditMember = queryStore.memberLevel[0].value
     dialogData.batchEdit.batchEditType = BATCH_EDIT_TYPE.Selection
     dialogData.batchEdit.uploadList = []
 
     openBatchEditDialog()
   }
 
-  function handleBatchEdit() {
+  async function handleBatchEdit() {
+    const ids = selection.list.map((item) => item.id)
+
     openBatchEditLoading()
 
-    setTimeout(() => {
-      closeBatchEditLoading()
-      closeBatchEditDialog()
+    const sendData = {
+      member_ids: ids,
+      level_id: dialogData.batchEdit.selectedEditMember,
+      reason: dialogData.batchEdit.reason
+    }
 
+    const res = await updateMemberLevelModifyBatch(sendData)
+    if (res.code === 0) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
         position: "top",
         timeout: 300
       })
-    }, 1000)
+      closeBatchEditDialog()
+      onSubmit(catchQueryForm)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+    closeBatchEditLoading()
   }
 
   const uploadTableColumn = computed<QTableProps["columns"]>(() => [
@@ -561,15 +590,33 @@
     openSingleEditDialog()
   }
 
-  function handleSingleEdit() {
+  async function handleSingleEdit() {
     openSingleEditLoading()
 
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
+    const sendData = {
+      id: dialogData.singleEdit.id,
+      level_id: dialogData.singleEdit.level,
+      reason: dialogData.singleEdit.reason
+    }
+
+    const res = await updateMemberLevelModify(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeSingleEditDialog()
+      onSubmit(catchQueryForm)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
 
     closeSingleEditLoading()
   }

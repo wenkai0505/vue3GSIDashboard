@@ -92,7 +92,7 @@ export type GetMemberLevelModify = BaseRequest & {
   recommender?: string
   memberLevel?: number
   memberTag?: number
-  member_status?: number
+  enable?: number
 }
 
 export type GetMemberLevelHistory = BaseRequest & {
