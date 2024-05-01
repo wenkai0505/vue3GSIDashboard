@@ -63,6 +63,9 @@ export type AddMemberLevel = {
   deposit_method: CurrencyValue
   withdraw_method: CurrencyValue
   remark: string
+  distribution_level: number
+  level_up_tags: number
+  ratio: number
 }
 
 export type updateMemberLevel = AddMemberLevel & {
@@ -1056,6 +1059,15 @@ export type GetCommissionDetailList = BaseRequest & {
   end: number
 }
 
+export type GetCommissionDetailDetail = BaseRequest & {
+  id?: number
+  group_name?: string
+  currency?: string
+  event_id?: number
+  entry_id?: number
+  start: number
+  end: number
+}
 export type postCommssionDistributeAll = BaseRequest & {
   id?: string
   currency_id?: string
@@ -1063,9 +1075,9 @@ export type postCommssionDistributeAll = BaseRequest & {
 }
 
 export type postCommssionMandatoryDistribution = BaseRequest & {
-  id?: string
-  event_id?: string
-  entry_id?: string
+  id?: number
+  event_id?: number
+  entry_id?: number
 }
 
 export type GetCommissionSettingList = BaseRequest & {

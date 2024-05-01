@@ -1,7 +1,7 @@
 <template>
   <SubPage :action-label-i18n-key="'common.detail'" class="q-mt-xl" :custom-back-func="onBackTo" />
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start m-12-t">
           <q-btn outline color="main-color" @click="onDistributeAll">
@@ -97,7 +97,11 @@
     postCommssionDetailDistributeAll,
     postCommssionDetailMandatoryDistribution
   } from "@/api/commissionManagement"
-  import type { postCommssionDistributeAll, postCommssionMandatoryDistribution } from "@/api/request.type"
+  import type {
+    postCommssionDistributeAll,
+    postCommssionMandatoryDistribution,
+    GetCommissionDetailDetail
+  } from "@/api/request.type"
   import type { GetCommissionDetailList } from "@/api/response.type"
   import { REWARD_STATUS } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
@@ -115,8 +119,8 @@
   let { search, tableData, totalSize } = useSearch(getCommssionDetailDetail)
   const { genTimeFormat, moneyFormat } = useCommon()
 
-  async function onSubmit(queryForm) {
-    queryForm.id = route.params.id
+  async function onSubmit(queryForm: GetCommissionDetailDetail) {
+    queryForm.id = Number(route.params.id as string)
     await search(queryForm)
   }
 
@@ -209,7 +213,7 @@
       })
     }
   }
-  async function onMandatoryDistribution(row: GetCommissionDetailList) {
+  async function onMandatoryDistribution(row: GetCommissionDetailDetail) {
     const payload: postCommssionMandatoryDistribution = {
       event_id: row.event_id,
       entry_id: row.id

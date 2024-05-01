@@ -1768,6 +1768,7 @@ export type MemberInfoLevelItem = {
 
 export type commissionDetailListItem = {
   id: number
+  event_id: number
   period: string
   group_id: number
   group_name: string

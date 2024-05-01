@@ -5,6 +5,10 @@
         <!-- 晉級設置 -->
         <div class="col-12 q-mb-md">
           <div class="text-bold q-mb-md text-left">{{ $t("common.promotion_settings") }}</div>
+          <div class="row items-center">
+            <div class="text-bold q-mb-md text-left">{{ $t("table_header.promotion_calculation_method") }}</div>
+            <q-option-group v-model="form.level_up_tags" :options="levelUpTags" color="primary" class="row q-mb-md" />
+          </div>
           <q-markup-table square separator="none">
             <thead class="bg-success">
               <tr>
@@ -92,6 +96,27 @@
         <!-- 取款設置 -->
         <div class="col-12 q-mb-md">
           <div class="text-bold q-mb-md text-left">{{ $t("table_header.withdrawal_settings") }}</div>
+          <div class="row items-center">
+            <div class="text-bold q-mb-md text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
+            <div class="col">
+              <q-input
+                v-model.number="form.ratio"
+                outlined
+                dense
+                hide-bottom-space
+                style="max-width: 10rem"
+                class="text-center q-mb-md"
+              >
+                <template #before>
+                  <q-btn round dense flat icon="remove" @click="addRatio(-1)" />
+                </template>
+
+                <template #after>
+                  <q-btn round dense flat icon="add" @click="addRatio(1)" />
+                </template>
+              </q-input>
+            </div>
+          </div>
           <q-markup-table square separator="none">
             <thead class="bg-success">
               <tr>
@@ -180,21 +205,19 @@
 </template>
 
 <script lang="ts" setup>
+  import { computed } from "vue"
   import { useQuasar } from "quasar"
   import { storeToRefs } from "pinia"
+  import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores/queryStore"
   import { useMemberLevelStore } from "@/stores/memberLevel"
   import { useStepper } from "@/hook/useStepper"
-  import { useForm } from "@/hook/useForm"
-  import { addMemberLevelSettings } from "@/api/memberLevel"
-  import type * as Request from "@/api/request.type"
-
-  const $q = useQuasar()
+  import { LEVEL_UP_TYPE } from "@/utils/constants"
   const { nextPrevStep } = useStepper()
-  const { convertValuesToNumber } = useForm()
   const queryStore = useQueryStore()
   const memberLevelStore = useMemberLevelStore()
   const { memberLevelItem: form } = storeToRefs(memberLevelStore)
+  const { t } = useI18n()
 
   const generalOptions = {
     min: 0,
@@ -202,43 +225,18 @@
     nullValue: "0"
   }
 
+  const levelUpTags = computed(() =>
+    Object.values(LEVEL_UP_TYPE.Enums)
+      .filter((v) => !isNaN(Number(v)))
+      .map((item) => ({
+        label: t(LEVEL_UP_TYPE.I18nKeys[item as keyof typeof LEVEL_UP_TYPE.I18nKeys]),
+        value: item
+      }))
+  )
+  function addRatio(num: number) {
+    form.value.ratio += num
+  }
   async function onSubmit() {
-    // TODO: 先移除存取款方式，所以在step2 call api
-    const withdrawCount = convertValuesToNumber(form.value.withdraw_count)
-    queryStore.currencyList.forEach((currency) => {
-      const key = currency.label
-      form.value.promotion_valid_bet[key] = parseFloat(form.value.promotion_valid_bet[key] as string)
-      form.value.promotion_bonus[key] = parseFloat(form.value.promotion_bonus[key] as string)
-      form.value.promotion_birthday_bonus[key] = parseFloat(form.value.promotion_birthday_bonus[key] as string)
-      form.value.promotion_deposit[key] = parseFloat(form.value.promotion_deposit[key] as string)
-      form.value.total_withdraw_limit[key] = parseFloat(form.value.total_withdraw_limit[key] as string)
-      form.value.withdraw_count[key] = parseFloat(form.value.withdraw_count[key] as string)
-    })
-
-    const payload: Request.AddMemberLevel = {
-      img: form.value.img,
-      lang: form.value.lang,
-      promotion_valid_bet: form.value.promotion_valid_bet,
-      promotion_bonus: form.value.promotion_bonus,
-      promotion_birthday_bonus: form.value.promotion_birthday_bonus,
-      promotion_deposit: form.value.promotion_deposit,
-      single_withdraw_limit: form.value.single_withdraw_limit,
-      total_withdraw_limit: form.value.total_withdraw_limit,
-      withdraw_count: withdrawCount,
-      deposit_method: form.value.deposit_method,
-      withdraw_method: form.value.withdraw_method,
-      remark: form.value.remark
-    }
-    const { code, msg } = await addMemberLevelSettings(payload)
-    if (code === 0) {
-      nextPrevStep(true)
-    } else {
-      $q.notify({
-        type: "negative",
-        message: msg,
-        position: "top",
-        timeout: 1000
-      })
-    }
+    nextPrevStep(true)
   }
 </script>

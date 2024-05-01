@@ -81,6 +81,19 @@
             </div>
           </div>
           <div class="col-12 col-sm">
+            <div class="label text-left">{{ $t("table_header.distribution_level") }}</div>
+            <q-select
+              v-model="form.distribution_level"
+              :options="levelList"
+              dense
+              outlined
+              emit-value
+              map-options
+              color="primary"
+              style="max-width: 31.25rem; padding-top: 0.625rem"
+            />
+          </div>
+          <div class="col-12 col-sm">
             <div class="label text-left">{{ $t("table_header.remark") }}</div>
             <q-input
               v-model="form.remark"
@@ -104,6 +117,10 @@
           <!-- 晉級設置 -->
           <div class="col-12 col-md-6 q-mb-md">
             <div class="text-bold q-mb-md text-left">{{ $t("common.promotion_settings") }}</div>
+            <div class="row items-center">
+              <div class="text-bold q-mb-md text-left">{{ $t("table_header.promotion_calculation_method") }}</div>
+              <q-option-group v-model="form.level_up_tags" :options="levelUpTags" color="primary" class="row q-mb-md" />
+            </div>
             <q-markup-table square separator="none">
               <thead thead class="bg-success">
                 <tr>
@@ -189,6 +206,27 @@
           <!-- 取款設置 -->
           <div class="col-12 col-md-6 q-mb-md">
             <div class="text-bold q-mb-md text-left">{{ $t("table_header.withdrawal_settings") }}</div>
+            <div class="row items-center">
+              <div class="text-bold q-mb-md text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
+              <div class="col">
+                <q-input
+                  v-model.number="form.ratio"
+                  outlined
+                  dense
+                  hide-bottom-space
+                  style="max-width: 10rem"
+                  class="text-center q-mb-md"
+                >
+                  <template #before>
+                    <q-btn round dense flat icon="remove" @click="addRatio(-1)" />
+                  </template>
+
+                  <template #after>
+                    <q-btn round dense flat icon="add" @click="addRatio(1)" />
+                  </template>
+                </q-input>
+              </div>
+            </div>
             <q-markup-table square separator="none">
               <thead class="bg-success">
                 <tr>
@@ -198,7 +236,6 @@
                 <tr>
                   <th>{{ $t("table_header.withdraw_limit_amount_by_single") }}</th>
                   <th>{{ $t("table_header.withdraw_single_day_limit") }}</th>
-                  <th>{{ $t("table_header.withdraw_count") }}</th>
                 </tr>
               </thead>
 
@@ -251,20 +288,6 @@
                       :placeholder="$t('common.please_enter_content')"
                     />
                   </td>
-
-                  <!-- 取款次數 -->
-                  <td key="withdraw_num">
-                    <q-number
-                      v-model="form.withdraw_count[item.value]"
-                      :options="generalOptions"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      :placeholder="$t('common.please_enter_content')"
-                    />
-                  </td>
                 </tr>
               </tbody>
             </q-markup-table>
@@ -273,7 +296,7 @@
       </q-card-section>
 
       <!-- TODO: 先跳過 存款方式設置 -->
-      <!-- <q-card-section>
+      <q-card-section>
         <div class="col-12 col-md-6 q-mb-md">
           <div class="text-bold q-mb-md">{{ $t("common.deposit_method_settings") }}</div>
 
@@ -304,10 +327,10 @@
             />
           </div>
         </div>
-      </q-card-section> -->
+      </q-card-section>
 
       <!-- TODO: 先跳過 取款方式設置 -->
-      <!-- <q-card-section>
+      <q-card-section>
         <div class="col-12 col-md-6 q-mb-md">
           <div class="text-bold q-mb-md">{{ $t("common.withdrawal_method_settings") }}</div>
 
@@ -338,7 +361,7 @@
             />
           </div>
         </div>
-      </q-card-section> -->
+      </q-card-section>
 
       <q-card-actions class="row q-gutter-md item-center justify-center">
         <q-btn style="min-width: 12rem" outline :label="$t('btn.cancel')" color="primary" @click="onCancel" />
@@ -366,7 +389,7 @@
   import { useForm } from "@/hook/useForm"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import SubPage from "layouts/SubPage/Index.vue"
-  import { CURRENCY_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, LANGUAGE_TYPE, LEVEL_UP_TYPE, MEMBER_LEVEL } from "@/utils/constants"
   import { getMemberLevelDetail, updateMemberLevelSettings } from "@/api/memberLevel"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import type * as Request from "@/api/request.type"
@@ -426,6 +449,9 @@
       "zh-cn": "",
       "zh-tw": ""
     },
+    ratio: 0,
+    level_up_tags: 0,
+    distribution_level: 0,
     promotion_valid_bet: {},
     promotion_deposit: {},
     promotion_bonus: {},
@@ -437,96 +463,99 @@
     withdraw_method: {}
   })
 
-  // const bankList = computed(() => [
-  //   {
-  //     label: "銀行1",
-  //     value: 1
-  //   },
-  //   {
-  //     label: "銀行2",
-  //     value: 2
-  //   },
-  //   {
-  //     label: "銀行3",
-  //     value: 3
-  //   },
-  //   {
-  //     label: "銀行4",
-  //     value: 4
-  //   },
-  //   {
-  //     label: "銀行5",
-  //     value: 5
-  //   },
-  //   {
-  //     label: "銀行6",
-  //     value: 6
-  //   },
-  //   {
-  //     label: "銀行7",
-  //     value: 7
-  //   }
-  // ])
-  // const electronWalletList = computed(() => [
-  //   {
-  //     label: "銀行1",
-  //     value: 1
-  //   },
-  //   {
-  //     label: "銀行2",
-  //     value: 2
-  //   },
-  //   {
-  //     label: "銀行3",
-  //     value: 3
-  //   },
-  //   {
-  //     label: "銀行4",
-  //     value: 4
-  //   },
-  //   {
-  //     label: "銀行5",
-  //     value: 5
-  //   },
-  //   {
-  //     label: "銀行6",
-  //     value: 6
-  //   },
-  //   {
-  //     label: "銀行7",
-  //     value: 7
-  //   }
-  // ])
-  // const thirdPayList = computed(() => [
-  //   {
-  //     label: "銀行1",
-  //     value: 1
-  //   },
-  //   {
-  //     label: "銀行2",
-  //     value: 2
-  //   },
-  //   {
-  //     label: "銀行3",
-  //     value: 3
-  //   },
-  //   {
-  //     label: "銀行4",
-  //     value: 4
-  //   },
-  //   {
-  //     label: "銀行5",
-  //     value: 5
-  //   },
-  //   {
-  //     label: "銀行6",
-  //     value: 6
-  //   },
-  //   {
-  //     label: "銀行7",
-  //     value: 7
-  //   }
-  // ])
+  function addRatio(num: number) {
+    form.ratio += num
+  }
+  const bankList = computed(() => [
+    {
+      label: "銀行1",
+      value: 1
+    },
+    {
+      label: "銀行2",
+      value: 2
+    },
+    {
+      label: "銀行3",
+      value: 3
+    },
+    {
+      label: "銀行4",
+      value: 4
+    },
+    {
+      label: "銀行5",
+      value: 5
+    },
+    {
+      label: "銀行6",
+      value: 6
+    },
+    {
+      label: "銀行7",
+      value: 7
+    }
+  ])
+  const electronWalletList = computed(() => [
+    {
+      label: "銀行1",
+      value: 1
+    },
+    {
+      label: "銀行2",
+      value: 2
+    },
+    {
+      label: "銀行3",
+      value: 3
+    },
+    {
+      label: "銀行4",
+      value: 4
+    },
+    {
+      label: "銀行5",
+      value: 5
+    },
+    {
+      label: "銀行6",
+      value: 6
+    },
+    {
+      label: "銀行7",
+      value: 7
+    }
+  ])
+  const thirdPayList = computed(() => [
+    {
+      label: "銀行1",
+      value: 1
+    },
+    {
+      label: "銀行2",
+      value: 2
+    },
+    {
+      label: "銀行3",
+      value: 3
+    },
+    {
+      label: "銀行4",
+      value: 4
+    },
+    {
+      label: "銀行5",
+      value: 5
+    },
+    {
+      label: "銀行6",
+      value: 6
+    },
+    {
+      label: "銀行7",
+      value: 7
+    }
+  ])
 
   const dataModel = reactive<{
     levelName: {
@@ -558,6 +587,15 @@
     }
   })
 
+  const levelList = computed(() =>
+    enumToArray(MEMBER_LEVEL.Enums).map((item) => ({
+      label: MEMBER_LEVEL.I18nKeys[MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]]
+        ? t(MEMBER_LEVEL.I18nKeys[MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]])
+        : t("common.unknow"),
+      value: MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]
+    }))
+  )
+
   function onDeleteAvatar() {
     form.img = ""
   }
@@ -565,6 +603,14 @@
   function updateImgUrl(value: string) {
     form.img = value
   }
+  const levelUpTags = computed(() =>
+    Object.values(LEVEL_UP_TYPE.Enums)
+      .filter((v) => !isNaN(Number(v)))
+      .map((item) => ({
+        label: t(LEVEL_UP_TYPE.I18nKeys[item as keyof typeof LEVEL_UP_TYPE.I18nKeys]),
+        value: item
+      }))
+  )
 
   const canSendApi = (): boolean => {
     if (!form.img) {
@@ -597,7 +643,22 @@
       withdraw_count: withdrawCount,
       deposit_method: form.deposit_method,
       withdraw_method: form.withdraw_method,
-      remark: form.remark
+      remark: form.remark,
+      // 預寫 等後端api
+      // 派發等級
+      distribution_level: form.distribution_level,
+      // 晉級計算方式
+      level_up_tags: form.level_up_tags,
+      // 每日取款次數
+      ratio: form.ratio,
+      // 存款方式設置
+      depositBankList: dataModel.depositSettings.bankList,
+      depositElectronWalletList: dataModel.depositSettings.electronWalletList,
+      depositThirdPayList: dataModel.depositSettings.thirdPayList,
+      // 出款方式設置
+      withdrawBankList: dataModel.depositSettings.bankList,
+      withdrawElectronWalletList: dataModel.depositSettings.electronWalletList,
+      withdrawThirdPayList: dataModel.depositSettings.thirdPayList
     }
     loading.value = true
     const { code, msg } = await updateMemberLevelSettings(payload)
@@ -628,24 +689,24 @@
   }
 
   // TODO: 先跳過
-  // const handelBankCardTags = (value: number[]) => {
-  //   dataModel.depositSettings.bankList = value
-  // }
-  // const handelElectronicWalletTags = (value: number[]) => {
-  //   dataModel.depositSettings.electronWalletList = value
-  // }
-  // const handelThirdPaymentTags = (value: number[]) => {
-  //   dataModel.depositSettings.thirdPayList = value
-  // }
-  // const handelWithdrawBankCardTags = (value: number[]) => {
-  //   dataModel.withdrawSettings.bankList = value
-  // }
-  // const handelWithdrawElectronicWalletTags = (value: number[]) => {
-  //   dataModel.withdrawSettings.electronWalletList = value
-  // }
-  // const handelWithdrawThirdPaymentTags = (value: number[]) => {
-  //   dataModel.withdrawSettings.thirdPayList = value
-  // }
+  const handelBankCardTags = (value: number[]) => {
+    dataModel.depositSettings.bankList = value
+  }
+  const handelElectronicWalletTags = (value: number[]) => {
+    dataModel.depositSettings.electronWalletList = value
+  }
+  const handelThirdPaymentTags = (value: number[]) => {
+    dataModel.depositSettings.thirdPayList = value
+  }
+  const handelWithdrawBankCardTags = (value: number[]) => {
+    dataModel.withdrawSettings.bankList = value
+  }
+  const handelWithdrawElectronicWalletTags = (value: number[]) => {
+    dataModel.withdrawSettings.electronWalletList = value
+  }
+  const handelWithdrawThirdPaymentTags = (value: number[]) => {
+    dataModel.withdrawSettings.thirdPayList = value
+  }
 
   onMounted(async () => {
     memberLevelId.value = parseInt(route.params.id as string)

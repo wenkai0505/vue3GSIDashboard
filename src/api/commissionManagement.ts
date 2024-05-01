@@ -18,7 +18,7 @@ export const getCommissionDetailList = async (params: Request.GetCommissionDetai
   })
 }
 
-export const getCommssionDetailDetail = async (params: any) => {
+export const getCommssionDetailDetail = async (params: Request.GetCommissionDetailDetail) => {
   const payload = {
     group_name: params.group_name,
     currency_id: params.currency,

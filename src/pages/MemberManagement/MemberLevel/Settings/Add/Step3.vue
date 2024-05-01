@@ -90,11 +90,18 @@
 <script lang="ts" setup>
   import { ref, reactive, computed, onMounted } from "vue"
   import { useQuasar } from "quasar"
+  import { storeToRefs } from "pinia"
   import { useRouter } from "vue-router"
   import { useI18n } from "vue-i18n"
   import { useStepper } from "@/hook/useStepper"
+  import { useForm } from "@/hook/useForm"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
-
+  import { useMemberLevelStore } from "@/stores/memberLevel"
+  import { addMemberLevelSettings } from "@/api/memberLevel"
+  import type * as Request from "@/api/request.type"
+  const memberLevelStore = useMemberLevelStore()
+  const { memberLevelItem: form } = storeToRefs(memberLevelStore)
+  const { convertValuesToNumber } = useForm()
   const bankList = computed(() => [
     {
       label: "銀行1",
@@ -241,18 +248,48 @@
 
   const isLoading = ref(false)
 
-  function onSubmit() {
+  async function onSubmit() {
     isLoading.value = true
-
-    setTimeout(() => {
-      $q.notify({
-        type: "positive",
-        message: t("message.add_success"),
-        position: "top",
-        timeout: 300
-      })
-
+    const withdrawCount = convertValuesToNumber(form.value.withdraw_count)
+    const payload: Request.AddMemberLevel = {
+      img: form.value.img,
+      lang: form.value.lang,
+      promotion_valid_bet: form.value.promotion_valid_bet,
+      promotion_bonus: form.value.promotion_bonus,
+      promotion_birthday_bonus: form.value.promotion_birthday_bonus,
+      promotion_deposit: form.value.promotion_deposit,
+      single_withdraw_limit: form.value.single_withdraw_limit,
+      total_withdraw_limit: form.value.total_withdraw_limit,
+      withdraw_count: withdrawCount,
+      deposit_method: form.value.deposit_method,
+      withdraw_method: form.value.withdraw_method,
+      remark: form.value.remark,
+      // 預寫 等後端api
+      // 派發等級
+      distribution_level: form.value.distribution_level,
+      // 晉級計算方式
+      level_up_tags: form.value.level_up_tags,
+      // 每日取款次數
+      ratio: form.value.ratio,
+      // 存款方式設置
+      depositBankList: form.value.depositBankList,
+      depositElectronWalletList: form.value.depositElectronWalletList,
+      depositThirdPayList: form.value.depositThirdPayList,
+      // 出款方式設置
+      withdrawBankList: form.value.depositThirdPayList,
+      withdrawElectronWalletList: form.value.withdrawElectronWalletList,
+      withdrawThirdPayList: form.value.withdrawElectronWalletList
+    }
+    const { code, msg } = await addMemberLevelSettings(payload)
+    if (code === 0) {
       nextPrevStep(true)
-    }, 1000)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
   }
 </script>
