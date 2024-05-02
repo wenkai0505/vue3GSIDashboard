@@ -100,7 +100,7 @@ export type GetMemberLevelModify = BaseRequest & {
 
 export type GetMemberLevelHistory = BaseRequest & {
   memberAccount?: string
-  member_level?: number
+  memberLevel?: number
   start?: number
   end?: number
 }
