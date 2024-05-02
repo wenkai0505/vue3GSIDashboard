@@ -283,7 +283,7 @@
   function onBackTo() {
     const { start, end } = route.query
     router.push({
-      name: "AnnouncementList",
+      name: "DocumentDownloadList",
       query: {
         start,
         end

@@ -605,14 +605,8 @@ export type GetDayReportDetail = BaseRequest & {
 
 export type GetAnnouncementList = BaseRequest & {
   id: number
-  type: number
-  object: number
+  documentType: number
   keyword: string
-  content: string
-  announcementType: number
-  displayObjectType: number
-  time: number
-  enable: number
   start: number
   end: number
 }

@@ -381,7 +381,7 @@ export type documentDownloadItem = {
   announcement_time: number
   enable_or_disable: number
   actions: number
-  download_list: downloadListItem[]
+  file_list: downloadListItem[]
 }
 
 export type GetdocumentDownloadList = documentDownloadItem[]

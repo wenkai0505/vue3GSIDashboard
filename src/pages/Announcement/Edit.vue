@@ -277,7 +277,7 @@
   })
 
   function onCancel() {
-    router.push({ name: "AnnouncementList" })
+    router.push({ name: "DocumentDownloadList" })
   }
 
   const $q = useQuasar()

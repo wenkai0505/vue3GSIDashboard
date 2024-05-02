@@ -1,6 +1,6 @@
-import AdminRequest from "../utils/adminRequest"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
+import { get, post, put, deleteData } from "@/utils/request"
 
 export const getdocumentDownloadList = async (params: Request.GetdocumentDownloadList) => {
   console.log("get member list payload:")
@@ -10,79 +10,30 @@ export const getdocumentDownloadList = async (params: Request.GetdocumentDownloa
 
   let fakeList: Response.GetdocumentDownloadList = [
     {
-      id: 10,
-      type: 1,
-      display_target: "前端曝光",
-      title: "開站相關開站相關開站相關",
-      announcement_time: 1693295184381,
-      enable_or_disable: 1,
-      actions: 0,
-      download_list: [
-        {
-          title: "download1",
-          link: ""
-        }
-      ]
+      id: 5,
+      agent_id: 1,
+      title: ' "Sample  Title"',
+      file_name: "",
+      file_start_time: "2024-03-11T14:00:00Z",
+      file_end_time: "2024-03-16T15:00:00Z",
+      file_type: 1,
+      file_path: "http://localhost:9999/uploads/577D82FC-F708-4E7D-8FAB-DBF787ADDCE1.jpg",
+      file_list: ["577D82FC-F708-4E7D-8FAB-DBF787ADDCE1.jpg"],
+      sequence: 5,
+      enabled: true
     },
     {
-      id: 12,
-      type: 2,
-      display_target: "全代理",
-      title: "總代申請總代申請總代申請",
-      announcement_time: 1693295184281,
-      enable_or_disable: 1,
-      actions: 0,
-      download_list: [
-        {
-          title: "download1",
-          link: ""
-        }
-      ]
-    },
-    {
-      id: 15,
-      type: 3,
-      display_target: "全代理",
-      title: "技術教學技術教學技術教學",
-      announcement_time: 1673295184281,
-      enable_or_disable: 1,
-      actions: 0,
-      download_list: [
-        {
-          title: "download1",
-          link: ""
-        }
-      ]
-    },
-    {
-      id: 18,
-      type: 4,
-      display_target: "指定總代",
-      title: "客服指導客服指導客服指導",
-      announcement_time: 1677295184281,
-      enable_or_disable: 1,
-      actions: 0,
-      download_list: [
-        {
-          title: "download1",
-          link: ""
-        }
-      ]
-    },
-    {
-      id: 20,
-      type: 5,
-      display_target: "指定總代",
-      title: "API文件相關API文件相關",
-      announcement_time: 1677295184281,
-      enable_or_disable: 1,
-      actions: 0,
-      download_list: [
-        {
-          title: "download1",
-          link: ""
-        }
-      ]
+      id: 5,
+      agent_id: 1,
+      title: ' "Sample  Title"',
+      file_name: "",
+      file_start_time: "2024-03-11T14:00:00Z",
+      file_end_time: "2024-03-16T15:00:00Z",
+      file_type: 1,
+      file_path: "http://localhost:9999/uploads/577D82FC-F708-4E7D-8FAB-DBF787ADDCE1.jpg",
+      file_list: ["577D82FC-F708-4E7D-8FAB-DBF787ADDCE1.jpg"],
+      sequence: 5,
+      enabled: true
     }
   ]
 
@@ -108,4 +59,38 @@ export const getdocumentDownloadList = async (params: Request.GetdocumentDownloa
 
   fakeRes.data = fakeList.slice(startCount, endCount)
   return await fakeRes
+}
+
+// export const getDocumentDownloadList = async (params: Request.GetdocumentDownloadList) => {
+//   console.log(params, "params")
+//   const payload = {
+//     type: params.documentType,
+//     title: params.keyword,
+//     offset: params.offset,
+//     size: params.size
+//   }
+//   return await get<Response.GetdocumentDownloadList>("/announcement/list", payload, {
+//     name: "getDocumentDownloadList"
+//   })
+// }
+
+// 总理列表
+export const getDocumentDownloadMasterList = async () => {
+  return await get<Response.GetdocumentDownloadList>(
+    "/file/master",
+    {},
+    {
+      name: "getDocumentDownloadMasterList"
+    }
+  )
+}
+// 代理列表
+export const getDocumentDownloadAgentList = async () => {
+  return await get<Response.GetdocumentDownloadList>(
+    "/file/agent",
+    {},
+    {
+      name: "getDocumentDownloadAgentList"
+    }
+  )
 }
