@@ -254,7 +254,12 @@ export default {
     "enter_keywords": "Enter keywords",
     "no_statistics": "Blank = no statistics",
     "please_enter_general_agent_id": "Please enter general agent ID",
-    "sure_to_delete_announcement": "Are you sure you want to delete this announcement?"
+    "sure_to_delete_announcement": "Are you sure you want to delete this announcement?",
+    "new_document": "New document",
+    "editorial_document": "Editorial document",
+    "specify_display_object": "Specify display object",
+    "have_read": "Have read",
+    "unread": "Unread"
   },
   "pagination": {
     "page": "Page",
@@ -687,7 +692,7 @@ export default {
     "real_deposit_amount": "Real deposit amount",
     "display_target": "Display Target",
     "title": "Title",
-    "display_time": "Display Time",
+    "display_time": "display time",
     "content": "Content",
     "announcement_time": "Announcement Time",
     "announcement_target": "Announcement Target",
@@ -834,7 +839,8 @@ export default {
     "game_type": "game type",
     "distribution_level": "Distribution level",
     "promotion_calculation_method": "Promotion calculation method",
-    "number_of_withdrawals": "Number of withdrawals per day"
+    "number_of_withdrawals": "Number of withdrawals per day",
+    "sure_download_document": "This operation will download the document. Do you want to continue?"
   },
   "message": {
     "success": "Success",
@@ -847,7 +853,8 @@ export default {
     "copy_completed": "Copy completed",
     "unbind_success": "Unbind success",
     "distributed_success": "Distributed successfully",
-    "distributed_failed": "Distribution failed"
+    "distributed_failed": "Distribution failed",
+    "download_successful": "download successful"
   },
   "member_level": {
     "modify_by_single": "Single change",

@@ -863,25 +863,50 @@ export const getMemberCommisionReportDetail = async (params: Request.GetMemberCo
   })
 }
 
-export const getMemberPrivateMessage = async (params: Request.GetMemberPrivateMessage) => {
-  const fakeList: Response.GetMemberPrivateMessage = [
+export const getMemberPrivateMessage = async (id: number) => {
+  return await get<Response.GetMemberPrivateMessage>(
+    `/member/${id}/mail`,
+    {},
     {
-      id: 1,
-      sequence: 1,
-      type: SITE_MESSAGE_TYPE.Enums.DiscountNotification,
-      title: "2023-01-01佣金派發通知",
-      content: "親愛的 jack001 您好，您2023-01-01共獲得佣金 USD 12,222，已派發至您的錢包，祝您遊戲愉快，謝謝",
-      send_time: 1685548800000,
-      status: "已讀"
+      name: "getMemberPrivateMessage"
     }
-  ]
+  )
+}
+export type privateMessage = {
+  member_id: number
+  mail_type: number
+  mail_title: string
+  mail_body: string
+  send_at: string
+}
+export const MemberPrivateMessageDetail = async (memberId: number, id: number) => {
+  return await get<privateMessage>(
+    `/member/${memberId}/mail/${id}`,
+    {},
+    {
+      name: "MemberPrivateMessageDetail"
+    }
+  )
+}
 
-  const fakeRes: Response.BaseResponse<Response.GetMemberPrivateMessage> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: []
-  }
+export const updatePrivateMessage = async (params: privateMessage) => {
+  return await put<Response.GetMemberPrivateMessage>(`/member/mail/update`, params, {
+    name: "updatePrivateMessage"
+  })
+}
 
-  fakeRes.data = fakeList
-  return await fakeRes
+export const addMemberPrivateMessage = async (params: privateMessage) => {
+  return await post<Response.GetMemberPrivateMessage>(`/member/mail`, params, {
+    name: "getMemberPrivateMessage"
+  })
+}
+
+export const delMemberPrivateMessage = async (id: number) => {
+  return await deleteData<Response.GetMemberPrivateMessage>(
+    `/member/${id}/mail/delete`,
+    {},
+    {
+      name: "delMemberPrivateMessage"
+    }
+  )
 }
