@@ -254,7 +254,12 @@ export default {
     "enter_keywords": "輸入關鍵字",
     "no_statistics": "空白=不統計",
     "please_enter_general_agent_id": "請輸入總代ID",
-    "sure_to_delete_announcement": "確定刪除此公告嗎"
+    "sure_to_delete_announcement": "確定刪除此公告嗎",
+    "new_document": "新增文檔",
+    "editorial_document": "編輯文檔",
+    "specify_display_object": "指定顯示對象",
+    "have_read": "已讀",
+    "unread": "未讀"
   },
   "pagination": {
     "page": "頁",
@@ -834,7 +839,8 @@ export default {
     "game_type": "遊戲類型",
     "distribution_level": "派發等級",
     "promotion_calculation_method": "晉級計算方式",
-    "number_of_withdrawals": "每日取款次數"
+    "number_of_withdrawals": "每日取款次數",
+    "sure_download_document": "此操作將下載文檔，是否繼續？"
   },
   "message": {
     "success": "成功",
@@ -847,7 +853,8 @@ export default {
     "copy_completed": "複製完成",
     "unbind_success": "解綁成功",
     "distributed_success": "派發成功",
-    "distributed_failed": "派發失敗"
+    "distributed_failed": "派發失敗",
+    "download_successful": "下載成功"
   },
   "member_level": {
     "modify_by_single": "單筆異動",

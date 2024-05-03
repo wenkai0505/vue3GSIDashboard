@@ -254,7 +254,12 @@ export default {
     "enter_keywords": "输入关键字",
     "no_statistics": "空白=不统计",
     "please_enter_general_agent_id": "请输入总代ID",
-    "sure_to_delete_announcement": "确定删除此公告吗"
+    "sure_to_delete_announcement": "确定删除此公告吗",
+    "new_document": "新增文档",
+    "editorial_document": "编辑文档",
+    "specify_display_object": "指定显示对象",
+    "have_read": "已读",
+    "unread": "未读"
   },
   "pagination": {
     "page": "页",
@@ -834,7 +839,8 @@ export default {
     "game_type": "游戏类型",
     "distribution_level": "派发等级",
     "promotion_calculation_method": "晋级计算方式",
-    "number_of_withdrawals": "每日取款次数"
+    "number_of_withdrawals": "每日取款次数",
+    "sure_download_document": "此操作将下载文档，是否继续？"
   },
   "message": {
     "success": "成功",
@@ -847,7 +853,8 @@ export default {
     "copy_completed": "复制完成",
     "unbind_success": "解綁成功",
     "distributed_success": "派发成功",
-    "distributed_failed": "派发失败"
+    "distributed_failed": "派发失败",
+    "download_successful": "下载成功"
   },
   "member_level": {
     "modify_by_single": "单笔异动",

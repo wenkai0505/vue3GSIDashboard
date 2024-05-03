@@ -42,7 +42,7 @@
     toolbar: {
       type: [String, Array],
       default:
-        "link | bold italic underline strikethrough | fontsize fontfamily | forecolor backcolor | alignleft aligncenter alignright alignjustify|bullist numlist |outdent indent blockquote | undo redo | axupimgs | removeformat | table | emoticons"
+        "link | bold italic underline strikethrough | fontsize fontfamily | forecolor backcolor | alignleft aligncenter alignright alignjustify|bullist numlist |outdent indent blockquote | undo redo | removeformat"
     }
   })
 
@@ -79,3 +79,9 @@
     emit("update:modelValue", newValue)
   })
 </script>
+
+<style>
+  .tox-silver-sink {
+    z-index: 6001;
+  }
+</style>

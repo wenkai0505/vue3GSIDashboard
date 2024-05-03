@@ -1,64 +1,63 @@
 <template>
   <div class="q-pa-md">
-    <div class="row q-mb-md justify-start">
-      <q-btn outline color="main-color" @click="onAdd">
-        {{ $t("btn.add") }}
-        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
-      </q-btn>
-    </div>
-    <q-table
-      square
-      hide-pagination
-      :rows-per-page-options="[0]"
-      :rows="tableData"
-      :columns="tableColumn"
-      table-header-class="bg-success"
-      row-key="id"
-    >
-      <template #body="props">
-        <q-tr>
-          <q-td key="sequence" :props="props">
-            {{ props.row.sequence }}
-          </q-td>
-          <q-td key="type" :props="props">
-            {{ t(SITE_MESSAGE_TYPE.I18nKeys[props.row.type as SITE_MESSAGE_TYPE.Enums]) }}
-          </q-td>
-          <q-td key="title" :props="props">
-            {{ props.row.title }}
-          </q-td>
-          <q-td key="content" :props="props">
-            {{ props.row.content }}
-          </q-td>
-          <q-td key="send_time" :props="props">
-            {{ genTimeFormat(props.row.send_time) }}
-          </q-td>
-          <q-td key="status" :props="props">
-            {{ props.row.status }}
-          </q-td>
-          <!-- 功能 -->
-          <q-td key="actions" :props="props">
-            <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
-              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
-            </q-btn>
-            <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
-              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
-            </q-btn>
-          </q-td>
-        </q-tr>
-      </template>
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+      <template #mainContent>
+        <div class="row q-mb-md justify-start">
+          <q-btn outline color="main-color" @click="onAdd">
+            {{ $t("btn.add") }}
+            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+          </q-btn>
+        </div>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          row-key="id"
+          table-header-class="bg-success"
+        >
+          <template #body="props">
+            <q-tr>
+              <q-td key="index" :props="props">
+                {{ props.row.index }}
+              </q-td>
+              <q-td key="mail_type" :props="props">
+                {{ t(SITE_MESSAGE_TYPE.I18nKeys[props.row.mail_type as SITE_MESSAGE_TYPE.Enums]) }}
+              </q-td>
+              <q-td key="mail_title" :props="props">
+                {{ props.row.mail_title }}
+              </q-td>
+              <q-td key="mail_body" :props="props">
+                <div v-html="truncatedHtmlContent(props.row.mail_body)"></div>
+              </q-td>
+              <q-td key="send_at" :props="props">
+                {{ format(props.row.send_at, "yyyy-MM-dd HH:mm:ss") }}
+              </q-td>
+              <q-td key="status" :props="props">
+                <span v-if="props.row.status === 1">{{ $t("common.unread") }}</span>
+                <span v-else>{{ $t("common.have_read") }}</span>
+              </q-td>
 
-      <!-- 查無資料 -->
-      <template #no-data>
-        <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-      </template>
-    </q-table>
+              <!-- 功能 -->
+              <q-td key="actions" :props="props">
+                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                </q-btn>
+                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                </q-btn>
+              </q-td>
+            </q-tr>
+          </template>
 
-    <q-card-actions class="q-py-md" align="center">
-      <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
-        {{ $t("btn.cancel") }}
-      </q-btn>
-      <q-btn color="main-color" class="btnSubmit" :loading="isLoading">{{ $t("btn.check") }}</q-btn>
-    </q-card-actions>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
+      </template>
+    </query>
   </div>
 
   <!-- 編輯彈窗 -->
@@ -79,14 +78,26 @@
         <div class="col-12 col-sm-3">*{{ $t("edit_form.send_time") }}</div>
         <div class="col-12 col-sm-9">
           <q-input v-model="dialogData.edit.send_time" outlined>
-            <template #prepend>
+            <template v-slot:prepend>
               <q-icon name="event" class="cursor-pointer">
                 <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                  <q-date v-model="dialogData.edit.send_time" mask="YYYY-MM-DD">
+                  <q-date v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm">
                     <div class="row items-center justify-end">
-                      <q-btn v-close-popup label="Close" color="primary" flat />
+                      <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
                     </div>
                   </q-date>
+                </q-popup-proxy>
+              </q-icon>
+            </template>
+
+            <template v-slot:append>
+              <q-icon name="access_time" class="cursor-pointer">
+                <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                  <q-time v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm" format24h>
+                    <div class="row items-center justify-end">
+                      <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
+                    </div>
+                  </q-time>
                 </q-popup-proxy>
               </q-icon>
             </template>
@@ -128,14 +139,26 @@
         <div class="col-12 col-sm-3">*{{ $t("edit_form.send_time") }}</div>
         <div class="col-12 col-sm-9">
           <q-input v-model="dialogData.add.send_time" outlined>
-            <template #prepend>
+            <template v-slot:prepend>
               <q-icon name="event" class="cursor-pointer">
                 <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                  <q-date v-model="dialogData.add.send_time" mask="YYYY-MM-DD">
+                  <q-date v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm">
                     <div class="row items-center justify-end">
-                      <q-btn v-close-popup label="Close" color="primary" flat />
+                      <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
                     </div>
                   </q-date>
+                </q-popup-proxy>
+              </q-icon>
+            </template>
+
+            <template v-slot:append>
+              <q-icon name="access_time" class="cursor-pointer">
+                <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                  <q-time v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm" format24h>
+                    <div class="row items-center justify-end">
+                      <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
+                    </div>
+                  </q-time>
                 </q-popup-proxy>
               </q-icon>
             </template>
@@ -168,11 +191,17 @@
 </template>
 
 <script lang="ts" setup>
-  import { useRouter } from "vue-router"
+  import { useRoute, useRouter } from "vue-router"
   import { CustomQTableProps, QTableProps, useQuasar } from "quasar"
   import { reactive, computed, ref, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
-  import { getMemberPrivateMessage } from "@/api/member"
+  import {
+    getMemberPrivateMessage,
+    addMemberPrivateMessage,
+    MemberPrivateMessageDetail,
+    updatePrivateMessage,
+    delMemberPrivateMessage
+  } from "@/api/member"
   import type { MemberPrivateMessageItem } from "@/api/response.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
@@ -186,51 +215,65 @@
   import { Enums } from "@/utils/constants/siteMessageType"
   import { SITE_MESSAGE_TYPE } from "@/utils/constants"
   import Editor from "@/components/editor/Editor.vue"
+  import { format } from "date-fns"
 
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    useSubmit: false,
+    usePagination: true
+  })
   const { t } = useI18n()
   const router = useRouter()
+  const route = useRoute()
+
   const isLoading = ref(false)
   const $q = useQuasar()
 
-  const { search: searchRemarkList, tableData } = useSearch(getMemberPrivateMessage)
-
+  let { search, tableData, totalSize } = useSearch(getMemberPrivateMessage)
+  let memberId = 0
+  async function onSubmit() {
+    await search(memberId)
+  }
   const { genTimeFormat } = useCommon()
   onMounted(() => {
-    searchRemarkList({})
+    memberId = parseInt(route.params.id as string)
+    onSubmit()
   })
+
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "sequence",
+      name: "index",
       label: t("table_header.sequence"),
-      field: "sequence",
+      field: "index",
       sortable: false,
       align: "center"
     },
     {
-      name: "type",
+      name: "mail_type",
       label: t("table_header.type"),
-      field: "type",
+      field: "mail_type",
       sortable: false,
       align: "center"
     },
     {
-      name: "title",
+      name: "mail_title",
       label: t("table_header.title"),
-      field: "title",
+      field: "mail_title",
       sortable: false,
       align: "center"
     },
     {
-      name: "content",
+      name: "mail_body",
       label: t("table_header.content"),
-      field: "content",
+      field: "mail_body",
       sortable: false,
       align: "center"
     },
     {
-      name: "send_time",
+      name: "send_at",
       label: t("table_header.send_time"),
-      field: "send_time",
+      field: "send_at",
       sortable: false,
       align: "center"
     },
@@ -268,10 +311,7 @@
       submitFunction: handleRemove
     }
   })
-  function onRemove(row: MemberPrivateMessageItem) {
-    dialogData.remove = row
-    openRemoveDialog(row)
-  }
+
   const typeDropdownList = genEnumToDropdown(Enums, SITE_MESSAGE_TYPE.I18nKeys).map((e) => {
     e.label = t(e.label)
     return e
@@ -285,7 +325,7 @@
       title: string
       content: string
     }
-    remove: {}
+    remove: { id: number }
     add: { id: number; type: number; send_time: any; title: string; content: string }
   }>({
     edit: {
@@ -295,27 +335,49 @@
       title: "",
       content: ""
     },
-    remove: {},
+    remove: { id: 0 },
     add: { id: 0, type: 1, send_time: "", title: "", content: "" }
   })
   const {
     dialog: removeDialog,
     openDialog: openRemoveDialog,
+    closeDialog: closeRemoveDialog,
     loading: removeLoading,
     openLoading: openRemoveLoading,
     closeLoading: closeRemoveLoading
   } = useDialog()
 
+  function onRemove(row: MemberPrivateMessageItem) {
+    dialogData.remove = row
+    openRemoveDialog(row)
+  }
   async function handleRemove() {
     openRemoveLoading()
+
+    console.log(dialogData.remove)
+
+    const res = await delMemberPrivateMessage(dialogData.remove.id)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeRemoveDialog()
+      onSubmit()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+
     // call api
     //onSubmit(catchQueryForm)
-    $q.notify({
-      type: "positive",
-      message: t("message.delete_success"),
-      position: "top",
-      timeout: 300
-    })
+
     closeRemoveLoading()
   }
 
@@ -328,13 +390,25 @@
     closeLoading: closeeditLoading
   } = useDialog()
 
-  const onAction = (row: MemberPrivateMessageItem) => {
+  const onAction = async (row: MemberPrivateMessageItem) => {
+    openeditLoading()
     dialogData.edit.id = row.id
-    dialogData.edit.type = row.type
-    dialogData.edit.send_time = genTimeFormat(row.send_time, "yyyy-MM-dd")
-    dialogData.edit.title = row.title
-    dialogData.edit.content = row.content
-    openEditDialog()
+    const res = await MemberPrivateMessageDetail(memberId, row.id)
+    if (res.code === 0) {
+      dialogData.edit.type = res.data.mail_type
+      dialogData.edit.send_time = format(res.data.send_at, "yyyy-MM-dd HH:mm:ss")
+      dialogData.edit.title = res.data.mail_title
+      dialogData.edit.content = res.data.mail_body
+      openEditDialog()
+      closeeditLoading()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
   }
 
   // 編輯器
@@ -342,15 +416,61 @@
     dialogData.edit.content = value
   }
 
-  function handleedit() {
+  async function handleedit() {
+    if (dialogData.edit.send_time === "") {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.please_enter_date"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.edit.title === "") {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_title"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.edit.content === "") {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_content"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
     openeditLoading()
 
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
+    const sendData = {
+      id: dialogData.edit.id,
+      member_id: memberId,
+      mail_type: dialogData.edit.type,
+      mail_title: dialogData.edit.title,
+      mail_body: dialogData.edit.content,
+      send_at: format(dialogData.edit.send_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    }
+
+    const res = await updatePrivateMessage(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit()
+      closeEditDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
 
     closeeditLoading()
   }
@@ -360,7 +480,8 @@
     openDialog: openAddDialog,
     loading: addLoading,
     openLoading: openAddLoading,
-    closeLoading: closeAddLoading
+    closeLoading: closeAddLoading,
+    closeDialog: closeAddDialog
   } = useDialog()
 
   // 編輯器
@@ -371,17 +492,70 @@
   function onAdd() {
     openAddDialog()
   }
-  function handleAdd() {
-    openAddLoading()
-    // call api
-    $q.notify({
-      type: "positive",
-      message: t("message.add_success"),
-      position: "top",
-      timeout: 300
-    })
 
+  async function handleAdd() {
+    if (dialogData.add.send_time === "") {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.please_enter_date"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.add.title === "") {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_title"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.add.content === "") {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_content"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+    openAddLoading()
+
+    const sendData = {
+      member_id: memberId,
+      mail_type: dialogData.add.type,
+      mail_title: dialogData.add.title,
+      mail_body: dialogData.add.content,
+      send_at: format(dialogData.add.send_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    }
+
+    const res = await addMemberPrivateMessage(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit()
+      closeAddDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
     closeAddLoading()
+  }
+  function truncatedHtmlContent(str: string) {
+    const content = str || ""
+    if (content.length > 100) {
+      return content.substring(0, 100) + "..."
+    } else {
+      return content
+    }
   }
 
   function onCancel() {
