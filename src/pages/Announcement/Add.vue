@@ -145,7 +145,7 @@
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores/queryStore"
   import { useImage } from "@/hook/useImage"
-  import { ANNOUNCEMENT_TYPE, ANNOUNCEMENT_OBJECT } from "@/utils/constants"
+  import { ANNOUNCEMENT_TYPE, DISPLAY_OBJECT_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/siteMessageType"
   import SelectAllOptionGroup from "@/components/forms/AnnouncementOptionGroup.vue"
@@ -158,12 +158,12 @@
   const router = useRouter()
   const { t } = useI18n()
 
-  const typeDropdownList = genEnumToDropdown(Enums, ANNOUNCEMENT_TYPE.I18nKeys).map((e) => {
+  const typeDropdownList = genEnumToDropdown(ANNOUNCEMENT_TYPE.Enums, ANNOUNCEMENT_TYPE.I18nKeys).map((e) => {
     e.label = t(e.label)
     return e
   })
 
-  const objectDropdownList = genEnumToDropdown(Enums, ANNOUNCEMENT_OBJECT.I18nKeys).map((e) => {
+  const objectDropdownList = genEnumToDropdown(DISPLAY_OBJECT_TYPE.Enums, DISPLAY_OBJECT_TYPE.I18nKeys).map((e) => {
     e.label = t(e.label)
     return e
   })
@@ -258,7 +258,7 @@
   async function onSubmit() {
     isLoading.value = true
     const { code, msg } = await addAnnouncementDetail(form)
-    if (code !== 0) {
+    if (code === 0) {
       $q.notify({
         type: "negative",
         message: msg,
@@ -283,7 +283,7 @@
   function onBackTo() {
     const { start, end } = route.query
     router.push({
-      name: "DocumentDownloadList",
+      name: "AnnouncementList",
       query: {
         start,
         end

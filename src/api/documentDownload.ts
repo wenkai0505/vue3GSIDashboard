@@ -3,76 +3,21 @@ import type * as Response from "@/api/response.type"
 import { get, post, put, deleteData } from "@/utils/request"
 
 export const getdocumentDownloadList = async (params: Request.GetdocumentDownloadList) => {
-  console.log("get member list payload:")
-  console.log(params)
-
-  const { id, offset, size } = params
-
-  let fakeList: Response.GetdocumentDownloadList = [
-    {
-      id: 5,
-      agent_id: 1,
-      title: ' "Sample  Title"',
-      file_name: "",
-      file_start_time: "2024-03-11T14:00:00Z",
-      file_end_time: "2024-03-16T15:00:00Z",
-      file_type: 1,
-      file_path: "http://localhost:9999/uploads/577D82FC-F708-4E7D-8FAB-DBF787ADDCE1.jpg",
-      file_list: ["577D82FC-F708-4E7D-8FAB-DBF787ADDCE1.jpg"],
-      sequence: 5,
-      enabled: true
-    },
-    {
-      id: 5,
-      agent_id: 1,
-      title: ' "Sample  Title"',
-      file_name: "",
-      file_start_time: "2024-03-11T14:00:00Z",
-      file_end_time: "2024-03-16T15:00:00Z",
-      file_type: 1,
-      file_path: "http://localhost:9999/uploads/577D82FC-F708-4E7D-8FAB-DBF787ADDCE1.jpg",
-      file_list: ["577D82FC-F708-4E7D-8FAB-DBF787ADDCE1.jpg"],
-      sequence: 5,
-      enabled: true
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetdocumentDownloadList> = {
-    code: 0,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
+  const payload = {
+    type: params.documentType,
+    file_type: params.documentType,
+    target: params.displayObjectType,
+    enabled: params.enable,
+    title: params.keyword,
+    start_date: params.start,
+    end_date: params.end,
+    offset: params.offset,
+    size: params.size
   }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return await get<Response.GetdocumentDownloadList>("/file/list", payload, {
+    name: "getdocumentDownloadList"
+  })
 }
-
-// export const getDocumentDownloadList = async (params: Request.GetdocumentDownloadList) => {
-//   console.log(params, "params")
-//   const payload = {
-//     type: params.documentType,
-//     title: params.keyword,
-//     offset: params.offset,
-//     size: params.size
-//   }
-//   return await get<Response.GetdocumentDownloadList>("/announcement/list", payload, {
-//     name: "getDocumentDownloadList"
-//   })
-// }
 
 // 总理列表
 export const getDocumentDownloadMasterList = async () => {
@@ -93,4 +38,42 @@ export const getDocumentDownloadAgentList = async () => {
       name: "getDocumentDownloadAgentList"
     }
   )
+}
+
+export const getDocumentDownloadSequence = async (params: Request.GetdocumentDownloadList) => {
+  return await put<Response.GetdocumentDownloadList>(`/file/sequence`, params, {
+    name: "getDocumentDownloadSequence"
+  })
+}
+
+export const deleteDocumentDownloadDetail = async (params: Request.GetdocumentDownloadList) => {
+  return await deleteData<Response.GetdocumentDownloadList>(
+    `/file/${params.id}`,
+    {},
+    {
+      name: "deleteDocumentDownloadDetail"
+    }
+  )
+}
+
+export const getDocumentDownloadDetail = async (params: Request.GetdocumentDownloadList) => {
+  return await get<Response.GetdocumentDownloadList>(
+    `/file/${params.id}/info`,
+    {},
+    {
+      name: "getDocumentDownloadDetail"
+    }
+  )
+}
+
+export const addDocumentDownloadDetail = async (params: Request.GetdocumentDownloadList) => {
+  return await post<Response.GetdocumentDownloadList>(`/file`, params, {
+    name: "addDocumentDownloadDetail"
+  })
+}
+
+export const updateDocumentDownloadDetail = async (params: Request.GetdocumentDownloadList) => {
+  return await put<Response.GetdocumentDownloadList>(`/file/${params.id}`, params, {
+    name: "updateDocumentDownloadDetail"
+  })
 }

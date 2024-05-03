@@ -148,7 +148,7 @@
   import { getAnnouncementDetail, updateAnnouncementDetail } from "@/api/announcement"
   import type { announcementItem } from "@/api/response.type"
   import { useCommon } from "@/hook/useCommon"
-  import { ANNOUNCEMENT_TYPE, ANNOUNCEMENT_OBJECT } from "@/utils/constants"
+  import { ANNOUNCEMENT_TYPE, DISPLAY_OBJECT_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/siteMessageType"
   import SelectAllOptionGroup from "@/components/forms/AnnouncementOptionGroup.vue"
@@ -160,12 +160,12 @@
   const { t } = useI18n()
   const { genTimeFormat } = useCommon()
 
-  const typeDropdownList = genEnumToDropdown(Enums, ANNOUNCEMENT_TYPE.I18nKeys).map((e) => {
+  const typeDropdownList = genEnumToDropdown(ANNOUNCEMENT_TYPE.Enums, ANNOUNCEMENT_TYPE.I18nKeys).map((e) => {
     e.label = t(e.label)
     return e
   })
 
-  const objectDropdownList = genEnumToDropdown(Enums, ANNOUNCEMENT_OBJECT.I18nKeys).map((e) => {
+  const objectDropdownList = genEnumToDropdown(DISPLAY_OBJECT_TYPE.Enums, DISPLAY_OBJECT_TYPE.I18nKeys).map((e) => {
     e.label = t(e.label)
     return e
   })
@@ -277,7 +277,7 @@
   })
 
   function onCancel() {
-    router.push({ name: "DocumentDownloadList" })
+    router.push({ name: "AnnouncementList" })
   }
 
   const $q = useQuasar()

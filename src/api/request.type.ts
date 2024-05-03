@@ -183,9 +183,12 @@ export type GetMemberDetail = {
 
 export type GetdocumentDownloadList = BaseRequest & {
   id?: number
-  type?: number
-  title?: string
-  announcement_time: number
+  documentType?: number
+  displayObjectType?: number
+  enable?: boolean
+  keyword?: string
+  start?: string
+  end?: string
   actions: number
 }
 

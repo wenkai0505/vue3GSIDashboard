@@ -13,14 +13,14 @@
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
             <div class="col-6">
-              <q-select v-model="form.type" :options="typeDropdownList" dense emit-value map-options outlined />
+              <q-select v-model="form.file_type" :options="typeDropdownList" dense emit-value map-options outlined />
             </div>
             <div class="col-6">
               <q-select v-model="form.target" :options="objectDropdownList" dense emit-value map-options outlined />
             </div>
             <div class="col-6">
               <q-input
-                v-model="form.time"
+                v-model="form.file_end_time"
                 class="q-pt-lg"
                 outlined
                 stack-label
@@ -29,7 +29,7 @@
                 <template #prepend>
                   <q-icon name="event" class="cursor-pointer">
                     <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                      <q-date v-model="form.time" mask="YYYY-MM-DD">
+                      <q-date v-model="form.file_end_time" mask="YYYY-MM-DD">
                         <div class="row items-center justify-end">
                           <q-btn v-close-popup label="Close" color="primary" flat />
                         </div>
@@ -53,7 +53,6 @@
                       :false-value="0"
                       :true-value="1"
                       stack-label
-                      :loading="spinShow"
                       :label="form.enabled ? $t('common.enable') : $t('common.disable')"
                     />
                   </div>
@@ -70,20 +69,14 @@
           <div class="row">
             <div class="col-12">
               <SelectAllOptionGroup
-                :parent-value="form.agent_name_group"
+                :parent-value="form.target_audience"
                 :group-options="agentNameId"
                 :select-all-label="$t('table_header.master_agent_name')"
                 @update:parentValue="handelAgentNameIdGroup"
               />
             </div>
             <div class="col-12 q-pt-lg">
-              <q-input
-                v-model="form.title"
-                outlined
-                stack-label
-                :loading="spinShow"
-                :label="$t('table_header.title')"
-              />
+              <q-input v-model="form.title" outlined stack-label :label="$t('table_header.title')" />
             </div>
             <div class="col-12 q-pt-lg">
               <Editor :model-value="form.desc" @update:model-value="handelEditor" />
@@ -91,7 +84,7 @@
             <div class="col-12 q-pt-lg">
               <div class="imgUpload">
                 <PreviewImage
-                  :parent-image="form.img_url"
+                  :parent-image="form.file"
                   :default-image="promotionEventBanner()"
                   :aspect-ratio="'236/132'"
                   @update:modelValue="updateImgUrl"
@@ -128,46 +121,46 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, onMounted, computed } from "vue"
+  import { ref, reactive, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { useQueryStore } from "@/stores/queryStore"
   import { useImage } from "@/hook/useImage"
-  import { ANNOUNCEMENT_TYPE, ANNOUNCEMENT_OBJECT } from "@/utils/constants"
+  import { DOCUMENTDOWNLOAD_TYPE, DOCUMENTDOWNLOAD_OBJECT } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
-  import { Enums } from "@/utils/constants/siteMessageType"
   import SelectAllOptionGroup from "@/components/forms/DocumentDownloadOptionGroup.vue"
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
-  import { addAnnouncementDetail } from "@/api/announcement"
+  import { addDocumentDownloadDetail } from "@/api/documentDownload"
+  import type { documentDownloadDetailItem } from "@/api/response.type"
   import SubPage from "layouts/SubPage/Index.vue"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
 
-  const typeDropdownList = genEnumToDropdown(Enums, ANNOUNCEMENT_TYPE.I18nKeys).map((e) => {
+  const typeDropdownList = genEnumToDropdown(DOCUMENTDOWNLOAD_TYPE.Enums, DOCUMENTDOWNLOAD_TYPE.I18nKeys).map((e) => {
     e.label = t(e.label)
     return e
   })
 
-  const objectDropdownList = genEnumToDropdown(Enums, ANNOUNCEMENT_OBJECT.I18nKeys).map((e) => {
-    e.label = t(e.label)
-    return e
-  })
+  const objectDropdownList = genEnumToDropdown(DOCUMENTDOWNLOAD_OBJECT.Enums, DOCUMENTDOWNLOAD_OBJECT.I18nKeys).map(
+    (e) => {
+      e.label = t(e.label)
+      return e
+    }
+  )
 
-  const form = reactive({
+  const form = reactive<documentDownloadDetailItem>({
     id: 0,
-    type: 1,
+    file_type: 1,
     target: 1,
     title: "",
     desc: "",
-    time: "",
-    enabled: 0,
-    announcement_object: [],
-    agent_name_group: [],
-    img_url: ""
+    file_end_time: "",
+    enabled: false,
+    target_audience: [],
+    file: ""
   })
 
   function goBack() {
@@ -206,22 +199,22 @@
   // 上傳圖片
   const { promotionEventBanner } = useImage()
   const updateImgUrl = (value: string) => {
-    form.img_url = value
+    form.file = value
   }
   const deleteImage = () => {
-    form.img_url = ""
+    form.file = ""
   }
 
   function onCancel() {
-    router.push({ name: "AnnouncementList" })
+    router.push({ name: "DocumentDownloadList" })
   }
 
   const $q = useQuasar()
   const isLoading = ref(false)
   async function onSubmit() {
     isLoading.value = true
-    const { code, msg } = await addAnnouncementDetail(form)
-    if (code !== 0) {
+    const { code, msg } = await addDocumentDownloadDetail(form)
+    if (code === 0) {
       $q.notify({
         type: "negative",
         message: msg,

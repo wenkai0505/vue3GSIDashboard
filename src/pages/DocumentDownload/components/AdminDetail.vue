@@ -8,77 +8,63 @@
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          row-key="id"
-          table-header-class="bg-success"
-        >
-          <template #body="props">
-            <q-tr>
-              <!-- NO. -->
-              <q-td key="id" :props="props">
-                {{ props.row.id }}
-              </q-td>
-
-              <!-- 類型 -->
-              <q-td key="file_type" :props="props">
-                {{ $t(DOCUMENTDOWNLOAD_TYPE.I18nKeys[props.row.file_type] || "common.unknow") }}
-              </q-td>
-              <!-- 顯示對象 -->
-              <q-td key="file_name" :props="props">
-                {{ props.row.file_name }}
-              </q-td>
-
-              <!-- 標題 -->
-              <q-td key="title" :props="props" @click="onDetail(props.row)">
-                <q-btn flat fab-mini color="blue">
-                  {{ props.row.title }}
-                </q-btn>
-              </q-td>
-
-              <!-- 公告時間 -->
-              <q-td key="time" :props="props">
-                {{ genTimeFormat(props.row.file_start_time) }} ~ {{ genTimeFormat(props.row.file_end_time) }}
-              </q-td>
-
-              <!-- 啟/停用 -->
-              <q-td key="enabled" :props="props">
-                <q-toggle
-                  v-if="props.row.enabled !== false"
-                  v-model="props.row.enabled"
-                  color="green"
-                  :false-value="false"
-                  :true-value="true"
-                  :disable="true"
-                  keep-color
+        <q-markup-table square>
+          <thead class="bg-success">
+            <tr>
+              <th v-for="item in tableColumn">{{ item.label }}</th>
+            </tr>
+          </thead>
+          <!-- disabled => 讓整行不能拉取 -->
+          <VueDraggableNext
+            class="drag-container"
+            :list="tableData"
+            tag="tbody"
+            :disabled="disabledDrag"
+            @end="onDragEnd"
+          >
+            <tr v-for="item in tableData">
+              <td key="id">
+                {{ item.id }}
+                <q-icon
+                  name="menu"
+                  class="drag-icon"
+                  @mouseenter="disabledDrag = false"
+                  @mouseleave="disabledDrag = true"
+                  @touchstart="disabledDrag = false"
+                  @touchend="disabledDrag = true"
                 />
-                <span v-else>--</span>
-              </q-td>
+              </td>
+              <td key="file_type">
+                {{ $t(DOCUMENTDOWNLOAD_TYPE.I18nKeys[item.file_type] || "common.unknow") }}
+              </td>
+              <td key="file_name">
+                {{ item.file_name }}
+              </td>
 
-              <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="download" color="secondary" @click="onDownload(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.download") }}</q-tooltip>
-                </q-btn>
-                <q-btn flat fab-mini icon="settings" color="secondary" @click="onEdit(props.row)">
+              <td key="title" @click="onDetail(item)">
+                {{ item.title }}
+              </td>
+              <td key="time">
+                {{ genTimeFormat(item.file_start_time) }} ~
+                {{ genTimeFormat(item.file_end_time) }}
+              </td>
+              <td key="enabled">
+                <q-toggle v-model="item.enabled" color="green" />
+              </td>
+              <td key="action">
+                <q-btn flat fab-mini icon="settings" color="secondary" @click="onEdit(item)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onDownload(props.row)">
+                <q-btn flat fab-mini icon="download" color="secondary" @click="onDownload(item)">
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.download") }}</q-tooltip>
+                </q-btn>
+                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(item)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.detail") }}</q-tooltip>
                 </q-btn>
-              </q-td>
-            </q-tr>
-          </template>
-
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-        </q-table>
+              </td>
+            </tr>
+          </VueDraggableNext>
+        </q-markup-table>
       </template>
     </query>
   </div>
@@ -110,23 +96,35 @@
       <div>{{ $t("table_header.sure_download_document") }}</div>
     </template>
   </dialog-comp>
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+    <template #label>
+      <div>{{ $t("account_management.file_download") }}</div>
+    </template>
+    <template #mainContent>
+      <div>{{ $t("table_header.sure_delete_document") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
   import { reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps, useQuasar } from "quasar"
-
+  import { VueDraggableNext } from "vue-draggable-next"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { DOCUMENTDOWNLOAD_TYPE } from "@/utils/constants"
-  import { getdocumentDownloadList } from "@/api/documentDownload"
+  import {
+    getdocumentDownloadList,
+    getDocumentDownloadSequence,
+    deleteDocumentDownloadDetail
+  } from "@/api/documentDownload"
   import type { GetdocumentDownloadList } from "@/api/request.type"
   import type { documentDownloadItem } from "@/api/response.type"
   import { useRoute, useRouter } from "vue-router"
-  import { useEnv } from "src/hook/useEnv"
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
@@ -135,14 +133,13 @@
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
-  let { envData } = useEnv()
-  const appMode = envData().VITE_APP_MODE
+  const disabledDrag = ref(true)
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
     useDocumentType: true,
-    useDisplayObjectType: true,
+    useDocumentDownloadObjectType: true,
     useKeyword: true,
     useEnableStatus: true,
     useDatePicker: true,
@@ -151,8 +148,9 @@
 
   let { search, tableData, totalSize } = useSearch(getdocumentDownloadList)
   const { genTimeFormat } = useCommon()
-
+  let catchQueryForm: GetdocumentDownloadList
   async function onSubmit(queryForm: GetdocumentDownloadList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -217,6 +215,12 @@
       type: DialogType.EDIT,
       useActions: true,
       submitFunction: handleDetail
+    },
+    remove: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRemove
     }
   })
   async function onDownload(row: documentDownloadItem) {
@@ -228,11 +232,13 @@
       file_list: any[]
     }
     detail: {}
+    remove: { id?: number }
   }>({
     view: {
       file_list: []
     },
-    detail: {}
+    detail: {},
+    remove: {}
   })
   const {
     dialog: detailDialog,
@@ -268,11 +274,58 @@
 
   const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
 
+  async function onDragEnd() {
+    const formatSequence = tableData.value.map((item: documentDownloadItem) => {
+      return {
+        id: item.id,
+        sequence: item.sequence
+      }
+    })
+    await getDocumentDownloadSequence(formatSequence)
+    onSubmit(catchQueryForm)
+  }
+
+  const {
+    dialog: removeDialog,
+    openDialog: openRemoveDialog,
+    loading: removeLoading,
+    openLoading: openRemoveLoading,
+    closeLoading: closeRemoveLoading,
+    closeDialog: closeRemove
+  } = useDialog()
+
+  function onRemove(row: documentDownloadItem) {
+    dialogData.remove.id = row.id
+    openRemoveDialog(row.id)
+  }
+  async function handleRemove() {
+    openRemoveLoading()
+    const res = await deleteDocumentDownloadDetail(dialogData.remove)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+      closeRemoveLoading()
+      closeRemove()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+  }
+
   const onDetail = (row: documentDownloadItem) => {
     dialogData.view.file_list = row.file_list
     openViewDialog()
   }
-  function onEdit(row) {
+  function onEdit(row: documentDownloadItem) {
     const { start, end } = route.query
     router.push({
       name: "DocumentDownloadEdit",
