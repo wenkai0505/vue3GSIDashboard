@@ -79,7 +79,7 @@ export type GetDepositAndWithdrawalList = BaseRequest & {
   payer?: number
   tierWhenDepositing?: number
   currency?: number
-  firstDeposit?: number
+  firstDeposit?: boolean
   saveStatus?: number
   operator?: string
   start: number
@@ -1099,4 +1099,31 @@ export type TypeNewBannerForm = {
   position: number
   game_type?: string
   product_code?: string
+}
+
+export type AgentCommissionRewardItem = {
+  currency: number | string
+  amount: number | string
+}
+export type AddAgentCommissionItem = {
+  info: agentCommissionInfo[]
+  member_ids: number[]
+  block_label_ids: number[]
+  member_levels: number[]
+  rebate_ratio: AgentCommissionRewardItem[]
+  rebate_ratio_data: AgentCommissionRewardItem[]
+  commission_limit: AgentCommissionRewardItem[]
+  commission_limit_data: AgentCommissionRewardItem[]
+  rewardType?: PROMOTION_REWARD_TYPE.Enums
+  settlement_type?: SETTLEMENT_CYCLE.Enums
+  settlement_week?: number
+}
+
+export type UpdateAgentCommissionItem = AddAgentCommissionItem & {
+  id?: number
+}
+
+export type agentCommissionInfo = {
+  lang: LANGUAGE_TYPE.Enums
+  title: string
 }

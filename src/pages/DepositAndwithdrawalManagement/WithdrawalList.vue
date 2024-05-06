@@ -32,7 +32,7 @@
                 {{ props.row.member_name }}
               </q-td>
               <q-td key="level_name" :props="props">
-                {{ props.row.level_name }}
+                {{ getDynamicLangValue(props.row.level_name) }}
               </q-td>
               <q-td key="payment_type" :props="props">
                 {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type]) }}
@@ -70,8 +70,12 @@
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props">
-                <q-btn color="green" class="q-mr-xs" @click="onConfirm(props.row)">{{ $t("btn.pass") }}</q-btn>
-                <q-btn color="red" @click="onReject(props.row)">{{ $t("btn.reject") }}</q-btn>
+                <q-btn color="green" :disable="props.row.status !== 1" class="q-mr-xs" @click="onConfirm(props.row)">{{
+                  $t("btn.pass")
+                }}</q-btn>
+                <q-btn color="red" :disable="props.row.status !== 1" @click="onReject(props.row)">{{
+                  $t("btn.reject")
+                }}</q-btn>
               </q-td>
               <!-- 審核日期 -->
               <q-td key="verified_date" :props="props">
@@ -337,6 +341,7 @@
 
   import { getMemberDetail, getMemberTagList } from "@/api/member"
   import memberTagOption from "@/components/forms/memberTagOption.vue"
+  import { useLanguageStore } from "src/stores/languageStore"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -711,6 +716,19 @@
     Object.assign(memberTag, res.data.list)
   }
 
+  const languageStore = useLanguageStore()
+
+  function getDynamicLangValue(data) {
+    if (data === null || data === "") {
+      return ""
+    }
+    const currentLang = languageStore.currentLanguage
+
+    const langValue = data[currentLang.toLowerCase()]
+
+    return langValue || ""
+  }
+
   function handleOpenDetail() {
     console.log(dialogData.detail, "detail")
     openDetailLoading()
@@ -777,6 +795,13 @@
         position: "top",
         timeout: 300
       })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
     }
   }
   const onReject = async (row: DepositAndWithdrawalItem) => {
@@ -788,6 +813,13 @@
       $q.notify({
         type: "positive",
         message: t("message.success"),
+        position: "top",
+        timeout: 300
+      })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
         position: "top",
         timeout: 300
       })

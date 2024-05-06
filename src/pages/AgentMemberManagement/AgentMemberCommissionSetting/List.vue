@@ -104,8 +104,10 @@
 
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { useAgentCommissionStore } from "@/stores/agentCommissionStore"
 
   const { t } = useI18n()
+  const agentCommissioStore = useAgentCommissionStore()
 
   const $q = useQuasar()
   const router = useRouter()
@@ -221,11 +223,13 @@
     })
   }
 
-  function onAdd() {
+  async function onAdd() {
+    await agentCommissioStore.initCommissionItem()
     router.push({
       name: "AgentMemberCommissionSettingAdd"
     })
   }
+
   function onCopy(row: GetAgentMemberCommissionSetting) {
     $q.notify({
       type: "positive",

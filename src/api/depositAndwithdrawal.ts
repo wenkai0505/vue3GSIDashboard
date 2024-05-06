@@ -15,19 +15,23 @@ export const getDepositList = (params: Request.GetDepositAndWithdrawalList) => {
     payment_gateway_id: params.payer,
     level_id: params.tierWhenDepositing,
     currency_id: params.currency,
-    is_first: (params.firstDeposit === 1) as boolean,
+    is_first: params.firstDeposit,
     status: params.saveStatus,
     operator: params.operator,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
-    date_type: [],
+    date_type: 0,
     offset: params.offset,
     size: params.size
   }
-  if (params.firstDeposit) {
-    payload.is_first = params.firstDeposit === 1 ? true : false
+
+  if (params.firstDeposit !== undefined && params.firstDeposit !== null) {
+    payload.is_first = (params.firstDeposit as any) === 1
   }
-  payload.date_type = (params.dateType === 0 ? ["1"] : ["2"]) as never[]
+
+  if (params.dateType !== undefined && params.dateType !== null) {
+    payload.date_type = params.dateType === 0 ? 1 : 2
+  }
 
   return get<Response.GetDepositAndWithdrawalList>("/deposit_entry/list", payload, {
     name: "getDepositList"
@@ -62,19 +66,22 @@ export const getWithdrawsList = (params: Request.GetDepositAndWithdrawalList) =>
     payment_gateway_id: params.payer,
     level_id: params.tierWhenDepositing,
     currency_id: params.currency,
-    is_first: (params.firstDeposit === 1) as boolean,
+    is_first: params.firstDeposit,
     status: params.saveStatus,
     operator: params.operator,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
-    date_type: [],
+    date_type: 0,
     offset: params.offset,
     size: params.size
   }
-  if (params.firstDeposit) {
-    payload.is_first = params.firstDeposit === 1 ? true : false
+  if (params.firstDeposit !== undefined && params.firstDeposit !== null) {
+    payload.is_first = (params.firstDeposit as any) === 1
   }
-  payload.date_type = (params.dateType === 0 ? ["1"] : ["2"]) as never[]
+
+  if (params.dateType !== undefined && params.dateType !== null) {
+    payload.date_type = params.dateType === 0 ? 1 : 2
+  }
 
   return get<Response.GetDepositAndWithdrawalList>("/withdraw_entry/list", payload, {
     name: "getWithdrawsList"

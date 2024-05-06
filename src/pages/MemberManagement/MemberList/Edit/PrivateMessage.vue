@@ -569,4 +569,7 @@
       padding-top: 0.2rem;
     }
   }
+  ::v-deep(.custom-hide) {
+    display: none;
+  }
 </style>
