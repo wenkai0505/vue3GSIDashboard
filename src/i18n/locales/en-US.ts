@@ -446,7 +446,9 @@ export default {
     "available_currencies": "Available currencies",
     "add_new_payment": "Add new payment",
     "currency_limit_deposit_information": "Currency and limit, deposit information",
-    "effective_betting": "Effective betting thresholds and bonuses"
+    "effective_betting": "Effective betting thresholds and bonuses",
+    "rebate_ratio": "Rebate ratio setting, membership platform profit (lost money) * rebate %",
+    "single_commission_limit": "Single settlement commission limit"
   },
   "step_tip": {
     "input_level_info": "Set basic level information",
@@ -1152,6 +1154,8 @@ export default {
     "collection_period": "Collection period",
     "after_distribution": "After distribution",
     "automatically_receive": "Automatically receive",
+    "rebate_ratio": "Rebate ratio setting, membership platform profit (lost money) * rebate %",
+    "single_commission_limit": "Single settlement commission limit",
     "gift_money": "gift money"
   },
   "block_dispatch_tag": {

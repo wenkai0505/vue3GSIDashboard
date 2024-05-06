@@ -14,7 +14,7 @@ const sheets = google.sheets({
 });
 
 // Google 表单 ID 和数据范围
-const spreadsheetId = '10F1pG6n5JJOcOqiP5qrh2Lllqc7dYIb9f8JPcK5VYHs';
+const spreadsheetId = '1mzhiXZRN7lrK50jp3Y2ayBaKpW3lzGvQOD2GWzdx4Xo';
 const range = 'Sheet1!A1:Z1460';
 
 // 下载数据

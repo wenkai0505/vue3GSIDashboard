@@ -1,4 +1,3 @@
-import AdminRequest from "../utils/adminRequest"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { STATUS } from "@/utils/constants"
@@ -85,27 +84,32 @@ export const deleteIpWhiteList = (params: Request.GetIpWhiteList) => {
 }
 
 export const getNoteSettingList = async (params: Request.GetNoteSettingList) => {
-  const { id, offset, size } = params
-
-  let fakeList: Response.GetNoteSettingList = [
-    {
-      id: 1,
-      title: "出款異常",
-      remark: ""
-    },
-    {
-      id: 2,
-      title: "入款異常",
-      remark: ""
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetNoteSettingList> = {
-    code: 0,
-    msg: "",
-    data: []
+  let payload = {
+    title: params.keyword
   }
+  return await get<Response.GetNoteSettingList>("/remark/list", payload, {
+    name: "getNoteSettingList"
+  })
+}
 
-  fakeRes.data = fakeList
-  return await fakeRes
+export const deleteNoteSetting = async (params: Request.GetNoteSettingList) => {
+  return await deleteData<Response.GetNoteSettingList>(
+    `/remark/${params.id}`,
+    {},
+    {
+      name: "deleteNoteSetting"
+    }
+  )
+}
+
+export const updateNoteSetting = async (params: Request.GetNoteSettingList) => {
+  return await put<Response.GetNoteSettingList>(`/remark/update`, params, {
+    name: "updateNoteSetting"
+  })
+}
+
+export const addNoteSetting = async (params: Request.GetNoteSettingList) => {
+  return await post<Response.GetNoteSettingList>(`/remark`, params, {
+    name: "addNoteSetting"
+  })
 }

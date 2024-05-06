@@ -446,7 +446,9 @@ export default {
     "available_currencies": "可開幣別",
     "add_new_payment": "新增支付",
     "currency_limit_deposit_information": "幣別及限額、存款資訊",
-    "effective_betting": "有效投注門檻及獎金"
+    "effective_betting": "有效投注門檻及獎金",
+    "rebate_ratio": "返佣比例設定，會員平台盈利(輸錢)*返佣%",
+    "single_commission_limit": "單次結算佣金上限"
   },
   "step_tip": {
     "input_level_info": "設定層級基本資料",
@@ -1152,6 +1154,8 @@ export default {
     "collection_period": "領取期限",
     "after_distribution": "派發後",
     "automatically_receive": "自動領取",
+    "rebate_ratio": "返佣比例設定，會員平台盈利(輸錢)*返佣%",
+    "single_commission_limit": "單次結算佣金上限",
     "gift_money": "禮金"
   },
   "block_dispatch_tag": {

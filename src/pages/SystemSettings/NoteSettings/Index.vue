@@ -29,8 +29,8 @@
                 {{ props.row.title }}
               </q-td>
               <!-- 備註 -->
-              <q-td key="remark" :props="props">
-                {{ props.row.remark }}
+              <q-td key="desc" :props="props">
+                {{ props.row.desc }}
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
@@ -70,7 +70,7 @@
       <div class="row q-col-gutter-md items-baseline q-mb-md">
         <div class="col-12 col-sm-3">{{ $t("table_header.remark") }}</div>
         <div class="col-12 col-sm-9">
-          <q-input v-model="dialogData.edit.remark" type="textarea" class="" outlined />
+          <q-input v-model="dialogData.edit.desc" type="textarea" class="" outlined />
         </div>
       </div>
     </template>
@@ -120,7 +120,7 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
-  import { getNoteSettingList } from "@/api/systemSettings"
+  import { getNoteSettingList, deleteNoteSetting, updateNoteSetting, addNoteSetting } from "@/api/systemSettings"
   import type { GetNoteSettingList } from "@/api/request.type"
   import type { NoteSettingItem } from "@/api/response.type"
 
@@ -136,7 +136,9 @@
 
   let { search, tableData, totalSize } = useSearch(getNoteSettingList)
 
+  let catchQueryForm: GetNoteSettingList
   async function onSubmit(queryForm: GetNoteSettingList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -156,9 +158,9 @@
       align: "center"
     },
     {
-      name: "remark",
+      name: "desc",
       label: t("table_header.remark"),
-      field: "remark",
+      field: "desc",
       sortable: false,
       align: "center"
     },
@@ -171,17 +173,11 @@
     }
   ])
 
-  const selection = reactive<{
-    list: NoteSettingItem[]
-  }>({
-    list: []
-  })
-
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     edit: {
       type: DialogType.EDIT,
       useActions: true,
-      submitFunction: handleedit
+      submitFunction: handleEdit
     },
     add: {
       type: DialogType.ADD,
@@ -203,7 +199,7 @@
     edit: {
       id: number
       title: string
-      remark: string
+      desc: string
     }
     remove: {}
     add: { id: number; title: string; remark: string }
@@ -211,7 +207,7 @@
     edit: {
       id: 0,
       title: "",
-      remark: ""
+      desc: ""
     },
     remove: {},
     add: { id: 0, title: "", remark: "" }
@@ -222,20 +218,32 @@
     openDialog: openRemoveDialog,
     loading: removeLoading,
     openLoading: openRemoveLoading,
-    closeLoading: closeRemoveLoading
+    closeLoading: closeRemoveLoading,
+    closeDialog: closeRemove
   } = useDialog()
 
   async function handleRemove() {
     openRemoveLoading()
-    // call api
-    //onSubmit(catchQueryForm)
-    $q.notify({
-      type: "positive",
-      message: t("message.delete_success"),
-      position: "top",
-      timeout: 300
-    })
-    closeRemoveLoading()
+    const res = await deleteNoteSetting(dialogData.remove)
+
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+      closeRemoveLoading()
+      closeRemove()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
   }
 
   const $q = useQuasar()
@@ -245,29 +253,38 @@
     openDialog: openEditDialog,
     closeDialog: closeEditDialog,
     loading: editLoading,
-    openLoading: openeditLoading,
-    closeLoading: closeeditLoading
+    openLoading: openEditLoading,
+    closeLoading: closeEditLoading
   } = useDialog()
 
   const onAction = (row: NoteSettingItem) => {
     dialogData.edit.id = row.id
     dialogData.edit.title = row.title
-    dialogData.edit.remark = row.remark
+    dialogData.edit.desc = row.desc
 
     openEditDialog()
   }
 
-  function handleedit() {
-    openeditLoading()
-
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
-
-    closeeditLoading()
+  async function handleEdit() {
+    openEditLoading()
+    const res = await updateNoteSetting(dialogData.edit)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeEditDialog()
+      closeEditLoading()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
   }
 
   const {
@@ -275,23 +292,33 @@
     openDialog: openAddDialog,
     loading: addLoading,
     openLoading: openAddLoading,
-    closeLoading: closeAddLoading
+    closeLoading: closeAddLoading,
+    closeDialog: closeAddDialog
   } = useDialog()
 
   function onAdd() {
     openAddDialog()
   }
-  function handleAdd() {
+  async function handleAdd() {
     openAddLoading()
-    // call api
-    $q.notify({
-      type: "positive",
-      message: t("message.add_success"),
-      position: "top",
-      timeout: 300
-    })
-
-    closeAddLoading()
+    const res = await addNoteSetting(dialogData.add)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeAddDialog()
+      closeAddLoading()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
   }
 </script>
 

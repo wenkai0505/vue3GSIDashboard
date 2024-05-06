@@ -62,10 +62,10 @@
         <q-btn flat class="col-12 q-pa-xs flex" v-for="(item, index) in dialogData.view.file_list" :key="index">
           <div class="flex flex-row dw-left">
             <div class="q-pa-md">
-              <span>{{ item }}</span>
+              <span>{{ item.file_name }}</span>
             </div>
           </div>
-          <q-btn flat icon="download" color="black" />
+          <q-btn flat icon="download" color="black" @click="onDownloadFile(item)" />
         </q-btn>
       </div>
     </template>
@@ -91,9 +91,13 @@
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { DOCUMENTDOWNLOAD_TYPE } from "@/utils/constants"
-  import { getdocumentDownloadList } from "@/api/documentDownload"
+  import {
+    getdocumentDownloadList,
+    getDocumentDownloadDialogFileList,
+    getDocumentDownloadDialogFileFolderList
+  } from "@/api/documentDownload"
   import type { GetdocumentDownloadList } from "@/api/request.type"
-  import type { documentDownloadItem } from "@/api/response.type"
+  import type { documentDownloadItem, downloadListItem } from "@/api/response.type"
 
   import { useEnv } from "src/hook/useEnv"
   import { useDialog } from "@/hook/useDialog"
@@ -194,32 +198,51 @@
 
   async function handleDetail() {
     openDetailLoading()
-    // 缺下載 api
-    // const res = await downloadDocumentDownload()
-    // if (res.code === 0) {
-    $q.notify({
-      type: "positive",
-      message: t("message.download_successful"),
-      position: "top",
-      timeout: 300
-    })
-    closeDetailLoading()
-    closeDetailDialog()
-    // } else {
-    //   $q.notify({
-    //     type: "negative",
-    //     message: res.msg,
-    //     position: "top",
-    //     timeout: 1000
-    //   })
-    // }
+    const res = await getDocumentDownloadDialogFileFolderList(dialogData.detail)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.download_successful"),
+        position: "top",
+        timeout: 300
+      })
+      closeDetailLoading()
+      closeDetailDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
   }
 
   const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
 
-  const onDetail = (row: documentDownloadItem) => {
-    dialogData.view.file_list = row.file_list
-    openViewDialog()
+  const onDetail = async (row: documentDownloadItem) => {
+    dialogData.view = row
+    const res = await getDocumentDownloadDialogFileList(dialogData.view)
+    if (res.code === 0) {
+      dialogData.view.file_list = res
+      openViewDialog()
+    }
+  }
+  function onDownloadFile(item: downloadListItem) {
+    try {
+      // 下载网址 = 后台网址 + file_path
+      const worksheetPath = `${window.location.origin}/${item.file_path}`
+
+      const link = document.createElement("a")
+      link.href = worksheetPath
+      link.download = item.file_name
+
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } catch (error) {
+      console.error(error)
+    }
   }
 </script>
 <style scoped>

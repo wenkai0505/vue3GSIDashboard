@@ -77,3 +77,23 @@ export const updateDocumentDownloadDetail = async (params: Request.GetdocumentDo
     name: "updateDocumentDownloadDetail"
   })
 }
+
+export const getDocumentDownloadDialogFileList = async (params: Request.GetdocumentDownloadList) => {
+  return await get<Response.GetdocumentDownloadList>(
+    `/file/filelist/${params.id}`,
+    {},
+    {
+      name: "getDocumentDownloadDialogFileList"
+    }
+  )
+}
+
+export const getDocumentDownloadDialogFileFolderList = async (params: Request.GetdocumentDownloadList) => {
+  return await get<Response.GetdocumentDownloadList>(
+    `/file/folder/${params.id}`,
+    {},
+    {
+      name: "getDocumentDownloadDialogFileFolderList"
+    }
+  )
+}
