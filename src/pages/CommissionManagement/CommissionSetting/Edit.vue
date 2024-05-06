@@ -579,7 +579,7 @@
 
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
-        // goBack()
+        goBack()
       })
   })
   const initTable = () => {

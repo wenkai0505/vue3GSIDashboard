@@ -1,111 +1,79 @@
-import AdminRequest from "../utils/adminRequest"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
+import { get, post, put, deleteData } from "@/utils/request"
 
 export const getdocumentDownloadList = async (params: Request.GetdocumentDownloadList) => {
-  console.log("get member list payload:")
-  console.log(params)
-
-  const { id, offset, size } = params
-
-  let fakeList: Response.GetdocumentDownloadList = [
-    {
-      id: 10,
-      type: 1,
-      display_target: "前端曝光",
-      title: "開站相關開站相關開站相關",
-      announcement_time: 1693295184381,
-      enable_or_disable: 1,
-      actions: 0,
-      download_list: [
-        {
-          title: "download1",
-          link: ""
-        }
-      ]
-    },
-    {
-      id: 12,
-      type: 2,
-      display_target: "全代理",
-      title: "總代申請總代申請總代申請",
-      announcement_time: 1693295184281,
-      enable_or_disable: 1,
-      actions: 0,
-      download_list: [
-        {
-          title: "download1",
-          link: ""
-        }
-      ]
-    },
-    {
-      id: 15,
-      type: 3,
-      display_target: "全代理",
-      title: "技術教學技術教學技術教學",
-      announcement_time: 1673295184281,
-      enable_or_disable: 1,
-      actions: 0,
-      download_list: [
-        {
-          title: "download1",
-          link: ""
-        }
-      ]
-    },
-    {
-      id: 18,
-      type: 4,
-      display_target: "指定總代",
-      title: "客服指導客服指導客服指導",
-      announcement_time: 1677295184281,
-      enable_or_disable: 1,
-      actions: 0,
-      download_list: [
-        {
-          title: "download1",
-          link: ""
-        }
-      ]
-    },
-    {
-      id: 20,
-      type: 5,
-      display_target: "指定總代",
-      title: "API文件相關API文件相關",
-      announcement_time: 1677295184281,
-      enable_or_disable: 1,
-      actions: 0,
-      download_list: [
-        {
-          title: "download1",
-          link: ""
-        }
-      ]
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetdocumentDownloadList> = {
-    code: 0,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
+  const payload = {
+    type: params.documentType,
+    file_type: params.documentType,
+    target: params.displayObjectType,
+    enabled: params.enable,
+    title: params.keyword,
+    start_date: params.start,
+    end_date: params.end,
+    offset: params.offset,
+    size: params.size
   }
+  return await get<Response.GetdocumentDownloadList>("/file/list", payload, {
+    name: "getdocumentDownloadList"
+  })
+}
 
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
+// 总理列表
+export const getDocumentDownloadMasterList = async () => {
+  return await get<Response.GetdocumentDownloadList>(
+    "/file/master",
+    {},
+    {
+      name: "getDocumentDownloadMasterList"
+    }
+  )
+}
+// 代理列表
+export const getDocumentDownloadAgentList = async () => {
+  return await get<Response.GetdocumentDownloadList>(
+    "/file/agent",
+    {},
+    {
+      name: "getDocumentDownloadAgentList"
+    }
+  )
+}
 
-  if (id) {
-    fakeList = fakeList.filter((item) => item.id.includes(id))
-  }
+export const getDocumentDownloadSequence = async (params: Request.GetdocumentDownloadList) => {
+  return await put<Response.GetdocumentDownloadList>(`/file/sequence`, params, {
+    name: "getDocumentDownloadSequence"
+  })
+}
 
-  fakeRes.pagination!.total = fakeList.length
+export const deleteDocumentDownloadDetail = async (params: Request.GetdocumentDownloadList) => {
+  return await deleteData<Response.GetdocumentDownloadList>(
+    `/file/${params.id}`,
+    {},
+    {
+      name: "deleteDocumentDownloadDetail"
+    }
+  )
+}
 
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+export const getDocumentDownloadDetail = async (params: Request.GetdocumentDownloadList) => {
+  return await get<Response.GetdocumentDownloadList>(
+    `/file/${params.id}/info`,
+    {},
+    {
+      name: "getDocumentDownloadDetail"
+    }
+  )
+}
+
+export const addDocumentDownloadDetail = async (params: Request.GetdocumentDownloadList) => {
+  return await post<Response.GetdocumentDownloadList>(`/file`, params, {
+    name: "addDocumentDownloadDetail"
+  })
+}
+
+export const updateDocumentDownloadDetail = async (params: Request.GetdocumentDownloadList) => {
+  return await put<Response.GetdocumentDownloadList>(`/file/${params.id}`, params, {
+    name: "updateDocumentDownloadDetail"
+  })
 }

@@ -548,7 +548,8 @@ export default {
     "display_object_target": "Display Object Target",
     "trading_action": "Trading Action",
     "admin_agent_account": "Admin Agent Account",
-    "group_name": "Group name"
+    "group_name": "Group name",
+    "object": "object"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -840,7 +841,8 @@ export default {
     "distribution_level": "Distribution level",
     "promotion_calculation_method": "Promotion calculation method",
     "number_of_withdrawals": "Number of withdrawals per day",
-    "sure_download_document": "This operation will download the document. Do you want to continue?"
+    "sure_download_document": "This operation will download the document. Do you want to continue?",
+    "sure_delete_document": "This operation will delete the file. Do you want to continue?"
   },
   "message": {
     "success": "Success",
@@ -897,11 +899,15 @@ export default {
     "label_A": "Label A"
   },
   "download_type": {
-    "website_opening": "Website Opening",
-    "general_agent_application": "General Agent Application",
-    "technology_teaching": "Technology Teaching",
-    "customer_service": "Customer Service",
-    "api_file": "API File"
+    "file_type_general": "file type general",
+    "file_type_request": "file type request",
+    "file_type_manual": "file type manual",
+    "file_type_customer_service": "file type customer service"
+  },
+  "download_object": {
+    "file_target_all_master": "file target all master",
+    "file_target_all_agent": "file target all agent",
+    "file_target_specific_agent": "file target specific agent"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1035,11 +1041,10 @@ export default {
     "custom_service_leader": "Customer service supervisor"
   },
   "announcement_type": {
-    "game_news": "Game News",
-    "event_news": "Event News",
-    "system_line_class": "System Line Class",
-    "feature_updates": "Feature Updates",
-    "latest_news_from_general_agent": "Latest News From General Agent"
+    "announcement_target_all_master": "announcement target all master",
+    "announcement_target_all_agent": "announcement target all agent",
+    "announcement_target_specific_agent": "announcement target specific agent",
+    "announcement_target_frontend": "announcement target frontend"
   },
   "event_type": {
     "deposit_bonus": "Deposit Bonus",
@@ -1247,9 +1252,9 @@ export default {
     "deposit_and_withdrawal_flow": "Deposit And Withdrawal Flow"
   },
   "display_object_type": {
-    "front_end_exposure": "front-end exposure",
-    "full_agent": "Full agent",
-    "designated_general_agent": "Designated general agent"
+    "announcement type general": "announcement type general",
+    "announcement_type_game": "announcement type game",
+    "announcement_type_function": "announcement type function"
   },
   "save_status_type": {
     "success": "Success",

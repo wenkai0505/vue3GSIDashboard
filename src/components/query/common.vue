@@ -295,6 +295,7 @@
     "announcementType",
     "documentType",
     "displayObjectType",
+    "documentDownloadObjectType",
     "tradingActionType",
     "accountStatus"
   ]
@@ -362,6 +363,7 @@
     useAnnouncementType: "announcementType",
     useDocumentType: "documentType",
     useDisplayObjectType: "displayObjectType",
+    useDocumentDownloadObjectType: "documentDownloadObjectType",
     useTradingActionType: "tradingActionType",
     useGroupName: "groupName"
   }

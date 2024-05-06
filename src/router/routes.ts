@@ -1595,7 +1595,41 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "文檔下載", i18nKey: "menu.document_download", link: "/DocumentDownload" }],
           icon: "document",
           menuShow: ["admin", "agent", "generalAgent"]
-        }
+        },
+        children: [
+          {
+            path: "/DocumentDownload",
+            component: () => import("pages/DocumentDownload/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "文檔下載", i18nKey: "menu.document_download", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["admin"]
+            },
+            children: [
+              {
+                path: "",
+                name: "DocumentDownloadList",
+                component: () => import("pages/DocumentDownload/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "DocumentDownloadEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/DocumentDownload/Edit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "DocumentDownloadAdd",
+                name: "DocumentDownloadAdd",
+                component: () => import("pages/DocumentDownload/Add.vue"),
+                meta: {}
+              }
+            ]
+          }
+        ]
       }
     ]
   },

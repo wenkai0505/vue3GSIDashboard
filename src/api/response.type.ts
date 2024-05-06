@@ -373,15 +373,30 @@ export type MemberTagItem = {
 
 export type GetMemberTagList = MemberTagItem[]
 
+export type documentDownloadDetailItem = {
+  id: number
+  file_type: number
+  target: number
+  title: string
+  desc: string
+  file_end_time: string
+  enabled: boolean
+  file: string
+  target_audience: []
+}
+
 export type documentDownloadItem = {
   id: number
-  type: number
-  display_target: string
+  file_type: number
+  target: number
   title: string
-  announcement_time: number
-  enable_or_disable: number
-  actions: number
-  download_list: downloadListItem[]
+  sequence: number
+  desc: string
+  time: string
+  enabled: boolean
+  img_url: string
+  target_audience: []
+  file_list: downloadListItem[]
 }
 
 export type GetdocumentDownloadList = documentDownloadItem[]

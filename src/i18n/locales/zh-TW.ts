@@ -548,7 +548,8 @@ export default {
     "display_object_target": "公告對象",
     "trading_action": "交易動作",
     "admin_agent_account": "總代",
-    "group_name": "群組名稱"
+    "group_name": "群組名稱",
+    "object": "對象"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -840,7 +841,8 @@ export default {
     "distribution_level": "派發等級",
     "promotion_calculation_method": "晉級計算方式",
     "number_of_withdrawals": "每日取款次數",
-    "sure_download_document": "此操作將下載文檔，是否繼續？"
+    "sure_download_document": "此操作將下載文檔，是否繼續？",
+    "sure_delete_document": "此操作將刪除該檔案，是否繼續 ?"
   },
   "message": {
     "success": "成功",
@@ -897,11 +899,15 @@ export default {
     "label_A": "標籤A"
   },
   "download_type": {
-    "website_opening": "開站相關",
-    "general_agent_application": "總代申請",
-    "technology_teaching": "技術教學",
-    "customer_service": "客服指導",
-    "api_file": "API文件相關"
+    "file_type_general": "文件類型一般",
+    "file_type_request": "文件類型請求",
+    "file_type_manual": "文件類型手冊",
+    "file_type_customer_service": "文件類型客戶服務"
+  },
+  "download_object": {
+    "file_target_all_master": "文件目標所有主控",
+    "file_target_all_agent": "文件目標所有代理",
+    "file_target_specific_agent": "文件目標特定代理"
   },
   "action_type": {
     "deposit": "存款",
@@ -1035,11 +1041,10 @@ export default {
     "custom_service_leader": "客服主管"
   },
   "announcement_type": {
-    "game_news": "遊戲消息",
-    "event_news": "活動消息",
-    "system_line_class": "系統線路類",
-    "feature_updates": "功能更新",
-    "latest_news_from_general_agent": "總代最新消息"
+    "announcement_target_all_master": "公告目標全主",
+    "announcement_target_all_agent": "公告對象為所有代理商",
+    "announcement_target_specific_agent": "公告目標特定代理",
+    "announcement_target_frontend": "公告目標前端"
   },
   "event_type": {
     "deposit_bonus": "存款優惠",
@@ -1247,9 +1252,9 @@ export default {
     "deposit_and_withdrawal_flow": "存款/出款"
   },
   "display_object_type": {
-    "front_end_exposure": "前端曝光",
-    "full_agent": "全代理",
-    "designated_general_agent": "指定總代"
+    "announcement type general": "一般公告類型",
+    "announcement_type_game": "公告類型遊戲",
+    "announcement_type_function": "公告類型功能"
   },
   "save_status_type": {
     "success": "成功",
