@@ -49,7 +49,7 @@ export const useAgentCommissionStore = defineStore("agentCommissionStore", {
         member_levels: [],
         rebate_ratio: [],
         rebate_ratio_data: [],
-        commission_limit: [{ currency: "AED", amount: 2 }],
+        commission_limit: [],
         commission_limit_data: [],
         rewardType: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
         settlement_type: SETTLEMENT_CYCLE.Enums.Daily,

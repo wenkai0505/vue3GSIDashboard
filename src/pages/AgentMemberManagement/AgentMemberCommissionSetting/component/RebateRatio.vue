@@ -12,7 +12,7 @@
         <tbody>
           <tr>
             <td v-for="item in form.rebate_ratio_data" :key="item.currency">
-              <q-number v-model="item.amount" :options="optionsParcent" dense borderless square />
+              <q-number v-model="item.amount" :options="optionsParcent" dense borderless square :disable="readOnly" />
             </td>
           </tr>
         </tbody>
@@ -35,6 +35,14 @@
 
   import { getCurrencyList } from "@/api/common"
   import { LANGUAGE_TYPE, CURRENCY_TYPE } from "@/utils/constants"
+
+  const props = defineProps({
+    readOnly: {
+      type: [Boolean],
+      required: false,
+      default: () => false
+    }
+  })
 
   const languageStore = useLanguageStore()
   const store = useAgentCommissionStore()

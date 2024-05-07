@@ -12,7 +12,7 @@
         </template>
 
         <template #step3>
-          <!--<Step3Comp />-->
+          <Step3Comp />
         </template>
 
         <template #step4>

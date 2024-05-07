@@ -3,7 +3,7 @@
     <!-- 前端資訊tabs -->
     <q-card-section class="q-pb-xs">
       <div class="row tab-container">
-        <div class="col-6">
+        <div class="col-7">
           <div>{{ $t("query_params.commission_name") }}</div>
           <q-tabs v-model="language.current" class="justify-start bottom_border">
             <q-tab
@@ -23,10 +23,11 @@
             </q-tab-panel>
           </q-tab-panels>
         </div>
-        <div class="col-5 q-ml-lg">
+        <div class="col-7 q-pt-lg">
           <div class="row q-col-gutter-xl">
             <div class="col-12">
               <div class="q-pb-lg">{{ $t("query_params.member_account") }}</div>
+
               <q-select
                 v-model="form.member_ids"
                 :options="accountOption"
@@ -42,7 +43,13 @@
                 square
                 borderless
                 dense
-              />
+                bottom-slots
+                :disable="readOnly"
+              >
+                <template v-slot:append>
+                  <q-icon name="search" @click.stop.prevent />
+                </template>
+              </q-select>
             </div>
           </div>
         </div>
@@ -120,6 +127,14 @@
   import { getMemberQuotaMemberSearch } from "@/api/member"
   import { getCurrencyList } from "@/api/common"
   import { LANGUAGE_TYPE, CURRENCY_TYPE } from "@/utils/constants"
+
+  const props = defineProps({
+    readOnly: {
+      type: [Boolean],
+      required: false,
+      default: () => false
+    }
+  })
 
   const slots = useSlots()
   const { t } = useI18n()
