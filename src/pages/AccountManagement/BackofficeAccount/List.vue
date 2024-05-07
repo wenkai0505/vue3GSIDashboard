@@ -28,7 +28,10 @@
                 <span v-else>{{ props.row.id }}</span>
               </q-td>
               <!--帳號-->
-              <q-td key="account" :props="props" @click="onEdit(props.row)">
+              <!-- <q-td key="account" :props="props" @click="onEdit(props.row)">
+                {{ props.row.account }}
+              </q-td> -->
+              <q-td key="account" :props="props">
                 {{ props.row.account }}
               </q-td>
               <!--名稱-->
