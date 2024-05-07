@@ -345,6 +345,7 @@ export default {
     "agent_member_commission_setting": "Agent Member Commission Setting",
     "agency_relationship_chain_settings": "Agency Relationship Chain Settings",
     "agency_commission_review": "Agency Commission Review",
+    "agency_commission_detail": "Agency Commission Detail",
     "commission_report": "Commission Report",
     "system_settings": "System Settings",
     "template_settings": "Template Settings",
@@ -720,6 +721,7 @@ export default {
     "settlement_date": "Settlement Date",
     "game": "Game",
     "bet_number": "Bet number",
+    "settlement_scope": "Settlement scope",
     "end_date": "End date",
     "total": "Total",
     "delete_account": "Delete account",
@@ -842,7 +844,9 @@ export default {
     "promotion_calculation_method": "Promotion calculation method",
     "number_of_withdrawals": "Number of withdrawals per day",
     "sure_download_document": "This operation will download the document. Do you want to continue?",
-    "sure_delete_document": "This operation will delete the file. Do you want to continue?"
+    "sure_delete_document": "This operation will delete the file. Do you want to continue?",
+    "rebate_ratio": "Rebate ratio",
+    "subordinate_members": "Number of subordinate members"
   },
   "message": {
     "success": "Success",

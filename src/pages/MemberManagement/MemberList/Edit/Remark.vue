@@ -17,17 +17,17 @@
     >
       <template #body="props">
         <q-tr>
-          <q-td key="id" :props="props">
-            {{ props.row.id }}
+          <q-td key="member_id" :props="props">
+            {{ props.row.member_id }}
           </q-td>
-          <q-td key="content" :props="props">
-            {{ props.row.content }}
+          <q-td key="remark" :props="props">
+            {{ props.row.remark }}
           </q-td>
-          <q-td key="creation_date" :props="props">
-            {{ genTimeFormat(props.row.creation_date) }}
+          <q-td key="created_at" :props="props">
+            {{ genTimeFormat(props.row.created_at) }}
           </q-td>
-          <q-td key="add_personnel" :props="props">
-            {{ props.row.add_personnel }}
+          <q-td key="display_name" :props="props">
+            {{ props.row.display_name }}
           </q-td>
         </q-tr>
       </template>
@@ -42,7 +42,7 @@
       <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
         {{ $t("btn.cancel") }}
       </q-btn>
-      <q-btn color="main-color" class="btnSubmit" :loading="isLoading">{{ $t("btn.check") }}</q-btn>
+      <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
     </q-card-actions>
   </div>
 
@@ -72,7 +72,7 @@
       <div class="row q-col-gutter-md items-baseline q-mb-md">
         <div class="col-12 col-sm-3">{{ $t("table_header.content") }}</div>
         <div class="col-12 col-sm-9">
-          <q-input v-model="dialogData.add.content" type="textarea" outlined />
+          <q-input v-model="dialogData.add.remark" type="textarea" outlined />
         </div>
       </div>
     </template>
@@ -87,17 +87,14 @@
 </template>
 
 <script lang="ts" setup>
-  import { useRouter } from "vue-router"
-  import { CustomQTableProps, QTableProps, useQuasar } from "quasar"
+  import { useRoute, useRouter } from "vue-router"
+  import { CustomQTableProps, useQuasar } from "quasar"
   import { reactive, computed, ref, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
 
-  import { getMemberRemarkList } from "@/api/member"
+  import { getMemberRemarkList, addMemberRemark } from "@/api/member"
   import type { GetMemberRemarkList } from "@/api/request.type"
   import type { MemberRemarkItem } from "@/api/response.type"
-
-  import query, { IQueryConfig } from "@/components/query/common.vue"
-  import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
 
@@ -106,6 +103,7 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
   const { t } = useI18n()
+  const route = useRoute()
   const router = useRouter()
   const isLoading = ref(false)
   const $q = useQuasar()
@@ -114,34 +112,35 @@
 
   const { genTimeFormat } = useCommon()
   onMounted(() => {
-    searchRemarkList({})
+    const id = route.params.id as string
+    searchRemarkList(id)
   })
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "id",
+      name: "member_id",
       label: t("table_header.id"),
-      field: "id",
+      field: "member_id",
       sortable: false,
       align: "center"
     },
     {
-      name: "content",
+      name: "remark",
       label: t("table_header.content"),
-      field: "content",
+      field: "remark",
       sortable: false,
       align: "center"
     },
     {
-      name: "creation_date",
+      name: "created_at",
       label: t("table_header.created_on"),
-      field: "creation_date",
+      field: "created_at",
       sortable: false,
       align: "center"
     },
     {
-      name: "add_personnel",
+      name: "display_name",
       label: t("table_header.add_personnel"),
-      field: "add_personnel",
+      field: "display_name",
       sortable: false,
       align: "center"
     }
@@ -171,18 +170,18 @@
   }
   const dialogData = reactive<{
     edit: {
-      id: number
-      content: string
+      member_id: number
+      remark: string
     }
     remove: {}
-    add: { id: number; content: string }
+    add: { member_id: number; remark: string }
   }>({
     edit: {
-      id: 0,
-      content: ""
+      member_id: Number(route.params.id as string),
+      remark: ""
     },
     remove: {},
-    add: { id: 0, content: "" }
+    add: { member_id: Number(route.params.id as string), remark: "" }
   })
 
   const {
@@ -217,7 +216,7 @@
 
   const onAction = (row: MemberRemarkItem) => {
     dialogData.edit.id = row.id
-    dialogData.edit.content = row.content
+    dialogData.edit.remark = row.content
 
     openEditDialog()
   }
@@ -246,20 +245,32 @@
   function onAdd() {
     openAddDialog()
   }
-  function handleAdd() {
+  async function handleAdd() {
     openAddLoading()
-    // call api
-    $q.notify({
-      type: "positive",
-      message: t("message.add_success"),
-      position: "top",
-      timeout: 300
-    })
-
-    closeAddLoading()
+    const res = await addMemberRemark(dialogData.add)
+    console.log(res)
+    if (res.code === 0) {
+      closeAddLoading()
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 300
+      })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
   }
 
   function onCancel() {
+    router.push({ name: "MemberList" })
+  }
+  function onSubmit() {
     router.push({ name: "MemberList" })
   }
 </script>
