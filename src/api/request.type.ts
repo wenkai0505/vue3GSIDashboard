@@ -220,48 +220,24 @@ export type GetCashReportDetail = BaseRequest & {
 
 export type GetDepositReportList = BaseRequest & {
   id: number
-  deposit_number: number
-  agent_account: string
-  agent_name: string
-  member_account: string
-  date: string
+  depositNumber: string
   currency: number
-  payment_provider: number
-  fund_method: number
-  deposit_amount: string
-  deposit_currency: string
-  expense_deductions: number
-  discount: string
-  audit: string
-  actual_deposit: string
-  save_status: string
-  approval_time: string
-  total_deposit: string
-  total_withdrawal_amount: string
-  total_entry_exit: string
+  memberAccount: string
+  saveStatus: string
+  dateType: number
+  start: number
+  end: number
 }
 
 export type GetWithdrawalReportList = BaseRequest & {
   id: number
-  withdrawal_number: string
-  master_agent_account: string
-  master_agent_name: string
-  agent_account: string
-  agent_name: string
-  member_account: string
-  application_time: number
+  withdrawalNumber: string
   currency: number
-  payment_provider: string
-  fund_method: string
-  withdrawal_currency: string
-  deduct_amount: string
-  discount: string
-  actual_withdrawal: string
-  save_withdrawal_status: string
-  approval_time: number
-  total_deposit: string
-  total_withdrawal_amount: string
-  total_entry_exit: string
+  memberAccount: string
+  saveStatus: string
+  dateType: number
+  start: number
+  end: number
 }
 
 export type GetProductBetReportList = BaseRequest & {

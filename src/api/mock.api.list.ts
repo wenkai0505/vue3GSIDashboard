@@ -58,5 +58,6 @@ export default [
   "getDepositList",
   "getDepositDetail",
   "getWithdrawsList",
-  "getWithdrawDetail"
+  "getWithdrawDetail",
+  "getDepositReportList"
 ] as string[]

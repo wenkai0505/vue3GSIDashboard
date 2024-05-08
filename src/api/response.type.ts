@@ -487,7 +487,30 @@ export type depositReportItem = {
   verified_date: string
 }
 
-export type GetDepositReportList = depositReportItem[]
+export type GetDepositReportList = {
+  list: depositReportItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+  summary: {
+    page: {
+      amount: string
+      deduction_fee: string
+      promotion_amount: string
+      audit_amount: string
+      actual_amount: string
+    }
+    total: {
+      amount: string
+      deduction_fee: string
+      promotion_amount: string
+      audit_amount: string
+      actual_amount: string
+    }
+  }
+}
 
 export type withdrawalReportItem = {
   id: number
@@ -509,7 +532,28 @@ export type withdrawalReportItem = {
   verified_date: string
 }
 
-export type GetWithdrawalReportList = withdrawalReportItem[]
+export type GetWithdrawalReportList = {
+  list: withdrawalReportItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+  summary: {
+    page: {
+      amount: string
+      deduction_fee: string
+      promotion_amount: string
+      actual_amount: string
+    }
+    total: {
+      amount: string
+      deduction_fee: string
+      promotion_amount: string
+      actual_amount: string
+    }
+  }
+}
 
 export type productBetReportItem = {
   id: number

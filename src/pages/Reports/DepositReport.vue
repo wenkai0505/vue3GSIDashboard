@@ -21,13 +21,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="deposit_number" :props="props">
-                {{ props.row.deposit_number }}
-              </q-td>
-              <q-td key="agent_account" :props="props">
-                {{ props.row.agent_account }}
-              </q-td>
-              <q-td key="agent_name" :props="props">
-                {{ props.row.agent_name }}
+                {{ props.row.id }}
               </q-td>
               <q-td key="member_account" :props="props">
                 {{ props.row.member_account }}
@@ -66,13 +60,22 @@
                 {{ t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="verified_date" :props="props">
-                {{ genTimeFormat(props.row.verified_date) }}
+                {{ props.row.verified_date ? genTimeFormat(props.row.verified_date) : "-" }}
               </q-td>
             </q-tr>
           </template>
           <!-- 查無資料 -->
           <template #no-data>
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+
+          <template #bottom-row="props">
+            <table-total-comp
+              :columns="props.cols"
+              :table-data="tableData"
+              :total-data="tableTotal"
+              :sub-total-data="tableSubTotal"
+            />
           </template>
         </q-table>
       </template>
@@ -84,14 +87,14 @@
   import { QTableProps } from "quasar"
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
-
   import { getDepositReportList } from "@/api/report"
   import type { GetDepositReportList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+  import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { SAVE_STATUS_TYPE, WALLET_TYPE } from "@/utils/constants"
-  import { useDialog } from "src/hook/useDialog"
+
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
@@ -100,14 +103,14 @@
     usePagination: true,
     useCurrency: true,
     useFundMethod: true,
-    useDepositStatus: true,
+    useSaveStatus: true,
     useDepositNumber: true,
     useMemberAccount: true,
     useDatePicker: true,
     useDateType: true
   })
 
-  const { search, tableData, totalSize, tableTotal } = useSearch(getDepositReportList)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getDepositReportList)
 
   const { genTimeFormat } = useCommon()
 
@@ -120,20 +123,6 @@
       name: "deposit_number",
       label: t("table_header.deposit_number"),
       field: "deposit_number",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "agent_account",
-      label: t("table_header.agent_account"),
-      field: "agent_account",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "agent_name",
-      label: t("table_header.agent_name"),
-      field: "agent_name",
       sortable: false,
       align: "center"
     },
@@ -177,35 +166,50 @@
       label: t("table_header.deposit_currency"),
       field: "amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "amount",
+      totalColumn: "amount"
     },
     {
       name: "deduction_fee",
       label: t("table_header.expense_deductions"),
       field: "deduction_fee",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "deduction_fee",
+      totalColumn: "deduction_fee"
     },
     {
       name: "promotion_amount",
       label: t("table_header.discount"),
       field: "promotion_amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "promotion_amount",
+      totalColumn: "promotion_amount"
     },
     {
       name: "audit_amount",
       label: t("table_header.audit"),
       field: "audit_amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "audit_amount",
+      totalColumn: "audit_amount"
     },
     {
       name: "actual_amount",
       label: t("table_header.actual_deposit"),
       field: "actual_amount",
       sortable: false,
-      align: "center"
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "actual_amount",
+      totalColumn: "actual_amount"
     },
     {
       name: "status",
