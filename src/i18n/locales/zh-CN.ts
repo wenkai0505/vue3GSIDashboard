@@ -723,7 +723,6 @@ export default {
     "settlement_date": "结算日期",
     "game": "游戏",
     "bet_number": "注单编号",
-    "settlement_scope": "结算范围",
     "end_date": "结算时间",
     "total": "共",
     "delete_account": "删除帐号",
@@ -847,8 +846,8 @@ export default {
     "number_of_withdrawals": "每日取款次数",
     "sure_download_document": "此操作将下载文档，是否继续？",
     "sure_delete_document": "此操作将删除该档案，是否继续 ?",
-    "rebate_ratio": "返佣比例",
-    "subordinate_members": "下级会员数量"
+    "number_level_0_agents": "0级代理数量",
+    "number_of_subordinate_members": "下级会员数量"
   },
   "message": {
     "success": "成功",

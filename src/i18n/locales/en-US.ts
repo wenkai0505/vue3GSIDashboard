@@ -723,7 +723,6 @@ export default {
     "settlement_date": "Settlement Date",
     "game": "Game",
     "bet_number": "Bet number",
-    "settlement_scope": "Settlement scope",
     "end_date": "End date",
     "total": "Total",
     "delete_account": "Delete account",
@@ -847,8 +846,8 @@ export default {
     "number_of_withdrawals": "Number of withdrawals per day",
     "sure_download_document": "This operation will download the document. Do you want to continue?",
     "sure_delete_document": "This operation will delete the file. Do you want to continue?",
-    "rebate_ratio": "Rebate ratio",
-    "subordinate_members": "Number of subordinate members"
+    "number_level_0_agents": "Number of level 0 agents",
+    "number_of_subordinate_members": "Number of subordinate members"
   },
   "message": {
     "success": "Success",
