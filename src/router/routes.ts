@@ -593,27 +593,53 @@ export const routes: RouteRecordRaw[] = [
               }
             ]
           },
+          // {
+          //   path: "/AgentMemberManagement/AgentMemberCommissionReview",
+          //   component: () => import("pages/AgentMemberManagement/AgentMemberCommissionReview/Index.vue"),
+          //   meta: {
+          //     breadcrumb: [{ name: "代理佣金審核", i18nKey: "menu.agency_commission_review", link: "/" }],
+          //     icon: "description",
+          //     menuShow: ["agent"]
+          //   },
+          //   children: [
+          //     {
+          //       path: "",
+          //       name: "AgentMemberCommissionReviewList",
+          //       component: () => import("pages/AgentMemberManagement/AgentMemberCommissionReview/List.vue"),
+          //       meta: {}
+          //     },
+          //     {
+          //       path: "Detail",
+          //       name: "AgentMemberCommissionReviewDetail",
+          //       component: () => import("pages/AgentMemberManagement/AgentMemberCommissionReview/Detail/Index.vue"),
+          //       meta: {
+          //         backRouteName: "AgentMemberCommissionReviewList",
+          //         disableTabs: true
+          //       }
+          //     }
+          //   ]
+          // },
           {
-            path: "/AgentMemberManagement/AgentMemberCommissionReview",
-            component: () => import("pages/AgentMemberManagement/AgentMemberCommissionReview/Index.vue"),
+            path: "/AgentMemberManagement/AgentMemberCommissioDetail",
+            component: () => import("pages/AgentMemberManagement/AgentMemberCommissioDetail/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "代理佣金審核", i18nKey: "menu.agency_commission_review", link: "/" }],
+              breadcrumb: [{ name: "代理佣金明細", i18nKey: "menu.agency_commission_detail", link: "/" }],
               icon: "description",
               menuShow: ["agent"]
             },
             children: [
               {
                 path: "",
-                name: "AgentMemberCommissionReviewList",
-                component: () => import("pages/AgentMemberManagement/AgentMemberCommissionReview/List.vue"),
+                name: "AgentMemberCommissioDetailList",
+                component: () => import("pages/AgentMemberManagement/AgentMemberCommissioDetail/List.vue"),
                 meta: {}
               },
               {
-                path: "Detail",
-                name: "AgentMemberCommissionReviewDetail",
-                component: () => import("pages/AgentMemberManagement/AgentMemberCommissionReview/Detail/Index.vue"),
+                path: "Detail/:id",
+                name: "AgentMemberCommissioDetailDetail",
+                component: () => import("pages/AgentMemberManagement/AgentMemberCommissioDetail/Detail/Index.vue"),
                 meta: {
-                  backRouteName: "AgentMemberCommissionReviewList",
+                  backRouteName: "AgentMemberCommissioDetailList",
                   disableTabs: true
                 }
               }

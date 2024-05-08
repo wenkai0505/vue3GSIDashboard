@@ -789,41 +789,19 @@ export const getMemberBettingReport = async (params: Request.GetMemberBettingRep
 }
 
 export const getMemberRemarkList = async (params: Request.GetMemberRemarkList) => {
-  const fakeList: Response.GetMemberRemarkList = [
+  return get<Response.GetUserActionLog>(
+    `/member/${params}/remarks/list`,
+    {},
     {
-      id: 1,
-      content: "親愛的 jack001 您好，您2023-01-01共獲得佣金 USD 12,222，已派發至您的錢包，祝您遊戲愉快，謝謝",
-      creation_date: 1685548800000,
-      add_personnel: "管理者A"
-    },
-    {
-      id: 2,
-      content: "親愛的 jack002 您好，您2023-01-01共獲得佣金 USD 12,222，已派發至您的錢包，祝您遊戲愉快，謝謝",
-      creation_date: 1685548800000,
-      add_personnel: "管理者B"
-    },
-    {
-      id: 3,
-      content: "親愛的 jack003 您好，您2023-01-01共獲得佣金 USD 12,222，已派發至您的錢包，祝您遊戲愉快，謝謝",
-      creation_date: 1685548800000,
-      add_personnel: "管理者B"
-    },
-    {
-      id: 4,
-      content: "親愛的 jack004 您好，您2023-01-01共獲得佣金 USD 12,222，已派發至您的錢包，祝您遊戲愉快，謝謝",
-      creation_date: 1685548800000,
-      add_personnel: "管理者B"
+      name: "getMemberRemarkList"
     }
-  ]
+  )
+}
 
-  const fakeRes: Response.BaseResponse<Response.GetMemberRemarkList> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: []
-  }
-
-  fakeRes.data = fakeList
-  return await fakeRes
+export const addMemberRemark = async (params: Request.GetMemberRemarkList) => {
+  return await post<Response.GetMemberRemarkList>(`/member/remarks`, params, {
+    name: "addMemberRemark"
+  })
 }
 
 export const getMemberOperationReportList = (params: Request.GetMemberOperationReportList) => {

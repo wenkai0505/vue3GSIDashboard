@@ -345,6 +345,7 @@ export default {
     "agent_member_commission_setting": "代理佣金设定",
     "agency_relationship_chain_settings": "代理关系链设定",
     "agency_commission_review": "代理佣金审核",
+    "agency_commission_detail": "代理佣金明細",
     "commission_report": "佣金报表",
     "system_settings": "系统设定",
     "template_settings": "版型设定",
@@ -722,6 +723,7 @@ export default {
     "settlement_date": "结算日期",
     "game": "游戏",
     "bet_number": "注单编号",
+    "settlement_scope": "结算范围",
     "end_date": "结算时间",
     "total": "共",
     "delete_account": "删除帐号",
@@ -844,7 +846,9 @@ export default {
     "promotion_calculation_method": "晋级计算方式",
     "number_of_withdrawals": "每日取款次数",
     "sure_download_document": "此操作将下载文档，是否继续？",
-    "sure_delete_document": "此操作将删除该档案，是否继续 ?"
+    "sure_delete_document": "此操作将删除该档案，是否继续 ?",
+    "rebate_ratio": "返佣比例",
+    "subordinate_members": "下级会员数量"
   },
   "message": {
     "success": "成功",
