@@ -1,6 +1,7 @@
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { get, post, put, deleteData } from "@/utils/request"
+import { useCommon } from "@/hook/useCommon"
 
 export const getAnnouncementList = async (params: Request.GetAnnouncementList) => {
   const payload = {
@@ -47,14 +48,48 @@ export const getAnnouncementAgentList = async () => {
     }
   )
 }
-export const addAnnouncementDetail = async (params: Request.GetAnnouncementList) => {
-  return await post<Response.GetAnnouncementList>(`/announcement`, params, {
+export const addAnnouncementDetail = async (params: Request.GetAnnouncementDeatil) => {
+  console.log(params, "params")
+
+  const { genTimeFormat } = useCommon()
+
+  let payload = {
+    desc: params.desc,
+    enabled: params.enabled,
+    file: params.file,
+    announcement_type: params.file_type,
+    target: params.target,
+    target_audience: params.agent_name_group,
+    title: params.title,
+    announcement_start_time:
+      params.announcement_start_time !== undefined ? genTimeFormat(params.announcement_start_time) : undefined,
+    announcement_end_time:
+      params.announcement_end_time !== undefined ? genTimeFormat(params.announcement_end_time) : undefined
+  }
+
+  return await post<Response.GetAnnouncementList>(`/announcement`, payload, {
     name: "updateAnnouncementDetail"
   })
 }
 
-export const updateAnnouncementDetail = async (params: Request.GetAnnouncementList) => {
-  return await put<Response.GetAnnouncementList>(`/announcement/${params.id}`, params, {
+export const updateAnnouncementDetail = async (params: Request.GetAnnouncementDeatil) => {
+  const { genTimeFormat } = useCommon()
+
+  let payload = {
+    desc: params.desc,
+    enabled: params.enabled,
+    file: params.file,
+    announcement_type: params.file_type,
+    target: params.target,
+    target_audience: params.agent_name_group,
+    title: params.title,
+    announcement_start_time:
+      params.announcement_start_time !== undefined ? genTimeFormat(params.announcement_start_time) : undefined,
+    announcement_end_time:
+      params.announcement_end_time !== undefined ? genTimeFormat(params.announcement_end_time) : undefined
+  }
+
+  return await put<Response.GetAnnouncementList>(`/announcement/${params.id}`, payload, {
     name: "updateAnnouncementDetail"
   })
 }
@@ -64,7 +99,7 @@ export const getAnnouncementSequence = async (params: Request.GetAnnouncementLis
     name: "getAnnouncementSequence"
   })
 }
-export const deleteAnnouncementDetail = async (params: Request.GetAnnouncementList) => {
+export const deleteAnnouncementDetail = async (params: Request.GetAnnouncementDeatil) => {
   return await deleteData<Response.GetAnnouncementList>(
     `/announcement/${params.id}`,
     {},

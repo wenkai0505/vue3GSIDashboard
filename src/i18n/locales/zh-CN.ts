@@ -847,7 +847,17 @@ export default {
     "sure_download_document": "此操作将下载文档，是否继续？",
     "sure_delete_document": "此操作将删除该档案，是否继续 ?",
     "number_level_0_agents": "0级代理数量",
-    "number_of_subordinate_members": "下级会员数量"
+    "number_of_subordinate_members": "下级会员数量",
+    "commission_event_name": "佣金事件名称",
+    "number_of_members_lower_level": "会员数量(下级)",
+    "bet_amount_lower_level": "投注金额(下级)",
+    "rebate_ratio": "返佣比例",
+    "valid_bets_lower_level": "有效投注(下级)",
+    "profit_and_loss_lower_level": "盈亏(下级)",
+    "number_of_members_all": "会员数量(全部)",
+    "bet_amount_all": "投注金额(全部)",
+    "valid_bets_all": "有效投注(全部)",
+    "profit_and_loss_all": "盈亏(全部)"
   },
   "message": {
     "success": "成功",

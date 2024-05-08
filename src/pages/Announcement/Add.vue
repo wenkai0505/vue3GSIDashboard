@@ -19,25 +19,7 @@
               <q-select v-model="form.target" :options="objectDropdownList" dense emit-value map-options outlined />
             </div>
             <div class="col-6">
-              <q-input
-                v-model="form.time"
-                class="q-pt-lg"
-                outlined
-                stack-label
-                :label="$t('table_header.announcement_time')"
-              >
-                <template #prepend>
-                  <q-icon name="event" class="cursor-pointer">
-                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                      <q-date v-model="form.time" mask="YYYY-MM-DD">
-                        <div class="row items-center justify-end">
-                          <q-btn v-close-popup label="Close" color="primary" flat />
-                        </div>
-                      </q-date>
-                    </q-popup-proxy>
-                  </q-icon>
-                </template>
-              </q-input>
+              <DateTimePicker :date-time-model="dateTimeSelector" :on-update-date-time="onUpdateDateTime" />
             </div>
             <div class="col-6">
               <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
@@ -53,7 +35,6 @@
                       :false-value="0"
                       :true-value="1"
                       stack-label
-                      :loading="spinShow"
                       :label="form.enabled ? $t('common.enable') : $t('common.disable')"
                     />
                   </div>
@@ -88,13 +69,7 @@
               />
             </div>
             <div class="col-12 q-pt-lg">
-              <q-input
-                v-model="form.title"
-                outlined
-                stack-label
-                :loading="spinShow"
-                :label="$t('table_header.title')"
-              />
+              <q-input v-model="form.title" outlined stack-label :label="$t('table_header.title')" />
             </div>
             <div class="col-12 q-pt-lg">
               <Editor :model-value="form.desc" @update:model-value="handelEditor" />
@@ -153,6 +128,7 @@
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { addAnnouncementDetail } from "@/api/announcement"
   import SubPage from "layouts/SubPage/Index.vue"
+  import DateTimePicker from "@/components/query/dateTimePicker.vue"
 
   const route = useRoute()
   const router = useRouter()
@@ -174,7 +150,8 @@
     target: 1,
     title: "",
     desc: "",
-    time: "",
+    announcement_start_time: "",
+    announcement_end_time: "",
     enabled: 0,
     announcement_object: [],
     agent_name_group: [],
@@ -185,6 +162,19 @@
     router.back()
   }
 
+  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
+    from: undefined,
+    to: undefined
+  })
+  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
+    if (!newValue) {
+      dateTimeSelector.from = undefined
+      dateTimeSelector.to = undefined
+      return
+    }
+    dateTimeSelector.from = newValue.from
+    dateTimeSelector.to = newValue.to
+  }
   const announcementTag = computed(() => [
     {
       label: t("announcement_tag.home"),
@@ -256,6 +246,10 @@
   const $q = useQuasar()
   const isLoading = ref(false)
   async function onSubmit() {
+    if (dateTimeSelector.from !== undefined && dateTimeSelector.to !== undefined) {
+      form.announcement_start_time = dateTimeSelector.from
+      form.announcement_end_time = dateTimeSelector.to
+    }
     isLoading.value = true
     const { code, msg } = await addAnnouncementDetail(form)
     if (code === 0) {
@@ -308,8 +302,8 @@
   ::v-deep(.q-textarea .q-field__control) {
     height: 56px;
   }
-  ::v-deep(.q-select .q-field__control) {
-    height: 56px;
+  ::v-deep(.q-form .q-field__control) {
+    height: 52px;
   }
 
   .bg-transparent {

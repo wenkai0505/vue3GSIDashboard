@@ -18,25 +18,7 @@
               <q-select v-model="form.target" :options="objectDropdownList" dense emit-value map-options outlined />
             </div>
             <div class="col-6">
-              <q-input
-                v-model="form.file_end_time"
-                class="q-pt-lg"
-                outlined
-                stack-label
-                :label="$t('table_header.display_time')"
-              >
-                <template #prepend>
-                  <q-icon name="event" class="cursor-pointer">
-                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                      <q-date v-model="form.file_end_time" mask="YYYY-MM-DD">
-                        <div class="row items-center justify-end">
-                          <q-btn v-close-popup label="Close" color="primary" flat />
-                        </div>
-                      </q-date>
-                    </q-popup-proxy>
-                  </q-icon>
-                </template>
-              </q-input>
+              <DateTimePicker :date-time-model="dateTimeSelector" :on-update-date-time="onUpdateDateTime" />
             </div>
             <div class="col-6">
               <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
@@ -141,6 +123,7 @@
   import SelectAllOptionGroup from "@/components/forms/DocumentDownloadOptionGroup.vue"
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import DateTimePicker from "@/components/query/dateTimePicker.vue"
 
   const route = useRoute()
   const router = useRouter()
@@ -165,6 +148,7 @@
     target: 1,
     title: "",
     desc: "",
+    file_start_time: "",
     file_end_time: "",
     enabled: false,
     target_audience: [],
@@ -212,6 +196,19 @@
   const deleteImage = () => {
     form.file = ""
   }
+  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
+    from: undefined,
+    to: undefined
+  })
+  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
+    if (!newValue) {
+      dateTimeSelector.from = undefined
+      dateTimeSelector.to = undefined
+      return
+    }
+    dateTimeSelector.from = newValue.from
+    dateTimeSelector.to = newValue.to
+  }
   const { search, spinShow, isSuccess, tableData } = useSearch(getDocumentDownloadDetail)
   onMounted(() => {
     const id = route.params.id as string
@@ -227,7 +224,8 @@
         form.title = tableData.value.title
         form.desc = tableData.value.desc
         form.target_audience = tableData.value.target_agent
-        form.file_end_time = genTimeFormat(tableData.value.file_start_time, "yyyy-MM-dd") as any
+        dateTimeSelector.from = genTimeFormat(tableData.value.file_start_time, "yyyy-MM-dd") as any
+        dateTimeSelector.to = genTimeFormat(tableData.value.file_end_time, "yyyy-MM-dd") as any
         form.enabled = tableData.value.enabled
         form.file = tableData.value.file_path
         form.id = Number(route.params.id)
@@ -246,7 +244,10 @@
   const isLoading = ref(false)
   async function onSubmit() {
     isLoading.value = true
-    console.log(form, "form")
+    if (dateTimeSelector.from !== undefined && dateTimeSelector.to !== undefined) {
+      form.file_start_time = dateTimeSelector.from
+      form.file_end_time = dateTimeSelector.to
+    }
     const { code, msg } = await updateDocumentDownloadDetail(form)
     if (code !== 0) {
       $q.notify({

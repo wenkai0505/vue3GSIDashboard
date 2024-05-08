@@ -18,25 +18,7 @@
               <q-select v-model="form.target" :options="objectDropdownList" dense emit-value map-options outlined />
             </div>
             <div class="col-6">
-              <q-input
-                v-model="form.time"
-                class="q-pt-lg"
-                outlined
-                stack-label
-                :label="$t('table_header.announcement_time')"
-              >
-                <template #prepend>
-                  <q-icon name="event" class="cursor-pointer">
-                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                      <q-date v-model="form.time" mask="YYYY-MM-DD">
-                        <div class="row items-center justify-end">
-                          <q-btn v-close-popup label="Close" color="primary" flat />
-                        </div>
-                      </q-date>
-                    </q-popup-proxy>
-                  </q-icon>
-                </template>
-              </q-input>
+              <DateTimePicker :date-time-model="dateTimeSelector" :on-update-date-time="onUpdateDateTime" />
             </div>
             <div class="col-6">
               <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
@@ -154,6 +136,7 @@
   import SelectAllOptionGroup from "@/components/forms/AnnouncementOptionGroup.vue"
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import DateTimePicker from "@/components/query/dateTimePicker.vue"
 
   const route = useRoute()
   const router = useRouter()
@@ -176,7 +159,8 @@
     target: 1,
     title: "",
     desc: "",
-    time: "",
+    announcement_start_time: "",
+    announcement_end_time: "",
     enabled: 0,
     announcement_object: [],
     agent_name_group: [],
@@ -185,6 +169,20 @@
 
   function goBack() {
     router.back()
+  }
+
+  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
+    from: undefined,
+    to: undefined
+  })
+  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
+    if (!newValue) {
+      dateTimeSelector.from = undefined
+      dateTimeSelector.to = undefined
+      return
+    }
+    dateTimeSelector.from = newValue.from
+    dateTimeSelector.to = newValue.to
   }
 
   const announcementTag = computed(() => [
@@ -265,7 +263,8 @@
         form.title = tableData.value.title
         form.desc = tableData.value.desc
         form.agent_name_group = tableData.value.target_agent
-        form.time = genTimeFormat(tableData.value.announcement_start_time, "yyyy-MM-dd") as any
+        dateTimeSelector.from = genTimeFormat(tableData.value.announcement_start_time, "yyyy-MM-dd") as any
+        dateTimeSelector.to = genTimeFormat(tableData.value.announcement_end_time, "yyyy-MM-dd") as any
         form.enabled = tableData.value.enabled
         form.img_url = tableData.value.file_path
         form.id = Number(route.params.id)
@@ -284,6 +283,10 @@
   const isLoading = ref(false)
   async function onSubmit() {
     isLoading.value = true
+    if (dateTimeSelector.from !== undefined && dateTimeSelector.to !== undefined) {
+      form.announcement_start_time = dateTimeSelector.from
+      form.announcement_end_time = dateTimeSelector.to
+    }
     const { code, msg } = await updateAnnouncementDetail(form)
     if (code !== 0) {
       $q.notify({
@@ -325,8 +328,8 @@
   ::v-deep(.q-textarea .q-field__control) {
     height: 56px;
   }
-  ::v-deep(.q-select .q-field__control) {
-    height: 56px;
+  ::v-deep(.q-form .q-field__control) {
+    height: 52px;
   }
 
   .bg-transparent {
