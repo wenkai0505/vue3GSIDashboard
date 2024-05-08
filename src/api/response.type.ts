@@ -402,8 +402,9 @@ export type documentDownloadItem = {
 export type GetdocumentDownloadList = documentDownloadItem[]
 
 export type downloadListItem = {
-  title: string
-  link: string
+  file_path: string
+  file_name: string
+  folder_name: string
 }
 
 export type cashReportDetail = {
@@ -1649,7 +1650,7 @@ export type GetIpWhiteList = IpWhiteListItem[]
 export type NoteSettingItem = {
   id: number
   title: string
-  remark: string
+  desc: string
 }
 
 export type GetNoteSettingList = NoteSettingItem[]

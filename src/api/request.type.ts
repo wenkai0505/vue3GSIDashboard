@@ -985,9 +985,7 @@ export type GetIpWhiteList = BaseRequest & {
 
 export type GetNoteSettingList = BaseRequest & {
   id?: number
-  title?: string
-  actions?: number
-  remark?: string
+  keyword?: string
 }
 
 export type GetMemberRemarkList = BaseRequest & {
