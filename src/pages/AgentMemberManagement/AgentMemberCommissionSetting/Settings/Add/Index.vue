@@ -14,11 +14,9 @@
         <template #step3>
           <Step3Comp />
         </template>
+
         <template #step4>
-          <Step4Comp />
-        </template>
-        <template #step5>
-          <DoneComp :success-func="SuccessFunc" />
+          <DoneComp :success-func="SuccessFunc" :showPrev="false" />
         </template>
       </StepperComp>
     </q-card-section>
@@ -32,16 +30,14 @@
   import Step1Comp from "@/pages/AgentMemberManagement/AgentMemberCommissionSetting/Settings/Add/Step1.vue"
   import Step2Comp from "@/pages/AgentMemberManagement/AgentMemberCommissionSetting/Settings/Add/Step2.vue"
   import Step3Comp from "@/pages/AgentMemberManagement/AgentMemberCommissionSetting/Settings/Add/Step3.vue"
-  import Step4Comp from "@/pages/AgentMemberManagement/AgentMemberCommissionSetting/Settings/Add/Step4.vue"
   import DoneComp from "@/components/stepper/Done.vue"
   const router = useRouter()
 
   // 步驟標頭
   const stepLabelsI18nKey = [
     "step_label.add_commission_group",
-    "step_label.distribution_blocking_membership",
-    "step_label.available_currency",
-    "step_label.commission_ratio_setting",
+    "step_label.rebate_ratio",
+    "step_label.single_commission_limit",
     "step_label.finish"
   ]
 
@@ -50,7 +46,6 @@
     "step_tip.set_commission_settlement_rules",
     "step_tip.set_commission_distribution_rules_1",
     "step_tip.set_commission_distribution_rules_2",
-    "step_tip.set_commission_rates_all_products",
     "step_tip.added_successfully"
   ]
   function SuccessFunc() {

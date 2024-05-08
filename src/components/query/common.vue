@@ -54,14 +54,14 @@
               <q-btn color="grey" class="full-width full-height" @click="onReset()">{{ $t("btn.reset") }}</q-btn>
             </div>
             <!-- 查詢 -->
-            <div v-if="configs.useSubmit" class="col-6 col-sm-3 col-md-3 col-lg-1">
+            <div class="col-6 col-sm-3 col-md-3 col-lg-1">
               <q-btn color="success" class="full-width full-height" @click="onSubmit()">{{ $t("btn.search") }}</q-btn>
             </div>
           </div>
         </q-slide-transition>
       </q-form>
 
-      <div class="col-auto" style="z-index: 2" v-if="configs.useSubmit">
+      <div class="col-auto" style="z-index: 2">
         <q-btn fab-mini flat color="dark" size="xs" class="q-px-md" @click="store.toggleVisible">
           {{ $t(`btn.${visible ? "hide" : "show"}`) }}
           <q-icon :name="visible ? 'expand_less' : 'expand_more'" class="q-ml-xs" />

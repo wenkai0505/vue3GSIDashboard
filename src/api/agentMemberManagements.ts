@@ -4,6 +4,8 @@ import type * as Response from "@/api/response.type"
 
 import { ERROR_CODE } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/agentMemberCommissionSetting"
+import { get, post, put, deleteData } from "@/utils/request"
+import { format } from "date-fns"
 
 export const getAgentMemberCommissionSetting = async (params: Request.GetAgentMemberCommissionSetting) => {
   console.log("get member list payload:")
@@ -37,19 +39,18 @@ export const getAgentMemberCommissionSetting = async (params: Request.GetAgentMe
   return await fakeRes
 }
 
-export const getAgentMemberCommissionSettingDetail = async (params: Request.GetMemberDetail) => {
-  const { id } = params
+export const getAgentMemberCommissionSettingDetail = async (id: number) => {
+  return get<Response.GetPromotionDetail>(`promotions/${id}`, null, { name: "getAgentMemberCommissionSettingDetail" })
+}
 
-  const fakeList = fakeData.getAgentMemberCommissionSettingDetail
-  const selectItem = fakeList.filter((item) => item.id === id)
-
-  const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionSettingDetail> = {
-    code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    msg: selectItem.length ? "" : "member not exist",
-    data: selectItem.length ? selectItem : undefined
+export const updateAgentMemberCommissionSetting = async (params: Request.UpdateAgentCommissionItem) => {
+  /*const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
+  const endDate = format(new Date(params.end_date), "yyyy-MM-dd")*/
+  const payload = {
+    member_ids: params.member_ids
   }
 
-  return await fakeRes
+  return put(`promotions/${params.id}`, payload, { name: "updateAgentMemberCommissionSetting" })
 }
 
 export const getAgentMemberCommissionReview = async (params: Request.GetAgentMemberCommissionReview) => {
