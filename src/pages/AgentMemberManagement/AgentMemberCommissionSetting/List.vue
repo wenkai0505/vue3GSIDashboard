@@ -20,38 +20,22 @@
         >
           <template #body="props">
             <q-tr>
-              <!--有效日期-->
-              <q-td key="valid_time_start" :props="props">
-                {{ genTimeFormat(props.row.valid_time_start, "yyyy-MM-dd HH:mm") }}~{{
-                  genTimeFormat(props.row.valid_time_end, "yyyy-MM-dd HH:mm")
-                }}
-              </q-td>
               <!--傭金名稱-->
               <q-td key="commission_name" :props="props">
                 {{ props.row.commission_name }}
               </q-td>
+              <!--會員數量-->
+              <q-td key="member_count" :props="props">
+                {{ props.row.member_count }}
+              </q-td>
+
               <!--結算週期-->
               <q-td key="settle_cycle" :props="props">
                 {{ props.row.settle_cycle }}
               </q-td>
-              <!--派發方式-->
-              <q-td key="reward_type" :props="props">
-                {{ $t(REWARD_TYPE.I18nKeys[props.row.reward_type] || "common.unknow") }}
-              </q-td>
-              <!--權限等級-->
-              <q-td key="currency" :props="props">
-                {{ props.row.currency ? $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") : "" }}
-              </q-td>
-
               <!-- 啟/停用 -->
-              <q-td key="enable_or_disable" :props="props">
-                <q-toggle
-                  v-model="props.row.enable_or_disable"
-                  color="green"
-                  :false-value="0"
-                  :true-value="1"
-                  keep-color
-                />
+              <q-td key="enable" :props="props">
+                <q-toggle v-model="props.row.enable" color="green" :false-value="0" :true-value="1" keep-color />
               </q-td>
 
               <!-- 功能 -->
@@ -59,12 +43,19 @@
                 <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
-                <q-btn flat fab-mini icon="content_copy" color="secondary" @click="onCopy(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.copy") }}</q-tooltip>
+                <q-btn
+                  flat
+                  fab-mini
+                  icon="content_copy"
+                  color="secondary"
+                  @click="onDetail(props.row)"
+                  v-if="props.row.member_count > 0"
+                >
+                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.detail") }}</q-tooltip>
                 </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
+                <!--<q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
-                </q-btn>
+                </q-btn>-->
               </q-td>
             </q-tr>
           </template>
@@ -98,7 +89,10 @@
   import { useDialog } from "src/hook/useDialog"
   import { REWARD_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getAgentMemberCommissionSetting } from "@/api/agentMemberManagements"
+  import {
+    getAgentMemberCommissionSettingList,
+    getAgentMemberCommissionSettingListFake
+  } from "@/api/agentMemberManagements"
   import type { GetAgentMemberCommissionSetting } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
 
@@ -116,14 +110,12 @@
     allowSameSubmit: true,
     usePagination: true,
     useCommissionName: true,
-    useCurrency: true,
-    useRewardType: true,
     useEnableStatus: true,
-    useDatePicker: true,
+    useMemberAccount: true,
     customDateTimeLabelI18nKey: "query_params.date_time_range"
   })
 
-  let { search, tableData, totalSize } = useSearch(getAgentMemberCommissionSetting)
+  let { search, tableData, totalSize } = useSearch(getAgentMemberCommissionSettingListFake)
   const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetAgentMemberCommissionSetting) {
@@ -132,13 +124,6 @@
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "valid_time_start",
-      label: t("table_header.valid_time"),
-      field: "valid_time_start",
-      sortable: false,
-      align: "center"
-    },
-    {
       name: "commission_name",
       label: t("table_header.commission_name"),
       field: "commission_name",
@@ -146,31 +131,24 @@
       align: "center"
     },
     {
+      name: "member_count",
+      label: t("table_header.number_level_0_agents"),
+      field: "member_count",
+      sortable: false,
+      align: "center"
+    },
+
+    {
       name: "settle_cycle",
       label: t("table_header.settle_cycle"),
       field: "settle_cycle",
       sortable: false,
       align: "center"
     },
-
     {
-      name: "reward_type",
-      label: t("table_header.reward_type"),
-      field: "reward_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "currency",
-      label: t("table_header.currency"),
-      field: "currency",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "enable_or_disable",
+      name: "enable",
       label: t("query_params.member_frozen_status"),
-      field: "enable_or_disable",
+      field: "enable",
       sortable: false,
       align: "center"
     },
@@ -214,7 +192,6 @@
     })
   }
   function onAction(row: GetAgentMemberCommissionSetting) {
-    console.log(row.id)
     router.push({
       name: "AgentMemberCommissionSettingEdit",
       params: {
@@ -230,12 +207,15 @@
     })
   }
 
-  function onCopy(row: GetAgentMemberCommissionSetting) {
-    $q.notify({
-      type: "positive",
-      message: t("message.copy_completed"),
-      position: "top",
-      timeout: 300
+  function onDetail(row: GetAgentMemberCommissionSetting) {
+    router.push({
+      name: "AgentMemberCommissionSettingLevel0Detail",
+      params: {
+        account_level0: row.id
+      },
+      query: {
+        commission_name: row.commission_name
+      }
     })
   }
 </script>

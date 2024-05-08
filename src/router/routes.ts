@@ -573,6 +573,23 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               },
               {
+                path: "Detail/:account_level0",
+                name: "AgentMemberCommissionSettingLevel0Detail",
+                components: {
+                  default: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Level0Detail.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "SubordinateDetail/:account_level0/:id",
+                name: "AgentMemberCommissionSettingSubordinateDetail",
+                components: {
+                  default: () =>
+                    import("pages/AgentMemberManagement/AgentMemberCommissionSetting/SubordinateDetail.vue")
+                },
+                meta: {}
+              },
+              {
                 path: "Edit/:id",
                 name: "AgentMemberCommissionSettingEdit",
                 components: {

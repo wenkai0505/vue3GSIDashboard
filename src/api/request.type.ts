@@ -884,15 +884,12 @@ export type GetSingleCashFlowList = {
 
 export type GetAgentMemberCommissionSetting = BaseRequest & {
   id: number
-  currency: number
-  reward_type: number
   commission_name: string
-  valid_time_start: number
-  valid_time_end: number
+  memberAccount: number
+  enable: number
   settle_cycle: string
-  enable_or_disable: number
-  actions?: number
 }
+
 export type GetAgentMemberCommissionSettingDetail = {
   id: number
 }

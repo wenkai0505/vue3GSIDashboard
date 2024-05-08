@@ -1540,16 +1540,21 @@ export type GetSingleCashFlowList = singleCashFlowItem[]
 
 export type AgentMemberCommissionSettingItem = {
   id: number
-  currency: CURRENCY_TYPE.Enums
-  reward_type: number
   commission_name: string
-  valid_time_start: number
-  valid_time_end: number
   settle_cycle: string
-  enable_or_disable: number
+  enable: number
+  member_count: number
 }
 
 export type GetAgentMemberCommissionSetting = AgentMemberCommissionSettingItem[]
+
+export type AgentMemberCommissionSettingListDetailItem = {
+  id: number
+  account: string
+  member_count: number
+}
+
+export type GetAgentMemberCommissionSettingListDetail = AgentMemberCommissionSettingListDetailItem[]
 
 export type AgentMemberCommissionSettingDetailItem = {
   id: number
