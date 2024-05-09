@@ -191,6 +191,12 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { getMemberQuotaMemberSearch } from "@/api/member"
   import { format } from "date-fns"
+  import type { GetMemberDetail } from "@/api/request.type"
+
+  // Define props
+  const { formData } = defineProps<{
+    formData: GetMemberDetail
+  }>()
 
   const { nextPrevStep } = useStepper()
   const emits = defineEmits(["step1Submit"])
@@ -206,7 +212,7 @@
   })
   const countryCode = ref(["+886", "+86"])
 
-  const form = reactive({
+  let form = reactive({
     account: "",
     password: "",
     ref_id: 0,
@@ -234,6 +240,7 @@
     })
     //搜尋會員
     getMember("")
+    Object.assign(form, formData)
   })
 
   //8~20个字符，開頭不是 0，且不包含特殊字符
@@ -258,13 +265,13 @@
       form.ref_id = (form.ref_id as unknown as { label: string; value: number }).value
     }
 
-    if (form.dob !== "" && form.dob !== undefined) {
-      form.dob = format(new Date(form.dob), "yyyy-MM-dd'T'HH:mm:ss'Z'")
-    } else {
-      form.dob = format(new Date(), "yyyy-MM-dd'T'HH:mm:ss'Z'")
-    }
+    // if (form.dob !== "" && form.dob !== undefined) {
+    //   form.dob = format(new Date(form.dob), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    // } else {
+    //   form.dob = format(new Date(), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    // }
 
-    form.gender = (form.gender as unknown as { label: string; value: number }).value
+    // form.gender = (form.gender as unknown as { label: string; value: number }).value
 
     emits("step1Submit", form)
 
