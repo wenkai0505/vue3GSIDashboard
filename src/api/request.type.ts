@@ -192,6 +192,19 @@ export type GetdocumentDownloadList = BaseRequest & {
   actions: number
 }
 
+export type GetdocumentDownloadDetail = BaseRequest & {
+  id?: number
+  desc?: string
+  enabled?: boolean
+  file?: string
+  file_type?: string
+  target?: string
+  title?: string
+  file_start_time?: number
+  file_end_time?: number
+  target_audience?: []
+}
+
 export type GetCashReportList = BaseRequest & {
   id: number
   currency: number
@@ -584,10 +597,26 @@ export type GetDayReportDetail = BaseRequest & {
 
 export type GetAnnouncementList = BaseRequest & {
   id: number
-  documentType: number
+  announcementType: number
+  displayObjectType: number
   keyword: string
   start: number
   end: number
+  enable: number
+}
+
+export type GetAnnouncementDeatil = BaseRequest & {
+  id: number
+  desc: string
+  announcementType: number
+  file_type: number
+  file: string
+  target: string
+  title: string
+  enabled: number
+  announcement_start_time: number
+  announcement_end_time: number
+  agent_name_group: []
 }
 
 export type GetGatewayList = BaseRequest & {

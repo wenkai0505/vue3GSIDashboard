@@ -379,6 +379,7 @@ export type documentDownloadDetailItem = {
   target: number
   title: string
   desc: string
+  file_start_time: string
   file_end_time: string
   enabled: boolean
   file: string
@@ -1120,7 +1121,8 @@ export type announcementItem = {
   target: ANNOUNCEMENT_OBJECT.Enums
   title: string
   desc: string
-  time: number
+  announcement_start_time: string
+  announcement_end_time: string
   enabled: number
   announcement_object: number[]
   agent_name_group: number[]

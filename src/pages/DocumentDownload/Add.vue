@@ -19,25 +19,7 @@
               <q-select v-model="form.target" :options="objectDropdownList" dense emit-value map-options outlined />
             </div>
             <div class="col-6">
-              <q-input
-                v-model="form.file_end_time"
-                class="q-pt-lg"
-                outlined
-                stack-label
-                :label="$t('table_header.display_time')"
-              >
-                <template #prepend>
-                  <q-icon name="event" class="cursor-pointer">
-                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                      <q-date v-model="form.file_end_time" mask="YYYY-MM-DD">
-                        <div class="row items-center justify-end">
-                          <q-btn v-close-popup label="Close" color="primary" flat />
-                        </div>
-                      </q-date>
-                    </q-popup-proxy>
-                  </q-icon>
-                </template>
-              </q-input>
+              <DateTimePicker :date-time-model="dateTimeSelector" :on-update-date-time="onUpdateDateTime" />
             </div>
             <div class="col-6">
               <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
@@ -134,6 +116,7 @@
   import { addDocumentDownloadDetail } from "@/api/documentDownload"
   import type { documentDownloadDetailItem } from "@/api/response.type"
   import SubPage from "layouts/SubPage/Index.vue"
+  import DateTimePicker from "@/components/query/dateTimePicker.vue"
 
   const route = useRoute()
   const router = useRouter()
@@ -157,6 +140,7 @@
     target: 1,
     title: "",
     desc: "",
+    file_start_time: "",
     file_end_time: "",
     enabled: false,
     target_audience: [],
@@ -165,6 +149,20 @@
 
   function goBack() {
     router.back()
+  }
+
+  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
+    from: undefined,
+    to: undefined
+  })
+  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
+    if (!newValue) {
+      dateTimeSelector.from = undefined
+      dateTimeSelector.to = undefined
+      return
+    }
+    dateTimeSelector.from = newValue.from
+    dateTimeSelector.to = newValue.to
   }
 
   const agentNameId = computed(() => [
@@ -212,6 +210,10 @@
   const $q = useQuasar()
   const isLoading = ref(false)
   async function onSubmit() {
+    if (dateTimeSelector.from !== undefined && dateTimeSelector.to !== undefined) {
+      form.file_start_time = dateTimeSelector.from
+      form.file_end_time = dateTimeSelector.to
+    }
     isLoading.value = true
     const { code, msg } = await addDocumentDownloadDetail(form)
     if (code === 0) {
@@ -264,8 +266,8 @@
   ::v-deep(.q-textarea .q-field__control) {
     height: 56px;
   }
-  ::v-deep(.q-select .q-field__control) {
-    height: 56px;
+  ::v-deep(.q-form .q-field__control) {
+    height: 52px;
   }
 
   .bg-transparent {

@@ -847,7 +847,17 @@ export default {
     "sure_download_document": "This operation will download the document. Do you want to continue?",
     "sure_delete_document": "This operation will delete the file. Do you want to continue?",
     "number_level_0_agents": "Number of level 0 agents",
-    "number_of_subordinate_members": "Number of subordinate members"
+    "number_of_subordinate_members": "Number of subordinate members",
+    "commission_event_name": "Commission event name",
+    "number_of_members_lower_level": "Number of members (lower level)",
+    "bet_amount_lower_level": "Bet amount (lower level)",
+    "rebate_ratio": "Rebate ratio",
+    "valid_bets_lower_level": "Valid bets (lower level)",
+    "profit_and_loss_lower_level": "Profit and loss (lower level)",
+    "number_of_members_all": "Number of members (all)",
+    "bet_amount_all": "Bet amount (all)",
+    "valid_bets_all": "Valid bets (all)",
+    "profit_and_loss_all": "Profit and loss (all)"
   },
   "message": {
     "success": "Success",

@@ -1,6 +1,7 @@
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { get, post, put, deleteData } from "@/utils/request"
+import { useCommon } from "@/hook/useCommon"
 
 export const getdocumentDownloadList = async (params: Request.GetdocumentDownloadList) => {
   const payload = {
@@ -66,19 +67,47 @@ export const getDocumentDownloadDetail = async (params: Request.GetdocumentDownl
   )
 }
 
-export const addDocumentDownloadDetail = async (params: Request.GetdocumentDownloadList) => {
-  return await post<Response.GetdocumentDownloadList>(`/file`, params, {
+export const addDocumentDownloadDetail = async (params: Request.GetdocumentDownloadDetail) => {
+  const { genTimeFormat } = useCommon()
+
+  let payload = {
+    desc: params.desc,
+    enabled: params.enabled,
+    file: params.file,
+    file_type: params.file_type,
+    target: params.target,
+    target_audience: params.target_audience,
+    title: params.title,
+    file_start_time: params.file_start_time !== undefined ? genTimeFormat(params.file_start_time) : undefined,
+    file_end_time: params.file_end_time !== undefined ? genTimeFormat(params.file_end_time) : undefined
+  }
+
+  return await post<Response.GetdocumentDownloadList>(`/file`, payload, {
     name: "addDocumentDownloadDetail"
   })
 }
 
-export const updateDocumentDownloadDetail = async (params: Request.GetdocumentDownloadList) => {
-  return await put<Response.GetdocumentDownloadList>(`/file/${params.id}`, params, {
+export const updateDocumentDownloadDetail = async (params: Request.GetdocumentDownloadDetail) => {
+  const { genTimeFormat } = useCommon()
+
+  let payload = {
+    desc: params.desc,
+    enabled: params.enabled,
+    file: params.file,
+    file_type: params.file_type,
+    target: params.target,
+    target_audience: params.target_audience,
+    title: params.title,
+    file_start_time: params.file_start_time !== undefined ? genTimeFormat(params.file_start_time) : undefined,
+    file_end_time: params.file_end_time !== undefined ? genTimeFormat(params.file_end_time) : undefined
+  }
+
+  return await put<Response.GetdocumentDownloadList>(`/file/${params.id}`, payload, {
     name: "updateDocumentDownloadDetail"
   })
 }
 
-export const getDocumentDownloadDialogFileList = async (params: Request.GetdocumentDownloadList) => {
+export const getDocumentDownloadDialogFileList = async (params: Request.GetdocumentDownloadDetail) => {
   return await get<Response.GetdocumentDownloadList>(
     `/file/filelist/${params.id}`,
     {},
@@ -88,7 +117,7 @@ export const getDocumentDownloadDialogFileList = async (params: Request.Getdocum
   )
 }
 
-export const getDocumentDownloadDialogFileFolderList = async (params: Request.GetdocumentDownloadList) => {
+export const getDocumentDownloadDialogFileFolderList = async (params: Request.GetdocumentDownloadDetail) => {
   return await get<Response.GetdocumentDownloadList>(
     `/file/folder/${params.id}`,
     {},
