@@ -565,10 +565,10 @@
           <q-td>{{ getDynamicLangValue(props.row.lang) }}</q-td>
 
           <!-- 有效投注 -->
-          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_valid_bet)) }}</q-td>
+          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.valid_bet_amount)) }}</q-td>
 
           <!-- 存款金額 -->
-          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_deposit)) }}</q-td>
+          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.deposit_amount)) }}</q-td>
 
           <!-- 晉級禮金 -->
           <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_bonus)) }}</q-td>

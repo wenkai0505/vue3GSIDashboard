@@ -65,19 +65,26 @@
           </div>
         </div>
       </div>
-      <div class="row q-col-gutter-md">
-        <div class="col-12 col-sm">
-          <div class="label text-left">{{ $t("table_header.distribution_level") }}</div>
-          <q-select
-            v-model="form.distribution_level"
-            :options="levelList"
-            dense
+      <!-- 取款設置 -->
+      <div class="row items-center">
+        <div class="text-bold q-mb-md text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
+        <div class="col">
+          <q-input
+            v-model.number="form.ratio"
             outlined
-            emit-value
-            map-options
-            color="primary"
-            style="max-width: 31.25rem; padding-top: 0.625rem"
-          />
+            dense
+            hide-bottom-space
+            style="max-width: 10rem"
+            class="text-center q-mb-md"
+          >
+            <template #before>
+              <q-btn round dense flat icon="remove" @click="addRatio(-1)" />
+            </template>
+
+            <template #after>
+              <q-btn round dense flat icon="add" @click="addRatio(1)" />
+            </template>
+          </q-input>
         </div>
       </div>
       <div class="row q-col-gutter-md">
@@ -148,6 +155,9 @@
     form.value.img = value
   }
 
+  function addRatio(num: number) {
+    form.value.ratio += num
+  }
   const levelList = computed(() =>
     enumToArray(MEMBER_LEVEL.Enums).map((item) => ({
       label: MEMBER_LEVEL.I18nKeys[MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]]

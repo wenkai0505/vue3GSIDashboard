@@ -211,6 +211,8 @@ export type MemberLevelItem = {
   lang: MemberLevelLangTitle
   promotion_valid_bet: CurrencyValue
   promotion_deposit: CurrencyValue
+  valid_bet_amount: CurrencyValue
+  deposit_amount: CurrencyValue
   promotion_bonus: CurrencyValue
   promotion_birthday_bonus: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
@@ -1816,10 +1818,10 @@ export type GetGeneralAgentList = generalAgentItem[]
 export type MemberInfoLevelItem = {
   lang: MemberLevelLangTitle
   remark: string
-  promotion_valid_bet: CurrencyValue
+  valid_bet_amount: CurrencyValue
   promotion_bonus: CurrencyValue
   promotion_birthday_bonus: CurrencyValue
-  promotion_deposit: CurrencyValue
+  deposit_amount: CurrencyValue
   deposit_bank_card: CurrencyValue
   deposit_electronic_wallet: CurrencyValue
   deposit_third_payment: CurrencyValue

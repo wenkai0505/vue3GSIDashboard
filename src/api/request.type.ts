@@ -54,18 +54,23 @@ export type AddMemberLevel = {
   img: string
   lang: MemberLevelLangTitle
   promotion_valid_bet: CurrencyValue
+  promotion_deposit: CurrencyValue
+  valid_bet_amount: CurrencyValue
   promotion_bonus: CurrencyValue
   promotion_birthday_bonus: CurrencyValue
-  promotion_deposit: CurrencyValue
+  deposit_amount: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue
-  withdraw_count: CurrencyValue
+  withdraw_count: Number
   deposit_method: CurrencyValue
   withdraw_method: CurrencyValue
   remark: string
   distribution_level: number
   level_up_tags: number
   ratio: number
+  promotion_type: number
+  condition: []
+  reward: []
 }
 
 export type updateMemberLevel = AddMemberLevel & {

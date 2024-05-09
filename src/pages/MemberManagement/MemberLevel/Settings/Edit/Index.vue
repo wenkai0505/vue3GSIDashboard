@@ -146,7 +146,7 @@
                   <!-- 有效投注 -->
                   <q-td key="valid_betting">
                     <q-number
-                      v-model="form.promotion_valid_bet[item.value]"
+                      v-model="form.valid_bet_amount[item.value]"
                       :options="generalOptions"
                       outlined
                       dense
@@ -159,8 +159,9 @@
 
                   <!-- 存款金額 -->
                   <q-td key="deposit_amount">
-                    <q-number
-                      v-model="form.promotion_deposit[item.value]"
+                    {{ form }}
+                    <!-- <q-number
+                      v-model="form.deposit_amount[item.value]"
                       :options="generalOptions"
                       outlined
                       dense
@@ -168,7 +169,7 @@
                       outline
                       borderless
                       :placeholder="$t('common.please_enter_content')"
-                    />
+                    /> -->
                   </q-td>
 
                   <!-- 晉級禮金 -->
@@ -452,8 +453,8 @@
     ratio: 0,
     level_up_tags: 0,
     distribution_level: 0,
-    promotion_valid_bet: {},
-    promotion_deposit: {},
+    valid_bet_amount: {},
+    deposit_amount: {},
     promotion_bonus: {},
     promotion_birthday_bonus: {},
     single_withdraw_limit: {},
@@ -634,10 +635,10 @@
       id: memberLevelId.value,
       img: form.img,
       lang: form.lang,
-      promotion_valid_bet: form.promotion_valid_bet,
+      valid_bet_amount: form.valid_bet_amount,
       promotion_bonus: form.promotion_bonus,
       promotion_birthday_bonus: form.promotion_birthday_bonus,
-      promotion_deposit: form.promotion_deposit,
+      deposit_amount: form.deposit_amount,
       single_withdraw_limit: form.single_withdraw_limit,
       total_withdraw_limit: form.total_withdraw_limit,
       withdraw_count: withdrawCount,
@@ -715,8 +716,8 @@
     form.remark = tableData.value.remark
     form.img = tableData.value.img
     form.lang = tableData.value.lang
-    form.promotion_valid_bet = tableData.value.promotion_valid_bet
-    form.promotion_deposit = tableData.value.promotion_deposit
+    form.valid_bet_amount = tableData.value.valid_bet_amount
+    form.deposit_amount = tableData.value.deposit_amount
     form.promotion_bonus = tableData.value.promotion_bonus
     form.promotion_birthday_bonus = tableData.value.promotion_birthday_bonus
     form.single_withdraw_limit = tableData.value.single_withdraw_limit
