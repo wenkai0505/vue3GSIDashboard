@@ -37,7 +37,7 @@
                 {{ genTimeFormat(props.row.created_at) }}
               </q-td>
               <q-td key="enabled" :props="props">
-                <q-toggle v-model="props.row.enabled" color="green" />
+                <q-toggle v-model="props.row.enabled" color="green" disable />
               </q-td>
               <q-td key="is_ban" :props="props">
                 <q-btn v-if="props.row.is_ban" color="primary" :label="t('common.un_frozen')" size="12px" />

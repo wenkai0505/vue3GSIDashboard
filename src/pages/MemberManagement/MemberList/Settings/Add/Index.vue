@@ -7,11 +7,11 @@
     <q-card-section>
       <StepperComp :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
         <template #step1>
-          <Step1Comp @step1-submit="step1Submit" />
+          <Step1Comp @step1-submit="step1Submit" :formData="formData" />
         </template>
 
         <template #step2>
-          <Step2Comp @step2-submit="step2Submit" />
+          <Step2Comp @step2-submit="step2Submit" :formData="formData" />
         </template>
 
         <template #step3>
@@ -71,7 +71,6 @@
   // 接收從 Step1Comp 提交的表單數據，並將其存儲到父組件的 formData 中
   const step1Submit = (data: GetMemberDetail) => {
     formData = data
-    console.log(formData)
   }
   const step2Submit = async (data: number[]) => {
     formData.label = data

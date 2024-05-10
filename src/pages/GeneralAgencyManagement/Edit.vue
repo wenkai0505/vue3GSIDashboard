@@ -161,7 +161,7 @@
           <!-- 产品设定 -->
           <SelectAllOptionGroup
             :parent-value="form.product"
-            :group-options="currencyTags"
+            :group-options="productTag"
             :select-all-label="$t('btn.select_all')"
             @update:parentValue="handleProductTags"
           />
@@ -190,6 +190,7 @@
   import { getSingleGeneralAgencyManagement, UpdateSingleGeneralAgencyManagement } from "@/api/generalAgencyManagement"
   import type { GetSingleGeneralAgencyManagementItem } from "@/api/response.type"
   import { getCurrencyList } from "@/api/common"
+  import { getProductDropdown } from "@/api/product"
 
   const route = useRoute()
   const router = useRouter()
@@ -198,6 +199,12 @@
   interface newItemType {
     label?: string
     value?: number
+  }
+
+  interface productItem {
+    product_code: number
+    product_name: string
+    game_type: string
   }
 
   const form = reactive<GetSingleGeneralAgencyManagementItem>({
@@ -242,6 +249,21 @@
       return { label, value }
     })
   )
+  const getProduct = async () => {
+    const { data }: { data: productItem[] } = await getProductDropdown()
+
+    if (data.length > 0) {
+      for (const product of data) {
+        const newItem = {
+          label: product.product_name,
+          value: product.product_code
+        } as newItemType
+        productTag.push(newItem)
+      }
+    } else {
+      productTag.length = 0
+    }
+  }
 
   const handelCurrencyTags = (value: number[]) => {
     form.currency = value
@@ -258,35 +280,35 @@
     // 幣別
     getCurrency()
     //假資料
-    const data = [
-      {
-        label: "WOW Gaming",
-        value: 1
-      },
-      {
-        label: "CQ9",
-        value: 2
-      },
-      {
-        label: "PG",
-        value: 3
-      },
-      {
-        label: "TP",
-        value: 4
-      },
-      {
-        label: "BNG",
-        value: 5
-      }
-    ]
-    data.forEach((item) => {
-      productTag.push({
-        label: item.label,
-        value: item.value
-      })
-    })
-    console.log(productTag)
+    // const data = [
+    //   {
+    //     label: "WOW Gaming",
+    //     value: 1
+    //   },
+    //   {
+    //     label: "CQ9",
+    //     value: 2
+    //   },
+    //   {
+    //     label: "PG",
+    //     value: 3
+    //   },
+    //   {
+    //     label: "TP",
+    //     value: 4
+    //   },
+    //   {
+    //     label: "BNG",
+    //     value: 5
+    //   }
+    // ]
+    // data.forEach((item) => {
+    //   productTag.push({
+    //     label: item.label,
+    //     value: item.value
+    //   })
+    // })
+    getProduct()
     const id = route.params.id as string
 
     Promise.all([search({ id: parseInt(id) })])
