@@ -61,7 +61,7 @@ export type AddMemberLevel = {
   deposit_amount: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue
-  withdraw_count: Number
+  withdraw_count: number
   deposit_method: CurrencyValue
   withdraw_method: CurrencyValue
   remark: string
