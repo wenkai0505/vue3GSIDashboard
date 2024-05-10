@@ -544,7 +544,6 @@
           <q-th rowspan="2">{{ $t("table_header.level_name") }}</q-th>
           <q-th colspan="2">{{ $t("table_header.level_up_condition") }}</q-th>
           <q-th colspan="2">{{ $t("table_header.level_up_offer") }}</q-th>
-          <q-th colspan="2">{{ $t("table_header.withdraw_limit_by_day") }}</q-th>
           <q-th rowspan="2">{{ $t("table_header.remark") }}</q-th>
           <q-th rowspan="2">{{ $t("table_header.actions") }}</q-th>
         </q-tr>
@@ -553,8 +552,6 @@
           <q-th>{{ $t("table_header.deposit_amount") }}</q-th>
           <q-th>{{ $t("table_header.level_up_reward") }}</q-th>
           <q-th>{{ $t("table_header.birthday_reward") }}</q-th>
-          <q-th>{{ $t("table_header.withdraw_limit_amount") }}</q-th>
-          <q-th>{{ $t("table_header.withdraw_count") }}</q-th>
         </q-tr>
       </template>
       <template #body="props">
@@ -577,14 +574,14 @@
           <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_birthday_bonus)) }}</q-td>
 
           <!-- 取款限額 -->
-          <q-td>{{
+          <!-- <q-td>{{
             `${moneyFormat(getDynamicCurrencySingleWithdraw(props.row.single_withdraw_limit).min)} - ${moneyFormat(
               getDynamicCurrencySingleWithdraw(props.row.single_withdraw_limit).max
             )}`
-          }}</q-td>
+          }}</q-td> -->
 
           <!-- 取款次數 -->
-          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.withdraw_count)) }}</q-td>
+          <!-- <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.withdraw_count)) }}</q-td> -->
 
           <!-- 備註 -->
           <q-td>{{ props.row.remark }}</q-td>
