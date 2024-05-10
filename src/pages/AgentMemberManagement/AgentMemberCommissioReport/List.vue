@@ -13,7 +13,7 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="commission_event_name" :props="props">
+              <q-td key="commission_event_name" :props="props" @click="onAction(props.row)">
                 {{ props.row.commission_event_name }}
               </q-td>
               <q-td key="number_of_members_lower_level" :props="props">
@@ -42,13 +42,6 @@
               </q-td>
               <q-td key="profit_and_loss_all" :props="props">
                 {{ props.row.profit_and_loss_all }}
-              </q-td>
-
-              <!-- 明細 -->
-              <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="report" color="secondary" @click="onAction(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.details") }}</q-tooltip>
-                </q-btn>
               </q-td>
             </q-tr>
           </template>
@@ -87,6 +80,7 @@
     usePagination: true,
     useMemberAccount: true,
     useCommissionName: true,
+    useCurrency: true,
     useDatePicker: true
   })
 
@@ -172,7 +166,7 @@
     router.push({
       name: "AgentMemberCommissioReportDetail",
       params: {
-        id: row.rebate_level
+        id: row.id
       }
     })
   }

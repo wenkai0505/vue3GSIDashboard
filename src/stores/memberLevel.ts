@@ -22,8 +22,8 @@ export const useMemberLevelStore = defineStore("memberLevelStore", {
           "zh-cn": "",
           "zh-tw": ""
         },
-        promotion_valid_bet: {},
-        promotion_deposit: {},
+        valid_bet_amount: {},
+        deposit_amount: {},
         promotion_bonus: {},
         promotion_birthday_bonus: {},
         single_withdraw_limit: {},
@@ -53,8 +53,8 @@ export const useMemberLevelStore = defineStore("memberLevelStore", {
       await queryStore.getCurrencyList()
       queryStore.currencyList.forEach((e) => {
         const key = e.label
-        if (!this.memberLevelItem.promotion_valid_bet[key]) {
-          this.memberLevelItem.promotion_valid_bet[key] = "0"
+        if (!this.memberLevelItem.valid_bet_amount[key]) {
+          this.memberLevelItem.valid_bet_amount[key] = "0"
         }
         if (!this.memberLevelItem.promotion_bonus[key]) {
           this.memberLevelItem.promotion_bonus[key] = "0"
@@ -62,8 +62,8 @@ export const useMemberLevelStore = defineStore("memberLevelStore", {
         if (!this.memberLevelItem.promotion_birthday_bonus[key]) {
           this.memberLevelItem.promotion_birthday_bonus[key] = "0"
         }
-        if (!this.memberLevelItem.promotion_deposit[key]) {
-          this.memberLevelItem.promotion_deposit[key] = "0"
+        if (!this.memberLevelItem.deposit_amount[key]) {
+          this.memberLevelItem.deposit_amount[key] = "0"
         }
         if (!this.memberLevelItem.total_withdraw_limit[key]) {
           this.memberLevelItem.total_withdraw_limit[key] = "0"
@@ -86,12 +86,13 @@ export const useMemberLevelStore = defineStore("memberLevelStore", {
       })
     },
     async copyMemberLevelItem(item: Response.MemberLevelItem) {
+      console.log(item, "item")
       this.memberLevelItem.img = item.img
       this.memberLevelItem.lang = item.lang
-      this.memberLevelItem.promotion_valid_bet = item.promotion_valid_bet
+      this.memberLevelItem.valid_bet_amount = item.valid_bet_amount
       this.memberLevelItem.promotion_bonus = item.promotion_bonus
       this.memberLevelItem.promotion_birthday_bonus = item.promotion_birthday_bonus
-      this.memberLevelItem.promotion_deposit = item.promotion_deposit
+      this.memberLevelItem.deposit_amount = item.deposit_amount
       this.memberLevelItem.single_withdraw_limit = item.single_withdraw_limit
       this.memberLevelItem.total_withdraw_limit = item.total_withdraw_limit
       this.memberLevelItem.withdraw_count = item.withdraw_count

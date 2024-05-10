@@ -857,7 +857,8 @@ export default {
     "number_of_members_all": "Number of members (all)",
     "bet_amount_all": "Bet amount (all)",
     "valid_bets_all": "Valid bets (all)",
-    "profit_and_loss_all": "Profit and loss (all)"
+    "profit_and_loss_all": "Profit and loss (all)",
+    "gift_money_settings": "Gift money settings"
   },
   "message": {
     "success": "Success",

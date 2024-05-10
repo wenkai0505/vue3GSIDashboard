@@ -857,7 +857,8 @@ export default {
     "number_of_members_all": "会员数量(全部)",
     "bet_amount_all": "投注金额(全部)",
     "valid_bets_all": "有效投注(全部)",
-    "profit_and_loss_all": "盈亏(全部)"
+    "profit_and_loss_all": "盈亏(全部)",
+    "gift_money_settings": "礼金设定"
   },
   "message": {
     "success": "成功",

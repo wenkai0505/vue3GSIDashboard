@@ -1,4 +1,5 @@
 <template>
+  <!-- 目前沒有使用到 -->
   <q-card class="no-shadow bg-transparent">
     <!-- 存款方式設置 -->
     <q-card-section align="center" style="max-width: 43.75rem" class="q-mx-auto">
@@ -254,32 +255,17 @@
     const payload: Request.AddMemberLevel = {
       img: form.value.img,
       lang: form.value.lang,
-      promotion_valid_bet: form.value.promotion_valid_bet,
+      valid_bet_amount: form.value.valid_bet_amount,
       promotion_bonus: form.value.promotion_bonus,
       promotion_birthday_bonus: form.value.promotion_birthday_bonus,
-      promotion_deposit: form.value.promotion_deposit,
-      single_withdraw_limit: form.value.single_withdraw_limit,
-      total_withdraw_limit: form.value.total_withdraw_limit,
-      withdraw_count: withdrawCount,
-      deposit_method: form.value.deposit_method,
-      withdraw_method: form.value.withdraw_method,
+      deposit_amount: form.value.deposit_amount,
       remark: form.value.remark,
-      // 預寫 等後端api
-      // 派發等級
-      distribution_level: form.value.distribution_level,
       // 晉級計算方式
-      level_up_tags: form.value.level_up_tags,
+      promotion_type: form.value.level_up_tags,
       // 每日取款次數
-      ratio: form.value.ratio,
-      // 存款方式設置
-      depositBankList: form.value.depositBankList,
-      depositElectronWalletList: form.value.depositElectronWalletList,
-      depositThirdPayList: form.value.depositThirdPayList,
-      // 出款方式設置
-      withdrawBankList: form.value.depositThirdPayList,
-      withdrawElectronWalletList: form.value.withdrawElectronWalletList,
-      withdrawThirdPayList: form.value.withdrawElectronWalletList
+      withdraw_count: form.value.ratio
     }
+    console.log(payload, "payload")
     const { code, msg } = await addMemberLevelSettings(payload)
     if (code === 0) {
       nextPrevStep(true)

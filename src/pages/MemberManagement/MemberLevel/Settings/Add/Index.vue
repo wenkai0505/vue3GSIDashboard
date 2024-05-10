@@ -15,10 +15,6 @@
         </template>
 
         <template #step3>
-          <Step3Comp />
-        </template>
-
-        <template #step4>
           <DoneComp :success-func="SuccessFunc" :showPrev="false" />
         </template>
       </StepperComp>

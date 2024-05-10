@@ -13,32 +13,35 @@
       >
         <template #body="props">
           <q-tr>
-            <q-td key="account" :props="props">
-              {{ props.row.account }}
+            <q-td key="member_account" :props="props">
+              {{ props.row.commission_event_name }}
             </q-td>
-            <q-td key="MYR" :props="props">
-              {{ props.row.MYR }}
+            <q-td key="member_account" :props="props">
+              {{ props.row.number_of_members_lower_level }}
             </q-td>
-            <q-td key="USD" :props="props">
-              {{ props.row.USD }}
+            <q-td key="rebate_ratio" :props="props">
+              {{ props.row.rebate_ratio }}
             </q-td>
-            <q-td key="THB" :props="props">
-              {{ props.row.THB }}
+            <q-td key="bet_amount_lower_level" :props="props">
+              {{ props.row.bet_amount_lower_level }}
             </q-td>
-            <q-td key="BRL" :props="props">
-              {{ props.row.BRL }}
+            <q-td key="valid_bets_lower_level" :props="props">
+              {{ props.row.valid_bets_lower_level }}
             </q-td>
-            <q-td key="VND" :props="props">
-              {{ props.row.VND }}
+            <q-td key="profit_and_loss_lower_level" :props="props">
+              {{ props.row.profit_and_loss_lower_level }}
             </q-td>
-            <q-td key="RMB" :props="props">
-              {{ props.row.RMB }}
+            <q-td key="number_of_members_all" :props="props">
+              {{ props.row.number_of_members_all }}
             </q-td>
-            <q-td key="JPN" :props="props">
-              {{ props.row.JPN }}
+            <q-td key="bet_amount_all" :props="props">
+              {{ props.row.bet_amount_all }}
             </q-td>
-            <q-td key="PHP" :props="props">
-              {{ props.row.PHP }}
+            <q-td key="valid_bets_all" :props="props">
+              {{ props.row.valid_bets_all }}
+            </q-td>
+            <q-td key="profit_and_loss_all" :props="props">
+              {{ props.row.profit_and_loss_all }}
             </q-td>
           </q-tr>
         </template>
@@ -76,75 +79,74 @@
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "account",
-      label: t("table_header.account"),
-      field: "account",
+      name: "member_account",
+      label: t("table_header.member_account"),
+      field: "member_account",
       sortable: false,
       align: "center"
     },
     {
-      name: "MYR",
-      label: "MYR",
-      field: "MYR",
+      name: "number_of_members_lower_level",
+      label: t("table_header.number_of_members_lower_level"),
+      field: "number_of_members_lower_level",
       sortable: false,
-      align: "center",
-      totalColumn: "total_MYR"
+      align: "center"
     },
     {
-      name: "USD",
-      label: "USD",
-      field: "USD",
+      name: "rebate_ratio",
+      label: t("table_header.rebate_ratio"),
+      field: "rebate_ratio",
       sortable: false,
-      align: "center",
-      totalColumn: "total_USD"
+      align: "center"
     },
     {
-      name: "THB",
-      label: "THB",
-      field: "THB",
+      name: "bet_amount_lower_level",
+      label: t("table_header.bet_amount_lower_level"),
+      field: "bet_amount_lower_level",
       sortable: false,
-      align: "center",
-      totalColumn: "total_THB"
+      align: "center"
     },
     {
-      name: "BRL",
-      label: "BRL",
-      field: "BRL",
+      name: "valid_bets_lower_level",
+      label: t("table_header.valid_bets_lower_level"),
+      field: "valid_bets_lower_level",
       sortable: false,
-      align: "center",
-      totalColumn: "total_BRL"
+      align: "center"
     },
     {
-      name: "VND",
-      label: "VND",
-      field: "VND",
+      name: "profit_and_loss_lower_level",
+      label: t("table_header.profit_and_loss_lower_level"),
+      field: "profit_and_loss_lower_level",
       sortable: false,
-      align: "center",
-      totalColumn: "total_VND"
+      align: "center"
     },
     {
-      name: "RMB",
-      label: "RMB",
-      field: "RMB",
+      name: "number_of_members_all",
+      label: t("table_header.number_of_members_all"),
+      field: "number_of_members_all",
       sortable: false,
-      align: "center",
-      totalColumn: "total_RMB"
+      align: "center"
     },
     {
-      name: "JPN",
-      label: "JPN",
-      field: "JPN",
+      name: "bet_amount_all",
+      label: t("table_header.bet_amount_all"),
+      field: "bet_amount_all",
       sortable: false,
-      align: "center",
-      totalColumn: "total_JPN"
+      align: "center"
     },
     {
-      name: "PHP",
-      label: "PHP",
-      field: "PHP",
+      name: "valid_bets_all",
+      label: t("table_header.valid_bets_all"),
+      field: "valid_bets_all",
       sortable: false,
-      align: "center",
-      totalColumn: "total_PHP"
+      align: "center"
+    },
+    {
+      name: "profit_and_loss_all",
+      label: t("table_header.profit_and_loss_all"),
+      field: "profit_and_loss_all",
+      sortable: false,
+      align: "center"
     }
   ])
 </script>

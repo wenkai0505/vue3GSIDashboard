@@ -98,7 +98,7 @@
                   <!-- 有效投注 -->
                   <q-td key="valid_betting">
                     <q-number
-                      v-model="formData.promotion_valid_bet[item.value]"
+                      v-model="formData.valid_bet_amount[item.value]"
                       :options="generalOptions"
                       outlined
                       dense
@@ -525,9 +525,10 @@
       },
       remark: "",
       //先塞假資料 待API
-      promotion_valid_bet: { USD: "10000" },
+      valid_bet_amount: { USD: "10000" },
       promotion_deposit: { USD: "10000" },
       promotion_bonus: { USD: "10000" },
+      deposit_amount: { USD: "10000" },
       promotion_birthday_bonus: { USD: "10000" },
       deposit_bank_card: { USD: "10%" },
       deposit_electronic_wallet: { USD: "10%" },
