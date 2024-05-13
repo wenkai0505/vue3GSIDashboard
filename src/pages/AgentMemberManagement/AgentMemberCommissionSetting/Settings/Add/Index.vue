@@ -11,11 +11,11 @@
           <Step2Comp />
         </template>
 
-        <template #step3>
+        <!-- <template #step3>
           <Step3Comp />
-        </template>
+        </template>-->
 
-        <template #step4>
+        <template #step3>
           <DoneComp :success-func="SuccessFunc" :showPrev="false" />
         </template>
       </StepperComp>

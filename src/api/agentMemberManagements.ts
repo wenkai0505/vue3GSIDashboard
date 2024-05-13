@@ -7,19 +7,22 @@ import * as fakeData from "@/api/fakeData/agentMemberCommissionSetting"
 import { get, post, put, deleteData } from "@/utils/request"
 import { format } from "date-fns"
 
+/*列表*/
+
 export const getAgentMemberCommissionSettingList = (params: Request.GetAgentMemberCommissionSetting) => {
   const payload = {
-    commission_name: params.commission_name,
-    account: params.memberAccount,
-    enabled: params.enable,
-    offset: params.offset,
-    size: params.size
+    name: params.commission_name,
+    //account: params.memberAccount,
+    enabled: params.enable
+    /* offset: params.offset,
+    size: params.size*/
   }
 
-  return get<Response.GetAgentMemberCommissionSetting>("/agentMember/list", payload, {
+  return get<Response.GetAgentMemberCommissionSetting>("/member/commissions", payload, {
     name: "getAgentMemberCommissionSettingList"
   })
 }
+
 export const getAgentMemberCommissionSettingListDetail = (params: Request.GetAgentMemberCommissionSetting) => {
   const payload = {
     commission_name: params.commission_name,
@@ -47,37 +50,6 @@ export const getAgentMemberCommissionSettingListSubordinateDetail = (
   return get<Response.GetAgentMemberCommissionSetting>("/agentMember/list", payload, {
     name: "getAgentMemberCommissionSettingList"
   })
-}
-
-/*列表假資料*/
-export const getAgentMemberCommissionSettingListFake = async (params: Request.GetAgentMemberCommissionSetting) => {
-  const { commission_name, offset, size } = params
-
-  const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionSetting> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [
-      {
-        id: 1,
-        commission_name: "5月份會員傭金",
-        settle_cycle: "月結算 每月01日",
-        enable: 0,
-        member_count: 10
-      }
-    ],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
-  }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = 1
-
-  return await fakeRes
 }
 
 /*列表-0級會員詳細  假資料ˋ*/
@@ -147,20 +119,20 @@ export const getAgentMemberCommissionSettingListSubordinateDetailFake = async (
 
   return await fakeRes
 }
+/*新增*/
+export const addAgentMemberCommissionSetting = async (params: Request.UpdateAgentCommissionItem) => {
+  return post<Response.GetPromotionDetail>(`member/commission`, params, { name: "addAgentMemberCommissionSetting" })
+}
 
 /*編輯*/
 export const getAgentMemberCommissionSettingDetail = async (id: number) => {
-  return get<Response.GetPromotionDetail>(`promotions/${id}`, null, { name: "getAgentMemberCommissionSettingDetail" })
+  return get<Response.GetPromotionDetail>(`member/commission/settings/${id}`, null, {
+    name: "getAgentMemberCommissionSettingDetail"
+  })
 }
-
+/*更新*/
 export const updateAgentMemberCommissionSetting = async (params: Request.UpdateAgentCommissionItem) => {
-  /*const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
-  const endDate = format(new Date(params.end_date), "yyyy-MM-dd")*/
-  const payload = {
-    member_ids: params.member_ids
-  }
-
-  return put(`promotions/${params.id}`, payload, { name: "updateAgentMemberCommissionSetting" })
+  return put(`member/commission/settings/${params.id}`, params, { name: "updateAgentMemberCommissionSetting" })
 }
 
 export const getAgentMemberCommissionReview = async (params: Request.GetAgentMemberCommissionReview) => {

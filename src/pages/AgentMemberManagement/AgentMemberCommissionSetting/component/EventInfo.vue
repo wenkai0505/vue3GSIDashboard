@@ -103,9 +103,9 @@
                 />
               </div>
             </div>
-            <div class="row items-center col-12">
+            <!--<div class="row items-center col-12">
               <q-radio v-model="form.settlement_type" :val="3" :label="$t('settlement_cycle.monthly')" />
-            </div>
+            </div>-->
           </div>
         </div>
       </div>

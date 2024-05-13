@@ -18,6 +18,7 @@ export const useAgentCommissionStore = defineStore("agentCommissionStore", {
   actions: {
     initCommissionItem() {
       this.commissionItem = {
+        id: 0,
         info: [
           {
             lang: LANGUAGE_TYPE.Enums.EN,
@@ -47,13 +48,14 @@ export const useAgentCommissionStore = defineStore("agentCommissionStore", {
         member_ids: [],
         block_label_ids: [],
         member_levels: [],
-        rebate_ratio: [],
-        rebate_ratio_data: [],
+        currrncy_limit: [],
+        currrncy_limit_data: [],
         commission_limit: [],
         commission_limit_data: [],
         rewardType: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
         settlement_type: SETTLEMENT_CYCLE.Enums.Daily,
-        settlement_week: 1
+        settlement_week: 1,
+        billing_type: ""
       }
     }
   },

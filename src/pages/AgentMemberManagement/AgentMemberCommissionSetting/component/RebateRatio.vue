@@ -6,13 +6,13 @@
       <q-markup-table square separator="none">
         <thead class="bg-success">
           <tr>
-            <th v-for="item in form.rebate_ratio_data" :key="item.currency">{{ item.currency }}</th>
+            <th v-for="item in form.currrncy_limit_data" :key="item.currency">{{ item.currency }}</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td v-for="item in form.rebate_ratio_data" :key="item.currency">
-              <q-number v-model="item.amount" :options="optionsParcent" dense borderless square :disable="readOnly" />
+            <td v-for="item in form.currrncy_limit_data" :key="item.currency">
+              <q-number v-model="item.limit" :options="optionsParcent" dense borderless square :disable="readOnly" />
             </td>
           </tr>
         </tbody>
@@ -24,12 +24,10 @@
 <script lang="ts" setup>
   import { reactive, ref, computed, useSlots, watch, onMounted, watchEffect } from "vue"
   import { useAgentCommissionStore } from "@/stores/agentCommissionStore"
+
   import { storeToRefs } from "pinia"
   import { useLanguageStore } from "src/stores/languageStore"
   import { useI18n } from "vue-i18n"
-  import { format } from "date-fns"
-  import { useQuasar } from "quasar"
-  import { useCommon } from "@/hook/useCommon"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
 
@@ -73,29 +71,38 @@
     const { data } = await getCurrencyList()
 
     checkCurreny.value = Object.keys(data) as any as CURRENCY_TYPE.Enums[]
-
     currencyList.value = data
 
-    if (form.value.rebate_ratio_data.length === 0) {
-      checkCurreny.value.forEach((currency) => {
+    if (form.value.currrncy_limit_data.length === 0) {
+      /*checkCurreny.value.forEach((currency) => {
         const rewardObj = {
           currency: currency,
-          amount: 0
+          currency_id: currency,
+          limit: 0
         }
-        form.value.rebate_ratio_data.push(rewardObj)
+        form.value.currrncy_limit_data.push(rewardObj)
+      })*/
+      Object.entries(currencyList.value).forEach(([currency, currency_id]) => {
+        const rewardObj = {
+          currency: currency,
+          currency_id: currency_id,
+          limit: 0
+        }
+
+        form.value.currrncy_limit_data.push(rewardObj)
       })
     }
 
     //編輯
-    if (form.value.rebate_ratio.length > 0) {
-      for (let i = 0; i < form.value.rebate_ratio.length; i++) {
-        const rebate_ratio = form.value.rebate_ratio[i]
+    if (form.value.currrncy_limit.length > 0) {
+      for (let i = 0; i < form.value.currrncy_limit.length; i++) {
+        const currrncy_limit = form.value.currrncy_limit[i]
 
-        for (let j = 0; j < form.value.rebate_ratio_data.length; j++) {
-          const rebate_ratio_data = form.value.rebate_ratio_data[j]
+        for (let j = 0; j < form.value.currrncy_limit_data.length; j++) {
+          const currrncy_limit_data = form.value.currrncy_limit_data[j]
 
-          if (rebate_ratio.currency === rebate_ratio_data.currency) {
-            rebate_ratio_data.amount = rebate_ratio.amount
+          if (currrncy_limit.currency === currrncy_limit_data.currency) {
+            currrncy_limit_data.limit = currrncy_limit.limit
           }
         }
       }

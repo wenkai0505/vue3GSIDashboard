@@ -11,7 +11,7 @@
         <EventInfo :readOnly="true"></EventInfo>
       </div>
       <RebateRatio :readOnly="true" />
-      <CommissionLimit />
+      <!--<CommissionLimit />-->
       <q-card-actions class="row q-gutter-md item-center justify-center">
         <q-btn style="min-width: 12rem" outline :label="$t('btn.cancel')" color="primary" @click="onCancel" />
         <q-btn style="min-width: 12rem" :label="$t('btn.check')" color="primary" class="q-ml-md" @click="onSubmit" />
@@ -43,7 +43,8 @@
   const $q = useQuasar()
   const route = useRoute()
   const router = useRouter()
-
+  const { genWeeksStartSun } = useCommon()
+  const weeks = genWeeksStartSun()
   const store = useAgentCommissionStore()
   store.initCommissionItem()
   const { commissionItem: form } = storeToRefs(store)
@@ -57,13 +58,28 @@
   onMounted(() => {
     const id = route.params.id as string
 
-    Promise.all([search({ id: parseInt(id) })])
+    Promise.all([search(parseInt(id))])
       .then(() => {
         // 查無資料則踢回上一頁
         if (!isSuccess.value) {
           //goBack()
-          form.value.settlement_type = tableData.value.settlement_type
-          form.value.settlement_week = tableData.value.settlement_week
+          form.value.id = parseInt(id)
+          form.value.currrncy_limit = tableData.value.currency_limit
+          form.value.member_ids = tableData.value.members.map((members: { member_id: number }) => members.member_id)
+
+          form.value.billing_type = tableData.value.billing_type
+
+          if (form.value.billing_type === "daily") {
+            form.value.settlement_type = 1
+          } else {
+            form.value.settlement_type = 2
+            weeks.forEach((item) => {
+              if (form.value.billing_type === item.label.split(".")[1]) {
+                form.value.settlement_week = item.value
+              }
+            })
+          }
+
           showComponent.value = true
         }
       })
@@ -81,13 +97,29 @@
 
   async function onSubmit() {
     isLoading.value = true
+    form.value.currrncy_limit.length = 0
+    for (let i = 0; i < form.value.currrncy_limit_data.length; i++) {
+      // if (form.value.currrncy_limit_data[i].limit !== "" || form.value.currrncy_limit_data[i].limit != 0) {
+      if (form.value.currrncy_limit_data[i].limit != 0) {
+        const rewardItem = {
+          currency: form.value.currrncy_limit_data[i].currency,
+          currency_id: form.value.currrncy_limit_data[i].currency_id,
+          limit: form.value.currrncy_limit_data[i].limit !== "" ? form.value.currrncy_limit_data[i].limit : 0
+        }
+        form.value.currrncy_limit.push(rewardItem)
+      }
+    }
 
-    setTimeout(() => {
-      router.push({ name: "AgentMemberCommissionSettingList" })
-      isLoading.value = false
-    }, 500)
+    if (form.value.settlement_type == 1) {
+      form.value.billing_type == "daily"
+    } else {
+      weeks.forEach((item) => {
+        if (item.value === form.value.settlement_week) {
+          form.value.billing_type = item.label.split(".")[1]
+        }
+      })
+    }
 
-    return
     const { code, msg } = await updateAgentMemberCommissionSetting(form.value)
     if (code !== 0) {
       $q.notify({
