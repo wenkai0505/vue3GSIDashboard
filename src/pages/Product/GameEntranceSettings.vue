@@ -23,9 +23,20 @@
         >
           <template #body-cell-product="props">
             <q-td :props="props">
-              {{ queryStore.productCodeMap[props.row.product_code] }}
+              {{ getProductName(props.row.id) }}
             </q-td>
           </template>
+          <template #body-cell-game_code="props">
+            <q-td :props="props">
+              {{ queryStore.gameIdMap[props.row.id]?.game_code || "" }}
+            </q-td>
+          </template>
+          <template #body-cell-game_name="props">
+            <q-td :props="props">
+              {{ queryStore.gameIdMap[props.row.id]?.game_name || "" }}
+            </q-td>
+          </template>
+
           <template #body-cell-personnel_switch="props">
             <q-td :props="props">
               <q-toggle
@@ -70,13 +81,10 @@
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
       allowSameSubmit: true,
-      usePagination: true
+      usePagination: true,
+      useGameCodeName: true,
+      useKeyword: true
     }
-    if (isAgentMode) {
-      baseConfig.useGameType = true
-    }
-    baseConfig.useGameCodeName = true
-    baseConfig.useKeyword = true
 
     return baseConfig
   })
@@ -98,16 +106,16 @@
       align: "center"
     },
     {
-      name: "code",
+      name: "game_code",
       label: t("table_header.game_code"),
-      field: "code",
+      field: "game_code",
       sortable: false,
       align: "center"
     },
     {
-      name: "name",
+      name: "game_name",
       label: t("table_header.game_name"),
-      field: "name",
+      field: "game_name",
       sortable: false,
       align: "center"
     },
@@ -119,6 +127,17 @@
       align: "center"
     }
   ])
+
+  function getProductName(gameId: number) {
+    const gameInfo = queryStore.gameIdMap[gameId]
+    if (!gameId || !gameInfo?.id) {
+      return ""
+    }
+
+    const productInfo = queryStore.productCodeMap[gameInfo.product_code]
+
+    return productInfo.product_name || ""
+  }
 
   const updateGameStatus = async (value: number, ids: number[]) => {
     const payload: Request.SetGameStatus = {

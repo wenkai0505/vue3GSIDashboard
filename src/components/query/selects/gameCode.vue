@@ -17,8 +17,6 @@
 <script lang="ts" setup>
   import { defineProps, defineModel, useAttrs, reactive, onMounted, watchEffect } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
-  import { GAME_CODE } from "@/utils/constants"
-  import { getProductDropdown } from "@/api/product"
   import { useQueryStore } from "@/stores/queryStore"
 
   const queryStore = useQueryStore()

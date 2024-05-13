@@ -337,6 +337,7 @@
 
       const goLogout = async () => {
         localStorage.removeItem("publicToken")
+        localStorage.removeItem("queryStore")
         router.push({ name: "Login" })
       }
 

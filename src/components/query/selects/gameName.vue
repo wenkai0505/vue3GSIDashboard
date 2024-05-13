@@ -17,8 +17,9 @@
 <script lang="ts" setup>
   import { defineProps, defineModel, useAttrs, reactive, onMounted, watchEffect } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
-  import { getGameNameDropdown } from "@/api/game"
-  import type * as Request from "@/api/request.type"
+  import { useQueryStore } from "@/stores/queryStore"
+
+  const queryStore = useQueryStore()
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -47,42 +48,30 @@
     list: {
       label: string
       value: number
+      product_code: number
     }[]
   }>({
     list: []
   })
 
-  async function geneeateGameNameList(payload?: Request.GetGameNameDropdown) {
-    const { data } = await getGameNameDropdown(payload)
-    if (!data || !data.length) {
-      model.value = undefined
-      dropdownData.list.length = 0
-      return
-    }
-    dropdownData.list = data.map((e) => {
-      const label = e.game_name
-      const value = e.id
-      return {
-        label,
-        value
+  watchEffect(() => {
+    if (props.isUseGameCode) {
+      if (props.gameCode) {
+        dropdownData.list = queryStore.gameDropdown.filter((e) => e.product_code === props.gameCode)
+      } else {
+        dropdownData.list.length = 0
+        model.value = undefined
       }
-    })
-  }
+    }
+  })
 
   watchEffect(() => {
-    if (props.isUseGameCode && props.gameCode) {
-      const payload = {
-        product_code: props.gameCode
-      }
-      geneeateGameNameList(payload)
-    }
     if (model.value && model.value.length > 0 && typeof model.value[0] === "string") {
       model.value = model.value.map((e) => parseInt(e as string))
     }
   })
+
   onMounted(async () => {
-    if (!props.isUseGameCode) {
-      geneeateGameNameList()
-    }
+    await queryStore.getGameDropdownList()
   })
 </script>
