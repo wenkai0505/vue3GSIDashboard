@@ -860,7 +860,9 @@ export default {
     "bet_amount_all": "投注金额(全部)",
     "valid_bets_all": "有效投注(全部)",
     "profit_and_loss_all": "盈亏(全部)",
-    "gift_money_settings": "礼金设定"
+    "gift_money_settings": "礼金设定",
+    "settlement_scope": "结算范围",
+    "subordinate_members": "下级会员数量"
   },
   "message": {
     "success": "成功",

@@ -4,35 +4,33 @@
       <q-tr>
         <!-- 結算週期 -->
         <q-td key="settle_cycle" :props="props">
-          {{ genTimeFormat(props.row.settle_cycle_start, "yyyy-MM-dd HH:mm") }}
-          <span v-if="props.row.settle_cycle_end">
-            ~{{ genTimeFormat(props.row.settle_cycle_end, "yyyy-MM-dd HH:mm") }}
-          </span>
+          {{ genTimeFormat(props.row.start_date, "yyyy-MM-dd HH:mm") }}
+          <span v-if="props.row.settle_cycle_end"> ~{{ genTimeFormat(props.row.end_date, "yyyy-MM-dd HH:mm") }} </span>
         </q-td>
 
         <!-- 層級名稱 -->
-        <q-td key="level_name" :props="props">
-          <q-btn flat color="blue-6" :ripple="false" :label="props.row.level_name" @click="onShowLevel(props.row)" />
+        <q-td key="level_lang" :props="props">
+          <q-btn flat color="blue-6" :ripple="false" :label="props.row.level_lang" />
         </q-td>
 
         <!-- 晉級禮金人數 -->
-        <q-td key="level_up_count" :props="props">
-          {{ moneyFormat(props.row.level_up_count) }}
+        <q-td key="promotion_bonus_count" :props="props">
+          {{ moneyFormat(props.row.promotion_bonus_count) }}
         </q-td>
 
         <!-- 生日禮金人數 -->
-        <q-td key="birthday_count" :props="props">
-          {{ moneyFormat(props.row.birthday_count) }}
+        <q-td key="birthday_bonus_count" :props="props">
+          {{ moneyFormat(props.row.birthday_bonus_count) }}
         </q-td>
 
         <!-- 阻擋派發人數 -->
-        <q-td key="block_count" :props="props">
-          {{ moneyFormat(props.row.block_count) }}
+        <q-td key="block_label_count" :props="props">
+          {{ moneyFormat(props.row.block_label_count) }}
         </q-td>
 
         <!-- 派發方式 -->
-        <q-td key="reward_type" :props="props">
-          {{ $t(REWARD_TYPE.I18nKeys[props.row.distribute_type] || "common.unknow") }}
+        <q-td key="auto_payout" :props="props">
+          {{ $t(REWARD_TYPE.I18nKeys[props.row.auto_payout] || "common.unknow") }}
         </q-td>
 
         <!-- 明細 -->
@@ -94,37 +92,37 @@
       align: "center"
     },
     {
-      name: "level_name",
+      name: "level_lang",
       label: t("table_header.level_name"),
-      field: "level_name",
+      field: "level_lang",
       sortable: false,
       align: "center"
     },
     {
-      name: "level_up_count",
+      name: "promotion_bonus_count",
       label: t("table_header.level_up_count"),
-      field: "level_up_count",
+      field: "promotion_bonus_count",
       sortable: false,
       align: "center"
     },
     {
-      name: "birthday_count",
+      name: "birthday_bonus_count",
       label: t("table_header.birthday_count"),
-      field: "birthday_count",
+      field: "birthday_bonus_count",
       sortable: false,
       align: "center"
     },
     {
-      name: "block_count",
+      name: "block_label_count",
       label: t("table_header.block_reward_count"),
-      field: "block_count",
+      field: "block_label_count",
       sortable: false,
       align: "center"
     },
     {
-      name: "reward_type",
+      name: "auto_payout",
       label: t("table_header.reward_type"),
-      field: "reward_type",
+      field: "auto_payout",
       sortable: false,
       align: "center"
     },
@@ -155,7 +153,7 @@
     }
   })
   const { dialog: showLevelDialog, openDialog: openShowLevelDialog, closeDialog: closeShowLevelLoading } = useDialog()
-
+  // 改為後續優化項目
   const onShowLevel = (item: MemberLevelRewardListItem) => {
     dialogData.showLevel.id = item.id
     openShowLevelDialog(item)

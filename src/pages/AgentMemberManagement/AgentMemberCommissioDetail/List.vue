@@ -16,6 +16,9 @@
               <q-td key="rebate_level" :props="props">
                 {{ props.row.rebate_level }}
               </q-td>
+              <q-td key="settlement_date" :props="props">
+                {{ props.row.MYR }}
+              </q-td>
               <q-td key="MYR" :props="props">
                 {{ props.row.MYR }}
               </q-td>
@@ -100,6 +103,14 @@
       field: "rebate_level",
       sortable: false,
       align: "center"
+    },
+    {
+      name: "settlement_date",
+      label: t("table_header.settlement_date"),
+      field: "settlement_date",
+      sortable: false,
+      align: "center",
+      totalColumn: "total_MYR"
     },
     {
       name: "MYR",

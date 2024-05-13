@@ -254,6 +254,7 @@ export const getMemberLevelHistoryDetails = async (id: number) => {
 }
 
 export const getMemberLevelRewardList = async (params: Request.GetMemberLevelRewardList) => {
+  console.log(params, "params")
   const { offset, size } = params
 
   const fakeList: Response.GetMemberLevelRewardList = [
@@ -310,13 +311,22 @@ export const getMemberLevelRewardList = async (params: Request.GetMemberLevelRew
     }
   }
 
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
+  fakeRes.data = fakeList
+  console.log(fakeRes, "fakeRes")
   return await fakeRes
+  // const payload = {
+  //   account: params.memberAccount,
+  //   currency_id: params.currency,
+  //   start: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+  //   end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+  //   offset: params.offset,
+  //   size: params.size
+  // }
+
+  // return get<Response.GetMemberLevelRewardList>("/levels/review", payload, {
+  //   name: "getMemberQuotaList",
+  //   needToken: true
+  // })
 }
 
 export const getMemberLevelRewardDetails = async (params: Request.GetMemberLevelRewardDetails) => {
@@ -396,12 +406,8 @@ export const getMemberLevelRewardDetails = async (params: Request.GetMemberLevel
     }
   }
 
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
+  fakeRes.data = fakeList
+  console.log(fakeRes, "fakeRes GetMemberLevelRewardDetails")
   return await fakeRes
 }
 

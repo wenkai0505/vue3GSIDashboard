@@ -1,13 +1,12 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" :class="{ isDetail: isDetail }">
       <template #mainContent>
         <template v-if="!isDetail">
           <!-- 主單表格 -->
           <component :is="listComp" :table-data="tableData" @change-id="changeId" />
           <Pagination v-bind="pagination.list" />
         </template>
-
         <template v-else>
           <!-- 詳細資訊 -->
           <component :is="detailsComp" :table-data="detailTableData" @change-id="changeId" />
@@ -54,7 +53,7 @@
     allowSameSubmit: true,
     usePagination: false,
     useMemberAccount: true,
-    useCurrency: true,
+    // useCurrency: true,
     everyColumnsClass: "col-12 col-sm-6 col-md-6 col-lg-2",
     useDatePicker: true,
     customDateTimeLabelI18nKey: "common.reward_range"
@@ -170,4 +169,11 @@
     console.log(row)
   }
 </script>
-GetMemberLevelRewardListGetMemberLevelRewardList MemberLevelRewardListItemMemberLevelRewardListItem
+
+<style lang="scss" scoped>
+  ::v-deep(.isDetail) {
+    .custom-hide {
+      display: none;
+    }
+  }
+</style>

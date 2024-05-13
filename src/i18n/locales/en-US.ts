@@ -860,7 +860,9 @@ export default {
     "bet_amount_all": "Bet amount (all)",
     "valid_bets_all": "Valid bets (all)",
     "profit_and_loss_all": "Profit and loss (all)",
-    "gift_money_settings": "Gift money settings"
+    "gift_money_settings": "Gift money settings",
+    "settlement_scope": "Settlement_scope",
+    "subordinate_members": "Subordinate Members"
   },
   "message": {
     "success": "Success",
