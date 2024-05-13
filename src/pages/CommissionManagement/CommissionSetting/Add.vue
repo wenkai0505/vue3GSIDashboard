@@ -66,7 +66,7 @@
                 <!-- 日結算 -->
                 <template v-slot:label-0="opt">
                   <div class="row items-center" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
+                    <div class="text-weight-bold" style="width: 10em">{{ opt.label }}</div>
                     <div class="col q-ml-xl">00:00 - 23:59</div>
                   </div>
                 </template>
@@ -74,7 +74,7 @@
                 <!-- 週結算 -->
                 <template v-slot:label-1="opt">
                   <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
+                    <div class="text-weight-bold" style="width: 10em">{{ opt.label }}</div>
                     <div class="col row items-center q-ml-xl">
                       {{ $t("common.every_week") }}
                       <q-select
@@ -109,7 +109,7 @@
                 <!-- 月結算 -->
                 <template v-slot:label-2="opt">
                   <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
+                    <div class="text-weight-bold" style="width: 10em">{{ opt.label }}</div>
                     <div class="col row items-center q-ml-xl">
                       {{ $t("common.every_month") }}
                       <q-select
@@ -130,7 +130,7 @@
                 <!-- 季結算 -->
                 <template v-slot:label-3="opt">
                   <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
+                    <div class="text-weight-bold" style="width: 10em">{{ opt.label }}</div>
                     <div class="col row items-center q-ml-xl">
                       {{ $t("common.every_season_tip") }}
                       <q-select
@@ -151,7 +151,7 @@
                 <!-- 半年結算 -->
                 <template v-slot:label-4="opt">
                   <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold">{{ opt.label }}</div>
+                    <div class="text-weight-bold" style="width: 10em">{{ opt.label }}</div>
                     <div class="col row items-center q-ml-xl">
                       {{ $t("common.every_half_tip") }}
                       <q-select

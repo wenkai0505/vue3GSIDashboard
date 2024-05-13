@@ -881,7 +881,7 @@
 <style lang="scss" scoped>
   @import "@/css/subPage.scss";
   ::v-deep(.q-tab) {
-    width: 8%;
+    width: 10%;
     flex: 0 0 auto;
   }
 
