@@ -125,7 +125,7 @@ export const getDepositReportList = async (params: Request.GetDepositReportList)
     currency_id: params.currency,
     member_account: params.memberAccount,
     status: params.saveStatus,
-    date_type: params.dateType + 1,
+    date_type: +params.dateType + 1,
     start_date: genTimeFormat(params.start),
     end_date: genTimeFormat(params.end)
   }
@@ -143,7 +143,7 @@ export const getWithdrawalReportList = async (params: Request.GetWithdrawalRepor
     currency_id: params.currency,
     member_account: params.memberAccount,
     status: params.saveStatus,
-    date_type: params.dateType + 1,
+    date_type: +params.dateType + 1,
     start_date: genTimeFormat(params.start),
     end_date: genTimeFormat(params.end)
   }

@@ -259,7 +259,9 @@ export default {
     "editorial_document": "编辑文档",
     "specify_display_object": "指定显示对象",
     "have_read": "已读",
-    "unread": "未读"
+    "unread": "未读",
+    "mustNotBeEmpty": "不得为空",
+    "verificationError": "验证有误"
   },
   "pagination": {
     "page": "页",

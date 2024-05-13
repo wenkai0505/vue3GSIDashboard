@@ -31,7 +31,7 @@
               </q-td>
 
               <q-td key="reward_type" :props="props">
-                {{ $t(REWARD_TYPE.I18nKeys[props.row.reward_type] || "common.unknow") }}
+                {{ $t(REWARD_TYPE.I18nKeys[props.row.reward_type as REWARD_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="level_names" :props="props">
                 {{ handleLevelNames(props.row.level_names) }}

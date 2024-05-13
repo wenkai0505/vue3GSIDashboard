@@ -259,7 +259,9 @@ export default {
     "editorial_document": "Editorial document",
     "specify_display_object": "Specify display object",
     "have_read": "Have read",
-    "unread": "Unread"
+    "unread": "Unread",
+    "mustNotBeEmpty": "Must not be empty",
+    "verificationError": "Verification error"
   },
   "pagination": {
     "page": "Page",

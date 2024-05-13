@@ -259,7 +259,9 @@ export default {
     "editorial_document": "編輯文檔",
     "specify_display_object": "指定顯示對象",
     "have_read": "已讀",
-    "unread": "未讀"
+    "unread": "未讀",
+    "mustNotBeEmpty": "不得為空",
+    "verificationError": "驗證有誤"
   },
   "pagination": {
     "page": "頁",

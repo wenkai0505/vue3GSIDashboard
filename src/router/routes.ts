@@ -6,13 +6,24 @@ export const routes: RouteRecordRaw[] = [
     children: [
       {
         path: "/Home",
-        name: "Home",
         component: () => import("pages/Dashboard.vue"),
         meta: {
           breadcrumb: [{ name: "首頁", i18nKey: "menu.home", link: "/Home" }],
           icon: "home",
           menuShow: ["admin", "agent", "generalAgent"]
-        }
+        },
+        children: [
+          {
+            path: "/Home",
+            name: "Dashboard",
+            component: () => import("pages/Dashboard.vue"),
+            meta: {
+              breadcrumb: [{ name: "首頁", i18nKey: "menu.home", link: "/Home" }],
+              icon: "home",
+              menuShow: ["admin", "agent", "generalAgent"]
+            }
+          }
+        ]
       },
       // {
       //   path: '/Credit',
