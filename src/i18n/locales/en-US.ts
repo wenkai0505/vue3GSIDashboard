@@ -261,7 +261,8 @@ export default {
     "have_read": "Have read",
     "unread": "Unread",
     "mustNotBeEmpty": "Must not be empty",
-    "verificationError": "Verification error"
+    "verificationError": "Verification error",
+    "sure_to_force_all_send_reward": "Are you sure you want to force all distribution?"
   },
   "pagination": {
     "page": "Page",

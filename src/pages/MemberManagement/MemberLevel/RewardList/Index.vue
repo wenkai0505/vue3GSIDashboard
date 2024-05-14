@@ -53,7 +53,6 @@
     allowSameSubmit: true,
     usePagination: false,
     useMemberAccount: true,
-    // useCurrency: true,
     everyColumnsClass: "col-12 col-sm-6 col-md-6 col-lg-2",
     useDatePicker: true,
     customDateTimeLabelI18nKey: "common.reward_range"
@@ -156,6 +155,7 @@
 
     router.push(location).then(async () => {
       await detailSearch({
+        ...selector,
         ...cacheQuery,
         page: pagination.details.page,
         perPage: pagination.details.perPage

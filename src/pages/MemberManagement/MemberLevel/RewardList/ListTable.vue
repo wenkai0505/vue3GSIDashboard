@@ -59,7 +59,7 @@
 <script lang="ts" setup>
   import { PropType, reactive, computed, defineProps, defineEmits } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
+  import { CustomQTableProps } from "quasar"
 
   import { useCommon } from "@/hook/useCommon"
   import { useDialog } from "@/hook/useDialog"
@@ -83,7 +83,7 @@
 
   const emit = defineEmits(["changeId"])
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "settle_cycle",
       label: t("table_header.settle_cycle"),

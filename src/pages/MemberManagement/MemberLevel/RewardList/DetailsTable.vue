@@ -81,7 +81,7 @@
   import { PropType, reactive, computed, defineProps, defineEmits } from "vue"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
+  import { CustomQTableProps } from "quasar"
 
   import SubPage from "layouts/SubPage/Index.vue"
   import { useCommon } from "@/hook/useCommon"
@@ -90,6 +90,7 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { CURRENCY_TYPE, MEMBER_LEVEL, GIFT_TYPE, REWARD_STATUS } from "@/utils/constants"
   import type { MemberLevelRewardDetailsItem } from "@/api/response.type"
+  import { updateMemberRewardListDistributionAll, updateMemberRewardListDistribution } from "@/api/member"
 
   const $q = useQuasar()
   const { t } = useI18n()
@@ -131,7 +132,7 @@
 
   const emit = defineEmits(["changeId"])
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "member_account",
       label: t("table_header.member_account"),
@@ -180,7 +181,7 @@
     emit("changeId", 0)
   }
 
-  const dialogConfigs = reactive<{ forceSend: IDialogConfig }>({
+  const dialogConfigs = reactive<{ forceSend: IDialogConfig; forceSendAll: IDialogConfig }>({
     forceSend: {
       dialogLabelI18nKey: "common.sure_to_force_send_reward",
       type: DialogType.CONFIRM,
@@ -188,7 +189,7 @@
       submitFunction: handleForceSend
     },
     forceSendAll: {
-      dialogLabelI18nKey: "common.sure_to_force_send_reward",
+      dialogLabelI18nKey: "common.sure_to_force_all_send_reward",
       type: DialogType.CONFIRM,
       useActions: true,
       submitFunction: handleForceSendAll
@@ -207,7 +208,8 @@
     openDialog: openForceSendDialog,
     loading: forceSendLoading,
     openLoading: openForceSendLoading,
-    closeLoading: closeForceSendLoading
+    closeLoading: closeForceSendLoading,
+    closeDialog: closeForceSendDialog
   } = useDialog()
 
   function onDistributeAll(item: MemberLevelRewardDetailsItem) {
@@ -215,24 +217,36 @@
     openForceSendAllDialog(item)
   }
 
-  function handleForceSend() {
+  async function handleForceSend() {
     openForceSendLoading()
-    // call api
-    $q.notify({
-      type: "positive",
-      message: t("message.distribute_success"),
-      position: "top",
-      timeout: 300
-    })
 
-    closeForceSendLoading()
+    const res = await updateMemberRewardListDistribution(dialogData.forceSend)
+    if (res.code === 0) {
+      // call api
+      $q.notify({
+        type: "positive",
+        message: t("message.distribute_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeForceSendLoading()
+      closeForceSendDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
   }
   const {
     dialog: forceSendAllDialog,
     openDialog: openForceSendAllDialog,
     loading: forceSendAllLoading,
     openLoading: openForceSendAllLoading,
-    closeLoading: closeForceSendAllLoading
+    closeLoading: closeForceSendAllLoading,
+    closeDialog: closeForceSendAllDialog
   } = useDialog()
 
   function onMandatoryDistribution(item: MemberLevelRewardDetailsItem) {
@@ -240,17 +254,27 @@
     openForceSendDialog(item)
   }
 
-  function handleForceSendAll() {
+  async function handleForceSendAll() {
     openForceSendAllLoading()
 
-    // call api
-    $q.notify({
-      type: "positive",
-      message: t("message.distribute_success"),
-      position: "top",
-      timeout: 300
-    })
-
-    closeForceSendAllLoading()
+    const res = await updateMemberRewardListDistributionAll(dialogData.forceSendAll)
+    if (res.code === 0) {
+      // call api
+      $q.notify({
+        type: "positive",
+        message: t("message.distribute_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeForceSendAllLoading()
+      closeForceSendAllDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
   }
 </script>

@@ -261,7 +261,8 @@ export default {
     "have_read": "已读",
     "unread": "未读",
     "mustNotBeEmpty": "不得为空",
-    "verificationError": "验证有误"
+    "verificationError": "验证有误",
+    "sure_to_force_all_send_reward": "确认要全部派发吗"
   },
   "pagination": {
     "page": "页",

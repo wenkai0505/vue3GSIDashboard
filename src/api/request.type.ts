@@ -136,15 +136,14 @@ export type GetMemberLevelHistoryDetails = BaseRequest &
   }
 
 export type GetMemberLevelRewardList = BaseRequest & {
-  member_account?: string
+  memberAccount?: string
   currency?: string
   start?: number
   end?: number
 }
 
 export type GetMemberLevelRewardDetails = BaseRequest & {
-  member_account?: string
-  currency?: string
+  id?: number
   start?: number
   end?: number
 }
