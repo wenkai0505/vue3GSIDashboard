@@ -50,7 +50,7 @@
                   icon="content_copy"
                   color="secondary"
                   @click="onDetail(props.row)"
-                  v-if="props.row.member_count > 0"
+                  v-if="props.row.zero_level_count > 0"
                 >
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.detail") }}</q-tooltip>
                 </q-btn>
@@ -210,7 +210,7 @@
     router.push({
       name: "AgentMemberCommissionSettingLevel0Detail",
       params: {
-        account_level0: row.id
+        commission_id: row.id
       },
       query: {
         commission_name: row.commission_name

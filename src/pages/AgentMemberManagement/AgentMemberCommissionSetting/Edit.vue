@@ -63,25 +63,25 @@
         // 查無資料則踢回上一頁
         if (!isSuccess.value) {
           //goBack()
-          form.value.id = parseInt(id)
-          form.value.currrncy_limit = tableData.value.currency_limit
-          form.value.member_ids = tableData.value.members.map((members: { member_id: number }) => members.member_id)
-
-          form.value.billing_type = tableData.value.billing_type
-
-          if (form.value.billing_type === "daily") {
-            form.value.settlement_type = 1
-          } else {
-            form.value.settlement_type = 2
-            weeks.forEach((item) => {
-              if (form.value.billing_type === item.label.split(".")[1]) {
-                form.value.settlement_week = item.value
-              }
-            })
-          }
-
-          showComponent.value = true
         }
+        form.value.id = parseInt(id)
+        form.value.currrncy_limit = tableData.value.currency_limit
+        form.value.member_ids = tableData.value.members.map((members: { member_id: number }) => members.member_id)
+
+        form.value.billing_type = tableData.value.billing_type
+
+        if (form.value.billing_type === "daily") {
+          form.value.settlement_type = 1
+        } else {
+          form.value.settlement_type = 2
+          weeks.forEach((item) => {
+            if (form.value.billing_type === item.label.split(".")[1]) {
+              form.value.settlement_week = item.value
+            }
+          })
+        }
+
+        showComponent.value = true
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁

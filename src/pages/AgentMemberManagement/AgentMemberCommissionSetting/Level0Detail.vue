@@ -1,45 +1,36 @@
 <template>
   <div class="q-pa-md">
     <SubPage :action-label-i18n-key="message" :custom-back-func="onBackTo" class="q-mb-md" />
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query :configs="queryConfigs">
       <template #mainContent>
-        <div v-if="false" class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
-        </div>
-
         <q-table
+          v-if="showTable"
           square
           hide-pagination
           :rows-per-page-options="[0]"
-          :rows="tableData"
+          :rows="tableDatas"
           :columns="tableColumn"
           table-header-class="bg-success"
           row-key="id"
           hide-no-data
         >
           <template #body="props">
-            <q-tr v-if="tableData.length">
+            <q-tr v-if="tableDatas.length">
               <q-td key="account" :props="props">
-                <span v-if="props.row.member_count > 0" class="text-blue cursor-pointer" @click="onAction(props.row)">{{
-                  props.row.account
-                }}</span>
+                <span
+                  v-if="props.row.next_level_count > 0"
+                  class="text-blue cursor-pointer"
+                  @click="onAction(props.row)"
+                  >{{ props.row.account }}</span
+                >
                 <span v-else>{{ props.row.account }}</span>
               </q-td>
 
-              <q-td key="member_count" :props="props">
-                {{ props.row.member_count }}
+              <q-td key="next_level_count" :props="props">
+                {{ props.row.next_level_count }}
               </q-td>
-              <q-td key="php" :props="props">
-                {{ props.row.php }}
-              </q-td>
-              <q-td key="vnd" :props="props">
-                {{ props.row.vnd }}
-              </q-td>
-              <q-td key="sgd" :props="props">
-                {{ props.row.sgd }}
+              <q-td v-for="(item, index) in tableData.currency_limit" :key="index" class="text-center">
+                {{ item.limit }}%
               </q-td>
             </q-tr>
 
@@ -58,16 +49,16 @@
 
 <script lang="ts" setup>
   import { CustomQTableProps } from "quasar"
-  import { computed, reactive } from "vue"
+  import { computed, reactive, onMounted, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
   import { getAgentMemberCommissionSettingListDetailFake } from "@/api/agentMemberManagements"
-  import type { GetBetReportList } from "@/api/request.type"
+  import type { GetCommissionSettingList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useCommon } from "@/hook/useCommon"
   import SubPage from "layouts/SubPage/Index.vue"
+  import { useQueryStore } from "@/stores/queryStore"
 
   const { t } = useI18n()
   const route = useRoute()
@@ -82,18 +73,13 @@
     const { commission_name } = route.query
     return `${commission_name}`
   })
+  const store = useQueryStore()
 
-  const { moneyFormat } = useCommon()
+  const { search, spinShow, isSuccess, tableData } = useSearch(getAgentMemberCommissionSettingListDetailFake)
 
-  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(
-    getAgentMemberCommissionSettingListDetailFake
-  )
-
-  async function onSubmit(queryForm: GetBetReportList) {
-    queryForm.id = route.params.account_level0
-    await search(queryForm)
-  }
-
+  const id = route.params.commission_id as string
+  const tableDatas = ref([])
+  const showTable = ref(false)
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "account",
@@ -103,50 +89,54 @@
       align: "center"
     },
     {
-      name: "member_count",
+      name: "next_level_count",
       label: t("table_header.number_of_subordinate_members"),
-      field: "member_count",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "php",
-      label: "PHP",
-      field: "php",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "vnd",
-      label: "VND",
-      field: "vnd",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "sgd",
-      label: "SGD",
-      field: "sgd",
+      field: "next_level_count",
       sortable: false,
       align: "center"
     }
   ])
-
-  function onExport() {
-    console.log("onExport")
-  }
+  onMounted(async () => {
+    store.getCurrencyList()
+    Promise.all([search(parseInt(id))])
+      .then(() => {
+        // 查無資料則踢回上一頁
+        if (!isSuccess.value) {
+          //goBack()
+        }
+        tableDatas.value = tableData.value.members
+        tableData.value.currency_limit.forEach((currency: any) => {
+          // 查找對應的幣別資料
+          const currencyData = store.currencyList.find((item) => item.value === currency.currency_id)
+          if (currencyData) {
+            tableColumn.value?.push({
+              name: currencyData.label,
+              label: currencyData.label,
+              field: currencyData.label,
+              sortable: false,
+              align: "center"
+            })
+          }
+        })
+        showTable.value = true
+      })
+      .catch((e: any) => {
+        console.log(e)
+        // 取得資料失敗則踢回上一頁
+        //goBack()
+      })
+  })
 
   function onAction(row: any) {
     const { commission_name } = route.query
     router.push({
       name: "AgentMemberCommissionSettingSubordinateDetail",
       params: {
-        account_level0: route.params.account_level0,
-        id: row.id
+        commission_id: id,
+        account: row.account
       },
       query: {
-        commission_name: commission_name,
-        account: row.account
+        commission_name: commission_name
       }
     })
   }
