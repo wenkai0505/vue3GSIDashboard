@@ -21,7 +21,7 @@
                 lazy-rules
                 color="primary"
                 class="col-12 q-mb-xs"
-                :rules="[(val) => !!val || '不得為空']"
+                :rules="[(val) => !!val || $t('common.mustNotBeEmpty')]"
               >
                 <template #prepend>
                   <q-icon name="group" color="primary" />
@@ -38,7 +38,7 @@
                 lazy-rules
                 color="primary"
                 class="col-12 q-mb-xs"
-                :rules="[(val) => !!val || '不得為空']"
+                :rules="[(val) => !!val || $t('common.mustNotBeEmpty')]"
               >
                 <template #prepend>
                   <q-icon name="account_circle" color="primary" />
@@ -56,7 +56,7 @@
                 lazy-rules
                 color="primary"
                 class="col-12 q-mb-xs"
-                :rules="[(val) => !!val || '不得為空']"
+                :rules="[(val) => !!val || $t('common.mustNotBeEmpty')]"
               >
                 <template #prepend>
                   <q-icon name="lock" color="primary" />
@@ -74,7 +74,7 @@
                 lazy-rules
                 color="primary"
                 class="col-12 q-mb-xs"
-                :rules="[(val) => !!val || '不得為空']"
+                :rules="[(val) => !!val || $t('common.mustNotBeEmpty')]"
               >
                 <template #prepend>
                   <q-icon name="verified_user" color="primary" />
@@ -107,6 +107,8 @@
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
   import { useImage } from "@/hook/useImage"
   import { login, LoginData } from "@/api/login"
+  import { useI18n } from "vue-i18n"
+  const { t } = useI18n()
 
   const { genTimeFormat } = useCommon()
 
@@ -164,7 +166,7 @@
         color: "red-5",
         textColor: "white",
         icon: "warning",
-        message: "驗證有誤",
+        message: t("common.verificationError"),
         position: "top"
       })
     }
@@ -181,7 +183,7 @@
     if (res.code === 0) {
       sessionStorage.setItem("publicToken", res.data.accessToken)
       sessionStorage.setItem("account", formData.account)
-      router.push({ name: "Home" })
+      router.push({ name: "Dashboard" })
     } else {
       $q.notify({
         color: "red-5",
