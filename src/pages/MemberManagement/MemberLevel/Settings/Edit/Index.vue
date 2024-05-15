@@ -80,18 +80,26 @@
               </div>
             </div>
           </div>
-          <div class="col-12 col-sm">
-            <div class="label text-left">{{ $t("table_header.distribution_level") }}</div>
-            <q-select
-              v-model="form.distribution_level"
-              :options="levelList"
-              dense
-              outlined
-              emit-value
-              map-options
-              color="primary"
-              style="max-width: 31.25rem; padding-top: 0.625rem"
-            />
+          <div class="row items-center">
+            <div class="text-bold q-mb-md text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
+            <div class="col">
+              <q-input
+                v-model.number="form.ratio"
+                outlined
+                dense
+                hide-bottom-space
+                style="max-width: 10rem"
+                class="text-center q-mb-md"
+              >
+                <template #before>
+                  <q-btn round dense flat icon="remove" @click="addRatio(-1)" />
+                </template>
+
+                <template #after>
+                  <q-btn round dense flat icon="add" @click="addRatio(1)" />
+                </template>
+              </q-input>
+            </div>
           </div>
           <div class="col-12 col-sm">
             <div class="label text-left">{{ $t("table_header.remark") }}</div>
@@ -126,13 +134,10 @@
                 <tr>
                   <th rowspan="2">{{ $t("table_header.currency") }}</th>
                   <th colspan="2">{{ $t("table_header.level_up_condition") }}</th>
-                  <th colspan="2">{{ $t("table_header.level_up_offer") }}</th>
                 </tr>
                 <tr>
                   <th>{{ $t("table_header.validate_bet") }}</th>
                   <th>{{ $t("table_header.deposit_amount") }}</th>
-                  <th>{{ $t("table_header.level_up_reward") }}</th>
-                  <th>{{ $t("table_header.birthday_reward") }}</th>
                 </tr>
               </thead>
 
@@ -159,8 +164,7 @@
 
                   <!-- 存款金額 -->
                   <q-td key="deposit_amount">
-                    {{ form }}
-                    <!-- <q-number
+                    <q-number
                       v-model="form.deposit_amount[item.value]"
                       :options="generalOptions"
                       outlined
@@ -169,8 +173,36 @@
                       outline
                       borderless
                       :placeholder="$t('common.please_enter_content')"
-                    /> -->
+                    />
                   </q-td>
+                </tr>
+              </tbody>
+            </q-markup-table>
+          </div>
+          <!-- 取款設置 -->
+          <div class="col-12 col-md-6 q-mb-md">
+            <div class="text-bold q-mb-md text-left">{{ $t("table_header.gift_money_settings") }}</div>
+            <div class="row items-center">
+              <div class="text-bold q-mb-l text-left tip">*會員可從下列幣別擇一領取</div>
+            </div>
+            <q-markup-table square separator="none">
+              <thead class="bg-success">
+                <tr>
+                  <th rowspan="2">{{ $t("table_header.currency") }}</th>
+                  <th colspan="3">{{ $t("table_header.level_up_offer") }}</th>
+                </tr>
+                <tr>
+                  <th>{{ $t("table_header.level_up_reward") }}</th>
+                  <th>{{ $t("table_header.birthday_reward") }}</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr v-for="item in currencyList" :key="item.value">
+                  <!-- 幣別 -->
+                  <td key="currency">
+                    {{ item.label }}
+                  </td>
 
                   <!-- 晉級禮金 -->
                   <q-td key="level_up_reward">
@@ -202,164 +234,6 @@
                 </tr>
               </tbody>
             </q-markup-table>
-          </div>
-
-          <!-- 取款設置 -->
-          <div class="col-12 col-md-6 q-mb-md">
-            <div class="text-bold q-mb-md text-left">{{ $t("table_header.withdrawal_settings") }}</div>
-            <div class="row items-center">
-              <div class="text-bold q-mb-md text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
-              <div class="col">
-                <q-input
-                  v-model.number="form.ratio"
-                  outlined
-                  dense
-                  hide-bottom-space
-                  style="max-width: 10rem"
-                  class="text-center q-mb-md"
-                >
-                  <template #before>
-                    <q-btn round dense flat icon="remove" @click="addRatio(-1)" />
-                  </template>
-
-                  <template #after>
-                    <q-btn round dense flat icon="add" @click="addRatio(1)" />
-                  </template>
-                </q-input>
-              </div>
-            </div>
-            <q-markup-table square separator="none">
-              <thead class="bg-success">
-                <tr>
-                  <th rowspan="2">{{ $t("table_header.currency") }}</th>
-                  <th colspan="3">{{ $t("table_header.withdraw_limit_by_day") }}</th>
-                </tr>
-                <tr>
-                  <th>{{ $t("table_header.withdraw_limit_amount_by_single") }}</th>
-                  <th>{{ $t("table_header.withdraw_single_day_limit") }}</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                <tr v-for="item in currencyList" :key="item.value">
-                  <!-- 幣別 -->
-                  <td key="currency">
-                    {{ item.label }}
-                  </td>
-
-                  <!-- 單次取款限額 -->
-                  <td key="single_limit_min" style="min-width: 12rem">
-                    <div class="row items-center">
-                      <q-number
-                        v-if="form.single_withdraw_limit[item.value]"
-                        v-model="form.single_withdraw_limit[item.value].min"
-                        :options="generalOptions"
-                        outlined
-                        dense
-                        hide-bottom-space
-                        outline
-                        borderless
-                        :placeholder="$t('common.please_enter_content')"
-                      />
-                      <span class="q-mx-sm">-</span>
-                      <q-number
-                        v-if="form.single_withdraw_limit[item.value]"
-                        v-model="form.single_withdraw_limit[item.value].max"
-                        :options="generalOptions"
-                        outlined
-                        dense
-                        hide-bottom-space
-                        outline
-                        borderless
-                        :placeholder="$t('common.please_enter_content')"
-                      />
-                    </div>
-                  </td>
-
-                  <!-- 單日累積上限 -->
-                  <td key="single_day_limit">
-                    <q-number
-                      v-model="form.total_withdraw_limit[item.value]"
-                      :options="generalOptions"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      :placeholder="$t('common.please_enter_content')"
-                    />
-                  </td>
-                </tr>
-              </tbody>
-            </q-markup-table>
-          </div>
-        </div>
-      </q-card-section>
-
-      <!-- TODO: 先跳過 存款方式設置 -->
-      <q-card-section>
-        <div class="col-12 col-md-6 q-mb-md">
-          <div class="text-bold q-mb-md">{{ $t("common.deposit_method_settings") }}</div>
-
-          <div class="col-12">
-            <SelectAllOptionGroup
-              :parentValue="dataModel.depositSettings.bankList"
-              :group-options="bankList"
-              @update:parentValue="handelBankCardTags"
-              :selectAllLabel="$t('table_header.bank_card')"
-            />
-          </div>
-
-          <div class="col-12">
-            <SelectAllOptionGroup
-              :parentValue="dataModel.depositSettings.electronWalletList"
-              :group-options="electronWalletList"
-              @update:parentValue="handelElectronicWalletTags"
-              :selectAllLabel="$t('table_header.electronic_wallet')"
-            />
-          </div>
-
-          <div class="col-12">
-            <SelectAllOptionGroup
-              :parentValue="dataModel.depositSettings.thirdPayList"
-              :group-options="thirdPayList"
-              @update:parentValue="handelThirdPaymentTags"
-              :selectAllLabel="$t('table_header.third_party_payment')"
-            />
-          </div>
-        </div>
-      </q-card-section>
-
-      <!-- TODO: 先跳過 取款方式設置 -->
-      <q-card-section>
-        <div class="col-12 col-md-6 q-mb-md">
-          <div class="text-bold q-mb-md">{{ $t("common.withdrawal_method_settings") }}</div>
-
-          <div class="col-12">
-            <SelectAllOptionGroup
-              :parentValue="dataModel.withdrawSettings.bankList"
-              :group-options="bankList"
-              @update:parentValue="handelWithdrawBankCardTags"
-              :selectAllLabel="$t('table_header.bank_card')"
-            />
-          </div>
-
-          <div class="col-12">
-            <SelectAllOptionGroup
-              :parentValue="dataModel.withdrawSettings.electronWalletList"
-              :group-options="electronWalletList"
-              @update:parentValue="handelWithdrawElectronicWalletTags"
-              :selectAllLabel="$t('table_header.electronic_wallet')"
-            />
-          </div>
-
-          <div class="col-12">
-            <SelectAllOptionGroup
-              :parentValue="dataModel.withdrawSettings.thirdPayList"
-              :group-options="thirdPayList"
-              @update:parentValue="handelWithdrawThirdPaymentTags"
-              :selectAllLabel="$t('table_header.third_party_payment')"
-            />
           </div>
         </div>
       </q-card-section>
@@ -439,7 +313,7 @@
 
   const memberLevelId = ref(0)
   const loading = ref(false)
-  const form = reactive<Request.AddMemberLevel>({
+  const form = ref({
     remark: "",
     img: "",
     lang: {
@@ -452,111 +326,16 @@
     },
     ratio: 0,
     level_up_tags: 0,
-    distribution_level: 0,
+    promotion_type: 0,
     valid_bet_amount: {},
     deposit_amount: {},
     promotion_bonus: {},
-    promotion_birthday_bonus: {},
-    single_withdraw_limit: {},
-    total_withdraw_limit: {},
-    withdraw_count: {},
-    deposit_method: {},
-    withdraw_method: {}
+    promotion_birthday_bonus: {}
   })
 
   function addRatio(num: number) {
     form.ratio += num
   }
-  const bankList = computed(() => [
-    {
-      label: "銀行1",
-      value: 1
-    },
-    {
-      label: "銀行2",
-      value: 2
-    },
-    {
-      label: "銀行3",
-      value: 3
-    },
-    {
-      label: "銀行4",
-      value: 4
-    },
-    {
-      label: "銀行5",
-      value: 5
-    },
-    {
-      label: "銀行6",
-      value: 6
-    },
-    {
-      label: "銀行7",
-      value: 7
-    }
-  ])
-  const electronWalletList = computed(() => [
-    {
-      label: "銀行1",
-      value: 1
-    },
-    {
-      label: "銀行2",
-      value: 2
-    },
-    {
-      label: "銀行3",
-      value: 3
-    },
-    {
-      label: "銀行4",
-      value: 4
-    },
-    {
-      label: "銀行5",
-      value: 5
-    },
-    {
-      label: "銀行6",
-      value: 6
-    },
-    {
-      label: "銀行7",
-      value: 7
-    }
-  ])
-  const thirdPayList = computed(() => [
-    {
-      label: "銀行1",
-      value: 1
-    },
-    {
-      label: "銀行2",
-      value: 2
-    },
-    {
-      label: "銀行3",
-      value: 3
-    },
-    {
-      label: "銀行4",
-      value: 4
-    },
-    {
-      label: "銀行5",
-      value: 5
-    },
-    {
-      label: "銀行6",
-      value: 6
-    },
-    {
-      label: "銀行7",
-      value: 7
-    }
-  ])
 
   const dataModel = reactive<{
     levelName: {
@@ -630,37 +409,44 @@
     if (!canSendApi()) {
       return
     }
-    const withdrawCount = convertValuesToNumber(form.withdraw_count)
     const payload: Request.updateMemberLevel = {
-      id: memberLevelId.value,
-      img: form.img,
-      lang: form.lang,
-      valid_bet_amount: form.valid_bet_amount,
-      promotion_bonus: form.promotion_bonus,
-      promotion_birthday_bonus: form.promotion_birthday_bonus,
-      deposit_amount: form.deposit_amount,
-      single_withdraw_limit: form.single_withdraw_limit,
-      total_withdraw_limit: form.total_withdraw_limit,
-      withdraw_count: withdrawCount,
-      deposit_method: form.deposit_method,
-      withdraw_method: form.withdraw_method,
-      remark: form.remark,
-      // 預寫 等後端api
-      // 派發等級
-      distribution_level: form.distribution_level,
+      id: Number(route.params.id as string),
+      img: form.value.img,
+      lang: form.value.lang,
+      valid_bet_amount: form.value.valid_bet_amount,
+      deposit_amount: form.value.deposit_amount,
+      promotion_bonus: form.value.promotion_bonus,
+      promotion_birthday_bonus: form.value.promotion_birthday_bonus,
+      remark: form.value.remark,
       // 晉級計算方式
-      level_up_tags: form.level_up_tags,
+      promotion_type: form.value.level_up_tags,
       // 每日取款次數
-      ratio: form.ratio,
-      // 存款方式設置
-      depositBankList: dataModel.depositSettings.bankList,
-      depositElectronWalletList: dataModel.depositSettings.electronWalletList,
-      depositThirdPayList: dataModel.depositSettings.thirdPayList,
-      // 出款方式設置
-      withdrawBankList: dataModel.depositSettings.bankList,
-      withdrawElectronWalletList: dataModel.depositSettings.electronWalletList,
-      withdrawThirdPayList: dataModel.depositSettings.thirdPayList
+      withdraw_count: form.value.ratio,
+      condition: [],
+      reward: []
     }
+
+    // 晉級設置
+    Object.keys(form.value.valid_bet_amount).forEach((currency) => {
+      let conditionData = {
+        [currency]: {
+          deposit_amount: form.value.deposit_amount[currency] || 0,
+          valid_bet_amount: form.value.valid_bet_amount[currency] || 0
+        }
+      }
+      payload.condition.push(conditionData)
+    })
+    // 晉級設置
+    Object.keys(form.value.promotion_bonus).forEach((currency) => {
+      let rewardData = {
+        [currency]: {
+          promotion_bonus: form.value.promotion_bonus[currency] || 0,
+          promotion_birthday_bonus: form.value.promotion_birthday_bonus[currency] || 0
+        }
+      }
+      payload.reward.push(rewardData)
+    })
+    // console.log(payload, "payload")
     loading.value = true
     const { code, msg } = await updateMemberLevelSettings(payload)
     if (code === 0) {
@@ -730,4 +516,7 @@
 
 <style lang="scss" scoped>
   @import "@/css/memberLevelSettings.scss";
+  .tip {
+    margin: 0.4rem 0 1.7rem 0;
+  }
 </style>

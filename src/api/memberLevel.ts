@@ -3,7 +3,7 @@ import type * as Response from "@/api/response.type"
 import { get, post, put, deleteData } from "@/utils/request"
 
 export const getMemberLevelSettings = async () => {
-  return get<Response.GetMemberLevelList>("member/levels", null, {
+  return get<Response.GetMemberLevelList>("levels/member", null, {
     name: "getMemberLevelSettings"
   })
 }
@@ -15,13 +15,13 @@ export const getMemberLevelDetail = async (levelID: number) => {
 }
 
 export const addMemberLevelSettings = async (params: Request.AddMemberLevel) => {
-  return post("member/level", params, {
+  return post("level", params, {
     name: "addMemberLevelSettings"
   })
 }
 
 export const updateMemberLevelSettings = async (params: Request.updateMemberLevel) => {
-  return put(`member/level/${params.id}`, params, {
+  return put(`level/${params.id}`, params, {
     name: "updateMemberLevelSettings"
   })
 }
