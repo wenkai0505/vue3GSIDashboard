@@ -939,7 +939,7 @@ export type GetSingleCashFlowList = {
 export type GetAgentMemberCommissionSetting = BaseRequest & {
   id: number
   commission_name: string
-  memberAccount: number
+  memberAccount: string
   enable: number
   settle_cycle: string
 }
@@ -1130,18 +1130,24 @@ export type AgentCommissionRewardItem = {
   currency: number | string
   amount: number | string
 }
+export type AgentCommissionCurrencyLimitItem = {
+  currency: number | string
+  currency_id: number | string
+  limit: number | string
+}
 export type AddAgentCommissionItem = {
   info: agentCommissionInfo[]
   member_ids: number[]
   block_label_ids: number[]
   member_levels: number[]
-  rebate_ratio: AgentCommissionRewardItem[]
-  rebate_ratio_data: AgentCommissionRewardItem[]
+  currrncy_limit: AgentCommissionCurrencyLimitItem[]
+  currrncy_limit_data: AgentCommissionCurrencyLimitItem[]
   commission_limit: AgentCommissionRewardItem[]
   commission_limit_data: AgentCommissionRewardItem[]
   rewardType?: PROMOTION_REWARD_TYPE.Enums
   settlement_type?: SETTLEMENT_CYCLE.Enums
   settlement_week?: number
+  billing_type: string
 }
 
 export type UpdateAgentCommissionItem = AddAgentCommissionItem & {

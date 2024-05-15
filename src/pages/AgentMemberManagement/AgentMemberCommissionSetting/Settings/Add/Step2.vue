@@ -12,30 +12,66 @@
   import { onMounted, reactive, computed } from "vue"
   import { useStepper } from "@/hook/useStepper"
   import { useI18n } from "vue-i18n"
+  import { useQuasar } from "quasar"
+
   import { useAgentCommissionStore } from "@/stores/agentCommissionStore"
   import { storeToRefs } from "pinia"
   import RebateRatio from "@/pages/AgentMemberManagement/AgentMemberCommissionSetting/component/RebateRatio.vue"
+  import { addAgentMemberCommissionSetting } from "@/api/agentMemberManagements"
+  import { useCommon } from "@/hook/useCommon"
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
   const store = useAgentCommissionStore()
+  const $q = useQuasar()
+  const { genWeeksStartSun } = useCommon()
+
   const { commissionItem: form } = storeToRefs(store)
   onMounted(() => {})
 
-  function onSubmit() {
-    form.value.rebate_ratio = []
+  async function onSubmit() {
+    form.value.currrncy_limit = []
 
-    for (let i = 0; i < form.value.rebate_ratio_data.length; i++) {
-      // if (form.value.rebate_ratio_data[i].amount !== "" || form.value.rebate_ratio_data[i].amount != 0) {
-      if (form.value.rebate_ratio_data[i].amount != 0) {
+    for (let i = 0; i < form.value.currrncy_limit_data.length; i++) {
+      // if (form.value.currrncy_limit_data[i].limit !== "" || form.value.currrncy_limit_data[i].limit != 0) {
+      if (form.value.currrncy_limit_data[i].limit != 0) {
         const rewardItem = {
-          currency: form.value.rebate_ratio_data[i].currency,
-          amount: form.value.rebate_ratio_data[i].amount !== "" ? form.value.rebate_ratio_data[i].amount : 0
+          currency: form.value.currrncy_limit_data[i].currency,
+          currency_id: form.value.currrncy_limit_data[i].currency_id,
+          limit: form.value.currrncy_limit_data[i].limit !== "" ? form.value.currrncy_limit_data[i].limit : 0
         }
-        form.value.rebate_ratio.push(rewardItem)
+        form.value.currrncy_limit.push(rewardItem)
       }
     }
+    const weeks = genWeeksStartSun()
 
-    nextPrevStep(true)
+    if (form.value.settlement_type == 1) {
+      form.value.billing_type == "daily"
+    } else {
+      weeks.forEach((item) => {
+        if (item.value === form.value.settlement_week) {
+          form.value.billing_type = item.label.split(".")[1]
+        }
+      })
+    }
+
+    const { code, msg } = await addAgentMemberCommissionSetting(form.value)
+    if (code !== 0) {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else {
+      $q.notify({
+        color: "green",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 1000
+      })
+      nextPrevStep(true)
+    }
   }
 </script>

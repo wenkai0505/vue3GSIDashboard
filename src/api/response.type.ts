@@ -1539,9 +1539,9 @@ export type GetSingleCashFlowList = singleCashFlowItem[]
 export type AgentMemberCommissionSettingItem = {
   id: number
   commission_name: string
-  settle_cycle: string
+  billing_type: string
   enable: number
-  member_count: number
+  zero_level_count: number
 }
 
 export type GetAgentMemberCommissionSetting = AgentMemberCommissionSettingItem[]

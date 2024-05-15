@@ -25,13 +25,14 @@
                 {{ props.row.commission_name }}
               </q-td>
               <!--會員數量-->
-              <q-td key="member_count" :props="props">
-                {{ props.row.member_count }}
+              <q-td key="zero_level_count" :props="props">
+                {{ props.row.zero_level_count }}
               </q-td>
 
               <!--結算週期-->
-              <q-td key="settle_cycle" :props="props">
-                {{ props.row.settle_cycle }}
+              <q-td key="billing_type" :props="props">
+                <span v-if="props.row.billing_type === 'daily'">{{ $t("settlement_cycle.daily") }}</span>
+                <spna v-else>{{ $t("settlement_cycle.weekly") }}</spna>
               </q-td>
               <!-- 啟/停用 -->
               <q-td key="enable" :props="props">
@@ -49,7 +50,7 @@
                   icon="content_copy"
                   color="secondary"
                   @click="onDetail(props.row)"
-                  v-if="props.row.member_count > 0"
+                  v-if="props.row.zero_level_count > 0"
                 >
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.detail") }}</q-tooltip>
                 </q-btn>
@@ -89,16 +90,14 @@
   import { useDialog } from "src/hook/useDialog"
   import { REWARD_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import {
-    getAgentMemberCommissionSettingList,
-    getAgentMemberCommissionSettingListFake
-  } from "@/api/agentMemberManagements"
+  import { getAgentMemberCommissionSettingList } from "@/api/agentMemberManagements"
   import type { GetAgentMemberCommissionSetting } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
 
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useAgentCommissionStore } from "@/stores/agentCommissionStore"
+  import { SETTLEMENT_CYCLE } from "@/utils/constants"
 
   const { t } = useI18n()
   const agentCommissioStore = useAgentCommissionStore()
@@ -115,7 +114,7 @@
     customDateTimeLabelI18nKey: "query_params.date_time_range"
   })
 
-  let { search, tableData, totalSize } = useSearch(getAgentMemberCommissionSettingListFake)
+  let { search, tableData, totalSize } = useSearch(getAgentMemberCommissionSettingList)
   const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetAgentMemberCommissionSetting) {
@@ -131,17 +130,17 @@
       align: "center"
     },
     {
-      name: "member_count",
+      name: "zero_level_count",
       label: t("table_header.number_level_0_agents"),
-      field: "member_count",
+      field: "zero_level_count",
       sortable: false,
       align: "center"
     },
 
     {
-      name: "settle_cycle",
+      name: "billing_type",
       label: t("table_header.settle_cycle"),
-      field: "settle_cycle",
+      field: "billing_type",
       sortable: false,
       align: "center"
     },
@@ -211,7 +210,7 @@
     router.push({
       name: "AgentMemberCommissionSettingLevel0Detail",
       params: {
-        account_level0: row.id
+        commission_id: row.id
       },
       query: {
         commission_name: row.commission_name
