@@ -27,12 +27,12 @@
 
               <!-- 推薦人 -->
               <q-td key="ref_account" :props="props">
-                {{ props.row.ref_account }}
+                {{ props.row.ref_account || "-" }}
               </q-td>
 
               <!-- 最後登入 -->
               <q-td key="last_login" :props="props">
-                {{ props.row.last_login }}
+                {{ props.row.last_login || "-" }}
               </q-td>
 
               <!-- 註冊時間 -->
