@@ -1,7 +1,9 @@
+import { useQuasar } from "quasar"
 import * as Constants from "@/utils/constants"
 import { defineStore } from "pinia"
 import type * as Response from "@/api/response.type"
 import { getProductDropdown, getProductGameType } from "@/api/product"
+import { getGameNameDropdown } from "@/api/game"
 import { getCurrencyList } from "@/api/common"
 import { getMemberLevelSettings } from "@/api/memberLevel"
 import { useLanguageStore } from "@/stores/languageStore"
@@ -30,8 +32,18 @@ export type DropdownType = {
   value: string | number
 }
 
-export type DropdownMap = {
-  [key: number]: string
+export type GameDropdownType = {
+  label: string
+  value: number
+  product_code: number
+}
+
+export type ProductDropdownMap = {
+  [key: number]: Response.ProductDropdown
+}
+
+export type GameDropdownMap = {
+  [key: number]: Response.GameNameItem
 }
 
 export const useQueryStore = defineStore("queryStore", {
@@ -58,7 +70,9 @@ export const useQueryStore = defineStore("queryStore", {
       distributionStatusList: [] as Constants.DISTRIBUTION_STATUS.Enums[],
       monitorTypeList: [] as Constants.MONITORING_TYPE.Enums[],
       productDropdown: [] as DropdownType[],
-      productCodeMap: {} as DropdownMap
+      productCodeMap: {} as ProductDropdownMap,
+      gameDropdown: [] as GameDropdownType[],
+      gameIdMap: {} as GameDropdownMap
     }
   },
   actions: {
@@ -294,8 +308,41 @@ export const useQueryStore = defineStore("queryStore", {
       })
 
       data.map((e) => {
-        this.productCodeMap[e.product_code] = e.product_name
+        this.productCodeMap[e.product_code] = e
       })
+    },
+    async getGameDropdownList() {
+      if (this.gameDropdown.length) {
+        return
+      }
+
+      const $q = useQuasar()
+      try {
+        $q.loading.show()
+        const { data } = await getGameNameDropdown()
+        if (!data || !data.length) {
+          this.gameDropdown.length = 0
+          return
+        }
+
+        this.gameDropdown = data.map((e) => {
+          const label = e.game_name
+          const value = e.id
+          const product_code = e.product_code
+          return {
+            label,
+            value,
+            product_code
+          }
+        })
+
+        data.map((e) => {
+          this.gameIdMap[e.id] = e
+        })
+        $q.loading.hide()
+      } catch (error) {
+        $q.loading.show()
+      }
     }
   },
   persist: true

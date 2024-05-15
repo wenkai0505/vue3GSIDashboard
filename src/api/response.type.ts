@@ -877,6 +877,7 @@ export type ProductDropdown = {
   product_code: number
   product_name: string
   game_type: string
+  currency: string
 }
 export type ProductDropdownList = ProductDropdown[]
 
@@ -910,14 +911,7 @@ export type GameItem = {
   id: number
   default_game_id: number
   agent_id: number
-  name: string
-  code: string
-  product_id: number
-  product_code: number
-  game_type: GAME_TYPE.Enums
-  image: string
   status: number
-  payload: string
   created_at: string
   updated_at: string
 }
