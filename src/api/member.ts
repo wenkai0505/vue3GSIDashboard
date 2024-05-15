@@ -252,158 +252,52 @@ export const getMemberLevelHistoryDetails = async (id: number) => {
     }
   )
 }
-
+// 會員層級 - 派發清單
 export const getMemberLevelRewardList = async (params: Request.GetMemberLevelRewardList) => {
-  const { offset, size } = params
-
-  const fakeList: Response.GetMemberLevelRewardList = [
-    {
-      id: 10,
-      settle_cycle_start: 1685548800000,
-      settle_cycle_end: 0,
-      level_name: "黃金VIP",
-      level_up_count: 1036,
-      birthday_count: 132,
-      block_count: 7,
-      distribute_type: REWARD_TYPE.Enums.Auto
-    },
-    {
-      id: 11,
-      settle_cycle_start: 1692316800000,
-      settle_cycle_end: 0,
-      level_name: "黃金VIP",
-      level_up_count: 1036,
-      birthday_count: 132,
-      block_count: 7,
-      distribute_type: REWARD_TYPE.Enums.Auto
-    },
-    {
-      id: 12,
-      settle_cycle_start: 1692230400000,
-      settle_cycle_end: 1692287999000,
-      level_name: "黃金VIP",
-      level_up_count: 1036,
-      birthday_count: 132,
-      block_count: 7,
-      distribute_type: REWARD_TYPE.Enums.Auto
-    },
-    {
-      id: 13,
-      settle_cycle_start: 1692374400000,
-      settle_cycle_end: 1692460799000,
-      level_name: "一般會員",
-      level_up_count: 1036,
-      birthday_count: 132,
-      block_count: 7,
-      distribute_type: REWARD_TYPE.Enums.Manual
-    }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberLevelRewardList> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
+  const payload = {
+    account: params.memberAccount,
+    currency_id: params.currency,
+    start: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    offset: params.offset,
+    size: params.size
   }
 
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  return get<Response.GetMemberLevelRewardList>("/levels/review", payload, {
+    name: "getMemberLevelRewardList",
+    needToken: true
+  })
 }
 
 export const getMemberLevelRewardDetails = async (params: Request.GetMemberLevelRewardDetails) => {
-  const { offset, size } = params
-
-  const fakeList: Response.GetMemberLevelRewardDetails = [
+  return get<Response.GetMemberLevelRewardDetails>(
+    `/levels/review/${params.id}`,
+    {},
     {
-      id: 3,
-      member_account: "Jack001",
-      member_level: MEMBER_LEVEL.Enums.Gold,
-      gift_type: GIFT_TYPE.Enums.LevelUp,
-      currency: CURRENCY_TYPE.Enums.MYR,
-      amount: 40,
-      block_tags_num: 0,
-      status: REWARD_STATUS.Enums.Done
-    },
-    {
-      id: 4,
-      member_account: "mick01",
-      member_level: MEMBER_LEVEL.Enums.Gold,
-      gift_type: GIFT_TYPE.Enums.LevelUp,
-      currency: CURRENCY_TYPE.Enums.USD,
-      amount: 40,
-      block_tags_num: 0,
-      status: REWARD_STATUS.Enums.Done
-    },
-    {
-      id: 5,
-      member_account: "andy001",
-      member_level: MEMBER_LEVEL.Enums.Gold,
-      gift_type: GIFT_TYPE.Enums.LevelUp,
-      currency: CURRENCY_TYPE.Enums.TWD,
-      amount: 40,
-      block_tags_num: 0,
-      status: REWARD_STATUS.Enums.Done
-    },
-    {
-      id: 5,
-      member_account: "ccaaf001",
-      member_level: MEMBER_LEVEL.Enums.Gold,
-      gift_type: GIFT_TYPE.Enums.Birthday,
-      currency: CURRENCY_TYPE.Enums.MYR,
-      amount: 40,
-      block_tags_num: 0,
-      status: REWARD_STATUS.Enums.Done
-    },
-    {
-      id: 6,
-      member_account: "nash854554",
-      member_level: MEMBER_LEVEL.Enums.Gold,
-      gift_type: GIFT_TYPE.Enums.Birthday,
-      currency: CURRENCY_TYPE.Enums.USD,
-      amount: 40,
-      block_tags_num: 6,
-      status: REWARD_STATUS.Enums.Pending
-    },
-    {
-      id: 7,
-      member_account: "kobe666",
-      member_level: MEMBER_LEVEL.Enums.Gold,
-      gift_type: GIFT_TYPE.Enums.Birthday,
-      currency: CURRENCY_TYPE.Enums.TWD,
-      amount: 40,
-      block_tags_num: 2,
-      status: REWARD_STATUS.Enums.Pending
+      name: "getMemberLevelRewardDetails",
+      needToken: true
     }
-  ]
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberLevelRewardDetails> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
-  }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = fakeList.length
-
-  fakeRes.data = fakeList.slice(startCount, endCount)
-  return await fakeRes
+  )
 }
+// 會員層級 - 派發清單 全部強制派發
+export const updateMemberRewardListDistributionAll = (params: Request.GetMemberTagList) =>
+  put<Response.GetMemberTagList>(
+    `/levels/review/${params.id}/pass`,
+    {},
+    {
+      name: "updateMemberRewardListDistributionAll"
+    }
+  )
+
+// 會員層級 - 派發清單 強制派發
+export const updateMemberRewardListDistribution = (params: Request.GetMemberTagList) =>
+  put<Response.GetMemberTagList>(
+    `/levels/review/detail/${params.id}/pass`,
+    {},
+    {
+      name: "updateMemberRewardListDistribution"
+    }
+  )
 
 //會員額度調整
 

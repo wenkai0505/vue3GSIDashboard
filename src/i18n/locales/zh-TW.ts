@@ -261,7 +261,8 @@ export default {
     "have_read": "已讀",
     "unread": "未讀",
     "mustNotBeEmpty": "不得為空",
-    "verificationError": "驗證有誤"
+    "verificationError": "驗證有誤",
+    "sure_to_force_all_send_reward": "確認要全部派發嗎"
   },
   "pagination": {
     "page": "頁",
@@ -860,7 +861,9 @@ export default {
     "bet_amount_all": "投注金額(全部)",
     "valid_bets_all": "有效投注(全部)",
     "profit_and_loss_all": "盈虧(全部)",
-    "gift_money_settings": "禮金設定"
+    "gift_money_settings": "禮金設定",
+    "settlement_scope": "結算範圍",
+    "subordinate_members": "下級會員數量"
   },
   "message": {
     "success": "成功",

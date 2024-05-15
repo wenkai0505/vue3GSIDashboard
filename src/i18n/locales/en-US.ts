@@ -261,7 +261,8 @@ export default {
     "have_read": "Have read",
     "unread": "Unread",
     "mustNotBeEmpty": "Must not be empty",
-    "verificationError": "Verification error"
+    "verificationError": "Verification error",
+    "sure_to_force_all_send_reward": "Are you sure you want to force all distribution?"
   },
   "pagination": {
     "page": "Page",
@@ -860,7 +861,9 @@ export default {
     "bet_amount_all": "Bet amount (all)",
     "valid_bets_all": "Valid bets (all)",
     "profit_and_loss_all": "Profit and loss (all)",
-    "gift_money_settings": "Gift money settings"
+    "gift_money_settings": "Gift money settings",
+    "settlement_scope": "Settlement_scope",
+    "subordinate_members": "Subordinate Members"
   },
   "message": {
     "success": "Success",
