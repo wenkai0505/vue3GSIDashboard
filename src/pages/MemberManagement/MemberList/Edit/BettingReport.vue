@@ -26,13 +26,13 @@
                 {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status] || "common.unknow") }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id] || "common.unknow") }}
               </q-td>
-              <q-td key="product_code" :props="props">
-                {{ queryStore.productCodeMap[props.row.product_code] }}
+              <q-td key="product_title" :props="props">
+                {{ props.row.product_title }}
               </q-td>
-              <q-td key="game_type" :props="props">
-                {{ queryStore.gameTypeList[props.row.game_type] }}
+              <q-td key="game_title" :props="props">
+                {{ props.row.game_title }}
               </q-td>
               <q-td key="bet_amount" :props="props">
                 {{ moneyFormat(props.row.bet_amount, 2) }}
@@ -163,16 +163,16 @@
       align: "center"
     },
     {
-      name: "product_code",
+      name: "product_title",
       label: t("table_header.product"),
-      field: "product_code",
+      field: "product_title",
       sortable: false,
       align: "center"
     },
     {
-      name: "game_type",
+      name: "game_title",
       label: t("table_header.game"),
-      field: "game_type",
+      field: "game_title",
       sortable: false,
       align: "center"
     },
