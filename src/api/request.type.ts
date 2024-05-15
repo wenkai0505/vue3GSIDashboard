@@ -1135,7 +1135,8 @@ export type AgentCommissionCurrencyLimitItem = {
   limit: number | string
 }
 export type AddAgentCommissionItem = {
-  info: agentCommissionInfo[]
+  // info: agentCommissionInfo[]
+  name: string
   member_ids: number[]
   block_label_ids: number[]
   member_levels: number[]

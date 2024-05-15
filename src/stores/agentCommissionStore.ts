@@ -19,7 +19,7 @@ export const useAgentCommissionStore = defineStore("agentCommissionStore", {
     initCommissionItem() {
       this.commissionItem = {
         id: 0,
-        info: [
+        /*info: [
           {
             lang: LANGUAGE_TYPE.Enums.EN,
             title: ""
@@ -44,7 +44,8 @@ export const useAgentCommissionStore = defineStore("agentCommissionStore", {
             lang: LANGUAGE_TYPE.Enums.TW,
             title: ""
           }
-        ],
+        ],*/
+        name: "",
         member_ids: [],
         block_label_ids: [],
         member_levels: [],

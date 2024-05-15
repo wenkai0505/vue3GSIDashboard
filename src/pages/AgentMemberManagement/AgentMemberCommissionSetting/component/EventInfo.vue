@@ -4,8 +4,13 @@
     <q-card-section class="q-pb-xs">
       <div class="row tab-container">
         <div class="col-7">
-          <div>{{ $t("query_params.commission_name") }}</div>
-          <q-tabs v-model="language.current" class="justify-start bottom_border">
+          <div class="q-pb-lg">{{ $t("query_params.commission_name") }}</div>
+          <div class="row q-col-gutter-xl">
+            <div class="col-12">
+              <q-input v-model="form.name" square borderless dense class="edit-input" />
+            </div>
+          </div>
+          <!--<q-tabs v-model="language.current" class="justify-start bottom_border">
             <q-tab
               v-for="item in form.info"
               :key="item.lang"
@@ -21,7 +26,7 @@
                 </div>
               </div>
             </q-tab-panel>
-          </q-tab-panels>
+          </q-tab-panels>-->
         </div>
         <div class="col-7 q-pt-lg">
           <div class="row q-col-gutter-xl">
@@ -124,7 +129,8 @@
   import { useCommon } from "@/hook/useCommon"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
-  import { getMemberQuotaMemberSearch } from "@/api/member"
+  import { getMemberLevel0Search } from "@/api/agentMemberManagements"
+
   import { getCurrencyList } from "@/api/common"
   import { LANGUAGE_TYPE, CURRENCY_TYPE } from "@/utils/constants"
 
@@ -240,40 +246,42 @@
     /*formatDateTimeSelector(form.value)
     formatReward(form.value)
     getCurrencyDropdown()*/
-    console.log(form.value.info)
+
     //搜尋會員
     getMember("")
   })
-  const accountOption = ref([])
-  //const stringOptions = ref([])
+
+  interface StringOption {
+    label: string
+    value: number
+  }
+  const accountOption = ref<StringOption[]>([])
+  const stringOptions = ref<StringOption[]>([])
 
   const filterAccount = (val: string, update: Function, abort: Function) => {
     update(() => {
       const needle = val.toLowerCase()
-      getMember(needle)
-      //accountOption.value = stringOptions.value.filter((v) => v.toLowerCase().indexOf(needle) > -1)
+      if (stringOptions.value.length <= 0) {
+        getMember(needle)
+      }
+      accountOption.value = stringOptions.value.filter((v) => v.label.toLowerCase().indexOf(val.toLowerCase()) > -1)
     })
   }
   //搜尋會員
   const getMember = async (name: string | "") => {
-    const sendData = {
-      account: name + "%",
-      offset: 0,
-      size: 100
-    }
-    const { data } = await getMemberQuotaMemberSearch(sendData)
+    const { data } = await getMemberLevel0Search()
     if (!data || !Object.keys(data).length) {
-      accountOption.value.length = 0
+      stringOptions.value.length = 0
       return
     }
-    accountOption.value.length = 0
+    stringOptions.value.length = 0
     data.list.forEach((item: any) => {
       const newItem = {
         label: item.account,
-        value: item.id
+        value: item.member_id
       }
       // 将新对象添加到 accountOption 数组中
-      accountOption.value.push(newItem as never)
+      stringOptions.value.push(newItem as never)
     })
   }
 </script>
