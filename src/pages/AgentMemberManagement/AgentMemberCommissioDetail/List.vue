@@ -13,35 +13,20 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="rebate_level" :props="props">
-                {{ props.row.rebate_level }}
+              <q-td key="name" :props="props">
+                {{ props.row.name }}
               </q-td>
-              <q-td key="settlement_date" :props="props">
-                {{ props.row.MYR }}
+              <q-td key="billing_date" :props="props">
+                {{ props.row.billing_date }}
               </q-td>
-              <q-td key="MYR" :props="props">
-                {{ props.row.MYR }}
+              <q-td key="billing_cycle" :props="props">
+                {{ props.row.billing_cycle }}
               </q-td>
-              <q-td key="USD" :props="props">
-                {{ props.row.USD }}
+              <q-td key="billing_type" :props="props">
+                {{ props.row.billing_type }}
               </q-td>
-              <q-td key="THB" :props="props">
-                {{ props.row.THB }}
-              </q-td>
-              <q-td key="BRL" :props="props">
-                {{ props.row.BRL }}
-              </q-td>
-              <q-td key="VND" :props="props">
-                {{ props.row.VND }}
-              </q-td>
-              <q-td key="RMB" :props="props">
-                {{ props.row.RMB }}
-              </q-td>
-              <q-td key="JPN" :props="props">
-                {{ props.row.JPN }}
-              </q-td>
-              <q-td key="PHP" :props="props">
-                {{ props.row.PHP }}
+              <q-td key="cashback_count" :props="props">
+                {{ props.row.cashback_count }}
               </q-td>
 
               <!-- 明細 -->
@@ -57,11 +42,6 @@
           <template #no-data>
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
           </template>
-
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
-          </template>
         </q-table>
       </template>
     </query>
@@ -75,9 +55,8 @@
   import { useRouter } from "vue-router"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { GetAgentMemberCommissionReport } from "@/api/agentMemberManagements"
-  import type { AgentMemberCommissionReviewDetailsItem } from "@/api/request.type"
-  import tableTotalComp from "@/components/tableTotal/Index.vue"
+  import { GetAgentMemberCommissionDetailList } from "@/api/agentMemberManagements"
+  import type { GetAgentMemberCommissionDetailDetail } from "@/api/request.type"
 
   const { t } = useI18n()
   const router = useRouter()
@@ -90,51 +69,47 @@
     useDatePicker: true
   })
 
-  let { search, tableData, totalSize, tableTotal } = useSearch(GetAgentMemberCommissionReport)
+  let { search, tableData, totalSize } = useSearch(GetAgentMemberCommissionDetailList)
 
-  async function onSubmit(queryForm: GetAgentMemberCommissionReport) {
+  async function onSubmit(queryForm: GetAgentMemberCommissionDetailDetail) {
     await search(queryForm)
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "rebate_level",
+      name: "name",
       label: t("table_header.commission_name"),
-      field: "rebate_level",
+      field: "name",
       sortable: false,
       align: "center"
     },
     {
-      name: "settlement_date",
+      name: "billing_date",
       label: t("table_header.settlement_date"),
-      field: "settlement_date",
+      field: "billing_date",
       sortable: false,
-      align: "center",
-      totalColumn: "total_MYR"
+      align: "center"
     },
     {
-      name: "MYR",
+      name: "billing_cycle",
       label: t("table_header.settlement_scope"),
-      field: "MYR",
+      field: "billing_cycle",
       sortable: false,
-      align: "center",
-      totalColumn: "total_MYR"
+      align: "center"
     },
     {
-      name: "USD",
+      name: "billing_type",
       label: t("table_header.settle_cycle"),
-      field: "USD",
+      field: "billing_type",
       sortable: false,
-      align: "center",
-      totalColumn: "total_USD"
+      align: "center"
     },
     {
-      name: "THB",
+      name: "cashback_count",
       label: t("table_header.reward_count"),
-      field: "THB",
+      field: "cashback_count",
       sortable: false,
-      align: "center",
-      totalColumn: "total_THB"
+      align: "center"
     },
     {
       name: "actions",
@@ -144,16 +119,12 @@
       align: "center"
     }
   ])
-  function onAction(row: AgentMemberCommissionReviewDetailsItem) {
+  function onAction(row: GetAgentMemberCommissionDetailDetail) {
     router.push({
-      name: "AgentMemberCommissioDetailDetail",
+      name: "AgentMemberCommissioDetailSearchDetail",
       params: {
-        id: row.rebate_level
+        id: row.id
       }
     })
-  }
-
-  function onExport() {
-    console.log("onExport")
   }
 </script>

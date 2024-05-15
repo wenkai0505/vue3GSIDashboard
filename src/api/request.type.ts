@@ -969,6 +969,13 @@ export type GetAgentMemberCommissionReviewDetail = BaseRequest & {
   status: number
 }
 
+export type GetAgentMemberCommissionDetailDetail = BaseRequest & {
+  id: number
+  rebate_level: string
+  commissionName: string
+  memberAccount: string
+}
+
 export type GetAgentRelationshipSetting = BaseRequest & {
   id: number
   senior_member: string

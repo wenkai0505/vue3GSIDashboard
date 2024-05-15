@@ -252,8 +252,8 @@ export const getAgentRelationshipSettingDetail = async (params: Request.GetAgent
 
   return await fakeRes
 }
-
-export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMemberCommissionReport) => {
+// 會員代理明細列表
+export const GetAgentMemberCommissionDetailList = async (params: Request.GetAgentMemberCommissionDetailDetail) => {
   let fakeList = fakeData.AgentMemberCommissionReport
 
   const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReport> = {
@@ -275,12 +275,95 @@ export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMem
   fakeRes.data = fakeList
 
   return await fakeRes
+  // 真實 api
+  // let payload = {
+  //   name: params.commissionName,
+  //   member_account: params.memberAccount
+  // }
+  // return get<Response.GetAgentMemberCommissionReport>("/commission/statements", payload, {
+  //   name: "GetAgentMemberCommissionDetailList"
+  // })
+}
+// 會員代理明細 0級
+export const GetAgentMemberCommissionDetailDetail = async (params: Request.GetAgentMemberCommissionDetailDetail) => {
+  let fakeList = [
+    {
+      id: 1,
+      name: "niubi",
+      account: "abcd1234",
+      billing_date: "2024-05-13",
+      next_level_count: 1,
+      amounts: [
+        {
+          currency_id: 1,
+          limit: 105,
+          amount: 999
+        },
+        {
+          currency_id: 2,
+          limit: 5,
+          amount: 999
+        },
+        {
+          currency_id: 4,
+          limit: 5,
+          amount: 888
+        },
+        {
+          currency_id: 8,
+          limit: 5,
+          amount: 888
+        }
+      ]
+    },
+    {
+      id: 2,
+      name: "andt",
+      account: "abcd12348888",
+      billing_date: "2024-05-13",
+      next_level_count: 1,
+      amounts: [
+        {
+          currency_id: 1,
+          limit: 25,
+          amount: 20000
+        }
+      ]
+    }
+  ]
+  const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReport> = {
+    code: ERROR_CODE.Enums.Success,
+    msg: "",
+    data: [],
+    total: {
+      total_MYR: 16666,
+      total_USD: 16666,
+      total_THB: 16666,
+      total_BRL: 16666,
+      total_VND: 16666,
+      total_RMB: 16666,
+      total_JPN: 16666,
+      total_PHP: 16666
+    }
+  }
+
+  fakeRes.data = fakeList
+
+  return await fakeRes
+  // 真實 api 目前先使用上面假資料做之後下級代理串接
+  // return get<Response.GetAgentMemberCommissionReport>(
+  //   `/commission/statements/detail/${params.id}`,
+  //   {},
+  //   {
+  //     name: "GetAgentMemberCommissionDetailDetail"
+  //   }
+  // )
 }
 
-export const GetAgentMemberCommissionReportDetail = async (params: Request.GetAgentMemberCommissionReportDetail) => {
-  let fakeList = fakeData.AgentMemberCommissionReportDetail
+export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMemberCommissionReport) => {
+  let fakeList = fakeData.AgentMemberCommissionReport
 
-  const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReportDetail> = {
+  const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReport> = {
     code: ERROR_CODE.Enums.Success,
     msg: "",
     data: [],
