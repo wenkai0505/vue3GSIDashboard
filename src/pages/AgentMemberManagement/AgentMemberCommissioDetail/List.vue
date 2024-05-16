@@ -72,7 +72,16 @@
   let { search, tableData, totalSize } = useSearch(GetAgentMemberCommissionDetailList)
 
   async function onSubmit(queryForm: GetAgentMemberCommissionDetailDetail) {
-    await search(queryForm)
+    if (queryForm.memberAccount) {
+      router.push({
+        name: "AgentMemberCommissioDetailSearchDetail",
+        params: {
+          account: queryForm.memberAccount
+        }
+      })
+    } else {
+      await search(queryForm)
+    }
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
@@ -121,9 +130,10 @@
   ])
   function onAction(row: GetAgentMemberCommissionDetailDetail) {
     router.push({
-      name: "AgentMemberCommissioDetailSearchDetail",
+      name: "AgentMemberCommissioDetailDetail",
       params: {
-        id: row.id
+        statement_id: row.statement_id,
+        commission_id: row.commission_id
       }
     })
   }

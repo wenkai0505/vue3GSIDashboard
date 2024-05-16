@@ -63,19 +63,16 @@
   import { useRoute } from "vue-router"
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
-  import { GetAgentMemberCommissionDetailDetail } from "@/api/agentMemberManagements"
+  import { GetAgentMemberCommissionSearchDetailList } from "@/api/agentMemberManagements"
   import { useQueryStore } from "@/stores/queryStore"
   const store = useQueryStore()
   const { t } = useI18n()
   const route = useRoute()
 
-  let { search, tableData } = useSearch(GetAgentMemberCommissionDetailDetail)
+  let { search, tableData } = useSearch(GetAgentMemberCommissionSearchDetailList)
   onMounted(() => {
     store.getCurrencyList()
-    let payload = {
-      id: route.params.id as string
-    }
-    Promise.all([search(payload)])
+    Promise.all([search()])
   })
 </script>
 

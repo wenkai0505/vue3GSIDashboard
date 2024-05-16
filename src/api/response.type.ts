@@ -1622,6 +1622,13 @@ export type AgentRelationshipSettingDetailItem = {
 
 export type GetAgentRelationshipChainSettingDetail = AgentRelationshipSettingDetailItem[]
 
+export type AgentMemberCommissionDetailItem = {
+  id: number
+  rebate_level: string
+}
+
+export type AgentMemberCommissionDetail = AgentMemberCommissionDetailItem[]
+
 export type AgentMemberCommissionReportItem = {
   id: number
   rebate_level: string

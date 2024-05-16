@@ -974,6 +974,9 @@ export type GetAgentMemberCommissionDetailDetail = BaseRequest & {
   rebate_level: string
   commissionName: string
   memberAccount: string
+  commission_id: number
+  statement_id: number
+  account: string
 }
 
 export type GetAgentRelationshipSetting = BaseRequest & {
@@ -985,6 +988,14 @@ export type GetAgentRelationshipSetting = BaseRequest & {
 export type GetAgentRelationshipSettingDetail = {
   id: number
 }
+
+export type GetAgentMemberCommissionDetail = BaseRequest & {
+  id: number
+  account: string
+  commission_id: number
+  statement_id?: number
+}
+
 export type GetAgentMemberCommissionReport = BaseRequest & {
   id: number
   rebate_level: string

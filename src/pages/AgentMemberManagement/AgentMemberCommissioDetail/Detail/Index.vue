@@ -27,7 +27,7 @@
         </template>
         <template #body="props">
           <q-tr>
-            <q-td key="account" :props="props">
+            <q-td key="account" :props="props" @click="onAction(props.row)">
               {{ props.row.account }}
             </q-td>
             <q-td key="next_level_count" :props="props">
@@ -52,7 +52,7 @@
 <script lang="ts" setup>
   import SubPage from "layouts/SubPage/Index.vue"
   import { onMounted } from "vue"
-  import { useRoute } from "vue-router"
+  import { useRoute, useRouter } from "vue-router"
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
   import { GetAgentMemberCommissionDetailDetail } from "@/api/agentMemberManagements"
@@ -60,6 +60,7 @@
   const store = useQueryStore()
   const { t } = useI18n()
   const route = useRoute()
+  const router = useRouter()
 
   let { search, tableData } = useSearch(GetAgentMemberCommissionDetailDetail)
   onMounted(() => {
@@ -69,6 +70,20 @@
     }
     Promise.all([search(payload)])
   })
+
+  function onAction(row: any) {
+    const { commission_name } = route.query
+    router.push({
+      name: "AgentMemberCommissioDetailNestedDetail",
+      params: {
+        statement_id: row.statement_id,
+        account: row.account
+      },
+      query: {
+        commission_name: commission_name
+      }
+    })
+  }
 </script>
 
 <style lang="scss" scoped>

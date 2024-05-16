@@ -663,7 +663,7 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               },
               {
-                path: "Detail/:id",
+                path: "Detail/:statement_id/:commission_id",
                 name: "AgentMemberCommissioDetailDetail",
                 component: () => import("pages/AgentMemberManagement/AgentMemberCommissioDetail/Detail/Index.vue"),
                 meta: {
@@ -672,12 +672,21 @@ export const routes: RouteRecordRaw[] = [
                 }
               },
               {
-                path: "SearchDetail/:id",
+                path: "Detail/:statement_id/:account",
+                name: "AgentMemberCommissioDetailNestedDetail",
+                component: () => import("pages/AgentMemberManagement/AgentMemberCommissioDetail/Detail/Index.vue"),
+                meta: {
+                  backRouteName: "AgentMemberCommissioDetailList",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "SearchDetail/:account",
                 name: "AgentMemberCommissioDetailSearchDetail",
                 component: () =>
                   import("pages/AgentMemberManagement/AgentMemberCommissioDetail/SearchDetail/Index.vue"),
                 meta: {
-                  backRouteName: "AgentMemberCommissioReportList",
+                  backRouteName: "AgentMemberCommissioDetailList",
                   disableTabs: true
                 }
               }
