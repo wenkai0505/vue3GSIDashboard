@@ -1,6 +1,9 @@
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { MONITORING_TYPE, MONITORING_CYCLE } from "@/utils/constants"
+import { get, post, put, deleteData } from "@/utils/request"
+import { format } from "date-fns"
+
 export const getMonitoringSettingList = async (params: Request.GetMonitoringSettingList) => {
   const { id, offset, size } = params
 
@@ -68,8 +71,47 @@ export const getMonitoringSettingList = async (params: Request.GetMonitoringSett
   fakeRes.data = fakeList.slice(startCount, endCount)
   return await fakeRes
 }
-
-export const getNotificationRecordList = async (params: Request.GetNotificationRecordList) => {
+//通知紀錄 列表
+export const getNotificationRecordList = (params: Request.GetNotificationRecordList) => {
+  const payload = {
+    monitoring_type: params.monitoringType,
+    start_date: format(Number(params.start), "yyyy-MM-dd"),
+    end_date: format(Number(params.end), "yyyy-MM-dd"),
+    keyword: params.keyword,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.GetNotificationRecordList>("/notification/list", payload, {
+    name: "getNotificationRecordList"
+  })
+}
+//通知紀錄詳情
+export const getNotificationRecordDetail = (id: number) =>
+  get<Response.GetNotificationRecordList>(
+    `/notification/${id}`,
+    {},
+    {
+      name: "getNotificationRecordDetail"
+    }
+  )
+//匯出
+export const getNotificationRecordExport = async (params: Request.GetNotificationRecordList) => {
+  const payload = {
+    monitoring_type: params.monitoringType,
+    start_date: format(Number(params.start), "yyyy-MM-dd"),
+    end_date: format(Number(params.end), "yyyy-MM-dd"),
+    keyword: params.keyword,
+    offset: params.offset,
+    size: params.size
+  }
+  const response = await get<any>("/notification/export", payload, {
+    name: "getNotificationRecordExport",
+    responseType: "blob"
+  })
+  return response
+}
+//假資料
+export const getNotificationRecordListFake = async (params: Request.GetNotificationRecordList) => {
   const { offset, size } = params
 
   let fakeList: Response.GetNotificationRecordList = [
