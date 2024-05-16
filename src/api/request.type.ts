@@ -823,9 +823,10 @@ export type GetMonitoringSettingList = BaseRequest & {
 }
 
 export type GetNotificationRecordList = BaseRequest & {
-  monitoring_type: number
-  notification_time: string
-  keyword: string
+  monitoringType?: number
+  start?: number
+  end?: number
+  keyword?: string
 }
 
 export type GetBankSettingItem = BaseRequest & {

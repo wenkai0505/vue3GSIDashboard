@@ -1621,7 +1621,7 @@ export const routes: RouteRecordRaw[] = [
             }
           },
           {
-            path: "/MessageCenter/MonitoringSettings",
+            path: "/MessageAgentCenter/MonitoringSettings",
             component: () => import("pages//MessageCenter/MonitoringSettings/MonitoringSettings.vue"),
             meta: {
               breadcrumb: [
@@ -1631,7 +1631,7 @@ export const routes: RouteRecordRaw[] = [
             }
           },
           {
-            path: "/MessageCenter/NotificationRecord",
+            path: "/MessageAgentCenter/NotificationRecord",
             component: () => import("pages//MessageCenter/NotificationRecord/NotificationRecord.vue"),
             meta: {
               breadcrumb: [

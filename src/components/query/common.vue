@@ -113,7 +113,7 @@
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const { genTimeFormat } = useCommon()
+  const { genTimeFormat, genSevenDay } = useCommon()
   const store = useQueryStore()
   const eventbus = injectStrict(EventBusKey)
 
@@ -452,15 +452,17 @@
 
     if (props.configs.useDatePicker || props.configs.useDateType) {
       const now = new Date()
+      const sevenDaysAgo = new Date(now)
+      sevenDaysAgo.setDate(now.getDate() - 7)
       if (route.query.start) {
         try {
           const startDate = genTimeFormat(parseInt(route.query.start as string), "yyyy/MM/dd")
           dateTimeSelector.from = startDate
         } catch (e: any) {
-          dateTimeSelector.from = genTimeFormat(now, "yyyy/MM/dd")
+          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy/MM/dd")
         }
       } else {
-        dateTimeSelector.from = genTimeFormat(now, "yyyy/MM/dd")
+        dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy/MM/dd")
       }
 
       if (route.query.end) {

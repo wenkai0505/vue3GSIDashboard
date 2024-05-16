@@ -1,12 +1,7 @@
 <template>
   <div class="q-pa-md">
-    <div class="row q-mb-md justify-start button-area">
-      <q-btn icon-right="archive" class="icon" @click="onExport">
-        <span>{{ $t("btn.export") }}</span>
-      </q-btn>
-    </div>
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
-      <template v-slot:mainContent>
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+      <template #mainContent>
         <q-table
           square
           hide-pagination
@@ -70,7 +65,12 @@
   import { reactive } from "vue"
   import { useI18n } from "vue-i18n"
 
-  import { getNotificationRecordList } from "@/api/monitoringSettings"
+  import {
+    getNotificationRecordList,
+    getNotificationRecordDetail,
+    getNotificationRecordListFake,
+    getNotificationRecordExport
+  } from "@/api/monitoringSettings"
   import type { GetNotificationRecordList } from "@/api/request.type"
   import type { notificationRecordItem } from "@/api/response.type"
   import { MONITORING_TYPE } from "@/utils/constants"
@@ -89,10 +89,11 @@
     usePagination: true,
     useMonitoringType: true,
     useDatePicker: true,
-    useKeyword: true
+    useKeyword: true,
+    useExport: true
   })
 
-  let { search, tableData, totalSize, tableTotal } = useSearch(getNotificationRecordList)
+  let { search, tableData, totalSize, tableTotal } = useSearch(getNotificationRecordListFake)
 
   async function onSubmit(queryForm: GetNotificationRecordList) {
     await search(queryForm)
@@ -124,21 +125,48 @@
   })
   const dialogData = reactive<{
     view: {
+      id: number
       warning_message: string
     }
   }>({
     view: {
+      id: 0,
       warning_message: ""
     }
   })
   const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
 
   const onAction = (row: notificationRecordItem) => {
+    dialogData.view.id = row.id
     dialogData.view.warning_message = row.warning_message
+
+    //彈窗暫時可先打開 等正式API要刪掉
     openViewDialog()
+
+    getDetail()
   }
 
-  function onExport() {
-    console.log("onExport")
+  const getDetail = async () => {
+    const res = await getNotificationRecordDetail(dialogData.view.id)
+    if (res.code === 0) {
+      dialogData.view.warning_message = res.data.warning_message
+      openViewDialog()
+    }
+  }
+
+  // 匯出
+  const onExport = async (params: GetNotificationRecordList) => {
+    try {
+      const response = await getNotificationRecordExport(params)
+      const url = window.URL.createObjectURL(response as any)
+      const link = document.createElement("a")
+      link.href = url
+      link.download = "export_Quota_Export.xlsx"
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } catch (error) {
+      console.error(error)
+    }
   }
 </script>
