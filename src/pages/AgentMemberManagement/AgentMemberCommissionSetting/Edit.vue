@@ -56,6 +56,11 @@
     router.back()
   }
   onMounted(() => {
+    const { commission_name } = route.query
+    if (commission_name === "") {
+      return
+    }
+
     const id = route.params.id as string
 
     Promise.all([search(parseInt(id))])

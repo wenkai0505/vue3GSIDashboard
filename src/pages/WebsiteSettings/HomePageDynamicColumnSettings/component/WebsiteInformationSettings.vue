@@ -39,8 +39,7 @@
               <div @click="setBannerImgPosition(addInfo.id, items)">
                 <PreviewImage
                   :parentImage="addInfo.bannerImg[items]"
-                  :defaultImage="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
-                  :aspectRatio="'270/70'"
+                  :aspectRatio="'70/70'"
                   @update:modelValue="updateImgUrl"
                   :maxFileSize="512000"
                 />
@@ -92,12 +91,7 @@
           <td key="image_preview" class="image-preview_expanded_row">
             <div class="row no-wrap">
               <span class="uploader-language-code">EN</span>
-              <PreviewImage
-                :parentImage="item.bannerImg.EN"
-                :defaultImage="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
-                :aspectRatio="'270/70'"
-                disabled
-              />
+              <PreviewImage :parentImage="item.bannerImg.EN" :aspectRatio="'70/70'" disabled />
             </div>
           </td>
           <td key="actions">
@@ -477,7 +471,7 @@
     }
   }
   ::v-deep(.preview-image) {
-    max-width: 270px;
+    max-width: 100px;
   }
   .btn-placement-indication {
     position: relative;

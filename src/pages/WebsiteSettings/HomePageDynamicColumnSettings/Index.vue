@@ -1,5 +1,5 @@
 <template>
-  <VideoSettings />
+  <!--<VideoSettings />-->
   <WebsiteInformationSettings />
 </template>
 

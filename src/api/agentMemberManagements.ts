@@ -6,11 +6,31 @@ import { ERROR_CODE } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/agentMemberCommissionSetting"
 import { get, post, put, deleteData } from "@/utils/request"
 import { format } from "date-fns"
+import { useRouter } from "vue-router"
+import { ref } from "vue"
 
+const getCommissionAccount = (account: string) => {
+  const res = get<{ commission_id: number; name: string }>(`/commissions/members/${account}`, null, {
+    name: "getCommissionAccount"
+  })
+  const router = useRouter()
+  const commission_id = ref(0)
+  const commission_name = ref("")
+  if (res.commission_id) {
+    commission_id.value = res.commission_id
+    commission_name.value = res.name
+  }
+  router.push({
+    name: "AgentMemberCommissionSettingLevel0Detail",
+    params: {
+      commission_id: commission_id.value
+    },
+    query: {
+      commission_name: commission_name.value
+    }
+  })
+}
 /*列表*/
-
-const getCommissionAccount = (account: string) => {}
-
 export const getAgentMemberCommissionSettingList = (params: Request.GetAgentMemberCommissionSetting) => {
   //如果搜尋欄位帳號有輸入文字
   if (params.memberAccount !== undefined) {
@@ -160,8 +180,14 @@ export const getAgentMemberCommissionSettingDetail = async (id: number) => {
 }
 /*更新*/
 export const updateAgentMemberCommissionSetting = async (params: Request.UpdateAgentCommissionItem) => {
-  return put(`member/commission/settings/${params.id}`, params, { name: "updateAgentMemberCommissionSetting" })
+  return put(`member/commission/${params.id}`, params, { name: "updateAgentMemberCommissionSetting" })
 }
+
+/*取得0級會員清單*/
+export const getMemberLevel0Search = () =>
+  get<{ list: object[] }>("/commissions/no_event_members", null, {
+    name: "getMemberLevel0Search"
+  })
 
 export const getAgentMemberCommissionReview = async (params: Request.GetAgentMemberCommissionReview) => {
   console.log("get member list payload:")
