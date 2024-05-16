@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-md">
+  <div class="q-pa-md" style="min-height: 296px">
     <div class="row">
       <q-btn outline color="main-color" @click="onAction">
         {{ $t("btn.add_banner") }}
@@ -48,7 +48,7 @@
             <div>
               <PreviewImage
                 :parent-image="item.image"
-                :default-image="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
+                :default-image="websiteHomeBannerDefault()"
                 :aspect-ratio="'270/70'"
                 @update:modelValue="updateImgUrl($event, item)"
                 imageToBase64
@@ -74,8 +74,9 @@
           <th v-for="item in tableColumn">{{ item.label }}</th>
         </tr>
       </thead>
+
       <VueDraggableNext class="drag-container" :list="tableData" tag="tbody" @end="onDragEnd" @start="onDragStart">
-        <tr v-for="item in tableData">
+        <tr v-for="item in tableData" v-if="tableData.length">
           <template v-if="!item.edit">
             <td key="id">
               {{ item.id }}
@@ -123,7 +124,7 @@
                 <span class="uploader-language-code">en</span>
                 <PreviewImage
                   :parent-image="item.imgPath.en"
-                  :default-image="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
+                  :default-image="websiteHomeBannerDefault()"
                   :aspect-ratio="'270/70'"
                   disabled
                 />
@@ -163,7 +164,7 @@
                 <div>
                   <PreviewImage
                     :parent-image="imgitem"
-                    :default-image="websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')"
+                    :default-image="websiteHomeBannerDefault()"
                     :aspect-ratio="'270/70'"
                     :max-file-size="512000"
                     @update:modelValue="updateListImgUrl($event, item.id, key)"
@@ -192,6 +193,12 @@
               <q-btn color="green" class="q-mr-xs" @click="onUpdate(item.id)">{{ $t("btn.save") }}</q-btn>
             </td>
           </template>
+        </tr>
+        <!-- 查無資料 -->
+        <tr v-else>
+          <td colspan="99">
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </td>
         </tr>
       </VueDraggableNext>
     </q-markup-table>

@@ -40,9 +40,7 @@
                       <div>
                         <PreviewImage
                           :parent-image="imgitem"
-                          :default-image="
-                            websiteHomeBannerDefault('../assets/images/common/website-home-banner-default.png')
-                          "
+                          :default-image="productEntranceMapDefault()"
                           :aspect-ratio="'50/42'"
                           :max-file-size="512000"
                           @update:modelValue="updateListImgUrl($event, item.id, key)"
@@ -193,7 +191,7 @@
     }
   ])*/
 
-  const { websiteHomeBannerDefault } = useImage()
+  const { productEntranceMapDefault } = useImage()
 
   const $q = useQuasar()
   const onSave = () => {
