@@ -340,7 +340,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, onMounted, computed } from "vue"
+  import { Ref, ref, reactive, onMounted, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
@@ -356,6 +356,10 @@
   import memberTagOption from "@/components/forms/memberTagOption.vue"
 
   import { format } from "date-fns"
+
+  type CurrencyBalances = {
+    [key: string]: number
+  }
 
   const route = useRoute()
   const router = useRouter()
@@ -394,18 +398,7 @@
       agent_id: 0
     }
   ])
-  const currency = reactive([
-    {
-      PHP: 0,
-      KVND: 0,
-      SGD: 0,
-      MYR: 0,
-      RMB: 0,
-      THB: 0,
-      USDT: 0,
-      IDR: 0
-    }
-  ])
+  const currency: Ref<CurrencyBalances[]> = ref([{}])
 
   function goBack() {
     router.back()
@@ -451,8 +444,21 @@
         formData.referral_code = data.referral_code
         //formData.agent_id = data.agent_id
         formData.label = data.labels !== null ? data.labels : []
-        data.wallets.forEach((wallet: { currency: keyof (typeof currency)[0]; balance: number }) => {
-          currency[0][wallet.currency] = moneyFormat(wallet.balance, 2) as unknown as number
+        data.wallets.forEach((wallet: { currency: string; balance: number }) => {
+          if (+wallet.balance > 0) {
+            balanceTableColumn.value?.push({
+              name: wallet.currency,
+              label: wallet.currency,
+              field: wallet.currency,
+              sortable: false,
+              align: "center"
+            })
+
+            currency.value[0] = {
+              ...currency.value[0],
+              [wallet.currency]: wallet.balance
+            }
+          }
         })
       })
       .catch((e: any) => {
@@ -478,64 +484,67 @@
   ])
   const countryCode = ref(["+886", "+86"])
 
-  const balanceTableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "PHP",
-      label: "PHP",
-      field: "PHP",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "KVND",
-      label: "KVND",
-      field: "KVND",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "SGD",
-      label: "SGD",
-      field: "SGD",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "MYR",
-      label: "MYR",
-      field: "MYR",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "RMB",
-      label: "RMB",
-      field: "RMB",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "THB",
-      label: "THB",
-      field: "THB",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "USDT",
-      label: "USDT",
-      field: "USDT",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "IDR",
-      label: "IDR",
-      field: "IDR",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  // const balanceTableColumn = computed<QTableProps["columns"]>(() => [
+  //   {
+  //     name: "PHP",
+  //     label: "PHP",
+  //     field: "PHP",
+  //     sortable: false,
+  //     align: "center"
+  //   },
+  //   {
+  //     name: "KVND",
+  //     label: "KVND",
+  //     field: "KVND",
+  //     sortable: false,
+  //     align: "center"
+  //   },
+  //   {
+  //     name: "SGD",
+  //     label: "SGD",
+  //     field: "SGD",
+  //     sortable: false,
+  //     align: "center"
+  //   },
+  //   {
+  //     name: "MYR",
+  //     label: "MYR",
+  //     field: "MYR",
+  //     sortable: false,
+  //     align: "center"
+  //   },
+  //   {
+  //     name: "RMB",
+  //     label: "RMB",
+  //     field: "RMB",
+  //     sortable: false,
+  //     align: "center"
+  //   },
+  //   {
+  //     name: "THB",
+  //     label: "THB",
+  //     field: "THB",
+  //     sortable: false,
+  //     align: "center"
+  //   },
+  //   {
+  //     name: "USDT",
+  //     label: "USDT",
+  //     field: "USDT",
+  //     sortable: false,
+  //     align: "center"
+  //   },
+  //   {
+  //     name: "IDR",
+  //     label: "IDR",
+  //     field: "IDR",
+  //     sortable: false,
+  //     align: "center"
+  //   }
+  // ])
+
+  const balanceTableColumn = ref<QTableProps["columns"]>([])
+
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "registration_time",
