@@ -279,34 +279,57 @@ export const getAgentRelationshipSettingDetail = async (params: Request.GetAgent
   return await fakeRes
 }
 
+// 會員代理明細列表
+export const GetAgentMemberCommissionDetailList = async (params: Request.GetAgentMemberCommissionDetailDetail) => {
+  return get<Response.AgentMemberCommissionDetail>(
+    "/commission/statements",
+    {},
+    {
+      name: "GetAgentMemberCommissionDetailList"
+    }
+  )
+}
+
+// 會員代理佣金明細帳號查詢
+export const GetAgentMemberCommissionSearchDetailList = async (
+  params: Request.GetAgentMemberCommissionDetailDetail
+) => {
+  let payload = {
+    account: params.memberAccount
+  }
+  return get<Response.AgentMemberCommissionDetail>(`/commission/statements/${payload.account}`, payload, {
+    name: "GetAgentMemberCommissionDetailList"
+  })
+}
+
+// 會員代理明細 0級
+export const GetAgentMemberCommissionDetailDetail = async (params: Request.GetAgentMemberCommissionDetailDetail) => {
+  return get<Response.AgentMemberCommissionDetail>(
+    `/commission/statements/${params.commission_id}/detail/${params.statement_id}`,
+    {},
+    {
+      name: "GetAgentMemberCommissionDetailDetail"
+    }
+  )
+}
+
+// 會員代理明細 N級
+export const GetAgentMemberCommissionDetailNestedDetail = async (
+  params: Request.GetAgentMemberCommissionDetailDetail
+) => {
+  return get<Response.AgentMemberCommissionDetail>(
+    `/commission/statements/detail/${params.statement_id}/${params.account}`,
+    {},
+    {
+      name: "GetAgentMemberCommissionDetailNestedDetail"
+    }
+  )
+}
+
 export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMemberCommissionReport) => {
   let fakeList = fakeData.AgentMemberCommissionReport
 
   const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReport> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [],
-    total: {
-      total_MYR: 16666,
-      total_USD: 16666,
-      total_THB: 16666,
-      total_BRL: 16666,
-      total_VND: 16666,
-      total_RMB: 16666,
-      total_JPN: 16666,
-      total_PHP: 16666
-    }
-  }
-
-  fakeRes.data = fakeList
-
-  return await fakeRes
-}
-
-export const GetAgentMemberCommissionReportDetail = async (params: Request.GetAgentMemberCommissionReportDetail) => {
-  let fakeList = fakeData.AgentMemberCommissionReportDetail
-
-  const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReportDetail> = {
     code: ERROR_CODE.Enums.Success,
     msg: "",
     data: [],
