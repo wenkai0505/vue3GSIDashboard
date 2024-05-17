@@ -631,6 +631,15 @@ export type GetAnnouncementList = BaseRequest & {
   enable: number
 }
 
+export type GetMemberAnnouncementList = BaseRequest & {
+  id: number
+  announcementType: number
+  displayObjectType: number
+  keyword: string
+  start: number
+  end: number
+}
+
 export type GetAnnouncementDeatil = BaseRequest & {
   id: number
   desc: string

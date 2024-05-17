@@ -108,3 +108,37 @@ export const deleteAnnouncementDetail = async (params: Request.GetAnnouncementDe
     }
   )
 }
+
+export const getMemberAnnouncementList = async (params: Request.GetMemberAnnouncementList) => {
+  const fakeList: Response.GetMemberLevelSetings = [
+    {
+      id: 3,
+      announcement_type: 1,
+      title: "青銅VIP",
+      desc: 100000,
+      time: 50000
+    }
+  ]
+
+  const fakeRes: Response.BaseResponse<Response.GetMemberAnnouncementList> = {
+    code: 0,
+    msg: "",
+    data: fakeList,
+    pagination: {}
+  }
+
+  return await fakeRes
+  // 目前尚未有 api 先用上面資料
+  // const payload = {
+  //   type: params.announcementType,
+  //   target: params.displayObjectType,
+  //   start_date: params.start,
+  //   end_date: params.end,
+  //   title: params.keyword,
+  //   offset: params.offset,
+  //   size: params.size
+  // }
+  // return await get<Response.GetMemberAnnouncementList>("/announcement/member/list", payload, {
+  //   name: "getMemberAnnouncementList"
+  // })
+}
