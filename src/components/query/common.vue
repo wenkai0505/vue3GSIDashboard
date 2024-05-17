@@ -297,7 +297,9 @@
     "displayObjectType",
     "documentDownloadObjectType",
     "tradingActionType",
-    "accountStatus"
+    "accountStatus",
+    "giftType",
+    "receiveStatus"
   ]
   // 映射配置和相應的name值
   const configToNameMap: { [key: string]: string } = {
@@ -366,7 +368,9 @@
     useDisplayObjectType: "displayObjectType",
     useDocumentDownloadObjectType: "documentDownloadObjectType",
     useTradingActionType: "tradingActionType",
-    useGroupName: "groupName"
+    useGroupName: "groupName",
+    useGiftType: "giftType",
+    useReceiveStatus: "receiveStatus"
   }
   const resetFields = Object.keys(configToNameMap)
 

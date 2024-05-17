@@ -10,7 +10,7 @@ import { useRouter } from "vue-router"
 import { ref } from "vue"
 
 const getCommissionAccount = (account: string) => {
-  const res = get<{ commission_id: number; name: string }>(`/commissions/members/${account}`, null, {
+  const res = get<{ commission_id: number; name: string }>(`/commissions/settings/${account}/detail`, null, {
     name: "getCommissionAccount"
   })
   const router = useRouter()
@@ -46,27 +46,26 @@ export const getAgentMemberCommissionSettingList = (params: Request.GetAgentMemb
     size: params.size*/
   }
 
-  return get<Response.GetAgentMemberCommissionSetting>("/member/commissions", payload, {
+  return get<Response.GetAgentMemberCommissionSetting>("commissions", payload, {
     name: "getAgentMemberCommissionSettingList"
   })
 }
 /**列表-0級會員詳細*/
 export const getAgentMemberCommissionSettingListDetail = (params: { id: number }) => {
   return get<Response.GetAgentMemberCommissionSetting>(
-    `/member/commission/detail/${params.id}`,
+    `/commissions/settings/detail/${params.id}`,
     {},
     {
       name: "getAgentMemberCommissionSettingList"
     }
   )
 }
-
 export const getAgentMemberCommissionSettingListSubordinateDetail = (params: {
   commission_id: number
   account: string
 }) => {
   return get<Response.GetAgentMemberCommissionSetting>(
-    `/member/detail/${params.commission_id}/${params.account}`,
+    `/commissions/settings/detail/${params.commission_id}/${params.account}`,
     {},
     {
       name: "getAgentMemberCommissionSettingListSubordinateDetail"
@@ -169,21 +168,22 @@ export const getAgentMemberCommissionSettingListSubordinateDetailFake = async (p
 }
 /*新增*/
 export const addAgentMemberCommissionSetting = async (params: Request.UpdateAgentCommissionItem) => {
-  return post<Response.GetPromotionDetail>(`member/commission`, params, { name: "addAgentMemberCommissionSetting" })
+  return post<Response.GetPromotionDetail>(`commissions`, params, { name: "addAgentMemberCommissionSetting" })
 }
 
 /*編輯*/
 export const getAgentMemberCommissionSettingDetail = async (id: number) => {
-  return get<Response.GetPromotionDetail>(`member/commission/settings/${id}`, null, {
+  return get<Response.GetPromotionDetail>(`commissions/settings/${id}`, null, {
     name: "getAgentMemberCommissionSettingDetail"
   })
 }
+
 /*更新*/
 export const updateAgentMemberCommissionSetting = async (params: Request.UpdateAgentCommissionItem) => {
-  return put(`member/commission/${params.id}`, params, { name: "updateAgentMemberCommissionSetting" })
+  return put(`commissions/settings/${params.id}`, params, { name: "updateAgentMemberCommissionSetting" })
 }
 
-/*取得0級會員清單*/
+/*未設定代理佣金成員列表*/
 export const getMemberLevel0Search = () =>
   get<{ list: object[] }>("/commissions/no_event_members", null, {
     name: "getMemberLevel0Search"

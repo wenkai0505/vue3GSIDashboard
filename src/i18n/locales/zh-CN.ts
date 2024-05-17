@@ -232,6 +232,8 @@ export default {
     "edit_site_message": "新增/编辑站内信",
     "editorial_notice": "编辑公告",
     "add_notice": "新增公告",
+    "editorial_member_notice": "编辑会员公告",
+    "add_member_notice": "新增会员公告",
     "in_few_days": "天內",
     "edit_monitoring_alerts": "新增/编辑监控警示",
     "warning_amount": "警示额度",
@@ -336,6 +338,7 @@ export default {
     "monitoring_settings": "监控设定",
     "notification_record": "通知记录",
     "member_info": "会员讯息",
+    "member_announcement": "会员公告",
     "withdraw_setting": "取款设定",
     "transaction_report": "交易纪录",
     "commision_report": "佣金纪录",
@@ -364,7 +367,8 @@ export default {
     "home_page_dynamic_column_settings": "首页动态列设置",
     "product_entrance_picture_settings": "产品入口图设置",
     "popular_games_sort": "热门游戏排序",
-    "home_page_popular_slots_sorting": "首页热门SLOTS排序"
+    "home_page_popular_slots_sorting": "首页热门SLOTS排序",
+    "gift_details": "礼金明细"
   },
   "btn": {
     "query": "筛选",
@@ -555,7 +559,10 @@ export default {
     "trading_action": "交易动作",
     "admin_agent_account": "总代",
     "group_name": "群組名稱",
-    "object": "对象"
+    "object": "对象",
+    "gift_type_name": "礼金名称",
+    "all_member": "全部会员",
+    "single_member": "指定会员"
   },
   "table_header": {
     "member_account": "会员帐号",
@@ -732,6 +739,7 @@ export default {
     "delete_account_content": "此操作将永久删除帐号，是否继续？",
     "delete_permission_content": "此操作将永久删除权限，是否继续？",
     "delete_membertag_content": "此操作将永久删除标签，是否继续？",
+    "cancel_gift_content": "此操作将取消礼金，是否继续？",
     "unbind_msg": "此操作将解除绑定，是否继续？",
     "authenticate_account": "绑定帐号",
     "authenticate_account_content": "此操作将解锁这帐号的Google Authenticator，是否继续？",
@@ -863,7 +871,9 @@ export default {
     "profit_and_loss_all": "盈亏(全部)",
     "gift_money_settings": "礼金设定",
     "settlement_scope": "结算范围",
-    "subordinate_members": "下级会员数量"
+    "subordinate_members": "下级会员数量",
+    "gift_type_name": "礼金名称",
+    "collection_time": "领取时间"
   },
   "message": {
     "success": "成功",
@@ -1047,7 +1057,8 @@ export default {
     "enter_agent_password_error": "密码请输入四个字以上 ，禁止输入( ) / ' * #等特殊字元",
     "pictures_not_uploaded": "有图片未上传",
     "please_enter_date": "请输入日期",
-    "lower_than_the_previous_level": "门槛金额不可低于上一级"
+    "lower_than_the_previous_level": "门槛金额不可低于上一级",
+    "query_time_cannot_two_months": "查询时间不可超过两个月"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1389,5 +1400,10 @@ export default {
   "level_up_type": {
     "achieved_in_all_currencies": "全币别达成",
     "single_currency_achieved": "单一币别达成"
+  },
+  "receive_status": {
+    "received": "已领取",
+    "unaccalimed": "未领取",
+    "cancel": "取消"
   }
 };

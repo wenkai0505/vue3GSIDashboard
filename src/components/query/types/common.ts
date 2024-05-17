@@ -223,6 +223,9 @@ export type IQueryConfig = {
   /**群組名稱**/
   useGroupName?: boolean
 
+  /**禮金名稱**/
+  useGiftType?: boolean
+
   [key: string]: boolean | string | undefined // 添加索引签名
 }
 
@@ -297,6 +300,9 @@ export type IQueryParams = {
   documentType?: CONSTANTS.DOCUMENTDOWNLOAD_TYPE.Enums
   displayObjectType?: CONSTANTS.DISPLAY_OBJECT_TYPE.Enums
   tradingActionType?: CONSTANTS.TRADING_ACTION_TYPE.Enums
+  giftType?: CONSTANTS.GIFT_TYPE.Enums
+  receiveStatus?: CONSTANTS.RECEIVE_STATUS.Enums
+
   [key: string]:
     | string
     | number
@@ -317,5 +323,7 @@ export type IQueryParams = {
     | CONSTANTS.DOCUMENTDOWNLOAD_TYPE.Enums
     | CONSTANTS.DISPLAY_OBJECT_TYPE.Enums
     | CONSTANTS.TRADING_ACTION_TYPE.Enums
+    | CONSTANTS.GIFT_TYPE.Enums
+    | CONSTANTS.RECEIVE_STATUS.Enums
     | undefined
 }

@@ -19,7 +19,8 @@ import {
   MEMBER_TAG_TYPE,
   DISTRIBUTION_STATUS,
   GAME_TYPE,
-  SETTLEMENT_CYCLE
+  SETTLEMENT_CYCLE,
+  RECEIVE_STATUS
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -1875,3 +1876,14 @@ export type GetCommissionSettingList = {
     total: number
   }
 }
+
+export type giftDetailItem = {
+  id: number
+  gift_type: GIFT_TYPE.Enums
+  account: string
+  receive_status: RECEIVE_STATUS.Enums
+  created_at: string
+  time: string
+}
+
+export type GetGiftDetailList = giftDetailItem[]
