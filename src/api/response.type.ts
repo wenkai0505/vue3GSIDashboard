@@ -1127,6 +1127,17 @@ export type announcementItem = {
 
 export type GetAnnouncementList = announcementItem[]
 
+export type memberAnnouncementItem = {
+  id: number
+  type: ANNOUNCEMENT_TYPE.Enums
+  title: string
+  desc: string
+  announcement_start_time: string
+  announcement_end_time: string
+}
+
+export type GetMemberAnnouncementList = memberAnnouncementItem[]
+
 export type announcementDialogItem = {
   id: number
   announcement_type: ANNOUNCEMENT_TYPE.Enums

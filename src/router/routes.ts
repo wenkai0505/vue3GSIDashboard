@@ -1640,6 +1640,37 @@ export const routes: RouteRecordRaw[] = [
             }
           },
           {
+            path: "/MessageAgentCenter/MemberAnnouncement",
+            meta: {
+              breadcrumb: [{ name: "會員公告", i18nKey: "menu.member_announcement", link: "/" }],
+              icon: "announcement",
+              menuShow: ["agent"]
+            },
+            children: [
+              {
+                path: "",
+                name: "MemberAnnouncementList",
+                component: () => import("pages/MessageCenter/MemberAnnouncement/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Edit/:id",
+                name: "MemberAnnouncementEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/MessageCenter/MemberAnnouncement/Edit.vue")
+                },
+                meta: {}
+              },
+              {
+                path: "MemberAnnouncementAdd",
+                name: "MemberAnnouncementAdd",
+                component: () => import("pages/MessageCenter/MemberAnnouncement/Add.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
             path: "/MessageAgentCenter/MonitoringSettings",
             component: () => import("pages//MessageCenter/MonitoringSettings/MonitoringSettings.vue"),
             meta: {

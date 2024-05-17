@@ -232,6 +232,8 @@ export default {
     "edit_site_message": "新增/編輯站內信",
     "editorial_notice": "編輯公告",
     "add_notice": "新增公告",
+    "editorial_member_notice": "編輯會員公告",
+    "add_member_notice": "新增會員公告",
     "in_few_days": "天內",
     "edit_monitoring_alerts": "新增/編輯監控警示",
     "warning_amount": "警示額度",
@@ -336,6 +338,7 @@ export default {
     "monitoring_settings": "監控設定",
     "notification_record": "通知記錄",
     "member_info": "會員訊息",
+    "member_announcement": "會員公告",
     "withdraw_setting": "取款設定",
     "transaction_report": "交易紀錄",
     "commision_report": "佣金紀錄",
@@ -364,7 +367,8 @@ export default {
     "home_page_dynamic_column_settings": "首頁動態列設置",
     "product_entrance_picture_settings": "產品入口圖設置",
     "popular_games_sort": "熱門遊戲排序",
-    "home_page_popular_slots_sorting": "首頁熱門SLOTS排序"
+    "home_page_popular_slots_sorting": "首頁熱門SLOTS排序",
+    "gift_details": "禮金明細"
   },
   "btn": {
     "query": "篩選",
@@ -555,7 +559,10 @@ export default {
     "trading_action": "交易動作",
     "admin_agent_account": "總代",
     "group_name": "群組名稱",
-    "object": "對象"
+    "object": "對象",
+    "gift_type_name": "禮金名稱",
+    "all_member": "全部會員",
+    "single_member": "指定會員"
   },
   "table_header": {
     "member_account": "會員帳號",
@@ -863,7 +870,9 @@ export default {
     "profit_and_loss_all": "盈虧(全部)",
     "gift_money_settings": "禮金設定",
     "settlement_scope": "結算範圍",
-    "subordinate_members": "下級會員數量"
+    "subordinate_members": "下級會員數量",
+    "gift_type_name": "禮金名稱",
+    "collection_time": "領取時間"
   },
   "message": {
     "success": "成功",
@@ -1389,5 +1398,10 @@ export default {
   "level_up_type": {
     "achieved_in_all_currencies": "全幣別達成",
     "single_currency_achieved": "單一幣別達成"
+  },
+  "receive_status": {
+    "received": "已領取",
+    "unaccalimed": "未領取",
+    "cancel": "取消"
   }
 };

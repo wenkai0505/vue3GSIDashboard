@@ -232,6 +232,8 @@ export default {
     "edit_site_message": "Add/Edit Site Message",
     "editorial_notice": "Editorial Notice",
     "add_notice": "Add Notice",
+    "editorial_member_notice": "Editorial Member Notice",
+    "add_member_notice": "Add Member Notice",
     "in_few_days": "In a Few Days",
     "edit_monitoring_alerts": "Add/edit Monitoring Alerts",
     "warning_amount": "Warning Amount",
@@ -336,6 +338,7 @@ export default {
     "monitoring_settings": "Monitoring Settings",
     "notification_record": "Notification Record",
     "member_info": "Member infos",
+    "member_announcement": "Member Announcement",
     "withdraw_setting": "Withdrawal settings",
     "transaction_report": "Transaction record",
     "commision_report": "Commission record",
@@ -364,7 +367,8 @@ export default {
     "home_page_dynamic_column_settings": "Home Page Dynamic Column Settings",
     "product_entrance_picture_settings": "Product Entrance Picture Settings",
     "popular_games_sort": "Popular Games Sort",
-    "home_page_popular_slots_sorting": "Home Page Popular SLOTS Sorting"
+    "home_page_popular_slots_sorting": "Home Page Popular SLOTS Sorting",
+    "gift_details": "Gift Details"
   },
   "btn": {
     "query": "params",
@@ -555,7 +559,10 @@ export default {
     "trading_action": "Trading Action",
     "admin_agent_account": "Admin Agent Account",
     "group_name": "Group name",
-    "object": "object"
+    "object": "object",
+    "gift_type_name": "Gift Name",
+    "all_member": "All Member",
+    "single_member": "Single Member"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -863,7 +870,9 @@ export default {
     "profit_and_loss_all": "Profit and loss (all)",
     "gift_money_settings": "Gift money settings",
     "settlement_scope": "Settlement_scope",
-    "subordinate_members": "Subordinate Members"
+    "subordinate_members": "Subordinate Members",
+    "gift_type_name": "Gift Name",
+    "collection_time": "Collection ime"
   },
   "message": {
     "success": "Success",
@@ -1389,5 +1398,10 @@ export default {
   "level_up_type": {
     "achieved_in_all_currencies": "Achieved in all currencies",
     "single_currency_achieved": "Single currency achieved"
+  },
+  "receive_status": {
+    "received": "Received",
+    "unaccalimed": "Unaccalimed",
+    "cancel": "Cancel"
   }
 };
