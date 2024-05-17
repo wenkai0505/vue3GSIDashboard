@@ -9,7 +9,9 @@ import {
   CATEGORY_TYPE,
   PROMOTION_REWARD_TYPE,
   DISTRIBUTION_STATUS,
-  SETTLEMENT_CYCLE
+  SETTLEMENT_CYCLE,
+  GIFT_TYPE,
+  RECEIVE_STATUS
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -1176,4 +1178,15 @@ export type UpdateAgentCommissionItem = AddAgentCommissionItem & {
 export type agentCommissionInfo = {
   lang: LANGUAGE_TYPE.Enums
   title: string
+}
+
+export type GetGiftDetailList = BaseRequest & {
+  memberAccount?: string
+  currency?: CURRENCY_TYPE.Enums
+  giftType?: GIFT_TYPE.Enums
+  receiveStatus?: RECEIVE_STATUS.Enums
+  start_date?: string
+  end_date?: string
+  start?: number
+  end?: number
 }

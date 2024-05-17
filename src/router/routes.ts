@@ -374,6 +374,27 @@ export const routes: RouteRecordRaw[] = [
       //   ],
       // },
       {
+        path: "/GiftDdetails",
+        redirect: "/GiftDdetails/List",
+        meta: {
+          breadcrumb: [{ name: "禮金明細", i18nKey: "menu.gift_details", link: "/" }],
+          icon: "gift",
+          menuShow: ["agent"]
+        },
+        children: [
+          {
+            path: "/GiftDdetails/List",
+            name: "GiftDdetailsList",
+            component: () => import("pages/GiftDdetails/List.vue"),
+            meta: {
+              breadcrumb: [{ name: "禮金明細", i18nKey: "menu.gift_details", link: "/" }],
+              icon: "description",
+              menuShow: ["agent"]
+            }
+          }
+        ]
+      },
+      {
         path: "/DepositAndwithdrawalManagement",
         redirect: "/DepositAndwithdrawalManagement/DepositList",
         meta: {

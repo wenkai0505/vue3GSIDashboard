@@ -444,9 +444,8 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import type { MemberQuotaItem, EditQuota, I18nTab } from "@/api/response.type"
 
-  import { format } from "date-fns"
+  import { format, differenceInMonths, fromUnixTime } from "date-fns"
   import { useLanguageStore } from "src/stores/languageStore"
-
   const { t } = useI18n()
   const store = useQueryStore()
   const $q = useQuasar()
@@ -475,7 +474,23 @@
 
   async function onSubmit(queryForm: GetMemberQuota) {
     catchQueryForm = queryForm
-
+    //只能查詢兩個月內
+    const { start, end } = queryForm
+    if (start !== undefined && end !== undefined) {
+      const startDate = fromUnixTime(Number(start) / 1000)
+      const endDate = fromUnixTime(Number(end) / 1000)
+      // 計算兩個日期之間的月份差異
+      const monthDifference = differenceInMonths(endDate, startDate)
+      if (monthDifference > 2) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.query_time_cannot_two_months"),
+          position: "top",
+          timeout: 300
+        })
+        return
+      }
+    }
     await search(queryForm)
   }
 
