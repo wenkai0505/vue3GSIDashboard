@@ -556,14 +556,14 @@ export const routes: RouteRecordRaw[] = [
       },
       {
         path: "/AgentMemberManagement",
-        redirect: "/AgentMemberManagement/AgentMemberRelationshipSetting",
+        redirect: "/AgentMemberManagement/AgentMemberCommissionSetting",
         meta: {
           breadcrumb: [{ name: "會員代理", i18nKey: "menu.agent_member_management", link: "/" }],
           icon: "member manage",
           menuShow: ["agent"]
         },
         children: [
-          {
+          /*{
             path: "/AgentMemberManagement/AgentMemberRelationshipSetting",
             component: () => import("pages/AgentMemberManagement/AgentMemberRelationshipSetting/Index.vue"),
             meta: {
@@ -588,7 +588,7 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
-          },
+          },*/
           {
             path: "/AgentMemberManagement/AgentMemberCommissionSetting",
             component: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Index.vue"),

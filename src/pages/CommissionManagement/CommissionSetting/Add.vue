@@ -24,7 +24,7 @@
                   :key="key"
                   :name="lang.value"
                   :label="lang.label"
-                  class="q-px-none"
+                  class="q-px-none q-mr-md"
                   content-class="languageTabItem"
                 />
               </q-tabs>
@@ -775,5 +775,8 @@
   }
   ::v-deep(.q-field__control) {
     min-width: 80px;
+  }
+  ::v-deep(.languageTab) {
+    justify-content: left !important;
   }
 </style>
