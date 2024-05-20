@@ -562,7 +562,7 @@
   ])
 
   // 稽核倍數
-  const auditMultipleStep = 0.01
+  const auditMultipleStep = 0.5
   const generalOptions = {
     min: 0,
     precision: "2",

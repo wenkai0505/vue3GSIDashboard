@@ -29,8 +29,8 @@
                 {{ props.row.title }}
               </q-td>
               <!-- 備註 -->
-              <q-td key="desc" :props="props">
-                {{ props.row.desc }}
+              <q-td key="context" :props="props">
+                {{ props.row.context }}
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
@@ -70,7 +70,7 @@
       <div class="row q-col-gutter-md items-baseline q-mb-md">
         <div class="col-12 col-sm-3">{{ $t("table_header.remark") }}</div>
         <div class="col-12 col-sm-9">
-          <q-input v-model="dialogData.edit.desc" type="textarea" class="" outlined />
+          <q-input v-model="dialogData.edit.context" type="textarea" class="" outlined />
         </div>
       </div>
     </template>
@@ -94,7 +94,7 @@
       <div class="row q-col-gutter-md items-baseline q-mb-md">
         <div class="col-12 col-sm-3">{{ $t("table_header.remark") }}</div>
         <div class="col-12 col-sm-9">
-          <q-input v-model="dialogData.add.remark" type="textarea" class="" outlined />
+          <q-input v-model="dialogData.add.context" type="textarea" class="" outlined />
         </div>
       </div>
     </template>
@@ -158,9 +158,9 @@
       align: "center"
     },
     {
-      name: "desc",
+      name: "context",
       label: t("table_header.remark"),
-      field: "desc",
+      field: "context",
       sortable: false,
       align: "center"
     },
@@ -199,18 +199,18 @@
     edit: {
       id: number
       title: string
-      desc: string
+      context: string
     }
     remove: {}
-    add: { id: number; title: string; remark: string }
+    add: { id: number; title: string; context: string }
   }>({
     edit: {
       id: 0,
       title: "",
-      desc: ""
+      context: ""
     },
     remove: {},
-    add: { id: 0, title: "", remark: "" }
+    add: { id: 0, title: "", context: "" }
   })
 
   const {
@@ -260,7 +260,7 @@
   const onAction = (row: NoteSettingItem) => {
     dialogData.edit.id = row.id
     dialogData.edit.title = row.title
-    dialogData.edit.desc = row.desc
+    dialogData.edit.context = row.context
 
     openEditDialog()
   }
@@ -275,6 +275,7 @@
         position: "top",
         timeout: 300
       })
+      onSubmit(catchQueryForm)
       closeEditDialog()
       closeEditLoading()
     } else {
@@ -309,6 +310,7 @@
         position: "top",
         timeout: 300
       })
+      onSubmit(catchQueryForm)
       closeAddDialog()
       closeAddLoading()
     } else {

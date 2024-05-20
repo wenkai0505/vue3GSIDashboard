@@ -37,6 +37,7 @@
             @update:modelValue="updateImgUrl"
             @update:imgFile="updateImgFile"
             :maxFileSize="10240000"
+            imageToBase64
           />
           <div class="row justify-evenly items-center q-mt-md">
             <div>{{ $t("edit_form.add_payment_logo_tip") }}</div>
@@ -58,7 +59,11 @@
             :label="$t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow])"
             class="q-mr-xl"
           />
-          <q-checkbox v-model="form.withdraw" :label="$t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow])" />
+          <q-checkbox
+            v-model="form.withdraw"
+            :label="$t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow])"
+            disable
+          />
         </div>
       </div>
     </q-card-section>

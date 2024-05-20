@@ -64,6 +64,7 @@
           </template>
           <template #bottom-row="props">
             <table-total-comp
+              v-if="tableData.length"
               :columns="props.cols"
               :table-data="tableData"
               :total-data="tableTotal"

@@ -35,7 +35,7 @@
             class="edit-input q-ml-md"
           />
         </div>
-        <div class="row items-center col-6 p_select">
+        <!-- <div class="row items-center col-6 p_select">
           <span>{{ $t("edit_form.withdrawal_limit") }}</span>
           <q-number
             v-model="form.withdraw_min"
@@ -54,7 +54,7 @@
             borderless
             class="edit-input q-ml-md"
           />
-        </div>
+        </div> -->
       </div>
     </q-card-section>
     <q-card-section>

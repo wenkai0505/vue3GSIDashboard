@@ -50,11 +50,11 @@
                 {{ moneyFormat(props.row.bonus, 2) }}
               </q-td>
               <!-- 明細 -->
-              <q-td key="detail" :props="props">
+              <!-- <q-td key="detail" :props="props">
                 <q-btn flat fab-mini icon="report" color="secondary" @click="onAction(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.details") }}</q-tooltip>
                 </q-btn>
-              </q-td>
+              </q-td> -->
             </q-tr>
           </template>
 
@@ -225,14 +225,14 @@
       useSubTotalColumn: true,
       totalColumn: "bonus",
       subTotalColumn: "bonus"
-    },
-    {
-      name: "detail",
-      label: t("table_header.detail"),
-      field: "detail",
-      sortable: false,
-      align: "center"
     }
+    // {
+    //   name: "detail",
+    //   label: t("table_header.detail"),
+    //   field: "detail",
+    //   sortable: false,
+    //   align: "center"
+    // }
   ])
 
   function onCancel() {

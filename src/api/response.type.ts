@@ -1716,7 +1716,7 @@ export type GetIpWhiteList = IpWhiteListItem[]
 export type NoteSettingItem = {
   id: number
   title: string
-  desc: string
+  context: string
 }
 
 export type GetNoteSettingList = NoteSettingItem[]

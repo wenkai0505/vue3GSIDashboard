@@ -14,7 +14,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="product_code" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
-                {{ queryStore.productCodeMap[props.row.product_code] }}
+                {{ props.row.product_title }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency || $t("common.unknow") }}
