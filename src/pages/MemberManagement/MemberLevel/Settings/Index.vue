@@ -359,56 +359,8 @@
           <div class="text-bold row items-baseline q-mb-md">
             <div class="col-3 col-sm-1">{{ $t("common.block_send_tag") }}</div>
             <div class="col">
-              <div class="text-grey-8 q-pl-sm" style="line-height: 2rem">{{ $t("common.tag_choice") }}</div>
-              <!-- 入款標籤 -->
-              <div class="col-12">
-                <q-checkbox
-                  v-model="levelSettings.blockSendTags.deposit.status"
-                  :label="$t('common.deposit_tag')"
-                  :disable="!allowEdit"
-                  color="primary"
-                />
-              </div>
-              <div class="col-12">
-                <q-option-group
-                  v-model="levelSettings.blockSendTags.deposit.list"
-                  :options="blockTagList"
-                  color="primary"
-                  type="checkbox"
-                  :disable="!allowEdit || !levelSettings.blockSendTags.deposit.status"
-                  inline
-                />
-              </div>
-
-              <!-- 出款標籤 -->
-              <div class="col-12">
-                <q-checkbox
-                  v-model="levelSettings.blockSendTags.withdraw.status"
-                  :label="$t('common.withdraw_tag')"
-                  :disable="!allowEdit"
-                  color="primary"
-                />
-              </div>
-              <div class="col-12">
-                <q-option-group
-                  v-model="levelSettings.blockSendTags.withdraw.list"
-                  :options="blockTagList"
-                  color="primary"
-                  type="checkbox"
-                  :disable="!allowEdit || !levelSettings.blockSendTags.withdraw.status"
-                  inline
-                />
-              </div>
-
-              <!-- 優惠標籤 -->
-              <div class="col-12">
-                <q-checkbox
-                  v-model="levelSettings.blockSendTags.promotion.status"
-                  :label="$t('common.promote_tag')"
-                  :disable="!allowEdit"
-                  color="primary"
-                />
-              </div>
+              <memberTagOption :parent-value="levelSettings.block_lebel" @update:labelValue="handelBlockTags" />
+              <!--
               <div class="col-12">
                 <q-option-group
                   v-model="levelSettings.blockSendTags.promotion.list"
@@ -418,74 +370,7 @@
                   :disable="!allowEdit || !levelSettings.blockSendTags.promotion.status"
                   inline
                 />
-              </div>
-            </div>
-          </div>
-
-          <!-- 阻擋晉級標籤 -->
-          <div class="text-bold row items-baseline q-mb-md">
-            <div class="col-3 col-sm-1">{{ $t("common.block_level_up_tag") }}</div>
-            <div class="col">
-              <div class="text-grey-8 q-pl-sm" style="line-height: 2rem">{{ $t("common.tag_choice") }}</div>
-              <!-- 入款標籤 -->
-              <div class="col-12">
-                <q-checkbox
-                  v-model="levelSettings.blockLevelUpTags.deposit.status"
-                  :label="$t('common.deposit_tag')"
-                  :disable="!allowEdit"
-                  color="primary"
-                />
-              </div>
-              <div class="col-12">
-                <q-option-group
-                  v-model="levelSettings.blockLevelUpTags.deposit.list"
-                  :options="blockTagList"
-                  color="primary"
-                  type="checkbox"
-                  :disable="!allowEdit || !levelSettings.blockLevelUpTags.deposit.status"
-                  inline
-                />
-              </div>
-
-              <!-- 出款標籤 -->
-              <div class="col-12">
-                <q-checkbox
-                  v-model="levelSettings.blockLevelUpTags.withdraw.status"
-                  :label="$t('common.withdraw_tag')"
-                  :disable="!allowEdit"
-                  color="primary"
-                />
-              </div>
-              <div class="col-12">
-                <q-option-group
-                  v-model="levelSettings.blockLevelUpTags.withdraw.list"
-                  :options="blockTagList"
-                  color="primary"
-                  type="checkbox"
-                  :disable="!allowEdit || !levelSettings.blockLevelUpTags.withdraw.status"
-                  inline
-                />
-              </div>
-
-              <!-- 優惠標籤 -->
-              <div class="col-12">
-                <q-checkbox
-                  v-model="levelSettings.blockLevelUpTags.promotion.status"
-                  :label="$t('common.promote_tag')"
-                  :disable="!allowEdit"
-                  color="primary"
-                />
-              </div>
-              <div class="col-12">
-                <q-option-group
-                  v-model="levelSettings.blockLevelUpTags.promotion.list"
-                  :options="blockTagList"
-                  color="primary"
-                  type="checkbox"
-                  :disable="!allowEdit || !levelSettings.blockLevelUpTags.promotion.status"
-                  inline
-                />
-              </div>
+              </div>-->
             </div>
           </div>
 
@@ -637,6 +522,7 @@
   import { getMemberLevelSettings, getMemberLevelDetail, deleteMemberLevelSettings } from "@/api/memberLevel"
   import type * as Response from "@/api/response.type"
   import { getCurrencyList } from "@/api/common"
+  import memberTagOption from "@/components/forms/memberTagOption.vue"
 
   const { t } = useI18n()
   const { moneyFormat, genTimeFormat, roundTo } = useCommon()
@@ -669,7 +555,8 @@
     ratio: 0,
     period: 0,
     periodCurrency: 0,
-    blockSendTags: {
+    block_lebel: [],
+    /*blockSendTags: {
       withdraw: {
         status: true,
         list: [BLOCK_TAG.Enums.Deposit]
@@ -696,13 +583,17 @@
         status: true,
         list: [BLOCK_TAG.Enums.Deposit]
       }
-    },
+    },*/
     currentCurrency: 0
   })
 
   interface newItemType {
     label?: string
     value?: number
+  }
+  const handelBlockTags = (value: []) => {
+    //formData.label = value
+    levelSettings.block_lebel = value
   }
 
   const currencyList = reactive<newItemType[]>([])

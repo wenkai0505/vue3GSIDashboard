@@ -1,6 +1,6 @@
 <template>
   <q-card class="no-shadow bg-transparent memberLevelSettingsWrapper">
-    <q-card-section align="center" style="max-width: 32.5rem" class="q-mx-auto">
+    <q-card-section align="center" style="max-width: 35rem" class="q-mx-auto">
       <div class="text-bold q-mb-md text-left">*{{ $t("table_header.level_name") }}</div>
       <div class="col-12 row q-col-gutter-md">
         <div class="col-12 col-sm q-mt-md languageTabsWrapper">
@@ -17,7 +17,7 @@
               :key="key"
               :name="lang.value"
               :label="lang.label"
-              class="q-px-none"
+              class="q-px-none q-mr-sm"
               content-class="languageTabItem"
             />
           </q-tabs>

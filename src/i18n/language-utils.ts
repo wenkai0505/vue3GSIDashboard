@@ -27,8 +27,8 @@ export const availableLanguages = [
     key: "en_US",
     i18nKey: "english",
     backendKey: "en"
-  },
-  {
+  }
+  /* {
     label: "中文（简体）",
     value: "zh-CN",
     path: "../assets/images/common/china.png",
@@ -45,5 +45,5 @@ export const availableLanguages = [
     key: "zh_TW",
     i18nKey: "traditional",
     backendKey: "zh-tw"
-  }
+  }*/
 ]

@@ -67,12 +67,12 @@
   import { useRoute } from "vue-router"
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
-  import { GetAgentMemberCommissionReportDetail } from "@/api/agentMemberManagements"
+  import { GetAgentMemberCommissionDetailDetail } from "@/api/agentMemberManagements"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
 
   const { t } = useI18n()
   const route = useRoute()
-  let { search, tableData, tableTotal } = useSearch(GetAgentMemberCommissionReportDetail)
+  let { search, tableData, tableTotal } = useSearch(GetAgentMemberCommissionDetailDetail)
   onMounted(() => {
     Promise.all([search()])
   })
