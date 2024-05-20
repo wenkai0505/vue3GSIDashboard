@@ -684,6 +684,7 @@ export default {
     "created_on": "Created On",
     "account_status": "Account Status",
     "action": "Action",
+    "activated_quantity": "Enable proxy",
     "cancel": "Cancel",
     "access_agent_site": "Access Agent Site",
     "agent_account": "Agent Account",

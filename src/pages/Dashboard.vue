@@ -184,9 +184,9 @@
   const { t } = useI18n()
 
   enum ChartColumn {
-    Betting = "總投注",
-    Winloss = "盈虧",
-    Trend = "走勢"
+    Betting = t("chart_header.total_betting"),
+    Winloss = t("chart_header.total_winloss"),
+    Trend = t("chart_header.total_trend")
   }
 
   const { statisticsImg } = useImage()
