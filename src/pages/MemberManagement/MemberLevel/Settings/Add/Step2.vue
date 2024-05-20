@@ -25,13 +25,13 @@
               <tr v-for="(item, index) in queryStore.currencyList" :key="index">
                 <!-- 幣別 -->
                 <td>
-                  {{ item }}
+                  {{ item.label }}
                 </td>
 
                 <!-- 有效投注 -->
                 <td key="valid_betting">
                   <q-number
-                    v-model="form.valid_bet_amount[item]"
+                    v-model="form.valid_bet_amount[item.label]"
                     :options="generalOptions"
                     outlined
                     dense
@@ -45,7 +45,7 @@
                 <!-- 存款金額 -->
                 <td key="deposit_amount">
                   <q-number
-                    v-model="form.deposit_amount[item]"
+                    v-model="form.deposit_amount[item.label]"
                     :options="generalOptions"
                     outlined
                     dense
@@ -77,13 +77,13 @@
               <tr v-for="(item, index) in queryStore.currencyList" :key="index">
                 <!-- 幣別 -->
                 <td>
-                  {{ item }}
+                  {{ item.label }}
                 </td>
 
                 <!-- 晉級禮金 -->
                 <q-td key="level_up_reward">
                   <q-number
-                    v-model="form.promotion_bonus[item]"
+                    v-model="form.promotion_bonus[item.label]"
                     :options="generalOptions"
                     outlined
                     dense
@@ -97,7 +97,7 @@
                 <!-- 生日禮金 -->
                 <q-td key="birthday_reward">
                   <q-number
-                    v-model="form.promotion_birthday_bonus[item]"
+                    v-model="form.promotion_birthday_bonus[item.label]"
                     :options="generalOptions"
                     outlined
                     dense

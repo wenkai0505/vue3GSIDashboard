@@ -160,13 +160,17 @@ export const useQueryStore = defineStore("queryStore", {
       })
     },
     async getCurrencyList() {
-      if (this.currencyList.length) {
-        return
-      }
+      // 防止api 沒資料報錯 但開發時如果 api 更新要隱藏這段清緩存
+      // if (this.currencyList.length) {
+      //   return
+      // }
       const { data } = await getCurrencyList()
       if (!data || Object.keys(data).length === 0) {
         this.currencyList.length = 0
         return
+      }
+      if (data) {
+        this.currencyList = []
       }
       for (const [currency, value] of Object.entries(data)) {
         const newItem = {
@@ -288,16 +292,19 @@ export const useQueryStore = defineStore("queryStore", {
       })
     },
     async getProductDropdownList() {
-      if (this.productDropdown.length) {
-        return
-      }
+      // 防止api 沒資料報錯 但開發時如果 api 更新要隱藏這段清緩存
+      // if (this.productDropdown.length) {
+      //   return
+      // }
 
       const { data } = await getProductDropdown()
       if (!data || !data.length) {
         this.productDropdown.length = 0
         return
       }
-
+      if (data) {
+        this.productDropdown = []
+      }
       this.productDropdown = data.map((e) => {
         const label = e.product_name
         const value = e.product_code
