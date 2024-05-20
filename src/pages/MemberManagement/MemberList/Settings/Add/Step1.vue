@@ -99,6 +99,7 @@
             stack-label
             :label="$t('table_header.birthday')"
             :placeholder="$t('common.please_enter_content')"
+            disable
           >
             <template #prepend>
               <q-icon name="event" class="cursor-pointer">
