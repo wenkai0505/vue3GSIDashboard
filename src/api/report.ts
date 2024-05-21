@@ -194,6 +194,7 @@ export const getProductBetReportExport = async (params: Request.GetProductBetRep
 
 export const getProductBetReportAgentDetail = async (params: Request.GetProductBetReportList) => {
   const { moneyFormat } = useCommon()
+
   const payload = {
     product_code: params.id,
     currency_id: params.currency_id,
@@ -233,10 +234,9 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
 
 export const getBetReportDetail = async (params: Request.GetBetReportList) => {
   const { genTimeFormat } = useCommon()
-
   const payload = {
     currency_id: params.currency,
-    product_code: params.product_code,
+    product_code: params.product_id,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
     offset: params.offset,
