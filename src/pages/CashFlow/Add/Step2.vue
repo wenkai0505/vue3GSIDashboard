@@ -15,7 +15,7 @@
     </q-card-section>
     <q-card-section>
       <div class="row q-col-gutter-md">
-        <div class="row items-center col-6 p_select">
+        <div class="items-center col-6 p_select q-flex">
           <span>{{ $t("edit_form.deposit_limit") }}</span>
           <q-number
             v-model="form.deposit_min"
@@ -26,14 +26,7 @@
             class="edit-input q-ml-md"
           />
           <span class="q-mx-sm">~</span>
-          <q-number
-            v-model="form.deposit_max"
-            :options="generalOptions"
-            dense
-            square
-            borderless
-            class="edit-input q-ml-md"
-          />
+          <q-number v-model="form.deposit_max" :options="generalOptions" dense square borderless class="edit-input" />
         </div>
         <!-- <div class="row items-center col-6 p_select">
           <span>{{ $t("edit_form.withdrawal_limit") }}</span>
@@ -59,7 +52,7 @@
     </q-card-section>
     <q-card-section>
       <div class="row custom">
-        <div class="row items-center col-6 p_select">
+        <div class="row items-center col-5 p_select">
           <span>{{ $t("edit_form.audit_ratio") }}</span>
           <q-number
             v-model="form.audit_rate"
@@ -72,7 +65,7 @@
           <span>{{ $t("edit_form.multiple") }}</span>
         </div>
         <div class="row col-6 item-center">
-          <span class="q-pt-md q-ml-sm q-mr-md">{{ $t("edit_form.management_fees") }}</span>
+          <span class="q-pt-md q-ml-sm q-mr-md q-pb-sm">{{ $t("edit_form.management_fees") }}</span>
           <div class="col-10">
             <div class="row item-center">
               <q-radio v-model="form.fee_type" :val="1" :label="$t('edit_form.fixed_amount')" class="col-3" />

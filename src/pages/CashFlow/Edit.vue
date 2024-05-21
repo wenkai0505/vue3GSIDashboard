@@ -769,7 +769,7 @@
           }
 
           if (tableData.value.bank_info.image_id) {
-            const { code, data } = await getPaymentImage(tableData.value.logo_image_id)
+            const { code, data } = await getPaymentImage(tableData.value.bank_info.image_id)
             if (code === 0) {
               bankInfo.qrcodeImgUrl = data
             }
