@@ -152,8 +152,13 @@
                   :label="$t('table_header.validate_bet')"
                   :disable="!allowEdit"
                 />
+                <q-checkbox
+                  v-model="levelSettings.levelUpCondition.withdrawAmount.status"
+                  :label="$t('table_header.deposit_amount')"
+                  :disable="!allowEdit"
+                />
               </div>
-              <div class="q-pl-md row">
+              <!--<div class="q-pl-md row">
                 <q-option-group
                   v-model="levelSettings.levelUpCondition.validBetting.type"
                   color="primary"
@@ -194,17 +199,17 @@
                     </div>
                   </template>
                 </q-option-group>
-              </div>
+              </div>-->
 
               <!-- 存款金額 -->
-              <div>
+              <!--<div>
                 <q-checkbox
                   v-model="levelSettings.levelUpCondition.withdrawAmount.status"
                   :label="$t('table_header.deposit_amount')"
                   :disable="!allowEdit"
                 />
               </div>
-              <div class="q-pl-md">
+             <div class="q-pl-md">
                 <q-option-group
                   v-model="levelSettings.levelUpCondition.withdrawAmount.type"
                   color="primary"
@@ -245,7 +250,7 @@
                     </div>
                   </template>
                 </q-option-group>
-              </div>
+              </div>-->
             </div>
           </div>
 
@@ -292,6 +297,7 @@
           </div>
 
           <!-- 領取期限 -->
+          <!--
           <div class="text-bold row items-center q-mb-md">
             <div class="col-sm-1">{{ $t("edit_form.collection_period") }}</div>
             <div class="row items-center">
@@ -330,35 +336,30 @@
             </div>
             <span>{{ $t("edit_form.gift_money") }}</span>
           </div>
-
+        -->
           <!-- 稽核倍率 -->
           <div class="text-bold row items-baseline q-mb-md">
             <div class="col-3 col-sm-1">{{ $t("common.audit_ratio") }}</div>
             <div class="col">
-              <q-input
-                v-model.number="levelSettings.ratio"
-                outlined
-                dense
-                hide-bottom-space
-                :disable="!allowEdit"
-                style="max-width: 10rem"
-                class="text-center"
-              >
-                <template #before>
-                  <q-btn round dense flat icon="remove" :disable="!allowEdit" @click="addRatio(-0.01)" />
-                </template>
-
-                <template #after>
-                  <q-btn round dense flat icon="add" :disable="!allowEdit" @click="addRatio(0.01)" />
-                </template>
-              </q-input>
+              <div class="q-mt-xs row items-center no-wrap audit-multiple-container" style="max-width: 10rem">
+                <q-btn size="md" square flat @click="addRatio(-0.01)">-</q-btn>
+                <q-number
+                  v-model="levelSettings.ratio"
+                  dense
+                  borderless
+                  square
+                  class="audit-multiple"
+                  :disable="!allowEdit"
+                />
+                <q-btn size="md" square flat @click="addRatio(0.01)">+</q-btn>
+              </div>
             </div>
           </div>
 
           <!-- 阻擋派發標籤 -->
           <div class="text-bold row items-baseline q-mb-md">
             <div class="col-3 col-sm-1">{{ $t("common.block_send_tag") }}</div>
-            <div class="col">
+            <div class="col q-pt-lg">
               <memberTagOption :parent-value="levelSettings.block_lebel" @update:labelValue="handelBlockTags" />
               <!--
               <div class="col-12">
@@ -905,5 +906,20 @@
     background: rgba(0, 0, 0, 0.05);
     cursor: not-allowed;
     z-index: 1;
+  }
+  .audit-multiple-container {
+    border: 0.0625rem solid #999;
+    .q-btn {
+      height: 1.25rem;
+      background-color: #f3f4ff;
+      font-size: 0.625rem;
+    }
+    .audit-multiple {
+      border-left: 0.0625rem solid #999;
+      border-right: 0.0625rem solid #999;
+      ::v-deep(input.q-field__input) {
+        text-align: center;
+      }
+    }
   }
 </style>
