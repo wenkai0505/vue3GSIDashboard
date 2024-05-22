@@ -25,7 +25,7 @@
           </q-btn>
 
           <!-- notification(alert) -->
-          <q-btn :ripple="false" round flat color="grey" icon="notifications">
+          <!--<q-btn :ripple="false" round flat color="grey" icon="notifications">
             <q-badge color="red" text-color="white" floating> 5 </q-badge>
             <q-menu class="dropdownWrapper">
               <q-list>
@@ -37,7 +37,7 @@
                 </q-item>
               </q-list>
             </q-menu>
-          </q-btn>
+          </q-btn>-->
 
           <!-- settings -->
           <q-btn :ripple="false" round flat color="grey" icon="settings">

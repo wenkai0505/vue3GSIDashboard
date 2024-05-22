@@ -735,14 +735,14 @@ export const getMemberCommisionReportDetail = async (params: Request.GetMemberCo
   })
 }
 
-export const getMemberPrivateMessage = async (id: number) => {
-  return await get<Response.GetMemberPrivateMessage>(
-    `/member/${id}/mail`,
-    {},
-    {
-      name: "getMemberPrivateMessage"
-    }
-  )
+export const getMemberPrivateMessage = async (params: Request.GetMemberPrivateMessage, id: Number) => {
+  const payload = {
+    offset: params.offset,
+    size: params.size
+  }
+  return await get<Response.GetMemberPrivateMessage>(`/member/${params.id}/mail`, payload, {
+    name: "getMemberPrivateMessage"
+  })
 }
 export type privateMessage = {
   member_id: number
@@ -774,7 +774,7 @@ export const addMemberPrivateMessage = async (params: privateMessage) => {
 }
 
 export const delMemberPrivateMessage = async (id: number) => {
-  return await deleteData<Response.GetMemberPrivateMessage>(
+  return await put<Response.GetMemberPrivateMessage>(
     `/member/${id}/mail/delete`,
     {},
     {

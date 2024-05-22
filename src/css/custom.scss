@@ -1,10 +1,14 @@
 /* Hide scrollbar for Chrome, Safari and Opera */
-*::-webkit-scrollbar {
+
+
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+html::-webkit-scrollbar {
   display: none;
 }
 
 /* Hide scrollbar for IE, Edge and Firefox */
-* {
+html {
   -ms-overflow-style: none;
   /* IE and Edge */
   scrollbar-width: none;
@@ -21,6 +25,10 @@ input:read-only {
   height: calc(100vh - 136px);
   max-width: 13.875rem;
   margin: 0 auto;
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
 html,

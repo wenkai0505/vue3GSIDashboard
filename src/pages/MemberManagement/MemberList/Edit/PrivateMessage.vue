@@ -229,12 +229,13 @@
 
   let { search, tableData, totalSize } = useSearch(getMemberPrivateMessage)
   let memberId = 0
-  async function onSubmit() {
-    await search(memberId)
+  async function onSubmit(queryForm: GetMemberPrivateMessage) {
+    memberId = parseInt(route.params.id as string)
+    queryForm.id = memberId
+    await search(queryForm)
   }
   const { genTimeFormat } = useCommon()
   onMounted(() => {
-    memberId = parseInt(route.params.id as string)
     onSubmit()
   })
 
