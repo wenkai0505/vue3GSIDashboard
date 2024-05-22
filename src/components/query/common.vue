@@ -34,6 +34,9 @@
               <div v-else-if="config === 'useDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
                 <q-option-group v-model="queryForm.dateType" :options="dateTypeList" color="primary" inline />
               </div>
+              <div v-else-if="config === 'useBetReportDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
+                <q-option-group v-model="queryForm.dateType" :options="betDateTypeList" color="primary" inline />
+              </div>
               <div v-else-if="resetFields.includes(config)" :key="config" :class="initialEveryColumnClass">
                 <queryInput
                   v-model.trim="queryForm[configToNameMap[config]]"
@@ -156,7 +159,8 @@
   }
   // 下拉選單資料
   let dropdownData = reactive({
-    dateTypeList: [] as IDropdownItem<CONSTANTS.DATE_TYPE.Enums>[]
+    dateTypeList: [] as IDropdownItem<CONSTANTS.DATE_TYPE.Enums>[],
+    betDateTypeList: [] as IDropdownItem<CONSTANTS.BET_REPORT_DATE_TYPE.Enums>[]
   })
 
   // 分頁資料
@@ -184,7 +188,7 @@
   }
 
   async function handleSubmit() {
-    if (props.configs.useDatePicker || props.configs.useDateType) {
+    if (props.configs.useDatePicker || props.configs.useDateType || props.configs.useBetReportDateType) {
       if (!dateTimeSelector.from || !dateTimeSelector.to) {
         return
       }
@@ -322,6 +326,7 @@
     useGameType: "game_type",
     useGameCode: "code",
     useDateType: "dateType",
+    useBetReportDateType: "dateType",
     useQuotaType: "quotaType",
     useOrderNumber: "orderNumber",
     useQuotaModifyReason: "quotaModifyReason",
@@ -454,7 +459,7 @@
         typeof size === "string" && allowPerPageList.includes(parseInt(size)) ? parseInt(size) : allowPerPageList[0]
     }
 
-    if (props.configs.useDatePicker || props.configs.useDateType) {
+    if (props.configs.useDatePicker || props.configs.useDateType || props.configs.useBetReportDateType) {
       const now = new Date()
       const sevenDaysAgo = new Date(now)
       sevenDaysAgo.setDate(now.getDate() - 7)
@@ -492,11 +497,26 @@
     if (!props.configs.useDateType) {
       return []
     }
-
+    store.getDateType()
     const list: IDropdownItem<CONSTANTS.DATE_TYPE.Enums>[] = []
     store.dateType.forEach((status) => {
       list.push({
         label: t((CONSTANTS.DATE_TYPE.I18nKeys as any)[status] || "common.unknow"),
+        value: status
+      })
+    })
+    return list
+  })
+  //日期類型-投注紀錄(投注日期/结算日期)
+  const betDateTypeList = computed(() => {
+    if (!props.configs.useBetReportDateType) {
+      return []
+    }
+    store.getDateType()
+    const list: IDropdownItem<CONSTANTS.BET_REPORT_DATE_TYPE.Enums>[] = []
+    store.dateType.forEach((status) => {
+      list.push({
+        label: t((CONSTANTS.BET_REPORT_DATE_TYPE.I18nKeys as any)[status] || "common.unknow"),
         value: status
       })
     })

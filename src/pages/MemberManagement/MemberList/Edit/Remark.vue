@@ -17,8 +17,8 @@
     >
       <template #body="props">
         <q-tr>
-          <q-td key="member_id" :props="props">
-            {{ props.row.member_id }}
+          <q-td key="id" :props="props">
+            {{ props.row.id }}
           </q-td>
           <q-td key="remark" :props="props">
             {{ props.row.remark }}
@@ -117,9 +117,9 @@
   })
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "member_id",
+      name: "id",
       label: t("table_header.id"),
-      field: "member_id",
+      field: "id",
       sortable: false,
       align: "center"
     },
@@ -237,6 +237,7 @@
   const {
     dialog: addDialog,
     openDialog: openAddDialog,
+    closeDialog: closeAddDialog,
     loading: addLoading,
     openLoading: openAddLoading,
     closeLoading: closeAddLoading
@@ -248,7 +249,6 @@
   async function handleAdd() {
     openAddLoading()
     const res = await addMemberRemark(dialogData.add)
-    console.log(res)
     if (res.code === 0) {
       closeAddLoading()
       $q.notify({
@@ -257,6 +257,9 @@
         position: "top",
         timeout: 300
       })
+      const id = route.params.id as string
+      searchRemarkList(id)
+      closeAddDialog()
     } else {
       $q.notify({
         type: "negative",
