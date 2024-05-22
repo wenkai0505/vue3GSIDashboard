@@ -76,20 +76,25 @@
       <!-- 發送時間 -->
       <div class="row q-col-gutter-md items-baseline q-mb-md">
         <div class="col-12 col-sm-3">*{{ $t("edit_form.send_time") }}</div>
+
         <div class="col-12 col-sm-9">
           <q-input v-model="dialogData.edit.send_time" outlined>
             <template v-slot:prepend>
               <q-icon name="event" class="cursor-pointer">
-                <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                <q-popup-proxy transition-show="scale" transition-hide="scale">
                   <q-date v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm">
                     <div class="row items-center justify-end">
                       <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
                     </div>
                   </q-date>
+                  <q-time v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm" format24h>
+                    <div class="row items-center justify-end">
+                      <q-btn v-close-popup label="Close" color="primary" flat style="height: 56px"></q-btn></div
+                  ></q-time>
                 </q-popup-proxy>
               </q-icon>
             </template>
-
+            <!--
             <template v-slot:append>
               <q-icon name="access_time" class="cursor-pointer">
                 <q-popup-proxy cover transition-show="scale" transition-hide="scale">
@@ -100,7 +105,7 @@
                   </q-time>
                 </q-popup-proxy>
               </q-icon>
-            </template>
+            </template>-->
           </q-input>
         </div>
       </div>
@@ -147,18 +152,10 @@
                       <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
                     </div>
                   </q-date>
-                </q-popup-proxy>
-              </q-icon>
-            </template>
-
-            <template v-slot:append>
-              <q-icon name="access_time" class="cursor-pointer">
-                <q-popup-proxy cover transition-show="scale" transition-hide="scale">
                   <q-time v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm" format24h>
                     <div class="row items-center justify-end">
-                      <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
-                    </div>
-                  </q-time>
+                      <q-btn v-close-popup label="Close" color="primary" flat style="height: 56px"></q-btn></div
+                  ></q-time>
                 </q-popup-proxy>
               </q-icon>
             </template>

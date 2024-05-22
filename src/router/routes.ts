@@ -1536,8 +1536,8 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
-          },
-          {
+          }
+          /*{
             path: "/Report/DayReport/list",
             component: () => import("pages/Reports/DayReport/Index.vue"),
             meta: {
@@ -1571,7 +1571,7 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
-          }
+          }*/
         ]
       },
       // {
