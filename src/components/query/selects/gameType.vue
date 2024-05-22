@@ -43,7 +43,7 @@
   })
 
   onMounted(async () => {
-    const { data } = await getProductGameType()
+    const { data } = await getProductGameType({ only_actived: true })
     if (!data || !data.length) {
       dropdownData.list.length = 0
       return

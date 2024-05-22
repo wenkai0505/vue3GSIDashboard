@@ -422,6 +422,26 @@ export const routes: RouteRecordRaw[] = [
               icon: "description",
               menuShow: ["agent"]
             }
+          },
+          {
+            path: "/DepositAndwithdrawalManagement/DepositReport",
+            name: "DepositReport",
+            component: () => import("pages/Reports/DepositReport.vue"),
+            meta: {
+              breadcrumb: [{ name: "存款紀錄查詢", i18nKey: "menu.deposit_record_inquiry", link: "/" }],
+              icon: "monetization_on",
+              menuShow: ["agent"]
+            }
+          },
+          {
+            path: "/DepositAndwithdrawalManagement/WithdrawalReport",
+            name: "WithdrawalReport",
+            component: () => import("pages/Reports/WithdrawalReport.vue"),
+            meta: {
+              breadcrumb: [{ name: "出款紀錄查詢", i18nKey: "menu.withdrawal_record_inquiry", link: "/" }],
+              icon: "credit_card",
+              menuShow: ["agent"]
+            }
           }
         ]
       },
@@ -1380,28 +1400,6 @@ export const routes: RouteRecordRaw[] = [
                 { name: "帳變明細", i18nKey: "menu.account_flow_report", link: "/Report/AccountFlowReport" }
               ],
               icon: "account_balance_wallet",
-              menuShow: ["agent"]
-            }
-          },
-          {
-            path: "/Report/DepositReport",
-            component: () => import("pages/Reports/DepositReport.vue"),
-            meta: {
-              breadcrumb: [
-                { name: "存款紀錄查詢", i18nKey: "menu.deposit_record_inquiry", link: "/Reports/DepositReport" }
-              ],
-              icon: "monetization_on",
-              menuShow: ["agent"]
-            }
-          },
-          {
-            path: "/Report/WithdrawalReport",
-            component: () => import("pages/Reports/WithdrawalReport.vue"),
-            meta: {
-              breadcrumb: [
-                { name: "出款紀錄查詢", i18nKey: "menu.withdrawal_record_inquiry", link: "/Report/WithdrawalReport" }
-              ],
-              icon: "credit_card",
               menuShow: ["agent"]
             }
           },

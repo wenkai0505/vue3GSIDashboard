@@ -297,7 +297,7 @@ export const useQueryStore = defineStore("queryStore", {
       //   return
       // }
 
-      const { data } = await getProductDropdown()
+      const { data } = await getProductDropdown({ only_actived: true })
       if (!data || !data.length) {
         this.productDropdown.length = 0
         return
