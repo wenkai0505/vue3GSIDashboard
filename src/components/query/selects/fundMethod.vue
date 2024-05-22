@@ -48,12 +48,15 @@
       dropdownData.list.length = 0
       return
     }
-    Object.keys(data).forEach((key) => {
+    const tempList = Object.keys(data).map((key) => {
       const paymentKey = parseInt(key)
-      dropdownData.list.push({
+      return {
         label: FUND_METHOD_TYPE.I18nKeys[paymentKey as keyof typeof FUND_METHOD_TYPE.I18nKeys] ?? key,
         value: paymentKey
-      })
+      }
     })
+
+    // 因後端暫時無法只取已開放金流類型 所以先前端判斷只取前兩個元素
+    dropdownData.list.push(...tempList.slice(0, 2))
   })
 </script>

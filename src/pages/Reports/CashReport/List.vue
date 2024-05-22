@@ -151,17 +151,11 @@
 
   const goDetail = async (item: cashReportItemDetail) => {
     store.getCurrencyList()
-    let currency_id = 0
-    store.currencyList.forEach((currency, index) => {
-      if (currency === item.currency) {
-        currency_id = index + 1
-      }
-    })
     const { start, end } = route.query
     router.push({
       name: "CashReportDetail",
       params: {
-        currencyId: currency_id,
+        currencyId: item.currency_id,
         date: item.date
       },
       query: {
