@@ -327,7 +327,7 @@ export default {
     "deposit_withdrawal_list": "出入款審核",
     "member_deposit": "會員存款",
     "member_withdrawal": "會員出款",
-    "commission_management": "佣金管理",
+    "commission_management": "返水",
     "commission_setup": "佣金設定",
     "commission_detail": "佣金明細",
     "promotion": "優惠管理",
