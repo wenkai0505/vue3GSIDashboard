@@ -341,7 +341,7 @@ export default {
     "member_announcement": "Member Announcement",
     "withdraw_setting": "Withdrawal settings",
     "transaction_report": "Transaction record",
-    "commision_report": "Commission record",
+    "commision_report": "Cashback record",
     "betting_report": "Betting record",
     "private_message": "Member site message",
     "operation_report": "Operation log",
