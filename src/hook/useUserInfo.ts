@@ -3,11 +3,14 @@ import { useUserInfoStore } from "src/stores/userInfoStore"
 
 export function useUserInfo() {
   const userInfo = useUserInfoStore()
-  const useAnibetGenetalAgents = ["anbt", "SITS"]
-  const useAnibetAgents = ["anbt", "NGSI"]
 
-  const isAnibetGeneralAgent = computed(() => useAnibetGenetalAgents.includes(userInfo.generalAgentId))
-  const isAnibetAgent = computed(() => useAnibetAgents.includes(userInfo.agentId))
+  const useAnibetGenetalAgents = ["anib"]
+  const useAnibetAgents = ["anip", "anij"]
+
+  const isAnibetGeneralAgent = computed(() =>
+    useAnibetGenetalAgents.includes(userInfo.generalAgentId.toLocaleLowerCase())
+  )
+  const isAnibetAgent = computed(() => useAnibetAgents.includes(userInfo.agentId.toLocaleLowerCase()))
 
   return {
     /** userInfo stroe */
