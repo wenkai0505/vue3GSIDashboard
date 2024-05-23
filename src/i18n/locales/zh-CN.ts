@@ -341,7 +341,7 @@ export default {
     "member_announcement": "会员公告",
     "withdraw_setting": "取款设定",
     "transaction_report": "交易纪录",
-    "commision_report": "佣金纪录",
+    "commision_report": "返水纪录",
     "betting_report": "投注纪录",
     "private_message": "会员站内信",
     "operation_report": "操作日志",

@@ -34,7 +34,7 @@
                 }}
               </q-td>
               <q-td key="product_code" :props="props">
-                {{ queryStore.productCodeMap[props.row.product_code] }}
+                {{ props.row.product_title }}
               </q-td>
               <q-td key="game_type" :props="props">
                 {{ queryStore.gameTypeList[props.row.game_type] }}
