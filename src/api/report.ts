@@ -119,13 +119,12 @@ export const getAgentCashReportAgentMemberDetail = async (params: Request.GetCas
 
 export const getDepositReportList = async (params: Request.GetDepositReportList) => {
   const { genTimeFormat } = useCommon()
-
   const payload = {
     id: params.depositNumber,
     currency_id: params.currency,
     member_account: params.memberAccount,
     status: params.saveStatus,
-    date_type: +params.dateType + 1,
+    date_type: params.dateType != null ? +params.dateType + 1 : params.dateType,
     start_date: genTimeFormat(params.start),
     end_date: genTimeFormat(params.end)
   }
@@ -143,7 +142,7 @@ export const getWithdrawalReportList = async (params: Request.GetWithdrawalRepor
     currency_id: params.currency,
     member_account: params.memberAccount,
     status: params.saveStatus,
-    date_type: +params.dateType + 1,
+    date_type: params.dateType != null ? +params.dateType + 1 : params.dateType,
     start_date: genTimeFormat(params.start),
     end_date: genTimeFormat(params.end)
   }
