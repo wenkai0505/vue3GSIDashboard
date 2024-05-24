@@ -401,11 +401,12 @@
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
   import { useCommon } from "@/hook/useCommon"
+  import { useQueryStore } from "@/stores/queryStore"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-
+  const store = useQueryStore()
   const categoryPercent = ref(0)
   const categoryCurrency = ref(0)
   const selectedGameType = ref(1)
@@ -477,10 +478,10 @@
   })
 
   const languageList = computed(() => {
-    const languageList = Object.values(LANGUAGE_TYPE.Enums)
+    const languageList = store.langList
     return languageList.map((e) => {
-      const label = t(`${LANGUAGE_TYPE.I18nKeys[e]}`)
-      const value = e
+      const label = e.label
+      const value = e.value
       return {
         label,
         value
@@ -547,7 +548,8 @@
   }
   const { search, isSuccess, tableData } = useSearch(getCommssionSettingSingleList)
 
-  onMounted(() => {
+  onMounted(async () => {
+    await store.getLangList()
     const id = route.params.id as string
     Promise.all([search({ id: parseInt(id) })])
       .then(() => {

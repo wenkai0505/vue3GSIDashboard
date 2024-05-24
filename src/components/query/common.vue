@@ -428,7 +428,7 @@
     })
   }
 
-  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-1")
+  const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-2")
   const { visible } = storeToRefs(store)
 
   // 初始化元件

@@ -268,11 +268,14 @@
   import { getMemberLevelDetail, updateMemberLevelSettings } from "@/api/memberLevel"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import type * as Request from "@/api/request.type"
+  import { useQueryStore } from "@/stores/queryStore"
 
   const $q = useQuasar()
   const router = useRouter()
   const route = useRoute()
   const { t } = useI18n()
+
+  const store = useQueryStore()
   const { moneyFormat } = useCommon()
   const { search, tableData } = useSearch(getMemberLevelDetail)
   const { addAvatarDefault } = useImage()
@@ -284,10 +287,10 @@
     nullValue: "0"
   }
   const languageList = computed(() => {
-    const languageList = Object.values(LANGUAGE_TYPE.Enums)
+    const languageList = store.langList
     return languageList.map((e) => {
-      const label = t(`${LANGUAGE_TYPE.I18nKeys[e]}`)
-      const value = e
+      const label = e.label
+      const value = e.value
       return {
         label,
         value
@@ -496,6 +499,7 @@
   }
 
   onMounted(async () => {
+    await store.getLangList()
     memberLevelId.value = parseInt(route.params.id as string)
     await search(memberLevelId.value)
 
