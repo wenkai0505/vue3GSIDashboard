@@ -105,13 +105,14 @@
   import { useQuasar } from "quasar"
   import { useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
+  import { useUserInfo } from "src/hook/useUserInfo"
   import { useImage } from "@/hook/useImage"
   import { login, LoginData } from "@/api/login"
   import { useI18n } from "vue-i18n"
   const { t } = useI18n()
 
   const { genTimeFormat } = useCommon()
-
+  const { userInfo } = useUserInfo()
   const $q = useQuasar()
   const router = useRouter()
 
@@ -183,6 +184,7 @@
     if (res.code === 0) {
       sessionStorage.setItem("publicToken", res.data.accessToken)
       sessionStorage.setItem("account", formData.account)
+      userInfo.setGeneralAgentId(formData.agentId)
       router.push({ name: "Dashboard" })
     } else {
       $q.notify({

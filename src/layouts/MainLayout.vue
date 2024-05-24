@@ -174,6 +174,7 @@
   // import { storeToRefs } from 'pinia'; // 解構成ref
   import { useQuasar } from "quasar"
   import { useEnv } from "src/hook/useEnv"
+  import { useUserInfo } from "src/hook/useUserInfo"
   import { useImage } from "src/hook/useImage"
   import { RouteMeta } from "src/interface/common"
   import { useLanguageStore } from "src/stores/languageStore"
@@ -208,6 +209,7 @@
 
       const { t, locale } = useI18n()
 
+      const { userInfo, isAnibetAgent, isAnibetGeneralAgent } = useUserInfo()
       const languageStore = useLanguageStore()
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData } = useEnv()
@@ -245,6 +247,7 @@
       })
 
       const menuItems = computed(() => {
+        // TODO: anibet 路由控制
         return routes[0].children?.map((route: any) => {
           const hasChildren = route.children && route.children.length > 0
           const breadcrumb = route.meta.breadcrumb[route.meta.breadcrumb.length - 1]
@@ -338,6 +341,7 @@
       const goLogout = async () => {
         localStorage.removeItem("publicToken")
         localStorage.removeItem("queryStore")
+        userInfo.$reset()
         router.push({ name: "Login" })
       }
 

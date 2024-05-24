@@ -1,0 +1,25 @@
+import { computed } from "vue"
+import { useUserInfoStore } from "src/stores/userInfoStore"
+
+export function useUserInfo() {
+  const userInfo = useUserInfoStore()
+
+  const useAnibetGenetalAgents = ["anib"]
+  const useAnibetAgents = ["anip", "anij"]
+
+  const isAnibetGeneralAgent = computed(() =>
+    useAnibetGenetalAgents.includes(userInfo.generalAgentId.toLocaleLowerCase())
+  )
+  const isAnibetAgent = computed(() => useAnibetAgents.includes(userInfo.agentId.toLocaleLowerCase()))
+
+  return {
+    /** userInfo stroe */
+    userInfo,
+
+    /** 是否為anibet總代理 */
+    isAnibetGeneralAgent,
+
+    /** 是否為anibet代理 */
+    isAnibetAgent
+  }
+}
