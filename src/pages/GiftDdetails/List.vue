@@ -13,20 +13,23 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="gift_type" :props="props">
-                {{ $t(GIFT_TYPE.I18nKeys[props.row.gift_type as GIFT_TYPE.Enums] || "common.unknow") }}
+              <q-td key="type" :props="props">
+                {{ $t(GIFT_TYPE.I18nKeys[props.row.type as GIFT_TYPE.Enums] || "common.unknow") }}
               </q-td>
-              <q-td key="account" :props="props">
-                {{ props.row.account }}
+              <q-td key="member_account" :props="props">
+                {{ props.row.member_account }}
               </q-td>
-              <q-td key="receive_status" :props="props">
-                {{ $t(RECEIVE_STATUS.I18nKeys[props.row.receive_status as RECEIVE_STATUS.Enums] || "common.unknow") }}
+              <q-td key="status" :props="props">
+                {{ $t(GIFT_RECEIVE_STATUS.I18nKeys[props.row.status as GIFT_RECEIVE_STATUS.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="created_at" :props="props">
-                {{ props.row.created_at }}
+                {{ format(new Date(props.row.created_at), "yyyy-MM-dd HH:MM:SS") }}
               </q-td>
-              <q-td key="time" :props="props">
-                {{ props.row.time }}
+              <q-td key="received_at" :props="props">
+                <span v-if="props.row.status === 2">
+                  {{ format(new Date(props.row.received_at), "yyyy-MM-dd HH:MM:SS") }}</span
+                >
+                <span v-else>- -</span>
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
@@ -46,14 +49,14 @@
   <!-- 彈窗 -->
   <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading">
     <template #label>
-      <div>{{ dialogData.view.account }}</div>
+      <div>{{ dialogData.view.member_account }}</div>
     </template>
     <template #mainContent>
       <!-- 內容 -->
       <div class="row q-col-gutter-md items-baseline q-mb-md">
         <div class="col-12 col-sm-4">{{ $t("table_header.gift_type_name") }} :</div>
         <div class="col-12 col-sm-8">
-          <p>{{ $t(GIFT_TYPE.I18nKeys[dialogData.view.gift_type as GIFT_TYPE.Enums] || "common.unknow") }}</p>
+          <p>{{ $t(GIFT_TYPE.I18nKeys[dialogData.view.type as GIFT_TYPE.Enums] || "common.unknow") }}</p>
         </div>
         <div class="col-12 col-sm-4">{{ $t("common.currency") }} :</div>
         <div class="col-12 col-sm-8">
@@ -80,10 +83,10 @@
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
 
-  import { getGiftDetailList, getGiftDetailListFake, getGiftDetail, updateGiftDetailStatus } from "@/api/giftDetail"
+  import { getGiftDetailList, updateGiftDetailStatus } from "@/api/giftDetail"
   import type { GetGiftDetailList } from "@/api/request.type"
   import type { giftDetailItem } from "@/api/response.type"
-  import { GIFT_TYPE, RECEIVE_STATUS } from "@/utils/constants"
+  import { GIFT_TYPE, GIFT_RECEIVE_STATUS } from "@/utils/constants"
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
@@ -92,6 +95,7 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useQueryStore } from "@/stores/queryStore"
+  import { format } from "date-fns"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -112,7 +116,7 @@
     store.getCurrencyList()
   })
 
-  let { search, tableData, totalSize, tableTotal } = useSearch(getGiftDetailListFake)
+  let { search, tableData, totalSize, tableTotal } = useSearch(getGiftDetailList)
   let catchQueryForm: GetGiftDetailList
 
   async function onSubmit(queryForm: GetGiftDetailList) {
@@ -122,23 +126,23 @@
 
   const tableColumn: QTableProps["columns"] = [
     {
-      name: "gift_type",
+      name: "type",
       label: t("table_header.gift_type_name"),
-      field: "gift_type",
+      field: "type",
       sortable: false,
       align: "center"
     },
     {
-      name: "account",
+      name: "member_account",
       label: t("table_header.account"),
-      field: "account",
+      field: "member_account",
       sortable: false,
       align: "center"
     },
     {
-      name: "receive_status",
+      name: "status",
       label: t("table_header.status"),
-      field: "receive_status",
+      field: "status",
       sortable: false,
       align: "center"
     },
@@ -150,9 +154,9 @@
       align: "center"
     },
     {
-      name: "time",
+      name: "received_at",
       label: t("table_header.collection_time"),
-      field: "time",
+      field: "received_at",
       sortable: false,
       align: "center"
     },
@@ -179,8 +183,8 @@
   const dialogData = reactive<{
     view: {
       id: number
-      account: string
-      gift_type: number
+      member_account: string
+      type: number
       amount: number
       currency: string
     }
@@ -190,8 +194,8 @@
   }>({
     view: {
       id: 0,
-      account: "",
-      gift_type: 0,
+      member_account: "",
+      type: 0,
       amount: 0,
       currency: ""
     },
@@ -200,27 +204,18 @@
   const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
 
   const onAction = (row: giftDetailItem) => {
+    console.log(row)
     dialogData.view.id = row.id
-    dialogData.view.account = row.account
-    dialogData.view.gift_type = row.gift_type
-    //暫時
-    const currency_id = [1, 2, 3]
+    dialogData.view.member_account = row.member_account
+    dialogData.view.type = row.type
+    dialogData.view.amount = row.options.amount[0]
+
+    const currency_id = row.options.currency
     const currency_labels = store.currencyList
       .filter((item) => currency_id.includes(item.value))
       .map((item) => item.label)
     dialogData.view.currency = currency_labels.join("/")
     openViewDialog()
-    //end
-
-    getDetail()
-  }
-
-  const getDetail = async () => {
-    const res = await getGiftDetail(dialogData.view.id)
-    if (res.code === 0) {
-      // dialogData.view.account = res.data.account
-      openViewDialog()
-    }
   }
 
   const {
