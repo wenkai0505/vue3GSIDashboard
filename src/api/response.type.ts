@@ -1890,11 +1890,16 @@ export type GetCommissionSettingList = {
 
 export type giftDetailItem = {
   id: number
-  gift_type: GIFT_TYPE.Enums
-  account: string
-  receive_status: RECEIVE_STATUS.Enums
+  member_id: number
+  member_account: string
+  type: GIFT_TYPE.Enums
+  status: RECEIVE_STATUS.Enums
+  options: {
+    amount: number[]
+    currency: number[]
+  }
   created_at: string
-  time: string
+  received_at: string
 }
 
 export type GetGiftDetailList = giftDetailItem[]
