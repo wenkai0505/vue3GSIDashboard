@@ -585,7 +585,7 @@
         list: [BLOCK_TAG.Enums.Deposit]
       }
     },*/
-    currentCurrency: 0
+    currentCurrency: 2
   })
 
   interface newItemType {

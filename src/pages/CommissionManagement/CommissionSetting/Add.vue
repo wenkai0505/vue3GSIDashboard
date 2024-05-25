@@ -399,6 +399,7 @@
   import MemberLevelTags from "./component/MemberLevelTags.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useQueryStore } from "@/stores/queryStore"
+  import { getCurrencyList } from "@/api/common"
 
   const route = useRoute()
   const router = useRouter()
@@ -501,11 +502,27 @@
     rebateRateConfigList: []
   })
 
-  const currencyDropdownList = genEnumToDropdown(CURRENCY_TYPE.Enums, CURRENCY_TYPE.I18nKeys).map((e) => {
-    e.label = t(e.label)
-    return e
-  })
+  interface newItemType {
+    label?: string
+    value?: number
+  }
+  const currencyDropdownList = reactive<newItemType[]>([])
 
+  const getCurrency = async () => {
+    const { data } = await getCurrencyList()
+
+    if (!data || !Object.keys(data).length) {
+      currencyDropdownList.length = 0
+      return
+    }
+    for (const [currency, value] of Object.entries(data)) {
+      const newItem = {
+        label: currency,
+        value: value
+      } as newItemType
+      currencyDropdownList.push(newItem)
+    }
+  }
   const formatTableColumn = computed(() => {
     return currencyDropdownList
       .map((currency) => {
@@ -543,6 +560,7 @@
   })
 
   onMounted(async () => {
+    await getCurrency()
     await store.getLangList()
     initTable()
   })

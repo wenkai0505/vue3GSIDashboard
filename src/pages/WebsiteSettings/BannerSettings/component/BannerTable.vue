@@ -237,7 +237,9 @@
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import { number } from "echarts"
   import type { TypeNewBannerForm } from "@/api/request.type"
+  import { useQueryStore } from "@/stores/queryStore"
 
+  const store = useQueryStore()
   const props = defineProps({
     position: {
       type: Number,
@@ -364,6 +366,12 @@
 
   onMounted(() => {
     getBannerList()
+    store.langList.forEach((lang) => {
+      newBannerForm.value.images.push({
+        lang: lang.label,
+        image: ""
+      })
+    })
   })
   const disabledDrag = ref(true)
 
@@ -376,6 +384,7 @@
   const { genTimeFormat } = useCommon()
 
   const nowDate = genTimeFormat(new Date(), "yyyy-MM-dd")
+
   const newBannerForm = ref<{
     title: string
     date: TypeDate
@@ -386,32 +395,7 @@
   }>({
     title: "",
     date: { from: nowDate, to: nowDate },
-    images: [
-      {
-        lang: LANGUAGE_TYPE.Enums.EN,
-        image: ""
-      },
-      {
-        lang: LANGUAGE_TYPE.Enums.TH,
-        image: ""
-      },
-      {
-        lang: LANGUAGE_TYPE.Enums.ID,
-        image: ""
-      },
-      {
-        lang: LANGUAGE_TYPE.Enums.VI,
-        image: ""
-      },
-      {
-        lang: LANGUAGE_TYPE.Enums.CN,
-        image: ""
-      },
-      {
-        lang: LANGUAGE_TYPE.Enums.TW,
-        image: ""
-      }
-    ]
+    images: []
   })
 
   const route = useRoute()
@@ -701,34 +685,15 @@
   }
 
   const resetNewBanner = () => {
+    newBannerForm.value.images = []
     newBannerForm.value.title = ""
     newBannerForm.value.date = { from: nowDate, to: nowDate }
-    newBannerForm.value.images = [
-      {
-        lang: LANGUAGE_TYPE.Enums.EN,
+    store.langList.forEach((lang) => {
+      newBannerForm.value.images.push({
+        lang: lang.label,
         image: ""
-      },
-      {
-        lang: LANGUAGE_TYPE.Enums.TH,
-        image: ""
-      },
-      {
-        lang: LANGUAGE_TYPE.Enums.ID,
-        image: ""
-      },
-      {
-        lang: LANGUAGE_TYPE.Enums.VI,
-        image: ""
-      },
-      {
-        lang: LANGUAGE_TYPE.Enums.CN,
-        image: ""
-      },
-      {
-        lang: LANGUAGE_TYPE.Enums.TW,
-        image: ""
-      }
-    ]
+      })
+    })
   }
   const onUpdate = async (id: number) => {
     const row = tableData.value.find((row) => row.id === id && row.edit)

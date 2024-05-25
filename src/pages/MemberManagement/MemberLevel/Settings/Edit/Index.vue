@@ -269,7 +269,11 @@
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import type * as Request from "@/api/request.type"
   import { useQueryStore } from "@/stores/queryStore"
-
+  import { getCurrencyList } from "@/api/common"
+  interface newItemType {
+    label?: string
+    value?: number
+  }
   const $q = useQuasar()
   const router = useRouter()
   const route = useRoute()
@@ -286,6 +290,7 @@
     precision: "0",
     nullValue: "0"
   }
+
   const languageList = computed(() => {
     const languageList = store.langList
     return languageList.map((e) => {
@@ -303,16 +308,23 @@
   })
 
   const { enumToArray } = useCommon()
-  const currencyList = computed(() => {
-    const currencies: CURRENCY_TYPE.Enums[] = enumToArray(CURRENCY_TYPE.Enums)
+  const currencyList = reactive<newItemType[]>([])
 
-    return currencies.map((e) => {
-      const currencyId = CURRENCY_TYPE.Enums[e] as any as CURRENCY_TYPE.Enums
-      const label = t(CURRENCY_TYPE.I18nKeys[currencyId as CURRENCY_TYPE.Enums])
-      const value = e
-      return { label, value }
-    })
-  })
+  const getCurrency = async () => {
+    const { data } = await getCurrencyList()
+
+    if (!data || !Object.keys(data).length) {
+      currencyList.length = 0
+      return
+    }
+    for (const [currency, value] of Object.entries(data)) {
+      const newItem = {
+        label: currency,
+        value: value
+      } as newItemType
+      currencyList.push(newItem)
+    }
+  }
 
   const memberLevelId = ref(0)
   const loading = ref(false)
@@ -500,6 +512,7 @@
 
   onMounted(async () => {
     await store.getLangList()
+    await getCurrency()
     memberLevelId.value = parseInt(route.params.id as string)
     await search(memberLevelId.value)
 

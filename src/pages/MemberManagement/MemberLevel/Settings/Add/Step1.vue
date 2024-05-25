@@ -166,13 +166,13 @@
       value: MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]
     }))
   )
-  function checkLangValidity(lang: Request.MemberLevelLangTitle): boolean {
+  function checkLangValidity(lang: string): boolean {
     for (let key in lang) {
-      const langKey = key as LANGUAGE_TYPE.Enums
-      if (lang.hasOwnProperty(key) && lang[langKey] === "") {
+      const langKey = store.langList.map((lang) => lang.label)
+      if (langKey.hasOwnProperty(key) && lang[key] === "") {
         $q.notify({
           type: "negative",
-          message: `${t("error_msg.form_validate_error_tip")} (${t(LANGUAGE_TYPE.I18nKeys[langKey])})`,
+          message: `${t("error_msg.form_validate_error_tip")} (${langKey[key]})`,
           position: "top",
           timeout: 1000
         })

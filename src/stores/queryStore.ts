@@ -182,6 +182,10 @@ export const useQueryStore = defineStore("queryStore", {
       }
     },
     async getLangList() {
+      // 防止api 沒資料報錯 但開發時如果 api 更新要隱藏這段清緩存
+      // if (this.langList.length) {
+      //   return
+      // }
       const { data } = await getlanguageList()
       if (!data || Object.keys(data).length === 0) {
         this.langList.length = 0
