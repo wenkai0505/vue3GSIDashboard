@@ -8,7 +8,7 @@ export const getCurrencyList = () =>
   })
 
 export const getlanguageList = () =>
-  get<Response.GetCurrencyList>("/settings", undefined, {
+  get<Response.GetLanguageList>("/settings", undefined, {
     name: "getlanguageList"
   })
 
