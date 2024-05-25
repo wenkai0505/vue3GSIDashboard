@@ -466,20 +466,21 @@
   import { QTableProps } from "quasar"
   import type { MemberInfoLevelItem } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
-
+  import { useQueryStore } from "@/stores/queryStore"
   import { CURRENCY_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
+  const store = useQueryStore()
   const default_limit = ref(0)
   const readOnly = ref(true)
   const spinShow = ref(true)
   const languageList = computed(() => {
-    const languageList = Object.values(LANGUAGE_TYPE.Enums)
+    const languageList = store.langList
     return languageList.map((e) => {
-      const label = t(`${LANGUAGE_TYPE.I18nKeys[e]}`)
-      const value = e
+      const label = e.label
+      const value = e.value
       return {
         label,
         value
@@ -564,6 +565,7 @@
   let depositList = reactive([])
   let withdrawList = reactive([])
   onMounted(async () => {
+    await store.getLangList()
     try {
       const memberLevel = await getMemberInfo(parseInt(route.params.id as string))
       typeList = await getTypeList()

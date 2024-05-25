@@ -49,6 +49,13 @@ export type GetCurrencyList = {
   [key: string]: number
 }
 
+export type GetLanguageList = {
+  bo_default_languate: string
+  bo_language: string
+  default_language: string
+  language: string
+}
+
 export type ChartItem = {
   date: string
   bet_amount: string

@@ -111,7 +111,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed } from "vue"
+  import { reactive, computed, onMounted } from "vue"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
@@ -122,7 +122,7 @@
   import { useImage } from "@/hook/useImage"
   import type * as Request from "@/api/request.type"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
-
+  import { useQueryStore } from "@/stores/queryStore"
   const $q = useQuasar()
   const { t } = useI18n()
   const { enumToArray } = useCommon()
@@ -130,12 +130,12 @@
   const { addAvatarDefault } = useImage()
   const { nextPrevStep } = useStepper()
   const { memberLevelItem: form } = storeToRefs(memberLevelStore)
-
+  const store = useQueryStore()
   const languageList = computed(() => {
-    const languageList = Object.values(LANGUAGE_TYPE.Enums)
+    const languageList = store.langList
     return languageList.map((e) => {
-      const label = t(`${LANGUAGE_TYPE.I18nKeys[e]}`)
-      const value = e
+      const label = e.label
+      const value = e.value
       return {
         label,
         value
@@ -166,13 +166,13 @@
       value: MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]
     }))
   )
-  function checkLangValidity(lang: Request.MemberLevelLangTitle): boolean {
+  function checkLangValidity(lang: string): boolean {
     for (let key in lang) {
-      const langKey = key as LANGUAGE_TYPE.Enums
-      if (lang.hasOwnProperty(key) && lang[langKey] === "") {
+      const langKey = store.langList.map((lang) => lang.label)
+      if (langKey.hasOwnProperty(key) && lang[key] === "") {
         $q.notify({
           type: "negative",
-          message: `${t("error_msg.form_validate_error_tip")} (${t(LANGUAGE_TYPE.I18nKeys[langKey])})`,
+          message: `${t("error_msg.form_validate_error_tip")} (${langKey[key]})`,
           position: "top",
           timeout: 1000
         })
@@ -204,6 +204,9 @@
     await memberLevelStore.initCurrencyValue()
     nextPrevStep(true)
   }
+  onMounted(async () => {
+    await store.getLangList()
+  })
 </script>
 
 <style lang="scss" scoped>

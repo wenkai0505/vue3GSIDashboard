@@ -36,12 +36,7 @@
       <div class="row tab-container">
         <div class="col-6">
           <q-tabs v-model="language.current" class="justify-start">
-            <q-tab
-              v-for="item in form.info"
-              :key="item.lang"
-              :name="item.lang"
-              :label="$t(LANGUAGE_TYPE.I18nKeys[item.lang])"
-            />
+            <q-tab v-for="(lang, key) in language.list" :key="key" :name="lang.value" :label="lang.label" />
           </q-tabs>
         </div>
 
@@ -317,13 +312,14 @@
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
+  import { useQueryStore } from "@/stores/queryStore"
 
   const slots = useSlots()
   const { t } = useI18n()
   const $q = useQuasar()
   const { preciseAdd, preciseSubtract } = useDecimal()
   const { genWeeksStartSun } = useCommon()
-
+  const queryStore = useQueryStore()
   const languageStore = useLanguageStore()
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
@@ -454,10 +450,10 @@
   }
   // 多語系（套用）
   const languageList = computed(() => {
-    const languageList = Object.values(LANGUAGE_TYPE.Enums)
+    const languageList = queryStore.langList
     return languageList.map((e) => {
-      const label = t(`${LANGUAGE_TYPE.I18nKeys[e]}`)
-      const value = e
+      const label = e.label
+      const value = e.value
       return {
         label,
         value
@@ -645,6 +641,7 @@
     }
   })
   onMounted(async () => {
+    await queryStore.getLangList()
     formatDateTimeSelector(form.value)
     formatReward(form.value)
     getCurrencyDropdown()

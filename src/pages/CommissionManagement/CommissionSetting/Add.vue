@@ -398,10 +398,13 @@
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
   import { useCommon } from "@/hook/useCommon"
+  import { useQueryStore } from "@/stores/queryStore"
+  import { getCurrencyList } from "@/api/common"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
+  const store = useQueryStore()
 
   const categoryPercent = ref(0)
   const categoryCurrency = ref(0)
@@ -474,10 +477,10 @@
   })
 
   const languageList = computed(() => {
-    const languageList = Object.values(LANGUAGE_TYPE.Enums)
+    const languageList = store.langList
     return languageList.map((e) => {
-      const label = t(`${LANGUAGE_TYPE.I18nKeys[e]}`)
-      const value = e
+      const label = e.label
+      const value = e.value
       return {
         label,
         value
@@ -499,11 +502,27 @@
     rebateRateConfigList: []
   })
 
-  const currencyDropdownList = genEnumToDropdown(CURRENCY_TYPE.Enums, CURRENCY_TYPE.I18nKeys).map((e) => {
-    e.label = t(e.label)
-    return e
-  })
+  interface newItemType {
+    label?: string
+    value?: number
+  }
+  const currencyDropdownList = reactive<newItemType[]>([])
 
+  const getCurrency = async () => {
+    const { data } = await getCurrencyList()
+
+    if (!data || !Object.keys(data).length) {
+      currencyDropdownList.length = 0
+      return
+    }
+    for (const [currency, value] of Object.entries(data)) {
+      const newItem = {
+        label: currency,
+        value: value
+      } as newItemType
+      currencyDropdownList.push(newItem)
+    }
+  }
   const formatTableColumn = computed(() => {
     return currencyDropdownList
       .map((currency) => {
@@ -540,7 +559,9 @@
     return gameColumns.sort((a, b) => (a.name as number) - (b.name as number))
   })
 
-  onMounted(() => {
+  onMounted(async () => {
+    await getCurrency()
+    await store.getLangList()
     initTable()
   })
   const initTable = () => {

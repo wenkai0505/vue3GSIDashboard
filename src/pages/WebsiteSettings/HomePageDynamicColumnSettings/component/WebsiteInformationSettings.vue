@@ -121,6 +121,8 @@
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { useQueryStore } from "@/stores/queryStore"
+  const store = useQueryStore()
 
   const { t } = useI18n()
 
@@ -290,7 +292,7 @@
       TH: ""
     }
   })
-  const languageArray: TypeBannerImgKeys[] = ["EN", "CN", "TW", "VN", "IN", "TH"]
+  const languageArray = computed(() => store.langList.map((lang) => lang.label))
   const bannerUploadId = ref(0)
   const bannerUploadLnaguage = ref<TypeBannerImgKeys>("EN")
   const newBannerUploadLnaguage = ref<TypeBannerImgKeys>("EN")
@@ -395,7 +397,7 @@
   }
 
   onMounted(() => {
-    console.log("call api")
+    console.log("call api !!!")
   })
   async function onDragEnd() {
     console.log("onDragEnd")
