@@ -98,11 +98,11 @@ export const depositReject = (params: Request.GetDepositAndWithdrawalDetail) =>
   })
 
 export const withdrawConfirm = (params: Request.GetDepositAndWithdrawalDetail) =>
-  put<Response.GetMemberTagList>(`/deposit_entry/${params.id}/confirm`, params, {
+  put<Response.GetMemberTagList>(`/withdraw_entry/${params.id}/confirm`, params, {
     name: "withdrawConfirm"
   })
 export const withdrawReject = (params: Request.GetDepositAndWithdrawalDetail) =>
-  put<Response.GetMemberTagList>(`/deposit_entry/${params.id}/reject`, params, {
+  put<Response.GetMemberTagList>(`/withdraw_entry/${params.id}/reject`, params, {
     name: "withdrawReject"
   })
 
