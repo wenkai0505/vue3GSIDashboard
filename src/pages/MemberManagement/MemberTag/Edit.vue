@@ -19,6 +19,7 @@
                 stack-label
                 :options="dropdownData.memberTagTypeList"
                 map-options
+                emit-value
               />
             </div>
 
@@ -88,7 +89,7 @@
   import { getMemberTagDetail } from "@/api/member"
 
   import { MEMBER_TAG_TYPE } from "@/utils/constants"
-  import type { GetMemberTagList } from "@/api/request.type"
+  import type { GetMemberTagDetail } from "@/api/request.type"
   import { updateMemberTag } from "@/api/member"
 
   const store = useQueryStore()
@@ -104,7 +105,7 @@
     memberTagTypeList: [] as IDropdownItem<number>[]
   })
   const checkBox = ref(false)
-  const form = reactive<GetMemberTagList>({
+  const form = reactive<GetMemberTagDetail>({
     id: 0,
     memberTagType: 1,
     enableStatus: true,
@@ -164,7 +165,6 @@
       isLoading.value = false
       return
     }
-
     const sendData = {
       id: parseInt(route.params.id as string),
       memberTagType: form.memberTagType,
