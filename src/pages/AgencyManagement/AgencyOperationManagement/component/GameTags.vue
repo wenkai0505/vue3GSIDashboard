@@ -16,6 +16,7 @@
   import { computed, ref, onMounted, reactive, defineEmits } from "vue"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import { useQueryStore } from "@/stores/queryStore"
+  import { getProductDropdown } from "@/api/product"
 
   const queryStore = useQueryStore()
 
@@ -45,40 +46,38 @@
     value: number
     iconLink: URL
   }
+
+  interface productItem {
+    product_code: number
+    product_name: string
+    game_type: string
+  }
   const productTag = reactive<GameTag[]>([])
   onMounted(async () => {
-    //正式
-    //await queryStore.getProductDropdownList()
-    //測試
-    const data = [
-      {
-        label: "WOW Gaming",
-        value: 1
-      },
-      {
-        label: "CQ9",
-        value: 2
-      },
-      {
-        label: "PG",
-        value: 3
-      },
-      {
-        label: "TP",
-        value: 4
-      },
-      {
-        label: "BNG",
-        value: 5
-      }
-    ]
-    data.forEach((item) => {
+    /*data.forEach((item) => {
       productTag.push({
         label: item.label,
         value: item.value,
         iconLink: new URL(`./../../../../assets/svg/game_${item.label}.svg`, import.meta.url)
       })
     })
+*/
+    const { data }: { data: productItem[] } = await getProductDropdown()
+
+    const fliterProducts = Array.from(new Set(data.map((p) => p.product_code))).map((code) => {
+      return data.find((p) => p.product_code === code)
+    })
+    if (fliterProducts.length > 0) {
+      for (const product of fliterProducts) {
+        const newItem = {
+          label: product?.product_name,
+          value: product?.product_code
+        } as GameTag
+        productTag.push(newItem)
+      }
+    } else {
+      productTag.length = 0
+    }
   })
   const emit = defineEmits(["update:parentTagValue"])
 

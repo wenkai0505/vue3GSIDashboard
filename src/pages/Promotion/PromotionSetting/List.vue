@@ -182,7 +182,6 @@
     useEventType: true,
     useCurrency: true,
     useEnableStatus: true,
-    useDatePicker: true,
     customDateTimeLabelI18nKey: "query_params.event_time"
   })
   let { search, tableData, totalSize } = useSearch(getPromotionList)

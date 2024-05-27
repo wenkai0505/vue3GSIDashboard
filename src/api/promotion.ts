@@ -19,9 +19,9 @@ export const getPromotionList = async (params: Request.GetPromotionList) => {
     title: params.title,
     type: params.type,
     currency_id: params.currency,
-    enable: params.enable,
-    start_date: genTimeFormat(params.start as number, "yyyy-MM-dd"),
-    end_date: genTimeFormat(params.end as number, "yyyy-MM-dd")
+    enable: params.enable
+    /* start_date: genTimeFormat(params.start as number, "yyyy-MM-dd"),
+    end_date: genTimeFormat(params.end as number, "yyyy-MM-dd")*/
   }
   return get<Response.BaseList<Response.GetPromotionList>>("promotions/list", payload, { name: "getPromotionList" })
 }

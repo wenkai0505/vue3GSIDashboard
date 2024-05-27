@@ -364,8 +364,9 @@
     }
   }
 
-  onMounted(() => {
+  onMounted(async () => {
     getBannerList()
+    await store.getLangList()
     store.langList.forEach((lang) => {
       newBannerForm.value.images.push({
         lang: lang.label,

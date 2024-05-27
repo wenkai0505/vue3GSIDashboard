@@ -167,7 +167,7 @@
 
         <q-card-section class="q-pb-xs" v-if="!spinShow">
           <SelectAllOptionGroup
-            :parent-value="form.product_code_list"
+            :parent-value="form.product_code"
             :group-options="productTag"
             :title="$t('table_header.product_setting')"
             @update:parentValue="handelproductTag"
@@ -215,6 +215,7 @@
   import { useDialog } from "src/hook/useDialog"
   import { getCurrencyList } from "@/api/common"
   import { useQueryStore } from "@/stores/queryStore"
+  import { getProductDropdown } from "@/api/product"
 
   const queryStore = useQueryStore()
   const route = useRoute()
@@ -241,7 +242,7 @@
     created_at: "",
     user_id: 0,
     currency_ids: [],
-    product_code_list: []
+    product_code: []
   })
 
   function goBack() {
@@ -251,6 +252,12 @@
   interface GameTag {
     label: string
     value: number
+  }
+
+  interface productItem {
+    product_code: number
+    product_name: string
+    game_type: string
   }
   const productTag = reactive<GameTag[]>([])
 
@@ -263,38 +270,22 @@
     const id = route.params.id as string
     //getCurrency()
     await queryStore.getCurrencyList()
-    //正式 之後要把productTag改成 queryStore.productDropdown
-    //await queryStore.getProductDropdownList()
-    //假資料
-    const data = [
-      {
-        label: "WOW Gaming",
-        value: 1
-      },
-      {
-        label: "CQ9",
-        value: 2
-      },
-      {
-        label: "PG",
-        value: 3
-      },
-      {
-        label: "TP",
-        value: 4
-      },
-      {
-        label: "BNG",
-        value: 5
-      }
-    ]
-    data.forEach((item) => {
-      productTag.push({
-        label: item.label,
-        value: item.value
-      })
+
+    const { data }: { data: productItem[] } = await getProductDropdown()
+    const fliterProducts = Array.from(new Set(data.map((p) => p.product_code))).map((code) => {
+      return data.find((p) => p.product_code === code)
     })
-    console.log(productTag)
+    if (fliterProducts.length > 0) {
+      for (const product of fliterProducts) {
+        const newItem = {
+          label: product?.product_name,
+          value: product?.product_code
+        } as GameTag
+        productTag.push(newItem)
+      }
+    } else {
+      productTag.length = 0
+    }
 
     Promise.all([search({ id: parseInt(id) })])
       .then(() => {
@@ -320,7 +311,7 @@
         form.currency_ids = tableData.value.currency_ids
         form.is_ban = tableData.value.is_ban
         form.unbind_2fa = tableData.value.unbind_2fa
-        form.product_code_list = tableData.value.product_code_list
+        form.product_code = tableData.value.product_code
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -328,7 +319,7 @@
       })
   })
   const handelproductTag = (value: []) => {
-    form.product_code_list = value
+    form.product_code = value
   }
 
   function onCancel() {
@@ -355,7 +346,7 @@
       is_ban: form.is_ban,
       unbind_2fa: form.unbind_2fa,
       currency_ids: form.currency_ids,
-      product_code_list: form.product_code_list
+      product_code: form.product_code
     }
     if (form.password) {
       if (!rule.test(form.password)) {
