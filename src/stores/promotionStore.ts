@@ -35,31 +35,13 @@ export const usePromotionStore = defineStore("promotionStore", {
             image: ""
           },
           {
-            lang: LANGUAGE_TYPE.Enums.TH,
-            title: "",
-            content: "",
-            image: ""
-          },
-          {
-            lang: LANGUAGE_TYPE.Enums.ID,
-            title: "",
-            content: "",
-            image: ""
-          },
-          {
-            lang: LANGUAGE_TYPE.Enums.VI,
+            lang: LANGUAGE_TYPE.Enums.TW,
             title: "",
             content: "",
             image: ""
           },
           {
             lang: LANGUAGE_TYPE.Enums.CN,
-            title: "",
-            content: "",
-            image: ""
-          },
-          {
-            lang: LANGUAGE_TYPE.Enums.TW,
             title: "",
             content: "",
             image: ""
