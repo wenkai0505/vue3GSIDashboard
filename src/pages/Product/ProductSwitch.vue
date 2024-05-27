@@ -15,7 +15,7 @@
             <q-tr>
               <!--id-->
               <q-td key="id" :props="props">
-                {{ props.row.id }}
+                {{ props.row.code }}
               </q-td>
               <!--產品 -->
               <q-td key="game_type" :props="props">
@@ -32,7 +32,7 @@
                   color="green"
                   :false-value="0"
                   :true-value="1"
-                  @update:model-value="updateProductStatus($event, props.row.id)"
+                  @update:model-value="updateProductStatus($event, props.row.code)"
                 />
               </q-td>
               <!-- 集成開關 -->
@@ -172,7 +172,7 @@
 
   const updateProductStatus = async (value: number, product_id: number) => {
     const payload: Request.SetProductStatus = {
-      product_id,
+      product_code: product_id,
       status: value === 1 ? true : false
     }
     $q.loading.show()

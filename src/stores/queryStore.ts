@@ -345,7 +345,6 @@ export const useQueryStore = defineStore("queryStore", {
 
       const $q = useQuasar()
       try {
-        $q.loading.show()
         const { data } = await getGameNameDropdown()
         if (!data || !data.length) {
           this.gameDropdown.length = 0
@@ -366,10 +365,7 @@ export const useQueryStore = defineStore("queryStore", {
         data.map((e) => {
           this.gameIdMap[e.id] = e
         })
-        $q.loading.hide()
-      } catch (error) {
-        $q.loading.show()
-      }
+      } catch (error) {}
     }
   },
   persist: true
