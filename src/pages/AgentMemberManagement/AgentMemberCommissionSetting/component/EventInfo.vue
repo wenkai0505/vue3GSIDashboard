@@ -190,8 +190,8 @@
   })
   const language = reactive({
     list: languageList,
-    current: languageList.value[0].value,
-    apply: languageList.value[0].value
+    current: languageList.value[0].label,
+    apply: languageList.value[0].label
   })
 
   const formatDateTimeSelector = (data: Request.AddPromotionItem) => {

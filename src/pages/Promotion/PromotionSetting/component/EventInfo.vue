@@ -36,7 +36,7 @@
       <div class="row tab-container">
         <div class="col-6">
           <q-tabs v-model="language.current" class="justify-start">
-            <q-tab v-for="(lang, key) in language.list" :key="key" :name="lang.value" :label="lang.label" />
+            <q-tab v-for="(lang, key) in language.list" :key="key" :name="lang.label" :label="lang.label" />
           </q-tabs>
         </div>
 
@@ -59,6 +59,7 @@
           </div>
         </div>
       </div>
+      {{ language }}
       <q-tab-panels v-model="language.current" animated class="q-mt-md">
         <q-tab-panel v-for="item in form.info" :name="item.lang" class="q-px-none">
           <div class="row q-col-gutter-xl">
@@ -462,8 +463,8 @@
   })
   const language = reactive({
     list: languageList,
-    current: languageList.value[0].value,
-    apply: languageList.value[0].value
+    current: languageList.value[0].label,
+    apply: languageList.value[0].label
   })
 
   const applyToOtherLanguage = () => {
@@ -640,6 +641,7 @@
       }
     }
   })
+
   onMounted(async () => {
     await queryStore.getLangList()
     formatDateTimeSelector(form.value)
