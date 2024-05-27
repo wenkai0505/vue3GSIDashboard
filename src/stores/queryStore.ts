@@ -194,7 +194,7 @@ export const useQueryStore = defineStore("queryStore", {
       if (data) {
         this.langList = []
       }
-      const languages = data.language.replace(/["\[\]]/g, "").split(",")
+      const languages = JSON.parse(data.language)
 
       this.langList = languages.map((lang: string, index: number) => {
         return { label: lang, value: index }

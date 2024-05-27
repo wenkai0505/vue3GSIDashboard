@@ -235,7 +235,7 @@ export const getBetReportDetail = async (params: Request.GetBetReportList) => {
   const { genTimeFormat } = useCommon()
   const payload = {
     currency_id: params.currency,
-    product_code: params.product_id,
+    product_code: params.product_code,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
     offset: params.offset,
