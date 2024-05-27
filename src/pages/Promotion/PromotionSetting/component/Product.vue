@@ -59,6 +59,7 @@
   const productType = reactive<GameType[]>([])
   const productCode = reactive<GameType[]>([])
   const ProductCodeSearch = reactive<GameType[]>([])
+  let fliterProduct = reactive<GameType[]>([])
 
   onMounted(async () => {
     Promise.all([getProductGameType(), getProductDropdown({ only_actived: true })])
@@ -75,7 +76,19 @@
             value: item.product_code
           })
         })
-        ProductCodeSearch.push(...productCode)
+
+        const uniqueValues = new Map()
+
+        productCode.forEach((item) => {
+          if (!uniqueValues.has(item.value)) {
+            uniqueValues.set(item.value, item)
+          }
+        })
+
+        fliterProduct = Array.from(uniqueValues.values())
+
+        ProductCodeSearch.push(...fliterProduct)
+
         //編輯時判斷哪個有資料
         if (form.value && Array.isArray(form.value.game_type) && form.value.game_type.length > 0) {
           form.value.choice_game_type = 1
@@ -98,9 +111,9 @@
     ProductCodeSearch.length = 0 // Clear the array before filtering
     const keyword = search.value.trim().toLowerCase()
     if (keyword === "") {
-      ProductCodeSearch.push(...productCode)
+      ProductCodeSearch.push(...fliterProduct)
     } else {
-      ProductCodeSearch.push(...productCode.filter((item) => item.label.toLowerCase().startsWith(keyword)))
+      ProductCodeSearch.push(...fliterProduct.filter((item) => item.label.toLowerCase().startsWith(keyword)))
     }
   }
 </script>

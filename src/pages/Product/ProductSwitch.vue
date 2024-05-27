@@ -72,16 +72,10 @@
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
       allowSameSubmit: true,
-      usePagination: true
+      usePagination: true,
+      useGameCode: true,
+      useKeyword: true
     }
-    if (isAdminMode || isGeneralAgentMode) {
-      baseConfig.useGameCode = true
-    }
-    if (isAgentMode) {
-      baseConfig.useGameType = true
-      baseConfig.useGameCode = true
-    }
-    baseConfig.useKeyword = true
     return baseConfig
   })
 
