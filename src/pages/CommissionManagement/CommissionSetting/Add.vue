@@ -489,7 +489,7 @@
   })
   const language = reactive({
     list: languageList,
-    current: languageList.value[0].value
+    current: languageList.value[0]
   })
   const filteredGameType = reactive({
     list: filteredGameTypeDropdownList,
