@@ -177,12 +177,10 @@
   import { useImage } from "@/hook/useImage"
   import { useRoute, useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
-
   import * as Response from "@/api/response.type"
 
   const { moneyFormat } = useCommon()
   const { t } = useI18n()
-
   enum ChartColumn {
     Betting = t("chart_header.total_betting"),
     Winloss = t("chart_header.total_winloss"),
@@ -536,6 +534,7 @@
   )
 
   onMounted(async () => {
+    await store.getLangList()
     chart = echarts.init(chartRef.value)
 
     // call api 取得圖表資料

@@ -39,7 +39,7 @@
 </template>
 
 <script lang="ts">
-  export const allowPerPageList = [10, 20, 50]
+  export const allowPerPageList = [20, 50, 100]
 </script>
 
 <script lang="ts" setup>

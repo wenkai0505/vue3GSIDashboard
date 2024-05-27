@@ -321,6 +321,9 @@
         timeout: 1000
       })
     }
+    // 清空數據
+    dialogData.add.title = ""
+    dialogData.add.context = ""
   }
 </script>
 

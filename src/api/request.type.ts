@@ -310,7 +310,7 @@ export type GetBetReportList = BaseRequest & {
   id: number
   currency?: number
   currency_id?: number
-  product_id?: number
+  product_code?: number
   start: number
   end: number
   date: string

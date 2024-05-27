@@ -342,7 +342,7 @@
             <div class="col-3 col-sm-1">{{ $t("common.audit_ratio") }}</div>
             <div class="col">
               <div class="q-mt-xs row items-center no-wrap audit-multiple-container" style="max-width: 10rem">
-                <q-btn size="md" square flat @click="addRatio(-0.01)">-</q-btn>
+                <q-btn size="md" square flat @click="addRatio(-0.5)">-</q-btn>
                 <q-number
                   v-model="levelSettings.ratio"
                   dense
@@ -351,7 +351,7 @@
                   class="audit-multiple"
                   :disable="!allowEdit"
                 />
-                <q-btn size="md" square flat @click="addRatio(0.01)">+</q-btn>
+                <q-btn size="md" square flat @click="addRatio(0.5)">+</q-btn>
               </div>
             </div>
           </div>
