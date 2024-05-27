@@ -173,7 +173,7 @@
   import { RouteLocationRaw, useRoute, useRouter } from "vue-router"
   // import { storeToRefs } from 'pinia'; // 解構成ref
   import { useQuasar } from "quasar"
-  import { useEnv } from "src/hook/useEnv"
+  import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
   import { useUserInfo } from "src/hook/useUserInfo"
   import { useImage } from "src/hook/useImage"
   import { RouteMeta } from "src/interface/common"
@@ -247,12 +247,14 @@
       })
 
       const menuItems = computed(() => {
-        // TODO: anibet 路由控制
         return routes[0].children?.map((route: any) => {
           const hasChildren = route.children && route.children.length > 0
           const breadcrumb = route.meta.breadcrumb[route.meta.breadcrumb.length - 1]
           const label = breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name
-          const appMode = envData().VITE_APP_MODE
+          let appMode = envData().VITE_APP_MODE
+          if (isAnibetAgent.value) {
+            appMode = ENV_MODE_ENUM.ANIBET_AGENT
+          }
           return {
             label: label,
             icon: route.meta.icon || "default_icon",
@@ -292,9 +294,13 @@
 
       const childRoutes = computed(() => {
         const parentRoute = routes[0].children?.find((r) => r.path === currentParentPath.value)
-        const appMode = envData().VITE_APP_MODE
-        const filteredChildren = parentRoute?.children?.filter((child) => {
-          if (child.meta.menuShow) {
+        const filteredChildren = parentRoute?.children?.filter((child: any) => {
+          if (child.meta?.menuShow) {
+            let appMode = envData().VITE_APP_MODE
+            if (isAnibetAgent.value) {
+              appMode = ENV_MODE_ENUM.ANIBET_AGENT
+            }
+
             return child.meta.menuShow.includes(appMode)
           }
           // 如果 menuShow 不存在，也返回 false

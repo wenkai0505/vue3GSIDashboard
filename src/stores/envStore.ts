@@ -17,7 +17,10 @@ export enum ENV_MODE_ENUM {
   GENERAL_AGENT = "generalAgent",
 
   /** 代理 */
-  AGENT = "agent"
+  AGENT = "agent",
+
+  /** anibet代理 */
+  ANIBET_AGENT = "anibetAgent"
 }
 
 export const useEnvInfoStore = defineStore("envInfo", () => {
