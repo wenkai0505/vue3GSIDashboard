@@ -59,7 +59,6 @@
           </div>
         </div>
       </div>
-      {{ language }}
       <q-tab-panels v-model="language.current" animated class="q-mt-md">
         <q-tab-panel v-for="item in form.info" :name="item.lang" class="q-px-none">
           <div class="row q-col-gutter-xl">
