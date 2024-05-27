@@ -27,26 +27,7 @@ export const usePromotionStore = defineStore("promotionStore", {
         allow_same_ip: true,
         auto_payout: false,
         audit_rate: 0,
-        info: [
-          {
-            lang: LANGUAGE_TYPE.Enums.EN,
-            title: "",
-            content: "",
-            image: ""
-          },
-          {
-            lang: LANGUAGE_TYPE.Enums.TW,
-            title: "",
-            content: "",
-            image: ""
-          },
-          {
-            lang: LANGUAGE_TYPE.Enums.CN,
-            title: "",
-            content: "",
-            image: ""
-          }
-        ],
+        info: [],
         block_label_ids: [],
         member_levels: [],
         reward: [],
