@@ -246,7 +246,6 @@
     }
   }
   .threshold {
-    width: 70px;
     display: flex;
     align-items: center;
   }

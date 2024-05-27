@@ -24,7 +24,7 @@
   const emits = defineEmits(["step3Submit"])
 
   const { nextPrevStep } = useStepper()
-  const form = reactive({ product_code_list: [] })
+  const form = reactive({ product_code: [] })
   /*const productTag = computed(() => [
     { label: "WOW", value: 0 },
     { label: "PG", value: 1 },
@@ -34,8 +34,8 @@
     { label: "CQ9", value: 5 }
   ])*/
   const handelproductTag = (value: []) => {
-    form.product_code_list = value
-    console.log(form.product_code_list)
+    form.product_code = value
+    console.log(form.product_code)
   }
   function onSubmit() {
     emits("step3Submit", form)

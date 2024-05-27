@@ -1518,7 +1518,7 @@ export type agencyManagementListItem = {
   created_at: string
   user_id: number
   currency_ids: number[]
-  product_code_list: []
+  product_code: []
 }
 
 export type GetAgencyManagementList = agencyManagementListItem[]
