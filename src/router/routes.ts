@@ -760,6 +760,16 @@ export const routes: RouteRecordRaw[] = [
                   backRouteName: "AgentMemberCommissioReportList",
                   disableTabs: true
                 }
+              },
+              {
+                path: "SearchDetail/:account",
+                name: "AgentMemberCommissionReportSearchDetail",
+                component: () =>
+                  import("pages/AgentMemberManagement/AgentMemberCommissioReport/SearchDetail/Index.vue"),
+                meta: {
+                  backRouteName: "AgentMemberCommissioReportList",
+                  disableTabs: true
+                }
               }
             ]
           }

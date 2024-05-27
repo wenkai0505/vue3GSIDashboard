@@ -16,8 +16,11 @@
             <q-td key="member_account" :props="props">
               {{ props.row.commission_event_name }}
             </q-td>
-            <q-td key="member_account" :props="props">
+            <q-td key="number_of_members_lower_level" :props="props">
               {{ props.row.number_of_members_lower_level }}
+            </q-td>
+            <q-td key="currency" :props="props">
+              {{ props.row.currency }}
             </q-td>
             <q-td key="rebate_ratio" :props="props">
               {{ props.row.rebate_ratio }}
@@ -93,10 +96,24 @@
       align: "center"
     },
     {
+      name: "number_of_members_lower_level",
+      label: t("table_header.number_of_members_lower_level"),
+      field: "number_of_members_lower_level",
+      sortable: false,
+      align: "center"
+    },
+    {
       name: "rebate_ratio",
       label: t("table_header.rebate_ratio"),
       field: "rebate_ratio",
       sortable: false,
+      align: "center"
+    },
+    {
+      name: "currency",
+      label: t("table_header.currency"),
+      field: "currency",
+      sortable: true,
       align: "center"
     },
     {

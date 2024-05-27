@@ -19,6 +19,9 @@
               <q-td key="number_of_members_lower_level" :props="props">
                 {{ props.row.number_of_members_lower_level }}
               </q-td>
+              <q-td key="currency" :props="props">
+                {{ props.row.currency }}
+              </q-td>
               <q-td key="rebate_ratio" :props="props">
                 {{ props.row.rebate_ratio }}
               </q-td>
@@ -110,6 +113,13 @@
       label: t("table_header.rebate_ratio"),
       field: "rebate_ratio",
       sortable: false,
+      align: "center"
+    },
+    {
+      name: "currency",
+      label: t("table_header.currency"),
+      field: "currency",
+      sortable: true,
       align: "center"
     },
     {
