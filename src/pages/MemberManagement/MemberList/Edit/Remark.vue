@@ -244,6 +244,7 @@
   } = useDialog()
 
   function onAdd() {
+    dialogData.add.remark = ""
     openAddDialog()
   }
   async function handleAdd() {
