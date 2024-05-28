@@ -456,7 +456,8 @@ export default {
     "currency_limit_deposit_information": "币别及限额、存款资讯",
     "effective_betting": "有效投注门槛及奖金",
     "rebate_ratio": "返佣比例设定，会员平台盈利(输钱)*返佣%",
-    "single_commission_limit": "单次结算佣金上限"
+    "single_commission_limit": "单次结算佣金上限",
+    "commission_distribution_setting": "设定佣金派发"
   },
   "step_tip": {
     "input_level_info": "设定层级基本资料",
@@ -483,7 +484,11 @@ export default {
     "set_currency_deposit_information": "设定币别、存款资讯",
     "set_tags_prohibit_distribution": "设定要禁止派发的标签",
     "betting_thresholds_and_bonuses": "有效投注门槛及奖金",
-    "set_betting_thresholds_and_bonuses": "设定有效投注门槛及奖金"
+    "set_betting_thresholds_and_bonuses": "设定有效投注门槛及奖金",
+    "commission_distribution_rules_setting": "设定佣金派发规则",
+    "commission_distribution_rules_setting_1": "设定佣金派发规则1",
+    "commission_distribution_rules_setting_2": "设定佣金派发规则2",
+    "product_commission_ratio_setting": "设定所有产品佣金比例"
   },
   "step_input_tip": {
     "account": "请输入ID,小写英数4字内",
