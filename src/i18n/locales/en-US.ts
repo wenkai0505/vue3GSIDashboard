@@ -456,7 +456,8 @@ export default {
     "currency_limit_deposit_information": "Currency and limit, deposit information",
     "effective_betting": "Effective betting thresholds and bonuses",
     "rebate_ratio": "Rebate ratio setting, membership platform profit (lost money) * rebate %",
-    "single_commission_limit": "Single settlement commission limit"
+    "single_commission_limit": "Single settlement commission limit",
+    "commission_distribution_setting": "Commission Distribution Setting"
   },
   "step_tip": {
     "input_level_info": "Set basic level information",
@@ -483,7 +484,11 @@ export default {
     "set_currency_deposit_information": "Set currency and deposit information",
     "set_tags_prohibit_distribution": "Set tags to prohibit distribution",
     "betting_thresholds_and_bonuses": "Effective betting thresholds and bonuses",
-    "set_betting_thresholds_and_bonuses": "Set Effective betting thresholds and bonuses"
+    "set_betting_thresholds_and_bonuses": "Set Effective betting thresholds and bonuses",
+    "commission_distribution_rules_setting": "Commission DIstribution Rules Setting",
+    "commission_distribution_rules_setting_1": "Commission DIstribution Rules Setting 1",
+    "commission_distribution_rules_setting_2": "Commission DIstribution Rules Setting 2",
+    "product_commission_ratio_setting": "Product Commission Ratio Setting"
   },
   "step_input_tip": {
     "account": "Please enter your ID, within 4 characters in lowercase letters",
@@ -1184,6 +1189,7 @@ export default {
     "automatically_receive": "Automatically receive",
     "rebate_ratio": "Rebate ratio setting, membership platform profit (lost money) * rebate %",
     "single_commission_limit": "Single settlement commission limit",
+    "add_document_tip": "File size within 100MB",
     "gift_money": "gift money"
   },
   "block_dispatch_tag": {

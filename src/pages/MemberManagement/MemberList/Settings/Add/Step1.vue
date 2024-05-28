@@ -205,8 +205,8 @@
   const { t } = useI18n()
   const store = useQueryStore()
   interface IDropdownItem<T> {
-    label: number
-    value: T
+    label: string
+    value: string | number
   }
   let dropdownData = reactive({
     memberLevelList: [] as IDropdownItem<number>[]
@@ -217,7 +217,7 @@
     account: "",
     password: "",
     ref_id: 0,
-    member_level: 1,
+    member_level: 0,
     enabled: true,
     block: false,
     fullname: "",
@@ -231,17 +231,20 @@
     country: countryCode.value[0]
   })
 
-  onMounted(() => {
-    store.getMemberLevel()
+  onMounted(async () => {
+    await store.getMemberLevel()
     store.memberLevel.forEach((level) => {
       dropdownData.memberLevelList.push({
-        label: level,
-        value: level
+        label: level.label,
+        value: level.value
       })
     })
+
     //搜尋會員
     getMember("")
     Object.assign(form, formData)
+
+    form.member_level = dropdownData.memberLevelList[0].value
   })
 
   //8~20个字符，開頭不是 0，且不包含特殊字符

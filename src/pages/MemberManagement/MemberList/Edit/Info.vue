@@ -16,13 +16,15 @@
               :label="$t('table_header.password')"
             />
           </div>
-          <div class="col-3">
-            <q-input
+          <div class="col-3" v-if="!spinShow">
+            <q-select
               v-model="formData.member_level"
               outlined
-              stack-label
+              :options="dropdownData.memberLevelList"
+              map-options
+              emit-value
               readonly
-              :loading="spinShow"
+              stack-label
               :label="$t('table_header.member_level')"
             />
           </div>
@@ -354,6 +356,7 @@
   import type { GetMemberInformation } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import memberTagOption from "@/components/forms/memberTagOption.vue"
+  import { useQueryStore } from "@/stores/queryStore"
 
   import { format } from "date-fns"
 
@@ -366,6 +369,8 @@
   const { t } = useI18n()
   const { genTimeFormat, moneyFormat } = useCommon()
   const labelLoaded = ref(false)
+  const store = useQueryStore()
+
   const form = reactive<GetMemberInformation>([
     {
       id: 0,
@@ -403,13 +408,27 @@
   function goBack() {
     router.back()
   }
-
+  interface IDropdownItem<T> {
+    label: string
+    value: string | number
+  }
+  let dropdownData = reactive({
+    memberLevelList: [] as IDropdownItem<number>[]
+  })
   const { search, spinShow, isSuccess, tableData } = useSearch(getMemberDetail)
   const [formData] = form
 
-  onMounted(() => {
+  onMounted(async () => {
     //搜尋會員
     getMember("")
+
+    await store.getMemberLevel()
+    store.memberLevel.forEach((level) => {
+      dropdownData.memberLevelList.push({
+        label: level.label,
+        value: level.value
+      })
+    })
 
     const id = route.params.id as string
 
@@ -426,6 +445,8 @@
         formData.last_login_time = format(new Date(data.last_login.Time), "yyyy-MM-dd HH:mm:ss")
         formData.registration_time = format(new Date(data.created_at), "yyyy-MM-dd HH:mm:ss")
         formData.member_level = data.member_level
+        console.log(formData.member_level)
+
         formData.enabled = data.enabled
         formData.is_ban = data.block
         formData.real_name = data.real_name
@@ -444,6 +465,7 @@
         formData.referral_code = data.referral_code
         //formData.agent_id = data.agent_id
         formData.label = data.labels !== null ? data.labels : []
+
         data.wallets.forEach((wallet: { currency: string; balance: number }) => {
           if (+wallet.balance > 0) {
             balanceTableColumn.value?.push({

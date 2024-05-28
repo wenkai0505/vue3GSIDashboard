@@ -67,14 +67,14 @@
               <div class="imgUpload">
                 <PreviewImage
                   :parent-image="form.file"
-                  :default-image="promotionEventBanner()"
-                  :aspect-ratio="'236/132'"
+                  :default-image="addPaymentLogoDefault()"
+                  :aspect-ratio="'341/112'"
                   @update:modelValue="updateImgUrl"
                   imageToBase64
-                  :maxFileSize="204800"
+                  :maxFileSize="104857600"
                 />
                 <div class="q-flex justify-center">
-                  <span class="q-mr-md align-self-center"> {{ $t("edit_form.add_payment_logo_tip") }}</span>
+                  <span class="q-mr-md align-self-center"> *{{ $t("edit_form.add_document_tip") }}</span>
                   <q-btn
                     icon-right="delete"
                     outline
@@ -195,7 +195,7 @@
     form.desc = value
   }
   // 上傳圖片
-  const { promotionEventBanner } = useImage()
+  const { addPaymentLogoDefault } = useImage()
   const updateImgUrl = (value: string) => {
     form.file = value
   }
