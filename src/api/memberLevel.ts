@@ -31,3 +31,9 @@ export const deleteMemberLevelSettings = async (levelID: number) => {
     name: "deleteMemberLevelSettings"
   })
 }
+
+export const getMemberLevelList = async () => {
+  return get<Response.GetMemberLevelList>("levels/dropdown", null, {
+    name: "getMemberLevelList"
+  })
+}

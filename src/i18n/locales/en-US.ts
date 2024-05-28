@@ -1189,6 +1189,7 @@ export default {
     "automatically_receive": "Automatically receive",
     "rebate_ratio": "Rebate ratio setting, membership platform profit (lost money) * rebate %",
     "single_commission_limit": "Single settlement commission limit",
+    "add_document_tip": "File size within 100MB",
     "gift_money": "gift money"
   },
   "block_dispatch_tag": {

@@ -1191,6 +1191,7 @@ export default {
     "automatically_receive": "自动领取",
     "rebate_ratio": "返佣比例设定，会员平台盈利(输钱)*返佣%",
     "single_commission_limit": "单次结算佣金上限",
+    "add_document_tip": "文件大小在100MB以内",
     "gift_money": "礼金"
   },
   "block_dispatch_tag": {

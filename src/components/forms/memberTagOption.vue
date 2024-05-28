@@ -41,7 +41,7 @@
 <script lang="ts" setup>
   import { watch, ref, toRefs, defineEmits, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
-  import { getMemberTagList } from "@/api/member"
+  import { getMemberTagOptionList } from "@/api/member"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
 
   const props = defineProps({
@@ -86,17 +86,11 @@
 
   //會員標籤
   const getTagList = async () => {
-    const sendData = {
-      enableStatus: true,
-      offset: 0,
-      size: 100
-    }
-    const { data } = await getMemberTagList(sendData)
+    const { data } = await getMemberTagOptionList()
     if (!data || !Object.keys(data).length) {
       return
     }
-
-    data.list.forEach((tagItem) => {
+    data.forEach((tagItem: { type: number; name: string; id: number }) => {
       switch (tagItem.type) {
         case 1:
           depositTags.value.push({ label: tagItem.name, value: tagItem.id })

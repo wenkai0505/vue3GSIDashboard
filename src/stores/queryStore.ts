@@ -5,7 +5,7 @@ import type * as Response from "@/api/response.type"
 import { getProductDropdown, getProductGameType } from "@/api/product"
 import { getGameNameDropdown } from "@/api/game"
 import { getCurrencyList, getlanguageList } from "@/api/common"
-import { getMemberLevelSettings } from "@/api/memberLevel"
+import { getMemberLevelList } from "@/api/memberLevel"
 import { useLanguageStore } from "@/stores/languageStore"
 /**
  * 暫時用來產假 enum 資料
@@ -99,16 +99,18 @@ export const useQueryStore = defineStore("queryStore", {
         this.memberTagType.push(i as Constants.MEMBER_TAG_TYPE.Enums)
       })
     },
+
     async getMemberLevel() {
-      if (this.memberLevel.length) {
-        return
-      }
-      const { data } = await getMemberLevelSettings()
+      const { data } = await getMemberLevelList()
+
       if (!data || Object.keys(data).length === 0) {
         this.memberLevel.length = 0
         return
       }
 
+      if (data) {
+        this.memberLevel = []
+      }
       this.memberLevel = data.map((e) => {
         const label = this.getDynamicLangValue(e.lang)
         const value = e.id
@@ -118,6 +120,7 @@ export const useQueryStore = defineStore("queryStore", {
         }
       })
     },
+
     getDynamicLangValue(data: Response.MemberLevelLangTitle): string {
       if (!data) return ""
       const languageStore = useLanguageStore()

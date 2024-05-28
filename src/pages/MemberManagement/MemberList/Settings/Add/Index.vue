@@ -59,7 +59,7 @@
     block: false,
     fullname: "",
     nickname: "",
-    dob: "",
+    //dob: "",
     gender: 0,
     phone: "",
     email: "",

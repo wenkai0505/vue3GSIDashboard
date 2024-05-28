@@ -428,6 +428,7 @@ export const getMemberTags = (params: Request.GetMemberTagList) => {
   })
 }
 export const getMemberTagList = (params: Request.GetMemberTagList) => {
+  console.log(params)
   const payload = {
     type: params.memberTagType,
     enabled: params.enable,
@@ -484,6 +485,17 @@ export const getMemberTagDetail = (params: Request.GetMemberTagList) => {
     }
   )
 }
+//下拉用
+export const getMemberTagOptionList = () => {
+  return get<Response.MemberTagItem>(
+    "/label/dropdown",
+    {},
+    {
+      name: "getMemberTagOptionList"
+    }
+  )
+}
+
 //會員標籤 end
 export const getMemberLevel = async (params: Request.GetMemberDetail) => {
   const { id } = params
