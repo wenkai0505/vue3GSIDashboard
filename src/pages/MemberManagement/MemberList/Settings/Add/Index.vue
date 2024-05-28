@@ -59,7 +59,7 @@
     block: false,
     fullname: "",
     nickname: "",
-    dob: "",
+    //dob: "",
     gender: 0,
     phone: "",
     email: "",
@@ -74,7 +74,6 @@
   }
   const step2Submit = async (data: number[]) => {
     formData.label = data
-
     const res = await addMemberAccount(formData)
     if (res.code === 0) {
       $q.notify({

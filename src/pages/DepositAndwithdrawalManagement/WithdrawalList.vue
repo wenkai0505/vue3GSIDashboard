@@ -367,7 +367,11 @@
 
   const { genTimeFormat, moneyFormat, copyToClipboard } = useCommon()
 
+  let catchQueryForm: GetDepositAndWithdrawalList
+
   async function onSubmit(queryForm: GetDepositAndWithdrawalList) {
+    catchQueryForm = queryForm
+
     await search(queryForm)
   }
   //標籤 後端尚未提供
@@ -795,6 +799,7 @@
         position: "top",
         timeout: 300
       })
+      onSubmit(catchQueryForm)
     } else {
       $q.notify({
         type: "negative",
@@ -816,6 +821,7 @@
         position: "top",
         timeout: 300
       })
+      onSubmit(catchQueryForm)
     } else {
       $q.notify({
         type: "negative",
