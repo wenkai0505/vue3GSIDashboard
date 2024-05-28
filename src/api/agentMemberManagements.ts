@@ -281,13 +281,16 @@ export const getAgentRelationshipSettingDetail = async (params: Request.GetAgent
 
 // 會員代理明細列表
 export const GetAgentMemberCommissionDetailList = async (params: Request.GetAgentMemberCommissionDetailDetail) => {
-  return get<Response.AgentMemberCommissionDetail>(
-    "/commission/statements",
-    {},
-    {
-      name: "GetAgentMemberCommissionDetailList"
-    }
-  )
+  const payload = {
+    name: params.commissionName,
+    start_date: params.start,
+    end_date: params.end,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.AgentMemberCommissionDetail>("/commission/statements", payload, {
+    name: "GetAgentMemberCommissionDetailList"
+  })
 }
 
 // 會員代理佣金明細帳號查詢
@@ -295,7 +298,11 @@ export const GetAgentMemberCommissionSearchDetailList = async (
   params: Request.GetAgentMemberCommissionDetailDetail
 ) => {
   let payload = {
-    account: params.memberAccount
+    account: params.memberAccount,
+    start_date: params.start,
+    end_date: params.end,
+    offset: params.offset,
+    size: params.size
   }
   return get<Response.AgentMemberCommissionDetail>(`/commission/statements/${payload.account}`, payload, {
     name: "GetAgentMemberCommissionDetailList"
@@ -326,26 +333,17 @@ export const GetAgentMemberCommissionDetailNestedDetail = async (
   )
 }
 
+// 會員代理報表列表
 export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMemberCommissionReport) => {
-  let fakeList = fakeData.AgentMemberCommissionReport
-
-  const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReport> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [],
-    total: {
-      total_MYR: 16666,
-      total_USD: 16666,
-      total_THB: 16666,
-      total_BRL: 16666,
-      total_VND: 16666,
-      total_RMB: 16666,
-      total_JPN: 16666,
-      total_PHP: 16666
-    }
+  const payload = {
+    name: params.commissionName,
+    currency_id: params.currency,
+    start_date: params.start,
+    end_date: params.end,
+    offset: params.offset,
+    size: params.size
   }
-
-  fakeRes.data = fakeList
-
-  return await fakeRes
+  return get<Response.GetAgentMemberCommissionReport>("/commissions/report/list", payload, {
+    name: "GetAgentMemberCommissionReport"
+  })
 }
