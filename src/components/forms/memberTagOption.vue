@@ -111,8 +111,11 @@
           break
       }
     })
+
     parentValue.value.forEach((labelValue: any) => {
-      const matchedTag = data.list.find((tagItem) => tagItem.id === (labelValue as number))
+      const matchedTag = data.find(
+        (tagItem: { type: number; name: string; id: number }) => tagItem.id === (labelValue as number)
+      )
       if (matchedTag) {
         switch (matchedTag.type) {
           case 1:

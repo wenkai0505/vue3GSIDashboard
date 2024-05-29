@@ -468,10 +468,13 @@
 
   const applyToOtherLanguage = () => {
     const fromLanguage = language.current
-    const toLanguage = language.apply
+    const applyValue = Number(language.apply)
+    const toLanguage = languageList.value[applyValue].label
+
     if (fromLanguage !== toLanguage) {
       const fromIndex = form.value.info?.findIndex((e) => e.lang === fromLanguage) as number
       const toIndex = form.value.info?.findIndex((e) => e.lang === toLanguage) as number
+
       if (form.value.info) {
         form.value.info[toIndex].title = form.value.info[fromIndex].title
         form.value.info[toIndex].content = form.value.info[fromIndex].content

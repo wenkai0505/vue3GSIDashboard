@@ -16,15 +16,14 @@
               :label="$t('table_header.password')"
             />
           </div>
-          <div class="col-3" v-if="!spinShow">
+          <div class="col-3">
             <q-select
               v-model="formData.member_level"
               outlined
               :options="dropdownData.memberLevelList"
+              disable
               map-options
               emit-value
-              readonly
-              stack-label
               :label="$t('table_header.member_level')"
             />
           </div>
@@ -275,10 +274,10 @@
               {{ props.row.last_ip }}
             </q-td>
             <q-td key="last_deposit_time" :props="props">
-              {{ (props.row.last_deposit_time, "yyyy-MM-dd HH:mm") }}
+              {{ props.row.last_deposit_time }}
             </q-td>
             <q-td key="last_withdrawal_time" :props="props">
-              {{ (props.row.last_withdrawal_time, "yyyy-MM-dd HH:mm") }}
+              {{ props.row.last_withdrawal_time }}
             </q-td>
             <q-td key="referral_code" :props="props">
               {{ props.row.referral_code }}
@@ -303,29 +302,8 @@
       >
         <template #body="props">
           <q-tr>
-            <q-td key="PHP" :props="props">
-              {{ props.row.PHP }}
-            </q-td>
-            <q-td key="KVND" :props="props">
-              {{ props.row.KVND }}
-            </q-td>
-            <q-td key="SGD" :props="props">
-              {{ props.row.SGD }}
-            </q-td>
-            <q-td key="MYR" :props="props">
-              {{ props.row.MYR }}
-            </q-td>
-            <q-td key="RMB" :props="props">
-              {{ props.row.RMB }}
-            </q-td>
-            <q-td key="THB" :props="props">
-              {{ props.row.THB }}
-            </q-td>
-            <q-td key="USDT" :props="props">
-              {{ props.row.USDT }}
-            </q-td>
-            <q-td key="IDR" :props="props">
-              {{ props.row.IDR }}
+            <q-td v-for="(item, index) in currency" :key="index" style="text-align: center">
+              {{ item[Object.keys(item)[0]] }}
             </q-td>
           </q-tr>
         </template>
@@ -370,7 +348,13 @@
   const { genTimeFormat, moneyFormat } = useCommon()
   const labelLoaded = ref(false)
   const store = useQueryStore()
-
+  interface IDropdownItem<T> {
+    label: string
+    value: string | number
+  }
+  let dropdownData = reactive({
+    memberLevelList: [] as IDropdownItem<number>[]
+  })
   const form = reactive<GetMemberInformation>([
     {
       id: 0,
@@ -408,20 +392,11 @@
   function goBack() {
     router.back()
   }
-  interface IDropdownItem<T> {
-    label: string
-    value: string | number
-  }
-  let dropdownData = reactive({
-    memberLevelList: [] as IDropdownItem<number>[]
-  })
+
   const { search, spinShow, isSuccess, tableData } = useSearch(getMemberDetail)
   const [formData] = form
 
   onMounted(async () => {
-    //搜尋會員
-    getMember("")
-
     await store.getMemberLevel()
     store.memberLevel.forEach((level) => {
       dropdownData.memberLevelList.push({
@@ -429,6 +404,8 @@
         value: level.value
       })
     })
+    //搜尋會員
+    getMember("")
 
     const id = route.params.id as string
 
@@ -440,18 +417,18 @@
         }
         let data = tableData.value
         formData.account = data.account
-        formData.password = data.password
         formData.ref_id = data.ref_id
-        formData.last_login_time = format(new Date(data.last_login.Time), "yyyy-MM-dd HH:mm:ss")
-        formData.registration_time = format(new Date(data.created_at), "yyyy-MM-dd HH:mm:ss")
         formData.member_level = data.member_level
-        console.log(formData.member_level)
+
+        formData.last_login_time = data.last_login ? format(new Date(data.last_login), "yyyy-MM-dd HH:mm:ss") : ""
+        formData.registration_time = data.created_at ? format(new Date(data.created_at), "yyyy-MM-dd HH:mm:ss") : ""
 
         formData.enabled = data.enabled
         formData.is_ban = data.block
         formData.real_name = data.real_name
         formData.nick_name = data.nickname
-        formData.birthDay = format(new Date(data.date_of_birth), "yyyy-MM-dd")
+        // formData.dob = data.dob ? format(new Date(data.birthDay), "yyyy-MM-dd") : ""
+
         formData.gender = data.gender
         formData.phone = data.phone
         formData.email = data.email
@@ -460,14 +437,19 @@
         formData.country = data.country
         formData.way_to_register = data.way_to_register
         formData.last_ip = data.last_ip.String
-        formData.last_deposit_time = data.last_deposit_at == null ? data.last_deposit_at : ""
-        formData.last_withdrawal_time = data.last_withdrawal_at == null ? data.last_withdrawal_at : ""
-        formData.referral_code = data.referral_code
-        //formData.agent_id = data.agent_id
-        formData.label = data.labels !== null ? data.labels : []
 
+        formData.last_deposit_time = data.last_deposit_at
+          ? format(new Date(data.last_deposit_at), "yyyy-MM-dd HH:mm:ss")
+          : ""
+        formData.last_withdrawal_time = data.last_withdrawal_at
+          ? format(new Date(data.last_withdrawal_at), "yyyy-MM-dd HH:mm:ss")
+          : ""
+        //formData.referral_code = data.referral_code
+        //formData.agent_id = data.agent_id
+
+        formData.label = data.labels ? data.labels : []
         data.wallets.forEach((wallet: { currency: string; balance: number }) => {
-          if (+wallet.balance > 0) {
+          if (wallet.balance > 0) {
             balanceTableColumn.value?.push({
               name: wallet.currency,
               label: wallet.currency,
@@ -652,7 +634,7 @@
       block: formData.is_ban,
       fullname: formData.real_name,
       nickname: formData.nick_name,
-      dob: format(formData.birthDay || new Date(), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+      // dob: formData.dob ? format(new Date(formData.dob), "yyyy-MM-dd'T'HH:mm:ss'Z'") : "",
       gender: (formData.gender as unknown as { label: string; value: number }).value,
       phone: formData.phone,
       email: formData.email,
