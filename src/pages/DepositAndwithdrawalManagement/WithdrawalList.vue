@@ -336,7 +336,9 @@
     getWithdrawDetail,
     getRemarkList,
     withdrawConfirm,
-    withdrawReject
+    withdrawReject,
+    getCheckTag,
+    updateCheckTag
   } from "@/api/depositAndwithdrawal"
 
   import { getMemberDetail, getMemberTagList } from "@/api/member"
@@ -366,7 +368,6 @@
   let { search, tableData, totalSize } = useSearch(getWithdrawsList)
 
   const { genTimeFormat, moneyFormat, copyToClipboard } = useCommon()
-
   let catchQueryForm: GetDepositAndWithdrawalList
 
   async function onSubmit(queryForm: GetDepositAndWithdrawalList) {
@@ -375,13 +376,15 @@
     await search(queryForm)
   }
   //標籤 後端尚未提供
-  const tagLabel = ref([])
+  let tagLabel: Tag[] = reactive([])
+  let checkLabel: Tag[] = reactive([])
   onMounted(() => {
     //取得幣別
     //getCurrency()
     //取得所有標籤
     getMemberTag()
-
+    //取得彈窗標籤設定
+    //getDialogTag()
     //取得remark
     getRemarkTemplate()
   })
@@ -579,19 +582,30 @@
     openDialog: openEditDialog,
     loading: editLoading,
     openLoading: openEditLoading,
-    closeLoading: closeEditLoading
+    closeLoading: closeEditLoading,
+    closeDialog: closeEditDialog
   } = useDialog()
 
-  function handleEdit() {
+  async function handleEdit() {
     openEditLoading()
-
-    // call api
-    $q.notify({
-      type: "positive",
-      message: t("message.edit_success"),
-      position: "top",
-      timeout: 300
-    })
+    const res = await updateCheckTag({ labels: tagLabel })
+    if (res.code === 0) {
+      checkLabel = tagLabel
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeEditDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
 
     closeEditLoading()
   }
@@ -688,6 +702,7 @@
   }
 
   let memberFilterTag: Tag[]
+  let memberTagIds: number[] // 修改類型為 number[]
   const getMemberInfo = async (id: number) => {
     const sendData = {
       id: id
@@ -700,7 +715,7 @@
     //dialogMemberData[0].member_level = memberData.member_level
     dialogMemberData[0].enable = memberData.enable
 
-    const memberTagIds = memberData.labels ? (memberData.labels as number[]) : []
+    memberTagIds = memberData.labels ? (memberData.labels as number[]) : []
 
     //會員標籤
     memberFilterTag = memberTag.filter((tag) => memberTagIds.includes(tag.id))
@@ -753,41 +768,42 @@
       value: 0
     }
   ])
-  const templateData = ref([] as { id: number; title: string; desc: string }[])
+  const templateData = ref([] as { id: number; title: string; context: string }[])
   //remark樣板
   const getRemarkTemplate = async () => {
     //正式
-    //const { data } = await getRemarkList()
-    const data = [
-      {
-        id: 2,
-        title: "Example Payment",
-        desc: "Example Payment"
-      }
-    ]
-    for (const item of data) {
+    const { data } = await getRemarkList()
+
+    for (const item of data.list) {
       const newItem = {
         label: item.title,
         value: item.id
       }
       templateOption.value.push(newItem)
     }
-    templateData.value = data
+    templateData.value = [...data.list]
   }
 
   const changeTemplate = () => {
     for (const item of templateData.value) {
       if (item.id === dialogData.detail.remark_template) {
-        dialogData.detail.remark = item.desc
+        dialogData.detail.remark = item.context
         break
       }
     }
   }
 
   const handelBlockTags = (value: []) => {
-    //formData.label = value
+    tagLabel = value
   }
   const onConfirm = async (row: DepositAndWithdrawalItem) => {
+    //取得該會員的標籤
+    /*await getMemberInfo(row.member_id)
+    //核對是否有彈窗設定的標籤 有的話要跳出警告
+    const memberTags = checkLabel.filter((tag) => memberTagIds.includes(tag.id))
+    if (memberTags.length > 0) {
+    }*/
+
     let sendData = {
       id: row.id
     }
@@ -834,6 +850,22 @@
 
   function onExport() {
     console.log("onExport")
+  }
+
+  //取得目前有勾選哪些tag
+  const getDialogTag = async () => {
+    const res = await getCheckTag({})
+    if (res.code === 0) {
+      tagLabel = res.data.labels !== null ? res.data.labels : []
+      checkLabel = res.data.labels !== null ? res.data.labels : []
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
   }
 </script>
 

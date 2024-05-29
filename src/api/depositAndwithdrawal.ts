@@ -106,8 +106,10 @@ export const withdrawReject = (params: Request.GetDepositAndWithdrawalDetail) =>
     name: "withdrawReject"
   })
 
+type Remark = { id: number; title: string; context: string }
+type RemarkListResponse = { list: Remark[] }
 export const getRemarkList = () => {
-  return get<Response.GetDepositAndWithdrawalList>(
+  return get<RemarkListResponse>(
     "/remark/list",
     {},
     {
@@ -115,3 +117,21 @@ export const getRemarkList = () => {
     }
   )
 }
+
+//取得目前勾選的標籤
+interface Tag {
+  id: number
+}
+export const getCheckTag = (params: Request.GetDepositAndWithdrawalDetail) =>
+  get<Response.GetMemberTagList & { labels: Tag[] }>(
+    `/withdraw_entry/labels/${params.id}`,
+    {},
+    {
+      name: "getCheckTag"
+    }
+  )
+//更新勾選標籤
+export const updateCheckTag = (params: { labels: Tag[] }) =>
+  put<Response.GetMemberTagList>(`/deposit_entry/labels`, params, {
+    name: "updateCheckTag"
+  })

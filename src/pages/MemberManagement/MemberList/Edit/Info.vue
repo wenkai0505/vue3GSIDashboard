@@ -374,7 +374,7 @@
       referral_code: "",
       real_name: "",
       nick_name: "",
-      birthDay: undefined,
+      birthDay: "",
       gender: GENDER.Enums.Unknow,
       phone: "",
       email: "",
@@ -427,7 +427,7 @@
         formData.is_ban = data.block
         formData.real_name = data.real_name
         formData.nick_name = data.nickname
-        // formData.dob = data.dob ? format(new Date(data.birthDay), "yyyy-MM-dd") : ""
+        // formData.birthDay = data.date_of_birth ? format(new Date(data.date_of_birth), "yyyy-MM-dd") : ""
 
         formData.gender = data.gender
         formData.phone = data.phone
@@ -634,7 +634,7 @@
       block: formData.is_ban,
       fullname: formData.real_name,
       nickname: formData.nick_name,
-      // dob: formData.dob ? format(new Date(formData.dob), "yyyy-MM-dd'T'HH:mm:ss'Z'") : "",
+      //dob: formData.birthDay,
       gender: (formData.gender as unknown as { label: string; value: number }).value,
       phone: formData.phone,
       email: formData.email,
@@ -645,7 +645,10 @@
       label: formData.label,
       country: formData.country
     }
-
+    //如果生日是空的就不要傳給後端
+    /*if (sendData.dob === "") {
+      delete sendData.dob
+    }*/
     const res = await updateMemberInfo(sendData)
     if (res.code === 0) {
       $q.notify({

@@ -99,7 +99,6 @@
             stack-label
             :label="$t('table_header.birthday')"
             :placeholder="$t('common.please_enter_content')"
-            disable
           >
             <template #prepend>
               <q-icon name="event" class="cursor-pointer">
@@ -270,7 +269,7 @@
     }
 
     if (form.dob !== "" && form.dob !== undefined) {
-      form.dob = format(new Date(form.dob), "yyyy-MM-dd'T'00:00:00'Z'")
+      form.dob = format(new Date(form.dob), "yyyy-MM-dd'")
     }
 
     // form.gender = (form.gender as unknown as { label: string; value: number }).value
