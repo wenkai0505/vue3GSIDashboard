@@ -99,7 +99,6 @@
             stack-label
             :label="$t('table_header.birthday')"
             :placeholder="$t('common.please_enter_content')"
-            disable
           >
             <template #prepend>
               <q-icon name="event" class="cursor-pointer">
@@ -222,7 +221,7 @@
     block: false,
     fullname: "",
     nickname: "",
-    //dob: "",
+    dob: "",
     gender: 0,
     phone: "",
     email: "",
@@ -269,11 +268,9 @@
       form.ref_id = (form.ref_id as unknown as { label: string; value: number }).value
     }
 
-    // if (form.dob !== "" && form.dob !== undefined) {
-    //   form.dob = format(new Date(form.dob), "yyyy-MM-dd'T'HH:mm:ss'Z'")
-    // } else {
-    //   form.dob = format(new Date(), "yyyy-MM-dd'T'HH:mm:ss'Z'")
-    // }
+    if (form.dob !== "" && form.dob !== undefined) {
+      form.dob = format(new Date(form.dob), "yyyy-MM-dd'")
+    }
 
     // form.gender = (form.gender as unknown as { label: string; value: number }).value
 
