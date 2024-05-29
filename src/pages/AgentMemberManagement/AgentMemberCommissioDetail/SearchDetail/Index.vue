@@ -71,8 +71,15 @@
 
   let { search, tableData } = useSearch(GetAgentMemberCommissionSearchDetailList)
   onMounted(() => {
+    const { account } = route.params
+    const { start, end } = route.query
+    let payload = {
+      account,
+      start,
+      end
+    }
     store.getCurrencyList()
-    Promise.all([search()])
+    Promise.all([search(payload)])
   })
 </script>
 

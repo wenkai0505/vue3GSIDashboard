@@ -22,11 +22,11 @@
               <q-td key="limit" :props="props">
                 {{ props.row.limit }}
               </q-td>
-              <q-td key="currency_id" :props="props">
-                {{ props.row.currency_id }}
+              <q-td key="currency" :props="props">
+                {{ props.row.currency }}
               </q-td>
               <q-td key="next_level_total_bet" :props="props">
-                {{ props.row.bet_amount_lower_level }}
+                {{ props.row.next_level_total_bet }}
               </q-td>
               <q-td key="next_level_total_valid_bet" :props="props">
                 {{ props.row.next_level_total_valid_bet }}
@@ -67,8 +67,8 @@
 <script lang="ts" setup>
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps, useQuasar } from "quasar"
-  import { useRouter } from "vue-router"
+  import { CustomQTableProps, useQuasar } from "quasar"
+  import { useRoute, useRouter } from "vue-router"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { GetAgentMemberCommissionReport } from "@/api/agentMemberManagements"
@@ -76,6 +76,7 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
 
   const { t } = useI18n()
+  const route = useRoute()
   const router = useRouter()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -90,10 +91,25 @@
   let { search, tableData, totalSize, tableTotal } = useSearch(GetAgentMemberCommissionReport)
 
   async function onSubmit(queryForm: Request.GetAgentMemberCommissionReport) {
-    await search(queryForm)
+    const { start, end } = route.query
+    if (queryForm.memberAccount) {
+      router.push({
+        name: "AgentMemberCommissionReportSearchDetail",
+        params: {
+          account: queryForm.memberAccount,
+          currency_id: queryForm.currency
+        },
+        query: {
+          start,
+          end
+        }
+      })
+    } else {
+      await search(queryForm)
+    }
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "commission_name",
       label: t("table_header.commission_event_name"),
@@ -174,9 +190,11 @@
   ])
   function onAction(row: Request.GetAgentMemberCommissionReport) {
     router.push({
-      name: "AgentMemberCommissioReportList",
+      name: "AgentMemberCommissioReportDetail",
       params: {
-        id: row.id
+        currency_id: row.currency_id,
+        commission_id: row.commission_id,
+        date: row.date
       }
     })
   }

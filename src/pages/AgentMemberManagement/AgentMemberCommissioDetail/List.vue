@@ -52,13 +52,14 @@
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps } from "quasar"
-  import { useRouter } from "vue-router"
+  import { useRoute, useRouter } from "vue-router"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { GetAgentMemberCommissionDetailList } from "@/api/agentMemberManagements"
   import type { GetAgentMemberCommissionDetailDetail } from "@/api/request.type"
 
   const { t } = useI18n()
+  const route = useRoute()
   const router = useRouter()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -72,11 +73,16 @@
   let { search, tableData, totalSize } = useSearch(GetAgentMemberCommissionDetailList)
 
   async function onSubmit(queryForm: GetAgentMemberCommissionDetailDetail) {
+    const { start, end } = route.query
     if (queryForm.memberAccount) {
       router.push({
         name: "AgentMemberCommissioDetailSearchDetail",
         params: {
           account: queryForm.memberAccount
+        },
+        query: {
+          start,
+          end
         }
       })
     } else {

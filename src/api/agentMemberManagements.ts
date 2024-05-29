@@ -298,14 +298,11 @@ export const GetAgentMemberCommissionSearchDetailList = async (
   params: Request.GetAgentMemberCommissionDetailDetail
 ) => {
   let payload = {
-    account: params.memberAccount,
     start_date: params.start,
-    end_date: params.end,
-    offset: params.offset,
-    size: params.size
+    end_date: params.end
   }
-  return get<Response.AgentMemberCommissionDetail>(`/commission/statements/${payload.account}`, payload, {
-    name: "GetAgentMemberCommissionDetailList"
+  return get<Response.AgentMemberCommissionDetail>(`/commission/statements/${params.account}`, payload, {
+    name: "GetAgentMemberCommissionSearchDetailList"
   })
 }
 
@@ -346,4 +343,38 @@ export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMem
   return get<Response.GetAgentMemberCommissionReport>("/commissions/report/list", payload, {
     name: "GetAgentMemberCommissionReport"
   })
+}
+
+// 會員代理報表列表帳號查詢
+export const GetAgentMemberCommissionReportSearchDetail = async (params: Request.GetAgentMemberCommissionReport) => {
+  let payload = {
+    start_date: params.start,
+    end_date: params.end,
+    currency_id: params.currency_id
+  }
+  return get<Response.GetAgentMemberCommissionReport>(`/commissions/report/list/${params.account}`, payload, {
+    name: "GetAgentMemberCommissionReportSearchDetail"
+  })
+}
+
+// 會員代理報表 0級
+export const GetAgentMemberCommissioReportDetail = async (params: Request.GetAgentMemberCommissionReport) => {
+  return get<Response.GetAgentMemberCommissionReport>(
+    `/commissions/report/list/${params.commission_id}/root/${params.currency_id}/${params.date}`,
+    {},
+    {
+      name: "GetAgentMemberCommissioReportDetail"
+    }
+  )
+}
+
+// 會員代理報表 N級
+export const GetAgentMemberCommissionReportNestedDetail = async (params: Request.GetAgentMemberCommissionReport) => {
+  return get<Response.GetAgentMemberCommissionReport>(
+    `/commissions/report/list/${params.commission_id}/${params.grand_parent_account}/${params.currency_id}/${params.date}`,
+    {},
+    {
+      name: "GetAgentMemberCommissionReportNestedDetail"
+    }
+  )
 }

@@ -1650,6 +1650,9 @@ export type AgentMemberCommissionDetail = AgentMemberCommissionDetailItem[]
 
 export type AgentMemberCommissionReportItem = {
   date: string
+  parent_account: string
+  path: string
+  commission_id: number
   commission_name: string
   next_level_member_count: number
   limit: number
