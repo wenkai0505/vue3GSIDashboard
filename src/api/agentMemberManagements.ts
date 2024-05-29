@@ -281,13 +281,16 @@ export const getAgentRelationshipSettingDetail = async (params: Request.GetAgent
 
 // 會員代理明細列表
 export const GetAgentMemberCommissionDetailList = async (params: Request.GetAgentMemberCommissionDetailDetail) => {
-  return get<Response.AgentMemberCommissionDetail>(
-    "/commission/statements",
-    {},
-    {
-      name: "GetAgentMemberCommissionDetailList"
-    }
-  )
+  const payload = {
+    name: params.commissionName,
+    start_date: params.start,
+    end_date: params.end,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.AgentMemberCommissionDetail>("/commission/statements", payload, {
+    name: "GetAgentMemberCommissionDetailList"
+  })
 }
 
 // 會員代理佣金明細帳號查詢
@@ -295,10 +298,11 @@ export const GetAgentMemberCommissionSearchDetailList = async (
   params: Request.GetAgentMemberCommissionDetailDetail
 ) => {
   let payload = {
-    account: params.memberAccount
+    start_date: params.start,
+    end_date: params.end
   }
-  return get<Response.AgentMemberCommissionDetail>(`/commission/statements/${payload.account}`, payload, {
-    name: "GetAgentMemberCommissionDetailList"
+  return get<Response.AgentMemberCommissionDetail>(`/commission/statements/${params.account}`, payload, {
+    name: "GetAgentMemberCommissionSearchDetailList"
   })
 }
 
@@ -326,26 +330,51 @@ export const GetAgentMemberCommissionDetailNestedDetail = async (
   )
 }
 
+// 會員代理報表列表
 export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMemberCommissionReport) => {
-  let fakeList = fakeData.AgentMemberCommissionReport
-
-  const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReport> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [],
-    total: {
-      total_MYR: 16666,
-      total_USD: 16666,
-      total_THB: 16666,
-      total_BRL: 16666,
-      total_VND: 16666,
-      total_RMB: 16666,
-      total_JPN: 16666,
-      total_PHP: 16666
-    }
+  const payload = {
+    name: params.commissionName,
+    currency_id: params.currency,
+    start_date: params.start,
+    end_date: params.end,
+    offset: params.offset,
+    size: params.size
   }
+  return get<Response.GetAgentMemberCommissionReport>("/commissions/report/list", payload, {
+    name: "GetAgentMemberCommissionReport"
+  })
+}
 
-  fakeRes.data = fakeList
+// 會員代理報表列表帳號查詢
+export const GetAgentMemberCommissionReportSearchDetail = async (params: Request.GetAgentMemberCommissionReport) => {
+  let payload = {
+    start_date: params.start,
+    end_date: params.end,
+    currency_id: params.currency_id
+  }
+  return get<Response.GetAgentMemberCommissionReport>(`/commissions/report/list/${params.account}`, payload, {
+    name: "GetAgentMemberCommissionReportSearchDetail"
+  })
+}
 
-  return await fakeRes
+// 會員代理報表 0級
+export const GetAgentMemberCommissioReportDetail = async (params: Request.GetAgentMemberCommissionReport) => {
+  return get<Response.GetAgentMemberCommissionReport>(
+    `/commissions/report/list/${params.commission_id}/root/${params.currency_id}/${params.date}`,
+    {},
+    {
+      name: "GetAgentMemberCommissioReportDetail"
+    }
+  )
+}
+
+// 會員代理報表 N級
+export const GetAgentMemberCommissionReportNestedDetail = async (params: Request.GetAgentMemberCommissionReport) => {
+  return get<Response.GetAgentMemberCommissionReport>(
+    `/commissions/report/list/${params.commission_id}/${params.grand_parent_account}/${params.currency_id}/${params.date}`,
+    {},
+    {
+      name: "GetAgentMemberCommissionReportNestedDetail"
+    }
+  )
 }

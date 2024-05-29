@@ -719,7 +719,8 @@ export const routes: RouteRecordRaw[] = [
               {
                 path: "Detail/:statement_id/:account",
                 name: "AgentMemberCommissioDetailNestedDetail",
-                component: () => import("pages/AgentMemberManagement/AgentMemberCommissioDetail/Detail/Index.vue"),
+                component: () =>
+                  import("pages/AgentMemberManagement/AgentMemberCommissioDetail/Detail/NestedDetail.vue"),
                 meta: {
                   backRouteName: "AgentMemberCommissioDetailList",
                   disableTabs: true
@@ -753,9 +754,29 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               },
               {
-                path: "Detail/:id",
+                path: "Detail/:commission_id/:date/:currency_id",
                 name: "AgentMemberCommissioReportDetail",
                 component: () => import("pages/AgentMemberManagement/AgentMemberCommissioReport/Detail/Index.vue"),
+                meta: {
+                  backRouteName: "AgentMemberCommissioReportList",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "Detail/:commission_id/:date/:currency_id/:grand_parent_account",
+                name: "AgentMemberCommissioReportNestedDetailDetail",
+                component: () =>
+                  import("pages/AgentMemberManagement/AgentMemberCommissioReport/Detail/NestedDetail.vue"),
+                meta: {
+                  backRouteName: "AgentMemberCommissioReportList",
+                  disableTabs: true
+                }
+              },
+              {
+                path: "SearchDetail/:account",
+                name: "AgentMemberCommissionReportSearchDetail",
+                component: () =>
+                  import("pages/AgentMemberManagement/AgentMemberCommissioReport/SearchDetail/Index.vue"),
                 meta: {
                   backRouteName: "AgentMemberCommissioReportList",
                   disableTabs: true

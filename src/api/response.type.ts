@@ -1649,16 +1649,21 @@ export type AgentMemberCommissionDetailItem = {
 export type AgentMemberCommissionDetail = AgentMemberCommissionDetailItem[]
 
 export type AgentMemberCommissionReportItem = {
-  id: number
-  rebate_level: string
-  MYR: number
-  USD: number
-  THB: number
-  BRL: number
-  VND: number
-  RMB: number
-  JPN: number
-  PHP: number
+  date: string
+  parent_account: string
+  path: string
+  commission_id: number
+  commission_name: string
+  next_level_member_count: number
+  limit: number
+  currency_id: number
+  next_level_total_bet: number
+  next_level_total_valid_be: number
+  next_level_total_profit: number
+  total_member_count: number
+  total_bet: number
+  total_valid_bet: number
+  total_profit: number
 }
 
 export type GetAgentMemberCommissionReport = AgentMemberCommissionReportItem[]

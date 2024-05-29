@@ -989,6 +989,8 @@ export type GetAgentMemberCommissionDetailDetail = BaseRequest & {
   commission_id: number
   statement_id: number
   account: string
+  start: number
+  end: number
 }
 
 export type GetAgentRelationshipSetting = BaseRequest & {
@@ -1010,15 +1012,17 @@ export type GetAgentMemberCommissionDetail = BaseRequest & {
 
 export type GetAgentMemberCommissionReport = BaseRequest & {
   id: number
-  rebate_level: string
-  MYR: number
-  USD: number
-  THB: number
-  BRL: number
-  VND: number
-  RMB: number
-  JPN: number
-  PHP: number
+  commissionName: string
+  memberAccount: string
+  currency_id: number
+  currency: number
+  commission_id: number
+  statement_id: number
+  account: string
+  date: string
+  grand_parent_account: string
+  start: number
+  end: number
 }
 export type GetAgentMemberCommissionReportDetail = BaseRequest & {
   id: number
