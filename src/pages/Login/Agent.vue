@@ -86,10 +86,10 @@
               </div>
 
               <p class="text-center q-mb-none text-grey-6 copyright">
-                Copyright &copy;{{ nowYear }} GameSoft. All rights reserved.
+                Copyright &copy;{{ nowYear }} Gamingsotft. All rights reserved.
               </p>
               <p class="text-center q-mb-xl text-grey-6 copyright">
-                {{ $t("common.copy_right") }} &copy;{{ nowYear }} GameSoft.
+                {{ $t("common.copy_right") }} &copy;{{ nowYear }} Gamingsotft.
               </p>
             </div>
           </div>
