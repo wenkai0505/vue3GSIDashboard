@@ -160,7 +160,7 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
     master_id: params.adminAgentAccount,
     currency_id: params.currency,
     game_type: params.game_type,
-    product_code: params.code !== undefined ? [params.code] : undefined,
+    product_code: params.code !== undefined ? params.code : undefined,
     agent_id: params.agentAccount,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
