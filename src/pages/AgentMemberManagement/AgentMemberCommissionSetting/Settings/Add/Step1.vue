@@ -24,17 +24,15 @@
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
   const $q = useQuasar()
-  function checkInfoValidity(info: Request.agentCommissionInfo[]): boolean {
-    for (let obj of info) {
-      if (obj.title === "") {
-        $q.notify({
-          type: "negative",
-          message: `${t("error_msg.form_validate_error_tip")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
-          position: "top",
-          timeout: 1000
-        })
-        return false
-      }
+  function checkInfoValidity(info: any): boolean {
+    if (info.name === "" || (info.member_ids && !info.member_ids.length)) {
+      $q.notify({
+        type: "negative",
+        message: `${t("error_msg.form_validate_error_tip")} (${t(LANGUAGE_TYPE.I18nKeys[obj.name])})`,
+        position: "top",
+        timeout: 1000
+      })
+      return false
     }
     return true
   }
@@ -49,7 +47,8 @@
       })
       return false
     }*/
-    if (!checkInfoValidity(form.value.info)) {
+    console.log(form.value)
+    if (!checkInfoValidity(form.value as any)) {
       return false
     }
     return true

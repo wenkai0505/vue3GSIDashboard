@@ -168,7 +168,11 @@ export const getAgentMemberCommissionSettingListSubordinateDetailFake = async (p
 }
 /*新增*/
 export const addAgentMemberCommissionSetting = async (params: Request.UpdateAgentCommissionItem) => {
-  return post<Response.GetPromotionDetail>(`commissions`, params, { name: "addAgentMemberCommissionSetting" })
+  return post<Response.GetPromotionDetail>(
+    `commissions`,
+    { ...params, enabled: true },
+    { name: "addAgentMemberCommissionSetting" }
+  )
 }
 
 /*編輯*/

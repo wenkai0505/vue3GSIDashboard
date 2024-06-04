@@ -32,7 +32,7 @@
               <!--結算週期-->
               <q-td key="billing_type" :props="props">
                 <span v-if="props.row.billing_type === 'daily'">{{ $t("settlement_cycle.daily") }}</span>
-                <spna v-else>{{ $t("settlement_cycle.weekly") }}</spna>
+                <span v-else>{{ $t("settlement_cycle.weekly") }}</span>
               </q-td>
               <!-- 啟/停用 -->
               <q-td key="enable" :props="props">

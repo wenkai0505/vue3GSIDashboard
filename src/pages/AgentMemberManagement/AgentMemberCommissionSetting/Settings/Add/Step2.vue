@@ -45,8 +45,8 @@
     }
     const weeks = genWeeksStartSun()
 
-    if (form.value.settlement_type == 1) {
-      form.value.billing_type == "daily"
+    if (form.value.settlement_type === 1) {
+      form.value.billing_type = "daily"
     } else {
       weeks.forEach((item) => {
         if (item.value === form.value.settlement_week) {
