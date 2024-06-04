@@ -6,12 +6,12 @@
       <q-markup-table square separator="none">
         <thead class="bg-success">
           <tr>
-            <th v-for="item in form.currrncy_limit_data" :key="item.currency">{{ item.currency }}</th>
+            <th v-for="item in form.currency_limit_data" :key="item.currency">{{ item.currency }}</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td v-for="item in form.currrncy_limit_data" :key="item.currency">
+            <td v-for="item in form.currency_limit_data" :key="item.currency">
               <q-number v-model="item.limit" :options="optionsParcent" dense borderless square :disable="readOnly" />
             </td>
           </tr>
@@ -73,14 +73,14 @@
     checkCurreny.value = Object.keys(data) as any as CURRENCY_TYPE.Enums[]
     currencyList.value = data
 
-    if (form.value.currrncy_limit_data.length === 0) {
+    if (form.value.currency_limit_data.length === 0) {
       /*checkCurreny.value.forEach((currency) => {
         const rewardObj = {
           currency: currency,
           currency_id: currency,
           limit: 0
         }
-        form.value.currrncy_limit_data.push(rewardObj)
+        form.value.currency_limit_data.push(rewardObj)
       })*/
       Object.entries(currencyList.value).forEach(([currency, currency_id]) => {
         const rewardObj = {
@@ -89,20 +89,20 @@
           limit: 0
         }
 
-        form.value.currrncy_limit_data.push(rewardObj)
+        form.value.currency_limit_data.push(rewardObj)
       })
     }
 
     //編輯
-    if (form.value.currrncy_limit.length > 0) {
-      for (let i = 0; i < form.value.currrncy_limit.length; i++) {
-        const currrncy_limit = form.value.currrncy_limit[i]
+    if (form.value.currency_limit.length > 0) {
+      for (let i = 0; i < form.value.currency_limit.length; i++) {
+        const currency_limit = form.value.currency_limit[i]
 
-        for (let j = 0; j < form.value.currrncy_limit_data.length; j++) {
-          const currrncy_limit_data = form.value.currrncy_limit_data[j]
+        for (let j = 0; j < form.value.currency_limit_data.length; j++) {
+          const currency_limit_data = form.value.currency_limit_data[j]
 
-          if (currrncy_limit.currency === currrncy_limit_data.currency) {
-            currrncy_limit_data.limit = currrncy_limit.limit
+          if (currency_limit.currency === currency_limit_data.currency) {
+            currency_limit_data.limit = currency_limit.limit
           }
         }
       }

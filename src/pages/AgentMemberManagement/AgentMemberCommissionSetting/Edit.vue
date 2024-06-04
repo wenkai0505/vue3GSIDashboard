@@ -70,7 +70,7 @@
           //goBack()
         }
         form.value.id = parseInt(id)
-        form.value.currrncy_limit = tableData.value.currency_limit
+        form.value.currency_limit = tableData.value.currency_limit
         form.value.member_ids = tableData.value.members.map((members: { member_id: number }) => members.member_id)
 
         form.value.billing_type = tableData.value.billing_type
@@ -102,16 +102,16 @@
 
   async function onSubmit() {
     isLoading.value = true
-    form.value.currrncy_limit.length = 0
-    for (let i = 0; i < form.value.currrncy_limit_data.length; i++) {
-      // if (form.value.currrncy_limit_data[i].limit !== "" || form.value.currrncy_limit_data[i].limit != 0) {
-      if (form.value.currrncy_limit_data[i].limit != 0) {
+    form.value.currency_limit.length = 0
+    for (let i = 0; i < form.value.currency_limit_data.length; i++) {
+      // if (form.value.currency_limit_data[i].limit !== "" || form.value.currency_limit_data[i].limit != 0) {
+      if (form.value.currency_limit_data[i].limit != 0) {
         const rewardItem = {
-          currency: form.value.currrncy_limit_data[i].currency,
-          currency_id: form.value.currrncy_limit_data[i].currency_id,
-          limit: form.value.currrncy_limit_data[i].limit !== "" ? form.value.currrncy_limit_data[i].limit : 0
+          currency: form.value.currency_limit_data[i].currency,
+          currency_id: form.value.currency_limit_data[i].currency_id,
+          limit: form.value.currency_limit_data[i].limit !== "" ? form.value.currency_limit_data[i].limit : 0
         }
-        form.value.currrncy_limit.push(rewardItem)
+        form.value.currency_limit.push(rewardItem)
       }
     }
 

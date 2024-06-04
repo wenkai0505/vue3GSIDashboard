@@ -30,17 +30,20 @@
   onMounted(() => {})
 
   async function onSubmit() {
-    form.value.currrncy_limit = []
+    form.value.currency_limit = []
 
-    for (let i = 0; i < form.value.currrncy_limit_data.length; i++) {
-      // if (form.value.currrncy_limit_data[i].limit !== "" || form.value.currrncy_limit_data[i].limit != 0) {
-      if (form.value.currrncy_limit_data[i].limit != 0) {
+    for (let i = 0; i < form.value.currency_limit_data.length; i++) {
+      // if (form.value.currency_limit_data[i].limit !== "" || form.value.currency_limit_data[i].limit != 0) {
+      if (form.value.currency_limit_data[i].limit !== 0) {
         const rewardItem = {
-          currency: form.value.currrncy_limit_data[i].currency,
-          currency_id: form.value.currrncy_limit_data[i].currency_id,
-          limit: form.value.currrncy_limit_data[i].limit !== "" ? form.value.currrncy_limit_data[i].limit : 0
+          currency: form.value.currency_limit_data[i].currency,
+          currency_id: form.value.currency_limit_data[i].currency_id,
+          limit:
+            form.value.currency_limit_data[i].limit !== ""
+              ? parseInt(form.value.currency_limit_data[i].limit as string)
+              : 0
         }
-        form.value.currrncy_limit.push(rewardItem)
+        form.value.currency_limit.push(rewardItem)
       }
     }
     const weeks = genWeeksStartSun()

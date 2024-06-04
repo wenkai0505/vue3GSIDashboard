@@ -1174,8 +1174,8 @@ export type AddAgentCommissionItem = {
   member_ids: number[]
   block_label_ids: number[]
   member_levels: number[]
-  currrncy_limit: AgentCommissionCurrencyLimitItem[]
-  currrncy_limit_data: AgentCommissionCurrencyLimitItem[]
+  currency_limit: AgentCommissionCurrencyLimitItem[]
+  currency_limit_data: AgentCommissionCurrencyLimitItem[]
   commission_limit: AgentCommissionRewardItem[]
   commission_limit_data: AgentCommissionRewardItem[]
   rewardType?: PROMOTION_REWARD_TYPE.Enums
