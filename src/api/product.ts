@@ -31,10 +31,4 @@ export const setProductStstus = async (params: Request.SetProductStatus) => {
   return put("/product/status", params)
 }
 
-export const getProductMaintenSetting = async (params: Request.GetProductMaintenSetting) => {
-  const payload: Request.GetProductMaintenSetting = {
-    product_type: params.product_type,
-    product: params.product
-  }
-  return get<Response.GetProductList>("/product/productMaintenanceSetting", payload)
-}
+export const getProductMaintenSetting = async (params: Request.GetProductMaintenSetting) => {}
