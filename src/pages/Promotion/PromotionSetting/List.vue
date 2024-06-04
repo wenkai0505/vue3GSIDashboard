@@ -42,7 +42,7 @@
                 {{ format(new Date(item.start_date), "yyyy-MM-dd") }} -
                 {{ format(new Date(item.end_date), "yyyy-MM-dd") }}
               </td>
-              <td>{{ item.currencies.join("、") }}</td>
+              <td>{{ item.currencies ? item.currencies.join("、") : "-" }}</td>
               <td>
                 <q-toggle
                   v-model="item.enabled"
