@@ -67,21 +67,13 @@
   type CurrencyList = { [currency: string]: number }
   const currencyList = ref<CurrencyList>({})
 
-  onMounted(async () => {
+  const updateRebateRatio = async () => {
     const { data } = await getCurrencyList()
 
     checkCurreny.value = Object.keys(data) as any as CURRENCY_TYPE.Enums[]
     currencyList.value = data
 
     if (form.value.currency_limit_data.length === 0) {
-      /*checkCurreny.value.forEach((currency) => {
-        const rewardObj = {
-          currency: currency,
-          currency_id: currency,
-          limit: 0
-        }
-        form.value.currency_limit_data.push(rewardObj)
-      })*/
       Object.entries(currencyList.value).forEach(([currency, currency_id]) => {
         const rewardObj = {
           currency: currency,
@@ -101,13 +93,25 @@
         for (let j = 0; j < form.value.currency_limit_data.length; j++) {
           const currency_limit_data = form.value.currency_limit_data[j]
 
-          if (currency_limit.currency === currency_limit_data.currency) {
+          if (currency_limit.currency_id === currency_limit_data.currency_id) {
             currency_limit_data.limit = currency_limit.limit
           }
         }
       }
     }
+  }
+
+  onMounted(async () => {
+    await updateRebateRatio()
   })
+
+  watch(
+    () => form.value.currency_limit_data,
+    async () => {
+      await updateRebateRatio()
+    },
+    { immediate: true }
+  )
 </script>
 
 <style lang="scss" scoped>
