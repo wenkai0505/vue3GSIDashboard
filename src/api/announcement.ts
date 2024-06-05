@@ -4,15 +4,15 @@ import { get, post, put, deleteData } from "@/utils/request"
 import { useCommon } from "@/hook/useCommon"
 
 export const getAnnouncementList = async (params: Request.GetAnnouncementList) => {
+  const { genTimeFormat } = useCommon()
+
   const payload = {
     type: params.announcementType,
     target: params.displayObjectType,
-    start_date: params.start,
-    end_date: params.end,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
     title: params.keyword,
-    enabled: params.enable,
-    offset: params.offset,
-    size: params.size
+    enabled: params.enable
   }
   return await get<Response.GetAnnouncementList>("/announcement/list", payload, {
     name: "getAnnouncementList"
