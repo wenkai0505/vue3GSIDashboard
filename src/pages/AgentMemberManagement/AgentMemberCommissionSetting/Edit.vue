@@ -8,7 +8,7 @@
         <q-separator />
       </q-card-section>
       <div style="width: 800px">
-        <EventInfo :readOnly="true"></EventInfo>
+        <EventInfo :readOnly="true" :accountOption="accountOption"></EventInfo>
       </div>
       <RebateRatio :readOnly="true" />
       <!--<CommissionLimit />-->
@@ -31,12 +31,10 @@
     getAgentMemberCommissionSettingDetail,
     updateAgentMemberCommissionSetting
   } from "@/api/agentMemberManagements"
-
   import { useAgentCommissionStore } from "@/stores/agentCommissionStore"
   import { storeToRefs } from "pinia"
-  import EventInfo from "./component/EventInfo.vue"
+  import EventInfo from "./component/EventInfo1.vue"
   import RebateRatio from "./component/RebateRatio.vue"
-  import CommissionLimit from "./component/CommissionLimit.vue"
 
   const { t } = useI18n()
   //const { search, tableData } = useSearch(getMemberLevelDetail)
@@ -49,6 +47,7 @@
   store.initCommissionItem()
   const { commissionItem: form } = storeToRefs(store)
   const showComponent = ref(false)
+  const accountOption = ref([])
 
   const { search, spinShow, isSuccess, tableData } = useSearch(getAgentMemberCommissionSettingDetail)
 
@@ -75,6 +74,8 @@
 
         form.value.name = tableData.value.name
         form.value.billing_type = tableData.value.billing_type
+
+        accountOption.value = tableData.value.members
 
         if (form.value.billing_type === "daily") {
           form.value.settlement_type = 1
