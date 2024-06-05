@@ -218,14 +218,6 @@
     await queryStore.getLangList()
   })
 
-  watch(
-    () => props.accountOption,
-    async () => {
-      await updateAccountOption()
-    },
-    { immediate: true }
-  )
-
   const updateAccountOption = async () => {
     await props.accountOption.forEach((item: any) => {
       const newItem = {
@@ -236,6 +228,14 @@
       accountOption.value.push(newItem as never)
     })
   }
+
+  watch(
+    () => props.accountOption,
+    async () => {
+      await updateAccountOption()
+    },
+    { immediate: true }
+  )
 
   interface StringOption {
     label: string
