@@ -80,7 +80,6 @@
 
   @media screen and (min-width: 1024px) {
     .statisticsWrapper {
-      min-width: 12.5rem;
     }
   }
 </style>
