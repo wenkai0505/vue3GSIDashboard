@@ -210,6 +210,7 @@ export const routes: RouteRecordRaw[] = [
                   },
                   {
                     path: "CommisionReport",
+                    name: "EditCommissionReport",
                     component: () => import("pages/MemberManagement/MemberList/Edit/CommisionReport/Index.vue"),
                     meta: { menuShow: ["agent"], i18nKey: "menu.commision_report" },
                     children: [
