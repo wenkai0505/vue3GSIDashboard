@@ -342,11 +342,6 @@ export const useQueryStore = defineStore("queryStore", {
       })
     },
     async getGameDropdownList() {
-      if (this.gameDropdown.length) {
-        return
-      }
-
-      const $q = useQuasar()
       try {
         const { data } = await getGameNameDropdown()
         if (!data || !data.length) {
