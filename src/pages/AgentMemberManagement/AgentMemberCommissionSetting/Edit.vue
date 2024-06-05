@@ -73,6 +73,7 @@
         form.value.currency_limit = tableData.value.currency_limit
         form.value.member_ids = tableData.value.members.map((members: { member_id: number }) => members.member_id)
 
+        form.value.name = tableData.value.name
         form.value.billing_type = tableData.value.billing_type
 
         if (form.value.billing_type === "daily") {

@@ -21,8 +21,8 @@
           <template #body="props">
             <q-tr>
               <!--傭金名稱-->
-              <q-td key="commission_name" :props="props">
-                {{ props.row.commission_name }}
+              <q-td key="name" :props="props">
+                {{ props.row.name }}
               </q-td>
               <!--會員數量-->
               <q-td key="zero_level_count" :props="props">
@@ -123,9 +123,9 @@
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "commission_name",
+      name: "name",
       label: t("table_header.commission_name"),
-      field: "commission_name",
+      field: "name",
       sortable: false,
       align: "center"
     },

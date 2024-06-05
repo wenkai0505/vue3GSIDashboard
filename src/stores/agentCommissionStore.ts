@@ -59,6 +59,5 @@ export const useAgentCommissionStore = defineStore("agentCommissionStore", {
         billing_type: ""
       }
     }
-  },
-  persist: true
+  }
 })
