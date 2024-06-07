@@ -252,7 +252,7 @@
           const breadcrumb = route.meta.breadcrumb[route.meta.breadcrumb.length - 1]
           const label = breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name
           let appMode = envData().VITE_APP_MODE
-          if (isAnibetAgent.value) {
+          if (isAnibetAgent.value && appMode === ENV_MODE_ENUM.AGENT) {
             appMode = ENV_MODE_ENUM.ANIBET_AGENT
           }
           return {

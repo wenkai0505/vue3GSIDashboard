@@ -28,7 +28,7 @@ export function useEnv() {
   const appMode = getModeEnv().VITE_APP_MODE
   const isAdminMode = appMode === ENV_MODE_ENUM.ADMIN
   const isGeneralAgentMode = appMode === ENV_MODE_ENUM.GENERAL_AGENT
-  const isAgentMode = appMode === ENV_MODE_ENUM.AGENT
+  const isAgentMode = appMode === ENV_MODE_ENUM.AGENT || ENV_MODE_ENUM.ANIBET_AGENT
   return {
     envData,
     appMode,

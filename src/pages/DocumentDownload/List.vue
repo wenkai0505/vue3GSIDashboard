@@ -17,6 +17,7 @@
       case ENV_MODE_ENUM.ADMIN:
         return defineAsyncComponent(() => import("./components/AdminDetail.vue"))
       case ENV_MODE_ENUM.AGENT:
+      case ENV_MODE_ENUM.ANIBET_AGENT:
         return defineAsyncComponent(() => import("./components/AgentDetail.vue"))
       case ENV_MODE_ENUM.GENERAL_AGENT:
         return defineAsyncComponent(() => import("./components/GeneralAgentDetail.vue"))
