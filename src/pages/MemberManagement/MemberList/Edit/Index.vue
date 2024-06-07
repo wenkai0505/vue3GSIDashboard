@@ -98,7 +98,7 @@
     }
 
     let appMode = envData().VITE_APP_MODE
-    if (isAnibetAgent.value) {
+    if (isAnibetAgent.value && appMode === ENV_MODE_ENUM.AGENT) {
       appMode = ENV_MODE_ENUM.ANIBET_AGENT
     }
 
