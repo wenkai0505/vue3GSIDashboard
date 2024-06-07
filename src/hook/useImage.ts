@@ -38,6 +38,7 @@ export function useImage() {
       case ENV_MODE_ENUM.GENERAL_AGENT:
         return new URL(`../assets/images/login/general-agent-logo.png`, import.meta.url).href
       case ENV_MODE_ENUM.AGENT:
+      case ENV_MODE_ENUM.ANIBET_AGENT:
         return new URL(`../assets/images/login/agent-logo.png`, import.meta.url).href
       default:
         return ""

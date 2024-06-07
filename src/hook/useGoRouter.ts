@@ -67,6 +67,7 @@ export function useGoRouter() {
       localStorage.removeItem("tabData")
       localStorage.removeItem("userData")
       localStorage.removeItem("queryStore")
+      localStorage.removeItem("userInfoStroe")
       router.push({ name: "Login" })
       proxy.$Message.success({
         background: true,
