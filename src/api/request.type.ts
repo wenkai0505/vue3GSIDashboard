@@ -261,6 +261,7 @@ export type GetDepositReportList = BaseRequest & {
   id: number
   depositNumber: string
   currency: number
+  type: number
   memberAccount: string
   saveStatus: string
   dateType: number
@@ -272,6 +273,7 @@ export type GetWithdrawalReportList = BaseRequest & {
   id: number
   withdrawalNumber: string
   currency: number
+  type: number
   memberAccount: string
   saveStatus: string
   dateType: number
