@@ -263,6 +263,19 @@ export function useCommon() {
     document.body.removeChild(input)
   }
 
+  function objectFilterEmptyValues(obj: { [key: string]: string }): { [key: string]: string } {
+    const filteredObj: { [key: string]: string } = {}
+
+    for (const key in obj) {
+      if (obj[key]) {
+        // 過濾掉空字符串
+        filteredObj[key] = obj[key]
+      }
+    }
+
+    return filteredObj
+  }
+
   return {
     arrMove,
     enumToArray,
@@ -280,6 +293,7 @@ export function useCommon() {
     genWeeksStartSun,
     genMonths,
     copyToClipboard,
-    genSevenDay
+    genSevenDay,
+    objectFilterEmptyValues
   }
 }

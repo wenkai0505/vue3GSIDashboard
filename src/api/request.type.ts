@@ -71,8 +71,18 @@ export type AddMemberLevel = {
   level_up_tags: number
   ratio: number
   promotion_type: number
-  condition: []
-  reward: []
+  condition: {
+    [key: string]: {
+      deposit_amount?: string | number
+      valid_bet_amount?: string | number
+    }
+  }
+  reward: {
+    [key: string]: {
+      promotion_bonus?: string | number
+      promotion_birthday_bonus?: string | number
+    }
+  }
 }
 
 export type updateMemberLevel = AddMemberLevel & {

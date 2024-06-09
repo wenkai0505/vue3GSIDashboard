@@ -15,7 +15,7 @@
             <q-tab
               v-for="(lang, key) in language.list"
               :key="key"
-              :name="lang.value"
+              :name="lang.label"
               :label="lang.label"
               class="q-px-none q-mr-sm"
               content-class="languageTabItem"
@@ -23,7 +23,7 @@
           </q-tabs>
 
           <q-tab-panels v-model="language.current" animated swipeable class="bg-transparent">
-            <q-tab-panel v-for="(lang, key) in language.list" :name="lang.value" :label="lang.label" class="q-px-none">
+            <q-tab-panel v-for="(lang, key) in language.list" :name="lang.label" :label="lang.label" class="q-px-none">
               <div class="text-h6">
                 <q-input
                   v-model.trim="form.lang[language.current]"
@@ -144,7 +144,7 @@
   })
   const language = reactive({
     list: languageList,
-    current: languageList.value[0].value
+    current: languageList.value[0].label
   })
 
   function onDeleteAvatar() {

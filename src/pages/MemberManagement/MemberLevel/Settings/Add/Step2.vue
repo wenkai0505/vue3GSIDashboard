@@ -31,7 +31,7 @@
                 <!-- 有效投注 -->
                 <td key="valid_betting">
                   <q-number
-                    v-model="form.valid_bet_amount[item.label]"
+                    v-model.number="form.valid_bet_amount[item.label]"
                     :options="generalOptions"
                     outlined
                     dense
@@ -45,7 +45,7 @@
                 <!-- 存款金額 -->
                 <td key="deposit_amount">
                   <q-number
-                    v-model="form.deposit_amount[item.label]"
+                    v-model.number="form.deposit_amount[item.label]"
                     :options="generalOptions"
                     outlined
                     dense
@@ -129,6 +129,7 @@
   import { useMemberLevelStore } from "@/stores/memberLevel"
   import { addMemberLevelSettings } from "@/api/memberLevel"
   import { useStepper } from "@/hook/useStepper"
+  import { useCommon } from "@/hook/useCommon"
   import { LEVEL_UP_TYPE } from "@/utils/constants"
   import type * as Request from "@/api/request.type"
   const { nextPrevStep } = useStepper()
@@ -137,6 +138,7 @@
   const { memberLevelItem: form } = storeToRefs(memberLevelStore)
   const { t } = useI18n()
   const $q = useQuasar()
+  const { objectFilterEmptyValues } = useCommon()
 
   const generalOptions = {
     min: 0,
@@ -155,7 +157,7 @@
   async function onSubmit() {
     const payload: Request.AddMemberLevel = {
       img: form.value.img,
-      lang: form.value.lang,
+      lang: objectFilterEmptyValues(form.value.lang) as any,
       valid_bet_amount: form.value.valid_bet_amount,
       deposit_amount: form.value.deposit_amount,
       promotion_bonus: form.value.promotion_bonus,
@@ -165,31 +167,26 @@
       promotion_type: form.value.level_up_tags,
       // 每日取款次數
       withdraw_count: form.value.ratio,
-      condition: [],
-      reward: []
+      condition: {},
+      reward: {}
     }
 
     // 晉級設置
     Object.keys(form.value.deposit_amount).forEach((currency) => {
-      let conditionData = {
-        [currency]: {
-          deposit_amount: form.value.deposit_amount[currency] || 0,
-          valid_bet_amount: form.value.valid_bet_amount[currency] || 0
-        }
+      payload.condition[currency] = {
+        deposit_amount: parseInt(form.value.deposit_amount[currency] as string) || 0,
+        valid_bet_amount: parseInt(form.value.valid_bet_amount[currency] as string) || 0
       }
-      payload.condition.push(conditionData)
     })
     // 晉級設置
     Object.keys(form.value.promotion_bonus).forEach((currency) => {
-      let rewardData = {
-        [currency]: {
-          promotion_bonus: form.value.promotion_bonus[currency] || 0,
-          promotion_birthday_bonus: form.value.promotion_birthday_bonus[currency] || 0
-        }
+      payload.reward[currency] = {
+        promotion_bonus: parseInt(form.value.promotion_bonus[currency] as string) || 0,
+        promotion_birthday_bonus: parseInt(form.value.promotion_birthday_bonus[currency] as string) || 0
       }
-      payload.reward.push(rewardData)
     })
 
+    console.log(payload)
     // 輸出結果
     const { code, msg } = await addMemberLevelSettings(payload)
     if (code === 0) {
