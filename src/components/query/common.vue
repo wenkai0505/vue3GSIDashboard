@@ -439,8 +439,6 @@
       }
     }
 
-    queryForm.dateType = 1
-
     eventbus.on("toggleVisibles", () => {
       store.toggleVisible()
     })
@@ -460,6 +458,10 @@
 
       pagination.perPage =
         typeof size === "string" && allowPerPageList.includes(parseInt(size)) ? parseInt(size) : allowPerPageList[0]
+    }
+
+    if (props.configs.useDateType || props.configs.useBetReportDateType) {
+      queryForm.dateTyp = CONSTANTS.DATE_TYPE.Enums.Apply
     }
 
     if (props.configs.useDatePicker || props.configs.useDateType || props.configs.useBetReportDateType) {
