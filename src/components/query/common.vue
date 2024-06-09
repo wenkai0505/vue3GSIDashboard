@@ -438,6 +438,9 @@
         queryForm[key] = route.query[key]
       }
     }
+
+    queryForm.dateType = 1
+
     eventbus.on("toggleVisibles", () => {
       store.toggleVisible()
     })
@@ -500,10 +503,12 @@
     store.getDateType()
     const list: IDropdownItem<CONSTANTS.DATE_TYPE.Enums>[] = []
     store.dateType.forEach((status) => {
-      list.push({
-        label: t((CONSTANTS.DATE_TYPE.I18nKeys as any)[status] || "common.unknow"),
-        value: status
-      })
+      if (status) {
+        list.push({
+          label: t((CONSTANTS.DATE_TYPE.I18nKeys as any)[status] || "common.unknow"),
+          value: status
+        })
+      }
     })
     return list
   })

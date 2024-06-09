@@ -356,7 +356,6 @@
     usePaymentType: true,
     useTierWhenWithdrawal: true,
     useCurrency: true,
-    useFirstDeposit: true,
     useSaveStatus: true,
     useOperator: true,
     useDatePicker: true,
