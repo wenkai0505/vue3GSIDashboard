@@ -354,7 +354,6 @@
     useWithdrawalNumber: true,
     useMemberAccount: true,
     usePaymentType: true,
-    usePayer: true,
     useTierWhenWithdrawal: true,
     useCurrency: true,
     useFirstDeposit: true,

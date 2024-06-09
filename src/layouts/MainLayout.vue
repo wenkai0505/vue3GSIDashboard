@@ -230,7 +230,7 @@
       }
 
       onMounted(() => {
-        const storedLangCode = localStorage.getItem("lang") || "en-US"
+        const storedLangCode = localStorage.getItem("lang") || "en"
         const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode)
 
         if (selectedLangObj) {
@@ -238,7 +238,7 @@
 
           locale.value = storedLangCode
         } else {
-          const defaultLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === "en-US")
+          const defaultLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === "en")
 
           if (defaultLangObj) {
             selectedLanguage.value = defaultLangObj.imgFile

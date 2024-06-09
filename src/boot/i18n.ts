@@ -1,14 +1,14 @@
 import { boot } from "quasar/wrappers"
 import { createI18n } from "vue-i18n"
 
-import enUS from "src/i18n/locales/en-US"
+import en from "src/i18n/locales/en"
 import zhCN from "src/i18n/locales/zh-CN"
 import zhTW from "src/i18n/locales/zh-TW"
 import { useLanguageStore } from "src/stores/languageStore" // import the language store
 import { watch } from "vue"
 
 const messages: any = {
-  "en-US": enUS,
+  en: en,
   "zh-CN": zhCN,
   "zh-TW": zhTW
   // other locales...
@@ -16,7 +16,7 @@ const messages: any = {
 
 export type MessageLanguages = keyof typeof messages
 // Type-define 'en-US' as the master schema for the resource
-export type MessageSchema = (typeof messages)["en-US"]
+export type MessageSchema = (typeof messages)["en"]
 
 // See https://vue-i18n.intlify.dev/guide/advanced/typescript.html#global-resource-schema-type-definition
 /* eslint-disable @typescript-eslint/no-empty-interface */
