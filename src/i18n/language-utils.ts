@@ -1,4 +1,4 @@
-export type Language = "en-US" | "fr-FR" | "es-ES" | "zh-CN" | "zh-TW"
+export type Language = "en" | "fr-FR" | "es-ES" | "zh-CN" | "zh-TW"
 
 export interface LanguageOption {
   label: string
@@ -21,10 +21,10 @@ export interface LanguageOption {
 export const availableLanguages = [
   {
     label: "English",
-    value: "en-US",
+    value: "en",
     path: "../assets/images/common/flag-en-big.png",
     imgFile: "flag-en-big.png",
-    key: "en_US",
+    key: "en",
     i18nKey: "english",
     backendKey: "en"
   }

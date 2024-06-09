@@ -438,6 +438,7 @@
         queryForm[key] = route.query[key]
       }
     }
+
     eventbus.on("toggleVisibles", () => {
       store.toggleVisible()
     })
@@ -457,6 +458,10 @@
 
       pagination.perPage =
         typeof size === "string" && allowPerPageList.includes(parseInt(size)) ? parseInt(size) : allowPerPageList[0]
+    }
+
+    if (props.configs.useDateType || props.configs.useBetReportDateType) {
+      queryForm.dateTyp = CONSTANTS.DATE_TYPE.Enums.Apply
     }
 
     if (props.configs.useDatePicker || props.configs.useDateType || props.configs.useBetReportDateType) {
@@ -500,10 +505,12 @@
     store.getDateType()
     const list: IDropdownItem<CONSTANTS.DATE_TYPE.Enums>[] = []
     store.dateType.forEach((status) => {
-      list.push({
-        label: t((CONSTANTS.DATE_TYPE.I18nKeys as any)[status] || "common.unknow"),
-        value: status
-      })
+      if (status) {
+        list.push({
+          label: t((CONSTANTS.DATE_TYPE.I18nKeys as any)[status] || "common.unknow"),
+          value: status
+        })
+      }
     })
     return list
   })

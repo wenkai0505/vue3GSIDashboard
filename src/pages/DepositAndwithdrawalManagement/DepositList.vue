@@ -354,7 +354,6 @@
     useDepositNumber: true,
     useMemberAccount: true,
     usePaymentType: true,
-    usePayer: true,
     useTierWhenDepositing: true,
     useCurrency: true,
     useFirstDeposit: true,

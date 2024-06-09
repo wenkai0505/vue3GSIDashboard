@@ -21,7 +21,7 @@ export const useLanguageStore = defineStore({
 })
 
 function getInitialLanguage(): any | null {
-  return "en-US"
+  return "en"
   /*const storedLang = localStorage.getItem("lang")
   return isLanguage(storedLang) ? (storedLang as any) : "en-US"*/
 }
