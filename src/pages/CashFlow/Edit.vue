@@ -94,7 +94,7 @@
                 </q-item>
                 <q-item>
                   <q-item-section avatar>
-                    <q-checkbox v-model="form.withdraw" color="primary" :disable="!customizePayment" />
+                    <q-checkbox v-model="form.withdraw" color="primary" disable />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
                     <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow]) }}</q-item-label>

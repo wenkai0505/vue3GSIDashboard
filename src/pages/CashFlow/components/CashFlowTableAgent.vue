@@ -10,15 +10,15 @@
       <tr v-for="item in tableData">
         <td>
           {{ item.id }}
-          <!-- 事件判斷drag status -->
-          <q-icon
+          <!-- TODO: 沒有api, 隱藏功能。事件判斷drag status -->
+          <!-- <q-icon
             name="menu"
             class="drag-icon"
             @mouseenter="disabledDrag = false"
             @mouseleave="disabledDrag = true"
             @touchstart="disabledDrag = false"
             @touchend="disabledDrag = true"
-          />
+          /> -->
         </td>
         <td>{{ item.name }}</td>
         <td>

@@ -104,8 +104,7 @@
       usePayerName: true,
       useFundMethod: true,
       useCurrency: true,
-      useService: true,
-      useEnableStatus: true
+      useService: true
     }
     if (isAdminMode) {
       baseConfig.useAdminAgentAccount = true
@@ -113,6 +112,7 @@
     if (isGeneralAgentMode) {
       baseConfig.useAgentAccount = true
     }
+    baseConfig.useEnableStatus = true
 
     return baseConfig
   })
@@ -272,6 +272,7 @@
         id: item.id
       }
       const { code, data } = await getGatewayDetail(payload)
+      console.log("getGatewayDetail", data)
       if (code === 0) {
         const { master_ids, agent_ids } = data
         let ids: number[] = []
