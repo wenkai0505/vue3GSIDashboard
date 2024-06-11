@@ -55,7 +55,7 @@
             outlined
             square
             standout="bg-white text-black"
-            :placeholder="$t('common.please_enter_password')"
+            :placeholder="$t('common.please_enter_agent_name')"
           />
         </div>
 
@@ -189,16 +189,27 @@
       timeout: 1000
     })
   }
+  const agent_code_rule = /^[a-zA-Z0-9]{1,4}$/
+  const rule = /^[a-zA-Z0-9]{4,}$/
   function onSubmit() {
     // 檢查欄位規則，不符合則return掉
     if (form.agent_code === "") {
       errorMsg("common.please_enter_agent_id")
       return
+    } else if (!agent_code_rule.test(form.agent_code)) {
+      errorMsg("error_msg.the_agent_id_limited_to_4")
+      return
     } else if (form.display_name === "") {
       errorMsg("common.please_enter_account")
       return
+    } else if (!rule.test(form.display_name)) {
+      errorMsg("error_msg.enter_agent_account_error")
+      return
     } else if (form.password === "") {
       errorMsg("common.please_enter_password")
+      return
+    } else if (!rule.test(form.password)) {
+      errorMsg("error_msg.enter_agent_password_error")
       return
     } else if (form.confirm_password === "") {
       errorMsg("common.please_confirm_your_password")

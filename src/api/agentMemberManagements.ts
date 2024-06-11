@@ -292,7 +292,7 @@ export const GetAgentMemberCommissionDetailList = async (params: Request.GetAgen
     offset: params.offset,
     size: params.size
   }
-  return get<Response.AgentMemberCommissionDetail>("/commission/statements", payload, {
+  return get<Response.AgentMemberCommissionDetail>("/commissions/statements", payload, {
     name: "GetAgentMemberCommissionDetailList"
   })
 }
@@ -305,7 +305,7 @@ export const GetAgentMemberCommissionSearchDetailList = async (
     start_date: params.start,
     end_date: params.end
   }
-  return get<Response.AgentMemberCommissionDetail>(`/commission/statements/${params.account}`, payload, {
+  return get<Response.AgentMemberCommissionDetail>(`/commissions/statements/${params.account}`, payload, {
     name: "GetAgentMemberCommissionSearchDetailList"
   })
 }
@@ -313,7 +313,7 @@ export const GetAgentMemberCommissionSearchDetailList = async (
 // 會員代理明細 0級
 export const GetAgentMemberCommissionDetailDetail = async (params: Request.GetAgentMemberCommissionDetailDetail) => {
   return get<Response.AgentMemberCommissionDetail>(
-    `/commission/statements/${params.commission_id}/detail/${params.statement_id}`,
+    `/commissions/statements/${params.commission_id}/detail/${params.statement_id}`,
     {},
     {
       name: "GetAgentMemberCommissionDetailDetail"
@@ -326,7 +326,7 @@ export const GetAgentMemberCommissionDetailNestedDetail = async (
   params: Request.GetAgentMemberCommissionDetailDetail
 ) => {
   return get<Response.AgentMemberCommissionDetail>(
-    `/commission/statements/detail/${params.statement_id}/${params.account}`,
+    `/commissions/statements/detail/${params.statement_id}/${params.account}`,
     {},
     {
       name: "GetAgentMemberCommissionDetailNestedDetail"
