@@ -247,7 +247,7 @@
   })
 
   //8~20个字符，且不包含特殊字符
-  const accountReg = /^[A-Za-z1-9][A-Za-z0-9]{7,19}$/
+  const accountReg = /^[A-Za-z0-9]{7,19}$/
   //8~20字內，至少包含1個大寫字母，1個小寫字母和1個號碼
   const passwordReg = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)[A-Za-z\d]{8,20}$/
   function onSubmit() {
