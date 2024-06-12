@@ -52,7 +52,7 @@
   import { computed, reactive, onMounted, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getAgentMemberCommissionSettingListDetailFake } from "@/api/agentMemberManagements"
+  import { getAgentMemberCommissionSettingListDetail } from "@/api/agentMemberManagements"
   import type { GetCommissionSettingList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
@@ -75,7 +75,7 @@
   })
   const store = useQueryStore()
 
-  const { search, spinShow, isSuccess, tableData } = useSearch(getAgentMemberCommissionSettingListDetailFake)
+  const { search, spinShow, isSuccess, tableData } = useSearch(getAgentMemberCommissionSettingListDetail)
 
   const id = route.params.commission_id as string
   const tableDatas = ref([])
@@ -98,6 +98,7 @@
   ])
   onMounted(async () => {
     store.getCurrencyList()
+    console.log(id)
     Promise.all([search(parseInt(id))])
       .then(() => {
         // 查無資料則踢回上一頁

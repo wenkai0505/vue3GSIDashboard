@@ -837,7 +837,7 @@ export type adminAccountItem = {
   email: string
   password: string
   remark: string
-  verify_binding: boolean
+  ga_binded: boolean
 }
 
 export type GetAdminAccount = adminAccountItem[]
