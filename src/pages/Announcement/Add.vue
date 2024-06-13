@@ -134,12 +134,12 @@
   const router = useRouter()
   const { t } = useI18n()
 
-  const typeDropdownList = genEnumToDropdown(ANNOUNCEMENT_TYPE.Enums, ANNOUNCEMENT_TYPE.I18nKeys).map((e) => {
+  const typeDropdownList = genEnumToDropdown(DISPLAY_OBJECT_TYPE.Enums, DISPLAY_OBJECT_TYPE.I18nKeys).map((e) => {
     e.label = t(e.label)
     return e
   })
 
-  const objectDropdownList = genEnumToDropdown(DISPLAY_OBJECT_TYPE.Enums, DISPLAY_OBJECT_TYPE.I18nKeys).map((e) => {
+  const objectDropdownList = genEnumToDropdown(ANNOUNCEMENT_TYPE.Enums, ANNOUNCEMENT_TYPE.I18nKeys).map((e) => {
     e.label = t(e.label)
     return e
   })
@@ -254,16 +254,15 @@
     const { code, msg } = await addAnnouncementDetail(form)
     if (code === 0) {
       $q.notify({
-        type: "negative",
-        message: msg,
+        type: "positive",
+        message: t("message.add_success"),
         position: "top",
         timeout: 1000
       })
-      return
     } else {
       $q.notify({
-        type: "positive",
-        message: t("message.add_success"),
+        type: "negative",
+        message: msg,
         position: "top",
         timeout: 1000
       })

@@ -2,6 +2,7 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { get, post, put, deleteData } from "@/utils/request"
 import { useCommon } from "@/hook/useCommon"
+import { format } from "date-fns"
 
 export const getAnnouncementList = async (params: Request.GetAnnouncementList) => {
   const { genTimeFormat } = useCommon()
@@ -57,39 +58,22 @@ export const addAnnouncementDetail = async (params: Request.GetAnnouncementDeati
     desc: params.desc,
     enabled: params.enabled,
     file: params.file,
-    announcement_type: params.file_type,
+    announcement_type: params.type,
     target: params.target,
     target_audience: params.agent_name_group,
     title: params.title,
     announcement_start_time:
-      params.announcement_start_time !== undefined ? genTimeFormat(params.announcement_start_time) : undefined,
+      params.announcement_start_time !== undefined
+        ? format(params.announcement_start_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
+        : undefined,
     announcement_end_time:
-      params.announcement_end_time !== undefined ? genTimeFormat(params.announcement_end_time) : undefined
+      params.announcement_end_time !== undefined
+        ? format(params.announcement_end_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
+        : undefined
   }
 
   return await post<Response.GetAnnouncementList>(`/announcement`, payload, {
-    name: "updateAnnouncementDetail"
-  })
-}
-
-export const updateAnnouncementDetail = async (params: Request.GetAnnouncementDeatil) => {
-  const { genTimeFormat } = useCommon()
-
-  let payload = {
-    desc: params.desc,
-    enabled: params.enabled,
-    file: params.file,
-    announcement_type: params.file_type,
-    target: params.target,
-    target_audience: params.agent_name_group,
-    title: params.title,
-    announcement_start_time:
-      params.announcement_start_time !== undefined ? genTimeFormat(params.announcement_start_time) : undefined,
-    announcement_end_time:
-      params.announcement_end_time !== undefined ? genTimeFormat(params.announcement_end_time) : undefined
-  }
-
-  return await put<Response.GetAnnouncementList>(`/announcement/${params.id}`, payload, {
+    useFormData: true,
     name: "updateAnnouncementDetail"
   })
 }

@@ -656,7 +656,7 @@ export type GetAnnouncementDeatil = BaseRequest & {
   id: number
   desc: string
   announcementType: number
-  file_type: number
+  type: number
   file: string
   target: string
   title: string
