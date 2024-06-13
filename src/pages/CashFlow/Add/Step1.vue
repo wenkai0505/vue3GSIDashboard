@@ -93,7 +93,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed } from "vue"
+  import { computed, onMounted, nextTick } from "vue"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { storeToRefs } from "pinia"
@@ -118,6 +118,7 @@
   const { addPaymentLogoDefault } = useImage()
   const updateImgFile = (value: File) => {
     form.value.logoImgFile = value
+    form.value.logo_image_id = 0
   }
   const updateImgUrl = (value: string) => {
     form.value.logoImgUrl = value
@@ -125,6 +126,7 @@
   const deleteImage = () => {
     form.value.logoImgUrl = ""
     form.value.logoImgFile = undefined
+    form.value.logo_image_id = 0
   }
 
   const canSendApi = (): boolean => {
@@ -174,6 +176,11 @@
       return
     }
 
+    if (form.value.logo_image_id) {
+      nextPrevStep(true)
+      return
+    }
+
     if (form.value.logoImgFile) {
       const payload: Request.UploadPaymentImage = {
         image: form.value.logoImgFile
@@ -189,10 +196,17 @@
         return
       }
       form.value.logo_image_id = data.image_id
+      nextPrevStep(true)
     }
-
-    nextPrevStep(true)
   }
+
+  onMounted(() => {
+    if (form.value.logo_image_id === 0) {
+      nextTick(() => {
+        deleteImage()
+      })
+    }
+  })
 </script>
 
 <style lang="scss" scoped>

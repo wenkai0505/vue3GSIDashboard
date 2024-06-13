@@ -13,7 +13,7 @@ export const useCashFlowStore = defineStore("cashFlowStore", {
         name: "",
         type: 1,
         display: false,
-        deposit: false,
+        deposit: true,
         withdraw: false,
         currency: 0,
         remark: "",

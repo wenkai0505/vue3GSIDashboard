@@ -166,7 +166,7 @@
   // 分頁資料
   const pagination = reactive<IPaginationSettings>({
     page: 1,
-    perPage: 10,
+    perPage: 20,
     offset: 0,
     total: 0,
     onPagination

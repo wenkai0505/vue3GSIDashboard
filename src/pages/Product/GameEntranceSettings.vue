@@ -95,6 +95,7 @@
   async function onSubmit(queryForm: Request.GetGameList) {
     catchQueryForm = queryForm
     await search(queryForm)
+    selected.value.length = 0
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
