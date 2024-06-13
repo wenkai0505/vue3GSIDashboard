@@ -50,7 +50,7 @@
                   <q-item-section>{{ $t("common.change_password") }}</q-item-section>
                 </q-item>
                 <q-separator />
-                <q-item v-close-popup clickable>
+                <q-item v-if="appMode !== ENV_MODE_ENUM.AMUSEVIP" v-close-popup clickable>
                   <q-item-section avatar>
                     <q-icon size="sm" name="settings" />
                   </q-item-section>
@@ -180,7 +180,6 @@
   import { useLanguageStore } from "src/stores/languageStore"
   import { computed, defineComponent, onMounted, ref, watch, provide } from "vue"
   import ChangePassword from "@/components/dialogs/ChangePassword.vue"
-
   export default defineComponent({
     name: "MainLayout",
 
@@ -194,7 +193,6 @@
 
     setup() {
       const { logoImg } = useImage()
-
       // 教學
       // const { name, doubleCount } = store
       // 不起作用，因為破壞了響應, 裡面是reactive結構
@@ -209,11 +207,11 @@
 
       const { t, locale } = useI18n()
 
-      const { userInfo, isAnibetAgent, isAnibetGeneralAgent } = useUserInfo()
+      const { userInfo, isAnibetAgent, isAMUSEVIP } = useUserInfo()
       const languageStore = useLanguageStore()
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData } = useEnv()
-
+      const appMode = envData().VITE_APP_MODE
       const resolvedLanguageOptions = computed(() => {
         return languageStore.languageOptions.map((option) => {
           let imageUrl = option.path
@@ -254,6 +252,9 @@
           let appMode = envData().VITE_APP_MODE
           if (isAnibetAgent.value && appMode === ENV_MODE_ENUM.AGENT) {
             appMode = ENV_MODE_ENUM.ANIBET_AGENT
+          }
+          if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
+            appMode = ENV_MODE_ENUM.AMUSEVIP
           }
           return {
             label: label,
@@ -300,7 +301,9 @@
             if (isAnibetAgent.value && appMode === ENV_MODE_ENUM.AGENT) {
               appMode = ENV_MODE_ENUM.ANIBET_AGENT
             }
-
+            if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
+              appMode = ENV_MODE_ENUM.AMUSEVIP
+            }
             return child.meta.menuShow.includes(appMode)
           }
           // 如果 menuShow 不存在，也返回 false
@@ -383,7 +386,9 @@
         username,
         useGetImg,
         useGetSvg,
-        changePasswordDialog
+        changePasswordDialog,
+        appMode,
+        ENV_MODE_ENUM
       }
     }
   })

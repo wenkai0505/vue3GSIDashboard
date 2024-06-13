@@ -109,6 +109,7 @@
         return "generalAgentWrapper"
       case ENV_MODE_ENUM.AGENT:
       case ENV_MODE_ENUM.ANIBET_AGENT:
+      case ENV_MODE_ENUM.AMUSEVIP:
         return "agentWrapper"
       default:
         return "unknownWrapper"

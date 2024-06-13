@@ -1,4 +1,5 @@
 import { RouteRecordRaw } from "vue-router"
+
 export const routes: RouteRecordRaw[] = [
   {
     path: "/",
@@ -10,7 +11,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "首頁", i18nKey: "menu.home", link: "/Home" }],
           icon: "home",
-          menuShow: ["admin", "agent", "generalAgent", "anibetAgent"]
+          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
         },
         children: [
           {
@@ -20,7 +21,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "首頁", i18nKey: "menu.home", link: "/Home" }],
               icon: "home",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
             }
           }
         ]
@@ -51,7 +52,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "帳號管理", i18nKey: "menu.account_management", link: "/" }],
           icon: "manage",
-          menuShow: ["admin", "agent", "generalAgent", "anibetAgent"]
+          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
         },
         children: [
           {
@@ -60,7 +61,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "後台賬號", i18nKey: "menu.backoffice_account", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
             },
             children: [
               {
@@ -95,7 +96,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "權限設定", i18nKey: "menu.permission_setting", link: "/" }],
               icon: "article",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
             },
             children: [
               {
@@ -130,7 +131,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "操作記錄", i18nKey: "menu.user_action_log", link: "/" }],
               icon: "article",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
             }
           }
         ]
@@ -142,7 +143,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "會員管理", i18nKey: "menu.member_management", link: "/" }],
           icon: "member manage",
-          menuShow: ["agent", "anibetAgent"]
+          menuShow: ["agent", "anibetAgent", "amusevip"]
         },
         children: [
           {
@@ -152,7 +153,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "會員列表", i18nKey: "menu.member_list", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent", "amusevip"]
             },
             children: [
               {
@@ -186,7 +187,7 @@ export const routes: RouteRecordRaw[] = [
                     name: "EditMemberInfo",
                     component: () => import("pages/MemberManagement/MemberList/Edit/Info.vue"),
                     meta: {
-                      menuShow: ["agent", "anibetAgent"],
+                      menuShow: ["agent", "anibetAgent", "amusevip"],
                       i18nKey: "menu.member_info"
                     }
                   },
@@ -194,25 +195,25 @@ export const routes: RouteRecordRaw[] = [
                     path: "Level",
                     name: "EditMemberLevel",
                     component: () => import("pages/MemberManagement/MemberList/Edit/Level.vue"),
-                    meta: { menuShow: ["agent"], i18nKey: "menu.member_level" }
+                    meta: { menuShow: ["agent", "amusevip"], i18nKey: "menu.member_level" }
                   },
                   {
                     path: "WithdrawSetting",
                     name: "EditWithdrawSetting",
                     component: () => import("pages/MemberManagement/MemberList/Edit/WithdrawSetting.vue"),
-                    meta: { menuShow: ["agent", "anibetAgent"], i18nKey: "menu.withdraw_setting" }
+                    meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.withdraw_setting" }
                   },
                   {
                     path: "TransactionReport",
                     name: "EditTransactionReport",
                     component: () => import("pages/MemberManagement/MemberList/Edit/TransactionReport.vue"),
-                    meta: { menuShow: ["agent", "anibetAgent"], i18nKey: "menu.transaction_report" }
+                    meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.transaction_report" }
                   },
                   {
                     path: "CommisionReport",
                     name: "EditCommissionReport",
                     component: () => import("pages/MemberManagement/MemberList/Edit/CommisionReport/Index.vue"),
-                    meta: { menuShow: ["agent"], i18nKey: "menu.commision_report" },
+                    meta: { menuShow: ["agent", "amusevip"], i18nKey: "menu.commision_report" },
                     children: [
                       {
                         path: "",
@@ -236,25 +237,25 @@ export const routes: RouteRecordRaw[] = [
                     path: "BettingReport",
                     name: "EditBettingReport",
                     component: () => import("pages/MemberManagement/MemberList/Edit/BettingReport.vue"),
-                    meta: { menuShow: ["agent", "anibetAgent"], i18nKey: "menu.betting_report" }
+                    meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.betting_report" }
                   },
                   {
                     path: "PrivateMessage",
                     name: "EditPrivateMessage",
                     component: () => import("pages/MemberManagement/MemberList/Edit/PrivateMessage.vue"),
-                    meta: { menuShow: ["agent", "anibetAgent"], i18nKey: "menu.private_message" }
+                    meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.private_message" }
                   },
                   {
                     path: "OperationReport",
                     name: "EditOperationReport",
                     component: () => import("pages/MemberManagement/MemberList/Edit/OperationReport.vue"),
-                    meta: { menuShow: ["agent"], i18nKey: "menu.operation_report" }
+                    meta: { menuShow: ["agent", , "amusevip"], i18nKey: "menu.operation_report" }
                   },
                   {
                     path: "Remark",
                     name: "EditRemark",
                     component: () => import("pages/MemberManagement/MemberList/Edit/Remark.vue"),
-                    meta: { menuShow: ["agent"], i18nKey: "menu.private_remark" }
+                    meta: { menuShow: ["agent", "amusevip"], i18nKey: "menu.private_remark" }
                   }
                 ]
               }
@@ -268,7 +269,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "會員層級", i18nKey: "menu.member_level", link: "/" }],
               icon: "article",
-              menuShow: ["agent"]
+              menuShow: ["agent", "amusevip"]
             },
             children: [
               {
@@ -322,7 +323,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "會員額度調整", i18nKey: "menu.member_quota", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent", "amusevip"]
             }
           },
           {
@@ -805,7 +806,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "系統設定", i18nKey: "menu.system_settings", link: "/" }],
           icon: "system",
-          menuShow: ["generalAgent", "agent", "anibetAgent"]
+          menuShow: ["generalAgent", "agent", "anibetAgent", "amusevip"]
         },
         children: [
           {
@@ -823,7 +824,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "IP白名單設定", i18nKey: "menu.ip_whitelist_settings", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["generalAgent", "agent", "anibetAgent"]
+              menuShow: ["generalAgent", "agent", "anibetAgent", "amusevip"]
             },
             children: [
               {
@@ -871,7 +872,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "網站設定", i18nKey: "menu.website_settings", link: "/" }],
           icon: "system",
-          menuShow: ["agent", "anibetAgent"]
+          menuShow: ["agent", "anibetAgent", "amusevip"]
         },
         children: [
           {
@@ -883,7 +884,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [
                 { name: "banner設定", i18nKey: "menu.banner_settings", link: "/WebsiteSettings/BannerSettings/Home" }
               ],
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent", "amusevip"]
             },
             children: [
               {
@@ -982,7 +983,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "產品", i18nKey: "menu.product", link: "/" }],
           icon: "product",
-          menuShow: ["admin", "agent", "generalAgent", "anibetAgent"]
+          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
         },
         children: [
           {
@@ -991,7 +992,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
               icon: "toggle_on",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
             }
           },
           {
@@ -1002,7 +1003,7 @@ export const routes: RouteRecordRaw[] = [
                 { name: "遊戲入口設置", i18nKey: "menu.game_entrance_settings", link: "/Product/GameEntranceSettings" }
               ],
               icon: "construction",
-              menuShow: ["admin", "agent", "anibetAgent"]
+              menuShow: ["admin", "agent", "anibetAgent", "amusevip"]
             }
           },
           {
@@ -1381,7 +1382,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "統計報表", i18nKey: "menu.report", link: "/Report" }],
           icon: "report",
-          menuShow: ["admin", "agent", "generalAgent", "anibetAgent"]
+          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
         },
         children: [
           {
@@ -1390,7 +1391,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "現金報表", i18nKey: "menu.cash_report", link: "/" }],
               icon: "account_balance_wallet",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
             },
             children: [
               {
@@ -1424,7 +1425,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "存款紀錄查詢", i18nKey: "menu.deposit_record_inquiry", link: "/" }],
               icon: "monetization_on",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent", "amusevip"]
             }
           },
           {
@@ -1434,7 +1435,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "出款紀錄查詢", i18nKey: "menu.withdrawal_record_inquiry", link: "/" }],
               icon: "credit_card",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent", "amusevip"]
             }
           },
           {
@@ -1445,7 +1446,7 @@ export const routes: RouteRecordRaw[] = [
                 { name: "帳變明細", i18nKey: "menu.account_flow_report", link: "/Report/AccountFlowReport" }
               ],
               icon: "account_balance_wallet",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent", "amusevip"]
             }
           },
           {
@@ -1454,7 +1455,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "產品投注報表", i18nKey: "menu.product_bet_report", link: "/" }],
               icon: "inventory",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
             },
             children: [
               {
@@ -1487,7 +1488,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "投注報表", i18nKey: "menu.bet_report", link: "/" }],
               icon: "inventory",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent", "amusevip"]
             },
             children: [
               {
@@ -1551,7 +1552,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "投注紀錄查詢", i18nKey: "menu.bet_record_inquiry", link: "/Report/BetRecord" }],
               icon: "attach_money",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent", "amusevip"]
             }
           },
           {
@@ -1561,7 +1562,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "用戶報表", i18nKey: "menu.user_report", link: "/Report/UserReport" }],
               icon: "people",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
             },
             children: [
               {
@@ -1691,7 +1692,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "訊息中心", i18nKey: "menu.message_center", link: "/MessageCenter" }],
           icon: "announcement",
-          menuShow: ["agent", "anibetAgent"]
+          menuShow: ["agent", "anibetAgent", "amusevip"]
         },
         children: [
           {
@@ -1700,7 +1701,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "最新公告", i18nKey: "menu.newest_announcement", link: "/" }],
               icon: "announcement",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent", "amusevip"]
             }
           },
           {

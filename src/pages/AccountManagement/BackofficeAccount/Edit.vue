@@ -122,12 +122,12 @@
                 />
               </q-card-actions>
             </q-card>
-            <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+            <!-- <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
               <q-card-section class="text-black q-pa-sm">
                 <div>{{ $t("common.verify_binding") }}</div>
               </q-card-section>
 
-              <!-- <q-card-actions align="left">
+              <q-card-actions align="left">
                 <q-btn-toggle
                   v-model="form.verify_binding"
                   toggle-color="main-color"
@@ -136,7 +136,7 @@
                     { label: t('common.unbind'), value: false }
                   ]"
                 />
-              </q-card-actions>-->
+              </q-card-actions>
               <q-btn
                 color="primary"
                 :label="$t('common.unbind')"
@@ -144,7 +144,7 @@
                 :disable="!form.ga_binded"
                 class="q-mt-sm"
               />
-            </q-card>
+            </q-card> -->
 
             <!-- <div class="col-6 col-md-3 col-lg-auto">
               <q-toggle
