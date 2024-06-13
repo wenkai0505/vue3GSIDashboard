@@ -125,7 +125,19 @@
   const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetAgentMemberCommissionSetting) {
-    await search(queryForm)
+    if (!queryForm.memberAccount) {
+      await search(queryForm)
+    } else {
+      router.push({
+        name: "AgentMemberCommissionSettingLevel0Detail",
+        params: {
+          commission_id: queryForm.memberAccount
+        },
+        query: {
+          commission_name: ""
+        }
+      })
+    }
   }
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
@@ -220,7 +232,7 @@
         commission_id: row.id
       },
       query: {
-        commission_name: row.commission_name
+        commission_name: row.name
       }
     })
   }

@@ -12,7 +12,6 @@
           :columns="tableColumn"
           table-header-class="bg-success"
           row-key="id"
-          hide-no-data
         >
           <template #body="props">
             <q-tr v-if="tableDatas.length">
@@ -29,17 +28,12 @@
               <q-td key="next_level_count" :props="props">
                 {{ props.row.next_level_count }}
               </q-td>
-              <q-td v-for="(item, index) in tableData.currency_limit" :key="index" class="text-center">
-                {{ item.limit }}%
-              </q-td>
+              <q-td v-for="(item, index) in currencyTable" :key="index" class="text-center"> {{ item.limit }}% </q-td>
             </q-tr>
-
-            <!-- 查無資料 -->
-            <q-tr v-else>
-              <q-td colspan="99">
-                <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-              </q-td>
-            </q-tr>
+          </template>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
           </template>
         </q-table>
       </template>
@@ -52,7 +46,12 @@
   import { computed, reactive, onMounted, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getAgentMemberCommissionSettingListDetail } from "@/api/agentMemberManagements"
+
+  import {
+    getAgentMemberCommissionSettingListDetail,
+    getAgentMemberCommissionSettingListDetailAccount
+  } from "@/api/agentMemberManagements"
+
   import type { GetCommissionSettingList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
@@ -71,15 +70,30 @@
 
   const message = computed(() => {
     const { commission_name } = route.query
-    return `${commission_name}`
+    if (!isNaN(Number(route.params.commission_id))) {
+      return `${commission_name}`
+    } else {
+      return commission.value
+    }
   })
   const store = useQueryStore()
+  const commission = ref("")
+  let detailApi
+  let id = route.params.commission_id as string
 
-  const { search, spinShow, isSuccess, tableData } = useSearch(getAgentMemberCommissionSettingListDetail)
+  if (!isNaN(Number(route.params.commission_id))) {
+    console.log("xx")
+    detailApi = getAgentMemberCommissionSettingListDetail
+  } else {
+    detailApi = getAgentMemberCommissionSettingListDetailAccount
+  }
 
-  const id = route.params.commission_id as string
+  const { search, spinShow, isSuccess, tableData } = useSearch(detailApi)
+
   const tableDatas = ref([])
   const showTable = ref(false)
+  const currencyTable = ref([])
+
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "account",
@@ -99,26 +113,55 @@
   onMounted(async () => {
     store.getCurrencyList()
     console.log(id)
-    Promise.all([search(parseInt(id))])
+    Promise.all([search(id)])
       .then(() => {
         // 查無資料則踢回上一頁
         if (!isSuccess.value) {
           //goBack()
         }
-        tableDatas.value = tableData.value.members
-        tableData.value.currency_limit.forEach((currency: any) => {
-          // 查找對應的幣別資料
-          const currencyData = store.currencyList.find((item) => item.value === currency.currency_id)
-          if (currencyData) {
-            tableColumn.value?.push({
-              name: currencyData.label,
-              label: currencyData.label,
-              field: currencyData.label,
-              sortable: false,
-              align: "center"
-            })
-          }
-        })
+        //如果不是帳號搜尋
+        if (!isNaN(Number(route.params.commission_id))) {
+          tableDatas.value = tableData.value
+          console.log(tableData.value)
+          tableData.value[0].currency_limit.forEach((currency: any) => {
+            // 查找對應的幣別資料
+            const currencyData = store.currencyList.find((item) => item.value === currency.currency_id)
+            if (currencyData) {
+              tableColumn.value?.push({
+                name: currencyData.label,
+                label: currencyData.label,
+                field: currencyData.label,
+                sortable: false,
+                align: "center"
+              })
+              currencyTable.value.push({
+                currency_id: currency.currency_id,
+                limit: currency.limit
+              })
+            }
+          })
+        } else {
+          //帳號搜尋
+          tableDatas.value.push(tableData.value.member_info)
+          commission.value = tableData.value.name
+          tableData.value.currency_limit.forEach((currency: any) => {
+            const currencyData = store.currencyList.find((item) => item.value === currency.currency_id)
+            if (currencyData) {
+              tableColumn.value?.push({
+                name: currencyData.label,
+                label: currencyData.label,
+                field: currencyData.label,
+                sortable: false,
+                align: "center"
+              })
+              currencyTable.value.push({
+                currency_id: currency.currency_id,
+                limit: currency.limit
+              })
+            }
+          })
+        }
+
         showTable.value = true
       })
       .catch((e: any) => {

@@ -301,9 +301,9 @@
         table-header-class="bg-success"
       >
         <template #body="props">
-          <q-tr>
-            <q-td v-for="(item, index) in currency" :key="index" style="text-align: center">
-              {{ item[Object.keys(item)[0]] }}
+          <q-tr :props="props">
+            <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
+              {{ props.row[col.name] }}
             </q-td>
           </q-tr>
         </template>
@@ -479,11 +479,11 @@
   const genderList = ref([
     {
       label: t("common.man"),
-      value: 1
+      value: 0
     },
     {
       label: t("common.woman"),
-      value: 0
+      value: 1
     }
   ])
   const countryCode = ref(["+886", "+86"])

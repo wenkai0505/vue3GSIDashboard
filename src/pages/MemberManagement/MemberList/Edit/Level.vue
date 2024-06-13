@@ -32,7 +32,7 @@
               >
                 <div class="text-h6">
                   <q-input
-                    v-model.trim="formData.lang[language.current]"
+                    v-model.trim="formData.lang[lang.label]"
                     outlined
                     dense
                     hide-bottom-space
@@ -57,8 +57,8 @@
               borderless
               disable
               :placeholder="$t('common.please_enter_content')"
-              class="q-pt-none"
-              style="max-width: 31.25rem; padding-top: 0.625rem"
+              class="q-pt-md"
+              style="max-width: 31.25rem"
             />
           </div>
         </div>
@@ -68,28 +68,35 @@
         <q-separator />
       </q-card-section>
 
-      <q-card-section class="q-pt-xs">
+      <q-card-section class="q-pt-xs" v-if="!spinShow">
         <div class="row q-col-gutter-md">
           <!-- 晉級設置 -->
           <div class="col-12 col-md-6 q-mb-md multiTable">
             <div class="text-bold q-mb-md text-left">{{ $t("common.promotion_settings") }}</div>
+            <div class="row items-center">
+              <div class="text-bold q-mb-md text-left">{{ $t("table_header.promotion_calculation_method") }}</div>
+              <q-option-group
+                v-model="formData.level_up_tags"
+                :options="levelUpTags"
+                color="primary"
+                class="row q-mb-md"
+                :disable="true"
+              />
+            </div>
             <q-markup-table square separator="none">
               <thead thead class="bg-success">
                 <tr>
                   <th rowspan="2">{{ $t("table_header.currency") }}</th>
                   <th colspan="2">{{ $t("table_header.level_up_condition") }}</th>
-                  <th colspan="2">{{ $t("table_header.level_up_offer") }}</th>
                 </tr>
                 <tr>
                   <th>{{ $t("table_header.validate_bet") }}</th>
                   <th>{{ $t("table_header.deposit_amount") }}</th>
-                  <th>{{ $t("table_header.level_up_reward") }}</th>
-                  <th>{{ $t("table_header.birthday_reward") }}</th>
                 </tr>
               </thead>
 
               <tbody>
-                <tr v-for="item in currencyList" :key="item.value">
+                <tr v-for="(item, index) in store.currencyList" :key="index">
                   <!-- 幣別 -->
                   <td key="currency">
                     {{ item.label }}
@@ -106,14 +113,13 @@
                       outline
                       borderless
                       disable
-                      :placeholder="$t('common.please_enter_content')"
                     />
                   </q-td>
 
                   <!-- 存款金額 -->
                   <q-td key="deposit_amount">
                     <q-number
-                      v-model="formData.promotion_deposit[item.value]"
+                      v-model="formData.deposit_amount[item.value]"
                       :options="generalOptions"
                       outlined
                       dense
@@ -121,11 +127,34 @@
                       outline
                       borderless
                       disable
-                      :placeholder="$t('common.please_enter_content')"
                     />
                   </q-td>
+                </tr>
+              </tbody>
+            </q-markup-table>
+          </div>
 
-                  <!-- 晉級禮金 -->
+          <div class="col-12 col-md-6 q-mb-md multiTable">
+            <div class="text-bold q-mb-md text-left">{{ $t("table_header.gift_money_settings") }}</div>
+            <q-markup-table square separator="none">
+              <thead thead class="bg-success">
+                <tr>
+                  <th rowspan="2">{{ $t("table_header.currency") }}</th>
+                  <th colspan="2">{{ $t("table_header.level_up_offer") }}</th>
+                </tr>
+                <tr>
+                  <th>{{ $t("table_header.level_up_reward") }}</th>
+                  <th>{{ $t("table_header.birthday_reward") }}</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr v-for="(item, index) in store.currencyList" :key="index">
+                  <!-- 幣別 -->
+                  <td key="currency">
+                    {{ item.label }}
+                  </td>
+
                   <q-td key="level_up_reward">
                     <q-number
                       v-model="formData.promotion_bonus[item.value]"
@@ -136,11 +165,9 @@
                       outline
                       borderless
                       disable
-                      :placeholder="$t('common.please_enter_content')"
                     />
                   </q-td>
 
-                  <!-- 生日禮金 -->
                   <q-td key="birthday_reward">
                     <q-number
                       v-model="formData.promotion_birthday_bonus[item.value]"
@@ -151,94 +178,6 @@
                       outline
                       borderless
                       disable
-                      :placeholder="$t('common.please_enter_content')"
-                    />
-                  </q-td>
-                </tr>
-              </tbody>
-            </q-markup-table>
-          </div>
-
-          <div class="col-12 col-md-6 q-mb-md multiTable">
-            <div class="text-bold q-mb-md text-left">{{ $t("table_header.deposit_settings") }}</div>
-            <q-markup-table square separator="none">
-              <thead thead class="bg-success">
-                <tr>
-                  <th rowspan="2">{{ $t("table_header.currency") }}</th>
-                  <th colspan="4">{{ $t("table_header.deposit_fee") }}</th>
-                </tr>
-
-                <tr>
-                  <th>{{ $t("table_header.bank_card") }}</th>
-                  <th>{{ $t("table_header.third_party_payment") }}</th>
-                  <th>{{ $t("table_header.electronic_wallet") }}</th>
-                  <th>{{ $t("table_header.audit_ratio") }}</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                <tr v-for="item in currencyList" :key="item.value">
-                  <!-- 幣別 -->
-                  <td key="currency">
-                    {{ item.label }}
-                  </td>
-
-                  <!-- 銀行卡 -->
-                  <q-td key="deposit_bank_card">
-                    <q-input
-                      v-model="formData.deposit_bank_card[item.value]"
-                      :options="precision"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      disable
-                      :placeholder="'0%'"
-                    />
-                  </q-td>
-
-                  <!-- 第三方支付 -->
-                  <q-td key="deposit_third_payment">
-                    <q-input
-                      v-model="formData.deposit_third_payment[item.value]"
-                      :options="precision"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      disable
-                      :placeholder="'0%'"
-                    />
-                  </q-td>
-                  <!--電子錢包 -->
-                  <q-td key="deposit_electronic_wallet">
-                    <q-input
-                      v-model="formData.deposit_electronic_wallet[item.value]"
-                      :options="precision"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      disable
-                      :placeholder="'0%'"
-                    />
-                  </q-td>
-
-                  <!-- 倍數 -->
-                  <q-td key="deposit_audit_ratio">
-                    <q-input
-                      v-model="formData.deposit_audit_ratio[item.value]"
-                      :options="precision"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      disable
-                      :placeholder="'0%'"
                     />
                   </q-td>
                 </tr>
@@ -246,179 +185,15 @@
             </q-markup-table>
           </div>
           <!--end-->
-          <div class="col-12 q-mb-md multiTable">
-            <div class="text-bold q-mb-md text-left">{{ $t("table_header.withdrawal_settings") }}</div>
-            <q-markup-table square separator="none">
-              <thead thead class="bg-success">
-                <tr>
-                  <th rowspan="2">{{ $t("table_header.currency") }}</th>
-                  <th colspan="2">{{ $t("table_header.withdraw_limit_by_day") }}</th>
-                  <th colspan="4">{{ $t("table_header.withdrawal_fee") }}</th>
-                </tr>
-
-                <tr>
-                  <th>{{ $t("table_header.withdraw_limit_amount") }}</th>
-                  <th>{{ $t("table_header.withdraw_count") }}</th>
-                  <th>{{ $t("table_header.bank_card") }}</th>
-                  <th>{{ $t("table_header.third_party_payment") }}</th>
-                  <th>{{ $t("table_header.electronic_wallet") }}</th>
-                  <th>{{ $t("table_header.failure_to_meet_fees") }}</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                <tr v-for="item in currencyList" :key="item.value">
-                  <!-- 幣別 -->
-                  <td key="currency">
-                    {{ item.label }}
-                  </td>
-                  <q-td key="single_limit_min">
-                    <div class="q-flex q-item-center">
-                      <q-number
-                        v-if="formData.single_withdraw_limit[item.value]"
-                        v-model="formData.single_withdraw_limit[item.value].min"
-                        :options="generalOptions"
-                        outlined
-                        dense
-                        hide-bottom-space
-                        outline
-                        class="q-mr-sm"
-                        disable
-                        style="width: 50%"
-                      />
-                      <q-number
-                        v-else
-                        v-model="default_limit"
-                        :options="generalOptions"
-                        outlined
-                        dense
-                        hide-bottom-space
-                        outline
-                        class="q-mr-sm"
-                        disable
-                        style="width: 50%"
-                      />
-                      -
-                      <q-number
-                        v-if="formData.single_withdraw_limit[item.value]"
-                        v-model="formData.single_withdraw_limit[item.value].max"
-                        :options="generalOptions"
-                        outlined
-                        dense
-                        hide-bottom-space
-                        outline
-                        class="q-ml-sm"
-                        disable
-                        style="width: 50%"
-                      />
-                      <q-number
-                        v-else
-                        v-model="default_limit"
-                        :options="generalOptions"
-                        outlined
-                        dense
-                        hide-bottom-space
-                        outline
-                        disable
-                        class="q-ml-sm"
-                        style="width: 50%"
-                      />
-                    </div>
-                  </q-td>
-
-                  <!-- 取款次數 -->
-                  <q-td key="withdraw_num">
-                    <q-number
-                      v-model="formData.withdraw_count[item.value]"
-                      :options="generalOptions"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      disable
-                      :placeholder="$t('common.please_enter_content')"
-                    />
-                  </q-td>
-
-                  <!-- 銀行卡 -->
-                  <q-td key="deposit_bank_card">
-                    <q-input
-                      v-model="formData.withdraw_bank_card[item.value]"
-                      :options="precision"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      disable
-                      :placeholder="'0%'"
-                    />
-                  </q-td>
-
-                  <!-- 第三方支付 -->
-                  <q-td key="deposit_third_payment">
-                    <q-input
-                      v-model="formData.withdraw_third_payment[item.value]"
-                      :options="precision"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      disable
-                      :placeholder="'0%'"
-                    />
-                  </q-td>
-                  <!--電子錢包 -->
-                  <q-td key="deposit_electronic_wallet">
-                    <q-input
-                      v-model="formData.withdraw_electronic_wallet[item.value]"
-                      :options="precision"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      disable
-                      :placeholder="'0%'"
-                    />
-                  </q-td>
-
-                  <!-- 倍數 -->
-                  <q-td key="deposit_audit_ratio">
-                    <q-input
-                      v-model="formData.withdraw_audit_ratio[item.value]"
-                      :options="precision"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      disable
-                      :placeholder="'0%'"
-                    />
-                  </q-td>
-                </tr>
-              </tbody>
-            </q-markup-table>
-          </div>
         </div>
       </q-card-section>
 
-      <q-card-section class="q-pb-xs">
+      <!-- <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.deposit_method_settings") }}</div>
       </q-card-section>
 
       <q-card-section class="q-pt-xs" v-if="!spinShow">
-        <!--
-        <SelectAllOptionGroup
-          :parentValue="formData.deposit_bank_card"
-          :group-options="bankCardTags"
-          :read-only="readOnly"
-          @update:parentValue="handelBankCardTags"
-          :selectAllLabel="$t('table_header.bank_card')"
-        />-->
+
         <div v-for="(label, value) in typeList" :key="value">
           <SelectAllOptionGroup
             :parentValue="formData.deposit_label"
@@ -444,7 +219,7 @@
           />
         </div>
       </q-card-section>
-
+    -->
       <q-card-actions v-if="!readOnly" class="q-py-md" align="center">
         <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
           {{ $t("btn.cancel") }}
@@ -467,7 +242,7 @@
   import type { MemberInfoLevelItem } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import { useQueryStore } from "@/stores/queryStore"
-  import { CURRENCY_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, LANGUAGE_TYPE, LEVEL_UP_TYPE } from "@/utils/constants"
 
   const route = useRoute()
   const router = useRouter()
@@ -491,6 +266,14 @@
     list: languageList,
     current: languageList.value[0].value
   })
+  const levelUpTags = computed(() =>
+    Object.values(LEVEL_UP_TYPE.Enums)
+      .filter((v) => !isNaN(Number(v)))
+      .map((item) => ({
+        label: t(LEVEL_UP_TYPE.I18nKeys[item as keyof typeof LEVEL_UP_TYPE.I18nKeys]),
+        value: item
+      }))
+  )
 
   const { enumToArray } = useCommon()
   const currencyList = computed(() => {
@@ -516,43 +299,14 @@
   }
   const form = reactive<MemberInfoLevelItem>([
     {
-      lang: {
-        en: "Test",
-        th: "",
-        id: "",
-        vi: "",
-        "zh-cn": "",
-        "zh-tw": "測試"
-      },
+      lang: {},
       remark: "",
-      //先塞假資料 待API
-      valid_bet_amount: { USD: "10000" },
-      promotion_deposit: { USD: "10000" },
-      promotion_bonus: { USD: "10000" },
-      deposit_amount: { USD: "10000" },
-      promotion_birthday_bonus: { USD: "10000" },
-      deposit_bank_card: { USD: "10%" },
-      deposit_electronic_wallet: { USD: "10%" },
-      deposit_third_payment: { USD: "10%" },
-      deposit_audit_ratio: { USD: "10%" },
-      single_withdraw_limit: {
-        USD: {
-          max: "200",
-          min: "100"
-        }
-      },
-      total_withdraw_limit: {
-        USD: "10000"
-      },
-      withdraw_count: {
-        USD: 100
-      },
-      withdraw_bank_card: { USD: "10%" },
-      withdraw_electronic_wallet: { USD: "10%" },
-      withdraw_third_payment: { USD: "10%" },
-      withdraw_audit_ratio: { USD: "10%" },
-      deposit_label: [1, 2],
-      withdraw_label: [3, 4]
+      level_up_tags: 1,
+      promotion_type: 0,
+      valid_bet_amount: {},
+      deposit_amount: {},
+      promotion_bonus: {},
+      promotion_birthday_bonus: {}
     }
   ])
 
@@ -668,14 +422,41 @@
         id: id
       }
       const { data } = await getMemberLevel(sendData)
-      spinShow.value = false
 
       if (!data || !Object.keys(data).length) {
         //goBack()
         return
       }
-      formData.remark = "OK"
+      formData.lang = data.lang
+      formData.remark = data.remark
+
+      const validBetAmount = {}
+      const depositAmount = {}
+
+      data.condition.forEach((item) => {
+        validBetAmount[item.currency_id] = item.valid_bet_amount
+        depositAmount[item.currency_id] = item.deposit_amount
+      })
+
+      formData.valid_bet_amount = validBetAmount
+      formData.deposit_amount = depositAmount
+
+      const promotion_bonus = {}
+      const birthday_bonus = {}
+
+      data.reward.forEach((item) => {
+        promotion_bonus[item.currency_id] = item.promotion_bonus
+        birthday_bonus[item.currency_id] = item.birthday_bonus
+      })
+      formData.promotion_bonus = promotion_bonus
+      formData.promotion_birthday_bonus = birthday_bonus
+
+      formData.withdraw_count = data.withdraw_count
+
+      formData.level_up_tags = data.promotion_type === 0 ? 1 : data.promotion_type
+      spinShow.value = false
     } catch (error) {
+      console.log(error)
       // goBack()
     }
   }
@@ -883,7 +664,7 @@
 <style lang="scss" scoped>
   @import "@/css/subPage.scss";
   ::v-deep(.q-tab) {
-    width: 10%;
+    width: 13%;
     flex: 0 0 auto;
   }
 
@@ -908,6 +689,10 @@
 
   ::v-deep(.q-field--disabled .q-field__control) {
     background-color: rgba(194, 194, 202, 0.3);
+  }
+
+  ::v-deep(.q-tabs__content--align-center) {
+    justify-content: left;
   }
 
   /*輸入框相關 end*/

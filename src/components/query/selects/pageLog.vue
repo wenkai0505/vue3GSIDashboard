@@ -1,7 +1,7 @@
 <template>
   <!-- 頁 -->
   <querySelect
-    v-if="dropdownData.list.length"
+    v-if="pageList.length"
     v-bind="attrs"
     v-model="model"
     :name="name"
@@ -10,7 +10,7 @@
     standout="bg-white text-black"
     rounded
     :label="$t('query_params.page')"
-    :list="dropdownData.list"
+    :list="pageList"
   />
 </template>
 
@@ -19,6 +19,8 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { PAGE_LOG } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
+  import { useQueryStore } from "@/stores/queryStore"
+  import { useI18n } from "vue-i18n"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -28,27 +30,22 @@
       default: () => ""
     }
   })
+  const { t } = useI18n()
+
+  const store = useQueryStore()
 
   const attrs = useAttrs()
 
   const model = defineModel<string | number | undefined>()
 
-  const dropdownData = reactive<{
-    list: {
-      label: string
-      value: number
-    }[]
-  }>({
-    list: []
-  })
+  const pageList = reactive([])
+  onMounted(async () => {
+    await store.getPageLog()
 
-  const { numberEnumToArray } = useCommon()
-
-  onMounted(() => {
-    numberEnumToArray(PAGE_LOG.Enums).forEach((item) => {
-      dropdownData.list.push({
-        label: PAGE_LOG.I18nKeys[item as keyof typeof PAGE_LOG.I18nKeys] || "common.unknow",
-        value: item as number
+    store.pageLog.forEach((item) => {
+      pageList.push({
+        label: t("account_management." + item.label),
+        value: item.value
       })
     })
   })
