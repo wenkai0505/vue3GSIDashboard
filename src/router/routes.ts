@@ -805,7 +805,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "系統設定", i18nKey: "menu.system_settings", link: "/" }],
           icon: "system",
-          menuShow: ["admin", "agent", "anibetAgent"]
+          menuShow: ["generalAgent", "agent", "anibetAgent"]
         },
         children: [
           {
@@ -823,7 +823,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "IP白名單設定", i18nKey: "menu.ip_whitelist_settings", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["admin", "agent", "anibetAgent"]
+              menuShow: ["generalAgent", "agent", "anibetAgent"]
             },
             children: [
               {

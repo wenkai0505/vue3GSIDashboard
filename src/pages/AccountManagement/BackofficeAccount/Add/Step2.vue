@@ -31,13 +31,34 @@
             <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.name" class="custom-box">
               {{ $t("account_management." + menu.name) }}
               <div class="custom-edit">
-                <span class="btn_green q-mr-md" v-if="menu.actions.edit !== undefined">{{ $t("common.edit") }}</span>
+                <!--<span class="btn_green q-mr-md" v-if="menu.actions.edit !== undefined">{{ $t("common.edit") }}</span>
 
                 <span class="btn_green q-mr-md" v-if="menu.actions.view !== undefined">{{ $t("common.check") }}</span>
 
                 <span class="btn_green q-mr-md" v-if="menu.actions.export !== undefined">{{
                   $t("common.export")
-                }}</span>
+                }}</span>-->
+                <q-checkbox
+                  v-if="menu.actions.edit !== undefined"
+                  v-model="menu.actions.edit"
+                  :label="$t('common.edit')"
+                  color="main-color"
+                  :disable="true"
+                />
+                <q-checkbox
+                  v-if="menu.actions.view !== undefined"
+                  v-model="menu.actions.view"
+                  :label="$t('common.check')"
+                  color="main-color"
+                  :disable="true"
+                />
+                <q-checkbox
+                  v-if="menu.actions.export !== undefined"
+                  v-model="menu.actions.export"
+                  :label="$t('common.export')"
+                  color="main-color"
+                  :disable="true"
+                />
               </div>
             </div>
           </div>
@@ -230,5 +251,8 @@
   }
   .red {
     color: #ff4343;
+  }
+  ::v-deep(.q-checkbox.disabled) {
+    opacity: 1 !important;
   }
 </style>

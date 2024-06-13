@@ -37,9 +37,9 @@ export const getAgentMemberCommissionSettingList = (params: Request.GetAgentMemb
     getCommissionAccount(params.memberAccount)
     return
   }
-
+  console.log(params)
   const payload = {
-    name: params.commission_name,
+    name: params.commissionName,
     //account: params.memberAccount,
     enabled: params.enable
     /* offset: params.offset,
@@ -51,9 +51,9 @@ export const getAgentMemberCommissionSettingList = (params: Request.GetAgentMemb
   })
 }
 /**列表-0級會員詳細*/
-export const getAgentMemberCommissionSettingListDetail = (params: { id: number }) => {
+export const getAgentMemberCommissionSettingListDetail = (id: number) => {
   return get<Response.GetAgentMemberCommissionSetting>(
-    `/commissions/settings/detail/${params.id}`,
+    `/commissions/settings/detail/${id}`,
     {},
     {
       name: "getAgentMemberCommissionSettingList"

@@ -36,7 +36,14 @@
               </q-td>
               <!-- 啟/停用 -->
               <q-td key="enable" :props="props">
-                <q-toggle v-model="props.row.enable" color="green" :false-value="0" :true-value="1" keep-color />
+                <q-toggle
+                  v-model="props.row.enable"
+                  color="green"
+                  :false-value="0"
+                  :true-value="1"
+                  keep-color
+                  @click="updateEnable(props.row)"
+                />
               </q-td>
 
               <!-- 功能 -->
@@ -90,7 +97,7 @@
   import { useDialog } from "src/hook/useDialog"
   import { REWARD_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getAgentMemberCommissionSettingList } from "@/api/agentMemberManagements"
+  import { getAgentMemberCommissionSettingList, updateAgentMemberCommissionSetting } from "@/api/agentMemberManagements"
   import type { GetAgentMemberCommissionSetting } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
 
@@ -216,5 +223,21 @@
         commission_name: row.commission_name
       }
     })
+  }
+
+  const updateEnable = async (row: GetAgentMemberCommissionSetting) => {
+    let sendData = {
+      id: row.id,
+      enabled: row.enable === 1 ? true : false
+    }
+    const res = await updateAgentMemberCommissionSetting(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    }
   }
 </script>

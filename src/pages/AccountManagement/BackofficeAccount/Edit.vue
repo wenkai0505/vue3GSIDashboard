@@ -14,7 +14,14 @@
         <q-card-section class="q-pt-xs">
           <div class="row q-col-gutter-md">
             <div class="col-6">
-              <q-input v-model="form.account" outlined readonly stack-label :label="$t('table_header.account')" />
+              <q-input
+                v-model="form.account"
+                outlined
+                readonly
+                stack-label
+                :label="$t('table_header.account')"
+                :placeholder="$t('common.please_enter_content')"
+              />
             </div>
             <div class="col-6">
               <q-input
@@ -24,10 +31,18 @@
                 stack-label
                 :loading="spinShow"
                 :label="$t('common.change_password')"
+                :placeholder="$t('common.please_enter_content')"
               />
             </div>
             <div class="col-4">
-              <q-input v-model="form.name" outlined stack-label :loading="spinShow" :label="$t('table_header.name')" />
+              <q-input
+                v-model="form.name"
+                outlined
+                stack-label
+                :loading="spinShow"
+                :label="$t('table_header.name')"
+                :placeholder="$t('common.please_enter_content')"
+              />
             </div>
             <div class="col-4">
               <q-input
@@ -36,6 +51,7 @@
                 stack-label
                 :loading="spinShow"
                 :label="$t('table_header.phone_number')"
+                :placeholder="$t('common.please_enter_content')"
               />
             </div>
             <div class="col-4">
@@ -45,6 +61,7 @@
                 stack-label
                 :loading="spinShow"
                 :label="$t('table_header.email')"
+                :placeholder="$t('common.please_enter_content')"
               />
             </div>
             <div class="col-12">
@@ -55,6 +72,7 @@
                 :loading="spinShow"
                 type="textarea"
                 :label="$t('table_header.remark')"
+                :placeholder="$t('common.please_enter_content')"
               />
             </div>
 
@@ -119,7 +137,13 @@
                   ]"
                 />
               </q-card-actions>-->
-              <q-btn color="primary" :label="$t('common.unbind')" @click="onUnbind" />
+              <q-btn
+                color="primary"
+                :label="$t('common.unbind')"
+                @click="onUnbind"
+                :disable="!form.ga_binded"
+                class="q-mt-sm"
+              />
             </q-card>
 
             <!-- <div class="col-6 col-md-3 col-lg-auto">
@@ -170,7 +194,7 @@
                 <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.name" class="custom-box">
                   {{ $t("account_management." + menu.name) }}
                   <div class="custom-edit">
-                    <span class="btn_green q-mr-md" v-if="menu.actions.edit !== undefined">{{
+                    <!--<span class="btn_green q-mr-md" v-if="menu.actions.edit !== undefined">{{
                       $t("common.edit")
                     }}</span>
 
@@ -180,7 +204,28 @@
 
                     <span class="btn_green q-mr-md" v-if="menu.actions.export !== undefined">{{
                       $t("common.export")
-                    }}</span>
+                    }}</span>-->
+                    <q-checkbox
+                      v-if="menu.actions.edit !== undefined"
+                      v-model="menu.actions.edit"
+                      :label="$t('common.edit')"
+                      color="main-color"
+                      :disable="true"
+                    />
+                    <q-checkbox
+                      v-if="menu.actions.view !== undefined"
+                      v-model="menu.actions.view"
+                      :label="$t('common.check')"
+                      color="main-color"
+                      :disable="true"
+                    />
+                    <q-checkbox
+                      v-if="menu.actions.export !== undefined"
+                      v-model="menu.actions.export"
+                      :label="$t('common.export')"
+                      color="main-color"
+                      :disable="true"
+                    />
                   </div>
                 </div>
               </div>
@@ -257,7 +302,7 @@
     email: "",
     password: "",
     remark: "",
-    verify_binding: false
+    ga_binded: false
   })
 
   function goBack() {
@@ -284,7 +329,7 @@
         form.remark = detailResponse.data.remark
         form.enabled = detailResponse.data.enabled
         form.is_ban = detailResponse.data.is_ban
-        form.verify_binding = detailResponse.data.verify_binding
+        form.ga_binded = detailResponse.data.ga_binded
 
         Object.assign(permissionList, permissionResponse.data.list)
         //取得下拉內容
@@ -449,6 +494,10 @@
   }
   ::v-deep(.q-select .q-field__control) {
     height: 56px;
+  }
+
+  ::v-deep(.q-checkbox.disabled) {
+    opacity: 1 !important;
   }
 
   .bg-transparent {

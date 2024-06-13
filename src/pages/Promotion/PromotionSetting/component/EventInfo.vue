@@ -612,7 +612,7 @@
     form.value.start_date = newValue.from || ""
     form.value.end_date = newValue.to || ""
   })
-  watch(
+  /*watch(
     reward,
     (newValue) => {
       if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
@@ -627,7 +627,7 @@
       }
     },
     { deep: true }
-  )
+  )*/
   watchEffect(async () => {
     // 沿用設定
     const payload = {

@@ -10,7 +10,7 @@
       <div style="width: 800px">
         <EventInfo :readOnly="true" :accountOption="accountOption"></EventInfo>
       </div>
-      <RebateRatio :readOnly="true" />
+      <RebateRatio :readOnly="true" v-if="showComponent" />
       <!--<CommissionLimit />-->
       <q-card-actions class="row q-gutter-md item-center justify-center">
         <q-btn style="min-width: 12rem" outline :label="$t('btn.cancel')" color="primary" @click="onCancel" />

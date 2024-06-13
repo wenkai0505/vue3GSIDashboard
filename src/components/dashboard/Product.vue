@@ -120,7 +120,7 @@
   const router = useRouter()
   function onDetails() {
     router.push({
-      name: "ProductBetReport"
+      name: "ProductBetReportList"
     })
   }
 </script>
