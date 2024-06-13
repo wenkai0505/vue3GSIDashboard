@@ -5,8 +5,8 @@ export function useUserInfo() {
   const userInfo = useUserInfoStore()
 
   const useAnibetGenetalAgents = ["anib"]
-  const useAnibetAgents = ["anip", "samj"]
-  const useAMUSEVIP = ["amusevip"]
+  const useAnibetAgents = ["anip"]
+  const useAMUSEVIP = ["samj"]
 
   const isAnibetGeneralAgent = computed(() =>
     useAnibetGenetalAgents.includes(userInfo.generalAgentId.toLocaleLowerCase())
