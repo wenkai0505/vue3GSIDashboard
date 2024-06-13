@@ -19,9 +19,12 @@
   const form = reactive({ currency_ids: [] })
   const currencyValue = (data: any) => {
     let obj = Object.values(data) as never[]
+
+    console.log(obj, "obj")
     form.currency_ids = obj
   }
   function onSubmit() {
+    console.log(form, "form")
     emits("step2Submit", form)
     nextPrevStep(true)
   }

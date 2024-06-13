@@ -3,9 +3,8 @@
     <!-- 可開幣別 -->
     <SelectAllOptionGroup
       :parent-value="form.currency"
-      :group-options="currencyTags"
+      :group-options="store.currencyList"
       @update:parentValue="handelCurrencyTags"
-      :selectAllLabel="'All'"
       :title="$t('common.available_currencies')"
       :itemButtonStyle="itemButtonStyle"
       :hideSelectAll="hideSelectAll"
@@ -15,14 +14,10 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, onMounted, reactive, ref } from "vue"
+  import { computed, defineEmits, reactive, onMounted } from "vue"
+  import type { CurrencyAmount } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
-  import { getCurrencyList } from "@/api/common"
-
-  interface newItemType {
-    label?: string
-    value?: number
-  }
+  import { useQueryStore } from "@/stores/queryStore"
 
   const props = defineProps({
     itemButtonStyle: {
@@ -41,40 +36,22 @@
       default: false
     }
   })
-
-  const form = ref({
+  const emits = defineEmits(["currencyValue"])
+  /*
+  const store = usePromotionStore()
+  const { promotionItem: form } = storeToRefs(store)
+*/
+  const store = useQueryStore()
+  const form = reactive({
     currency: [] as number[]
   })
-
-  onMounted(() => {
-    getCurrency()
+  onMounted(async () => {
+    await store.getCurrencyList()
   })
-  const currencyList = reactive<newItemType[]>([])
-  const getCurrency = async () => {
-    const { data } = await getCurrencyList()
-
-    if (!data || !Object.keys(data).length) {
-      currencyList.length = 0
-      return
-    }
-    for (const [currency, value] of Object.entries(data)) {
-      const newItem = {
-        label: currency,
-        value: value
-      } as newItemType
-      currencyList.push(newItem)
-    }
-  }
-  const currencyTags = computed(() =>
-    currencyList.map((e) => {
-      const label = e.label
-      const value = e.value
-      return { label, value }
-    })
-  )
 
   const handelCurrencyTags = (value: number[]) => {
-    form.value.currency = value
+    form.currency = value
+    emits("currencyValue", form.currency)
   }
 </script>
 
