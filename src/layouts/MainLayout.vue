@@ -50,7 +50,7 @@
                   <q-item-section>{{ $t("common.change_password") }}</q-item-section>
                 </q-item>
                 <q-separator />
-                <q-item v-if="appMode !== ENV_MODE_ENUM.AMUSEVIP" v-close-popup clickable>
+                <q-item v-if="![ENV_MODE_ENUM.AMUSEVIP].includes(envInfo.agentCode)" v-close-popup clickable>
                   <q-item-section avatar>
                     <q-icon size="sm" name="settings" />
                   </q-item-section>
@@ -180,6 +180,7 @@
   import { useLanguageStore } from "src/stores/languageStore"
   import { computed, defineComponent, onMounted, ref, watch, provide } from "vue"
   import ChangePassword from "@/components/dialogs/ChangePassword.vue"
+  import { useEnvInfoStore } from "src/stores/envStore"
   export default defineComponent({
     name: "MainLayout",
 
@@ -206,12 +207,11 @@
       const $q = useQuasar()
 
       const { t, locale } = useI18n()
-
+      const { envInfo } = useEnvInfoStore()
       const { userInfo, isAnibetAgent, isAMUSEVIP } = useUserInfo()
       const languageStore = useLanguageStore()
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData } = useEnv()
-      const appMode = envData().VITE_APP_MODE
       const resolvedLanguageOptions = computed(() => {
         return languageStore.languageOptions.map((option) => {
           let imageUrl = option.path
@@ -256,6 +256,7 @@
           if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
+          console.log(appMode, "1")
           return {
             label: label,
             icon: route.meta.icon || "default_icon",
@@ -304,6 +305,8 @@
             if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
               appMode = ENV_MODE_ENUM.AMUSEVIP
             }
+            console.log(appMode, "2")
+
             return child.meta.menuShow.includes(appMode)
           }
           // 如果 menuShow 不存在，也返回 false
@@ -387,8 +390,8 @@
         useGetImg,
         useGetSvg,
         changePasswordDialog,
-        appMode,
-        ENV_MODE_ENUM
+        ENV_MODE_ENUM,
+        envInfo
       }
     }
   })

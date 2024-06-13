@@ -269,7 +269,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "會員層級", i18nKey: "menu.member_level", link: "/" }],
               icon: "article",
-              menuShow: ["agent", "amusevip"]
+              menuShow: ["agent"]
             },
             children: [
               {
