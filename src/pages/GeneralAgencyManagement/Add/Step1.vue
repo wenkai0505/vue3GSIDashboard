@@ -146,8 +146,8 @@
               { label: $t('common.unbind'), value: false }
             ]"
           />
-        </div>
-      </div> -->
+        </div> -->
+      </div>
     </q-card-section>
     <q-card-section align="center" class="q-mt-xl">
       <q-btn color="main-color q-px-xl" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
