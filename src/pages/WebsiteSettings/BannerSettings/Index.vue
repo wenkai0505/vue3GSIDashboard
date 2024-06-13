@@ -32,44 +32,47 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, onMounted, reactive } from "vue"
+  import { ref, onMounted, reactive, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
+  import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
+  const { isAgentMode } = useEnv()
 
   const splitterModel = ref(100)
   const route = useRoute()
   const router = useRouter()
-
-  const tabs = reactive({
-    list: [
+  const { envData } = useEnv()
+  const appMode = envData().VITE_APP_MODE
+  const tabs = computed(() => {
+    const commonList = [
       {
         routerName: "Home",
         i18nKey: "menu.home"
-      },
-      /* {
-        routerName: "MobileHome",
-        i18nKey: "menu.mobile_home"
-      },*/
-      {
-        routerName: "ProductLobby",
-        i18nKey: "menu.product_lobby"
-      },
-      {
-        routerName: "GameLobby",
-        i18nKey: "menu.game_lobby"
       }
-    ],
-    selector: ""
-  })
+    ]
 
-  onMounted(() => {
-    if (route.name === "Home") {
-      router
-        .push({
-          name: tabs.list[0].routerName
-        })
-        .then(() => {
-          tabs.selector = tabs.list[0].routerName
-        })
+    if (appMode === ENV_MODE_ENUM.AMUSEVIP) {
+      return {
+        list: commonList
+      }
+    } else {
+      return {
+        list: [
+          ...commonList,
+          // {
+          //   routerName: "MobileHome",
+          //   i18nKey: "menu.mobile_home"
+          // },
+          {
+            routerName: "ProductLobby",
+            i18nKey: "menu.product_lobby"
+          },
+          {
+            routerName: "GameLobby",
+            i18nKey: "menu.game_lobby"
+          }
+        ],
+        selector: ""
+      }
     }
   })
 </script>

@@ -132,7 +132,7 @@
                 :label="form.binding ? $t('common.binding') : $t('common.not_bound')"
               /> -->
 
-              <q-btn color="primary" :label="$t('common.unbind')" @click="onUnbind" />
+              <!-- <q-btn color="primary" :label="$t('common.unbind')" @click="onUnbind" /> -->
             </div>
           </div>
         </q-card-section>

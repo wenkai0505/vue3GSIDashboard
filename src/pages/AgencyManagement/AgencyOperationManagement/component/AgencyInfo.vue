@@ -136,7 +136,7 @@
             ]"
           />
         </div>
-        <div class="col-3">
+        <!-- <div class="col-3">
           <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.second_verification") }}</div>
           <q-btn-toggle
             v-model="form.verify_binding"
@@ -146,7 +146,7 @@
               { label: $t('common.unbind'), value: 1 }
             ]"
           />
-        </div>
+        </div> -->
       </div>
     </q-card-section>
   </div>

@@ -120,7 +120,7 @@
               />
             </div>
             <div class="col-4">
-              <span style="display: block">{{ $t("table_header.two_factor_auth") }}</span>
+              <!-- <span style="display: block">{{ $t("table_header.two_factor_auth") }}</span> -->
               <!-- <q-btn-toggle
                 v-model="form.unbind_2fa"
                 toggle-color="main-color"
@@ -130,7 +130,7 @@
                   { label: t('common.not_bound'), value: true }
                 ]"
               />-->
-              <q-btn color="primary" :label="$t('common.unbind')" @click="onUnbind" />
+              <!-- <q-btn color="primary" :label="$t('common.unbind')" @click="onUnbind" /> -->
             </div>
             <!--<div class="col-4 col-md-3 col-lg-auto">
               <q-toggle
