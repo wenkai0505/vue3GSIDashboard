@@ -2,12 +2,12 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
+        <!-- <div class="row q-mb-md justify-start">
           <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="archive" />
           </q-btn>
-        </div>
+        </div> -->
 
         <q-table
           square

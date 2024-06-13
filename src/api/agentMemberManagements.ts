@@ -1,7 +1,7 @@
 import AdminRequest from "../utils/adminRequest"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-
+import { useCommon } from "@/hook/useCommon"
 import { ERROR_CODE } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/agentMemberCommissionSetting"
 import { get, post, put, deleteData } from "@/utils/request"
@@ -336,11 +336,12 @@ export const GetAgentMemberCommissionDetailNestedDetail = async (
 
 // 會員代理報表列表
 export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMemberCommissionReport) => {
+  const { genTimeFormat } = useCommon()
   const payload = {
     name: params.commissionName,
     currency_id: params.currency,
-    start_date: params.start,
-    end_date: params.end,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
     offset: params.offset,
     size: params.size
   }
@@ -351,9 +352,10 @@ export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMem
 
 // 會員代理報表列表帳號查詢
 export const GetAgentMemberCommissionReportSearchDetail = async (params: Request.GetAgentMemberCommissionReport) => {
+  const { genTimeFormat } = useCommon()
   let payload = {
-    start_date: params.start,
-    end_date: params.end,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
     currency_id: params.currency_id
   }
   return get<Response.GetAgentMemberCommissionReport>(`/commissions/report/list/${params.account}`, payload, {

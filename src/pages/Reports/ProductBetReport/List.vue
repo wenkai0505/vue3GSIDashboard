@@ -22,11 +22,11 @@
               <q-td key="player_count" :props="props">
                 {{ props.row.player_count }}
               </q-td>
-              <q-td key="order_amount" :props="props">
-                {{ moneyFormat(props.row.order_amount, 2) }}
+              <q-td key="bet_count" :props="props">
+                {{ moneyFormat(props.row.bet_count, 2) }}
               </q-td>
-              <q-td key="jackpot_amount" :props="props">
-                {{ moneyFormat(props.row.jackpot_amount, 2) }}
+              <q-td key="win_count" :props="props">
+                {{ moneyFormat(props.row.win_count, 2) }}
               </q-td>
               <q-td key="bet_amount" :props="props">
                 {{ moneyFormat(props.row.bet_amount, 2) }}
@@ -141,9 +141,9 @@
       totalColumn: "player_count"
     },
     {
-      name: "order_amount",
+      name: "bet_count",
       label: t("table_header.order_amount"),
-      field: "order_amount",
+      field: "bet_count",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
@@ -151,9 +151,9 @@
       totalColumn: "bet_count"
     },
     {
-      name: "jackpot_amount",
+      name: "win_count",
       label: t("table_header.jackpot_amount"),
-      field: "jackpot_amount",
+      field: "win_count",
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
