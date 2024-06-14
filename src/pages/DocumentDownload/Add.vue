@@ -218,16 +218,15 @@
     const { code, msg } = await addDocumentDownloadDetail(form)
     if (code === 0) {
       $q.notify({
-        type: "negative",
-        message: msg,
+        type: "positive",
+        message: t("message.add_success"),
         position: "top",
         timeout: 1000
       })
-      return
     } else {
       $q.notify({
-        type: "positive",
-        message: t("message.add_success"),
+        type: "negative",
+        message: msg,
         position: "top",
         timeout: 1000
       })

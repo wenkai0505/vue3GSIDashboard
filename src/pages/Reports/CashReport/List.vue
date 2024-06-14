@@ -83,7 +83,7 @@
       usePagination: true,
       useCurrency: true,
       useDatePicker: true,
-      useExport: true
+      useExport: !isAdminMode ? true : false
     }
     // 區分環境
     if (isGeneralAgentMode) {

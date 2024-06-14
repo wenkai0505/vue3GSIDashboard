@@ -1,20 +1,16 @@
 export enum Enums {
-  /** 公告目標全主 */
-  ANNOUNCEMENT_TARGET_ALL_MASTER = 0,
+  /** 一般公告類型 */
+  ANNOUNCEMENT_TYPE_GENERAL = 1,
 
-  /** 公告對象為所有代理商 */
-  ANNOUNCEMENT_TARGET_ALL_AGENT,
+  /** 公告類型遊戲 */
+  ANNOUNCEMENT_TYPE_GAME = 2,
 
-  /** 系統線路類 */
-  ANNOUNCEMENT_TARGET_SPECIFIC_AGENT,
-
-  /** 總代最新消息 */
-  ANNOUNCEMENT_TARGET_FRONTEND
+  /** 公告類型功能 */
+  ANNOUNCEMENT_TYPE_FUNCTION = 3
 }
 
 export const I18nKeys: Record<Enums, string> = {
-  [Enums.ANNOUNCEMENT_TARGET_ALL_MASTER]: "announcement_type.announcement_target_all_master",
-  [Enums.ANNOUNCEMENT_TARGET_ALL_AGENT]: "announcement_type.announcement_target_all_agent",
-  [Enums.ANNOUNCEMENT_TARGET_SPECIFIC_AGENT]: "announcement_type.announcement_target_specific_agent",
-  [Enums.ANNOUNCEMENT_TARGET_FRONTEND]: "announcement_type.announcement_target_frontend"
+  [Enums.ANNOUNCEMENT_TYPE_GENERAL]: "display_object_type.announcement type general",
+  [Enums.ANNOUNCEMENT_TYPE_GAME]: "display_object_type.announcement_type_game",
+  [Enums.ANNOUNCEMENT_TYPE_FUNCTION]: "display_object_type.announcement_type_function"
 }
