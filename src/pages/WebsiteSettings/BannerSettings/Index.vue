@@ -35,12 +35,14 @@
   import { ref, onMounted, reactive, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
+  import { useEnvInfoStore } from "src/stores/envStore"
   const { isAgentMode } = useEnv()
 
   const splitterModel = ref(100)
   const route = useRoute()
   const router = useRouter()
   const { envData } = useEnv()
+  const { envInfo } = useEnvInfoStore()
   const appMode = envData().VITE_APP_MODE
   const tabs = computed(() => {
     const commonList = [
@@ -49,8 +51,8 @@
         i18nKey: "menu.home"
       }
     ]
-
-    if (appMode === ENV_MODE_ENUM.AMUSEVIP) {
+    console.log(appMode, "appMode appModeappMode")
+    if ([ENV_MODE_ENUM.AMUSEVIP].includes(envInfo.agentCode)) {
       return {
         list: commonList
       }
