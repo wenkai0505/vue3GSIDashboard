@@ -12,7 +12,6 @@
           :columns="tableColumn"
           table-header-class="bg-success"
           row-key="id"
-          hide-no-data
         >
           <template #body="props">
             <q-tr v-if="tableDatas.length">
@@ -29,17 +28,14 @@
               <q-td key="next_level_count" :props="props">
                 {{ props.row.next_level_count }}
               </q-td>
-              <q-td v-for="(item, index) in props.row.currency_limit" :key="index" class="text-center">
+              <q-td v-for="(item, index) in props.row.currencyTable" :key="index" class="text-center">
                 {{ item.limit }}%
               </q-td>
             </q-tr>
-
-            <!-- 查無資料 -->
-            <q-tr v-else>
-              <q-td colspan="99">
-                <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-              </q-td>
-            </q-tr>
+          </template>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
           </template>
         </q-table>
       </template>
@@ -52,7 +48,7 @@
   import { computed, reactive, onMounted, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
-  import { getAgentMemberCommissionSettingListSubordinateDetailFake } from "@/api/agentMemberManagements"
+  import { getAgentMemberCommissionSettingListSubordinateDetail } from "@/api/agentMemberManagements"
   import type { GetCommissionSettingList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
@@ -75,7 +71,7 @@
   })
   const store = useQueryStore()
 
-  const { search, spinShow, isSuccess, tableData } = useSearch(getAgentMemberCommissionSettingListSubordinateDetailFake)
+  const { search, spinShow, isSuccess, tableData } = useSearch(getAgentMemberCommissionSettingListSubordinateDetail)
 
   const id = route.params.commission_id as string
   const account = route.params.account as string
@@ -83,6 +79,8 @@
   const tableDatas = ref([])
   const showTable = ref(false)
   const path = ref("")
+  const currencyTable = ref([])
+
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "account",
@@ -108,8 +106,10 @@
         if (!isSuccess.value) {
           //goBack()
         }
+
         tableDatas.value = tableData.value
-        tableData.value[0].currency_limit.forEach((currency: any) => {
+        console.log(tableDatas.value)
+        /*tableData.value[0].currency_limit.forEach((currency: any) => {
           // 查找對應的幣別資料
           const currencyData = store.currencyList.find((item) => item.value === currency.currency_id)
           if (currencyData) {
@@ -120,9 +120,14 @@
               sortable: false,
               align: "center"
             })
+            currencyTable.value.push({
+              currency_id: currency.currency_id,
+              limit: currency.limit
+            })
           }
         })
-        path.value = tableData.value[0].path
+
+        path.value = tableData.value[0].path*/
         showTable.value = true
       })
       .catch((e: any) => {

@@ -1,7 +1,7 @@
 import AdminRequest from "../utils/adminRequest"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { useCommon } from "@/hook/useCommon"
+
 import { ERROR_CODE } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/agentMemberCommissionSetting"
 import { get, post, put, deleteData } from "@/utils/request"
@@ -9,43 +9,15 @@ import { format } from "date-fns"
 import { useRouter } from "vue-router"
 import { ref } from "vue"
 
-const getCommissionAccount = (account: string) => {
-  const res = get<{ commission_id: number; name: string }>(`/commissions/settings/${account}/detail`, null, {
-    name: "getCommissionAccount"
-  })
-  const router = useRouter()
-  const commission_id = ref(0)
-  const commission_name = ref("")
-  if (res.commission_id) {
-    commission_id.value = res.commission_id
-    commission_name.value = res.name
-  }
-  router.push({
-    name: "AgentMemberCommissionSettingLevel0Detail",
-    params: {
-      commission_id: commission_id.value
-    },
-    query: {
-      commission_name: commission_name.value
-    }
-  })
-}
 /*列表*/
 export const getAgentMemberCommissionSettingList = (params: Request.GetAgentMemberCommissionSetting) => {
-  //如果搜尋欄位帳號有輸入文字
-  if (params.memberAccount !== undefined) {
-    getCommissionAccount(params.memberAccount)
-    return
-  }
-  console.log(params)
   const payload = {
-    name: params.commissionName,
+    name: params.commission_name,
     //account: params.memberAccount,
     enabled: params.enable
     /* offset: params.offset,
     size: params.size*/
   }
-
   return get<Response.GetAgentMemberCommissionSetting>("commissions", payload, {
     name: "getAgentMemberCommissionSettingList"
   })
@@ -60,12 +32,23 @@ export const getAgentMemberCommissionSettingListDetail = (id: number) => {
     }
   )
 }
+export const getAgentMemberCommissionSettingListDetailAccount = (id: string) => {
+  //如果列表搜尋帳號有輸入
+  return get<Response.GetAgentMemberCommissionSetting>(
+    `/commissions/settings/account/${id}/detail`,
+    {},
+    {
+      name: "getAgentMemberCommissionSettingListDetailAccount"
+    }
+  )
+}
+
 export const getAgentMemberCommissionSettingListSubordinateDetail = (params: {
   commission_id: number
   account: string
 }) => {
   return get<Response.GetAgentMemberCommissionSetting>(
-    `/commissions/settings/detail/${params.commission_id}/${params.account}`,
+    `/commissions/statements/detail/${params.commission_id}/${params.account}`,
     {},
     {
       name: "getAgentMemberCommissionSettingListSubordinateDetail"
@@ -73,99 +56,6 @@ export const getAgentMemberCommissionSettingListSubordinateDetail = (params: {
   )
 }
 
-/*列表假資料*/
-export const getAgentMemberCommissionSettingListFake = async (params: Request.GetAgentMemberCommissionSetting) => {
-  const { commission_name, offset, size } = params
-  console.log(params)
-  const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionSetting> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: [
-      {
-        id: 1,
-        commission_name: "5月份會員傭金",
-        settle_cycle: "月結算 每月01日",
-        enable: 0,
-        zero_level_count: 10
-      }
-    ],
-    pagination: {
-      size: size,
-      offset: offset === 0 ? 1 : offset,
-      total: 0
-    }
-  }
-
-  const startCount = ((fakeRes.pagination?.offset ?? 1) - 1) * size
-  const endCount = (fakeRes.pagination?.offset ?? 1) * size
-
-  fakeRes.pagination!.total = 1
-
-  return await fakeRes
-}
-
-/*列表-0級會員詳細  假資料ˋ*/
-export const getAgentMemberCommissionSettingListDetailFake = async (
-  params: Request.GetAgentMemberCommissionSetting
-) => {
-  const { offset, size } = params
-
-  const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionSetting> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: {
-      members: [
-        {
-          member_id: 1,
-          account: "aaa",
-          path: "/abc",
-          next_level_count: 2
-        }
-      ],
-      currency_limit: [
-        {
-          currency_id: 1,
-          limit: 20
-        }
-      ]
-    }
-  }
-
-  return await fakeRes
-}
-
-/*列表-下級會員詳細  假資料ˋ*/
-export const getAgentMemberCommissionSettingListSubordinateDetailFake = async (params: {
-  id: number
-  account: string
-}) => {
-  const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionSetting> = {
-    code: ERROR_CODE.Enums.Success,
-    msg: "",
-    data: {
-      list: [
-        {
-          member_id: 1,
-          account: "abc",
-          path: "/abcd1234",
-          next_level_count: 20,
-          currency_limit: [
-            {
-              currency_id: 1,
-              limit: 25
-            },
-            {
-              currency_id: 2,
-              limit: 30
-            }
-          ]
-        }
-      ]
-    }
-  }
-
-  return await fakeRes
-}
 /*新增*/
 export const addAgentMemberCommissionSetting = async (params: Request.UpdateAgentCommissionItem) => {
   return post<Response.GetPromotionDetail>(
@@ -292,7 +182,7 @@ export const GetAgentMemberCommissionDetailList = async (params: Request.GetAgen
     offset: params.offset,
     size: params.size
   }
-  return get<Response.AgentMemberCommissionDetail>("/commissions/statements", payload, {
+  return get<Response.AgentMemberCommissionDetail>("/commission/statements", payload, {
     name: "GetAgentMemberCommissionDetailList"
   })
 }
@@ -305,7 +195,7 @@ export const GetAgentMemberCommissionSearchDetailList = async (
     start_date: params.start,
     end_date: params.end
   }
-  return get<Response.AgentMemberCommissionDetail>(`/commissions/statements/${params.account}`, payload, {
+  return get<Response.AgentMemberCommissionDetail>(`/commission/statements/${params.account}`, payload, {
     name: "GetAgentMemberCommissionSearchDetailList"
   })
 }
@@ -313,7 +203,7 @@ export const GetAgentMemberCommissionSearchDetailList = async (
 // 會員代理明細 0級
 export const GetAgentMemberCommissionDetailDetail = async (params: Request.GetAgentMemberCommissionDetailDetail) => {
   return get<Response.AgentMemberCommissionDetail>(
-    `/commissions/statements/${params.commission_id}/detail/${params.statement_id}`,
+    `/commission/statements/${params.commission_id}/detail/${params.statement_id}`,
     {},
     {
       name: "GetAgentMemberCommissionDetailDetail"
@@ -326,7 +216,7 @@ export const GetAgentMemberCommissionDetailNestedDetail = async (
   params: Request.GetAgentMemberCommissionDetailDetail
 ) => {
   return get<Response.AgentMemberCommissionDetail>(
-    `/commissions/statements/detail/${params.statement_id}/${params.account}`,
+    `/commission/statements/detail/${params.statement_id}/${params.account}`,
     {},
     {
       name: "GetAgentMemberCommissionDetailNestedDetail"
@@ -336,12 +226,11 @@ export const GetAgentMemberCommissionDetailNestedDetail = async (
 
 // 會員代理報表列表
 export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMemberCommissionReport) => {
-  const { genTimeFormat } = useCommon()
   const payload = {
     name: params.commissionName,
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    start_date: params.start,
+    end_date: params.end,
     offset: params.offset,
     size: params.size
   }
@@ -352,10 +241,9 @@ export const GetAgentMemberCommissionReport = async (params: Request.GetAgentMem
 
 // 會員代理報表列表帳號查詢
 export const GetAgentMemberCommissionReportSearchDetail = async (params: Request.GetAgentMemberCommissionReport) => {
-  const { genTimeFormat } = useCommon()
   let payload = {
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    start_date: params.start,
+    end_date: params.end,
     currency_id: params.currency_id
   }
   return get<Response.GetAgentMemberCommissionReport>(`/commissions/report/list/${params.account}`, payload, {

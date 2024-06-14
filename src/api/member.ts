@@ -238,14 +238,14 @@ export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistor
     offset: params.offset,
     size: params.size
   }
-  return get<Response.GetMemberLevelHistory>("/member/change_level_log", payload, {
+  return get<Response.GetMemberLevelHistory>("/levels/logs", payload, {
     name: "getMemberLevelHistory"
   })
 }
 
 export const getMemberLevelHistoryDetails = async (id: number) => {
   return get<Response.GetMemberLevelHistoryDetails>(
-    `/member/change_level_log/${id}`,
+    `/levels/logs/${id}`,
     {},
     {
       name: "getMemberLevelHistoryDetails"
@@ -498,18 +498,9 @@ export const getMemberTagOptionList = () => {
 
 //會員標籤 end
 export const getMemberLevel = async (params: Request.GetMemberDetail) => {
-  const { id } = params
-
-  const fakeList = fakeData.memberLevel
-  const selectItem = fakeList.filter((item) => item.id === id)
-
-  const fakeRes: Response.BaseResponse<Response.GetMemberLevel> = {
-    code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
-    msg: selectItem.length ? "" : "member not exist",
-    data: selectItem.length ? selectItem : undefined
-  }
-
-  return await fakeRes
+  return await get<Response.GetMemberDetail>(`/levels/${params.id}`, {
+    name: "getWithdrawSettingList"
+  })
 }
 
 // 會員資訊-取款設定

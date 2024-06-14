@@ -58,17 +58,17 @@
   import { useCommon } from "@/hook/useCommon"
   import { MEMBER_LEVEL_MODIFY_TYPE } from "@/utils/constants"
   import type { MemberLevelHistoryItem } from "@/api/response.type"
+  import { getMemberLevelModifyHistory } from "@/api/memberLevel"
 
   const { t } = useI18n()
   const { genTimeFormat } = useCommon()
 
-  const props = defineProps({
-    tableData: {
-      type: Object as PropType<MemberLevelHistoryItem[]>,
-      required: false,
-      default: () => []
-    }
-  })
+  const { search, tableData, totalSize } = useSearch(getMemberLevelModifyHistory)
+  const { genTimeFormat } = useCommon()
+
+  async function onSubmit(queryForm: MemberLevelHistoryItem) {
+    await search(queryForm)
+  }
 
   const emit = defineEmits(["changeId"])
 

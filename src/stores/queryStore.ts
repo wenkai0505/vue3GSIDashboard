@@ -7,6 +7,8 @@ import { getGameNameDropdown } from "@/api/game"
 import { getCurrencyList, getlanguageList } from "@/api/common"
 import { getMemberLevelList } from "@/api/memberLevel"
 import { useLanguageStore } from "@/stores/languageStore"
+import { getAdminAccountPermissionList } from "@/api/adminAccount"
+
 /**
  * 暫時用來產假 enum 資料
  * @param enums
@@ -65,7 +67,7 @@ export const useQueryStore = defineStore("queryStore", {
       quotaTypeList: [] as Constants.QUOTA_TYPE.Enums[],
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
-      pageLog: [] as Constants.PAGE_LOG.Enums[],
+      pageLog: [] as Array<{ label: string; value: number }>,
       productList: [] as string[],
       eventTypeList: [] as Constants.EVENT_TYPE.Enums[],
       distributionStatusList: [] as Constants.DISTRIBUTION_STATUS.Enums[],
@@ -272,14 +274,25 @@ export const useQueryStore = defineStore("queryStore", {
         this.permissionLevel.push(i)
       })
     },
-    getPageLog() {
-      // 先重置清單
-      this.pageLog.length = 0
+    async getPageLog() {
+      const sendData = { name: "", offset: 0, size: 100 }
+      const { data } = await getAdminAccountPermissionList(sendData)
 
-      // 之後改成撈api取得清單
-      genEnumToArray(Constants.PAGE_LOG.Enums).forEach((i) => {
-        this.pageLog.push(i as Constants.PAGE_LOG.Enums)
-      })
+      if (!data || Object.keys(data).length === 0) {
+        this.pageLog.length = 0
+        return
+      }
+
+      if (data) {
+        this.pageLog = []
+      }
+      this.pageLog = data.parent_permission.reduce((acc, e) => {
+        const subPermissions = e.sub_permission.map((sub) => ({
+          label: sub.name,
+          value: sub.id
+        }))
+        return acc.concat(subPermissions)
+      }, [])
     },
     getProduct() {
       // 先重置清單

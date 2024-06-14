@@ -242,7 +242,7 @@
     //搜尋會員
     getMember("")
     Object.assign(form, formData)
-
+    form.gender = 0
     form.member_level = dropdownData.memberLevelList[0].value
   })
 
@@ -272,7 +272,7 @@
       form.dob = format(new Date(form.dob), "yyyy-MM-dd'")
     }
 
-    // form.gender = (form.gender as unknown as { label: string; value: number }).value
+    form.gender = (form.gender as unknown as { label: string; value: number }).value
 
     emits("step1Submit", form)
 

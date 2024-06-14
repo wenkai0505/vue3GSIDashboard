@@ -133,16 +133,16 @@
               <thead thead class="bg-success">
                 <tr>
                   <th rowspan="2">{{ $t("table_header.currency") }}</th>
-                  <th colspan="2">{{ $t("table_header.level_up_condition") }}</th>
+                  <th colspan="2">{{ $t("table_header.level_up_offer") }}</th>
                 </tr>
                 <tr>
-                  <th>{{ $t("table_header.validate_bet") }}</th>
-                  <th>{{ $t("table_header.deposit_amount") }}</th>
+                  <th>{{ $t("table_header.level_up_reward") }}</th>
+                  <th>{{ $t("table_header.birthday_reward") }}</th>
                 </tr>
               </thead>
 
               <tbody>
-                <tr v-for="item in currencyList" :key="item.value">
+                <tr v-for="item in queryStore.currencyList" :key="item.value">
                   <!-- 幣別 -->
                   <td key="currency">
                     {{ item.label }}
@@ -151,7 +151,7 @@
                   <!-- 有效投注 -->
                   <q-td key="valid_betting">
                     <q-number
-                      v-model="form.valid_bet_amount[item.value]"
+                      v-model="form.promotion_bonus[item.value]"
                       :options="generalOptions"
                       outlined
                       dense
@@ -165,63 +165,7 @@
                   <!-- 存款金額 -->
                   <q-td key="deposit_amount">
                     <q-number
-                      v-model="form.deposit_amount[item.value]"
-                      :options="generalOptions"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      :placeholder="$t('common.please_enter_content')"
-                    />
-                  </q-td>
-                </tr>
-              </tbody>
-            </q-markup-table>
-          </div>
-          <!-- 取款設置 -->
-          <div class="col-12 col-md-6 q-mb-md">
-            <div class="text-bold q-mb-md text-left">{{ $t("table_header.gift_money_settings") }}</div>
-            <div class="row items-center">
-              <div class="text-bold q-mb-l text-left tip">*會員可從下列幣別擇一領取</div>
-            </div>
-            <q-markup-table square separator="none">
-              <thead class="bg-success">
-                <tr>
-                  <th rowspan="2">{{ $t("table_header.currency") }}</th>
-                  <th colspan="3">{{ $t("table_header.level_up_offer") }}</th>
-                </tr>
-                <tr>
-                  <th>{{ $t("table_header.level_up_reward") }}</th>
-                  <th>{{ $t("table_header.birthday_reward") }}</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                <tr v-for="item in currencyList" :key="item.value">
-                  <!-- 幣別 -->
-                  <td key="currency">
-                    {{ item.label }}
-                  </td>
-
-                  <!-- 晉級禮金 -->
-                  <q-td key="level_up_reward">
-                    <q-number
                       v-model="form.promotion_bonus[item.value]"
-                      :options="generalOptions"
-                      outlined
-                      dense
-                      hide-bottom-space
-                      outline
-                      borderless
-                      :placeholder="$t('common.please_enter_content')"
-                    />
-                  </q-td>
-
-                  <!-- 生日禮金 -->
-                  <q-td key="birthday_reward">
-                    <q-number
-                      v-model="form.promotion_birthday_bonus[item.value]"
                       :options="generalOptions"
                       outlined
                       dense
