@@ -1692,7 +1692,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "訊息中心", i18nKey: "menu.message_center", link: "/MessageCenter" }],
           icon: "announcement",
-          menuShow: ["agent", "anibetAgent", "amusevip"]
+          menuShow: ["agent", "anibetAgent"]
         },
         children: [
           {
@@ -1701,7 +1701,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "最新公告", i18nKey: "menu.newest_announcement", link: "/" }],
               icon: "announcement",
-              menuShow: ["agent", "anibetAgent", "amusevip"]
+              menuShow: ["agent", "anibetAgent"]
             }
           },
           {
