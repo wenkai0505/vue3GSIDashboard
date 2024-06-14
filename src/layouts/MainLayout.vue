@@ -256,7 +256,6 @@
           if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
-          console.log(appMode, "1")
           return {
             label: label,
             icon: route.meta.icon || "default_icon",
@@ -305,8 +304,6 @@
             if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
               appMode = ENV_MODE_ENUM.AMUSEVIP
             }
-            console.log(appMode, "2")
-
             return child.meta.menuShow.includes(appMode)
           }
           // 如果 menuShow 不存在，也返回 false

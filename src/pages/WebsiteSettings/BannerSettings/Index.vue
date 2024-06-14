@@ -51,7 +51,6 @@
         i18nKey: "menu.home"
       }
     ]
-    console.log(appMode, "appMode appModeappMode")
     if ([ENV_MODE_ENUM.AMUSEVIP].includes(envInfo.agentCode)) {
       return {
         list: commonList

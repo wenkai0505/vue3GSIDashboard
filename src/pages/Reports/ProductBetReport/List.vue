@@ -90,8 +90,7 @@
       allowSameSubmit: true,
       usePagination: true,
       useCurrency: true,
-      useGameType: true,
-      useGameCode: true,
+      useGameProduct: true,
       useDatePicker: true,
       useExport: true
     }

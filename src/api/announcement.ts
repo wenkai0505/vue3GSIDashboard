@@ -50,6 +50,7 @@ export const getAnnouncementAgentList = async () => {
   )
 }
 export const addAnnouncementDetail = async (params: Request.GetAnnouncementDeatil) => {
+  console.log(params, "params")
   let payload = {
     desc: params.desc,
     enabled: params.enabled,
@@ -58,14 +59,12 @@ export const addAnnouncementDetail = async (params: Request.GetAnnouncementDeati
     target: params.target,
     target_audience: params.agent_name_group,
     title: params.title,
-    announcement_start_time:
-      params.announcement_start_time !== undefined
-        ? format(params.announcement_start_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
-        : undefined,
-    announcement_end_time:
-      params.announcement_end_time !== undefined
-        ? format(params.announcement_end_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
-        : undefined
+    announcement_start_time: params.announcement_start_time
+      ? format(params.announcement_start_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
+      : undefined,
+    announcement_end_time: params.announcement_end_time
+      ? format(params.announcement_end_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
+      : undefined
   }
 
   return await post<Response.GetAnnouncementList>(`/announcement`, payload, {
@@ -83,14 +82,12 @@ export const updateAnnouncementDetail = async (params: Request.GetAnnouncementDe
     target: params.target,
     target_audience: params.agent_name_group,
     title: params.title,
-    announcement_start_time:
-      params.announcement_start_time !== undefined
-        ? format(params.announcement_start_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
-        : undefined,
-    announcement_end_time:
-      params.announcement_end_time !== undefined
-        ? format(params.announcement_end_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
-        : undefined
+    announcement_start_time: params.announcement_start_time
+      ? format(params.announcement_start_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
+      : undefined,
+    announcement_end_time: params.announcement_end_time
+      ? format(params.announcement_end_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
+      : undefined
   }
 
   return await put<Response.GetAnnouncementList>(`/announcement/${params.id}`, payload, {
