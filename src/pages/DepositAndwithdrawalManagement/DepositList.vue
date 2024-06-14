@@ -3,10 +3,10 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start q-gutter-xs">
-          <q-btn outline color="main-color" @click="onExport">
+          <!-- <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="file_upload" />
-          </q-btn>
+          </q-btn> -->
           <q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>
         </div>
         <q-table
@@ -21,12 +21,15 @@
           <template #body="props">
             <q-tr>
               <q-td key="id" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.id }}</q-btn>
+                <!-- <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.id }}</q-btn> -->
+                {{ props.row.id }}
               </q-td>
-              <q-td key="member_account" :props="props" @click="onOpenDetail(props.row)">
-                <q-btn flat fab-mini color="blue">
+              <!-- <q-td key="member_account" :props="props" @click="onOpenDetail(props.row)"> -->
+              <q-td key="member_account" :props="props">
+                <!-- <q-btn flat fab-mini color="blue">
                   {{ props.row.member_account }}
-                </q-btn>
+                </q-btn> -->
+                {{ props.row.member_account }}
               </q-td>
               <q-td key="member_name" :props="props">
                 {{ props.row.member_name }}
@@ -59,7 +62,7 @@
                 {{ moneyFormat(props.row.actual_amount, 2) }}
               </q-td>
               <q-td key="is_first" :props="props">
-                <span v-if="props.row.first_deposit"> Y </span>
+                <span v-if="props.row.is_first"> Y </span>
                 <span v-else> N </span>
               </q-td>
               <q-td key="status" :props="props">
