@@ -61,7 +61,7 @@
                 <span v-else> N </span>
               </q-td>
               <q-td key="status" :props="props">
-                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status]) }}
+                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums]) }}
               </q-td>
               <q-td key="label_count" :props="props">
                 {{ props.row.label_count }}
@@ -472,7 +472,7 @@
     },
     {
       name: "is_first",
-      label: t("table_header.first_deposit"),
+      label: t("table_header.first_withdrawal"),
       field: "is_first",
       sortable: false,
       align: "center"
