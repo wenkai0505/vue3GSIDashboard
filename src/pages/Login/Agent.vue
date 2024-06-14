@@ -190,6 +190,8 @@
     if (res.code === 0) {
       sessionStorage.setItem("publicToken", res.data.accessToken)
       sessionStorage.setItem("account", formData.account)
+      sessionStorage.setItem("userID", res.data.userID)
+
       userInfo.setAgentId(formData.agentId)
       router.push({ name: "Dashboard" })
     } else {

@@ -30,21 +30,21 @@
                   <div class="custom-edit">
                     <q-checkbox
                       v-model="item.editAll"
-                      :label="$t('btn.select_all')"
+                      :label="$t('common.edit')"
                       color="main-color"
                       @click="AllToggle(item.id, 'edit')"
                       v-if="showAllCheckbox(item.sub_permission, 'edit')"
                     />
                     <q-checkbox
                       v-model="item.viewAll"
-                      :label="$t('btn.select_all')"
+                      :label="$t('common.check')"
                       color="main-color"
                       @click="AllToggle(item.id, 'view')"
                       v-if="showAllCheckbox(item.sub_permission, 'view')"
                     />
                     <q-checkbox
                       v-model="item.exportAll"
-                      :label="$t('btn.select_all')"
+                      :label="$t('common.export')"
                       color="main-color"
                       @click="AllToggle(item.id, 'export')"
                       v-if="showAllCheckbox(item.sub_permission, 'export')"

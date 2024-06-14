@@ -52,7 +52,8 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "帳號管理", i18nKey: "menu.account_management", link: "/" }],
           icon: "manage",
-          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+          permissionName: "account_management"
         },
         children: [
           {
@@ -61,7 +62,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "後台賬號", i18nKey: "menu.backoffice_account", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              permissionName: "master_agent_management"
             },
             children: [
               {
@@ -96,7 +98,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "權限設定", i18nKey: "menu.permission_setting", link: "/" }],
               icon: "article",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              permissionName: "permission_management"
             },
             children: [
               {
@@ -131,7 +134,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "操作記錄", i18nKey: "menu.user_action_log", link: "/" }],
               icon: "article",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              permissionName: "action_log"
             }
           }
         ]
@@ -1763,7 +1767,8 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "文檔下載", i18nKey: "menu.document_download", link: "/DocumentDownload" }],
           icon: "document",
-          menuShow: ["admin", "agent", "generalAgent", "anibetAgent"]
+          menuShow: ["admin", "agent", "generalAgent", "anibetAgent"],
+          permissionName: "file_management"
         },
         children: [
           {
@@ -1772,7 +1777,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "文檔下載", i18nKey: "menu.document_download", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["admin", "anibetAgent"]
+              menuShow: ["admin", "anibetAgent"],
+              permissionName: "file_download"
             },
             children: [
               {
