@@ -3,7 +3,6 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start q-gutter-xs">
-          <!-- Pending API release -->
           <!-- <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="file_upload" />
@@ -24,10 +23,8 @@
               <q-td key="id" :props="props">
                 <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.id }}</q-btn>
               </q-td>
-              <q-td key="member_account" :props="props" @click="onOpenDetail(props.row)">
-                <q-btn flat fab-mini color="blue">
-                  {{ props.row.member_account }}
-                </q-btn>
+              <q-td key="member_account" :props="props">
+                {{ props.row.member_account }}
               </q-td>
               <q-td key="member_name" :props="props">
                 {{ props.row.member_name }}
@@ -36,7 +33,7 @@
                 {{ getDynamicLangValue(props.row.level_name) }}
               </q-td>
               <q-td key="payment_type" :props="props">
-                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type]) }}
+                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums]) }}
               </q-td>
               <q-td key="payment_gateway_name" :props="props">
                 {{ props.row.payment_gateway_name }}
