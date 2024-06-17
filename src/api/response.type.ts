@@ -49,7 +49,7 @@ export type GetCurrencyList = {
   [key: string]: number
 }
 
-export type GetLanguageList = {
+export type GetSettings = {
   bo_default_languate: string
   bo_language: string
   default_language: string

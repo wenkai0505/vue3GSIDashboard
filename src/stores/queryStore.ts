@@ -4,7 +4,7 @@ import { defineStore } from "pinia"
 import type * as Response from "@/api/response.type"
 import { getProductDropdown, getProductGameType } from "@/api/product"
 import { getGameNameDropdown } from "@/api/game"
-import { getCurrencyList, getlanguageList } from "@/api/common"
+import { getCurrencyList, getSettings } from "@/api/common"
 import { getMemberLevelList } from "@/api/memberLevel"
 import { useLanguageStore } from "@/stores/languageStore"
 import { getAdminAccountPermissionList } from "@/api/adminAccount"
@@ -191,7 +191,7 @@ export const useQueryStore = defineStore("queryStore", {
       // if (this.langList.length) {
       //   return
       // }
-      const { data } = await getlanguageList()
+      const { data } = await getSettings()
       if (!data || Object.keys(data).length === 0) {
         this.langList.length = 0
         return
