@@ -175,19 +175,7 @@
                 <!-- 有效时间 -->
                 <label>{{ $t("common.effective_time") }}</label>
                 <div class="d-flex">
-                  <q-input v-model="formData.effect_time" outlined stack-label :label="$t('common.select_date')">
-                    <template #prepend>
-                      <q-icon name="event" class="cursor-pointer">
-                        <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                          <q-date v-model="formData.effect_time" mask="YYYY-MM-DD">
-                            <div class="row items-center justify-end">
-                              <q-btn v-close-popup label="Close" color="primary" flat />
-                            </div>
-                          </q-date>
-                        </q-popup-proxy>
-                      </q-icon>
-                    </template>
-                  </q-input>
+                  <DateTimePicker :date-time-model="dateTimeSelector" :on-update-date-time="onUpdateDateTime" />
                 </div>
                 <!-- 派發方式 -->
                 <div class="q-pt-md">
@@ -403,6 +391,8 @@
   import { useCommon } from "@/hook/useCommon"
   import { useQueryStore } from "@/stores/queryStore"
   import { getCurrencyList } from "@/api/common"
+  import DateTimePicker from "@/components/query/dateTimePicker.vue"
+
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
@@ -420,16 +410,7 @@
   }
   const form = reactive([
     {
-      titles: [
-        {
-          lang: "zh-cn",
-          name: "test"
-        },
-        {
-          lang: "en",
-          name: "test"
-        }
-      ],
+      titles: [],
       period_type: 0,
       effect_time: "",
       audit_rate: 0,
@@ -439,10 +420,12 @@
       dispatch_amount_limit: [],
       level_ids: [],
       label_ids: [],
-      rebate_rate_config: []
+      rebate_rate_config: [],
+      start_at: "",
+      end_at: ""
     }
   ])
-  const { genWeeks, genMonths } = useCommon()
+  const { genWeeks, genMonths, genTimeFormat } = useCommon()
   const dropdownData = reactive({
     weeks: genWeeks(),
     months: genMonths()
@@ -576,6 +559,9 @@
           goBack()
         }
         isLoading.value = true
+        // 語系設定
+        const result = store.langList
+        formData.titles = result
         formData.period_type = tableData.value.period_type
         formData.dispatch_type = tableData.value.dispatch_type
         formData.audit_rate = Number(tableData.value.audit_rate)
@@ -596,10 +582,9 @@
         cycleSettings.season = dropdownData.months[0].value
         cycleSettings.halfYear = dropdownData.months[0].value
       })
-
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
-        goBack()
+        // goBack()
       })
   })
   const initTable = () => {
@@ -789,6 +774,19 @@
         })
       }
     })
+  }
+  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
+    from: undefined,
+    to: undefined
+  })
+  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
+    if (!newValue) {
+      dateTimeSelector.from = undefined
+      dateTimeSelector.to = undefined
+      return
+    }
+    dateTimeSelector.from = newValue.from
+    dateTimeSelector.to = newValue.to
   }
 </script>
 

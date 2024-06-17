@@ -1,14 +1,16 @@
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { get, post, put, deleteData } from "@/utils/request"
+import { useCommon } from "@/hook/useCommon"
 
 // CommissionDetail
 export const getCommissionDetailList = async (params: Request.GetCommissionDetailList) => {
+  const { genTimeFormat } = useCommon()
   const payload = {
     group_name: params.group_name,
     currency_id: params.currency,
-    start_date: params.start,
-    end_date: params.end,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
     dispatch_type: params.rewardType,
     offset: params.offset,
     size: params.size
@@ -19,11 +21,12 @@ export const getCommissionDetailList = async (params: Request.GetCommissionDetai
 }
 
 export const getCommssionDetailDetail = async (params: Request.GetCommissionDetailDetail) => {
+  const { genTimeFormat } = useCommon()
   const payload = {
     group_name: params.group_name,
     currency_id: params.currency,
-    start_date: params.start,
-    end_date: params.end,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
     offset: params.offset,
     size: params.size
   }
@@ -56,10 +59,12 @@ export const postCommssionDetailMandatoryDistribution = async (params: Request.p
 
 // CommissionSetting
 export const getCommssionSettingList = async (params: Request.GetCommissionSettingList) => {
+  const { genTimeFormat } = useCommon()
+
   const payload = {
     group_name: params.groupName,
-    start_date: params.start,
-    end_date: params.end,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
     dispatch_type: params.rewardType,
     enable: params.enable,
     lang: params.lang,

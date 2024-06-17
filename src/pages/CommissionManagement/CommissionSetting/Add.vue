@@ -181,19 +181,7 @@
                       <!-- 有效时间 -->
                       <label>{{ $t("common.effective_time") }}</label>
                       <div class="d-flex">
-                        <q-input v-model="formData.effect_time" outlined stack-label :label="$t('common.select_date')">
-                          <template #prepend>
-                            <q-icon name="event" class="cursor-pointer">
-                              <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                                <q-date v-model="formData.effect_time" mask="YYYY-MM-DD">
-                                  <div class="row items-center justify-end">
-                                    <q-btn v-close-popup label="Close" color="primary" flat />
-                                  </div>
-                                </q-date>
-                              </q-popup-proxy>
-                            </q-icon>
-                          </template>
-                        </q-input>
+                        <DateTimePicker :date-time-model="dateTimeSelector" :on-update-date-time="onUpdateDateTime" />
                       </div>
                       <!-- 派發方式 -->
                       <div class="q-pt-md">
@@ -435,6 +423,7 @@
   import { getCurrencyList } from "@/api/common"
   import StepperComp from "@/components/stepper/Index.vue"
   import { useStepper } from "@/hook/useStepper"
+  import DateTimePicker from "@/components/query/dateTimePicker.vue"
 
   // 步驟標頭
   const stepLabelsI18nKey = [
@@ -471,18 +460,8 @@
   }
   const form = reactive([
     {
-      titles: [
-        {
-          lang: "zh-cn",
-          name: "test"
-        },
-        {
-          lang: "en",
-          name: "test"
-        }
-      ],
+      titles: [],
       period_type: 0,
-      effect_time: "",
       audit_rate: 0,
       dispatch_type: 0,
       days_of_week: 0,
@@ -490,10 +469,12 @@
       dispatch_amount_limit: [],
       level_ids: [],
       label_ids: [],
-      rebate_rate_config: []
+      rebate_rate_config: [],
+      start_at: "",
+      end_at: ""
     }
   ])
-  const { genWeeks, genMonths } = useCommon()
+  const { genWeeks, genMonths, genTimeFormat } = useCommon()
   const dropdownData = reactive({
     weeks: genWeeks(),
     months: genMonths()
@@ -633,7 +614,7 @@
     formatTableData.dispatchAmountLimitList = formatTableColumn.value.map((column) => {
       const currency_id = column.name
       const currency_name = column.label
-      const amount = 0
+      const amount = "0"
       return {
         currency_id,
         currency_name: currency_name,
@@ -652,7 +633,7 @@
           Object.values(Products).forEach((product, idx) => {
             const game_type = item.value
             const product_id = idx + 1
-            const rate = 0
+            const rate = "0"
 
             const index = result.findIndex((res) => res.product_name === product)
 
@@ -700,6 +681,9 @@
         }
       })
     }
+    // 語系設定
+    const result = store.langList
+    formData.titles = result
   }
   const setCurrency = (value: any) => {
     categoryPercent.value = 0
@@ -711,10 +695,10 @@
     selectedGameType.value = value
   }
   const [formData] = form
-  const handelMemberLevelTags = (value: number[]) => {
+  const handelMemberLevelTags = (value: never[]) => {
     formData.level_ids = value
   }
-  const handelBlockDepositTags = (value: number[]) => {
+  const handelBlockDepositTags = (value: never[]) => {
     for (const newValue of value) {
       if (!formData.label_ids.includes(newValue)) {
         formData.label_ids.push(newValue)
@@ -736,9 +720,14 @@
     formData.dispatch_amount_limit = formatTableData.dispatchAmountLimitList.map((item) => {
       return {
         currency_id: item.currency_id,
-        amount: item.amount
+        amount: item.amount.toString()
       }
     })
+    const result = formData.titles.reduce((acc, current) => {
+      acc[current.label] = current.name
+      return acc
+    }, {})
+    formData.titles = result
     // 0~6, 0表示星期日
     formData.days_of_week = cycleSettings.week - 1
     formData.id = route.params.id as string
@@ -752,22 +741,42 @@
       })
     })
     formData.rebate_rate_config = formatResult[0]
-    const { msg } = await postCommssionSetting(formData)
-    try {
+    if (dateTimeSelector.from !== undefined && dateTimeSelector.to !== undefined) {
+      formData.start_at = genTimeFormat(dateTimeSelector.from as any, "yyyy-MM-dd HH:mm:ss") || ""
+      formData.end_at = genTimeFormat(dateTimeSelector.to as any, "yyyy-MM-dd HH:mm:ss") || ""
+    }
+    await post(formData)
+  }
+  function errorMsg(msg: string) {
+    $q.notify({
+      type: "negative",
+      message: t(msg),
+      position: "top",
+      timeout: 1000
+    })
+  }
+  const post = async (formData) => {
+    if (dateTimeSelector.from === "") {
+      errorMsg("common.please_enter_account")
+      return
+    }
+    const { code, msg } = await postCommssionSetting(formData)
+    if (code === 0) {
       $q.notify({
         type: "positive",
         message: t("message.add_success"),
         position: "top",
-        timeout: 300
+        timeout: 1000
       })
-    } catch {
+    } else {
       $q.notify({
         type: "negative",
         message: msg,
         position: "top",
-        timeout: 300
+        timeout: 1000
       })
     }
+
     setTimeout(() => {
       router.push({ name: "CommissionSettingList" })
       isLoading.value = false
@@ -797,6 +806,19 @@
         })
       }
     })
+  }
+  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
+    from: undefined,
+    to: undefined
+  })
+  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
+    if (!newValue) {
+      dateTimeSelector.from = undefined
+      dateTimeSelector.to = undefined
+      return
+    }
+    dateTimeSelector.from = newValue.from
+    dateTimeSelector.to = newValue.to
   }
 </script>
 
