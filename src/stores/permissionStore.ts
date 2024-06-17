@@ -18,28 +18,7 @@ export const usePermissionStore = defineStore({
     permission: (state): any => {
       return state.permissionList
     },
-    getView: (state) => (targetPermissions: string[]) => {
-      // console.log(state.permissionList)
-      let mainRouteChildren = routes[0].children
-      let result = []
-      const matchedRoutes = []
-
-      mainRouteChildren.forEach((route) => {
-        if (route.children) {
-          route.children.forEach((child) => {
-            if (
-              child.meta &&
-              child.meta.permission &&
-              targetPermissions.some((permission) => child.meta.permission.includes(permission))
-            ) {
-              matchedRoutes.push({ permission: child.meta.permission, name: child.name })
-            }
-          })
-        }
-      })
-      console.log(matchedRoutes)
-      return matchedRoutes
-    }
+    getView: (state) => (targetPermissions: string[]) => {}
   }
 })
 interface SubPermission {
@@ -88,7 +67,7 @@ async function getInitialPermission() {
           export: sub.actions.export ?? true
         }))
       })
-      //console.log(permissionList)
+      console.log(permissionList)
       return permissionList
     }
   }
