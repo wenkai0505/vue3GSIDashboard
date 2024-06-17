@@ -8,8 +8,6 @@ import { getCurrencyList, getSettings } from "@/api/common"
 import { getMemberLevelList } from "@/api/memberLevel"
 import { useLanguageStore } from "@/stores/languageStore"
 import { getAdminAccountPermissionList } from "@/api/adminAccount"
-import { getAdminAccountPermissionList } from "@/api/adminAccount"
-import { getAccountAdminDetail, getAdminAccountPermission, getAdminAccountPermissionDetail } from "@/api/adminAccount"
 
 /**
  * 暫時用來產假 enum 資料
@@ -411,34 +409,6 @@ export const useQueryStore = defineStore("queryStore", {
           this.gameIdMap[e.id] = e
         })
       } catch (error) {}
-    },
-    async getPermissionList() {
-      if (sessionStorage.getItem("userID")) {
-        const id = sessionStorage.getItem("userID")
-        const detailResponse = await getAccountAdminDetail({ id })
-        const role_id = detailResponse.data.role_id
-        if (detailResponse) {
-          const permissionResponse = await getAdminAccountPermissionDetail({ id: role_id })
-          /*this.permissionList = permissionResponse.data.parent_permission.flatMap((permission: Permission) =>
-            permission.sub_permission.map((sub: SubPermission) => ({
-              label: sub.name,
-              edit: sub.actions.edit ?? true,
-              view: sub.actions.view ?? true,
-              export: sub.actions.export ?? true
-            }))
-          )*/
-          this.permissionList = {}
-          permissionResponse.data.parent_permission.forEach((permission: Permission) => {
-            this.permissionList[permission.name] = permission.sub_permission.map((sub) => ({
-              label: sub.name,
-              edit: sub.actions.edit ?? true,
-              view: sub.actions.view ?? true,
-              export: sub.actions.export ?? true
-            }))
-          })
-          //console.log(this.permissionList)
-        }
-      }
     }
   },
   persist: true

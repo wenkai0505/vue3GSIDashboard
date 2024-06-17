@@ -18,6 +18,7 @@ export const usePermissionStore = defineStore({
     permission: (state): any => {
       return state.permissionList
     }
+  }
 })
 interface SubPermission {
   id: number
