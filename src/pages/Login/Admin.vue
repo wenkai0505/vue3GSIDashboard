@@ -50,10 +50,8 @@
                 outlined
                 dense
                 :placeholder="$t('common.please_enter_recaptcha')"
-                lazy-rules
                 color="primary"
-                class="col-12 q-mb-xs"
-                :rules="[(val) => !!val || $t('common.mustNotBeEmpty')]"
+                class="col-12 q-mb-lg"
               >
                 <template #prepend>
                   <q-icon name="verified_user" color="primary" />
@@ -154,7 +152,8 @@
 
     const sendData: LoginData = {
       username: formData.account,
-      password: formData.password
+      password: formData.password,
+      otp_code: formData.recaptcha
     }
 
     loading.value = true
