@@ -27,8 +27,8 @@ export const availableLanguages = [
     key: "en",
     i18nKey: "english",
     backendKey: "en"
-  }
-  /* {
+  },
+  {
     label: "中文（简体）",
     value: "zh-CN",
     path: "../assets/images/common/china.png",
@@ -45,5 +45,14 @@ export const availableLanguages = [
     key: "zh_TW",
     i18nKey: "traditional",
     backendKey: "zh-tw"
-  }*/
+  },
+  {
+    label: "Jp",
+    value: "jp",
+    path: "../assets/images/common/flag-en-big.png",
+    imgFile: "flag-jp-big.png",
+    key: "jp",
+    i18nKey: "japan",
+    backendKey: "jp"
+  }
 ]

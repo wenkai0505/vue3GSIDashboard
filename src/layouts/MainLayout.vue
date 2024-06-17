@@ -181,6 +181,7 @@
   import { computed, defineComponent, onMounted, ref, watch, provide } from "vue"
   import ChangePassword from "@/components/dialogs/ChangePassword.vue"
   import { useEnvInfoStore } from "src/stores/envStore"
+  import { useQueryStore } from "@/stores/queryStore"
   export default defineComponent({
     name: "MainLayout",
 
@@ -208,18 +209,23 @@
 
       const { t, locale } = useI18n()
       const { envInfo } = useEnvInfoStore()
+      const queryStore = useQueryStore()
       const { userInfo, isAnibetAgent, isAMUSEVIP } = useUserInfo()
       const languageStore = useLanguageStore()
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData } = useEnv()
       const resolvedLanguageOptions = computed(() => {
-        return languageStore.languageOptions.map((option) => {
-          let imageUrl = option.path
-          return {
-            ...option,
-            imageUrl
-          }
-        })
+        const languageList = queryStore.langList
+        return languageList
+          .map((lang) => {
+            const match = languageStore.languageOptions.find((availableLang) => availableLang.backendKey === lang.label)
+            if (match) {
+              let imageUrl = match.path
+              return { ...match, imageUrl }
+            }
+            return null
+          })
+          .filter((item) => item !== null)
       })
 
       const updateLanguage = (newLanguage: any) => {
@@ -227,7 +233,8 @@
         languageStore.setLanguage(newLanguage.value)
       }
 
-      onMounted(() => {
+      onMounted(async () => {
+        await queryStore.getLangList()
         const storedLangCode = localStorage.getItem("lang") || "en"
         const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode)
 

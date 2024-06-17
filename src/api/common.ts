@@ -7,9 +7,9 @@ export const getCurrencyList = () =>
     name: "getCurrencyList"
   })
 
-export const getlanguageList = () =>
-  get<Response.GetLanguageList>("/settings", undefined, {
-    name: "getlanguageList"
+export const getSettings = () =>
+  get<Response.GetSettings>("/settings", undefined, {
+    name: "getSettings"
   })
 
 export const getAdminAccountPermission = (params: Request.GetAdminAccountPermission) =>
