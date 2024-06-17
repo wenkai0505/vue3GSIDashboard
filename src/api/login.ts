@@ -4,6 +4,7 @@ export type LoginData = {
   username: string
   password: string
   agent_code?: string
+  otp_code: string
 }
 
 export type LoginRes = {
