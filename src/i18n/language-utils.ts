@@ -47,9 +47,9 @@ export const availableLanguages = [
     backendKey: "zh-tw"
   },
   {
-    label: "Jp",
+    label: "日文",
     value: "jp",
-    path: "../assets/images/common/flag-en-big.png",
+    path: "../assets/images/common/flag-jp-big.png",
     imgFile: "flag-jp-big.png",
     key: "jp",
     i18nKey: "japan",

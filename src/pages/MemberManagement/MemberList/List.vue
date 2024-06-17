@@ -41,7 +41,7 @@
               </q-td>
 
               <!-- 會員層級 -->
-              <q-td key="member_level" :props="props"> {{ props.row.member_level }} </q-td>
+              <q-td key="member_level" :props="props"> {{ getLevel(props.row.member_level) }} </q-td>
 
               <!-- 會員標籤 -->
               <q-td key="labels" :props="props">
@@ -90,7 +90,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed } from "vue"
+  import { reactive, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
   import { useRouter } from "vue-router"
@@ -103,7 +103,7 @@
   import { getMemberList } from "@/api/member"
   import type { GetMemberList } from "@/api/request.type"
   import type { MemberItem } from "@/api/response.type"
-
+  import { useQueryStore } from "@/stores/queryStore"
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
@@ -205,5 +205,17 @@
     router.push({
       name: "AddMemberSetting"
     })
+  }
+  const queryStore = useQueryStore()
+  onMounted(async () => {
+    await queryStore.getMemberLevel()
+  })
+  function getLevel(memberLevel: number) {
+    for (const item of queryStore.memberLevel) {
+      if (item.value === memberLevel) {
+        return item.label
+      }
+    }
+    return ""
   }
 </script>
