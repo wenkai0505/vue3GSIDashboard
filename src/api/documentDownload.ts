@@ -79,10 +79,8 @@ export const addDocumentDownloadDetail = async (params: Request.GetdocumentDownl
     target: params.target,
     target_audience: params.target_audience,
     title: params.title,
-    file_start_time:
-      params.file_start_time !== undefined ? format(params.file_start_time, "yyyy-MM-dd'T'HH:mm:ss'Z'") : undefined,
-    file_end_time:
-      params.file_end_time !== undefined ? format(params.file_end_time, "yyyy-MM-dd'T'HH:mm:ss'Z'") : undefined
+    file_start_time: params.file_start_time ? format(params.file_start_time, "yyyy-MM-dd'T'HH:mm:ss'Z'") : undefined,
+    file_end_time: params.file_end_time ? format(params.file_end_time, "yyyy-MM-dd'T'HH:mm:ss'Z'") : undefined
   }
 
   return await post<Response.GetdocumentDownloadList>(`/file`, payload, {
@@ -102,10 +100,8 @@ export const updateDocumentDownloadDetail = async (params: Request.GetdocumentDo
     target: params.target,
     target_audience: params.target_audience,
     title: params.title,
-    file_start_time:
-      params.file_start_time !== undefined ? format(params.file_start_time, "yyyy-MM-dd'T'HH:mm:ss'Z'") : undefined,
-    file_end_time:
-      params.file_end_time !== undefined ? format(params.file_end_time, "yyyy-MM-dd'T'HH:mm:ss'Z'") : undefined
+    file_start_time: params.file_start_time ? format(params.file_start_time, "yyyy-MM-dd'T'HH:mm:ss'Z'") : undefined,
+    file_end_time: params.file_end_time ? format(params.file_end_time, "yyyy-MM-dd'T'HH:mm:ss'Z'") : undefined
   }
 
   return await put<Response.GetdocumentDownloadList>(`/file/${params.id}`, payload, {

@@ -344,9 +344,11 @@ export const useQueryStore = defineStore("queryStore", {
       this.productDropdown = data.map((e) => {
         const label = e.product_name
         const value = e.product_code
+        const gameType = e.game_type
         return {
           label,
-          value
+          value,
+          gameType
         }
       })
 

@@ -744,7 +744,26 @@
       })
     })
     formData.rebate_rate_config = formatResult[0] || []
-    await updateCommssionSetting(formData)
+    const { msg } = await updateCommssionSetting(formData)
+    try {
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 300
+      })
+    } catch {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+    setTimeout(() => {
+      router.push({ name: "CommissionSettingList" })
+      isLoading.value = false
+    }, 500)
   }
   const onSettingCurrency = () => {
     formatTableData.rebateRateConfigList.forEach((item) => {

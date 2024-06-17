@@ -23,6 +23,17 @@
                   />
                 </div>
               </div>
+              <div v-else-if="config === 'useGameProduct'" class="col-12 col-sm-6 col-md-6 col-lg-2">
+                <div class="row col-12 q-col-gutter-md">
+                  <GameProductType v-model="queryForm.gameProductCode" class="col-12 col-sm-6" />
+                  <GameProduct
+                    v-model="queryForm.gameName"
+                    :isUseGameProduct="true"
+                    :gameProductCode="queryForm.gameProductCode"
+                    class="col-12 col-sm-6"
+                  />
+                </div>
+              </div>
               <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper">
                 <DateTimePicker
                   :label="configs.customDateTimeLabelI18nKey"
@@ -111,7 +122,8 @@
   import { useRoute, useRouter } from "vue-router"
   import GameCode from "@/components/query/selects/gameCode.vue"
   import GameName from "@/components/query/selects/gameName.vue"
-
+  import GameProductType from "@/components/query/selects/gameProductType.vue"
+  import GameProduct from "@/components/query/selects/gameProduct.vue"
   const $q = useQuasar()
   const route = useRoute()
   const router = useRouter()
@@ -275,6 +287,7 @@
     "product",
     "gameType",
     "gameCode",
+    "gameProductCode",
     "gameName",
     "monitoringType",
     "rewardType",
