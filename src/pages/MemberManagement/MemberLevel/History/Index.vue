@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <query :configs="queryConfigs" @query-update="onSubmit">
+    <query :configs="queryConfigs" @query-update="onSubmit" :class="{ isDetail: isDetail }">
       <template #mainContent>
         <template v-if="!isDetail">
           <q-table
@@ -392,3 +392,11 @@
     }
   ])
 </script>
+
+<style lang="scss" scoped>
+  ::v-deep(.isDetail) {
+    .custom-hide {
+      display: none;
+    }
+  }
+</style>
