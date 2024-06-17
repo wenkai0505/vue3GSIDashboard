@@ -17,9 +17,7 @@ export const usePermissionStore = defineStore({
   getters: {
     permission: (state): any => {
       return state.permissionList
-    },
-    getView: (state) => (targetPermissions: string[]) => {}
-  }
+    }
 })
 interface SubPermission {
   id: number
@@ -67,7 +65,6 @@ async function getInitialPermission() {
           export: sub.actions.export ?? true
         }))
       })
-      console.log(permissionList)
       return permissionList
     }
   }
