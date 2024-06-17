@@ -49,11 +49,12 @@ export const routes: RouteRecordRaw[] = [
       {
         path: "/AccountManagement",
         redirect: "/AccountManagement/BackofficeAccount",
+        name: "BackofficeAccount",
         meta: {
           breadcrumb: [{ name: "帳號管理", i18nKey: "menu.account_management", link: "/" }],
           icon: "manage",
           menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
-          permissionName: "account_management"
+          permission: ["account_management"]
         },
         children: [
           {
@@ -63,7 +64,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "後台賬號", i18nKey: "menu.backoffice_account", link: "/" }],
               icon: "insert_chart",
               menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
-              permissionName: "master_agent_management"
+              permission: ["master_agent_management", "agent_management"]
             },
             children: [
               {
@@ -94,12 +95,13 @@ export const routes: RouteRecordRaw[] = [
           },
           {
             path: "/AccountManagement/PermissionSetting",
+            name: "PermissionSetting",
             component: () => import("pages/AccountManagement/PermissionSetting/Index.vue"),
             meta: {
               breadcrumb: [{ name: "權限設定", i18nKey: "menu.permission_setting", link: "/" }],
               icon: "article",
               menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
-              permissionName: "permission_management"
+              permission: ["permission_management"]
             },
             children: [
               {
@@ -130,12 +132,13 @@ export const routes: RouteRecordRaw[] = [
           },
           {
             path: "/AccountManagement/UserActionLog",
+            name: "UserActionLog",
             component: () => import("pages/AccountManagement/UserActionLog/UserActionLog.vue"),
             meta: {
               breadcrumb: [{ name: "操作記錄", i18nKey: "menu.user_action_log", link: "/" }],
               icon: "article",
               menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
-              permissionName: "action_log"
+              permission: ["action_log"]
             }
           }
         ]
@@ -1768,7 +1771,7 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "文檔下載", i18nKey: "menu.document_download", link: "/DocumentDownload" }],
           icon: "document",
           menuShow: ["admin", "agent", "generalAgent", "anibetAgent"],
-          permissionName: "file_management"
+          permission: ["file_management"]
         },
         children: [
           {
@@ -1778,7 +1781,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "文檔下載", i18nKey: "menu.document_download", link: "/" }],
               icon: "insert_chart",
               menuShow: ["admin", "anibetAgent"],
-              permissionName: "file_download"
+              permission: ["file_download"]
             },
             children: [
               {
