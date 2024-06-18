@@ -220,7 +220,10 @@
               </q-card-section>
 
               <q-card-section align="center">
-                <q-btn color="main-color" @click="nextPrevStep(true)">{{ $t("btn.next_step") }}</q-btn>
+                <q-btn outline color="main-color" class="q-mr-md" @click="onCancel">
+                  {{ $t("btn.cancel") }}
+                </q-btn>
+                <q-btn color="main-color" @click="stepOne">{{ $t("btn.next_step") }}</q-btn>
               </q-card-section>
             </template>
 
@@ -461,7 +464,7 @@
   const form = reactive([
     {
       titles: [],
-      period_type: 0,
+      period_type: 1,
       audit_rate: 0,
       dispatch_type: 0,
       days_of_week: 0,
@@ -633,7 +636,7 @@
           Object.values(Products).forEach((product, idx) => {
             const game_type = item.value
             const product_id = idx + 1
-            const rate = "0"
+            const rate = 0
 
             const index = result.findIndex((res) => res.product_name === product)
 
@@ -736,11 +739,11 @@
       return res.result.flatMap((rateItem) => {
         return rateItem.currencyRate.map((item) => {
           const { game_type, product_id, currencyId, rate } = item
-          return { game_type, product_id, currencyId, rate }
+          return { game_type, product_id, currencyId, rate: rate.toString() }
         })
       })
     })
-    formData.rebate_rate_config = formatResult[0]
+    formData.rebate_rate_config = formatResult.flat()
     if (dateTimeSelector.from !== undefined && dateTimeSelector.to !== undefined) {
       formData.start_at = genTimeFormat(dateTimeSelector.from as any, "yyyy-MM-dd HH:mm:ss") || ""
       formData.end_at = genTimeFormat(dateTimeSelector.to as any, "yyyy-MM-dd HH:mm:ss") || ""
@@ -755,11 +758,16 @@
       timeout: 1000
     })
   }
-  const post = async (formData) => {
-    if (dateTimeSelector.from === "") {
-      errorMsg("common.please_enter_account")
+
+  const stepOne = () => {
+    if (dateTimeSelector.from === undefined || dateTimeSelector.to === undefined) {
+      errorMsg("error_msg.please_enter_date")
       return
+    } else {
+      nextPrevStep(true)
     }
+  }
+  const post = async (formData) => {
     const { code, msg } = await postCommssionSetting(formData)
     if (code === 0) {
       $q.notify({

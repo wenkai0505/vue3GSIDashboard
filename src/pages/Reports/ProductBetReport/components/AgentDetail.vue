@@ -190,13 +190,12 @@
     console.log("onExport")
   }
   const message = computed(() => {
-    const productId = GAME_TYPE.I18nKeys[route.params.productId as GAME_TYPE.Enums]
-    const { currency_title } = route.query
-    return `${productId}(${currency_title})`
+    const { currency_title, product_title } = route.query
+    return `${product_title}(${currency_title})`
   })
 
   const goMemberDetail = async (item: ProductDetail) => {
-    const { start, end, currency_title } = route.query
+    const { start, end, currency_title, product_title } = route.query
     router.push({
       name: "ProductBetReportMemberDetail",
       params: {
@@ -207,7 +206,8 @@
         start,
         end,
         currency_title: currency_title,
-        member_account: item.member_account
+        member_account: item.member_account,
+        product_title: product_title
       }
     })
   }

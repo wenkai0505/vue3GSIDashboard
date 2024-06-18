@@ -45,7 +45,7 @@
               </q-td>
 
               <q-td key="enable" :props="props">
-                <q-toggle v-model="props.row.enable" color="green" :false-value="0" :true-value="1" keep-color />
+                <q-toggle v-model="props.row.enable" color="green" />
               </q-td>
 
               <!-- 編輯 -->
