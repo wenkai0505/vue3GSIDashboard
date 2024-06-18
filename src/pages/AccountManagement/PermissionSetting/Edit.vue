@@ -291,6 +291,7 @@
     const id = route.params.id as string
 
     const permission: { sub_permission_id: number; actions: Record<string, boolean> }[] = []
+
     form.permission_all.forEach((item) => {
       item.sub_permission.forEach((subPerm) => {
         const hasTrue = Object.values(subPerm.actions).includes(true)
@@ -334,6 +335,8 @@
     }
 
     if (res.code === 0) {
+      router.push({ name: "PermissionSettingList" })
+
       if (type === "edit") {
         $q.notify({
           type: "positive",
@@ -349,11 +352,9 @@
           timeout: 300
         })
       }
-
       setTimeout(() => {
-        router.push({ name: "PermissionSettingList" })
-        isLoading.value = false
-      }, 500)
+        history.go(0)
+      }, 2000)
     } else {
       errorMsg(res.msg)
     }

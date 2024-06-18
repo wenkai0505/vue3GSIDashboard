@@ -273,14 +273,16 @@
           //權限管理-主選單
           if (route.meta.permission && menuShows) {
             const permission = route.meta.permission
-            menuShows = permission.some((permissionName) => {
+            menuShows = permission.some((permissionName: string) => {
               if (permissionStore.permission.hasOwnProperty(permissionName)) {
                 const permissions = permissionStore.permission[permissionName]
 
-                return permissions.some((permission) => permission.view === true)
+                return permissions.some((permission: { view: boolean }) => permission.view === true)
               } else {
                 //後端只有紀錄有勾選的 沒紀錄就當作false
-                return false
+                //return false
+                //暫時等候端好
+                return true
               }
             })
           }
@@ -362,7 +364,10 @@
                 }
               }
 
-              menushow = foundViewPermission
+              // menushow = foundViewPermission
+
+              //暫時等候端好
+              menushow = true
             }
             return menushow
           }
