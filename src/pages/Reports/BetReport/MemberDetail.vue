@@ -100,7 +100,7 @@
 
   async function onSubmit(queryForm: GetBetReportList) {
     queryForm.currency = currencyId.value
-    queryForm.product_code = productCode.value
+    queryForm.product_id = productCode.value
 
     await search(queryForm)
   }
