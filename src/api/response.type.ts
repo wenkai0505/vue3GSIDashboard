@@ -701,6 +701,7 @@ export type memberBetReportDetailItem = {
   valid_bet_amount: string
   prize_amount: string
   payload: any
+  product_code: any
 }
 export type GetMemberBetReportDetail = {
   list: memberBetReportDetailItem[]

@@ -85,7 +85,7 @@
 
 <script lang="ts" setup>
   import { CustomQTableProps } from "quasar"
-  import { computed, reactive, onMounted } from "vue"
+  import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
   import { getMemberBetReportDetail } from "@/api/report"
@@ -251,14 +251,18 @@
 
     formatTableData.list =
       tableData.value && tableData.value.length
-        ? tableData.value.map((item: memberBetReportDetailItem) => ({
-            ...item,
-            winlose: parseInt(item.prize_amount) - parseInt(item.bet_amount),
-            winloseRate:
-              ((parseInt(item.prize_amount) - parseInt(item.bet_amount)) / parseInt(item.valid_bet_amount)) * 100 * -1
-          }))
+        ? tableData.value
+            .filter((item: memberBetReportDetailItem) => item.product_code === productId.value)
+            .map((item: memberBetReportDetailItem) => ({
+              ...item,
+              winlose: parseInt(item.prize_amount) - parseInt(item.bet_amount),
+              winloseRate:
+                ((parseInt(item.prize_amount) - parseInt(item.bet_amount)) / parseInt(item.valid_bet_amount)) * 100 * -1
+            }))
         : []
   }
+
+
 
   function onBackTo() {
     const { start, end, currency_title } = route.query
