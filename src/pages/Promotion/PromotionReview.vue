@@ -52,10 +52,16 @@
               <q-td key="status" :props="props">
                 {{ $t(DISTRIBUTION_STATUS.I18nKeys[props.row.status as DISTRIBUTION_STATUS.Enums]) }}
               </q-td>
-
               <!-- 操作 -->
               <q-td key="operate" :props="props">
-                <q-btn color="green" class="q-mr-xs" @click="onDistribute(props.row)">{{ $t("btn.distribute") }}</q-btn>
+                <!-- Disabled when distrubution status not equal to not distributed  -->
+                <q-btn
+                  :disable="props.row.status !== DISTRIBUTION_STATUS.Enums.NotDistributed"
+                  color="green"
+                  class="q-mr-xs"
+                  @click="onDistribute(props.row)"
+                  >{{ $t("btn.distribute") }}</q-btn
+                >
                 <q-btn
                   color="red"
                   :disable="props.row.status !== DISTRIBUTION_STATUS.Enums.NotDistributed"
@@ -277,33 +283,42 @@
     openDistributeDialog(item)
   }
   async function handleDistribute() {
-    openDistributeLoading()
-    const { code, msg } = await passPromotionReviewItem(dialogDataId.value)
-    if (code !== 0) {
+    try {
+      openDistributeLoading()
+      const { code, msg } = await passPromotionReviewItem(dialogDataId.value)
+      console.log(code)
+
+      if (code !== 0) {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        return
+      }
+
+      onSubmit(catchQueryForm)
       $q.notify({
-        type: "negative",
-        message: msg,
+        type: "positive",
+        message: t("message.distribute_success"),
         position: "top",
         timeout: 1000
       })
-      return
+
+      closeDistributeDialog()
+    } catch (error) {
+      // used for error handling and avoid keep loading issue
+      console.error("Error during distribution:", error)
+      $q.notify({
+        type: "negative",
+        message: "error",
+        position: "top",
+        timeout: 3000
+      })
+    } finally {
+      closeDistributeLoading()
     }
-    onSubmit(catchQueryForm)
-    $q.notify({
-      type: "positive",
-      message: t("message.distribute_success"),
-      position: "top",
-      timeout: 1000
-    })
-    onSubmit(catchQueryForm)
-    $q.notify({
-      type: "positive",
-      message: t("message.distribute_success"),
-      position: "top",
-      timeout: 300
-    })
-    closeDistributeDialog()
-    closeDistributeLoading()
   }
 
   const {
