@@ -104,9 +104,8 @@
   const { moneyFormat } = useCommon()
 
   const message = computed(() => {
-    const productId = GAME_TYPE.I18nKeys[route.params.productId as GAME_TYPE.Enums]
-    const { currency_title } = route.query
-    return `${productId}(${currency_title})`
+    const { currency_title, product_title } = route.query
+    return `${product_title}(${currency_title})`
   })
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [

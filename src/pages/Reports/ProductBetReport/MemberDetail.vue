@@ -229,9 +229,8 @@
     }
   ])
   const message = computed(() => {
-    const productId = GAME_TYPE.I18nKeys[route.params.productId as GAME_TYPE.Enums]
-    const { currency_title, member_account } = route.query
-    return `${productId}(${currency_title}) / ${member_account}`
+    const { currency_title, member_account, product_title } = route.query
+    return `${product_title}(${currency_title}) / ${member_account}`
   })
 
   function onExport() {
@@ -243,8 +242,8 @@
   const memberId = computed(() => parseInt(route.params.memberId as string))
 
   async function onSubmit(queryForm: GetProductBetReportList) {
-    queryForm.id = productId.value
-    queryForm.currency_id = currencyId.value
+    queryForm.product_code = productId.value
+    queryForm.currency = currencyId.value
     queryForm.member_id = memberId.value
 
     await search(queryForm)
@@ -261,8 +260,6 @@
             }))
         : []
   }
-
-
 
   function onBackTo() {
     const { start, end, currency_title } = route.query
