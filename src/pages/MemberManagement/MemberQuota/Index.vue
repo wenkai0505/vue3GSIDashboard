@@ -356,7 +356,7 @@
         </div>
 
         <!--活動-->
-        <div class="col-12" v-if="dialogData.add.type === 'deposit'">
+        <!-- <div class="col-12" v-if="dialogData.add.type === 'deposit'">
           <q-select
             v-model="dialogData.add.promotion_id"
             :options="dropdownData.promotions"
@@ -366,7 +366,7 @@
             outlined
             @update:model-value="getPromotionInfo()"
           />
-        </div>
+        </div> -->
         <!-- 備註 -->
         <div class="col-12">
           <q-input
@@ -710,7 +710,7 @@
     dialogData.add.type = mode
     //dialogData.add.trans_code = ""
     dialogData.add.member_id = 0
-    dialogData.add.currency_id = 2
+    // dialogData.add.currency_id = 0
     dialogData.add.reason_id = 1
     dialogData.add.amount = 0
     dialogData.add.promotion_id = 0
@@ -891,10 +891,19 @@
     }
   }
 
-  const setAccount = (value: string) => {
+  const setAccount = async (value: string) => {
     const member = accountOption.value.find((item: { label: string; value: number }) => item.label === value)
     if (member !== undefined) {
       getMemberBalance(member["value"], dialogData.add.currency_id)
+      const sendData = {
+        id: member["value"]
+      }
+      const res = await getMemberDetail(sendData)
+      Object.assign(memberData, res.data)
+      console.log(memberData)
+      dialogMemberData[0].id = memberData.id
+      dialogMemberData[0].member_level = memberData.member_level
+      dialogMemberData[0].enable = memberData.enabled
     }
   }
   //取得會員餘額
@@ -987,7 +996,7 @@
   }
 
   //取得該會員的詳細
-  const memberData = reactive({ id: 0, member_level: 0, enable: 0, labels: [] })
+  const memberData = reactive({ id: 0, member_level: 0, enabled: 0, labels: [] })
   interface Tag {
     id: number
   }
@@ -1007,7 +1016,7 @@
     Object.assign(memberData, res.data)
     dialogMemberData[0].id = memberData.id
     dialogMemberData[0].member_level = memberData.member_level
-    dialogMemberData[0].enable = memberData.enable
+    dialogMemberData[0].enable = memberData.enabled
     const memberTagIds = memberData.labels ? (memberData.labels as number[]) : []
 
     //會員標籤
