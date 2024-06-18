@@ -48,6 +48,35 @@ export type GameDropdownMap = {
   [key: number]: Response.GameNameItem
 }
 
+interface SubPermission {
+  id: number
+  name: string
+  layer: number
+  actions: {
+    edit?: boolean
+    view?: boolean
+    export?: boolean
+  }
+}
+
+interface Permission {
+  id: number
+  name: string
+  layer: number
+  sub_permission: SubPermission[]
+}
+
+type PermissionActions = {
+  label: string
+  edit: boolean
+  view: boolean
+  export: boolean
+}
+
+type PermissionList = {
+  [key: string]: PermissionActions[]
+}
+
 export const useQueryStore = defineStore("queryStore", {
   state: () => {
     return {
@@ -75,7 +104,8 @@ export const useQueryStore = defineStore("queryStore", {
       productDropdown: [] as DropdownType[],
       productCodeMap: {} as ProductDropdownMap,
       gameDropdown: [] as GameDropdownType[],
-      gameIdMap: {} as GameDropdownMap
+      gameIdMap: {} as GameDropdownMap,
+      permissionList: {} as PermissionList
     }
   },
   actions: {

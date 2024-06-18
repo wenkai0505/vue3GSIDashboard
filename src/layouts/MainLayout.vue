@@ -182,6 +182,8 @@
   import ChangePassword from "@/components/dialogs/ChangePassword.vue"
   import { useEnvInfoStore } from "src/stores/envStore"
   import { useQueryStore } from "@/stores/queryStore"
+  import { usePermissionStore } from "src/stores/permissionStore"
+
   export default defineComponent({
     name: "MainLayout",
 
@@ -212,6 +214,8 @@
       const queryStore = useQueryStore()
       const { userInfo, isAnibetAgent, isAMUSEVIP } = useUserInfo()
       const languageStore = useLanguageStore()
+      const permissionStore = usePermissionStore()
+
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData } = useEnv()
       const resolvedLanguageOptions = computed(() => {
@@ -234,6 +238,8 @@
       }
 
       onMounted(async () => {
+        await permissionStore.fetchPermissionList()
+
         await queryStore.getLangList()
         const storedLangCode = localStorage.getItem("lang") || "en"
         const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode)
@@ -263,11 +269,29 @@
           if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
+          let menuShows = route.meta.menuShow.includes(appMode)
+          //權限管理-主選單
+          if (route.meta.permission && menuShows) {
+            const permission = route.meta.permission
+            menuShows = permission.some((permissionName: string) => {
+              if (permissionStore.permission.hasOwnProperty(permissionName)) {
+                const permissions = permissionStore.permission[permissionName]
+
+                return permissions.some((permission: { view: boolean }) => permission.view === true)
+              } else {
+                //後端只有紀錄有勾選的 沒紀錄就當作false
+                //return false
+                //暫時等候端好
+                return true
+              }
+            })
+          }
+
           return {
             label: label,
             icon: route.meta.icon || "default_icon",
             to: route.path,
-            menuShow: route.meta.menuShow.includes(appMode),
+            menuShow: menuShows,
             children: hasChildren
               ? route.children.map((child: any) => {
                   const childBreadcrumb = child.meta.breadcrumb[child.meta.breadcrumb.length - 1]
@@ -311,7 +335,41 @@
             if (isAMUSEVIP.value && appMode === ENV_MODE_ENUM.AGENT) {
               appMode = ENV_MODE_ENUM.AMUSEVIP
             }
-            return child.meta.menuShow.includes(appMode)
+
+            let menushow = child.meta.menuShow.includes(appMode)
+
+            //權限功能
+            if (child.meta.permission && menushow) {
+              const permissionNames = child.meta.permission
+
+              let foundViewPermission = false
+              const permissionList = permissionStore.permission
+              for (const group in permissionList) {
+                if (permissionList.hasOwnProperty(group)) {
+                  const permissions = permissionList[group]
+
+                  // 檢查每一個權限名稱
+                  for (const permissionName of permissionNames) {
+                    for (const permission of permissions) {
+                      if (permission.label === permissionName) {
+                        if (permission.view) {
+                          foundViewPermission = true
+                          break // 找到並且是true，跳出循環
+                        }
+                      }
+                    }
+                    if (foundViewPermission) break // 如果已經找到 view 为 true 的權限
+                  }
+                  if (foundViewPermission) break // 如果已經找到 view 为 true 的權限
+                }
+              }
+
+              // menushow = foundViewPermission
+
+              //暫時等候端好
+              menushow = true
+            }
+            return menushow
           }
           // 如果 menuShow 不存在，也返回 false
           return false

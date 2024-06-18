@@ -876,7 +876,11 @@ export default {
     "settlement_scope": "Settlement_scope",
     "subordinate_members": "Subordinate Members",
     "gift_type_name": "Gift Name",
-    "collection_time": "Collection ime"
+    "collection_time": "Collection ime",
+    "level_after_change": "Level after change",
+    "post_change_level": "Hierarchy after change",
+    "level_before_change": "Level before change",
+    "Hierarchy_before_change": "Hierarchy before change"
   },
   "message": {
     "success": "Success",

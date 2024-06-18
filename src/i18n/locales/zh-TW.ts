@@ -878,7 +878,11 @@ export default {
     "settlement_scope": "結算範圍",
     "subordinate_members": "下級會員數量",
     "gift_type_name": "禮金名稱",
-    "collection_time": "領取時間"
+    "collection_time": "領取時間",
+    "level_after_change": "異動後等級",
+    "post_change_level": "異動後層級",
+    "level_before_change": "異動前等級",
+    "Hierarchy_before_change": "異動前層級"
   },
   "message": {
     "success": "成功",

@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <query :configs="queryConfigs" @query-update="onSubmit">
+    <query :configs="queryConfigs" @query-update="onSubmit" :class="{ isDetail: isDetail }">
       <template #mainContent>
         <template v-if="!isDetail">
           <q-table
@@ -19,12 +19,13 @@
                 </q-td>
 
                 <!-- 操作人 -->
-                <q-td key="operator" :props="props">
-                  {{ props.row.operator }}
+                <q-td key="creater_title" :props="props">
+                  {{ props.row.creater_title }}
                 </q-td>
-
-                <!-- 會員層級 -->
-                <q-td key="member_level" :props="props">{{ getLevel(props.row.new_level_id) }} </q-td>
+                <!-- 異動後等級 -->
+                <q-td key="new_level" :props="props">{{ props.row.new_level }} </q-td>
+                <!-- 異動後層級 -->
+                <q-td key="new_level_lang" :props="props"> {{ getDynamicLangValue(props.row.new_level_lang) }} </q-td>
 
                 <!-- 異動方式 -->
                 <q-td key="modify_type" :props="props">
@@ -74,39 +75,43 @@
             <template #body="props">
               <q-tr>
                 <!-- 會員帳號 -->
-                <q-td key="member_account" :props="props">
-                  {{ props.row.member_account }}
+                <q-td key="username" :props="props">
+                  {{ props.row.username }}
                 </q-td>
 
                 <!-- 推薦人 -->
-                <q-td key="recommender" :props="props">
-                  {{ props.row.recommender }}
+                <q-td key="ref_member" :props="props">
+                  {{ props.row.ref_member }}
                 </q-td>
 
                 <!-- 會員層級 -->
-                <q-td key="member_origin_level" :props="props">
-                  {{ getLevel(props.row.member_origin_level) }}
+                <q-td key="old_level" :props="props">
+                  {{ props.row.old_level }}
                 </q-td>
 
                 <!-- 異動後層級 -->
-                <q-td key="member_level" :props="props">
-                  {{ getLevel(props.row.member_level) }}
+                <q-td key="old_level_lang" :props="props">
+                  {{ getDynamicLangValue(props.row.old_level_lang) }}
+                </q-td>
+
+                <!-- 會員層級 -->
+                <q-td key="new_level" :props="props">
+                  {{ props.row.new_level }}
+                </q-td>
+
+                <!-- 異動後層級 -->
+                <q-td key="new_level_lang" :props="props">
+                  {{ getDynamicLangValue(props.row.new_level_lang) }}
                 </q-td>
 
                 <!-- 生日 -->
-                <q-td key="birthday" :props="props">
-                  {{ genTimeFormat(props.row.birthday, "yyyy-MM-dd") }}
+                <q-td key="date_of_birth" :props="props">
+                  {{ props.row.date_of_birth }}
                 </q-td>
 
                 <!-- 會員標籤 -->
-                <q-td key="member_tag" :props="props">
-                  {{ props.row.member_tag }}
-                </q-td>
-
-                <!-- 啟/停用 -->
-                <q-td key="status" :props="props">
-                  <span v-if="props.row.status" class="text-blue">{{ $t("common.enable") }}</span>
-                  <span v-else class="text-negative">{{ $t("common.disable") }}</span>
+                <q-td key="label_count" :props="props">
+                  {{ props.row.label_count }}
                 </q-td>
               </q-tr>
             </template>
@@ -137,6 +142,7 @@
   import type { GetMemberLevelHistory } from "@/api/request.type"
   import type { GetMemberLevelHistoryDetails } from "@/api/response.type"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useLanguageStore } from "src/stores/languageStore"
 
   const isDetail = ref(false)
 
@@ -170,6 +176,7 @@
     await search({
       ...queryForm
     })
+    isDetail.value = false
   }
 
   const queryStore = useQueryStore()
@@ -177,6 +184,18 @@
   onMounted(async () => {
     await queryStore.getMemberLevel()
   })
+
+  const languageStore = useLanguageStore()
+  function getDynamicLangValue(data: any) {
+    if (data === null || data === "") {
+      return ""
+    }
+    const currentLang = languageStore.currentLanguage
+
+    const langValue = data[currentLang.toLowerCase()]
+
+    return langValue || ""
+  }
 
   function getLevel(memberLevel: number) {
     for (const item of queryStore.memberLevel) {
@@ -188,12 +207,10 @@
   }
   const tableDataDetail = reactive<GetMemberLevelHistoryDetails[]>([])
   async function onAction(id: number) {
-    isDetail.value = true
-    return
     tableDataDetail.length = 0
     const res = await getMemberLevelHistoryDetails(id)
     if (res.code === 0) {
-      tableDataDetail.push(res.data)
+      tableDataDetail.push(...res.data)
       isDetail.value = true
     } else {
       $q.notify({
@@ -272,19 +289,27 @@
       align: "center"
     },
     {
-      name: "operator",
+      name: "creater_title",
       label: t("table_header.operator"),
-      field: "operator",
+      field: "creater_title",
       sortable: false,
       align: "center"
     },
     {
-      name: "member_level",
-      label: t("table_header.member_level"),
-      field: "member_level",
+      name: "new_level",
+      label: t("table_header.level_after_change"),
+      field: "new_level",
       sortable: false,
       align: "center"
     },
+    {
+      name: "new_level_lang",
+      label: t("table_header.post_change_level"),
+      field: "new_level_lang",
+      sortable: false,
+      align: "center"
+    },
+
     {
       name: "modify_type",
       label: t("table_header.modify_type"),
@@ -310,53 +335,68 @@
 
   const tableColumnDetail = computed<QTableProps["columns"]>(() => [
     {
-      name: "member_account",
+      name: "username",
       label: t("table_header.member_account"),
-      field: "member_account",
+      field: "username",
       sortable: false,
       align: "center"
     },
     {
-      name: "recommender",
+      name: "ref_member",
       label: t("table_header.recommender"),
-      field: "recommender",
+      field: "ref_member",
       sortable: false,
       align: "center"
     },
     {
-      name: "member_origin_level",
-      label: t("table_header.member_level"),
-      field: "member_origin_level",
+      name: "old_level",
+      label: t("table_header.level_before_change"),
+      field: "old_level",
       sortable: false,
       align: "center"
     },
     {
-      name: "member_level",
-      label: t("table_header.member_new_level"),
-      field: "member_level",
+      name: "old_level_lang",
+      label: t("table_header.Hierarchy_before_change"),
+      field: "old_level_lang",
       sortable: false,
       align: "center"
     },
     {
-      name: "birthday",
+      name: "new_level",
+      label: t("table_header.level_after_change"),
+      field: "new_level",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "new_level_lang",
+      label: t("table_header.post_change_level"),
+      field: "new_level_lang",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "date_of_birth",
       label: t("table_header.birthday"),
-      field: "birthday",
+      field: "date_of_birth",
       sortable: false,
       align: "center"
     },
     {
-      name: "member_tag",
+      name: "label_count",
       label: t("table_header.member_tag"),
-      field: "member_tag",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "status",
-      label: t("table_header.enable_or_disable"),
-      field: "status",
+      field: "label_count",
       sortable: false,
       align: "center"
     }
   ])
 </script>
+
+<style lang="scss" scoped>
+  ::v-deep(.isDetail) {
+    .custom-hide {
+      display: none;
+    }
+  }
+</style>
