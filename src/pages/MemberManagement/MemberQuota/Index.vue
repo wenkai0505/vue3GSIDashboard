@@ -356,7 +356,7 @@
         </div>
 
         <!--活動-->
-        <!-- <div class="col-12" v-if="dialogData.add.type === 'deposit'">
+       <div class="col-12" v-if="dialogData.add.type === 'deposit' && siteStore.isCash">
           <q-select
             v-model="dialogData.add.promotion_id"
             :options="dropdownData.promotions"
@@ -366,7 +366,7 @@
             outlined
             @update:model-value="getPromotionInfo()"
           />
-        </div> -->
+        </div>
         <!-- 備註 -->
         <div class="col-12">
           <q-input
@@ -446,9 +446,11 @@
 
   import { format, differenceInMonths, fromUnixTime } from "date-fns"
   import { useLanguageStore } from "src/stores/languageStore"
+  import { useSiteStore } from "@/stores/siteStore"
   const { t } = useI18n()
   const store = useQueryStore()
   const $q = useQuasar()
+  const siteStore = useSiteStore()
   const languageStore = useLanguageStore()
   type i18nKeys = keyof I18nTab<undefined>
   const queryConfigs = reactive<IQueryConfig>({
