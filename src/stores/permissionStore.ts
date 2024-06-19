@@ -23,33 +23,27 @@ export const usePermissionStore = defineStore({
     permission: (state): any => {
       return state.permissionList
     },
-    checkEdit: (state) => (routeObj: string[]) => {
+    //檢查匯出跟編輯
+    checkPermission: (state) => (routeObj: string[], permissionTypes: string[]) => {
+      const result: { [key: string]: boolean } = {}
+      for (let type of permissionTypes) {
+        result[type] = false
+      }
       for (let category in state.permissionList) {
         const entries = state.permissionList[category]
         if (Array.isArray(entries)) {
           for (let entry of entries) {
-            if (routeObj.includes(entry.label) && entry.edit === true) {
-              return true
+            if (routeObj.includes(entry.label)) {
+              for (let type of permissionTypes) {
+                if (entry[type] === true) {
+                  result[type] = true
+                }
+              }
             }
           }
         }
       }
-      //如果權限表沒有就直接false
-      return false
-    },
-    checkExport: (state) => (routeObj: string[]) => {
-      for (let category in state.permissionList) {
-        const entries = state.permissionList[category]
-        if (Array.isArray(entries)) {
-          for (let entry of entries) {
-            if (routeObj.includes(entry.label) && entry.export === true) {
-              return true
-            }
-          }
-        }
-      }
-      //如果權限表沒有就直接false
-      return false
+      return result
     }
   }
 })

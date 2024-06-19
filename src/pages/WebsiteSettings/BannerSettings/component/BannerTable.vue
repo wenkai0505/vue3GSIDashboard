@@ -711,13 +711,21 @@
           return
         }
       }
+      const imagePath: { [key: string]: string } = {}
+
+      for (let key in row.imgPath) {
+        if (row.imgPath.hasOwnProperty(key)) {
+          imagePath[key] = row.imgPath[key].replace(/^https:\/\/[^\/]+\//, "")
+        }
+      }
+
       const sendData = {
         id: id,
         title: row.title,
         start_date: row.date.from,
         end_date: row.date.to,
         position: 1,
-        images: row.imgPath
+        images: imagePath
       }
 
       const { code, msg } = await updateBannerSetting(sendData)
@@ -732,7 +740,7 @@
       } else {
         $q.notify({
           color: "green",
-          message: t("message.add_success"),
+          message: t("message.edit_success"),
           position: "top",
           timeout: 1000
         })

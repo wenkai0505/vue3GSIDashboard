@@ -25,24 +25,16 @@ export type statueData = {
   id: number
 }
 export const UpdateAgencyManagementStatue = (params: statueData) =>
-  put<Response.GetGeneralAgencyManagementList>(
-    "/agent/" + params.id + "/enabled",
-    {},
-    {
-      name: "updateAgencyManagementStatue",
-      needToken: true
-    }
-  )
+  put<Response.GetGeneralAgencyManagementList>("/agent/" + params.id + "/enabled", params, {
+    name: "updateAgencyManagementStatue",
+    needToken: true
+  })
 
 export const UpdateAgencyManagementSiteOperation = (params: statueData) =>
-  put<Response.GetGeneralAgencyManagementList>(
-    "/agent/" + params.id + "/is_running",
-    {},
-    {
-      name: "updateAgencyManagementSiteOperation",
-      needToken: true
-    }
-  )
+  put<Response.GetGeneralAgencyManagementList>("/agent/" + params.id + "/is_running", params, {
+    name: "updateAgencyManagementSiteOperation",
+    needToken: true
+  })
 
 export const GetAgencyManagementDetail = (params: statueData) =>
   get<Response.GetGeneralAgencyManagementList>(
