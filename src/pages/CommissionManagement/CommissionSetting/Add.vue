@@ -456,7 +456,7 @@
   const selectedSetCurrency = ref(0)
   const $q = useQuasar()
   const isLoading = ref(false)
-  const auditMultipleStep = 0.01
+  const auditMultipleStep = 0.5
   const generalOptions = {
     min: 0,
     minimumFractionDigits: "2"

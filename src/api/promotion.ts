@@ -16,10 +16,10 @@ const currentLanguageKey = languageStore.currentLanguageOption.i18nKey as i18nKe
 export const getPromotionList = async (params: Request.GetPromotionList) => {
   const { genTimeFormat } = useCommon()
   const payload: Request.GetPromotionList = {
-    title: params.title,
-    type: params.type,
-    currency_id: params.currency,
-    enable: params.enable
+    title: params?.title ? params.title : undefined,
+    type: params?.type ? params.type : undefined,
+    currency_id: params?.currency ? params.currency : undefined,
+    enable: params?.enable ? params.enable : undefined
     /* start_date: genTimeFormat(params.start as number, "yyyy-MM-dd"),
     end_date: genTimeFormat(params.end as number, "yyyy-MM-dd")*/
   }

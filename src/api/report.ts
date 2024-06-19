@@ -567,3 +567,13 @@ export const getDayReportRegistDetail = async (params: Request.GetDayReportDetai
   fakeRes.data = fakeList.slice(startCount, endCount)
   return await fakeRes
 }
+
+export const getAccountFlowType = async () => {
+  return await get<Response.GetAccountFlowTypeList>(
+    "/wallet_trans/wallet_trans_type/dropdown",
+    {},
+    {
+      name: "getAccountFlowType"
+    }
+  )
+}
