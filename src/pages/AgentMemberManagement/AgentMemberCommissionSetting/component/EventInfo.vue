@@ -133,7 +133,7 @@
 
   import { getCurrencyList } from "@/api/common"
   import { LANGUAGE_TYPE, CURRENCY_TYPE } from "@/utils/constants"
-  import { useQueryStore } from "@/stores/queryStore"
+  import { useSiteStore } from "@/stores/siteStore"
   const props = defineProps({
     readOnly: {
       type: [Boolean],
@@ -149,7 +149,7 @@
 
   const languageStore = useLanguageStore()
   const store = useAgentCommissionStore()
-  const queryStore = useQueryStore()
+  const siteStore = useSiteStore()
   const { commissionItem: form } = storeToRefs(store)
 
   const weekDropdownList = computed(() => {
@@ -178,7 +178,7 @@
   }
   // 多語系（套用）
   const languageList = computed(() => {
-    const languageList = queryStore.langList
+    const languageList = siteStore.langList
     return languageList.map((e) => {
       const label = e.label
       const value = e.value
@@ -247,7 +247,6 @@
     /*formatDateTimeSelector(form.value)
     formatReward(form.value)
     getCurrencyDropdown()*/
-    await queryStore.getLangList()
     //搜尋會員
     getMember("")
   })

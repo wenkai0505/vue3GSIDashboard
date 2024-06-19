@@ -4,7 +4,7 @@ import { defineStore } from "pinia"
 import type * as Response from "@/api/response.type"
 import { getProductDropdown, getProductGameType } from "@/api/product"
 import { getGameNameDropdown } from "@/api/game"
-import { getCurrencyList, getSettings } from "@/api/common"
+import { getCurrencyList } from "@/api/common"
 import { getMemberLevelList } from "@/api/memberLevel"
 import { useLanguageStore } from "@/stores/languageStore"
 import { getAdminAccountPermissionList } from "@/api/adminAccount"
@@ -88,7 +88,6 @@ export const useQueryStore = defineStore("queryStore", {
       memberTagType: [] as Constants.MEMBER_TAG_TYPE.Enums[],
       memberLevel: [] as DropdownType[],
       currencyList: [] as Array<{ label: string; value: number }>,
-      langList: [] as Array<{ label: string; value: number }>,
       actionTypeList: [] as Array<{ label: string; value: number }>,
       agentDropdownList: [] as string[],
       productNameList: [] as string[],
@@ -215,25 +214,6 @@ export const useQueryStore = defineStore("queryStore", {
         }
         this.currencyList.push(newItem as never)
       }
-    },
-    async getLangList() {
-      // 防止api 沒資料報錯 但開發時如果 api 更新要隱藏這段清緩存
-      // if (this.langList.length) {
-      //   return
-      // }
-      const { data } = await getSettings()
-      if (!data || Object.keys(data).length === 0) {
-        this.langList.length = 0
-        return
-      }
-      if (data) {
-        this.langList = []
-      }
-      const languages = JSON.parse(data.language)
-
-      this.langList = languages.map((lang: string, index: number) => {
-        return { label: lang, value: index }
-      })
     },
 
     getActionTypeList() {

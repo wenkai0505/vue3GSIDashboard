@@ -181,6 +181,7 @@
   import { computed, defineComponent, onMounted, ref, watch, provide } from "vue"
   import ChangePassword from "@/components/dialogs/ChangePassword.vue"
   import { useEnvInfoStore } from "src/stores/envStore"
+  import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermissionStore } from "src/stores/permissionStore"
 
@@ -212,6 +213,7 @@
       const { t, locale } = useI18n()
       const { envInfo } = useEnvInfoStore()
       const queryStore = useQueryStore()
+      const siteStore = useSiteStore()
       const { userInfo, isAnibetAgent, isAMUSEVIP } = useUserInfo()
       const languageStore = useLanguageStore()
       const permissionStore = usePermissionStore()
@@ -219,7 +221,7 @@
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData } = useEnv()
       const resolvedLanguageOptions = computed(() => {
-        const languageList = queryStore.langList
+        const languageList = siteStore.langList
         return languageList
           .map((lang) => {
             const match = languageStore.languageOptions.find((availableLang) => availableLang.backendKey === lang.label)
@@ -240,7 +242,7 @@
       onMounted(async () => {
         await permissionStore.fetchPermissionList()
 
-        await queryStore.getLangList()
+        await siteStore.getSettings()
         const storedLangCode = localStorage.getItem("lang") || "en"
         const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode)
 
@@ -414,7 +416,8 @@
 
       const goLogout = async () => {
         localStorage.removeItem("publicToken")
-        localStorage.removeItem("queryStore")
+        queryStore.$reset()
+        siteStore.$reset()
         userInfo.$reset()
         router.push({ name: "Login" })
       }

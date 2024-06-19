@@ -534,7 +534,6 @@
   )
 
   onMounted(async () => {
-    await store.getLangList()
     chart = echarts.init(chartRef.value)
 
     // call api 取得圖表資料

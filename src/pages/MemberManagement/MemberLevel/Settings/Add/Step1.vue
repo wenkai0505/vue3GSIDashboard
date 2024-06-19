@@ -122,7 +122,7 @@
   import { useImage } from "@/hook/useImage"
   import type * as Request from "@/api/request.type"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
-  import { useQueryStore } from "@/stores/queryStore"
+  import { useSiteStore } from "@/stores/siteStore"
   const $q = useQuasar()
   const { t } = useI18n()
   const { enumToArray } = useCommon()
@@ -130,9 +130,9 @@
   const { addAvatarDefault } = useImage()
   const { nextPrevStep } = useStepper()
   const { memberLevelItem: form } = storeToRefs(memberLevelStore)
-  const store = useQueryStore()
+  const siteStore = useSiteStore()
   const languageList = computed(() => {
-    const languageList = store.langList
+    const languageList = siteStore.langList
     return languageList.map((e) => {
       const label = e.label
       const value = e.value
@@ -168,7 +168,7 @@
   )
   function checkLangValidity(lang: string): boolean {
     for (let key in lang) {
-      const langKey = store.langList.map((lang) => lang.label)
+      const langKey = siteStore.langList.map((lang) => lang.label)
       if (langKey.hasOwnProperty(key) && lang[key] === "") {
         $q.notify({
           type: "negative",
@@ -204,9 +204,6 @@
     await memberLevelStore.initCurrencyValue()
     nextPrevStep(true)
   }
-  onMounted(async () => {
-    await store.getLangList()
-  })
 </script>
 
 <style lang="scss" scoped>

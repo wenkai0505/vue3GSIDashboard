@@ -20,7 +20,9 @@ import {
   DISTRIBUTION_STATUS,
   GAME_TYPE,
   SETTLEMENT_CYCLE,
-  RECEIVE_STATUS
+  RECEIVE_STATUS,
+  REGISTER_METHOD,
+  AGENT_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -54,6 +56,8 @@ export type GetSettings = {
   bo_language: string
   default_language: string
   language: string
+  register_method: REGISTER_METHOD.Enums
+  agent_type: AGENT_TYPE.Enums
 }
 
 export type ChartItem = {
