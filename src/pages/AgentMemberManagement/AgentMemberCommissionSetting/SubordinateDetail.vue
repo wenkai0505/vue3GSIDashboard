@@ -67,7 +67,7 @@
 
   const message = computed(() => {
     const { commission_name } = route.query
-    return `${commission_name} ${path.value}`
+    return `${commission_name} / ${route.params.account}`
   })
   const store = useQueryStore()
 
@@ -79,7 +79,8 @@
   const tableDatas = ref([])
   const showTable = ref(false)
   const path = ref("")
-  const currencyTable = ref([])
+
+  const currencyTable = ref<{ currency_id: string | number; limit: number }[]>([])
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
@@ -108,26 +109,27 @@
         }
 
         tableDatas.value = tableData.value
-        console.log(tableDatas.value)
-        /*tableData.value[0].currency_limit.forEach((currency: any) => {
-          // 查找對應的幣別資料
-          const currencyData = store.currencyList.find((item) => item.value === currency.currency_id)
-          if (currencyData) {
-            tableColumn.value?.push({
-              name: currencyData.label,
-              label: currencyData.label,
-              field: currencyData.label,
-              sortable: false,
-              align: "center"
-            })
-            currencyTable.value.push({
-              currency_id: currency.currency_id,
-              limit: currency.limit
-            })
-          }
-        })
+        if (tableData.value[0].amounts) {
+          tableData.value[0].amounts.forEach((currency: any) => {
+            // 查找對應的幣別資料
+            const currencyData = store.currencyList.find((item) => item.value === currency.currency_id)
+            if (currencyData) {
+              tableColumn.value?.push({
+                name: currencyData.label,
+                label: currencyData.label,
+                field: currencyData.label,
+                sortable: false,
+                align: "center"
+              })
+              currencyTable.value.push({
+                currency_id: currency.currency_id,
+                limit: currency.limit
+              })
+            }
+          })
+        }
 
-        path.value = tableData.value[0].path*/
+        //path.value = tableData.value.path
         showTable.value = true
       })
       .catch((e: any) => {

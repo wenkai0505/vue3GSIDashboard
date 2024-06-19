@@ -198,7 +198,8 @@
   /*更新狀態*/
   const updateStatus = async (row: agencyManagementListItem) => {
     let sendData = {
-      id: row.id
+      id: row.id,
+      enabled: row.enabled
     }
     const res = await UpdateAgencyManagementStatue(sendData)
     if (res.code === 0) {
@@ -213,7 +214,8 @@
   /*更新站點*/
   const updateSiteOperation = async (row: agencyManagementListItem) => {
     let sendData = {
-      id: row.id
+      id: row.id,
+      is_running: row.is_running
     }
     const res = await UpdateAgencyManagementSiteOperation(sendData)
     if (res.code === 0) {

@@ -92,8 +92,7 @@
 
   const tableDatas = ref([])
   const showTable = ref(false)
-  const currencyTable = ref([])
-
+  const currencyTable = ref<{ currency_id: string | number; limit: number }[]>([])
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "account",
