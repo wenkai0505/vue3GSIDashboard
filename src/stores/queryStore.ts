@@ -8,6 +8,7 @@ import { getCurrencyList } from "@/api/common"
 import { getMemberLevelList } from "@/api/memberLevel"
 import { useLanguageStore } from "@/stores/languageStore"
 import { getAdminAccountPermissionList } from "@/api/adminAccount"
+import { getAccountFlowType } from "@/api/report"
 
 /**
  * 暫時用來產假 enum 資料
@@ -104,7 +105,8 @@ export const useQueryStore = defineStore("queryStore", {
       productCodeMap: {} as ProductDropdownMap,
       gameDropdown: [] as GameDropdownType[],
       gameIdMap: {} as GameDropdownMap,
-      permissionList: {} as PermissionList
+      permissionList: {} as PermissionList,
+      accountFlowType: [] as Array<{ label: string; value: number }>
     }
   },
   actions: {
@@ -389,6 +391,25 @@ export const useQueryStore = defineStore("queryStore", {
           this.gameIdMap[e.id] = e
         })
       } catch (error) {}
+    },
+    async getAccountFlowType() {
+      if (this.accountFlowType.length) {
+        return
+      }
+      const { data } = await getAccountFlowType()
+      if (!data || !data.length) {
+        this.accountFlowType.length = 0
+        return
+      }
+
+      this.accountFlowType = data.map((e) => {
+        const label = e.wallet_trans_type
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })
     }
   },
   persist: true

@@ -1039,7 +1039,7 @@ export type accountFlowItem = {
   account_flow_type: string
   account_flow_time: string
   account_flow_number: string
-  account_flow_object: {
+  member_name: {
     label: string
     key_number: number
   }
@@ -1920,3 +1920,9 @@ export type giftDetailItem = {
 }
 
 export type GetGiftDetailList = giftDetailItem[]
+
+export type GetAccountFlowType = {
+  id: number
+  wallet_trans_type: string
+}
+export type GetAccountFlowTypeList = GetAccountFlowType[]

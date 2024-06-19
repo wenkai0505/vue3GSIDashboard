@@ -17,8 +17,7 @@
 <script lang="ts" setup>
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
-  import { ACCOUNT_FLOW_TYPE } from "@/utils/constants"
-  import { useCommon } from "@/hook/useCommon"
+  import { useQueryStore } from "@/stores/queryStore"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -41,14 +40,15 @@
   }>({
     list: []
   })
+  const store = useQueryStore()
 
-  const { numberEnumToArray } = useCommon()
+  onMounted(async () => {
+    await store.getAccountFlowType()
 
-  onMounted(() => {
-    numberEnumToArray(ACCOUNT_FLOW_TYPE.Enums).forEach((item) => {
+    store.accountFlowType.forEach((item) => {
       dropdownData.list.push({
-        label: ACCOUNT_FLOW_TYPE.I18nKeys[item as keyof typeof ACCOUNT_FLOW_TYPE.I18nKeys] || "common.unknow",
-        value: item as number
+        label: item.label,
+        value: item.value
       })
     })
   })

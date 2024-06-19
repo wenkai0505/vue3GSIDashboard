@@ -22,16 +22,18 @@
                 {{ genTimeFormat(props.row.created_at) }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ props.row.currency_id }}
+                {{ currencyName(props.row.currency_id) }}
               </q-td>
               <q-td key="action_type" :props="props">
-                {{ props.row.action_type }}
+                {{
+                  t(TRADING_ACTION_TYPE.I18nKeys[props.row.action_type as FUND_METHOD_TYPE.Enums] || "common.unknow")
+                }}
               </q-td>
               <q-td key="payment_gateway_name" :props="props">
                 {{ props.row.payment_gateway_name }}
               </q-td>
               <q-td key="payment_type" :props="props">
-                {{ props.row.payment_type }}
+                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums]) }}
               </q-td>
               <q-td key="deposit_amount" :props="props">
                 {{ moneyFormat(props.row.deposit_amount, 2) }}
@@ -83,7 +85,10 @@
   import { useSearch } from "@/hook/useSearch"
   import { useCommon } from "@/hook/useCommon"
   import SubPage from "layouts/SubPage/Index.vue"
+  import { useQueryStore } from "@/stores/queryStore"
+  import { FUND_METHOD_TYPE, TRADING_ACTION_TYPE } from "@/utils/constants"
 
+  const store = useQueryStore()
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
@@ -207,6 +212,14 @@
         memberId: route.params.memberId
       }
     })
+  }
+  interface CurrencyFormat {
+    value: number
+    label: string
+  }
+  const currencyName = (id: number) => {
+    const currencyFormat: CurrencyFormat | undefined = store.currencyList.find((currency) => currency.value === id)
+    return currencyFormat ? currencyFormat.label : ""
   }
 </script>
 

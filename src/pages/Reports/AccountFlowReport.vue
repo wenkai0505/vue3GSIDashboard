@@ -13,8 +13,8 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="trans_code" :props="props">
-                {{ props.row.trans_code }}
+              <q-td key="id" :props="props">
+                {{ props.row.id }}
               </q-td>
               <q-td key="member_account" :props="props">
                 <q-btn
@@ -30,29 +30,66 @@
                 {{ genTimeFormat(props.row.updated_at) }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ props.row.currency }}
+                {{ currencyFormat(props.row.currency_id) }}
               </q-td>
               <q-td key="wallet_trans_type_id" :props="props">
-                {{ props.row.wallet_trans_type_id }}
+                {{ accountFlowTypeFormat(props.row.wallet_trans_type_id) }}
               </q-td>
+              <!-- 1/2/3/4/6: type + trans_code 5: product name +  + game code + wager_code 7: promotion name 8/9: type -->
               <q-td key="member_name" :props="props">
-                <q-btn
-                  @click="onAction('member_name', props.row)"
-                  flat
-                  text
-                  :ripple="false"
-                  color="blue"
-                  :label="props.row.member_name.label"
-                />
+                <div v-if="props.row.wallet_trans_type_id === 5">
+                  <div>
+                    {{ store.productCodeMap[props.row.product_code].product_name }}
+                    {{ store.gameIdMap[props.row.game_code] }}
+                  </div>
+                  [
+                  <span @click="onAction('member_name', props.row)" class="text-blue cursor-pointer">{{
+                    props.row.wager_code
+                  }}</span>
+                  ]
+                </div>
+                <div v-if="props.row.wallet_trans_type_id === 7">
+                  {{ promotionTitleFormat(props.row.promotion_id) }}
+                </div>
+                <div
+                  v-if="
+                    props.row.wallet_trans_type_id === 1 ||
+                    props.row.wallet_trans_type_id === 2 ||
+                    props.row.wallet_trans_type_id === 3 ||
+                    props.row.wallet_trans_type_id === 4 ||
+                    props.row.wallet_trans_type_id === 6 ||
+                    props.row.wallet_trans_type_id === 8 ||
+                    props.row.wallet_trans_type_id === 9
+                  "
+                >
+                  <div>
+                    {{ accountFlowTypeFormat(props.row.wallet_trans_type_id) }}
+                  </div>
+                  <div
+                    v-if="
+                      props.row.wallet_trans_type_id === 1 ||
+                      props.row.wallet_trans_type_id === 2 ||
+                      props.row.wallet_trans_type_id === 3 ||
+                      props.row.wallet_trans_type_id === 4 ||
+                      props.row.wallet_trans_type_id === 6
+                    "
+                  >
+                    [
+                    <span @click="onAction('member_name', props.row)" class="text-blue cursor-pointer">{{
+                      props.row.trans_code
+                    }}</span>
+                    ]
+                  </div>
+                </div>
               </q-td>
               <q-td key="amount" :props="props">
-                {{ props.row.amount }}
+                {{ moneyFormat(props.row.amount, 2) }}
               </q-td>
               <q-td key="before_balance" :props="props">
-                {{ props.row.before_balance }}
+                {{ moneyFormat(props.row.before_balance, 2) }}
               </q-td>
               <q-td key="after_balance" :props="props">
-                {{ props.row.after_balance }}
+                {{ moneyFormat(props.row.after_balance, 2) }}
               </q-td>
             </q-tr>
           </template>
@@ -66,8 +103,8 @@
               v-if="tableData.length"
               :columns="props.cols"
               :table-data="tableData"
-              :sub-total-data="tableSubTotal"
               :total-data="tableTotal"
+              :sub-total-data="tableSubTotal"
             />
           </template>
         </q-table>
@@ -78,10 +115,11 @@
 
 <script lang="ts" setup>
   import { CustomQTableProps } from "quasar"
-  import { computed, reactive } from "vue"
+  import { computed, reactive, onMounted, ref } from "vue"
   import { useI18n } from "vue-i18n"
 
   import { getAccountFlowList } from "@/api/report"
+  import { getPromotionList } from "@/api/promotion"
   import type { GetDepositReportList } from "@/api/request.type"
   import type { accountFlowItem } from "@/api/response.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
@@ -89,8 +127,12 @@
   import { useSearch } from "@/hook/useSearch"
   import { useRoute, useRouter } from "vue-router"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
-  const { t } = useI18n()
+  import { useQueryStore } from "@/stores/queryStore"
+  import { useLanguageStore } from "@/stores/languageStore"
 
+  const { t } = useI18n()
+  const store = useQueryStore()
+  const languageStore = useLanguageStore()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -105,7 +147,7 @@
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getAccountFlowList)
 
-  const { genTimeFormat } = useCommon()
+  const { genTimeFormat, moneyFormat } = useCommon()
 
   async function onSubmit(queryForm: GetDepositReportList) {
     await search(queryForm)
@@ -113,9 +155,9 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "trans_code",
+      name: "id",
       label: t("table_header.account_flow_number"),
-      field: "trans_code",
+      field: "id",
       sortable: false,
       align: "center"
     },
@@ -182,13 +224,15 @@
 
   const router = useRouter()
   const route = useRoute()
+  const promotionList = ref()
+  const selectedLanguage = ref(languageStore.currentLanguage)
   const onAction = (column: string, row: accountFlowItem) => {
     switch (column) {
-      case "account_flow_object":
+      case "member_name":
         router.push({
           name: "BetRecord",
           query: {
-            orderNumber: row.account_flow_object.key_number
+            orderNumber: row.member_name
           }
         })
         break
@@ -206,6 +250,32 @@
   function onExport() {
     console.log("onExport")
   }
+  interface columnFormat {
+    value: number
+    label: string
+  }
+  const currencyFormat = (id: number) => {
+    const currencyFormat: columnFormat | undefined = store.currencyList.find((currency) => currency.value === id)
+    return currencyFormat ? currencyFormat.label : ""
+  }
+  const accountFlowTypeFormat = (id: number) => {
+    const accountFlowTypeFormat: columnFormat | undefined = store.accountFlowType.find((type) => type.value === id)
+    return accountFlowTypeFormat ? accountFlowTypeFormat.label : ""
+  }
+  const promotionTitleFormat = (id: number) => {
+    let promotionTitleFormat = {}
+    if (promotionList.value) {
+      promotionTitleFormat = promotionList.value.find((promotion) => promotion.id === id).title
+    }
+    return promotionTitleFormat ? promotionTitleFormat[selectedLanguage.value] : ""
+  }
+
+  onMounted(async () => {
+    const { code, data } = await getPromotionList()
+    if (code === 0) {
+      promotionList.value = [...data.list]
+    }
+  })
 </script>
 
 <style lang="scss" scoped>
