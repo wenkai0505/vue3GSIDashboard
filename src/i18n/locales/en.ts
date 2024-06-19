@@ -1413,5 +1413,16 @@ export default {
     "received": "Received",
     "unaccalimed": "Unaccalimed",
     "cancel": "Cancel"
+  },
+  "account_flow_type": {
+    "deposit": "Deposit",
+    "withdrawal": "WIthdrawal",
+    "adjusment_deposit": "Adjusment Deposit",
+    "adjusment_withdrawal": "Adjusment Withdrawal",
+    "api_transfer": "Betting/Payout",
+    "withdrawal_rejected": "Withdrawal canceled",
+    "promoton_bonus": "Promotions",
+    "rebate": "Rebate",
+    "commission": "Commission"
   }
 };

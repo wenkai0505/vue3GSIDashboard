@@ -1415,5 +1415,16 @@ export default {
     "received": "已领取",
     "unaccalimed": "未领取",
     "cancel": "取消"
+  },
+  "account_flow_type": {
+    "deposit": "存款",
+    "withdrawal": "出款",
+    "adjusment_deposit": "人工入款",
+    "adjusment_withdrawal": "人工出款",
+    "api_transfer": "投注/派彩",
+    "withdrawal_rejected": "出款取消",
+    "promoton_bonus": "優惠活動",
+    "rebate": "返水",
+    "commission": "代理"
   }
 };

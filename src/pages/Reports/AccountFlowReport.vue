@@ -37,7 +37,7 @@
               </q-td>
               <!-- 1/2/3/4/6: type + trans_code 5: product name +  + game code + wager_code 7: promotion name 8/9: type -->
               <q-td key="member_name" :props="props">
-                <div v-if="props.row.wallet_trans_type_id === 5">
+                <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.API_TRANSFER">
                   <div>
                     {{ store.productCodeMap[props.row.product_code].product_name }}
                     {{ store.gameIdMap[props.row.game_code] }}
@@ -48,32 +48,14 @@
                   }}</span>
                   ]
                 </div>
-                <div v-if="props.row.wallet_trans_type_id === 7">
+                <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.PROMOTON_BONUS">
                   {{ promotionTitleFormat(props.row.promotion_id) }}
                 </div>
-                <div
-                  v-if="
-                    props.row.wallet_trans_type_id === 1 ||
-                    props.row.wallet_trans_type_id === 2 ||
-                    props.row.wallet_trans_type_id === 3 ||
-                    props.row.wallet_trans_type_id === 4 ||
-                    props.row.wallet_trans_type_id === 6 ||
-                    props.row.wallet_trans_type_id === 8 ||
-                    props.row.wallet_trans_type_id === 9
-                  "
-                >
+                <div v-if="transactionTypes.includes(props.row.wallet_trans_type_id)">
                   <div>
                     {{ accountFlowTypeFormat(props.row.wallet_trans_type_id) }}
                   </div>
-                  <div
-                    v-if="
-                      props.row.wallet_trans_type_id === 1 ||
-                      props.row.wallet_trans_type_id === 2 ||
-                      props.row.wallet_trans_type_id === 3 ||
-                      props.row.wallet_trans_type_id === 4 ||
-                      props.row.wallet_trans_type_id === 6
-                    "
-                  >
+                  <div v-if="transCodeTypes.includes(props.row.wallet_trans_type_id)">
                     [
                     <span @click="onAction('member_name', props.row)" class="text-blue cursor-pointer">{{
                       props.row.trans_code
@@ -129,6 +111,7 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useQueryStore } from "@/stores/queryStore"
   import { useLanguageStore } from "@/stores/languageStore"
+  import { ACCOUNT_FLOW_TYPE } from "@/utils/constants"
 
   const { t } = useI18n()
   const store = useQueryStore()
@@ -225,6 +208,23 @@
   const router = useRouter()
   const route = useRoute()
   const promotionList = ref()
+  const transactionTypes = [
+    ACCOUNT_FLOW_TYPE.Enums.DEPOSIT,
+    ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL,
+    ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_DEPOSIT,
+    ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_WITHDRAWAL,
+    ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL_REJECTED,
+    ACCOUNT_FLOW_TYPE.Enums.REBATE,
+    ACCOUNT_FLOW_TYPE.Enums.COMMISSION
+  ]
+  const transCodeTypes = [
+    ACCOUNT_FLOW_TYPE.Enums.DEPOSIT,
+    ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL,
+    ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_DEPOSIT,
+    ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_WITHDRAWAL,
+    ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL_REJECTED
+  ]
+
   const selectedLanguage = ref(languageStore.currentLanguage)
   const onAction = (column: string, row: accountFlowItem) => {
     switch (column) {

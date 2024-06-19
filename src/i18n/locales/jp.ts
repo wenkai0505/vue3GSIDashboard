@@ -63,5 +63,6 @@ export default {
   "chart_header": {},
   "repeat_distribution_type": {},
   "level_up_type": {},
-  "receive_status": {}
+  "receive_status": {},
+  "account_flow_type": {}
 };
