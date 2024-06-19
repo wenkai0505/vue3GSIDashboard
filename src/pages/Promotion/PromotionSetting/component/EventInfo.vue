@@ -312,17 +312,17 @@
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
-  import { useQueryStore } from "@/stores/queryStore"
+  import { useSiteStore } from "@/stores/siteStore"
 
   const slots = useSlots()
   const { t } = useI18n()
   const $q = useQuasar()
   const { preciseAdd, preciseSubtract } = useDecimal()
   const { genWeeksStartSun } = useCommon()
-  const queryStore = useQueryStore()
+  const siteStore = useSiteStore()
   const languageStore = useLanguageStore()
-  const store = usePromotionStore()
-  const { promotionItem: form } = storeToRefs(store)
+  const promotionStore = usePromotionStore()
+  const { promotionItem: form } = storeToRefs(promotionStore)
   // 沿用設定
   const inheritEventId = ref(0)
   const promotionList = ref<Response.GetPromotionList>([])
@@ -450,7 +450,7 @@
   }
   // 多語系（套用）
   const languageList = computed(() => {
-    const languageList = queryStore.langList
+    const languageList = siteStore.langList
     return languageList.map((e) => {
       const label = e.label
       const value = e.value
@@ -645,7 +645,6 @@
   })
 
   onMounted(async () => {
-    await queryStore.getLangList()
     formatDateTimeSelector(form.value)
     formatReward(form.value)
     getCurrencyDropdown()

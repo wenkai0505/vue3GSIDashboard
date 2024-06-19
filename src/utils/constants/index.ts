@@ -58,3 +58,5 @@ export * as REPEAT_DISTRIBUTION_TYPE from "@/utils/constants/repeatDistributionT
 export * as LEVEL_UP_TYPE from "@/utils/constants/levelUpType"
 export * as RECEIVE_STATUS from "@/utils/constants/receiveStatus"
 export * as GIFT_RECEIVE_STATUS from "@/utils/constants/giftReceiveStatus"
+export * as AGENT_TYPE from "@/utils/constants/agentType"
+export * as REGISTER_METHOD from "@/utils/constants/registerMethod"

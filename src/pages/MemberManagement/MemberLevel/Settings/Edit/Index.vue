@@ -212,6 +212,7 @@
   import { getMemberLevelDetail, updateMemberLevelSettings } from "@/api/memberLevel"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import type * as Request from "@/api/request.type"
+  import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
   import { getCurrencyList } from "@/api/common"
   interface newItemType {
@@ -223,7 +224,8 @@
   const route = useRoute()
   const { t } = useI18n()
 
-  const store = useQueryStore()
+  const siteStore = useSiteStore()
+  const queryStore = useQueryStore()
   const { moneyFormat } = useCommon()
   const { search, tableData } = useSearch(getMemberLevelDetail)
   const { addAvatarDefault } = useImage()
@@ -236,7 +238,7 @@
   }
 
   const languageList = computed(() => {
-    const languageList = store.langList
+    const languageList = siteStore.langList
     return languageList.map((e) => {
       const label = e.label
       const value = e.value
@@ -455,7 +457,6 @@
   }
 
   onMounted(async () => {
-    await store.getLangList()
     await getCurrency()
     memberLevelId.value = parseInt(route.params.id as string)
     await search(memberLevelId.value)

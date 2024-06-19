@@ -389,14 +389,14 @@
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
   import { useCommon } from "@/hook/useCommon"
-  import { useQueryStore } from "@/stores/queryStore"
+  import { useSiteStore } from "@/stores/siteStore"
   import { getCurrencyList } from "@/api/common"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
 
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const store = useQueryStore()
+  const siteStore = useSiteStore()
   const categoryPercent = ref(0)
   const categoryCurrency = ref(0)
   const selectedGameType = ref(1)
@@ -461,7 +461,7 @@
   })
 
   const languageList = computed(() => {
-    const languageList = store.langList
+    const languageList = siteStore.langList
     return languageList.map((e) => {
       const label = e.label
       const value = e.value
@@ -550,7 +550,6 @@
 
   onMounted(async () => {
     await getCurrency()
-    await store.getLangList()
     const id = route.params.id as string
     Promise.all([search({ id: parseInt(id) })])
       .then(() => {
@@ -560,7 +559,7 @@
         }
         isLoading.value = true
         // 語系設定
-        const result = store.langList
+        const result = siteStore.langList
         formData.titles = result
         formData.period_type = tableData.value.period_type
         formData.dispatch_type = tableData.value.dispatch_type

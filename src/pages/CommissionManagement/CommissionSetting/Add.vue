@@ -422,7 +422,7 @@
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
   import { useCommon } from "@/hook/useCommon"
-  import { useQueryStore } from "@/stores/queryStore"
+  import { useSiteStore } from "@/stores/siteStore"
   import { getCurrencyList } from "@/api/common"
   import StepperComp from "@/components/stepper/Index.vue"
   import { useStepper } from "@/hook/useStepper"
@@ -447,7 +447,7 @@
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const store = useQueryStore()
+  const siteStore = useSiteStore()
   const { nextPrevStep } = useStepper()
 
   const categoryPercent = ref(0)
@@ -513,7 +513,7 @@
   })
 
   const languageList = computed(() => {
-    const languageList = store.langList
+    const languageList = siteStore.langList
     return languageList.map((e) => {
       const label = e.label
       const value = e.value
@@ -597,7 +597,6 @@
 
   onMounted(async () => {
     await getCurrency()
-    await store.getLangList()
     initTable()
   })
   const initTable = () => {
@@ -685,7 +684,7 @@
       })
     }
     // 語系設定
-    const result = store.langList
+    const result = siteStore.langList
     formData.titles = result
   }
   const setCurrency = (value: any) => {

@@ -237,9 +237,9 @@
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import { number } from "echarts"
   import type { TypeNewBannerForm } from "@/api/request.type"
-  import { useQueryStore } from "@/stores/queryStore"
+  import { useSiteStore } from "@/stores/siteStore"
 
-  const store = useQueryStore()
+  const siteStore = useSiteStore()
   const props = defineProps({
     position: {
       type: Number,
@@ -366,8 +366,7 @@
 
   onMounted(async () => {
     getBannerList()
-    await store.getLangList()
-    store.langList.forEach((lang) => {
+    siteStore.langList.forEach((lang) => {
       newBannerForm.value.images.push({
         lang: lang.label,
         image: ""
@@ -689,7 +688,7 @@
     newBannerForm.value.images = []
     newBannerForm.value.title = ""
     newBannerForm.value.date = { from: nowDate, to: nowDate }
-    store.langList.forEach((lang) => {
+    siteStore.langList.forEach((lang) => {
       newBannerForm.value.images.push({
         lang: lang.label,
         image: ""
