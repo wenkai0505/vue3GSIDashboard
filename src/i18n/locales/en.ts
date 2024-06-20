@@ -307,6 +307,7 @@ export default {
     "deposit_record_inquiry": "Deposit Record Inquiry",
     "withdrawal_record_inquiry": "WIthdrawal Record Inquiry",
     "product_bet_report": "Product Bet Report",
+    "member_bet_report": "Member Bet Report",
     "account_flow_report": "Account Flow Report",
     "master_agent_bet_report": "Master Agent Bet Report",
     "agent_bet_report": "Agent Bet Report",
@@ -1393,13 +1394,42 @@ export default {
     "file_management": "File Management",
     "file_download": "Document Download"
   },
-  "product": {
-    "cq9": "CQ9"
+  "permission_menu": {
+    "account_management": "Account Management",
+    "backoffice_account": "Backoffice Account",
+    "permission_setting": "Permission Setting",
+    "user_action_log": "User Action Log",
+    "member_management": "Member Management",
+    "member_list": "Member List",
+    "member_level": "Member Level",
+    "member_quota": "Member Quota",
+    "member_tags": "Member Tags",
+    "gift": "Gift Details",
+    "gift_detail": "Gift Details",
+    "transaction_management": "Transaction",
+    "deposit_verify": "Deposit",
+    "withdrawal_verify": "Withdrawal",
+    "rebate_management": "Rebate Management",
+    "rebate_setup": "Rebate Setup",
+    "rebate_detail": "Rebate Detail",
+    "promotion_management": "Promotions",
+    "promotion_settings": "Promotions Setting",
+    "promotion_verify": "Promotions Review",
+    "affiliate_management": "Affiliate Management",
+    "affiliate_setup": "Affiliate Setup",
+    "affiliate_detail": "Affiliate Details",
+    "affiliate_report": "Affiliate Report",
+    "system_management": "System Settings",
+    "localization_settings": "Localization Settings",
+    "ip_whitelist_settings": "IP Whitelist Settings",
+    "note_settings": "Note Settings",
+    "template_settings": "Template Settings",
+    "website_management": "Website Settings"
   },
   "chart_header": {
-    "total_betting": "total bet",
-    "total_winloss": "Profit and loss",
-    "total_trend": "trend"
+    "total_betting": "Total Bet",
+    "total_winloss": "Profit and Loss",
+    "total_trend": "Trend"
   },
   "repeat_distribution_type": {
     "repeat": "repeat",

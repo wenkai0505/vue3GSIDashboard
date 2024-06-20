@@ -1,19 +1,19 @@
 <template>
   <!-- 統計板 -->
-  <div class="statisticsWrapper">
+  <div class="statisticsWrapper" v-bind="attrs">
     <q-card round class="no-shadow main-radius" :class="`bg-${datas.bgColor}`">
       <q-card-section>
         <q-img class="q-mb-sm" :src="statisticsImg(datas.icon)" width="1.875rem" ratio="1" />
         <div class="text-subtitle2 text-bold">{{ $t(datas.label || "common.unknow") }}</div>
         <div class="text-h6 row" :class="`text-${datas.color}`">
-          {{ parseInt(datas.quota) >= 0 ? "+" : "-" }}$
+          ${{ quotaMask > 0 ? "+" : quotaMask < 0 ? "-" : "" }}
           <span>
-            {{ moneyFormat(Math.abs(parseInt(datas.quota))) }}
+            {{ moneyFormat(Math.abs(quotaMask)) }}
           </span>
           <q-space style="min-width: 1.25rem" />
           <div v-if="false" class="q-px-xs percentageWrapper">
-            {{ parseInt(datas.percentage) >= 0 ? "+" : "" }}
-            <span v-number-animation>{{ moneyFormat(datas.percentage) }}</span>
+            {{ percentageMask >= 0 ? "+" : "" }}
+            <span v-number-animation>{{ moneyFormat(percentageMask) }}</span>
             %
           </div>
         </div>
@@ -23,7 +23,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { PropType, defineProps, reactive, computed, onMounted } from "vue"
+  import { PropType, defineProps, useAttrs, reactive, computed, onMounted } from "vue"
   import { CustomQTableProps, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useCommon } from "@/hook/useCommon"
@@ -35,8 +35,8 @@
     icon: STATISTICS.Enums
     color: string
     bgColor: string
-    quota: string
-    percentage: string
+    quota: string | number
+    percentage: string | number
   }
 
   const { statisticsImg } = useImage()
@@ -58,6 +58,36 @@
         }
       }
     }
+  })
+
+  const attrs = useAttrs()
+
+  const quotaMask = computed(() => {
+    let returnValue = 0
+    try {
+      if (typeof props.datas.quota === "number") {
+        returnValue = props.datas.quota
+      } else {
+        returnValue = parseInt(props.datas.quota)
+      }
+    } catch (e: any) {
+      console.error(`${props.datas.label} quota parsing failed：${e.message}`)
+    }
+    return returnValue
+  })
+
+  const percentageMask = computed(() => {
+    let returnValue = 0
+    try {
+      if (typeof props.datas.percentage === "number") {
+        returnValue = props.datas.percentage
+      } else {
+        returnValue = parseInt(props.datas.percentage)
+      }
+    } catch (e: any) {
+      console.error(`${props.datas.label} percentage parsing failed：${e.message}`)
+    }
+    return returnValue
   })
 
   onMounted(() => {})

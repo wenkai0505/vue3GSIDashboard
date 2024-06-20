@@ -59,8 +59,12 @@ export default {
   "site_message_type": {},
   "announcement_object": {},
   "account_management": {},
-  "product": {},
-  "chart_header": {},
+  "permission_menu": {},
+  "chart_header": {
+    "total_betting": "総賭け金",
+    "total_winloss": "損益",
+    "total_trend": "トレンド"
+  },
   "repeat_distribution_type": {},
   "level_up_type": {},
   "receive_status": {},

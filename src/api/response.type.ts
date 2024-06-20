@@ -105,7 +105,7 @@ export type BetRankItem = {
 }
 
 export type ProductDataItem = {
-  product_id: number
+  product_code: number
   product_title: string
   player_count: number
   valid_bet_amount: string
@@ -113,7 +113,7 @@ export type ProductDataItem = {
 }
 
 export type ProductRankItem = {
-  product_id: number
+  product_code: number
   product_title: string
   bet_count: number
   valid_bet_amount: string
