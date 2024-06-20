@@ -26,7 +26,7 @@
           <q-tr>
             <!-- 供應商 -->
             <q-td key="product_title" :props="props">
-              {{ props.row.product_title }}
+              {{ props.row.product_title || props.row.product_code }}
             </q-td>
 
             <!-- 投注人數 -->
@@ -59,8 +59,11 @@
   import { PropType, defineProps, reactive, computed, onMounted } from "vue"
   import { CustomQTableProps, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { useRouter } from "vue-router"
+  import { useRoute, useRouter } from "vue-router"
   import { useCommon } from "@/hook/useCommon"
+  import { CURRENCY_TYPE } from "@/utils/constants"
+  import { addDays } from "date-fns"
+
   import * as Response from "@/api/response.type"
 
   interface IDatas {
@@ -117,8 +120,25 @@
 
   onMounted(() => {})
 
+  const route = useRoute()
   const router = useRouter()
   function onDetails() {
-    console.log("待供應商投注報表頁完成後實作跳轉")
+    const { currency = CURRENCY_TYPE.Enums.IDR, range = 1 } = {
+      currency: Number(route.query.currency_id),
+      range: Number(route.query.range)
+    }
+
+    const nowTime = new Date()
+    const start = addDays(nowTime, -range).getTime()
+    const end = nowTime.getTime()
+
+    router.push({
+      name: "ProductBetReportList",
+      query: {
+        currency,
+        start,
+        end
+      }
+    })
   }
 </script>

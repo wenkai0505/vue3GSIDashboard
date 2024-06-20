@@ -23,7 +23,7 @@
       <q-card-section class="q-pa-md">
         <div class="row q-col-gutter-md">
           <div v-for="(statistics, key) in statisticsData" :key="key" class="col-xs-12 col-sm-6 col-md-auto">
-            <StatisticsBoard :datas="statistics" />
+            <StatisticsBoard :datas="statistics" :style="{ 'min-width': '14vw' }" />
           </div>
         </div>
       </q-card-section>
@@ -182,9 +182,9 @@
   const { moneyFormat } = useCommon()
   const { t } = useI18n()
   enum ChartColumn {
-    Betting = t("chart_header.total_betting"),
-    Winloss = t("chart_header.total_winloss"),
-    Trend = t("chart_header.total_trend")
+    Betting = "total_betting",
+    Winloss = "total_winloss",
+    Trend = "total_trend"
   }
 
   const { statisticsImg } = useImage()
@@ -256,7 +256,11 @@
       }
     },
     legend: {
-      data: [ChartColumn.Betting, ChartColumn.Winloss, ChartColumn.Trend]
+      data: [
+        t(`chart_header.${ChartColumn.Betting}`),
+        t(`chart_header.${ChartColumn.Winloss}`),
+        t(`chart_header.${ChartColumn.Trend}`)
+      ]
     },
     xAxis: [
       {
@@ -269,9 +273,9 @@
     ],
     yAxis: [
       {
-        id: ChartColumn.Betting,
+        id: t(`chart_header.${ChartColumn.Betting}`),
         type: "value",
-        name: ChartColumn.Betting,
+        name: t(`chart_header.${ChartColumn.Betting}`),
         nameTextStyle: {
           color: "#F32B57"
         },
@@ -280,9 +284,9 @@
         }
       },
       {
-        id: ChartColumn.Winloss,
+        id: t(`chart_header.${ChartColumn.Winloss}`),
         type: "value",
-        name: ChartColumn.Winloss,
+        name: t(`chart_header.${ChartColumn.Winloss}`),
         nameTextStyle: {
           color: "#17B039"
         },
@@ -293,8 +297,8 @@
     ],
     series: [
       {
-        id: ChartColumn.Betting,
-        name: ChartColumn.Betting,
+        id: t(`chart_header.${ChartColumn.Betting}`),
+        name: t(`chart_header.${ChartColumn.Betting}`),
         type: "bar",
         barWidth: "16",
         itemStyle: {
@@ -309,8 +313,8 @@
         data: [] as number[]
       },
       {
-        id: ChartColumn.Winloss,
-        name: ChartColumn.Winloss,
+        id: t(`chart_header.${ChartColumn.Winloss}`),
+        name: t(`chart_header.${ChartColumn.Winloss}`),
         type: "bar",
         barWidth: "16",
         itemStyle: {
@@ -325,8 +329,8 @@
         data: [] as number[]
       },
       {
-        id: ChartColumn.Trend,
-        name: ChartColumn.Trend,
+        id: t(`chart_header.${ChartColumn.Trend}`),
+        name: t(`chart_header.${ChartColumn.Trend}`),
         type: "line",
         yAxisIndex: 1,
         symbol: "emptyCircle",
@@ -576,12 +580,14 @@
   function resetChartOptions() {
     const currentXAxisIndex = chartOptions.xAxis.findIndex((xAxisItem) => xAxisItem.type === "category")
     const currentSeriesBettingIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === ChartColumn.Betting
+      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Betting}`)
     )
     const currentSeriesWinlossIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === ChartColumn.Winloss
+      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Winloss}`)
     )
-    const currentSeriesTrendIndex = chartOptions.series.findIndex((seriesItem) => seriesItem.id === ChartColumn.Trend)
+    const currentSeriesTrendIndex = chartOptions.series.findIndex(
+      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Trend}`)
+    )
 
     chartOptions.xAxis[currentXAxisIndex].data.length = 0
     chartOptions.series[currentSeriesBettingIndex].data.length = 0
@@ -593,12 +599,14 @@
   function genDataToChartOptions() {
     const currentXAxisIndex = chartOptions.xAxis.findIndex((xAxisItem) => xAxisItem.type === "category")
     const currentSeriesBettingIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === ChartColumn.Betting
+      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Betting}`)
     )
     const currentSeriesWinlossIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === ChartColumn.Winloss
+      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Winloss}`)
     )
-    const currentSeriesTrendIndex = chartOptions.series.findIndex((seriesItem) => seriesItem.id === ChartColumn.Trend)
+    const currentSeriesTrendIndex = chartOptions.series.findIndex(
+      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Trend}`)
+    )
 
     // 塞資料
     chartData.list.forEach((item) => {
@@ -644,17 +652,29 @@
     /** 今日存提款統計板 */
     TodayDepositWithdraw = "todayDepositWithdraw"
   }
-  const rankTableData = reactive<{
-    [key in typeof RankEnum as string]: {
+  type RankTableData = {
+    [RankEnum.Traffic]: {
       label: string
-      list:
-        | Response.GetDashboard["traffic_rank"]
-        | Response.GetDashboard["cash_rank"]
-        | Response.GetDashboard["bet_rank"]
-        | Response.GetDashboard["product_rank"]
-        | Response.GetDashboard["product_data"]
+      list: Response.TrafficRankItem[]
     }
-  }>({
+    [RankEnum.Deposit]: {
+      label: string
+      list: Response.CashRankItem[]
+    }
+    [RankEnum.Betting]: {
+      label: string
+      list: Response.BetRankItem[]
+    }
+    [RankEnum.Product]: {
+      label: string
+      list: Response.ProductRankItem[]
+    }
+    [RankEnum.Supplier]: {
+      label: string
+      list: Response.ProductDataItem[]
+    }
+  }
+  const rankTableData = reactive<RankTableData>({
     [RankEnum.Traffic]: {
       label: "reward_type.today_traffic_ranking",
       list: []

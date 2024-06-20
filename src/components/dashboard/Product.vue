@@ -26,7 +26,7 @@
           <q-tr>
             <!-- 產品 -->
             <q-td key="product_title" :props="props">
-              {{ props.row.product_title }}
+              {{ props.row.product_title || props.row.product_code }}
             </q-td>
 
             <!-- 投注人數 -->
