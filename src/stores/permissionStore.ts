@@ -87,8 +87,9 @@ async function getInitialPermission() {
         const permissionList = {}
 
         permissionResponse.data.parent_permission.forEach((permission: Permission) => {
-          permissionList[permission.name] = permission.sub_permission.map((sub) => ({
+          permissionList[permission.id] = permission.sub_permission.map((sub) => ({
             label: sub.name,
+            id: sub.id,
             edit: sub.actions.edit ?? true,
             view: sub.actions.view ?? true,
             export: sub.actions.export ?? true

@@ -24,12 +24,14 @@
         <div v-for="(item, index) in parent_permission.list" :key="item.id" class="col-6">
           <div class="flex-column-top">
             <div class="custom-box">
-              <div class="custom-box-label">{{ $t("account_management." + item.name) }}</div>
+              <div class="custom-box-label">
+                {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
+              </div>
             </div>
           </div>
           <div class="flex-column">
-            <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.name" class="custom-box">
-              {{ $t("account_management." + menu.name) }}
+            <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box">
+              {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
               <div class="custom-edit">
                 <!--<span class="btn_green q-mr-md" v-if="menu.actions.edit !== undefined">{{ $t("common.edit") }}</span>
 
@@ -79,6 +81,7 @@
   import { useStepper } from "@/hook/useStepper"
   import type { adminAccountItem, adminAccountPermissionItem } from "@/api/response.type"
   import { getAdminAccountPermissionDetail, getAdminAccountPermission } from "@/api/adminAccount"
+  import { PERMISSION } from "@/utils/constants"
 
   interface IDropdownItem<T> {
     label: string
@@ -91,7 +94,7 @@
   interface Permission {
     id: number
     name: string
-    sub_permission: [{ name: string; actions: { edit: string; view: string; export: string } }]
+    sub_permission: [{ id: number; actions: { edit: string; view: string; export: string } }]
   }
 
   const store = useQueryStore()

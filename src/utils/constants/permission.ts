@@ -1,0 +1,517 @@
+export const enum Enums {
+  /** 帳號管理 */
+  S_M_ACCOUNT_MANAGEMENT = 1010000,
+  M_M_ACCOUNT_MANAGEMENT = 2010000,
+  A_M_ACCOUNT_MANAGEMENT = 3010000,
+
+  /** 管理者帳號管理 */
+  S_F_BACKOFFICE_ACCOUNT = 1010100,
+  M_F_BACKOFFICE_ACCOUNT = 2010100,
+  A_F_BACKOFFICE_ACCOUNT = 3010100,
+
+  /** 管理者帳號管理_VIEW */
+  S_A_BACKOFFICE_ACCOUNT_VIEW = 1010101,
+  M_A_BACKOFFICE_ACCOUNT_VIEW = 2010101,
+  A_A_BACKOFFICE_ACCOUNT_VIEW = 3010101,
+
+  /** 管理者帳號管理_EDIT */
+  S_A_BACKOFFICE_ACCOUNT_EDIT = 1010102,
+  M_A_BACKOFFICE_ACCOUNT_EDIT = 2010102,
+  A_A_BACKOFFICE_ACCOUNT_EDIT = 3010102,
+
+  /** 權限設定 */
+  S_F_PERMISSION_SETTING = 1010200,
+  M_F_PERMISSION_SETTING = 2010200,
+  A_F_PERMISSION_SETTING = 3010200,
+
+  /** 權限設定_VIEW */
+  S_A_PERMISSION_SETTING_VIEW = 1010201,
+  M_A_PERMISSION_SETTING_VIEW = 2010201,
+  A_A_PERMISSION_SETTING_VIEW = 3010201,
+
+  /** 權限設定_EDIT */
+  S_A_PERMISSION_SETTING_EDIT = 1010202,
+  M_A_PERMISSION_SETTING_EDIT = 2010202,
+  A_A_PERMISSION_SETTING_EDIT = 3010202,
+
+  /** 操作紀錄 */
+  S_F_USER_ACTION_LOG = 1010300,
+  M_F_USER_ACTION_LOG = 2010300,
+  A_F_USER_ACTION_LOG = 3010300,
+
+  /** 操作紀錄_VIEW */
+  S_A_USER_ACTION_LOG_VIEW = 1010301,
+  M_A_USER_ACTION_LOG_VIEW = 2010301,
+  A_A_USER_ACTION_LOG_VIEW = 3010301,
+
+  /** 操作紀錄_EDIT */
+  S_A_USER_ACTION_LOG_EDIT = 1010302,
+  M_A_USER_ACTION_LOG_EDIT = 2010302,
+  A_A_USER_ACTION_LOG_EDIT = 3010302,
+
+  /** 會員管理 */
+  A_M_MEMBER_MANAGEMENT = 3100000,
+
+  /** 會員列表 */
+  A_F_MEMBER_LIST = 3100100,
+  A_A_MEMBER_LIST_VIEW = 3100101,
+  A_A_MEMBER_LIST_EDIT = 3100102,
+
+  /** 會員層級 */
+  A_F_MEMBER_LEVEL = 3100200,
+  A_A_MEMBER_LEVEL_VIEW = 3100201,
+  A_A_MEMBER_LEVEL_EDIT = 3100202,
+
+  /** 會員額度調整 */
+  A_F_MEMBER_QUOTA = 3100300,
+  A_A_MEMBER_QUOTA_VIEW = 3100301,
+  A_A_MEMBER_QUOTA_EDIT = 3100302,
+
+  /** 會員標籤管理 */
+  A_F_MEMBER_TAGS = 3100400,
+  A_A_MEMBER_TAGS_VIEW = 3100401,
+  A_A_MEMBER_TAGS_EDIT = 3100402,
+
+  /** 禮金明細 */
+  A_M_GIFT = 3150000,
+  A_F_GIFT_DETAIL = 3150100,
+  A_A_GIFT_DETAIL_VIEW = 3150101,
+  A_A_GIFT_DETAIL_EDIT = 3150102,
+
+  /** 出入款審核 */
+  A_M_TRANSACTION_MANAGEMENT = 3110000,
+
+  /** 會員存款 */
+  A_F_DEPOSIT_VERIFY = 3110100,
+  A_A_DEPOSIT_VERIFY_VIEW = 3110101,
+  A_A_DEPOSIT_VERIFY_EDIT = 3110102,
+
+  /** 會員出款 */
+  A_F_WITHDRAWAL_VERIFY = 3110200,
+  A_A_WITHDRAWAL_VERIFY_VIEW = 3110201,
+  A_A_WITHDRAWAL_VERIFY_EDIT = 3110202,
+
+  /** 佣金管理 */
+  A_M_REBATE_MANAGEMENT = 3160000,
+
+  /** 佣金設定 */
+  A_F_REBATE_SETUP = 3160100,
+  A_A_REBATE_SETUP_VIEW = 3160101,
+  A_A_REBATE_SETUP_EDIT = 3160102,
+
+  /** 佣金明細 */
+  A_F_REBATE_DETAIL = 3160200,
+  A_A_REBATE_DETAIL_VIEW = 3160201,
+  A_A_REBATE_DETAIL_EDIT = 3160202,
+
+  /** 優惠管理 */
+  A_M_PROMOTION_MANAGEMENT = 3140000,
+
+  /** 優惠設定 */
+  A_F_PROMOTION_SETTINGS = 3140100,
+  A_A_PROMOTION_SETTINGS_VIEW = 3140101,
+  A_A_PROMOTION_SETTINGS_EDIT = 3140102,
+
+  /** 優惠審核 */
+  A_F_PROMOTION_VERIFY = 3140200,
+  A_A_PROMOTION_VERIFY_VIEW = 3140201,
+  A_A_PROMOTION_VERIFY_EDIT = 3140202,
+
+  /** 會員代理 */
+  A_M_AFFILIATE_MANAGEMENT = 3170000,
+
+  /** 代理佣金設定 */
+  A_F_AFFILIATE_SETUP = 3170100,
+  A_A_AFFILIATE_SETUP_VIEW = 3170101,
+  A_A_AFFILIATE_SETUP_EDIT = 3170102,
+
+  /** 代理佣金明細 */
+  A_F_AFFILIATE_DETAIL = 3170200,
+  A_A_AFFILIATE_DETAIL_VIEW = 3170201,
+  A_A_AFFILIATE_DETAIL_EDIT = 3170202,
+
+  /** 代理佣金報表 */
+  A_F_AFFILIATE_REPORT = 3170300,
+  A_A_AFFILIATE_REPORT_VIEW = 3170301,
+  A_A_AFFILIATE_REPORT_EDIT = 3170302,
+
+  /** 系統設定 */
+  M_M_SYSTEM_MANAGEMENT = 2090000,
+  A_M_SYSTEM_MANAGEMENT = 3090000,
+
+  /** 語系設定 */
+  M_F_LOCALIZATION_SETTINGS = 2090100,
+  M_A_LOCALIZATION_SETTINGS_VIEW = 2090101,
+  M_A_LOCALIZATION_SETTINGS_EDIT = 2090102,
+  A_F_LOCALIZATION_SETTINGS = 3090100,
+  A_A_LOCALIZATION_SETTINGS_VIEW = 3090101,
+  A_A_LOCALIZATION_SETTINGS_EDIT = 3090102,
+
+  /** IP白名單設定 */
+  M_F_IP_WHITELIST_SETTINGS = 2090200,
+  M_A_IP_WHITELIST_SETTINGS_VIEW = 2090201,
+  M_A_IP_WHITELIST_SETTINGS_EDIT = 2090202,
+  A_F_IP_WHITELIST_SETTINGS = 3090200,
+  A_A_IP_WHITELIST_SETTINGS_VIEW = 3090201,
+  A_A_IP_WHITELIST_SETTINGS_EDIT = 3090202,
+
+  /** 備註設置 */
+  A_F_NOTE_SETTINGS = 3090300,
+  A_A_NOTE_SETTINGS_VIEW = 3090301,
+  A_A_NOTE_SETTINGS_EDIT = 3090302,
+
+  /** 版型設定 */
+  A_F_TEMPLATE_SETTINGS = 3090400,
+  A_A_TEMPLATE_SETTINGS_VIEW = 3090401,
+  A_A_TEMPLATE_SETTINGS_EDIT = 3090402,
+
+  /** 網站設置 */
+  A_M_WEBSITE_MANAGEMENT = 3120000,
+
+  /** Banner設置 */
+  A_F_BANNER_SETTINGS = 3120100,
+  A_A_BANNER_SETTINGS_VIEW = 3120101,
+  A_A_BANNER_SETTINGS_EDIT = 3120102,
+
+  /** 產品入口圖設置 */
+  A_F_PRODUCT_ENTRANCE_SETTINGS = 3120200,
+  A_A_PRODUCT_ENTRANCE_SETTINGS_VIEW = 3120201,
+  A_A_PRODUCT_ENTRANCE_SETTINGS_EDIT = 3120202,
+
+  /** 產品熱門遊戲排序 */
+  A_F_POPULAR_GAME_SORT = 3120300,
+  A_A_POPULAR_GAME_SORT_VIEW = 3120301,
+  A_A_POPULAR_GAME_SORT_EDIT = 3120302,
+
+  /** 首頁熱門SLOTS設置 */
+  A_F_HOME_POP_SLOT_SETTINGS = 3120400,
+  A_A_HOME_POP_SLOT_SETTINGS_VIEW = 3120401,
+  A_A_HOME_POP_SLOT_SETTINGS_EDIT = 3120402,
+
+  /** 首頁動態列設置 */
+  A_F_HOME_DYNAMIC_PANEL_SETTINGS = 3120500,
+  A_A_HOME_DYNAMIC_PANEL_SETTINGS_VIEW = 3120501,
+  A_A_HOME_DYNAMIC_PANEL_SETTINGS_EDIT = 3120502,
+
+  /** 產品管理 */
+  S_M_PRODUCT_MANAGEMENT = 1070000,
+  M_M_PRODUCT_MANAGEMENT = 2070000,
+  A_M_PRODUCT_MANAGEMENT = 3070000,
+
+  /** 產品開關 */
+  S_F_PRODUCT_SWITCH = 1070100,
+  S_A_PRODUCT_SWITCH_VIEW = 1070101,
+  S_A_PRODUCT_SWITCH_EDIT = 1070102,
+  M_F_PRODUCT_SWITCH = 2070100,
+  M_A_PRODUCT_SWITCH_VIEW = 2070101,
+  M_A_PRODUCT_SWITCH_EDIT = 2070102,
+  A_F_PRODUCT_SWITCH = 3070100,
+  A_A_PRODUCT_SWITCH_VIEW = 3070101,
+  A_A_PRODUCT_SWITCH_EDIT = 3070102,
+
+  /** 遊戲入口設置 */
+  S_F_GAME_ENTRANCE_SETTINGS = 1070200,
+  S_A_GAME_ENTRANCE_SETTINGS_VIEW = 1070201,
+  S_A_GAME_ENTRANCE_SETTINGS_EDIT = 1070202,
+  A_F_GAME_ENTRANCE_SETTINGS = 3070200,
+  A_A_GAME_ENTRANCE_SETTINGS_VIEW = 3070201,
+  A_A_GAME_ENTRANCE_SETTINGS_EDIT = 3070202,
+
+  /** 產品維護設置 */
+  S_F_PRODUCT_MAINTENANCE_SETTINGS = 1070300,
+  S_A_PRODUCT_MAINTENANCE_SETTINGS_VIEW = 1070301,
+  S_A_PRODUCT_MAINTENANCE_SETTINGS_EDIT = 1070302,
+
+  /** 總代管理 */
+  S_M_MASTER_MANAGEMENT = 1060000,
+  S_F_MASTER_MANAGEMENT = 1060100,
+  S_A_MASTER_MANAGEMENT_VIEW = 1060101,
+  S_A_MASTER_MANAGEMENT_EDIT = 1060102,
+
+  /** 代理管理 */
+  S_M_AGENT_MANAGEMENT = 1020000,
+  M_M_AGENT_MANAGEMENT = 2020000,
+
+  /** 代理營運管理 */
+  S_F_AGENCY_OPERATIONS_MANAGEMENT = 1020100,
+  S_A_AGENCY_OPERATIONS_MANAGEMENT_VIEW = 1020101,
+  S_A_AGENCY_OPERATIONS_MANAGEMENT_EDIT = 1020102,
+
+  /** 代理管理 */
+  M_F_AGENCY_MANAGEMENT = 2020100,
+  M_A_AGENCY_MANAGEMENT_VIEW = 2020101,
+  M_A_AGENCY_MANAGEMENT_EDIT = 2020102,
+
+  /** 金流管理 */
+  S_M_PAYMENT_MANAGEMENT = 1080000,
+  M_M_PAYMENT_MANAGEMENT = 2080000,
+  A_M_PAYMENT_MANAGEMENT = 3080000,
+
+  /** 金流功能 */
+  S_F_CASH_FLOW = 1080100,
+  S_A_CASH_FLOW_VIEW = 1080101,
+  S_A_CASH_FLOW_EDIT = 1080102,
+  M_F_CASH_FLOW = 2080100,
+  M_A_CASH_FLOW_VIEW = 2080101,
+  M_A_CASH_FLOW_EDIT = 2080102,
+  A_F_CASH_FLOW = 3080100,
+  A_A_CASH_FLOW_VIEW = 3080101,
+  A_A_CASH_FLOW_EDIT = 3080102,
+
+  /** 公告管理 */
+  S_M_ANNOUCEMENT_MANAGEMENT = 1030000,
+  M_M_ANNOUCEMENT_MANAGEMENT = 2030000,
+
+  /** 公告管理功能 */
+  S_F_ANNOUCEMENT_MANAGEMENT = 1030100,
+  S_A_ANNOUCEMENT_MANAGEMENT_VIEW = 1030101,
+  S_A_ANNOUCEMENT_MANAGEMENT_EDIT = 1030102,
+
+  /** 最新公告功能 */
+  M_F_NEWEST_ANNOUCEMENT = 2030100,
+  M_A_NEWEST_ANNOUCEMENT_VIEW = 2030101,
+  M_A_NEWEST_ANNOUCEMENT_EDIT = 2030102,
+
+  /** 統計報表 */
+  S_M_STATISTIC_REPORT = 1040000,
+  M_M_STATISTIC_REPORT = 2040000,
+  A_M_STATISTIC_REPORT = 3040000,
+
+  /** 現金報表功能 */
+  S_F_CASH_REPORT = 1040100,
+  S_A_CASH_REPORT_VIEW = 1040101,
+  S_A_CASH_REPORT_EDIT = 1040102,
+  S_A_CASH_REPORT_EXPORT = 1040103,
+  M_F_CASH_REPORT = 2040100,
+  M_A_CASH_REPORT_VIEW = 2040101,
+  M_A_CASH_REPORT_EDIT = 2040102,
+  M_A_CASH_REPORT_EXPORT = 2040103,
+  A_F_CASH_REPORT = 3040100,
+  A_A_CASH_REPORT_VIEW = 3040101,
+  A_A_CASH_REPORT_EDIT = 3040102,
+  A_A_CASH_REPORT_EXPORT = 3040103,
+
+  /** 產品投注報表功能 */
+  S_F_PRODUCT_BET_REPORT = 1040200,
+  S_A_PRODUCT_BET_REPORT_VIEW = 1040201,
+  S_A_PRODUCT_BET_REPORT_EDIT = 1040202,
+  S_A_PRODUCT_BET_REPORT_EXPORT = 1040203,
+  M_F_PRODUCT_BET_REPORT = 2040200,
+  M_A_PRODUCT_BET_REPORT_VIEW = 2040201,
+  M_A_PRODUCT_BET_REPORT_EDIT = 2040202,
+  M_A_PRODUCT_BET_REPORT_EXPORT = 2040203,
+  A_F_PRODUCT_BET_REPORT = 3040500,
+  A_A_PRODUCT_BET_REPORT_VIEW = 3040501,
+  A_A_PRODUCT_BET_REPORT_EDIT = 3040502,
+  A_A_PRODUCT_BET_REPORT_EXPORT = 3040503,
+
+  /** 總代投注報表功能 */
+  S_F_MASTER_BET_REPORT = 1040300,
+  S_A_MASTER_BET_REPORT_VIEW = 1040301,
+  S_A_MASTER_BET_REPORT_EDIT = 1040302,
+  S_A_MASTER_BET_REPORT_EXPORT = 1040303,
+
+  /** 代理投注報表功能 */
+  M_F_AGENT_BET_REPORT = 2040300,
+  M_A_AGENT_BET_REPORT_VIEW = 2040301,
+  M_A_AGENT_BET_REPORT_EDIT = 2040302,
+  M_A_AGENT_BET_REPORT_EXPORT = 2040303,
+
+  /** 用戶報表功能 */
+  S_F_USER_REPORT = 1040400,
+  S_A_USER_REPORT_VIEW = 1040401,
+  S_A_USER_REPORT_EDIT = 1040402,
+  S_A_USER_REPORT_EXPORT = 1040403,
+  M_F_USER_REPORT = 2040400,
+  M_A_USER_REPORT_VIEW = 2040401,
+  M_A_USER_REPORT_EDIT = 2040402,
+  M_A_USER_REPORT_EXPORT = 2040403,
+  A_F_USER_REPORT = 3040800,
+  A_A_USER_REPORT_VIEW = 3040801,
+  A_A_USER_REPORT_EDIT = 3040802,
+  A_A_USER_REPORT_EXPORT = 3040803,
+
+  /** 存款紀錄查詢功能 */
+  A_F_DEPOSIT_RECORD_INQUIRY = 3040200,
+  A_A_DEPOSIT_RECORD_INQUIRY_VIEW = 3040201,
+  A_A_DEPOSIT_RECORD_INQUIRY_EDIT = 3040202,
+  A_A_DEPOSIT_RECORD_INQUIRY_EXPORT = 3040203,
+
+  /** 出款紀錄查詢功能 */
+  A_F_WITHDRAWAL_RECORD_INQUIRY = 3040300,
+  A_A_WITHDRAWAL_RECORD_INQUIRY_VIEW = 3040301,
+  A_A_WITHDRAWAL_RECORD_INQUIRY_EDIT = 3040302,
+  A_A_WITHDRAWAL_RECORD_INQUIRY_EXPORT = 3040303,
+
+  /** 帳變明細功能 */
+  A_F_ACCOUNT_FLOW_REPORT = 3040400,
+  A_A_ACCOUNT_FLOW_REPORT_VIEW = 3040401,
+  A_A_ACCOUNT_FLOW_REPORT_EDIT = 3040402,
+  A_A_ACCOUNT_FLOW_REPORT_EXPORT = 3040403,
+
+  /** 投注報表功能 */
+  A_F_BET_REPORT = 3040600,
+  A_A_BET_REPORT_VIEW = 3040601,
+  A_A_BET_REPORT_EDIT = 3040602,
+  A_A_BET_REPORT_EXPORT = 3040603,
+
+  /** 投注記錄查詢功能 */
+  A_F_BET_RECORD_INQUIRY = 3040700,
+  A_A_BET_RECORD_INQUIRY_VIEW = 3040701,
+  A_A_BET_RECORD_INQUIRY_EDIT = 3040702,
+  A_A_BET_RECORD_INQUIRY_EXPORT = 3040703,
+
+  /** 會員投注報表功能 */
+  A_F_MEMBER_BET_REPORT = 3040900,
+  A_A_MEMBER_BET_REPORT_VIEW = 3040901,
+  A_A_MEMBER_BET_REPORT_EDIT = 3040902,
+  A_A_MEMBER_BET_REPORT_EXPORT = 3040903,
+
+  /** 訊息中心 */
+  A_M_MESSAGE_CENTER = 3130000,
+  A_F_NEWEST_ANNOUCEMENT = 3130100,
+  A_A_NEWEST_ANNOUCEMENT_VIEW = 3130101,
+  A_A_NEWEST_ANNOUCEMENT_EDIT = 3130102,
+  A_F_MEMBER_ANNOUCEMENT = 3130200,
+  A_A_MEMBER_ANNOUCEMENT_VIEW = 3130201,
+  A_A_MEMBER_ANNOUCEMENT_EDIT = 3130202,
+  A_F_MONITORING_SETTINGS = 3130300,
+  A_A_MONITORING_SETTINGS_VIEW = 3130301,
+  A_A_MONITORING_SETTINGS_EDIT = 3130302,
+  A_F_NOTIFICATION_RECORD = 3130400,
+  A_A_NOTIFICATION_RECORD_VIEW = 3130401,
+  A_A_NOTIFICATION_RECORD_EDIT = 3130402,
+
+  /** 文檔下載 */
+  S_M_FILE_MANAGEMENT = 1050000,
+  S_F_DOCUMENT_DOWNLOAD = 1050100,
+  S_A_DOCUMENT_DOWNLOAD_VIEW = 1050101,
+  S_A_DOCUMENT_DOWNLOAD_EDIT = 1050102,
+  M_M_FILE_MANAGEMENT = 2050000,
+  M_F_DOCUMENT_DOWNLOAD = 2050100,
+  M_A_DOCUMENT_DOWNLOAD_VIEW = 2050101,
+  M_A_DOCUMENT_DOWNLOAD_EDIT = 2050102,
+  A_M_FILE_MANAGEMENT = 3050000,
+  A_F_DOCUMENT_DOWNLOAD = 3050100,
+  A_A_DOCUMENT_DOWNLOAD_VIEW = 3050101,
+  A_A_DOCUMENT_DOWNLOAD_EDIT = 3050102
+}
+
+export const I18nKeys: Record<Enums | 0, string> = {
+  [Enums.S_M_ACCOUNT_MANAGEMENT]: "permission_menu.account_management",
+  [Enums.M_M_ACCOUNT_MANAGEMENT]: "permission_menu.account_management",
+  [Enums.A_M_ACCOUNT_MANAGEMENT]: "permission_menu.account_management",
+  [Enums.S_F_BACKOFFICE_ACCOUNT]: "permission_menu.backoffice_account",
+  [Enums.M_F_BACKOFFICE_ACCOUNT]: "permission_menu.backoffice_account",
+  [Enums.A_F_BACKOFFICE_ACCOUNT]: "permission_menu.backoffice_account",
+  [Enums.S_F_PERMISSION_SETTING]: "permission_menu.permission_setting",
+  [Enums.M_F_PERMISSION_SETTING]: "permission_menu.permission_setting",
+  [Enums.A_F_PERMISSION_SETTING]: "permission_menu.permission_setting",
+  [Enums.S_F_USER_ACTION_LOG]: "permission_menu.user_action_log",
+  [Enums.M_F_USER_ACTION_LOG]: "permission_menu.user_action_log",
+  [Enums.A_F_USER_ACTION_LOG]: "permission_menu.user_action_log",
+  [Enums.A_M_MEMBER_MANAGEMENT]: "permission_menu.member_management",
+  [Enums.A_F_MEMBER_LIST]: "permission_menu.member_list",
+  [Enums.A_F_MEMBER_LEVEL]: "permission_menu.member_level",
+  [Enums.A_F_MEMBER_QUOTA]: "permission_menu.member_quota",
+  [Enums.A_F_MEMBER_TAGS]: "permission_menu.member_tags",
+  [Enums.A_M_GIFT]: "permission_menu.gift",
+  [Enums.A_F_GIFT_DETAIL]: "permission_menu.gift_detail",
+
+  [Enums.A_M_TRANSACTION_MANAGEMENT]: "permission_menu.transaction_management",
+  [Enums.A_F_DEPOSIT_VERIFY]: "permission_menu.deposit_verify",
+  [Enums.A_F_WITHDRAWAL_VERIFY]: "permission_menu.withdrawal_verify",
+
+  [Enums.A_M_REBATE_MANAGEMENT]: "permission_menu.rebate_management",
+  [Enums.A_F_REBATE_SETUP]: "permission_menu.rebate_setup",
+  [Enums.A_F_REBATE_DETAIL]: "permission_menu.rebate_detail",
+
+  [Enums.A_M_PROMOTION_MANAGEMENT]: "permission_menu.promotion_management",
+  [Enums.A_F_PROMOTION_SETTINGS]: "permission_menu.promotion_settings",
+  [Enums.A_F_PROMOTION_VERIFY]: "permission_menu.promotion_verify",
+
+  [Enums.A_M_AFFILIATE_MANAGEMENT]: "permission_menu.affiliate_management",
+  [Enums.A_F_AFFILIATE_SETUP]: "permission_menu.affiliate_setup",
+  [Enums.A_F_AFFILIATE_DETAIL]: "permission_menu.affiliate_detail",
+  [Enums.A_F_AFFILIATE_REPORT]: "permission_menu.affiliate_report",
+
+  [Enums.M_M_SYSTEM_MANAGEMENT]: "permission_menu.system_management",
+  [Enums.A_M_SYSTEM_MANAGEMENT]: "permission_menu.system_management",
+  [Enums.M_F_LOCALIZATION_SETTINGS]: "permission_menu.localization_settings",
+  [Enums.A_F_LOCALIZATION_SETTINGS]: "permission_menu.localization_settings",
+  [Enums.M_F_IP_WHITELIST_SETTINGS]: "permission_menu.ip_whitelist_settings",
+  [Enums.A_F_IP_WHITELIST_SETTINGS]: "permission_menu.ip_whitelist_settings",
+  [Enums.A_F_NOTE_SETTINGS]: "permission_menu.note_settings",
+  [Enums.A_F_TEMPLATE_SETTINGS]: "permission_menu.template_settings",
+
+  [Enums.A_M_WEBSITE_MANAGEMENT]: "permission_menu.website_management",
+  [Enums.A_F_BANNER_SETTINGS]: "menu.banner_settings",
+  [Enums.A_F_PRODUCT_ENTRANCE_SETTINGS]: "menu.product_entrance_picture_settings",
+  [Enums.A_F_POPULAR_GAME_SORT]: "menu.popular_games_sort",
+  [Enums.A_F_HOME_POP_SLOT_SETTINGS]: "menu.home_page_popular_slots_sorting",
+  [Enums.A_F_HOME_DYNAMIC_PANEL_SETTINGS]: "menu.home_page_dynamic_column_settings",
+
+  [Enums.S_M_PRODUCT_MANAGEMENT]: "menu.product",
+  [Enums.M_M_PRODUCT_MANAGEMENT]: "menu.product",
+  [Enums.A_M_PRODUCT_MANAGEMENT]: "menu.product",
+  [Enums.S_F_PRODUCT_SWITCH]: "menu.product_switch",
+  [Enums.M_F_PRODUCT_SWITCH]: "menu.product_switch",
+  [Enums.A_F_PRODUCT_SWITCH]: "menu.product_switch",
+  [Enums.S_F_GAME_ENTRANCE_SETTINGS]: "menu.game_entrance_settings",
+  [Enums.A_F_GAME_ENTRANCE_SETTINGS]: "menu.game_entrance_settings",
+  [Enums.S_F_PRODUCT_MAINTENANCE_SETTINGS]: "menu.game_entrance_settings",
+
+  [Enums.S_M_MASTER_MANAGEMENT]: "menu.general_agency_management",
+  [Enums.S_F_MASTER_MANAGEMENT]: "menu.general_agency_management",
+
+  [Enums.S_M_AGENT_MANAGEMENT]: "menu.agency_management",
+  [Enums.M_M_AGENT_MANAGEMENT]: "menu.agency_management",
+  [Enums.S_F_AGENCY_OPERATIONS_MANAGEMENT]: "menu.agency_operations_management",
+  [Enums.M_F_AGENCY_MANAGEMENT]: "menu.agency_operations_management",
+
+  [Enums.S_M_PAYMENT_MANAGEMENT]: "menu.cash_flow",
+  [Enums.M_M_PAYMENT_MANAGEMENT]: "menu.cash_flow",
+  [Enums.A_M_PAYMENT_MANAGEMENT]: "menu.cash_flow",
+  [Enums.S_F_CASH_FLOW]: "menu.cash_flow",
+  [Enums.M_F_CASH_FLOW]: "menu.cash_flow",
+  [Enums.A_F_CASH_FLOW]: "menu.cash_flow",
+
+  [Enums.S_M_ANNOUCEMENT_MANAGEMENT]: "menu.announcement_management",
+  [Enums.M_M_ANNOUCEMENT_MANAGEMENT]: "menu.announcement_management",
+  [Enums.S_F_ANNOUCEMENT_MANAGEMENT]: "menu.announcement_management",
+  [Enums.M_F_NEWEST_ANNOUCEMENT]: "menu.newest_announcement",
+
+  [Enums.S_M_STATISTIC_REPORT]: "account_management.statistic_report",
+  [Enums.M_M_STATISTIC_REPORT]: "account_management.statistic_report",
+  [Enums.A_M_STATISTIC_REPORT]: "account_management.statistic_report",
+  [Enums.S_F_CASH_REPORT]: "account_management.cash_report",
+  [Enums.M_F_CASH_REPORT]: "account_management.cash_report",
+  [Enums.A_F_CASH_REPORT]: "account_management.cash_report",
+  [Enums.S_F_PRODUCT_BET_REPORT]: "account_management.product_bet_report",
+  [Enums.M_F_PRODUCT_BET_REPORT]: "account_management.product_bet_report",
+  [Enums.A_F_PRODUCT_BET_REPORT]: "account_management.product_bet_report",
+  [Enums.S_F_MASTER_BET_REPORT]: "account_management.master_bet_report",
+  [Enums.M_F_AGENT_BET_REPORT]: "account_management.agent_bet_report",
+  [Enums.S_F_USER_REPORT]: "account_management.user_report",
+  [Enums.M_F_USER_REPORT]: "account_management.user_report",
+  [Enums.A_F_USER_REPORT]: "account_management.user_report",
+  [Enums.A_F_DEPOSIT_RECORD_INQUIRY]: "account_management.deposit_record_inquiry",
+  [Enums.A_F_WITHDRAWAL_RECORD_INQUIRY]: "account_management.withdrawal_record_inquiry",
+  [Enums.A_F_ACCOUNT_FLOW_REPORT]: "account_management.account_flow_report",
+  [Enums.A_F_BET_REPORT]: "account_management.bet_report",
+  [Enums.A_F_BET_RECORD_INQUIRY]: "account_management.bet_record_inquiry",
+  [Enums.A_F_MEMBER_BET_REPORT]: "menu.member_bet_report",
+
+  [Enums.A_M_MESSAGE_CENTER]: "menu.message_center",
+  [Enums.A_F_NEWEST_ANNOUCEMENT]: "menu.newest_announcement",
+  [Enums.A_F_MEMBER_ANNOUCEMENT]: "menu.member_announcement",
+  [Enums.A_F_MONITORING_SETTINGS]: "menu.monitoring_settings",
+  [Enums.A_F_NOTIFICATION_RECORD]: "menu.notification_record",
+
+  [Enums.S_M_FILE_MANAGEMENT]: "account_management.file_management",
+  [Enums.S_F_DOCUMENT_DOWNLOAD]: "account_management.file_management",
+  [Enums.M_M_FILE_MANAGEMENT]: "account_management.file_management",
+  [Enums.M_F_DOCUMENT_DOWNLOAD]: "account_management.file_management",
+  [Enums.A_M_FILE_MANAGEMENT]: "account_management.file_management",
+  [Enums.A_F_DOCUMENT_DOWNLOAD]: "account_management.file_management"
+}

@@ -33,7 +33,9 @@ perrmissiosetting
           <div v-for="(item, index) in form.parent_permission" :key="item.id" class="col-6">
             <div class="flex-column-top">
               <div class="custom-box">
-                <div class="custom-box-label">{{ $t("account_management." + item.name) }}</div>
+                <div class="custom-box-label">
+                  {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
+                </div>
                 <div class="custom-edit">
                   <q-checkbox
                     v-model="item.editAll"
@@ -60,8 +62,8 @@ perrmissiosetting
               </div>
             </div>
             <div class="flex-column">
-              <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.name" class="custom-box">
-                {{ $t("account_management." + menu.name) }}
+              <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box">
+                {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
                 <div class="custom-edit">
                   <q-checkbox
                     v-if="menu.actions.edit !== undefined"
@@ -107,6 +109,7 @@ perrmissiosetting
 
   import { useSearch } from "@/hook/useSearch"
   import { getAdminAccountPermissionList, addAdminAccountPermission } from "@/api/adminAccount"
+  import { PERMISSION } from "@/utils/constants"
 
   import type { adminAccountPermissionItem } from "@/api/response.type"
   const router = useRouter()
@@ -126,7 +129,7 @@ perrmissiosetting
     editAll: boolean
     viewAll: boolean
     exportAll: boolean
-    sub_permission: { name: string; actions: any }[]
+    sub_permission: { id: number; actions: any }[]
   }
   interface SubPermission {
     id: number
