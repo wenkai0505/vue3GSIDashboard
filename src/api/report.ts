@@ -577,3 +577,34 @@ export const getAccountFlowType = async () => {
     }
   )
 }
+
+export const getMemberBetReportList = async (params: Request.GetMemberBetReportList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    member_account: params.memberAccount,
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    offset: params.offset,
+    size: params.size
+  }
+
+  return await get<Response.GetMemberBetReportList>("/bet/report/member/list", payload, {
+    name: "getMemberBetReportList"
+  })
+}
+
+export const getMemberBetReportExport = async (params: Request.GetMemberBetReportList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    member_account: params.memberAccount,
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd")
+  }
+  const response = await get<any>("/bet/report/member/list/export", payload, {
+    name: "getMemberBetReportExport",
+    responseType: "blob"
+  })
+  return response
+}

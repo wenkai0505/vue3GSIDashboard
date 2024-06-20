@@ -831,6 +831,49 @@ export type agentBetReportItem = {
 
 export type GetAgentBetReportList = agentBetReportItem[]
 
+export type MemberBetReportItem = {
+  member_id: number
+  member_account: string
+  currency_id: number
+  currency: string
+  bet_count: number
+  win_count: number
+  bet_amount: string
+  valid_bet_amount: string
+  profit: string
+  profit_rate: string
+  bonus: string
+}
+
+export type GetMemberBetReportList = {
+  list: MemberBetReportItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+  summary: {
+    page: {
+      bet_count: number
+      win_count: number
+      bet_amount: string
+      valid_bet_amount: string
+      profit: string
+      profit_rate: string
+      bonus: string
+    }
+    total: {
+      bet_count: number
+      win_count: number
+      bet_amount: string
+      valid_bet_amount: string
+      profit: string
+      profit_rate: string
+      bonus: string
+    }
+  }
+}
+
 export type adminAccountItem = {
   id: number
   account: string

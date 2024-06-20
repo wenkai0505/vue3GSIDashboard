@@ -1594,6 +1594,18 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
+          },
+          {
+            path: "/Report/MemberBetReport",
+            name: "MemberBetReport",
+            component: () => import("pages/Reports/MemberBetReport.vue"),
+            meta: {
+              breadcrumb: [
+                { name: "會員投注報表", i18nKey: "menu.member_bet_report", link: "/Report/MemberBetReport" }
+              ],
+              icon: "credit_card",
+              menuShow: ["agent", "anibetAgent", "amusevip"]
+            }
           }
           /*{
             path: "/Report/DayReport/list",

@@ -1416,6 +1416,7 @@ export default {
     "rebate_detail": "佣金明細",
     "promotion_management": "優惠管理",
     "promotion_settings": "優惠設定",
+<<<<<<< HEAD
     "promotion_verify": "優惠審核",
     "affiliate_management": "會員代理",
     "affiliate_setup": "代理佣金設定",
@@ -1456,5 +1457,11 @@ export default {
     "promoton_bonus": "优惠活动",
     "rebate": "返水",
     "commission": "代理"
+=======
+    "promotion_verify": "優惠審核"
+  },
+  "product": {
+    "cq9": "CQ9"
+>>>>>>> 7538b8b (feat: 初始化會員投注報表)
   }
 };

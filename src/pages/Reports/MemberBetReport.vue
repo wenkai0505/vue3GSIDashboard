@@ -1,0 +1,218 @@
+<template>
+  <div class="q-pa-md">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+      <template v-slot:mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          table-header-class="bg-success"
+          row-key="id"
+        >
+          <template #body="props">
+            <q-tr>
+              <q-td key="member_account" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
+                {{ props.row.product_title }}
+              </q-td>
+              <q-td key="currency" :props="props">
+                {{ props.row.currency || $t("common.unknow") }}
+              </q-td>
+              <q-td key="bet_count" :props="props">
+                {{ moneyFormat(props.row.bet_count, 2) }}
+              </q-td>
+              <q-td key="win_count" :props="props">
+                {{ moneyFormat(props.row.win_count, 2) }}
+              </q-td>
+              <q-td key="bet_amount" :props="props">
+                {{ moneyFormat(props.row.bet_amount, 2) }}
+              </q-td>
+              <q-td key="valid_bet_amount" :props="props">
+                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+              </q-td>
+              <q-td key="profit" :props="props">
+                {{ moneyFormat(props.row.profit, 2) }}
+              </q-td>
+              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
+              <q-td key="bonus" :props="props">
+                {{ moneyFormat(props.row.bonus, 2) }}
+              </q-td>
+            </q-tr>
+          </template>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+
+          <!-- 本頁總計/搜尋結果總計 -->
+          <template #bottom-row="props">
+            <table-total-comp
+              v-if="tableData.length"
+              :columns="props.cols"
+              :table-data="tableData"
+              :total-data="tableTotal"
+              :sub-total-data="tableSubTotal"
+            />
+          </template>
+        </q-table>
+      </template>
+    </query>
+  </div>
+</template>
+
+<script lang="ts" setup>
+  import { CustomQTableProps } from "quasar"
+  import { computed, reactive } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useRoute, useRouter } from "vue-router"
+  import { getMemberBetReportList, getMemberBetReportExport } from "@/api/report"
+  import type * as Resquest from "@/api/request.type"
+  import type * as Response from "@/api/response.type"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import tableTotalComp from "@/components/tableTotal/Index.vue"
+  import { useCommon } from "@/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+
+  const { t } = useI18n()
+  const route = useRoute()
+  const router = useRouter()
+
+  const queryConfigs = reactive<IQueryConfig>({
+    submitOnLoaded: true,
+    allowSameSubmit: true,
+    usePagination: true,
+    useMemberAccount: true,
+    useCurrency: true,
+    useDatePicker: true,
+    useExport: true
+  })
+
+  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMemberBetReportList)
+
+  const { moneyFormat } = useCommon()
+
+  async function onSubmit(queryForm: Resquest.GetMemberBetReportList) {
+    await search(queryForm)
+  }
+
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
+    {
+      name: "member_account",
+      label: t("table_header.member_account"),
+      field: "member_account",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
+    },
+    {
+      name: "currency",
+      label: t("table_header.currency"),
+      field: "currency",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
+    },
+    {
+      name: "bet_count",
+      label: t("table_header.order_amount"),
+      field: "bet_count",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "bet_count",
+      totalColumn: "bet_count"
+    },
+    {
+      name: "win_count",
+      label: t("table_header.jackpot_amount"),
+      field: "win_count",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "win_count",
+      totalColumn: "win_count"
+    },
+    {
+      name: "bet_amount",
+      label: t("table_header.bet_amount"),
+      field: "bet_amount",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
+    },
+    {
+      name: "valid_bet_amount",
+      label: t("table_header.valid_bet"),
+      field: "valid_bet_amount",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
+    },
+    {
+      name: "profit",
+      label: t("table_header.winlose_amount"),
+      field: "profit",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
+    },
+    {
+      name: "profit_rate",
+      label: t("table_header.winrate_count"),
+      field: "profit_rate",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
+    },
+    {
+      name: "bonus",
+      label: t("table_header.event_amount"),
+      field: "bonus",
+      sortable: true,
+      align: "center",
+      useSubTotalColumn: false
+    }
+  ])
+
+  function onAction(row: Response.MemberBetReportItem) {
+    const { start, end, currency } = route.query
+    const memberAccount = row.member_account
+    router.push({
+      name: "BetRecord",
+      query: {
+        start,
+        end,
+        memberAccount,
+        currency
+      }
+    })
+  }
+  // 匯出
+  const onExport = async (params: Resquest.GetMemberBetReportList) => {
+    try {
+      const response = await getMemberBetReportExport(params)
+      const url = window.URL.createObjectURL(response as any)
+      const link = document.createElement("a")
+      link.href = url
+      link.download = "export_member_bet_report.xlsx"
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } catch (error) {
+      console.error(error)
+    }
+  }
+</script>
+
+<style lang="scss" scoped>
+  .button-area {
+    span {
+      padding-top: 0.2rem;
+    }
+  }
+
+  ::v-deep(.q-table__sort-icon) {
+    opacity: 1;
+  }
+</style>

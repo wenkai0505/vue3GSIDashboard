@@ -1453,6 +1453,10 @@ export default {
     "withdrawal_rejected": "Withdrawal canceled",
     "promoton_bonus": "Promotions",
     "rebate": "Rebate",
-    "commission": "Commission"
+    "commission": "Commission",
+    "promotion_verify": "Promotions Review"
+  },
+  "product": {
+    "cq9": "CQ9"
   }
 };
