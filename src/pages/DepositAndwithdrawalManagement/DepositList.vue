@@ -373,7 +373,6 @@
 
   async function onSubmit(queryForm: GetDepositAndWithdrawalList) {
     catchQueryForm = queryForm
-    console.log(queryForm)
     await search(queryForm)
   }
 
