@@ -19,7 +19,7 @@
           @show="isProxyShow = true"
           @hide="isProxyShow = false"
         >
-          <q-date v-model="dateRange" range mask="YYYY/MM/DD" minimal />
+          <q-date v-model="bindDateRange" range mask="YYYY/MM/DD" minimal />
         </q-popup-proxy>
       </template>
     </q-input>
@@ -74,12 +74,44 @@
     return dateRange.value.from && dateRange.value.to ? `${dateRange.value.from} ~ ${dateRange.value.to}` : ""
   })
 
+  /**
+   * 用於中介，接收與傳輸至外層的 model
+   *
+   * 型別固定為 { from: string, to: string }
+   */
   const dateRange = computed({
     get() {
       return props.dateTimeModel
     },
     set(value: { from?: string; to?: string }) {
       props.onUpdateDateTime(value)
+    }
+  })
+
+  /**
+   * 因 q-date range 綁定的資料需要為 string 型別，才能顯示單一日期
+   * 故使用 bindDateModel 作為 q-date 的 v-model
+   *
+   * 型別可能為 { from: string; to: string } 或 string
+   */
+  const bindDateRange = computed<any>({
+    get() {
+      if (dateRange.value.from === dateRange.value.to) {
+        return dateRange.value.from
+      }
+      return {
+        from: dateRange.value.from,
+        to: dateRange.value.to
+      }
+    },
+    set(value: { from?: string; to?: string } | string) {
+      if (typeof value === "string") {
+        dateRange.value.from = value
+        dateRange.value.to = value
+        return
+      }
+
+      dateRange.value = value
     }
   })
 
