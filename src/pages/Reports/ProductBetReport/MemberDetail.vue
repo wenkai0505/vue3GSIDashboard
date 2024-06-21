@@ -52,11 +52,11 @@
               <q-td key="prize_amount" :props="props">
                 {{ moneyFormat(props.row.prize_amount) }}
               </q-td>
-              <q-td key="detail" :props="props">
+              <!-- <q-td key="detail" :props="props">
                 <q-btn color="primary" @click="goToGameLink()">
                   <span>{{ $t("common.detail") }}</span>
                 </q-btn>
-              </q-td>
+              </q-td> -->
             </q-tr>
 
             <!-- 查無資料 -->
@@ -218,15 +218,15 @@
       useSubTotalColumn: true,
       subTotalColumn: "bonus",
       totalColumn: "bonus"
-    },
-    {
-      name: "detail",
-      label: t("table_header.detail"),
-      field: "detail",
-      sortable: true,
-      align: "right",
-      useSubTotalColumn: false
     }
+    // {
+    //   name: "detail",
+    //   label: t("table_header.detail"),
+    //   field: "detail",
+    //   sortable: true,
+    //   align: "right",
+    //   useSubTotalColumn: false
+    // }
   ])
   const message = computed(() => {
     const { currency_title, member_account, product_title } = route.query
