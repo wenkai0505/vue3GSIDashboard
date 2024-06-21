@@ -1,4 +1,5 @@
 import { RouteRecordRaw } from "vue-router"
+import { PERMISSION } from "@/utils/constants"
 
 export const routes: RouteRecordRaw[] = [
   {
@@ -53,7 +54,11 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "帳號管理", i18nKey: "menu.account_management", link: "/" }],
           icon: "manage",
           menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
-          permission: ["account_management"]
+          permission: [
+            PERMISSION.Enums.S_M_ACCOUNT_MANAGEMENT,
+            PERMISSION.Enums.M_M_ACCOUNT_MANAGEMENT,
+            PERMISSION.Enums.A_M_ACCOUNT_MANAGEMENT
+          ]
         },
         children: [
           {
@@ -63,7 +68,11 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "後台賬號", i18nKey: "menu.backoffice_account", link: "/" }],
               icon: "insert_chart",
               menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
-              permission: ["master_agent_management", "agent_management"],
+              permission: [
+                PERMISSION.Enums.S_F_BACKOFFICE_ACCOUNT,
+                PERMISSION.Enums.M_F_BACKOFFICE_ACCOUNT,
+                PERMISSION.Enums.A_F_BACKOFFICE_ACCOUNT
+              ],
               name: "BackofficeAccountList"
             },
             children: [
@@ -99,8 +108,12 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "權限設定", i18nKey: "menu.permission_setting", link: "/" }],
               icon: "article",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
-              permission: ["permission_management"],
+              menuShow: ["admin", "agent", "generalAgent", "amusevip"],
+              permission: [
+                PERMISSION.Enums.S_F_PERMISSION_SETTING,
+                PERMISSION.Enums.M_F_PERMISSION_SETTING,
+                PERMISSION.Enums.A_F_PERMISSION_SETTING
+              ],
               name: "PermissionSettingList"
             },
             children: [
@@ -138,7 +151,11 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "操作記錄", i18nKey: "menu.user_action_log", link: "/" }],
               icon: "article",
               menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
-              permission: ["action_log"],
+              permission: [
+                PERMISSION.Enums.S_F_USER_ACTION_LOG,
+                PERMISSION.Enums.M_F_USER_ACTION_LOG,
+                PERMISSION.Enums.A_F_USER_ACTION_LOG
+              ],
               name: "UserActionLog"
             }
           }
@@ -151,7 +168,8 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "會員管理", i18nKey: "menu.member_management", link: "/" }],
           icon: "member manage",
-          menuShow: ["agent", "anibetAgent", "amusevip"]
+          menuShow: ["agent", "anibetAgent", "amusevip"],
+          permission: [PERMISSION.Enums.A_M_MEMBER_MANAGEMENT]
         },
         children: [
           {
@@ -161,7 +179,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "會員列表", i18nKey: "menu.member_list", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["agent", "anibetAgent", "amusevip"]
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_MEMBER_LIST]
             },
             children: [
               {
@@ -277,7 +296,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "會員層級", i18nKey: "menu.member_level", link: "/" }],
               icon: "article",
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_MEMBER_LEVEL]
             },
             children: [
               {
@@ -331,7 +351,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "會員額度調整", i18nKey: "menu.member_quota", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["agent", "anibetAgent", "amusevip"]
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_MEMBER_QUOTA]
             }
           },
           {
@@ -340,7 +361,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "會員標籤管理", i18nKey: "menu.member_tag_management", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_MEMBER_TAGS]
             },
             children: [
               {
@@ -394,7 +416,8 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "禮金明細", i18nKey: "menu.gift_details", link: "/" }],
           icon: "gift",
-          menuShow: ["agent"]
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_GIFT]
         },
         children: [
           {
@@ -404,7 +427,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "禮金明細", i18nKey: "menu.gift_details", link: "/" }],
               icon: "description",
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_GIFT_DETAIL]
             }
           }
         ]
@@ -415,7 +439,8 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "出入款審核", i18nKey: "menu.deposit_withdrawal_list", link: "/" }],
           icon: "money check",
-          menuShow: ["agent", "anibetAgent"]
+          menuShow: ["agent", "anibetAgent"],
+          permission: [PERMISSION.Enums.A_M_TRANSACTION_MANAGEMENT]
         },
         children: [
           {
@@ -425,7 +450,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "會員存款", i18nKey: "menu.member_deposit", link: "/" }],
               icon: "description",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_DEPOSIT_VERIFY]
             }
           },
           {
@@ -435,7 +461,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "會員出款", i18nKey: "menu.member_withdrawal", link: "/" }],
               icon: "description",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_WITHDRAWAL_VERIFY]
             }
           }
           // {
@@ -466,7 +493,8 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "佣金管理", i18nKey: "menu.commission_management", link: "/" }],
           icon: "money management",
-          menuShow: ["agent"]
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_REBATE_MANAGEMENT]
         },
         children: [
           {
@@ -475,7 +503,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "佣金設定", i18nKey: "menu.commission_setup", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_REBATE_SETUP]
             },
             children: [
               {
@@ -510,7 +539,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "佣金明细", i18nKey: "menu.commission_detail", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_REBATE_DETAIL]
             },
             children: [
               {
@@ -538,7 +568,8 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "優惠管理", i18nKey: "menu.promotion", link: "/" }],
           icon: "discount",
-          menuShow: ["agent", "anibetAgent"]
+          menuShow: ["agent", "anibetAgent"],
+          permission: [PERMISSION.Enums.A_M_PROMOTION_MANAGEMENT]
         },
         children: [
           {
@@ -547,7 +578,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "優惠設定", i18nKey: "menu.promotion_setting", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_PROMOTION_SETTINGS]
             },
             children: [
               {
@@ -583,7 +615,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "優惠審核", i18nKey: "menu.promotion_review", link: "/" }],
               icon: "article",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_PROMOTION_VERIFY]
             }
           }
         ]
@@ -594,7 +627,8 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "會員代理", i18nKey: "menu.agent_member_management", link: "/" }],
           icon: "member manage",
-          menuShow: ["agent"]
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_AFFILIATE_MANAGEMENT]
         },
         children: [
           /*{
@@ -629,7 +663,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "代理佣金設定", i18nKey: "menu.agent_member_commission_setting", link: "/" }],
               icon: "description",
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_AFFILIATE_SETUP]
             },
             children: [
               {
@@ -708,7 +743,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "代理佣金明細", i18nKey: "menu.agency_commission_detail", link: "/" }],
               icon: "description",
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_AFFILIATE_DETAIL]
             },
             children: [
               {
@@ -754,7 +790,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "代理佣金報表", i18nKey: "menu.agency_commission_report", link: "/" }],
               icon: "description",
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_AFFILIATE_REPORT]
             },
             children: [
               {
@@ -814,7 +851,8 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "系統設定", i18nKey: "menu.system_settings", link: "/" }],
           icon: "system",
-          menuShow: ["generalAgent", "agent", "anibetAgent", "amusevip"]
+          menuShow: ["generalAgent", "agent", "anibetAgent", "amusevip"],
+          permission: [PERMISSION.Enums.M_M_SYSTEM_MANAGEMENT, PERMISSION.Enums.A_M_SYSTEM_MANAGEMENT]
         },
         children: [
           {
@@ -823,7 +861,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "備註設置", i18nKey: "menu.note_settings", link: "/SystemSettings/NoteSettings" }],
               icon: "toggle_on",
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_NOTE_SETTINGS]
             }
           },
           {
@@ -832,7 +871,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "IP白名單設定", i18nKey: "menu.ip_whitelist_settings", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["generalAgent", "agent", "anibetAgent", "amusevip"]
+              menuShow: ["generalAgent", "agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.M_F_IP_WHITELIST_SETTINGS, PERMISSION.Enums.A_F_IP_WHITELIST_SETTINGS]
             },
             children: [
               {
@@ -869,7 +909,8 @@ export const routes: RouteRecordRaw[] = [
                 { name: "版型設定", i18nKey: "menu.template_settings", link: "/SystemSettings/TemplateSettings" }
               ],
               icon: "toggle_on",
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_TEMPLATE_SETTINGS]
             }
           }
         ]
@@ -880,7 +921,8 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "網站設定", i18nKey: "menu.website_settings", link: "/" }],
           icon: "system",
-          menuShow: ["agent", "anibetAgent", "amusevip"]
+          menuShow: ["agent", "anibetAgent", "amusevip"],
+          permission: [PERMISSION.Enums.A_M_WEBSITE_MANAGEMENT]
         },
         children: [
           {
@@ -892,7 +934,8 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [
                 { name: "banner設定", i18nKey: "menu.banner_settings", link: "/WebsiteSettings/BannerSettings/Home" }
               ],
-              menuShow: ["agent", "anibetAgent", "amusevip"]
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_BANNER_SETTINGS]
             },
             children: [
               {
@@ -935,7 +978,8 @@ export const routes: RouteRecordRaw[] = [
                 }
               ],
               icon: "toggle_on",
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_PRODUCT_ENTRANCE_SETTINGS]
             }
           },
           {
@@ -951,7 +995,8 @@ export const routes: RouteRecordRaw[] = [
                 }
               ],
               icon: "toggle_on",
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_POPULAR_GAME_SORT]
             }
           },
           {
@@ -966,7 +1011,8 @@ export const routes: RouteRecordRaw[] = [
                 }
               ],
               icon: "toggle_on",
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_HOME_POP_SLOT_SETTINGS]
             }
           },
           {
@@ -980,7 +1026,8 @@ export const routes: RouteRecordRaw[] = [
                   i18nKey: "menu.home_page_dynamic_column_settings"
                 }
               ],
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_HOME_DYNAMIC_PANEL_SETTINGS]
             }
           }
         ]
@@ -991,7 +1038,12 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "產品", i18nKey: "menu.product", link: "/" }],
           icon: "product",
-          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+          permission: [
+            PERMISSION.Enums.S_M_PRODUCT_MANAGEMENT,
+            PERMISSION.Enums.M_M_PRODUCT_MANAGEMENT,
+            PERMISSION.Enums.A_M_PRODUCT_MANAGEMENT
+          ]
         },
         children: [
           {
@@ -1000,7 +1052,12 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
               icon: "toggle_on",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              permission: [
+                PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+                PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+                PERMISSION.Enums.A_F_PRODUCT_SWITCH
+              ]
             }
           },
           {
@@ -1011,7 +1068,8 @@ export const routes: RouteRecordRaw[] = [
                 { name: "遊戲入口設置", i18nKey: "menu.game_entrance_settings", link: "/Product/GameEntranceSettings" }
               ],
               icon: "construction",
-              menuShow: ["admin", "agent", "anibetAgent", "amusevip"]
+              menuShow: ["admin", "agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
             }
           },
           {
@@ -1026,7 +1084,8 @@ export const routes: RouteRecordRaw[] = [
                 }
               ],
               icon: "settings",
-              menuShow: ["admin"]
+              menuShow: ["admin"],
+              permission: [PERMISSION.Enums.S_F_PRODUCT_MAINTENANCE_SETTINGS]
             }
           }
         ]
@@ -1044,7 +1103,8 @@ export const routes: RouteRecordRaw[] = [
             }
           ],
           icon: "general agent",
-          menuShow: ["admin"]
+          menuShow: ["admin"],
+          permission: [PERMISSION.Enums.S_M_MASTER_MANAGEMENT]
         },
         children: [
           {
@@ -1053,7 +1113,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "總代管理", i18nKey: "menu.general_agency_management", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["admin"]
+              menuShow: ["admin"],
+              permission: [PERMISSION.Enums.S_F_MASTER_MANAGEMENT]
             },
             children: [
               {
@@ -1154,7 +1215,8 @@ export const routes: RouteRecordRaw[] = [
             }
           ],
           icon: "proxy manage",
-          menuShow: ["admin"]
+          menuShow: ["admin"],
+          permission: [PERMISSION.Enums.S_M_AGENT_MANAGEMENT]
         },
         children: [
           {
@@ -1168,7 +1230,8 @@ export const routes: RouteRecordRaw[] = [
                   link: "/AgencyOperationsManagement"
                 }
               ],
-              menuShow: ["admin"]
+              menuShow: ["admin"],
+              permission: [PERMISSION.Enums.S_F_AGENCY_OPERATIONS_MANAGEMENT]
             }
           }
         ]
@@ -1185,7 +1248,8 @@ export const routes: RouteRecordRaw[] = [
             }
           ],
           icon: "proxy manage",
-          menuShow: ["generalAgent"]
+          menuShow: ["generalAgent"],
+          permission: [PERMISSION.Enums.M_M_AGENT_MANAGEMENT]
         },
         children: [
           {
@@ -1194,7 +1258,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "代理管理", i18nKey: "menu.agency_management", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["generalAgent"]
+              menuShow: ["generalAgent"],
+              permission: [PERMISSION.Enums.M_F_AGENCY_MANAGEMENT]
             },
             children: [
               {
@@ -1282,7 +1347,12 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
           icon: "money",
-          menuShow: ["admin", "generalAgent", "agent", "anibetAgent"]
+          menuShow: ["admin", "generalAgent", "agent", "anibetAgent"],
+          permission: [
+            PERMISSION.Enums.S_M_PAYMENT_MANAGEMENT,
+            PERMISSION.Enums.M_M_PAYMENT_MANAGEMENT,
+            PERMISSION.Enums.A_M_PAYMENT_MANAGEMENT
+          ]
         },
         children: [
           {
@@ -1291,7 +1361,12 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["admin", "generalAgent", "agent", "anibetAgent"]
+              menuShow: ["admin", "generalAgent", "agent", "anibetAgent"],
+              permission: [
+                PERMISSION.Enums.S_F_CASH_FLOW,
+                PERMISSION.Enums.M_F_CASH_FLOW,
+                PERMISSION.Enums.A_F_CASH_FLOW
+              ]
             },
             children: [
               {
@@ -1328,7 +1403,7 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/" }],
           icon: "announcement",
           menuShow: ["admin"],
-          permission: ["annoucement_management"]
+          permission: [PERMISSION.Enums.S_M_ANNOUCEMENT_MANAGEMENT]
         },
         children: [
           {
@@ -1338,7 +1413,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/" }],
               icon: "insert_chart",
               menuShow: ["admin"],
-              permission: ["latest_annoucement"],
+              permission: [PERMISSION.Enums.S_F_ANNOUCEMENT_MANAGEMENT],
               name: "AnnouncementList"
             },
             children: [
@@ -1374,7 +1449,7 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "公告管理", i18nKey: "menu.announcement_management", link: "/" }],
           icon: "announcement",
           menuShow: ["generalAgent"],
-          permission: ["latest_annoucement"]
+          permission: [PERMISSION.Enums.M_M_ANNOUCEMENT_MANAGEMENT]
         },
         children: [
           {
@@ -1384,7 +1459,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "最新公告", i18nKey: "menu.newest_announcement", link: "/" }],
               icon: "insert_chart",
               menuShow: ["generalAgent"],
-              permission: ["latest_annoucement"],
+              permission: [PERMISSION.Enums.M_F_NEWEST_ANNOUCEMENT],
               name: "AnnouncementList"
             }
           }
@@ -1396,8 +1471,14 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "統計報表", i18nKey: "menu.report", link: "/Report" }],
           icon: "report",
-          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+          menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+          permission: [
+            PERMISSION.Enums.S_M_STATISTIC_REPORT,
+            PERMISSION.Enums.M_M_STATISTIC_REPORT,
+            PERMISSION.Enums.A_M_STATISTIC_REPORT
+          ]
         },
+
         children: [
           {
             path: "/Report/CashReport",
@@ -1405,7 +1486,12 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "現金報表", i18nKey: "menu.cash_report", link: "/" }],
               icon: "account_balance_wallet",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              permission: [
+                PERMISSION.Enums.S_F_CASH_REPORT,
+                PERMISSION.Enums.M_F_CASH_REPORT,
+                PERMISSION.Enums.A_F_CASH_REPORT
+              ]
             },
             children: [
               {
@@ -1439,7 +1525,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "存款紀錄查詢", i18nKey: "menu.deposit_record_inquiry", link: "/" }],
               icon: "monetization_on",
-              menuShow: ["agent", "anibetAgent", "amusevip"]
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_DEPOSIT_RECORD_INQUIRY]
             }
           },
           {
@@ -1449,7 +1536,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "出款紀錄查詢", i18nKey: "menu.withdrawal_record_inquiry", link: "/" }],
               icon: "credit_card",
-              menuShow: ["agent", "anibetAgent", "amusevip"]
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_WITHDRAWAL_RECORD_INQUIRY]
             }
           },
           {
@@ -1460,7 +1548,8 @@ export const routes: RouteRecordRaw[] = [
                 { name: "帳變明細", i18nKey: "menu.account_flow_report", link: "/Report/AccountFlowReport" }
               ],
               icon: "account_balance_wallet",
-              menuShow: ["agent", "anibetAgent", "amusevip"]
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_ACCOUNT_FLOW_REPORT]
             }
           },
           {
@@ -1469,7 +1558,12 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "產品投注報表", i18nKey: "menu.product_bet_report", link: "/" }],
               icon: "inventory",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              permission: [
+                PERMISSION.Enums.S_F_PRODUCT_BET_REPORT,
+                PERMISSION.Enums.M_F_PRODUCT_BET_REPORT,
+                PERMISSION.Enums.A_F_PRODUCT_BET_REPORT
+              ]
             },
             children: [
               {
@@ -1502,7 +1596,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "投注報表", i18nKey: "menu.bet_report", link: "/" }],
               icon: "inventory",
-              menuShow: ["agent", "anibetAgent", "amusevip"]
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_BET_REPORT]
             },
             children: [
               {
@@ -1546,7 +1641,8 @@ export const routes: RouteRecordRaw[] = [
                 { name: "總代投注報表", i18nKey: "menu.master_agent_bet_report", link: "/MasterAgentBetReport" }
               ],
               icon: "attach_money",
-              menuShow: ["admin"]
+              menuShow: ["admin"],
+              permission: [PERMISSION.Enums.S_F_MASTER_BET_REPORT]
             }
           },
           {
@@ -1556,7 +1652,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "代理投注報表", i18nKey: "menu.agent_bet_report", link: "/AgentBetReport" }],
               icon: "attach_money",
-              menuShow: ["generalAgent"]
+              menuShow: ["generalAgent"],
+              permission: [PERMISSION.Enums.M_F_AGENT_BET_REPORT]
             }
           },
           {
@@ -1566,7 +1663,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "投注紀錄查詢", i18nKey: "menu.bet_record_inquiry", link: "/Report/BetRecord" }],
               icon: "attach_money",
-              menuShow: ["agent", "anibetAgent", "amusevip"]
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_BET_RECORD_INQUIRY]
             }
           },
           {
@@ -1576,7 +1674,12 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "用戶報表", i18nKey: "menu.user_report", link: "/Report/UserReport" }],
               icon: "people",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"]
+              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              permission: [
+                PERMISSION.Enums.S_F_USER_REPORT,
+                PERMISSION.Enums.M_F_USER_REPORT,
+                PERMISSION.Enums.A_F_USER_REPORT
+              ]
             },
             children: [
               {
@@ -1718,7 +1821,8 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "訊息中心", i18nKey: "menu.message_center", link: "/MessageCenter" }],
           icon: "announcement",
-          menuShow: ["agent", "anibetAgent"]
+          menuShow: ["agent", "anibetAgent"],
+          permission: [PERMISSION.Enums.A_M_MESSAGE_CENTER]
         },
         children: [
           {
@@ -1727,7 +1831,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "最新公告", i18nKey: "menu.newest_announcement", link: "/" }],
               icon: "announcement",
-              menuShow: ["agent", "anibetAgent"]
+              menuShow: ["agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_NEWEST_ANNOUCEMENT]
             }
           },
           {
@@ -1735,7 +1840,8 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "會員公告", i18nKey: "menu.member_announcement", link: "/" }],
               icon: "announcement",
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_MEMBER_ANNOUCEMENT]
             },
             children: [
               {
@@ -1768,7 +1874,8 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [
                 { name: "監控設定", i18nKey: "menu.monitoring_settings", link: "/MessageCenter/MonitoringSettings" }
               ],
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_MONITORING_SETTINGS]
             }
           },
           {
@@ -1778,7 +1885,8 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [
                 { name: "通知記錄", i18nKey: "menu.notification_record", link: "/MessageCenter/NotificationRecord" }
               ],
-              menuShow: ["agent"]
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_NOTIFICATION_RECORD]
             }
           }
         ]
@@ -1790,7 +1898,11 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "文檔下載", i18nKey: "menu.document_download", link: "/DocumentDownload" }],
           icon: "document",
           menuShow: ["admin", "agent", "generalAgent", "anibetAgent"],
-          permission: ["file_management"]
+          permission: [
+            PERMISSION.Enums.S_M_FILE_MANAGEMENT,
+            PERMISSION.Enums.M_M_FILE_MANAGEMENT,
+            PERMISSION.Enums.A_M_FILE_MANAGEMENT
+          ]
         },
         children: [
           {
@@ -1800,7 +1912,11 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "文檔下載", i18nKey: "menu.document_download", link: "/" }],
               icon: "insert_chart",
               menuShow: ["admin", "anibetAgent"],
-              permission: ["file_download"],
+              permission: [
+                PERMISSION.Enums.S_F_DOCUMENT_DOWNLOAD,
+                PERMISSION.Enums.M_F_DOCUMENT_DOWNLOAD,
+                PERMISSION.Enums.A_F_DOCUMENT_DOWNLOAD
+              ],
               name: "DocumentDownloadList"
             },
             children: [

@@ -81,7 +81,13 @@
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" v-if="props.row.is_sub !== false" @click="onEdit(props.row)">
+                <q-btn
+                  flat
+                  fab-mini
+                  color="blue"
+                  v-if="props.row.is_sub !== false && checkEdit !== false"
+                  @click="onEdit(props.row)"
+                >
                   {{ $t("btn.edit") }}
                 </q-btn>
                 <q-btn flat fab-mini color="red" v-if="props.row.is_sub !== false" @click="onRemove(props.row)">
@@ -113,11 +119,14 @@
               v-for="(item, index) in dialogData.view.permissionList"
               :key="item.id"
             >
-              <div class="custom-box-label">{{ $t("account_management." + item.name) }}</div>
+              <div class="custom-box-label">
+                {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
+              </div>
 
               <div class="flex-column">
-                <div class="custom-box" v-for="(menu, menuIndex) in item.sub_permission" :key="menu.name">
-                  {{ $t("account_management." + menu.name) }}
+                <div class="custom-box" v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id">
+                  {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
+
                   <div class="custom-edit">
                     <template v-if="menu.actions.edit !== undefined">
                       <span class="btn_green" v-if="menu.actions.edit">{{ $t("common.editable") }}</span
@@ -157,10 +166,10 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed, onMounted } from "vue"
+  import { reactive, ref, computed, onMounted, watch } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar } from "quasar"
-  import { useRouter } from "vue-router"
+  import { useRouter, useRoute } from "vue-router"
 
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -180,6 +189,7 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { format } from "date-fns"
+  import { PERMISSION } from "@/utils/constants"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -188,6 +198,8 @@
   const appMode = envData().VITE_APP_MODE
   const openPermission = ref(false)
   const router = useRouter()
+  const route = useRoute()
+
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -212,6 +224,8 @@
     catchQueryForm = queryForm
     await search(queryForm)
   }
+  let checkEdit = ref(true)
+
   onMounted(() => {
     //取得權限設定列表
     getPermissionList()

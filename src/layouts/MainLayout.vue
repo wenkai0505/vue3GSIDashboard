@@ -275,9 +275,9 @@
           //權限管理-主選單
           if (route.meta.permission && menuShows) {
             const permission = route.meta.permission
-            menuShows = permission.some((permissionName: string) => {
-              if (permissionStore.permission.hasOwnProperty(permissionName)) {
-                const permissions = permissionStore.permission[permissionName]
+            menuShows = permission.some((permissionId: number) => {
+              if (permissionStore.permission.hasOwnProperty(permissionId)) {
+                const permissions = permissionStore.permission[permissionId]
 
                 return permissions.some((permission: { view: boolean }) => permission.view === true)
               } else {
@@ -353,7 +353,7 @@
                   // 檢查每一個權限名稱
                   for (const permissionName of permissionNames) {
                     for (const permission of permissions) {
-                      if (permission.label === permissionName) {
+                      if (permission.id === permissionName) {
                         if (permission.view) {
                           foundViewPermission = true
                           break // 找到並且是true，跳出循環
@@ -366,7 +366,7 @@
                 }
               }
 
-              // menushow = foundViewPermission
+              //menushow = foundViewPermission
 
               //暫時等候端好
               menushow = true
