@@ -466,7 +466,7 @@
       titles: [],
       period_type: 1,
       audit_rate: 0,
-      dispatch_type: 0,
+      dispatch_type: 1,
       days_of_week: 0,
       distribution_threshold: [],
       dispatch_amount_limit: [],

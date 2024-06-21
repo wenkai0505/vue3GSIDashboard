@@ -174,7 +174,10 @@
                   />
                 </div>
               </div>
-              <!-- <div class="col-6 row q-col-gutter-md items-center">
+              <div
+                class="col-6 row q-col-gutter-md items-center"
+                v-if="form.type === FUND_METHOD_TYPE.Enums.ElectronicWallet"
+              >
                 <div>{{ $t("common.withdrawal_limit") }}</div>
                 <div class="col-4">
                   <q-number
@@ -197,7 +200,7 @@
                     class="edit-input q-ml-md"
                   />
                 </div>
-              </div> -->
+              </div>
               <div class="col-6 row q-col-gutter-md items-center">
                 <div>{{ $t("edit_form.audit_ratio") }}</div>
                 <div>

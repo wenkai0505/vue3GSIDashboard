@@ -272,10 +272,10 @@ export const getMemberBetReportDetail = async (params: Request.GetMemberBetRepor
     currency_id: params.currency,
     product_code: params.product_code,
     member_id: params.member_id,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
-    settled_start: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    settled_end: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    settled_start: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    settled_end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     code: params.betNumber,
     game_type: params.code,
     offset: params.offset,
@@ -345,8 +345,8 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
     game_type: params.code,
     product_id: params.game_type,
     date_type: params.dateType,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     offset: params.offset,
     size: params.size
   }
@@ -363,6 +363,9 @@ export const getUserReportList = async (params: Request.GetUserReportList) => {
   const payload = {
     master_id: params.adminAgentAccount,
     agent_id: params.agentAccount,
+    // 因為後端還沒好所以先不要用時區會掛
+    // start_date: format(parseInt(params.start as any), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    // end_date: format(parseInt(params.end as any), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
     offset: params.offset,
