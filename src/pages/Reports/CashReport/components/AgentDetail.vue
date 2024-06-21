@@ -131,16 +131,18 @@
     }
   ])
 
+  let catchQueryForm: GetCashReportDetail
   async function onSubmit(queryForm: GetCashReportDetail) {
     const params = route.params
     const payload = { ...queryForm, ...params }
+    catchQueryForm = payload
     await search(payload)
   }
 
   // 匯出
-  const onExport = async (params: GetCashReportDetail) => {
+  const onExport = async () => {
     try {
-      const response = await getAgentCashReportAgentExport(params)
+      const response = await getAgentCashReportAgentExport(catchQueryForm)
       const url = window.URL.createObjectURL(response as any)
       const link = document.createElement("a")
       link.href = url

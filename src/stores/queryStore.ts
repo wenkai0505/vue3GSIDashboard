@@ -39,6 +39,7 @@ export type GameDropdownType = {
   label: string
   value: number
   product_code: number
+  game_code: string
 }
 
 export type ProductDropdownMap = {
@@ -380,10 +381,12 @@ export const useQueryStore = defineStore("queryStore", {
           const label = e.game_name
           const value = e.id
           const product_code = e.product_code
+          const game_code = e.game_code
           return {
             label,
             value,
-            product_code
+            product_code,
+            game_code
           }
         })
 

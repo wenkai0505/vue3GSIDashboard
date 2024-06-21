@@ -40,7 +40,7 @@
                 <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.API_TRANSFER">
                   <div>
                     {{ store.productCodeMap[props.row.product_code].product_name }}
-                    {{ store.gameIdMap[props.row.game_code] }}
+                    {{ gameNameFormat(props.row.product_code, props.row.game_code) }}
                   </div>
                   [
                   <span @click="onAction('member_name', props.row)" class="text-blue cursor-pointer">{{
@@ -269,7 +269,12 @@
     }
     return promotionTitleFormat ? promotionTitleFormat[selectedLanguage.value] : ""
   }
-
+  const gameNameFormat = (productCode: number, gameCode: string) => {
+    const gameNameFormat = store.gameDropdown.find(
+      (game) => game.game_code === gameCode && game.product_code === productCode
+    )
+    return gameNameFormat ? gameNameFormat.label : ""
+  }
   onMounted(async () => {
     const { code, data } = await getPromotionList()
     if (code === 0) {
