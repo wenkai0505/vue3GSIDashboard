@@ -68,6 +68,5 @@ export default {
   "repeat_distribution_type": {},
   "level_up_type": {},
   "receive_status": {},
-  "account_flow_type": {},
-  "product": {}
+  "account_flow_type": {}
 };

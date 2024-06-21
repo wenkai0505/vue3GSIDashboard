@@ -1455,10 +1455,6 @@ export default {
     "withdrawal_rejected": "出款取消",
     "promoton_bonus": "優惠活動",
     "rebate": "返水",
-    "commission": "代理",
-    "promotion_verify": "优惠审核"
-  },
-  "product": {
-    "cq9": "CQ9"
+    "commission": "代理"
   }
 };
