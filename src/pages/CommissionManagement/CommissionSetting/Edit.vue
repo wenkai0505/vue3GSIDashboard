@@ -34,13 +34,13 @@
                   v-for="(lang, key) in language.list"
                   :key="key"
                   :name="lang.value"
-                  :label="lang.value"
+                  :label="lang.label"
                   class="q-px-none"
                 >
                   <div class="text-h6">
                     <q-input
-                      v-if="formData && formData.titles && formData.titles[key]"
-                      v-model.trim="formData.titles[key].name"
+                      v-if="formData && formData.titles"
+                      v-model.trim="formData.titles[lang.label]"
                       outlined
                       dense
                       hide-bottom-space
@@ -218,7 +218,7 @@
             <div class="text-h6 text-bold title">{{ $t("edit_form.distribution_threshold") }}</div>
           </q-card-section>
           <q-table
-            v-if="tableData.distribution_threshold"
+            v-if="formatTableData.distributionThresholdList"
             square
             hide-pagination
             :rows-per-page-options="[0]"
@@ -240,7 +240,7 @@
             <div class="text-h6 text-bold title">{{ $t("edit_form.single_settlement_distribution_limit") }}</div>
           </q-card-section>
           <q-table
-            v-if="tableData.dispatch_amount_limit"
+            v-if="formatTableData.dispatchAmountLimitList"
             square
             hide-pagination
             :rows-per-page-options="[0]"
@@ -403,7 +403,7 @@
   const selectedSetCurrency = ref(0)
   const $q = useQuasar()
   const isLoading = ref(false)
-  const auditMultipleStep = 0.01
+  const auditMultipleStep = 0.5
   const generalOptions = {
     min: 0,
     minimumFractionDigits: "2"
@@ -412,7 +412,6 @@
     {
       titles: [],
       period_type: 0,
-      effect_time: "",
       audit_rate: 0,
       dispatch_type: 0,
       days_of_week: 0,
@@ -556,53 +555,63 @@
         // 查無資料則踢回上一頁
         if (!isSuccess.value) {
           goBack()
+        } else {
+          isLoading.value = true
+          // 語系設定
+          const result = siteStore.langList
+          formData.titles = result
+          formData.period_type = tableData.value.period_type
+          formData.dispatch_type = tableData.value.dispatch_type
+          formData.audit_rate = Number(tableData.value.audit_rate)
+          dateTimeSelector.from = genTimeFormat(tableData.value.start_at as any, "yyyy-MM-dd HH:mm:ss") || ""
+          dateTimeSelector.to = genTimeFormat(tableData.value.end_at as any, "yyyy-MM-dd HH:mm:ss") || ""
+          formData.titles = tableData.value.titles
+          formData.level_ids = tableData.value.level_ids.map((e: any) => e)
+          formData.label_ids = tableData.value.label_ids.map((e: any) => e)
+          // 派發门槛（有效投注）
+          formData.distribution_threshold = tableData.value.dispatch_threshold || []
+          // 單次結算派發上限
+          formData.dispatch_amount_limit = tableData.value.dispatch_amount_limit
+          // 佣金比例設定
+          formData.rebate_rate_config = tableData.value.rebate_rate_config
+          initTable()
+          // 結算週期
+          cycleSettings.week = tableData.value.days_of_week ? tableData.value.days_of_week : dropdownData.weeks[0].value
+          cycleSettings.month = dropdownData.months[0].value
+          cycleSettings.season = dropdownData.months[0].value
+          cycleSettings.halfYear = dropdownData.months[0].value
         }
-        isLoading.value = true
-        // 語系設定
-        const result = siteStore.langList
-        formData.titles = result
-        formData.period_type = tableData.value.period_type
-        formData.dispatch_type = tableData.value.dispatch_type
-        formData.audit_rate = Number(tableData.value.audit_rate)
-        formData.effect_time = tableData.value.end_at
-        formData.titles = tableData.value.titles
-        formData.level_ids = tableData.value.level_ids.map((e: any) => e)
-        formData.label_ids = tableData.value.label_ids.map((e: any) => e)
-        // 派發门槛（有效投注）
-        form.distribution_threshold = tableData.value.distribution_threshold
-        // 單次結算派發上限
-        form.dispatch_amount_limit = tableData.value.dispatch_amount_limit
-        // 佣金比例設定
-        form.rebate_rate_config = tableData.value.rebate_rate_config
-        initTable()
-        // 結算週期
-        cycleSettings.week = tableData.value.days_of_week ? tableData.value.days_of_week : dropdownData.weeks[0].value
-        cycleSettings.month = dropdownData.months[0].value
-        cycleSettings.season = dropdownData.months[0].value
-        cycleSettings.halfYear = dropdownData.months[0].value
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
-        // goBack()
+        goBack()
       })
   })
   const initTable = () => {
     // 派發门槛（有效投注）
     formatTableData.distributionThresholdList = formatTableColumn.value.map((column) => {
       const currency_id = column.name
-      const distributionItem = form.distribution_threshold.find((item) => item.currency_id === currency_id)
+      const distributionItem = form[0].distribution_threshold.find((item) => item.currency_id === currency_id)
       const currency_name = column.label
       const threshold = distributionItem ? parseFloat(distributionItem.threshold) : 0
       return {
         currency_id,
-        currency_name: currency_name,
-        threshold: threshold
+        currency_name,
+        threshold
       }
     })
+    // 沒有資料的話給預設
+    if (!form[0].distribution_threshold || form[0].distribution_threshold.length === 0) {
+      formatTableData.distributionThresholdList = formatTableColumn.value.map((column) => ({
+        currency_id: column.name,
+        currency_name: column.label,
+        threshold: 0
+      }))
+    }
     // 單次結算派發上限
     formatTableData.dispatchAmountLimitList = formatTableColumn.value.map((column) => {
       const currency_id = column.name
-      const distributionItem = form.dispatch_amount_limit.find((item) => item.currency_id === currency_id)
+      const distributionItem = form[0].dispatch_amount_limit.find((item) => item.currency_id === currency_id)
       const currency_name = column.label
       const amount = distributionItem ? parseFloat(distributionItem.amount) : 0
       return {
@@ -611,6 +620,14 @@
         amount: amount
       }
     })
+    // 沒有資料的話給預設
+    if (!form[0].dispatch_amount_limit || form[0].dispatch_amount_limit.length === 0) {
+      formatTableData.dispatchAmountLimitList = formatTableColumn.value.map((column) => ({
+        currency_id: column.name,
+        currency_name: column.label,
+        amount: 0
+      }))
+    }
     // 佣金比例設定
     if (formatGameTableColumn.value.length !== 0) {
       formatTableData.rebateRateConfigList = filteredGameType.list.map((item) => {
@@ -621,7 +638,7 @@
           const currency_name = column.label
 
           Object.values(Products).forEach((product, idx) => {
-            const rebateRateConfigItem = form.rebate_rate_config.find(
+            const rebateRateConfigItem = form[0].rebate_rate_config.find(
               (config) =>
                 config.currency_id === currency_id && config.product_id === idx + 1 && config.game_type === item.value
             )
@@ -727,7 +744,9 @@
         })
       })
     })
-    formData.rebate_rate_config = formatResult[0] || []
+    formData.rebate_rate_config = formatResult || []
+    formData.start_at = dateTimeSelector.from
+    formData.end_at = dateTimeSelector.to
     const { msg } = await updateCommssionSetting(formData)
     try {
       $q.notify({
