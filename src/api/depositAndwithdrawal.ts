@@ -9,7 +9,7 @@ export const getDepositList = (params: Request.GetDepositAndWithdrawalList) => {
   const { genTimeFormat } = useCommon()
 
   const payload = {
-    id: params.depositNumber,
+    trans_code: params.depositNumber,
     member_account: params.memberAccount,
     payment_type: params.paymentType,
     payment_gateway_id: params.payer,
@@ -60,7 +60,7 @@ export const getWithdrawsList = (params: Request.GetDepositAndWithdrawalList) =>
   const { genTimeFormat } = useCommon()
 
   const payload = {
-    id: params.depositNumber,
+    trans_code: params.withdrawalNumber,
     member_account: params.memberAccount,
     payment_type: params.paymentType,
     payment_gateway_id: params.payer,
@@ -71,7 +71,7 @@ export const getWithdrawsList = (params: Request.GetDepositAndWithdrawalList) =>
     operator: params.operator,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
-    date_type: 0,
+    date_type: params.dateType ? params.dateType : 1,
     offset: params.offset,
     size: params.size
   }
@@ -79,9 +79,9 @@ export const getWithdrawsList = (params: Request.GetDepositAndWithdrawalList) =>
     payload.is_first = (params.firstDeposit as any) === 1
   }
 
-  if (params.dateType !== undefined && params.dateType !== null) {
-    payload.date_type = params.dateType === 0 ? 1 : 2
-  }
+  // if (params.dateType !== undefined && params.dateType !== null) {
+  //   payload.date_type = params.dateType === 0 ? 1 : 2
+  // }
 
   return get<Response.GetDepositAndWithdrawalList>("/withdraw_entry/list", payload, {
     name: "getWithdrawsList"
