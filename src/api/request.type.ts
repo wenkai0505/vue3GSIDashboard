@@ -391,6 +391,17 @@ export type GetAgentBetReportList = BaseRequest & {
   total_entry_exit: string
 }
 
+export type GetMemberBetReportList = BaseRequest & {
+  currency?: number
+  currency_id: number
+  memberAccount?: string
+  member_account: string
+  start?: string
+  start_date: string
+  end?: string
+  end_date: string
+}
+
 export type GetAdminAccount = BaseRequest & {
   id?: number
   memberAccount?: string
