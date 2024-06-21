@@ -3,10 +3,11 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start q-gutter-xs">
-          <q-btn outline color="main-color" @click="onExport">
+          <!-- Pending API release -->
+          <!-- <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="file_upload" />
-          </q-btn>
+          </q-btn> -->
           <q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>
         </div>
         <q-table
