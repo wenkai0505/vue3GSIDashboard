@@ -28,7 +28,7 @@
           <span class="q-mx-sm">~</span>
           <q-number v-model="form.deposit_max" :options="generalOptions" dense square borderless class="edit-input" />
         </div>
-        <!-- <div class="row items-center col-6 p_select">
+        <div v-if="form.type === FUND_METHOD_TYPE.Enums.MoneyTransfer" class="row items-center col-6 p_select">
           <span>{{ $t("edit_form.withdrawal_limit") }}</span>
           <q-number
             v-model="form.withdraw_min"
@@ -47,7 +47,7 @@
             borderless
             class="edit-input q-ml-md"
           />
-        </div> -->
+        </div>
       </div>
     </q-card-section>
     <q-card-section>
@@ -191,6 +191,7 @@
   import type * as Request from "@/api/request.type"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import CurrencySelect from "@/components/query/selects/currency.vue"
+  import { FUND_METHOD_TYPE } from "@/utils/constants"
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()

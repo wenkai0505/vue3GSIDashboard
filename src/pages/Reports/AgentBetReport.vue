@@ -130,8 +130,8 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      subTotalColumn: "bet_count",
-      totalColumn: "bet_count"
+      subTotalColumn: "player_count",
+      totalColumn: "player_count"
     },
     {
       name: "bet_count",
@@ -140,8 +140,8 @@
       sortable: true,
       align: "center",
       useSubTotalColumn: true,
-      subTotalColumn: "player_count",
-      totalColumn: "player_count"
+      subTotalColumn: "bet_count",
+      totalColumn: "bet_count"
     },
     {
       name: "win_count",

@@ -23,7 +23,7 @@
                   />
                 </div>
               </div>
-              <div v-else-if="config === 'useGameProduct'" class="col-12 col-sm-6 col-md-6 col-lg-2">
+              <div v-else-if="config === 'useGameProduct'" class="col-12 col-sm-6 col-md-6 col-lg-4">
                 <div class="row col-12 q-col-gutter-md">
                   <GameProductType v-model="queryForm.gameProductCode" class="col-12 col-sm-6" />
                   <GameProduct
@@ -282,6 +282,8 @@
     "memberLevel",
     "quotaType",
     "quotaModifyReason",
+    "agentAccount",
+    "adminAgentAccount",
     "currency",
     "accountFlowType",
     "product",
@@ -300,8 +302,6 @@
     "siteOperationType",
     "fundMethod",
     "service",
-    "agentAccount",
-    "adminAgentAccount",
     "paymentType",
     "saveStatus",
     "firstDeposit",
@@ -323,6 +323,8 @@
     useMemberAccount: "memberAccount",
     useIp: "ip",
     useGeneralAgentAccount: "genaralAgentAccount",
+    useAgentAccount: "agentAccount",
+    useAdminAgentAccount: "adminAgentAccount",
     useEnableStatus: "enable",
     useDepositStatus: "depositStatus",
     useWithdrawStatus: "withdrawStatus",
@@ -369,8 +371,6 @@
     usePayerName: "name",
     useFundMethod: "type",
     useService: "service",
-    useAgentAccount: "agentAccount",
-    useAdminAgentAccount: "adminAgentAccount",
     useCommissionName: "commissionName",
     usePaymentType: "paymentType",
     useSaveStatus: "saveStatus",

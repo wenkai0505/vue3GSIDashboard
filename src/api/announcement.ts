@@ -10,8 +10,8 @@ export const getAnnouncementList = async (params: Request.GetAnnouncementList) =
   const payload = {
     type: params.announcementType,
     target: params.displayObjectType,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    start_date: format(parseInt(params.start as any), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    end_date: format(parseInt(params.end as any), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     title: params.keyword,
     enabled: params.enable
   }
