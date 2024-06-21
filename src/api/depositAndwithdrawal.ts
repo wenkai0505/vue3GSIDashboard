@@ -9,7 +9,7 @@ export const getDepositList = (params: Request.GetDepositAndWithdrawalList) => {
   const { genTimeFormat } = useCommon()
 
   const payload = {
-    id: params.depositNumber,
+    trans_code: params.depositNumber,
     member_account: params.memberAccount,
     payment_type: params.paymentType,
     payment_gateway_id: params.payer,
@@ -60,7 +60,7 @@ export const getWithdrawsList = (params: Request.GetDepositAndWithdrawalList) =>
   const { genTimeFormat } = useCommon()
 
   const payload = {
-    id: params.depositNumber,
+    trans_code: params.withdrawalNumber,
     member_account: params.memberAccount,
     payment_type: params.paymentType,
     payment_gateway_id: params.payer,
