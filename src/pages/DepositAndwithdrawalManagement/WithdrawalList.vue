@@ -21,7 +21,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="id" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.id }}</q-btn>
+                <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.trans_code }}</q-btn>
               </q-td>
               <q-td key="member_account" :props="props">
                 {{ props.row.member_account }}
@@ -368,7 +368,6 @@
 
   async function onSubmit(queryForm: GetDepositAndWithdrawalList) {
     catchQueryForm = queryForm
-
     await search(queryForm)
   }
   //標籤 後端尚未提供

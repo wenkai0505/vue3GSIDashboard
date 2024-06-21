@@ -22,7 +22,7 @@
             <q-tr>
               <q-td key="id" :props="props">
                 <!-- <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.id }}</q-btn> -->
-                {{ props.row.id }}
+                {{ props.row.trans_code }}
               </q-td>
               <!-- <q-td key="member_account" :props="props" @click="onOpenDetail(props.row)"> -->
               <q-td key="member_account" :props="props">
@@ -373,6 +373,7 @@
 
   async function onSubmit(queryForm: GetDepositAndWithdrawalList) {
     catchQueryForm = queryForm
+    console.log(queryForm)
     await search(queryForm)
   }
 
