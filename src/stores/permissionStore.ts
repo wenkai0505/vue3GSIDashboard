@@ -4,49 +4,6 @@ import { getAccountAdminDetail, getAdminAccountPermission, getAdminAccountPermis
 import { useRoute, useRouter } from "vue-router"
 import { routes } from "../router/routes"
 
-export const usePermissionStore = defineStore({
-  id: "permission",
-  state: () => ({
-    permissionList: {}
-  }),
-  actions: {
-    async fetchPermissionList() {
-      const data = await getInitialPermission()
-      if (data) {
-        this.permissionList = data
-      } else {
-        this.permissionList = {}
-      }
-    }
-  },
-  getters: {
-    permission: (state): any => {
-      return state.permissionList
-    },
-    //檢查匯出跟編輯
-    checkPermission: (state) => (routeObj: string[], permissionTypes: string[]) => {
-      const result: { [key: string]: boolean } = {}
-      for (let type of permissionTypes) {
-        result[type] = false
-      }
-      for (let category in state.permissionList) {
-        const entries = state.permissionList[category]
-        if (Array.isArray(entries)) {
-          for (let entry of entries) {
-            if (routeObj.includes(entry.label)) {
-              for (let type of permissionTypes) {
-                if (entry[type] === true) {
-                  result[type] = true
-                }
-              }
-            }
-          }
-        }
-      }
-      return result
-    }
-  }
-})
 interface SubPermission {
   id: number
   name: string
@@ -67,6 +24,7 @@ interface Permission {
 
 type PermissionActions = {
   label: string
+  id: number
   edit: boolean
   view: boolean
   export: boolean
@@ -75,6 +33,35 @@ type PermissionActions = {
 type PermissionList = {
   [key: string]: PermissionActions[]
 }
+
+export const usePermissionStore = defineStore({
+  id: "permission",
+  state: (): { permissionList: PermissionList } => ({
+    permissionList: {}
+  }),
+  actions: {
+    async fetchPermissionList() {
+      const data = await getInitialPermission()
+      if (data) {
+        this.permissionList = data
+      } else {
+        this.permissionList = {}
+      }
+    },
+    async ensurePermissionList() {
+      if (Object.keys(this.permissionList).length === 0) {
+        await this.fetchPermissionList()
+      }
+      return this.permissionList
+    }
+  },
+  getters: {
+    permission: (state): any => {
+      return state.permissionList
+    }
+  }
+})
+
 async function getInitialPermission() {
   try {
     if (sessionStorage.getItem("userID")) {

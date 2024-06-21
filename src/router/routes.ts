@@ -108,7 +108,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "權限設定", i18nKey: "menu.permission_setting", link: "/" }],
               icon: "article",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              menuShow: ["admin", "agent", "generalAgent", "amusevip"],
               permission: [
                 PERMISSION.Enums.S_F_PERMISSION_SETTING,
                 PERMISSION.Enums.M_F_PERMISSION_SETTING,

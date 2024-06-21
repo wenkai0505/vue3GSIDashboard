@@ -89,11 +89,13 @@
               v-for="(item, index) in dialogData.view.permissionList"
               :key="item.id"
             >
-              <div class="custom-box-label">{{ $t("account_management." + item.name) }}</div>
+              <div class="custom-box-label">
+                {{ $t(PERMISSION.I18nKeys[item.id as PERMISSION.Enums] || "common.unknow") }}
+              </div>
 
               <div class="flex-column">
-                <div class="custom-box" v-for="(menu, menuIndex) in item.sub_permission" :key="menu.name">
-                  {{ $t("account_management." + menu.name) }}
+                <div class="custom-box" v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id">
+                  {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
                   <div class="custom-edit">
                     <template v-if="menu.actions.edit !== undefined">
                       <span class="btn_green" v-if="menu.actions.edit">{{ $t("common.editable") }}</span
@@ -141,6 +143,7 @@
   import PermissionDialog from "components/dialogs/PermissionDialog.vue"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { PERMISSION } from "@/utils/constants"
 
   const { t } = useI18n()
   const $q = useQuasar()
