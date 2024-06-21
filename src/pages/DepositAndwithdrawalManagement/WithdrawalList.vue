@@ -708,7 +708,7 @@
     dialogMemberData[0].id = memberData.id
     dialogMemberData[0].account = memberData.account
     //dialogMemberData[0].member_level = memberData.member_level
-    dialogMemberData[0].enable = memberData.enable
+    dialogMemberData[0].enable = memberData.enabled == true ? 1 : 0
 
     memberTagIds = memberData.labels ? (memberData.labels as number[]) : []
 
