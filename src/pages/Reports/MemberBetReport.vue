@@ -14,7 +14,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="member_account" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
-                {{ props.row.product_title }}
+                {{ props.row.member_account }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency || $t("common.unknow") }}
@@ -176,8 +176,9 @@
   ])
 
   function onAction(row: Response.MemberBetReportItem) {
-    const { start, end, currency } = route.query
+    const { start, end } = route.query
     const memberAccount = row.member_account
+    const currency = row.currency_id
     router.push({
       name: "BetRecord",
       query: {
