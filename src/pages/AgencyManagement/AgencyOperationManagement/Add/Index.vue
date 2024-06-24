@@ -67,6 +67,13 @@
         timeout: 300
       })
       nextPrevStep(true)
+    } else if (res.code === 201001) {
+      $q.notify({
+        type: "negative",
+        message: t("message.agent_id_exists"),
+        position: "top",
+        timeout: 300
+      })
     } else {
       $q.notify({
         type: "negative",

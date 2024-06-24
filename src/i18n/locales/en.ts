@@ -895,7 +895,8 @@ export default {
     "unbind_success": "Unbind success",
     "distributed_success": "Distributed successfully",
     "distributed_failed": "Distribution failed",
-    "download_successful": "download successful"
+    "download_successful": "download successful",
+    "agent_id_exists": "Agent ID Exists"
   },
   "member_level": {
     "modify_by_single": "Single change",

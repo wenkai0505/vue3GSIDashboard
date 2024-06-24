@@ -897,7 +897,8 @@ export default {
     "unbind_success": "解綁成功",
     "distributed_success": "派发成功",
     "distributed_failed": "派发失败",
-    "download_successful": "下载成功"
+    "download_successful": "下载成功",
+    "agent_id_exists": "代理ID已存在"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -1432,5 +1433,29 @@ export default {
     "total_betting": "总投注",
     "total_winloss": "盈亏",
     "total_trend": "走势"
+  },
+  "repeat_distribution_type": {
+    "repeat": "重复",
+    "not_repeating": "不重复"
+  },
+  "level_up_type": {
+    "achieved_in_all_currencies": "全币别达成",
+    "single_currency_achieved": "单一币别达成"
+  },
+  "receive_status": {
+    "received": "已领取",
+    "unaccalimed": "未领取",
+    "cancel": "取消"
+  },
+  "account_flow_type": {
+    "deposit": "存款",
+    "withdrawal": "出款",
+    "adjusment_deposit": "人工入款",
+    "adjusment_withdrawal": "人工出款",
+    "api_transfer": "投注/派彩",
+    "withdrawal_rejected": "出款取消",
+    "promoton_bonus": "優惠活動",
+    "rebate": "返水",
+    "commission": "代理"
   }
 };
