@@ -2,7 +2,7 @@
   <q-card-section class="q-pb-xs">
     <SelectAllOptionGroup
       openSelectIcon
-      :parentValue="form.gameTag"
+      :parentValue="localForm.product_code"
       :group-options="productTag"
       @update:parentValue="handleproductTag"
       :itemButtonStyle="itemButtonStyle"
@@ -13,12 +13,9 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, ref, onMounted, reactive, defineEmits } from "vue"
+  import { ref, onMounted, reactive, defineEmits, watch } from "vue"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
-  import { useQueryStore } from "@/stores/queryStore"
   import { getProductDropdown } from "@/api/product"
-
-  const queryStore = useQueryStore()
 
   const props = defineProps({
     itemButtonStyle: {
@@ -35,10 +32,12 @@
       type: Boolean,
       required: false,
       default: false
+    },
+    modelValue: {
+      type: Object,
+      required: true,
+      default: {}
     }
-  })
-  const form = ref({
-    gameTag: [] as number[]
   })
 
   interface GameTag {
@@ -54,14 +53,6 @@
   }
   const productTag = reactive<GameTag[]>([])
   onMounted(async () => {
-    /*data.forEach((item) => {
-      productTag.push({
-        label: item.label,
-        value: item.value,
-        iconLink: new URL(`./../../../../assets/svg/game_${item.label}.svg`, import.meta.url)
-      })
-    })
-*/
     const { data }: { data: productItem[] } = await getProductDropdown()
 
     const fliterProducts = Array.from(new Set(data.map((p) => p.product_code))).map((code) => {
@@ -79,12 +70,20 @@
       productTag.length = 0
     }
   })
-  const emit = defineEmits(["update:parentTagValue"])
 
   const handleproductTag = (value: number[]) => {
-    form.value.gameTag = value
-    emit("update:parentTagValue", value)
+    localForm.value.product_code = value
   }
+
+  const emit = defineEmits(["update:modelValue"])
+  const localForm = ref({ ...props.modelValue })
+  watch(
+    localForm,
+    (newVal) => {
+      emit("update:modelValue", newVal)
+    },
+    { deep: true }
+  )
 </script>
 
 <style lang="scss" scoped></style>

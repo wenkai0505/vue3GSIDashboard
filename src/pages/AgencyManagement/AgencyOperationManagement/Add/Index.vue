@@ -4,13 +4,13 @@
     <q-card-section class="add-container">
       <StepperComp :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
         <template #step1>
-          <Step1Comp @step1-submit="step1Submit" />
+          <Step1Comp v-model="form" @onCancel="onCancel" />
         </template>
         <template #step2>
-          <Step2Comp @step2-submit="step2Submit" />
+          <Step2Comp v-model="form" @onCancel="onCancel" />
         </template>
         <template #step3>
-          <Step3Comp @step3-submit="step3Submit" />
+          <Step3Comp v-model="form" @onCancel="onCancel" @step3-submit="step3Submit" />
         </template>
         <template #step4>
           <DoneComp :success-func="SuccessFunc" />
@@ -38,21 +38,27 @@
   const router = useRouter()
   const $q = useQuasar()
   const { t } = useI18n()
-  const formData = ref({})
+  const form = ref({
+    agent_code: "",
+    display_name: "",
+    password: "",
+    confirm_password: "",
+    title: "",
+    contact: "",
+    mobile: "",
+    email: "",
+    remark: "",
+    enabled: true,
+    is_ban: false,
+    unbind_2fa: false,
+    currency_ids: [],
+    currency: {},
+    product_code: []
+  })
   const { nextPrevStep } = useStepper()
-  // 接收從 Step1Comp 提交的表單數據，並將其存儲到父組件的 formData 中
-  const step1Submit = (data: any) => {
-    formData.value = data
-  }
-
-  const step2Submit = (data: any) => {
-    formData.value = { ...formData.value, ...data }
-  }
 
   const step3Submit = async (data: any) => {
-    formData.value = { ...formData.value, ...data }
-
-    const res = await AddAgencyManagement(formData.value)
+    const res = await AddAgencyManagement(form.value)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -61,6 +67,13 @@
         timeout: 300
       })
       nextPrevStep(true)
+    } else if (res.code === 201001) {
+      $q.notify({
+        type: "negative",
+        message: t("message.agent_id_exists"),
+        position: "top",
+        timeout: 300
+      })
     } else {
       $q.notify({
         type: "negative",
@@ -104,6 +117,12 @@
   })
 
   function SuccessFunc() {
+    router.push({
+      name: "AgencyOperationManagementList"
+    })
+  }
+
+  const onCancel = () => {
     router.push({
       name: "AgencyOperationManagementList"
     })

@@ -1,9 +1,12 @@
 <template>
   <q-card class="no-shadow bg-transparent add_card">
     <!-- 調整樣式成button checkbox -->
-    <CurrencyTags itemButtonStyle hideSelectAll showSelecAllNextToTitle @currency-value="currencyValue" />
+    <CurrencyTags itemButtonStyle hideSelectAll showSelecAllNextToTitle v-model="localForm" />
     <q-card-section align="center" class="q-mt-xl">
-      <q-btn color="main-color q-px-xl" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
+      <q-btn color="main-color q-px-xl" outline @click="onCancel">{{ $t("btn.cancel") }}</q-btn>
+      <q-btn class="q-ml-md q-px-xl" color="main-color q-px-xl" outline @click="nextPrevStep(false)">{{
+        $t("btn.prev_step")
+      }}</q-btn>
       <q-btn class="q-ml-md q-px-xl" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
     </q-card-section>
   </q-card>
@@ -12,17 +15,26 @@
 <script lang="ts" setup>
   import { useStepper } from "@/hook/useStepper"
   import CurrencyTags from "@/pages/AgencyManagement/AgencyOperationManagement/component/CurrencyTags.vue"
-  import { reactive, defineEmits } from "vue"
+  import { defineEmits, ref, watch } from "vue"
 
   const { nextPrevStep } = useStepper()
-  const emits = defineEmits(["step2Submit"])
-  const form = reactive({ currency_ids: [] })
-  const currencyValue = (data: any) => {
-    let obj = Object.values(data) as never[]
-    form.currency_ids = obj
-  }
   function onSubmit() {
-    emits("step2Submit", form)
     nextPrevStep(true)
   }
+
+  const props = defineProps<{ modelValue: any }>()
+  const emit = defineEmits(["update:modelValue", "onCancel"])
+
+  const onCancel = () => {
+    emit("onCancel")
+  }
+
+  const localForm = ref({ ...props.modelValue })
+  watch(
+    localForm,
+    (newVal) => {
+      emit("update:modelValue", newVal)
+    },
+    { deep: true }
+  )
 </script>
