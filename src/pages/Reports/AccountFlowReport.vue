@@ -240,7 +240,7 @@
         router.push({
           name: "MemberListEdit",
           params: {
-            id: row.id
+            id: row.member_id
           }
         })
         break

@@ -1078,6 +1078,7 @@ export type GetBetRecordList = betRecordItem[]
 
 export type accountFlowItem = {
   id: number
+  member_id: number
   member_account: string
   member_name: {
     label: string
