@@ -57,7 +57,7 @@
             outlined
             square
             standout="bg-white text-black"
-            :placeholder="$t('common.please_enter_password')"
+            :placeholder="$t('common.please_enter_agent_name')"
           />
         </div>
 
