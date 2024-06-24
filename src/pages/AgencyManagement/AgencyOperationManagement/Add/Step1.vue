@@ -5,7 +5,7 @@
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.agent_ID") }}</div>
           <q-input
-            v-model="form.agent_code"
+            v-model="localForm.agent_code"
             outlined
             square
             standout="bg-white text-black"
@@ -16,7 +16,7 @@
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.agent_account") }}</div>
           <q-input
-            v-model="form.display_name"
+            v-model="localForm.display_name"
             outlined
             square
             standout="bg-white text-black"
@@ -28,7 +28,7 @@
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.password") }}</div>
           <q-input
-            v-model="form.password"
+            v-model="localForm.password"
             outlined
             square
             standout="bg-white text-black"
@@ -39,7 +39,7 @@
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.confirm_password") }}</div>
           <q-input
-            v-model="form.confirm_password"
+            v-model="localForm.confirm_password"
             outlined
             square
             standout="bg-white text-black"
@@ -53,7 +53,7 @@
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.agent_name") }}</div>
           <q-input
-            v-model="form.title"
+            v-model="localForm.title"
             outlined
             square
             standout="bg-white text-black"
@@ -64,7 +64,7 @@
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("common.contact_person") }}</div>
           <q-input
-            v-model="form.contact"
+            v-model="localForm.contact"
             outlined
             square
             standout="bg-white text-black"
@@ -77,7 +77,7 @@
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.phone_number") }}</div>
           <q-input
-            v-model="form.mobile"
+            v-model="localForm.mobile"
             outlined
             square
             standout="bg-white text-black"
@@ -88,7 +88,7 @@
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("table_header.email") }}</div>
           <q-input
-            v-model="form.email"
+            v-model="localForm.email"
             outlined
             square
             standout="bg-white text-black"
@@ -101,7 +101,7 @@
         <div class="col-8">
           <div class="q-pb-xs">{{ $t("table_header.remark") }}</div>
           <q-input
-            v-model="form.remark"
+            v-model="localForm.remark"
             outlined
             square
             standout="bg-white text-black"
@@ -116,13 +116,13 @@
           <q-card class="q-mt-md bg-transparent">
             <q-card-actions align="left">
               <q-toggle
-                v-model="form.enabled"
-                :color="form.enabled ? 'positive' : 'negative'"
+                v-model="localForm.enabled"
+                :color="localForm.enabled ? 'positive' : 'negative'"
                 :false-value="false"
                 :true-value="true"
                 keep-color
                 stack-label
-                :label="form.enabled ? $t('common.enable') : $t('common.disable')"
+                :label="localForm.enabled ? $t('common.enable') : $t('common.disable')"
               />
             </q-card-actions>
           </q-card>
@@ -130,7 +130,7 @@
         <div class="col-3">
           <div class="text-left q-pl-sm q-pb-sm">{{ $t("query_params.account_status") }}</div>
           <q-btn-toggle
-            v-model="form.is_ban"
+            v-model="localForm.is_ban"
             toggle-color="main-color"
             :options="[
               { label: $t('common.un_frozen'), value: false },
@@ -141,7 +141,7 @@
         <!--<div class="col-3">
           <div class="text-left q-pl-sm q-pb-sm">{{ $t("table_header.second_verification") }}</div>
           <q-btn-toggle
-            v-model="form.unbind_2fa"
+            v-model="localForm.unbind_2fa"
             toggle-color="main-color"
             :options="[
               { label: $t('common.binding'), value: true },
@@ -159,30 +159,13 @@
 
 <script lang="ts" setup>
   import { useStepper } from "@/hook/useStepper"
-  import { reactive, defineEmits } from "vue"
-  import type { AgencyManagementAddInfoItem } from "@/api/response.type"
+  import { defineEmits, defineProps, ref, watch } from "vue"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
 
   const { nextPrevStep } = useStepper()
-  const emits = defineEmits(["step1Submit"])
   const $q = useQuasar()
   const { t } = useI18n()
-
-  const form = reactive({
-    agent_code: "",
-    display_name: "",
-    password: "",
-    confirm_password: "",
-    title: "",
-    contact: "",
-    mobile: "",
-    email: "",
-    remark: "",
-    enabled: true,
-    is_ban: false,
-    unbind_2fa: false
-  })
 
   function errorMsg(msg: string) {
     $q.notify({
@@ -196,36 +179,46 @@
   const rule = /^[a-zA-Z0-9]{4,}$/
   function onSubmit() {
     // 檢查欄位規則，不符合則return掉
-    if (form.agent_code === "") {
+    if (localForm.value.agent_code === "") {
       errorMsg("common.please_enter_agent_id")
       return
-    } else if (!agent_code_rule.test(form.agent_code)) {
+    } else if (!agent_code_rule.test(localForm.value.agent_code)) {
       errorMsg("error_msg.the_agent_id_limited_to_4")
       return
-    } else if (form.display_name === "") {
+    } else if (localForm.value.display_name === "") {
       errorMsg("common.please_enter_account")
       return
-    } else if (!rule.test(form.display_name)) {
+    } else if (!rule.test(localForm.value.display_name)) {
       errorMsg("error_msg.enter_agent_account_error")
       return
-    } else if (form.password === "") {
+    } else if (localForm.value.password === "") {
       errorMsg("common.please_enter_password")
       return
-    } else if (!rule.test(form.password)) {
+    } else if (!rule.test(localForm.value.password)) {
       errorMsg("error_msg.enter_agent_password_error")
       return
-    } else if (form.confirm_password === "") {
+    } else if (localForm.value.confirm_password === "") {
       errorMsg("common.please_confirm_your_password")
       return
-    } else if (form.confirm_password !== form.password) {
+    } else if (localForm.value.confirm_password !== localForm.value.password) {
       errorMsg("common.confirm_password_error")
       return
-    } else if (form.title === "") {
+    } else if (localForm.value.title === "") {
       errorMsg("common.please_enter_agent_name")
       return
     }
 
-    emits("step1Submit", form)
     nextPrevStep(true)
   }
+
+  const props = defineProps<{ modelValue: any }>()
+  const emit = defineEmits(["update:modelValue"])
+  const localForm = ref({ ...props.modelValue })
+  watch(
+    localForm,
+    (newVal) => {
+      emit("update:modelValue", newVal)
+    },
+    { deep: true }
+  )
 </script>
