@@ -71,8 +71,8 @@ export const getUserActionLog = (params: Request.GetUserActionLog) => {
     account: params.memberAccount,
     username: params.name,
     page_id: params.pageLog,
-    start_date: format(Number(params.start), "yyyy-MM-dd"),
-    end_date: format(Number(params.end), "yyyy-MM-dd"),
+    start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     keyword: params.keyword,
     offset: params.offset,
     size: params.size

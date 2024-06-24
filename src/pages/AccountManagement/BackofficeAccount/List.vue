@@ -64,8 +64,8 @@
                   color="green"
                   :false-value="false"
                   :true-value="true"
-                  :disable="true"
                   keep-color
+                  @click="updateStatus(props.row)"
                 />
                 <span v-else>--</span>
               </q-td>
@@ -180,7 +180,8 @@
     getAdminAccount,
     deleteAdminAccount,
     getAdminAccountPermission,
-    getAdminAccountPermissionDetail
+    getAdminAccountPermissionDetail,
+    updateAccountAdminDetail
   } from "@/api/adminAccount"
   import type { adminAccountPermissionItem } from "@/api/response.type"
   import type { GetAdminAccount, GetAdminAccountPermissionDetail } from "@/api/request.type"
@@ -421,6 +422,23 @@
         message: res.msg,
         position: "top",
         timeout: 1000
+      })
+    }
+  }
+
+  const updateStatus = async (row: GetAdminAccount) => {
+    let sendData = {
+      id: row.id,
+      enabled: row.enabled
+    }
+
+    const res = await updateAccountAdminDetail(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
       })
     }
   }
