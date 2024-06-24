@@ -316,6 +316,8 @@
     return gameNameFormat ? gameNameFormat.label : ""
   }
   onMounted(async () => {
+    await store.getProductDropdownList()
+    await store.getGameDropdownList()
     const { code, data } = await getPromotionList()
     if (code === 0) {
       promotionList.value = [...data.list]

@@ -89,7 +89,6 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
-      useDatePicker: true,
       useExport: true
     }
     // 區分環境
@@ -99,6 +98,7 @@
     if (isAdminMode) {
       baseConfig.useAdminAgentAccount = true
     }
+    baseConfig.useDatePicker = true
     return baseConfig
   })
 
