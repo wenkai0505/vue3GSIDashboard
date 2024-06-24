@@ -81,8 +81,6 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
-      useCurrency: true,
-      useDatePicker: true,
       useExport: !isAdminMode ? true : false
     }
     // 區分環境
@@ -92,6 +90,8 @@
     if (isAdminMode) {
       baseConfig.useAdminAgentAccount = true
     }
+    baseConfig.useCurrency = true
+    baseConfig.useDatePicker = true
     return baseConfig
   })
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getCashReportList)
@@ -119,7 +119,7 @@
     },
     {
       name: "deposit",
-      label: t("table_header.deposit_amount"),
+      label: t("table_header.total_deposit"),
       field: "deposit",
       sortable: true,
       align: "center",

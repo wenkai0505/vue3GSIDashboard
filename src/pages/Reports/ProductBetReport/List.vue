@@ -89,9 +89,6 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
-      useCurrency: true,
-      useGameProduct: true,
-      useDatePicker: true,
       useExport: true
     }
     // 區分環境
@@ -101,6 +98,9 @@
     if (isAdminMode) {
       baseConfig.useAdminAgentAccount = true
     }
+    baseConfig.useCurrency = true
+    baseConfig.useGameProduct = true
+    baseConfig.useDatePicker = true
     return baseConfig
   })
 
