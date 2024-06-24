@@ -1079,18 +1079,15 @@ export type GetBetRecordList = betRecordItem[]
 export type accountFlowItem = {
   id: number
   member_account: string
-  account_flow_type: string
-  account_flow_time: string
-  account_flow_number: string
   member_name: {
     label: string
     key_number: number
   }
-  account_flow_before_amount: string
-  account_flow_after_amount: string
   amount: string
-  ip: string
   currency: string
+  wager_code: number
+  trans_code: number
+  wallet_trans_type_id: number
 }
 
 export type GetAccountFlowList = accountFlowItem[]

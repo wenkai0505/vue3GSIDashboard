@@ -57,7 +57,7 @@
                   </div>
                   <div v-if="transCodeTypes.includes(props.row.wallet_trans_type_id)">
                     [
-                    <span @click="onAction('member_name', props.row)" class="text-blue cursor-pointer">{{
+                    <span class="text-blue cursor-pointer" @click="onAction('member_trans_type', props.row)">{{
                       props.row.trans_code
                     }}</span>
                     ]
@@ -111,7 +111,7 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useQueryStore } from "@/stores/queryStore"
   import { useLanguageStore } from "@/stores/languageStore"
-  import { ACCOUNT_FLOW_TYPE } from "@/utils/constants"
+  import { ACCOUNT_FLOW_TYPE, QUOTA_TYPE } from "@/utils/constants"
 
   const { t } = useI18n()
   const store = useQueryStore()
@@ -232,7 +232,7 @@
         router.push({
           name: "BetRecord",
           query: {
-            orderNumber: row.member_name
+            orderNumber: row.wager_code
           }
         })
         break
@@ -244,6 +244,46 @@
           }
         })
         break
+      case "member_trans_type":
+        console.log(row, "row")
+        if (row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.DEPOSIT) {
+          router.push({
+            name: "DepositAndwithdrawalManagementDepositList",
+            query: {
+              depositNumber: row.trans_code
+            }
+          })
+          break
+        }
+        if (row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL) {
+          router.push({
+            name: "DepositAndwithdrawalManagementList",
+            query: {
+              withdrawalNumber: row.trans_code
+            }
+          })
+          break
+        }
+        if (row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_DEPOSIT) {
+          router.push({
+            name: "MemberQuota",
+            query: {
+              orderNumber: row.trans_code,
+              quotaType: QUOTA_TYPE.Enums.ManualDeposit
+            }
+          })
+          break
+        }
+        if (row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_WITHDRAWAL) {
+          router.push({
+            name: "MemberQuota",
+            query: {
+              orderNumber: row.trans_code,
+              quotaType: QUOTA_TYPE.Enums.ManualWithdraw
+            }
+          })
+          break
+        }
     }
   }
 
