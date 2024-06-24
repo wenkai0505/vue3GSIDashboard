@@ -4,13 +4,13 @@
     <q-card-section class="add-container">
       <StepperComp :step-labels-i18n-key="stepLabelsI18nKey" :step-tips-i18n-key="stepTipsI18nKey">
         <template #step1>
-          <Step1Comp v-model="form" />
+          <Step1Comp v-model="form" @onCancel="onCancel" />
         </template>
         <template #step2>
-          <Step2Comp v-model="form" />
+          <Step2Comp v-model="form" @onCancel="onCancel" />
         </template>
         <template #step3>
-          <Step3Comp v-model="form" @step3-submit="step3Submit" />
+          <Step3Comp v-model="form" @onCancel="onCancel" @step3-submit="step3Submit" />
         </template>
         <template #step4>
           <DoneComp :success-func="SuccessFunc" />
@@ -117,6 +117,12 @@
   })
 
   function SuccessFunc() {
+    router.push({
+      name: "AgencyOperationManagementList"
+    })
+  }
+
+  const onCancel = () => {
     router.push({
       name: "AgencyOperationManagementList"
     })

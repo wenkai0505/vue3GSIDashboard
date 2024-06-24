@@ -152,7 +152,8 @@
       </div>
     </q-card-section>
     <q-card-section align="center" class="q-mt-xl">
-      <q-btn color="main-color q-px-xl" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
+      <q-btn color="main-color q-px-xl" outline @click="onCancel">{{ $t("btn.cancel") }}</q-btn>
+      <q-btn class="q-ml-md q-px-xl" color="main-color q-px-xl" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
     </q-card-section>
   </q-card>
 </template>
@@ -212,7 +213,12 @@
   }
 
   const props = defineProps<{ modelValue: any }>()
-  const emit = defineEmits(["update:modelValue"])
+  const emit = defineEmits(["update:modelValue", "onCancel"])
+
+  const onCancel = () => {
+    emit("onCancel")
+  }
+
   const localForm = ref({ ...props.modelValue })
   watch(
     localForm,
