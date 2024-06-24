@@ -1707,7 +1707,8 @@ export const routes: RouteRecordRaw[] = [
                 { name: "會員投注報表", i18nKey: "menu.member_bet_report", link: "/Report/MemberBetReport" }
               ],
               icon: "credit_card",
-              menuShow: ["agent", "anibetAgent", "amusevip"]
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_MEMBER_BET_REPORT]
             }
           }
           /*{

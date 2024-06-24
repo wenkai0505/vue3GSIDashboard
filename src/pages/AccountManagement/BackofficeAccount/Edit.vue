@@ -194,7 +194,9 @@
               </div>
               <div class="flex-column">
                 <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box">
-                  {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
+                  <div class="custom-box-label2">
+                    {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
+                  </div>
                   <div class="custom-edit">
                     <!--<span class="btn_green q-mr-md" v-if="menu.actions.edit !== undefined">{{
                       $t("common.edit")
@@ -547,5 +549,13 @@
     border: 1px solid #c2c2ca;
     border-radius: 6px;
     padding-right: 20px;
+  }
+  ::v-deep(.q-checkbox__inner) {
+    font-size: 36px;
+  }
+  .custom-edit {
+    width: 60%;
+    display: flex;
+    justify-content: end;
   }
 </style>

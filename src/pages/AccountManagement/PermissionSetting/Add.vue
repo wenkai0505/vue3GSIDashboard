@@ -39,21 +39,21 @@ perrmissiosetting
                 <div class="custom-edit">
                   <q-checkbox
                     v-model="item.editAll"
-                    :label="$t('btn.select_all')"
+                    :label="$t('common.edit')"
                     color="main-color"
                     @click="AllToggle(item.id, 'edit')"
                     v-if="showAllCheckbox(item.sub_permission, 'edit')"
                   />
                   <q-checkbox
                     v-model="item.viewAll"
-                    :label="$t('btn.select_all')"
+                    :label="$t('common.check')"
                     color="main-color"
                     @click="AllToggle(item.id, 'view')"
                     v-if="showAllCheckbox(item.sub_permission, 'view')"
                   />
                   <q-checkbox
                     v-model="item.exportAll"
-                    :label="$t('btn.select_all')"
+                    :label="$t('common.export')"
                     color="main-color"
                     @click="AllToggle(item.id, 'export')"
                     v-if="showAllCheckbox(item.sub_permission, 'export')"
@@ -63,7 +63,9 @@ perrmissiosetting
             </div>
             <div class="flex-column">
               <div v-for="(menu, menuIndex) in item.sub_permission" :key="menu.id" class="custom-box">
-                {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
+                <div>
+                  {{ $t(PERMISSION.I18nKeys[menu.id as PERMISSION.Enums] || "common.unknow") }}
+                </div>
                 <div class="custom-edit">
                   <q-checkbox
                     v-if="menu.actions.edit !== undefined"
@@ -382,5 +384,13 @@ perrmissiosetting
   }
   .visible {
     visibility: hidden !important;
+  }
+  ::v-deep(.q-checkbox__inner) {
+    font-size: 36px;
+  }
+  .custom-edit {
+    width: 60%;
+    display: flex;
+    justify-content: end;
   }
 </style>
