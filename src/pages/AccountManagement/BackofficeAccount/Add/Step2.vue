@@ -258,4 +258,12 @@
   ::v-deep(.q-checkbox.disabled) {
     opacity: 1 !important;
   }
+  ::v-deep(.q-checkbox__inner) {
+    font-size: 36px;
+  }
+  .custom-edit {
+    width: 60%;
+    display: flex;
+    justify-content: end;
+  }
 </style>
