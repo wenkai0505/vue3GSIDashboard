@@ -140,7 +140,7 @@
     },
     {
       name: "enabled",
-      label: t("table_header.status"),
+      label: t("table_header.enable_or_disable"),
       field: "enabled",
       sortable: false,
       align: "center"

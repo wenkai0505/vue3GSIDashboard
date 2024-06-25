@@ -65,9 +65,9 @@
               </q-td>
 
               <!-- 稽核 -->
-              <!--<q-td key="check_amount" :props="props">
-                {{ moneyFormat(props.row.check_amount) }}
-              </q-td>-->
+              <q-td key="audit_amount" :props="props">
+                {{ moneyFormat(props.row.audit_amount) }}
+              </q-td>
 
               <!-- 操作人 -->
               <q-td key="updated_by" :props="props">
@@ -356,7 +356,7 @@
         </div>
 
         <!--活動-->
-       <div class="col-12" v-if="dialogData.add.type === 'deposit' && siteStore.isCash">
+        <div class="col-12" v-if="dialogData.add.type === 'deposit' && siteStore.isCash">
           <q-select
             v-model="dialogData.add.promotion_id"
             :options="dropdownData.promotions"
@@ -529,7 +529,7 @@
     },
     {
       name: "action_type",
-      label: t("table_header.modify_type"),
+      label: t("table_header.quota_type"),
       field: "action_type",
       sortable: false,
       align: "center"
@@ -555,13 +555,13 @@
       sortable: false,
       align: "right"
     },
-    /* {
-        name: "check_amount",
-        label: t("table_header.check_amount"),
-        field: "check_amount",
-        sortable: false,
-        align: "center"
-      },*/
+    {
+      name: "audit_amount",
+      label: t("table_header.audit"),
+      field: "audit_amount",
+      sortable: false,
+      align: "center"
+    },
     {
       name: "updated_by",
       label: t("table_header.operator"),

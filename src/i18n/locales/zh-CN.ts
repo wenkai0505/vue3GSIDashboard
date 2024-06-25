@@ -883,7 +883,8 @@ export default {
     "level_after_change": "异动后等级",
     "post_change_level": "异动后层级",
     "level_before_change": "异动前等级",
-    "Hierarchy_before_change": "异动前层级"
+    "Hierarchy_before_change": "异动前层级",
+    "quota_type": "调整类型"
   },
   "message": {
     "success": "成功",

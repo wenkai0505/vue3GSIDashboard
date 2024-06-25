@@ -881,7 +881,8 @@ export default {
     "level_after_change": "Level after change",
     "post_change_level": "Hierarchy after change",
     "level_before_change": "Level before change",
-    "Hierarchy_before_change": "Hierarchy before change"
+    "Hierarchy_before_change": "Hierarchy before change",
+    "quota_type": "Type"
   },
   "message": {
     "success": "Success",
