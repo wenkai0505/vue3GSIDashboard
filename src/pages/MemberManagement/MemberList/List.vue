@@ -90,7 +90,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed, onMounted } from "vue"
+  import { reactive, computed, onMounted, watch } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
   import { useRouter } from "vue-router"
@@ -104,6 +104,7 @@
   import type { GetMemberList } from "@/api/request.type"
   import type { MemberItem } from "@/api/response.type"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useLanguageStore } from "@/stores/languageStore"
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
@@ -117,6 +118,7 @@
     useMemberTag: true
   })
 
+  const languageStore = useLanguageStore()
   const { search, tableData, totalSize } = useSearch(getMemberList)
   const { genTimeFormat } = useCommon()
 
@@ -218,4 +220,12 @@
     }
     return ""
   }
+
+  watch(
+    () => languageStore.currentLanguageOption.backendKey,
+    (val) => {
+      queryStore.getMemberLevel()
+    },
+    { immediate: false }
+  )
 </script>

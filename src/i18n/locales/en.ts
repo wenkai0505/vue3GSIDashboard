@@ -369,7 +369,9 @@ export default {
     "product_entrance_picture_settings": "Product Entrance Picture Settings",
     "popular_games_sort": "Popular Games Sort",
     "home_page_popular_slots_sorting": "Home Page Popular SLOTS Sorting",
-    "gift_details": "Gift Details"
+    "gift_details": "Gift Details",
+    "login_page": "Login Page",
+    "dashBoard": "DashBoard"
   },
   "btn": {
     "query": "params",
@@ -1068,7 +1070,8 @@ export default {
     "pictures_not_uploaded": "There are pictures not uploaded",
     "please_enter_date": "Please enter date",
     "lower_than_the_previous_level": "The threshold amount cannot be lower than the previous level",
-    "query_time_cannot_two_months": "The query time cannot exceed two months"
+    "query_time_cannot_two_months": "The query time cannot exceed two months",
+    "please_select_permission_level": "Please select permission level"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
