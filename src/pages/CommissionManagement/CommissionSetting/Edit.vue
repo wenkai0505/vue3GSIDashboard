@@ -209,7 +209,7 @@
         </q-card-section>
         <q-card-section>
           <MemberLevelTags :parent-value="formData.level_ids" @update:parentValue="handelMemberLevelTags" />
-          <BlockTags :parent-value="formData.label_ids" @update:parentValue="handelBlockDepositTags" />
+          <BlockTags :parent-value="formData.label_ids" @update:parentValue="handelMergeTags" />
         </q-card-section>
 
         <q-card-section>
@@ -472,7 +472,7 @@
   })
   const language = reactive({
     list: languageList,
-    current: languageList.value[0].value
+    current: languageList.value[0]
   })
   const filteredGameType = reactive({
     list: filteredGameTypeDropdownList,
@@ -707,12 +707,8 @@
   const handelMemberLevelTags = (value: number[]) => {
     formData.level_ids = value
   }
-  const handelBlockDepositTags = (value: number[]) => {
-    for (const newValue of value) {
-      if (!formData.label_ids.includes(newValue)) {
-        formData.label_ids.push(newValue)
-      }
-    }
+  const handelMergeTags = (value: never[]) => {
+    formData.label_ids = value
   }
 
   function onCancel() {
