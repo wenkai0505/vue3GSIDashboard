@@ -274,7 +274,7 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { STATUS, MEMBER_LEVEL } from "@/utils/constants"
 
-  import { getMemberLevelModify, updateMemberLevelModify, updateMemberLevelModifyBatch } from "@/api/member"
+  import { getMemberLevelModify, updateMemberLevelModify } from "@/api/member"
   import type { GetMemberLevelModify } from "@/api/request.type"
   import type { MemberLevelModifyItem } from "@/api/response.type"
   import { useQueryStore } from "@/stores/queryStore"
@@ -488,7 +488,7 @@
       reason: dialogData.batchEdit.reason
     }
 
-    const res = await updateMemberLevelModifyBatch(sendData)
+    const res = await updateMemberLevelModify(sendData)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -594,7 +594,7 @@
     openSingleEditLoading()
 
     const sendData = {
-      id: dialogData.singleEdit.id,
+      member_ids: [dialogData.singleEdit.id],
       level_id: dialogData.singleEdit.level,
       reason: dialogData.singleEdit.reason
     }

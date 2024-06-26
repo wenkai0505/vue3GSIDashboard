@@ -213,21 +213,27 @@ type updateMemberLevelModify = {
   level_id: number
   reason?: string
 }
-export const updateMemberLevelModify = (params: updateMemberLevelModify) => {
-  return put<Response.GetMemberLevelModify>(`/member/${params.id}/level`, params, {
-    name: "updateMemberLevelModify"
-  })
-}
+// export const updateMemberLevelModify = (params: updateMemberLevelModify) => {
+//   return put<Response.GetMemberLevelModify>(`/member/${params.id}/level`, params, {
+//     name: "updateMemberLevelModify"
+//   })
+// }
 type updateMemberLevelModifyBatch = {
   member_ids: number[]
   level_id: string | number
   reason?: string
 }
-export const updateMemberLevelModifyBatch = (params: updateMemberLevelModifyBatch) => {
-  return put<Response.GetMemberLevelModify>("/member/levels", params, {
-    name: "updateMemberLevelModifyBatch"
+export const updateMemberLevelModify = (params: updateMemberLevelModifyBatch) => {
+  return put<Response.GetMemberLevelModify>(`/levels/member`, params, {
+    name: "updateMemberLevelModify"
   })
 }
+
+// export const updateMemberLevelModifyBatch = (params: updateMemberLevelModifyBatch) => {
+//   return put<Response.GetMemberLevelModify>("/member/levels", params, {
+//     name: "updateMemberLevelModifyBatch"
+//   })
+// }
 
 export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistory) => {
   const payload = {
