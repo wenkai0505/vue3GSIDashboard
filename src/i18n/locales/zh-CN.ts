@@ -369,7 +369,9 @@ export default {
     "product_entrance_picture_settings": "产品入口图设置",
     "popular_games_sort": "热门游戏排序",
     "home_page_popular_slots_sorting": "首页热门SLOTS排序",
-    "gift_details": "礼金明细"
+    "gift_details": "礼金明细",
+    "login_page": "登入页面",
+    "dashBoard": "主控台"
   },
   "btn": {
     "query": "筛选",
@@ -1070,7 +1072,8 @@ export default {
     "pictures_not_uploaded": "有图片未上传",
     "please_enter_date": "请输入日期",
     "lower_than_the_previous_level": "门槛金额不可低于上一级",
-    "query_time_cannot_two_months": "查询时间不可超过两个月"
+    "query_time_cannot_two_months": "查询时间不可超过两个月",
+    "please_select_permission_level": "请选择权限等级"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",

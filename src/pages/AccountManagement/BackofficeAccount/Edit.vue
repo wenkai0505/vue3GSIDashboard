@@ -283,7 +283,7 @@
   const { t } = useI18n()
   interface IDropdownItem<T> {
     label: string
-    value: T
+    value: number | string
   }
 
   interface Permission {
@@ -293,7 +293,7 @@
   }
 
   let dropdownData = reactive({
-    permissionLevelList: [] as IDropdownItem<number>[]
+    permissionLevelList: [{ label: "", value: "" }] as IDropdownItem<number>[]
   })
   const checkBox = ref(false)
   const form = reactive<adminAccountItem>({
@@ -338,6 +338,7 @@
 
         Object.assign(permissionList, permissionResponse.data.list)
         //取得下拉內容
+
         permissionList.forEach((item) => {
           dropdownData.permissionLevelList.push({
             label: item.name,
@@ -345,8 +346,13 @@
           })
         })
 
-        //form.role_id = permissionList[0].id
         form.role_id = detailResponse.data.role_id
+        const foundRole = permissionList.find((role) => role.id === form.role_id)
+        if (!foundRole) {
+          //form.role_id = permissionList.length > 0 ? permissionList[0].id : ""
+          form.role_id = ""
+        }
+
         //取得該筆的權限內容
         getPermissionDetail()
       })
@@ -354,7 +360,11 @@
         goBack()
       })
   })
-  const updateLevel = (id: number) => {
+  const updateLevel = (id: number | string) => {
+    if (id === "") {
+      parent_permission.list = []
+      return
+    }
     form.role_id = id
     //取得該筆的權限內容
     getPermissionDetail()
@@ -363,7 +373,6 @@
     // console.log(form.role_id)
     const sendData = { id: form.role_id }
     const { data } = await getAdminAccountPermissionDetail(sendData)
-
     if (!data || !Object.keys(data).length) {
       return
     }
@@ -376,13 +385,26 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
+  //8~20字內，至少包含1個大寫字母，1個小寫字母和1個號碼
+  const passwordReg = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)[A-Za-z\d]{8,20}$/
   const onSubmit = async () => {
     isLoading.value = true
 
-    if (form.password && form.password.length < 6) {
+    if (form.password) {
+      if (!passwordReg.test(form.password)) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.enter_member_pw_forbidden_error"),
+          position: "top",
+          timeout: 1000
+        })
+        isLoading.value = false
+        return
+      }
+    } else if (form.role_id === "") {
       $q.notify({
         type: "negative",
-        message: t("error_msg.enter_pw_six_characters_error"),
+        message: t("error_msg.please_select_permission_level"),
         position: "top",
         timeout: 1000
       })

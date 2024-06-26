@@ -23,7 +23,7 @@
               </q-td>
               <!--頁  -->
               <q-td key="page_id" :props="props">
-                {{ props.row.page_id }}
+                {{ $t(PAGE_LOG.I18nKeys[props.row.page_id as PAGE_LOG.Enums] || "common.unknow") }}
               </q-td>
               <!--紀錄-->
               <q-td key="content" :props="props">
@@ -58,6 +58,7 @@
   import { getUserActionLog } from "@/api/adminAccount"
   import type { GetUserActionLog } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
+  import { PAGE_LOG } from "@/utils/constants"
 
   const { t } = useI18n()
 

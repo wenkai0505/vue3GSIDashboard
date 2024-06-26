@@ -878,7 +878,7 @@ export type adminAccountItem = {
   id: number
   account: string
   name: string
-  role_id: number
+  role_id: number | string
   enabled: boolean
   is_ban: boolean
   phone: string
