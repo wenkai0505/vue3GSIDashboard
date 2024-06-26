@@ -326,6 +326,8 @@
   // 沿用設定
   const inheritEventId = ref(0)
   const promotionList = ref<Response.GetPromotionList>([])
+  const promotionDetail = ref<Response.PromotionDetail[]>([]);
+
 
   const promotionDropdownList = computed(() => {
     if (promotionList.value.length === 0) {
@@ -460,11 +462,12 @@
       }
     })
   })
-  const language = reactive({
-    list: languageList,
-    current: languageList.value[0].label,
-    apply: languageList.value[0].label
-  })
+
+const language = reactive({
+  list: languageList.value,
+  current: languageList.value.length > 0 ? languageList.value[0].value : null,
+  apply: languageList.value.length > 0 ? languageList.value[0].value : null
+});
 
   const applyToOtherLanguage = () => {
     const fromLanguage = language.current
@@ -628,18 +631,37 @@
     },
     { deep: true }
   )*/
+
+
   watchEffect(async () => {
     // 沿用設定
     const payload = {
-      type: form.value.type
+      type: form.value.type,
     }
+
     const { code, data } = await getPromotionList(payload)
     if (code === 0) {
       promotionList.value = [...data.list]
       if (data.list.length > 0) {
         inheritEventId.value = data.list[0].id
+       console.log('watchEffect triggered:', { promotionList: promotionList.value, inheritEventId: inheritEventId.value });
+
       } else {
         inheritEventId.value = 0
+      }
+    }
+
+    if (inheritEventId.value) {
+      const { code, data } = await getPromotionDetail(inheritEventId.value)
+      if (code === 0) {
+        promotionDetail.value = [...data.details]
+        console.log('Promotion details updated:', promotionDetail.value);
+
+        if (data.details.length > 0) {
+                  inheritEventId.value = data.id
+        } else {
+          inheritEventId.value = 0;
+        }
       }
     }
   })
