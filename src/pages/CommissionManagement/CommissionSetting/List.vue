@@ -23,15 +23,15 @@
                 {{ props.row.name?.[locale.toLocaleLowerCase()] }}
               </q-td>
               <q-td key="period_type" :props="props">
-                {{ props.row.period_type }}
+                {{ $t(SETTLEMENT_CYCLE.I18nKeys[props.row.period_type as SETTLEMENT_CYCLE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="valid_time" :props="props">
                 {{ genTimeFormat(props.row.start_at, "yyyy-MM-dd HH:mm") }} ~
                 {{ genTimeFormat(props.row.end_at, "yyyy-MM-dd HH:mm") }}
               </q-td>
 
-              <q-td key="reward_type" :props="props">
-                {{ $t(REWARD_TYPE.I18nKeys[props.row.reward_type as REWARD_TYPE.Enums] || "common.unknow") }}
+              <q-td key="dispatch_type" :props="props">
+                {{ $t(SEND_TYPE.I18nKeys[props.row.dispatch_type as SEND_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="level_ids" :props="props">
                 {{ handleLevelNames(props.row.level_ids) }}
@@ -70,11 +70,11 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed } from "vue"
+  import { reactive, ref, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
-  import { REWARD_TYPE } from "@/utils/constants"
+  import { SEND_TYPE, SETTLEMENT_CYCLE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -82,8 +82,11 @@
   import { getCommssionSettingList, deleteCommssionSetting } from "@/api/commissionManagement"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { useQueryStore } from "@/stores/queryStore"
+
   const { t, locale } = useI18n()
   const $q = useQuasar()
+  const store = useQueryStore()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -123,9 +126,9 @@
       align: "center"
     },
     {
-      name: "reward_type",
+      name: "dispatch_type",
       label: t("table_header.reward_type"),
-      field: "reward_type",
+      field: "dispatch_type",
       sortable: false,
       align: "center"
     },
@@ -232,23 +235,23 @@
     closeDeleteLoading()
     closeDeleteDialog()
   }
-  const handleLevelNames = (names: { [key: string]: string } | undefined) => {
-    let result: string[] = []
-    if (names) {
-      if (typeof names === "object") {
-        Object.values(names).forEach((level: any) => {
-          if (level?.[locale.value.toLocaleLowerCase()]) {
-            result.push(level?.[locale.value.toLocaleLowerCase()])
-          } else {
-            result.push("")
-          }
-        })
-      } else {
-        result = []
-      }
+  const handleLevelNames = (names: { [key: string]: number } | undefined) => {
+    const levels = store.memberLevel
+    const result: string[] = []
+
+    if (levels && names) {
+      levels.forEach((item) => {
+        const formatValue = typeof item.value === "string" ? parseInt(item.value) : item.value
+        if (Object.values(names).includes(formatValue)) {
+          result.push(item.label)
+        }
+      })
     }
-    return result.join("")
+    return result.join(" ")
   }
+  onMounted(() => {
+    store.getMemberLevel()
+  })
 </script>
 
 <style lang="scss" scoped>
