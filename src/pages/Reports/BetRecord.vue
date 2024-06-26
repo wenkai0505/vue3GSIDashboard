@@ -1,14 +1,7 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template #mainContent>
-        <div v-if="false" class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onExport">
-            {{ $t("btn.export") }}
-            <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
-        </div>
-
         <q-table
           square
           hide-pagination
@@ -37,7 +30,7 @@
                 {{ props.row.status_title }}
               </q-td>
               <q-td key="currency_id" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id] || "common.unknow") }}
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="product_title" :props="props">
                 {{ props.row.product_title }}
@@ -94,7 +87,7 @@
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
 
-  import { getBetRecordList } from "@/api/report"
+  import { getBetRecordList, getBetRecordListExport } from "@/api/report"
   import type { GetBetRecordList } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
@@ -104,6 +97,7 @@
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
+    useExport: true,
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
@@ -238,5 +232,18 @@
   function handleDetails() {
     console.log("details")
   }
-  function onExport() {}
+  const onExport = async (params: GetBetRecordList) => {
+    try {
+      const response = await getBetRecordListExport(params)
+      const url = window.URL.createObjectURL(response as any)
+      const link = document.createElement("a")
+      link.href = url
+      link.download = "export_product_report.xlsx"
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+    } catch (error) {
+      console.error(error)
+    }
+  }
 </script>
