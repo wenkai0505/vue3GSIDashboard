@@ -33,8 +33,8 @@
               <q-td key="reward_type" :props="props">
                 {{ $t(REWARD_TYPE.I18nKeys[props.row.reward_type as REWARD_TYPE.Enums] || "common.unknow") }}
               </q-td>
-              <q-td key="level_names" :props="props">
-                {{ handleLevelNames(props.row.level_names) }}
+              <q-td key="level_ids" :props="props">
+                {{ handleLevelNames(props.row.level_ids) }}
               </q-td>
               <q-td key="member_count" :props="props">
                 {{ props.row.member_count }}
@@ -130,9 +130,9 @@
       align: "center"
     },
     {
-      name: "level_names",
+      name: "level_ids",
       label: t("table_header.binding_level"),
-      field: "level_names",
+      field: "level_ids",
       sortable: false,
       align: "center"
     },

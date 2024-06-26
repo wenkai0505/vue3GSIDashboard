@@ -86,12 +86,13 @@
   import { EVENT_TYPE, REWARD_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  import { useQueryStore } from "@/stores/queryStore"
+  import { useSiteStore } from "@/stores/siteStore"
+
+  const siteStore = useSiteStore()
 
   const router = useRouter()
   const { t } = useI18n()
   const $q = useQuasar()
-  const store = useQueryStore()
   const promotionStore = usePromotionStore()
   const languageStore = useLanguageStore()
   const {
@@ -255,7 +256,7 @@
 
   async function onAdd() {
     await promotionStore.initPormotionItem()
-    promotionStore.promotionItem.info = store.langList.map((lang) => {
+    promotionStore.promotionItem.info = siteStore.langList.map((lang) => {
       return {
         lang: lang.label,
         title: "",

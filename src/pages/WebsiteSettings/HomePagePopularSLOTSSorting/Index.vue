@@ -136,8 +136,9 @@
   import { Enums } from "@/utils/constants/gameType"
   import { EVENT_TYPE, GAME_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
-  import { useQueryStore } from "@/stores/queryStore"
-  const store = useQueryStore()
+  import { useSiteStore } from "@/stores/siteStore"
+
+  const siteStore = useSiteStore()
   const { t } = useI18n()
 
   const showNewBanner = ref(false)
@@ -318,7 +319,7 @@
       TH: ""
     }
   })
-  const languageArray = computed(() => store.langList.map((lang) => lang.label))
+  const languageArray = computed(() => siteStore.langList.map((lang) => lang.label))
   const bannerUploadId = ref(0)
   const bannerUploadLnaguage = ref<TypeBannerImgKeys>("EN")
   const newBannerUploadLnaguage = ref<TypeBannerImgKeys>("EN")

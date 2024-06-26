@@ -230,7 +230,7 @@
             <template #step2>
               <q-card-section>
                 <MemberLevelTags :parent-value="formData.level_ids" @update:parentValue="handelMemberLevelTags" />
-                <BlockTags :parent-value="formData.label_ids" @update:parentValue="handelBlockDepositTags" />
+                <BlockTags :parent-value="formData.label_ids" @update:parentValue="handelMergeTags" />
               </q-card-section>
 
               <q-card-section align="center">
@@ -700,12 +700,8 @@
   const handelMemberLevelTags = (value: never[]) => {
     formData.level_ids = value
   }
-  const handelBlockDepositTags = (value: never[]) => {
-    for (const newValue of value) {
-      if (!formData.label_ids.includes(newValue)) {
-        formData.label_ids.push(newValue)
-      }
-    }
+  const handelMergeTags = (value: never[]) => {
+    formData.label_ids = value
   }
 
   function onCancel() {
