@@ -570,7 +570,8 @@ export default {
     "object": "object",
     "gift_type_name": "Gift Name",
     "all_member": "All Member",
-    "single_member": "Single Member"
+    "single_member": "Single Member",
+    "username": "Account"
   },
   "table_header": {
     "member_account": "Member Account",

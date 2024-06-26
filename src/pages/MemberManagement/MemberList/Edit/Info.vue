@@ -39,6 +39,7 @@
               @filter="filterAccount"
               :label="`* ${$t('table_header.recommender')}`"
               outlined
+              disable
             />
           </div>
 
@@ -169,7 +170,7 @@
               outlined
               stack-label
               :options="countryCode"
-              style="width: 28%"
+              style="width: 40%"
               class="q-mr-xs"
             />
 
@@ -179,7 +180,7 @@
               outlined
               stack-label
               :label="$t('table_header.phone_number')"
-              style="width: 72%"
+              style="width: 60%"
               class="q-mr-xs"
             >
               <!--<template #append>
@@ -280,7 +281,7 @@
               {{ props.row.last_withdrawal_time }}
             </q-td>
             <q-td key="referral_code" :props="props">
-              {{ props.row.referral_code }}
+              <span id="referral_code">{{ props.row.referral_code }}</span>
             </q-td>
           </q-tr>
         </template>
@@ -427,7 +428,7 @@
         formData.is_ban = data.block
         formData.real_name = data.real_name
         formData.nick_name = data.nickname
-        // formData.birthDay = data.date_of_birth ? format(new Date(data.date_of_birth), "yyyy-MM-dd") : ""
+        formData.birthDay = data.date_of_birth ? format(new Date(data.date_of_birth), "yyyy-MM-dd") : ""
 
         formData.gender = data.gender
         formData.phone = data.phone
@@ -444,25 +445,25 @@
         formData.last_withdrawal_time = data.last_withdrawal_at
           ? format(new Date(data.last_withdrawal_at), "yyyy-MM-dd HH:mm:ss")
           : ""
-        //formData.referral_code = data.referral_code
+        formData.referral_code = window.location.hostname + "#/Register?Referral=" + data.account
         //formData.agent_id = data.agent_id
 
         formData.label = data.labels ? data.labels : []
         data.wallets.forEach((wallet: { currency: string; balance: number }) => {
-          if (wallet.balance > 0) {
-            balanceTableColumn.value?.push({
-              name: wallet.currency,
-              label: wallet.currency,
-              field: wallet.currency,
-              sortable: false,
-              align: "center"
-            })
+          //if (wallet.balance > 0) {
+          balanceTableColumn.value?.push({
+            name: wallet.currency,
+            label: wallet.currency,
+            field: wallet.currency,
+            sortable: false,
+            align: "center"
+          })
 
-            currency.value[0] = {
-              ...currency.value[0],
-              [wallet.currency]: wallet.balance
-            }
+          currency.value[0] = {
+            ...currency.value[0],
+            [wallet.currency]: wallet.balance
           }
+          //}
         })
       })
       .catch((e: any) => {
@@ -634,6 +635,7 @@
       block: formData.is_ban,
       fullname: formData.real_name,
       nickname: formData.nick_name,
+      //待後端修復
       //dob: formData.birthDay,
       gender: (formData.gender as unknown as { label: string; value: number }).value,
       phone: formData.phone,
@@ -646,7 +648,7 @@
       country: formData.country
     }
     //如果生日是空的就不要傳給後端
-    /*if (sendData.dob === "") {
+    /* if (sendData.dob === "") {
       delete sendData.dob
     }*/
     const res = await updateMemberInfo(sendData)
@@ -670,13 +672,26 @@
     }
   }
   function onCopy(row: string) {
-    console.log(row)
-    $q.notify({
-      type: "positive",
-      message: t("message.copy_completed"),
-      position: "top",
-      timeout: 300
-    })
+    var range = document.createRange()
+    var selection = window.getSelection()
+    var textToCopy = document.getElementById("referral_code")
+    if (textToCopy) {
+      range.selectNodeContents(textToCopy)
+      selection?.removeAllRanges()
+      selection?.addRange(range)
+      try {
+        var successful = document.execCommand("copy")
+        console.log(successful)
+        $q.notify({
+          type: "positive",
+          message: t("message.copy_completed"),
+          position: "top",
+          timeout: 300
+        })
+      } catch (err) {
+        console.error(err)
+      }
+    }
   }
   const accountOption = ref([])
   const filterAccount = (val: string, update: Function, abort: Function) => {

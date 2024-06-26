@@ -4,7 +4,7 @@
       <q-card-section>
         <div class="text-bold q-mb-md text-left">{{ $t("table_header.level_name") }}</div>
         <div class="row q-col-gutter-md">
-          <div class="col-12 col-sm languageTabsWrapper">
+          <div class="col-5 languageTabsWrapper">
             <q-tabs
               v-model="language.current"
               dense
@@ -46,10 +46,38 @@
             </q-tab-panels>
           </div>
 
-          <div class="col-12 col-sm">
+          <div class="col-2 q-col-gutter-md avatarWrapper">
+            <div class="label text-left">{{ $t("common.vip_avatar") }}</div>
+            <div class="row q-pt-none" style="padding-top: 0.3125rem; align-items: center; display: flex">
+              <div class="q-mr-md avatarImg">
+                <PreviewImage
+                  :parentImage="formData.img"
+                  :defaultImage="addAvatarDefault()"
+                  :aspectRatio="'52/52'"
+                  disabled
+                />
+              </div>
+            </div>
+          </div>
+          <div class="col-3">
             <div class="label text-left">{{ $t("table_header.remark") }}</div>
             <q-input
               v-model="formData.remark"
+              outlined
+              dense
+              hide-bottom-space
+              outline
+              borderless
+              disable
+              :placeholder="$t('common.please_enter_content')"
+              class="q-pt-md"
+              style="max-width: 31.25rem"
+            />
+          </div>
+          <div class="col-2">
+            <div class="label text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
+            <q-input
+              v-model="formData.withdraw_count"
               outlined
               dense
               hide-bottom-space
@@ -224,7 +252,7 @@
         <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
           {{ $t("btn.cancel") }}
         </q-btn>
-        <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
+        <q-btn color="main-color" class="btnSubmit" :loading="spinShow" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
       </q-card-actions>
     </q-form>
   </q-card>
@@ -239,11 +267,14 @@
   import { useSearch } from "@/hook/useSearch"
   import { getMemberLevel, getMemberDetail, getPaymentTypeList, getGatewayList } from "@/api/member"
   import { QTableProps } from "quasar"
-  import type { MemberInfoLevelItem } from "@/api/response.type"
+  import type { MemberInfoLevelItem, MemberLevelLangTitle } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
   import { CURRENCY_TYPE, LANGUAGE_TYPE, LEVEL_UP_TYPE } from "@/utils/constants"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import { useImage } from "@/hook/useImage"
+  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
 
   const route = useRoute()
   const router = useRouter()
@@ -253,21 +284,16 @@
   const default_limit = ref(0)
   const readOnly = ref(true)
   const spinShow = ref(true)
-  const languageList = computed(() => {
-    const languageList = siteStore.langList
-    return languageList.map((e) => {
-      const label = e.label
-      const value = e.value
-      return {
-        label,
-        value
-      }
-    })
-  })
-  const language = reactive({
-    list: languageList,
-    current: languageList.value[0].value
-  })
+  const { addAvatarDefault } = useImage()
+
+  interface Language {
+    label: string
+    value: number
+  }
+  interface LanguageState {
+    list: Language[]
+    current: number
+  }
   const levelUpTags = computed(() =>
     Object.values(LEVEL_UP_TYPE.Enums)
       .filter((v) => !isNaN(Number(v)))
@@ -299,9 +325,11 @@
     precision: "0%",
     nullValue: "0%"
   }
-  const form = reactive<MemberInfoLevelItem>([
+  const form = reactive<MemberInfoLevelItem[]>([
     {
       lang: {},
+      img: "",
+      withdraw_count: 0,
       remark: "",
       level_up_tags: 1,
       promotion_type: 0,
@@ -317,21 +345,38 @@
   }
 
   const [formData] = form
-  let typeList = reactive({})
+  /*let typeList = reactive({})
   let depositList = reactive([])
-  let withdrawList = reactive([])
+  let withdrawList = reactive([])*/
+  let languageList: Language[] = reactive([])
+  let language: LanguageState = reactive({
+    list: [],
+    current: 0
+  })
+
   onMounted(async () => {
     try {
+      await siteStore.getSettings()
+      languageList = siteStore.langList.map((e) => {
+        const label = e.label
+        const value = e.value
+        return {
+          label,
+          value
+        }
+      })
+      language.list = languageList
+      language.current = languageList[0].value
+
       const memberLevel = await getMemberInfo(parseInt(route.params.id as string))
-      typeList = await getTypeList()
+      await getMemberLevelDetail(memberLevel)
+      // typeList = await getTypeList()
 
       //待API完成
       /*const getTypeDetailPromises = Object.keys(typeList).map((id) => getTypeDetail(id))
       await Promise.all(getTypeDetailPromises)*/
       /*測試用*/
-      const getTypeDetailPromises = await getTypeDetail(1)
-
-      await getMemberLevelDetail(memberLevel)
+      //const getTypeDetailPromises = await getTypeDetail(1)
     } catch (error) {
       // 取得資料失敗則踢回上一頁
       //goBack()
@@ -353,7 +398,7 @@
     }
   }
   //取得該筆存提款的清單(用支付類型列表來取得
-  const getTypeDetail = async (id: number) => {
+  /* const getTypeDetail = async (id: number) => {
     try {
       //const detail = await getGatewayList(id)
       //假資料
@@ -400,7 +445,7 @@
         }
       ]
       //整理出充值跟提款各要顯示的列表
-      detail.forEach((item) => {
+      detail.forEach((item: any) => {
         if (item.deposit && item.withdraw) {
           depositList.push(item)
           withdrawList.push(item)
@@ -415,7 +460,7 @@
     } catch (error) {
       // goBack()
     }
-  }
+  }*/
   //取得層級資料
   const getMemberLevelDetail = async (id: number) => {
     try {
@@ -430,11 +475,14 @@
       }
       formData.lang = data.lang
       formData.remark = data.remark
+      const absolutePath = relativeToAbsoluteResource(data.img)
+      formData.img = absolutePath["href"]
+      formData.withdraw_count = data.withdraw_count
 
-      const validBetAmount = {}
-      const depositAmount = {}
+      const validBetAmount: { [key: string]: number | string } = {}
+      const depositAmount: { [key: string]: number | string } = {}
 
-      data.condition.forEach((item) => {
+      data.condition.forEach((item: { currency_id: number; valid_bet_amount: number; deposit_amount: number }) => {
         validBetAmount[item.currency_id] = item.valid_bet_amount
         depositAmount[item.currency_id] = item.deposit_amount
       })
@@ -442,17 +490,15 @@
       formData.valid_bet_amount = validBetAmount
       formData.deposit_amount = depositAmount
 
-      const promotion_bonus = {}
-      const birthday_bonus = {}
+      const promotion_bonus: { [key: string]: number | string } = {}
+      const birthday_bonus: { [key: string]: number | string } = {}
 
-      data.reward.forEach((item) => {
+      data.reward.forEach((item: { currency_id: number; promotion_bonus: number; birthday_bonus: number }) => {
         promotion_bonus[item.currency_id] = item.promotion_bonus
         birthday_bonus[item.currency_id] = item.birthday_bonus
       })
       formData.promotion_bonus = promotion_bonus
       formData.promotion_birthday_bonus = birthday_bonus
-
-      formData.withdraw_count = data.withdraw_count
 
       formData.level_up_tags = data.promotion_type === 0 ? 1 : data.promotion_type
       spinShow.value = false
@@ -475,7 +521,7 @@
     return data.member_level
   }
   //選出充值各type的值
-  const getDepositList = (type: number) => {
+  /*const getDepositList = (type: number) => {
     const filteredData = depositList.filter((item) => item.type === parseInt(type))
     const transformedData = filteredData.map(({ id, name }) => ({ label: name, value: id }))
     return transformedData
@@ -485,7 +531,7 @@
     const filteredData = withdrawList.filter((item) => item.type === parseInt(type))
     const transformedData = filteredData.map(({ id, name }) => ({ label: name, value: id }))
     return transformedData
-  }
+  }*/
 
   const handelDepositTags = (value: number[]) => {
     console.log(value)
@@ -623,6 +669,7 @@
   function onCancel() {
     router.push({ name: "MemberList" })
   }
+  function onSubmit() {}
 
   /*const $q = useQuasar()
     const isLoading = ref(false)
@@ -695,7 +742,10 @@
   ::v-deep(.q-tabs__content--align-center) {
     justify-content: left;
   }
-
+  .avatarImg {
+    width: 52px;
+    height: 52px;
+  }
   /*輸入框相關 end*/
 
   /* .q-field--outlined .q-field__control:hover:before {

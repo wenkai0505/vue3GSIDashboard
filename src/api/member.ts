@@ -497,8 +497,8 @@ export const getMemberTagOptionList = () => {
 }
 
 //會員標籤 end
-export const getMemberLevel = async (params: Request.GetMemberDetail) => {
-  return await get<Response.GetMemberDetail>(`/levels/${params.id}`, {
+export const getMemberLevel = async (params: { id: number }) => {
+  return await get<Response.MemberInfoLevelItem>(`/levels/${params.id}`, {
     name: "getWithdrawSettingList"
   })
 }

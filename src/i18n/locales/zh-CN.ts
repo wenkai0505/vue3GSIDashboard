@@ -17,7 +17,7 @@ export default {
     "payout_flow_type": "派彩",
     "enable": "启用",
     "disable": "停用",
-    "frozen": "冻结",
+    "frozen": "冻结中",
     "un_frozen": "未冻结",
     "send_success": "已派发",
     "send_pending": "未派发",
@@ -570,7 +570,8 @@ export default {
     "object": "对象",
     "gift_type_name": "礼金名称",
     "all_member": "全部会员",
-    "single_member": "指定会员"
+    "single_member": "指定会员",
+    "username": "帐号"
   },
   "table_header": {
     "member_account": "会员帐号",

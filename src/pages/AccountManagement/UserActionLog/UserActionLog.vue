@@ -14,12 +14,12 @@
           <template #body="props">
             <q-tr>
               <!--帳號-->
-              <q-td key="account" :props="props">
-                {{ props.row.account }}
-              </q-td>
-              <!--名稱-->
               <q-td key="Username" :props="props">
                 {{ props.row.Username }}
+              </q-td>
+              <!--名稱-->
+              <q-td key="DisplayName" :props="props">
+                {{ props.row.DisplayName }}
               </q-td>
               <!--頁  -->
               <q-td key="page_id" :props="props">
@@ -69,7 +69,7 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useMemberAccount: true,
+    useUsername: true,
     useName: true,
     usePageLog: true,
     useDatePicker: true,
@@ -86,16 +86,16 @@
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "account",
+      name: "Username",
       label: t("table_header.account"),
-      field: "account",
+      field: "Username",
       sortable: false,
       align: "center"
     },
     {
-      name: "Username",
+      name: "DisplayName",
       label: t("table_header.name"),
-      field: "Username",
+      field: "DisplayName",
       sortable: false,
       align: "center"
     },
