@@ -255,7 +255,7 @@
   }
 
   async function onAdd() {
-    await promotionStore.initPormotionItem()
+    await promotionStore.initPromotionItem()
     promotionStore.promotionItem.info = siteStore.langList.map((lang) => {
       return {
         lang: lang.label,

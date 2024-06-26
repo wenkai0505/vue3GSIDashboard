@@ -1,11 +1,12 @@
 import * as Constants from "@/utils/constants"
 import { defineStore } from "pinia"
 import { getSettings } from "@/api/common"
+import { LANGUAGE_TYPE } from "@/utils/constants"
 
 export const useSiteStore = defineStore("siteStore", {
   state: () => {
     return {
-      langList: [] as Array<{ label: string; value: number }>,
+      langList: [] as Array<{ label: LANGUAGE_TYPE.Enums; value: number }>,
       agentType: Constants.AGENT_TYPE.Enums.Cash
     }
   },

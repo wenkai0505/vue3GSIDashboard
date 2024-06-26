@@ -60,7 +60,7 @@
   import Product from "./component/Product.vue"
 
   const promotionStore = usePromotionStore()
-  promotionStore.initPormotionItem()
+  promotionStore.initPromotionItem()
   const { promotionItem: form } = storeToRefs(promotionStore)
 
   const route = useRoute()
