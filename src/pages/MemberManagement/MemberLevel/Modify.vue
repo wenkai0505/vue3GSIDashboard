@@ -49,7 +49,7 @@
 
               <!-- 生日 -->
               <q-td key="birthday" :props="props">
-                {{ props.row.date_of_birth }}
+                {{ props.row.date_of_birth ? props.row.date_of_birth : "-" }}
               </q-td>
 
               <!-- 會員標籤 -->

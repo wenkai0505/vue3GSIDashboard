@@ -204,7 +204,7 @@ export const getMemberLevelModify = (params: Request.GetMemberLevelModify) => {
     offset: params.offset,
     size: params.size
   }
-  return get<Response.GetMemberLevelModify>("/member/level/member", payload, {
+  return get<Response.GetMemberLevelModify>("/levels/member", payload, {
     name: "getMemberLevelModify"
   })
 }
