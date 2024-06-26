@@ -388,7 +388,8 @@
     useTradingActionType: "tradingActionType",
     useGroupName: "groupName",
     useGiftType: "giftType",
-    useReceiveStatus: "receiveStatus"
+    useReceiveStatus: "receiveStatus",
+    useUsername: "username"
   }
   const resetFields = Object.keys(configToNameMap)
 

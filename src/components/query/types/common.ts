@@ -229,6 +229,9 @@ export type IQueryConfig = {
   /**禮金名稱**/
   useGiftType?: boolean
 
+  /*帳號*/
+  useUsername?: boolean
+
   [key: string]: boolean | string | undefined // 添加索引签名
 }
 

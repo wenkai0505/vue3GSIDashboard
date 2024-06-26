@@ -448,7 +448,7 @@ export type GetAdminAccountPermissionDetail = {
 
 export type GetUserActionLog = BaseRequest & {
   id?: number
-  memberAccount?: string
+  username?: string
   name?: string
   pageLog?: string
   start?: number

@@ -6,7 +6,6 @@ import { ERROR_CODE } from "@/utils/constants"
 import * as fakeData from "@/api/fakeData/adminAccount"
 import { get, post, put, deleteData } from "@/utils/request"
 import { format } from "date-fns"
-
 export const getAdminAccount = (params: Request.GetAdminAccount) => {
   const payload = {
     account: params.memberAccount,
@@ -68,8 +67,8 @@ export const getAdminAccountPermission = (params: Request.GetAdminAccountPermiss
 
 export const getUserActionLog = (params: Request.GetUserActionLog) => {
   const payload = {
-    account: params.memberAccount,
-    username: params.name,
+    username: params.username,
+    display_name: params.name,
     page_id: params.pageLog,
     start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),

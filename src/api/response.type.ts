@@ -1888,7 +1888,13 @@ export type GetGeneralAgentList = generalAgentItem[]
 
 export type MemberInfoLevelItem = {
   lang: MemberLevelLangTitle
+  img: string
+  withdraw_count: number
   remark: string
+  level_up_tags: number
+  promotion_type: number
+  condition: CurrencyValue
+  reward: CurrencyValue
   valid_bet_amount: CurrencyValue
   promotion_bonus: CurrencyValue
   promotion_birthday_bonus: CurrencyValue
@@ -1899,12 +1905,11 @@ export type MemberInfoLevelItem = {
   deposit_audit_ratio: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue
-  withdraw_count: CurrencyValue
   withdraw_bank_card: CurrencyValue
   withdraw_electronic_wallet: CurrencyValue
   withdraw_third_payment: CurrencyValue
   withdraw_audit_ratio: CurrencyValue
-}[]
+}
 
 export type commissionDetailListItem = {
   id: number
