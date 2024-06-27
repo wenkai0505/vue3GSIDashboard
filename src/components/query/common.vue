@@ -166,9 +166,11 @@
         return "bg-gray text-white" // 默认情况
     }
   }
+
   function camelToSnake(str: string): string {
     return str.replace(/[A-Z]/g, (letter, index) => (index === 0 ? letter.toLowerCase() : `_${letter.toLowerCase()}`))
   }
+
   // 下拉選單資料
   let dropdownData = reactive({
     dateTypeList: [] as IDropdownItem<CONSTANTS.DATE_TYPE.Enums>[],
@@ -226,6 +228,7 @@
       }
       return filteredQuery
     }, {})
+
     // 若 allowSameSubmit 為 false 時，比較 cacheQuery 與 filterQueryForm，相同則不送出
     if (!props.configs.allowSameSubmit && equals(cacheQuery, filterQueryForm)) {
       return
@@ -257,6 +260,7 @@
     from: undefined,
     to: undefined
   })
+
   const onUpdateDateTime = (newValue: { from: string; to: string }) => {
     if (!newValue) {
       dateTimeSelector.from = undefined
@@ -267,7 +271,7 @@
     dateTimeSelector.to = newValue.to
   }
 
-  function getComponentName(cname) {
+  function getComponentName(cname: string) {
     return cname.substring(3).charAt(0).toLowerCase() + cname.substring(4)
   }
 
@@ -318,6 +322,7 @@
     "giftType",
     "receiveStatus"
   ]
+
   // 映射配置和相應的name值
   const configToNameMap: { [key: string]: string } = {
     useMemberAccount: "memberAccount",
@@ -391,6 +396,7 @@
     useReceiveStatus: "receiveStatus",
     useUsername: "username"
   }
+
   const resetFields = Object.keys(configToNameMap)
 
   function onReset() {
@@ -449,7 +455,7 @@
   onMounted(async () => {
     for (const key in route.query) {
       if (Object.prototype.hasOwnProperty.call(route.query, key)) {
-        queryForm[key] = route.query[key]
+        queryForm[key] = route.query[key] as (typeof queryForm)[typeof key]
       }
     }
 
@@ -505,12 +511,23 @@
       }
     }
 
+    /**
+     * 依客戶需求客製化
+     * 當幣別清單只有一筆時，打開頁面時預設選中第一個幣別
+     */
+    if (props.configs.useCurrency) {
+      if (store.currencyList.length === 1) {
+        queryForm.currency = store.currencyList[0].value
+      }
+    }
+
     if (props.configs.submitOnLoaded) {
       nextTick(() => {
         handleSubmit()
       })
     }
   })
+
   // 日期類型(申請日期/核准日期)
   const dateTypeList = computed(() => {
     if (!props.configs.useDateType) {
@@ -528,6 +545,7 @@
     })
     return list
   })
+
   //日期類型-投注紀錄(投注日期/结算日期)
   const betDateTypeList = computed(() => {
     if (!props.configs.useBetReportDateType) {
@@ -543,6 +561,7 @@
     })
     return list
   })
+
   onUnmounted(() => {
     eventbus.off("toggleVisibles")
   })

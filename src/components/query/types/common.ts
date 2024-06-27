@@ -259,7 +259,7 @@ export type IQueryParams = {
   start?: number
   end?: number
   types?: number[]
-  currency?: string
+  currency?: number
   quotaType?: CONSTANTS.QUOTA_TYPE.Enums
   orderNumber?: string
   quotaModifyReason?: CONSTANTS.QUOTA_MODIFY_REASON.Enums
