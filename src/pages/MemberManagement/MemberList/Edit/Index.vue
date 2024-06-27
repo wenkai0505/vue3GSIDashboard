@@ -74,10 +74,10 @@
           routerName: "EditTransactionReport",
           i18nKey: "menu.transaction_report"
         },
-        {
-          routerName: "CommisionReportList",
-          i18nKey: "menu.commision_report"
-        },
+        // {
+        //   routerName: "CommisionReportList",
+        //   i18nKey: "menu.commision_report"
+        // },
         {
           routerName: "EditBettingReport",
           i18nKey: "menu.betting_report"
