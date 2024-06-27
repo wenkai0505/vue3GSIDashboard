@@ -44,7 +44,7 @@
 
     <!-- 查無資料 -->
     <template #no-data>
-      <div class="full-width row flex-center q-gutter-sm">{{ $t("common.detail") }}</div>
+      <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
     </template>
   </q-table>
 

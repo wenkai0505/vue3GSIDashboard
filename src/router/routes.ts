@@ -236,30 +236,30 @@ export const routes: RouteRecordRaw[] = [
                     component: () => import("pages/MemberManagement/MemberList/Edit/TransactionReport.vue"),
                     meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.transaction_report" }
                   },
-                  {
-                    path: "CommisionReport",
-                    name: "EditCommissionReport",
-                    component: () => import("pages/MemberManagement/MemberList/Edit/CommisionReport/Index.vue"),
-                    meta: { menuShow: ["agent", "amusevip"], i18nKey: "menu.commision_report" },
-                    children: [
-                      {
-                        path: "",
-                        name: "CommisionReportList",
-                        component: () => import("pages/MemberManagement/MemberList/Edit/CommisionReport/List.vue"),
-                        meta: {}
-                      },
-                      {
-                        path: "Detail",
-                        name: "EditCommisionReportDetail",
-                        component: () => import("pages/MemberManagement/MemberList/Edit/CommisionReport/Detail.vue"),
-                        meta: {
-                          backRouteName: "CommisionReportList",
-                          breadcrumb: [{ name: "傭金紀錄", i18nKey: "menu.commision_report", link: "/" }],
-                          disableTabs: true
-                        }
-                      }
-                    ]
-                  },
+                  // {
+                  //   path: "CommisionReport",
+                  //   name: "EditCommissionReport",
+                  //   component: () => import("pages/MemberManagement/MemberList/Edit/CommisionReport/Index.vue"),
+                  //   meta: { menuShow: ["agent", "amusevip"], i18nKey: "menu.commision_report" },
+                  //   children: [
+                  //     {
+                  //       path: "",
+                  //       name: "CommisionReportList",
+                  //       component: () => import("pages/MemberManagement/MemberList/Edit/CommisionReport/List.vue"),
+                  //       meta: {}
+                  //     },
+                  //     {
+                  //       path: "Detail",
+                  //       name: "EditCommisionReportDetail",
+                  //       component: () => import("pages/MemberManagement/MemberList/Edit/CommisionReport/Detail.vue"),
+                  //       meta: {
+                  //         backRouteName: "CommisionReportList",
+                  //         breadcrumb: [{ name: "傭金紀錄", i18nKey: "menu.commision_report", link: "/" }],
+                  //         disableTabs: true
+                  //       }
+                  //     }
+                  //   ]
+                  // },
                   {
                     path: "BettingReport",
                     name: "EditBettingReport",
