@@ -1972,3 +1972,13 @@ export type GetAccountFlowType = {
   wallet_trans_type: string
 }
 export type GetAccountFlowTypeList = GetAccountFlowType[]
+
+export type WithdrawSettingItem = {
+  id: number
+  type: number
+  bank: string
+  branch: string
+  card_no: string
+  currency: number
+  account_name: string
+}

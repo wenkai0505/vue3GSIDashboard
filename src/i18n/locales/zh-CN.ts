@@ -264,7 +264,9 @@ export default {
     "unread": "未读",
     "mustNotBeEmpty": "不得为空",
     "verificationError": "验证有误",
-    "sure_to_force_all_send_reward": "确认要全部派发吗"
+    "sure_to_force_all_send_reward": "确认要全部派发吗",
+    "add_and_edit_withdrawal_method": "新增/編輯取款方式",
+    "delete_withdrawal settings": "此操作将永久删除取款设定，是否继续？"
   },
   "pagination": {
     "page": "页",

@@ -264,7 +264,9 @@ export default {
     "unread": "Unread",
     "mustNotBeEmpty": "Must not be empty",
     "verificationError": "Verification error",
-    "sure_to_force_all_send_reward": "Are you sure you want to force all distribution?"
+    "sure_to_force_all_send_reward": "Are you sure you want to force all distribution?",
+    "add_and_edit_withdrawal_method": "Add/edit withdrawal method",
+    "delete_withdrawal settings": "This operation will permanently delete the withdrawal settings. Do you want to continue?"
   },
   "pagination": {
     "page": "Page",
