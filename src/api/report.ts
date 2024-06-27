@@ -356,6 +356,27 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
   })
 }
 
+export const getBetRecordListExport = async (params: Request.GetBetRecordList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    currency_id: params.currency,
+    code: params.orderNumber,
+    member_account: params.memberAccount,
+    game_type: params.code,
+    product_code: params.code,
+    date_type: params.dateType,
+    start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    offset: params.offset,
+    size: params.size
+  }
+  const response = await get<any>("/wager/list/export", payload, {
+    name: "getBetRecordListExport",
+    responseType: "blob"
+  })
+  return response
+}
+
 // UserReport Level One
 export const getUserReportList = async (params: Request.GetUserReportList) => {
   const { genTimeFormat } = useCommon()
