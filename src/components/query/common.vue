@@ -351,7 +351,6 @@
     useOrderNumber: "orderNumber",
     useQuotaModifyReason: "quotaModifyReason",
     useName: "name",
-    useCommissionName: "commission_name",
     usePhone: "phone",
     usePermissionLevel: "permissionLevel",
     usePageLog: "pageLog",

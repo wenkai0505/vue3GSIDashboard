@@ -120,6 +120,7 @@
             outlined
             :options="genderList"
             map-options
+            emit-value
             :label="$t('table_header.gender')"
           />
         </div>
@@ -271,8 +272,6 @@
     if (form.dob !== "" && form.dob !== undefined) {
       form.dob = format(new Date(form.dob), "yyyy-MM-dd'")
     }
-
-    form.gender = (form.gender as unknown as { label: string; value: number }).value
 
     emits("step1Submit", form)
 
