@@ -14,7 +14,7 @@
   import { computed, onMounted, reactive, ref } from "vue"
   import { useLanguageStore } from "@/stores/languageStore"
   import { useI18n } from "vue-i18n"
-  import { getMemberLevelSettings } from "@/api/memberLevel"
+  import { getMemberLevelList } from "@/api/memberLevel"
   import type * as Response from "@/api/response.type"
   import { EVENT_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
@@ -64,7 +64,7 @@
   }
 
   onMounted(async () => {
-    const { data } = await getMemberLevelSettings()
+    const { data } = await getMemberLevelList()
     if (!data || !data.length) {
       memberLevels.list.length = 0
       return

@@ -514,13 +514,12 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               },
               {
-                path: "CommissionSettingAdd",
+                path: "Add",
                 name: "CommissionSettingAdd",
-                components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/CommissionManagement/CommissionSetting/Add.vue")
-                },
-                meta: {}
+                component: () => import("pages/CommissionManagement/CommissionSetting/Add.vue"),
+                meta: {
+                  backRouteName: "CommissionSettingList"
+                }
               },
               {
                 path: "Edit/:id",

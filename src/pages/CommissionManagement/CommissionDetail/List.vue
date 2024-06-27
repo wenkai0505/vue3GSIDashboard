@@ -20,7 +20,7 @@
                 {{ props.row.settled_at }}
               </q-td>
               <q-td key="group_name" :props="props">
-                {{ props.row.group_name }}
+                {{ props.row.group_name?.[locale.toLocaleLowerCase()] }}
               </q-td>
               <!-- 派發人數 -->
               <q-td key="dispatch_count" :props="props">
@@ -34,7 +34,7 @@
 
               <!-- 派發方式 -->
               <q-td key="dispatch_type" :props="props">
-                {{ $t(REWARD_TYPE.I18nKeys[props.row.dispatch_type] || "common.unknow") }}
+                {{ $t(SEND_TYPE.I18nKeys[props.row.dispatch_type as SEND_TYPE.Enums] || "common.unknow") }}
               </q-td>
 
               <!-- 明細 -->
@@ -59,13 +59,13 @@
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps } from "quasar"
   import { useRoute, useRouter } from "vue-router"
-  import { REWARD_TYPE } from "@/utils/constants"
+  import { SEND_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getCommissionDetailList } from "@/api/commissionManagement"
 
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,

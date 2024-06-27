@@ -43,8 +43,8 @@
         <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
       </template>
     </q-table>
-    <!-- 電子錢包 -->
-    <q-card-section>
+    <!-- 電子錢包 暫時沒有功能先隱藏 -->
+    <!-- <q-card-section>
       <div class="text-h6 text-grey-8">
         {{ $t("table_header.electronic_wallet") }}
       </div>
@@ -80,12 +80,10 @@
           </q-td>
         </q-tr>
       </template>
-
-      <!-- 查無資料 -->
       <template #no-data>
         <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
       </template>
-    </q-table>
+    </q-table> -->
 
     <q-card-actions class="q-py-md" align="center">
       <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">

@@ -1,5 +1,8 @@
 <template>
   <div class="q-pa-md">
+    <div class="q-pl-md q-pt-md q-pr-md">
+      <SubPage action-label-i18n-key="btn.add" />
+    </div>
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-form>
         <q-card-section>
@@ -427,6 +430,7 @@
   import StepperComp from "@/components/stepper/Index.vue"
   import { useStepper } from "@/hook/useStepper"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import SubPage from "layouts/SubPage/Index.vue"
 
   // 步驟標頭
   const stepLabelsI18nKey = [

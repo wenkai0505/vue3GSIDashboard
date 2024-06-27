@@ -747,7 +747,7 @@
     try {
       $q.notify({
         type: "positive",
-        message: t("message.add_success"),
+        message: t("message.edit_success"),
         position: "top",
         timeout: 300
       })
