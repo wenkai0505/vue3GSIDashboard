@@ -269,6 +269,8 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
   import { getCurrencyList } from "@/api/common"
+  import { useEnv } from "src/hook/useEnv"
+  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   interface newItemType {
     label?: string
     value?: number
@@ -277,6 +279,8 @@
   const router = useRouter()
   const route = useRoute()
   const { t } = useI18n()
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
 
   const siteStore = useSiteStore()
   const queryStore = useQueryStore()
@@ -437,7 +441,7 @@
     }
     const payload: Request.updateMemberLevel = {
       id: Number(route.params.id as string),
-      img: form.value.img,
+      img: relativeToAbsoluteResource(form.value.img).pathname,
       lang: form.value.lang,
       valid_bet_amount: form.value.valid_bet_amount,
       deposit_amount: form.value.deposit_amount,
@@ -448,31 +452,34 @@
       promotion_type: form.value.promotion_type,
       // 每日取款次數
       withdraw_count: form.value.withdraw_count,
-      condition: [],
-      reward: []
+      condition: {},
+      reward: {}
     }
 
     // 晉級設置
     Object.keys(form.value.valid_bet_amount).forEach((currency) => {
-      let conditionData = {
-        [currency]: {
+      let label = currencyList.find((x) => x.value?.toString() == currency)?.label
+      if (label) {
+        payload.condition[label] = {
           deposit_amount: form.value.deposit_amount[currency] || 0,
           valid_bet_amount: form.value.valid_bet_amount[currency] || 0
         }
+      } else {
+        console.warn(`No label found for currency: ${currency}`)
       }
-      payload.condition.push(conditionData)
     })
     // 晉級設置
     Object.keys(form.value.promotion_bonus).forEach((currency) => {
-      let rewardData = {
-        [currency]: {
+      let label = currencyList.find((x) => x.value?.toString() == currency)?.label
+      if (label) {
+        payload.reward[label] = {
           promotion_bonus: form.value.promotion_bonus[currency] || 0,
-          promotion_birthday_bonus: form.value.promotion_birthday_bonus[currency] || 0
+          birthday_bonus: form.value.promotion_birthday_bonus[currency] || 0
         }
+      } else {
+        console.warn(`No label found for currency: ${currency}`)
       }
-      payload.reward.push(rewardData)
     })
-    // console.log(payload, "payload")
     loading.value = true
     const { code, msg } = await updateMemberLevelSettings(payload)
     if (code === 0) {
@@ -527,12 +534,10 @@
     await search(memberLevelId.value)
 
     const data = tableData.value
-    console.log(data)
 
     form.value.remark = data.remark
-    form.value.img = data.img
+    form.value.img = `${VITE_APP_BASE_API}/${data.img}`
     form.value.lang = data.lang
-    console.log(form.value.lang)
     form.value.valid_bet_amount = {}
     form.value.deposit_amount = {}
     form.value.promotion_bonus = {}

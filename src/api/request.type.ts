@@ -81,6 +81,7 @@ export type AddMemberLevel = {
     [key: string]: {
       promotion_bonus?: string | number
       promotion_birthday_bonus?: string | number
+      birthday_bonus?: string | number
     }
   }
 }
@@ -105,8 +106,6 @@ export type updateMemberLevel = AddMemberLevel & {
   level_up_tags: number
   ratio: number
   promotion_type: number
-  condition: []
-  reward: []
 }
 
 export type GetDepositAndWithdrawalList = BaseRequest & {
