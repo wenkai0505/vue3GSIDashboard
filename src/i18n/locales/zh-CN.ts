@@ -274,6 +274,7 @@ export default {
     "please_enter_card_no": "请输入卡号",
     "please_enter_account_name": "请输入账户名",
     "please_enter_currency": "请输入货币"
+
   },
   "pagination": {
     "page": "页",

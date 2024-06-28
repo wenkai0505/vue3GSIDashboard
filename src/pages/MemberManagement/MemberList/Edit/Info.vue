@@ -232,6 +232,43 @@
           </div>
         </div>
       </q-card-section>
+      <q-card-section class="q-pb-xs">
+        <div class="text-h6 text-bold">KYC</div>
+      </q-card-section>
+      <q-card-section class="q-pt-xs">
+        <div class="row q-col-gutter-md">
+          <div class="col-3" v-for="(imgitem, index) in formData.img" :key="index">
+            <div class="q-mr-md">
+              <PreviewImage
+                :parentImage="formData.img[index].img"
+                :defaultImage="addPaymentLogoDefault()"
+                :aspectRatio="'212/120'"
+                @update:modelValue="updateListImgUrl($event, index)"
+                imageToBase64
+              />
+            </div>
+            <div class="col q-mr-md q-pt-md text-left">
+              <div class="img_tool">
+                <div class="left-btn">
+                  <span v-if="formData.img[index].img === ''">*{{ $t("common.Image2mb") }}</span>
+                  <q-btn v-else outline color="main-color" @click="onShow(index)">
+                    {{ $t("common.check") }}
+                    <q-icon class="q-ml-xs" size="xs" name="visibility" />
+                  </q-btn>
+                </div>
+                <div class="right-btn">
+                  <q-btn outline color="deep-orange" @click="removePic(index)">
+                    {{ $t("btn.remove") }}
+                    <q-icon class="q-ml-xs" size="xs" name="delete_outline" />
+                  </q-btn>
+                </div>
+              </div>
+            </div>
+            <!--end-->
+          </div>
+        </div>
+      </q-card-section>
+
       <q-table
         square
         hide-pagination
@@ -286,9 +323,7 @@
           </q-tr>
         </template>
       </q-table>
-      <q-card-section>
-        <q-separator />
-      </q-card-section>
+
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.current_balance") }}</div>
       </q-card-section>
@@ -310,6 +345,27 @@
         </template>
       </q-table>
 
+      <q-card-section class="q-pb-xs">
+        <div class="text-h6 text-bold">{{ $t("common.current_audit") }}</div>
+      </q-card-section>
+      <q-table
+        square
+        hide-pagination
+        :rows-per-page-options="[0]"
+        :rows="currentAuditcurrency"
+        :columns="currentAuditTableColumn"
+        row-key="id"
+        table-header-class="bg-success"
+      >
+        <template #body="props">
+          <q-tr :props="props">
+            <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
+              {{ props.row[col.name] }}
+            </q-td>
+          </q-tr>
+        </template>
+      </q-table>
+
       <q-card-actions class="q-py-md" align="center">
         <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
           {{ $t("btn.cancel") }}
@@ -318,6 +374,12 @@
       </q-card-actions>
     </q-form>
   </q-card>
+  <vue-easy-lightbox
+    :visible="showFullscreenImage"
+    :imgs="showPic"
+    @hide="onHide"
+    :rotateDisabled="true"
+  ></vue-easy-lightbox>
 </template>
 
 <script lang="ts" setup>
@@ -338,11 +400,15 @@
   import { useQueryStore } from "@/stores/queryStore"
 
   import { format } from "date-fns"
+  import { useImage } from "@/hook/useImage"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
+  import VueEasyLightbox from "vue-easy-lightbox"
 
   type CurrencyBalances = {
     [key: string]: number
   }
-
+  const { addPaymentLogoDefault } = useImage()
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
@@ -356,6 +422,7 @@
   let dropdownData = reactive({
     memberLevelList: [] as IDropdownItem<number>[]
   })
+
   const form = reactive<GetMemberInformation>([
     {
       id: 0,
@@ -385,10 +452,71 @@
       blockDepositTags: [],
       blockWithdrawalTags: [],
       blockPromotionTags: [],
-      agent_id: 0
+      agent_id: 0,
+      img: [
+        {
+          id: 1,
+          member_id: 3,
+          img: "uploads/promotions/2_en.png",
+          created_at: "2024-06-28T12:00:00Z",
+          created_by: 3
+        },
+        {
+          id: 2,
+          member_id: 3,
+          img: "uploads/promotions/2_en.png",
+          created_at: "2024-06-28T12:00:00Z",
+          created_by: 3
+        }
+      ]
     }
   ])
+  //刪除跟更換圖片都要寫入delImgId 給後端
+  const delImgId: number[] = []
+  const updateListImgUrl = (value: string, index: number) => {
+    const imgData = formData.img[index]
+    imgData.img = value
+    //只要是更換圖
+    if (value.includes("base64,")) {
+      if (imgData.id !== -1) {
+        delImgId.push(imgData.id)
+      } /*else {
+        imgData.id = 0
+      }*/
+    }
+    //如果是最後一張圖上傳再開啟下一個
+    if (formData.img.length < 5 && imgData.id == -1 && value.includes("base64,")) {
+      imgData.id = 0
+      formData.img.push({
+        id: -1,
+        member_id: 0,
+        img: "",
+        created_at: "",
+        created_by: 0
+      })
+    }
+    console.log(formData.img)
+    console.log(delImgId)
+  }
+
+  const removePic = (index: number) => {
+    if (index >= 0 && index < formData.img.length && formData.img[index].img !== "" && formData.img[index].id !== -1) {
+      //formData.img[index].img = ""
+      delImgId.push(formData.img[index].id)
+      formData.img.splice(index, 1)
+    }
+  }
+  const showFullscreenImage = ref(false)
+  let showPic = ""
+
+  const onShow = (index: number) => {
+    showPic = formData.img[index].img
+    showFullscreenImage.value = true
+  }
+  const onHide = () => (showFullscreenImage.value = false)
+
   const currency: Ref<CurrencyBalances[]> = ref([{}])
+  const currentAuditcurrency: Ref<CurrencyBalances[]> = ref([{}])
 
   function goBack() {
     router.back()
@@ -445,8 +573,8 @@
         formData.last_withdrawal_time = data.last_withdrawal_at
           ? format(new Date(data.last_withdrawal_at), "yyyy-MM-dd HH:mm:ss")
           : ""
-        formData.referral_code = window.location.hostname + "#/Register?Referral=" + data.account
-        //formData.agent_id = data.agent_id
+
+        //formData.referral_code = window.location.hostname + "#/Register?Referral=" + data.account
 
         formData.label = data.labels ? data.labels : []
         data.wallets.forEach((wallet: { currency: string; balance: number }) => {
@@ -458,9 +586,39 @@
             sortable: false,
             align: "center"
           })
-
           currency.value[0] = {
             ...currency.value[0],
+            [wallet.currency]: wallet.balance
+          }
+          //}
+        })
+
+        //圖片相關
+        formData.img = formData.img.map((item) => ({
+          ...item,
+          img: relativeToAbsoluteResource(item.img).href
+        }))
+        if (formData.img.length < 5) {
+          formData.img.push({
+            id: -1,
+            member_id: 0,
+            img: "",
+            created_at: "",
+            created_by: 0
+          })
+        }
+        //稽核
+        data.wallets.forEach((wallet: { currency: string; balance: number }) => {
+          //if (wallet.balance > 0) {
+          currentAuditTableColumn.value?.push({
+            name: wallet.currency,
+            label: wallet.currency,
+            field: wallet.currency,
+            sortable: false,
+            align: "center"
+          })
+          currentAuditcurrency.value[0] = {
+            ...currentAuditcurrency.value[0],
             [wallet.currency]: wallet.balance
           }
           //}
@@ -549,6 +707,7 @@
   // ])
 
   const balanceTableColumn = ref<QTableProps["columns"]>([])
+  const currentAuditTableColumn = ref<QTableProps["columns"]>([])
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
@@ -605,6 +764,8 @@
     router.push({ name: "MemberList" })
   }
 
+  const imageCount = 4
+
   const $q = useQuasar()
   const isLoading = ref(false)
   //8~20字內，至少包含1個大寫字母，1個小寫字母和1個號碼
@@ -624,6 +785,10 @@
     }
 
     const id = route.params.id as string
+    //只傳base64給後端
+    const base64Imgs = formData.img.filter((entry) => entry.img.startsWith("data:image")).map((entry) => entry.img)
+    //只刪除或更新的id
+    const filteredDelArr = delImgId.filter((num) => num !== 0 && num !== -1)
 
     const sendData = {
       id: parseInt(id),
@@ -651,6 +816,7 @@
     /* if (sendData.dob === "") {
       delete sendData.dob
     }*/
+
     const res = await updateMemberInfo(sendData)
     if (res.code === 0) {
       $q.notify({
@@ -730,6 +896,7 @@
 
 <style lang="scss" scoped>
   @import "@/css/subPage.scss";
+
   /*::v-deep(.q-textarea .q-field__control) {
     height: 56px;
   }
@@ -756,5 +923,56 @@
   .verified {
     font-size: 12px;
     color: #26bf94;
+  }
+  .img_tool {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    span {
+      font-size: 12px;
+    }
+  }
+  .left-btn,
+  .right-btn {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  // fullscreen
+  .vel-modal {
+    ::v-deep(.vel-img-wrapper) {
+      cursor: grab !important;
+      &:active {
+        cursor: grabbing !important;
+      }
+    }
+    ::v-deep(.vel-toolbar) {
+      background-color: transparent;
+      .toolbar-btn {
+        background-color: transparent;
+        .vel-icon {
+          width: 40px;
+          height: 40px;
+        }
+      }
+      .toolbar-btn__resize {
+        display: none;
+      }
+    }
+    ::v-deep(.btn__close) {
+      width: 33px;
+      height: 33px;
+      background-color: rgba($color: #fff, $alpha: 0.2);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 1;
+      .vel-icon {
+        width: 18px;
+        height: 18px;
+      }
+    }
   }
 </style>

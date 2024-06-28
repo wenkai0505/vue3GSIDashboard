@@ -274,6 +274,7 @@ export default {
     "please_enter_card_no": "請輸入卡號",
     "please_enter_account_name": "請輸入帳戶名稱",
     "please_enter_currency": "請輸入貨幣"
+
   },
   "pagination": {
     "page": "頁",
