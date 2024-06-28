@@ -266,7 +266,14 @@ export default {
     "verificationError": "驗證有誤",
     "sure_to_force_all_send_reward": "確認要全部派發嗎",
     "add_and_edit_withdrawal_method": "新增/编辑取款方式",
-    "delete_withdrawal settings": "此操作將永久刪除取款設定，是否繼續？"
+    "delete_withdrawal settings": "此操作將永久刪除取款設定，是否繼續？",
+    "Image2mb": "圖片檔案不超過2MB",
+    "current_audit": "當前稽核",
+    "please_enter_bank": "請輸入銀行",
+    "please_enter_branch": "請輸入分支",
+    "please_enter_card_no": "請輸入卡號",
+    "please_enter_account_name": "請輸入帳戶名稱",
+    "please_enter_currency": "請輸入貨幣"
   },
   "pagination": {
     "page": "頁",

@@ -866,13 +866,17 @@ export type GetNotificationRecordList = BaseRequest & {
 }
 
 export type GetBankSettingItem = BaseRequest & {
-  id: number
+  id: string
+  type: number
   bank: string
-  card_number: string
+  branch: string
+  card_no: string
   currency: number
   account_name: string
-  created_on: number
-  frequently_used_accounts: string
+}
+
+export type DeleteBankSettingItem = BaseRequest & {
+  id: string
 }
 
 export type GetElectronicWalletItem = BaseRequest & {

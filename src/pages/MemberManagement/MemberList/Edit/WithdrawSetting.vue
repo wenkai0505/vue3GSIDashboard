@@ -43,8 +43,8 @@
             {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm:ss") }}
           </q-td>
           <q-td key="status" :props="props">
-            <q-icon v-if="props.row.status" size="xs" color="positive" name="check_circle" />
-            <q-icon v-else color="red-13" size="xs" name="cancel" />
+            <q-icon v-if="props.row.deleted" size="xs" color="positive" name="check_circle" />
+            <span v-else>- - -</span>
           </q-td>
           <q-td key="actions" :props="props">
             <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
@@ -220,8 +220,8 @@
               :options="store.currencyList"
               outlined
               dense
-              emit-value
               map-options
+              emit-value
               color="primary"
               style="min-width: 4.6875rem"
               :option-label="(item) => (item && item.label ? $t(`currency.${item.label}`) : item.value)"
@@ -255,7 +255,12 @@
   import { CustomQTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { getWithdrawSettingList } from "@/api/member"
+  import {
+    getWithdrawSettingList,
+    updateWithdrawSettingList,
+    addWithdrawSettingList,
+    deleteWithdrawSettingList
+  } from "@/api/member"
   import { useQueryStore } from "@/stores/queryStore"
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
@@ -393,7 +398,7 @@
   }
   const dialogData = reactive<{
     edit: {
-      id: number
+      id: string
       type: number
       bank: string
       branch: string
@@ -401,9 +406,9 @@
       currency: number
       account_name: string
     }
-    remove: { id: number }
+    remove: { id: string }
     add: {
-      id: number
+      id: string
       type: number
       bank: string
       branch: string
@@ -412,9 +417,9 @@
       account_name: string
     }
   }>({
-    edit: { id: 0, type: 1, bank: "", branch: "", card_no: "", currency: 0, account_name: "" },
-    remove: { id: 0 },
-    add: { id: 0, type: 1, bank: "", branch: "", card_no: "", currency: 0, account_name: "" }
+    edit: { id: route.params.id as string, type: 1, bank: "", branch: "", card_no: "", currency: 0, account_name: "" },
+    remove: { id: route.params.id as string },
+    add: { id: route.params.id as string, type: 1, bank: "", branch: "", card_no: "", currency: 0, account_name: "" }
   })
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     edit: {
@@ -438,7 +443,7 @@
     if (dialogData.add.bank === "") {
       $q.notify({
         type: "negative",
-        message: t("common.please_enter_content"),
+        message: t("common.please_enter_bank"),
         position: "top",
         timeout: 1000
       })
@@ -446,7 +451,7 @@
     } else if (dialogData.add.branch === "") {
       $q.notify({
         type: "negative",
-        message: t("common.please_enter_content"),
+        message: t("common.please_enter_branch"),
         position: "top",
         timeout: 1000
       })
@@ -454,7 +459,7 @@
     } else if (dialogData.add.card_no === "") {
       $q.notify({
         type: "negative",
-        message: t("common.please_enter_content"),
+        message: t("common.please_enter_card_no"),
         position: "top",
         timeout: 1000
       })
@@ -462,7 +467,15 @@
     } else if (dialogData.add.account_name === "") {
       $q.notify({
         type: "negative",
-        message: t("common.please_enter_content"),
+        message: t("common.please_enter_account_name"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.add.currency === 0) {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_currency"),
         position: "top",
         timeout: 1000
       })
@@ -471,6 +484,7 @@
     openAddLoading()
 
     const sendData = {
+      id: route.params.id as string,
       type: dialogData.add.type,
       bank: dialogData.add.bank,
       branch: dialogData.add.branch,
@@ -479,7 +493,7 @@
       account_name: dialogData.add.account_name
     }
 
-    const res = await addMemberPrivateMessage(sendData)
+    const res = await addWithdrawSettingList(sendData)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -524,7 +538,7 @@
   const onAction = async (row: WithdrawSettingItem) => {
     openeditLoading()
     dialogData.edit.id = row.id
-    const res = await MemberPrivateMessageDetail(memberId, row.id)
+    const res = await updateWithdrawSettingList(memberId, row.id)
     if (res.code === 0) {
       dialogData.edit.type = res.data.mail_type
       dialogData.edit.bank = res.data.bank
@@ -547,7 +561,7 @@
     if (dialogData.edit.bank === "") {
       $q.notify({
         type: "negative",
-        message: t("common.please_enter_content"),
+        message: t("common.please_enter_bank"),
         position: "top",
         timeout: 1000
       })
@@ -555,7 +569,7 @@
     } else if (dialogData.edit.branch === "") {
       $q.notify({
         type: "negative",
-        message: t("common.please_enter_content"),
+        message: t("common.please_enter_branch"),
         position: "top",
         timeout: 1000
       })
@@ -563,7 +577,7 @@
     } else if (dialogData.edit.card_no === "") {
       $q.notify({
         type: "negative",
-        message: t("common.please_enter_content"),
+        message: t("common.please_enter_card_no"),
         position: "top",
         timeout: 1000
       })
@@ -571,7 +585,15 @@
     } else if (dialogData.edit.account_name === "") {
       $q.notify({
         type: "negative",
-        message: t("common.please_enter_content"),
+        message: t("common.please_enter_account_name"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.edit.currency === 0) {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_currency"),
         position: "top",
         timeout: 1000
       })
@@ -580,15 +602,16 @@
     openeditLoading()
 
     const sendData = {
-      type: dialogData.add.type,
-      bank: dialogData.add.bank,
-      branch: dialogData.add.branch,
-      card_no: dialogData.add.card_no,
-      currency: dialogData.add.currency,
-      account_name: dialogData.add.account_name
+      id: route.params.id as string,
+      type: dialogData.edit.type,
+      bank: dialogData.edit.bank,
+      branch: dialogData.edit.branch,
+      card_no: dialogData.edit.card_no,
+      currency: dialogData.edit.currency,
+      account_name: dialogData.edit.account_name
     }
 
-    const res = await updatePrivateMessage(sendData)
+    const res = await updateWithdrawSettingList(sendData)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -619,15 +642,14 @@
   } = useDialog()
 
   function onRemove(row: WithdrawSettingItem) {
-    dialogData.remove = row
     openRemoveDialog(row)
   }
   async function handleRemove() {
+    const sendData = {
+      id: route.params.id as string
+    }
     openRemoveLoading()
-
-    console.log(dialogData.remove)
-
-    const res = await delMemberPrivateMessage(dialogData.remove.id)
+    const res = await deleteWithdrawSettingList(sendData)
     if (res.code === 0) {
       $q.notify({
         type: "positive",

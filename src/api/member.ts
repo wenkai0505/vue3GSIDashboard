@@ -505,7 +505,7 @@ export const getMemberTagOptionList = () => {
 //會員標籤 end
 export const getMemberLevel = async (params: { id: number }) => {
   return await get<Response.MemberInfoLevelItem>(`/levels/${params.id}`, {
-    name: "getWithdrawSettingList"
+    name: "getMemberLevel"
   })
 }
 
@@ -514,6 +514,37 @@ export const getWithdrawSettingList = async (params: Request.GetBankSettingItem)
   return await get<Response.GetBetReportList>(`/withdraw/member/${params.id}/bank_card`, {
     name: "getWithdrawSettingList"
   })
+}
+
+export const updateWithdrawSettingList = async (params: Request.GetBankSettingItem) => {
+  return await put<Response.GetMemberPrivateMessage>(`withdraw/member/${params.id}/bank_card`, params, {
+    name: "updateWithdrawSettingList"
+  })
+}
+
+export const addWithdrawSettingList = async (params: Request.GetBankSettingItem) => {
+  console.log(params, "params")
+  const payload = {
+    payment_type_id: params.type,
+    name: params.bank,
+    branch: params.branch,
+    account_number: params.card_no,
+    currency: params.currency,
+    account_name: params.account_name
+  }
+  return await post<Response.GetMemberPrivateMessage>(`withdraw/member/${params.id}/bank_card`, payload, {
+    name: "addWithdrawSettingList"
+  })
+}
+
+export const deleteWithdrawSettingList = async (params: Request.DeleteBankSettingItem) => {
+  return await deleteData<Response.GetMemberPrivateMessage>(
+    `/withdraw/member/${params.id}/bank_card`,
+    {},
+    {
+      name: "deleteWithdrawSettingLis"
+    }
+  )
 }
 
 export const getMemberTransactionReport = async (params: Request.GetMemberTransactionReport) => {

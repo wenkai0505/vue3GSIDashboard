@@ -266,7 +266,14 @@ export default {
     "verificationError": "Verification error",
     "sure_to_force_all_send_reward": "Are you sure you want to force all distribution?",
     "add_and_edit_withdrawal_method": "Add/edit withdrawal method",
-    "delete_withdrawal settings": "This operation will permanently delete the withdrawal settings. Do you want to continue?"
+    "delete_withdrawal settings": "This operation will permanently delete the withdrawal settings. Do you want to continue?",
+    "Image2mb": "Image files should not exceed 2MB",
+    "current_audit": "Current Audit",
+    "please_enter_bank": "Please Enter Bank",
+    "please_enter_branch": "Please Enter Branch",
+    "please_enter_card_no": "Please Enter Card Number",
+    "please_enter_account_name": "Please Enter Account Name",
+    "please_enter_currency": "Please Enter Currency"
   },
   "pagination": {
     "page": "Page",
