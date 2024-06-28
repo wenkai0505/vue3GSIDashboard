@@ -29,7 +29,7 @@
                 {{ props.row.mail_title }}
               </q-td>
               <q-td key="mail_body" :props="props">
-                <div v-html="truncatedHtmlContent(props.row.mail_body)"></div>
+                <div v-html="truncatedHtmlContent(props.row.mail_body)" class="centered-content"></div>
               </q-td>
               <q-td key="send_at" :props="props">
                 {{ format(props.row.send_at, "yyyy-MM-dd HH:mm:ss") }}
@@ -226,18 +226,19 @@
 
   const isLoading = ref(false)
   const $q = useQuasar()
+  let catchQueryForm: GetMemberPrivateMessage
 
   let { search, tableData, totalSize } = useSearch(getMemberPrivateMessage)
   let memberId = 0
   async function onSubmit(queryForm: GetMemberPrivateMessage) {
     memberId = parseInt(route.params.id as string)
+
     queryForm.id = memberId
+    catchQueryForm = queryForm
+
     await search(queryForm)
   }
   const { genTimeFormat } = useCommon()
-  onMounted(() => {
-    onSubmit()
-  })
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
@@ -352,8 +353,6 @@
   async function handleRemove() {
     openRemoveLoading()
 
-    console.log(dialogData.remove)
-
     const res = await delMemberPrivateMessage(dialogData.remove.id)
     if (res.code === 0) {
       $q.notify({
@@ -363,7 +362,7 @@
         timeout: 300
       })
       closeRemoveDialog()
-      onSubmit()
+      onSubmit(catchQueryForm)
     } else {
       $q.notify({
         type: "negative",
@@ -459,7 +458,7 @@
         position: "top",
         timeout: 300
       })
-      onSubmit()
+      onSubmit(catchQueryForm)
       closeEditDialog()
     } else {
       $q.notify({
@@ -535,7 +534,7 @@
         position: "top",
         timeout: 300
       })
-      onSubmit()
+      onSubmit(catchQueryForm)
       closeAddDialog()
     } else {
       $q.notify({
@@ -549,8 +548,8 @@
   }
   function truncatedHtmlContent(str: string) {
     const content = str || ""
-    if (content.length > 100) {
-      return content.substring(0, 100) + "..."
+    if (content.length > 30) {
+      return content.substring(0, 30) + "..."
     } else {
       return content
     }
@@ -569,5 +568,18 @@
   }
   ::v-deep(.custom-hide) {
     display: none;
+  }
+
+  ::v-deep(.q-td) {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: center;
+    p {
+      margin: 0;
+    }
+  }
+  .centered-content {
+    display: inline-block;
+    vertical-align: middle;
   }
 </style>

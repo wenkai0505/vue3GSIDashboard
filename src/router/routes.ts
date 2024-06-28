@@ -272,12 +272,12 @@ export const routes: RouteRecordRaw[] = [
                     component: () => import("pages/MemberManagement/MemberList/Edit/PrivateMessage.vue"),
                     meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.private_message" }
                   },
-                  {
+                  /* {
                     path: "OperationReport",
                     name: "EditOperationReport",
                     component: () => import("pages/MemberManagement/MemberList/Edit/OperationReport.vue"),
                     meta: { menuShow: ["agent", , "amusevip"], i18nKey: "menu.operation_report" }
-                  },
+                  },*/
                   {
                     path: "Remark",
                     name: "EditRemark",
