@@ -33,7 +33,7 @@ export const addMemberLevelSettings = async (params: Request.AddMemberLevel) => 
 }
 
 export const updateMemberLevelSettings = async (params: Request.updateMemberLevel) => {
-  return put(`level/${params.id}`, params, {
+  return put(`levels/${params.id}`, params, {
     name: "updateMemberLevelSettings"
   })
 }
