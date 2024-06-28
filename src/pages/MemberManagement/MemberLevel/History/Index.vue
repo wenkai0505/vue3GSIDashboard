@@ -28,14 +28,14 @@
                 <q-td key="new_level_lang" :props="props"> {{ getDynamicLangValue(props.row.new_level_lang) }} </q-td>
 
                 <!-- 異動方式 -->
-                <q-td key="modify_type" :props="props">
+                <!-- <q-td key="modify_type" :props="props">
                   {{
                     $t(
                       MEMBER_LEVEL_MODIFY_TYPE.I18nKeys[props.row.type as MEMBER_LEVEL_MODIFY_TYPE.Enums] ||
                         "common.unknow"
                     )
                   }}
-                </q-td>
+                </q-td>-->
 
                 <!-- 生日 -->
                 <q-td key="modify_reason" :props="props">
@@ -310,13 +310,13 @@
       align: "center"
     },
 
-    {
+    /* {
       name: "modify_type",
       label: t("table_header.modify_type"),
       field: "modify_type",
       sortable: false,
       align: "center"
-    },
+    },*/
     {
       name: "modify_reason",
       label: t("table_header.modify_reason"),

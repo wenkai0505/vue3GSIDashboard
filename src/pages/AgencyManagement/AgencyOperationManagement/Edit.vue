@@ -167,7 +167,7 @@
 
         <q-card-section class="q-pb-xs" v-if="!spinShow">
           <SelectAllOptionGroup
-            :parent-value="form.product_code"
+            :parent-value="form.product_code_list"
             :group-options="productTag"
             :title="$t('table_header.product_setting')"
             @update:parentValue="handelproductTag"
@@ -242,7 +242,7 @@
     created_at: "",
     user_id: 0,
     currency_ids: [],
-    product_code: []
+    product_code_list: []
   })
 
   function goBack() {
@@ -311,7 +311,7 @@
         form.currency_ids = tableData.value.currency_ids
         form.is_ban = tableData.value.is_ban
         form.unbind_2fa = tableData.value.unbind_2fa
-        form.product_code = tableData.value.product_code
+        form.product_code_list = tableData.value.product_code_list ? tableData.value.product_code_list : []
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -319,7 +319,7 @@
       })
   })
   const handelproductTag = (value: []) => {
-    form.product_code = value
+    form.product_code_list = value
   }
 
   function onCancel() {
@@ -346,7 +346,7 @@
       is_ban: form.is_ban,
       unbind_2fa: form.unbind_2fa,
       currency_ids: form.currency_ids,
-      product_code: form.product_code
+      product_code_list: form.product_code_list
     }
     if (form.password) {
       if (!rule.test(form.password)) {
