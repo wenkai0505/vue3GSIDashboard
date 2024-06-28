@@ -42,7 +42,7 @@
               >
                 <div class="text-h6">
                   <q-input
-                    v-model.trim="form.lang[language.current]"
+                    v-model.trim="form.lang[lang.label]"
                     outlined
                     dense
                     hide-bottom-space
@@ -84,7 +84,7 @@
             <div class="text-bold q-mb-md text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
             <div class="col">
               <q-input
-                v-model.number="form.ratio"
+                v-model.number="form.withdraw_count"
                 outlined
                 dense
                 hide-bottom-space
@@ -127,7 +127,12 @@
             <div class="text-bold q-mb-md text-left">{{ $t("common.promotion_settings") }}</div>
             <div class="row items-center">
               <div class="text-bold q-mb-md text-left">{{ $t("table_header.promotion_calculation_method") }}</div>
-              <q-option-group v-model="form.level_up_tags" :options="levelUpTags" color="primary" class="row q-mb-md" />
+              <q-option-group
+                v-model="form.promotion_type"
+                :options="levelUpTags"
+                color="primary"
+                class="row q-mb-md"
+              />
             </div>
             <q-markup-table square separator="none">
               <thead thead class="bg-success">
@@ -138,6 +143,55 @@
                 <tr>
                   <th>{{ $t("table_header.level_up_reward") }}</th>
                   <th>{{ $t("table_header.birthday_reward") }}</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr v-for="item in queryStore.currencyList" :key="item.value">
+                  <!-- 幣別 -->
+                  <td key="currency">
+                    {{ item.label }}
+                  </td>
+
+                  <!-- 有效投注 -->
+                  <q-td key="valid_betting">
+                    <q-number
+                      v-model="form.promotion_bonus[item.value]"
+                      :options="generalOptions"
+                      outlined
+                      dense
+                      hide-bottom-space
+                      outline
+                      borderless
+                      :placeholder="$t('common.please_enter_content')"
+                    />
+                  </q-td>
+
+                  <!-- 存款金額 -->
+                  <q-td key="deposit_amount">
+                    <q-number
+                      v-model="form.promotion_birthday_bonus[item.value]"
+                      :options="generalOptions"
+                      outlined
+                      dense
+                      hide-bottom-space
+                      outline
+                      borderless
+                      :placeholder="$t('common.please_enter_content')"
+                    />
+                  </q-td>
+                </tr>
+              </tbody>
+            </q-markup-table>
+            <q-markup-table square separator="none">
+              <thead thead class="bg-success">
+                <tr>
+                  <th rowspan="2">{{ $t("table_header.currency") }}</th>
+                  <th colspan="2">{{ $t("table_header.level_up_condition") }}</th>
+                </tr>
+                <tr>
+                  <th>{{ $t("table_header.validate_bet") }}</th>
+                  <th>{{ $t("table_header.deposit_amount") }}</th>
                 </tr>
               </thead>
 
@@ -209,7 +263,7 @@
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import SubPage from "layouts/SubPage/Index.vue"
   import { CURRENCY_TYPE, LANGUAGE_TYPE, LEVEL_UP_TYPE, MEMBER_LEVEL } from "@/utils/constants"
-  import { getMemberLevelDetail, updateMemberLevelSettings } from "@/api/memberLevel"
+  import { getMemberLevelSingleDetail, updateMemberLevelSettings } from "@/api/memberLevel"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import type * as Request from "@/api/request.type"
   import { useSiteStore } from "@/stores/siteStore"
@@ -227,7 +281,7 @@
   const siteStore = useSiteStore()
   const queryStore = useQueryStore()
   const { moneyFormat } = useCommon()
-  const { search, tableData } = useSearch(getMemberLevelDetail)
+  const { search, tableData } = useSearch(getMemberLevelSingleDetail)
   const { addAvatarDefault } = useImage()
   const { convertValuesToNumber } = useForm()
 
@@ -274,7 +328,19 @@
 
   const memberLevelId = ref(0)
   const loading = ref(false)
-  const form = ref({
+  interface FormType {
+    remark: string
+    img: string
+    lang: Record<string, string>
+    withdraw_count: number
+    promotion_type: number
+    valid_bet_amount: Record<string, number>
+    deposit_amount: Record<string, number>
+    promotion_bonus: Record<string, number>
+    promotion_birthday_bonus: Record<string, number>
+  }
+
+  const form = ref<FormType>({
     remark: "",
     img: "",
     lang: {
@@ -285,8 +351,7 @@
       "zh-cn": "",
       "zh-tw": ""
     },
-    ratio: 0,
-    level_up_tags: 0,
+    withdraw_count: 0,
     promotion_type: 0,
     valid_bet_amount: {},
     deposit_amount: {},
@@ -295,7 +360,7 @@
   })
 
   function addRatio(num: number) {
-    form.ratio += num
+    form.value.withdraw_count += num
   }
 
   const dataModel = reactive<{
@@ -380,9 +445,9 @@
       promotion_birthday_bonus: form.value.promotion_birthday_bonus,
       remark: form.value.remark,
       // 晉級計算方式
-      promotion_type: form.value.level_up_tags,
+      promotion_type: form.value.promotion_type,
       // 每日取款次數
-      withdraw_count: form.value.ratio,
+      withdraw_count: form.value.withdraw_count,
       condition: [],
       reward: []
     }
@@ -461,18 +526,30 @@
     memberLevelId.value = parseInt(route.params.id as string)
     await search(memberLevelId.value)
 
-    form.remark = tableData.value.remark
-    form.img = tableData.value.img
-    form.lang = tableData.value.lang
-    form.valid_bet_amount = tableData.value.valid_bet_amount
-    form.deposit_amount = tableData.value.deposit_amount
-    form.promotion_bonus = tableData.value.promotion_bonus
-    form.promotion_birthday_bonus = tableData.value.promotion_birthday_bonus
-    form.single_withdraw_limit = tableData.value.single_withdraw_limit
-    form.total_withdraw_limit = tableData.value.total_withdraw_limit
-    form.withdraw_count = tableData.value.withdraw_count
-    form.deposit_method = tableData.value.deposit_method
-    form.withdraw_method = tableData.value.withdraw_method
+    const data = tableData.value
+    console.log(data)
+
+    form.value.remark = data.remark
+    form.value.img = data.img
+    form.value.lang = data.lang
+    console.log(form.value.lang)
+    form.value.valid_bet_amount = {}
+    form.value.deposit_amount = {}
+    form.value.promotion_bonus = {}
+    form.value.promotion_birthday_bonus = {}
+
+    data.condition.forEach((item: any) => {
+      form.value.valid_bet_amount[item.currency_id] = item.valid_bet_amount
+      form.value.deposit_amount[item.currency_id] = item.deposit_amount
+    })
+
+    data.reward.forEach((item: any) => {
+      form.value.promotion_bonus[item.currency_id] = item.promotion_bonus
+      form.value.promotion_birthday_bonus[item.currency_id] = item.birthday_bonus
+    })
+
+    form.value.withdraw_count = data.withdraw_count
+    form.value.promotion_type = data.promotion_type
   })
 </script>
 

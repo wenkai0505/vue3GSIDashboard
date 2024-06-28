@@ -204,6 +204,10 @@
     await memberLevelStore.initCurrencyValue()
     nextPrevStep(true)
   }
+
+  onMounted(() => {
+    form.value.promotion_type = 1
+  })
 </script>
 
 <style lang="scss" scoped>

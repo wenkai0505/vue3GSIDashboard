@@ -8,9 +8,21 @@ export const getMemberLevelSettings = async () => {
   })
 }
 
+export const getLevelSettings = async () => {
+  return get<Response.GetMemberLevelList>("levels", null, {
+    name: "getLevelSettings"
+  })
+}
+
 export const getMemberLevelDetail = async (levelID: number) => {
   return get<Response.MemberLevelItem>(`member/level/${levelID}`, null, {
     name: "getMemberLevelDetail"
+  })
+}
+
+export const getMemberLevelSingleDetail = async (levelID: number) => {
+  return get<Response.MemberLevelItem>(`levels/${levelID}`, null, {
+    name: "getMemberLevelSingleDetail"
   })
 }
 
