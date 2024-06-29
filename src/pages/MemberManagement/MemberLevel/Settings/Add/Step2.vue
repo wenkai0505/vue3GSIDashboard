@@ -7,7 +7,7 @@
           <div class="text-bold q-mb-md text-left">{{ $t("common.promotion_settings") }}</div>
           <div class="row items-center">
             <div class="text-bold q-mb-md text-left">{{ $t("table_header.promotion_calculation_method") }}</div>
-            <q-option-group v-model="form.level_up_tags" :options="levelUpTags" color="primary" class="row q-mb-md" />
+            <q-option-group v-model="form.promotion_type" :options="levelUpTags" color="primary" class="row q-mb-md" />
           </div>
           <q-markup-table square separator="none">
             <thead class="bg-success">
@@ -164,13 +164,12 @@
       promotion_birthday_bonus: form.value.promotion_birthday_bonus,
       remark: form.value.remark,
       // 晉級計算方式
-      promotion_type: form.value.level_up_tags,
+      promotion_type: form.value.promotion_type,
       // 每日取款次數
       withdraw_count: form.value.ratio,
       condition: {},
       reward: {}
     }
-
     // 晉級設置
     Object.keys(form.value.deposit_amount).forEach((currency) => {
       payload.condition[currency] = {

@@ -443,22 +443,21 @@
       <template #body="props">
         <q-tr :props="props">
           <!-- 派發等級 -->
-          <q-td>{{ getDynamicLangValue(props.row.level) }}</q-td>
+          <q-td>{{ props.row.level }}</q-td>
           <!-- 層級名稱 -->
           <q-td>{{ getDynamicLangValue(props.row.lang) }}</q-td>
 
           <!-- 有效投注 -->
-          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.valid_bet_amount)) }}</q-td>
+          <q-td>{{ moneyFormat(props.row.condition[0]?.valid_bet_amount) }}</q-td>
 
           <!-- 存款金額 -->
-          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.deposit_amount)) }}</q-td>
+          <q-td>{{ moneyFormat(props.row.condition[0]?.deposit_amount) }}</q-td>
 
           <!-- 晉級禮金 -->
-          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_bonus)) }}</q-td>
+          <q-td>{{ moneyFormat(props.row.reward[0]?.promotion_bonus) }}</q-td>
 
           <!-- 生日禮金 -->
-          <q-td>{{ moneyFormat(getDynamicCurrencyValue(props.row.promotion_birthday_bonus)) }}</q-td>
-
+          <q-td>{{ moneyFormat(props.row.reward[0]?.birthday_bonus) }}</q-td>
           <!-- 取款限額 -->
           <!-- <q-td>{{
             `${moneyFormat(getDynamicCurrencySingleWithdraw(props.row.single_withdraw_limit).min)} - ${moneyFormat(
@@ -520,7 +519,13 @@
     LANGUAGE_TYPE,
     REPEAT_DISTRIBUTION_TYPE
   } from "@/utils/constants"
-  import { getMemberLevelSettings, getMemberLevelDetail, deleteMemberLevelSettings } from "@/api/memberLevel"
+  import {
+    getLevelSettings,
+    getMemberLevelSettings,
+    getMemberLevelDetail,
+    updateMemberLevelSettings,
+    deleteMemberLevelSettings
+  } from "@/api/memberLevel"
   import type * as Response from "@/api/response.type"
   import { getCurrencyList } from "@/api/common"
   import memberTagOption from "@/components/forms/memberTagOption.vue"
@@ -532,7 +537,7 @@
   const memberLevetStore = useMemberLevelStore()
   const languageStore = useLanguageStore()
 
-  const { search, tableData, totalSize } = useSearch(getMemberLevelSettings)
+  const { search, tableData, totalSize } = useSearch(getLevelSettings)
 
   const allowEdit = ref(false)
   const levelSettings = reactive({
@@ -719,21 +724,46 @@
   }
 
   const loading = ref(false)
+
   async function onSave() {
     loading.value = true
-    setTimeout(() => {
-      loading.value = false
+    const payload = {
+      ...levelSettings
+    }
 
+    console.log("Payload:", levelSettings)
+
+    try {
+      const { code, msg } = await updateMemberLevelSettings(payload)
+      if (code === 0) {
+        $q.notify({
+          type: "positive",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 300
+        })
+        await search()
+        allowEdit.value = false
+      } else {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch (error) {
       $q.notify({
-        type: "positive",
-        message: t("message.edit_success"),
+        type: "negative",
+        message: t("message.edit_fail"),
         position: "top",
         timeout: 300
       })
-
-      allowEdit.value = false
-    }, 1000)
+    } finally {
+      loading.value = false
+    }
   }
+
   async function onCurrentCurrencyList() {
     console.log(levelSettings.currentCurrency, "num,")
     await search()
@@ -750,7 +780,7 @@
     getCurrency()
 
     await search()
-
+    console.log(tableData.value)
     cycleSettings.week = dropdownData.weeks[0].value
     cycleSettings.month = dropdownData.months[0].value
     cycleSettings.season = dropdownData.months[0].value
@@ -849,17 +879,23 @@
   }
 
   function getDynamicLangValue(data: Response.MemberLevelLangTitle): string {
-    if (!data) return ""
+    if (!data || typeof data !== "object") {
+      console.error("Invalid data format:", data) // Log error
+      return ""
+    }
+
     const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
     if (nowLang in data) {
       return data[nowLang]
     } else {
-      // 没有 MYR 的值，则取第一个值
+      // Log to check the available keys
+      console.log("Available keys in data:", Object.keys(data))
+      // If the specific language key is not found, return the first value
       for (const key in data) {
         return data[key as LANGUAGE_TYPE.Enums]
       }
     }
-    return ""
+    return "N/A" // Default value if no valid key found
   }
 
   function getDynamicCurrencyValue(data: Response.CurrencyValue) {

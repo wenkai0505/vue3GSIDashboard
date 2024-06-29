@@ -35,7 +35,7 @@ export const useMemberLevelStore = defineStore("memberLevelStore", {
         // 派發等級
         distribution_level: 0,
         // 晉級計算方式
-        level_up_tags: 0,
+        level_up_tags: 1,
         // 每日取款次數
         ratio: 0,
         // 存款方式設置
