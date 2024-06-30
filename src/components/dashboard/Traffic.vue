@@ -25,8 +25,8 @@
         <template #body="props">
           <q-tr>
             <!-- 站點 -->
-            <q-td key="agent_title" :props="props">
-              {{ props.row.agent_title }}
+            <q-td key="agent_code" :props="props">
+              {{ props.row.agent_title || props.row.agent_code }}
             </q-td>
 
             <!-- 瀏覽數 -->
@@ -60,6 +60,7 @@
   import { CustomQTableProps, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useRouter } from "vue-router"
+  import { startOfDay, endOfDay } from "date-fns"
   import { useCommon } from "@/hook/useCommon"
   import * as Response from "@/api/response.type"
 
@@ -86,9 +87,9 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "agent_title",
+      name: "agent_code",
       label: t("table_header.site"),
-      field: "agent_title",
+      field: "agent_code",
       sortable: false,
       align: "center"
     },
@@ -119,8 +120,13 @@
 
   const router = useRouter()
   function onDetails() {
+    const today = new Date()
     router.push({
-      name: "UserReportList"
+      name: "UserReportList",
+      query: {
+        start: startOfDay(today).getTime(),
+        end: endOfDay(today).getTime()
+      }
     })
   }
 </script>

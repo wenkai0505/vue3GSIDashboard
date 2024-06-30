@@ -6,14 +6,14 @@
         <q-img class="q-mb-sm" :src="statisticsImg(datas.icon)" width="1.875rem" ratio="1" />
         <div class="text-subtitle2 text-bold">{{ $t(datas.label || "common.unknow") }}</div>
         <div class="text-h6 row" :class="`text-${datas.color}`">
-          ${{ quotaMask > 0 ? "+" : quotaMask < 0 ? "-" : "" }}
+          {{ quotaMask > 0 ? "+" : quotaMask < 0 ? "-" : "" }}$
           <span>
             {{ moneyFormat(Math.abs(quotaMask)) }}
           </span>
           <q-space style="min-width: 1.25rem" />
-          <div v-if="false" class="q-px-xs percentageWrapper">
+          <div class="q-px-xs percentageWrapper">
             {{ percentageMask >= 0 ? "+" : "" }}
-            <span v-number-animation>{{ moneyFormat(percentageMask) }}</span>
+            <span>{{ moneyFormat(percentageMask) }}</span>
             %
           </div>
         </div>
@@ -78,6 +78,7 @@
 
   const percentageMask = computed(() => {
     let returnValue = 0
+    console.log(props.datas.percentage)
     try {
       if (typeof props.datas.percentage === "number") {
         returnValue = props.datas.percentage

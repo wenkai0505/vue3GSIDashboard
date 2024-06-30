@@ -1480,7 +1480,7 @@ export const routes: RouteRecordRaw[] = [
 
         children: [
           {
-            path: "/Report/CashReport",
+            path: "CashReport",
             component: () => import("pages/Reports/CashReport/Index.vue"),
             meta: {
               breadcrumb: [{ name: "現金報表", i18nKey: "menu.cash_report", link: "/" }],
