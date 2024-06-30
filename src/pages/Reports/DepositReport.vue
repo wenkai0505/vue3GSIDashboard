@@ -108,6 +108,7 @@
     useDepositNumber: true,
     useMemberAccount: true,
     useDatePicker: true,
+    useTimePicker: true,
     useDateType: true
   })
 

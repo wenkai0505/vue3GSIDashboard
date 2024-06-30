@@ -22,8 +22,11 @@ export type IQueryConfig = {
   /** 是否啟用「頁碼」 */
   usePagination?: boolean
 
-  /** 是否啟用「日期時間選擇器」 */
+  /** 是否啟用「日期選擇器」 */
   useDatePicker?: boolean
+
+  /** 是否啟用「時間選擇器」 */
+  useTimePicker?: boolean
 
   /** 日期時間選擇器的 label 名稱(i18n key) */
   customDateTimeLabelI18nKey?: string

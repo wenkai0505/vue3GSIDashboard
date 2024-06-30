@@ -2,7 +2,7 @@
   <div>
     <q-input
       ref="inputElement"
-      v-model="dateRangeLabel"
+      v-model="dateTimeRangeLabel"
       dense
       :outlined="withOutlined"
       :borderless="withBorderless"
@@ -19,7 +19,79 @@
           @show="isProxyShow = true"
           @hide="isProxyShow = false"
         >
-          <q-date v-model="bindDateRange" range mask="YYYY/MM/DD" minimal />
+          <q-date v-model="bindDateRange" range mask="YYYY/MM/DD" minimal>
+            <template v-if="bindDateRange && useTimePicker" #default>
+              <div class="q-gutter-md" style="max-width: 100%">
+                <q-card flat>
+                  <!-- 開始時間 -->
+                  <div class="text-overline">
+                    {{ bindDateRange.from ? bindDateRange.from : bindDateRange }}
+                  </div>
+                  <q-card-section horizontal class="align-center">
+                    <q-select
+                      v-model="bindFromHh"
+                      :options="generateStringArray(23)"
+                      outlined
+                      inline
+                      dense
+                      options-dense
+                    ></q-select>
+                    <span class="dots">：</span>
+                    <q-select
+                      v-model="bindFromMm"
+                      :options="generateStringArray(59)"
+                      outlined
+                      inline
+                      dense
+                      options-dense
+                    ></q-select>
+                    <span class="dots">：</span>
+                    <q-select
+                      v-model="bindFromSs"
+                      :options="generateStringArray(59)"
+                      outlined
+                      inline
+                      dense
+                      options-dense
+                    ></q-select>
+                  </q-card-section>
+
+                  <!-- 結束時間 -->
+                  <div class="text-overline">
+                    {{ bindDateRange.to ? bindDateRange.to : bindDateRange }}
+                  </div>
+                  <q-card-section horizontal class="align-center">
+                    <q-select
+                      v-model="bindToHh"
+                      :options="generateStringArray(23)"
+                      outlined
+                      inline
+                      dense
+                      options-dense
+                    ></q-select>
+                    <span class="dots">：</span>
+                    <q-select
+                      v-model="bindToMm"
+                      :options="generateStringArray(59)"
+                      outlined
+                      inline
+                      dense
+                      options-dense
+                    ></q-select>
+                    <span class="dots">：</span>
+                    <q-select
+                      v-model="bindToSs"
+                      :options="generateStringArray(59)"
+                      outlined
+                      inline
+                      dense
+                      options-dense
+                    ></q-select>
+                  </q-card-section>
+                </q-card>
+              </div>
+            </template>
+          </q-date>
         </q-popup-proxy>
       </template>
     </q-input>
@@ -27,7 +99,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { PropType, ref, computed, watchEffect, Ref } from "vue"
+  import { PropType, ref, reactive, computed, watchEffect, Ref, onMounted } from "vue"
   import { useCommon } from "@/hook/useCommon"
   import { QPopupProxy, QInput } from "quasar"
 
@@ -35,12 +107,14 @@
 
   const props = defineProps({
     dateTimeModel: {
-      type: Object as PropType<{ from?: string; to?: string }>,
+      type: Object as PropType<{ from?: string; fromHms?: string; to?: string; toHms?: string }>,
       required: true,
-      default: (value?: { from?: string; to?: string }) => {
+      default: (value?: { from?: string; fromHms?: string; to?: string; toHms?: string }) => {
         return {
           from: value?.from || "",
-          to: value?.to || ""
+          fromHms: value?.fromHms || "00:00:00",
+          to: value?.to || "",
+          toHms: value?.toHms || "23:59:59"
         }
       }
     },
@@ -52,7 +126,7 @@
     onUpdateDateTime: {
       type: [Function],
       required: true,
-      default: (value: { to: string; from: string }) => {
+      default: (value: { to: string; toHms: string; from: string; fromHms: string }) => {
         console.log(`function onUpdateDateTime is not exists.`)
       }
     },
@@ -65,13 +139,26 @@
       type: Boolean,
       required: false,
       default: false
+    },
+    useTimePicker: {
+      type: Boolean,
+      required: false,
+      default: () => false
     }
   })
 
-  watchEffect(() => {})
+  function generateStringArray(n: number): string[] {
+    return Array.from({ length: n + 1 }, (_, i) => i.toString().padStart(2, "0"))
+  }
 
-  const dateRangeLabel = computed(() => {
-    return dateRange.value.from && dateRange.value.to ? `${dateRange.value.from} ~ ${dateRange.value.to}` : ""
+  const dateTimeRangeLabel = computed(() => {
+    if (dateRange.value.from && dateRange.value.to) {
+      if (!props.useTimePicker) {
+        return `${dateRange.value.from} ~ ${dateRange.value.to}`
+      }
+      return `${dateRange.value.from} ${bindFromHh.value}:${bindFromMm.value}:${bindFromSs.value} ~ ${dateRange.value.to} ${bindToHh.value}:${bindToMm.value}:${bindToSs.value}`
+    }
+    return ""
   })
 
   /**
@@ -83,8 +170,12 @@
     get() {
       return props.dateTimeModel
     },
-    set(value: { from?: string; to?: string }) {
-      props.onUpdateDateTime(value)
+    set(value: { from?: string; fromHms?: string; to?: string; toHms?: string }) {
+      props.onUpdateDateTime({
+        ...value,
+        fromHms: `${bindFromHh.value}:${bindFromMm.value}:${bindFromSs.value}`,
+        toHms: `${bindToHh.value}:${bindToMm.value}:${bindToSs.value}`
+      })
     }
   })
 
@@ -115,6 +206,88 @@
     }
   })
 
+  /** 開始時間 */
+  // 時
+  const bindFromHh = computed<string>({
+    get() {
+      if (dateRange.value.fromHms) {
+        return dateRange.value.fromHms.split(":")[0] || "00"
+      }
+      return "00"
+    },
+    set(value: string) {
+      dateRange.value.fromHms = `${value}:${bindFromMm.value}:${bindFromSs.value}`
+    }
+  })
+
+  // 分
+  const bindFromMm = computed<string>({
+    get() {
+      if (dateRange.value.fromHms) {
+        return dateRange.value.fromHms.split(":")[1] || "00"
+      }
+      return "00"
+    },
+    set(value: string) {
+      dateRange.value.fromHms = `${bindFromHh.value}:${value}:${bindFromSs.value}`
+    }
+  })
+
+  // 秒
+  const bindFromSs = computed<string>({
+    get() {
+      if (dateRange.value.fromHms) {
+        return dateRange.value.fromHms.split(":")[2] || "00"
+      }
+      return "00"
+    },
+    set(value: string) {
+      dateRange.value.fromHms = `${bindFromHh.value}:${bindFromMm.value}:${value}`
+    }
+  })
+
+  /** 結束時間 */
+  // 時
+  const bindToHh = computed<string>({
+    get() {
+      if (dateRange.value.toHms) {
+        return dateRange.value.toHms.split(":")[0] || "23"
+      }
+      return "23"
+    },
+    set(value: string) {
+      dateRange.value.toHms = `${value}:${bindToMm.value}:${bindToSs.value}`
+    }
+  })
+
+  // 分
+  const bindToMm = computed<string>({
+    get() {
+      if (dateRange.value.toHms) {
+        return dateRange.value.toHms.split(":")[1] || "59"
+      }
+      return "59"
+    },
+    set(value: string) {
+      dateRange.value.toHms = `${bindToHh.value}:${value}:${bindToSs.value}`
+    }
+  })
+
+  // 秒
+  const bindToSs = computed<string>({
+    get() {
+      if (dateRange.value.toHms) {
+        return dateRange.value.toHms.split(":")[2] || "59"
+      }
+      return "59"
+    },
+    set(value: string) {
+      dateRange.value.toHms = `${bindToHh.value}:${bindToMm.value}:${value}`
+    }
+  })
+
+  watchEffect(() => {})
+
   const inputElement = ref() as Ref<QInput>
   const proxyPopup = ref() as Ref<QPopupProxy>
   const isProxyShow = ref(false)
@@ -126,3 +299,10 @@
     }
   }
 </script>
+
+<style lang="scss" scoped>
+  .dots {
+    display: flex;
+    align-items: center;
+  }
+</style>
