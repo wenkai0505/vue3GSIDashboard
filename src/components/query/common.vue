@@ -34,11 +34,16 @@
                   />
                 </div>
               </div>
-              <div v-else-if="config === 'useDatePicker'" class="datePickerWrapper">
+              <div
+                v-else-if="config === 'useDatePicker'"
+                class="datePickerWrapper"
+                :class="configs.useTimePicker ? 'col-12 col-sm-9 col-md-6 col-lg-3' : ''"
+              >
                 <DateTimePicker
                   :label="configs.customDateTimeLabelI18nKey"
                   :date-time-model="dateTimeSelector"
                   :on-update-date-time="onUpdateDateTime"
+                  :use-time-picker="configs.useTimePicker"
                 />
               </div>
               <!-- 日期類型(申請日期/核准日期) -->
@@ -206,8 +211,18 @@
       if (!dateTimeSelector.from || !dateTimeSelector.to) {
         return
       }
-      queryForm.start = new Date(`${dateTimeSelector.from} 00:00:00.000`).valueOf()
-      queryForm.end = new Date(`${dateTimeSelector.to} 23:59:59.999`).valueOf()
+
+      let fromHms = "00:00:00",
+        toHms = "23:59:59"
+
+      if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
+        fromHms = dateTimeSelector.fromHms
+      }
+      if (props.configs.useTimePicker && dateTimeSelector.toHms) {
+        toHms = dateTimeSelector.toHms
+      }
+      queryForm.start = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
+      queryForm.end = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
     }
 
     // if (props.configs.useDateType && !queryForm?.dateType?.length) {
@@ -256,19 +271,24 @@
     })
   }
 
-  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
+  const dateTimeSelector = reactive<{ from?: string; fromHms?: string; to?: string; toHms?: string }>({
     from: undefined,
-    to: undefined
+    fromHms: undefined,
+    to: undefined,
+    toHms: undefined
   })
-
-  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
+  const onUpdateDateTime = (newValue: { from: string; fromHms?: string; to: string; toHms?: string }) => {
     if (!newValue) {
       dateTimeSelector.from = undefined
+      dateTimeSelector.fromHms = undefined
       dateTimeSelector.to = undefined
+      dateTimeSelector.toHms = undefined
       return
     }
     dateTimeSelector.from = newValue.from
+    dateTimeSelector.fromHms = newValue.fromHms
     dateTimeSelector.to = newValue.to
+    dateTimeSelector.toHms = newValue.toHms
   }
 
   function getComponentName(cname: string) {
@@ -402,7 +422,9 @@
     const nowDate = genTimeFormat(new Date(), "yyyy/MM/dd")
     const resetValues: Record<string, string | undefined> = {
       from: nowDate,
-      to: nowDate
+      fromHms: "00:00:00",
+      to: nowDate,
+      toHms: "23:59:59"
     }
 
     resetFields.forEach((field) => {
@@ -489,24 +511,45 @@
       sevenDaysAgo.setDate(now.getDate() - 7)
       if (route.query.start) {
         try {
-          const startDate = genTimeFormat(parseInt(route.query.start as string), "yyyy/MM/dd")
-          dateTimeSelector.from = startDate
+          dateTimeSelector.from = genTimeFormat(parseInt(route.query.start as string), "yyyy/MM/dd")
         } catch (e: any) {
           dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy/MM/dd")
         }
+
+        if (props.configs.useTimePicker) {
+          try {
+            dateTimeSelector.fromHms = genTimeFormat(parseInt(route.query.start as string), "HH:mm:ss")
+          } catch (e: any) {
+            dateTimeSelector.fromHms = "00:00:00"
+          }
+        }
       } else {
         dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy/MM/dd")
+
+        if (props.configs.useTimePicker) {
+          dateTimeSelector.fromHms = "00:00:00"
+        }
       }
 
       if (route.query.end) {
         try {
-          const endDate = genTimeFormat(parseInt(route.query.end as string), "yyyy/MM/dd")
-          dateTimeSelector.to = endDate
+          dateTimeSelector.to = genTimeFormat(parseInt(route.query.end as string), "yyyy/MM/dd")
         } catch (e: any) {
           dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd")
         }
+        if (props.configs.useTimePicker) {
+          try {
+            dateTimeSelector.toHms = genTimeFormat(parseInt(route.query.end as string), "HH:mm:ss")
+          } catch (e: any) {
+            dateTimeSelector.toHms = "23:59:59"
+          }
+        }
       } else {
         dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd")
+
+        if (props.configs.useTimePicker) {
+          dateTimeSelector.toHms = "23:59:59"
+        }
       }
     }
 
