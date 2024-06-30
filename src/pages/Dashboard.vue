@@ -163,6 +163,7 @@
   } from "echarts/components"
   import { CanvasRenderer } from "echarts/renderers"
   import { useI18n } from "vue-i18n"
+  import { startOfDay, endOfDay } from "date-fns"
 
   import Supplier from "@/components/dashboard/Supplier.vue"
   import Traffic from "@/components/dashboard/Traffic.vue"
@@ -431,14 +432,22 @@
         if (options.data.chart.length) {
           const [todayInfo, yesterdayInfo] = options.data.chart.slice(0, 2)
           statisticsData[STATISTICS.Enums.TodayBetting].quota = todayInfo?.bet_amount ?? "0"
+          statisticsData[STATISTICS.Enums.TodayBetting].percentage = todayInfo?.profit_rate ?? "0"
           statisticsData[STATISTICS.Enums.TodayWinloss].quota = todayInfo?.profit ?? "0"
+          statisticsData[STATISTICS.Enums.TodayWinloss].percentage = todayInfo?.profit_rate ?? "0"
           statisticsData[STATISTICS.Enums.YesterdayBetting].quota = yesterdayInfo?.bet_amount ?? "0"
+          statisticsData[STATISTICS.Enums.YesterdayBetting].percentage = yesterdayInfo?.profit_rate ?? "0"
           statisticsData[STATISTICS.Enums.YesterdayWinloss].quota = yesterdayInfo?.profit ?? "0"
+          statisticsData[STATISTICS.Enums.YesterdayWinloss].percentage = yesterdayInfo?.profit_rate ?? "0"
         } else {
           statisticsData[STATISTICS.Enums.TodayBetting].quota = "0"
           statisticsData[STATISTICS.Enums.TodayWinloss].quota = "0"
           statisticsData[STATISTICS.Enums.YesterdayBetting].quota = "0"
           statisticsData[STATISTICS.Enums.YesterdayWinloss].quota = "0"
+          statisticsData[STATISTICS.Enums.TodayBetting].percentage = "0"
+          statisticsData[STATISTICS.Enums.TodayWinloss].percentage = "0"
+          statisticsData[STATISTICS.Enums.YesterdayBetting].percentage = "0"
+          statisticsData[STATISTICS.Enums.YesterdayWinloss].percentage = "0"
         }
 
         // echart 資料
@@ -751,15 +760,25 @@
   const router = useRouter()
 
   function onDetails(type: RankEnum) {
+    const today = new Date()
     switch (type) {
       case RankEnum.TodayTraffic:
         router.push({
-          name: "UserReport"
+          name: "UserReportList",
+          query: {
+            start: startOfDay(today).getTime(),
+            end: endOfDay(today).getTime()
+          }
         })
         break
       case RankEnum.TodayDepositWithdraw:
         router.push({
-          name: "CashReport"
+          name: "CashReportList",
+          query: {
+            start: startOfDay(today).getTime(),
+            end: endOfDay(today).getTime(),
+            currency: statisticsCurrency.value
+          }
         })
         break
     }

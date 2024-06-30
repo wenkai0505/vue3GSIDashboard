@@ -59,7 +59,8 @@
   import { PropType, defineProps, reactive, computed, onMounted } from "vue"
   import { CustomQTableProps, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { useRouter } from "vue-router"
+  import { useRouter, useRoute } from "vue-router"
+  import { startOfDay, endOfDay } from "date-fns"
   import { useCommon } from "@/hook/useCommon"
   import * as Response from "@/api/response.type"
 
@@ -118,9 +119,17 @@
   onMounted(() => {})
 
   const router = useRouter()
+  const route = useRoute()
   function onDetails() {
+    const today = new Date()
+    const { currency_id: currency } = route.query
     router.push({
-      name: "ProductBetReportList"
+      name: "ProductBetReportList",
+      query: {
+        start: startOfDay(today).getTime(),
+        end: endOfDay(today).getTime(),
+        currency
+      }
     })
   }
 </script>
