@@ -28,7 +28,7 @@ let responseErrorData: Error<object>
 //   });
 // };
 
-let { envData } = useEnv()
+let { envData, isAgentMode } = useEnv()
 const timezoneStroe = useTimezoneStore()
 
 const { VITE_APP_BASE_API, VITE_APP_BASE_API_PATH, VITE_IS_MOCK, VITE_APP_MOCK_BASE_API_PATH } = envData()
@@ -64,7 +64,7 @@ instance.interceptors.request.use(
     }
 
     const { needTimeZone = true } = config
-    if (!needTimeZone) {
+    if (!needTimeZone || !isAgentMode) {
       return config
     }
 

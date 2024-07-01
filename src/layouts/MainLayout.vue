@@ -68,7 +68,7 @@
           </q-btn>
 
           <!-- 時區-->
-          <q-btn :ripple="false" round flat color="grey" icon="schedule">
+          <q-btn v-if="isAgentMode" :ripple="false" round flat color="grey" icon="schedule">
             <q-menu class="dropdownWrapper">
               <q-list>
                 <q-item v-close-popup clickable @click="timezoneStore.setTimezone(REPORT_TIMEZONE_TYPE.Enums.UTC0)">
@@ -243,7 +243,7 @@
       const timezoneStore = useTimezoneStore()
 
       const selectedLanguage = ref(languageStore.currentLanguage)
-      const { envData } = useEnv()
+      const { envData, isAgentMode } = useEnv()
       const resolvedLanguageOptions = computed(() => {
         const languageList = siteStore.langList
         return languageList
@@ -482,7 +482,8 @@
         ENV_MODE_ENUM,
         envInfo,
         timezoneStore,
-        REPORT_TIMEZONE_TYPE
+        REPORT_TIMEZONE_TYPE,
+        isAgentMode
       }
     }
   })
