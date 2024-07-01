@@ -92,6 +92,7 @@
   const selectFile = () => {
     !disabled.value && imgFileRef.value.pickFiles()
   }
+
   const handleImgUpload = () => {
     if (imgFile.value) {
       if (imageToBase64.value) {
@@ -106,7 +107,7 @@
       }
     }
   }
-  const emit = defineEmits(["update:modelValue", "update:imgFile"])
+  const emit = defineEmits(["update:modelValue", "update:imgFile", "img-uploaded"])
   watch(parentImage, (newValue) => {
     imgUrl.value = newValue
     if (!newValue) {
