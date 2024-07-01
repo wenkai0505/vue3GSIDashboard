@@ -71,18 +71,31 @@
           <q-btn v-if="isAgentMode" :ripple="false" round flat color="grey" icon="schedule">
             <q-menu class="dropdownWrapper">
               <q-list>
-                <q-item v-close-popup clickable @click="timezoneStore.setTimezone(REPORT_TIMEZONE_TYPE.Enums.UTC0)">
+                <q-item
+                  v-close-popup
+                  clickable
+                  @click="timezoneStore.setTimezone(REPORT_TIMEZONE_TYPE.Enums.UTC0)"
+                  :class="{ 'text-grey': !timezoneStore.isUTC0Timezone }"
+                  :active="timezoneStore.isUTC0Timezone"
+                >
                   <q-item-section avatar>
                     <q-icon size="sm" name="history" />
                   </q-item-section>
-                  <q-item-section>{{ $t("common.timezone_utc0") }}</q-item-section>
+                  <q-item-section>UTC+0</q-item-section>
                 </q-item>
                 <q-separator />
-                <q-item v-close-popup clickable @click="timezoneStore.setTimezone(REPORT_TIMEZONE_TYPE.Enums.Client)">
+
+                <q-item
+                  v-close-popup
+                  clickable
+                  @click="timezoneStore.setTimezone(REPORT_TIMEZONE_TYPE.Enums.Client)"
+                  :class="{ 'text-grey': !timezoneStore.isClientTimezone }"
+                  :active="timezoneStore.isClientTimezone"
+                >
                   <q-item-section avatar>
                     <q-icon size="sm" name="update" />
                   </q-item-section>
-                  <q-item-section style="white-space: nowrap">{{ $t("common.timezone_client") }}</q-item-section>
+                  <q-item-section>{{ clientTimeZone }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>
@@ -207,6 +220,7 @@
   import { usePermissionStore } from "src/stores/permissionStore"
   import { REPORT_TIMEZONE_TYPE } from "src/utils/constants"
   import { useTimezoneStore } from "src/stores/timezoneStore"
+  import moment from "moment-timezone"
 
   export default defineComponent({
     name: "MainLayout",
@@ -409,6 +423,14 @@
         return breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name
       }
 
+      const clientTimeZone = computed(() => {
+        const utcOffsetMinutes = moment().utcOffset()
+        const hours = Math.floor(Math.abs(utcOffsetMinutes) / 60)
+        const sign = utcOffsetMinutes < 0 ? "-" : "+"
+
+        return `UTC${sign}${hours.toString()}`
+      })
+
       const tabModel = ref("")
 
       onMounted(() => {
@@ -483,7 +505,8 @@
         envInfo,
         timezoneStore,
         REPORT_TIMEZONE_TYPE,
-        isAgentMode
+        isAgentMode,
+        clientTimeZone
       }
     }
   })

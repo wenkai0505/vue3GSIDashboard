@@ -12,6 +12,14 @@ export const useTimezoneStore = defineStore("timezoneStore", {
       this.timezone = data
     }
   },
+  getters: {
+    isUTC0Timezone(): boolean {
+      return this.timezone === REPORT_TIMEZONE_TYPE.Enums.UTC0
+    },
+    isClientTimezone(): boolean {
+      return this.timezone === REPORT_TIMEZONE_TYPE.Enums.Client
+    }
+  },
   persist: {
     storage: sessionStorage
   }
