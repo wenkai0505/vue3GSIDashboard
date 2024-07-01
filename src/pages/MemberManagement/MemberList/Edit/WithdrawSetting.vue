@@ -1,5 +1,11 @@
 <template>
   <div class="q-pa-md">
+    <div class="row q-mb-md justify-end">
+      <q-btn outline color="main-color" @click="onAdd">
+        {{ $t("btn.add") }}
+        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+      </q-btn>
+    </div>
     <!-- 銀行轉帳 -->
     <q-card-section>
       <div class="text-h6 text-grey-8 row justify-between align-center">
@@ -17,11 +23,8 @@
     >
       <template #body="props">
         <q-tr>
-          <q-td key="name" :props="props">
-            {{ props.row.name }}
-          </q-td>
-          <q-td key="currency_code" :props="props">
-            {{ props.row.currency_code }}
+          <q-td key="id" :props="props">
+            {{ tableData.bank_transfer_list.indexOf(props.row) + 1 }}
           </q-td>
           <q-td key="branch" :props="props">
             {{ props.row.branch }}
@@ -29,11 +32,28 @@
           <q-td key="account_number" :props="props">
             {{ props.row.account_number }}
           </q-td>
+          <q-td key="currency_code" :props="props">
+            {{ props.row.currency_code }}
+          </q-td>
           <q-td key="account_name" :props="props">
             {{ props.row.account_name }}
           </q-td>
+
           <q-td key="created_at" :props="props">
             {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm:ss") }}
+          </q-td>
+          <!-- 暫時先隱藏 -->
+          <!-- <q-td key="status" :props="props">
+            <q-icon v-if="props.row.deleted" size="xs" color="positive" name="check_circle" />
+            <span v-else>- - -</span>
+          </q-td> -->
+          <q-td key="actions" :props="props">
+            <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+            </q-btn>
+            <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
+              <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+            </q-btn>
           </q-td>
         </q-tr>
       </template>
@@ -85,12 +105,140 @@
       </template>
     </q-table> -->
 
-    <q-card-actions class="q-py-md" align="center">
-      <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
-        {{ $t("btn.cancel") }}
-      </q-btn>
-      <q-btn color="main-color" class="btnSubmit" @click="onCancel">{{ $t("btn.check") }}</q-btn>
-    </q-card-actions>
+    <!-- 編輯彈窗 -->
+    <dialog-comp v-model="EditDialog" :configs="dialogConfigs.edit" :loading="editLoading">
+      <template #label>
+        <div>{{ $t("common.add_and_edit_withdrawal_method") }}</div>
+      </template>
+      <template #mainContent>
+        <!-- 類別 -->
+        <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="col-12 col-sm-3">*{{ $t("query_params.withdraw_status") }}</div>
+          <div class="col-12 col-sm-9">
+            <q-select
+              v-model="dialogData.edit.type"
+              :options="typeDropdownList"
+              dense
+              emit-value
+              map-options
+              outlined
+            />
+          </div>
+        </div>
+        <!-- 銀行 -->
+        <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="col-12 col-sm-3">*{{ $t("table_header.bank") }}</div>
+          <div class="col-12 col-sm-9">
+            <q-input v-model="dialogData.edit.bank" outlined />
+          </div>
+        </div>
+        <!-- 分行 -->
+        <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="col-12 col-sm-3">*{{ $t("common.sub_bank") }}</div>
+          <div class="col-12 col-sm-9">
+            <q-input v-model="dialogData.edit.branch" outlined />
+          </div>
+        </div>
+        <!-- 卡號 -->
+        <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="col-12 col-sm-3">*{{ $t("common.card_number") }}</div>
+          <div class="col-12 col-sm-9">
+            <q-input v-model="dialogData.edit.card_no" outlined />
+          </div>
+        </div>
+        <!-- 幣別 -->
+        <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="col-12 col-sm-3">*{{ $t("common.currency") }}</div>
+          <div class="col-12 col-sm-9">
+            <q-select
+              v-model="dialogData.edit.currency"
+              :options="store.currencyList"
+              outlined
+              dense
+              emit-value
+              map-options
+              color="primary"
+              style="min-width: 4.6875rem"
+              :option-label="(item) => (item && item.label ? $t(`currency.${item.label}`) : item.value)"
+            />
+          </div>
+        </div>
+        <!-- 帳戶名稱 -->
+        <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="col-12 col-sm-3">*{{ $t("table_header.account_name") }}</div>
+          <div class="col-12 col-sm-9">
+            <q-input v-model="dialogData.edit.account_name" outlined />
+          </div>
+        </div>
+      </template>
+    </dialog-comp>
+    <!-- 新增彈窗 -->
+    <dialog-comp v-model="addDialog" :configs="dialogConfigs.add" :loading="addLoading">
+      <template #label>
+        <div>{{ $t("common.add_and_edit_withdrawal_method") }}</div>
+      </template>
+      <template #mainContent>
+        <!-- 類別 -->
+        <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="col-12 col-sm-3">*{{ $t("query_params.withdraw_status") }}</div>
+          <div class="col-12 col-sm-9">
+            <q-select v-model="dialogData.add.type" :options="typeDropdownList" dense emit-value map-options outlined />
+          </div>
+        </div>
+        <!-- 銀行 -->
+        <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="col-12 col-sm-3">*{{ $t("table_header.bank") }}</div>
+          <div class="col-12 col-sm-9">
+            <q-input v-model="dialogData.add.bank" outlined />
+          </div>
+        </div>
+        <!-- 分行 -->
+        <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="col-12 col-sm-3">*{{ $t("common.sub_bank") }}</div>
+          <div class="col-12 col-sm-9">
+            <q-input v-model="dialogData.add.branch" outlined />
+          </div>
+        </div>
+        <!-- 卡號 -->
+        <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="col-12 col-sm-3">*{{ $t("common.card_number") }}</div>
+          <div class="col-12 col-sm-9">
+            <q-input v-model="dialogData.add.card_no" outlined />
+          </div>
+        </div>
+        <!-- 幣別 -->
+        <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="col-12 col-sm-3">*{{ $t("common.currency") }}</div>
+          <div class="col-12 col-sm-9">
+            <q-select
+              v-model="dialogData.add.currency"
+              :options="store.currencyList"
+              outlined
+              dense
+              map-options
+              emit-value
+              color="primary"
+              style="min-width: 4.6875rem"
+              :option-label="(item) => (item && item.label ? $t(`currency.${item.label}`) : item.value)"
+            />
+          </div>
+        </div>
+        <!-- 帳戶名稱 -->
+        <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="col-12 col-sm-3">*{{ $t("table_header.account_name") }}</div>
+          <div class="col-12 col-sm-9">
+            <q-input v-model="dialogData.add.account_name" outlined />
+          </div>
+        </div>
+      </template>
+    </dialog-comp>
+
+    <!-- 刪除彈窗 -->
+    <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+      <template #mainContent>
+        <div>{{ $t("common.delete_withdrawal settings") }}</div>
+      </template>
+    </dialog-comp>
   </div>
 </template>
 
@@ -102,8 +250,21 @@
   import { CustomQTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { getWithdrawSettingList } from "@/api/member"
+  import {
+    getWithdrawSettingList,
+    getWithdrawSetting,
+    updateWithdrawSetting,
+    addWithdrawSetting,
+    deleteWithdrawSetting
+  } from "@/api/member"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useDialog } from "@/hook/useDialog"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { genEnumToDropdown } from "@/stores/queryStore"
+  import { Enums } from "@/utils/constants/fundMethodType"
+  import { FUND_METHOD_TYPE } from "@/utils/constants"
+  import type { WithdrawSettingItem } from "@/api/response.type"
 
   const route = useRoute()
   const router = useRouter()
@@ -114,19 +275,18 @@
   const { search, tableData } = useSearch(getWithdrawSettingList)
 
   const { genTimeFormat } = useCommon()
+  const typeDropdownList = genEnumToDropdown(Enums, FUND_METHOD_TYPE.I18nKeys)
+    .map((e) => {
+      e.label = t(e.label)
+      return e
+    })
+    .slice(0, 1)
 
   const bankTableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "name",
-      label: t("table_header.bank_card_name"),
-      field: "name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "currency_code",
-      label: t("table_header.currency"),
-      field: "currency_code",
+      name: "id",
+      label: t("table_header.id"),
+      field: "id",
       sortable: false,
       align: "center"
     },
@@ -145,6 +305,13 @@
       align: "center"
     },
     {
+      name: "currency_code",
+      label: t("table_header.currency"),
+      field: "currency_code",
+      sortable: false,
+      align: "center"
+    },
+    {
       name: "account_name",
       label: t("table_header.account_name"),
       field: "account_name",
@@ -155,6 +322,20 @@
       name: "created_at",
       label: t("table_header.created_on"),
       field: "created_at",
+      sortable: false,
+      align: "center"
+    },
+    // {
+    //   name: "status",
+    //   label: t("table_header.frequently_used_accounts"),
+    //   field: "status",
+    //   sortable: false,
+    //   align: "center"
+    // },
+    {
+      name: "actions",
+      label: t("table_header.function"),
+      field: "actions",
       sortable: false,
       align: "center"
     }
@@ -205,11 +386,331 @@
   ])
 
   onMounted(() => {
-    const id = route.params.id as string
-    Promise.all([search({ id: parseInt(id) })])
+    Promise.all([onSubmit()])
   })
 
-  function onCancel() {
-    router.push({ name: "MemberList" })
+  const dialogData = reactive<{
+    edit: {
+      id: string
+      type: number
+      bank: string
+      branch: string
+      card_no: string
+      currency: number
+      account_name: string
+      bank_card_id: number
+    }
+    remove: {
+      id: string
+      bank_card_id: number
+    }
+    add: {
+      id: string
+      type: number
+      bank: string
+      branch: string
+      card_no: string
+      currency: number
+      account_name: string
+      bank_card_id: number
+    }
+  }>({
+    edit: {
+      id: route.params.id as string,
+      type: 1,
+      bank: "",
+      branch: "",
+      card_no: "",
+      currency: 0,
+      account_name: "",
+      bank_card_id: 0
+    },
+    remove: { id: route.params.id as string, bank_card_id: 0 },
+    add: {
+      id: route.params.id as string,
+      type: 1,
+      bank: "",
+      branch: "",
+      card_no: "",
+      currency: 0,
+      account_name: "",
+      bank_card_id: 0
+    }
+  })
+  const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
+    edit: {
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleEdit
+    },
+    add: {
+      type: DialogType.ADD,
+      useActions: true,
+      submitFunction: handleAdd
+    },
+    remove: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRemove
+    }
+  })
+  async function handleAdd() {
+    if (dialogData.add.bank === "") {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_bank"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.add.branch === "") {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_branch"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.add.card_no === "") {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_card_no"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.add.account_name === "") {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_account_name"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.add.currency === 0) {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_currency"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+    openAddLoading()
+
+    const sendData = {
+      id: route.params.id as string,
+      type: dialogData.add.type,
+      bank: dialogData.add.bank,
+      branch: dialogData.add.branch,
+      card_no: dialogData.add.card_no,
+      currency: dialogData.add.currency,
+      account_name: dialogData.add.account_name,
+      bank_card_id: dialogData.add.bank_card_id
+    }
+
+    const res = await addWithdrawSetting(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit()
+      closeAddDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+    closeAddLoading()
+  }
+  const {
+    dialog: addDialog,
+    openDialog: openAddDialog,
+    loading: addLoading,
+    openLoading: openAddLoading,
+    closeLoading: closeAddLoading,
+    closeDialog: closeAddDialog
+  } = useDialog()
+
+  function onAdd() {
+    dialogData.add.type = 1
+    dialogData.add.bank = ""
+    dialogData.add.branch = ""
+    dialogData.add.card_no = ""
+    dialogData.add.currency = 0
+    dialogData.add.account_name = ""
+    openAddDialog()
+  }
+  // 編輯彈窗
+  const {
+    dialog: EditDialog,
+    openDialog: openEditDialog,
+    closeDialog: closeEditDialog,
+    loading: editLoading,
+    openLoading: openeditLoading,
+    closeLoading: closeeditLoading
+  } = useDialog()
+
+  const onAction = async (row: WithdrawSettingItem) => {
+    openeditLoading()
+    const sendData = {
+      id: route.params.id as string,
+      bank_card_id: row.id
+    }
+    const res = await getWithdrawSetting(sendData)
+    if (res.code === 0) {
+      dialogData.edit.type = res.data.payment_type_id
+      dialogData.edit.bank = res.data.name
+      dialogData.edit.branch = res.data.branch
+      dialogData.edit.card_no = res.data.account_number
+      dialogData.edit.currency = res.data.currency_id
+      dialogData.edit.account_name = res.data.account_name
+      dialogData.edit.bank_card_id = row.id
+
+      openEditDialog()
+      closeeditLoading()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+  async function handleEdit() {
+    if (dialogData.edit.bank === "") {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_bank"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.edit.branch === "") {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_branch"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.edit.card_no === "") {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_card_no"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.edit.account_name === "") {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_account_name"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else if (dialogData.edit.currency === 0) {
+      $q.notify({
+        type: "negative",
+        message: t("common.please_enter_currency"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+    openeditLoading()
+
+    const sendData = {
+      id: route.params.id as string,
+      type: dialogData.edit.type,
+      bank: dialogData.edit.bank,
+      branch: dialogData.edit.branch,
+      card_no: dialogData.edit.card_no,
+      currency: dialogData.edit.currency,
+      account_name: dialogData.edit.account_name,
+      bank_card_id: dialogData.edit.bank_card_id
+    }
+
+    const res = await updateWithdrawSetting(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit()
+      closeEditDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+    closeeditLoading()
+  }
+  // 刪除彈窗
+  const {
+    dialog: removeDialog,
+    openDialog: openRemoveDialog,
+    closeDialog: closeRemoveDialog,
+    loading: removeLoading,
+    openLoading: openRemoveLoading,
+    closeLoading: closeRemoveLoading
+  } = useDialog()
+
+  function onRemove(row: WithdrawSettingItem) {
+    dialogData.remove.bank_card_id = row.id
+    openRemoveDialog(row)
+  }
+  async function handleRemove() {
+    const sendData = {
+      id: route.params.id as string,
+      bank_card_id: dialogData.remove.bank_card_id
+    }
+    openRemoveLoading()
+    const res = await deleteWithdrawSetting(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      closeRemoveDialog()
+      onSubmit()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+    closeRemoveLoading()
+  }
+  function onSubmit() {
+    const id = route.params.id as string
+    search({ id: parseInt(id) })
   }
 </script>
+
+<style lang="scss" scoped>
+  ::v-deep(
+      .q-field--auto-height.q-field--dense .q-field__control,
+      .q-field--auto-height.q-field--dense .q-field__native
+    ) {
+    min-height: 60px;
+  }
+</style>

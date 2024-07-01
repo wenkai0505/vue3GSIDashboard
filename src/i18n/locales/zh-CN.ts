@@ -264,7 +264,16 @@ export default {
     "unread": "未读",
     "mustNotBeEmpty": "不得为空",
     "verificationError": "验证有误",
-    "sure_to_force_all_send_reward": "确认要全部派发吗"
+    "sure_to_force_all_send_reward": "确认要全部派发吗",
+    "add_and_edit_withdrawal_method": "新增/編輯取款方式",
+    "delete_withdrawal settings": "此操作将永久删除取款设定，是否继续？",
+    "Image2mb": "图片档案不超过2MB",
+    "current_audit": "当前稽核",
+    "please_enter_bank": "请输入银行",
+    "please_enter_branch": "请输入分支",
+    "please_enter_card_no": "请输入卡号",
+    "please_enter_account_name": "请输入账户名",
+    "please_enter_currency": "请输入货币"
   },
   "pagination": {
     "page": "页",
