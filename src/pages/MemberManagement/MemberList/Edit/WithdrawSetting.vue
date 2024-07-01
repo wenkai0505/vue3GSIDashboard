@@ -24,7 +24,7 @@
       <template #body="props">
         <q-tr>
           <q-td key="id" :props="props">
-            {{ props.row.id }}
+            {{ tableData.bank_transfer_list.indexOf(props.row) + 1 }}
           </q-td>
           <q-td key="branch" :props="props">
             {{ props.row.branch }}
@@ -42,10 +42,11 @@
           <q-td key="created_at" :props="props">
             {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm:ss") }}
           </q-td>
-          <q-td key="status" :props="props">
+          <!-- 暫時先隱藏 -->
+          <!-- <q-td key="status" :props="props">
             <q-icon v-if="props.row.deleted" size="xs" color="positive" name="check_circle" />
             <span v-else>- - -</span>
-          </q-td>
+          </q-td> -->
           <q-td key="actions" :props="props">
             <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
               <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
@@ -104,12 +105,6 @@
       </template>
     </q-table> -->
 
-    <q-card-actions class="q-py-md" align="center">
-      <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
-        {{ $t("btn.cancel") }}
-      </q-btn>
-      <q-btn color="main-color" class="btnSubmit" @click="onCancel">{{ $t("btn.check") }}</q-btn>
-    </q-card-actions>
     <!-- 編輯彈窗 -->
     <dialog-comp v-model="EditDialog" :configs="dialogConfigs.edit" :loading="editLoading">
       <template #label>
@@ -257,9 +252,10 @@
   import { useSearch } from "@/hook/useSearch"
   import {
     getWithdrawSettingList,
-    updateWithdrawSettingList,
-    addWithdrawSettingList,
-    deleteWithdrawSettingList
+    getWithdrawSetting,
+    updateWithdrawSetting,
+    addWithdrawSetting,
+    deleteWithdrawSetting
   } from "@/api/member"
   import { useQueryStore } from "@/stores/queryStore"
   import { useDialog } from "@/hook/useDialog"
@@ -329,13 +325,13 @@
       sortable: false,
       align: "center"
     },
-    {
-      name: "status",
-      label: t("table_header.frequently_used_accounts"),
-      field: "status",
-      sortable: false,
-      align: "center"
-    },
+    // {
+    //   name: "status",
+    //   label: t("table_header.frequently_used_accounts"),
+    //   field: "status",
+    //   sortable: false,
+    //   align: "center"
+    // },
     {
       name: "actions",
       label: t("table_header.function"),
@@ -393,9 +389,6 @@
     Promise.all([onSubmit()])
   })
 
-  function onCancel() {
-    router.push({ name: "MemberList" })
-  }
   const dialogData = reactive<{
     edit: {
       id: string
@@ -405,8 +398,12 @@
       card_no: string
       currency: number
       account_name: string
+      bank_card_id: number
     }
-    remove: { id: string }
+    remove: {
+      id: string
+      bank_card_id: number
+    }
     add: {
       id: string
       type: number
@@ -415,11 +412,30 @@
       card_no: string
       currency: number
       account_name: string
+      bank_card_id: number
     }
   }>({
-    edit: { id: route.params.id as string, type: 1, bank: "", branch: "", card_no: "", currency: 0, account_name: "" },
-    remove: { id: route.params.id as string },
-    add: { id: route.params.id as string, type: 1, bank: "", branch: "", card_no: "", currency: 0, account_name: "" }
+    edit: {
+      id: route.params.id as string,
+      type: 1,
+      bank: "",
+      branch: "",
+      card_no: "",
+      currency: 0,
+      account_name: "",
+      bank_card_id: 0
+    },
+    remove: { id: route.params.id as string, bank_card_id: 0 },
+    add: {
+      id: route.params.id as string,
+      type: 1,
+      bank: "",
+      branch: "",
+      card_no: "",
+      currency: 0,
+      account_name: "",
+      bank_card_id: 0
+    }
   })
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     edit: {
@@ -490,10 +506,11 @@
       branch: dialogData.add.branch,
       card_no: dialogData.add.card_no,
       currency: dialogData.add.currency,
-      account_name: dialogData.add.account_name
+      account_name: dialogData.add.account_name,
+      bank_card_id: dialogData.add.bank_card_id
     }
 
-    const res = await addWithdrawSettingList(sendData)
+    const res = await addWithdrawSetting(sendData)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -523,6 +540,12 @@
   } = useDialog()
 
   function onAdd() {
+    dialogData.add.type = 1
+    dialogData.add.bank = ""
+    dialogData.add.branch = ""
+    dialogData.add.card_no = ""
+    dialogData.add.currency = 0
+    dialogData.add.account_name = ""
     openAddDialog()
   }
   // 編輯彈窗
@@ -537,15 +560,20 @@
 
   const onAction = async (row: WithdrawSettingItem) => {
     openeditLoading()
-    dialogData.edit.id = row.id
-    const res = await updateWithdrawSettingList(memberId, row.id)
+    const sendData = {
+      id: route.params.id as string,
+      bank_card_id: row.id
+    }
+    const res = await getWithdrawSetting(sendData)
     if (res.code === 0) {
-      dialogData.edit.type = res.data.mail_type
-      dialogData.edit.bank = res.data.bank
+      dialogData.edit.type = res.data.payment_type_id
+      dialogData.edit.bank = res.data.name
       dialogData.edit.branch = res.data.branch
-      dialogData.edit.card_no = res.data.card_no
-      dialogData.edit.currency = res.data.currency
+      dialogData.edit.card_no = res.data.account_number
+      dialogData.edit.currency = res.data.currency_id
       dialogData.edit.account_name = res.data.account_name
+      dialogData.edit.bank_card_id = row.id
+
       openEditDialog()
       closeeditLoading()
     } else {
@@ -608,10 +636,11 @@
       branch: dialogData.edit.branch,
       card_no: dialogData.edit.card_no,
       currency: dialogData.edit.currency,
-      account_name: dialogData.edit.account_name
+      account_name: dialogData.edit.account_name,
+      bank_card_id: dialogData.edit.bank_card_id
     }
 
-    const res = await updateWithdrawSettingList(sendData)
+    const res = await updateWithdrawSetting(sendData)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
@@ -642,14 +671,16 @@
   } = useDialog()
 
   function onRemove(row: WithdrawSettingItem) {
+    dialogData.remove.bank_card_id = row.id
     openRemoveDialog(row)
   }
   async function handleRemove() {
     const sendData = {
-      id: route.params.id as string
+      id: route.params.id as string,
+      bank_card_id: dialogData.remove.bank_card_id
     }
     openRemoveLoading()
-    const res = await deleteWithdrawSettingList(sendData)
+    const res = await deleteWithdrawSetting(sendData)
     if (res.code === 0) {
       $q.notify({
         type: "positive",

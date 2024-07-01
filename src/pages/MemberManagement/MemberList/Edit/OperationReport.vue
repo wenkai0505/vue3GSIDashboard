@@ -42,12 +42,6 @@
         </q-table>
       </template>
     </query>
-    <q-card-actions class="q-py-md" align="center">
-      <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
-        {{ $t("btn.cancel") }}
-      </q-btn>
-      <q-btn color="main-color" class="btnSubmit" :loading="isLoading">{{ $t("btn.check") }}</q-btn>
-    </q-card-actions>
   </div>
 </template>
 
@@ -129,10 +123,6 @@
       align: "center"
     }
   ])
-
-  function onCancel() {
-    router.push({ name: "MemberList" })
-  }
 </script>
 
 <style lang="scss" scoped>

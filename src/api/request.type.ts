@@ -865,7 +865,7 @@ export type GetNotificationRecordList = BaseRequest & {
   keyword?: string
 }
 
-export type GetBankSettingItem = BaseRequest & {
+export type GetBankSettingItemList = BaseRequest & {
   id: string
   type: number
   bank: string
@@ -873,10 +873,12 @@ export type GetBankSettingItem = BaseRequest & {
   card_no: string
   currency: number
   account_name: string
+  bank_card_id: number
 }
 
-export type DeleteBankSettingItem = BaseRequest & {
+export type GetBankSettingItem = BaseRequest & {
   id: string
+  bank_card_id: number
 }
 
 export type GetElectronicWalletItem = BaseRequest & {
@@ -1078,7 +1080,7 @@ export type GetNoteSettingList = BaseRequest & {
 }
 
 export type GetMemberRemarkList = BaseRequest & {
-  id?: number
+  member_id?: number
   content?: string
   creation_date?: number
   add_personnel?: string

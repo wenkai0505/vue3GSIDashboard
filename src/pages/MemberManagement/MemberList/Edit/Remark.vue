@@ -37,13 +37,6 @@
         <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
       </template>
     </q-table>
-
-    <q-card-actions class="q-py-md" align="center">
-      <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
-        {{ $t("btn.cancel") }}
-      </q-btn>
-      <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
-    </q-card-actions>
   </div>
 
   <!-- 編輯彈窗 -->
@@ -72,7 +65,7 @@
       <div class="row q-col-gutter-md items-baseline q-mb-md">
         <div class="col-12 col-sm-3">{{ $t("table_header.content") }}</div>
         <div class="col-12 col-sm-9">
-          <q-input v-model="dialogData.add.remark" type="textarea" outlined />
+          <q-input v-model="dialogData.add.content" type="textarea" outlined />
         </div>
       </div>
     </template>
@@ -171,17 +164,17 @@
   const dialogData = reactive<{
     edit: {
       member_id: number
-      remark: string
+      content: string
     }
     remove: {}
-    add: { member_id: number; remark: string }
+    add: { member_id: number; content: string }
   }>({
     edit: {
       member_id: Number(route.params.id as string),
-      remark: ""
+      content: ""
     },
     remove: {},
-    add: { member_id: Number(route.params.id as string), remark: "" }
+    add: { member_id: Number(route.params.id as string), content: "" }
   })
 
   const {
@@ -215,8 +208,8 @@
   } = useDialog()
 
   const onAction = (row: MemberRemarkItem) => {
-    dialogData.edit.id = row.id
-    dialogData.edit.remark = row.content
+    dialogData.edit.member_id = row.id
+    dialogData.edit.content = row.content
 
     openEditDialog()
   }
@@ -244,7 +237,7 @@
   } = useDialog()
 
   function onAdd() {
-    dialogData.add.remark = ""
+    dialogData.add.content = ""
     openAddDialog()
   }
   async function handleAdd() {
@@ -269,13 +262,6 @@
         timeout: 300
       })
     }
-  }
-
-  function onCancel() {
-    router.push({ name: "MemberList" })
-  }
-  function onSubmit() {
-    router.push({ name: "MemberList" })
   }
 </script>
 

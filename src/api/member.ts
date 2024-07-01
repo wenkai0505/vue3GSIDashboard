@@ -16,6 +16,7 @@ import { ERROR_CODE } from "@/utils/constants"
 import { get, post, put, deleteData } from "@/utils/request"
 import { format } from "date-fns"
 import { useCommon } from "@/hook/useCommon"
+import Remark from "@/pages/MemberManagement/MemberList/Edit/Remark.vue"
 
 export const getMemberList = (params: Request.GetMemberList) => {
   const payload = {
@@ -511,41 +512,63 @@ export const getMemberLevel = async (params: { id: number }) => {
 
 // 會員資訊-取款設定
 export const getWithdrawSettingList = async (params: Request.GetBankSettingItem) => {
-  return await get<Response.GetBetReportList>(`/withdraw/member/${params.id}/bank_card`, {
+  return await get<Response.WithdrawSettingItem>(`/withdraw/member/${params.id}/bank_card`, {
     name: "getWithdrawSettingList"
   })
 }
 
-export const updateWithdrawSettingList = async (params: Request.GetBankSettingItem) => {
-  return await put<Response.GetMemberPrivateMessage>(`withdraw/member/${params.id}/bank_card`, params, {
-    name: "updateWithdrawSettingList"
-  })
+export const getWithdrawSetting = async (params: Request.GetBankSettingItem) => {
+  return await get<Response.WithdrawSettingItem>(
+    `/withdraw/member/${params.id}/bank_card/${params.bank_card_id}`,
+    params,
+    {
+      name: "getWithdrawSetting"
+    }
+  )
 }
 
-export const addWithdrawSettingList = async (params: Request.GetBankSettingItem) => {
-  console.log(params, "params")
+export const updateWithdrawSetting = async (params: Request.GetBankSettingItemList) => {
   const payload = {
     payment_type_id: params.type,
     name: params.bank,
     branch: params.branch,
     account_number: params.card_no,
-    currency: params.currency,
+    currency_id: params.currency,
     account_name: params.account_name
   }
-  return await post<Response.GetMemberPrivateMessage>(`withdraw/member/${params.id}/bank_card`, payload, {
+  return await put<Response.WithdrawSettingItem>(
+    `withdraw/member/${params.id}/bank_card/${params.bank_card_id}`,
+    payload,
+    {
+      name: "updateWithdrawSetting"
+    }
+  )
+}
+
+export const addWithdrawSetting = async (params: Request.GetBankSettingItemList) => {
+  const payload = {
+    payment_type_id: params.type,
+    name: params.bank,
+    branch: params.branch,
+    account_number: params.card_no,
+    currency_id: params.currency,
+    account_name: params.account_name
+  }
+  return await post<Response.WithdrawSettingItem>(`withdraw/member/${params.id}/bank_card`, payload, {
     name: "addWithdrawSettingList"
   })
 }
 
-export const deleteWithdrawSettingList = async (params: Request.DeleteBankSettingItem) => {
-  return await deleteData<Response.GetMemberPrivateMessage>(
-    `/withdraw/member/${params.id}/bank_card`,
+export const deleteWithdrawSetting = async (params: Request.GetBankSettingItem) => {
+  return await deleteData<Response.WithdrawSettingItem>(
+    `/withdraw/member/${params.id}/bank_card/${params.bank_card_id}`,
     {},
     {
       name: "deleteWithdrawSettingLis"
     }
   )
 }
+// 會員資訊-取款設定 end
 
 export const getMemberTransactionReport = async (params: Request.GetMemberTransactionReport) => {
   interface TransactionPayload {
@@ -733,7 +756,11 @@ export const getMemberRemarkList = async (params: Request.GetMemberRemarkList) =
 }
 
 export const addMemberRemark = async (params: Request.GetMemberRemarkList) => {
-  return await post<Response.GetMemberRemarkList>(`/member/remarks`, params, {
+  const payload = {
+    member_id: params.member_id,
+    remark: params.content
+  }
+  return await post<Response.GetMemberRemarkList>(`/member/remarks`, payload, {
     name: "addMemberRemark"
   })
 }
