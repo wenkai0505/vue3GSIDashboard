@@ -273,8 +273,9 @@ export default {
     "please_enter_branch": "請輸入分支",
     "please_enter_card_no": "請輸入卡號",
     "please_enter_account_name": "請輸入帳戶名稱",
-    "please_enter_currency": "請輸入貨幣"
-
+    "please_enter_currency": "請輸入貨幣",
+    "timezone_utc0": "UTC+0",
+    "timezone_client": "客戶時區"
   },
   "pagination": {
     "page": "頁",

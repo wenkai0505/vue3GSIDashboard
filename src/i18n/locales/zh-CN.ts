@@ -273,8 +273,9 @@ export default {
     "please_enter_branch": "请输入分支",
     "please_enter_card_no": "请输入卡号",
     "please_enter_account_name": "请输入账户名",
-    "please_enter_currency": "请输入货币"
-
+    "please_enter_currency": "请输入货币",
+    "timezone_utc0": "UTC+0",
+    "timezone_client": "客户时区"
   },
   "pagination": {
     "page": "页",

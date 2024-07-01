@@ -67,6 +67,27 @@
             </q-menu>
           </q-btn>
 
+          <!-- 時區-->
+          <q-btn :ripple="false" round flat color="grey" icon="schedule">
+            <q-menu class="dropdownWrapper">
+              <q-list>
+                <q-item v-close-popup clickable @click="timezoneStore.setTimezone(REPORT_TIMEZONE_TYPE.Enums.UTC0)">
+                  <q-item-section avatar>
+                    <q-icon size="sm" name="history" />
+                  </q-item-section>
+                  <q-item-section>{{ $t("common.timezone_utc0") }}</q-item-section>
+                </q-item>
+                <q-separator />
+                <q-item v-close-popup clickable @click="timezoneStore.setTimezone(REPORT_TIMEZONE_TYPE.Enums.Client)">
+                  <q-item-section avatar>
+                    <q-icon size="sm" name="update" />
+                  </q-item-section>
+                  <q-item-section style="white-space: nowrap">{{ $t("common.timezone_client") }}</q-item-section>
+                </q-item>
+              </q-list>
+            </q-menu>
+          </q-btn>
+
           <!-- language selector -->
           <q-select
             v-model="selectedLanguage"
@@ -184,6 +205,8 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermissionStore } from "src/stores/permissionStore"
+  import { REPORT_TIMEZONE_TYPE } from "src/utils/constants"
+  import { useTimezoneStore } from "src/stores/timezoneStore"
 
   export default defineComponent({
     name: "MainLayout",
@@ -217,6 +240,7 @@
       const { userInfo, isAnibetAgent, isAMUSEVIP } = useUserInfo()
       const languageStore = useLanguageStore()
       const permissionStore = usePermissionStore()
+      const timezoneStore = useTimezoneStore()
 
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData } = useEnv()
@@ -456,7 +480,9 @@
         useGetSvg,
         changePasswordDialog,
         ENV_MODE_ENUM,
-        envInfo
+        envInfo,
+        timezoneStore,
+        REPORT_TIMEZONE_TYPE
       }
     }
   })
