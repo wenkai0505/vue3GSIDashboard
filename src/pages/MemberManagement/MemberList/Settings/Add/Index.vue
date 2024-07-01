@@ -66,7 +66,8 @@
     email: "",
     contacts: { contact1: "", contact2: "" },
     label: [],
-    country: ""
+    country: "",
+    imgs: []
   })
 
   // 接收從 Step1Comp 提交的表單數據，並將其存儲到父組件的 formData 中
@@ -78,6 +79,9 @@
     if (formData.dob === "") {
       delete formData.dob
     }
+
+    //只傳base64給後端
+    formData.imgs = formData.imgs.filter((entry) => entry.img.startsWith("data:image")).map((entry) => entry.img)
 
     const res = await addMemberAccount(formData)
     if (res.code === 0) {

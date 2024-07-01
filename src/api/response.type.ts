@@ -167,6 +167,13 @@ export type GetMemberDetail = MemberItem & {
   communicationSoftware2?: string
 }
 
+export type ImageItem = {
+  id: number
+  member_id: number
+  img: string
+  created_at: string
+  created_by: number
+}
 export type MemberInformationItem = {
   id: number
   account: string
@@ -196,6 +203,7 @@ export type MemberInformationItem = {
   blockWithdrawalTags: number[]
   blockPromotionTags: number[]
   agent_id: number
+  img: ImageItem[]
 }
 export type GetMemberInformation = MemberInformationItem[]
 

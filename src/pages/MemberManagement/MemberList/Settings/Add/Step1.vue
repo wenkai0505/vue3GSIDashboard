@@ -175,12 +175,51 @@
             :placeholder="$t('common.please_enter_content')"
           />
         </div>
+        <div class="col-12">KYC</div>
+        <div class="col-6" v-for="(imgitem, index) in form.imgs" :key="index">
+          <div class="q-mr-md">
+            <PreviewImage
+              :parentImage="form.imgs[index].img"
+              :defaultImage="addKycDefault()"
+              :aspectRatio="'212/120'"
+              :max-file-size="2097152"
+              @update:modelValue="updateListImgUrl($event, index)"
+              imageToBase64
+            />
+          </div>
+          <div class="col q-mr-md q-pt-md text-left">
+            <div class="img_tool">
+              <div class="left-btn">
+                <span v-if="form.imgs[index].img === ''">*{{ $t("common.Image2mb") }}</span>
+                <q-btn v-else outline color="main-color" @click="onShow(index)">
+                  {{ $t("common.check") }}
+                  <q-icon class="q-ml-xs" size="xs" name="visibility" />
+                </q-btn>
+              </div>
+              <div class="right-btn">
+                <q-btn outline color="deep-orange" @click="removePic(index)">
+                  {{ $t("btn.remove") }}
+                  <q-icon class="q-ml-xs" size="xs" name="delete_outline" />
+                </q-btn>
+              </div>
+            </div>
+          </div>
+          <!--end-->
+        </div>
       </div>
     </q-card-section>
 
     <q-card-section align="center">
       <q-btn color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
     </q-card-section>
+    <Teleport to="body">
+      <vue-easy-lightbox
+        :visible="showFullscreenImage"
+        :imgs="showPic"
+        @hide="onHide"
+        :rotateDisabled="true"
+      ></vue-easy-lightbox>
+    </Teleport>
   </q-card>
 </template>
 
@@ -193,6 +232,9 @@
   import { getMemberQuotaMemberSearch } from "@/api/member"
   import { format } from "date-fns"
   import type { GetMemberDetail } from "@/api/request.type"
+  import { useImage } from "@/hook/useImage"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import VueEasyLightbox from "vue-easy-lightbox"
 
   // Define props
   const { formData } = defineProps<{
@@ -213,7 +255,7 @@
   })
   const countryCode = ref(["+886", "+86"])
 
-  let form = reactive({
+  let form = reactive<GetMemberDetail>({
     account: "",
     password: "",
     ref_id: 0,
@@ -228,8 +270,60 @@
     email: "",
     contacts: { contact1: "", contact2: "" },
     label: [],
-    country: countryCode.value[0]
+    country: countryCode.value[0],
+    imgs: []
   })
+
+  export type ImageItem = {
+    id: number
+    member_id: number
+    img: string
+    created_at: string
+    created_by: number
+  }
+  const { addKycDefault } = useImage()
+
+  //刪除跟更換圖片都要寫入delImgId 給後端
+  const delImgId: number[] = []
+  const updateListImgUrl = (value: string, index: number) => {
+    const imgData = form.imgs[index]
+    imgData.img = value
+    //只要是更換圖
+    if (value.includes("base64,")) {
+      if (imgData.id !== -1) {
+        delImgId.push(imgData.id)
+      } /*else {
+        imgData.id = 0
+      }*/
+    }
+    //如果是最後一張圖上傳再開啟下一個
+    if (form.imgs.length < 5 && imgData.id == -1 && value.includes("base64,")) {
+      imgData.id = 0
+      form.imgs.push({
+        id: -1,
+        member_id: 0,
+        img: "",
+        created_at: "",
+        created_by: 0
+      })
+    }
+  }
+
+  const removePic = (index: number) => {
+    if (index >= 0 && index < form.imgs.length && form.imgs[index].img !== "" && form.imgs[index].id !== -1) {
+      //form.img[index].img = ""
+      delImgId.push(form.imgs[index].id)
+      form.imgs.splice(index, 1)
+    }
+  }
+  const showFullscreenImage = ref(false)
+  let showPic = ""
+
+  const onShow = (index: number) => {
+    showPic = form.imgs[index].img
+    showFullscreenImage.value = true
+  }
+  const onHide = () => (showFullscreenImage.value = false)
 
   onMounted(async () => {
     await store.getMemberLevel()
@@ -245,6 +339,16 @@
     Object.assign(form, formData)
     form.gender = 0
     form.member_level = dropdownData.memberLevelList[0].value
+
+    if (form.imgs.length < 5) {
+      form.imgs.push({
+        id: -1,
+        member_id: 0,
+        img: "",
+        created_at: "",
+        created_by: 0
+      })
+    }
   })
 
   //8~20个字符，且不包含特殊字符
@@ -332,7 +436,7 @@
   }
 </script>
 
-<style scoped>
+<style lang="scss" scoped>
   .enable {
     width: 47%;
     border: 1px solid #c2c2ca;
@@ -342,5 +446,54 @@
   .q-btn-group {
     box-shadow: none;
     border: 1px solid #6e39cb;
+  }
+  .img_tool {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    span {
+      font-size: 12px;
+    }
+  }
+  .left-btn,
+  .right-btn {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+  .vel-modal {
+    ::v-deep(.vel-img-wrapper) {
+      cursor: grab !important;
+      &:active {
+        cursor: grabbing !important;
+      }
+    }
+    ::v-deep(.vel-toolbar) {
+      background-color: transparent;
+      .toolbar-btn {
+        background-color: transparent;
+        .vel-icon {
+          width: 40px;
+          height: 40px;
+        }
+      }
+      .toolbar-btn__resize {
+        display: none;
+      }
+    }
+    ::v-deep(.btn__close) {
+      width: 33px;
+      height: 33px;
+      background-color: rgba($color: #fff, $alpha: 0.2);
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 1;
+      .vel-icon {
+        width: 18px;
+        height: 18px;
+      }
+    }
   }
 </style>

@@ -198,6 +198,13 @@ export type GetMemberTagDetail = BaseRequest & {
   remark?: string
 }
 
+export type ImageItem = {
+  id: number
+  member_id: number
+  img: string
+  created_at: string
+  created_by: number
+}
 export type GetMemberDetail = {
   id?: number
   account?: string
@@ -215,6 +222,7 @@ export type GetMemberDetail = {
   contacts?: { contact1: string; contact2: string }
   label?: number[]
   country?: string
+  imgs: ImageItem[]
 }
 
 export type GetdocumentDownloadList = BaseRequest & {
