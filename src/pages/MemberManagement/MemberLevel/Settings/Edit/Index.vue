@@ -63,6 +63,7 @@
                   :defaultImage="addAvatarDefault()"
                   :aspectRatio="'52/52'"
                   @update:modelValue="updateImgUrl"
+                  @img-uploaded="onImgUploaded"
                   imageToBase64
                 />
               </div>
@@ -407,11 +408,12 @@
   )
 
   function onDeleteAvatar() {
-    form.img = ""
+    form.value.img = ""
   }
 
   function updateImgUrl(value: string) {
-    form.img = value
+    form.value.img = value
+    console.log(updateImgUrl)
   }
   const levelUpTags = computed(() =>
     Object.values(LEVEL_UP_TYPE.Enums)
@@ -423,7 +425,7 @@
   )
 
   const canSendApi = (): boolean => {
-    if (!form.img) {
+    if (!form.value.img) {
       $q.notify({
         type: "negative",
         message: `${t("table_header.please_select")}${t("common.vip_avatar")}`,
@@ -435,13 +437,18 @@
     return true
   }
 
+  const isImgUploaded = ref(false)
+
+  const onImgUploaded = () => {
+    isImgUploaded.value = true
+  }
+
   async function onSubmit() {
     if (!canSendApi()) {
       return
     }
     const payload: Request.updateMemberLevel = {
       id: Number(route.params.id as string),
-      img: relativeToAbsoluteResource(form.value.img).pathname,
       lang: form.value.lang,
       valid_bet_amount: form.value.valid_bet_amount,
       deposit_amount: form.value.deposit_amount,
@@ -454,6 +461,10 @@
       withdraw_count: form.value.withdraw_count,
       condition: {},
       reward: {}
+    }
+
+    if (isImgUploaded.value) {
+      payload.img = form.value.img
     }
 
     // 晉級設置
@@ -481,6 +492,7 @@
       }
     })
     loading.value = true
+    console.log(payload)
     const { code, msg } = await updateMemberLevelSettings(payload)
     if (code === 0) {
       $q.notify({
