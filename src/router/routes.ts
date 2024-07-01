@@ -1051,7 +1051,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
               icon: "toggle_on",
-              menuShow: ["admin", "agent", "generalAgent", "anibetAgent", "amusevip"],
+              menuShow: ["agent", "generalAgent", "anibetAgent", "amusevip"], // 總控隱藏
               permission: [
                 PERMISSION.Enums.S_F_PRODUCT_SWITCH,
                 PERMISSION.Enums.M_F_PRODUCT_SWITCH,
@@ -1067,7 +1067,7 @@ export const routes: RouteRecordRaw[] = [
                 { name: "遊戲入口設置", i18nKey: "menu.game_entrance_settings", link: "/Product/GameEntranceSettings" }
               ],
               icon: "construction",
-              menuShow: ["admin", "agent", "anibetAgent", "amusevip"],
+              menuShow: ["agent", "anibetAgent", "amusevip"], // 總控隱藏
               permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
             }
           },
@@ -1346,7 +1346,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "金流管理", i18nKey: "menu.cash_flow", link: "/CashFlow" }],
           icon: "money",
-          menuShow: ["admin", "generalAgent", "agent", "anibetAgent"],
+          menuShow: ["admin", "agent", "anibetAgent"], // 總帶隱藏
           permission: [
             PERMISSION.Enums.S_M_PAYMENT_MANAGEMENT,
             PERMISSION.Enums.M_M_PAYMENT_MANAGEMENT,
