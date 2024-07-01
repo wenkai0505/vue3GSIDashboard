@@ -175,7 +175,7 @@
             :placeholder="$t('common.please_enter_content')"
           />
         </div>
-
+        <div class="col-12">KYC</div>
         <div class="col-6" v-for="(imgitem, index) in form.imgs" :key="index">
           <div class="q-mr-md">
             <PreviewImage
