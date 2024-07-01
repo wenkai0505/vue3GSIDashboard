@@ -241,8 +241,9 @@
             <div class="q-mr-md">
               <PreviewImage
                 :parentImage="formData.img[index].img"
-                :defaultImage="addPaymentLogoDefault()"
+                :defaultImage="addKycDefault()"
                 :aspectRatio="'212/120'"
+                :max-file-size="2097152"
                 @update:modelValue="updateListImgUrl($event, index)"
                 imageToBase64
               />
@@ -353,7 +354,7 @@
         hide-pagination
         :rows-per-page-options="[0]"
         :rows="currentAuditcurrency"
-        :columns="currentAuditTableColumn"
+        :columns="balanceTableColumn"
         row-key="id"
         table-header-class="bg-success"
       >
@@ -374,12 +375,15 @@
       </q-card-actions>
     </q-form>
   </q-card>
-  <vue-easy-lightbox
-    :visible="showFullscreenImage"
-    :imgs="showPic"
-    @hide="onHide"
-    :rotateDisabled="true"
-  ></vue-easy-lightbox>
+
+  <Teleport to="body">
+    <vue-easy-lightbox
+      :visible="showFullscreenImage"
+      :imgs="showPic"
+      @hide="onHide"
+      :rotateDisabled="true"
+    ></vue-easy-lightbox>
+  </Teleport>
 </template>
 
 <script lang="ts" setup>
@@ -408,7 +412,7 @@
   type CurrencyBalances = {
     [key: string]: number
   }
-  const { addPaymentLogoDefault } = useImage()
+  const { addKycDefault } = useImage()
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
@@ -422,7 +426,13 @@
   let dropdownData = reactive({
     memberLevelList: [] as IDropdownItem<number>[]
   })
-
+  export type ImageItem = {
+    id: number
+    member_id: number
+    img: string
+    created_at: string
+    created_by: number
+  }
   const form = reactive<GetMemberInformation>([
     {
       id: 0,
@@ -453,22 +463,7 @@
       blockWithdrawalTags: [],
       blockPromotionTags: [],
       agent_id: 0,
-      img: [
-        {
-          id: 1,
-          member_id: 3,
-          img: "uploads/promotions/2_en.png",
-          created_at: "2024-06-28T12:00:00Z",
-          created_by: 3
-        },
-        {
-          id: 2,
-          member_id: 3,
-          img: "uploads/promotions/2_en.png",
-          created_at: "2024-06-28T12:00:00Z",
-          created_by: 3
-        }
-      ]
+      img: []
     }
   ])
   //刪除跟更換圖片都要寫入delImgId 給後端
@@ -495,8 +490,6 @@
         created_by: 0
       })
     }
-    console.log(formData.img)
-    console.log(delImgId)
   }
 
   const removePic = (index: number) => {
@@ -577,7 +570,7 @@
         //formData.referral_code = window.location.hostname + "#/Register?Referral=" + data.account
 
         formData.label = data.labels ? data.labels : []
-        data.wallets.forEach((wallet: { currency: string; balance: number }) => {
+        data.wallets.forEach((wallet: { currency: string; balance: number; audit_turnover: number }) => {
           //if (wallet.balance > 0) {
           balanceTableColumn.value?.push({
             name: wallet.currency,
@@ -590,11 +583,16 @@
             ...currency.value[0],
             [wallet.currency]: wallet.balance
           }
+          currentAuditcurrency.value[0] = {
+            ...currentAuditcurrency.value[0],
+            [wallet.currency]: wallet.audit_turnover
+          }
+
           //}
         })
 
         //圖片相關
-        formData.img = formData.img.map((item) => ({
+        formData.img = data.imgs.map((item: ImageItem) => ({
           ...item,
           img: relativeToAbsoluteResource(item.img).href
         }))
@@ -607,22 +605,6 @@
             created_by: 0
           })
         }
-        //稽核
-        data.wallets.forEach((wallet: { currency: string; balance: number }) => {
-          //if (wallet.balance > 0) {
-          currentAuditTableColumn.value?.push({
-            name: wallet.currency,
-            label: wallet.currency,
-            field: wallet.currency,
-            sortable: false,
-            align: "center"
-          })
-          currentAuditcurrency.value[0] = {
-            ...currentAuditcurrency.value[0],
-            [wallet.currency]: wallet.balance
-          }
-          //}
-        })
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -647,67 +629,7 @@
   ])
   const countryCode = ref(["+886", "+86"])
 
-  // const balanceTableColumn = computed<QTableProps["columns"]>(() => [
-  //   {
-  //     name: "PHP",
-  //     label: "PHP",
-  //     field: "PHP",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "KVND",
-  //     label: "KVND",
-  //     field: "KVND",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "SGD",
-  //     label: "SGD",
-  //     field: "SGD",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "MYR",
-  //     label: "MYR",
-  //     field: "MYR",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "RMB",
-  //     label: "RMB",
-  //     field: "RMB",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "THB",
-  //     label: "THB",
-  //     field: "THB",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "USDT",
-  //     label: "USDT",
-  //     field: "USDT",
-  //     sortable: false,
-  //     align: "center"
-  //   },
-  //   {
-  //     name: "IDR",
-  //     label: "IDR",
-  //     field: "IDR",
-  //     sortable: false,
-  //     align: "center"
-  //   }
-  // ])
-
   const balanceTableColumn = ref<QTableProps["columns"]>([])
-  const currentAuditTableColumn = ref<QTableProps["columns"]>([])
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
@@ -764,8 +686,6 @@
     router.push({ name: "MemberList" })
   }
 
-  const imageCount = 4
-
   const $q = useQuasar()
   const isLoading = ref(false)
   //8~20字內，至少包含1個大寫字母，1個小寫字母和1個號碼
@@ -810,7 +730,9 @@
         contact2: formData.communicationSoftware2 || ""
       },
       label: formData.label,
-      country: formData.country
+      country: formData.country,
+      imgs: base64Imgs,
+      del_img_ids: filteredDelArr
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {

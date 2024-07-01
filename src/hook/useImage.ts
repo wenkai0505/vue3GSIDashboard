@@ -69,6 +69,7 @@ export function useImage() {
   const bannerProductLobby = () => new URL(`../assets/images/common/banner-product-lobby.png`, import.meta.url).href
   const bannerGameLobby = () => new URL(`../assets/images/common/banner-game-lobby.png`, import.meta.url).href
 
+  const addKycDefault = () => new URL(`../assets/images/common/kyc-default.jpg`, import.meta.url).href
   return {
     statisticsImg,
     logoImg,
@@ -83,6 +84,7 @@ export function useImage() {
     bannerHomeMobile,
     bannerProductLobby,
     bannerGameLobby,
-    productEntranceMapDefault
+    productEntranceMapDefault,
+    addKycDefault
   }
 }
