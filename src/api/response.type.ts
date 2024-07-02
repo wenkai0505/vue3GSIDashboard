@@ -1098,6 +1098,7 @@ export type accountFlowItem = {
   wager_code: number
   trans_code: number
   wallet_trans_type_id: number
+  updated_at: string
 }
 
 export type GetAccountFlowList = accountFlowItem[]

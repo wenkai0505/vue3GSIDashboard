@@ -29,13 +29,13 @@ export const enum Enums {
 
 export const I18nKeys: Record<Enums, string> = {
   /** 未定義(全部) */
-  [Enums.DEPOSIT]: "common.deposit",
-  [Enums.WITHDRAWAL]: "common.withdrawal",
-  [Enums.ADJUSMENT_DEPOSIT]: "common.adjusment_deposit",
-  [Enums.ADJUSMENT_WITHDRAWAL]: "common.adjusment_withdrawal",
-  [Enums.API_TRANSFER]: "common.api_transfer",
-  [Enums.WITHDRAWAL_REJECTED]: "common.withdrawal_rejected",
-  [Enums.PROMOTON_BONUS]: "common.promoton_bonus",
-  [Enums.REBATE]: "common.rebate",
-  [Enums.COMMISSION]: "common.commission"
+  [Enums.DEPOSIT]: "account_flow_type.deposit",
+  [Enums.WITHDRAWAL]: "account_flow_type.withdrawal",
+  [Enums.ADJUSMENT_DEPOSIT]: "account_flow_type.adjusment_deposit",
+  [Enums.ADJUSMENT_WITHDRAWAL]: "account_flow_type.adjusment_withdrawal",
+  [Enums.API_TRANSFER]: "account_flow_type.api_transfer",
+  [Enums.WITHDRAWAL_REJECTED]: "account_flow_type.withdrawal_rejected",
+  [Enums.PROMOTON_BONUS]: "account_flow_type.promoton_bonus",
+  [Enums.REBATE]: "account_flow_type.rebate",
+  [Enums.COMMISSION]: "account_flow_type.commission"
 }

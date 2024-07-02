@@ -13,7 +13,7 @@ const store = usePromotionStore()
 const languageStore = useLanguageStore()
 const currentLanguageKey = languageStore.currentLanguageOption.i18nKey as i18nKeys
 
-export const getPromotionList = async (params: Request.GetPromotionList) => {
+export const getPromotionList = async (params?: Request.GetPromotionList) => {
   const { genTimeFormat } = useCommon()
   const payload: Request.GetPromotionList = {
     title: params?.title ? params.title : undefined,
