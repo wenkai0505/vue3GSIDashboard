@@ -5,6 +5,7 @@ import { useRouterStore } from "src/stores/routerStore"
 import type { BaseResponse } from "@/api/response.type"
 import needMockApi from "src/api/mock.api.list"
 import { useEnv } from "src/hook/useEnv"
+import { useTimezoneStore } from "src/stores/timezoneStore"
 import Vrouter from "../router" // 直接從路由引入路由對象
 
 // 目前後端資料格式尚未修正為BaseResponse格式, 所以先開後門允許string
@@ -27,7 +28,8 @@ let responseErrorData: Error<object>
 //   });
 // };
 
-let { envData } = useEnv()
+let { envData, isAgentMode } = useEnv()
+const timezoneStroe = useTimezoneStore()
 
 const { VITE_APP_BASE_API, VITE_APP_BASE_API_PATH, VITE_IS_MOCK, VITE_APP_MOCK_BASE_API_PATH } = envData()
 const instance: AxiosInstance = axios.create({
@@ -59,6 +61,17 @@ instance.interceptors.request.use(
     if (needToken) {
       const auth = `Bearer ${sessionStorage.getItem("publicToken")}`
       config.headers.Authorization = auth
+    }
+
+    const { needTimeZone = true } = config
+    if (!needTimeZone || !isAgentMode) {
+      return config
+    }
+
+    if (config.method === "get") {
+      config.params = { ...config.params, report_timezone_type: timezoneStroe.timezone }
+    } else {
+      config.data = { ...config.data, report_timezone_type: timezoneStroe.timezone }
     }
 
     return config

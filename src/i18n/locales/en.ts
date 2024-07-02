@@ -273,7 +273,9 @@ export default {
     "please_enter_branch": "Please Enter Branch",
     "please_enter_card_no": "Please Enter Card Number",
     "please_enter_account_name": "Please Enter Account Name",
-    "please_enter_currency": "Please Enter Currency"
+    "please_enter_currency": "Please Enter Currency",
+    "timezone_utc0": "UTC+0",
+    "timezone_client": "Client Time Zone"
   },
   "pagination": {
     "page": "Page",

@@ -20,6 +20,13 @@ declare module "axios" {
     needToken?: boolean
 
     /**
+     * 是否需要帶 token
+     *
+     * 預設為 true
+     */
+    needTimeZone?: boolean
+
+    /**
      * 固定的 Api path
      * @預設 undefined
      *
