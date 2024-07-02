@@ -92,7 +92,8 @@
     allowSameSubmit: true,
     usePagination: true,
     useCurrency: true,
-    useDatePicker: true
+    useDatePicker: true,
+    useTimePicker: true
   })
 
   const { search, tableData, totalSize, tableSubTotal, tableTotal } = useSearch(getBetReportList)

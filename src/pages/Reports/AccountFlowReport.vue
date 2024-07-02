@@ -124,6 +124,7 @@
     useCurrency: true,
     useDatePicker: true,
     useAccountFlowType: true,
+    useTimePicker: true,
     // 目前沒有功能暫時隱藏
     useExport: false
   })

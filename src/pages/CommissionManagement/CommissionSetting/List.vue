@@ -94,7 +94,8 @@
     useGroupName: true,
     useRewardType: true,
     useEnableStatus: true,
-    useDatePicker: true
+    useDatePicker: true,
+    useTimePicker: true
   })
   // 暫時用測試中 api
   let { search, tableData, totalSize } = useSearch(getCommssionSettingList)

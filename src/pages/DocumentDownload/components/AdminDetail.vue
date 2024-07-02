@@ -145,6 +145,7 @@
     useKeyword: true,
     useEnableStatus: true,
     useDatePicker: true,
+    useTimePicker: true,
     customDateTimeLabelI18nKey: "query_params.date_time_range"
   })
 

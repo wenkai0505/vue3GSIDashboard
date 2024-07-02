@@ -147,7 +147,8 @@
     useDisplayObjectType: true,
     useKeyword: true,
     useEnableStatus: true,
-    useDatePicker: true
+    useDatePicker: true,
+    useTimePicker: true
   })
 
   let { search, tableData, totalSize, tableTotal } = useSearch(getAnnouncementList)
