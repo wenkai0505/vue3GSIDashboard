@@ -53,6 +53,13 @@
         </td>
       </tr>
     </VueDraggableNext>
+    <!-- 查無資料 -->
+    <template v-if="!tableData.length">
+      <tr>
+        <td colspan="8" class="text-center">{{ $t("common.no_data") }}</td>
+      </tr>
+      <!-- <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div> -->
+    </template>
   </q-markup-table>
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="deleteDialog" :configs="dialogConfigs.delete" :loading="deleteLoading" />
@@ -71,6 +78,7 @@
   import { VueDraggableNext } from "vue-draggable-next"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { table } from "console"
 
   const props = defineProps({
     tableData: {
