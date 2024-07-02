@@ -1,23 +1,27 @@
 import { defineStore } from "pinia"
 import { REPORT_TIMEZONE_TYPE } from "@/utils/constants"
 
-export const useTimezoneStore = defineStore("timezoneStore", {
+export const useTimeZoneStore = defineStore("timezoneStore", {
   state: () => {
     return {
-      timezone: REPORT_TIMEZONE_TYPE.Enums.Client
+      timeZone: REPORT_TIMEZONE_TYPE.Enums.Client,
+      timeZoneOffset: 0
     }
   },
   actions: {
-    async setTimezone(data: REPORT_TIMEZONE_TYPE.Enums) {
-      this.timezone = data
+    setTimeZone(data: REPORT_TIMEZONE_TYPE.Enums) {
+      this.timeZone = data
+    },
+    setTimeZoneOffset(data: number) {
+      this.timeZoneOffset = data
     }
   },
   getters: {
     isUTC0Timezone(): boolean {
-      return this.timezone === REPORT_TIMEZONE_TYPE.Enums.UTC0
+      return this.timeZone === REPORT_TIMEZONE_TYPE.Enums.UTC0
     },
     isClientTimezone(): boolean {
-      return this.timezone === REPORT_TIMEZONE_TYPE.Enums.Client
+      return this.timeZone === REPORT_TIMEZONE_TYPE.Enums.Client
     }
   },
   persist: {

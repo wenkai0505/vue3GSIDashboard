@@ -321,6 +321,8 @@ export type GetProductBetReportList = BaseRequest & {
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
+  gameProductCode: string
+  gameName: string[]
 }
 
 export type GetProductBetReportDetail = BaseRequest & {

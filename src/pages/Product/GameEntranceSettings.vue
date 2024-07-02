@@ -173,6 +173,7 @@
 
   function batchSwitchSelected(status: boolean) {
     const ids = selected.value.map((e) => e.id)
+    if (!ids.length) return
     const numberStatus = status ? 1 : 0
     updateGameStatus(numberStatus, ids)
   }

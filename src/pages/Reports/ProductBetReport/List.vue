@@ -34,12 +34,12 @@
               <q-td key="valid_bet_amount" :props="props">
                 {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
-              <q-td key="winlose_amount" :props="props">
-                {{ moneyFormat(props.row.winlose_amount, 2) }}
+              <q-td key="profit" :props="props">
+                {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
-              <q-td key="winrate_count" :props="props"> {{ moneyFormat(props.row.winrate_count, 2) }}% </q-td>
-              <q-td key="event_amount" :props="props">
-                {{ moneyFormat(props.row.event_amount, 2) }}
+              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
+              <q-td key="bonus" :props="props">
+                {{ moneyFormat(props.row.bonus, 2) }}
               </q-td>
             </q-tr>
           </template>
@@ -66,7 +66,7 @@
 
 <script lang="ts" setup>
   import { CustomQTableProps } from "quasar"
-  import { computed, reactive } from "vue"
+  import { computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
   import { getProductBetReportList, getProductBetReportExport } from "@/api/report"
@@ -177,25 +177,25 @@
       useSubTotalColumn: false
     },
     {
-      name: "winlose_amount",
+      name: "profit",
       label: t("table_header.winlose_amount"),
-      field: "winlose_amount",
+      field: "profit",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
     },
     {
-      name: "winrate_count",
+      name: "profit_rate",
       label: t("table_header.winrate_count"),
-      field: "winrate_count",
+      field: "profit_rate",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
     },
     {
-      name: "event_amount",
+      name: "bonus",
       label: t("table_header.event_amount"),
-      field: "event_amount",
+      field: "bonus",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
@@ -232,6 +232,10 @@
       console.error(error)
     }
   }
+
+  onMounted(async () => {
+    await queryStore.getGameTypeList()
+  })
 </script>
 
 <style lang="scss" scoped>

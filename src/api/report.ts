@@ -5,6 +5,7 @@ import type * as Response from "@/api/response.type"
 import { ERROR_CODE, CURRENCY_TYPE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
 import { format } from "date-fns"
+import { useQueryStore } from "@/stores/queryStore"
 
 // CashReport Level One
 export const getCashReportList = async (params: Request.GetCashReportList) => {
@@ -158,7 +159,7 @@ export const getWithdrawalReportList = async (params: Request.GetWithdrawalRepor
 export const getProductBetReportList = async (params: Request.GetProductBetReportList) => {
   const { genTimeFormat } = useCommon()
 
-  const payload = {
+  const payload: any = {
     master_id: params.adminAgentAccount,
     currency_id: params.currency,
     game_type: params.game_type,
@@ -169,8 +170,29 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
     offset: params.offset,
     size: params.size
   }
+  const searchParams = new URLSearchParams()
+  Object.keys(payload).forEach((e) => {
+    const value = payload[e]
+    if (value !== undefined) {
+      searchParams.append(e, value)
+    }
+  })
 
-  return await get<Response.GetProductBetReportList>("/product/report/list", payload, {
+  if (params?.gameName?.length) {
+    params.gameName.forEach((e) => {
+      searchParams.append("product_code", e)
+    })
+  }
+
+  if (params?.gameProductCode) {
+    const queryStore = useQueryStore()
+    const gameTypeId = queryStore.gameTypeList.find((e) => e.label === params?.gameProductCode)
+    if (gameTypeId) {
+      searchParams.append("game_type", `${gameTypeId.value}`)
+    }
+  }
+
+  return await get<Response.GetProductBetReportList>("/product/report/list", searchParams, {
     name: "getProductBetReportList"
   })
 }

@@ -13,9 +13,7 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="id" :props="props">
-                {{ props.row.id }}
-              </q-td>
+              <q-td key="id" :props="props"> {{ formatId(props.row) }} </q-td>
               <q-td key="member_account" :props="props">
                 <q-btn
                   @click="onAction('member_account', props.row)"
@@ -99,7 +97,7 @@
   import { CustomQTableProps } from "quasar"
   import { computed, reactive, onMounted, ref } from "vue"
   import { useI18n } from "vue-i18n"
-
+  import { format } from "date-fns"
   import { getAccountFlowList } from "@/api/report"
   import { getPromotionList } from "@/api/promotion"
   import type { GetDepositReportList } from "@/api/request.type"
@@ -301,7 +299,9 @@
   }
   const accountFlowTypeFormat = (id: number) => {
     const accountFlowTypeFormat: columnFormat | undefined = store.accountFlowType.find((type) => type.value === id)
-    return accountFlowTypeFormat ? accountFlowTypeFormat.label : ""
+    return accountFlowTypeFormat
+      ? t(ACCOUNT_FLOW_TYPE.I18nKeys[accountFlowTypeFormat.value as ACCOUNT_FLOW_TYPE.Enums])
+      : ""
   }
   const promotionTitleFormat = (id: number) => {
     let promotionTitleFormat = {}
@@ -315,6 +315,13 @@
       (game) => game.game_code === gameCode && game.product_code === productCode
     )
     return gameNameFormat ? gameNameFormat.label : ""
+  }
+
+  const formatId = (row: accountFlowItem) => {
+    const year = format(row.updated_at, "yy")
+    const mounth = format(row.updated_at, "MM")
+    const day = format(row.updated_at, "dd")
+    return `${year}${mounth}${day}${row.id}`
   }
   onMounted(async () => {
     await store.getProductDropdownList()

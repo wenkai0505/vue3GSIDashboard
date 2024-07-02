@@ -12,7 +12,7 @@
                   v-model="queryForm[configToNameMap[config]]"
                 />
               </div>
-              <div v-else-if="config === 'useGameCodeName'" class="col-12 col-sm-6 col-md-6 col-lg-2">
+              <div v-else-if="config === 'useGameCodeName'" class="col-12 col-sm-6 col-md-6 col-lg-4">
                 <div class="row col-12 q-col-gutter-md">
                   <GameCode v-model="queryForm.gameCode" class="col-12 col-sm-6" />
                   <GameName

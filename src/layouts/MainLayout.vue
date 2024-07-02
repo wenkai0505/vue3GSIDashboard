@@ -74,7 +74,7 @@
                 <q-item
                   v-close-popup
                   clickable
-                  @click="timezoneStore.setTimezone(REPORT_TIMEZONE_TYPE.Enums.UTC0)"
+                  @click="timezoneStore.setTimeZone(REPORT_TIMEZONE_TYPE.Enums.UTC0)"
                   :class="{ 'text-grey': !timezoneStore.isUTC0Timezone }"
                   :active="timezoneStore.isUTC0Timezone"
                 >
@@ -88,14 +88,14 @@
                 <q-item
                   v-close-popup
                   clickable
-                  @click="timezoneStore.setTimezone(REPORT_TIMEZONE_TYPE.Enums.Client)"
+                  @click="timezoneStore.setTimeZone(REPORT_TIMEZONE_TYPE.Enums.Client)"
                   :class="{ 'text-grey': !timezoneStore.isClientTimezone }"
                   :active="timezoneStore.isClientTimezone"
                 >
                   <q-item-section avatar>
                     <q-icon size="sm" name="update" />
                   </q-item-section>
-                  <q-item-section>{{ clientTimeZone }}</q-item-section>
+                  <q-item-section>UTC+{{ timezoneStore.timeZoneOffset }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>
@@ -219,8 +219,7 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermissionStore } from "src/stores/permissionStore"
   import { REPORT_TIMEZONE_TYPE } from "src/utils/constants"
-  import { useTimezoneStore } from "src/stores/timezoneStore"
-  import moment from "moment-timezone"
+  import { useTimeZoneStore } from "@/stores/timeZoneStore"
 
   export default defineComponent({
     name: "MainLayout",
@@ -254,7 +253,7 @@
       const { userInfo, isAnibetAgent, isAMUSEVIP } = useUserInfo()
       const languageStore = useLanguageStore()
       const permissionStore = usePermissionStore()
-      const timezoneStore = useTimezoneStore()
+      const timezoneStore = useTimeZoneStore()
 
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData, isAgentMode } = useEnv()
@@ -423,14 +422,6 @@
         return breadcrumb.i18nKey ? t(breadcrumb.i18nKey) : breadcrumb.name
       }
 
-      const clientTimeZone = computed(() => {
-        const utcOffsetMinutes = moment().utcOffset()
-        const hours = Math.floor(Math.abs(utcOffsetMinutes) / 60)
-        const sign = utcOffsetMinutes < 0 ? "-" : "+"
-
-        return `UTC${sign}${hours.toString()}`
-      })
-
       const tabModel = ref("")
 
       onMounted(() => {
@@ -505,8 +496,7 @@
         envInfo,
         timezoneStore,
         REPORT_TIMEZONE_TYPE,
-        isAgentMode,
-        clientTimeZone
+        isAgentMode
       }
     }
   })
