@@ -260,7 +260,9 @@
                   <template v-slot:body="props">
                     <q-tr :key="props.row.currency_id">
                       <q-td v-for="col in formatTableData.distributionThresholdList" :key="col.currency_name">
-                        <q-input type="number" v-model.number="col.threshold" class="col-6" outlined stack-label />
+                        <q-input type="number" v-model.number="col.threshold" class="col-6" outlined stack-label>
+                          <template v-slot:append> % </template>
+                        </q-input>
                       </q-td>
                     </q-tr>
                   </template>
@@ -281,7 +283,9 @@
                   <template v-slot:body="props">
                     <q-tr :key="props.row.id">
                       <q-td v-for="col in formatTableData.dispatchAmountLimitList" :key="col.name">
-                        <q-input type="number" v-model.number="col.amount" class="col-6" outlined stack-label />
+                        <q-input type="number" v-model.number="col.amount" class="col-6" outlined stack-label>
+                          <template v-slot:append> % </template>
+                        </q-input>
                       </q-td>
                     </q-tr>
                   </template>
@@ -313,7 +317,18 @@
                       >
                         {{ item.label }}
                       </q-btn>
-                      <q-input v-model="categoryPercent" type="number" outlined stack-label />
+                      <q-btn size="md" square flat @click="categoryPercent -= auditMultipleStep">-</q-btn>
+                      <q-number
+                        v-model="categoryPercent"
+                        :options="generalOptions"
+                        dense
+                        borderless
+                        square
+                        class="audit-multiple"
+                      >
+                        <template v-slot:append> % </template>
+                      </q-number>
+                      <q-btn size="md" square flat @click="categoryPercent += auditMultipleStep">+</q-btn>
                       <q-btn color="main-color" class="q-mr-md" @click="onSettingCategory">
                         {{ $t("btn.settings") }}
                       </q-btn>
@@ -332,7 +347,22 @@
                       >
                         {{ item.label }}
                       </q-btn>
-                      <q-input v-model="categoryCurrency" type="number" outlined stack-label />
+                      <div class="q-pt-md">
+                        <div class="row items-center no-wrap audit-multiple-container">
+                          <q-btn size="md" square flat @click="categoryCurrency -= auditMultipleStep">-</q-btn>
+                          <q-number
+                            v-model="categoryCurrency"
+                            :options="generalOptions"
+                            dense
+                            borderless
+                            square
+                            class="audit-multiple"
+                          >
+                            <template v-slot:append> % </template>
+                          </q-number>
+                          <q-btn size="md" square flat @click="categoryCurrency += auditMultipleStep">+</q-btn>
+                        </div>
+                      </div>
                       <q-btn color="main-color" class="q-mr-md" @click="onSettingCurrency">
                         {{ $t("btn.settings") }}
                       </q-btn>
@@ -371,6 +401,7 @@
                             :rows="formatTableData.rebateRateConfigList[filteredGameType.current - 1].result"
                             :columns="formatGameTableColumn"
                             row-key="id"
+                            hide-pagination
                             flat
                           >
                             <template v-slot:body="props">
@@ -388,7 +419,9 @@
                                     class="col-6"
                                     outlined
                                     stack-label
-                                  />
+                                  >
+                                    <template v-slot:append> % </template>
+                                  </q-input>
                                 </q-td>
                               </q-tr>
                             </template>
@@ -527,9 +560,9 @@
       }
     })
   })
-  const language = reactive({
+  const language = ref({
     list: languageList,
-    current: languageList.value[0]
+    current: languageList.value[0].value
   })
   const filteredGameType = reactive({
     list: filteredGameTypeDropdownList,
