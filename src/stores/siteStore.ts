@@ -2,6 +2,8 @@ import * as Constants from "@/utils/constants"
 import { defineStore } from "pinia"
 import { getSettings } from "@/api/common"
 import { LANGUAGE_TYPE } from "@/utils/constants"
+import { useTimeZoneStore } from "src/stores/timeZoneStore"
+const { setTimeZoneOffset } = useTimeZoneStore()
 
 export const useSiteStore = defineStore("siteStore", {
   state: () => {
@@ -31,11 +33,12 @@ export const useSiteStore = defineStore("siteStore", {
       } catch (e) {}
 
       this.langList = languages.map((lang: string, index: number) => {
-        return { label: lang, value: index }
+        return { label: lang as LANGUAGE_TYPE.Enums, value: index }
       })
 
       // 處理代理制度資料
       this.agentType = data.agent_type
+      setTimeZoneOffset(data.time_zone_offset)
     }
   },
   persist: false
