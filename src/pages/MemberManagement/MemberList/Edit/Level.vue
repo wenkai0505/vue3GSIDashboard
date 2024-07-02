@@ -275,6 +275,7 @@
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { useImage } from "@/hook/useImage"
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
+  import { useEnv } from "src/hook/useEnv"
 
   const route = useRoute()
   const router = useRouter()
@@ -285,6 +286,8 @@
   const readOnly = ref(true)
   const spinShow = ref(true)
   const { addAvatarDefault } = useImage()
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
 
   interface Language {
     label: string
@@ -475,8 +478,8 @@
       }
       formData.lang = data.lang
       formData.remark = data.remark
-      const absolutePath = relativeToAbsoluteResource(data.img)
-      formData.img = absolutePath["href"]
+      //const absolutePath = relativeToAbsoluteResource(data.img)
+      formData.img = `${VITE_APP_BASE_API}/${data.img}`
       formData.withdraw_count = data.withdraw_count
 
       const validBetAmount: { [key: string]: number | string } = {}

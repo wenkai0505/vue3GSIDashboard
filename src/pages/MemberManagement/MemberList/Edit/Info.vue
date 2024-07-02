@@ -408,10 +408,14 @@
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import VueEasyLightbox from "vue-easy-lightbox"
+  import { useEnv } from "src/hook/useEnv"
 
   type CurrencyBalances = {
     [key: string]: number
   }
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
+
   const { addKycDefault } = useImage()
   const route = useRoute()
   const router = useRouter()
@@ -594,8 +598,9 @@
         //圖片相關
         formData.img = data.imgs.map((item: ImageItem) => ({
           ...item,
-          img: relativeToAbsoluteResource(item.img).href
+          img: `${VITE_APP_BASE_API}/${item.img}`
         }))
+
         if (formData.img.length < 5) {
           formData.img.push({
             id: -1,
