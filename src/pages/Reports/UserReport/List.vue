@@ -89,6 +89,7 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
+      useTimePicker: true,
       useExport: true
     }
     // 區分環境
