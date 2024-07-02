@@ -27,8 +27,8 @@
               <q-td key="status" :props="props">
                 {{
                   $t(
-                    SETTLEMENT_TYPE.I18nKeys[props.row.status]
-                      ? SETTLEMENT_TYPE.I18nKeys[props.row.status]
+                    SETTLEMENT_TYPE.I18nKeys[props.row.status as SETTLEMENT_TYPE.Enums]
+                      ? SETTLEMENT_TYPE.I18nKeys[props.row.status as SETTLEMENT_TYPE.Enums]
                       : "common.unknow"
                   )
                 }}
@@ -45,12 +45,10 @@
               <q-td key="valid_bet_amount" :props="props">
                 {{ props.row.valid_bet_amount }}
               </q-td>
-              <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.winlose) }}
-              </q-td>
-              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.winloseRate, 2) }}% </q-td>
-              <q-td key="prize_amount" :props="props">
-                {{ moneyFormat(props.row.prize_amount) }}
+              <q-td key="profit" :props="props"> {{ moneyFormat(props.row.profit, 2) }} </q-td>
+              <!-- <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td> -->
+              <q-td key="bonus" :props="props">
+                {{ moneyFormat(props.row.bonus, 2) }}
               </q-td>
               <!-- <q-td key="detail" :props="props">
                 <q-btn color="primary" @click="goToGameLink()">
@@ -198,21 +196,21 @@
       subTotalColumn: "profit",
       totalColumn: "profit"
     },
+    // {
+    //   name: "profit_rate",
+    //   label: t("table_header.winrate_count"),
+    //   field: "profit_rate",
+    //   sortable: true,
+    //   align: "right",
+    //   useSubTotalColumn: true,
+    //   subTotalColumn: "profit_rate",
+    //   totalColumn: "profit_rate",
+    //   appendStringI18nKey: "%"
+    // },
     {
-      name: "profit_rate",
-      label: t("table_header.winrate_count"),
-      field: "profit_rate",
-      sortable: true,
-      align: "right",
-      useSubTotalColumn: true,
-      subTotalColumn: "profit_rate",
-      totalColumn: "profit_rate",
-      appendStringI18nKey: "%"
-    },
-    {
-      name: "prize_amount",
+      name: "bonus",
       label: t("table_header.event_amount"),
-      field: "prize_amount",
+      field: "bonus",
       sortable: true,
       align: "right",
       useSubTotalColumn: true,

@@ -77,8 +77,8 @@
   })
 
   watchEffect(() => {
-    if (model.value && model.value.length > 0 && typeof model.value[0] === "string") {
-      model.value = model.value.map((e) => parseInt(e as string))
+    if (model.value && model.value.length > 0) {
+      model.value = model.value.map((e) => `${e}`)
     }
   })
 
