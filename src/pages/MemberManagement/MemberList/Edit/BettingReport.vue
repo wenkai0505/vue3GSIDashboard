@@ -105,7 +105,7 @@
     useBetNumber: true,
     useDatePicker: true,
     useTimePicker: true,
-    useDateType: true
+    useBetReportDateType: true
   })
 
   const route = useRoute()
@@ -140,28 +140,28 @@
       name: "settled_at",
       label: t("table_header.settlement_date"),
       field: "settled_at",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "status",
       label: t("table_header.status"),
       field: "status",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "product_title",
       label: t("table_header.product"),
       field: "product_title",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
@@ -175,7 +175,7 @@
       name: "bet_amount",
       label: t("table_header.bet_amount"),
       field: "bet_amount",
-      sortable: false,
+      sortable: true,
       align: "center",
       useSubTotalColumn: true,
       totalColumn: "bet_amount",
@@ -185,7 +185,7 @@
       name: "valid_bet_amount",
       label: t("table_header.validate_bet"),
       field: "valid_bet_amount",
-      sortable: false,
+      sortable: true,
       align: "center",
       useSubTotalColumn: true,
       totalColumn: "valid_bet_amount",
@@ -195,7 +195,7 @@
       name: "profit",
       label: t("table_header.winlose"),
       field: "profit",
-      sortable: false,
+      sortable: true,
       align: "center",
       useSubTotalColumn: true,
       totalColumn: "profit",
@@ -205,7 +205,7 @@
       name: "profit_rate",
       label: t("table_header.winrate_count"),
       field: "profit_rate",
-      sortable: false,
+      sortable: true,
       align: "center",
       useSubTotalColumn: true,
       totalColumn: "profit_rate",
@@ -215,7 +215,7 @@
       name: "bonus",
       label: t("table_header.event_amount"),
       field: "bonus",
-      sortable: false,
+      sortable: true,
       align: "center",
       useSubTotalColumn: true,
       totalColumn: "bonus",

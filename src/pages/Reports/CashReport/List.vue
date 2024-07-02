@@ -92,7 +92,6 @@
     }
     baseConfig.useCurrency = true
     baseConfig.useDatePicker = true
-    baseConfig.useTimePicker = true
     return baseConfig
   })
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getCashReportList)

@@ -601,7 +601,7 @@
         value: status
       })
     })
-    return list
+    return list.slice(0, 2)
   })
 
   onUnmounted(() => {
