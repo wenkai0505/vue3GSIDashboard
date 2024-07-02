@@ -463,6 +463,7 @@
     useQuotaModifyReason: true,
     useOrderNumber: true,
     useDatePicker: true,
+    useTimePicker: true,
     useExport: true,
     customDateTimeLabelI18nKey: "query_params.modify_time"
   })
