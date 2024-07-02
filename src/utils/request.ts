@@ -5,7 +5,7 @@ import { useRouterStore } from "src/stores/routerStore"
 import type { BaseResponse } from "@/api/response.type"
 import needMockApi from "src/api/mock.api.list"
 import { useEnv } from "src/hook/useEnv"
-import { useTimeZoneStore } from "@/stores/timeZoneStore"
+import { useTimeZoneStore } from "@/stores/timezoneStore"
 import Vrouter from "../router" // 直接從路由引入路由對象
 
 // 目前後端資料格式尚未修正為BaseResponse格式, 所以先開後門允許string

@@ -2,7 +2,7 @@ import * as Constants from "@/utils/constants"
 import { defineStore } from "pinia"
 import { getSettings } from "@/api/common"
 import { LANGUAGE_TYPE } from "@/utils/constants"
-import { useTimeZoneStore } from "src/stores/timeZoneStore"
+import { useTimeZoneStore } from "src/stores/timezoneStore"
 const { setTimeZoneOffset } = useTimeZoneStore()
 
 export const useSiteStore = defineStore("siteStore", {

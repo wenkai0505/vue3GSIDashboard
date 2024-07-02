@@ -219,7 +219,7 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermissionStore } from "src/stores/permissionStore"
   import { REPORT_TIMEZONE_TYPE } from "src/utils/constants"
-  import { useTimeZoneStore } from "@/stores/timeZoneStore"
+  import { useTimeZoneStore } from "@/stores/timezoneStore"
 
   export default defineComponent({
     name: "MainLayout",
