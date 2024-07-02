@@ -82,6 +82,6 @@
 
 <style>
   .tox-silver-sink {
-    z-index: 6001;
+    z-index: 9999;
   }
 </style>

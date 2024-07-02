@@ -32,7 +32,7 @@
                 <div v-html="truncatedHtmlContent(props.row.mail_body)" class="centered-content"></div>
               </q-td>
               <q-td key="send_at" :props="props">
-                {{ format(props.row.send_at, "yyyy-MM-dd HH:mm:ss") }}
+                {{ formatDateString(props.row.send_at) }}
               </q-td>
               <q-td key="status" :props="props">
                 <span v-if="props.row.status === 1">{{ $t("common.unread") }}</span>
@@ -41,11 +41,11 @@
 
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                <q-btn flat fab-mini color="blue" @click="onAction(props.row)">
+                  {{ $t("btn.edit") }}
                 </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
+                  {{ $t("btn.remove") }}
                 </q-btn>
               </q-td>
             </q-tr>
@@ -61,123 +61,150 @@
   </div>
 
   <!-- 編輯彈窗 -->
-  <dialog-comp v-model="EditDialog" :configs="dialogConfigs.edit" :loading="editLoading">
-    <template #label>
-      <div>{{ $t("common.edit_site_message") }}</div>
-    </template>
-    <template #mainContent>
-      <!-- 類別 -->
-      <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">*{{ $t("table_header.type") }}</div>
-        <div class="col-12 col-sm-9">
-          <q-select v-model="dialogData.edit.type" :options="typeDropdownList" dense emit-value map-options outlined />
+  <Teleport to="body">
+    <div class="q-dialog__inner--minimized q-dialog__inner msg_dialog" v-if="editDialog">
+      <div class="mks" @click="closeDialog"></div>
+      <div class="q-card">
+        <div class="q-card__section q-card__section--vert">
+          <div>{{ $t("common.edit_site_message") }}</div>
         </div>
-      </div>
-      <!-- 發送時間 -->
-      <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">*{{ $t("edit_form.send_time") }}</div>
-
-        <div class="col-12 col-sm-9">
-          <q-input v-model="dialogData.edit.send_time" outlined>
-            <template v-slot:prepend>
-              <q-icon name="event" class="cursor-pointer">
-                <q-popup-proxy transition-show="scale" transition-hide="scale">
-                  <q-date v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm">
-                    <div class="row items-center justify-end">
-                      <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
-                    </div>
-                  </q-date>
-                  <q-time v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm" format24h>
-                    <div class="row items-center justify-end">
-                      <q-btn v-close-popup label="Close" color="primary" flat style="height: 56px"></q-btn></div
-                  ></q-time>
-                </q-popup-proxy>
-              </q-icon>
-            </template>
-            <!--
-            <template v-slot:append>
-              <q-icon name="access_time" class="cursor-pointer">
-                <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                  <q-time v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm" format24h>
-                    <div class="row items-center justify-end">
-                      <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
-                    </div>
-                  </q-time>
-                </q-popup-proxy>
-              </q-icon>
-            </template>-->
-          </q-input>
+        <hr class="q-separator q-separator--horizontal" aria-orientation="horizontal" />
+        <div class="q-card__section q-card__section--vert scroll dialogMainWrapper">
+          <!-- 類別 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.type") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-select
+                v-model="dialogData.edit.type"
+                :options="typeDropdownList"
+                dense
+                emit-value
+                map-options
+                outlined
+              />
+            </div>
+          </div>
+          <!-- 發送時間 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("edit_form.send_time") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-input v-model="dialogData.edit.send_time" outlined>
+                <template v-slot:prepend>
+                  <q-icon name="event" class="cursor-pointer">
+                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                      <q-date v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm">
+                        <div class="row items-center justify-end">
+                          <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
+                        </div>
+                      </q-date>
+                      <q-time v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm" format24h>
+                        <div class="row items-center justify-end">
+                          <q-btn v-close-popup label="Close" color="primary" flat style="height: 56px"></q-btn></div
+                      ></q-time>
+                    </q-popup-proxy>
+                  </q-icon>
+                </template>
+              </q-input>
+            </div>
+          </div>
+          <!-- 標題 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.title") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-input v-model="dialogData.edit.title" outlined />
+            </div>
+          </div>
+          <!-- 內容 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.content") }}</div>
+            <div class="col-12 col-sm-9">
+              <Editor :model-value="dialogData.edit.content" @update:model-value="handelEditor" />
+            </div>
+          </div>
         </div>
+        <!--q-card__section-->
+        <hr class="q-separator q-separator--horizontal" aria-orientation="horizontal" />
+        <q-card-actions align="right">
+          <q-btn outline :label="$t('btn.cancel')" color="primary" @click="closeDialog" />
+          <q-btn :label="$t('btn.check')" color="primary" :loading="addLoading" @click="handleEdit" />
+        </q-card-actions>
       </div>
-      <!-- 標題 -->
-      <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">*{{ $t("table_header.title") }}</div>
-        <div class="col-12 col-sm-9">
-          <q-input v-model="dialogData.edit.title" outlined />
-        </div>
-      </div>
-      <!-- 內容 -->
-      <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">*{{ $t("table_header.content") }}</div>
-        <div class="col-12 col-sm-9">
-          <Editor :model-value="dialogData.edit.content" @update:model-value="handelEditor" />
-        </div>
-      </div>
-    </template>
-  </dialog-comp>
+      <!--qcard-->
+    </div>
+  </Teleport>
 
   <!-- 新增彈窗 -->
-  <dialog-comp v-model="addDialog" :configs="dialogConfigs.add" :loading="addLoading">
-    <template #label>
-      <div>{{ $t("common.edit_site_message") }}</div>
-    </template>
-    <template #mainContent>
-      <!-- 類別 -->
-      <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">*{{ $t("table_header.type") }}</div>
-        <div class="col-12 col-sm-9">
-          <q-select v-model="dialogData.add.type" :options="typeDropdownList" dense emit-value map-options outlined />
+  <Teleport to="body">
+    <div class="q-dialog__inner--minimized q-dialog__inner msg_dialog" v-if="addDialog">
+      <div class="mks" @click="closeDialog"></div>
+      <div class="q-card">
+        <div class="q-card__section q-card__section--vert">
+          <div>{{ $t("common.edit_site_message") }}</div>
         </div>
-      </div>
-      <!-- 發送時間 -->
-      <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">*{{ $t("edit_form.send_time") }}</div>
-        <div class="col-12 col-sm-9">
-          <q-input v-model="dialogData.add.send_time" outlined>
-            <template v-slot:prepend>
-              <q-icon name="event" class="cursor-pointer">
-                <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                  <q-date v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm">
-                    <div class="row items-center justify-end">
-                      <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
-                    </div>
-                  </q-date>
-                  <q-time v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm" format24h>
-                    <div class="row items-center justify-end">
-                      <q-btn v-close-popup label="Close" color="primary" flat style="height: 56px"></q-btn></div
-                  ></q-time>
-                </q-popup-proxy>
-              </q-icon>
-            </template>
-          </q-input>
+        <hr class="q-separator q-separator--horizontal" aria-orientation="horizontal" />
+        <div class="q-card__section q-card__section--vert scroll dialogMainWrapper">
+          <!-- 類別 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.type") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-select
+                v-model="dialogData.add.type"
+                :options="typeDropdownList"
+                dense
+                emit-value
+                map-options
+                outlined
+              />
+            </div>
+          </div>
+          <!-- 發送時間 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("edit_form.send_time") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-input v-model="dialogData.add.send_time" outlined>
+                <template v-slot:prepend>
+                  <q-icon name="event" class="cursor-pointer">
+                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                      <q-date v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm">
+                        <div class="row items-center justify-end">
+                          <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
+                        </div>
+                      </q-date>
+                      <q-time v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm" format24h>
+                        <div class="row items-center justify-end">
+                          <q-btn v-close-popup label="Close" color="primary" flat style="height: 56px"></q-btn></div
+                      ></q-time>
+                    </q-popup-proxy>
+                  </q-icon>
+                </template>
+              </q-input>
+            </div>
+          </div>
+          <!-- 標題 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.title") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-input v-model="dialogData.add.title" outlined />
+            </div>
+          </div>
+          <!-- 內容 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.content") }}</div>
+            <div class="col-12 col-sm-9">
+              <Editor :model-value="dialogData.add.content" @update:model-value="handelAddEditor" />
+            </div>
+          </div>
         </div>
+        <!--q-card__section-->
+        <hr class="q-separator q-separator--horizontal" aria-orientation="horizontal" />
+        <q-card-actions align="right">
+          <q-btn outline :label="$t('btn.cancel')" color="primary" @click="closeDialog" />
+          <q-btn :label="$t('btn.check')" color="primary" :loading="addLoading" @click="handleAdd" />
+        </q-card-actions>
       </div>
-      <!-- 標題 -->
-      <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">*{{ $t("table_header.title") }}</div>
-        <div class="col-12 col-sm-9">
-          <q-input v-model="dialogData.add.title" outlined />
-        </div>
-      </div>
-      <!-- 內容 -->
-      <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-3">*{{ $t("table_header.content") }}</div>
-        <div class="col-12 col-sm-9">
-          <Editor :model-value="dialogData.add.content" @update:model-value="handelAddEditor" />
-        </div>
-      </div>
-    </template>
-  </dialog-comp>
+      <!--qcard-->
+    </div>
+  </Teleport>
 
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
@@ -199,7 +226,7 @@
     updatePrivateMessage,
     delMemberPrivateMessage
   } from "@/api/member"
-  import type { MemberPrivateMessageItem } from "@/api/response.type"
+  import type { MemberPrivateMessageItem, GetMemberPrivateMessage } from "@/api/response.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
@@ -226,11 +253,11 @@
 
   const isLoading = ref(false)
   const $q = useQuasar()
-  let catchQueryForm: GetMemberPrivateMessage
+  let catchQueryForm: MemberPrivateMessageItem
 
   let { search, tableData, totalSize } = useSearch(getMemberPrivateMessage)
   let memberId = 0
-  async function onSubmit(queryForm: GetMemberPrivateMessage) {
+  async function onSubmit(queryForm: MemberPrivateMessageItem) {
     memberId = parseInt(route.params.id as string)
 
     queryForm.id = memberId
@@ -293,16 +320,6 @@
   ])
 
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
-    edit: {
-      type: DialogType.EDIT,
-      useActions: true,
-      submitFunction: handleedit
-    },
-    add: {
-      type: DialogType.ADD,
-      useActions: true,
-      submitFunction: handleAdd
-    },
     remove: {
       dialogLabelI18nKey: "btn.tip",
       type: DialogType.EDIT,
@@ -372,23 +389,11 @@
       })
     }
 
-    // call api
-    //onSubmit(catchQueryForm)
-
     closeRemoveLoading()
   }
 
-  const {
-    dialog: EditDialog,
-    openDialog: openEditDialog,
-    closeDialog: closeEditDialog,
-    loading: editLoading,
-    openLoading: openeditLoading,
-    closeLoading: closeeditLoading
-  } = useDialog()
-
+  const editDialog = ref(false)
   const onAction = async (row: MemberPrivateMessageItem) => {
-    openeditLoading()
     dialogData.edit.id = row.id
     const res = await MemberPrivateMessageDetail(memberId, row.id)
     if (res.code === 0) {
@@ -396,8 +401,7 @@
       dialogData.edit.send_time = format(res.data.send_at, "yyyy-MM-dd HH:mm:ss")
       dialogData.edit.title = res.data.mail_title
       dialogData.edit.content = res.data.mail_body
-      openEditDialog()
-      closeeditLoading()
+      editDialog.value = true
     } else {
       $q.notify({
         type: "negative",
@@ -413,7 +417,7 @@
     dialogData.edit.content = value
   }
 
-  async function handleedit() {
+  async function handleEdit() {
     if (dialogData.edit.send_time === "") {
       $q.notify({
         type: "negative",
@@ -439,7 +443,7 @@
       })
       return
     }
-    openeditLoading()
+    addLoading.value = true
 
     const sendData = {
       id: dialogData.edit.id,
@@ -459,7 +463,7 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
-      closeEditDialog()
+      closeDialog()
     } else {
       $q.notify({
         type: "negative",
@@ -468,26 +472,26 @@
         timeout: 300
       })
     }
-
-    closeeditLoading()
   }
-
-  const {
-    dialog: addDialog,
-    openDialog: openAddDialog,
-    loading: addLoading,
-    openLoading: openAddLoading,
-    closeLoading: closeAddLoading,
-    closeDialog: closeAddDialog
-  } = useDialog()
 
   // 編輯器
   const handelAddEditor = (value: string) => {
     dialogData.add.content = value
   }
+  const addDialog = ref(false)
+  const addLoading = ref(false)
 
   function onAdd() {
-    openAddDialog()
+    dialogData.add.type = 1
+    dialogData.add.title = ""
+    dialogData.add.content = ""
+    dialogData.add.send_time = ""
+    addDialog.value = true
+  }
+  function closeDialog() {
+    addDialog.value = false
+    editDialog.value = false
+    addLoading.value = false
   }
 
   async function handleAdd() {
@@ -516,7 +520,7 @@
       })
       return
     }
-    openAddLoading()
+    addLoading.value = true
 
     const sendData = {
       member_id: memberId,
@@ -535,7 +539,7 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
-      closeAddDialog()
+      addLoading.value = false
     } else {
       $q.notify({
         type: "negative",
@@ -544,19 +548,65 @@
         timeout: 300
       })
     }
-    closeAddLoading()
+    closeDialog()
   }
-  function truncatedHtmlContent(str: string) {
-    const content = str || ""
-    if (content.length > 30) {
-      return content.substring(0, 30) + "..."
-    } else {
-      return content
+  function truncatedHtmlContent(str, maxLength = 30) {
+    const tempDiv = document.createElement("div")
+    tempDiv.innerHTML = str || ""
+
+    let truncatedContent = ""
+    let length = 0
+
+    function traverseNodes(node) {
+      if (length >= maxLength) {
+        return
+      }
+
+      if (node.nodeType === Node.TEXT_NODE) {
+        const remainingLength = maxLength - length
+        truncatedContent += node.textContent.substring(0, remainingLength)
+        length += node.textContent.length
+      } else if (node.nodeType === Node.ELEMENT_NODE) {
+        const tagName = node.tagName.toLowerCase()
+        truncatedContent += `<${tagName}`
+
+        for (let attr of node.attributes) {
+          truncatedContent += ` ${attr.name}="${attr.value}"`
+        }
+        truncatedContent += ">"
+
+        for (let child of node.childNodes) {
+          traverseNodes(child)
+          if (length >= maxLength) {
+            break
+          }
+        }
+
+        truncatedContent += `</${tagName}>`
+      }
     }
+
+    for (let child of tempDiv.childNodes) {
+      traverseNodes(child)
+      if (length >= maxLength) {
+        break
+      }
+    }
+
+    // Add ellipsis if content is truncated
+    if (length > maxLength) {
+      truncatedContent += "..."
+    }
+
+    return truncatedContent
   }
 
   function onCancel() {
     router.push({ name: "MemberList" })
+  }
+  function formatDateString(dateString: string) {
+    const formattedString = dateString.replace("T", " ").replace("Z", "")
+    return formattedString
   }
 </script>
 
@@ -581,5 +631,39 @@
   .centered-content {
     display: inline-block;
     vertical-align: middle;
+  }
+
+  .msg_dialog {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 24px;
+    outline: 0;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none !important;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    z-index: 6000;
+    .mks {
+      background: rgba(0, 0, 0, 0.5);
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0px;
+      left: 0px;
+      max-width: 100% !important;
+      max-height: 100% !important;
+    }
+    .q-card {
+      width: 100%;
+      max-width: 26.75rem;
+    }
+    .dialogMainWrapper {
+      max-height: 80vh;
+    }
   }
 </style>

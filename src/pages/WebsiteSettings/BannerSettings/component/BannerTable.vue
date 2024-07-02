@@ -24,15 +24,16 @@
           <q-input v-model="newBannerForm.title" outlined :label="$t('common.home_page_new_banner_title')" />
         </td>
         <td key="time" class="main-date-field">
-          <q-input
-            :model-value="`${newBannerForm.date.from} - ${newBannerForm.date.to}`"
-            outlined
-            :label="$t('table_header.display_time')"
-          >
+          <q-input :model-value="newBannerdateTimeRange" outlined :label="$t('table_header.display_time')">
             <template #append>
               <q-icon name="event" class="cursor-pointer">
                 <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                  <q-date v-model="newBannerForm.date" range mask="YYYY-MM-DD">
+                  <q-date
+                    v-model="newBannerForm.date"
+                    range
+                    mask="YYYY-MM-DD"
+                    @update:model-value="onNewBannerDateChange"
+                  >
                     <div class="row items-center justify-end">
                       <q-btn v-close-popup label="Close" color="primary" flat />
                     </div>
@@ -76,7 +77,7 @@
       </thead>
 
       <VueDraggableNext class="drag-container" :list="tableData" tag="tbody" @end="onDragEnd" @start="onDragStart">
-        <tr v-for="item in tableData" v-if="tableData.length">
+        <tr v-for="(item, index) in tableData" :key="index" v-if="tableData.length">
           <template v-if="!item.edit">
             <td key="id">
               {{ item.id }}
@@ -105,20 +106,21 @@
                 readonly
                 @click="showEdit(item.id)"
               >
-                <template #append>
+                <!--<template #append>
                   <q-icon name="event" class="cursor-pointer">
                     <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                      <q-date v-model="item.date" range>
+                      <q-date v-model="item.date" range mask="YYYY-MM-DD" disabled>
                         <div class="row items-center justify-end">
                           <q-btn v-close-popup label="Close" color="primary" flat />
                         </div>
                       </q-date>
                     </q-popup-proxy>
                   </q-icon>
-                </template>
+                </template>-->
               </q-input>
               <!--<span v-if="item.launched" class="reminder-text">{{ $t("common.launched") }}</span>-->
             </td>
+
             <td key="image_preview" class="image-preview_expanded_row">
               <div class="row no-wrap" @click="showEdit(item.id)">
                 <span class="uploader-language-code">en</span>
@@ -141,14 +143,19 @@
             </td>
             <td key="time">
               <q-input
-                :model-value="`${item.date.from} - ${item.date.to}`"
+                :model-value="`${item.dateRange.from} - ${item.dateRange.to}`"
                 outlined
                 :label="$t('table_header.display_time')"
               >
                 <template #append>
                   <q-icon name="event" class="cursor-pointer">
                     <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                      <q-date v-model="item.date" range mask="YYYY-MM-DD">
+                      <q-date
+                        v-model="item.date"
+                        range
+                        mask="YYYY-MM-DD"
+                        @update:model-value="(value) => onDateChange(value, index)"
+                      >
                         <div class="row items-center justify-end">
                           <q-btn v-close-popup label="Close" color="primary" flat />
                         </div>
@@ -238,6 +245,8 @@
   import { number } from "echarts"
   import type { TypeNewBannerForm } from "@/api/request.type"
   import { useSiteStore } from "@/stores/siteStore"
+  import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import { useEnv } from "src/hook/useEnv"
 
   const siteStore = useSiteStore()
   const props = defineProps({
@@ -260,7 +269,8 @@
   const { position, gameCode, productCode } = toRefs(props)
 
   const { t } = useI18n()
-
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   function onDragStart() {
     tableData.value.forEach((item) => {
       item.expand = false
@@ -366,6 +376,7 @@
 
   onMounted(async () => {
     getBannerList()
+    newBannerdateTimeRange.value = `${newBannerForm.value.dateRange.from}  ~ ${newBannerForm.value.dateRange.to}`
     siteStore.langList.forEach((lang) => {
       newBannerForm.value.images.push({
         lang: lang.label,
@@ -384,10 +395,12 @@
   const { genTimeFormat } = useCommon()
 
   const nowDate = genTimeFormat(new Date(), "yyyy-MM-dd")
+  const newBannerdateTimeRange = ref("")
 
   const newBannerForm = ref<{
     title: string
     date: TypeDate
+    dateRange: TypeDate
     images: Array<{
       lang: string
       image: string
@@ -395,6 +408,7 @@
   }>({
     title: "",
     date: { from: nowDate, to: nowDate },
+    dateRange: { from: nowDate, to: nowDate },
     images: []
   })
 
@@ -562,8 +576,10 @@
           // 使用 reduce 函数为每个项目的 image_json 创建独立的 imgPath 映射
           const imgPath = Object.keys(item.image_json).reduce((acc: Record<string, string>, key) => {
             const relativePath = item.image_json[key]
-            const absolutePath = relativeToAbsoluteResource(relativePath)
-            acc[key] = absolutePath["href"]
+            console.log(relativePath)
+            /*const absolutePath = relativeToAbsoluteResource(relativePath)
+            acc[key] = absolutePath["href"]*/
+            acc[key] = `${VITE_APP_BASE_API}/${relativePath}`
             return acc
           }, {})
 
@@ -572,6 +588,10 @@
             ...item,
             imgPath,
             date: {
+              from: format(new Date(item.start_date), "yyyy-MM-dd"),
+              to: format(new Date(item.end_date), "yyyy-MM-dd")
+            },
+            dateRange: {
               from: format(new Date(item.start_date), "yyyy-MM-dd"),
               to: format(new Date(item.end_date), "yyyy-MM-dd")
             },
@@ -610,21 +630,20 @@
     })
   }
   const onSave = async () => {
-    /*if (newBannerForm.value.title === "") {
+    if (newBannerForm.value.title === "") {
       errorMsg("common.please_enter_title")
       return
-    } else if (newBannerForm.value.date.from === "" || newBannerForm.value.date.to === "") {
+    } else if (newBannerForm.value.dateRange.from === "" || newBannerForm.value.dateRange.to === "") {
       errorMsg("error_msg.please_enter_date")
       return
     }
-
     for (const imageObj of newBannerForm.value.images) {
       if (imageObj.image === "") {
         errorMsg("error_msg.pictures_not_uploaded")
         // console.error(`Image for language '${imageObj.lang}' is empty.`)
         return
       }
-    }*/
+    }
     const images = (newBannerForm.value.images as Array<{ lang: string; image: string }>).reduce(
       (acc, { lang, image }) => {
         acc[lang] = image
@@ -638,10 +657,11 @@
 
     const sendData: TypeNewBannerForm = {
       title: newBannerForm.value.title,
-      start_date: newBannerForm.value.date.from || "",
-      end_date: newBannerForm.value.date.to || "",
+      start_date: newBannerForm.value.dateRange.from || "",
+      end_date: newBannerForm.value.dateRange.to || "",
       images
     }
+
     sendData.position = param.position
     if (param.game_type !== undefined) {
       sendData.game_type = param.game_type
@@ -670,17 +690,30 @@
       cloneTableData.value.length = 0
       getBannerList()
       onCancel()
+      resetNewBanner()
     }
 
     console.log(sendData)
   }
 
   const onAction = () => {
-    showNewBanner.value = true
+    if (!showNewBanner.value) {
+      showNewBanner.value = true
+      if (newBannerForm.value.images.length <= 0) {
+        siteStore.langList.forEach((lang) => {
+          newBannerForm.value.images.push({
+            lang: lang.label,
+            image: ""
+          })
+        })
+      }
+    } else {
+      showNewBanner.value = false
+    }
   }
 
   const onCancel = () => {
-    resetNewBanner()
+    //resetNewBanner()
     showNewBanner.value = false
   }
 
@@ -701,7 +734,7 @@
       if (row.title === "") {
         errorMsg("common.please_enter_title")
         return
-      } else if (row.date.from === "" || row.date.to === "") {
+      } else if (row.dateRange.from === "" || row.dateRange.to === "") {
         errorMsg("error_msg.please_enter_date")
         return
       }
@@ -722,8 +755,8 @@
       const sendData = {
         id: id,
         title: row.title,
-        start_date: row.date.from,
-        end_date: row.date.to,
+        start_date: row.dateRange.from,
+        end_date: row.dateRange.to,
         position: 1,
         images: imagePath
       }
@@ -802,6 +835,37 @@
         item.expand = false
       }
     })
+  }
+
+  function onNewBannerDateChange(value: { from?: string; to?: string } | string) {
+    if (value !== null) {
+      if (typeof value === "string") {
+        newBannerForm.value.dateRange.from = value
+        newBannerForm.value.dateRange.to = value
+      } else {
+        newBannerForm.value.dateRange.from = value.from
+        newBannerForm.value.dateRange.to = value.to
+      }
+      newBannerdateTimeRange.value = `${newBannerForm.value.dateRange.from}  ~ ${newBannerForm.value.dateRange.to}`
+    } else {
+      newBannerForm.value.dateRange.from = ""
+      newBannerForm.value.dateRange.to = ""
+      newBannerdateTimeRange.value = `${newBannerForm.value.dateRange.from}  ~ ${newBannerForm.value.dateRange.to}`
+    }
+  }
+  function onDateChange(value: { from?: string; to?: string } | string, index) {
+    if (value !== null) {
+      if (typeof value === "string") {
+        tableData.value[index].dateRange.from = value
+        tableData.value[index].dateRange.to = value
+      } else {
+        tableData.value[index].dateRange.from = value.from
+        tableData.value[index].dateRange.to = value.to
+      }
+    } else {
+      tableData.value[index].dateRange.from = ""
+      tableData.value[index].dateRange.to = ""
+    }
   }
 </script>
 
