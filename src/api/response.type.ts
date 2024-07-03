@@ -448,6 +448,7 @@ export type cashReportItemDetail = {
   withdraw: string
   profit: string
   member_id: number
+  member_account: string
 }
 
 export type GetCashReportItem = {

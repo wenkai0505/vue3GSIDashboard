@@ -260,7 +260,14 @@
                   <template v-slot:body="props">
                     <q-tr :key="props.row.currency_id">
                       <q-td v-for="col in formatTableData.distributionThresholdList" :key="col.currency_name">
-                        <q-input type="number" v-model.number="col.threshold" class="col-6" outlined stack-label>
+                        <q-input
+                          type="number"
+                          v-model.number="col.threshold"
+                          class="col-6"
+                          outlined
+                          stack-label
+                          input-class="text-right"
+                        >
                           <template v-slot:append> % </template>
                         </q-input>
                       </q-td>
@@ -283,7 +290,14 @@
                   <template v-slot:body="props">
                     <q-tr :key="props.row.id">
                       <q-td v-for="col in formatTableData.dispatchAmountLimitList" :key="col.name">
-                        <q-input type="number" v-model.number="col.amount" class="col-6" outlined stack-label>
+                        <q-input
+                          type="number"
+                          v-model.number="col.amount"
+                          class="col-6"
+                          outlined
+                          stack-label
+                          input-class="text-right"
+                        >
                           <template v-slot:append> % </template>
                         </q-input>
                       </q-td>
@@ -417,6 +431,7 @@
                                     type="number"
                                     v-model.number="props.row.currencyRate[idx].rate"
                                     class="col-6"
+                                    input-class="text-right"
                                     outlined
                                     stack-label
                                   >
@@ -562,7 +577,7 @@
   })
   const language = ref({
     list: languageList,
-    current: languageList.value[0].value
+    current: languageList?.value[0] ? languageList?.value[0].value : 0
   })
   const filteredGameType = reactive({
     list: filteredGameTypeDropdownList,
@@ -723,6 +738,10 @@
     // 語系設定
     const result = siteStore.langList
     formData.titles = result
+    cycleSettings.week = dropdownData.weeks[0].value
+    cycleSettings.month = dropdownData.months[0].value
+    cycleSettings.season = dropdownData.months[0].value
+    cycleSettings.halfYear = dropdownData.months[0].value
   }
   const setCurrency = (value: any) => {
     categoryPercent.value = 0
@@ -932,5 +951,8 @@
   }
   ::v-deep(.languageTab) {
     justify-content: left !important;
+  }
+  .audit-multiple ::v-deep(.q-field__native) input {
+    text-align: right;
   }
 </style>

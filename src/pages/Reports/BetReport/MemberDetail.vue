@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <SubPage :action-label-i18n-key="' '" :custom-back-func="onBackTo" class="q-mb-md" />
+    <SubPage :action-label-i18n-key="message" :custom-back-func="onBackTo" class="q-mb-md" />
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div v-if="false" class="row q-mb-md justify-start">
@@ -104,6 +104,10 @@
 
     await search(queryForm)
   }
+  const message = computed(() => {
+    const { currencyId, productCode } = route.query
+    return `${currencyId} / ${productCode}`
+  })
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
@@ -189,7 +193,7 @@
   }
 
   function onAction(row: any) {
-    const { start, end } = route.query
+    const { start, end, productCode } = route.query
     router.push({
       name: "BetReportOrderDetail",
       params: {
@@ -198,13 +202,16 @@
       },
       query: {
         start,
-        end
+        end,
+        currencyId: route.query.currencyId,
+        memberId: row.member_account,
+        productCode
       }
     })
   }
 
   function onBackTo() {
-    const { start, end } = route.query
+    const { start, end, productCode } = route.query
     router.push({
       name: "BetReportProductDetail",
       params: {
@@ -212,7 +219,9 @@
       },
       query: {
         start,
-        end
+        end,
+        currencyId: route.query.currencyId,
+        productCode
       }
     })
   }
