@@ -9,7 +9,7 @@
     dense
     standout="bg-white text-black"
     rounded
-    :label="$t('query_params.fund_method')"
+    :label="$t(props.labelI18nKey)"
     :list="dropdownData.list"
   />
 </template>
@@ -26,6 +26,11 @@
       type: [String],
       required: true,
       default: () => ""
+    },
+    labelI18nKey: {
+      type: String,
+      required: false,
+      default: "query_params.fund_method"
     }
   })
 

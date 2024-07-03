@@ -3,7 +3,7 @@ import { defineStore } from "pinia"
 import { getSettings } from "@/api/common"
 import { LANGUAGE_TYPE } from "@/utils/constants"
 import { useTimeZoneStore } from "src/stores/timezoneStore"
-const { setTimeZoneOffset } = useTimeZoneStore()
+const { setUtcOffset } = useTimeZoneStore()
 
 export const useSiteStore = defineStore("siteStore", {
   state: () => {
@@ -38,7 +38,7 @@ export const useSiteStore = defineStore("siteStore", {
 
       // 處理代理制度資料
       this.agentType = data.agent_type
-      setTimeZoneOffset(data.time_zone_offset)
+      setUtcOffset(data.utc_offset)
     }
   },
   persist: false

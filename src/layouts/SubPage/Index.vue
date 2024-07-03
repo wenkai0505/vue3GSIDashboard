@@ -11,6 +11,7 @@
         <q-breadcrumbs gutter="sm" class="text-grey-8 breadcrumbWrapper" active-color="blue-7" align="right">
           <q-breadcrumbs-el :label="$t((breadcrumbList[0] && breadcrumbList[0].name) || 'common.unknow')" />
           <q-breadcrumbs-el :label="actionLabelI18nKey ? $t(actionLabelI18nKey) : $t('btn.edit')" />
+          <slot name="breadcrumbs"></slot>
         </q-breadcrumbs>
       </div>
     </div>

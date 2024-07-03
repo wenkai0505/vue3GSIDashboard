@@ -1,6 +1,10 @@
 <template>
   <div class="q-pa-md">
-    <SubPage :action-label-i18n-key="' '" :custom-back-func="onBackTo" class="q-mb-md" />
+    <SubPage :action-label-i18n-key="date" :custom-back-func="onBackTo" class="q-mb-md">
+      <template #breadcrumbs>
+        <q-breadcrumbs-el :label="memberAccount" />
+      </template>
+    </SubPage>
     <query v-model:total="totalSize" :configs="queryConfigs" @query-export="onExport" @query-update="onSubmit">
       <template #mainContent>
         <q-table
@@ -26,7 +30,7 @@
               </q-td>
               <q-td key="action_type" :props="props">
                 {{
-                  t(TRADING_ACTION_TYPE.I18nKeys[props.row.action_type as FUND_METHOD_TYPE.Enums] || "common.unknow")
+                  t(TRADING_ACTION_TYPE.I18nKeys[props.row.action_type as TRADING_ACTION_TYPE.Enums] || "common.unknow")
                 }}
               </q-td>
               <q-td key="payment_gateway_name" :props="props">
@@ -44,8 +48,8 @@
               <q-td key="updated_at" :props="props">
                 {{ genTimeFormat(props.row.updated_at) }}
               </q-td>
-              <q-td key="updated_by" :props="props">
-                {{ props.row.updated_by }}
+              <q-td key="operator" :props="props">
+                {{ props.row.operator }}
               </q-td>
             </q-tr>
 
@@ -106,14 +110,15 @@
     getAgentCashReportAgentMemberDetail
   )
 
-  const memberId = computed(() => parseInt(route.params.memberId as string))
+  const memberAccount = computed(() => route.params.memberAccount as string)
+  const date = computed(() => route.params.date as string)
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "trans_code",
       label: t("table_header.deposit_and_withdrawal_number"),
       field: "trans_code",
-      sortable: false,
+      sortable: true,
       align: "center",
       useSubTotalColumn: false
     },
@@ -186,9 +191,9 @@
       useSubTotalColumn: false
     },
     {
-      name: "updated_by",
+      name: "operator",
       label: t("table_header.auditors"),
-      field: "updated_by",
+      field: "operator",
       sortable: false,
       align: "right",
       useSubTotalColumn: false

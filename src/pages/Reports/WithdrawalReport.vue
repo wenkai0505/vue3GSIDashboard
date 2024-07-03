@@ -36,7 +36,7 @@
                 {{ props.row.payment_gateway_name }}
               </q-td>
               <q-td key="payment_type" :props="props">
-                {{ t(WALLET_TYPE.I18nKeys[props.row.payment_type as WALLET_TYPE.Enums] || "common.unknow") }}
+                {{ t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="amount" :props="props">
                 {{ props.row.amount }}
@@ -87,7 +87,7 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
-  import { SAVE_STATUS_TYPE, WALLET_TYPE } from "@/utils/constants"
+  import { SAVE_STATUS_TYPE, FUND_METHOD_TYPE } from "@/utils/constants"
 
   const { t } = useI18n()
 
@@ -96,13 +96,13 @@
     allowSameSubmit: true,
     usePagination: true,
     useCurrency: true,
-    useFundMethod: true,
+    useWithdrawalMethod: true,
     useSaveStatus: true,
     useWithdrawalNumber: true,
     useMemberAccount: true,
     useDatePicker: true,
     useTimePicker: true,
-    useDateType: true
+    useMultiDateType: true
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getWithdrawalReportList)
