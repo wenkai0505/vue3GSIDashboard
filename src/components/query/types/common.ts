@@ -241,6 +241,9 @@ export type IQueryConfig = {
   /*帳號*/
   useUsername?: boolean
 
+  /*啟用show/hide*/
+  useVisibleBtn?: boolean
+
   [key: string]: boolean | string | undefined // 添加索引签名
 }
 

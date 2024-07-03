@@ -105,7 +105,8 @@
     useBetNumber: true,
     useDatePicker: true,
     useTimePicker: true,
-    useBetReportDateType: true
+    useBetReportDateType: true,
+    useVisibleBtn: false
   })
 
   const route = useRoute()

@@ -111,7 +111,7 @@
         </q-slide-transition>
       </q-form>
 
-      <div class="col-auto" style="z-index: 2">
+      <div class="col-auto" style="z-index: 2" v-if="useVisibleBtn">
         <q-btn fab-mini flat color="dark" size="xs" class="q-px-md" @click="store.toggleVisible">
           {{ $t(`btn.${visible ? "hide" : "show"}`) }}
           <q-icon :name="visible ? 'expand_less' : 'expand_more'" class="q-ml-xs" />
@@ -205,6 +205,9 @@
     }
   }
 
+  const useVisibleBtn = computed(() => {
+    return props.configs.useVisibleBtn === undefined ? true : props.configs.useVisibleBtn
+  })
   function camelToSnake(str: string): string {
     return str.replace(/[A-Z]/g, (letter, index) => (index === 0 ? letter.toLowerCase() : `_${letter.toLowerCase()}`))
   }
@@ -528,7 +531,7 @@
         }
       }
     }
-
+    console.log(props.configs.useVisibleBtn)
     eventbus.on("toggleVisibles", () => {
       store.toggleVisible()
     })
