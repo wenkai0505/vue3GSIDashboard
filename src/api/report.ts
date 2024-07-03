@@ -2,7 +2,7 @@ import * as fakeData from "@/api/fakeData/dayReportDetail"
 import { get } from "@/utils/request"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { ERROR_CODE, CURRENCY_TYPE } from "@/utils/constants"
+import { ERROR_CODE, CURRENCY_TYPE, DATE_TYPE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
 import { format } from "date-fns"
 import { useQueryStore } from "@/stores/queryStore"
@@ -126,9 +126,17 @@ export const getDepositReportList = async (params: Request.GetDepositReportList)
     member_account: params.memberAccount,
     payment_type: params.type,
     status: params.saveStatus,
-    date_type: params.dateType != null ? +params.dateType + 1 : params.dateType,
+    date_type: DATE_TYPE.Enums.Apply,
     start_date: genTimeFormat(params.start),
     end_date: genTimeFormat(params.end)
+  }
+
+  if (params.multiDateType?.length === 2) {
+    payload.date_type = 0
+  }
+
+  if (params.multiDateType?.length === 1 && params.multiDateType?.includes(DATE_TYPE.Enums.Review)) {
+    payload.date_type = DATE_TYPE.Enums.Review
   }
 
   return await get<Response.GetDepositReportList>("/deposit_entry/history/list", payload, {
@@ -145,9 +153,17 @@ export const getWithdrawalReportList = async (params: Request.GetWithdrawalRepor
     member_account: params.memberAccount,
     payment_type: params.type,
     status: params.saveStatus,
-    date_type: params.dateType != null ? +params.dateType + 1 : params.dateType,
+    date_type: DATE_TYPE.Enums.Apply,
     start_date: genTimeFormat(params.start),
     end_date: genTimeFormat(params.end)
+  }
+
+  if (params.multiDateType?.length === 2) {
+    payload.date_type = 0
+  }
+
+  if (params.multiDateType?.length === 1 && params.multiDateType?.includes(DATE_TYPE.Enums.Review)) {
+    payload.date_type = DATE_TYPE.Enums.Review
   }
 
   return await get<Response.GetWithdrawalReportList>("/withdraw_entry/history/list", payload, {

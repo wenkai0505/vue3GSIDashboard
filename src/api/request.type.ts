@@ -285,6 +285,7 @@ export type GetDepositReportList = BaseRequest & {
   dateType: number
   start: number
   end: number
+  multiDateType: number[]
 }
 
 export type GetWithdrawalReportList = BaseRequest & {
@@ -297,6 +298,7 @@ export type GetWithdrawalReportList = BaseRequest & {
   dateType: number
   start: number
   end: number
+  multiDateType: number[]
 }
 
 export type GetProductBetReportList = BaseRequest & {

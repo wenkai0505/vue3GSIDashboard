@@ -94,6 +94,9 @@ export type IQueryConfig = {
   /** 是否啟用「日期類型」 */
   useDateType?: boolean
 
+  /** 是否啟用複選「日期類型」 */
+  useMultiDateType?: boolean
+
   /** 是否啟用「調整類型」 */
   useQuotaType?: boolean
 
@@ -245,6 +248,7 @@ export type IQueryParams = {
   productName?: string
   gameType?: string
   dateType?: number
+  multiDateType?: number[]
   memberAccount?: string
   generalAgentAccount?: string
   status?: CONSTANTS.STATUS.Enums

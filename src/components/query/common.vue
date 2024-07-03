@@ -50,8 +50,25 @@
               <div v-else-if="config === 'useDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
                 <q-option-group v-model="queryForm.dateType" :options="dateTypeList" color="primary" inline />
               </div>
+              <!-- 複選日期類型(申請日期/核准日期) -->
+              <div v-else-if="config === 'useMultiDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
+                <q-option-group
+                  v-if="queryForm.multiDateType"
+                  v-model="queryForm.multiDateType"
+                  :options="dateTypeList"
+                  color="primary"
+                  inline
+                  type="checkbox"
+                />
+              </div>
               <div v-else-if="config === 'useBetReportDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
                 <q-option-group v-model="queryForm.dateType" :options="betDateTypeList" color="primary" inline />
+              </div>
+              <div v-else-if="config === 'useDepositMethod'" :class="initialEveryColumnClass">
+                <FundMethod v-model="queryForm.type" name="type" labelI18nKey="table_header.deposit_method" />
+              </div>
+              <div v-else-if="config === 'useWithdrawalMethod'" :class="initialEveryColumnClass">
+                <FundMethod v-model="queryForm.type" name="type" labelI18nKey="table_header.withdrawal_method" />
               </div>
               <div v-else-if="resetFields.includes(config)" :key="config" :class="initialEveryColumnClass">
                 <queryInput
@@ -129,6 +146,8 @@
   import GameName from "@/components/query/selects/gameName.vue"
   import GameProductType from "@/components/query/selects/gameProductType.vue"
   import GameProduct from "@/components/query/selects/gameProduct.vue"
+  import FundMethod from "@/components/query/selects/fundMethod.vue"
+
   const $q = useQuasar()
   const route = useRoute()
   const router = useRouter()
@@ -207,7 +226,12 @@
   }
 
   async function handleSubmit() {
-    if (props.configs.useDatePicker || props.configs.useDateType || props.configs.useBetReportDateType) {
+    if (
+      props.configs.useDatePicker ||
+      props.configs.useDateType ||
+      props.configs.useBetReportDateType ||
+      props.configs.useMultiDateType
+    ) {
       if (!dateTimeSelector.from || !dateTimeSelector.to) {
         return
       }
@@ -243,7 +267,6 @@
       }
       return filteredQuery
     }, {})
-
     // 若 allowSameSubmit 為 false 時，比較 cacheQuery 與 filterQueryForm，相同則不送出
     if (!props.configs.allowSameSubmit && equals(cacheQuery, filterQueryForm)) {
       return
@@ -366,6 +389,7 @@
     useGameType: "game_type",
     useGameCode: "code",
     useDateType: "dateType",
+    useMultiDateType: "dateType",
     useBetReportDateType: "dateType",
     useQuotaType: "quotaType",
     useOrderNumber: "orderNumber",
@@ -476,7 +500,17 @@
   onMounted(async () => {
     for (const key in route.query) {
       if (Object.prototype.hasOwnProperty.call(route.query, key)) {
-        queryForm[key] = route.query[key] as (typeof queryForm)[typeof key]
+        const value = route.query[key] as (typeof queryForm)[typeof key]
+        queryForm[key] = value
+
+        if (key === "multiDateType") {
+          if (typeof value === "string") {
+            queryForm.multiDateType = [parseInt(value)]
+          }
+          if (Array.isArray(value)) {
+            queryForm.multiDateType = value.map((e) => parseInt(e as any as string))
+          }
+        }
       }
     }
 
@@ -505,7 +539,16 @@
       queryForm.dateTyp = CONSTANTS.DATE_TYPE.Enums.Apply
     }
 
-    if (props.configs.useDatePicker || props.configs.useDateType || props.configs.useBetReportDateType) {
+    if (props.configs.useMultiDateType && !queryForm.multiDateType) {
+      queryForm.multiDateType = []
+    }
+
+    if (
+      props.configs.useDatePicker ||
+      props.configs.useDateType ||
+      props.configs.useBetReportDateType ||
+      props.configs.useMultiDateType
+    ) {
       const now = new Date()
       const sevenDaysAgo = new Date(now)
       sevenDaysAgo.setDate(now.getDate() - 7)
@@ -572,9 +615,6 @@
 
   // 日期類型(申請日期/核准日期)
   const dateTypeList = computed(() => {
-    if (!props.configs.useDateType) {
-      return []
-    }
     store.getDateType()
     const list: IDropdownItem<CONSTANTS.DATE_TYPE.Enums>[] = []
     store.dateType.forEach((status) => {

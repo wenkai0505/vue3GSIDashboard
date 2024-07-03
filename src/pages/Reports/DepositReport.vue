@@ -36,7 +36,7 @@
                 {{ props.row.payment_gateway_name }}
               </q-td>
               <q-td key="payment_type" :props="props">
-                {{ t(WALLET_TYPE.I18nKeys[props.row.payment_type as WALLET_TYPE.Enums] || "common.unknow") }}
+                {{ t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="amount" :props="props">
                 {{ props.row.amount }}
@@ -94,7 +94,7 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
-  import { SAVE_STATUS_TYPE, WALLET_TYPE } from "@/utils/constants"
+  import { SAVE_STATUS_TYPE, FUND_METHOD_TYPE } from "@/utils/constants"
 
   const { t } = useI18n()
 
@@ -103,13 +103,13 @@
     allowSameSubmit: true,
     usePagination: true,
     useCurrency: true,
-    useFundMethod: true,
+    useDepositMethod: true,
     useSaveStatus: true,
     useDepositNumber: true,
     useMemberAccount: true,
     useDatePicker: true,
     useTimePicker: true,
-    useDateType: true
+    useMultiDateType: true
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getDepositReportList)
@@ -125,49 +125,49 @@
       name: "deposit_number",
       label: t("table_header.deposit_number"),
       field: "deposit_number",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "member_account",
       label: t("table_header.member_account"),
       field: "member_account",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "submit_date",
       label: t("table_header.application_time"),
       field: "submit_date",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "payment_gateway_name",
       label: t("table_header.payment_provider"),
       field: "payment_gateway_name",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "payment_type",
       label: t("table_header.fund_method"),
       field: "payment_type",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "amount",
       label: t("table_header.deposit_currency"),
       field: "amount",
-      sortable: false,
+      sortable: true,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "amount",
@@ -177,7 +177,7 @@
       name: "deduction_fee",
       label: t("table_header.expense_deductions"),
       field: "deduction_fee",
-      sortable: false,
+      sortable: true,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "deduction_fee",
@@ -187,7 +187,7 @@
       name: "promotion_amount",
       label: t("table_header.discount"),
       field: "promotion_amount",
-      sortable: false,
+      sortable: true,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "promotion_amount",
@@ -197,7 +197,7 @@
       name: "audit_amount",
       label: t("table_header.audit"),
       field: "audit_amount",
-      sortable: false,
+      sortable: true,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "audit_amount",
@@ -207,7 +207,7 @@
       name: "actual_amount",
       label: t("table_header.actual_deposit"),
       field: "actual_amount",
-      sortable: false,
+      sortable: true,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "actual_amount",
@@ -217,14 +217,14 @@
       name: "status",
       label: t("table_header.save_status"),
       field: "status",
-      sortable: false,
+      sortable: true,
       align: "center"
     },
     {
       name: "verified_date",
       label: t("table_header.approval_time"),
       field: "verified_date",
-      sortable: false,
+      sortable: true,
       align: "center"
     }
   ])
