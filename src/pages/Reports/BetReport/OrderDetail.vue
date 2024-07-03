@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <SubPage :action-label-i18n-key="' '" :custom-back-func="onBackTo" class="q-mb-md" />
+    <SubPage :action-label-i18n-key="message" :custom-back-func="onBackTo" class="q-mb-md" />
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div v-if="false" class="row q-mb-md justify-start">
@@ -23,7 +23,7 @@
           <template #body="props">
             <q-tr v-if="formatTableData.list.length">
               <q-td key="id" :props="props">
-                {{ props.row.id }}
+                {{ props.row.code }}
               </q-td>
               <q-td key="created_at" :props="props">
                 {{ props.row.created_at ? genTimeFormat(props.row.created_at) : "-" }}
@@ -133,6 +133,10 @@
           }))
         : []
   }
+  const message = computed(() => {
+    const { currencyId, productCode, memberId } = route.query
+    return `${currencyId} / ${productCode} / ${memberId}`
+  })
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
@@ -231,7 +235,7 @@
   }
 
   function onBackTo() {
-    const { start, end } = route.query
+    const { start, end, memberId } = route.query
     router.push({
       name: "BetReportMemberDetail",
       params: {
@@ -240,7 +244,10 @@
       },
       query: {
         start,
-        end
+        end,
+        currencyId: route.query.currencyId,
+        memberId,
+        productCode: route.query.productCode
       }
     })
   }

@@ -243,9 +243,14 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
 
   const payload = {
     currency_id: params.currency,
-    product_code: params.product_code,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    game_type: params.code,
+    product_code: params.game_type,
+    date_type: params.dateType,
+    start_date: format(Number(params.start), "yyyy-MM-dd"),
+    end_date: format(Number(params.end), "yyyy-MM-dd"),
+    // 目前用時區會400先不用
+    // start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    // end_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     offset: params.offset,
     size: params.size
   }

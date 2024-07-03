@@ -92,8 +92,11 @@
     allowSameSubmit: true,
     usePagination: true,
     useCurrency: true,
+    useGameType: true,
+    useGameCode: true,
     useDatePicker: true,
-    useTimePicker: true
+    useTimePicker: true,
+    useBetReportDateType: true
   })
 
   const { search, tableData, totalSize, tableSubTotal, tableTotal } = useSearch(getBetReportList)
@@ -104,81 +107,99 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    {
-      name: "currency",
-      label: t("table_header.currency"),
-      field: "currency",
-      sortable: true,
-      align: "center",
-      useSubTotalColumn: false
-    },
-    {
-      name: "player_count",
-      label: t("table_header.bet_quantity"),
-      field: "player_count",
-      sortable: true,
-      align: "right",
-      useSubTotalColumn: true,
-      subTotalColumn: "player_count",
-      totalColumn: "player_count"
-    },
-    {
-      name: "bet_count",
-      label: t("table_header.order_amount"),
-      field: "bet_count",
-      sortable: true,
-      align: "right",
-      useSubTotalColumn: true,
-      subTotalColumn: "bet_count",
-      totalColumn: "bet_count"
-    },
-    {
-      name: "win_count",
-      label: t("table_header.jackpot_amount"),
-      field: "win_count",
-      sortable: true,
-      align: "right",
-      useSubTotalColumn: true,
-      subTotalColumn: "win_count",
-      totalColumn: "win_count"
-    },
-    {
-      name: "bet_amount",
-      label: t("table_header.bet_amount"),
-      field: "bet_amount",
-      sortable: true,
-      align: "right"
-    },
-    {
-      name: "valid_bet_amount",
-      label: t("table_header.valid_bet"),
-      field: "valid_bet_amount",
-      sortable: true,
-      align: "right"
-    },
-    {
-      name: "profit",
-      label: t("table_header.winlose_amount"),
-      field: "profit",
-      sortable: true,
-      align: "right"
-    },
-    {
-      name: "profit_rate",
-      label: t("table_header.winrate_count"),
-      field: "profit_rate",
-      sortable: true,
-      align: "right"
-    },
-    {
-      name: "bonus",
-      label: t("table_header.event_amount"),
-      field: "bonus",
-      sortable: true,
-      align: "right"
-    }
-  ])
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const { currency } = route.query
+    return [
+      {
+        name: "currency",
+        label: t("table_header.currency"),
+        field: "currency",
+        sortable: true,
+        align: "center",
+        useSubTotalColumn: false
+      },
+      {
+        name: "player_count",
+        label: t("table_header.bet_quantity"),
+        field: "player_count",
+        sortable: true,
+        align: "right",
+        useSubTotalColumn: true,
+        subTotalColumn: "player_count",
+        totalColumn: "player_count"
+      },
+      {
+        name: "bet_count",
+        label: t("table_header.order_amount"),
+        field: "bet_count",
+        sortable: true,
+        align: "right",
+        useSubTotalColumn: true,
+        subTotalColumn: "bet_count",
+        totalColumn: "bet_count"
+      },
+      {
+        name: "win_count",
+        label: t("table_header.jackpot_amount"),
+        field: "win_count",
+        sortable: true,
+        align: "right",
+        useSubTotalColumn: true,
+        subTotalColumn: "win_count",
+        totalColumn: "win_count"
+      },
+      {
+        name: "bet_amount",
+        label: t("table_header.bet_amount"),
+        field: "bet_amount",
+        sortable: true,
+        align: "right",
+        useSubTotalColumn: currency ? true : false,
+        subTotalColumn: currency ? "bet_amount" : "",
+        totalColumn: currency ? "bet_amount" : ""
+      },
+      {
+        name: "valid_bet_amount",
+        label: t("table_header.valid_bet"),
+        field: "valid_bet_amount",
+        sortable: true,
+        align: "right",
+        useSubTotalColumn: currency ? true : false,
+        subTotalColumn: currency ? "valid_bet_amount" : "",
+        totalColumn: currency ? "valid_bet_amount" : ""
+      },
+      {
+        name: "profit",
+        label: t("table_header.winlose_amount"),
+        field: "profit",
+        sortable: true,
+        align: "right",
+        useSubTotalColumn: currency ? true : false,
+        subTotalColumn: currency ? "profit" : "",
+        totalColumn: currency ? "profit" : ""
+      },
+      {
+        name: "profit_rate",
+        label: t("table_header.winrate_count"),
+        field: "profit_rate",
+        sortable: true,
+        align: "right",
+        useSubTotalColumn: currency ? true : false,
+        subTotalColumn: currency ? "profit_rate" : "",
+        totalColumn: currency ? "profit_rate" : ""
+      },
+      {
+        name: "bonus",
+        label: t("table_header.event_amount"),
+        field: "bonus",
+        sortable: true,
+        align: "right",
+        useSubTotalColumn: currency ? true : false,
+        subTotalColumn: currency ? "bonus" : "",
+        totalColumn: currency ? "bonus" : ""
+      }
+    ]
+  })
 
   function onAction(row: GetBetReportList) {
     const { start, end } = route.query
@@ -189,7 +210,8 @@
       },
       query: {
         start,
-        end
+        end,
+        currencyId: row.currency
       }
     })
   }
