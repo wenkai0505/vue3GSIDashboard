@@ -293,7 +293,7 @@
   }
 
   let dropdownData = reactive({
-    permissionLevelList: [{ label: "", value: "" }] as IDropdownItem<number>[]
+    permissionLevelList: [] as IDropdownItem<number>[]
   })
   const checkBox = ref(false)
   const form = reactive<adminAccountItem>({
@@ -432,10 +432,10 @@
         position: "top",
         timeout: 300
       })
+      router.push({ name: "BackofficeAccountList" })
       setTimeout(() => {
-        router.push({ name: "BackofficeAccountList" })
-        isLoading.value = false
-      }, 500)
+        history.go(0)
+      }, 2000)
     } else {
       $q.notify({
         type: "negative",

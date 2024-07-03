@@ -7,6 +7,7 @@ import needMockApi from "src/api/mock.api.list"
 import { useEnv } from "src/hook/useEnv"
 import { useTimeZoneStore } from "@/stores/timezoneStore"
 import Vrouter from "../router" // 直接從路由引入路由對象
+import { ERROR_CODE } from "@/utils/constants"
 
 // 目前後端資料格式尚未修正為BaseResponse格式, 所以先開後門允許string
 interface Error<T> {
@@ -116,13 +117,19 @@ instance.interceptors.response.use(
 
     if (data) {
       const { code, msg } = data
+      const { go } = useRouterStore()
 
       switch (code) {
         case 901005: // 暫時寫死，之後優化
-          const { go } = useRouterStore()
           localStorage.removeItem("publicToken")
           localStorage.removeItem("tabData")
           localStorage.removeItem("userData")
+          go("Login")
+          break
+        case ERROR_CODE.Enums.No_Token:
+          sessionStorage.removeItem("publicToken")
+          sessionStorage.removeItem("tabData")
+          sessionStorage.removeItem("userData")
           go("Login")
           break
         default:

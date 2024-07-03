@@ -49,11 +49,11 @@
 
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                <q-btn flat fab-mini color="blue" @click="onAction(props.row)">
+                  {{ $t("btn.edit") }}
                 </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
+                <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
+                  {{ $t("btn.remove") }}
                 </q-btn>
               </q-td>
 

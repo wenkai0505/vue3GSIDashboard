@@ -57,11 +57,11 @@
                   <q-item-section>{{ $t("common.bind_authenticator") }}</q-item-section>
                 </q-item>
                 <q-separator />
-                <q-item v-close-popup clickable>
+                <q-item v-close-popup clickable @click="goLogout()">
                   <q-item-section avatar>
                     <q-icon size="sm" name="logout" />
                   </q-item-section>
-                  <q-item-section @click="goLogout()">{{ $t("btn.logout") }}</q-item-section>
+                  <q-item-section>{{ $t("btn.logout") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>
@@ -316,7 +316,9 @@
               if (permissionStore.permission.hasOwnProperty(permissionId)) {
                 const permissions = permissionStore.permission[permissionId]
 
-                return permissions.some((permission: { view: boolean }) => permission.view === true)
+                //return permissions.some((permission: { view: boolean }) => permission.view === true)
+                //暫時等候端好
+                return true
               } else {
                 //後端只有紀錄有勾選的 沒紀錄就當作false
                 //return false
