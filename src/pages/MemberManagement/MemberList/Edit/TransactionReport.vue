@@ -95,7 +95,8 @@
     useDatePicker: true,
     useTimePicker: true,
     useDateType: true,
-    useTransactionNumber: true
+    useTransactionNumber: true,
+    useVisibleBtn: false
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(getMemberTransactionReport)
