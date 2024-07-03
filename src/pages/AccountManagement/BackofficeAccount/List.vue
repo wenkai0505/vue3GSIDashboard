@@ -85,7 +85,7 @@
                   flat
                   fab-mini
                   color="blue"
-                  v-if="props.row.is_sub !== false && checkEdit !== false"
+                  v-if="props.row.is_sub !== false && btnPermission.edit"
                   @click="onEdit(props.row)"
                 >
                   {{ $t("btn.edit") }}
@@ -191,6 +191,7 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { format } from "date-fns"
   import { PERMISSION } from "@/utils/constants"
+  import { usePermission } from "@/hook/usePermission"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -225,9 +226,12 @@
     catchQueryForm = queryForm
     await search(queryForm)
   }
-  let checkEdit = ref(true)
 
-  onMounted(() => {
+  const btnPermission = ref<{ edit?: boolean; export?: boolean }>({})
+  const { checkPermission } = usePermission(route.meta.permission as number[])
+
+  onMounted(async () => {
+    btnPermission.value = await checkPermission()
     //取得權限設定列表
     getPermissionList()
   })
@@ -440,6 +444,9 @@
         position: "top",
         timeout: 300
       })
+      setTimeout(() => {
+        history.go(0)
+      }, 2000)
     }
   }
 </script>

@@ -25,7 +25,10 @@ export function usePermission(permissionId: number[] | null) {
         }
       }
     }
-    return result
+    //暫時
+    return { edit: true, export: true }
+    //等候端好
+    //return result
   }
   // const pageAction = store.state.action.filter((actionItem) => actionItem.name === pageName)[0]
   /*watch(
