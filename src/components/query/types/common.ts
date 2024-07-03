@@ -97,6 +97,9 @@ export type IQueryConfig = {
   /** 是否啟用複選「日期類型」 */
   useMultiDateType?: boolean
 
+  /** 是否啟用複選「日期類型」 */
+  useMultiBetReportDateType?: boolean
+
   /** 是否啟用「調整類型」 */
   useQuotaType?: boolean
 

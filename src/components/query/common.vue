@@ -64,6 +64,20 @@
               <div v-else-if="config === 'useBetReportDateType'" class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex">
                 <q-option-group v-model="queryForm.dateType" :options="betDateTypeList" color="primary" inline />
               </div>
+              <!-- 複選日期類型(投注日期/核准日期) -->
+              <div
+                v-else-if="config === 'useMultiBetReportDateType'"
+                class="col-12 col-sm-12 col-md-12 col-lg-auto q-flex"
+              >
+                <q-option-group
+                  v-if="queryForm.multiDateType"
+                  v-model="queryForm.multiDateType"
+                  :options="betDateTypeList"
+                  color="primary"
+                  inline
+                  type="checkbox"
+                />
+              </div>
               <div v-else-if="config === 'useDepositMethod'" :class="initialEveryColumnClass">
                 <FundMethod v-model="queryForm.type" name="type" labelI18nKey="table_header.deposit_method" />
               </div>
@@ -390,6 +404,7 @@
     useGameCode: "code",
     useDateType: "dateType",
     useMultiDateType: "dateType",
+    useMultiBetReportDateType: "dateType",
     useBetReportDateType: "dateType",
     useQuotaType: "quotaType",
     useOrderNumber: "orderNumber",
@@ -542,6 +557,9 @@
     if (props.configs.useMultiDateType && !queryForm.multiDateType) {
       queryForm.multiDateType = []
     }
+    if (props.configs.useMultiBetReportDateType && !queryForm.multiDateType) {
+      queryForm.multiDateType = []
+    }
 
     if (
       props.configs.useDatePicker ||
@@ -630,9 +648,6 @@
 
   //日期類型-投注紀錄(投注日期/结算日期)
   const betDateTypeList = computed(() => {
-    if (!props.configs.useBetReportDateType) {
-      return []
-    }
     store.getDateType()
     const list: IDropdownItem<CONSTANTS.BET_REPORT_DATE_TYPE.Enums>[] = []
     store.dateType.forEach((status) => {

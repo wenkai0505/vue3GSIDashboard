@@ -616,6 +616,7 @@ export type GetBetRecordList = BaseRequest & {
   game_type?: number
   memberAccount?: string
   orderNumber?: string
+  multiDateType?: number[]
 }
 
 export type GetUserReportGeneralAgentExport = {

@@ -2,7 +2,7 @@ import * as fakeData from "@/api/fakeData/dayReportDetail"
 import { get } from "@/utils/request"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { ERROR_CODE, CURRENCY_TYPE, DATE_TYPE } from "@/utils/constants"
+import { ERROR_CODE, CURRENCY_TYPE, DATE_TYPE, BET_REPORT_DATE_TYPE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
 import { format } from "date-fns"
 import { useQueryStore } from "@/stores/queryStore"
@@ -375,18 +375,26 @@ export const getAgentBetReportList = async (params: Request.GetAgentBetReportLis
 
 export const getBetRecordList = async (params: Request.GetBetRecordList) => {
   const { genTimeFormat } = useCommon()
-
   let payload = {
     currency_id: params.currency,
     code: params.orderNumber,
     member_account: params.memberAccount,
     game_type: params.code,
     product_id: params.game_type,
-    date_type: params.dateType,
+    date_type: BET_REPORT_DATE_TYPE.Enums.Bet,
     start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     offset: params.offset,
     size: params.size
+  }
+
+  // TODO: 確認後端值
+  if (params.multiDateType?.length === 2) {
+    payload.date_type = BET_REPORT_DATE_TYPE.Enums.All
+  }
+
+  if (params.multiDateType?.length === 1 && params.multiDateType?.includes(BET_REPORT_DATE_TYPE.Enums.Settle)) {
+    payload.date_type = BET_REPORT_DATE_TYPE.Enums.Settle
   }
 
   return get<Response.GetBetRecordList>("/wager/list", payload, {
