@@ -48,8 +48,8 @@
               <q-td key="updated_at" :props="props">
                 {{ genTimeFormat(props.row.updated_at) }}
               </q-td>
-              <q-td key="updated_by" :props="props">
-                {{ props.row.updated_by }}
+              <q-td key="operator" :props="props">
+                {{ props.row.operator }}
               </q-td>
             </q-tr>
 
@@ -118,7 +118,7 @@
       name: "trans_code",
       label: t("table_header.deposit_and_withdrawal_number"),
       field: "trans_code",
-      sortable: false,
+      sortable: true,
       align: "center",
       useSubTotalColumn: false
     },
@@ -191,9 +191,9 @@
       useSubTotalColumn: false
     },
     {
-      name: "updated_by",
+      name: "operator",
       label: t("table_header.auditors"),
-      field: "updated_by",
+      field: "operator",
       sortable: false,
       align: "right",
       useSubTotalColumn: false

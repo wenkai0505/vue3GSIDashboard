@@ -95,7 +95,7 @@
       name: "member_account",
       label: t("table_header.member_account"),
       field: "member_account",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
