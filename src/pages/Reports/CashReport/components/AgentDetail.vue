@@ -14,8 +14,13 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="member_id" :props="props" class="text-blue cursor-pointer" @click="goMemberDetail(props.row)">
-                {{ props.row.member_id }}
+              <q-td
+                key="member_account"
+                :props="props"
+                class="text-blue cursor-pointer"
+                @click="goMemberDetail(props.row)"
+              >
+                {{ props.row.member_account }}
               </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency }}
@@ -54,7 +59,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { CustomQTableProps } from "quasar"
+  import { CustomQTableProps, useQuasar } from "quasar"
   import { computed, reactive, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
@@ -70,6 +75,7 @@
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
+  const $q = useQuasar()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -86,9 +92,9 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "member_id",
+      name: "member_account",
       label: t("table_header.member_account"),
-      field: "member_id",
+      field: "member_account",
       sortable: true,
       align: "center"
     },
@@ -142,14 +148,31 @@
   // 匯出
   const onExport = async () => {
     try {
-      const response = await getAgentCashReportAgentExport(catchQueryForm)
-      const url = window.URL.createObjectURL(response as any)
-      const link = document.createElement("a")
-      link.href = url
-      link.download = "export_cash_report.xlsx"
-      document.body.appendChild(link)
-      link.click()
-      document.body.removeChild(link)
+      const response = (await getAgentCashReportAgentExport(catchQueryForm)) as any as Blob
+      let reader = new FileReader()
+      reader.onload = function (event) {
+        let blobData = event.target?.result as string
+        const regex = /\{"code":423/
+
+        if (regex.test(blobData)) {
+          const result = JSON.parse(blobData)
+          $q.notify({
+            type: "negative",
+            message: result.msg,
+            position: "top",
+            timeout: 1000
+          })
+          return
+        }
+        const url = window.URL.createObjectURL(response as any)
+        const link = document.createElement("a")
+        link.href = url
+        link.download = "export_cash_report.xlsx"
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+      }
+      await reader.readAsText(response)
     } catch (error) {
       console.error("Export request error:", error)
     }
@@ -159,7 +182,8 @@
       name: "CashReportMemberDetail",
       params: {
         currencyId: item.currency_id,
-        memberId: item.member_id
+        memberId: item.member_id,
+        memberAccount: item.member_account
       }
     })
   }
