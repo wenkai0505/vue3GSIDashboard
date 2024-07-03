@@ -58,7 +58,7 @@ export type GetSettings = {
   language: string
   register_method: REGISTER_METHOD.Enums
   agent_type: AGENT_TYPE.Enums
-  time_zone_offset: number
+  utc_offset: number
 }
 
 export type ChartItem = {

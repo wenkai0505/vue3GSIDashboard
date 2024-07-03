@@ -5,15 +5,15 @@ export const useTimeZoneStore = defineStore("timezoneStore", {
   state: () => {
     return {
       timeZone: REPORT_TIMEZONE_TYPE.Enums.Client,
-      timeZoneOffset: 0
+      utcOffset: 0
     }
   },
   actions: {
     setTimeZone(data: REPORT_TIMEZONE_TYPE.Enums) {
       this.timeZone = data
     },
-    setTimeZoneOffset(data: number) {
-      this.timeZoneOffset = data
+    setUtcOffset(data: number) {
+      this.utcOffset = data
     }
   },
   getters: {
