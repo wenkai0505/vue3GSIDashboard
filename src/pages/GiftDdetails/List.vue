@@ -108,8 +108,7 @@
     useCurrency: true,
     useGiftType: true,
     useReceiveStatus: true,
-    useDatePicker: true,
-    useTimePicker: true
+    useDatePicker: true
   })
   const store = useQueryStore()
 
