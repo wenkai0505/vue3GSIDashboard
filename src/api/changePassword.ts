@@ -9,4 +9,4 @@ export type ChangePasswordReq = {
 
 export type ChangePasswordReqKeys = keyof ChangePasswordReq
 
-export const changePassword = (params: ChangePasswordReq) => put<string | null>("/v1/system/user/password", params)
+export const changePassword = (params: ChangePasswordReq) => put<string | null>("/user/password", params)
