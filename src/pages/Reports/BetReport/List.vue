@@ -95,7 +95,6 @@
     useGameType: true,
     useGameCode: true,
     useDatePicker: true,
-    useTimePicker: true,
     useBetReportDateType: true
   })
 
