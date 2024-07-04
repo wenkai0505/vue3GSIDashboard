@@ -893,7 +893,6 @@ export const routes: RouteRecordRaw[] = [
                 path: "Add",
                 name: "IpWhiteListAdd",
                 components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/SystemSettings/IpWhiteSettings/Add.vue")
                 },
                 meta: {}
@@ -1955,10 +1954,6 @@ export const routes: RouteRecordRaw[] = [
     component: () => import("pages/Error404.vue")
   },
   {
-    path: "/Mail",
-    component: () => import("layouts/Mail.vue")
-  },
-  {
     path: "/Maintenance",
     component: () => import("pages/Maintenance.vue")
   },
@@ -1966,11 +1961,6 @@ export const routes: RouteRecordRaw[] = [
     path: "/Login",
     name: "Login",
     component: () => import("pages/Login.vue")
-  },
-  {
-    path: "/MemberCenter",
-    name: "MemberCenter",
-    component: () => import("pages/MemberCenter/Index.vue")
   }
 ]
 

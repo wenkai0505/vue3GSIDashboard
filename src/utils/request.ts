@@ -93,6 +93,11 @@ instance.interceptors.response.use(
       case "407":
         ;(Vrouter as any).push({ name: "ErrorPage" })
         break
+      case 901009:
+        localStorage.clear()
+        sessionStorage.clear()
+        window.location.assign("https://www.myip.com/")
+        break
       default:
         break
     }

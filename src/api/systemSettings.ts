@@ -35,12 +35,18 @@ import { get, deleteData, put, post } from "@/utils/request"
 //   return await fakeRes
 // }
 
+export const authWhiteIp = () => {
+  return get("/white_ip/auth", null, {
+    name: "authWhiteIp"
+  })
+}
+
 export const addIpWhiteList = (params: Request.GetIpWhiteList) => {
   const payload = {
     ip_address: params.ip,
     remark: params.remark
   }
-  return post<Response.GetIpWhiteList>("/ipwhitelist", payload, {
+  return post<Response.GetIpWhiteList>("/white_ip", payload, {
     name: "addIpWhiteList"
   })
 }
@@ -49,14 +55,14 @@ export const getIpWhiteList = (params: Request.GetIpWhiteList) => {
   const payload = {
     ip_address: params.ip
   }
-  return get<Response.GetIpWhiteList>("/ipwhitelist/list", payload, {
+  return get<Response.GetIpWhiteList>("/white_ip/list", payload, {
     name: "getIpWhiteList"
   })
 }
 
 export const getIpWhiteListDetail = (params: Request.GetIpWhiteList) =>
   get<Response.IpWhiteListItem>(
-    "/ipwhitelist/" + params.id + "/info",
+    "/white_ip/" + params.id + "/info",
     {},
     {
       name: "getIpWhiteListDetail"
@@ -65,7 +71,7 @@ export const getIpWhiteListDetail = (params: Request.GetIpWhiteList) =>
 
 export const updateIpWhiteListDetail = (params: Request.GetIpWhiteList) =>
   put<Response.GetIpWhiteList>(
-    "/ipwhitelist/" + params.id,
+    "/white_ip/" + params.id,
     { ip_address: params.ip, remark: params.remark },
     {
       name: "updateIpWhiteListDetail",
@@ -75,7 +81,7 @@ export const updateIpWhiteListDetail = (params: Request.GetIpWhiteList) =>
 
 export const deleteIpWhiteList = (params: Request.GetIpWhiteList) => {
   deleteData<Response.GetIpWhiteList>(
-    `/ipwhitelist/${params.id}`,
+    `/white_ip/${params.id}`,
     {},
     {
       name: "deleteIpWhiteListItem"

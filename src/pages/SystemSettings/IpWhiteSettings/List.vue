@@ -21,7 +21,7 @@
           <template #body="props">
             <q-tr>
               <!-- 群組名稱. -->
-              <q-td key="group_name" :props="props">
+              <q-td key="ip_address" :props="props">
                 {{ props.row.ip_address }}
               </q-td>
               <!-- 日期 -->
@@ -96,9 +96,9 @@
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
-      name: "group_name",
-      label: t("table_header.group_name"),
-      field: "group_name",
+      name: "ip_address",
+      label: t("table_header.ip_name"),
+      field: "ip_address",
       sortable: false,
       align: "center"
     },

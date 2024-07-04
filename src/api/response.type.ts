@@ -1782,6 +1782,16 @@ export type IpWhiteListItem = {
 
 export type GetIpWhiteList = IpWhiteListItem[]
 
+export type WhiteIpItem = {
+  id: number
+  ip_address: string
+  agent_id: number
+  remark: string
+  created_at: string
+}
+
+export type WhiteIpList = WhiteIpItem[]
+
 export type NoteSettingItem = {
   id: number
   title: string

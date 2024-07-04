@@ -1,4 +1,5 @@
 <template>
+  <SubPage actionLabelI18nKey="btn.add" />
   <div class="q-pa-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md" style="width: 880px">
       <q-form>
@@ -64,6 +65,8 @@
   import { useQueryStore } from "@/stores/queryStore"
   import type { IpWhiteListItem } from "@/api/response.type"
   import { addIpWhiteList } from "@/api/systemSettings"
+  import SubPage from "@/layouts/SubPage/Index.vue"
+
   const store = useQueryStore()
   const route = useRoute()
   const router = useRouter()

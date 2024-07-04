@@ -7,8 +7,10 @@
 </template>
 
 <script lang="ts" setup>
-  import { defineAsyncComponent, computed } from "vue"
+  import { defineAsyncComponent, computed, onMounted } from "vue"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
+  import { authWhiteIp } from "@/api/systemSettings"
+
   const { envData } = useEnv()
 
   const envMode = computed(() => envData().VITE_APP_MODE)
@@ -21,6 +23,10 @@
       default:
         return defineAsyncComponent(() => import("./Login/Agent.vue"))
     }
+  })
+
+  onMounted(async () => {
+    await authWhiteIp()
   })
 </script>
 
