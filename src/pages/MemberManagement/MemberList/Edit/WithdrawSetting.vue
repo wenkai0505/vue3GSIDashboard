@@ -26,8 +26,8 @@
           <q-td key="id" :props="props">
             {{ tableData.bank_transfer_list.indexOf(props.row) + 1 }}
           </q-td>
-          <q-td key="branch" :props="props">
-            {{ props.row.branch }}
+          <q-td key="name" :props="props">
+            {{ props.row.name }}
           </q-td>
           <q-td key="account_number" :props="props">
             {{ props.row.account_number }}
@@ -291,9 +291,9 @@
       align: "center"
     },
     {
-      name: "branch",
+      name: "name",
       label: t("table_header.bank"),
-      field: "branch",
+      field: "name",
       sortable: false,
       align: "center"
     },
