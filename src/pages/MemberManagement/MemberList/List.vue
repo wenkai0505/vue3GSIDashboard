@@ -72,7 +72,14 @@
 
               <!-- 編輯 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+                <q-btn
+                  flat
+                  fab-mini
+                  icon="settings"
+                  color="secondary"
+                  @click="onAction(props.row)"
+                  :disable="!btnPermission.edit"
+                >
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
               </q-td>
@@ -90,10 +97,10 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed, onMounted, watch } from "vue"
+  import { reactive, computed, onMounted, watch, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
-  import { useRouter } from "vue-router"
+  import { useRouter, useRoute } from "vue-router"
 
   import { SORT_BY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
@@ -105,6 +112,7 @@
   import type { MemberItem } from "@/api/response.type"
   import { useQueryStore } from "@/stores/queryStore"
   import { useLanguageStore } from "@/stores/languageStore"
+  import { usePermission } from "@/hook/usePermission"
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
@@ -209,7 +217,11 @@
     })
   }
   const queryStore = useQueryStore()
+  const route = useRoute()
+  const btnPermission = ref<{ edit?: boolean; export?: boolean }>({})
+  const { checkPermission } = usePermission(route.meta.permission as number[])
   onMounted(async () => {
+    btnPermission.value = await checkPermission()
     await queryStore.getMemberLevel()
   })
   function getLevel(memberLevel: number) {

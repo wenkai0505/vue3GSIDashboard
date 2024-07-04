@@ -36,6 +36,10 @@
   import { useRoute, useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
   import { useEnvInfoStore } from "src/stores/envStore"
+  import { useUserInfo } from "src/hook/useUserInfo"
+
+  const { isAMUSEVIP } = useUserInfo()
+
   const { isAgentMode } = useEnv()
 
   const splitterModel = ref(100)
@@ -43,7 +47,6 @@
   const router = useRouter()
   const { envData } = useEnv()
   const { envInfo } = useEnvInfoStore()
-  const appMode = envData().VITE_APP_MODE
   const tabs = computed(() => {
     const commonList = [
       {
@@ -51,7 +54,8 @@
         i18nKey: "menu.home"
       }
     ]
-    if ([ENV_MODE_ENUM.AMUSEVIP].includes(envInfo.agentCode)) {
+    //日本站隱藏ProductLobby+GameLobby
+    if (isAMUSEVIP.value) {
       return {
         list: commonList
       }

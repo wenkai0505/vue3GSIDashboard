@@ -418,7 +418,7 @@ export type GetMemberBetReportList = BaseRequest & {
 
 export type GetAdminAccount = BaseRequest & {
   id?: number
-  memberAccount?: string
+  account?: string
   name?: string
   enable?: number
   frozenStatus?: number

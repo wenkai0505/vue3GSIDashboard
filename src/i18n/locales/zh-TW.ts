@@ -273,9 +273,7 @@ export default {
     "please_enter_branch": "請輸入分支",
     "please_enter_card_no": "請輸入卡號",
     "please_enter_account_name": "請輸入帳戶名稱",
-    "please_enter_currency": "請輸入貨幣",
-    "timezone_utc0": "UTC+0",
-    "timezone_client": "客戶時區"
+    "please_enter_currency": "請輸入貨幣"
   },
   "pagination": {
     "page": "頁",
@@ -512,6 +510,7 @@ export default {
   },
   "query_params": {
     "member_account": "會員帳號",
+    "account": "帳號",
     "general_agent_account": "總代帳號",
     "agent_account": "代理帳號",
     "account_flow_type": "帳變類型",
@@ -582,7 +581,8 @@ export default {
     "gift_type_name": "禮金名稱",
     "all_member": "全部會員",
     "single_member": "指定會員",
-    "username": "帳號"
+    "username": "帳號",
+    "post_change_level": "異動後層級"
   },
   "table_header": {
     "member_account": "會員帳號",

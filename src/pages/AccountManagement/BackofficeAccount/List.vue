@@ -206,7 +206,7 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useMemberAccount: true,
+    useAccount: true,
     useEnableStatus: true,
     useFrozenStatus: true,
     usePermissionLevel: true,
@@ -281,7 +281,7 @@
     },
     {
       name: "name",
-      label: t("table_header.member_name"),
+      label: t("table_header.name"),
       field: "name",
       sortable: false,
       align: "center"

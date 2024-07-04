@@ -8,7 +8,7 @@ import { get, post, put, deleteData } from "@/utils/request"
 import { format } from "date-fns"
 export const getAdminAccount = (params: Request.GetAdminAccount) => {
   const payload = {
-    account: params.memberAccount,
+    account: params.account,
     enabled: params.enable,
     is_ban: params.frozenStatus,
     role: params.permissionLevel,

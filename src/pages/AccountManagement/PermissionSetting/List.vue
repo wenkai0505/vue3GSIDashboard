@@ -43,7 +43,7 @@
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
+                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)" v-if="btnPermission.edit">
                   {{ $t("btn.edit") }}
                 </q-btn>
                 <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
@@ -121,7 +121,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed } from "vue"
+  import { reactive, ref, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar } from "quasar"
 
@@ -144,6 +144,8 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { PERMISSION } from "@/utils/constants"
+  import { useRoute } from "vue-router"
+  import { usePermission } from "@/hook/usePermission"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -166,6 +168,13 @@
     catchQueryForm = queryForm
     await search(queryForm)
   }
+  const route = useRoute()
+  const btnPermission = ref<{ edit?: boolean; export?: boolean }>({})
+  const { checkPermission } = usePermission(route.meta.permission as number[])
+  onMounted(async () => {
+    btnPermission.value = await checkPermission()
+    console.log(btnPermission.value)
+  })
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {

@@ -3,12 +3,12 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template v-slot:mainContent>
         <div class="row q-mb-md justify-end">
-          <q-btn outline color="amber-9" class="q-ml-md" @click="onAdd('deposit')">
+          <q-btn outline color="amber-9" class="q-ml-md" @click="onAdd('deposit')" v-if="btnPermission.edit">
             {{ $t("btn.manual_deposit") }}
             <q-icon class="q-ml-xs" size="xs" name="savings" />
           </q-btn>
 
-          <q-btn outline color="pink-6" class="q-ml-md" @click="onAdd('Withdraw')">
+          <q-btn outline color="pink-6" class="q-ml-md" @click="onAdd('Withdraw')" v-if="btnPermission.edit">
             {{ $t("btn.manual_withdraw") }}
             <q-icon class="q-ml-xs" size="xs" name="money_off" />
           </q-btn>
@@ -447,6 +447,8 @@
   import { format, differenceInMonths, fromUnixTime } from "date-fns"
   import { useLanguageStore } from "src/stores/languageStore"
   import { useSiteStore } from "@/stores/siteStore"
+  import { useRoute } from "vue-router"
+  import { usePermission } from "@/hook/usePermission"
   const { t } = useI18n()
   const store = useQueryStore()
   const $q = useQuasar()
@@ -676,7 +678,12 @@
     }
   })
 
+  const route = useRoute()
+  const btnPermission = ref<{ edit?: boolean; export?: boolean }>({})
+  const { checkPermission } = usePermission(route.meta.permission as number[])
   onMounted(async () => {
+    btnPermission.value = await checkPermission()
+    queryConfigs.useExport = btnPermission.value.export
     //await store.getCurrencyList()
     //取得異動原因
     getReason()
