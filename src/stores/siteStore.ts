@@ -8,6 +8,7 @@ const { setUtcOffset } = useTimeZoneStore()
 export const useSiteStore = defineStore("siteStore", {
   state: () => {
     return {
+      boLangList: [] as Array<{ label: LANGUAGE_TYPE.Enums; value: number }>,
       langList: [] as Array<{ label: LANGUAGE_TYPE.Enums; value: number }>,
       agentType: Constants.AGENT_TYPE.Enums.Cash
     }
@@ -21,15 +22,26 @@ export const useSiteStore = defineStore("siteStore", {
       const { data } = await getSettings()
 
       if (!data) {
-        this.langList.length = 0
+        this.boLangList.length = 0
         return
       }
+
+      // 處理語系清單資料
+      this.boLangList = []
+      let boLanguages: string[] = []
+      try {
+        boLanguages = data.bo_language ? JSON.parse(data.bo_language) : []
+      } catch (e) {}
+
+      this.boLangList = boLanguages.map((lang: string, index: number) => {
+        return { label: lang as LANGUAGE_TYPE.Enums, value: index }
+      })
 
       // 處理語系清單資料
       this.langList = []
       let languages: string[] = []
       try {
-        languages = data.bo_language ? JSON.parse(data.bo_language) : []
+        languages = data.language ? JSON.parse(data.language) : []
       } catch (e) {}
 
       this.langList = languages.map((lang: string, index: number) => {

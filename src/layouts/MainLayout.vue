@@ -259,7 +259,7 @@
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData, isAgentMode } = useEnv()
       const resolvedLanguageOptions = computed(() => {
-        const languageList = siteStore.langList
+        const languageList = siteStore.boLangList
         return languageList
           .map((lang) => {
             const match = languageStore.languageOptions.find((availableLang) => availableLang.backendKey === lang.label)
