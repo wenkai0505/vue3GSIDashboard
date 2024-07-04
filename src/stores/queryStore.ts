@@ -415,5 +415,5 @@ export const useQueryStore = defineStore("queryStore", {
       })
     }
   },
-  persist: false
+  persist: true
 })
