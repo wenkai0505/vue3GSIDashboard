@@ -104,7 +104,7 @@
     // useGameCode: true,
     useBetNumber: true,
     useDatePicker: true,
-    useBetReportDateType: true,
+    // useBetReportDateType: true,
     useVisibleBtn: false,
     useDateType: true
   })
