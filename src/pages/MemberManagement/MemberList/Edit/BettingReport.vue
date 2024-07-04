@@ -100,11 +100,11 @@
     allowSameSubmit: true,
     usePagination: true,
     useCurrency: true,
-    // useGameType: true,
-    // useGameCode: true,
+    useGameType: true,
+    useGameCode: true,
     useBetNumber: true,
     useDatePicker: true,
-    useBetReportDateType: true,
+    // useBetReportDateType: true,
     useVisibleBtn: false,
     useDateType: true
   })
