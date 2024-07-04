@@ -382,7 +382,7 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
   const { genTimeFormat } = useCommon()
   let payload = {
     currency_id: params.currency,
-    code: params.orderNumber,
+    code: params.betNumber,
     member_account: params.memberAccount,
     game_type: params.code,
     product_id: params.game_type,

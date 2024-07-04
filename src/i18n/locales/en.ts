@@ -896,7 +896,8 @@ export default {
     "post_change_level": "Hierarchy after change",
     "level_before_change": "Level before change",
     "Hierarchy_before_change": "Hierarchy before change",
-    "quota_type": "Type"
+    "quota_type": "Type",
+    "active_people": "Number of active people"
   },
   "message": {
     "success": "Success",

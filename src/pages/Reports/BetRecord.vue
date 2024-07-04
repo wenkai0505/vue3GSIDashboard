@@ -102,7 +102,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useCurrency: true,
-    useOrderNumber: true,
+    useBetNumber: true,
     useMemberAccount: true,
     useGameType: true,
     useGameCode: true,
