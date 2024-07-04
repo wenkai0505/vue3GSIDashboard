@@ -29,11 +29,11 @@
           <q-td key="name" :props="props">
             {{ props.row.name }}
           </q-td>
+          <q-td key="branch" :props="props">
+            {{ props.row.branch }}
+          </q-td>
           <q-td key="account_number" :props="props">
             {{ props.row.account_number }}
-          </q-td>
-          <q-td key="currency_code" :props="props">
-            {{ props.row.currency_code }}
           </q-td>
           <q-td key="account_name" :props="props">
             {{ props.row.account_name }}
@@ -298,16 +298,16 @@
       align: "center"
     },
     {
-      name: "account_number",
-      label: t("table_header.card_number"),
-      field: "account_number",
+      name: "branch",
+      label: t("common.sub_bank"),
+      field: "branch",
       sortable: false,
       align: "center"
     },
     {
-      name: "currency_code",
-      label: t("table_header.currency"),
-      field: "currency_code",
+      name: "account_number",
+      label: t("table_header.card_number"),
+      field: "account_number",
       sortable: false,
       align: "center"
     },

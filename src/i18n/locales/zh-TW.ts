@@ -898,7 +898,8 @@ export default {
     "post_change_level": "異動後層級",
     "level_before_change": "異動前等級",
     "Hierarchy_before_change": "異動前層級",
-    "quota_type": "調整類型"
+    "quota_type": "調整類型",
+    "active_people": "活耀人數"
   },
   "message": {
     "success": "成功",

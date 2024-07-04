@@ -20,26 +20,26 @@
                 {{ props.row.currency || $t("common.unknow") }}
               </q-td>
               <q-td key="player_count" :props="props">
-                {{ props.row.player_count }}
+                {{ props.row.player_count || "" }}
               </q-td>
               <q-td key="bet_count" :props="props">
-                {{ moneyFormat(props.row.bet_count, 2) }}
+                {{ moneyFormat(props.row.bet_count, 2) || "" }}
               </q-td>
               <q-td key="win_count" :props="props">
-                {{ moneyFormat(props.row.win_count, 2) }}
+                {{ moneyFormat(props.row.win_count, 2) || "" }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount, 2) }}
+                {{ moneyFormat(props.row.bet_amount, 2) || "" }}
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+                {{ moneyFormat(props.row.valid_bet_amount, 2) || "" }}
               </q-td>
               <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit, 2) }}
+                {{ moneyFormat(props.row.profit, 2) || "" }}
               </q-td>
-              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
+              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) || "" }}% </q-td>
               <q-td key="bonus" :props="props">
-                {{ moneyFormat(props.row.bonus, 2) }}
+                {{ moneyFormat(props.row.bonus, 2) || "" }}
               </q-td>
             </q-tr>
           </template>
@@ -101,6 +101,7 @@
     baseConfig.useCurrency = true
     baseConfig.useGameProduct = true
     baseConfig.useDatePicker = true
+    baseConfig.useMultiBetReportDateType = true
     return baseConfig
   })
 
@@ -182,34 +183,34 @@
         totalColumn: currency ? "valid_bet_amount" : ""
       },
       {
-        name: "winlose_amount",
+        name: "profit",
         label: t("table_header.winlose_amount"),
-        field: "winlose_amount",
+        field: "profit",
         sortable: true,
         align: "center",
         useSubTotalColumn: currency ? true : false,
-        subTotalColumn: currency ? "winlose_amount" : "",
-        totalColumn: currency ? "winlose_amount" : ""
+        subTotalColumn: currency ? "profit" : "",
+        totalColumn: currency ? "profit" : ""
       },
       {
-        name: "winrate_count",
+        name: "profit_rate",
         label: t("table_header.winrate_count"),
-        field: "winrate_count",
+        field: "profit_rate",
         sortable: true,
         align: "center",
         useSubTotalColumn: currency ? true : false,
-        subTotalColumn: currency ? "winrate_count" : "",
-        totalColumn: currency ? "winrate_count" : ""
+        subTotalColumn: currency ? "profit_rate" : "",
+        totalColumn: currency ? "profit_rate" : ""
       },
       {
-        name: "event_amount",
+        name: "bonus",
         label: t("table_header.event_amount"),
-        field: "event_amount",
+        field: "bonus",
         sortable: true,
         align: "center",
         useSubTotalColumn: currency ? true : false,
-        subTotalColumn: currency ? "event_amount" : "",
-        totalColumn: currency ? "event_amount" : ""
+        subTotalColumn: currency ? "bonus" : "",
+        totalColumn: currency ? "bonus" : ""
       }
     ]
   })

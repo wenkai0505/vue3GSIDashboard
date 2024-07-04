@@ -27,6 +27,9 @@
               <q-td key="login_count" :props="props">
                 {{ props.row.login_count }}
               </q-td>
+              <q-td key="active_player_count" :props="props">
+                {{ props.row.active_player_count }}
+              </q-td>
               <q-td key="pc_login_count" :props="props">
                 {{ props.row.pc_login_count }}
               </q-td>
@@ -110,86 +113,182 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    {
-      name: "date",
-      label: t("table_header.date"),
-      field: "date",
-      sortable: false,
-      useSubTotalColumn: false,
-      align: "center"
-    },
-    {
-      name: "view_count",
-      label: t("table_header.browse_quantity"),
-      field: "view_count",
-      sortable: true,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "view_count",
-      totalColumn: "view_count"
-    },
-    {
-      name: "register_count",
-      label: t("table_header.register_quantity"),
-      field: "register_count",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "register_count",
-      totalColumn: "register_count"
-    },
-    {
-      name: "login_count",
-      label: t("table_header.login_quantity"),
-      field: "login_count",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "login_count",
-      totalColumn: "login_count"
-    },
-    {
-      name: "pc_login_count",
-      label: t("table_header.pc_login"),
-      field: "pc_login_count",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "pc_login_count",
-      totalColumn: "pc_login_count"
-    },
-    {
-      name: "android_login_count",
-      label: t("table_header.android_login"),
-      field: "android_login_count",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "android_login_count",
-      totalColumn: "android_login_count"
-    },
-    {
-      name: "ios_login_count",
-      label: t("table_header.ios_login"),
-      field: "ios_login_count",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "ios_login_count",
-      totalColumn: "ios_login_count"
-    },
-    {
-      name: "h5_login_count",
-      label: t("table_header.h5_login"),
-      field: "h5_login_count",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "h5_login_count",
-      totalColumn: "h5_login_count"
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    if (isAdminMode || isGeneralAgentMode) {
+      return [
+        {
+          name: "date",
+          label: t("table_header.date"),
+          field: "date",
+          sortable: false,
+          useSubTotalColumn: false,
+          align: "center"
+        },
+        {
+          name: "view_count",
+          label: t("table_header.browse_quantity"),
+          field: "view_count",
+          sortable: true,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "view_count",
+          totalColumn: "view_count"
+        },
+        {
+          name: "register_count",
+          label: t("table_header.register_quantity"),
+          field: "register_count",
+          sortable: true,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "register_count",
+          totalColumn: "register_count"
+        },
+        {
+          name: "login_count",
+          label: t("table_header.login_quantity"),
+          field: "login_count",
+          sortable: true,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "login_count",
+          totalColumn: "login_count"
+        },
+        {
+          name: "pc_login_count",
+          label: t("table_header.pc_login"),
+          field: "pc_login_count",
+          sortable: true,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "pc_login_count",
+          totalColumn: "pc_login_count"
+        },
+        {
+          name: "android_login_count",
+          label: t("table_header.android_login"),
+          field: "android_login_count",
+          sortable: false,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "android_login_count",
+          totalColumn: "android_login_count"
+        },
+        {
+          name: "ios_login_count",
+          label: t("table_header.ios_login"),
+          field: "ios_login_count",
+          sortable: false,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "ios_login_count",
+          totalColumn: "ios_login_count"
+        },
+        {
+          name: "h5_login_count",
+          label: t("table_header.h5_login"),
+          field: "h5_login_count",
+          sortable: false,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "h5_login_count",
+          totalColumn: "h5_login_count"
+        }
+      ]
     }
-  ])
+    if (isAgentMode) {
+      return [
+        {
+          name: "date",
+          label: t("table_header.date"),
+          field: "date",
+          sortable: false,
+          useSubTotalColumn: false,
+          align: "center"
+        },
+        {
+          name: "view_count",
+          label: t("table_header.browse_quantity"),
+          field: "view_count",
+          sortable: true,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "view_count",
+          totalColumn: "view_count"
+        },
+        {
+          name: "register_count",
+          label: t("table_header.register_quantity"),
+          field: "register_count",
+          sortable: true,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "register_count",
+          totalColumn: "register_count"
+        },
+        {
+          name: "login_count",
+          label: t("table_header.login_quantity"),
+          field: "login_count",
+          sortable: true,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "login_count",
+          totalColumn: "login_count"
+        },
+        {
+          name: "active_player_count",
+          label: t("table_header.active_people"),
+          field: "active_player_count",
+          sortable: true,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "login_count",
+          totalColumn: "login_count"
+        },
+        {
+          name: "pc_login_count",
+          label: t("table_header.pc_login"),
+          field: "pc_login_count",
+          sortable: false,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "pc_login_count",
+          totalColumn: "pc_login_count"
+        },
+        {
+          name: "android_login_count",
+          label: t("table_header.android_login"),
+          field: "android_login_count",
+          sortable: false,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "android_login_count",
+          totalColumn: "android_login_count"
+        },
+        {
+          name: "ios_login_count",
+          label: t("table_header.ios_login"),
+          field: "ios_login_count",
+          sortable: false,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "ios_login_count",
+          totalColumn: "ios_login_count"
+        },
+        {
+          name: "h5_login_count",
+          label: t("table_header.h5_login"),
+          field: "h5_login_count",
+          sortable: false,
+          align: "center",
+          useSubTotalColumn: true,
+          subTotalColumn: "h5_login_count",
+          totalColumn: "h5_login_count"
+        }
+      ]
+    }
+  })
 
   const goDetail = async (item: userReportItemDetail) => {
     const { start, end } = route.query
