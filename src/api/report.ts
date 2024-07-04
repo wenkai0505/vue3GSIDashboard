@@ -270,7 +270,14 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
     offset: params.offset,
     size: params.size
   }
+  // TODO: 確認後端值
+  if (params.multiDateType?.length === 2) {
+    payload.date_type = BET_REPORT_DATE_TYPE.Enums.All
+  }
 
+  if (params.multiDateType?.length === 1 && params.multiDateType?.includes(BET_REPORT_DATE_TYPE.Enums.Settle)) {
+    payload.date_type = BET_REPORT_DATE_TYPE.Enums.Settle
+  }
   return await get<Response.GetBetReportList>("/bet/report/list", payload, {
     name: "getBetReportList"
   })

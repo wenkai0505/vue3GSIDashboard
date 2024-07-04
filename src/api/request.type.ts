@@ -344,6 +344,7 @@ export type GetBetReportList = BaseRequest & {
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
+  multiDateType?: number[]
 }
 
 export type GetMemberBetReportDetail = BaseRequest & {

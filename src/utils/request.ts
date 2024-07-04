@@ -70,7 +70,11 @@ instance.interceptors.request.use(
     }
 
     if (config.method === "get") {
-      config.params = { ...config.params, report_timezone_type: timezoneStroe.timeZone }
+      if (config.params instanceof URLSearchParams) {
+        config.params.append("report_timezone_type", `${timezoneStroe.timeZone}`)
+      } else {
+        config.params = { ...config.params, report_timezone_type: timezoneStroe.timeZone }
+      }
     } else {
       config.data = { ...config.data, report_timezone_type: timezoneStroe.timeZone }
     }
