@@ -73,7 +73,6 @@
     usePagination: true,
     useCurrency: true,
     useDatePicker: true,
-    useTimePicker: true,
     useRewardType: true,
     useGroupName: true
   })

@@ -141,7 +141,6 @@
     useCurrency: true,
     useDistributionStatus: true,
     useDatePicker: true,
-    useTimePicker: true,
     customDateTimeLabelI18nKey: "query_params.query_scope"
   })
 

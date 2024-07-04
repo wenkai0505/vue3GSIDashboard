@@ -102,7 +102,8 @@
     useMemberAccount: true,
     useDatePicker: true,
     useTimePicker: true,
-    useMultiDateType: true
+    useMultiDateType: true,
+    useDateType: true
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getWithdrawalReportList)

@@ -363,7 +363,6 @@
     useSaveStatus: true,
     useOperator: true,
     useDatePicker: true,
-    useTimePicker: true,
     useDateType: true
   })
   //正式

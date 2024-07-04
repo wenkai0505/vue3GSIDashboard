@@ -93,7 +93,6 @@
     useTradingActionType: true,
     usePaymentType: true,
     useDatePicker: true,
-    useTimePicker: true,
     useDateType: true,
     useTransactionNumber: true,
     useVisibleBtn: false
