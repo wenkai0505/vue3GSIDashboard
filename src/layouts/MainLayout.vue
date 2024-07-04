@@ -220,6 +220,7 @@
   import { usePermissionStore } from "src/stores/permissionStore"
   import { REPORT_TIMEZONE_TYPE } from "src/utils/constants"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
+  import { authWhiteIp } from "@/api/systemSettings"
 
   export default defineComponent({
     name: "MainLayout",
@@ -426,7 +427,8 @@
 
       const tabModel = ref("")
 
-      onMounted(() => {
+      onMounted(async () => {
+        await authWhiteIp()
         tabModel.value = route.path
       })
 
@@ -629,9 +631,14 @@
       line-height: 1.375rem;
     }
 
-    .sub-menu .q-tab__label {
-      font-weight: light;
-      font-size: 1.125rem;
+    .sub-menu {
+      .q-tabs__content {
+        overflow-x: scroll;
+      }
+      .q-tab__label {
+        font-weight: light;
+        font-size: 1.125rem;
+      }
     }
   }
 </style>

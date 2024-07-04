@@ -393,7 +393,6 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
     size: params.size
   }
 
-  // TODO: 確認後端值
   if (params.multiDateType?.length === 2) {
     payload.date_type = BET_REPORT_DATE_TYPE.Enums.All
   }

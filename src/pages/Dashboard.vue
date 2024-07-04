@@ -430,7 +430,7 @@
       case "chart":
         // 今日、昨日數據
         if (options.data.chart.length) {
-          const [todayInfo, yesterdayInfo] = options.data.chart.slice(0, 2)
+          const [yesterdayInfo, todayInfo] = options.data.chart.slice(-2)
           statisticsData[STATISTICS.Enums.TodayBetting].quota = todayInfo?.bet_amount ?? "0"
           statisticsData[STATISTICS.Enums.TodayBetting].percentage = todayInfo?.profit_rate ?? "0"
           statisticsData[STATISTICS.Enums.TodayWinloss].quota = todayInfo?.profit ?? "0"

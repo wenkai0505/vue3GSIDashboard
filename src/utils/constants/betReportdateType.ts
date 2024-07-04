@@ -1,4 +1,3 @@
-// TODO: 確認值
 export enum Enums {
   /** 投注日期 */
   Bet = 0,
