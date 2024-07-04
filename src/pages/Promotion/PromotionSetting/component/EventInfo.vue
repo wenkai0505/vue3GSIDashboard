@@ -388,10 +388,10 @@
         return e
       })
       /*form.value.info.forEach(async (e) => {
-        if (e.image.includes("uploads")) {
-          await getInfoImage(e)
-        }
-      })*/
+          if (e.image.includes("uploads")) {
+            await getInfoImage(e)
+          }
+        })*/
       form.value.info = data.details.map((e: Response.PromotionDetail) => {
         delete e.promotions_id
         if (e.image.includes("uploads")) {
@@ -463,9 +463,9 @@
   })
 
   const language = reactive({
-    list: languageList.value,
-    current: languageList.value.length > 0 ? languageList.value[0].value : null,
-    apply: languageList.value.length > 0 ? languageList.value[0].value : null
+    list: languageList,
+    current: languageList?.value[0] ? languageList?.value[0].label : 0,
+    apply: languageList?.value[0] ? languageList?.value[0].value : 0
   })
 
   const applyToOtherLanguage = () => {
@@ -615,21 +615,25 @@
     form.value.end_date = newValue.to || ""
   })
   /*watch(
-    reward,
-    (newValue) => {
-      if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
-        const rewardItem: Request.PromotionRewardItem = {
-          currency: newValue.currency,
-          amount: parseFloat(newValue.amount),
-          type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
-          condition: 0,
-          limit: ""
+      reward,
+      (newValue) => {
+        if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
+          const rewardItem: Request.PromotionRewardItem = {
+            currency: newValue.currency,
+            amount: parseFloat(newValue.amount),
+            type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
+            condition: 0,
+            limit: ""
+          }
+          form.value.reward[0] = rewardItem
         }
-        form.value.reward[0] = rewardItem
-      }
-    },
-    { deep: true }
-  )*/
+      },
+      { deep: true }
+    )*/
+  watch(languageList, (newValue) => {
+    language.current = newValue[0].label
+    language.apply = newValue[0].value
+  })
 
   watchEffect(async () => {
     // 沿用設定

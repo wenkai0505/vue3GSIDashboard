@@ -15,7 +15,7 @@
               <q-tr>
                 <!-- 異動日期 -->
                 <q-td key="modify_date" :props="props">
-                  {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm") }}
+                  {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm:ss") }}
                 </q-td>
 
                 <!-- 操作人 -->
@@ -160,7 +160,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useMemberAccount: true,
-    useMemberLevel: true,
+    useMemberLevelAfterChange: true,
     useDatePicker: true,
     everyColumnsClass: "col-12 col-sm-6 col-md-6 col-lg-2",
     customDateTimeLabelI18nKey: "common.modify_date"
@@ -210,7 +210,8 @@
     tableDataDetail.length = 0
     const res = await getMemberLevelHistoryDetails(id)
     if (res.code === 0) {
-      tableDataDetail.push(...res.data)
+      tableDataDetail.push(...res.data.list)
+
       isDetail.value = true
     } else {
       $q.notify({

@@ -380,7 +380,8 @@
     "tradingActionType",
     "accountStatus",
     "giftType",
-    "receiveStatus"
+    "receiveStatus",
+    "memberLevelAfterChange"
   ]
 
   // 映射配置和相應的name值
@@ -455,7 +456,9 @@
     useGroupName: "groupName",
     useGiftType: "giftType",
     useReceiveStatus: "receiveStatus",
-    useUsername: "username"
+    useUsername: "username",
+    useAccount: "account",
+    useMemberLevelAfterChange: "memberLevel"
   }
 
   const resetFields = Object.keys(configToNameMap)
@@ -531,7 +534,6 @@
         }
       }
     }
-    console.log(props.configs.useVisibleBtn)
     eventbus.on("toggleVisibles", () => {
       store.toggleVisible()
     })

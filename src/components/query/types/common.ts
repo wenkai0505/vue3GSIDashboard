@@ -244,6 +244,12 @@ export type IQueryConfig = {
   /*啟用show/hide*/
   useVisibleBtn?: boolean
 
+  /*啟用帳號*/
+  useAccount?: boolean
+
+  /*啟用異動後層級*/
+  useMemberLevelAfterChange?: boolean
+
   [key: string]: boolean | string | undefined // 添加索引签名
 }
 
@@ -321,7 +327,7 @@ export type IQueryParams = {
   tradingActionType?: CONSTANTS.TRADING_ACTION_TYPE.Enums
   giftType?: CONSTANTS.GIFT_TYPE.Enums
   receiveStatus?: CONSTANTS.RECEIVE_STATUS.Enums
-
+  account?: string
   [key: string]:
     | string
     | number

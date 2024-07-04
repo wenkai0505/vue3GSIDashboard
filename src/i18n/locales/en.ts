@@ -273,9 +273,7 @@ export default {
     "please_enter_branch": "Please Enter Branch",
     "please_enter_card_no": "Please Enter Card Number",
     "please_enter_account_name": "Please Enter Account Name",
-    "please_enter_currency": "Please Enter Currency",
-    "timezone_utc0": "UTC+0",
-    "timezone_client": "Client Time Zone"
+    "please_enter_currency": "Please Enter Currency"
   },
   "pagination": {
     "page": "Page",
@@ -512,6 +510,7 @@ export default {
   },
   "query_params": {
     "member_account": "Member account",
+    "account": "Account",
     "general_agent_account": "General agent account",
     "agent_account": "Agent Account",
     "account_flow_type": "Account Flow Type",
@@ -582,7 +581,8 @@ export default {
     "gift_type_name": "Gift Name",
     "all_member": "All Member",
     "single_member": "Single Member",
-    "username": "Account"
+    "username": "Account",
+    "post_change_level": "Hierarchy after change"
   },
   "table_header": {
     "member_account": "Member Account",

@@ -273,9 +273,7 @@ export default {
     "please_enter_branch": "请输入分支",
     "please_enter_card_no": "请输入卡号",
     "please_enter_account_name": "请输入账户名",
-    "please_enter_currency": "请输入货币",
-    "timezone_utc0": "UTC+0",
-    "timezone_client": "客户时区"
+    "please_enter_currency": "请输入货币"
   },
   "pagination": {
     "page": "页",
@@ -512,6 +510,7 @@ export default {
   },
   "query_params": {
     "member_account": "会员帐号",
+    "account": "帐号",
     "general_agent_account": "总代帐号",
     "agent_account": "代理帐号",
     "account_flow_type": "帐变类型",
@@ -582,7 +581,8 @@ export default {
     "gift_type_name": "礼金名称",
     "all_member": "全部会员",
     "single_member": "指定会员",
-    "username": "帐号"
+    "username": "帐号",
+    "post_change_level": "异动后层级"
   },
   "table_header": {
     "member_account": "会员帐号",
