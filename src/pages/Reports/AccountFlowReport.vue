@@ -121,6 +121,7 @@
     useMemberAccount: true,
     useCurrency: true,
     useDatePicker: true,
+    useTimePicker: true,
     useAccountFlowType: true,
     // 目前沒有功能暫時隱藏
     useExport: false

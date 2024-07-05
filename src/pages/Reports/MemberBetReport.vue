@@ -85,6 +85,7 @@
     useMemberAccount: true,
     useCurrency: true,
     useDatePicker: true,
+    useTimePicker: true,
     useExport: true
   })
 

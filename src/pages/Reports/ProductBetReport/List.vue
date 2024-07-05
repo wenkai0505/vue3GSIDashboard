@@ -101,6 +101,7 @@
     baseConfig.useCurrency = true
     baseConfig.useGameProduct = true
     baseConfig.useDatePicker = true
+    baseConfig.useTimePicker = true
     baseConfig.useMultiBetReportDateType = true
     return baseConfig
   })

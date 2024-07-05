@@ -84,6 +84,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useDatePicker: true,
+    useTimePicker: true,
     useCurrency: true,
     useAgentAccount: true
   })
