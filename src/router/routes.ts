@@ -850,7 +850,7 @@ export const routes: RouteRecordRaw[] = [
         meta: {
           breadcrumb: [{ name: "系統設定", i18nKey: "menu.system_settings", link: "/" }],
           icon: "system",
-          menuShow: ["generalAgent", "agent", "anibetAgent", "amusevip"],
+          menuShow: ["agent", "anibetAgent", "amusevip"], // TODO: 總代隱藏
           permission: [PERMISSION.Enums.M_M_SYSTEM_MANAGEMENT, PERMISSION.Enums.A_M_SYSTEM_MANAGEMENT]
         },
         children: [
@@ -870,7 +870,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "IP白名單設定", i18nKey: "menu.ip_whitelist_settings", link: "/" }],
               icon: "insert_chart",
-              menuShow: ["generalAgent", "agent", "anibetAgent", "amusevip"],
+              menuShow: ["agent", "anibetAgent", "amusevip"], // TODO: 總代隱藏
               permission: [PERMISSION.Enums.M_F_IP_WHITELIST_SETTINGS, PERMISSION.Enums.A_F_IP_WHITELIST_SETTINGS]
             },
             children: [
