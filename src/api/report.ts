@@ -14,8 +14,8 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
     master_id: params.adminAgentAccount,
     currency_id: params.currency,
     agent_id: params.agentAccount,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
     offset: params.offset,
     size: params.size
   }
@@ -31,8 +31,8 @@ export const getCashReportExport = async (params: Request.GetCashReportList) => 
   const payload = {
     agent_id: params.agentAccount,
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
     offset: params.offset,
     size: params.size
   }
@@ -438,8 +438,8 @@ export const getUserReportList = async (params: Request.GetUserReportList) => {
   const payload = {
     master_id: params.adminAgentAccount,
     agent_id: params.agentAccount,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
     offset: params.offset,
     size: params.size
   }
@@ -455,8 +455,8 @@ export const getUserReportExport = async (params: Request.GetUserReportList) => 
 
   const payload = {
     agent_id: params.agentAccount,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
     offset: params.offset,
     size: params.size
   }

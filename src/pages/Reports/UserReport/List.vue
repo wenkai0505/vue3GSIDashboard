@@ -102,7 +102,6 @@
       baseConfig.useAdminAgentAccount = true
     }
     baseConfig.useDatePicker = true
-    baseConfig.useTimePicker = true
     return baseConfig
   })
 
