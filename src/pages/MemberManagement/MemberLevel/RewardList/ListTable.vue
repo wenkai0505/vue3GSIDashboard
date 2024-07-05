@@ -10,7 +10,9 @@
 
         <!-- 層級名稱 -->
         <q-td key="level_lang" :props="props">
-          <q-btn flat color="blue-6" :ripple="false" :label="props.row.level_lang" />
+          <q-btn flat color="blue-6" :ripple="false">
+            {{ getDynamicLangValue(props.row.level_lang) }}
+          </q-btn>
         </q-td>
 
         <!-- 晉級禮金人數 -->
@@ -29,8 +31,8 @@
         </q-td>
 
         <!-- 派發方式 -->
-        <q-td key="auto_payout" :props="props">
-          {{ $t(REWARD_TYPE.I18nKeys[props.row.auto_payout] || "common.unknow") }}
+        <q-td key="auto_payout" :props="props" :class="props.row.auto_payout ? 'text-blue' : 'text-negative'">
+          {{ props.row.auto_payout ? $t("reward_status.done") : $t("reward_status.pending") }}
         </q-td>
 
         <!-- 明細 -->
@@ -69,7 +71,7 @@
   import MemberLevelSettings from "@/components/memberLevelSettings/Index.vue"
 
   import type { MemberLevelRewardListItem } from "@/api/response.type"
-
+  import { useLanguageStore } from "src/stores/languageStore"
   const { t } = useI18n()
   const { genTimeFormat, moneyFormat } = useCommon()
 
@@ -134,6 +136,18 @@
       align: "center"
     }
   ])
+  const languageStore = useLanguageStore()
+
+  function getDynamicLangValue(data: any) {
+    if (data === null || data === "") {
+      return ""
+    }
+    const currentLang = languageStore.currentLanguage
+
+    const langValue = data[currentLang.toLowerCase()]
+
+    return langValue || ""
+  }
 
   const onAction = (row: MemberLevelRewardListItem) => {
     emit("changeId", row.id)

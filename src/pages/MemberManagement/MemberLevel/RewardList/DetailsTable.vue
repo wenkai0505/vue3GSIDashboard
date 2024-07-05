@@ -24,22 +24,12 @@
 
         <!-- 層級名稱 -->
         <q-td key="level_lang" :props="props">
-          {{ $t(MEMBER_LEVEL.I18nKeys[props.row.level_lang] || "common.unknow") }}
+          {{ getDynamicLangValue(props.row.level_lang) }}
         </q-td>
 
         <!-- 禮金類型 -->
-        <q-td key="gift_type" :props="props">
-          {{ $t(GIFT_TYPE.I18nKeys[props.row.gift_type] || "common.unknow") }}
-        </q-td>
-
-        <!-- 幣別 -->
-        <q-td key="currency" :props="props">
-          {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency] || "common.unknow") }}
-        </q-td>
-
-        <!-- 禮金 -->
         <q-td key="bonus_type" :props="props">
-          {{ moneyFormat(props.row.bonus_type) }}
+          {{ $t(GIFT_TYPE.I18nKeys[props.row.bonus_type as GIFT_TYPE.Enums] || "common.unknow") }}
         </q-td>
 
         <!-- 阻擋派發標籤 -->
@@ -54,7 +44,7 @@
 
         <!-- 功能 -->
         <q-td key="actions" :props="props">
-          <q-btn v-if="props.row.status" color="success" class="q-mr-md" @click="onMandatoryDistribution(props.row)">
+          <q-btn v-if="props.row.status" color="success" class="q-mr-md" @click="onMandatoryDistribution">
             {{ $t("btn.force_send") }}
           </q-btn>
           <q-btn v-else color="success" outline class="q-mr-md">
@@ -88,14 +78,17 @@
   import { useDialog } from "@/hook/useDialog"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import DialogComp from "@/components/dialogs/index.vue"
-  import { CURRENCY_TYPE, MEMBER_LEVEL, GIFT_TYPE, REWARD_STATUS } from "@/utils/constants"
+  import { GIFT_TYPE, REWARD_STATUS } from "@/utils/constants"
   import type { MemberLevelRewardDetailsItem } from "@/api/response.type"
   import { updateMemberRewardListDistributionAll, updateMemberRewardListDistribution } from "@/api/member"
+  import { useLanguageStore } from "src/stores/languageStore"
+  import { useRoute } from "vue-router"
+  import type { MemberRewardListDistribution } from "@/api/request.type"
 
   const $q = useQuasar()
   const { t } = useI18n()
   const { moneyFormat } = useCommon()
-
+  const route = useRoute()
   const props = defineProps({
     tableData: {
       type: Object as PropType<MemberLevelRewardDetailsItem[]>,
@@ -212,15 +205,15 @@
     closeDialog: closeForceSendDialog
   } = useDialog()
 
-  function onDistributeAll(item: MemberLevelRewardDetailsItem) {
-    dialogData.forceSendAll.id = item.id
-    openForceSendAllDialog(item)
+  function onDistributeAll() {
+    openForceSendAllDialog()
   }
 
   async function handleForceSend() {
     openForceSendLoading()
-
-    const res = await updateMemberRewardListDistribution(dialogData.forceSend)
+    const id = route.query.id as string
+    const requestData: MemberRewardListDistribution = { id }
+    const res = await updateMemberRewardListDistribution(requestData)
     if (res.code === 0) {
       // call api
       $q.notify({
@@ -249,15 +242,15 @@
     closeDialog: closeForceSendAllDialog
   } = useDialog()
 
-  function onMandatoryDistribution(item: MemberLevelRewardDetailsItem) {
-    dialogData.forceSend.id = item.id
-    openForceSendDialog(item)
+  function onMandatoryDistribution() {
+    openForceSendDialog()
   }
 
   async function handleForceSendAll() {
     openForceSendAllLoading()
-
-    const res = await updateMemberRewardListDistributionAll(dialogData.forceSendAll)
+    const id = route.query.id as string
+    const requestData: MemberRewardListDistribution = { id }
+    const res = await updateMemberRewardListDistributionAll(requestData)
     if (res.code === 0) {
       // call api
       $q.notify({
@@ -276,5 +269,16 @@
         timeout: 1000
       })
     }
+  }
+  const languageStore = useLanguageStore()
+  function getDynamicLangValue(data: any) {
+    if (data === null || data === "") {
+      return ""
+    }
+    const currentLang = languageStore.currentLanguage
+
+    const langValue = data[currentLang.toLowerCase()]
+
+    return langValue || ""
   }
 </script>

@@ -181,6 +181,10 @@ export type MemberQuotaList = {
   size: number
 }
 
+export type MemberRewardListDistribution = BaseRequest & {
+  id: string
+}
+
 export type GetMemberTagList = BaseRequest & {
   id?: number
   memberTagType?: number
@@ -190,6 +194,7 @@ export type GetMemberTagList = BaseRequest & {
   offset: number
   size: number
 }
+
 export type GetMemberTagDetail = BaseRequest & {
   id?: number
   memberTagType?: number

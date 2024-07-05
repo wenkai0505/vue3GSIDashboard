@@ -34,6 +34,7 @@
   } from "@/components/query/pagination.vue"
   import { getMemberLevelRewardList, getMemberLevelRewardDetails } from "@/api/member"
   import type { GetMemberLevelRewardDetails } from "@/api/request.type"
+  import type { MemberLevelRewardDetailsItem } from "@/api/response.type"
 
   const router = useRouter()
   const { t } = useI18n()
@@ -67,12 +68,14 @@
       page: 1,
       perPage: 10,
       total: 0,
+      offset: 0,
       onPagination: onListPagination
     },
     details: {
       page: 1,
       perPage: 10,
       total: 0,
+      offset: 0,
       onPagination: onDetailsPagination
     }
   })
@@ -110,6 +113,7 @@
   }
 
   async function changeId(id?: number) {
+    console.log(id, "id")
     if (!id) {
       // id為0時，搜尋主單
       pagination.list.page = 1
@@ -149,7 +153,8 @@
       query: Object.assign({}, null, {
         ...cacheQuery,
         page: pagination.details.page,
-        perPage: pagination.details.perPage
+        perPage: pagination.details.perPage,
+        id: selector.id
       })
     }
 
@@ -165,7 +170,7 @@
   }
 
   const { dialog } = useDialog()
-  const onAction = (row: MemberLevelRewardDetailItem) => {
+  const onAction = (row: MemberLevelRewardDetailsItem) => {
     console.log(row)
   }
 </script>

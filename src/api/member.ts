@@ -287,7 +287,7 @@ export const getMemberLevelRewardDetails = async (params: Request.GetMemberLevel
   )
 }
 // 會員層級 - 派發清單 全部強制派發
-export const updateMemberRewardListDistributionAll = (params: Request.GetMemberTagList) =>
+export const updateMemberRewardListDistributionAll = (params: Request.MemberRewardListDistribution) =>
   put<Response.GetMemberTagList>(
     `/levels/review/${params.id}/pass`,
     {},
@@ -297,7 +297,7 @@ export const updateMemberRewardListDistributionAll = (params: Request.GetMemberT
   )
 
 // 會員層級 - 派發清單 強制派發
-export const updateMemberRewardListDistribution = (params: Request.GetMemberTagList) =>
+export const updateMemberRewardListDistribution = (params: Request.MemberRewardListDistribution) =>
   put<Response.GetMemberTagList>(
     `/levels/review/detail/${params.id}/pass`,
     {},
