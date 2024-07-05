@@ -80,7 +80,7 @@ export const updateIpWhiteListDetail = (params: Request.GetIpWhiteList) =>
   )
 
 export const deleteIpWhiteList = (params: Request.GetIpWhiteList) => {
-  deleteData<Response.GetIpWhiteList>(
+  return deleteData<Response.GetIpWhiteList>(
     `/white_ip/${params.id}`,
     {},
     {

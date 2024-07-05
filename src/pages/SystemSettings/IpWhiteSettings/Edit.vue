@@ -37,7 +37,6 @@
               <q-input v-model="form.remark" type="textarea" outlined stack-label :label="$t('table_header.remark')" />
             </div>
             <div class="col-12 q-pt-xl">
-              <!-- <p>{{ $t("common.ip_input") }}</p> -->
               <q-input v-model="form.ip_list" outlined stack-label :label="$t('common.ip_input')" />
             </div>
           </div>
@@ -61,18 +60,15 @@
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { useQueryStore } from "@/stores/queryStore"
 
   import { useSearch } from "@/hook/useSearch"
   import { getIpWhiteListDetail, updateIpWhiteListDetail } from "@/api/systemSettings"
 
   import type { IpWhiteListItem } from "@/api/response.type"
-  const store = useQueryStore()
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
 
-  const checkBox = ref(false)
   const form = reactive<IpWhiteListItem>({
     id: 0,
     group_name: "",
@@ -86,7 +82,7 @@
     router.back()
   }
 
-  const { search, spinShow, isSuccess, tableData } = useSearch(getIpWhiteListDetail)
+  const { search, isSuccess, tableData } = useSearch(getIpWhiteListDetail)
 
   onMounted(() => {
     const id = route.params.id as string
@@ -97,8 +93,6 @@
         if (!isSuccess.value) {
           goBack()
         }
-        // form.group_name = tableData.value[0].group_name
-        // form.enable_or_disable = tableData.value[0].enable_or_disable
         form.remark = tableData.value.remark
         form.ip_list = tableData.value.ip_address
       })
@@ -116,24 +110,12 @@
   const isLoading = ref(false)
   const onSubmit = async () => {
     isLoading.value = true
-    // $q.notify({
-    //   type: "positive",
-    //   message: t("message.edit_success"),
-    //   position: "top",
-    //   timeout: 300
-    // })
-
-    // setTimeout(() => {
-    //   router.push({ name: "IpWhiteList" })
-    //   isLoading.value = false
-    // }, 500)
     const id = route.params.id as string
     const sendData = {
       id: parseInt(id),
       remark: form.remark,
       ip: form.ip_list
     }
-    console.log(sendData)
     const res = await updateIpWhiteListDetail(sendData)
     if (res.code === 0) {
       $q.notify({
