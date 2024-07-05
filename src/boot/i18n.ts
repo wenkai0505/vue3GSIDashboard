@@ -38,7 +38,6 @@ export default boot(({ app }) => {
   function getAllTranslationsForLocale(locale: string) {
     return messages[locale] || {}
   }
-
   const i18n = createI18n({
     locale: languageStore.currentLanguage,
     legacy: false,
@@ -47,7 +46,8 @@ export default boot(({ app }) => {
     silentTranslationWarn: true,
     missingWarn: false,
     silentFallbackWarn: true,
-    globalInjection: true
+    globalInjection: true,
+    fallbackLocale: "en"
   })
 
   watch(
