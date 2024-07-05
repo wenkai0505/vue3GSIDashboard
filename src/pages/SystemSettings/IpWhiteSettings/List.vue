@@ -57,7 +57,7 @@
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
     <template #mainContent>
-      <div>{{ $t("table_header.delete_permission_content") }}</div>
+      <div>{{ $t("common.sure_to_delete_ip_address") }}</div>
     </template>
   </dialog-comp>
 </template>
@@ -163,6 +163,7 @@
   const {
     dialog: removeDialog,
     openDialog: openRemoveDialog,
+    closeDialog: closeRemoveDialog,
     loading: removeLoading,
     openLoading: openRemoveLoading,
     closeLoading: closeRemoveLoading
@@ -170,23 +171,24 @@
 
   async function handleRemove() {
     openRemoveLoading()
-    const res = await deleteIpWhiteList(dialogData.remove)
-    // if (res.code === 0) {
-    //   $q.notify({
-    //     type: "positive",
-    //     message: t("message.delete_success"),
-    //     position: "top",
-    //     timeout: 300
-    //   })
-    //   onSubmit(catchQueryForm)
-    //   closeRemoveLoading()
-    // } else {
-    //   $q.notify({
-    //     type: "negative",
-    //     message: res.msg,
-    //     position: "top",
-    //     timeout: 1000
-    //   })
-    // }
+    const { code, msg } = await deleteIpWhiteList(dialogData.remove)
+    if (code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+      closeRemoveLoading()
+      closeRemoveDialog()
+    } else {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
   }
 </script>
