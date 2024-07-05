@@ -19,6 +19,9 @@
         >
           <template #body="props">
             <q-tr>
+              <q-td key="id" :props="props">
+                {{ props.row.id }}
+              </q-td>
               <!--名稱-->
               <q-td key="name" :props="props">
                 {{ props.row.name }}
@@ -72,7 +75,7 @@
   <!-- 刪除彈窗 -->
   <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
     <template #mainContent>
-      <div>{{ $t("table_header.delete_account_content") }}</div>
+      <div>{{ $t("table_header.delete_permission_content") }}</div>
     </template>
   </dialog-comp>
   <!-- 彈窗 -->
@@ -177,6 +180,13 @@
   })
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "id",
+      label: "No.",
+      field: "id",
+      sortable: false,
+      align: "center"
+    },
     {
       name: "name",
       label: t("table_header.name"),
