@@ -319,23 +319,23 @@ export const getMemberBetReportDetail = async (params: Request.GetMemberBetRepor
     currency_id: params.currency,
     product_code: params.product_code,
     member_id: params.member_id,
-    start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    settled_start: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    settled_end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    start_date: format(Number(params.start), "yyyy-MM-dd HH:mm:ss"),
+    end_date: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
+    settled_start: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
+    settled_end: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
     code: params.betNumber,
     game_type: params.code,
     offset: params.offset,
     size: params.size
   }
   if (params.dateType === 1) {
-    payload.start_date = format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'")
-    payload.end_date = format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    payload.start_date = format(Number(params.start), "yyyy-MM-dd HH:mm:ss")
+    payload.end_date = format(Number(params.end), "yyyy-MM-dd HH:mm:ss")
     delete payload.settled_start
     delete payload.settled_end
   } else {
-    payload.settled_start = format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'")
-    payload.settled_end = format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'")
+    payload.settled_start = format(Number(params.start), "yyyy-MM-dd HH:mm:ss")
+    payload.settled_end = format(Number(params.end), "yyyy-MM-dd HH:mm:ss")
     delete payload.start_date
     delete payload.end_date
   }
@@ -391,8 +391,8 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
     game_type: params.code,
     product_id: params.game_type,
     date_type: BET_REPORT_DATE_TYPE.Enums.Bet,
-    start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    start_date: format(Number(params.start), "yyyy-MM-dd HH:mm:ss"),
+    end_date: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
     offset: params.offset,
     size: params.size
   }
@@ -419,8 +419,8 @@ export const getBetRecordListExport = async (params: Request.GetBetRecordList) =
     game_type: params.code,
     product_code: params.code,
     date_type: params.dateType,
-    start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    start_date: format(Number(params.start), "yyyy-MM-dd HH:mm:ss"),
+    end_date: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
     offset: params.offset,
     size: params.size
   }
