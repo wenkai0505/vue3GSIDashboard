@@ -14,7 +14,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="period" :props="props">
-                {{ genTimeFormat(props.row.period, "yyyy-MM-dd HH:mm") }}
+                {{ props.row.period }}
               </q-td>
               <q-td key="settled_at" :props="props">
                 {{ props.row.settled_at }}

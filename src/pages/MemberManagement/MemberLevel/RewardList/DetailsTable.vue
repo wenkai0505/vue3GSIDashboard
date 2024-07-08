@@ -44,10 +44,7 @@
 
         <!-- 功能 -->
         <q-td key="actions" :props="props">
-          <q-btn v-if="props.row.status" color="success" class="q-mr-md" @click="onMandatoryDistribution">
-            {{ $t("btn.force_send") }}
-          </q-btn>
-          <q-btn v-else color="success" outline class="q-mr-md">
+          <q-btn color="success" class="q-mr-md" @click="onMandatoryDistribution">
             {{ $t("btn.force_send") }}
           </q-btn>
         </q-td>

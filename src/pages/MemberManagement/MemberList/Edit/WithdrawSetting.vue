@@ -385,7 +385,8 @@
     }
   ])
 
-  onMounted(() => {
+  onMounted(async () => {
+    await store.getCurrencyList()
     Promise.all([onSubmit()])
   })
 

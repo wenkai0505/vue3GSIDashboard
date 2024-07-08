@@ -6,7 +6,6 @@
         <div class="row q-mb-md justify-start m-12-t">
           <q-btn outline color="main-color" @click="onDistributeAll">
             {{ $t("btn.distribute_all") }}
-            <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
         </div>
         <q-table
@@ -54,19 +53,11 @@
               </q-td>
               <!-- 狀態 -->
               <q-td key="status" :props="props">
-                {{ $t(REWARD_STATUS.I18nKeys[props.row.status] || "common.unknow") }}
+                {{ $t(REWARD_STATUS.I18nKeys[props.row.status as REWARD_STATUS.Enums] || "common.unknow") }}
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn
-                  v-if="props.row.status"
-                  color="success"
-                  class="q-mr-md"
-                  @click="onMandatoryDistribution(props.row)"
-                >
-                  {{ $t("btn.force_send") }}
-                </q-btn>
-                <q-btn v-else color="success" outline class="q-mr-md">
+                <q-btn color="success" class="q-mr-md" @click="onMandatoryDistribution(props.row)">
                   {{ $t("btn.force_send") }}
                 </q-btn>
               </q-td>

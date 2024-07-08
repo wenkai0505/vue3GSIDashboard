@@ -479,6 +479,11 @@
   import { useStepper } from "@/hook/useStepper"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import SubPage from "layouts/SubPage/Index.vue"
+  import { useCommissionStore } from "@/stores/commissionStore"
+  import { storeToRefs } from "pinia"
+  const commissionStore = useCommissionStore()
+  commissionStore.initCommissionItem()
+  const { commissionItem: formData } = storeToRefs(commissionStore)
 
   // 步驟標頭
   const stepLabelsI18nKey = [
@@ -513,22 +518,6 @@
     min: 0,
     minimumFractionDigits: "2"
   }
-  const form = reactive([
-    {
-      titles: [],
-      period_type: 1,
-      audit_rate: 0,
-      dispatch_type: 1,
-      days_of_week: 0,
-      distribution_threshold: [],
-      dispatch_amount_limit: [],
-      level_ids: [],
-      label_ids: [],
-      rebate_rate_config: [],
-      start_at: "",
-      end_at: ""
-    }
-  ])
   const { genWeeks, genMonths, genTimeFormat } = useCommon()
   const dropdownData = reactive({
     weeks: genWeeks(),
@@ -646,7 +635,6 @@
     })
     return gameColumns.sort((a, b) => (a.name as number) - (b.name as number))
   })
-
   onMounted(async () => {
     await getCurrency()
     initTable()
@@ -737,7 +725,7 @@
     }
     // 語系設定
     const result = siteStore.langList
-    formData.titles = result
+    formData.value.titles = result
     cycleSettings.week = dropdownData.weeks[0].value
     cycleSettings.month = dropdownData.months[0].value
     cycleSettings.season = dropdownData.months[0].value
@@ -752,12 +740,11 @@
     categoryPercent.value = 0
     selectedGameType.value = value
   }
-  const [formData] = form
   const handelMemberLevelTags = (value: never[]) => {
-    formData.level_ids = value
+    formData.value.level_ids = value
   }
   const handelMergeTags = (value: never[]) => {
-    formData.label_ids = value
+    formData.value.label_ids = value
   }
 
   function onCancel() {
@@ -765,26 +752,26 @@
   }
 
   const onSubmit = async () => {
-    formData.distribution_threshold = formatTableData.distributionThresholdList.map((item) => {
+    formData.value.distribution_threshold = formatTableData.distributionThresholdList.map((item) => {
       return {
         currency_id: item.currency_id,
         threshold: item.threshold
       }
     })
-    formData.dispatch_amount_limit = formatTableData.dispatchAmountLimitList.map((item) => {
+    formData.value.dispatch_amount_limit = formatTableData.dispatchAmountLimitList.map((item) => {
       return {
         currency_id: item.currency_id,
         amount: item.amount.toString()
       }
     })
-    const result = formData.titles.reduce((acc, current) => {
+    const result = formData.value.titles.reduce((acc, current) => {
       acc[current.label] = current.name
       return acc
     }, {})
-    formData.titles = result
+    formData.value.titles = result
     // 0~6, 0表示星期日
-    formData.days_of_week = cycleSettings.week - 1
-    formData.id = route.params.id as string
+    formData.value.days_of_week = cycleSettings.week - 1
+    formData.value.id = route.params.id as string
 
     const formatResult = formatTableData.rebateRateConfigList.map((res) => {
       return res.result.flatMap((rateItem) => {
@@ -794,12 +781,12 @@
         })
       })
     })
-    formData.rebate_rate_config = formatResult.flat()
+    formData.value.rebate_rate_config = formatResult.flat()
     if (dateTimeSelector.from !== undefined && dateTimeSelector.to !== undefined) {
-      formData.start_at = genTimeFormat(dateTimeSelector.from as any, "yyyy-MM-dd HH:mm:ss") || ""
-      formData.end_at = genTimeFormat(dateTimeSelector.to as any, "yyyy-MM-dd HH:mm:ss") || ""
+      formData.value.start_at = genTimeFormat(dateTimeSelector.from as any, "yyyy-MM-dd HH:mm:ss") || ""
+      formData.value.end_at = genTimeFormat(dateTimeSelector.to as any, "yyyy-MM-dd HH:mm:ss") || ""
     }
-    await post(formData)
+    await post(formData.value)
   }
   function errorMsg(msg: string) {
     $q.notify({
