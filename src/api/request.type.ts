@@ -1190,11 +1190,19 @@ export type GetCommissionSettingList = BaseRequest & {
   id?: number
   groupName?: string
   rewardType?: number
+  period_type?: number
+  audit_rate?: number
   dispatch_type?: number
+  days_of_week?: number
   enable?: boolean
-  lang?: string
-  start?: number
-  end?: number
+  titles: string[]
+  distribution_threshold: string[]
+  dispatch_amount_limit: string[]
+  level_ids: string[]
+  label_ids: string[]
+  rebate_rate_config: string[]
+  start_at?: string
+  end_at?: string
 }
 
 export type TypeNewBannerForm = {

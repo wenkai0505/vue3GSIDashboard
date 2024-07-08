@@ -1516,28 +1516,28 @@ export const routes: RouteRecordRaw[] = [
               }
             ]
           },
-          {
-            path: "/Report/DepositReport",
-            name: "DepositReport",
-            component: () => import("pages/Reports/DepositReport.vue"),
-            meta: {
-              breadcrumb: [{ name: "存款紀錄查詢", i18nKey: "menu.deposit_record_inquiry", link: "/" }],
-              icon: "monetization_on",
-              menuShow: ["agent", "anibetAgent", "amusevip"],
-              permission: [PERMISSION.Enums.A_F_DEPOSIT_RECORD_INQUIRY]
-            }
-          },
-          {
-            path: "/Report/WithdrawalReport",
-            name: "WithdrawalReport",
-            component: () => import("pages/Reports/WithdrawalReport.vue"),
-            meta: {
-              breadcrumb: [{ name: "出款紀錄查詢", i18nKey: "menu.withdrawal_record_inquiry", link: "/" }],
-              icon: "credit_card",
-              menuShow: ["agent", "anibetAgent", "amusevip"],
-              permission: [PERMISSION.Enums.A_F_WITHDRAWAL_RECORD_INQUIRY]
-            }
-          },
+          // {
+          //   path: "/Report/DepositReport",
+          //   name: "DepositReport",
+          //   component: () => import("pages/Reports/DepositReport.vue"),
+          //   meta: {
+          //     breadcrumb: [{ name: "存款紀錄查詢", i18nKey: "menu.deposit_record_inquiry", link: "/" }],
+          //     icon: "monetization_on",
+          //     menuShow: ["agent", "anibetAgent", "amusevip"],
+          //     permission: [PERMISSION.Enums.A_F_DEPOSIT_RECORD_INQUIRY]
+          //   }
+          // },
+          // {
+          //   path: "/Report/WithdrawalReport",
+          //   name: "WithdrawalReport",
+          //   component: () => import("pages/Reports/WithdrawalReport.vue"),
+          //   meta: {
+          //     breadcrumb: [{ name: "出款紀錄查詢", i18nKey: "menu.withdrawal_record_inquiry", link: "/" }],
+          //     icon: "credit_card",
+          //     menuShow: ["agent", "anibetAgent", "amusevip"],
+          //     permission: [PERMISSION.Enums.A_F_WITHDRAWAL_RECORD_INQUIRY]
+          //   }
+          // },
           {
             path: "/Report/AccountFlowReport",
             component: () => import("pages/Reports/AccountFlowReport.vue"),

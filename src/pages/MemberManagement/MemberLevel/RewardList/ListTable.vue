@@ -38,7 +38,7 @@
         <!-- 明細 -->
         <q-td key="actions" :props="props">
           <q-btn flat fab-mini icon="info" color="blue-6" @click="onAction(props.row)">
-            <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.modify_detail") }}</q-tooltip>
+            <q-tooltip anchor="top middle" self="bottom middle">{{ $t("common.detail") }}</q-tooltip>
           </q-btn>
         </q-td>
       </q-tr>
