@@ -274,7 +274,11 @@ export default {
     "please_enter_branch": "請輸入分支",
     "please_enter_card_no": "請輸入卡號",
     "please_enter_account_name": "請輸入帳戶名稱",
-    "please_enter_currency": "請輸入貨幣"
+    "please_enter_currency": "請輸入貨幣",
+    "png_files": "PNG檔案",
+    "wide_version": "寬版",
+    "square": "方形",
+    "browser_icon": "瀏覽器icon"
   },
   "pagination": {
     "page": "頁",
@@ -381,7 +385,9 @@ export default {
     "home_page_popular_slots_sorting": "首頁熱門SLOTS排序",
     "gift_details": "禮金明細",
     "login_page": "登入頁面",
-    "dashBoard": "主控台"
+    "dashBoard": "主控台",
+    "website_image_settings": "網站圖片設定",
+    "logo_settings": "Logo設定"
   },
   "btn": {
     "query": "篩選",

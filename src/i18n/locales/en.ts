@@ -274,7 +274,11 @@ export default {
     "please_enter_branch": "Please Enter Branch",
     "please_enter_card_no": "Please Enter Card Number",
     "please_enter_account_name": "Please Enter Account Name",
-    "please_enter_currency": "Please Enter Currency"
+    "please_enter_currency": "Please Enter Currency",
+    "png_files": "PNG files",
+    "wide_version": "Wide Version",
+    "square": "Square",
+    "browser_icon": "Browser Icon"
   },
   "pagination": {
     "page": "Page",
@@ -381,7 +385,9 @@ export default {
     "home_page_popular_slots_sorting": "Home Page Popular SLOTS Sorting",
     "gift_details": "Gift Details",
     "login_page": "Login Page",
-    "dashBoard": "DashBoard"
+    "dashBoard": "DashBoard",
+    "website_image_settings": "Website Image Settings",
+    "logo_settings": "Logo Settings"
   },
   "btn": {
     "query": "params",
