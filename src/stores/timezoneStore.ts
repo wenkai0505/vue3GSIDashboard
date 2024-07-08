@@ -22,6 +22,9 @@ export const useTimeZoneStore = defineStore("timezoneStore", {
     },
     isClientTimezone(): boolean {
       return this.timeZone === REPORT_TIMEZONE_TYPE.Enums.Client
+    },
+    offsetHours(): number {
+      return this.utcOffset
     }
   },
   persist: {

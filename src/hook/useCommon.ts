@@ -1,4 +1,5 @@
-import { format, addMinutes, subMinutes } from "date-fns"
+import { format, addMinutes, subMinutes, addHours } from "date-fns"
+import { useTimeZoneStore } from "@/stores/timezoneStore"
 
 export function useCommon() {
   function arrMove(arr: any, oldIndex: number, newIndex: number) {
@@ -114,11 +115,21 @@ export function useCommon() {
    * 時間轉換成格式
    * @params date: 欲轉換的時間戳或時間
    * @params syntax: 轉換的格式
+   * @params useTimezoneOffset: 是否依照 timezoneStore 裡的 utcOffset 做時差的計算
    */
-  function genTimeFormat(date: number | Date, syntax = "yyyy-MM-dd HH:mm:ss"): string | undefined {
+  function genTimeFormat(
+    date: number | Date,
+    syntax = "yyyy-MM-dd HH:mm:ss",
+    useTimezoneOffset: boolean = true
+  ): string | undefined {
+    const timezoneStore = useTimeZoneStore()
     let returnValue: string | undefined = undefined
     try {
-      returnValue = format(date, syntax)
+      if (useTimezoneOffset && timezoneStore.isClientTimezone) {
+        returnValue = format(addHours(format(date, syntax), timezoneStore.offsetHours), syntax)
+      } else {
+        returnValue = format(date, syntax)
+      }
     } catch (e: any) {
       console.warn(`genTimeFormat error, date: ${date}, message: ${e.message}`)
     }
