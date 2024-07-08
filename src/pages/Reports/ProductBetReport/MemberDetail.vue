@@ -15,8 +15,8 @@
         >
           <template #body="props">
             <q-tr v-if="formatTableData.list.length">
-              <q-td key="id" :props="props">
-                {{ props.row.id }}
+              <q-td key="code" :props="props">
+                {{ props.row.code }}
               </q-td>
               <q-td key="created_at" :props="props">
                 {{ props.row.created_at ? genTimeFormat(props.row.created_at) : "-" }}
@@ -119,9 +119,9 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "id",
+      name: "code",
       label: t("table_header.bet_number"),
-      field: "id",
+      field: "code",
       sortable: true,
       align: "center",
       useSubTotalColumn: false
