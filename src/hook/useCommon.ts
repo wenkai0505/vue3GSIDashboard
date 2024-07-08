@@ -125,8 +125,15 @@ export function useCommon() {
     const timezoneStore = useTimeZoneStore()
     let returnValue: string | undefined = undefined
     try {
-      if (useTimezoneOffset && timezoneStore.isClientTimezone) {
-        returnValue = format(addHours(format(date, syntax), timezoneStore.offsetHours), syntax)
+      if (useTimezoneOffset) {
+        if (timezoneStore.isClientTimezone) {
+          returnValue = format(
+            addHours(addMinutes(format(date, syntax), new Date().getTimezoneOffset()), timezoneStore.offsetHours),
+            syntax
+          )
+        } else {
+          returnValue = format(addMinutes(format(date, syntax), new Date().getTimezoneOffset()), syntax)
+        }
       } else {
         returnValue = format(date, syntax)
       }
