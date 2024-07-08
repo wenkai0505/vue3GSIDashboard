@@ -274,7 +274,11 @@ export default {
     "please_enter_branch": "请输入分支",
     "please_enter_card_no": "请输入卡号",
     "please_enter_account_name": "请输入账户名",
-    "please_enter_currency": "请输入货币"
+    "please_enter_currency": "请输入货币",
+    "png_files": "PNG档案",
+    "wide_version": "宽版",
+    "square": "方形",
+    "browser_icon": "浏览器icon"
   },
   "pagination": {
     "page": "页",
@@ -381,7 +385,9 @@ export default {
     "home_page_popular_slots_sorting": "首页热门SLOTS排序",
     "gift_details": "礼金明细",
     "login_page": "登入页面",
-    "dashBoard": "主控台"
+    "dashBoard": "主控台",
+    "website_image_settings": "网站图片设定",
+    "logo_settings": "Logo设定"
   },
   "btn": {
     "query": "筛选",

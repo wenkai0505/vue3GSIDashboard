@@ -54,3 +54,30 @@ export const updateBannerSettingSort = async (params: { ids: number[]; sorts: nu
     name: "updateBannerSettingSort"
   })
 }
+
+interface ImageItem {
+  id: number
+  agent_id: number
+  logo_type: number
+  path: string
+  created_at: string
+  updated_at: string
+}
+
+interface LogoSettingResponse {
+  data: ImageItem[]
+}
+export const getWebsiteLogo = async () => {
+  return get<LogoSettingResponse>(
+    `/logo/list`,
+    {},
+    {
+      name: "getWebsiteLogo"
+    }
+  )
+}
+export const updateWebsiteLogo = async (params: { logo_type: number; img: string }) => {
+  return post("/logo", params, {
+    name: "updateWebsiteLogo"
+  })
+}

@@ -12,7 +12,7 @@
     ref="previewImage"
     class="preview-image"
     :class="`${className} ${isDragIn ? 'drag-in' : ''} ${disabled ? 'disabled' : ''}`"
-    :style="{ 'aspect-ratio': aspectRatio }"
+    :style="{ 'aspect-ratio': aspectRatio, 'max-width': maxWidth }"
     @click="selectFile"
   >
     <img v-if="imgUrl" :src="imgUrl" alt="" />
@@ -80,9 +80,15 @@
     detail: {
       type: Object,
       default: () => ({ tipOneSize: "", tipTwoSize: "" })
+    },
+    maxWidth: {
+      type: String,
+      required: false,
+      default: ""
     }
   })
-  const { parentImage, defaultImage, imageToBase64, aspectRatio, className, maxFileSize, disabled } = toRefs(props)
+  const { parentImage, defaultImage, imageToBase64, aspectRatio, className, maxFileSize, disabled, maxWidth } =
+    toRefs(props)
   const defaultImageUrl = computed(() => (defaultImage.value ? defaultImage.value : addQrcodeDefault()))
   const previewImage = ref()
   const isDragIn = ref(false)

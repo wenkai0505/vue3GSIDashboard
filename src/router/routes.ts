@@ -1027,6 +1027,38 @@ export const routes: RouteRecordRaw[] = [
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_HOME_DYNAMIC_PANEL_SETTINGS]
             }
+          },
+          {
+            path: "/WebsiteSettings/WebsiteImageSettings",
+            name: "WebsiteImageSettings",
+            component: () => import("pages/WebsiteSettings/WebsiteImageSettings/Index.vue"),
+            redirect: "/WebsiteSettings/WebsiteImageSettings/WebsiteLogo",
+            meta: {
+              breadcrumb: [
+                {
+                  name: "網站圖片設定",
+                  i18nKey: "menu.website_image_settings",
+                  link: "/WebsiteSettings/WebsiteImageSettings/WebsiteLogo"
+                }
+              ],
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_BANNER_SETTINGS]
+            },
+            children: [
+              {
+                path: "WebsiteLogo",
+                name: "WebsiteLogo",
+                component: () => import("pages/WebsiteSettings/WebsiteImageSettings/WebsiteLogo.vue"),
+                meta: {}
+              }
+              /*
+              {
+                path: "GameLobby/:gameType?/:supplierType?",
+                name: "GameLobby",
+                component: () => import("pages/WebsiteSettings/BannerSettings/GameLobby.vue"),
+                meta: {}
+              }*/
+            ]
           }
         ]
       },

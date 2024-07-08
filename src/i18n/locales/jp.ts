@@ -274,7 +274,11 @@ export default {
     "please_enter_branch": "支店を入力してください",
     "please_enter_card_no": "カード番号を入力してください",
     "please_enter_account_name": "アカウント名を入力してください",
-    "please_enter_currency": "通貨を入力してください"
+    "please_enter_currency": "通貨を入力してください",
+    "png_files": "PNGファイル",
+    "wide_version": "ワイド版",
+    "square": "四角",
+    "browser_icon": "ブラウザアイコン"
   },
   "pagination": {
     "page": "ページ",
@@ -381,7 +385,9 @@ export default {
     "home_page_popular_slots_sorting": "ホームページ人気スロットの並べ替え",
     "gift_details": "ボーナス明細",
     "login_page": "ログインページ",
-    "dashBoard": "ダッシュボード"
+    "dashBoard": "ダッシュボード",
+    "website_image_settings": "Webサイトの画像設定",
+    "logo_settings": "ロゴの設定"
   },
   "btn": {
     "query": "フィルター",
