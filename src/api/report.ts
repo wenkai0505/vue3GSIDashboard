@@ -14,8 +14,8 @@ export const getCashReportList = async (params: Request.GetCashReportList) => {
     master_id: params.adminAgentAccount,
     currency_id: params.currency,
     agent_id: params.agentAccount,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     offset: params.offset,
     size: params.size
   }
@@ -31,8 +31,8 @@ export const getCashReportExport = async (params: Request.GetCashReportList) => 
   const payload = {
     agent_id: params.agentAccount,
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     offset: params.offset,
     size: params.size
   }
@@ -181,8 +181,8 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
     game_type: params.game_type,
     product_code: params.code !== undefined ? params.code : undefined,
     agent_id: params.agentAccount,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size
   }
@@ -219,8 +219,8 @@ export const getProductBetReportExport = async (params: Request.GetProductBetRep
   const payload = {
     agent_id: params.agentAccount,
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size
   }
@@ -262,8 +262,8 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
     game_type: params.code,
     product_code: params.game_type,
     date_type: params.dateType,
-    start_date: format(Number(params.start), "yyyy-MM-dd HH:mm:ss"),
-    end_date: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size
   }
@@ -285,8 +285,8 @@ export const getBetReportDetail = async (params: Request.GetBetReportList) => {
   const payload = {
     currency_id: params.currency,
     product_code: params.product_code,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size
   }
@@ -301,8 +301,8 @@ export const getBetReportProductDetail = async (params: Request.GetBetReportList
 
   const payload = {
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size
   }
@@ -319,23 +319,23 @@ export const getMemberBetReportDetail = async (params: Request.GetMemberBetRepor
     currency_id: params.currency,
     product_code: params.product_code,
     member_id: params.member_id,
-    start_date: format(Number(params.start), "yyyy-MM-dd HH:mm:ss"),
-    end_date: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
-    settled_start: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
-    settled_end: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
+    settled_start: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
+    settled_end: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
     code: params.betNumber,
     game_type: params.code,
     offset: params.offset,
     size: params.size
   }
   if (params.dateType === 1) {
-    payload.start_date = format(Number(params.start), "yyyy-MM-dd HH:mm:ss")
-    payload.end_date = format(Number(params.end), "yyyy-MM-dd HH:mm:ss")
+    payload.start_date = genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false)
+    payload.end_date = genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false)
     delete payload.settled_start
     delete payload.settled_end
   } else {
-    payload.settled_start = format(Number(params.start), "yyyy-MM-dd HH:mm:ss")
-    payload.settled_end = format(Number(params.end), "yyyy-MM-dd HH:mm:ss")
+    payload.settled_start = genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false)
+    payload.settled_end = genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false)
     delete payload.start_date
     delete payload.end_date
   }
@@ -391,8 +391,8 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
     game_type: params.code,
     product_id: params.game_type,
     date_type: BET_REPORT_DATE_TYPE.Enums.Bet,
-    start_date: format(Number(params.start), "yyyy-MM-dd HH:mm:ss"),
-    end_date: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size
   }
@@ -419,8 +419,8 @@ export const getBetRecordListExport = async (params: Request.GetBetRecordList) =
     game_type: params.code,
     product_code: params.code,
     date_type: params.dateType,
-    start_date: format(Number(params.start), "yyyy-MM-dd HH:mm:ss"),
-    end_date: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size
   }
@@ -583,8 +583,8 @@ export const getAccountFlowList = async (params: Request.GetAccountFlowList) => 
     member_account: params.memberAccount,
     currency_id: params.currency,
     wallet_trans_type_id: params.accountFlowType,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size
   }
@@ -658,8 +658,8 @@ export const getMemberBetReportList = async (params: Request.GetMemberBetReportL
   const payload = {
     member_account: params.memberAccount,
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size
   }
@@ -674,8 +674,8 @@ export const getMemberBetReportExport = async (params: Request.GetMemberBetRepor
   const payload = {
     member_account: params.memberAccount,
     currency_id: params.currency,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss")
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false)
   }
   const response = await get<any>("/bet/report/member/list/export", payload, {
     name: "getMemberBetReportExport",
