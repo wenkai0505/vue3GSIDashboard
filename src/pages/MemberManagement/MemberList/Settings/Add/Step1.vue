@@ -233,6 +233,7 @@
   import { format } from "date-fns"
   import type { GetMemberDetail } from "@/api/request.type"
   import { useImage } from "@/hook/useImage"
+  import { countryPhoneCodes } from "@/utils/constants/countryPhoneCode"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import VueEasyLightbox from "vue-easy-lightbox"
 
@@ -253,7 +254,7 @@
   let dropdownData = reactive({
     memberLevelList: [] as IDropdownItem<number>[]
   })
-  const countryCode = ref(["+886", "+86"])
+  const countryCode = ref(countryPhoneCodes)
 
   let form = reactive<GetMemberDetail>({
     account: "",

@@ -394,7 +394,7 @@
 
   import { useSearch } from "@/hook/useSearch"
   import { getMemberDetail, updateMemberInfo, getMemberQuotaMemberSearch } from "@/api/member"
-  import { GENDER } from "@/utils/constants"
+  import { GENDER, COUNTRY_PHONE_CODE } from "@/utils/constants"
   import { QTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
 
@@ -452,7 +452,7 @@
       last_ip: "",
       last_deposit_time: "",
       last_withdrawal_time: "",
-      country: "+886",
+      country: COUNTRY_PHONE_CODE.Enums.JAPAN,
       referral_code: "",
       real_name: "",
       nick_name: "",
@@ -632,7 +632,7 @@
       value: 1
     }
   ])
-  const countryCode = ref(["+886", "+86"])
+  const countryCode = ref(COUNTRY_PHONE_CODE.countryPhoneCodes)
 
   const balanceTableColumn = ref<QTableProps["columns"]>([])
 
