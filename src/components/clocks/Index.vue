@@ -1,17 +1,28 @@
 <template>
-  <span class="text-grey timer">{{ formattedDateTime }}</span>
+  <span class="text-grey timer"> {{ formattedDateTime }} {{ utcAppendString }} </span>
 </template>
 
 <script lang="ts" setup>
-  import { ref, onMounted, onUnmounted } from "vue"
+  import { ref, onMounted, onUnmounted, computed } from "vue"
+  import { useTimeZoneStore } from "@/stores/timezoneStore"
   import { useCommon } from "@/hook/useCommon"
 
   const { genTimeFormat } = useCommon()
 
+  const timezoneStore = useTimeZoneStore()
   const formattedDateTime = ref("")
 
+  const utcAppendString = computed(() => {
+    if (timezoneStore.isClientTimezone) {
+      return (
+        `(GMT` + (timezoneStore.offsetHours >= 0 ? `+${timezoneStore.offsetHours}` : timezoneStore.offsetHours) + `)`
+      )
+    }
+    return `(GMT+0)`
+  })
+
   function updateDateTime() {
-    formattedDateTime.value = genTimeFormat(new Date(), "yyyy-MM-dd HH:mm:ss (z)")!
+    formattedDateTime.value = genTimeFormat(new Date(), "yyyy-MM-dd HH:mm:ss")!
   }
 
   let timer: NodeJS.Timer | null

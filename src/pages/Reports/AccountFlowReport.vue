@@ -231,7 +231,7 @@
         router.push({
           name: "BetRecord",
           query: {
-            orderNumber: row.wager_code
+            betNumber: row.wager_code
           }
         })
         break

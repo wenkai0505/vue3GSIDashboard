@@ -48,7 +48,7 @@
                 {{ moneyFormat(props.row.profit) }}
               </q-td>
               <q-td key="profit_rate" :props="props">
-                {{ moneyFormat((parseInt(props.row.profit) / parseInt(props.row.valid_bet_amount)) * 100 * -1, 2) }}%
+                {{ moneyFormat((parseInt(props.row.profit) / parseInt(props.row.valid_bet_amount)) * 100, 2) }}%
               </q-td>
               <q-td key="event_amount" :props="props">
                 {{ props.row.event_amount || "-" }}

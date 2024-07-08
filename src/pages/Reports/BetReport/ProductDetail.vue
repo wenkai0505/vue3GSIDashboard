@@ -42,7 +42,7 @@
                 {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
               <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit * -1, 2) }}
+                {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
               <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
               <q-td key="bonus" :props="props">

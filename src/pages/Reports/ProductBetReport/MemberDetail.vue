@@ -254,7 +254,7 @@
               ...item,
               winlose: parseInt(item.prize_amount) - parseInt(item.bet_amount),
               winloseRate:
-                ((parseInt(item.prize_amount) - parseInt(item.bet_amount)) / parseInt(item.valid_bet_amount)) * 100 * -1
+                ((parseInt(item.prize_amount) - parseInt(item.bet_amount)) / parseInt(item.valid_bet_amount)) * 100
             }))
         : []
   }
