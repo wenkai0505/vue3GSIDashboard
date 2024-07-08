@@ -55,7 +55,7 @@
               <q-td key="profit" :props="props">
                 {{ moneyFormat(props.row.winlose) }}
               </q-td>
-              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.winloseRate, 2) }}% </q-td>
+              <q-td key="bonus" :props="props"> {{ moneyFormat(props.row.bonus, 2) }}</q-td>
             </q-tr>
 
             <!-- 查無資料 -->
@@ -218,15 +218,14 @@
       totalColumn: "profit"
     },
     {
-      name: "profit_rate",
-      label: t("table_header.winrate_count"),
-      field: "profit_rate",
+      name: "bonus",
+      label: t("table_header.event_amount"),
+      field: "bonus",
       sortable: true,
       align: "right",
       useSubTotalColumn: true,
-      subTotalColumn: "profit_rate",
-      totalColumn: "profit_rate",
-      appendStringI18nKey: "%"
+      subTotalColumn: "bonus",
+      totalColumn: "bonus"
     }
   ])
 
