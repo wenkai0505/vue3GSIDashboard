@@ -11,7 +11,7 @@
               expand-separator
               expand-icon-class="text-white"
               class="main-color q-mt-md"
-              v-model="isExpanded"
+              :default-opened="true"
             >
               <template #header>
                 <div class="top_header">
@@ -62,7 +62,7 @@
               expand-separator
               expand-icon-class="text-white"
               class="main-color q-mt-md"
-              v-model="isExpanded"
+              :default-opened="true"
             >
               <template #header>
                 <div class="top_header">
@@ -112,7 +112,7 @@
               expand-separator
               expand-icon-class="text-white"
               class="main-color q-mt-md"
-              v-model="isExpanded"
+              :default-opened="true"
             >
               <template #header>
                 <div class="top_header">
@@ -254,7 +254,6 @@
 
   const { t } = useI18n()
 
-  const isExpanded = ref(true)
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
   interface ImageItem {
