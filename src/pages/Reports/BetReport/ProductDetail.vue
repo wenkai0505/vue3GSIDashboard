@@ -152,28 +152,40 @@
       label: t("table_header.bet_amount"),
       field: "bet_amount",
       sortable: true,
-      align: "right"
+      align: "right",
+      useSubTotalColumn: true,
+      subTotalColumn: "bet_amount",
+      totalColumn: "bet_amount"
     },
     {
       name: "valid_bet_amount",
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
       sortable: true,
-      align: "right"
+      align: "right",
+      useSubTotalColumn: true,
+      subTotalColumn: "valid_bet_amount",
+      totalColumn: "valid_bet_amount"
     },
     {
       name: "profit",
       label: t("table_header.winlose_amount"),
       field: "profit",
       sortable: true,
-      align: "right"
+      align: "right",
+      useSubTotalColumn: true,
+      subTotalColumn: "profit",
+      totalColumn: "profit"
     },
     {
       name: "profit_rate",
       label: t("table_header.winrate_count"),
       field: "profit_rate",
       sortable: true,
-      align: "right"
+      align: "right",
+      useSubTotalColumn: true,
+      subTotalColumn: "profit_rate",
+      totalColumn: "profit_rate"
     },
     {
       name: "bonus",
@@ -181,7 +193,7 @@
       field: "bonus",
       sortable: true,
       align: "right",
-      useSubTotalColumn: false,
+      useSubTotalColumn: true,
       subTotalColumn: "bonus",
       totalColumn: "bonus"
     }

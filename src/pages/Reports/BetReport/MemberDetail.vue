@@ -164,7 +164,7 @@
       field: "profit",
       sortable: true,
       align: "right",
-      useSubTotalColumn: false,
+      useSubTotalColumn: true,
       subTotalColumn: "profit",
       totalColumn: "profit"
     },
@@ -174,7 +174,9 @@
       field: "profit_rate",
       sortable: true,
       align: "right",
-      useSubTotalColumn: false
+      useSubTotalColumn: true,
+      subTotalColumn: "profit_rate",
+      totalColumn: "profit_rate"
     },
     {
       name: "bonus",
@@ -182,7 +184,7 @@
       field: "bonus",
       sortable: true,
       align: "right",
-      useSubTotalColumn: false,
+      useSubTotalColumn: true,
       subTotalColumn: "bonus",
       totalColumn: "bonus"
     }
