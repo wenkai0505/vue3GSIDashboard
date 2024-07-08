@@ -579,16 +579,6 @@
       value: 2
     }
   ])
-  const countryCode = ref([
-    {
-      label: "+886",
-      value: 0
-    },
-    {
-      label: "+86",
-      value: 1
-    }
-  ])
 
   const bankCardTags = computed(() => [
     { label: t("bank_card.farmers"), value: 0 },
