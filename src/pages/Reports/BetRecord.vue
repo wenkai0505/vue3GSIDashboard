@@ -47,9 +47,6 @@
               <q-td key="profit" :props="props">
                 {{ moneyFormat(props.row.profit) }}
               </q-td>
-              <q-td key="profit_rate" :props="props">
-                {{ moneyFormat((parseInt(props.row.profit) / parseInt(props.row.valid_bet_amount)) * 100, 2) }}%
-              </q-td>
               <q-td key="event_amount" :props="props">
                 {{ props.row.event_amount || "-" }}
               </q-td>
@@ -205,13 +202,6 @@
       useSubTotalColumn: true,
       totalColumn: "profit",
       subTotalColumn: "profit"
-    },
-    {
-      name: "profit_rate",
-      label: t("table_header.winrate_count"),
-      field: "profit_rate",
-      sortable: true,
-      align: "center"
     },
     {
       name: "event_amount",
