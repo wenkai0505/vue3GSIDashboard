@@ -2007,4 +2007,7 @@ export type WithdrawSettingItem = {
   currency_id: number
   account_name: string
   bank_card_id: number
+  wallet_address: string
+  currency_brand: string
+  chain: string
 }

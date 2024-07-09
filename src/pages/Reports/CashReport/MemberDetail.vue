@@ -19,7 +19,13 @@
         >
           <template #body="props">
             <q-tr v-if="tableData.length">
-              <q-td key="trans_code" :props="props" class="text-blue cursor-pointer">
+              <q-td
+                key="trans_code"
+                :props="props"
+                class="cursor-pointer"
+                :class="{ 'text-blue': transCodeTypes.includes(props.row.action_type) }"
+                @click="onAction(props.row)"
+              >
                 {{ props.row.trans_code }}
               </q-td>
               <q-td key="created_at" :props="props">
@@ -94,7 +100,14 @@
   import { useCommon } from "@/hook/useCommon"
   import SubPage from "layouts/SubPage/Index.vue"
   import { useQueryStore } from "@/stores/queryStore"
-  import { FUND_METHOD_TYPE, TRADING_ACTION_TYPE } from "@/utils/constants"
+  import { FUND_METHOD_TYPE, TRADING_ACTION_TYPE, ACCOUNT_FLOW_TYPE, QUOTA_TYPE } from "@/utils/constants"
+
+  const transCodeTypes = [
+    ACCOUNT_FLOW_TYPE.Enums.DEPOSIT,
+    ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL,
+    ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_DEPOSIT,
+    ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_WITHDRAWAL
+  ]
 
   const store = useQueryStore()
   const { t } = useI18n()
@@ -229,6 +242,49 @@
   const currencyName = (id: number) => {
     const currencyFormat: CurrencyFormat | undefined = store.currencyList.find((currency) => currency.value === id)
     return currencyFormat ? currencyFormat.label : ""
+  }
+
+  const onAction = (row: GetCashReportDetail) => {
+    // 目前只有帳變類型1-4需要跳轉
+    if (!transCodeTypes.includes(row.action_type)) return
+    if (row.action_type === ACCOUNT_FLOW_TYPE.Enums.DEPOSIT) {
+      router.push({
+        name: "DepositAndwithdrawalManagementDepositList",
+        query: {
+          depositNumber: row.trans_code
+        }
+      })
+      return
+    }
+    if (row.action_type === ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL) {
+      router.push({
+        name: "DepositAndwithdrawalManagementList",
+        query: {
+          withdrawalNumber: row.trans_code
+        }
+      })
+      return
+    }
+    if (row.action_type === ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_DEPOSIT) {
+      router.push({
+        name: "MemberQuota",
+        query: {
+          orderNumber: row.trans_code,
+          quotaType: QUOTA_TYPE.Enums.ManualDeposit
+        }
+      })
+      return
+    }
+    if (row.action_type === ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_WITHDRAWAL) {
+      router.push({
+        name: "MemberQuota",
+        query: {
+          orderNumber: row.trans_code,
+          quotaType: QUOTA_TYPE.Enums.ManualWithdraw
+        }
+      })
+      return
+    }
   }
 
   onMounted(async () => {

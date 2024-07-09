@@ -534,7 +534,10 @@ export const updateWithdrawSetting = async (params: Request.GetBankSettingItemLi
     branch: params.branch,
     account_number: params.card_no,
     currency_id: params.currency,
-    account_name: params.account_name
+    account_name: params.account_name,
+    wallet_address: params.wallet_address,
+    currency_brand: params.currency_brand,
+    chain: params.chain
   }
   return await put<Response.WithdrawSettingItem>(
     `withdraw/member/${params.id}/bank_card/${params.bank_card_id}`,
@@ -552,7 +555,10 @@ export const addWithdrawSetting = async (params: Request.GetBankSettingItemList)
     branch: params.branch,
     account_number: params.card_no,
     currency_id: params.currency,
-    account_name: params.account_name
+    account_name: params.account_name,
+    wallet_address: params.wallet_address,
+    currency_brand: params.currency_brand,
+    chain: params.chain
   }
   return await post<Response.WithdrawSettingItem>(`withdraw/member/${params.id}/bank_card`, payload, {
     name: "addWithdrawSettingList"

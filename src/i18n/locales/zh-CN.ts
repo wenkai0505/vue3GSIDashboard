@@ -278,7 +278,10 @@ export default {
     "png_files": "PNG档案",
     "wide_version": "宽版",
     "square": "方形",
-    "browser_icon": "浏览器icon"
+    "browser_icon": "浏览器icon",
+    "please_enter_wallet_address": "请输入钱包位址",
+    "please_enter_currency_brand": "请输入币别",
+    "please_enter_chain": "请输入链"
   },
   "pagination": {
     "page": "页",
