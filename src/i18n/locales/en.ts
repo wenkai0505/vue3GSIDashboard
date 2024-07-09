@@ -278,7 +278,10 @@ export default {
     "png_files": "PNG files",
     "wide_version": "Wide Version",
     "square": "Square",
-    "browser_icon": "Browser Icon"
+    "browser_icon": "Browser Icon",
+    "please_enter_wallet_address": "Please Enter Wallet Address",
+    "please_enter_currency_brand": "Please Enter Currency Brand",
+    "please_enter_chain": "Please Enter Chain"
   },
   "pagination": {
     "page": "Page",

@@ -103,6 +103,7 @@
         form.value.member_levels = tableData.value.member_level.map((e: Response.PromotionMemberLevel) => e.level_id)
         if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
           form.value.reward = tableData.value.reward.map((e: Response.PromotionRewardItem) => {
+            form.value.rewardType = e.type
             return {
               currency: CURRENCY_TYPE.Enums[e.currency_id],
               condition: parseFloat(e.condition),
@@ -135,7 +136,7 @@
   const isLoading = ref(false)
   async function onSubmit() {
     isLoading.value = true
-
+    console.log(form.value, "form.value")
     const { code, msg } = await updatePromotionItem(form.value)
     if (code !== 0) {
       $q.notify({

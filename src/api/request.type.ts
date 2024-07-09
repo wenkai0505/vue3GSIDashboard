@@ -275,9 +275,8 @@ export type GetCashReportDetail = BaseRequest & {
   date: string
   offset: number
   size: number
-  total_deposit: string
-  total_withdrawal_amount: string
-  total_entry_exit: string
+  action_type: number
+  trans_code: string
 }
 
 export type GetDepositReportList = BaseRequest & {
@@ -894,6 +893,9 @@ export type GetBankSettingItemList = BaseRequest & {
   currency: number
   account_name: string
   bank_card_id: number
+  wallet_address: string
+  currency_brand: string
+  chain: string
 }
 
 export type GetBankSettingItem = BaseRequest & {
