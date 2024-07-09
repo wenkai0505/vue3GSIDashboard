@@ -23,17 +23,17 @@
         >
           <template #body-cell-product="props">
             <q-td :props="props">
-              {{ getProductName(props.row.id) }}
+              {{ props.row.product_name }}
             </q-td>
           </template>
           <template #body-cell-game_code="props">
             <q-td :props="props">
-              {{ queryStore.gameIdMap[props.row.id]?.game_code || "" }}
+              {{ props.row.code }}
             </q-td>
           </template>
           <template #body-cell-game_name="props">
             <q-td :props="props">
-              {{ queryStore.gameIdMap[props.row.id]?.game_name || "" }}
+              {{ props.row.name }}
             </q-td>
           </template>
 
@@ -128,17 +128,6 @@
       align: "center"
     }
   ])
-
-  function getProductName(gameId: number) {
-    const gameInfo = queryStore.gameIdMap[gameId]
-    if (!gameId || !gameInfo?.id) {
-      return ""
-    }
-
-    const productInfo = queryStore.productCodeMap[gameInfo.product_code]
-
-    return productInfo.product_name || ""
-  }
 
   const updateGameStatus = async (value: number, ids: number[]) => {
     const payload: Request.SetGameStatus = {

@@ -9,6 +9,7 @@ import { getMemberLevelList } from "@/api/memberLevel"
 import { useLanguageStore } from "@/stores/languageStore"
 import { getAdminAccountPermissionList } from "@/api/adminAccount"
 import { getAccountFlowType } from "@/api/report"
+import { getMemberTags } from "@/api/member"
 
 /**
  * 暫時用來產假 enum 資料
@@ -83,7 +84,6 @@ export const useQueryStore = defineStore("queryStore", {
   state: () => {
     return {
       visible: true,
-      memberTag: [] as number[],
       dateType: [] as Constants.DATE_TYPE.Enums[],
       depositStatus: [] as Constants.DEPOSIT_STATUS.Enums[],
       withdrawStatus: [] as Constants.WITHDRAW_STATUS.Enums[],
@@ -107,22 +107,25 @@ export const useQueryStore = defineStore("queryStore", {
       gameDropdown: [] as GameDropdownType[],
       gameIdMap: {} as GameDropdownMap,
       permissionList: {} as PermissionList,
-      accountFlowType: [] as Array<{ label: string; value: number }>
+      accountFlowType: [] as Array<{ label: string; value: number }>,
+      memberTags: [] as Response.MemberTags[]
     }
   },
   actions: {
     toggleVisible() {
       this.visible = !this.visible
     },
-    getMemberTag() {
-      // 先重置清單
-      console.log(this.memberTag)
-      this.memberTag.length = 0
+    async getMemberTag() {
+      if (this.memberTags.length) {
+        return
+      }
+      const { data } = await getMemberTags({ offset: 0, size: 100000, enable: true })
+      if (!data || !data.list || !data.list.length) {
+        this.memberTags.length = 0
+        return
+      }
 
-      // 之後改成撈api取得會員標籤列表
-      ;[1, 2, 3, 4, 5, 6].forEach((i) => {
-        this.memberTag.push(i)
-      })
+      this.memberTags = [...data.list]
     },
     getMemberTagType() {
       // 先重置清單
