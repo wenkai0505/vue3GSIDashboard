@@ -60,7 +60,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, computed } from "vue"
+  import { ref, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useQueryStore } from "@/stores/queryStore"
@@ -130,14 +130,18 @@
   ])
 
   function getProductName(gameId: number) {
+    if (!gameId) {
+      return ""
+    }
+
     const gameInfo = queryStore.gameIdMap[gameId]
-    if (!gameId || !gameInfo?.id) {
+    if (!gameInfo?.product_code) {
       return ""
     }
 
     const productInfo = queryStore.productCodeMap[gameInfo.product_code]
 
-    return productInfo.product_name || ""
+    return productInfo?.product_name || ""
   }
 
   const updateGameStatus = async (value: number, ids: number[]) => {
@@ -177,6 +181,11 @@
     const numberStatus = status ? 1 : 0
     updateGameStatus(numberStatus, ids)
   }
+
+  onMounted(async () => {
+    await queryStore.getGameDropdownList()
+    await queryStore.getProductDropdownList()
+  })
 </script>
 <style>
   .top_control_bar .q-checkbox__inner--truthy {
