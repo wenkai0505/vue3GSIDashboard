@@ -10,7 +10,7 @@
     clearable
     emit-value
     :label="$t('query_params.member_tag')"
-    :option-label="(item) => item.label"
+    :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
     :options="dropdownData.list"
     :option-disable="(item) => item.value === -1"
     map-options
@@ -64,14 +64,14 @@
       let value = item.id
       if (currentType === null) {
         dropdownData.list.push({
-          label: t(MEMBER_TAG_TYPE.I18nKeys[MEMBER_TAG_TYPE.Enums.Deposit]),
+          label: MEMBER_TAG_TYPE.I18nKeys[MEMBER_TAG_TYPE.Enums.Deposit],
           value: -1
         })
         currentType = item.type
       }
       if (currentType !== item.type) {
         dropdownData.list.push({
-          label: t(MEMBER_TAG_TYPE.I18nKeys[item.type]),
+          label: MEMBER_TAG_TYPE.I18nKeys[item.type],
           value: -1
         })
         currentType = item.type
@@ -106,7 +106,7 @@
       }
       .q-item.disabled {
         .q-item__label {
-          font-size: 0.8rem;
+          font-size: 0.7rem;
         }
       }
     }
