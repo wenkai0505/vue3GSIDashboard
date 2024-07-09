@@ -52,7 +52,7 @@
         </q-scroll-area>
       </div>
     </q-card-section>
-    <div class="controll_bar q-pl-xl">
+    <div class="controll_bar q-pl-xl" v-if="permission.edit">
       <div class="row save q-mb-md"><q-btn color="green" :label="$t('btn.save')" @click="onSave" /></div>
       <div class="row save"><q-btn color="main-color" outline :label="$t('btn.cancel')" @click="onCancel" /></div>
     </div>
@@ -63,7 +63,9 @@
   import { watch, ref, computed, watchEffect, toRefs, defineEmits, onMounted } from "vue"
   import { QOptionGroupProps, useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   type QOptionGroupOptions = QOptionGroupProps["options"]
   const props = defineProps({
     parentValue: {

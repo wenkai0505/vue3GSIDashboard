@@ -74,7 +74,7 @@
     usePageLog: true,
     useDatePicker: true,
     useKeyword: true,
-    customDateTimeLabelI18nKey: "query_params.date_time_range"
+    customDateTimeLabelI18nKey: "query_params.modify_time"
   })
 
   let { search, tableData, totalSize } = useSearch(getUserActionLog)
@@ -115,7 +115,7 @@
     },
     {
       name: "created_at",
-      label: t("table_header.date"),
+      label: t("table_header.modify_time"),
       field: "created_at",
       sortable: false,
       align: "center"

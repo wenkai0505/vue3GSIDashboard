@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md" style="min-height: 296px">
-    <div class="row">
+    <div class="row" v-if="permission.edit">
       <q-btn outline color="main-color" @click="onAction">
         {{ $t("btn.add_banner") }}
         <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
@@ -58,7 +58,7 @@
             </div>
           </div>
         </td>
-        <td key="actions" class="actions-field">
+        <td key="actions" class="actions-field" v-if="permission.edit">
           <q-btn outline class="row bg-primary text-white" @click="onSave()">
             {{ $t("btn.add") }}
           </q-btn>
@@ -132,7 +132,7 @@
                 />
               </div>
             </td>
-            <td key="actions">
+            <td key="actions" v-if="permission.edit">
               <q-btn color="red" :label="$t('common.delete')" @click="onDelete(item.id)" />
             </td>
           </template>
@@ -178,7 +178,7 @@
                     imageToBase64
                   />
                 </div>
-                <div class="q-ml-sm column justify-center">
+                <div class="q-ml-sm column justify-center" v-if="permission.edit">
                   <q-icon
                     name="restart_alt"
                     size="xs"
@@ -196,7 +196,7 @@
                 </div>
               </div>
             </td>
-            <td key="actions">
+            <td key="actions" v-if="permission.edit">
               <q-btn color="green" class="q-mr-xs" @click="onUpdate(item.id)">{{ $t("btn.save") }}</q-btn>
             </td>
           </template>
@@ -247,6 +247,7 @@
   import { useSiteStore } from "@/stores/siteStore"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import { useEnv } from "src/hook/useEnv"
+  import { usePermission } from "@/hook/usePermission"
 
   const siteStore = useSiteStore()
   const props = defineProps({
@@ -267,7 +268,7 @@
     }
   })
   const { position, gameCode, productCode } = toRefs(props)
-
+  const { permission } = usePermission()
   const { t } = useI18n()
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
@@ -436,59 +437,67 @@
     }
     return imgUrl
   })
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    { name: "id", label: t("table_header.sequence"), field: "id", sortable: false, align: "left" },
-    { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
-    {
-      name: "time",
-      label: t("table_header.display_time"),
-      field: "time",
-      sortable: false,
-      align: "center",
-      dataType: "date"
-    },
-    {
-      name: "image_preview",
-      label: t("table_header.picture_preview"),
-      field: "image_preview",
-      sortable: false,
-      align: "center",
-      dataType: "date"
-    },
-    {
-      name: "actions",
-      label: t("table_header.actions"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
-  const tableColumn2 = computed<QTableProps["columns"]>(() => [
-    { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
-    {
-      name: "time",
-      label: t("table_header.display_time"),
-      field: "time",
-      sortable: false,
-      align: "center",
-      dataType: "date"
-    },
-    {
-      name: "image_preview",
-      label: t("table_header.picture_preview"),
-      field: "image_preview",
-      sortable: false,
-      align: "center",
-      dataType: "date"
-    },
-    {
-      name: "actions",
-      label: t("table_header.actions"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
+
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      { name: "id", label: t("table_header.sequence"), field: "id", sortable: false, align: "left" },
+      { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
+      {
+        name: "time",
+        label: t("table_header.display_time"),
+        field: "time",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "image_preview",
+        label: t("table_header.picture_preview"),
+        field: "image_preview",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.actions"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 如果無編輯權限 就把 checkbox 和 actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
+  const tableColumn2 = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
+      {
+        name: "time",
+        label: t("table_header.display_time"),
+        field: "time",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "image_preview",
+        label: t("table_header.picture_preview"),
+        field: "image_preview",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.actions"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 如果無編輯權限 就把 checkbox 和 actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
+
   type BannerSetting = {
     id: number
     sorts: number
@@ -508,6 +517,10 @@
     date: TypeDate
     edit: boolean
     expand: boolean
+    dateRange: {
+      from: string
+      to: string
+    }
   }
 
   type BannerSettingList = BannerSetting[]
@@ -576,10 +589,10 @@
           // 使用 reduce 函数为每个项目的 image_json 创建独立的 imgPath 映射
           const imgPath = Object.keys(item.image_json).reduce((acc: Record<string, string>, key) => {
             const relativePath = item.image_json[key]
-            console.log(relativePath)
+
             /*const absolutePath = relativeToAbsoluteResource(relativePath)
             acc[key] = absolutePath["href"]*/
-            acc[key] = `${VITE_APP_BASE_API}/${relativePath}`
+            acc[key] = `${VITE_APP_BASE_API}/${relativePath}?updateTime=${item.updated_time}`
             return acc
           }, {})
 
@@ -748,7 +761,8 @@
 
       for (let key in row.imgPath) {
         if (row.imgPath.hasOwnProperty(key)) {
-          imagePath[key] = row.imgPath[key].replace(/^https:\/\/[^\/]+\//, "")
+          let pathWithoutQuery = row.imgPath[key].split("?")[0]
+          imagePath[key] = pathWithoutQuery.replace(/^https:\/\/[^\/]+\//, "")
         }
       }
 
@@ -853,14 +867,14 @@
       newBannerdateTimeRange.value = `${newBannerForm.value.dateRange.from}  ~ ${newBannerForm.value.dateRange.to}`
     }
   }
-  function onDateChange(value: { from?: string; to?: string } | string, index) {
+  function onDateChange(value: { from?: string; to?: string } | string, index: number) {
     if (value !== null) {
       if (typeof value === "string") {
         tableData.value[index].dateRange.from = value
         tableData.value[index].dateRange.to = value
       } else {
-        tableData.value[index].dateRange.from = value.from
-        tableData.value[index].dateRange.to = value.to
+        tableData.value[index].dateRange.from = value.from || ""
+        tableData.value[index].dateRange.to = value.to || ""
       }
     } else {
       tableData.value[index].dateRange.from = ""

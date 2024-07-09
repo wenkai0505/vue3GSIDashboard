@@ -305,7 +305,7 @@
     },
     {
       name: "status",
-      label: t("table_header.status"),
+      label: t("table_header.read_status"),
       field: "status",
       sortable: false,
       align: "center"

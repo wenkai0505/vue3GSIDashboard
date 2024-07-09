@@ -1,6 +1,6 @@
 <template>
   <SubPage :action-label-i18n-key="message" :custom-back-func="onBack" />
-  <q-card-section>
+  <q-card-section v-if="permission.edit">
     <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onDistributeAll">
       {{ $t("btn.distribute_all") }}
     </q-btn>
@@ -81,6 +81,7 @@
   import { useLanguageStore } from "src/stores/languageStore"
   import { useRoute } from "vue-router"
   import type { MemberRewardListDistribution } from "@/api/request.type"
+  import { usePermission } from "@/hook/usePermission"
 
   const $q = useQuasar()
   const { t } = useI18n()
@@ -93,6 +94,7 @@
       default: () => []
     }
   })
+  const { permission } = usePermission()
 
   const message = computed(() => `${t("menu.send_rewards_list")} / ${t("common.detail")}`)
 
@@ -122,50 +124,55 @@
 
   const emit = defineEmits(["changeId"])
 
-  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    {
-      name: "member_account",
-      label: t("table_header.member_account"),
-      field: "member_account",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "level_lang",
-      label: t("table_header.level_name"),
-      field: "level_lang",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "bonus_type",
-      label: t("table_header.gift_type"),
-      field: "bonus_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "block_label_count",
-      label: t("table_header.block_tags_num"),
-      field: "block_label_count",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "status",
-      label: t("table_header.status"),
-      field: "status",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.function"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const columns: CustomQTableProps["columns"] = [
+      {
+        name: "member_account",
+        label: t("table_header.member_account"),
+        field: "member_account",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "level_lang",
+        label: t("table_header.level_name"),
+        field: "level_lang",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "bonus_type",
+        label: t("table_header.gift_type"),
+        field: "bonus_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "block_label_count",
+        label: t("table_header.block_tags_num"),
+        field: "block_label_count",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "status",
+        label: t("table_header.status"),
+        field: "status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 如果無編輯權限 就把 checkbox 和 actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
 
   const onBack = () => {
     emit("changeId", 0)

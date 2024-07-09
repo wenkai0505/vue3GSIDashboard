@@ -3,12 +3,12 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template v-slot:mainContent>
         <div class="row q-mb-md justify-end">
-          <q-btn outline color="amber-9" class="q-ml-md" @click="onAdd('deposit')" v-if="btnPermission.edit">
+          <q-btn outline color="amber-9" class="q-ml-md" @click="onAdd('deposit')" v-if="permission.edit">
             {{ $t("btn.manual_deposit") }}
             <q-icon class="q-ml-xs" size="xs" name="savings" />
           </q-btn>
 
-          <q-btn outline color="pink-6" class="q-ml-md" @click="onAdd('Withdraw')" v-if="btnPermission.edit">
+          <q-btn outline color="pink-6" class="q-ml-md" @click="onAdd('Withdraw')" v-if="permission.edit">
             {{ $t("btn.manual_withdraw") }}
             <q-icon class="q-ml-xs" size="xs" name="money_off" />
           </q-btn>
@@ -679,11 +679,10 @@
   })
 
   const route = useRoute()
-  const btnPermission = ref<{ edit?: boolean; export?: boolean }>({})
-  const { checkPermission } = usePermission(route.meta.permission as number[])
-  onMounted(async () => {
-    btnPermission.value = await checkPermission()
-    queryConfigs.useExport = btnPermission.value.export
+  const { permission } = usePermission()
+
+  onMounted(() => {
+    queryConfigs.useExport = permission.value.export
     //await store.getCurrencyList()
     //取得異動原因
     getReason()

@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start q-gutter-xs">
+        <div class="row q-mb-md justify-start q-gutter-xs" v-if="permission.edit">
           <!-- <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="file_upload" />
@@ -67,7 +67,7 @@
                 {{ props.row.label_count }}
               </q-td>
               <!-- 編輯 -->
-              <q-td key="actions" :props="props">
+              <q-td key="actions" :props="props" v-if="permission.edit">
                 <q-btn color="green" :disable="props.row.status !== 1" class="q-mr-xs" @click="onConfirm(props.row)">{{
                   $t("btn.pass")
                 }}</q-btn>
@@ -342,6 +342,9 @@
   import { getMemberDetail, getMemberTagList } from "@/api/member"
   import memberTagOption from "@/components/forms/memberTagOption.vue"
   import { useLanguageStore } from "src/stores/languageStore"
+  import { usePermission } from "@/hook/usePermission"
+
+  const { permission } = usePermission()
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -384,141 +387,146 @@
     getRemarkTemplate()
   })
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "id",
-      label: t("table_header.withdrawal_number"),
-      field: "id",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "member_account",
-      label: t("table_header.member_account"),
-      field: "member_account",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "member_name",
-      label: t("table_header.member_name"),
-      field: "member_name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "level_name",
-      label: t("table_header.tier_when_withdrawal"),
-      field: "level_name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "payment_type",
-      label: t("table_header.fund_method"),
-      field: "payment_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "payment_gateway_name",
-      label: t("table_header.payment_provider"),
-      field: "payment_gateway_name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "currency",
-      label: t("table_header.currency"),
-      field: "currency",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "amount",
-      label: t("table_header.withdrawal_currency"),
-      field: "amount",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "deduction_fee",
-      label: t("table_header.expense_deductions"),
-      field: "deduction_fee",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "promotion_amount",
-      label: t("table_header.discount"),
-      field: "promotion_amount",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "audit_amount",
-      label: t("table_header.audit"),
-      field: "audit_amount",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actual_amount",
-      label: t("table_header.actual_deposit"),
-      field: "actual_amount",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "is_first",
-      label: t("table_header.first_withdrawal"),
-      field: "is_first",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "status",
-      label: t("table_header.save_withdrawal_status"),
-      field: "status",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "label_count",
-      label: t("table_header.member_tag"),
-      field: "label_count",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.actions"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "verified_date",
-      label: t("table_header.review_date"),
-      field: "verified_date",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "submit_date",
-      label: t("table_header.date_of_application"),
-      field: "submit_date",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "operator",
-      label: t("table_header.operator"),
-      field: "operator",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      {
+        name: "id",
+        label: t("table_header.withdrawal_number"),
+        field: "id",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "member_account",
+        label: t("table_header.member_account"),
+        field: "member_account",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "member_name",
+        label: t("table_header.member_name"),
+        field: "member_name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "level_name",
+        label: t("table_header.tier_when_withdrawal"),
+        field: "level_name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "payment_type",
+        label: t("table_header.fund_method"),
+        field: "payment_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "payment_gateway_name",
+        label: t("table_header.payment_provider"),
+        field: "payment_gateway_name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "currency",
+        label: t("table_header.currency"),
+        field: "currency",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "amount",
+        label: t("table_header.withdrawal_currency"),
+        field: "amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "deduction_fee",
+        label: t("table_header.expense_deductions"),
+        field: "deduction_fee",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "promotion_amount",
+        label: t("table_header.discount"),
+        field: "promotion_amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "audit_amount",
+        label: t("table_header.audit"),
+        field: "audit_amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actual_amount",
+        label: t("table_header.actual_deposit"),
+        field: "actual_amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "is_first",
+        label: t("table_header.first_withdrawal"),
+        field: "is_first",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "status",
+        label: t("table_header.save_withdrawal_status"),
+        field: "status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "label_count",
+        label: t("table_header.member_tag"),
+        field: "label_count",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.actions"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "verified_date",
+        label: t("table_header.review_date"),
+        field: "verified_date",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "submit_date",
+        label: t("table_header.date_of_application"),
+        field: "submit_date",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "operator",
+        label: t("table_header.operator"),
+        field: "operator",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 如果無編輯權限 actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
 
   const dialogAccountColumn = computed<QTableProps["columns"]>(() => [
     {

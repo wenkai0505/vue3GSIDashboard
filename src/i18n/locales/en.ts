@@ -907,7 +907,11 @@ export default {
     "level_before_change": "Level before change",
     "Hierarchy_before_change": "Hierarchy before change",
     "quota_type": "Type",
-    "active_people": "Number of active people"
+    "active_people": "Number of active people",
+    "read_status": "Read Status",
+    "blockchain": "blockchain",
+    "currency_brand": "currency brand",
+    "chain": "chain"
   },
   "message": {
     "success": "Success",

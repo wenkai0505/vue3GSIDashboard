@@ -907,7 +907,8 @@ export default {
     "level_before_change": "変更前のレベル",
     "Hierarchy_before_change": "変更前の階層",
     "quota_type": "調整タイプ",
-    "active_people": "活発な人数"
+    "active_people": "活発な人数",
+    "read_status": "読み取りステータス"
   },
   "message": {
     "success": "成功",
