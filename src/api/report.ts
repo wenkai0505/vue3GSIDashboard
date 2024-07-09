@@ -4,7 +4,7 @@ import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { ERROR_CODE, CURRENCY_TYPE, DATE_TYPE, BET_REPORT_DATE_TYPE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
-import { format } from "date-fns"
+import { format, startOfDay, endOfDay } from "date-fns"
 import { useQueryStore } from "@/stores/queryStore"
 
 // CashReport Level One
@@ -115,7 +115,15 @@ export const getAgentCashReportAgentExport = async (params: Request.GetCashRepor
 // CashReport Level Three
 // agent
 export const getAgentCashReportAgentMemberDetail = async (params: Request.GetCashReportDetail) => {
-  return await get<Response.GetAgentCashReportAgentMemberItem>(`/member/${params.memberId}/transaction/list`, {})
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    currency_id: params.currencyId,
+    start_date: genTimeFormat(startOfDay(params.date), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(endOfDay(params.date), "yyyy-MM-dd HH:mm:ss", false),
+    offset: params.offset,
+    size: params.size
+  }
+  return await get<Response.GetAgentCashReportAgentMemberItem>(`/member/${params.memberId}/transaction/list`, payload)
 }
 
 export const getDepositReportList = async (params: Request.GetDepositReportList) => {

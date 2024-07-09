@@ -34,10 +34,14 @@
                 }}
               </q-td>
               <q-td key="payment_gateway_name" :props="props">
-                {{ props.row.payment_gateway_name }}
+                {{ props.row.payment_gateway_name || "-" }}
               </q-td>
               <q-td key="payment_type" :props="props">
-                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums]) }}
+                {{
+                  props.row.payment_type
+                    ? $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums])
+                    : "-"
+                }}
               </q-td>
               <q-td key="deposit_amount" :props="props">
                 {{ moneyFormat(props.row.deposit_amount, 2) }}
@@ -49,7 +53,7 @@
                 {{ genTimeFormat(props.row.updated_at) }}
               </q-td>
               <q-td key="operator" :props="props">
-                {{ props.row.operator }}
+                {{ props.row.operator || "-" }}
               </q-td>
             </q-tr>
 
@@ -127,7 +131,7 @@
       label: t("table_header.application_time"),
       field: "created_at",
       sortable: true,
-      align: "right",
+      align: "center",
       useSubTotalColumn: false
     },
     {
@@ -135,7 +139,7 @@
       label: t("table_header.currency"),
       field: "currency",
       sortable: true,
-      align: "right",
+      align: "center",
       useSubTotalColumn: false
     },
     {
@@ -143,7 +147,7 @@
       label: t("query_params.trading_action"),
       field: "action_type",
       sortable: true,
-      align: "right",
+      align: "center",
       useSubTotalColumn: false
     },
     {
@@ -151,7 +155,7 @@
       label: t("query_params.payer"),
       field: "payment_gateway_name",
       sortable: true,
-      align: "right",
+      align: "center",
       useSubTotalColumn: false
     },
     {
@@ -159,7 +163,7 @@
       label: t("query_params.fund_method"),
       field: "payment_type",
       sortable: true,
-      align: "right",
+      align: "center",
       useSubTotalColumn: false
     },
     {
@@ -187,7 +191,7 @@
       label: t("table_header.approval_time"),
       field: "updated_at",
       sortable: false,
-      align: "right",
+      align: "center",
       useSubTotalColumn: false
     },
     {
@@ -195,7 +199,7 @@
       label: t("table_header.auditors"),
       field: "operator",
       sortable: false,
-      align: "right",
+      align: "center",
       useSubTotalColumn: false
     }
   ])
@@ -226,6 +230,10 @@
     const currencyFormat: CurrencyFormat | undefined = store.currencyList.find((currency) => currency.value === id)
     return currencyFormat ? currencyFormat.label : ""
   }
+
+  onMounted(async () => {
+    await store.getCurrencyList()
+  })
 </script>
 
 <style lang="scss" scoped>
