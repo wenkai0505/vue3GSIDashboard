@@ -3,7 +3,7 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd">
+          <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
             {{ $t("btn.add") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
@@ -48,9 +48,10 @@
                   v-model="item.enabled"
                   color="green"
                   @update:model-value="updatePromotionStatus($event, item.id)"
+                  :disable="!permission.edit"
                 />
               </td>
-              <td>
+              <td v-if="permission.edit">
                 <q-btn color="green" class="q-mr-xs" @click="onAction(item)">{{ $t("btn.edit") }}</q-btn>
                 <q-btn color="red" @click="onDelete(item)">{{ $t("common.delete") }}</q-btn>
               </td>
@@ -87,7 +88,9 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useSiteStore } from "@/stores/siteStore"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const siteStore = useSiteStore()
 
   const router = useRouter()
@@ -117,65 +120,69 @@
   const dialogDataId = ref(0)
   const disabledDrag = ref(true)
 
-  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    {
-      name: "sorts",
-      label: t("table_header.order"),
-      field: "sorts",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "title",
-      label: t("query_params.event_name"),
-      field: "title",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "type",
-      label: t("query_params.event_type"),
-      field: "type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "distribution_type",
-      label: t("query_params.distribution_type"),
-      field: "distribution_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "event_time",
-      label: t("query_params.event_time"),
-      field: "event_time",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "currencies",
-      label: t("table_header.currency"),
-      field: "currencies",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "enabled",
-      label: t("table_header.active_disabled"),
-      field: "enabled",
-      sortable: false,
-      align: "center"
-    },
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const columns: CustomQTableProps["columns"] = [
+      {
+        name: "sorts",
+        label: t("table_header.order"),
+        field: "sorts",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "title",
+        label: t("query_params.event_name"),
+        field: "title",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "type",
+        label: t("query_params.event_type"),
+        field: "type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "distribution_type",
+        label: t("query_params.distribution_type"),
+        field: "distribution_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "event_time",
+        label: t("query_params.event_time"),
+        field: "event_time",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "currencies",
+        label: t("table_header.currency"),
+        field: "currencies",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "enabled",
+        label: t("table_header.active_disabled"),
+        field: "enabled",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.actions"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
 
-    {
-      name: "actions",
-      label: t("table_header.actions"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
+    // 如果無編輯權限 actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,

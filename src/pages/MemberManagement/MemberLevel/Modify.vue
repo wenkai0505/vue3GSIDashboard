@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
+        <div class="row q-mb-md justify-start" v-if="permission.edit">
           <q-btn outline color="main-color" :disable="!selection.list || !selection.list.length" @click="onBatchEdit">
             {{ $t("btn.batch_edit") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
@@ -18,7 +18,7 @@
           row-key="id"
         >
           <!-- 勾選框 -->
-          <template #header-cell-checkbox>
+          <template #header-cell-checkbox v-if="permission.edit">
             <q-th class="text-center">
               <q-checkbox v-model="isSelectedAll" dense dark />
             </q-th>
@@ -27,7 +27,7 @@
           <template #body="props">
             <q-tr>
               <!-- 勾選框 -->
-              <q-td style="width: 4rem">
+              <q-td style="width: 4rem" v-if="permission.edit">
                 <q-checkbox v-model="selection.list" :val="props.row" dense color="main-color" />
               </q-td>
 
@@ -278,6 +278,7 @@
   import type { GetMemberLevelModify } from "@/api/request.type"
   import type { MemberLevelModifyItem } from "@/api/response.type"
   import { useQueryStore } from "@/stores/queryStore"
+  import { usePermission } from "@/hook/usePermission"
 
   enum BATCH_EDIT_TYPE {
     /** 已選會員異動 */
@@ -291,6 +292,7 @@
   const { enumToArray } = useCommon()
 
   const queryStore = useQueryStore()
+  const { permission } = usePermission()
 
   onMounted(async () => {
     await queryStore.getMemberLevel()
@@ -316,64 +318,70 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "checkbox",
-      label: "",
-      field: "checkbox",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "member_account",
-      label: t("table_header.member_account"),
-      field: "member_account",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "recommender",
-      label: t("table_header.recommender"),
-      field: "recommender",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "member_level",
-      label: t("table_header.member_level"),
-      field: "member_level",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "birthday",
-      label: t("table_header.birthday"),
-      field: "birthday",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "member_tag",
-      label: t("table_header.member_tag"),
-      field: "member_tag",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "member_status",
-      label: t("table_header.enable_or_disable"),
-      field: "member_status",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.function"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      {
+        name: "checkbox",
+        label: "",
+        field: "checkbox",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "member_account",
+        label: t("table_header.member_account"),
+        field: "member_account",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "recommender",
+        label: t("table_header.recommender"),
+        field: "recommender",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "member_level",
+        label: t("table_header.member_level"),
+        field: "member_level",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "birthday",
+        label: t("table_header.birthday"),
+        field: "birthday",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "member_tag",
+        label: t("table_header.member_tag"),
+        field: "member_tag",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "member_status",
+        label: t("table_header.enable_or_disable"),
+        field: "member_status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+    // 如果無編輯權限 就把 action+checkbox 移除
+    return permission.value.edit
+      ? columns
+      : columns.filter((column) => column.name !== "actions" && column.name !== "checkbox")
+  })
 
   const selection = reactive<{
     list: MemberLevelModifyItem[]

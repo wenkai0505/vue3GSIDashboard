@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
+        <div class="row q-mb-md justify-start" v-if="permission.edit">
           <q-btn outline color="main-color" @click="onAdd">
             {{ $t("btn.add") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
@@ -96,9 +96,13 @@
   import type { MemberTagItem } from "@/api/response.type"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { usePermission } from "@/hook/usePermission"
+
   const { t } = useI18n()
   const router = useRouter()
   const $q = useQuasar()
+  const { permission } = usePermission()
+
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -116,50 +120,55 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "id",
-      label: t("table_header.id"),
-      field: "id",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "type",
-      label: t("table_header.tag_type"),
-      field: "type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "name",
-      label: t("table_header.tag_name"),
-      field: "name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "enabled",
-      label: t("table_header.enable_or_disable"),
-      field: "enabled",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.function"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "remark",
-      label: t("table_header.remark"),
-      field: "remark",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      {
+        name: "id",
+        label: t("table_header.id"),
+        field: "id",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "type",
+        label: t("table_header.tag_type"),
+        field: "type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "name",
+        label: t("table_header.tag_name"),
+        field: "name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "enabled",
+        label: t("table_header.enable_or_disable"),
+        field: "enabled",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "remark",
+        label: t("table_header.remark"),
+        field: "remark",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 如果無編輯權限 就把 checkbox 和 actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
 
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig

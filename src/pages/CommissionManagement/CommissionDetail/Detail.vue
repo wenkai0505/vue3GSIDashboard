@@ -3,7 +3,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start m-12-t">
+        <div class="row q-mb-md justify-start m-12-t" v-if="permission.edit">
           <q-btn outline color="main-color" @click="onDistributeAll">
             {{ $t("btn.distribute_all") }}
           </q-btn>
@@ -56,7 +56,7 @@
                 {{ $t(REWARD_STATUS.I18nKeys[props.row.status as REWARD_STATUS.Enums] || "common.unknow") }}
               </q-td>
               <!-- 功能 -->
-              <q-td key="actions" :props="props">
+              <q-td key="actions" :props="props" v-if="permission.edit">
                 <q-btn color="success" class="q-mr-md" @click="onMandatoryDistribution(props.row)">
                   {{ $t("btn.force_send") }}
                 </q-btn>
@@ -96,6 +96,9 @@
   import type { GetCommissionDetailList } from "@/api/response.type"
   import { REWARD_STATUS } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
+  import { usePermission } from "@/hook/usePermission"
+
+  const { permission } = usePermission()
   const $q = useQuasar()
   const route = useRoute()
   const router = useRouter()
@@ -115,71 +118,76 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    {
-      name: "member_name",
-      label: t("query_params.member_account"),
-      field: "member_name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "currency",
-      label: t("query_params.currency"),
-      field: "currency",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "valid_bet",
-      label: t("table_header.validate_bet"),
-      field: "valid_bet",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "rebate_rate",
-      label: t("table_header.ratio"),
-      field: "rebate_rate",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "amount",
-      label: t("table_header.commission_amount"),
-      field: "amount",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "block_label_count",
-      label: t("common.block_send_tag"),
-      field: "block_label_count",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "dispatch_at",
-      label: t("table_header.dispatch_date"),
-      field: "dispatch_at",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "status",
-      label: t("table_header.status"),
-      field: "status",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.actions"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const columns: CustomQTableProps["columns"] = [
+      {
+        name: "member_name",
+        label: t("query_params.member_account"),
+        field: "member_name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "currency",
+        label: t("query_params.currency"),
+        field: "currency",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "valid_bet",
+        label: t("table_header.validate_bet"),
+        field: "valid_bet",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "rebate_rate",
+        label: t("table_header.ratio"),
+        field: "rebate_rate",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "amount",
+        label: t("table_header.commission_amount"),
+        field: "amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "block_label_count",
+        label: t("common.block_send_tag"),
+        field: "block_label_count",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "dispatch_at",
+        label: t("table_header.dispatch_date"),
+        field: "dispatch_at",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "status",
+        label: t("table_header.status"),
+        field: "status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.actions"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 如果無編輯權限 actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
 
   async function onDistributeAll() {
     const payload: postCommssionDistributeAll = {

@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
+        <div class="row q-mb-md justify-start" v-if="permission.edit">
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onDistributeAll()">
             {{ $t("btn.distribute_all") }}
           </q-btn>
@@ -53,7 +53,7 @@
                 {{ $t(DISTRIBUTION_STATUS.I18nKeys[props.row.status as DISTRIBUTION_STATUS.Enums]) }}
               </q-td>
               <!-- 操作 -->
-              <q-td key="operate" :props="props">
+              <q-td key="operate" :props="props" v-if="permission.edit">
                 <!-- Disabled when distrubution status not equal to not distributed  -->
                 <q-btn
                   :disable="props.row.status !== DISTRIBUTION_STATUS.Enums.NotDistributed"
@@ -127,7 +127,9 @@
   import { EVENT_TYPE, REWARD_TYPE, DISTRIBUTION_STATUS, AUTO_PAYOUT_REASON } from "@/utils/constants"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const { t } = useI18n()
   const $q = useQuasar()
   const store = usePromotionStore()
@@ -153,85 +155,91 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    {
-      name: "settle_cycle",
-      label: t("table_header.settle_cycle"),
-      field: "settle_cycle",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "event_type",
-      label: t("query_params.event_type"),
-      field: "event_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "event_name",
-      label: t("query_params.event_name"),
-      field: "event_name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "member_account",
-      label: t("table_header.member_account"),
-      field: "member_account",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "currency",
-      label: t("table_header.currency"),
-      field: "currency",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "reward_amount",
-      label: t("table_header.reward_amount"),
-      field: "reward_amount",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "distribution_type",
-      label: t("query_params.distribution_type"),
-      field: "distribution_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "tag",
-      label: t("table_header.tag"),
-      field: "tag",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "reason",
-      label: t("table_header.no_distribute_reason"),
-      field: "reason",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "status",
-      label: t("table_header.status"),
-      field: "status",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "operate",
-      label: t("table_header.operate"),
-      field: "operate",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const columns: CustomQTableProps["columns"] = [
+      {
+        name: "settle_cycle",
+        label: t("table_header.settle_cycle"),
+        field: "settle_cycle",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "event_type",
+        label: t("query_params.event_type"),
+        field: "event_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "event_name",
+        label: t("query_params.event_name"),
+        field: "event_name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "member_account",
+        label: t("table_header.member_account"),
+        field: "member_account",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "currency",
+        label: t("table_header.currency"),
+        field: "currency",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "reward_amount",
+        label: t("table_header.reward_amount"),
+        field: "reward_amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "distribution_type",
+        label: t("query_params.distribution_type"),
+        field: "distribution_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "tag",
+        label: t("table_header.tag"),
+        field: "tag",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "reason",
+        label: t("table_header.no_distribute_reason"),
+        field: "reason",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "status",
+        label: t("table_header.status"),
+        field: "status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "operate",
+        label: t("table_header.operate"),
+        field: "operate",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 如果無編輯權限 actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "operate")
+  })
+
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
   }>({

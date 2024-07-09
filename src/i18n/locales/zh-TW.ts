@@ -545,7 +545,7 @@ export default {
     "account_status": "帳號狀態",
     "phone": "手機",
     "permission_level": "權限等級",
-    "page": "頁",
+    "page": "頁面",
     "keyword": "關鍵字",
     "general_agent": "總代",
     "agent": "代理",
@@ -786,7 +786,7 @@ export default {
     "approval_time": "核准時間",
     "account": "帳號",
     "name": "名稱",
-    "page": "頁",
+    "page": "頁面",
     "detail": "詳細資訊",
     "commission_group": "佣金群組",
     "real_name": "真實姓名",
@@ -907,7 +907,11 @@ export default {
     "level_before_change": "異動前等級",
     "Hierarchy_before_change": "異動前層級",
     "quota_type": "調整類型",
-    "active_people": "活耀人數"
+    "active_people": "活耀人數",
+    "read_status": "讀取狀態",
+    "blockchain": "區塊鏈",
+    "currency_brand": "幣別",
+    "chain": "鏈"
   },
   "message": {
     "success": "成功",

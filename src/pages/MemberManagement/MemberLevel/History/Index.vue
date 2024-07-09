@@ -23,7 +23,7 @@
                   {{ props.row.creater_title }}
                 </q-td>
                 <!-- 異動後等級 -->
-                <q-td key="new_level" :props="props">{{ props.row.new_level }} </q-td>
+                <q-td key="new_level" :props="props">LV{{ props.row.new_level }} </q-td>
                 <!-- 異動後層級 -->
                 <q-td key="new_level_lang" :props="props"> {{ getDynamicLangValue(props.row.new_level_lang) }} </q-td>
 
@@ -44,8 +44,8 @@
 
                 <!-- 異動明細 -->
                 <q-td key="actions" :props="props">
-                  <q-btn flat fab-mini icon="report" color="secondary" @click="onAction(props.row.id)">
-                    <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.modify_detail") }}</q-tooltip>
+                  <q-btn flat fab-mini color="blue" @click="onAction(props.row.id)">
+                    {{ $t("btn.modify_detail") }}
                   </q-btn>
                 </q-td>
               </q-tr>
@@ -62,7 +62,11 @@
           <!-- 詳細資訊 -->
           <!-- <component :is="detailsComp" :table-data="detailTableData" @change-id="changeId" />
           <Pagination v-bind="pagination.details" />-->
-          <SubPage action-label-i18n-key="btn.modify_detail" :custom-back-func="onBack" />
+          <SubPage
+            action-label-i18n-key="btn.modify_detail"
+            back-label-i18n-key="menu.member_level_history"
+            :custom-back-func="onBack"
+          />
           <q-table
             square
             hide-pagination
@@ -85,9 +89,7 @@
                 </q-td>
 
                 <!-- 會員層級 -->
-                <q-td key="old_level" :props="props">
-                  {{ props.row.old_level }}
-                </q-td>
+                <q-td key="old_level" :props="props"> LV{{ props.row.old_level }} </q-td>
 
                 <!-- 異動後層級 -->
                 <q-td key="old_level_lang" :props="props">
@@ -95,9 +97,7 @@
                 </q-td>
 
                 <!-- 會員層級 -->
-                <q-td key="new_level" :props="props">
-                  {{ props.row.new_level }}
-                </q-td>
+                <q-td key="new_level" :props="props"> LV{{ props.row.new_level }} </q-td>
 
                 <!-- 異動後層級 -->
                 <q-td key="new_level_lang" :props="props">

@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
+        <div class="row q-mb-md justify-start" v-if="permission.edit">
           <q-btn outline color="main-color" @click="onAdd">
             {{ $t("btn.add") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
@@ -48,7 +48,14 @@
 
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+                <q-btn
+                  flat
+                  fab-mini
+                  icon="settings"
+                  color="secondary"
+                  @click="onAction(props.row)"
+                  v-if="permission.edit"
+                >
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
                 <q-btn
@@ -105,6 +112,10 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useAgentCommissionStore } from "@/stores/agentCommissionStore"
   import { SETTLEMENT_CYCLE } from "@/utils/constants"
+
+  import { usePermission } from "@/hook/usePermission"
+
+  const { permission } = usePermission()
 
   const { t } = useI18n()
   const agentCommissioStore = useAgentCommissionStore()

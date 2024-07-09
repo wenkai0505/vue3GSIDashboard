@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
+        <div class="row q-mb-md justify-start" v-if="permission.edit">
           <q-btn outline color="main-color" @click="onAdd">
             {{ $t("btn.add") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
@@ -49,7 +49,7 @@
               </q-td>
 
               <!-- 編輯 -->
-              <q-td key="actions" :props="props">
+              <q-td key="actions" :props="props" v-if="permission.edit">
                 <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.edit") }}</q-btn>
                 <q-btn color="secondary" class="q-mr-xs" @click="onAdd">{{ $t("btn.copy") }}</q-btn>
                 <q-btn color="red" class="q-mr-xs" @click="onDelete(props.row)">{{ $t("common.delete") }}</q-btn>
@@ -83,7 +83,9 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useQueryStore } from "@/stores/queryStore"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const { t, locale } = useI18n()
   const $q = useQuasar()
   const store = useQueryStore()
@@ -103,71 +105,76 @@
   async function onSubmit(queryForm: any) {
     await search(queryForm)
   }
-  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    {
-      name: "name",
-      label: t("table_header.group_name"),
-      field: "name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "period_type",
-      label: t("table_header.settle_cycle"),
-      field: "period_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "valid_time",
-      label: t("table_header.valid_time"),
-      field: "valid_time",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "dispatch_type",
-      label: t("table_header.reward_type"),
-      field: "dispatch_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "level_ids",
-      label: t("table_header.binding_level"),
-      field: "level_ids",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "member_count",
-      label: t("table_header.number_of_members"),
-      field: "member_count",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "block_label_count",
-      label: t("table_header.block_label"),
-      field: "block_label_count",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "enable",
-      label: t("table_header.active_disabled"),
-      field: "enable",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.actions"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const columns: CustomQTableProps["columns"] = [
+      {
+        name: "name",
+        label: t("table_header.group_name"),
+        field: "name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "period_type",
+        label: t("table_header.settle_cycle"),
+        field: "period_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "valid_time",
+        label: t("table_header.valid_time"),
+        field: "valid_time",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "dispatch_type",
+        label: t("table_header.reward_type"),
+        field: "dispatch_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "level_ids",
+        label: t("table_header.binding_level"),
+        field: "level_ids",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "member_count",
+        label: t("table_header.number_of_members"),
+        field: "member_count",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "block_label_count",
+        label: t("table_header.block_label"),
+        field: "block_label_count",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "enable",
+        label: t("table_header.active_disabled"),
+        field: "enable",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.actions"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 如果無編輯權限 actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
 
   const router = useRouter()
   const onAction = (row: any) => {

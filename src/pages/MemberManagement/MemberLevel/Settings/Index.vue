@@ -3,7 +3,7 @@
     <q-card class="q-mb-md q-pb-md">
       <q-form>
         <q-card-section>
-          <div class="text-bold row items-center q-px-lg">
+          <div class="text-bold row items-center q-px-lg" v-if="permission.edit">
             {{ $t("common.member_level_settings") }}
             <q-btn
               color="main-color"
@@ -410,7 +410,7 @@
         style="max-width: 10rem"
         @update:modelValue="onCurrentCurrencyList"
       />
-      <q-btn outline color="main-color" @click="onAdd">
+      <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
         {{ $t("btn.add_level") }}
         <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
@@ -431,7 +431,7 @@
           <q-th colspan="2">{{ $t("table_header.level_up_condition") }}</q-th>
           <q-th colspan="2">{{ $t("table_header.level_up_offer") }}</q-th>
           <q-th rowspan="2">{{ $t("table_header.remark") }}</q-th>
-          <q-th rowspan="2">{{ $t("table_header.actions") }}</q-th>
+          <q-th rowspan="2" v-if="permission.edit">{{ $t("table_header.actions") }}</q-th>
         </q-tr>
         <q-tr>
           <q-th>{{ $t("table_header.validate_bet") }}</q-th>
@@ -472,7 +472,7 @@
           <q-td>{{ props.row.remark }}</q-td>
 
           <!-- 功能 -->
-          <q-td>
+          <q-td v-if="permission.edit">
             <!-- 編輯 -->
             <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
               {{ $t("btn.edit") }}
@@ -529,6 +529,7 @@
   import type * as Response from "@/api/response.type"
   import { getCurrencyList } from "@/api/common"
   import memberTagOption from "@/components/forms/memberTagOption.vue"
+  import { usePermission } from "@/hook/usePermission"
 
   const { t } = useI18n()
   const { moneyFormat, genTimeFormat, roundTo } = useCommon()
@@ -536,6 +537,8 @@
   const $q = useQuasar()
   const memberLevetStore = useMemberLevelStore()
   const languageStore = useLanguageStore()
+
+  const { permission } = usePermission()
 
   const { search, tableData, totalSize } = useSearch(getLevelSettings)
 

@@ -3,7 +3,7 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd">
+          <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
             {{ $t("btn.add") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
@@ -40,13 +40,14 @@
                   color="green"
                   :false-value="0"
                   :true-value="1"
+                  :disable="!permission.edit"
                   keep-color
                   @click="updateStatus(props.row)"
                 />
               </q-td>
               <!-- 功能 -->
-              <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)" v-if="btnPermission.edit">
+              <q-td key="actions" :props="props" v-if="permission.edit">
+                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
                   {{ $t("btn.edit") }}
                 </q-btn>
                 <q-btn flat fab-mini color="red" @click="onRemove(props.row)">
@@ -171,58 +172,57 @@
     catchQueryForm = queryForm
     await search(queryForm)
   }
-  const route = useRoute()
-  const btnPermission = ref<{ edit?: boolean; export?: boolean }>({})
-  const { checkPermission } = usePermission(route.meta.permission as number[])
-  onMounted(async () => {
-    btnPermission.value = await checkPermission()
-    console.log(btnPermission.value)
-  })
+  const { permission } = usePermission()
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "id",
-      label: "No.",
-      field: "id",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "name",
-      label: t("table_header.name"),
-      field: "name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "perm_count",
-      label: t("table_header.permission_content"),
-      field: "perm_count",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "status",
-      label: t("table_header.active_disabled"),
-      field: "status",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.function"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "remark",
-      label: t("table_header.remark"),
-      field: "remark",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      {
+        name: "id",
+        label: "No.",
+        field: "id",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "name",
+        label: t("table_header.name"),
+        field: "name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "perm_count",
+        label: t("table_header.permission_content"),
+        field: "perm_count",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "status",
+        label: t("table_header.active_disabled"),
+        field: "status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "remark",
+        label: t("table_header.remark"),
+        field: "remark",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 如果無編輯權限 actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
 
   //判斷不同appMode哪些欄位顯示跟隱藏
   /*if (appMode != "admin") {

@@ -1,7 +1,7 @@
 <template>
   <div class="q-pa-md">
     <div class="row justify-start q-mb-md">
-      <q-btn outline color="main-color" @click="onAction">
+      <q-btn outline color="main-color" @click="onAction" v-if="permission.edit">
         {{ $t("btn.add") }}
         <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
@@ -106,7 +106,7 @@
               <PreviewImage :parentImage="item.bannerImg.EN" :aspectRatio="'70/70'" disabled />
             </div>
           </td>
-          <td key="actions">
+          <td key="actions" v-if="permission.edit">
             <q-btn color="red" :label="$t('common.delete')" @click="onDelete(item.id)" />
           </td>
         </tr>
@@ -137,7 +137,9 @@
   import { EVENT_TYPE, GAME_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { useSiteStore } from "@/stores/siteStore"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const siteStore = useSiteStore()
   const { t } = useI18n()
 
@@ -218,32 +220,36 @@
     return gameTypeDropdownList.filter((item) => item.value !== 0)
   })
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
-    {
-      name: "product_name",
-      label: t("query_params.product_name"),
-      field: "product_name",
-      sortable: false,
-      align: "center"
-    },
-    { name: "game", label: t("table_header.game"), field: "game", sortable: false, align: "center" },
-    {
-      name: "image_preview",
-      label: t("table_header.picture_preview"),
-      field: "image_preview",
-      sortable: false,
-      align: "center",
-      dataType: "date"
-    },
-    {
-      name: "actions",
-      label: t("table_header.actions"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
+      {
+        name: "product_name",
+        label: t("query_params.product_name"),
+        field: "product_name",
+        sortable: false,
+        align: "center"
+      },
+      { name: "game", label: t("table_header.game"), field: "game", sortable: false, align: "center" },
+      {
+        name: "image_preview",
+        label: t("table_header.picture_preview"),
+        field: "image_preview",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.actions"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 如果無編輯權限 actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
 
   const tableData = ref([
     {

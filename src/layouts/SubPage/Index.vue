@@ -23,6 +23,7 @@
   import { useRoute, useRouter } from "vue-router"
 
   import { RouteMeta } from "src/interface/common"
+  import { useI18n } from "vue-i18n"
 
   const props = defineProps({
     actionLabelI18nKey: {
@@ -34,20 +35,30 @@
       type: [Function],
       required: false,
       default: () => undefined
+    },
+    backLabelI18nKey: {
+      type: [String],
+      required: false,
+      default: () => ""
     }
   })
 
   const route = useRoute()
   const router = useRouter()
+  const { t } = useI18n()
 
   const breadcrumbList = computed(() => {
     const meta = route.meta as RouteMeta
 
-    return meta.breadcrumb
-      ? meta.breadcrumb.map((item) => ({
-          name: item.i18nKey ? item.i18nKey : item.name
-        }))
-      : []
+    if (props.backLabelI18nKey === "") {
+      return meta.breadcrumb
+        ? meta.breadcrumb.map((item) => ({
+            name: item.i18nKey ? item.i18nKey : item.name
+          }))
+        : []
+    } else {
+      return [{ name: t(props.backLabelI18nKey) }]
+    }
   })
 
   const backRoute = computed(() =>

@@ -188,7 +188,7 @@
 
     <q-page-container class="bg-main-grey-color custom-bg">
       <q-page>
-        <router-view />
+        <router-view v-if="isLoading" />
       </q-page>
     </q-page-container>
   </q-layout>
@@ -276,10 +276,15 @@
         selectedLanguage.value = newLanguage.imgFile
         languageStore.setLanguage(newLanguage.value)
       }
-
+      const isLoading = ref(false)
       onMounted(async () => {
-        await permissionStore.fetchPermissionList()
-
+        Promise.all([permissionStore.fetchPermissionList()])
+          .catch((error) => {
+            console.log(error)
+          })
+          .finally(() => {
+            isLoading.value = true
+          })
         await siteStore.getSettings()
         const storedLangCode = localStorage.getItem("lang") || "en"
         const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode)
@@ -500,7 +505,8 @@
         envInfo,
         timezoneStore,
         REPORT_TIMEZONE_TYPE,
-        isAgentMode
+        isAgentMode,
+        isLoading
       }
     }
   })

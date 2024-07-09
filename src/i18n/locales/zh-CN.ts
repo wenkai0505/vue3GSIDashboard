@@ -545,7 +545,7 @@ export default {
     "account_status": "帐号状态",
     "phone": "手机",
     "permission_level": "权限等级",
-    "page": "页",
+    "page": "页面",
     "keyword": "关键字",
     "general_agent": "总代",
     "agent": "代理",
@@ -786,7 +786,7 @@ export default {
     "approval_time": "核准时间",
     "account": "帐号",
     "name": "名称",
-    "page": "页",
+    "page": "页面",
     "detail": "详细资讯",
     "commission_group": "佣金群組",
     "real_name": "真实姓名",
@@ -907,7 +907,11 @@ export default {
     "level_before_change": "异动前等级",
     "Hierarchy_before_change": "异动前层级",
     "quota_type": "调整类型",
-    "active_people": "活耀人数"
+    "active_people": "活耀人数",
+    "read_status": "读取状态",
+    "blockchain": "区块链",
+    "currency_brand": "币别",
+    "chain": "链"
   },
   "message": {
     "success": "成功",

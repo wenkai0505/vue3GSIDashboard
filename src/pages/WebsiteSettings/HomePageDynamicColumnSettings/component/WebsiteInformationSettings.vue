@@ -9,7 +9,7 @@
   </div>
   <div class="q-pa-md">
     <div class="row justify-end q-mb-md">
-      <q-btn outline color="main-color" @click="onAction">
+      <q-btn outline color="main-color" @click="onAction" v-if="permission.edit">
         {{ $t("btn.add") }}
         <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
@@ -94,7 +94,7 @@
               <PreviewImage :parentImage="item.bannerImg.EN" :aspectRatio="'70/70'" disabled />
             </div>
           </td>
-          <td key="actions">
+          <td key="actions" v-if="permission.edit">
             <q-btn color="red" :label="$t('common.delete')" @click="onDelete(item.id)" />
           </td>
         </tr>
@@ -122,7 +122,9 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useSiteStore } from "@/stores/siteStore"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const siteStore = useSiteStore()
 
   const { t } = useI18n()
@@ -197,27 +199,31 @@
   })
   const disabledDrag = ref(true)
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
-    { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
-    { name: "content", label: t("table_header.content"), field: "content", sortable: false, align: "center" },
-    { name: "website", label: t("table_header.website"), field: "website", sortable: false, align: "center" },
-    {
-      name: "image_preview",
-      label: t("table_header.picture_preview"),
-      field: "image_preview",
-      sortable: false,
-      align: "center",
-      dataType: "date"
-    },
-    {
-      name: "actions",
-      label: t("table_header.actions"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
+      { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
+      { name: "content", label: t("table_header.content"), field: "content", sortable: false, align: "center" },
+      { name: "website", label: t("table_header.website"), field: "website", sortable: false, align: "center" },
+      {
+        name: "image_preview",
+        label: t("table_header.picture_preview"),
+        field: "image_preview",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.actions"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 如果無編輯權限  actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
 
   const tableData = ref([
     {

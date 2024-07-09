@@ -66,7 +66,9 @@
                       </div>
                     </div>
                   </div>
-                  <div class="row save"><q-btn color="green" :label="$t('btn.save')" @click="onUpdate(item.id)" /></div>
+                  <div class="row save" v-if="permission.edit">
+                    <q-btn color="green" :label="$t('btn.save')" @click="onUpdate(item.id)" />
+                  </div>
                 </q-card-section>
               </q-card>
             </q-expansion-item>
@@ -103,7 +105,9 @@
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import { number } from "echarts"
   import type { TypeNewBannerForm } from "@/api/request.type"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const { t } = useI18n()
   const disabledDrag = ref(true)
   async function onDragEnd() {}

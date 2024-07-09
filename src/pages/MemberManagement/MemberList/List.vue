@@ -3,7 +3,7 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd">
+          <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
             {{ $t("btn.add") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
@@ -78,7 +78,7 @@
                   icon="settings"
                   color="secondary"
                   @click="onAction(props.row)"
-                  :disable="!btnPermission.edit"
+                  :disable="!permission.edit"
                 >
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
@@ -134,73 +134,76 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "account",
-      label: t("table_header.member_account"),
-      field: "account",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "ref_account",
-      label: t("table_header.recommender"),
-      field: "ref_account",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "last_login",
-      label: t("table_header.last_login_time"),
-      field: "last_login",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "created_at",
-      label: t("table_header.registration_time"),
-      field: "created_at",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "member_level",
-      label: t("table_header.member_level"),
-      field: "member_level",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "labels",
-      label: t("table_header.member_tag"),
-      field: "labels",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "enabled",
-      label: t("table_header.enable_or_disable"),
-      field: "enabled",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "block",
-      label: t("table_header.account_frozen"),
-      field: "block",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.function"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      {
+        name: "account",
+        label: t("table_header.member_account"),
+        field: "account",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "ref_account",
+        label: t("table_header.recommender"),
+        field: "ref_account",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "last_login",
+        label: t("table_header.last_login_time"),
+        field: "last_login",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "created_at",
+        label: t("table_header.registration_time"),
+        field: "created_at",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "member_level",
+        label: t("table_header.member_level"),
+        field: "member_level",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "labels",
+        label: t("table_header.member_tag"),
+        field: "labels",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "enabled",
+        label: t("table_header.enable_or_disable"),
+        field: "enabled",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "block",
+        label: t("table_header.account_frozen"),
+        field: "block",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
 
-  const { isOpen } = useDialog()
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
+
   const router = useRouter()
   const onAction = (row: MemberItem) => {
     router.push({
@@ -217,11 +220,9 @@
     })
   }
   const queryStore = useQueryStore()
-  const route = useRoute()
-  const btnPermission = ref<{ edit?: boolean; export?: boolean }>({})
-  const { checkPermission } = usePermission(route.meta.permission as number[])
+  const { permission } = usePermission()
+
   onMounted(async () => {
-    btnPermission.value = await checkPermission()
     await queryStore.getMemberLevel()
   })
   function getLevel(memberLevel: number) {

@@ -36,7 +36,7 @@
 <script lang="ts" setup>
   import { useQuasar } from "quasar"
 
-  import { onMounted, reactive, ref } from "vue"
+  import { onMounted, reactive, ref, watch } from "vue"
   import { usePromotionStore } from "@/stores/promotionStore"
   import { useStepper } from "@/hook/useStepper"
   import { storeToRefs } from "pinia"
@@ -100,12 +100,28 @@
   })
   const handelproductType = (value: []) => {
     form.value.game_type = value
-    form.value.choice_game_type = 1
+    if (form.value.game_type.length > 0) {
+      form.value.choice_game_type = 1
+    }
   }
   const handelproductCode = (value: []) => {
     form.value.product_code = value
-    form.value.choice_game_type = 2
+    if (form.value.product_code.length > 0) {
+      form.value.choice_game_type = 2
+    }
   }
+
+  watch(
+    () => form.value.choice_game_type,
+    (val: number) => {
+      if (val === 1) {
+        form.value.product_code = []
+      } else {
+        form.value.game_type = []
+      }
+    },
+    { immediate: false }
+  )
 
   const handleInput = () => {
     ProductCodeSearch.length = 0 // Clear the array before filtering

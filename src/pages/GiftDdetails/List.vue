@@ -34,7 +34,7 @@
               <!-- 功能 -->
               <q-td key="actions" :props="props">
                 <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
-                <q-btn color="red" @click="onRemove(props.row)">{{ $t("btn.cancel") }}</q-btn>
+                <q-btn color="red" @click="onRemove(props.row)" v-if="permission.edit">{{ $t("btn.cancel") }}</q-btn>
               </q-td>
             </q-tr>
           </template>
@@ -96,7 +96,9 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useQueryStore } from "@/stores/queryStore"
   import { format } from "date-fns"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const { t } = useI18n()
   const $q = useQuasar()
 
