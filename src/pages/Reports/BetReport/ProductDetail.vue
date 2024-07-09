@@ -185,7 +185,8 @@
       align: "right",
       useSubTotalColumn: true,
       subTotalColumn: "profit_rate",
-      totalColumn: "profit_rate"
+      totalColumn: "profit_rate",
+      appendStringI18nKey: "%"
     },
     {
       name: "bonus",

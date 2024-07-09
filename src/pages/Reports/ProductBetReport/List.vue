@@ -201,7 +201,8 @@
         align: "center",
         useSubTotalColumn: currency ? true : false,
         subTotalColumn: currency ? "profit_rate" : "",
-        totalColumn: currency ? "profit_rate" : ""
+        totalColumn: currency ? "profit_rate" : "",
+        appendStringI18nKey: currency ? "%" : ""
       },
       {
         name: "bonus",
