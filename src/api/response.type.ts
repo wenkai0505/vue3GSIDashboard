@@ -980,6 +980,10 @@ export type GameItem = {
   status: number
   created_at: string
   updated_at: string
+  game_type: GAME_TYPE.Enums
+  name: string
+  code: string
+  product_name: string
 }
 
 export type GameList = GameItem[]

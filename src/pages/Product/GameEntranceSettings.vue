@@ -23,17 +23,17 @@
         >
           <template #body-cell-product="props">
             <q-td :props="props">
-              {{ getProductName(props.row.id) }}
+              {{ props.row.product_name }}
             </q-td>
           </template>
           <template #body-cell-game_code="props">
             <q-td :props="props">
-              {{ queryStore.gameIdMap[props.row.id]?.game_code || "" }}
+              {{ props.row.code }}
             </q-td>
           </template>
           <template #body-cell-game_name="props">
             <q-td :props="props">
-              {{ queryStore.gameIdMap[props.row.id]?.game_name || "" }}
+              {{ props.row.name }}
             </q-td>
           </template>
 
@@ -60,7 +60,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, computed, onMounted } from "vue"
+  import { ref, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useQueryStore } from "@/stores/queryStore"
@@ -129,21 +129,6 @@
     }
   ])
 
-  function getProductName(gameId: number) {
-    if (!gameId) {
-      return ""
-    }
-
-    const gameInfo = queryStore.gameIdMap[gameId]
-    if (!gameInfo?.product_code) {
-      return ""
-    }
-
-    const productInfo = queryStore.productCodeMap[gameInfo.product_code]
-
-    return productInfo?.product_name || ""
-  }
-
   const updateGameStatus = async (value: number, ids: number[]) => {
     const payload: Request.SetGameStatus = {
       ids,
@@ -181,11 +166,6 @@
     const numberStatus = status ? 1 : 0
     updateGameStatus(numberStatus, ids)
   }
-
-  onMounted(async () => {
-    await queryStore.getGameDropdownList()
-    await queryStore.getProductDropdownList()
-  })
 </script>
 <style>
   .top_control_bar .q-checkbox__inner--truthy {
