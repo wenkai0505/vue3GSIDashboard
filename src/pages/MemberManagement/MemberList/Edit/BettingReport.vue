@@ -23,10 +23,10 @@
                 {{ genTimeFormat(props.row.settled_at) }}
               </q-td>
               <q-td key="status" :props="props">
-                {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status] || "common.unknow") }}
+                {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status as SETTLEMENT_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id] || "common.unknow") }}
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="product_title" :props="props">
                 {{ props.row.product_title }}

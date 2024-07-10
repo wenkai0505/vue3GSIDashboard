@@ -632,7 +632,6 @@ export default {
     "operator": "操作者",
     "withdrawal_number": "出金番号",
     "tier_when_withdrawal": "出金時のレベル",
-    "withdrawal_currency": "出金額",
     "actual_withdrawal": "実際の出金額",
     "first_withdrawal": "初回出金特典",
     "save_withdrawal_status": "出金状態",
@@ -1067,9 +1066,9 @@ export default {
   },
   "settlement_type": {
     "un_settlement": "未決済",
-    "prized": "ペイアウト",
+    "tip": "ペイアウト",
     "settled": "決済済み",
-    "rollback": "取り消し済み"
+    "void": "取り消し済み"
   },
   "error_msg": {
     "date_type_is_required": "少なくとも1つの時間タイプを選択してください",

@@ -635,7 +635,7 @@ export default {
     "operator": "操作人",
     "withdrawal_number": "出款编号",
     "tier_when_withdrawal": "出款时层级",
-    "withdrawal_currency": "出款金额",
+    "withdrawal_currency": "出款币别",
     "actual_withdrawal": "实际出款",
     "first_withdrawal": "首出",
     "save_withdrawal_status": "出款状态",
@@ -912,9 +912,8 @@ export default {
     "quota_type": "调整类型",
     "active_people": "活耀人数",
     "read_status": "读取状态",
-    "blockchain": "区块链",
-    "currency_brand": "币别",
-    "chain": "链"
+    "currency_brand": "虚拟货币",
+    "chain": "区块链"
   },
   "message": {
     "success": "成功",
@@ -1074,9 +1073,9 @@ export default {
   },
   "settlement_type": {
     "un_settlement": "未结算",
-    "prized": "派彩",
+    "tip": "派彩中",
     "settled": "已结算",
-    "rollback": "已撤销"
+    "void": "已撤销"
   },
   "error_msg": {
     "date_type_is_required": "请至少选择一个时间类型",
@@ -1320,7 +1319,7 @@ export default {
   "fund_method_type": {
     "money_transfer": "银行转帐",
     "electronic_wallet": "电子钱包",
-    "crypto_wallet": "加密货币钱包",
+    "crypto_wallet": "虚拟货币钱包",
     "apple_pay": "苹果支付",
     "paypal": "贝宝"
   },

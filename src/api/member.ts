@@ -8,7 +8,8 @@ import {
   MEMBER_LEVEL_MODIFY_TYPE,
   REWARD_STATUS,
   REWARD_TYPE,
-  SITE_MESSAGE_TYPE
+  SITE_MESSAGE_TYPE,
+  FUND_METHOD_TYPE
 } from "@/utils/constants"
 
 import * as fakeData from "@/api/fakeData/member"
@@ -528,16 +529,24 @@ export const getWithdrawSetting = async (params: Request.GetBankSettingItem) => 
 }
 
 export const updateWithdrawSetting = async (params: Request.GetBankSettingItemList) => {
-  const payload = {
-    payment_type_id: params.type,
-    name: params.bank,
-    branch: params.branch,
-    account_number: params.card_no,
-    currency_id: params.currency,
-    account_name: params.account_name,
-    wallet_address: params.wallet_address,
-    currency_brand: params.currency_brand,
-    chain: params.chain
+  let payload = {}
+  if (params.type === FUND_METHOD_TYPE.Enums.MoneyTransfer) {
+    payload = {
+      payment_type_id: params.type,
+      name: params.bank,
+      branch: params.branch,
+      account_number: params.card_no,
+      currency_id: params.currency,
+      account_name: params.account_name
+    }
+  } else if (params.type === FUND_METHOD_TYPE.Enums.CryptoWallet) {
+    payload = {
+      payment_type_id: params.type,
+      wallet_address: params.wallet_address,
+      currency_brand: params.currency_brand,
+      chain: params.chain,
+      currency_id: params.currency
+    }
   }
   return await put<Response.WithdrawSettingItem>(
     `withdraw/member/${params.id}/bank_card/${params.bank_card_id}`,
@@ -549,16 +558,24 @@ export const updateWithdrawSetting = async (params: Request.GetBankSettingItemLi
 }
 
 export const addWithdrawSetting = async (params: Request.GetBankSettingItemList) => {
-  const payload = {
-    payment_type_id: params.type,
-    name: params.bank,
-    branch: params.branch,
-    account_number: params.card_no,
-    currency_id: params.currency,
-    account_name: params.account_name,
-    wallet_address: params.wallet_address,
-    currency_brand: params.currency_brand,
-    chain: params.chain
+  let payload = {}
+  if (params.type === FUND_METHOD_TYPE.Enums.MoneyTransfer) {
+    payload = {
+      payment_type_id: params.type,
+      name: params.bank,
+      branch: params.branch,
+      account_number: params.card_no,
+      currency_id: params.currency,
+      account_name: params.account_name
+    }
+  } else if (params.type === FUND_METHOD_TYPE.Enums.CryptoWallet) {
+    payload = {
+      payment_type_id: params.type,
+      wallet_address: params.wallet_address,
+      currency_brand: params.currency_brand,
+      chain: params.chain,
+      currency_id: params.currency
+    }
   }
   return await post<Response.WithdrawSettingItem>(`withdraw/member/${params.id}/bank_card`, payload, {
     name: "addWithdrawSettingList"
