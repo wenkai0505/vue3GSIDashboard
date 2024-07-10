@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
+        <div class="row q-mb-md justify-start" v-if="permission.edit">
           <q-btn outline color="main-color" @click="onAdd">
             {{ $t("btn.add") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
@@ -33,7 +33,7 @@
                 {{ props.row.context }}
               </q-td>
               <!-- 功能 -->
-              <q-td key="actions" :props="props">
+              <q-td key="actions" :props="props" v-if="permission.edit">
                 <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
@@ -123,7 +123,9 @@
   import { getNoteSettingList, deleteNoteSetting, updateNoteSetting, addNoteSetting } from "@/api/systemSettings"
   import type { GetNoteSettingList } from "@/api/request.type"
   import type { NoteSettingItem } from "@/api/response.type"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
@@ -142,36 +144,41 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "id",
-      label: t("table_header.number"),
-      field: "id",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "title",
-      label: t("table_header.title"),
-      field: "title",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "context",
-      label: t("table_header.remark"),
-      field: "context",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.function"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      {
+        name: "id",
+        label: t("table_header.number"),
+        field: "id",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "title",
+        label: t("table_header.title"),
+        field: "title",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "context",
+        label: t("table_header.remark"),
+        field: "context",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 如果無編輯權限 actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
 
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     edit: {

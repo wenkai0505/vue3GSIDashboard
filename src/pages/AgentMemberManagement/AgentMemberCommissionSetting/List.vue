@@ -35,14 +35,15 @@
                 <span v-else>{{ $t("settlement_cycle.weekly") }}</span>
               </q-td>
               <!-- 啟/停用 -->
-              <q-td key="enable" :props="props">
+              <q-td key="enabled" :props="props">
                 <q-toggle
-                  v-model="props.row.enable"
+                  v-model="props.row.enabled"
                   color="green"
-                  :false-value="0"
-                  :true-value="1"
+                  :false-value="false"
+                  :true-value="true"
+                  :disable="!permission.edit"
                   keep-color
-                  @click="updateEnable(props.row)"
+                  @update:model-value="updateEnable(props.row)"
                 />
               </q-td>
 
@@ -175,9 +176,9 @@
       align: "center"
     },
     {
-      name: "enable",
+      name: "enabled",
       label: t("query_params.member_frozen_status"),
-      field: "enable",
+      field: "enabled",
       sortable: false,
       align: "center"
     },
@@ -248,10 +249,10 @@
     })
   }
 
-  const updateEnable = async (row: GetAgentMemberCommissionSetting) => {
+  const updateEnable = async (row: { id: number; enabled: boolean }) => {
     let sendData = {
       id: row.id,
-      enabled: row.enable === 1 ? true : false
+      enabled: row.enabled
     }
     const res = await updateAgentMemberCommissionSetting(sendData)
     if (res.code === 0) {

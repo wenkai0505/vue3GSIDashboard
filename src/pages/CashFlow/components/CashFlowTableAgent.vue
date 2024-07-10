@@ -33,9 +33,14 @@
           <span v-else>{{ $t("table_header.inactive") }}</span>
         </td>
         <td>
-          <q-toggle v-model="item.display" color="green" @update:model-value="updateGatewayStatus($event, item.id)" />
+          <q-toggle
+            v-model="item.display"
+            :disable="!permission.edit"
+            color="green"
+            @update:model-value="updateGatewayStatus($event, item.id)"
+          />
         </td>
-        <td>
+        <td v-if="permission.edit">
           <div class="row">
             <q-btn flat fab-mini color="blue cursor-pointer" @click="onEdit(item)">
               {{ $t("btn.edit") }}
@@ -79,7 +84,9 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { table } from "console"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const props = defineProps({
     tableData: {
       type: Array<Response.GatewayItem>,
@@ -174,7 +181,7 @@
         align: "center"
       }
     ]
-    return column
+    return permission.value.edit ? column : column.filter((column) => column.name !== "actions")
   })
   const dialogData = reactive({
     delete: {

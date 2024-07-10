@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start q-gutter-xs top_control_bar">
+        <div class="row q-mb-md justify-start q-gutter-xs top_control_bar" v-if="permission.edit">
           <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(true)">{{
             $t("btn.batch_open")
           }}</q-btn>
@@ -44,6 +44,7 @@
                 color="green"
                 :false-value="0"
                 :true-value="1"
+                :disable="!permission.edit"
                 @update:model-value="updateGameStatus($event, [props.row.id])"
               />
             </q-td>
@@ -70,7 +71,9 @@
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { useEnv } from "src/hook/useEnv"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const $q = useQuasar()
   const { t } = useI18n()
   const selected = ref<Response.GetProductGameSetting>([])

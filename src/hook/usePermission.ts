@@ -1,6 +1,7 @@
 import { usePermissionStore } from "src/stores/permissionStore"
 import { ref } from "vue"
 import { useRoute } from "vue-router"
+import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
 
 export function usePermission() {
   const route = useRoute()
@@ -8,7 +9,8 @@ export function usePermission() {
   const pId = route.meta.permission as number[]
   const pType = ["edit", "export"]
   const permission = ref<{ edit?: boolean; export?: boolean }>({})
-
+  const { envData } = useEnv()
+  const appMode = envData().VITE_APP_MODE
   const result: { [key: string]: boolean } = {}
   for (let type of pType) {
     result[type] = false
@@ -29,10 +31,17 @@ export function usePermission() {
       }
     }
   }
-  //暫時
+
   permission.value = { edit: true, export: true }
+  //暫時關閉
   //permission.value = result
-  console.log(result)
+
+  //總控暫時關閉功能
+  if (appMode === ENV_MODE_ENUM.ADMIN) {
+    permission.value = { edit: true, export: true }
+  }
+
+  //console.log(result)
 
   return { permission }
 }

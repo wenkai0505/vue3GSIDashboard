@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
+        <div class="row q-mb-md justify-start" v-if="permission.edit">
           <q-btn outline color="main-color" @click="onAdd">
             {{ $t("btn.add") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
@@ -30,7 +30,7 @@
               </q-td>
 
               <!-- 功能 -->
-              <q-td key="actions" :props="props">
+              <q-td key="actions" :props="props" v-if="permission.edit">
                 <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
@@ -77,7 +77,9 @@
   import type { IpWhiteListItem } from "@/api/response.type"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const { t } = useI18n()
   const router = useRouter()
   const queryConfigs = reactive<IQueryConfig>({
@@ -94,36 +96,41 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "ip_address",
-      label: t("table_header.ip_name"),
-      field: "ip_address",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "creation_date",
-      label: t("table_header.creation_date"),
-      field: "creation_date",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.function"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "remark",
-      label: t("table_header.remark"),
-      field: "remark",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      {
+        name: "ip_address",
+        label: t("table_header.ip_name"),
+        field: "ip_address",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "creation_date",
+        label: t("table_header.creation_date"),
+        field: "creation_date",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "remark",
+        label: t("table_header.remark"),
+        field: "remark",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 如果無編輯權限 actions 移除
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
 
   function onAdd() {
     router.push({

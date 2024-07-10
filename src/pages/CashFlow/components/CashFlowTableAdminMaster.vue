@@ -44,10 +44,11 @@
           <q-toggle
             v-model="props.row.enable"
             color="green"
+            :disable="!permission.edit"
             @update:model-value="updateGatewayStatus($event, props.row.id)"
           />
         </q-td>
-        <q-td key="actions" :props="props">
+        <q-td key="actions" :props="props" v-if="permission.edit">
           <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
             {{ $t("btn.edit") }}
           </q-btn>
@@ -72,7 +73,9 @@
   import { useEnv, ENV_MODE_ENUM } from "@/hook/useEnv"
   import type * as Response from "@/api/response.type"
   import { FUND_METHOD_TYPE, SERVICE_TYPE, CURRENCY_TYPE } from "@/utils/constants"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const props = defineProps({
     tableData: {
       type: Array<Response.GatewayItem>,
@@ -156,6 +159,10 @@
           align: "center"
         }
       ]
+      // 移除 actions 列
+      dynamicColumn = permission.value.edit
+        ? dynamicColumn
+        : dynamicColumn.filter((column) => column.name !== "actions")
     }
     if (isGeneralAgentMode) {
       dynamicColumn = [
@@ -188,6 +195,10 @@
           align: "center"
         }
       ]
+      // 移除 actions 列
+      dynamicColumn = permission.value.edit
+        ? dynamicColumn
+        : dynamicColumn.filter((column) => column.name !== "actions")
     }
     return column.concat(dynamicColumn)
   })

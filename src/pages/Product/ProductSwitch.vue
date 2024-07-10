@@ -29,6 +29,7 @@
               <q-td key="status" :props="props">
                 <q-toggle
                   v-model="props.row.status"
+                  :disable="!permission.edit"
                   color="green"
                   :false-value="0"
                   :true-value="1"
@@ -62,7 +63,9 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getProductList, setProductStstus } from "@/api/product"
   import type * as Request from "@/api/request.type"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const { t } = useI18n()
   const $q = useQuasar()
 
