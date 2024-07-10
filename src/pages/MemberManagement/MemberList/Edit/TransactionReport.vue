@@ -9,7 +9,7 @@
           :rows="tableData"
           :columns="tableColumn"
           table-header-class="bg-success"
-          row-key="id"
+          row-key="trans_code"
         >
           <template #body="props">
             <q-tr>
@@ -20,22 +20,26 @@
                 {{ genTimeFormat(props.row.created_at) }}
               </q-td>
               <q-td key="currency_id" :props="props">
-                {{ dropdownData.currencyList.filter((item) => item.value === props.row.currency_id)[0].label }}
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="action_type" :props="props">
-                {{ $t(store.actionTypeList.filter((item) => item.value === props.row.action_type)[0].label) }}
+                {{ $t(ACTION_TYPE.I18nKeys[props.row.action_type as ACTION_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="payment_gateway_name" :props="props">
-                {{ props.row.payment_gateway_name }}
+                {{ props.row.payment_gateway_name || "-" }}
               </q-td>
               <q-td key="payment_type" :props="props">
-                {{ dropdownData.paymentTypeList.filter((item) => item.value === props.row.payment_type)[0].label }}
-              </q-td>
-              <q-td key="withdraw_amount" :props="props">
-                {{ props.row.withdraw_amount }}
+                {{
+                  props.row.payment_type
+                    ? $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums])
+                    : "-"
+                }}
               </q-td>
               <q-td key="deposit_amount" :props="props">
                 {{ props.row.deposit_amount }}
+              </q-td>
+              <q-td key="withdraw_amount" :props="props">
+                {{ props.row.withdraw_amount }}
               </q-td>
               <q-td key="verified_date" :props="props">
                 {{ genTimeFormat(props.row.verified_date) }}
@@ -80,6 +84,8 @@
   import { computed, onMounted, reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
+  import { CURRENCY_TYPE, FUND_METHOD_TYPE, ACTION_TYPE } from "@/utils/constants"
+
   const { t } = useI18n()
   const store = useQueryStore()
   const route = useRoute()
@@ -153,16 +159,6 @@
       align: "center"
     },
     {
-      name: "withdraw_amount",
-      label: t("table_header.withdrawal_amount"),
-      field: "withdraw_amount",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "total_deposit",
-      totalColumn: "total_deposit"
-    },
-    {
       name: "deposit_amount",
       label: t("table_header.total_deposit"),
       field: "deposit_amount",
@@ -171,6 +167,16 @@
       useSubTotalColumn: true,
       subTotalColumn: "total_withdraw",
       totalColumn: "total_withdraw"
+    },
+    {
+      name: "withdraw_amount",
+      label: t("table_header.withdrawal_amount"),
+      field: "withdraw_amount",
+      sortable: false,
+      align: "center",
+      useSubTotalColumn: true,
+      subTotalColumn: "total_deposit",
+      totalColumn: "total_deposit"
     },
     {
       name: "verified_date",
