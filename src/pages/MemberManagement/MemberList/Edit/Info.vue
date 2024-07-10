@@ -346,7 +346,7 @@
         </template>
       </q-table>
 
-      <q-card-section class="q-pb-xs">
+      <q-card-section class="q-pb-xs" v-if="!siteStore.isCredit">
         <div class="text-h6 text-bold">{{ $t("common.current_audit") }}</div>
       </q-card-section>
       <q-table
@@ -357,6 +357,7 @@
         :columns="balanceTableColumn"
         row-key="id"
         table-header-class="bg-success"
+        v-if="!siteStore.isCredit"
       >
         <template #body="props">
           <q-tr :props="props">
@@ -409,6 +410,7 @@
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import VueEasyLightbox from "vue-easy-lightbox"
   import { useEnv } from "src/hook/useEnv"
+  import { useSiteStore } from "@/stores/siteStore"
 
   type CurrencyBalances = {
     [key: string]: number
@@ -423,6 +425,8 @@
   const { genTimeFormat, moneyFormat } = useCommon()
   const labelLoaded = ref(false)
   const store = useQueryStore()
+  const siteStore = useSiteStore()
+
   interface IDropdownItem<T> {
     label: string
     value: string | number
