@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-end q-gutter-xs">
+        <div class="row q-mb-md justify-end q-gutter-xs" v-if="permission.edit">
           <div class="date-row">
             <div class="date">
               <DateRangeSelector />
@@ -44,7 +44,7 @@
           </template>
 
           <template #body-cell-actions="props">
-            <q-td :props="props">
+            <q-td :props="props" v-if="permission.edit">
               <div class="q-gutter-sm">
                 <q-btn class="btn-yellow" text-color="white">{{ $t("table_header.maintenance_now") }}</q-btn>
                 <q-btn class="q-ml-md btn-pink" text-color="white">{{ $t("table_header.cancel") }}</q-btn>
@@ -75,7 +75,9 @@
   import type { GetProductMaintenSetting } from "@/api/request.type"
   import { useEnv } from "src/hook/useEnv"
   import DateRangeSelector from "components/SharedComponents/DateRangeSelector.vue"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
@@ -98,7 +100,8 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+  const columns: QTableProps["columns"] = [
     {
       name: "product_type",
       label: t("table_header.product_type"),
@@ -141,7 +144,12 @@
       sortable: false,
       align: "center"
     }
-  ])
+  ];
+
+  // 根據 permission.value.edit 的值來決定是否移除 actions 列
+  return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions");
+});
+
 
   //判斷不同appMode哪些欄位顯示跟隱藏
   /*if (appMode != "admin") {

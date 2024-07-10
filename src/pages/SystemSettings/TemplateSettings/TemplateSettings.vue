@@ -66,7 +66,7 @@
           <img class="mask-magnifier" src="~assets/images/common/Icon-magnifier.png" alt="" @click="onShow" />
         </div>
       </q-card-section>
-      <q-card-section align="center">
+      <q-card-section align="center" v-if="permission.edit">
         <q-btn class="q-px-xl" color="primary" outline>{{ $t("btn.cancel") }}</q-btn>
         <q-btn class="q-px-xl q-ml-md" color="primary" @click="onApply">{{ $t("btn.apply") }}</q-btn>
       </q-card-section>
@@ -97,7 +97,9 @@
   import mobile4 from "@/assets/images/template/mobile4.png"
   import mobile5 from "@/assets/images/template/mobile5.png"
   import mobile6 from "@/assets/images/template/mobile6.png"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   type imageObj = {
     id: number
     name: number

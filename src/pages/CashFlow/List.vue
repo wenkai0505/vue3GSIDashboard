@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div v-if="isAgentMode" class="row q-mb-md justify-start">
+        <div v-if="isAgentMode && permission.edit" class="row q-mb-md justify-start">
           <q-btn outline color="main-color" @click="onAdd">
             {{ $t("btn.add") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
@@ -89,6 +89,10 @@
   import { getGatewayList, setGatewayInfo, getGatewayDetail, setAgentGatewayInfo } from "@/api/paymentGateway"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
+
+  import { usePermission } from "@/hook/usePermission"
+
+  const { permission } = usePermission()
 
   const router = useRouter()
   const { t } = useI18n()

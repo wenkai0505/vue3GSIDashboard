@@ -11,8 +11,9 @@ import { ref } from "vue"
 
 /*列表*/
 export const getAgentMemberCommissionSettingList = (params: Request.GetAgentMemberCommissionSetting) => {
+  console.log(params)
   const payload = {
-    name: params.commission_name,
+    name: params.commissionName,
     //account: params.memberAccount,
     enabled: params.enable
     /* offset: params.offset,
@@ -73,7 +74,7 @@ export const getAgentMemberCommissionSettingDetail = async (id: number) => {
 }
 
 /*更新*/
-export const updateAgentMemberCommissionSetting = async (params: Request.UpdateAgentCommissionItem) => {
+export const updateAgentMemberCommissionSetting = async (params: { id: number; enabled: boolean }) => {
   return put(`commissions/settings/${params.id}`, params, { name: "updateAgentMemberCommissionSetting" })
 }
 

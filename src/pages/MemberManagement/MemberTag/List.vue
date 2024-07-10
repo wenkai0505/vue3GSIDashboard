@@ -43,6 +43,7 @@
                   :false-value="false"
                   :true-value="true"
                   keep-color
+                  :disable="!permission.edit"
                   @click="updateStatus(props.row)"
                 />
               </q-td>
