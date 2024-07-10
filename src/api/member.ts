@@ -601,27 +601,27 @@ export const getMemberTransactionReport = async (params: Request.GetMemberTransa
     code: number
     offset: number
     size: number
+    date_type: number
     start_date?: string
     end_date?: string
-    updated_start?: string
-    updated_end?: string
   }
+
   const payload: TransactionPayload = {
     currency_id: params.currency,
     payment_type: params.paymentType,
     action_type: params.tradingActionType,
     code: params.transactionNumber,
     offset: params.offset,
-    size: params.size
+    size: params.size,
+    date_type: typeof params.dateType === "string" ? 0 : params.dateType,
+    start_date: format(Number(params.start), "yyyy-MM-dd HH:mm:ss"),
+    end_date: format(Number(params.end), "yyyy-MM-dd HH:mm:ss")
   }
 
-  if (params.dateType === 1) {
-    payload.start_date = format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'")
-    payload.end_date = format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'")
-  } else {
-    payload.updated_start = format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'")
-    payload.updated_end = format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'")
-  }
+  // if (params.dateType === 1 || params.dateType === 2) {
+  //   payload.start_date = format(Number(params.start), "yyyy-MM-dd HH:mm:ss")
+  //   payload.end_date = format(Number(params.end), "yyyy-MM-dd HH:mm:ss")
+  // }
 
   return get<Response.GetMemberTransactionReport>("/member/" + params.id + "/transaction/list", payload, {
     name: "EditTransactionReport"
