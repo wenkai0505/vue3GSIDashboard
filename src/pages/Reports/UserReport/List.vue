@@ -79,6 +79,9 @@
   import { useSearch } from "@/hook/useSearch"
   import { useQueryStore } from "@/stores/queryStore"
   import { useEnv } from "src/hook/useEnv"
+  import { usePermission } from "@/hook/usePermission"
+  const { permission } = usePermission()
+
   const { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
   const { t } = useI18n()
@@ -92,7 +95,7 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
-      useExport: true
+      useExport: permission.value.export
     }
     // 區分環境
     if (isGeneralAgentMode) {
@@ -299,7 +302,8 @@
       },
       query: {
         start,
-        end
+        end,
+        export: permission.value.export === true ? "true" : "false"
       }
     })
   }

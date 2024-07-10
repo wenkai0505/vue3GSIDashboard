@@ -91,10 +91,13 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { CURRENCY_TYPE, SETTLEMENT_TYPE } from "@/utils/constants"
+  import { usePermission } from "@/hook/usePermission"
+  const { permission } = usePermission()
+
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
-    useExport: true,
+    useExport: permission.value.export,
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,

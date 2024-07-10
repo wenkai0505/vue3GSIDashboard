@@ -110,6 +110,8 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { useLanguageStore } from "@/stores/languageStore"
   import { ACCOUNT_FLOW_TYPE, QUOTA_TYPE } from "@/utils/constants"
+  import { usePermission } from "@/hook/usePermission"
+  const { permission } = usePermission()
 
   const { t } = useI18n()
   const store = useQueryStore()
@@ -124,6 +126,7 @@
     useTimePicker: true,
     useAccountFlowType: true,
     // 目前沒有功能暫時隱藏
+    // useExport: permission.value.export
     useExport: false
   })
 

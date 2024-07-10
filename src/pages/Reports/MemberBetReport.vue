@@ -73,6 +73,8 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+  import { usePermission } from "@/hook/usePermission"
+  const { permission } = usePermission()
 
   const { t } = useI18n()
   const route = useRoute()
@@ -86,7 +88,7 @@
     useCurrency: true,
     useDatePicker: true,
     useTimePicker: true,
-    useExport: true
+    useExport: permission.value.export
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMemberBetReportList)

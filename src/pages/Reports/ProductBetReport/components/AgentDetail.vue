@@ -90,6 +90,7 @@
     allowSameSubmit: true,
     usePagination: true,
     // 目前沒有功能暫時隱藏
+    // useExport: Boolean(route.query.export)
     useExport: false
   })
 
@@ -195,7 +196,7 @@
   })
 
   const goMemberDetail = async (item: ProductDetail) => {
-    const { start, end, currency_title, product_title } = route.query
+    const { start, end, currency_title, product_title, export: isExport } = route.query
     router.push({
       name: "ProductBetReportMemberDetail",
       params: {
@@ -207,17 +208,19 @@
         end,
         currency_title: currency_title,
         member_account: item.member_account,
-        product_title: product_title
+        product_title: product_title,
+        export: isExport
       }
     })
   }
   function onBackTo() {
-    const { start, end } = route.query
+    const { start, end, export: isExport } = route.query
     router.push({
       name: "ProductBetReportList",
       query: {
         start,
-        end
+        end,
+        export: isExport
       }
     })
   }

@@ -77,7 +77,7 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useExport: true
+    useExport: Boolean(route.query.export)
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(
@@ -146,12 +146,13 @@
   }
 
   function onBackTo() {
-    const { start, end } = route.query
+    const { start, end, export: isExport } = route.query
     router.push({
       name: "CashReportList",
       query: {
         start,
-        end
+        end,
+        export: isExport
       }
     })
   }

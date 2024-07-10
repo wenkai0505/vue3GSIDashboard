@@ -78,6 +78,7 @@
     allowSameSubmit: true,
     usePagination: true,
     // 目前沒有功能暫時隱藏
+    // useExport: Boolean(route.query.export)
     useExport: false
   })
   const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(getAdminCashReportDetail)
@@ -145,12 +146,13 @@
   }
 
   function onBackTo() {
-    const { start, end } = route.query
+    const { start, end, export: isExport } = route.query
     router.push({
       name: "CashReportList",
       query: {
         start,
-        end
+        end,
+        export: isExport
       }
     })
   }

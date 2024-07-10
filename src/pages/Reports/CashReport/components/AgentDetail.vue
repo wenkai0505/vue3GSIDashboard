@@ -81,7 +81,7 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
-    useExport: true
+    useExport: Boolean(route.query.export)
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(getAgentCashReportDetail)
@@ -178,22 +178,28 @@
     }
   }
   const goMemberDetail = async (item: cashReportItemDetail) => {
+    const { export: isExport } = route.query
+
     router.push({
       name: "CashReportMemberDetail",
       params: {
         currencyId: item.currency_id,
         memberId: item.member_id,
         memberAccount: item.member_account
+      },
+      query: {
+        export: isExport
       }
     })
   }
   function onBackTo() {
-    const { start, end } = route.query
+    const { start, end, export: isExport } = route.query
     router.push({
       name: "CashReportList",
       query: {
         start,
-        end
+        end,
+        export: isExport
       }
     })
   }

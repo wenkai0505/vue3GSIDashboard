@@ -77,6 +77,8 @@
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
   import { useQueryStore } from "@/stores/queryStore"
+  import { usePermission } from "@/hook/usePermission"
+  const { permission } = usePermission()
 
   const { t } = useI18n()
   const route = useRoute()
@@ -89,7 +91,7 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
-      useExport: true
+      useExport: permission.value.export
     }
     // 區分環境
     if (isGeneralAgentMode) {
@@ -228,7 +230,8 @@
         start,
         end,
         product_title: row.product_title,
-        currency_title: row.currency
+        currency_title: row.currency,
+        export: permission.value.export === true ? "true" : "false"
       }
     })
   }
