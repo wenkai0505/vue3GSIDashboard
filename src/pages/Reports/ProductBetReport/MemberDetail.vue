@@ -106,6 +106,7 @@
     allowSameSubmit: true,
     usePagination: true,
     // 目前沒有功能暫時隱藏
+    // useExport: Boolean(route.query.export)
     useExport: false
   })
 

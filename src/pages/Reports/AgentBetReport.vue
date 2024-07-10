@@ -76,6 +76,8 @@
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
+  import { usePermission } from "@/hook/usePermission"
+  const { permission } = usePermission()
 
   const { t } = useI18n()
   const { moneyFormat } = useCommon()
@@ -92,6 +94,7 @@
     // 目前報表只有結算時間 暫時隱藏選項
     // useDateType: true,
     // 目前沒有功能暫時隱藏
+    // useExport: permission.value.export
     useExport: false
   })
 

@@ -88,6 +88,7 @@
     allowSameSubmit: true,
     usePagination: true,
     // 目前沒有功能暫時隱藏
+    // useExport: Boolean(route.query.export)
     useExport: false
   })
 
@@ -191,13 +192,14 @@
     console.log("onExport")
   }
   function onBackTo() {
-    const { start, end, currency_title } = route.query
+    const { start, end, currency_title, export: isExport } = route.query
     router.push({
       name: "ProductBetReportList",
       query: {
         start,
         end,
-        currency_title: currency_title
+        currency_title: currency_title,
+        export: isExport
       }
     })
   }

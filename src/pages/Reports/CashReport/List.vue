@@ -67,6 +67,9 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
+  import { usePermission } from "@/hook/usePermission"
+  const { permission } = usePermission()
+
   const { isAdminMode, isGeneralAgentMode } = useEnv()
   const store = useQueryStore()
 
@@ -81,7 +84,7 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
-      useExport: !isAdminMode ? true : false
+      useExport: !isAdminMode && permission.value.export ? true : false
     }
     // 區分環境
     if (isGeneralAgentMode) {
@@ -152,6 +155,7 @@
   const goDetail = async (item: cashReportItemDetail) => {
     store.getCurrencyList()
     const { start, end } = route.query
+
     router.push({
       name: "CashReportDetail",
       params: {
@@ -160,7 +164,8 @@
       },
       query: {
         start,
-        end
+        end,
+        export: permission.value.export === true ? "true" : "false"
       }
     })
   }
