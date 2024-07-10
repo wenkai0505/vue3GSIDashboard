@@ -165,8 +165,8 @@
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      subTotalColumn: "total_withdraw",
-      totalColumn: "total_withdraw"
+      subTotalColumn: "total_deposit",
+      totalColumn: "total_deposit"
     },
     {
       name: "withdraw_amount",
@@ -175,8 +175,8 @@
       sortable: false,
       align: "center",
       useSubTotalColumn: true,
-      subTotalColumn: "total_deposit",
-      totalColumn: "total_deposit"
+      subTotalColumn: "total_withdraw",
+      totalColumn: "total_withdraw"
     },
     {
       name: "verified_date",
