@@ -635,7 +635,7 @@ export default {
     "operator": "操作人",
     "withdrawal_number": "出款編號",
     "tier_when_withdrawal": "出款時層級",
-    "withdrawal_currency": "出款金額",
+    "withdrawal_currency": "出款幣別",
     "actual_withdrawal": "實際出款",
     "first_withdrawal": "首出",
     "save_withdrawal_status": "出款狀態",
@@ -912,9 +912,8 @@ export default {
     "quota_type": "調整類型",
     "active_people": "活耀人數",
     "read_status": "讀取狀態",
-    "blockchain": "區塊鏈",
-    "currency_brand": "幣別",
-    "chain": "鏈"
+    "currency_brand": "虛擬貨幣",
+    "chain": "區塊鏈"
   },
   "message": {
     "success": "成功",
@@ -1074,9 +1073,9 @@ export default {
   },
   "settlement_type": {
     "un_settlement": "未結算",
-    "prized": "派彩",
+    "tip": "派彩中",
     "settled": "已結算",
-    "rollback": "已撤銷"
+    "void": "已撤銷"
   },
   "error_msg": {
     "date_type_is_required": "請至少選擇一個時間類型",
@@ -1320,7 +1319,7 @@ export default {
   "fund_method_type": {
     "money_transfer": "銀行轉帳",
     "electronic_wallet": "電子錢包",
-    "crypto_wallet": "加密貨幣錢包",
+    "crypto_wallet": "虛擬貨幣錢包",
     "apple_pay": "蘋果支付",
     "paypal": "貝寶"
   },

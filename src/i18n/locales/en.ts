@@ -635,7 +635,7 @@ export default {
     "operator": "Operator",
     "withdrawal_number": "Withdrawal Number",
     "tier_when_withdrawal": "Tier When Withdrawal",
-    "withdrawal_currency": "Withdrawal Currency",
+    "withdrawal_currency": "Withdrawal currency",
     "actual_withdrawal": "Actual Withdrawal",
     "first_withdrawal": "First Withdrawal",
     "save_withdrawal_status": "Save Withdrawal Status",
@@ -912,9 +912,8 @@ export default {
     "quota_type": "Type",
     "active_people": "Number of active people",
     "read_status": "Read Status",
-    "blockchain": "blockchain",
-    "currency_brand": "currency brand",
-    "chain": "chain"
+    "currency_brand": "Currency Brand",
+    "chain": "Chain"
   },
   "message": {
     "success": "Success",
@@ -1073,10 +1072,10 @@ export default {
     "winlose": "Net entry and exit"
   },
   "settlement_type": {
-    "un_settlement": "Un Settlement",
-    "prized": "Prized",
-    "settled": "Settled",
-    "rollback": "Rollback"
+    "un_settlement": "BET",
+    "tip": "TIP",
+    "settled": "SETTLED",
+    "void": "VOID"
   },
   "error_msg": {
     "date_type_is_required": "Please select at least one time type",

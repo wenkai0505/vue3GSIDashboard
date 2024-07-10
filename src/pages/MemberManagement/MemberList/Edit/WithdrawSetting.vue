@@ -63,25 +63,25 @@
         <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
       </template>
     </q-table>
-    <!-- 電子錢包 暫時沒有功能先隱藏 -->
+    <!-- 虛擬貨幣 -->
     <q-card-section>
       <div class="text-h6 text-grey-8">
-        {{ $t("table_header.electronic_wallet") }}
+        {{ $t("table_header.currency_brand") }}
       </div>
     </q-card-section>
     <q-table
       square
       hide-pagination
       :rows-per-page-options="[0]"
-      :rows="tableData.e_wallet_list"
-      :columns="electronicWalletTableColumn"
+      :rows="tableData.crypto_list"
+      :columns="cryptoWalletTableColumn"
       row-key="id"
       table-header-class="bg-success"
     >
       <template #body="props">
         <q-tr>
           <q-td key="id" :props="props">
-            {{ props.row.id }}
+            {{ tableData.crypto_list.indexOf(props.row) + 1 }}
           </q-td>
           <q-td key="wallet_address" :props="props">
             {{ props.row.wallet_address }}
@@ -89,8 +89,8 @@
           <q-td key="currency_code" :props="props">
             {{ props.row.currency_code }}
           </q-td>
-          <q-td key="blockchain" :props="props">
-            {{ props.row.blockchain }}
+          <q-td key="chain" :props="props">
+            {{ props.row.chain }}
           </q-td>
           <q-td key="created_at" :props="props">
             {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm:ss") }}
@@ -180,7 +180,7 @@
           </div>
         </div>
         <!-- 電子錢包 -->
-        <div v-if="dialogData.edit.type === FUND_METHOD_TYPE.Enums.ElectronicWallet">
+        <div v-if="dialogData.edit.type === FUND_METHOD_TYPE.Enums.CryptoWallet">
           <!-- 錢包位址 -->
           <div class="row q-col-gutter-md items-baseline q-mb-md">
             <div class="col-12 col-sm-3">*{{ $t("table_header.wallet_address") }}</div>
@@ -188,7 +188,7 @@
               <q-input v-model="dialogData.edit.wallet_address" outlined />
             </div>
           </div>
-          <!-- 幣別 -->
+          <!-- 虛擬貨幣 -->
           <div class="row q-col-gutter-md items-baseline q-mb-md">
             <div class="col-12 col-sm-3">*{{ $t("table_header.currency_brand") }}</div>
             <div class="col-12 col-sm-9">
@@ -201,6 +201,23 @@
             <div class="col-12 col-sm-9">
               <q-input v-model="dialogData.edit.chain" outlined />
             </div>
+          </div>
+        </div>
+        <!-- 出款幣別 -->
+        <div class="row q-col-gutter-md items-baseline q-mb-md">
+          <div class="col-12 col-sm-3">*{{ $t("table_header.withdrawal_currency") }}</div>
+          <div class="col-12 col-sm-9">
+            <q-select
+              v-model="dialogData.edit.currency"
+              :options="store.currencyList"
+              outlined
+              dense
+              emit-value
+              map-options
+              color="primary"
+              style="min-width: 4.6875rem"
+              :option-label="(item) => (item && item.label ? $t(`currency.${item.label}`) : item.value)"
+            />
           </div>
         </div>
       </template>
@@ -266,8 +283,8 @@
             </div>
           </div>
         </div>
-        <!-- 電子錢包 -->
-        <div v-if="dialogData.add.type === FUND_METHOD_TYPE.Enums.ElectronicWallet">
+        <!-- 虛擬貨幣錢包 -->
+        <div v-if="dialogData.add.type === FUND_METHOD_TYPE.Enums.CryptoWallet">
           <!-- 錢包位址 -->
           <div class="row q-col-gutter-md items-baseline q-mb-md">
             <div class="col-12 col-sm-3">*{{ $t("table_header.wallet_address") }}</div>
@@ -275,7 +292,7 @@
               <q-input v-model="dialogData.add.wallet_address" outlined />
             </div>
           </div>
-          <!-- 幣別 -->
+          <!-- 虛擬貨幣 -->
           <div class="row q-col-gutter-md items-baseline q-mb-md">
             <div class="col-12 col-sm-3">*{{ $t("table_header.currency_brand") }}</div>
             <div class="col-12 col-sm-9">
@@ -284,9 +301,26 @@
           </div>
           <!-- 區塊鏈 -->
           <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.blockchain") }}</div>
+            <div class="col-12 col-sm-3">*{{ $t("table_header.chain") }}</div>
             <div class="col-12 col-sm-9">
               <q-input v-model="dialogData.add.chain" outlined />
+            </div>
+          </div>
+          <!-- 出款幣別 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.withdrawal_currency") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-select
+                v-model="dialogData.add.currency"
+                :options="store.currencyList"
+                outlined
+                dense
+                emit-value
+                map-options
+                color="primary"
+                style="min-width: 4.6875rem"
+                :option-label="(item) => (item && item.label ? $t(`currency.${item.label}`) : item.value)"
+              />
             </div>
           </div>
         </div>
@@ -340,7 +374,7 @@
       e.label = t(e.label)
       return e
     })
-    .slice(0, 2)
+    .filter((e) => e.value === Enums.MoneyTransfer || e.value === Enums.CryptoWallet)
 
   const bankTableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
@@ -400,7 +434,7 @@
       align: "center"
     }
   ])
-  const electronicWalletTableColumn = computed<CustomQTableProps["columns"]>(() => [
+  const cryptoWalletTableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
       name: "id",
       label: t("table_header.id"),
@@ -417,15 +451,15 @@
     },
     {
       name: "currency_code",
-      label: t("table_header.currency"),
+      label: t("table_header.currency_brand"),
       field: "currency_code",
       sortable: false,
       align: "center"
     },
     {
-      name: "blockchain",
-      label: t("table_header.blockchain"),
-      field: "blockchain",
+      name: "chain",
+      label: t("table_header.chain"),
+      field: "chain",
       sortable: false,
       align: "center"
     },
@@ -449,7 +483,6 @@
     await store.getCurrencyList()
     Promise.all([onSubmit()])
   })
-
   const dialogData = reactive<{
     edit: {
       id: string
@@ -572,7 +605,7 @@
         return
       }
     }
-    if (dialogData.add.type === FUND_METHOD_TYPE.Enums.ElectronicWallet) {
+    if (dialogData.add.type === FUND_METHOD_TYPE.Enums.CryptoWallet) {
       if (dialogData.add.wallet_address === "") {
         $q.notify({
           type: "negative",
@@ -597,6 +630,14 @@
           timeout: 1000
         })
         return
+      } else if (dialogData.add.currency === 0) {
+        $q.notify({
+          type: "negative",
+          message: t("common.please_enter_currency"),
+          position: "top",
+          timeout: 1000
+        })
+        return
       }
     }
     openAddLoading()
@@ -613,7 +654,7 @@
       currency_brand: dialogData.add.currency_brand,
       chain: dialogData.add.chain
     }
-
+    console.log(sendData, "sendData")
     const res = await addWithdrawSetting(sendData)
     if (res.code === 0) {
       $q.notify({
@@ -648,7 +689,7 @@
     dialogData.add.bank = ""
     dialogData.add.branch = ""
     dialogData.add.card_no = ""
-    dialogData.add.currency = 0
+    dialogData.add.currency = store.currencyList.length > 0 ? store.currencyList[0].value : 0
     dialogData.add.account_name = ""
     dialogData.add.wallet_address = ""
     dialogData.add.currency_brand = ""
@@ -739,7 +780,7 @@
         return
       }
     }
-    if (dialogData.edit.type === FUND_METHOD_TYPE.Enums.ElectronicWallet) {
+    if (dialogData.edit.type === FUND_METHOD_TYPE.Enums.CryptoWallet) {
       if (dialogData.edit.wallet_address === "") {
         $q.notify({
           type: "negative",
@@ -760,6 +801,14 @@
         $q.notify({
           type: "negative",
           message: t("common.please_enter_branch"),
+          position: "top",
+          timeout: 1000
+        })
+        return
+      } else if (dialogData.edit.currency === 0) {
+        $q.notify({
+          type: "negative",
+          message: t("common.please_enter_currency"),
           position: "top",
           timeout: 1000
         })
