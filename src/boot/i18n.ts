@@ -4,13 +4,15 @@ import { createI18n } from "vue-i18n"
 import en from "src/i18n/locales/en"
 import zhCN from "src/i18n/locales/zh-CN"
 import zhTW from "src/i18n/locales/zh-TW"
+import jp from "src/i18n/locales/jp"
 import { useLanguageStore } from "src/stores/languageStore" // import the language store
 import { watch } from "vue"
 
 const messages: any = {
   en: en,
   "zh-CN": zhCN,
-  "zh-TW": zhTW
+  "zh-TW": zhTW,
+  jp: jp
   // other locales...
 }
 
