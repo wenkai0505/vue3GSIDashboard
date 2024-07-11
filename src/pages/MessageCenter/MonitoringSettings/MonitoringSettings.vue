@@ -509,7 +509,7 @@
               </thead>
               <tbody>
                 <tr v-for="(currency, index) in store.currencyList" :key="index">
-                  <td>{{ currency }}</td>
+                  <td>{{ currency.label }}</td>
                   <td>
                     <q-number v-model="dialogData.add.currency" dense borderless square />
                   </td>

@@ -435,13 +435,14 @@
   import { CURRENCY_TYPE, GAME_TYPE, LANGUAGE_TYPE, SETTLEMENT_CYCLE, SEND_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/gameType"
-  import { Products } from "@/utils/excel/excelFormat"
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSiteStore } from "@/stores/siteStore"
   import { getCurrencyList } from "@/api/common"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
+  import { useQueryStore } from "@/stores/queryStore"
+  const queryStore = useQueryStore()
 
   const route = useRoute()
   const router = useRouter()
@@ -596,9 +597,11 @@
     router.back()
   }
   const { search, isSuccess, tableData } = useSearch(getCommssionSettingSingleList)
-
+  let productList = ref([])
   onMounted(async () => {
     await getCurrency()
+    await queryStore.getProductDropdownList()
+    productList.value = queryStore.productDropdown.map((product) => product.label)
     const id = route.params.id as string
     Promise.all([search({ id: parseInt(id) })])
       .then(() => {
@@ -687,7 +690,7 @@
           const currency_id = column.name
           const currency_name = column.label
 
-          Object.values(Products).forEach((product, idx) => {
+          Object.values(productList.value).forEach((product, idx) => {
             const rebateRateConfigItem = form[0].rebate_rate_config.find(
               (config) =>
                 config.currency_id === currency_id && config.product_id === idx + 1 && config.game_type === item.value

@@ -339,6 +339,7 @@ export type GetBetReportList = BaseRequest & {
   id: number
   currency?: number
   currency_id?: number
+  product_code?: number
   game_type?: number
   code: string
   dateType: number
@@ -632,7 +633,7 @@ export type GetUserReportGeneralAgentExport = {
 
 export type GetUserReportList = BaseRequest & {
   id: number
-  date: number
+  date: string
   agentAccount: number
   adminAgentAccount?: string
   start: number
