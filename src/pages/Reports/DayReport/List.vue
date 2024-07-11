@@ -67,9 +67,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "src/hook/useDialog"
   const { t } = useI18n()
-  const { isOpen, openDialog } = useDialog()
 
   const router = useRouter()
   const onAction = (row: dayReportItem, type: string) => {
@@ -123,9 +121,5 @@
     }
   ])
 
-  function handleOpenDialog() {
-    console.log("handleOpenDialog")
-    isOpen.value = true
-  }
   function onExport() {}
 </script>

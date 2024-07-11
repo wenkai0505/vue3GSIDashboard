@@ -469,7 +469,6 @@
   import { CURRENCY_TYPE, GAME_TYPE, LANGUAGE_TYPE, SETTLEMENT_CYCLE, SEND_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/gameType"
-  import { Products } from "@/utils/excel/excelFormat"
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
   import { useCommon } from "@/hook/useCommon"
@@ -481,6 +480,8 @@
   import SubPage from "layouts/SubPage/Index.vue"
   import { useCommissionStore } from "@/stores/commissionStore"
   import { storeToRefs } from "pinia"
+  import { useQueryStore } from "@/stores/queryStore"
+  const queryStore = useQueryStore()
   const commissionStore = useCommissionStore()
   commissionStore.initCommissionItem()
   const { commissionItem: formData } = storeToRefs(commissionStore)
@@ -635,8 +636,11 @@
     })
     return gameColumns.sort((a, b) => (a.name as number) - (b.name as number))
   })
+  let productList = ref([])
   onMounted(async () => {
     await getCurrency()
+    await queryStore.getProductDropdownList()
+    productList.value = queryStore.productDropdown.map((product) => product.label)
     initTable()
   })
   const initTable = () => {
@@ -672,7 +676,7 @@
           const currency_id = column.name
           const currency_name = column.label
 
-          Object.values(Products).forEach((product, idx) => {
+          Object.values(productList.value).forEach((product, idx) => {
             const game_type = item.value
             const product_id = idx + 1
             const rate = 0

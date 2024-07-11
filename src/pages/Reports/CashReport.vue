@@ -65,8 +65,6 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { CURRENCY_TYPE } from "@/utils/constants"
-  import { useDialog } from "src/hook/useDialog"
-  const { isOpen, openDialog } = useDialog()
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({

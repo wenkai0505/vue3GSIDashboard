@@ -34,8 +34,8 @@
               <q-td key="status" :props="props">
                 {{
                   $t(
-                    SETTLEMENT_TYPE.I18nKeys[props.row.status]
-                      ? SETTLEMENT_TYPE.I18nKeys[props.row.status]
+                    SETTLEMENT_TYPE.I18nKeys[props.row.status as SETTLEMENT_TYPE.Enums]
+                      ? SETTLEMENT_TYPE.I18nKeys[props.row.status as SETTLEMENT_TYPE.Enums]
                       : "common.unknow"
                   )
                 }}

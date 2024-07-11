@@ -71,7 +71,7 @@
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
   import { getUserReportGeneralAgentList, getUserReportGeneralAgentExport } from "@/api/report"
-  import type { GetUserReportList, reportGeneralAgentData } from "@/api/request.type"
+  import type { GetUserReportList, GetUserReportGeneralAgentExport } from "@/api/request.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useSearch } from "@/hook/useSearch"
@@ -189,9 +189,8 @@
   // 匯出
   const onExport = async () => {
     try {
-      const { date } = route.params
-      const payload: reportGeneralAgentData = {
-        date: date
+      const payload: GetUserReportGeneralAgentExport = {
+        date: route.params.date as string
       }
       const response = await getUserReportGeneralAgentExport(payload)
       const url = window.URL.createObjectURL(response as any)
