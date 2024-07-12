@@ -281,7 +281,8 @@ export default {
     "browser_icon": "浏览器icon",
     "please_enter_wallet_address": "请输入钱包位址",
     "please_enter_currency_brand": "请输入币别",
-    "please_enter_chain": "请输入链"
+    "please_enter_chain": "请输入链",
+    "balance": "余额"
   },
   "pagination": {
     "page": "页",

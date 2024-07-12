@@ -32,6 +32,8 @@ export type GetMemberList = BaseRequest & {
   frozenStatus?: number
   recommender?: string
   memberTag?: number
+  start: number
+  end: number
 }
 
 export type GetMemberLevelSettings = BaseRequest

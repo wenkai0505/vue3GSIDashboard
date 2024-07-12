@@ -18,7 +18,13 @@
               {{ item.label }}
             </q-btn>
             <div class="row items-center no-wrap audit-multiple-container audit-multiple-bottom">
-              <q-btn size="md" square flat @click="form.audit_multiple_lv -= auditMultipleStep">-</q-btn>
+              <q-btn
+                size="md"
+                square
+                flat
+                @click="form.audit_multiple_lv ? (form.audit_multiple_lv -= auditMultipleStep) : 0"
+                >-</q-btn
+              >
               <q-number
                 v-model="form.audit_multiple_lv"
                 :options="generalOptions"
