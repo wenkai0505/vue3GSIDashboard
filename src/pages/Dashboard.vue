@@ -197,7 +197,7 @@
       color: string
       bgColor: string
       quota: string
-      percentage: string
+      percentage?: string
     }
   }>({
     [STATISTICS.Enums.TodayBetting]: {
@@ -206,7 +206,7 @@
       bgColor: "pink",
       color: "deep-pink",
       quota: "0",
-      percentage: "0"
+      percentage: undefined
     },
     [STATISTICS.Enums.TodayWinloss]: {
       label: "statistics_label.today_winloss",
@@ -214,7 +214,7 @@
       bgColor: "green-2",
       color: "green-8",
       quota: "0",
-      percentage: "0"
+      percentage: undefined
     },
     [STATISTICS.Enums.YesterdayBetting]: {
       label: "statistics_label.yesterday_betting",
@@ -222,7 +222,7 @@
       bgColor: "deep-purple-2",
       color: "deep-purple-6",
       quota: "0",
-      percentage: "0"
+      percentage: undefined
     },
     [STATISTICS.Enums.YesterdayWinloss]: {
       label: "statistics_label.yesterday_winloss",
@@ -230,7 +230,7 @@
       bgColor: "teal-2",
       color: "teal-5",
       quota: "0",
-      percentage: "0"
+      percentage: undefined
     }
   })
 
@@ -714,7 +714,7 @@
       bgColor: "deep-purple-2",
       color: "deep-purple-6",
       quota: 0,
-      percentage: 0
+      percentage: undefined
     },
     [STATISTICS.Enums.TodayLogin]: {
       label: "statistics_label.today_login",
@@ -722,7 +722,7 @@
       bgColor: "green-2",
       color: "green-8",
       quota: 0,
-      percentage: 0
+      percentage: undefined
     },
     [STATISTICS.Enums.TodayBettingNumber]: {
       label: "statistics_label.betting_number",
@@ -730,7 +730,7 @@
       bgColor: "orange-2",
       color: "deep-orange-7",
       quota: 0,
-      percentage: 0
+      percentage: undefined
     },
     [STATISTICS.Enums.TodayDeposit]: {
       label: "statistics_label.deposit",
@@ -738,7 +738,7 @@
       bgColor: "deep-purple-2",
       color: "deep-purple-6",
       quota: 0,
-      percentage: 0
+      percentage: undefined
     },
     [STATISTICS.Enums.TodayWithdraw]: {
       label: "statistics_label.withdraw",
@@ -746,7 +746,7 @@
       bgColor: "green-2",
       color: "green-8",
       quota: 0,
-      percentage: 0
+      percentage: undefined
     },
     [STATISTICS.Enums.TodayWinlose]: {
       label: "statistics_label.winlose",
@@ -754,7 +754,7 @@
       bgColor: "orange-2",
       color: "deep-orange-7",
       quota: 0,
-      percentage: 0
+      percentage: undefined
     }
   })
 
