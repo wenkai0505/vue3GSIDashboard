@@ -477,6 +477,8 @@
           options.data.cash_data && options.data.cash_data.length ? parseInt(options.data.cash_data[0].deposit) : 0
         rankBoardData[STATISTICS.Enums.TodayWithdraw].quota =
           options.data.cash_data && options.data.cash_data.length ? parseInt(options.data.cash_data[0].withdraw) : 0
+        rankBoardData[STATISTICS.Enums.TodayWinlose].quota =
+          options.data.cash_data && options.data.cash_data.length ? parseInt(options.data.cash_data[0].net) : 0
         break
       case "product_data":
         // 今日熱門供應商
