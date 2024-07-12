@@ -20,7 +20,7 @@
                 {{ props.row.view_count }}
               </q-td>
               <q-td key="register_count" :props="props">
-                <div :class="isAgentMode ? 'text-blue cursor-pointer' : ''" @click="goMember">
+                <div :class="isAgentMode ? 'text-blue cursor-pointer' : ''" @click="goMember(props.row)">
                   {{ props.row.register_count }}
                 </div>
               </q-td>
@@ -110,7 +110,7 @@
 
   let { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getUserReportList)
 
-  const { genTimeFormat } = useCommon()
+  const { genTimeFormat, convertToTimestamp } = useCommon()
 
   async function onSubmit(queryForm: GetUserReportList) {
     await search(queryForm)
@@ -323,10 +323,21 @@
       console.error(error)
     }
   }
-  const goMember = async () => {
+  const goMember = async (item: userReportItemDetail) => {
     if (!isAgentMode) return
+
+    const startDate = `${item.date} 00:00:00`
+    const endDate = `${item.date} 23:59:59`
+
+    const startTimestamp = convertToTimestamp(startDate, "yyyy-MM-dd HH:mm:ss", true)
+    const endTimestamp = convertToTimestamp(endDate, "yyyy-MM-dd HH:mm:ss", false)
+
     router.push({
-      name: "MemberList"
+      name: "MemberList",
+      query: {
+        start: startTimestamp,
+        end: endTimestamp
+      }
     })
   }
 </script>

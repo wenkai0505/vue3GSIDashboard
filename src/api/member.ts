@@ -17,15 +17,18 @@ import { ERROR_CODE } from "@/utils/constants"
 import { get, post, put, deleteData } from "@/utils/request"
 import { format } from "date-fns"
 import { useCommon } from "@/hook/useCommon"
-import Remark from "@/pages/MemberManagement/MemberList/Edit/Remark.vue"
 
 export const getMemberList = (params: Request.GetMemberList) => {
+  const { genTimeFormat } = useCommon()
+
   const payload = {
     account: params.memberAccount,
     enabled: params.enable,
     block: params.frozenStatus,
     ref_account: params.recommender,
     label: params.memberTag,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
     offset: params.offset,
     size: params.size
   }

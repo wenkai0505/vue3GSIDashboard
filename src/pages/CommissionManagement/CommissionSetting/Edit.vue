@@ -191,7 +191,13 @@
                   <label>{{ $t("edit_form.audit_multiple") }}</label>
 
                   <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-                    <q-btn size="md" square flat @click="formData.audit_rate -= auditMultipleStep">-</q-btn>
+                    <q-btn
+                      size="md"
+                      square
+                      flat
+                      @click="formData.audit_rate ? (formData.audit_rate -= auditMultipleStep) : 0"
+                      >-</q-btn
+                    >
                     <q-number
                       v-model="formData.audit_rate"
                       :options="generalOptions"
@@ -237,6 +243,7 @@
                     outlined
                     stack-label
                     input-class="text-right"
+                    :min="0"
                   >
                     <template v-slot:append> % </template>
                   </q-input>
@@ -268,6 +275,7 @@
                     outlined
                     stack-label
                     input-class="text-right"
+                    :min="0"
                   >
                     <template v-slot:append> % </template>
                   </q-input>
@@ -296,7 +304,9 @@
                   {{ item.label }}
                 </q-btn>
                 <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-                  <q-btn size="md" square flat @click="categoryPercent -= auditMultipleStep">-</q-btn>
+                  <q-btn size="md" square flat @click="categoryPercent ? (categoryPercent -= auditMultipleStep) : 0"
+                    >-</q-btn
+                  >
                   <q-number
                     v-model="categoryPercent"
                     :options="generalOptions"
@@ -329,7 +339,9 @@
                 </q-btn>
                 <div class="q-pt-md">
                   <div class="row items-center no-wrap audit-multiple-container">
-                    <q-btn size="md" square flat @click="categoryCurrency -= auditMultipleStep">-</q-btn>
+                    <q-btn size="md" square flat @click="categoryCurrency ? (categoryCurrency -= auditMultipleStep) : 0"
+                      >-</q-btn
+                    >
                     <q-number
                       v-model="categoryCurrency"
                       :options="generalOptions"
@@ -400,6 +412,7 @@
                               outlined
                               stack-label
                               input-class="text-right"
+                              :min="0"
                             >
                               <template v-slot:append> % </template>
                             </q-input>

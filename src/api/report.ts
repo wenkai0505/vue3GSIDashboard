@@ -267,8 +267,8 @@ export const getBetReportList = async (params: Request.GetBetReportList) => {
 
   const payload = {
     currency_id: params.currency,
-    game_type: params.code,
-    product_code: params.game_type,
+    game_type: params.game_type,
+    product_code: params.code,
     date_type: params.dateType,
     start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
@@ -325,14 +325,14 @@ export const getMemberBetReportDetail = async (params: Request.GetMemberBetRepor
 
   const payload = {
     currency_id: params.currency,
-    product_code: params.product_code,
+    product_code: params.code,
     member_id: params.member_id,
     start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
     settled_start: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
     settled_end: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
     code: params.betNumber,
-    game_type: params.code,
+    game_type: params.game_type,
     offset: params.offset,
     size: params.size
   }
@@ -361,8 +361,8 @@ export const getMasterAgentBetReportList = async (params: Request.MasterAgentBet
     currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
-    game_type: params.code,
-    product_code: params.game_type,
+    game_type: params.game_type,
+    product_code: params.code,
     offset: params.offset,
     size: params.size
   }
@@ -380,8 +380,8 @@ export const getAgentBetReportList = async (params: Request.GetAgentBetReportLis
     currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd"),
-    game_type: params.code,
-    product_code: params.game_type,
+    game_type: params.game_type,
+    product_code: params.code,
     offset: params.offset,
     size: params.size
   }
@@ -396,8 +396,8 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
     currency_id: params.currency,
     code: params.betNumber,
     member_account: params.memberAccount,
-    game_type: params.code,
-    product_id: params.game_type,
+    game_type: params.game_type,
+    product_id: params.code,
     date_type: BET_REPORT_DATE_TYPE.Enums.Bet,
     start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
@@ -424,7 +424,7 @@ export const getBetRecordListExport = async (params: Request.GetBetRecordList) =
     currency_id: params.currency,
     code: params.orderNumber,
     member_account: params.memberAccount,
-    game_type: params.code,
+    game_type: params.game_type,
     product_code: params.code,
     date_type: params.dateType,
     start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),

@@ -573,7 +573,9 @@
     form.value.audit_rate = preciseAdd(form.value.audit_rate, auditMultipleStep)
   }
   function subStep() {
-    form.value.audit_rate = preciseSubtract(form.value.audit_rate, auditMultipleStep)
+    if (form.value.audit_rate) {
+      form.value.audit_rate = preciseSubtract(form.value.audit_rate, auditMultipleStep)
+    }
   }
   // 派發金額
   const reward = reactive<{

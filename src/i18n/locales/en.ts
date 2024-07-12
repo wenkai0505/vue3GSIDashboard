@@ -281,7 +281,8 @@ export default {
     "browser_icon": "Browser Icon",
     "please_enter_wallet_address": "Please Enter Wallet Address",
     "please_enter_currency_brand": "Please Enter Currency Brand",
-    "please_enter_chain": "Please Enter Chain"
+    "please_enter_chain": "Please Enter Chain",
+    "balance": "Balance"
   },
   "pagination": {
     "page": "Page",

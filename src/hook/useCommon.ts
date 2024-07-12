@@ -1,4 +1,4 @@
-import { format, addMinutes, subMinutes, addHours } from "date-fns"
+import { format, addMinutes, subMinutes, addHours, parse, startOfDay, endOfDay } from "date-fns"
 import { useTimeZoneStore } from "@/stores/timezoneStore"
 
 export function useCommon() {
@@ -294,6 +294,17 @@ export function useCommon() {
     return filteredObj
   }
 
+  /**
+   * 轉當天時間搓
+   * start 00:00:00
+   * end 23:59:59
+   */
+  function convertToTimestamp(dateString: string, format: string, isStart: boolean): number {
+    const date = parse(dateString, format, new Date())
+    const adjustedDate = isStart ? startOfDay(date) : endOfDay(date)
+    return Math.floor(adjustedDate.getTime())
+  }
+
   return {
     arrMove,
     enumToArray,
@@ -312,6 +323,7 @@ export function useCommon() {
     genMonths,
     copyToClipboard,
     genSevenDay,
-    objectFilterEmptyValues
+    objectFilterEmptyValues,
+    convertToTimestamp
   }
 }

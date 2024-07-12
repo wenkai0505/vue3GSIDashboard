@@ -7,6 +7,18 @@
             {{ $t("btn.add") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
+          <q-select
+            v-model="currentCurrency"
+            :options="queryStore.currencyList"
+            outlined
+            dense
+            emit-value
+            map-options
+            color="primary"
+            class="q-ml-md"
+            style="min-width: 4.6875rem"
+            :option-label="(item) => (item && item.label ? $t(`currency.${item.label}`) : item.value)"
+          />
         </div>
 
         <q-table
@@ -42,6 +54,9 @@
 
               <!-- 會員層級 -->
               <q-td key="member_level" :props="props"> {{ getLevel(props.row.member_level) }} </q-td>
+
+              <!-- 餘額 -->
+              <q-td key="balance" :props="props"> {{ getBalance(props.row.wallets) }} </q-td>
 
               <!-- 會員標籤 -->
               <q-td key="labels" :props="props">
@@ -113,6 +128,10 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { useLanguageStore } from "@/stores/languageStore"
   import { usePermission } from "@/hook/usePermission"
+  interface Wallet {
+    currency_id: number
+    balance: number
+  }
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
@@ -123,8 +142,12 @@
     useEnableStatus: true,
     useFrozenStatus: true,
     useRecommender: true,
-    useMemberTag: true
+    useMemberTag: true,
+    useDatePicker: true,
+    customDateTimeLabelI18nKey: "table_header.registration_time",
+    dateTimeIsUnnecessary: true
   })
+  const currentCurrency = ref(0)
 
   const languageStore = useLanguageStore()
   const { search, tableData, totalSize } = useSearch(getMemberList)
@@ -168,6 +191,13 @@
         name: "member_level",
         label: t("table_header.member_level"),
         field: "member_level",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "balance",
+        label: t("common.balance"),
+        field: "balance",
         sortable: false,
         align: "center"
       },
@@ -224,6 +254,10 @@
 
   onMounted(async () => {
     await queryStore.getMemberLevel()
+    await queryStore.getCurrencyList()
+    if (queryStore.currencyList.length > 0) {
+      currentCurrency.value = queryStore.currencyList[0].value
+    }
   })
   function getLevel(memberLevel: number) {
     for (const item of queryStore.memberLevel) {
@@ -232,6 +266,10 @@
       }
     }
     return ""
+  }
+  function getBalance(wallets: Wallet[]) {
+    const format = wallets?.find((item) => item.currency_id === currentCurrency.value)
+    return format?.balance || ""
   }
 
   watch(
