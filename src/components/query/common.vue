@@ -179,7 +179,9 @@
     configs: {
       type: Object as PropType<IQueryConfig>,
       required: true,
-      default: () => {}
+      default: () => {
+        return {}
+      }
     },
     /** 總筆數 */
     total: {
@@ -249,21 +251,30 @@
       props.configs.useBetReportDateType ||
       props.configs.useMultiDateType
     ) {
-      if (!dateTimeSelector.from || !dateTimeSelector.to) {
+      if (!props.configs.dateTimeIsUnnecessary && (!dateTimeSelector.from || !dateTimeSelector.to)) {
         return
       }
+      if (dateTimeSelector.from) {
+        let fromHms = "00:00:00"
 
-      let fromHms = "00:00:00",
-        toHms = "23:59:59"
+        if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
+          fromHms = dateTimeSelector.fromHms
+        }
+        queryForm.start = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
+      } else {
+        queryForm.start = undefined
+      }
 
-      if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
-        fromHms = dateTimeSelector.fromHms
+      if (dateTimeSelector.to) {
+        let toHms = "23:59:59"
+
+        if (props.configs.useTimePicker && dateTimeSelector.toHms) {
+          toHms = dateTimeSelector.toHms
+        }
+        queryForm.end = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
+      } else {
+        queryForm.end = undefined
       }
-      if (props.configs.useTimePicker && dateTimeSelector.toHms) {
-        toHms = dateTimeSelector.toHms
-      }
-      queryForm.start = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
-      queryForm.end = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
     }
 
     // if (props.configs.useDateType && !queryForm?.dateType?.length) {

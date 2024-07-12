@@ -11,7 +11,7 @@
             {{ moneyFormat(Math.abs(quotaMask)) }}
           </span>
           <q-space style="min-width: 1.25rem" />
-          <div class="q-px-xs percentageWrapper">
+          <div v-if="percentageMask !== undefined" class="q-px-xs percentageWrapper">
             {{ percentageMask >= 0 ? "+" : "" }}
             <span>{{ moneyFormat(percentageMask) }}</span>
             %
@@ -36,7 +36,7 @@
     color: string
     bgColor: string
     quota: string | number
-    percentage: string | number
+    percentage?: string | number
   }
 
   const { statisticsImg } = useImage()
@@ -54,7 +54,7 @@
           bgColor: "grey",
           color: "grey",
           quota: "0",
-          percentage: "0"
+          percentage: undefined
         }
       }
     }
@@ -77,12 +77,11 @@
   })
 
   const percentageMask = computed(() => {
-    let returnValue = 0
-    console.log(props.datas.percentage)
+    let returnValue = undefined
     try {
       if (typeof props.datas.percentage === "number") {
         returnValue = props.datas.percentage
-      } else {
+      } else if (typeof props.datas.percentage === "string") {
         returnValue = parseInt(props.datas.percentage)
       }
     } catch (e: any) {

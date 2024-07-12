@@ -25,6 +25,14 @@ export type IQueryConfig = {
   /** 是否啟用「日期選擇器」 */
   useDatePicker?: boolean
 
+  /**
+   * 「日期、時間」是否非必填
+   *
+   * true: 非必填
+   * false: 必填
+   */
+  dateTimeIsUnnecessary?: boolean
+
   /** 是否啟用「時間選擇器」 */
   useTimePicker?: boolean
 
