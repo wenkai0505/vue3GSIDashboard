@@ -151,7 +151,7 @@
 
   const languageStore = useLanguageStore()
   const { search, tableData, totalSize } = useSearch(getMemberList)
-  const { genTimeFormat } = useCommon()
+  const { genTimeFormat, moneyFormat } = useCommon()
 
   async function onSubmit(queryForm: GetMemberList) {
     await search(queryForm)
@@ -269,7 +269,7 @@
   }
   function getBalance(wallets: Wallet[]) {
     const format = wallets?.find((item) => item.currency_id === currentCurrency.value)
-    return format?.balance || ""
+    return moneyFormat(format?.balance) || ""
   }
 
   watch(
