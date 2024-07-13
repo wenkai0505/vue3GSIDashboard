@@ -101,7 +101,8 @@
       baseConfig.useAdminAgentAccount = true
     }
     baseConfig.useCurrency = true
-    baseConfig.useGameProduct = true
+    baseConfig.useGameType = true
+    baseConfig.useGameCode = true
     baseConfig.useDatePicker = true
     baseConfig.useTimePicker = true
     baseConfig.useMultiBetReportDateType = true
@@ -141,8 +142,6 @@
         field: "player_count",
         sortable: true,
         align: "center",
-        useSubTotalColumn: true,
-        subTotalColumn: "player_count",
         totalColumn: "player_count"
       },
       {

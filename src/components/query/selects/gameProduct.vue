@@ -18,6 +18,7 @@
   import { defineProps, defineModel, useAttrs, reactive, onMounted, watchEffect } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
   import { useQueryStore } from "@/stores/queryStore"
+  import { getProductDropdown, getProductGameType } from "@/api/product"
 
   const queryStore = useQueryStore()
 
@@ -32,48 +33,20 @@
       type: String,
       required: false,
       default: 0
-    },
-    isUseGameProduct: {
-      type: Boolean,
-      required: false,
-      default: false
     }
   })
 
   const attrs = useAttrs()
 
   const model = defineModel<string[] | number[] | undefined>()
-  interface DropdownItem {
-    label: string
-    value: string
-    gameType?: string
-  }
 
   const dropdownData = reactive<{
-    list: DropdownItem[]
+    list: {
+      label: string | number
+      value: number
+    }[]
   }>({
     list: []
-  })
-
-  watchEffect(() => {
-    if (props.isUseGameProduct) {
-      if (props.gameProductCode) {
-        dropdownData.list = queryStore.productDropdown
-          .filter(
-            (e: { label: string; value: string | number; gameType?: string }) =>
-              e.gameType === String(props.gameProductCode)
-          )
-          .map((item: { label: string; value: string | number; gameType?: string; gameProductCode?: string }) => ({
-            label: item.label,
-            value: typeof item.value === "number" ? item.value.toString() : item.value,
-            gameType: item.gameType,
-            gameProductCode: item.gameProductCode
-          }))
-      } else {
-        dropdownData.list.length = 0
-        model.value = undefined
-      }
-    }
   })
 
   watchEffect(() => {
@@ -83,6 +56,14 @@
   })
 
   onMounted(async () => {
-    await queryStore.getProductDropdownList()
+    const { data } = await getProductDropdown({ only_actived: true })
+    if (!data || !data.length) {
+      dropdownData.list.length = 0
+      return
+    }
+    dropdownData.list = data.map((item) => ({
+      label: item.product_name || item.product_code,
+      value: item.product_code
+    }))
   })
 </script>

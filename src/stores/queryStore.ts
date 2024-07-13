@@ -1,5 +1,6 @@
 import { useQuasar } from "quasar"
 import * as Constants from "@/utils/constants"
+import type * as CURRENCY_TYPE from "@/utils/constants/currency"
 import { defineStore } from "pinia"
 import type * as Response from "@/api/response.type"
 import { getProductDropdown, getProductGameType } from "@/api/product"
@@ -215,7 +216,7 @@ export const useQueryStore = defineStore("queryStore", {
       }
       for (const [currency, value] of Object.entries(data)) {
         const newItem = {
-          label: currency,
+          label: Constants.CURRENCY_TYPE.I18nKeys[value as CURRENCY_TYPE.Enums],
           value: value
         }
         this.currencyList.push(newItem as never)

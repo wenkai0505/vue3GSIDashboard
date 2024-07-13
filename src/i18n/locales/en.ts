@@ -282,7 +282,8 @@ export default {
     "please_enter_wallet_address": "Please Enter Wallet Address",
     "please_enter_currency_brand": "Please Enter Currency Brand",
     "please_enter_chain": "Please Enter Chain",
-    "balance": "Balance"
+    "balance": "Balance",
+    "crypto_wallet": "Crypto wallet"
   },
   "pagination": {
     "page": "Page",
@@ -913,7 +914,7 @@ export default {
     "quota_type": "Type",
     "active_people": "Number of active people",
     "read_status": "Read Status",
-    "currency_brand": "Currency Brand",
+    "currency_brand": "Crypto wallet",
     "chain": "Chain"
   },
   "message": {

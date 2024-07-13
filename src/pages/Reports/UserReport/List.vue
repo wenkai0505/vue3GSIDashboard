@@ -13,7 +13,7 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="date" :props="props" class="text-blue cursor-pointer" @click="goDetail(props.row)">
+              <q-td key="date" :props="props">
                 {{ genTimeFormat(props.row.date, "yyyy-MM-dd") }}
               </q-td>
               <q-td key="view_count" :props="props">
@@ -55,8 +55,8 @@
               v-if="tableData.length"
               :columns="props.cols"
               :table-data="tableData"
-              :sub-total-data="tableSubTotal"
               :total-data="tableTotal"
+              :sub-total-data="tableSubTotal"
             />
           </template>
         </q-table>
@@ -124,8 +124,8 @@
           label: t("table_header.date"),
           field: "date",
           sortable: false,
-          useSubTotalColumn: false,
-          align: "center"
+          align: "center",
+          useSubTotalColumn: false
         },
         {
           name: "view_count",
@@ -153,8 +153,6 @@
           field: "login_count",
           sortable: true,
           align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "login_count",
           totalColumn: "login_count"
         },
         {
@@ -163,8 +161,6 @@
           field: "pc_login_count",
           sortable: true,
           align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "pc_login_count",
           totalColumn: "pc_login_count"
         },
         {
@@ -173,8 +169,6 @@
           field: "android_login_count",
           sortable: false,
           align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "android_login_count",
           totalColumn: "android_login_count"
         },
         {
@@ -183,8 +177,6 @@
           field: "ios_login_count",
           sortable: false,
           align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "ios_login_count",
           totalColumn: "ios_login_count"
         },
         {
@@ -193,8 +185,6 @@
           field: "h5_login_count",
           sortable: false,
           align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "h5_login_count",
           totalColumn: "h5_login_count"
         }
       ]
@@ -235,8 +225,6 @@
           field: "login_count",
           sortable: true,
           align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "login_count",
           totalColumn: "login_count"
         },
         {
@@ -246,8 +234,8 @@
           sortable: true,
           align: "center",
           useSubTotalColumn: true,
-          subTotalColumn: "login_count",
-          totalColumn: "login_count"
+          subTotalColumn: "active_player_count",
+          totalColumn: "active_player_count"
         },
         {
           name: "pc_login_count",
@@ -255,8 +243,6 @@
           field: "pc_login_count",
           sortable: false,
           align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "pc_login_count",
           totalColumn: "pc_login_count"
         },
         {
@@ -265,8 +251,6 @@
           field: "android_login_count",
           sortable: false,
           align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "android_login_count",
           totalColumn: "android_login_count"
         },
         {
@@ -275,8 +259,6 @@
           field: "ios_login_count",
           sortable: false,
           align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "ios_login_count",
           totalColumn: "ios_login_count"
         },
         {
@@ -285,8 +267,6 @@
           field: "h5_login_count",
           sortable: false,
           align: "center",
-          useSubTotalColumn: true,
-          subTotalColumn: "h5_login_count",
           totalColumn: "h5_login_count"
         }
       ]

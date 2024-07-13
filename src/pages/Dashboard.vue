@@ -14,7 +14,7 @@
             map-options
             color="primary"
             style="min-width: 4.6875rem"
-            :option-label="(item) => (item && item.label ? $t(`currency.${item.label}`) : item.value)"
+            :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
           />
         </div>
       </q-card-section>
@@ -173,7 +173,7 @@
   import StatisticsBoard from "@/components/dashboard/StatisticsBoard.vue"
   import { useQueryStore } from "@/stores/queryStore"
   import { getCurrencyList, getDashboard } from "@/api/common"
-  import { STATISTICS } from "@/utils/constants"
+  import { STATISTICS, CURRENCY_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useImage } from "@/hook/useImage"
   import { useRoute, useRouter } from "vue-router"
@@ -562,9 +562,10 @@
     }
 
     Object.keys(currencyData).forEach((item) => {
+      const currencyValue: CURRENCY_TYPE.Enums = currencyData[item]
       dropdownData.currencyList.push({
-        label: item,
-        value: currencyData[item]
+        label: CURRENCY_TYPE.I18nKeys[currencyValue],
+        value: currencyValue
       })
     })
 

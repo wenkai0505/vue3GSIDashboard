@@ -5,7 +5,7 @@
     v-model="model"
     clearable
     emit-value
-    :option-label="(item) => (item && item.label ? $t(item.label) : item.value)"
+    :option-label="(item) => (item && item.label ? (useI18n ? $t(item.label) : item.label) : item.value)"
     :options="list"
     map-options
   />
@@ -33,6 +33,11 @@
       type: Array as PropType<Array<{ label: string; value: number | string | boolean }>>,
       required: true,
       default: () => []
+    },
+    useI18n: {
+      type: [Boolean],
+      required: false,
+      default: () => true
     }
   })
 

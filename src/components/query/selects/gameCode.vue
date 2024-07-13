@@ -5,6 +5,7 @@
     v-bind="attrs"
     v-model="model"
     :name="name"
+    :use-i18n="false"
     borderless
     dense
     standout="bg-white text-black"

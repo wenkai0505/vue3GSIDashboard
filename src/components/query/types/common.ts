@@ -96,9 +96,6 @@ export type IQueryConfig = {
   /** 是否啟用連動「產品、遊戲名稱」 */
   useGameCodeName?: boolean
 
-  /** 是否啟用連動「產品、產品類型」 */
-  useGameProduct?: boolean
-
   /** 是否啟用「日期類型」 */
   useDateType?: boolean
 

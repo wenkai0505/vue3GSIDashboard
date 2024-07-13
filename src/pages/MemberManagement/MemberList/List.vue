@@ -17,7 +17,7 @@
             color="primary"
             class="q-ml-md"
             style="min-width: 4.6875rem"
-            :option-label="(item) => (item && item.label ? $t(`currency.${item.label}`) : item.value)"
+            :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
           />
         </div>
 

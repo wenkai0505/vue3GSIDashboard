@@ -282,7 +282,8 @@ export default {
     "please_enter_wallet_address": "請輸入錢包位址",
     "please_enter_currency_brand": "請輸入幣別",
     "please_enter_chain": "請輸入鏈",
-    "balance": "餘額"
+    "balance": "餘額",
+    "crypto_wallet": "虛擬錢包"
   },
   "pagination": {
     "page": "頁",
@@ -911,7 +912,7 @@ export default {
     "level_before_change": "異動前等級",
     "Hierarchy_before_change": "異動前層級",
     "quota_type": "調整類型",
-    "active_people": "活耀人數",
+    "active_people": "活躍人數",
     "read_status": "讀取狀態",
     "currency_brand": "虛擬貨幣",
     "chain": "區塊鏈"

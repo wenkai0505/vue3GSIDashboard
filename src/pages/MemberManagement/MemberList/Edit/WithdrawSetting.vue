@@ -66,7 +66,7 @@
     <!-- 虛擬貨幣 -->
     <q-card-section>
       <div class="text-h6 text-grey-8">
-        {{ $t("table_header.currency_brand") }}
+        {{ $t("common.crypto_wallet") }}
       </div>
     </q-card-section>
     <q-table
@@ -167,7 +167,7 @@
                 map-options
                 color="primary"
                 style="min-width: 4.6875rem"
-                :option-label="(item) => (item && item.label ? $t(`currency.${item.label}`) : item.value)"
+                :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
               />
             </div>
           </div>
@@ -216,7 +216,7 @@
               map-options
               color="primary"
               style="min-width: 4.6875rem"
-              :option-label="(item) => (item && item.label ? $t(`currency.${item.label}`) : item.value)"
+              :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
             />
           </div>
         </div>
@@ -271,7 +271,7 @@
                 map-options
                 color="primary"
                 style="min-width: 4.6875rem"
-                :option-label="(item) => (item && item.label ? $t(`currency.${item.label}`) : item.value)"
+                :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
               />
             </div>
           </div>
@@ -319,7 +319,7 @@
                 map-options
                 color="primary"
                 style="min-width: 4.6875rem"
-                :option-label="(item) => (item && item.label ? $t(`currency.${item.label}`) : item.value)"
+                :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
               />
             </div>
           </div>

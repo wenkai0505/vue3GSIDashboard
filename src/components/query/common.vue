@@ -23,22 +23,6 @@
                   />
                 </div>
               </div>
-              <div v-else-if="config === 'useGameProduct'" class="col-12 col-sm-6 col-md-6 col-lg-4">
-                <div class="row col-12 q-col-gutter-md">
-                  <GameProductType
-                    :name="configToNameMap[config]"
-                    v-model="queryForm.gameProductCode"
-                    class="col-12 col-sm-6"
-                  />
-                  <GameProduct
-                    :name="configToNameMap[config]"
-                    v-model="queryForm.gameName"
-                    :isUseGameProduct="true"
-                    :gameProductCode="queryForm.gameProductCode"
-                    class="col-12 col-sm-6"
-                  />
-                </div>
-              </div>
               <div
                 v-else-if="config === 'useDatePicker'"
                 class="datePickerWrapper"
@@ -166,6 +150,7 @@
   import GameProductType from "@/components/query/selects/gameProductType.vue"
   import GameProduct from "@/components/query/selects/gameProduct.vue"
   import FundMethod from "@/components/query/selects/fundMethod.vue"
+  import { useTimeZoneStore } from "@/stores/timezoneStore"
 
   const $q = useQuasar()
   const route = useRoute()
@@ -174,6 +159,7 @@
   const { genTimeFormat, genSevenDay } = useCommon()
   const store = useQueryStore()
   const eventbus = injectStrict(EventBusKey)
+  const timezoneStore = useTimeZoneStore()
 
   interface IDropdownItem<T> {
     label: string
@@ -627,7 +613,7 @@
           }
         }
       } else {
-        dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd")
+        dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd", false)
 
         if (props.configs.useTimePicker) {
           dateTimeSelector.toHms = "23:59:59"
