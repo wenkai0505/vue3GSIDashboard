@@ -70,6 +70,7 @@
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
+  import { addHours, addMinutes } from "date-fns"
   import { getUserReportList, getUserReportExport } from "@/api/report"
   import type { GetUserReportList } from "@/api/request.type"
   import type { userReportItemDetail } from "@/api/response.type"
@@ -80,7 +81,10 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { useEnv } from "src/hook/useEnv"
   import { usePermission } from "@/hook/usePermission"
+  import { useTimeZoneStore } from "@/stores/timezoneStore"
+
   const { permission } = usePermission()
+  const timezoneStore = useTimeZoneStore()
 
   const { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
@@ -110,7 +114,7 @@
 
   let { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getUserReportList)
 
-  const { genTimeFormat, convertToTimestamp } = useCommon()
+  const { genTimeFormat, genStartByDay, convertToTimestamp } = useCommon()
 
   async function onSubmit(queryForm: GetUserReportList) {
     await search(queryForm)
@@ -309,8 +313,15 @@
     const startDate = `${item.date} 00:00:00`
     const endDate = `${item.date} 23:59:59`
 
-    const startTimestamp = convertToTimestamp(startDate, "yyyy-MM-dd HH:mm:ss", true)
-    const endTimestamp = convertToTimestamp(endDate, "yyyy-MM-dd HH:mm:ss", false)
+    const startTimestamp = timezoneStore.isClientTimezone
+      ? addMinutes(new Date(startDate), new Date().getTimezoneOffset()).getTime()
+      : addHours(new Date(startDate), timezoneStore.offsetHours).getTime()
+    const endTimestamp = timezoneStore.isClientTimezone
+      ? new Date(endDate).getTime()
+      : addHours(new Date(endDate), timezoneStore.offsetHours).getTime()
+
+    // console.log(startTimestamp)
+    // return
 
     router.push({
       name: "MemberList",
