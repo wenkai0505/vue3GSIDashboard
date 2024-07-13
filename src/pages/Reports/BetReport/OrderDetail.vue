@@ -234,7 +234,7 @@
   }
 
   function onBackTo() {
-    const { start, end, memberId } = route.query
+    const { start, end, memberId, game_type, code } = route.query
     router.push({
       name: "BetReportMemberDetail",
       params: {
@@ -246,7 +246,9 @@
         end,
         currencyId: route.query.currencyId,
         memberId,
-        productCode: route.query.productCode
+        productCode: route.query.productCode,
+        game_type,
+        code
       }
     })
   }

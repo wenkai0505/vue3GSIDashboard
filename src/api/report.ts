@@ -293,6 +293,7 @@ export const getBetReportDetail = async (params: Request.GetBetReportList) => {
   const payload = {
     currency_id: params.currency,
     product_code: params.product_code,
+    game_type: params.game_type,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
@@ -311,6 +312,8 @@ export const getBetReportProductDetail = async (params: Request.GetBetReportList
     currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    product_code: params.code,
+    game_type: params.game_type,
     offset: params.offset,
     size: params.size
   }

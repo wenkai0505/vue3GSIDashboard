@@ -196,7 +196,7 @@
   }
 
   function onAction(row: any) {
-    const { start, end, productCode } = route.query
+    const { start, end, productCode, game_type, code } = route.query
     router.push({
       name: "BetReportOrderDetail",
       params: {
@@ -206,6 +206,8 @@
       query: {
         start,
         end,
+        game_type,
+        code,
         currencyId: route.query.currencyId,
         memberId: row.member_account,
         productCode
@@ -214,7 +216,7 @@
   }
 
   function onBackTo() {
-    const { start, end, productCode } = route.query
+    const { start, end, productCode, game_type, code } = route.query
     router.push({
       name: "BetReportProductDetail",
       params: {
@@ -223,6 +225,8 @@
       query: {
         start,
         end,
+        game_type,
+        code,
         currencyId: route.query.currencyId,
         productCode
       }
