@@ -196,7 +196,7 @@
   })
 
   const goMemberDetail = async (item: ProductDetail) => {
-    const { start, end, currency_title, product_title, export: isExport } = route.query
+    const { start, end, currency_title, product_title, export: isExport, game_type, code } = route.query
     router.push({
       name: "ProductBetReportMemberDetail",
       params: {
@@ -209,18 +209,22 @@
         currency_title: currency_title,
         member_account: item.member_account,
         product_title: product_title,
-        export: isExport
+        export: isExport,
+        game_type,
+        code
       }
     })
   }
   function onBackTo() {
-    const { start, end, export: isExport } = route.query
+    const { start, end, export: isExport, game_type, code } = route.query
     router.push({
       name: "ProductBetReportList",
       query: {
         start,
         end,
-        export: isExport
+        export: isExport,
+        game_type,
+        code
       }
     })
   }

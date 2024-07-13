@@ -256,7 +256,9 @@ export const getProductBetReportAgentDetail = async (params: Request.GetProductB
 export const getProductBetReportGeneralAgentDetail = async (params: Request.GetProductBetReportList) => {
   const payload = {
     product_id: params.product_id,
-    currency_id: params.currency_id
+    currency_id: params.currency_id,
+    game_type: params.game_type,
+    product_code: params.code
   }
   return await get<Response.GetProductBetReportList>("/agent/report/list", payload, {
     name: "getProductBetReportGeneralAgentDetail"

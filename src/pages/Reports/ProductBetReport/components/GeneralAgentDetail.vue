@@ -214,13 +214,15 @@
   }
 
   function onBackTo() {
-    const { start, end, export: isExport } = route.query
+    const { start, end, export: isExport, game_type, code } = route.query
     router.push({
       name: "ProductBetReportList",
       query: {
         start,
         end,
-        export: isExport
+        export: isExport,
+        game_type,
+        code
       }
     })
   }

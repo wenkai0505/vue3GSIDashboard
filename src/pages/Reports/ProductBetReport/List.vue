@@ -218,7 +218,7 @@
     ]
   })
   function onAction(row: GetProductBetReportList) {
-    const { start, end, currency } = route.query
+    const { start, end, game_type, code } = route.query
     router.push({
       name: "ProductBetReportDetail",
       params: {
@@ -230,7 +230,9 @@
         end,
         product_title: row.product_title,
         currency_title: row.currency,
-        export: permission.value.export === true ? "true" : "false"
+        export: permission.value.export === true ? "true" : "false",
+        game_type,
+        code
       }
     })
   }
