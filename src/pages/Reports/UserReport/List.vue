@@ -70,7 +70,7 @@
   import { computed, reactive } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
-  import { addHours, addMinutes } from "date-fns"
+  import { startOfDay, endOfDay, addHours, addMinutes } from "date-fns"
   import { getUserReportList, getUserReportExport } from "@/api/report"
   import type { GetUserReportList } from "@/api/request.type"
   import type { userReportItemDetail } from "@/api/response.type"
@@ -310,18 +310,16 @@
   const goMember = async (item: userReportItemDetail) => {
     if (!isAgentMode) return
 
-    const startDate = `${item.date} 00:00:00`
-    const endDate = `${item.date} 23:59:59`
+    // 跳轉會員列表時只需要date，故start、end都使用endOfDay即可
+    const startDate = endOfDay(`${item.date}`)
+    const endDate = endOfDay(`${item.date}`)
 
     const startTimestamp = timezoneStore.isClientTimezone
-      ? addMinutes(new Date(startDate), new Date().getTimezoneOffset()).getTime()
-      : addHours(new Date(startDate), timezoneStore.offsetHours).getTime()
+      ? startDate.getTime()
+      : addMinutes(startDate, -new Date().getTimezoneOffset()).getTime()
     const endTimestamp = timezoneStore.isClientTimezone
-      ? new Date(endDate).getTime()
-      : addHours(new Date(endDate), timezoneStore.offsetHours).getTime()
-
-    // console.log(startTimestamp)
-    // return
+      ? endDate.getTime()
+      : addMinutes(endDate, -new Date().getTimezoneOffset()).getTime()
 
     router.push({
       name: "MemberList",
