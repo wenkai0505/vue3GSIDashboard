@@ -86,8 +86,8 @@
           <q-td key="wallet_address" :props="props">
             {{ props.row.wallet_address }}
           </q-td>
-          <q-td key="currency_code" :props="props">
-            {{ props.row.currency_code }}
+          <q-td key="currency_brand" :props="props">
+            {{ props.row.currency_brand }}
           </q-td>
           <q-td key="chain" :props="props">
             {{ props.row.chain }}
@@ -450,9 +450,9 @@
       align: "center"
     },
     {
-      name: "currency_code",
+      name: "currency_brand",
       label: t("table_header.currency_brand"),
-      field: "currency_code",
+      field: "currency_brand",
       sortable: false,
       align: "center"
     },
