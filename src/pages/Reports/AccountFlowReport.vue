@@ -28,7 +28,7 @@
                 {{ genTimeFormat(props.row.updated_at) }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ currencyFormat(props.row.currency_id) }}
+                {{ $t(currencyFormat(props.row.currency_id)) }}
               </q-td>
               <q-td key="wallet_trans_type_id" :props="props">
                 {{ accountFlowTypeFormat(props.row.wallet_trans_type_id) }}
@@ -37,7 +37,7 @@
               <q-td key="member_name" :props="props">
                 <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.API_TRANSFER">
                   <div>
-                    {{ store.productCodeMap[props.row.product_code].product_name }}
+                    {{ store.productCodeMap[props.row.product_code]?.product_name }}
                     {{ gameNameFormat(props.row.product_code, props.row.game_code) }}
                   </div>
                   [
