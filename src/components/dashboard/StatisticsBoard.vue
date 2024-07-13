@@ -6,14 +6,14 @@
         <q-img class="q-mb-sm" :src="statisticsImg(datas.icon)" width="1.875rem" ratio="1" />
         <div class="text-subtitle2 text-bold">{{ $t(datas.label || "common.unknow") }}</div>
         <div class="text-h6 row" :class="`text-${datas.color}`">
-          {{ quotaMask > 0 ? "+" : quotaMask < 0 ? "-" : "" }}$
+          {{ quotaMask > 0 ? "+" : quotaMask < 0 ? "-" : "" }}{{ datas.prependString }}
           <span>
             {{ moneyFormat(Math.abs(quotaMask)) }}
           </span>
           <q-space style="min-width: 1.25rem" />
           <div v-if="percentageMask !== undefined" class="q-px-xs percentageWrapper">
             {{ percentageMask >= 0 ? "+" : "" }}
-            <span>{{ moneyFormat(percentageMask) }}</span>
+            <span>{{ moneyFormat(percentageMask, 2) }}</span>
             %
           </div>
         </div>
@@ -37,10 +37,11 @@
     bgColor: string
     quota: string | number
     percentage?: string | number
+    prependString?: string
   }
 
   const { statisticsImg } = useImage()
-  const { moneyFormat } = useCommon()
+  const { moneyFormat, roundDown } = useCommon()
   const { t } = useI18n()
 
   const props = defineProps({
@@ -54,7 +55,8 @@
           bgColor: "grey",
           color: "grey",
           quota: "0",
-          percentage: undefined
+          percentage: undefined,
+          prependString: undefined
         }
       }
     }
@@ -82,7 +84,7 @@
       if (typeof props.datas.percentage === "number") {
         returnValue = props.datas.percentage
       } else if (typeof props.datas.percentage === "string") {
-        returnValue = parseInt(props.datas.percentage)
+        returnValue = roundDown(Number(props.datas.percentage), 2)
       }
     } catch (e: any) {
       console.error(`${props.datas.label} percentage parsing failed：${e.message}`)
