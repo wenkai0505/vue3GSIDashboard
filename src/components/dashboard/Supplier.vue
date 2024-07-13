@@ -62,7 +62,7 @@
   import { useRoute, useRouter } from "vue-router"
   import { useCommon } from "@/hook/useCommon"
   import { CURRENCY_TYPE } from "@/utils/constants"
-  import { addDays } from "date-fns"
+  import { startOfDay, endOfDay } from "date-fns"
 
   import * as Response from "@/api/response.type"
 
@@ -123,21 +123,16 @@
   const route = useRoute()
   const router = useRouter()
   function onDetails() {
-    const { currency = CURRENCY_TYPE.Enums.IDR, range = 1 } = {
-      currency: Number(route.query.currency_id),
-      range: Number(route.query.range)
+    const { currency = CURRENCY_TYPE.Enums.IDR } = {
+      currency: Number(route.query.currency_id)
     }
-
-    const nowTime = new Date()
-    const start = addDays(nowTime, -range).getTime()
-    const end = nowTime.getTime()
-
+    const today = new Date()
     router.push({
       name: "ProductBetReportList",
       query: {
         currency,
-        start,
-        end
+        start: startOfDay(today).getTime(),
+        end: endOfDay(today).getTime()
       }
     })
   }

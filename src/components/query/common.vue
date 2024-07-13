@@ -25,8 +25,13 @@
               </div>
               <div v-else-if="config === 'useGameProduct'" class="col-12 col-sm-6 col-md-6 col-lg-4">
                 <div class="row col-12 q-col-gutter-md">
-                  <GameProductType v-model="queryForm.gameProductCode" class="col-12 col-sm-6" />
+                  <GameProductType
+                    :name="configToNameMap[config]"
+                    v-model="queryForm.gameProductCode"
+                    class="col-12 col-sm-6"
+                  />
                   <GameProduct
+                    :name="configToNameMap[config]"
                     v-model="queryForm.gameName"
                     :isUseGameProduct="true"
                     :gameProductCode="queryForm.gameProductCode"
