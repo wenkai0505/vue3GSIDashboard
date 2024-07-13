@@ -179,8 +179,10 @@
   import { useRoute, useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
   import * as Response from "@/api/response.type"
+  import { useTimeZoneStore } from "@/stores/timezoneStore"
 
   const { moneyFormat, roundDown } = useCommon()
+  const timezoneStore = useTimeZoneStore()
   const { t } = useI18n()
   enum ChartColumn {
     Betting = "total_betting",
@@ -548,6 +550,13 @@
       router.push(location).then(async () => {
         search()
       })
+    }
+  )
+
+  watch(
+    () => timezoneStore.timeZone,
+    (newValue, oldValue) => {
+      search()
     }
   )
 
