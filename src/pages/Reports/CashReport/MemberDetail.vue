@@ -32,7 +32,7 @@
                 {{ genTimeFormat(props.row.created_at) }}
               </q-td>
               <q-td key="currency" :props="props">
-                {{ currencyName(props.row.currency_id) }}
+                {{ $t(currencyName(props.row.currency_id)) }}
               </q-td>
               <q-td key="action_type" :props="props">
                 {{
