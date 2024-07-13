@@ -40,14 +40,14 @@
           align: "left",
           label: "總代名稱",
           field: "masterAgentName",
-          sortable: true
+          sortable: false
         },
         {
           name: "operatorName",
           align: "left",
           label: "站點名稱",
           field: "operatorName",
-          sortable: true
+          sortable: false
         },
         {
           name: "desc",
@@ -55,21 +55,21 @@
           label: "未解決",
           align: "left",
           field: (row: any) => row.name,
-          sortable: true
+          sortable: false
         },
         {
           name: "date",
           align: "left",
           label: "今日新增",
           field: (row: any) => row.name,
-          sortable: true
+          sortable: false
         },
         {
           name: "date",
           align: "left",
           label: "未分派",
           field: (row: any) => row.name,
-          sortable: true
+          sortable: false
         }
       ])
       return {

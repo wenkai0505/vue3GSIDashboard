@@ -32,7 +32,7 @@
           align: "left",
           field: (row) => row.agent_code,
           format: (val) => `${val}`,
-          sortable: true
+          sortable: false
         },
         {
           name: "agent_account",
@@ -41,7 +41,7 @@
           align: "left",
           field: (row) => row.agent_account,
           format: (val) => `${val}`,
-          sortable: true
+          sortable: false
         },
         {
           name: "agent_nickname",
@@ -50,7 +50,7 @@
           align: "left",
           field: (row) => row.agent_nickname,
           format: (val) => `${val}`,
-          sortable: true
+          sortable: false
         },
         {
           name: "currency",
@@ -59,7 +59,7 @@
           align: "left",
           field: (row) => row.currency,
           format: (val) => `${val}`,
-          sortable: true
+          sortable: false
         },
         {
           name: "score",
@@ -68,7 +68,7 @@
           align: "left",
           field: (row) => row.score,
           format: (val) => `${val}`,
-          sortable: true
+          sortable: false
         },
         {
           name: "creator",
@@ -77,7 +77,7 @@
           align: "left",
           field: (row) => row.creator,
           format: (val) => `${val}`,
-          sortable: true
+          sortable: false
         }
       ]
 

@@ -97,22 +97,22 @@
       align: "center",
       label: t("table_header.master_agent_name"),
       field: "master_agent_name",
-      sortable: true
+      sortable: false
     },
     {
       name: "agent_account",
       align: "center",
       label: t("table_header.agent_account"),
       field: "agent_account",
-      sortable: true
+      sortable: false
     },
-    { name: "agent_name", align: "center", label: t("table_header.agent_name"), field: "agent_name", sortable: true },
+    { name: "agent_name", align: "center", label: t("table_header.agent_name"), field: "agent_name", sortable: false },
     {
       name: "website_name",
       align: "center",
       label: t("table_header.website_name"),
       field: "website_name",
-      sortable: true
+      sortable: false
     },
     {
       name: "frontend_URL",

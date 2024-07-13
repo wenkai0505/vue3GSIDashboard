@@ -130,7 +130,7 @@
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {

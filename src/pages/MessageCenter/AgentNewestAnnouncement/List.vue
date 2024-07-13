@@ -119,12 +119,12 @@
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    { name: "id", label: t("table_header.id"), field: "id", sortable: true, align: "left" },
+    { name: "id", label: t("table_header.id"), field: "id", sortable: false, align: "left" },
     {
       name: "announcement_type",
       label: t("table_header.type"),
       field: "announcement_type",
-      sortable: true,
+      sortable: false,
       align: "left"
     },
     { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },

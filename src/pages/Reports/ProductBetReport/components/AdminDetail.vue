@@ -111,7 +111,7 @@
       name: "master_id",
       label: t("table_header.master_agent_ID"),
       field: "master_id",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
@@ -135,7 +135,7 @@
       name: "bet_count",
       label: t("table_header.order_amount"),
       field: "bet_count",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "bet_count",
@@ -145,7 +145,7 @@
       name: "win_count",
       label: t("table_header.jackpot_amount"),
       field: "win_count",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "win_count",
@@ -155,14 +155,14 @@
       name: "bet_amount",
       label: t("table_header.bet_amount"),
       field: "bet_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "valid_bet_amount",
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {

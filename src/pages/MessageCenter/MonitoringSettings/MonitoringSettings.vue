@@ -598,7 +598,7 @@
   })
 
   const tableColumn: QTableProps["columns"] = [
-    { name: "sequence", label: t("table_header.sequence"), field: "sequence", sortable: true, align: "center" },
+    { name: "sequence", label: t("table_header.sequence"), field: "sequence", sortable: false, align: "center" },
     {
       name: "monitoring_type",
       label: t("table_header.monitoring_type"),

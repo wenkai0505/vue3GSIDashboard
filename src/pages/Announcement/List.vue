@@ -170,15 +170,15 @@
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
+    { name: "id", label: t("table_header.sequence"), field: "id", sortable: false, align: "left" },
     {
       name: "announcement_type",
       label: t("table_header.type"),
       field: "announcement_type",
-      sortable: true,
+      sortable: false,
       align: "left"
     },
-    { name: "target", label: t("table_header.announcement_target"), field: "target", sortable: true, align: "left" },
+    { name: "target", label: t("table_header.announcement_target"), field: "target", sortable: false, align: "left" },
     { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
     { name: "desc", label: t("table_header.content"), field: "desc", sortable: false, align: "center" },
     {

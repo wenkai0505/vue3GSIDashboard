@@ -110,7 +110,7 @@
       name: "announcement_type",
       label: t("table_header.type"),
       field: "announcement_type",
-      sortable: true,
+      sortable: false,
       align: "left"
     },
     { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },

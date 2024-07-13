@@ -124,63 +124,63 @@
       name: "code",
       label: t("table_header.bet_number"),
       field: "code",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "member_account",
       label: t("table_header.member_account"),
       field: "member_account",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "created_at",
       label: t("table_header.bet_date"),
       field: "created_at",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "settled_at",
       label: t("table_header.end_date"),
       field: "settled_at",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "status_title",
       label: t("table_header.status"),
       field: "status_title",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "currency_id",
       label: t("table_header.currency"),
       field: "currency_id",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "product_title",
       label: t("table_header.product"),
       field: "product_title",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "game_title",
       label: t("table_header.game"),
       field: "game_title",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "bet_amount",
       label: t("table_header.bet_amount"),
       field: "bet_amount",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       totalColumn: "bet_amount",
@@ -190,7 +190,7 @@
       name: "valid_bet_amount",
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       totalColumn: "valid_bet_amount",
@@ -200,7 +200,7 @@
       name: "profit",
       label: t("table_header.winlose_amount"),
       field: "profit",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       totalColumn: "profit",
@@ -210,7 +210,7 @@
       name: "event_amount",
       label: t("table_header.event_amount"),
       field: "event_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     }
     // {

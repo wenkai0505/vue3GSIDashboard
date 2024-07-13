@@ -102,63 +102,63 @@
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "bet_people_count",
       label: t("table_header.bet_quantity"),
       field: "bet_people_count",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "order_amount",
       label: t("table_header.order_amount"),
       field: "order_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "jackpot_amount",
       label: t("table_header.jackpot_amount"),
       field: "jackpot_count",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "bet_amount",
       label: t("table_header.bet_amount"),
       field: "bet_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "valid_bet_amount",
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "winlose_amount",
       label: t("table_header.winlose_amount"),
       field: "winlose_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "winrate_count",
       label: t("table_header.winrate_count"),
       field: "winrate_count",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "event_amount",
       label: t("table_header.event_amount"),
       field: "event_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     }
   ])

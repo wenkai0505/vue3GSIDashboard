@@ -201,7 +201,7 @@
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const columns: QTableProps["columns"] = [
-      { name: "id", label: t("table_header.sequence"), field: "id", sortable: true, align: "left" },
+      { name: "id", label: t("table_header.sequence"), field: "id", sortable: false, align: "left" },
       { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
       { name: "content", label: t("table_header.content"), field: "content", sortable: false, align: "center" },
       { name: "website", label: t("table_header.website"), field: "website", sortable: false, align: "center" },

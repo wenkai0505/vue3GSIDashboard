@@ -96,14 +96,14 @@
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "deposit_amount",
       label: t("table_header.deposit_amount"),
       field: "deposit_amount",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       totalColumn: "total_deposit"

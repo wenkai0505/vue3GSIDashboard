@@ -96,11 +96,11 @@
       }
 
       const column = [
-        { name: "center", align: "center", label: "工單號碼", field: "ticketNumber", sortable: true },
-        { name: "Group", align: "left", label: "Group", field: "group", sortable: true },
-        { name: "總代名稱", align: "left", label: "總代名稱", field: "masterAgentName", sortable: true },
-        { name: "站點名稱", align: "left", label: "站點名稱", field: "operatorName", sortable: true },
-        { name: "標題", align: "left", label: "標題", field: "subject", sortable: true },
+        { name: "center", align: "center", label: "工單號碼", field: "ticketNumber", sortable: false },
+        { name: "Group", align: "left", label: "Group", field: "group", sortable: false },
+        { name: "總代名稱", align: "left", label: "總代名稱", field: "masterAgentName", sortable: false },
+        { name: "站點名稱", align: "left", label: "站點名稱", field: "operatorName", sortable: false },
+        { name: "標題", align: "left", label: "標題", field: "subject", sortable: false },
         { name: "立單日期", align: "left", label: "立單日期", field: "createdDate", sortable: false },
         { name: "評估人", align: "left", label: "評估人", field: "appraiser", sortable: false },
         { name: "開發", align: "left", label: "開發", field: "programmer", sortable: false },

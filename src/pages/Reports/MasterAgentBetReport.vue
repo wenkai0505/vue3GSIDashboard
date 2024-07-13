@@ -107,28 +107,28 @@
       name: "master_id",
       label: t("query_params.general_agent_account"),
       field: "master_agent_account",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "master_code",
       label: t("table_header.master_agent_name"),
       field: "master_agent_name",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "player_count",
       label: t("table_header.bet_quantity"),
       field: "bet_people_count",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "bet_count",
@@ -138,7 +138,7 @@
       name: "bet_count",
       label: t("table_header.order_amount"),
       field: "quantity_count",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "player_count",
@@ -148,7 +148,7 @@
       name: "win_count",
       label: t("table_header.jackpot_amount"),
       field: "jackpot_count",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "win_count",
@@ -158,35 +158,35 @@
       name: "bet_amount",
       label: t("table_header.bet_amount"),
       field: "bet_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "valid_bet_amount",
       label: t("table_header.valid_bet"),
       field: "valid_bet_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "profit",
       label: t("table_header.winlose_amount"),
       field: "winlose_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "profit_rate",
       label: t("table_header.winrate_count"),
       field: "winrate_count",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "bonus",
       label: t("table_header.event_amount"),
       field: "event_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     }
   ])

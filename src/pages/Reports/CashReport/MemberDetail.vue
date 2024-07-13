@@ -136,7 +136,7 @@
       name: "trans_code",
       label: t("table_header.deposit_and_withdrawal_number"),
       field: "trans_code",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: false
     },
@@ -144,7 +144,7 @@
       name: "created_at",
       label: t("table_header.application_time"),
       field: "created_at",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: false
     },
@@ -152,7 +152,7 @@
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: false
     },
@@ -160,7 +160,7 @@
       name: "action_type",
       label: t("query_params.trading_action"),
       field: "action_type",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: false
     },
@@ -168,7 +168,7 @@
       name: "payment_gateway_name",
       label: t("query_params.payer"),
       field: "payment_gateway_name",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: false
     },
@@ -176,7 +176,7 @@
       name: "payment_type",
       label: t("query_params.fund_method"),
       field: "payment_type",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: false
     },
@@ -184,7 +184,7 @@
       name: "deposit_amount",
       label: t("table_header.total_deposit"),
       field: "deposit_amount",
-      sortable: true,
+      sortable: false,
       align: "right",
       useSubTotalColumn: true,
       subTotalColumn: "total_deposit",
@@ -194,7 +194,7 @@
       name: "withdraw_amount",
       label: t("table_header.withdrawal_amount"),
       field: "withdraw_amount",
-      sortable: true,
+      sortable: false,
       align: "right",
       useSubTotalColumn: true,
       subTotalColumn: "total_withdraw",

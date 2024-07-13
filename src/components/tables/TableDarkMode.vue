@@ -91,10 +91,10 @@
     }
   ]
   const columns = [
-    { name: "Name", label: "Name", field: "name", sortable: true, align: "left" },
-    { name: "Crated Date", label: "Crated Date", field: "Crated_Date", sortable: true, align: "left" },
-    { name: "Project", label: "Project", field: "Project", sortable: true, align: "left" },
-    { name: "Progress", label: "Progress", field: "Progress", sortable: true, align: "left" },
+    { name: "Name", label: "Name", field: "name", sortable: false, align: "left" },
+    { name: "Crated Date", label: "Crated Date", field: "Crated_Date", sortable: false, align: "left" },
+    { name: "Project", label: "Project", field: "Project", sortable: false, align: "left" },
+    { name: "Progress", label: "Progress", field: "Progress", sortable: false, align: "left" },
     { name: "Action", label: "", field: "Action", sortable: false, align: "center" }
   ]
 

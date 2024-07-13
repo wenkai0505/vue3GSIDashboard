@@ -75,8 +75,8 @@
   import { defineComponent } from "vue"
 
   const column = [
-    { name: "Name", label: "Name", field: "name", sortable: true, align: "left" },
-    { name: "Task", label: "Task", field: "task", sortable: true, align: "left" }
+    { name: "Name", label: "Name", field: "name", sortable: false, align: "left" },
+    { name: "Task", label: "Task", field: "task", sortable: false, align: "left" }
   ]
 
   const data3 = [

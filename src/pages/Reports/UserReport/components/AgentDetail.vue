@@ -84,7 +84,7 @@
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
@@ -98,7 +98,7 @@
       name: "total_withdrawal_amount",
       label: t("table_header.total_withdrawal_amount"),
       field: "total_withdrawal_amount",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       totalColumn: "deposit"
@@ -107,35 +107,35 @@
       name: "total_bet_amount",
       label: t("table_header.total_bet_amount"),
       field: "total_bet_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "total_effective_bet_amount",
       label: t("table_header.total_effective_bet_amount"),
       field: "total_effective_bet_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "total_profit_and_loss_amount",
       label: t("table_header.total_profit_and_loss_amount"),
       field: "total_profit_and_loss_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "total_activity_amount",
       label: t("table_header.total_activity_amount"),
       field: "total_activity_amount",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "profit",
       label: t("table_header.total_amount"),
       field: "profit",
-      sortable: true,
+      sortable: false,
       align: "center"
     }
   ])

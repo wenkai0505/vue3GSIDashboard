@@ -125,49 +125,49 @@
       name: "deposit_number",
       label: t("table_header.deposit_number"),
       field: "deposit_number",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "member_account",
       label: t("table_header.member_account"),
       field: "member_account",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "submit_date",
       label: t("table_header.application_time"),
       field: "submit_date",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "payment_gateway_name",
       label: t("table_header.payment_provider"),
       field: "payment_gateway_name",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "payment_type",
       label: t("table_header.fund_method"),
       field: "payment_type",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "amount",
       label: t("table_header.deposit_currency"),
       field: "amount",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "amount",
@@ -177,7 +177,7 @@
       name: "deduction_fee",
       label: t("table_header.expense_deductions"),
       field: "deduction_fee",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "deduction_fee",
@@ -187,7 +187,7 @@
       name: "promotion_amount",
       label: t("table_header.discount"),
       field: "promotion_amount",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "promotion_amount",
@@ -197,7 +197,7 @@
       name: "audit_amount",
       label: t("table_header.audit"),
       field: "audit_amount",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "audit_amount",
@@ -207,7 +207,7 @@
       name: "actual_amount",
       label: t("table_header.actual_deposit"),
       field: "actual_amount",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "actual_amount",
@@ -217,14 +217,14 @@
       name: "status",
       label: t("table_header.save_status"),
       field: "status",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "verified_date",
       label: t("table_header.approval_time"),
       field: "verified_date",
-      sortable: true,
+      sortable: false,
       align: "center"
     }
   ])

@@ -150,21 +150,21 @@
       name: "member_account",
       label: t("table_header.member_account"),
       field: "member_account",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "updated_at",
       label: t("table_header.account_flow_time"),
       field: "updated_at",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
@@ -185,7 +185,7 @@
       name: "amount",
       label: t("table_header.amount"),
       field: "amount",
-      sortable: true,
+      sortable: false,
       align: "center",
       useSubTotalColumn: true,
       subTotalColumn: "amount",
@@ -195,14 +195,14 @@
       name: "before_balance",
       label: t("table_header.account_flow_before_amount"),
       field: "before_balance",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
       name: "after_balance",
       label: t("table_header.account_flow_after_amount"),
       field: "after_balance",
-      sortable: true,
+      sortable: false,
       align: "center"
     }
   ])

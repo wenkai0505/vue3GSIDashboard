@@ -100,12 +100,12 @@
   }
 
   const tableColumn: QTableProps["columns"] = [
-    { name: "id", label: t("table_header.event_id"), field: "id", sortable: true, align: "center" },
+    { name: "id", label: t("table_header.event_id"), field: "id", sortable: false, align: "center" },
     {
       name: "monitoring_type",
       label: t("table_header.monitoring_type"),
       field: "monitoring_type",
-      sortable: true,
+      sortable: false,
       align: "center"
     },
     {
