@@ -592,10 +592,15 @@
           }
         }
       } else {
-        dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy/MM/dd")
+        if (props.configs.dateTimeIsUnnecessary) {
+          // 若時間篩選條件非必填，則預設值為 undefined
+          dateTimeSelector.from = undefined
+        } else {
+          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy/MM/dd")
 
-        if (props.configs.useTimePicker) {
-          dateTimeSelector.fromHms = "00:00:00"
+          if (props.configs.useTimePicker) {
+            dateTimeSelector.fromHms = "00:00:00"
+          }
         }
       }
 
@@ -613,10 +618,15 @@
           }
         }
       } else {
-        dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd", false)
+        if (props.configs.dateTimeIsUnnecessary) {
+          // 若時間篩選條件非必填，則預設值為 undefined
+          dateTimeSelector.to = undefined
+        } else {
+          dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd", false)
 
-        if (props.configs.useTimePicker) {
-          dateTimeSelector.toHms = "23:59:59"
+          if (props.configs.useTimePicker) {
+            dateTimeSelector.toHms = "23:59:59"
+          }
         }
       }
     }
