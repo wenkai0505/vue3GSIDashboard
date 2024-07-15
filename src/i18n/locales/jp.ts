@@ -440,7 +440,10 @@ export default {
     "view_details": "詳細資料",
     "add_banner": "新增橫幅廣告",
     "placement_indication": "版位示意圖",
-    "add_note": "新增備註"
+    "add_note": "新增備註",
+    "opt": "OTP レコード",
+    "batch_enable": "バッチ有効化",
+    "batch_disable": "バッチ非アクティブ化"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -767,6 +770,8 @@ export default {
     "delete_membertag_content": "この操作はタグを永久に削除します。続行しますか？",
     "cancel_gift_content": "この操作はボーナスをキャンセルします。続行しますか？",
     "unbind_msg": "この操作はバインドを解除します。続行しますか？",
+    "batch_member_enable_state": "このアクションにより、すべてのメンバーが有効になります。続行しますか?",
+    "batch_member_disabled_state": "この操作を行うとすべてのメンバーが非アクティブになります。続行しますか?",
     "authenticate_account": "アカウントバインド",
     "authenticate_account_content": "この操作はこのアカウントのGoogle Authenticatorを解除します。続行しますか？",
     "unbind_account_content": "この操作は {account} のGoogle Authenticatorのバインドを解除します。続行しますか？",
@@ -864,6 +869,7 @@ export default {
     "device": "装置",
     "effective_sales_volume": "有効販売量",
     "send_time": "送信時間",
+    "expiration_time": "送信時間",
     "website_information_settings": "ウェブサイト情報設定",
     "video_settings": "ビデオ設定",
     "floating_chart": "フローティング画像",

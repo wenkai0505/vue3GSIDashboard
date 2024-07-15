@@ -445,7 +445,10 @@ export default {
     "view_details": "Details",
     "add_banner": "Add Banner",
     "placement_indication": "Placemement Indication",
-    "add_note": "Add a note"
+    "add_note": "Add a note",
+    "opt": "OTP records",
+    "batch_enable": "Batch Enable",
+    "batch_disable": "Batch Disable"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -773,6 +776,8 @@ export default {
     "delete_membertag_content": "This action will permanently delete the label. Do you want to continue?",
     "cancel_gift_content": "This operation will cancel the gift. Do you want to continue?",
     "unbind_msg": "This operation will unbind, do you want to continue?",
+    "batch_member_enable_state": "This action will enable all members. Do you want to continue?",
+    "batch_member_disabled_state": "This action will deactivate all members. Do you want to continue?",
     "authenticate_account": "Account authentication",
     "authenticate_account_content": "Are you sure you want to unlock the Google Authentication of this account?",
     "unbind_account_content": "Are you sure you want to unbind the Google Authentication of {account}?",
@@ -870,6 +875,7 @@ export default {
     "device": "Device",
     "effective_sales_volume": "Effective Sales Volume",
     "send_time": "Send Time",
+    "expiration_time": "Expiration time",
     "website_information_settings": "Website Information Settings",
     "video_settings": "Video Settings",
     "floating_chart": "Floating Chart",

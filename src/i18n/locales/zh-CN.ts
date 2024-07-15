@@ -445,7 +445,10 @@ export default {
     "view_details": "详细资料",
     "add_banner": "新增Banner",
     "placement_indication": "版位示意",
-    "add_note": "新增备注"
+    "add_note": "新增备注",
+    "opt": "OTP纪录",
+    "batch_enable": "批次启用",
+    "batch_disable": "批次停用"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -773,6 +776,8 @@ export default {
     "delete_membertag_content": "此操作将永久删除标签，是否继续？",
     "cancel_gift_content": "此操作将取消礼金，是否继续？",
     "unbind_msg": "此操作将解除绑定，是否继续？",
+    "batch_member_enable_state": "此操作将启用所有会员，是否继续？",
+    "batch_member_disabled_state": "此操作将停用所有会员，是否继续？",
     "authenticate_account": "绑定帐号",
     "authenticate_account_content": "此操作将解锁这帐号的Google Authenticator，是否继续？",
     "unbind_account_content": "此操作将解綁 {account} 的Google Authenticator，是否继续？",
@@ -870,6 +875,7 @@ export default {
     "device": "设备",
     "effective_sales_volume": "有效销量",
     "send_time": "发送时间",
+    "expiration_time": "失效时间",
     "website_information_settings": "网站资讯设定",
     "video_settings": "影片设定",
     "floating_chart": "浮动图",
