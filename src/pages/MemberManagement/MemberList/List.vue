@@ -19,6 +19,22 @@
             style="min-width: 4.6875rem"
             :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
           />
+          <q-btn
+            outline
+            color="main-color"
+            :label="$t('btn.batch_enable')"
+            class="q-ml-md"
+            v-if="permission.edit"
+            @click="onBatch(1)"
+          />
+          <q-btn
+            outline
+            color="red"
+            :label="$t('btn.batch_disable')"
+            class="q-ml-md"
+            v-if="permission.edit"
+            @click="onBatch(2)"
+          />
         </div>
 
         <q-table
@@ -68,10 +84,11 @@
                 <q-toggle
                   v-model="props.row.enabled"
                   color="green"
-                  disable
                   :false-value="false"
                   :true-value="true"
                   keep-color
+                  :disable="!permission.edit"
+                  @update:model-value="updateStatus(props.row)"
                 />
               </q-td>
 
@@ -109,12 +126,20 @@
       </template>
     </query>
   </div>
+
+  <!-- 批次彈窗 -->
+  <dialog-comp v-model="batchDialog" :configs="dialogConfigs.remove" :loading="batchLoading">
+    <template #mainContent>
+      <div v-if="dialogData.batch.type === 1">{{ $t("table_header.batch_member_enable_state") }}</div>
+      <div v-else>{{ $t("table_header.batch_member_disabled_state") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
   import { reactive, computed, onMounted, watch, ref } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
+  import { QTableProps, useQuasar } from "quasar"
   import { useRouter, useRoute } from "vue-router"
 
   import { SORT_BY } from "@/utils/constants"
@@ -122,12 +147,97 @@
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getMemberList } from "@/api/member"
+  import { getMemberList, batchMemberState, updateMemberState } from "@/api/member"
   import type { GetMemberList } from "@/api/request.type"
   import type { MemberItem } from "@/api/response.type"
   import { useQueryStore } from "@/stores/queryStore"
   import { useLanguageStore } from "@/stores/languageStore"
   import { usePermission } from "@/hook/usePermission"
+
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+
+  const $q = useQuasar()
+
+  const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
+    remove: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleBatch
+    }
+  })
+  const dialogData = reactive<{
+    batch: {
+      type?: number
+    }
+  }>({
+    batch: { type: 0 }
+  })
+  const {
+    dialog: batchDialog,
+    openDialog: openBatchDialog,
+    closeDialog: closeBatchDialog,
+    loading: batchLoading,
+    openLoading: openBatchLoading,
+    closeLoading: closeBatchLoading
+  } = useDialog()
+
+  function onBatch(type: number) {
+    dialogData.batch.type = type
+    openBatchDialog()
+  }
+  async function handleBatch() {
+    openBatchLoading()
+    const sendData = {
+      enabled: dialogData.batch.type === 1
+    }
+    const res = await batchMemberState(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+    onSubmit(catchQueryForm)
+    closeBatchDialog()
+    closeBatchLoading()
+  }
+
+  const updateStatus = async (row: { id: number; enabled: boolean }) => {
+    let sendData = {
+      ids: [row.id],
+      enabled: row.enabled
+    }
+
+    const res = await updateMemberState(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    } else {
+      onSubmit(catchQueryForm)
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+  }
+
   interface Wallet {
     currency_id: number
     balance: number
@@ -152,8 +262,9 @@
   const languageStore = useLanguageStore()
   const { search, tableData, totalSize } = useSearch(getMemberList)
   const { genTimeFormat, moneyFormat } = useCommon()
-
+  let catchQueryForm: GetMemberList
   async function onSubmit(queryForm: GetMemberList) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 

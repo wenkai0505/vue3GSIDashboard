@@ -37,6 +37,18 @@ export const getMemberList = (params: Request.GetMemberList) => {
     needToken: true
   })
 }
+//會員列表-啟/停用
+export const updateMemberState = (params: { ids: number[]; enabled: boolean }) =>
+  put<Response.GetMemberList>(`/member/enabled`, params, {
+    name: "updateMemberState"
+  })
+
+//會員列表-批次啟/停用
+export const batchMemberState = (params: { enabled: boolean }) =>
+  put<Response.GetMemberList>(`/member/enabled/all`, params, {
+    name: "batchMemberState"
+  })
+
 export const getMemberDetail = (params: Request.GetMemberDetail) =>
   get<Response.GetMemberList & { member_level: number }>(
     "/member/" + params.id + "/info",

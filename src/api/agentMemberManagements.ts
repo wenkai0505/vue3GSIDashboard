@@ -43,12 +43,21 @@ export const getAgentMemberCommissionSettingListDetailAccount = (id: string) => 
     }
   )
 }
+interface Member {
+  member_id: number
+  account: string
+  next_level_count: number
+  amounts: any[]
+}
 
+interface GetAgentMemberCommissionDetail {
+  list: Member[]
+}
 export const getAgentMemberCommissionSettingListSubordinateDetail = (params: {
   commission_id: number
   account: string
 }) => {
-  return get<Response.GetAgentMemberCommissionSetting>(
+  return get<GetAgentMemberCommissionDetail>(
     `/commissions/statements/detail/${params.commission_id}/${params.account}`,
     {},
     {

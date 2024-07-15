@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-md">
+  <div class="q-pa-md" v-if="level0Detail">
     <SubPage :action-label-i18n-key="message" :custom-back-func="onBackTo" class="q-mb-md" />
     <query :configs="queryConfigs">
       <template #mainContent>
@@ -39,6 +39,48 @@
       </template>
     </query>
   </div>
+  <div class="q-pa-md" v-else>
+    <SubPage :action-label-i18n-key="subMessage" :custom-back-func="onBackTo" class="q-mb-md" />
+    <query :configs="queryConfigs">
+      <template #mainContent>
+        <q-table
+          v-if="showTable"
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="subTableDatas"
+          :columns="tableColumn"
+          table-header-class="bg-success"
+          row-key="id"
+        >
+          <template #body="props">
+            <q-tr v-if="subTableDatas.length">
+              <q-td key="account" :props="props">
+                <span
+                  v-if="props.row.next_level_count > 0"
+                  class="text-blue cursor-pointer"
+                  @click="onAction(props.row)"
+                  >{{ props.row.account }}</span
+                >
+                <span v-else>{{ props.row.account }}</span>
+              </q-td>
+
+              <q-td key="next_level_count" :props="props">
+                {{ props.row.next_level_count }}
+              </q-td>
+              <q-td v-for="(item, index) in props.row.currencyTable" :key="index" class="text-center">
+                {{ item.limit }}%
+              </q-td>
+            </q-tr>
+          </template>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
+      </template>
+    </query>
+  </div>
 </template>
 
 <script lang="ts" setup>
@@ -49,7 +91,8 @@
 
   import {
     getAgentMemberCommissionSettingListDetail,
-    getAgentMemberCommissionSettingListDetailAccount
+    getAgentMemberCommissionSettingListDetailAccount,
+    getAgentMemberCommissionSettingListSubordinateDetail
   } from "@/api/agentMemberManagements"
 
   import type { GetCommissionSettingList } from "@/api/request.type"
@@ -59,15 +102,15 @@
   import SubPage from "layouts/SubPage/Index.vue"
   import { useQueryStore } from "@/stores/queryStore"
 
+  import { CURRENCY_TYPE } from "@/utils/constants"
+
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
   const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
     usePagination: false
   })
-
+  const level0Detail = ref(true)
   const message = computed(() => {
     const { commission_name } = route.query
     if (!isNaN(Number(route.params.commission_id))) {
@@ -82,18 +125,23 @@
   let id = route.params.commission_id as string
 
   if (!isNaN(Number(route.params.commission_id))) {
-    console.log("xx")
     detailApi = getAgentMemberCommissionSettingListDetail
   } else {
     detailApi = getAgentMemberCommissionSettingListDetailAccount
   }
 
   const { search, spinShow, isSuccess, tableData } = useSearch(detailApi)
+  interface levelDetail {
+    member_id: number
+    account: string
+    next_level_count: number
+    currency_limit: { currency_id: number; limit: number }[]
+  }
+  const tableDatas = ref<levelDetail[]>([])
 
-  const tableDatas = ref([])
   const showTable = ref(false)
   const currencyTable = ref<{ currency_id: string | number; limit: number }[]>([])
-  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
+  let originalColumns = ref([
     {
       name: "account",
       label: t("table_header.account"),
@@ -109,9 +157,10 @@
       align: "center"
     }
   ])
+  let tableColumn = computed(() => originalColumns.value)
+
   onMounted(async () => {
     store.getCurrencyList()
-    console.log(id)
     Promise.all([search(id)])
       .then(() => {
         // 查無資料則踢回上一頁
@@ -121,14 +170,15 @@
         //如果不是帳號搜尋
         if (!isNaN(Number(route.params.commission_id))) {
           tableDatas.value = tableData.value
-          console.log(tableData.value)
+
           tableData.value[0].currency_limit.forEach((currency: any) => {
             // 查找對應的幣別資料
             const currencyData = store.currencyList.find((item) => item.value === currency.currency_id)
+
             if (currencyData) {
-              tableColumn.value?.push({
+              originalColumns.value?.push({
                 name: currencyData.label,
-                label: currencyData.label,
+                label: CURRENCY_TYPE.Enums[currency.currency_id as CURRENCY_TYPE.Enums],
                 field: currencyData.label,
                 sortable: false,
                 align: "center"
@@ -143,12 +193,14 @@
           //帳號搜尋
           tableDatas.value.push(tableData.value.member_info)
           commission.value = tableData.value.name
+          id = tableData.value.commission_id
+
           tableData.value.currency_limit.forEach((currency: any) => {
             const currencyData = store.currencyList.find((item) => item.value === currency.currency_id)
             if (currencyData) {
               tableColumn.value?.push({
                 name: currencyData.label,
-                label: currencyData.label,
+                label: CURRENCY_TYPE.Enums[currency.currency_id as CURRENCY_TYPE.Enums],
                 field: currencyData.label,
                 sortable: false,
                 align: "center"
@@ -170,18 +222,55 @@
       })
   })
 
-  function onAction(row: any) {
+  interface subDetail {
+    member_id: number
+    account: string
+    next_level_count: number
+    amounts: { currency_id: number; limit: number }[]
+  }
+
+  const subMessage = computed(() => {
     const { commission_name } = route.query
-    router.push({
-      name: "AgentMemberCommissionSettingSubordinateDetail",
-      params: {
-        commission_id: id,
-        account: row.account
-      },
-      query: {
-        commission_name: commission_name
-      }
+    return `${commission_name} / ${accountPath.value}`
+  })
+  const accountPath = ref("")
+
+  const subTableDatas = ref<subDetail[]>([])
+  async function onAction(row: any) {
+    const res = await getAgentMemberCommissionSettingListSubordinateDetail({
+      commission_id: parseInt(id),
+      account: row.account
     })
+
+    subTableDatas.value.length = 0
+    if (res.code === 0) {
+      subTableDatas.value = res.data.list
+      accountPath.value += `${row.account} / `
+      currencyTable.value.length = 0
+      originalColumns.value = originalColumns.value.slice(0, 2)
+
+      if (subTableDatas.value?.[0]?.amounts != null) {
+        subTableDatas.value[0].amounts.forEach((currency: any) => {
+          // 查找對應的幣別資料
+          const currencyData = store.currencyList.find((item) => item.value === currency.currency_id)
+          if (currencyData) {
+            tableColumn.value?.push({
+              name: currencyData.label,
+              label: CURRENCY_TYPE.Enums[currency.currency_id as CURRENCY_TYPE.Enums],
+              field: currencyData.label,
+              sortable: false,
+              align: "center"
+            })
+            currencyTable.value.push({
+              currency_id: currency.currency_id,
+              limit: currency.limit
+            })
+          }
+        })
+      }
+
+      level0Detail.value = false
+    }
   }
 
   function onBackTo() {
