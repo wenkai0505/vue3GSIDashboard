@@ -49,8 +49,7 @@ export const getAnnouncementAgentList = async () => {
     }
   )
 }
-export const addAnnouncementDetail = async (params: Request.GetAnnouncementDeatil) => {
-  console.log(params, "params")
+export const addAnnouncementDetail = async (params: Request.GetAnnouncementDetail) => {
   let payload = {
     desc: params.desc,
     enabled: params.enabled,
@@ -73,7 +72,7 @@ export const addAnnouncementDetail = async (params: Request.GetAnnouncementDeati
   })
 }
 
-export const updateAnnouncementDetail = async (params: Request.GetAnnouncementDeatil) => {
+export const updateAnnouncementDetail = async (params: Request.GetAnnouncementDetail) => {
   let payload = {
     desc: params.desc,
     enabled: params.enabled,
@@ -100,7 +99,7 @@ export const getAnnouncementSequence = async (params: Request.GetAnnouncementLis
     name: "getAnnouncementSequence"
   })
 }
-export const deleteAnnouncementDetail = async (params: Request.GetAnnouncementDeatil) => {
+export const deleteAnnouncementDetail = async (params: Request.GetSingleAnnouncementDetail) => {
   return await deleteData<Response.GetAnnouncementList>(
     `/announcement/${params.id}`,
     {},

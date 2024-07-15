@@ -441,7 +441,7 @@
 <script lang="ts" setup>
   import { ref, reactive, onMounted, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
-  import { useQuasar } from "quasar"
+  import { useQuasar, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
   import { getCommssionSettingSingleList, updateCommssionSetting } from "@/api/commissionManagement"
@@ -571,29 +571,31 @@
     }
   }
 
-  const formatTableColumn = computed(() => {
+  const formatTableColumn = computed((): CustomColumn[] => {
     return currencyDropdownList
       .map((currency) => {
         return {
-          name: currency.value,
-          label: currency.label,
-          field: currency.label,
+          name: currency.value ? currency.value : "",
+          label: currency.label || "",
+          field: currency.label || "",
           sortable: false,
           align: "center"
-        }
+        } as CustomColumn
       })
-      .sort((a, b) => (a.name as number) - (b.name as number))
+      .sort((a, b) => Number(a.name) - Number(b.name))
   })
-  const formatGameTableColumn = computed(() => {
+
+  const formatGameTableColumn = computed((): CustomColumn[] => {
     const providerName = "provider_name"
+
     const gameColumns = currencyDropdownList.map((currency) => {
       return {
-        name: currency.value,
-        label: currency.label,
-        field: currency.label,
+        name: currency.value ? currency.value : "",
+        label: currency.label || "",
+        field: currency.label || "",
         sortable: false,
         align: "center"
-      }
+      } as CustomColumn
     })
 
     // 在開頭插入 providerName
@@ -603,14 +605,15 @@
       field: providerName,
       sortable: false,
       align: "center"
-    })
-    return gameColumns.sort((a, b) => (a.name as number) - (b.name as number))
+    } as CustomColumn)
+
+    return gameColumns.sort((a, b) => Number(a.name) - Number(b.name))
   })
   function goBack() {
     router.back()
   }
   const { search, isSuccess, tableData } = useSearch(getCommssionSettingSingleList)
-  let productList = ref([])
+  let productList = ref<string[]>([])
   onMounted(async () => {
     await getCurrency()
     await queryStore.getProductDropdownList()

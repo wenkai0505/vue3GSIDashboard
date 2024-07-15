@@ -407,29 +407,31 @@ export type documentDownloadDetailItem = {
   enabled: boolean
   file: string
   target_audience: []
+  agent_name_group: string[]
 }
-
-export type documentDownloadItem = {
-  id: number
-  file_type: number
-  target: number
-  title: string
-  sequence: number
-  desc: string
-  time: string
-  enabled: boolean
-  img_url: string
-  target_audience: []
-  file_list: downloadListItem[]
-}
-
-export type GetdocumentDownloadList = documentDownloadItem[]
 
 export type downloadListItem = {
   file_path: string
   file_name: string
   folder_name: string
 }
+
+export type documentDownloadItem = {
+  id: number
+  desc?: string
+  enabled?: boolean
+  file?: string
+  file_type?: number
+  target?: number
+  title?: string
+  file_start_time?: string
+  file_end_time?: string
+  sequence?: number
+  target_audience?: string[]
+  file_list?: downloadListItem[]
+}
+
+export type GetdocumentDownloadList = documentDownloadItem[]
 
 export type cashReportDetail = {
   agent_account: string
@@ -1182,16 +1184,13 @@ export type GetDayReportRegistDetailList = dayReportRegistDetailItem[]
 
 export type announcementItem = {
   id: number
-  type: ANNOUNCEMENT_TYPE.Enums
-  target: ANNOUNCEMENT_OBJECT.Enums
+  announcement_type: ANNOUNCEMENT_TYPE.Enums
   title: string
   desc: string
   announcement_start_time: string
   announcement_end_time: string
-  enabled: number
-  announcement_object: number[]
-  agent_name_group: number[]
-  img_url: string
+  sequence?: number
+  enabled?: boolean
 }
 
 export type GetAnnouncementList = announcementItem[]
@@ -1206,18 +1205,6 @@ export type memberAnnouncementItem = {
 }
 
 export type GetMemberAnnouncementList = memberAnnouncementItem[]
-
-export type announcementDialogItem = {
-  id: number
-  announcement_type: ANNOUNCEMENT_TYPE.Enums
-  title: string
-  desc: string
-  time: number
-  announcement_start_time: string
-  announcement_end_time: string
-}
-
-export type GetAnnouncementListDialog = announcementDialogItem[]
 
 export type GatewayItem = {
   id: number

@@ -92,7 +92,7 @@ export const updateCommssionSetting = async (params: Request.GetCommissionSettin
   })
 }
 
-export const deleteCommssionSetting = async (params: Request.GetCommissionSettingList) => {
+export const deleteCommssionSetting = async (params: Request.GetCommissionSetting) => {
   return await deleteData<Response.GetCommissionSettingList>(
     `/rebate/group/${params.id}`,
     {},

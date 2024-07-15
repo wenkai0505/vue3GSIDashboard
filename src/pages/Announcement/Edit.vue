@@ -153,16 +153,32 @@
     return e
   })
 
-  const form = reactive<announcementItem>({
+  interface Form {
+    id: number
+    desc: string
+    announcementType: number
+    type: number
+    file: string
+    target: string
+    title: string
+    enabled: number
+    announcement_start_time: string
+    announcement_end_time: string
+    img_url: string
+    agent_name_group: string[]
+  }
+
+  const form = reactive<Form>({
     id: 0,
-    type: 1,
-    target: 1,
-    title: "",
     desc: "",
+    announcementType: 1,
+    type: 1,
+    file: "",
+    target: "1",
+    title: "",
+    enabled: 0,
     announcement_start_time: "",
     announcement_end_time: "",
-    enabled: 0,
-    announcement_object: [],
     agent_name_group: [],
     img_url: ""
   })
@@ -217,21 +233,35 @@
     { label: t("table_header.agent_name"), value: 2 },
     { label: t("table_header.agent_name"), value: 3 }
   ])
-  const handelAgentNameIdGroup = (value) => {
-    const selectedAgents = []
+  interface AgentItem {
+    id: string
+    groupValue: boolean
+  }
+
+  interface Group {
+    child?: AgentItem[]
+  }
+
+  interface GroupObj {
+    [key: string]: Group
+  }
+  const handelAgentNameIdGroup = (value: GroupObj[]): string[] => {
+    const selectedAgents: string[] = []
+
     value.forEach((groupObj) => {
       const groupValues = Object.values(groupObj)
       groupValues.forEach((group) => {
         const child = group.child
         if (child && Array.isArray(child)) {
           child.forEach((agentItem) => {
-            if (agentItem.groupValue === true) {
+            if (agentItem.groupValue) {
               selectedAgents.push(agentItem.id)
             }
           })
         }
       })
     })
+
     form.agent_name_group = selectedAgents
     return selectedAgents
   }

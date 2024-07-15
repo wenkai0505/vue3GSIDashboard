@@ -232,6 +232,15 @@ export type GetMemberDetail = {
   imgs: ImageItem[]
 }
 
+export type GetSingleDocumentDownload = BaseRequest & {
+  id?: number
+}
+export type downloadListItem = {
+  file_path: string
+  file_name: string
+  folder_name: string
+}
+
 export type GetdocumentDownloadList = BaseRequest & {
   id?: number
   documentType?: number
@@ -241,6 +250,7 @@ export type GetdocumentDownloadList = BaseRequest & {
   start?: string
   end?: string
   actions: number
+  file_list?: downloadListItem[]
 }
 
 export type GetdocumentDownloadDetail = BaseRequest & {
@@ -248,12 +258,12 @@ export type GetdocumentDownloadDetail = BaseRequest & {
   desc?: string
   enabled?: boolean
   file?: string
-  file_type?: string
-  target?: string
+  file_type?: number
+  target?: number
   title?: string
-  file_start_time?: number
-  file_end_time?: number
-  target_audience?: []
+  file_start_time?: string
+  file_end_time?: string
+  target_audience?: string[]
 }
 
 export type GetCashReportList = BaseRequest & {
@@ -676,6 +686,9 @@ export type GetAnnouncementList = BaseRequest & {
   start: number
   end: number
   enable: number
+  announcement_start_time: string
+  announcement_end_time: string
+  sequence: number
 }
 
 export type GetMemberAnnouncementList = BaseRequest & {
@@ -687,7 +700,11 @@ export type GetMemberAnnouncementList = BaseRequest & {
   end: number
 }
 
-export type GetAnnouncementDeatil = BaseRequest & {
+export type GetSingleAnnouncementDetail = BaseRequest & {
+  id: number
+}
+
+export type GetAnnouncementDetail = BaseRequest & {
   id: number
   desc: string
   announcementType: number
@@ -696,9 +713,10 @@ export type GetAnnouncementDeatil = BaseRequest & {
   target: string
   title: string
   enabled: number
-  announcement_start_time: number
-  announcement_end_time: number
-  agent_name_group: []
+  announcement_start_time: string
+  announcement_end_time: string
+  agent_name_group: string[]
+  img_url: string
 }
 
 export type GetGatewayList = BaseRequest & {
@@ -1191,6 +1209,9 @@ export type postCommssionMandatoryDistribution = BaseRequest & {
   entry_id?: number
 }
 
+export type GetCommissionSetting = BaseRequest & {
+  id?: number
+}
 export type GetCommissionSettingList = BaseRequest & {
   id?: number
   groupName?: string

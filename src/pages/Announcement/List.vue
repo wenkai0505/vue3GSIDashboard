@@ -152,7 +152,7 @@
 
   let { search, tableData, totalSize, tableTotal } = useSearch(getAnnouncementList)
   async function onDragEnd() {
-    const formatSequence = tableData.value.map((item) => {
+    const formatSequence = tableData.value.map((item: GetAnnouncementList) => {
       return {
         id: item.id,
         sequence: item.sequence
@@ -228,10 +228,10 @@
     openDetailDialog(row)
   }
   const dialogData = reactive<{
-    remove: []
+    remove: { id: number }
     detail: GetAnnouncementListDialog
   }>({
-    remove: [],
+    remove: { id: 0 },
     detail: []
   })
   const {

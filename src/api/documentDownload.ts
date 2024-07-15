@@ -48,7 +48,7 @@ export const getDocumentDownloadSequence = async (params: Request.GetdocumentDow
   })
 }
 
-export const deleteDocumentDownloadDetail = async (params: Request.GetdocumentDownloadList) => {
+export const deleteDocumentDownloadDetail = async (params: Request.GetSingleDocumentDownload) => {
   return await deleteData<Response.GetdocumentDownloadList>(
     `/file/${params.id}`,
     {},

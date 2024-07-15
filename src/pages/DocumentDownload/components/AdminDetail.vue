@@ -35,7 +35,9 @@
                 />
               </td>
               <td key="file_type">
-                {{ $t(DOCUMENTDOWNLOAD_TYPE.I18nKeys[item.file_type] || "common.unknow") }}
+                {{
+                  $t(DOCUMENTDOWNLOAD_TYPE.I18nKeys[item.file_type as DOCUMENTDOWNLOAD_TYPE.Enums] || "common.unknow")
+                }}
               </td>
               <td key="file_name">
                 {{ item.file_name }}
@@ -230,16 +232,19 @@
     openDetailDialog(row)
   }
   const dialogData = reactive<{
-    view: {
-      file_list: any[]
-    }
-    detail: {}
+    view: documentDownloadItem
+    detail: documentDownloadItem
     remove: { id?: number }
   }>({
     view: {
+      id: 0,
+      file_type: 0,
+      title: "",
+      file_start_time: "",
+      file_end_time: "",
       file_list: []
     },
-    detail: {},
+    detail: {} as documentDownloadItem,
     remove: {}
   })
   const {
@@ -327,7 +332,7 @@
     dialogData.view = row
     const res = await getDocumentDownloadDialogFileList(dialogData.view)
     if (res.code === 0) {
-      dialogData.view.file_list = res
+      dialogData.view.file_list = res.data.list || []
       openViewDialog()
     }
   }

@@ -20,7 +20,12 @@
 
               <!-- 類型 -->
               <q-td key="file_type" :props="props">
-                {{ $t(DOCUMENTDOWNLOAD_TYPE.I18nKeys[props.row.file_type] || "common.unknow") }}
+                {{
+                  $t(
+                    DOCUMENTDOWNLOAD_TYPE.I18nKeys[props.row.file_type as DOCUMENTDOWNLOAD_TYPE.Enums] ||
+                      "common.unknow"
+                  )
+                }}
               </q-td>
               <!-- 標題 -->
               <q-td key="title" :props="props" @click="onDetail(props.row)">
@@ -177,15 +182,18 @@
     openDetailDialog(row)
   }
   const dialogData = reactive<{
-    view: {
-      file_list: any[]
-    }
-    detail: {}
+    view: documentDownloadItem
+    detail: documentDownloadItem
   }>({
     view: {
+      id: 0,
+      file_type: 0,
+      title: "",
+      file_start_time: "",
+      file_end_time: "",
       file_list: []
     },
-    detail: {}
+    detail: {} as documentDownloadItem
   })
   const {
     dialog: detailDialog,
@@ -224,7 +232,7 @@
     dialogData.view = row
     const res = await getDocumentDownloadDialogFileList(dialogData.view)
     if (res.code === 0) {
-      dialogData.view.file_list = res
+      dialogData.view.file_list = res.data.list || []
       openViewDialog()
     }
   }
