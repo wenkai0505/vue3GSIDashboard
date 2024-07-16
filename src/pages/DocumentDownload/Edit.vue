@@ -152,7 +152,8 @@
     file_end_time: "",
     enabled: false,
     target_audience: [],
-    file: ""
+    file: "",
+    agent_name_group: []
   })
 
   function goBack() {
@@ -165,22 +166,36 @@
     { label: t("table_header.agent_name"), value: 2 },
     { label: t("table_header.agent_name"), value: 3 }
   ])
-  const handelAgentNameIdGroup = (value) => {
-    const selectedAgents = []
+  interface AgentItem {
+    id: string
+    groupValue: boolean
+  }
+
+  interface Group {
+    child?: AgentItem[]
+  }
+
+  interface GroupObj {
+    [key: string]: Group
+  }
+  const handelAgentNameIdGroup = (value: GroupObj[]): string[] => {
+    const selectedAgents: string[] = []
+
     value.forEach((groupObj) => {
       const groupValues = Object.values(groupObj)
       groupValues.forEach((group) => {
         const child = group.child
         if (child && Array.isArray(child)) {
           child.forEach((agentItem) => {
-            if (agentItem.groupValue === true) {
+            if (agentItem.groupValue) {
               selectedAgents.push(agentItem.id)
             }
           })
         }
       })
     })
-    form.target_audience = selectedAgents
+
+    form.agent_name_group = selectedAgents
     return selectedAgents
   }
   // 編輯器

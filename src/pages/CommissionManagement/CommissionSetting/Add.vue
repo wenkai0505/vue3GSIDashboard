@@ -480,7 +480,7 @@
 <script lang="ts" setup>
   import { ref, reactive, onMounted, computed } from "vue"
   import { useRoute, useRouter } from "vue-router"
-  import { useQuasar } from "quasar"
+  import { useQuasar, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
   import { postCommssionSetting } from "@/api/commissionManagement"
   import { CURRENCY_TYPE, GAME_TYPE, LANGUAGE_TYPE, SETTLEMENT_CYCLE, SEND_TYPE } from "@/utils/constants"
@@ -498,6 +498,7 @@
   import { useCommissionStore } from "@/stores/commissionStore"
   import { storeToRefs } from "pinia"
   import { useQueryStore } from "@/stores/queryStore"
+  import type { GetCommissionSettingList } from "@/api/request.type"
   const queryStore = useQueryStore()
   const commissionStore = useCommissionStore()
   commissionStore.initCommissionItem()
@@ -618,29 +619,32 @@
       currencyDropdownList.push(newItem)
     }
   }
-  const formatTableColumn = computed(() => {
+
+  const formatTableColumn = computed((): CustomColumn[] => {
     return currencyDropdownList
       .map((currency) => {
         return {
-          name: currency.value,
-          label: currency.label,
-          field: currency.label,
+          name: currency.value ? currency.value : "",
+          label: currency.label || "",
+          field: currency.label || "",
           sortable: false,
           align: "center"
-        }
+        } as CustomColumn
       })
-      .sort((a, b) => (a.name as number) - (b.name as number))
+      .sort((a, b) => Number(a.name) - Number(b.name))
   })
-  const formatGameTableColumn = computed(() => {
+
+  const formatGameTableColumn = computed((): CustomColumn[] => {
     const providerName = "provider_name"
+
     const gameColumns = currencyDropdownList.map((currency) => {
       return {
-        name: currency.value,
-        label: currency.label,
-        field: currency.label,
+        name: currency.value ? currency.value : "",
+        label: currency.label || "",
+        field: currency.label || "",
         sortable: false,
         align: "center"
-      }
+      } as CustomColumn
     })
 
     // 在開頭插入 providerName
@@ -650,10 +654,11 @@
       field: providerName,
       sortable: false,
       align: "center"
-    })
-    return gameColumns.sort((a, b) => (a.name as number) - (b.name as number))
+    } as CustomColumn)
+
+    return gameColumns.sort((a, b) => Number(a.name) - Number(b.name))
   })
-  let productList = ref([])
+  let productList = ref<string[]>([])
   onMounted(async () => {
     await getCurrency()
     await queryStore.getProductDropdownList()
@@ -826,7 +831,7 @@
       nextPrevStep(true)
     }
   }
-  const post = async (formData) => {
+  const post = async (formData: GetCommissionSettingList) => {
     const { code, msg } = await postCommssionSetting(formData)
     if (code === 0) {
       $q.notify({
@@ -855,7 +860,11 @@
       if (item.value === filteredGameType.current) {
         item.result.forEach((resultItem) => {
           resultItem.currencyRate.forEach((rateItem) => {
+            console.log(rateItem.currencyId, "rateItem.currencyId")
+            console.log(selectedSetCurrency.value, "selectedSetCurrency.value")
             if (rateItem.currencyId === selectedSetCurrency.value) {
+              console.log(typeof categoryCurrency.value, "ategoryCurrency.value")
+              console.log(categoryCurrency.value, "ategoryCurrency.value")
               rateItem.rate = Number(categoryCurrency.value)
             }
           })
