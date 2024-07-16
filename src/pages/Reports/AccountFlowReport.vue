@@ -306,10 +306,14 @@
       ? t(ACCOUNT_FLOW_TYPE.I18nKeys[accountFlowTypeFormat.value as ACCOUNT_FLOW_TYPE.Enums])
       : ""
   }
+  interface Promotion {
+    id: number
+    title: Record<string, string>
+  }
   const promotionTitleFormat = (id: number) => {
-    let promotionTitleFormat = {}
+    let promotionTitleFormat: Record<string, string> = {}
     if (promotionList.value) {
-      promotionTitleFormat = promotionList.value.find((promotion) => promotion.id === id).title
+      promotionTitleFormat = promotionList.value.find((promotion: Promotion) => promotion.id === id).title
     }
     return promotionTitleFormat ? promotionTitleFormat[selectedLanguage.value] : ""
   }

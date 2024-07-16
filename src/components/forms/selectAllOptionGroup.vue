@@ -40,7 +40,7 @@
           v-model="groupValue"
           :label="item.label"
           :val="item.value"
-          :disable="readOnly"
+          :disable="disableArray ? disableValue(item.value) : readOnly"
           :class="{ 'button-style': itemButtonStyle }"
           class="q-mr-xl"
         >
@@ -112,9 +112,14 @@
       type: Boolean,
       required: false,
       default: true
+    },
+    disableArray: {
+      type: Array<any>,
+      required: true,
+      default: () => ({})
     }
   })
-  const { parentValue, groupOptions, selectAllLabel } = toRefs(props)
+  const { parentValue, groupOptions, selectAllLabel, disableArray } = toRefs(props)
   const groupValue = ref(parentValue.value)
   const selectAll = ref(false)
   const selectAllRadio = ref("")
@@ -126,6 +131,7 @@
     }
     return t("btn.select_all")
   })
+  const disableValue = (value: number) => Array.isArray(disableArray.value) && disableArray.value.includes(value)
 
   const toggleSelectAll = (value: boolean) => {
     if (value) {

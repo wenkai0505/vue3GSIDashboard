@@ -153,11 +153,12 @@
           <!-- 可開幣別 -->
           <SelectAllOptionGroup
             :parent-value="form.currency_ids"
-            :group-options="queryStore.currencyList"
+            :group-options="queryStore.currencyItemList"
             :select-all-label="$t('btn.select_all')"
             :title="$t('common.available_currencies')"
             @update:parentValue="handelCurrencyTags"
-            v-if="queryStore.currencyList.length"
+            :disableArray="form.disableArray"
+            v-if="queryStore.currencyItemList.length"
           />
         </q-card-section>
 
@@ -242,6 +243,7 @@
     created_at: "",
     user_id: 0,
     currency_ids: [],
+    disableArray: [],
     product_code_list: []
   })
 
@@ -309,6 +311,8 @@
         form.created_at = tableData.value.created_at
         form.user_id = tableData.value.user_id
         form.currency_ids = tableData.value.currency_ids
+        // 已選的幣別無法更新非選幣別 做 disable 用
+        form.disableArray = tableData.value.currency_ids
         form.is_ban = tableData.value.is_ban
         form.unbind_2fa = tableData.value.unbind_2fa
         form.product_code_list = tableData.value.product_code_list ? tableData.value.product_code_list : []

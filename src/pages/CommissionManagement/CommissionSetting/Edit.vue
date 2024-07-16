@@ -543,10 +543,27 @@
     current: filteredGameTypeDropdownList.value[0].value
   })
   // Set up init table columns
+  type CurrencyRate = {
+    rate: number
+    currencyId: number
+  }
+  type ResultItem = {
+    currencyRate: CurrencyRate[]
+  }
+  type RebateRateConfig = {
+    value: number
+    result: ResultItem[]
+  }
+  type DistributionThreshold = {
+    thresholdValue: number
+  }
+  type DispatchAmountLimit = {
+    limitValue: number
+  }
   const formatTableData = reactive({
-    distributionThresholdList: [],
-    dispatchAmountLimitList: [],
-    rebateRateConfigList: []
+    distributionThresholdList: [] as DistributionThreshold[],
+    dispatchAmountLimitList: [] as DispatchAmountLimit[],
+    rebateRateConfigList: [] as RebateRateConfig[]
   })
 
   interface newItemType {
