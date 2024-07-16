@@ -49,26 +49,13 @@
 
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn
-                  flat
-                  fab-mini
-                  icon="settings"
-                  color="secondary"
-                  @click="onAction(props.row)"
-                  v-if="permission.edit"
-                >
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
+                <q-btn flat fab-mini color="blue" v-if="permission.edit" @click="onAction(props.row)">
+                  {{ $t("btn.edit") }}
                 </q-btn>
-                <q-btn
-                  flat
-                  fab-mini
-                  icon="content_copy"
-                  color="secondary"
-                  @click="onDetail(props.row)"
-                  v-if="props.row.zero_level_count > 0"
-                >
-                  <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.detail") }}</q-tooltip>
+                <q-btn flat fab-mini color="blue" v-if="props.row.zero_level_count > 0" @click="onDetail(props.row)">
+                  {{ $t("btn.details") }}
                 </q-btn>
+
                 <!--<q-btn flat fab-mini icon="delete" color="grey" @click="onDelete(props.row)">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
                 </q-btn>-->
@@ -177,7 +164,7 @@
     },
     {
       name: "enabled",
-      label: t("query_params.member_frozen_status"),
+      label: t("table_header.enable_or_disable"),
       field: "enabled",
       sortable: false,
       align: "center"

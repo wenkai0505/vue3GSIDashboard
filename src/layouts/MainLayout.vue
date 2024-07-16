@@ -355,8 +355,9 @@
       })
 
       const breadcrumbList = computed(() => {
-        const meta = route.meta as RouteMeta
-
+        //const meta = route.meta as RouteMeta
+        const parentRoute = routes[0].children?.find((r) => r.path === currentParentPath.value)
+        const meta = parentRoute?.meta as RouteMeta
         return meta.breadcrumb
           ? meta.breadcrumb.map((item) => ({
               name: item.i18nKey ? t(item.i18nKey) : item.name,
