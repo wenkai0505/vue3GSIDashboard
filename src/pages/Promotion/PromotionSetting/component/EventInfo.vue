@@ -203,7 +203,7 @@
               />
             </div>
             <div class="col-6">
-              <q-number v-model="reward.amount" :options="generalOptions" dense square borderless class="edit-input" />
+              <q-input v-model="reward.amount" :options="generalOptions" dense square borderless class="edit-input" />
             </div>
           </div>
         </div>
@@ -604,7 +604,15 @@
       })
     })
   }
-
+  // 間聽清零
+  watch(
+    () => reward.amount,
+    (newValue) => {
+      if (newValue) {
+        reward.amount = newValue.replace(/^0+/, "") || "0"
+      }
+    }
+  )
   watch(
     form,
     (newValue) => {
@@ -616,22 +624,22 @@
     form.value.start_date = newValue.from || ""
     form.value.end_date = newValue.to || ""
   })
-  /*watch(
-      reward,
-      (newValue) => {
-        if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
-          const rewardItem: Request.PromotionRewardItem = {
-            currency: newValue.currency,
-            amount: parseFloat(newValue.amount),
-            type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
-            condition: 0,
-            limit: ""
-          }
-          form.value.reward[0] = rewardItem
+  watch(
+    reward,
+    (newValue) => {
+      if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
+        const rewardItem: Request.PromotionRewardItem = {
+          currency: newValue.currency,
+          amount: parseFloat(newValue.amount),
+          type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
+          condition: 0,
+          limit: ""
         }
-      },
-      { deep: true }
-    )*/
+        form.value.reward[0] = rewardItem
+      }
+    },
+    { deep: true }
+  )
   watch(languageList, (newValue) => {
     language.current = newValue[0].label
     language.apply = newValue[0].value
