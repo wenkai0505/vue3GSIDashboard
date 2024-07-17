@@ -1267,7 +1267,7 @@ export const routes: RouteRecordRaw[] = [
         ]
       },
       {
-        path: "/AgencyOperationsManagement/List/",
+        path: "/AgencyOperationsManagement",
         redirect: "/AgencyOperationsManagement/List/",
         meta: {
           breadcrumb: [
@@ -1284,6 +1284,7 @@ export const routes: RouteRecordRaw[] = [
         children: [
           {
             path: "/AgencyOperationsManagement/List/",
+            name: "AgencyOperationsManagementList",
             component: () => import("pages/AgencyManagement/AgencyOperationManagement/Index.vue"),
             meta: {
               breadcrumb: [{ name: "代理管理", i18nKey: "menu.agency_management", link: "/" }],

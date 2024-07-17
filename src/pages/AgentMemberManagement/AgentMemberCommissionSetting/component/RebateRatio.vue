@@ -12,7 +12,19 @@
         <tbody>
           <tr>
             <td v-for="item in form.currency_limit_data" :key="item.currency">
-              <q-number v-model="item.limit" :options="optionsParcent" dense borderless square :disable="readOnly" />
+              <q-input
+                type="number"
+                v-model="item.limit"
+                dense
+                borderless
+                square
+                :disable="readOnly"
+                @focus="handleFocus(item)"
+                @blur="handleBlur(item)"
+                @change="handleInput(item)"
+              >
+                <template v-slot:append> % </template>
+              </q-input>
             </td>
           </tr>
         </tbody>
@@ -22,17 +34,14 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed, useSlots, watch, onMounted, watchEffect } from "vue"
+  import { ref, watch, onMounted } from "vue"
   import { useAgentCommissionStore } from "@/stores/agentCommissionStore"
 
   import { storeToRefs } from "pinia"
   import { useLanguageStore } from "src/stores/languageStore"
-  import { useI18n } from "vue-i18n"
-  import type * as Request from "@/api/request.type"
-  import type * as Response from "@/api/response.type"
 
   import { getCurrencyList } from "@/api/common"
-  import { LANGUAGE_TYPE, CURRENCY_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE } from "@/utils/constants"
 
   const props = defineProps({
     readOnly: {
@@ -46,23 +55,6 @@
   const store = useAgentCommissionStore()
   const { commissionItem: form } = storeToRefs(store)
 
-  const generalOptions = {
-    min: 0,
-    minimumFractionDigits: "2",
-    nullValue: 0
-  }
-  const optionsLimit = {
-    min: 0,
-    minimumFractionDigits: "2",
-    nullValue: ""
-  }
-  const optionsParcent = {
-    suffix: "%",
-    min: 0,
-    max: 100,
-    minimumFractionDigits: "0",
-    nullValue: 0
-  }
   const checkCurreny = ref<CURRENCY_TYPE.Enums[]>([])
   type CurrencyList = { [currency: string]: number }
   const currencyList = ref<CurrencyList>({})
@@ -100,7 +92,28 @@
       }
     }
   }
+  interface CurrencyLimitData {
+    currency: number | string
+    currency_id: number | string
+    limit: number | string
+  }
+  const handleFocus = (item: CurrencyLimitData) => {
+    const limit = typeof item.limit === "string" ? parseFloat(item.limit) : item.limit
+    if (limit === 0) {
+      item.limit = ""
+    }
+  }
 
+  const handleBlur = (item: CurrencyLimitData) => {
+    if (item.limit === "") {
+      item.limit = 0
+    }
+  }
+  const handleInput = (item: CurrencyLimitData) => {
+    const limit = typeof item.limit === "string" ? parseFloat(item.limit) : item.limit
+
+    item.limit = limit < 0 ? 0 : limit > 100 ? 100 : limit
+  }
   onMounted(async () => {
     await updateRebateRatio()
   })
@@ -142,11 +155,21 @@
             &::before {
               border: 0 !important;
             }
-            padding-right: 5px;
+            //padding-right: 5px;
           }
-          ::v-deep(input.q-field__input) {
+          ::v-deep(.q-field__native) {
             text-align: end;
+            padding: 0px;
           }
+
+          ::v-deep(.q-field__marginal) {
+            font-size: 16px;
+            color: black;
+            padding: 0px;
+          }
+          /*::v-deep(input.q-field__input) {
+
+          }*/
         }
       }
     }
