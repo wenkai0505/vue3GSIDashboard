@@ -91,7 +91,6 @@ export const useQueryStore = defineStore("queryStore", {
       memberTagType: [] as Constants.MEMBER_TAG_TYPE.Enums[],
       memberLevel: [] as DropdownType[],
       currencyList: [] as Array<{ label: string; value: number }>,
-      currencyItemList: [] as Array<{ label: string; value: number }>,
       actionTypeList: [] as Array<{ label: string; value: number }>,
       agentDropdownList: [] as string[],
       productNameList: [] as string[],
@@ -221,11 +220,6 @@ export const useQueryStore = defineStore("queryStore", {
           value: value
         }
         this.currencyList.push(newItem as never)
-        const currencyItem = {
-          label: currency,
-          value: value
-        }
-        this.currencyItemList.push(currencyItem as never)
       }
     },
 

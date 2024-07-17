@@ -843,7 +843,6 @@ export type PromotionRewardItem = {
   type: PROMOTION_REWARD_TYPE.Enums
   amount: number | string
   limit?: number | string
-  level: number
 }
 export type PromotionLevelItem = {
   level: number

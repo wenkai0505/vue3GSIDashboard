@@ -153,12 +153,12 @@
           <!-- 可開幣別 -->
           <SelectAllOptionGroup
             :parent-value="form.currency_ids"
-            :group-options="queryStore.currencyItemList"
+            :group-options="currencyList"
             :select-all-label="$t('btn.select_all')"
             :title="$t('common.available_currencies')"
             @update:parentValue="handelCurrencyTags"
             :disableArray="form.disableArray"
-            v-if="queryStore.currencyItemList.length"
+            v-if="queryStore.currencyList.length"
           />
         </q-card-section>
 
@@ -445,6 +445,13 @@
       })
     }
   }
+  const currencyList = computed(() => {
+    return queryStore.currencyList.map((e) => {
+      const label = CURRENCY_TYPE.Enums[e.value as CURRENCY_TYPE.Enums]
+      const value = e.value
+      return { label, value }
+    })
+  })
 </script>
 
 <style lang="scss" scoped>

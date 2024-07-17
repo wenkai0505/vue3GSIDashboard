@@ -116,7 +116,7 @@
     disableArray: {
       type: Array<any>,
       required: true,
-      default: () => ({})
+      default: () => []
     }
   })
   const { parentValue, groupOptions, selectAllLabel, disableArray } = toRefs(props)
