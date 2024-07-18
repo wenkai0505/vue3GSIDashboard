@@ -214,7 +214,6 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
-  import { getCurrencyList } from "@/api/common"
   import { useQueryStore } from "@/stores/queryStore"
   import { getProductDropdown } from "@/api/product"
 

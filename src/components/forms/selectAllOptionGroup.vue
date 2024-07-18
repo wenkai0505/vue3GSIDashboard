@@ -115,7 +115,7 @@
     },
     disableArray: {
       type: Array<any>,
-      required: true,
+      required: false,
       default: () => []
     }
   })
@@ -157,17 +157,19 @@
     emit("update:parentValue", newValue)
   })
   watchEffect(() => {
-    const hasAllOptions = groupOptions.value?.every((e) => groupValue.value.includes(e.value))
-    if (hasAllOptions) {
-      selectAll.value = true
-      selectAllRadio.value = "true"
-    } else {
-      selectAll.value = false
-      selectAllRadio.value = ""
-    }
-    if (groupValue.value.length === 0) {
-      selectAllRadio.value = "false"
-    }
+    setTimeout(() => {
+      const hasAllOptions = groupOptions.value?.every((e) => groupValue.value.includes(e.value))
+      if (hasAllOptions) {
+        selectAll.value = true
+        selectAllRadio.value = "true"
+      } else {
+        selectAll.value = false
+        selectAllRadio.value = ""
+      }
+      if (groupValue.value.length === 0) {
+        selectAllRadio.value = "false"
+      }
+    })
   })
 </script>
 

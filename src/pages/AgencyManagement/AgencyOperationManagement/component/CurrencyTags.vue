@@ -3,7 +3,7 @@
     <!-- 可開幣別 -->
     <SelectAllOptionGroup
       :parent-value="localForm.currency_ids"
-      :group-options="store.currencyList"
+      :group-options="currencyList"
       @update:parentValue="handelCurrencyTags"
       :title="$t('common.available_currencies')"
       :itemButtonStyle="itemButtonStyle"
@@ -14,9 +14,10 @@
 </template>
 
 <script lang="ts" setup>
-  import { watch, ref, defineEmits, onMounted, reactive } from "vue"
+  import { watch, ref, defineEmits, onMounted, reactive, computed } from "vue"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import { useQueryStore } from "@/stores/queryStore"
+  import { CURRENCY_TYPE } from "@/utils/constants"
 
   const props = defineProps({
     itemButtonStyle: {
@@ -50,6 +51,13 @@
   const handelCurrencyTags = (data: any) => {
     localForm.value.currency_ids = data
   }
+  const currencyList = computed(() => {
+    return store.currencyList.map((e) => {
+      const label = CURRENCY_TYPE.Enums[e.value as CURRENCY_TYPE.Enums]
+      const value = e.value
+      return { label, value }
+    })
+  })
 
   const emit = defineEmits(["update:modelValue"])
   const localForm = ref({ ...props.modelValue })
