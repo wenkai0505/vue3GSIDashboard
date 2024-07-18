@@ -28,6 +28,9 @@
               <q-td key="next_level_count" :props="props">
                 {{ props.row.next_level_count }}
               </q-td>
+              <q-td key="rebate_ratio" :props="props" v-if="props.row.rebate_ratio !== undefined">
+                {{ props.row.rebate_ratio }}
+              </q-td>
               <q-td v-for="(item, index) in currencyTable" :key="index" class="text-center"> {{ item.limit }}% </q-td>
             </q-tr>
           </template>
@@ -194,6 +197,20 @@
           tableDatas.value.push(tableData.value.member_info)
           commission.value = tableData.value.name
           id = tableData.value.commission_id
+
+          //帳號搜尋有反傭比例
+          //暫時 待後端
+          tableDatas.value = tableDatas.value.map((data) => ({
+            ...data,
+            rebate_ratio: 0
+          }))
+          tableColumn.value?.push({
+            name: "rebate_ratio",
+            label: t("table_header.rebate_ratio"),
+            field: "rebate_ratio",
+            sortable: false,
+            align: "center"
+          })
 
           tableData.value.currency_limit.forEach((currency: any) => {
             const currencyData = store.currencyList.find((item) => item.value === currency.currency_id)

@@ -118,7 +118,7 @@
     }
 
     if (form.value.settlement_type == 1) {
-      form.value.billing_type == "daily"
+      form.value.billing_type = "daily"
     } else {
       weeks.forEach((item) => {
         if (item.value === form.value.settlement_week) {

@@ -1,7 +1,7 @@
 <template>
   <div class="q-pa-md">
     <div class="row q-mb-md justify-start">
-      <q-btn outline color="main-color" @click="onAdd">
+      <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
         {{ $t("btn.add") }}
         <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
@@ -47,10 +47,17 @@
               </q-td>
               <!-- 功能 -->
               <q-td key="function" :props="props">
-                <q-btn flat fab-mini icon="settings" color="secondary" @click="onAction(props.row)">
+                <q-btn
+                  flat
+                  fab-mini
+                  icon="settings"
+                  color="secondary"
+                  @click="onAction(props.row)"
+                  v-if="permission.edit"
+                >
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
+                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)" v-if="permission.edit">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
                 </q-btn>
               </q-td>
@@ -547,7 +554,9 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { MONITORING_TYPE, MONITORING_CYCLE } from "@/utils/constants"
   import { useQueryStore } from "@/stores/queryStore"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const { t } = useI18n()
 
   let { search, tableData, totalSize } = useSearch(getMonitoringSettingList)
@@ -597,32 +606,54 @@
     submitOnLoaded: true
   })
 
-  const tableColumn: QTableProps["columns"] = [
-    { name: "sequence", label: t("table_header.sequence"), field: "sequence", sortable: false, align: "center" },
-    {
-      name: "monitoring_type",
-      label: t("table_header.monitoring_type"),
-      field: "monitoring_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "monitoring_cycle",
-      label: t("table_header.monitoring_cycle"),
-      field: "monitoring_cycle",
-      sortable: false,
-      align: "center"
-    },
-    { name: "time", label: t("table_header.created_on"), field: "time", sortable: false, align: "center" },
-    {
-      name: "enable_disable",
-      label: t("table_header.enable_or_disable"),
-      field: "enable_disable",
-      sortable: false,
-      align: "center"
-    },
-    { name: "function", label: t("table_header.function"), field: "function", sortable: false, align: "center" }
-  ]
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      {
+        name: "sequence",
+        label: t("table_header.sequence"),
+        field: "sequence",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "monitoring_type",
+        label: t("table_header.monitoring_type"),
+        field: "monitoring_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "monitoring_cycle",
+        label: t("table_header.monitoring_cycle"),
+        field: "monitoring_cycle",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "time",
+        label: t("table_header.created_on"),
+        field: "time",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "enable_disable",
+        label: t("table_header.enable_or_disable"),
+        field: "enable_disable",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "function",
+        label: t("table_header.function"),
+        field: "function",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "function")
+  })
 
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     edit: {

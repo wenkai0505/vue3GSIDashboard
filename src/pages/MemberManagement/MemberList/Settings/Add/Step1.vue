@@ -7,7 +7,7 @@
             v-model="form.account"
             outlined
             stack-label
-            :label="$t('table_header.account')"
+            :label="`* ${$t('table_header.account')}`"
             :placeholder="$t('step_input_tip.member_account')"
           />
         </div>
@@ -17,7 +17,7 @@
             type="password"
             outlined
             stack-label
-            :label="$t('table_header.password')"
+            :label="`* ${$t('table_header.password')}`"
             :placeholder="$t('step_input_tip.member_pw')"
           />
         </div>
@@ -42,7 +42,7 @@
             map-options
             input-debounce="0"
             @filter="filterAccount"
-            :label="`* ${$t('table_header.recommender')}`"
+            :label="$t('table_header.recommender')"
             outlined
           />
         </div>

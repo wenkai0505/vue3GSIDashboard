@@ -83,7 +83,7 @@ export const getAgentMemberCommissionSettingDetail = async (id: number) => {
 }
 
 /*更新*/
-export const updateAgentMemberCommissionSetting = async (params: { id: number; enabled: boolean }) => {
+export const updateAgentMemberCommissionSetting = async (params: Request.UpdateAgentCommissionItem) => {
   return put(`commissions/settings/${params.id}`, params, { name: "updateAgentMemberCommissionSetting" })
 }
 

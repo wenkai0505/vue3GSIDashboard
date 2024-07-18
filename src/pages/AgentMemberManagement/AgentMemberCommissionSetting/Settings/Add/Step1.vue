@@ -1,6 +1,7 @@
 <template>
   <q-card class="no-shadow bg-transparent add_card">
     <EventInfo></EventInfo>
+    <RebateRatio></RebateRatio>
     <q-card-section align="center">
       <q-btn color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
     </q-card-section>
@@ -18,49 +19,82 @@
   import EventInfo from "@/pages/AgentMemberManagement/AgentMemberCommissionSetting/component/EventInfo.vue"
   import type * as Request from "@/api/request.type"
 
+  import RebateRatio from "@/pages/AgentMemberManagement/AgentMemberCommissionSetting/component/RebateRatio.vue"
+  import { addAgentMemberCommissionSetting } from "@/api/agentMemberManagements"
+  import { useCommon } from "@/hook/useCommon"
+
   const store = useAgentCommissionStore()
   const { commissionItem: form } = storeToRefs(store)
+  const { genWeeksStartSun } = useCommon()
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
   const $q = useQuasar()
-  function checkInfoValidity(info: any): boolean {
-    if (info.name === "" || (info.member_ids && !info.member_ids.length)) {
-      $q.notify({
-        type: "negative",
-        message: `${t("error_msg.form_validate_error_tip")} (${t(LANGUAGE_TYPE.I18nKeys[obj.name])})`,
-        position: "top",
-        timeout: 1000
-      })
-      return false
-    }
-    return true
+
+  function errorMsg(msg: string) {
+    $q.notify({
+      type: "negative",
+      message: `${t("error_msg.form_validate_error_tip")} (${t(msg)})`,
+      position: "top",
+      timeout: 1000
+    })
   }
 
-  function canSendApi(): boolean {
-    /*if (!form.value.start_date || !form.value.end_date) {
-      $q.notify({
-        type: "negative",
-        message: `${t("table_header.please_select")}${t("edit_form.event_date")}`,
-        position: "top",
-        timeout: 1000
-      })
-      return false
-    }*/
-    console.log(form.value)
-    if (!checkInfoValidity(form.value as any)) {
-      return false
-    }
-    return true
-  }
-
-  function onSubmit() {
+  async function onSubmit() {
     // 檢查欄位規則，不符合則return掉
-    if (!canSendApi()) {
+    if (form.value.name === "") {
+      errorMsg("query_params.commission_name")
+      return
+    } else if (form.value.member_ids && !form.value.member_ids.length) {
+      errorMsg("query_params.member_account")
       return
     }
+    form.value.currency_limit = []
 
-    nextPrevStep(true)
+    for (let i = 0; i < form.value.currency_limit_data.length; i++) {
+      // if (form.value.currency_limit_data[i].limit !== "" || form.value.currency_limit_data[i].limit != 0) {
+      if (form.value.currency_limit_data[i].limit !== 0) {
+        const rewardItem = {
+          currency: form.value.currency_limit_data[i].currency,
+          currency_id: form.value.currency_limit_data[i].currency_id,
+          limit:
+            form.value.currency_limit_data[i].limit !== ""
+              ? parseInt(form.value.currency_limit_data[i].limit as string)
+              : 0
+        }
+        form.value.currency_limit.push(rewardItem)
+      }
+    }
+    const weeks = genWeeksStartSun()
+
+    if (form.value.settlement_type === 1) {
+      form.value.billing_type = "daily"
+    } else {
+      weeks.forEach((item) => {
+        if (item.value === form.value.settlement_week) {
+          form.value.billing_type = item.label.split(".")[1]
+        }
+      })
+    }
+
+    const { code, msg } = await addAgentMemberCommissionSetting(form.value)
+    if (code !== 0) {
+      $q.notify({
+        type: "negative",
+        message: msg,
+        position: "top",
+        timeout: 1000
+      })
+      return
+    } else {
+      $q.notify({
+        color: "green",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 1000
+      })
+      nextPrevStep(true)
+    }
   }
 </script>
 

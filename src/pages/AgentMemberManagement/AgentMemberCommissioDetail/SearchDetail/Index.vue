@@ -17,7 +17,7 @@
             <q-th rowspan="2">{{ $t("table_header.member_account") }}</q-th>
             <q-th rowspan="2">{{ $t("table_header.subordinate_members") }}</q-th>
             <q-th colspan="2" v-for="(item, index) in store.currencyList" :key="index">
-              {{ item }}
+              {{ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums] }}
             </q-th>
           </q-tr>
           <q-tr>
@@ -65,6 +65,8 @@
   import { useSearch } from "@/hook/useSearch"
   import { GetAgentMemberCommissionSearchDetailList } from "@/api/agentMemberManagements"
   import { useQueryStore } from "@/stores/queryStore"
+  import { CURRENCY_TYPE } from "@/utils/constants"
+
   const store = useQueryStore()
   const { t } = useI18n()
   const route = useRoute()
@@ -87,6 +89,10 @@
   ::v-deep(.q-tab) {
     width: 8%;
     flex: 0 0 auto;
+  }
+  ::v-deep(.q-table--horizontal-separator thead th) {
+    border-bottom-width: 1px !important;
+    border-bottom-color: white;
   }
 
   .q-tab-panel {

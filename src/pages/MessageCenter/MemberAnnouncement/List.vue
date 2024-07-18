@@ -3,7 +3,7 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
-          <q-btn outline color="main-color" @click="onAdd">
+          <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
             {{ $t("btn.add") }}
             <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
           </q-btn>
@@ -40,10 +40,17 @@
                 {{ genTimeFormat(props.row.announcement_end_time) }}
               </q-td>
               <q-td key="action" :props="props">
-                <q-btn flat fab-mini icon="settings" color="secondary" @click="onEdit(props.row)">
+                <q-btn
+                  flat
+                  fab-mini
+                  icon="settings"
+                  color="secondary"
+                  @click="onEdit(props.row)"
+                  v-if="permission.edit"
+                >
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.edit") }}</q-tooltip>
                 </q-btn>
-                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)">
+                <q-btn flat fab-mini icon="delete" color="grey" @click="onRemove(props.row)" v-if="permission.edit">
                   <q-tooltip anchor="top middle" self="bottom middle">{{ $t("btn.remove") }}</q-tooltip>
                 </q-btn>
               </q-td>
@@ -66,7 +73,9 @@
 </template>
 
 <script lang="ts" setup>
-  import { CustomQTableProps, useQuasar } from "quasar"
+  import { QTableProps, useQuasar } from "quasar"
+
+
   import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { getMemberAnnouncementList, deleteAnnouncementDetail } from "@/api/announcement"
@@ -80,7 +89,9 @@
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { usePermission } from "@/hook/usePermission"
 
+  const { permission } = usePermission()
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
@@ -105,31 +116,48 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    {
-      name: "announcement_type",
-      label: t("table_header.type"),
-      field: "announcement_type",
-      sortable: false,
-      align: "left"
-    },
-    { name: "title", label: t("table_header.title"), field: "title", sortable: false, align: "center" },
-    { name: "desc", label: t("table_header.content"), field: "desc", sortable: false, align: "center" },
-    {
-      name: "time",
-      label: t("table_header.announcement_time"),
-      field: "time",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "action",
-      label: t("table_header.action"),
-      field: "action",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      {
+        name: "announcement_type",
+        label: t("table_header.type"),
+        field: "announcement_type",
+        sortable: false,
+        align: "left"
+      },
+      {
+        name: "title",
+        label: t("table_header.title"),
+        field: "title",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "desc",
+        label: t("table_header.content"),
+        field: "desc",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "time",
+        label: t("table_header.announcement_time"),
+        field: "time",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "action",
+        label: t("table_header.action"),
+        field: "action",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "action")
+  })
+
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     remove: {
       dialogLabelI18nKey: "btn.tip",

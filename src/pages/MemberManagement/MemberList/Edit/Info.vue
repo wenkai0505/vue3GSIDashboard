@@ -172,7 +172,13 @@
               :options="countryCode"
               style="width: 40%"
               class="q-mr-xs"
-            />
+            >
+              <!--- <template #append>
+                <q-btn flat fab-mini color="blue" class="opt" @click.stop="openOptDialog()">
+                  {{ $t("btn.opt") }}
+                </q-btn>
+              </template>-->
+            </q-select>
 
             <q-input
               v-model="formData.phone"
@@ -385,6 +391,37 @@
       :rotateDisabled="true"
     ></vue-easy-lightbox>
   </Teleport>
+  <!--opt-->
+  <dialog-comp v-model="viewDialog" :configs="dialogConfigs.view" :loading="viewLoading">
+    <template #label>
+      <div>{{ $t("btn.opt") }}</div>
+    </template>
+    <template #mainContent>
+      <q-card class="custom-modal">
+        <div class="q-px-sm">
+          <q-scroll-area style="height: 300px">
+            <q-table
+              square
+              hide-pagination
+              :rows-per-page-options="[0]"
+              :rows="currency"
+              :columns="optColumn"
+              row-key="id"
+              table-header-class="bg-success"
+            >
+              <template #body="props">
+                <q-tr :props="props">
+                  <q-td v-for="col in props.cols" :key="col.name" style="text-align: center">
+                    {{ props.row[col.name] }}
+                  </q-td>
+                </q-tr>
+              </template>
+            </q-table>
+          </q-scroll-area>
+        </div>
+      </q-card>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -411,6 +448,10 @@
   import VueEasyLightbox from "vue-easy-lightbox"
   import { useEnv } from "src/hook/useEnv"
   import { useSiteStore } from "@/stores/siteStore"
+
+  import { useDialog } from "src/hook/useDialog"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
   type CurrencyBalances = {
     [key: string]: number
@@ -691,6 +732,29 @@
       align: "center"
     }
   ])
+  const optColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "send_time",
+      label: t("table_header.send_time"),
+      field: "send_time",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "expiration_time",
+      label: t("table_header.expiration_time"),
+      field: "expiration_time",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "opt",
+      label: "OPT",
+      field: "opt",
+      sortable: false,
+      align: "center"
+    }
+  ])
   function onCancel() {
     router.push({ name: "MemberList" })
   }
@@ -823,6 +887,37 @@
       accountOption.value.push(newItem as never)
     })
   }
+
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    view: {
+      type: DialogType.VIEW,
+      useActions: false
+    }
+  })
+
+  const dialogData = reactive<{
+    view: {
+      permissionList: any[]
+    }
+  }>({
+    view: { permissionList: [] }
+  })
+
+  const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
+
+  const openOptDialog = async () => {
+    openViewDialog()
+    /* const sendData = {
+      id: id
+    }
+   const res = await getAdminAccountPermissionDetail(sendData)
+    if (res.code === 0) {
+      dialogData.view.permissionList = res.data.parent_permission
+      openViewDialog()
+    }*/
+  }
 </script>
 
 <style lang="scss" scoped>
@@ -869,7 +964,12 @@
     display: flex;
     justify-content: center;
   }
-
+  .opt {
+    position: absolute;
+    top: 92%;
+    left: 3%;
+    font-size: 12px;
+  }
   // fullscreen
   .vel-modal {
     ::v-deep(.vel-img-wrapper) {

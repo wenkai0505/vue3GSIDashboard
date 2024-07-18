@@ -62,7 +62,7 @@
 
 <script lang="ts" setup>
   import { QTableProps } from "quasar"
-  import { reactive } from "vue"
+  import { reactive, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
 
   import {
@@ -81,6 +81,9 @@
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { usePermission } from "@/hook/usePermission"
+  const { permission } = usePermission()
+
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
@@ -98,6 +101,9 @@
   async function onSubmit(queryForm: GetNotificationRecordList) {
     await search(queryForm)
   }
+  onMounted(() => {
+    queryConfigs.useExport = permission.value.export
+  })
 
   const tableColumn: QTableProps["columns"] = [
     { name: "id", label: t("table_header.event_id"), field: "id", sortable: false, align: "center" },
