@@ -578,22 +578,22 @@ export type GetSingleGeneralAgencyManagement = BaseRequest & {
   product?: string[]
 }
 
-export type UpdateSingleGeneralAgencyManagement = BaseRequest & {
-  id?: string
-  account_frozen?: boolean
-  binding?: boolean
-  confirm_password?: string
+export type updateSingleGeneralAgencyManagement = BaseRequest & {
+  id?: number
+  master_agent_ID?: string
+  master_agent_account?: string
+  master_agent_name?: string
   contact_person?: string
-  currency?: string[]
-  product?: string[]
+  password?: string
+  confirm_password?: string
   email?: string
   phone?: string
-  enable_or_disable?: boolean
-  master_agent_name?: string
-  master_agent_account?: string
-  master_agent_ID?: string
-  password?: string
   remark?: string
+  enable_or_disable?: boolean
+  account_frozen?: boolean
+  binding?: boolean
+  currency?: number[]
+  product?: number[]
 }
 
 export type GetAgencyOperationsManagementList = BaseRequest & {
@@ -843,7 +843,6 @@ export type PromotionRewardItem = {
   type: PROMOTION_REWARD_TYPE.Enums
   amount: number | string
   limit?: number | string
-  level: number
 }
 export type PromotionLevelItem = {
   level: number

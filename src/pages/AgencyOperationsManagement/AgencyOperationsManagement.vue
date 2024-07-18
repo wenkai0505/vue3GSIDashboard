@@ -64,7 +64,6 @@
   import { SORT_BY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getAgencyOperationsManagement } from "@/api/agencyOperationsManagement"
   import type { GetAgencyOperationsManagementList } from "@/api/request.type"
@@ -145,17 +144,16 @@
   ])
 
   // Then use the interface to define hoverStates
-  const hoverStates = ref({})
+  const hoverStates = ref<{ [key: number]: boolean }>({})
 
   // Inside the init function or where you fetch the table data
   const initHoverStates = (rows: any[]) => {
     hoverStates.value = rows.reduce((acc: { [x: string]: boolean }, row: { id: string | number }) => {
       acc[row.id] = false
       return acc
-    }, {})
+    }, {} as { [key: number]: boolean })
   }
 
-  const { isOpen } = useDialog()
   const onAction = (row: agencyOperationsManagementListItem) => {
     console.log(row)
   }
@@ -164,7 +162,7 @@
     console.log("onExport")
   }
   function onTagSetting() {
-    isOpen.value = true
+    console.log("onTagSetting")
   }
 </script>
 

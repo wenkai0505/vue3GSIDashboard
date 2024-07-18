@@ -146,9 +146,10 @@
           <!-- 可開幣別 -->
           <SelectAllOptionGroup
             :parent-value="form.currency"
-            :group-options="currencyTags"
+            :group-options="currencyList"
             :select-all-label="$t('btn.select_all')"
             @update:parentValue="handelCurrencyTags"
+            :disableArray="form.disableArray"
           />
         </q-card-section>
         <q-card-section>
@@ -189,16 +190,16 @@
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import { getSingleGeneralAgencyManagement, UpdateSingleGeneralAgencyManagement } from "@/api/generalAgencyManagement"
   import type { GetSingleGeneralAgencyManagementItem } from "@/api/response.type"
+  import type { updateSingleGeneralAgencyManagement } from "@/api/request.type"
   import { getCurrencyList } from "@/api/common"
   import { getProductDropdown } from "@/api/product"
-
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
 
   interface newItemType {
-    label?: string
-    value?: number
+    label: string
+    value: number
   }
 
   interface productItem {
@@ -222,11 +223,15 @@
     account_frozen: 0,
     binding: 0,
     currency: [],
+    disableArray: [],
     product: []
   })
-
+  interface GameTag {
+    label: string
+    value: number
+  }
   const currencyList = reactive<newItemType[]>([])
-  const productTag = reactive<newItemType[]>([])
+  const productTag = reactive<GameTag[]>([])
   const getCurrency = async () => {
     const { data } = await getCurrencyList()
 
@@ -242,13 +247,7 @@
       currencyList.push(newItem)
     }
   }
-  const currencyTags = computed(() =>
-    currencyList.map((e) => {
-      const label = e.label
-      const value = e.value
-      return { label, value }
-    })
-  )
+
   const getProduct = async () => {
     const { data }: { data: productItem[] } = await getProductDropdown()
 
@@ -276,42 +275,9 @@
   }
   const { search, spinShow, isSuccess, tableData } = useSearch(getSingleGeneralAgencyManagement)
 
-  onMounted(() => {
-    // 幣別
-    getCurrency()
-    //假資料
-    // const data = [
-    //   {
-    //     label: "WOW Gaming",
-    //     value: 1
-    //   },
-    //   {
-    //     label: "CQ9",
-    //     value: 2
-    //   },
-    //   {
-    //     label: "PG",
-    //     value: 3
-    //   },
-    //   {
-    //     label: "TP",
-    //     value: 4
-    //   },
-    //   {
-    //     label: "BNG",
-    //     value: 5
-    //   }
-    // ]
-    // data.forEach((item) => {
-    //   productTag.push({
-    //     label: item.label,
-    //     value: item.value
-    //   })
-    // })
-    getProduct()
+  onMounted(async () => {
     const id = route.params.id as string
-
-    Promise.all([search({ id: parseInt(id) })])
+    await Promise.all([getCurrency(), getProduct(), search({ id: parseInt(id) })])
       .then(() => {
         // 查無資料則踢回上一頁
         if (!isSuccess.value) {
@@ -329,6 +295,8 @@
         form.account_frozen = tableData.value.is_ban
         form.binding = tableData.value.unbind_2fa
         form.currency = tableData.value.currency_list
+        // 已選的幣別無法更新非選幣別 做 disable 用
+        form.disableArray = tableData.value.currency_list
         form.product = tableData.value.product_code_list
       })
       .catch((e: any) => {
@@ -346,9 +314,13 @@
 
   const onSubmit = async () => {
     isLoading.value = true
-    const id = route.params.id as string
-    const params = { ...form, id }
-
+    form.id = Number(route.params.id as string)
+    const params: updateSingleGeneralAgencyManagement = {
+      ...form,
+      enable_or_disable: Boolean(form.enable_or_disable),
+      account_frozen: Boolean(form.account_frozen),
+      binding: Boolean(form.binding)
+    }
     const res = await UpdateSingleGeneralAgencyManagement(params)
     if (res.code === 0) {
       $q.notify({
@@ -369,7 +341,6 @@
       isLoading.value = false
     }
   }
-  const onUnbind = async () => {}
 </script>
 
 <style lang="scss" scoped>

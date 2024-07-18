@@ -119,6 +119,7 @@
     id: 0,
     agent_id: "",
     agency_account_number: "",
+    confirm_password: "",
     password: "",
     agent_name: "",
     contact_person: "",

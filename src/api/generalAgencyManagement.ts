@@ -40,8 +40,6 @@ export const UpdateSingleGeneralAgencyManagement = (params: Request.UpdateSingle
     currency_list: params.currency,
     product_code_list: params.product
   }
-  console.log(params, "params")
-
   return put<Response.GetSingleGeneralAgencyManagementItem>("/master/" + params.id, payload, {
     name: "UpdateSingleGeneralAgencyManagement"
   })

@@ -592,10 +592,27 @@
     current: filteredGameTypeDropdownList.value[0].value
   })
   // Set up init table columns
+  type CurrencyRate = {
+    rate: number
+    currencyId: number
+  }
+  type ResultItem = {
+    currencyRate: CurrencyRate[]
+  }
+  type RebateRateConfig = {
+    value: number
+    result: ResultItem[]
+  }
+  type DistributionThreshold = {
+    thresholdValue: number
+  }
+  type DispatchAmountLimit = {
+    limitValue: number
+  }
   const formatTableData = reactive({
-    distributionThresholdList: [],
-    dispatchAmountLimitList: [],
-    rebateRateConfigList: []
+    distributionThresholdList: [] as DistributionThreshold[],
+    dispatchAmountLimitList: [] as DispatchAmountLimit[],
+    rebateRateConfigList: [] as RebateRateConfig[]
   })
 
   interface newItemType {
@@ -860,11 +877,7 @@
       if (item.value === filteredGameType.current) {
         item.result.forEach((resultItem) => {
           resultItem.currencyRate.forEach((rateItem) => {
-            console.log(rateItem.currencyId, "rateItem.currencyId")
-            console.log(selectedSetCurrency.value, "selectedSetCurrency.value")
             if (rateItem.currencyId === selectedSetCurrency.value) {
-              console.log(typeof categoryCurrency.value, "ategoryCurrency.value")
-              console.log(categoryCurrency.value, "ategoryCurrency.value")
               rateItem.rate = Number(categoryCurrency.value)
             }
           })

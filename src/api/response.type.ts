@@ -1057,6 +1057,7 @@ export type GetSingleGeneralAgencyManagementItem = {
   account_frozen: number
   binding: number
   currency: number[]
+  disableArray: number[]
   product: number[]
 }
 
@@ -1566,7 +1567,8 @@ export type agencyManagementListItem = {
   created_at: string
   user_id: number
   currency_ids: number[]
-  product_code: []
+  disableArray: number[]
+  product_code_list: string[]
 }
 
 export type GetAgencyManagementList = agencyManagementListItem[]
@@ -1733,17 +1735,18 @@ export type GetAgentMemberCommissionReportDetail = AgentMemberCommissionReportDe
 
 export type AgencyManagementAddInfoItem = {
   id: number
-  agent_code: string
-  display_name: string
+  agent_id: string
+  agency_account_number: string
+  confirm_password: string
+  agent_name: string
   password: string
-  title: string
-  contact: string
-  mobile: string
+  contact_person: string
+  phone: string
   email: string
   remark: string
-  enabled: number
-  is_ban: number
-  unbind_2fa: number
+  enable_or_disable: number
+  verify_binding: number
+  status: number
 }
 
 export type GetAgencyManagementAddInfo = AgencyManagementAddInfoItem[]
@@ -1752,6 +1755,7 @@ export type GeneralAgencyManagementAddInfoItem = {
   id: number
   agent_id: string
   agency_account_number: string
+  confirm_password: string
   password: string
   agent_name: string
   contact_person: string
