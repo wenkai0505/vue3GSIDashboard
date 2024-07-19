@@ -410,7 +410,7 @@ export const routes: RouteRecordRaw[] = [
       //     },
       //   ],
       // },
-      {
+      /*{
         path: "/GiftDdetails",
         redirect: "/GiftDdetails/List",
         meta: {
@@ -432,7 +432,7 @@ export const routes: RouteRecordRaw[] = [
             }
           }
         ]
-      },
+      },*/
       {
         path: "/DepositAndwithdrawalManagement",
         redirect: "/DepositAndwithdrawalManagement/DepositList",
