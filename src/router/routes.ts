@@ -288,7 +288,7 @@ export const routes: RouteRecordRaw[] = [
               }
             ]
           },
-          {
+          /*{
             path: "/MemberManagement/Level",
             name: "MemberLevel",
             component: () => import("pages/MemberManagement/MemberLevel/Index.vue"),
@@ -343,7 +343,7 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
-          },
+          },*/
           {
             path: "/MemberManagement/Quota",
             name: "MemberQuota",
@@ -898,8 +898,8 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
-          },
-          {
+          }
+          /*{
             path: "/SystemSettings/TemplateSettings",
             component: () => import("pages/SystemSettings/TemplateSettings/TemplateSettings.vue"),
             meta: {
@@ -910,7 +910,7 @@ export const routes: RouteRecordRaw[] = [
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_TEMPLATE_SETTINGS]
             }
-          }
+          }*/
         ]
       },
       {
@@ -962,8 +962,8 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
-          },
-          {
+          }
+          /*{
             path: "/WebsiteSettings/ProductEntranceMap/:gameType?",
             name: "ProductEntranceMap",
             component: () => import("pages/WebsiteSettings/ProductEntranceMap/Index.vue"),
@@ -1057,9 +1057,9 @@ export const routes: RouteRecordRaw[] = [
                 name: "GameLobby",
                 component: () => import("pages/WebsiteSettings/BannerSettings/GameLobby.vue"),
                 meta: {}
-              }*/
+              }
             ]
-          }
+          }*/
         ]
       },
       {
@@ -1866,8 +1866,8 @@ export const routes: RouteRecordRaw[] = [
               menuShow: ["agent", "anibetAgent"],
               permission: [PERMISSION.Enums.A_F_NEWEST_ANNOUCEMENT]
             }
-          },
-          {
+          }
+          /* {
             path: "/MessageAgentCenter/MemberAnnouncement",
             meta: {
               breadcrumb: [{ name: "會員公告", i18nKey: "menu.member_announcement", link: "/" }],
@@ -1898,8 +1898,8 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
-          },
-          {
+          },*/
+          /*{
             path: "/MessageAgentCenter/MonitoringSettings",
             component: () => import("pages//MessageCenter/MonitoringSettings/MonitoringSettings.vue"),
             meta: {
@@ -1920,7 +1920,7 @@ export const routes: RouteRecordRaw[] = [
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_NOTIFICATION_RECORD]
             }
-          }
+          }*/
         ]
       },
       {
