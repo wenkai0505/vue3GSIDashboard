@@ -6,19 +6,11 @@ export enum Enums {
   Weekly,
 
   /** 月結算 */
-  Monthly,
-
-  /** 季結算 */
-  Sessionly,
-
-  /** 半年結算 */
-  HalfYear
+  Monthly
 }
 
 export const I18nKeys: Record<Enums, string> = {
   [Enums.Daily]: "settlement_cycle.daily",
   [Enums.Weekly]: "settlement_cycle.weekly",
-  [Enums.Monthly]: "settlement_cycle.monthly",
-  [Enums.Sessionly]: "settlement_cycle.sessionly",
-  [Enums.HalfYear]: "settlement_cycle.half_year"
+  [Enums.Monthly]: "settlement_cycle.monthly"
 }

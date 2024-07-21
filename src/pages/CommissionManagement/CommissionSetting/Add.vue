@@ -121,50 +121,10 @@
                           <div class="text-weight-bold" style="width: 10em">{{ opt.label }}</div>
                           <div class="col row items-center q-ml-xl">
                             {{ $t("common.every_month") }}
+                            {{ cycleSettings.month }}
                             <q-select
+                              v-if="false"
                               v-model="cycleSettings.month"
-                              :options="dropdownData.months"
-                              outlined
-                              dense
-                              emit-value
-                              map-options
-                              color="primary"
-                              class="q-mx-sm"
-                            />
-                            {{ $t("common.day") }}
-                          </div>
-                        </div>
-                      </template>
-
-                      <!-- 季結算 -->
-                      <template v-slot:label-3="opt">
-                        <div class="row items-center text-left" style="min-width: 15rem">
-                          <div class="text-weight-bold" style="width: 10em">{{ opt.label }}</div>
-                          <div class="col row items-center q-ml-xl">
-                            {{ $t("common.every_season_tip") }}
-                            <q-select
-                              v-model="cycleSettings.season"
-                              :options="dropdownData.months"
-                              outlined
-                              dense
-                              emit-value
-                              map-options
-                              color="primary"
-                              class="q-mx-sm"
-                            />
-                            {{ $t("common.day") }}
-                          </div>
-                        </div>
-                      </template>
-
-                      <!-- 半年結算 -->
-                      <template v-slot:label-4="opt">
-                        <div class="row items-center text-left" style="min-width: 15rem">
-                          <div class="text-weight-bold" style="width: 10em">{{ opt.label }}</div>
-                          <div class="col row items-center q-ml-xl">
-                            {{ $t("common.every_half_tip") }}
-                            <q-select
-                              v-model="cycleSettings.halfYear"
                               :options="dropdownData.months"
                               outlined
                               dense
@@ -544,9 +504,7 @@
   })
   const cycleSettings = reactive({
     week: 0,
-    month: 0,
-    season: 0,
-    halfYear: 0
+    month: 0
   })
   const settlementCycleList = computed(() =>
     Object.values(SETTLEMENT_CYCLE.Enums)
@@ -771,8 +729,6 @@
     formData.value.titles = result
     cycleSettings.week = dropdownData.weeks[0].value
     cycleSettings.month = dropdownData.months[0].value
-    cycleSettings.season = dropdownData.months[0].value
-    cycleSettings.halfYear = dropdownData.months[0].value
   }
   const setCurrency = (value: any) => {
     categoryPercent.value = 0

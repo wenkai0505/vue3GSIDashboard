@@ -325,6 +325,7 @@
             :label="`* ${$t('common.currency')}`"
             map-options
             outlined
+            :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
             @update:model-value="getMemberBalance(dialogData.add.member_id, dialogData.add.currency_id)"
           />
           <div class="q-mt-md">{{ $t("common.current_balance") }} : {{ balance }}</div>
