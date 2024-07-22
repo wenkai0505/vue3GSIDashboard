@@ -53,7 +53,7 @@
   const currencyTags = computed(() =>
     queryStore.currencyList.map((e) => {
       const label = t(CURRENCY_TYPE.I18nKeys[e.value as CURRENCY_TYPE.Enums])
-      const value = e.label
+      const value = CURRENCY_TYPE.Enums[e.value as CURRENCY_TYPE.Enums]
       return {
         label,
         value
