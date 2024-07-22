@@ -825,8 +825,8 @@
       })
     })
     formData.rebate_rate_config = formatResult || []
-    formData.start_at = dateTimeSelector.from
-    formData.end_at = dateTimeSelector.to
+    formData.start_at = genTimeFormat(dateTimeSelector.from)
+    formData.end_at = genTimeFormat(dateTimeSelector.to)
     const { msg } = await updateCommssionSetting(formData)
     try {
       $q.notify({
