@@ -245,7 +245,6 @@
                     input-class="text-right"
                     :min="0"
                   >
-                    <!-- <template v-slot:append> % </template> -->
                   </q-input>
                 </q-td>
               </q-tr>
@@ -277,7 +276,6 @@
                     input-class="text-right"
                     :min="0"
                   >
-                    <!-- <template v-slot:append> % </template> -->
                   </q-input>
                 </q-td>
               </q-tr>
