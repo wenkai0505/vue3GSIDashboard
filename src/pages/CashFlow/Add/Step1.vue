@@ -59,11 +59,11 @@
             :label="$t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow])"
             class="q-mr-xl"
           />
-          <q-checkbox
+          <!--<q-checkbox
             v-model="form.withdraw"
             :label="$t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow])"
             disable
-          />
+          />-->
         </div>
       </div>
     </q-card-section>
@@ -80,7 +80,6 @@
             :label="$t(FUND_METHOD_TYPE.I18nKeys[fundMethod as FUND_METHOD_TYPE.Enums])"
             :true-value="fundMethod"
             class="q-mr-xl no-indet"
-            :disable="fundMethod !== FUND_METHOD_TYPE.Enums.MoneyTransfer"
           />
         </div>
       </div>
@@ -112,8 +111,19 @@
   const cashFlowStore = useCashFlowStore()
 
   const { gatewayItem: form } = storeToRefs(cashFlowStore)
-  const fundMethods = computed(() => genEnumToArray(FUND_METHOD_TYPE.Enums))
 
+  const fundMethods = computed(() => {
+    const methods = genEnumToArray(FUND_METHOD_TYPE.Enums)
+    return methods.filter(
+      (method) =>
+        ![
+          FUND_METHOD_TYPE.Enums.ElectronicWallet,
+          FUND_METHOD_TYPE.Enums.ApplePay,
+          FUND_METHOD_TYPE.Enums.Paypal
+        ].includes(method as FUND_METHOD_TYPE.Enums)
+    )
+  })
+  console.log(fundMethods)
   // 上傳圖片
   const { addPaymentLogoDefault } = useImage()
   const updateImgFile = (value: File) => {

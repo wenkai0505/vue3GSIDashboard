@@ -820,7 +820,7 @@ export const routes: RouteRecordRaw[] = [
       },*/
       {
         path: "/SystemSettings",
-        redirect: "/SystemSettings/IpWhiteSettings",
+        redirect: "/SystemSettings/NoteSettings",
         meta: {
           breadcrumb: [{ name: "系統設定", i18nKey: "menu.system_settings", link: "/" }],
           icon: "system",

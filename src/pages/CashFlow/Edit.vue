@@ -86,20 +86,20 @@
               <q-list bordered class="bg-white no-shadow text-black flex no-border">
                 <q-item>
                   <q-item-section avatar>
-                    <q-checkbox v-model="form.deposit" color="primary" :disable="!customizePayment" />
+                    <q-checkbox v-model="form.deposit" color="primary" disable />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
                     <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow]) }}</q-item-label>
                   </q-item-section>
                 </q-item>
-                <q-item>
+                <!--<q-item>
                   <q-item-section avatar>
                     <q-checkbox v-model="form.withdraw" color="primary" disable />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
                     <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow]) }}</q-item-label>
                   </q-item-section>
-                </q-item>
+                </q-item>-->
               </q-list>
             </div>
           </div>
@@ -486,8 +486,17 @@
     bankInfo.image_id = 0
   }
 
-  const fundMethods = computed(() => genEnumToArray(FUND_METHOD_TYPE.Enums))
-
+  const fundMethods = computed(() => {
+    const methods = genEnumToArray(FUND_METHOD_TYPE.Enums)
+    return methods.filter(
+      (method) =>
+        ![
+          FUND_METHOD_TYPE.Enums.ElectronicWallet,
+          FUND_METHOD_TYPE.Enums.ApplePay,
+          FUND_METHOD_TYPE.Enums.Paypal
+        ].includes(method as FUND_METHOD_TYPE.Enums)
+    )
+  })
   const agentList = ref<Response.GetAdminAgentList>([])
 
   const { search, spinShow, isSuccess, tableData } = useSearch(getGatewayDetail)
