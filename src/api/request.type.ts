@@ -520,6 +520,7 @@ export type GetGameList = BaseRequest & {
   gameCode?: number
   product_code?: number
   game_type?: number
+  code?: number
 }
 
 export type SetGameStatus = {

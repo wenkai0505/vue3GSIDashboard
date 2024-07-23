@@ -245,7 +245,6 @@
                     input-class="text-right"
                     :min="0"
                   >
-                    <template v-slot:append> % </template>
                   </q-input>
                 </q-td>
               </q-tr>
@@ -277,7 +276,6 @@
                     input-class="text-right"
                     :min="0"
                   >
-                    <template v-slot:append> % </template>
                   </q-input>
                 </q-td>
               </q-tr>
@@ -827,8 +825,8 @@
       })
     })
     formData.rebate_rate_config = formatResult || []
-    formData.start_at = dateTimeSelector.from
-    formData.end_at = dateTimeSelector.to
+    formData.start_at = genTimeFormat(dateTimeSelector.from)
+    formData.end_at = genTimeFormat(dateTimeSelector.to)
     const { msg } = await updateCommssionSetting(formData)
     try {
       $q.notify({
