@@ -21,7 +21,7 @@
             {{ props.row.id }}
           </q-td>
           <q-td key="remark" :props="props">
-            {{ props.row.remark }}
+            <div class="pre-wrap" v-html="props.row.remark"></div>
           </q-td>
           <q-td key="created_at" :props="props">
             {{ genTimeFormat(props.row.created_at) }}
