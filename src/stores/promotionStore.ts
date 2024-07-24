@@ -38,7 +38,10 @@ export const usePromotionStore = defineStore("promotionStore", {
         product_code: [],
         levelData: [],
         choice_game_type: 1,
-        show_component: true
+        show_component: true,
+        bankCardTags: [],
+        electronicWallet: [],
+        thirdPayment: []
       }
     }
   },
