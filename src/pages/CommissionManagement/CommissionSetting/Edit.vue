@@ -39,8 +39,8 @@
                 >
                   <div class="text-h6">
                     <q-input
-                      v-if="formData && formData.titles"
-                      v-model.trim="formData.titles[lang.label]"
+                      v-if="formData && formData.titles && formData.titles[key]"
+                      v-model.trim="formData.titles[key].name"
                       outlined
                       dense
                       hide-bottom-space
@@ -393,7 +393,6 @@
                       :rows="formatTableData.rebateRateConfigList[filteredGameType.current - 1].result"
                       :columns="formatGameTableColumn"
                       row-key="id"
-                      hide-pagination
                       flat
                     >
                       <template v-slot:body="props">
@@ -401,13 +400,10 @@
                           <q-td key="provider_name">
                             {{ props.row.product_name }}
                           </q-td>
-                          <q-td
-                            v-for="(col, idx) in formatGameTableColumn.length - 1"
-                            :key="props.row.currencyRate[idx]"
-                          >
+                          <q-td v-for="(rate, idx) in props.row.currencyRate" :key="idx">
                             <q-input
                               type="number"
-                              v-model.number="props.row.currencyRate[idx].rate"
+                              v-model.number="rate.rate"
                               class="col-6"
                               outlined
                               stack-label
@@ -439,7 +435,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, onMounted, computed } from "vue"
+  import { ref, reactive, onMounted, computed, watch } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
@@ -455,6 +451,7 @@
   import { getCurrencyList } from "@/api/common"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import { useQueryStore } from "@/stores/queryStore"
+
   const queryStore = useQueryStore()
 
   const route = useRoute()
@@ -520,6 +517,7 @@
     return e
   })
   const filteredGameTypeDropdownList = computed(() => {
+    console.log(gameTypeDropdownList)
     return gameTypeDropdownList.filter((item) => item.value !== 0)
   })
 
@@ -538,10 +536,21 @@
     list: languageList,
     current: languageList?.value[0] ? languageList?.value[0].value : 0
   })
+
   const filteredGameType = reactive({
     list: filteredGameTypeDropdownList,
     current: filteredGameTypeDropdownList.value[0].value
   })
+
+  // Watcher to log the selected filteredGameType and formatTableData
+  watch(
+    () => filteredGameType.current,
+    (newVal, oldVal) => {
+      console.log(`Selected filteredGameType: ${newVal}`)
+      initTable()
+      console.log("formatTableData:", formatTableData)
+    }
+  )
   // Set up init table columns
   type CurrencyRate = {
     rate: number
@@ -635,6 +644,7 @@
     await getCurrency()
     await queryStore.getProductDropdownList()
     productList.value = queryStore.productDropdown.map((product) => product.label)
+    console.log(productList.value)
     const id = route.params.id as string
     Promise.all([search({ id: parseInt(id) })])
       .then(() => {
@@ -646,18 +656,23 @@
           // 語系設定
           const result = siteStore.langList
           formData.titles = result
+          formData.titles = tableData.value.titles
+          console.log("onMounted", formData.titles)
           formData.period_type = tableData.value.period_type
           formData.dispatch_type = tableData.value.dispatch_type
           formData.audit_rate = Number(tableData.value.audit_rate)
           dateTimeSelector.from = genTimeFormat(tableData.value.start_at as any, "yyyy-MM-dd HH:mm:ss") || ""
           dateTimeSelector.to = genTimeFormat(tableData.value.end_at as any, "yyyy-MM-dd HH:mm:ss") || ""
-          formData.titles = tableData.value.titles
           formData.level_ids = tableData.value.level_ids.map((e: any) => e)
           formData.label_ids = tableData.value.label_ids.map((e: any) => e)
           // 派發门槛（有效投注）
           formData.distribution_threshold = tableData.value.dispatch_threshold || []
+          console.log(formData.distribution_threshold)
           // 單次結算派發上限
           formData.dispatch_amount_limit = tableData.value.dispatch_amount_limit
+          console.log("tableData", tableData.value)
+          console.log(formData.dispatch_amount_limit)
+
           // 佣金比例設定
           formData.rebate_rate_config = tableData.value.rebate_rate_config
           initTable()
@@ -673,6 +688,7 @@
         goBack()
       })
   })
+
   const initTable = () => {
     // 派發门槛（有效投注）
     formatTableData.distributionThresholdList = formatTableColumn.value.map((column) => {
@@ -686,6 +702,7 @@
         threshold
       }
     })
+
     // 沒有資料的話給預設
     if (!form[0].distribution_threshold || form[0].distribution_threshold.length === 0) {
       formatTableData.distributionThresholdList = formatTableColumn.value.map((column) => ({
@@ -694,6 +711,7 @@
         threshold: 0
       }))
     }
+
     // 單次結算派發上限
     formatTableData.dispatchAmountLimitList = formatTableColumn.value.map((column) => {
       const currency_id = column.name
@@ -706,6 +724,7 @@
         amount: amount
       }
     })
+
     // 沒有資料的話給預設
     if (!form[0].dispatch_amount_limit || form[0].dispatch_amount_limit.length === 0) {
       formatTableData.dispatchAmountLimitList = formatTableColumn.value.map((column) => ({
@@ -714,6 +733,7 @@
         amount: 0
       }))
     }
+
     // 佣金比例設定
     if (formatGameTableColumn.value.length !== 0) {
       formatTableData.rebateRateConfigList = filteredGameType.list.map((item) => {
@@ -780,6 +800,7 @@
       })
     }
   }
+
   const setCurrency = (value: any) => {
     categoryPercent.value = 0
     selectedSetCurrency.value = value
@@ -802,54 +823,80 @@
   }
 
   const onSubmit = async () => {
-    formData.distribution_threshold = formatTableData.distributionThresholdList.map((item) => {
-      return {
-        currency_id: item.currency_id,
-        threshold: item.threshold
-      }
-    })
-    formData.dispatch_amount_limit = formatTableData.dispatchAmountLimitList.map((item) => {
-      return {
-        currency_id: item.currency_id,
-        amount: item.amount
-      }
-    })
-    // 0~6, 0表示星期日
-    formData.days_of_week = cycleSettings.week - 1
+    // Ensure distribution_threshold is correctly structured
+    formData.distribution_threshold = formatTableData.distributionThresholdList.map((item) => ({
+      currency_id: item.currency_id,
+      threshold: item.threshold.toFixed(4) // Ensure threshold is formatted as string with 4 decimal places
+    }))
+
+    // Ensure dispatch_amount_limit is correctly structured
+    formData.dispatch_amount_limit = formatTableData.dispatchAmountLimitList.map((item) => ({
+      currency_id: item.currency_id,
+      amount: item.amount.toFixed(4) // Ensure amount is formatted as string with 4 decimal places
+    }))
+
+    // Set the day of week to match the required format (0 for Sunday, 6 for Saturday)
+    formData.days_of_week = cycleSettings.week === 0 ? 6 : cycleSettings.week - 1
+
+    // Get the rebate rate configuration data
+    const formatResult = formatTableData.rebateRateConfigList.flatMap((res) =>
+      res.result.flatMap((rateItem) =>
+        rateItem.currencyRate.map((item) => ({
+          game_type: item.game_type,
+          product_id: item.product_id,
+          currency_id: item.currencyId,
+          rate: item.rate.toFixed(2) // Ensure rate is formatted as string with 2 decimal places
+        }))
+      )
+    )
+
+    formData.rebate_rate_config = formatResult
+
+    formData.start_at = genTimeFormat(tableData.value.start_at as any, "yyyy-MM-dd HH:mm:ss") || ""
+    formData.end_at = genTimeFormat(tableData.value.end_at as any, "yyyy-MM-dd HH:mm:ss") || ""
+
+    // Keep titles as an array
+    formData.titles = formData.titles.map((title) => ({
+      label: title.label,
+      name: title.name
+    }))
+
+    console.log("Request Payload:", formData.titles)
+
+    // Add other required fields
     formData.id = route.params.id as string
 
-    const formatResult = formatTableData.rebateRateConfigList.map((res) => {
-      return res.result.flatMap((rateItem) => {
-        return rateItem.currencyRate.map((item) => {
-          const { game_type, product_id, currencyId, rate } = item
-          return { game_type, product_id, currencyId, rate }
-        })
-      })
-    })
-    formData.rebate_rate_config = formatResult || []
-    formData.start_at = dateTimeSelector.from
-    formData.end_at = dateTimeSelector.to
-    const { msg } = await updateCommssionSetting(formData)
+    // Log the request payload
+    console.log("Request Payload:", formData)
+
     try {
+      const response = await updateCommssionSetting(formData)
+      // Log the response
+      console.log("Response:", response)
+
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
         position: "top",
         timeout: 300
       })
-    } catch {
+      setTimeout(() => {
+        router.push({ name: "CommissionSettingList" })
+        isLoading.value = false
+      }, 500)
+    } catch (error) {
+      // Log the error response
+      console.log("Error Response:", error)
+
       $q.notify({
         type: "negative",
-        message: msg,
+        message: error.msg || t("message.edit_failure"),
         position: "top",
         timeout: 300
       })
     }
-    setTimeout(() => {
-      router.push({ name: "CommissionSettingList" })
-      isLoading.value = false
-    }, 500)
   }
+
   const onSettingCurrency = () => {
     formatTableData.rebateRateConfigList.forEach((item) => {
       // 目前有鎖定當下產品tab 如果不要拿掉判斷就好
