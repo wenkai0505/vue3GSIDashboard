@@ -634,7 +634,7 @@
           }
           currentAuditcurrency.value[0] = {
             ...currentAuditcurrency.value[0],
-            [wallet.currency]: wallet.audit_turnover
+            [wallet.currency]: wallet.remaining_turnover
           }
 
           //}
