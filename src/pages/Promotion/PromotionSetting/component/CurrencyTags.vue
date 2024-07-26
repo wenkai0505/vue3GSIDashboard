@@ -15,7 +15,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, onMounted, reactive, watch } from "vue"
+  import { computed, onMounted, reactive, watch, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useQueryStore } from "@/stores/queryStore"
   import { usePromotionStore } from "@/stores/promotionStore"
@@ -23,6 +23,7 @@
   import { CURRENCY_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
   import type * as Request from "@/api/request.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
+  import { getGatewayList } from "@/api/promotion"
 
   const { t } = useI18n()
   const props = defineProps({
@@ -65,6 +66,13 @@
     checkCurreny.list = value
   }
 
+  const gatewayList = ref<Request.promotionGatewayItem[]>([])
+  const updateFilteredGatewayList = () => {
+    const rewardCurrencyValueList = form.value.reward
+      .map((e) => CURRENCY_TYPE.Enums[e.currency as keyof typeof CURRENCY_TYPE.Enums])
+      .filter((currency) => currency !== undefined)
+    form.value.filteredGatewayList = gatewayList.value.filter((item) => rewardCurrencyValueList.includes(item.currency))
+  }
   watch(
     checkCurreny,
     (newValue) => {
@@ -86,13 +94,22 @@
         }
       })
       form.value.reward = form.value.reward.filter((e) => newValue.list.includes(e.currency))
+      // 更新支付資料
+      updateFilteredGatewayList()
     },
     { deep: true }
   )
-
   onMounted(async () => {
     await queryStore.getCurrencyList()
     checkCurreny.list = form.value.reward.map((e) => e.currency)
+    const params = { enable: true }
+    const { data } = await getGatewayList(params)
+    if (data.list.length) {
+      gatewayList.value = data.list
+    }
+
+    // 更新支付資料
+    updateFilteredGatewayList()
   })
 </script>
 
