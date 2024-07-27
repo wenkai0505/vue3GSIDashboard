@@ -385,12 +385,16 @@
 
   const genderList = ref([
     {
-      label: t("common.man"),
+      label: "",
       value: 0
     },
     {
-      label: t("common.woman"),
+      label: t("common.man"),
       value: 1
+    },
+    {
+      label: t("common.woman"),
+      value: 2
     }
   ])
   function errorMsg(msg: string) {
