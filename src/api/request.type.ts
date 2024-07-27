@@ -849,6 +849,13 @@ export type PromotionLevelItem = {
   level: number
   currency: { currency: string; currency_id: number; condition: string | number; amount: string | number }[]
 }
+export interface promotionGatewayItem {
+  type: number
+  id: number
+  name: string
+  currency: number
+}
+
 export type AddPromotionItem = {
   type: EVENT_TYPE.Enums
   category: CATEGORY_TYPE.Enums
@@ -871,6 +878,10 @@ export type AddPromotionItem = {
   levelData: PromotionLevelItem[]
   choice_game_type: number
   show_component: boolean
+  bankCardTags?: number[]
+  electronicWallet?: number[]
+  thirdPayment?: number[]
+  filteredGatewayList?: GatewayItem[]
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {
@@ -892,6 +903,10 @@ export type GetPromotionReviewList = BaseRequest & {
   currency?: CURRENCY_TYPE.Enums
   start?: number
   end?: number
+}
+
+export type GetPromotionGatewayList = BaseRequest & {
+  enable: boolean
 }
 
 export type GetMonitoringSettingList = BaseRequest & {

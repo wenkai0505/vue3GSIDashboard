@@ -28,7 +28,7 @@
           <span class="q-mx-sm">~</span>
           <q-number v-model="form.deposit_max" :options="generalOptions" dense square borderless class="edit-input" />
         </div>
-        <div v-if="form.type === FUND_METHOD_TYPE.Enums.MoneyTransfer" class="row items-center col-6 p_select">
+        <div v-if="form.type !== FUND_METHOD_TYPE.Enums.MoneyTransfer" class="row items-center col-6 p_select">
           <span>{{ $t("edit_form.withdrawal_limit") }}</span>
           <q-number
             v-model="form.withdraw_min"

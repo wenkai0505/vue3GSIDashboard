@@ -181,3 +181,11 @@ export const passPromotionReviewItemAll = async (id: number) => {
 
 // /v1/agent/promotions/review/1/reject
 // /v1/agent/promotions/review/1/pass
+
+export const getGatewayList = async (params: Request.GetPromotionGatewayList) => {
+  const payload = {
+    enable: params.enable
+  }
+
+  return get<Response.BaseList<Response.GetGatewayList>>("payment/gateway/list", payload, { name: "getGatewayList" })
+}
