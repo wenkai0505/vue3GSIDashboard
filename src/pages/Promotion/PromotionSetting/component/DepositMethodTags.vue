@@ -1,7 +1,6 @@
 <template>
   <q-card-section class="q-pb-xs" v-if="form.event_type !== EVENT_TYPE.Enums.CustomizeBonus">
     <!-- 入款方式 -->
-    {{ form.payment_gateway }}
     <SelectAllOptionGroup
       v-if="bankCardTags.length"
       :parentValue="form.bankCardTags"
