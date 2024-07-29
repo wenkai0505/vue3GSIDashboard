@@ -921,7 +921,9 @@ export default {
     "active_people": "活躍人数",
     "read_status": "读取状态",
     "currency_brand": "虚拟货币",
-    "chain": "区块链"
+    "chain": "区块链",
+    "bankName": "银行名称",
+    "cardName": "卡片名称"
   },
   "message": {
     "success": "成功",

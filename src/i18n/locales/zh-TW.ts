@@ -921,7 +921,9 @@ export default {
     "active_people": "活躍人數",
     "read_status": "讀取狀態",
     "currency_brand": "虛擬貨幣",
-    "chain": "區塊鏈"
+    "chain": "區塊鏈",
+    "bankName": "銀行名稱",
+    "cardName": "卡片名稱"
   },
   "message": {
     "success": "成功",

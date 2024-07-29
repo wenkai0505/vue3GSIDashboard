@@ -549,7 +549,7 @@ export const updateWithdrawSetting = async (params: Request.GetBankSettingItemLi
     payload = {
       payment_type_id: params.type,
       name: params.bank,
-      branch: params.branch,
+      bank_name: params.branch,
       account_number: params.card_no,
       currency_id: params.currency,
       account_name: params.account_name
@@ -578,7 +578,7 @@ export const addWithdrawSetting = async (params: Request.GetBankSettingItemList)
     payload = {
       payment_type_id: params.type,
       name: params.bank,
-      branch: params.branch,
+      bank_name: params.branch,
       account_number: params.card_no,
       currency_id: params.currency,
       account_name: params.account_name
