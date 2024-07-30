@@ -1994,6 +1994,7 @@ export type WithdrawSettingItem = {
   payment_type_id: number
   name: string
   branch: string
+  bank_name: string
   account_number: string
   currency_id: number
   account_name: string

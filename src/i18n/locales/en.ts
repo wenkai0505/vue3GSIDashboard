@@ -920,8 +920,10 @@ export default {
     "quota_type": "Type",
     "active_people": "Number of active people",
     "read_status": "Read Status",
-    "currency_brand": "Crypto wallet",
-    "chain": "Chain"
+    "currency_brand": "Currency Brand",
+    "chain": "Chain",
+    "bankName": "Bank name",
+    "cardName": "Card name"
   },
   "message": {
     "success": "Success",
