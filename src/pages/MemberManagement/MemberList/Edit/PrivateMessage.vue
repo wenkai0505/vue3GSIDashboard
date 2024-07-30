@@ -451,7 +451,7 @@
       mail_type: dialogData.edit.type,
       mail_title: dialogData.edit.title,
       mail_body: dialogData.edit.content,
-      send_at: format(dialogData.edit.send_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
+      send_at: format(dialogData.edit.send_time, "yyyy-MM-dd HH:mm:ss")
     }
 
     const res = await updatePrivateMessage(sendData)
@@ -527,7 +527,7 @@
       mail_type: dialogData.add.type,
       mail_title: dialogData.add.title,
       mail_body: dialogData.add.content,
-      send_at: format(dialogData.add.send_time, "yyyy-MM-dd'T'HH:mm:ss'Z'")
+      send_at: format(dialogData.add.send_time, "yyyy-MM-dd HH:mm:ss")
     }
 
     const res = await addMemberPrivateMessage(sendData)

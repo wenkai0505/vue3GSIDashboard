@@ -102,7 +102,7 @@
   onMounted(async () => {
     await queryStore.getCurrencyList()
     checkCurreny.list = form.value.reward.map((e) => e.currency)
-    const params = { enable: true }
+    const params = { display: true }
     const { data } = await getGatewayList(params)
     if (data.list.length) {
       gatewayList.value = data.list

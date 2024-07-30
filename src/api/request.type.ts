@@ -881,7 +881,8 @@ export type AddPromotionItem = {
   bankCardTags?: number[]
   electronicWallet?: number[]
   thirdPayment?: number[]
-  filteredGatewayList?: GatewayItem[]
+  filteredGatewayList?: promotionGatewayItem[]
+  payment_gateway?: number[]
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {
@@ -906,7 +907,7 @@ export type GetPromotionReviewList = BaseRequest & {
 }
 
 export type GetPromotionGatewayList = BaseRequest & {
-  enable: boolean
+  display: boolean
 }
 
 export type GetMonitoringSettingList = BaseRequest & {

@@ -42,7 +42,8 @@ export const usePromotionStore = defineStore("promotionStore", {
         bankCardTags: [],
         electronicWallet: [],
         thirdPayment: [],
-        filteredGatewayList: []
+        filteredGatewayList: [],
+        payment_gateway: []
       }
     }
   },
