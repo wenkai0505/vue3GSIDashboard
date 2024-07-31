@@ -7,7 +7,7 @@
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="file_upload" />
           </q-btn> -->
-          <q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>
+          <!--<q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>-->
         </div>
         <q-table
           square

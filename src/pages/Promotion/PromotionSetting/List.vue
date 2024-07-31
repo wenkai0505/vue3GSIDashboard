@@ -193,7 +193,8 @@
     useCurrency: true,
     useEnableStatus: true,
     useDatePicker: true,
-    customDateTimeLabelI18nKey: "query_params.event_time"
+    customDateTimeLabelI18nKey: "query_params.event_time",
+    dateTimeIsUnnecessary: true
   })
   let { search, tableData, totalSize } = useSearch(getPromotionList)
   let catchQueryForm: Request.GetPromotionList

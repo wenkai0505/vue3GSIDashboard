@@ -410,7 +410,7 @@ export const routes: RouteRecordRaw[] = [
       //     },
       //   ],
       // },
-      {
+      /*{
         path: "/GiftDdetails",
         redirect: "/GiftDdetails/List",
         meta: {
@@ -432,7 +432,7 @@ export const routes: RouteRecordRaw[] = [
             }
           }
         ]
-      },
+      },*/
       {
         path: "/DepositAndwithdrawalManagement",
         redirect: "/DepositAndwithdrawalManagement/DepositList",
@@ -487,7 +487,7 @@ export const routes: RouteRecordRaw[] = [
           // }
         ]
       },
-      {
+      /*{
         path: "/CommissionManagement",
         redirect: "/CommissionManagement/CommissionSetting",
         meta: {
@@ -560,7 +560,7 @@ export const routes: RouteRecordRaw[] = [
             ]
           }
         ]
-      },
+      },*/
       {
         path: "/Promotion",
         redirect: "/Promotion/Setting",
@@ -620,7 +620,7 @@ export const routes: RouteRecordRaw[] = [
           }
         ]
       },
-      {
+      /* {
         path: "/AgentMemberManagement",
         redirect: "/AgentMemberManagement/AgentMemberCommissionSetting",
         meta: {
@@ -630,32 +630,6 @@ export const routes: RouteRecordRaw[] = [
           permission: [PERMISSION.Enums.A_M_AFFILIATE_MANAGEMENT]
         },
         children: [
-          /*{
-            path: "/AgentMemberManagement/AgentMemberRelationshipSetting",
-            component: () => import("pages/AgentMemberManagement/AgentMemberRelationshipSetting/Index.vue"),
-            meta: {
-              breadcrumb: [{ name: "代理關係鏈設定", i18nKey: "menu.agency_relationship_chain_settings", link: "/" }],
-              icon: "description",
-              menuShow: ["agent"]
-            },
-            children: [
-              {
-                path: "",
-                name: "AgentMemberRelationshipSettingList",
-                component: () => import("pages/AgentMemberManagement/AgentMemberRelationshipSetting/List.vue"),
-                meta: {}
-              },
-              {
-                path: "Edit/:id",
-                name: "AgentMemberRelationshipSettingEdit",
-                components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/AgentMemberManagement/AgentMemberRelationshipSetting/Edit.vue")
-                },
-                meta: {}
-              }
-            ]
-          },*/
           {
             path: "/AgentMemberManagement/AgentMemberCommissionSetting",
             component: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Index.vue"),
@@ -831,22 +805,22 @@ export const routes: RouteRecordRaw[] = [
             ]
           }
 
-          /*
-          {
-            path: "/AgentMemberManagement/DepositList",
-            name: "DepositAndwithdrawalManagementDepositList",
-            component: () => import("pages/AgentMemberManagement/DepositList.vue"),
-            meta: {
-              breadcrumb: [{ name: "佣金報表", i18nKey: "menu.commission_report", link: "/" }],
-              icon: "description",
-              menuShow: ["agent"]
-            }
-          }*/
+
+          //{
+          //  path: "/AgentMemberManagement/DepositList",
+          //  name: "DepositAndwithdrawalManagementDepositList",
+          //  component: () => import("pages/AgentMemberManagement/DepositList.vue"),
+          //  meta: {
+          //    breadcrumb: [{ name: "佣金報表", i18nKey: "menu.commission_report", link: "/" }],
+          //    icon: "description",
+          //    menuShow: ["agent"]
+          //  }
+          //}
         ]
-      },
+      },*/
       {
         path: "/SystemSettings",
-        redirect: "/SystemSettings/IpWhiteSettings",
+        redirect: "/SystemSettings/NoteSettings",
         meta: {
           breadcrumb: [{ name: "系統設定", i18nKey: "menu.system_settings", link: "/" }],
           icon: "system",

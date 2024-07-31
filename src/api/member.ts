@@ -851,6 +851,7 @@ export const getMemberPrivateMessage = async (params: Request.GetMemberPrivateMe
 }
 export type privateMessage = {
   member_id: number
+  id: number
   mail_type: number
   mail_title: string
   mail_body: string
@@ -867,20 +868,20 @@ export const MemberPrivateMessageDetail = async (memberId: number, id: number) =
 }
 
 export const updatePrivateMessage = async (params: privateMessage) => {
-  return await put<Response.GetMemberPrivateMessage>(`/member/mail/update`, params, {
+  return await put<Response.GetMemberPrivateMessage>(`/member/${params.member_id}/mail/${params.id}`, params, {
     name: "updatePrivateMessage"
   })
 }
 
 export const addMemberPrivateMessage = async (params: privateMessage) => {
-  return await post<Response.GetMemberPrivateMessage>(`/member/mail`, params, {
+  return await post<Response.GetMemberPrivateMessage>(`/member/${params.member_id}/mail`, params, {
     name: "getMemberPrivateMessage"
   })
 }
 
-export const delMemberPrivateMessage = async (id: number) => {
-  return await put<Response.GetMemberPrivateMessage>(
-    `/member/${id}/mail/delete`,
+export const delMemberPrivateMessage = async (params: privateMessage) => {
+  return await deleteData<Response.GetMemberPrivateMessage>(
+    `/member/${params.member_id}/mail/${params.id}`,
     {},
     {
       name: "delMemberPrivateMessage"

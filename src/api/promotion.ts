@@ -50,7 +50,8 @@ export const updatePromotionItem = async (params: Request.UpdatePromotionItem) =
     info: params.info,
     block_label_ids: params.block_label_ids,
     member_levels: params.member_levels,
-    reward: params.reward
+    reward: params.reward,
+    payment_gateway: params.payment_gateway
   }
   if (params.type !== EVENT_TYPE.Enums.BetBonus) {
     payload.reward = params.reward.map((e) => {
@@ -123,7 +124,8 @@ export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
     info: params.info,
     block_label_ids: params.block_label_ids,
     member_levels: params.member_levels,
-    reward: params.reward
+    reward: params.reward,
+    payment_gateway: params.payment_gateway
   }
   if (params.type !== EVENT_TYPE.Enums.BetBonus) {
     payload.reward = params.reward.map((e) => {
@@ -181,3 +183,11 @@ export const passPromotionReviewItemAll = async (id: number) => {
 
 // /v1/agent/promotions/review/1/reject
 // /v1/agent/promotions/review/1/pass
+
+export const getGatewayList = async (params: Request.GetPromotionGatewayList) => {
+  const payload = {
+    display: params.display
+  }
+
+  return get<Response.BaseList<Response.GetGatewayList>>("payment/gateway/list", payload, { name: "getGatewayList" })
+}

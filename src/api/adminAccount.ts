@@ -36,10 +36,18 @@ export const addAdminAccount = (params: Request.AddAdminAccount) =>
     name: "addAdminAccount"
   })
 
-export const getAccountAdminDetail = (params: Request.GetAdminAccountDetail) =>
+/*export const getAccountAdminDetail = (params: Request.GetAdminAccountDetail) =>
   get<Response.GetAdminAccountDetail>(`/subaccount/user/${params.id}/info`, params, {
     name: "getAccountAdminDetail"
-  })
+  })*/
+export const getAccountAdminDetail = (params: Request.GetAdminAccountDetail) =>
+  get<Response.GetAdminAccountDetail>(
+    `/subaccount/user`,
+    {},
+    {
+      name: "getAccountAdminDetail"
+    }
+  )
 
 export const updateAccountAdminDetail = (params: Request.GetAdminAccountDetail) =>
   put<Response.GetAdminAccountDetail>(`/subaccount/user/${params.id}`, params, {
@@ -90,12 +98,22 @@ export const getAdminAccountPermissionList = (params: Request.GetAdminAccountPer
 export type permissionData = {
   id?: number
 }
+
 export const getAdminAccountPermissionDetail = async (params: permissionData) => {
   return get<Response.GetAdminAccountPermission & { parent_permission: [] }>(
     `/permission/role/${params.id}/permission`,
     params,
     {
       name: "getAdminAccountPermissionDetail"
+    }
+  )
+}
+export const getAccountPermissionDetail = async () => {
+  return get<Response.GetAdminAccountPermission & { parent_permission: [] }>(
+    `/permission/user`,
+    {},
+    {
+      name: "getAccountPermissionDetail"
     }
   )
 }

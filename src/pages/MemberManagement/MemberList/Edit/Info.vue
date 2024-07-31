@@ -634,7 +634,7 @@
           }
           currentAuditcurrency.value[0] = {
             ...currentAuditcurrency.value[0],
-            [wallet.currency]: wallet.audit_turnover
+            [wallet.currency]: wallet.remaining_turnover
           }
 
           //}
@@ -669,12 +669,16 @@
 
   const genderList = ref([
     {
-      label: t("common.man"),
+      label: "",
       value: 0
     },
     {
-      label: t("common.woman"),
+      label: t("common.man"),
       value: 1
+    },
+    {
+      label: t("common.woman"),
+      value: 2
     }
   ])
   const countryCode = ref(COUNTRY_PHONE_CODE.countryPhoneCodes)

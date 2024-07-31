@@ -354,16 +354,26 @@
 
   //8~20个字符，且不包含特殊字符
   const accountReg = /^[A-Za-z0-9]{7,19}$/
+  const accountMaxLength = 20
+  const accountMinLength = 8
   //8~20字內，至少包含1個大寫字母，1個小寫字母和1個號碼
   const passwordReg = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)[A-Za-z\d]{8,20}$/
   function onSubmit() {
-    if (form.account === "") {
+    if (!form.account || form.account === "") {
       errorMsg("common.please_enter_account")
       return
     } else if (!accountReg.test(form.account)) {
       errorMsg("error_msg.enter_member_account_forbidden_error")
       return
-    } else if (form.password === "") {
+    } else if (form.account.length < accountMinLength) {
+      errorMsg("error_msg.enter_member_account_forbidden_error")
+      return
+    } else if (form.account.length > accountMaxLength) {
+      errorMsg("error_msg.enter_member_account_forbidden_error")
+      return
+    }
+
+    if (form.password === "") {
       errorMsg("common.please_enter_password")
       return
     } else if (!passwordReg.test(form.password)) {
@@ -385,12 +395,16 @@
 
   const genderList = ref([
     {
-      label: t("common.man"),
+      label: "",
       value: 0
     },
     {
-      label: t("common.woman"),
+      label: t("common.man"),
       value: 1
+    },
+    {
+      label: t("common.woman"),
+      value: 2
     }
   ])
   function errorMsg(msg: string) {

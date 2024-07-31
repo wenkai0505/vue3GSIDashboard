@@ -520,6 +520,7 @@ export type GetGameList = BaseRequest & {
   gameCode?: number
   product_code?: number
   game_type?: number
+  code?: number
 }
 
 export type SetGameStatus = {
@@ -848,6 +849,13 @@ export type PromotionLevelItem = {
   level: number
   currency: { currency: string; currency_id: number; condition: string | number; amount: string | number }[]
 }
+export interface promotionGatewayItem {
+  type: number
+  id: number
+  name: string
+  currency: number
+}
+
 export type AddPromotionItem = {
   type: EVENT_TYPE.Enums
   category: CATEGORY_TYPE.Enums
@@ -870,6 +878,11 @@ export type AddPromotionItem = {
   levelData: PromotionLevelItem[]
   choice_game_type: number
   show_component: boolean
+  bankCardTags?: number[]
+  electronicWallet?: number[]
+  thirdPayment?: number[]
+  filteredGatewayList?: promotionGatewayItem[]
+  payment_gateway?: number[]
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {
@@ -891,6 +904,10 @@ export type GetPromotionReviewList = BaseRequest & {
   currency?: CURRENCY_TYPE.Enums
   start?: number
   end?: number
+}
+
+export type GetPromotionGatewayList = BaseRequest & {
+  display: boolean
 }
 
 export type GetMonitoringSettingList = BaseRequest & {
