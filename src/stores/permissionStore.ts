@@ -1,6 +1,6 @@
 import { defineStore } from "pinia"
 import { availableLanguages } from "../i18n/language-utils"
-import { getAccountAdminDetail, getAdminAccountPermission, getAdminAccountPermissionDetail } from "@/api/adminAccount"
+import { getAccountAdminDetail, getAdminAccountPermission, getAccountPermissionDetail } from "@/api/adminAccount"
 import { useRouter } from "vue-router"
 
 interface SubPermission {
@@ -80,37 +80,24 @@ async function getInitialPermission() {
     const userId = sessionStorage.getItem("userID")
 
     if (userId) {
-      const uid = parseInt(userId)
-      const detailResponse = await getAccountAdminDetail({ id: uid })
+      const router = useRouter()
+      const permissionResponse = await getAccountPermissionDetail()
+      const permissionList: PermissionList = {}
+      permissionResponse.data.parent_permission.forEach((permission: Permission) => {
+        permissionList[permission.id] = permission.sub_permission.map((sub) => ({
+          label: sub.name,
+          id: sub.id,
+          edit: sub.actions.edit ?? true,
+          view: sub.actions.view ?? true,
+          export: sub.actions.export ?? true
+        }))
+      })
+      sessionStorage.setItem("permission", JSON.stringify(permissionList))
 
-      if (detailResponse) {
-        const router = useRouter()
-
-        if (detailResponse.data.is_ban || !detailResponse.data.enabled) {
-          sessionStorage.removeItem("publicToken")
-        }
-        const role_id =
-          typeof detailResponse.data.role_id === "string"
-            ? parseInt(detailResponse.data.role_id)
-            : detailResponse.data.role_id
-        const permissionResponse = await getAdminAccountPermissionDetail({ id: role_id })
-        const permissionList: PermissionList = {}
-        permissionResponse.data.parent_permission.forEach((permission: Permission) => {
-          permissionList[permission.id] = permission.sub_permission.map((sub) => ({
-            label: sub.name,
-            id: sub.id,
-            edit: sub.actions.edit ?? true,
-            view: sub.actions.view ?? true,
-            export: sub.actions.export ?? true
-          }))
-        })
-        sessionStorage.setItem("permission", JSON.stringify(permissionList))
-
-        //console.log(permissionList)
-        return permissionList
-      } else {
-        return {}
-      }
+      //console.log(permissionList)
+      return permissionList
+    } else {
+      return {}
     }
   } catch (error) {
     return {}
