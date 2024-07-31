@@ -315,21 +315,21 @@
             appMode = ENV_MODE_ENUM.AMUSEVIP
           }
           let menuShows = route.meta.menuShow.includes(appMode)
-          //權限管理-主選單
-          if (route.meta.permission && menuShows) {
+          //權限管理-主選單,總控暫時不判斷
+          if (route.meta.permission && menuShows && appMode !== ENV_MODE_ENUM.ADMIN) {
             const permission = route.meta.permission
             menuShows = permission.some((permissionId: number) => {
               if (permissionStore.permission.hasOwnProperty(permissionId)) {
                 const permissions = permissionStore.permission[permissionId]
 
-                //return permissions.some((permission: { view: boolean }) => permission.view === true)
+                return permissions.some((permission: { view: boolean }) => permission.view === true)
                 //暫時等候端好
-                return true
+                //return true
               } else {
                 //後端只有紀錄有勾選的 沒紀錄就當作false
-                //return false
+                return false
                 //暫時等候端好
-                return true
+                //return true
               }
             })
           }
@@ -392,8 +392,8 @@
 
             let menushow = child.meta.menuShow.includes(appMode)
 
-            //權限功能
-            if (child.meta.permission && menushow) {
+            //權限功能,總控暫時不判斷
+            if (child.meta.permission && menushow && appMode !== ENV_MODE_ENUM.ADMIN) {
               const permissionNames = child.meta.permission
 
               let foundViewPermission = false
@@ -418,10 +418,10 @@
                 }
               }
 
-              //menushow = foundViewPermission
+              menushow = foundViewPermission
 
               //暫時等候端好
-              menushow = true
+              //menushow = true
             }
             return menushow
           }
