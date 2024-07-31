@@ -1,7 +1,8 @@
 import { route } from "quasar/wrappers"
 import { createRouter, createMemoryHistory, createWebHistory, createWebHashHistory } from "vue-router"
 import routes from "./routes"
-//import { useRouter } from "vue-router"
+import { useRouter } from "vue-router"
+import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
 /*
  * If not building with SSR mode, you can
  * directly export the Router instantiation;
@@ -27,14 +28,16 @@ export default route(function (/* { store, ssrContext } */) {
     // quasar.conf.js -> build -> publicPath
     history: createHistory(process.env.VUE_ROUTER_BASE)
   })
-
+  const { envData } = useEnv()
   Router.beforeEach((to, from, next) => {
     const token = sessionStorage.getItem("publicToken")
+    let appMode = envData().VITE_APP_MODE
     if (to.name !== "Login" && !token) {
       next({ name: "Login" })
     } else {
-      /* const permissionList = sessionStorage.getItem("permission")
-      if (permissionList && to.meta.permission) {
+      const permissionList = sessionStorage.getItem("permission")
+      //總控暫時不要
+      if (permissionList && to.meta.permission && appMode !== ENV_MODE_ENUM.ADMIN) {
         const permission: { [key: string]: { id: number; view: boolean }[] } = JSON.parse(permissionList)
         const toPermission: number[] = to.meta.permission
         //判斷該頁view是否有開啟
@@ -73,7 +76,6 @@ export default route(function (/* { store, ssrContext } */) {
             //子選單裡有其他開放的頁面就導去該頁
             if (matchedId !== 0) {
               for (const item of entry.children) {
-
                 if (item.meta?.permission && Array.isArray(item.meta.permission)) {
                   // 檢查是否包含匹配的 ID
                   if (item.meta.permission.includes(matchedId)) {
@@ -93,7 +95,7 @@ export default route(function (/* { store, ssrContext } */) {
             next({ name: "Dashboard" })
           }
         }
-      } //permission  end*/
+      } //permission  end
       next()
     }
   })

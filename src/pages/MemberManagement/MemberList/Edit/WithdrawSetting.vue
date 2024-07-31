@@ -29,8 +29,8 @@
           <q-td key="name" :props="props">
             {{ props.row.name }}
           </q-td>
-          <q-td key="branch" :props="props">
-            {{ props.row.branch }}
+          <q-td key="bank_name" :props="props">
+            {{ props.row.bank_name }}
           </q-td>
           <q-td key="account_number" :props="props">
             {{ props.row.account_number }}
@@ -135,14 +135,14 @@
         <div v-if="dialogData.edit.type === FUND_METHOD_TYPE.Enums.MoneyTransfer">
           <!-- 銀行 -->
           <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.bank") }}</div>
+            <div class="col-12 col-sm-3">*{{ $t("table_header.cardName") }}</div>
             <div class="col-12 col-sm-9">
               <q-input v-model="dialogData.edit.bank" outlined />
             </div>
           </div>
           <!-- 分行 -->
           <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("common.sub_bank") }}</div>
+            <div class="col-12 col-sm-3">*{{ $t("table_header.bankName") }}</div>
             <div class="col-12 col-sm-9">
               <q-input v-model="dialogData.edit.branch" outlined />
             </div>
@@ -239,14 +239,14 @@
         <div v-if="dialogData.add.type === FUND_METHOD_TYPE.Enums.MoneyTransfer">
           <!-- 銀行 -->
           <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.bank") }}</div>
+            <div class="col-12 col-sm-3">*{{ $t("table_header.cardName") }}</div>
             <div class="col-12 col-sm-9">
               <q-input v-model="dialogData.add.bank" outlined />
             </div>
           </div>
           <!-- 分行 -->
           <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("common.sub_bank") }}</div>
+            <div class="col-12 col-sm-3">*{{ $t("table_header.bankName") }}</div>
             <div class="col-12 col-sm-9">
               <q-input v-model="dialogData.add.branch" outlined />
             </div>
@@ -386,15 +386,15 @@
     },
     {
       name: "name",
-      label: t("table_header.bank"),
+      label: t("table_header.cardName"),
       field: "name",
       sortable: false,
       align: "center"
     },
     {
-      name: "branch",
-      label: t("common.sub_bank"),
-      field: "branch",
+      name: "bank_name",
+      label: t("table_header.bankName"),
+      field: "bank_name",
       sortable: false,
       align: "center"
     },
@@ -716,7 +716,7 @@
     if (res.code === 0) {
       dialogData.edit.type = res.data.payment_type_id
       dialogData.edit.bank = res.data.name
-      dialogData.edit.branch = res.data.branch
+      dialogData.edit.branch = res.data.bank_name
       dialogData.edit.card_no = res.data.account_number
       dialogData.edit.currency = res.data.currency_id
       dialogData.edit.account_name = res.data.account_name

@@ -921,7 +921,9 @@ export default {
     "active_people": "Number of active people",
     "read_status": "Read Status",
     "currency_brand": "Currency Brand",
-    "chain": "Chain"
+    "chain": "Chain",
+    "bankName": "Bank name",
+    "cardName": "Card name"
   },
   "message": {
     "success": "Success",

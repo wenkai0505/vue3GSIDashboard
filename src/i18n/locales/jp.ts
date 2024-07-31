@@ -913,7 +913,9 @@ export default {
     "Hierarchy_before_change": "変更前の階層",
     "quota_type": "調整タイプ",
     "active_people": "活発な人数",
-    "read_status": "読み取りステータス"
+    "read_status": "読み取りステータス",
+    "bankName": "銀行名",
+    "cardName": "カード名"
   },
   "message": {
     "success": "成功",
