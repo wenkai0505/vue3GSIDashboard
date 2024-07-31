@@ -589,7 +589,6 @@
           // 使用 reduce 函数为每个项目的 image_json 创建独立的 imgPath 映射
           const imgPath = Object.keys(item.image_json).reduce((acc: Record<string, string>, key) => {
             const relativePath = item.image_json[key]
-
             /*const absolutePath = relativeToAbsoluteResource(relativePath)
             acc[key] = absolutePath["href"]*/
             acc[key] = `${VITE_APP_BASE_API}/${relativePath}?updateTime=${item.updated_time}`
@@ -602,7 +601,7 @@
             imgPath,
             date: {
               from: format(new Date(item.start_date), "yyyy-MM-dd"),
-              to: format(new Date(item.end_date), "yyyy-MM-dd")
+              to: genTimeFormat(item.end_date, "yyyy-MM-dd")
             },
             dateRange: {
               from: format(new Date(item.start_date), "yyyy-MM-dd"),
@@ -670,8 +669,8 @@
 
     const sendData: TypeNewBannerForm = {
       title: newBannerForm.value.title,
-      start_date: newBannerForm.value.dateRange.from || "",
-      end_date: newBannerForm.value.dateRange.to || "",
+      start_date: genTimeFormat(new Date(newBannerForm.value.dateRange.from || ""), "yyyy-MM-dd 00:00:00") || "",
+      end_date: genTimeFormat(new Date(newBannerForm.value.dateRange.to || ""), "yyyy-MM-dd 23:59:59") || "",
       images
     }
 
@@ -769,8 +768,8 @@
       const sendData = {
         id: id,
         title: row.title,
-        start_date: row.dateRange.from,
-        end_date: row.dateRange.to,
+        start_date: genTimeFormat(new Date(row.dateRange.from || ""), "yyyy-MM-dd 00:00:00") || "",
+        end_date: genTimeFormat(new Date(row.dateRange.to || ""), "yyyy-MM-dd 23:59:59") || "",
         position: 1,
         images: imagePath
       }
