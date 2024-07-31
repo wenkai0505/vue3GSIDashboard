@@ -80,18 +80,27 @@ async function getInitialPermission() {
     const userId = sessionStorage.getItem("userID")
 
     if (userId) {
-      const router = useRouter()
       const permissionResponse = await getAccountPermissionDetail()
+
       const permissionList: PermissionList = {}
-      permissionResponse.data.parent_permission.forEach((permission: Permission) => {
-        permissionList[permission.id] = permission.sub_permission.map((sub) => ({
-          label: sub.name,
-          id: sub.id,
-          edit: sub.actions.edit ?? true,
-          view: sub.actions.view ?? true,
-          export: sub.actions.export ?? true
-        }))
-      })
+      const parentPermissions = permissionResponse.data.parent_permission
+
+      if (Array.isArray(parentPermissions)) {
+        parentPermissions.forEach((permission: Permission) => {
+          if (Array.isArray(permission.sub_permission)) {
+            permissionList[permission.id] = permission.sub_permission.map((sub: SubPermission) => {
+              const actions = sub.actions || {}
+              return {
+                label: sub.name,
+                id: sub.id,
+                edit: actions.edit ?? true,
+                view: actions.view ?? true,
+                export: actions.export ?? true
+              }
+            })
+          }
+        })
+      }
       sessionStorage.setItem("permission", JSON.stringify(permissionList))
 
       //console.log(permissionList)
