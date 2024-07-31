@@ -1,4 +1,4 @@
-import { format, addMinutes, subMinutes, addHours, parse, startOfDay, endOfDay } from "date-fns"
+import { format, addMinutes, subMinutes, addHours, parse, startOfDay, endOfDay, parseISO } from "date-fns"
 import { useTimeZoneStore } from "@/stores/timezoneStore"
 
 export function useCommon() {
@@ -118,24 +118,32 @@ export function useCommon() {
    * @params useTimezoneOffset: 是否依照 timezoneStore 裡的 utcOffset 做時差的計算
    */
   function genTimeFormat(
-    date: number | Date,
+    date: number | Date | string,
     syntax = "yyyy-MM-dd HH:mm:ss",
     useTimezoneOffset: boolean = true
   ): string | undefined {
     const timezoneStore = useTimeZoneStore()
     let returnValue: string | undefined = undefined
     try {
+      let parsedDate: Date
+
+      if (typeof date === "string") {
+        parsedDate = parseISO(date)
+      } else {
+        parsedDate = new Date(date)
+      }
+
       if (useTimezoneOffset) {
         if (timezoneStore.isClientTimezone) {
           returnValue = format(
-            addHours(addMinutes(format(date, syntax), new Date().getTimezoneOffset()), timezoneStore.offsetHours),
+            addHours(addMinutes(parsedDate, new Date().getTimezoneOffset()), timezoneStore.offsetHours),
             syntax
           )
         } else {
-          returnValue = format(addMinutes(format(date, syntax), new Date().getTimezoneOffset()), syntax)
+          returnValue = format(addMinutes(parsedDate, new Date().getTimezoneOffset()), syntax)
         }
       } else {
-        returnValue = format(date, syntax)
+        returnValue = format(parsedDate, syntax)
       }
     } catch (e: any) {
       console.warn(`genTimeFormat error, date: ${date}, message: ${e.message}`)
