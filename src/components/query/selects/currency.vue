@@ -36,5 +36,8 @@
 
   onMounted(async () => {
     await store.getCurrencyList()
+    if (store.currencyList.length === 1) {
+      model.value = undefined
+    }
   })
 </script>

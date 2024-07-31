@@ -370,7 +370,12 @@
   async function handleRemove() {
     openRemoveLoading()
 
-    const res = await delMemberPrivateMessage(dialogData.remove.id)
+    const sendData = {
+      id: dialogData.remove.id,
+      member_id: memberId
+    }
+
+    const res = await delMemberPrivateMessage(sendData)
     if (res.code === 0) {
       $q.notify({
         type: "positive",
