@@ -48,7 +48,6 @@ export const getAccountAdminDetail = (params: Request.GetAdminAccountDetail) =>
       name: "getAccountAdminDetail"
     }
   )*/
-
 export const updateAccountAdminDetail = (params: Request.GetAdminAccountDetail) =>
   put<Response.GetAdminAccountDetail>(`/subaccount/user/${params.id}`, params, {
     name: "updateAccountAdminDetail"
