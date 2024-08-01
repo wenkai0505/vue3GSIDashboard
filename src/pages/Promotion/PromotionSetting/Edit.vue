@@ -101,7 +101,7 @@
         })
         form.value.block_label_ids = tableData.value.block_lebel.map((e: Response.PromotionBlockLebel) => e.label_id)
         form.value.member_levels = tableData.value.member_level.map((e: Response.PromotionMemberLevel) => e.level_id)
-        form.value.payment_gateway = tableData.value.payment_gateway_json
+        form.value.payment_gateway = tableData.value.payment_gateway
         if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
           form.value.reward = tableData.value.reward.map((e: Response.PromotionRewardItem) => {
             form.value.rewardType = e.type
