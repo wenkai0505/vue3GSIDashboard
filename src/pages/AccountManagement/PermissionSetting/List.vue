@@ -303,6 +303,28 @@
     remove: { id: 0 },
     view: { permissionList: [] }
   })
+  interface PermissionAction {
+    edit: boolean
+    view: boolean
+    export?: boolean
+  }
+
+  interface SubPermission {
+    id: number
+    name: string
+    layer: number
+    actions: PermissionAction
+  }
+
+  interface ParentPermission {
+    id: number
+    name: string
+    layer: number
+    sub_permission?: SubPermission[]
+    editAll: boolean
+    viewAll: boolean
+    exportAll: boolean
+  }
 
   const { dialog: viewDialog, openDialog: openViewDialog, loading: viewLoading } = useDialog()
 
@@ -314,8 +336,20 @@
     }
     const res = await getAdminAccountPermissionDetail(sendData)
     if (res.code === 0) {
-      console.log(res.data.parent_permission)
-      dialogData.view.permissionList = res.data.parent_permission
+      const filteredParentPermission = (res.data.parent_permission as ParentPermission[])?.filter((parent) => {
+        if (!PERMISSION.I18nKeys[parent.id as PERMISSION.Enums]) {
+          return false
+        }
+        parent.sub_permission = (parent.sub_permission as SubPermission[])?.filter((sub) => {
+          if (PERMISSION.I18nKeys[sub.id as PERMISSION.Enums]) {
+            return true
+          }
+          return false
+        })
+
+        return parent.sub_permission.length > 0
+      })
+      dialogData.view.permissionList = filteredParentPermission
       openViewDialog()
     }
   }
