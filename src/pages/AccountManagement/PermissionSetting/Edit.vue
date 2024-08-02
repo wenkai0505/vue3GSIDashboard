@@ -168,7 +168,7 @@
         }
         form.permission_all = listResponse.data.parent_permission
         form.permission_all?.sort((a, b) => a.id - b.id)
-        form.permission_all?.forEach((parent) => {
+        /*form.permission_all?.forEach((parent) => {
           parent.editAll = false
           parent.viewAll = false
           parent.exportAll = false
@@ -184,6 +184,33 @@
               sub.actions.export = false
             }
           })
+        })*/
+        form.permission_all = form.permission_all?.filter((parent) => {
+          if (!PERMISSION.I18nKeys[parent.id as PERMISSION.Enums]) {
+            return false
+          }
+
+          parent.editAll = false
+          parent.viewAll = false
+          parent.exportAll = false
+
+          parent.sub_permission = parent.sub_permission?.filter((sub) => {
+            if (PERMISSION.I18nKeys[sub.id as PERMISSION.Enums]) {
+              if (sub.actions.edit) {
+                sub.actions.edit = false
+              }
+              if (sub.actions.view) {
+                sub.actions.view = false
+              }
+              if (sub.actions.export !== undefined) {
+                sub.actions.export = false
+              }
+              return true // 保留
+            }
+            return false // 移除 sub_permission
+          })
+
+          return parent.sub_permission.length > 0 // 保留 parent
         })
 
         form.name = detailResponse.data.name
