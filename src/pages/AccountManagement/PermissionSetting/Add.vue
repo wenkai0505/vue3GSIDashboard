@@ -172,27 +172,56 @@ perrmissiosetting
           parent.viewAll = false
           parent.exportAll = false
         })*/
-        form.parent_permission?.forEach((parent) => {
+
+        /* form.parent_permission?.forEach((parent) => {
           parent.editAll = false
           parent.viewAll = false
           parent.exportAll = false
-          parent.sub_permission?.forEach((sub) => {
-            if (sub.actions.edit) {
-              sub.actions.edit = false
+            parent.sub_permission?.forEach((sub) => {
+              if (sub.actions.edit) {
+                sub.actions.edit = false
+              }
+              if (sub.actions.view) {
+                sub.actions.view = false
+              }
+              if (sub.actions.export) {
+                sub.actions.export = false
+              }
+            })
+        })*/
+        form.parent_permission = form.parent_permission?.filter((parent) => {
+          if (!PERMISSION.I18nKeys[parent.id as PERMISSION.Enums]) {
+            return false
+          }
+
+          parent.editAll = false
+          parent.viewAll = false
+          parent.exportAll = false
+
+          parent.sub_permission = parent.sub_permission?.filter((sub) => {
+            if (PERMISSION.I18nKeys[sub.id as PERMISSION.Enums]) {
+              if (sub.actions.edit) {
+                sub.actions.edit = false
+              }
+              if (sub.actions.view) {
+                sub.actions.view = false
+              }
+              if (sub.actions.export !== undefined) {
+                sub.actions.export = false
+              }
+              return true
             }
-            if (sub.actions.view) {
-              sub.actions.view = false
-            }
-            if (sub.actions.export) {
-              sub.actions.export = false
-            }
+            return false
           })
+
+          return parent.sub_permission.length > 0
         })
       })
       .catch((e: any) => {
         goBack()
       })
   })
+
   const AllToggle = (id: number, mode: string) => {
     const parentPermission = form.parent_permission?.find((item) => item.id === id)
     if (parentPermission) {
