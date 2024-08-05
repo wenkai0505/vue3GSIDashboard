@@ -86,77 +86,61 @@ instance.interceptors.request.use(
 
 instance.interceptors.response.use(
   (response) => {
-    switch (response.data.code) {
-      case "400":
-      case "401":
-      case "402":
-      case "403":
-      case "404":
-      case "405":
-      case "406":
-      case "407":
-        ;(Vrouter as any).push({ name: "ErrorPage" })
-        break
-      case 901009:
-        localStorage.clear()
-        sessionStorage.clear()
-        window.location.assign("https://www.myip.com/")
-        break
-      default:
-        break
-    }
-    // const hasDisposition = response.request.getResponseHeader(
-    //   'Content-Disposition'
-    // );
-    // if (hasDisposition && hasDisposition.indexOf("utf-8''") > -1) {
-    //   const data = response.data;
-    //   data.fileName = decodeURIComponent(
-    //     hasDisposition.split("utf-8''")[1].split('.')[0]
-    //   );
-    //   return data;
-    // }
-    return response.data
-  },
-  (error) => {
-    // const errorData = error.response;
-    // if (errorData) modalOut();
-    console.log("error")
+    const { status: httpStatusCode, data: httpResponseData } = response
 
+    if (!httpResponseData) {
+      return Promise.resolve({
+        status: false,
+        code: ERROR_CODE.Enums.SERVER_EXCEPTION,
+        msg: "response is empty.",
+        data: null
+      })
+    }
+
+    if (httpStatusCode !== 200) {
+      const { error } = httpResponseData
+      const errorCode = error?.code ?? 0
+      const errorMessage = error?.message ?? ""
+
+      return Promise.resolve({
+        status: false,
+        code: errorCode,
+        msg: errorMessage,
+        data: error
+      })
+    }
+
+    const { code, msg, data } = httpResponseData
+
+    return Promise.resolve({
+      status: code === ERROR_CODE.Enums.Success,
+      msg,
+      code,
+      data: data || null
+    })
+  },
+  (error: any) => {
     const { status, data } = error.response
 
     if (data) {
       const { code, msg } = data
-      const { go } = useRouterStore()
 
-      switch (code) {
-        case 901005: // 暫時寫死，之後優化
-          localStorage.removeItem("publicToken")
-          localStorage.removeItem("tabData")
-          localStorage.removeItem("userData")
-          go("Login")
-          break
-        case ERROR_CODE.Enums.No_Token:
-          sessionStorage.removeItem("publicToken")
-          sessionStorage.removeItem("tabData")
-          sessionStorage.removeItem("userData")
-          go("Login")
-          break
-        default:
-          return Promise.resolve(responseErrorData.data)
-      }
-      return
+      return Promise.resolve({
+        status: false,
+        msg,
+        code,
+        data: data || null
+      })
     }
 
-    responseErrorData = {
-      message: error.message,
-      status,
-      data
-    }
-
-    return Promise.resolve(responseErrorData.data)
+    return Promise.resolve({
+      status: false,
+      msg: error?.response?.data?.msg || error?.message,
+      code: error?.response?.data?.code || error?.code || ERROR_CODE.Enums.SERVER_EXCEPTION,
+      data: error?.response?.data || error
+    })
   }
 )
-
 export const get = async function <T>(url: string, params: any, config?: AxiosRequestConfig): Promise<BaseResponse<T>> {
   return instance.get(url, { ...config, params })
 }

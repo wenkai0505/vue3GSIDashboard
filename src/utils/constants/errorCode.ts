@@ -1,10 +1,30 @@
 export enum Enums {
   /** 成功 */
   Success = 0,
+  SUCCESS2 = 200,
 
+  /** JWT Token 過期 */
+  CORE_JWT_TOKEN_EXPIRED = 901002,
+  CORE_JWT_TOKEN_PARSE_FAILED = 901003,
+  CORE_JWT_TOKEN_USER_NOT_FOUND = 901004,
+  CORE_JWT_TOKEN_COMPARISON_ACCESS_TOKEN_FAILED = 901005,
+  CORE_JWT_TOKEN_GET_ENTRANCE_LAYER_FAILED = 901006,
+  CORE_JWT_TOKEN_ENTRANCE_LAYER_NOT_FOUND = 901007,
+  CORE_JWT_TOKEN_INVALID_TOKEN = 901008,
+
+  /** 啟動遊戲幣種不支援 */
+  CURRENCY_NOT_SUPPORT = 404001,
+
+  /** 啟動遊戲幣種不支援 */
+  PHONE_EXIST = 408001,
+
+  /** 前端寫死的 error code */
+  SERVER_EXCEPTION = 999999,
+  PAYLOAD_NOT_ALLOW = 999998,
+
+  // for 後台
   /** 會員資料不存在 */
   Member_Detail_Not_Exist = 20,
-
-  /** 沒有Token */
-  No_Token = 901003
+  // 白名單不存在
+  WHITELIST_FOUND = 901002
 }
