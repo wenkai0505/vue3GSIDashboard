@@ -55,6 +55,8 @@ export function useSearch(searchFunction?: any) {
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_GET_ENTRANCE_LAYER_FAILED:
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_ENTRANCE_LAYER_NOT_FOUND:
           case ERROR_CODE.Enums.CORE_JWT_TOKEN_INVALID_TOKEN:
+          case ERROR_CODE.Enums.A_USER_IS_DISABLE:
+          case ERROR_CODE.Enums.A_USER_IS_BAN:
             tableData.value = []
             Notify.create({
               type: "negative",

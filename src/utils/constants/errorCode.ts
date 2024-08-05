@@ -26,5 +26,8 @@ export enum Enums {
   /** 會員資料不存在 */
   Member_Detail_Not_Exist = 20,
   // 白名單不存在
-  WHITELIST_FOUND = 901002
+  WHITELIST_FOUND = 901002,
+  // user
+  A_USER_IS_DISABLE = 302002,
+  A_USER_IS_BAN = 302003
 }
