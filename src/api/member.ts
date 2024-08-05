@@ -187,7 +187,7 @@ export const getMemberLevelSettings = async (params: Request.GetMemberLevelSetti
   ]
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelSetings> = {
-    code: ERROR_CODE.Enums.Success,
+    code: ERROR_CODE.Enums.SUCCESS,
     msg: "",
     data: fakeList,
     pagination: {
@@ -647,7 +647,7 @@ export const getMemberLevelDetail = async (params: Request.GetMemberLevelDetail)
   const { id } = params
 
   const fakeRes: Response.BaseResponse<Response.GetMemberLevelDetail> = {
-    code: ERROR_CODE.Enums.Success,
+    code: ERROR_CODE.Enums.SUCCESS,
     msg: "",
     data: fakeData.memberLevelDetail
   }
