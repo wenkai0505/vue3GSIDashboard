@@ -102,7 +102,7 @@ export const getAgentMemberCommissionReview = async (params: Request.GetAgentMem
   let fakeList = fakeData.AgentMemberCommissionReviewList
 
   const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReview> = {
-    code: ERROR_CODE.Enums.Success,
+    code: ERROR_CODE.Enums.SUCCESS,
     msg: "",
     data: [],
     pagination: {
@@ -131,7 +131,7 @@ export const getAgentMemberCommissionReviewDetail = async (params: Request.GetAg
   let fakeList = fakeData.AgentMemberCommissionReviewDetail
 
   const fakeRes: Response.BaseResponse<Response.GetAgentMemberCommissionReviewDetail> = {
-    code: ERROR_CODE.Enums.Success,
+    code: ERROR_CODE.Enums.SUCCESS,
     msg: "",
     data: []
   }
@@ -145,7 +145,7 @@ export const getAgentRelationshipSetting = async (params: Request.GetAgentRelati
 
   let fakeList = fakeData.AgentRelationshipSettingList
   const fakeRes: Response.BaseResponse<Response.GetAgentRelationshipChainSetting> = {
-    code: ERROR_CODE.Enums.Success,
+    code: ERROR_CODE.Enums.SUCCESS,
     msg: "",
     data: [],
     pagination: {
@@ -175,7 +175,7 @@ export const getAgentRelationshipSettingDetail = async (params: Request.GetAgent
   const selectItem = fakeList.filter((item) => item.id === id)
 
   const fakeRes: Response.BaseResponse<Response.GetAgentRelationshipChainSettingDetail> = {
-    code: selectItem.length ? ERROR_CODE.Enums.Success : ERROR_CODE.Enums.Member_Detail_Not_Exist,
+    code: selectItem.length ? ERROR_CODE.Enums.SUCCESS : ERROR_CODE.Enums.MEMBER_DETAIL_NOT_EXIST,
     msg: selectItem.length ? "" : "member not exist",
     data: selectItem.length ? selectItem : undefined
   }

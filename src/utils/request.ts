@@ -113,7 +113,7 @@ instance.interceptors.response.use(
     const { code, msg, data } = httpResponseData
 
     return Promise.resolve({
-      status: code === ERROR_CODE.Enums.Success,
+      status: code === ERROR_CODE.Enums.SUCCESS,
       msg,
       code,
       data: data || null
