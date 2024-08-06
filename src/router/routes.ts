@@ -936,7 +936,7 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
-          }
+          },
           /*{
             path: "/WebsiteSettings/ProductEntranceMap/:gameType?",
             name: "ProductEntranceMap",
@@ -1002,6 +1002,7 @@ export const routes: RouteRecordRaw[] = [
               permission: [PERMISSION.Enums.A_F_HOME_DYNAMIC_PANEL_SETTINGS]
             }
           },
+          */
           {
             path: "/WebsiteSettings/WebsiteImageSettings",
             name: "WebsiteImageSettings",
@@ -1031,9 +1032,9 @@ export const routes: RouteRecordRaw[] = [
                 name: "GameLobby",
                 component: () => import("pages/WebsiteSettings/BannerSettings/GameLobby.vue"),
                 meta: {}
-              }
+              }*/
             ]
-          }*/
+          }
         ]
       },
       {
