@@ -57,7 +57,7 @@
                 {{ moneyFormat(props.row.actual_amount, 2) }}
               </q-td>
               <q-td key="is_first" :props="props">
-                <span v-if="props.row.first_deposit"> Y </span>
+                <span v-if="props.row.is_first"> Y </span>
                 <span v-else> N </span>
               </q-td>
               <q-td key="status" :props="props">

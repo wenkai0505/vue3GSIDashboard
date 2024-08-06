@@ -32,9 +32,9 @@ export function usePermission() {
     }
   }
 
-  permission.value = { edit: true, export: true }
+  //permission.value = { edit: true, export: true }
   //暫時關閉
-  //permission.value = result
+  permission.value = result
 
   //總控暫時關閉功能
   if (appMode === ENV_MODE_ENUM.ADMIN) {
