@@ -145,7 +145,12 @@
   watch(
     checkTags,
     (newValue) => {
-      form.value.block_label_ids = newValue.deposit.concat(newValue.withdrawal, newValue.promotion)
+      form.value.block_label_ids = newValue.deposit.concat(
+        newValue.withdrawal,
+        newValue.promotion,
+        newValue.bet,
+        newValue.other
+      )
     },
     { deep: true }
   )
@@ -157,7 +162,6 @@
       size: 10000
     }
     const { data } = await getMemberTags(payload)
-
     if (!data || !data.list.length) {
       memberTags.list.length = 0
       return
