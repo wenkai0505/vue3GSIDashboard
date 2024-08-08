@@ -37,7 +37,7 @@
               <q-tab-panel
                 v-for="(lang, key) in language.list"
                 :name="lang.value"
-                :label="lang.value"
+                :label="lang.label"
                 class="q-px-none"
               >
                 <div class="text-h6">
@@ -81,7 +81,7 @@
               </div>
             </div>
           </div>
-          <div class="row items-center">
+          <div class="row items-center" v-if="!siteStore.isCredit">
             <div class="text-bold q-mb-md text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
             <div class="col">
               <q-input
@@ -126,7 +126,7 @@
           <!-- 晉級設置 -->
           <div class="col-12 col-md-6 q-mb-md">
             <div class="text-bold q-mb-md text-left">{{ $t("common.promotion_settings") }}</div>
-            <div class="row items-center">
+            <div class="row items-center" v-if="!siteStore.isCredit">
               <div class="text-bold q-mb-md text-left">{{ $t("table_header.promotion_calculation_method") }}</div>
               <q-option-group
                 v-model="form.promotion_type"
@@ -135,7 +135,7 @@
                 class="row q-mb-md"
               />
             </div>
-            <q-markup-table square separator="none">
+            <q-markup-table square separator="none" v-if="!siteStore.isCredit">
               <thead thead class="bg-success">
                 <tr>
                   <th rowspan="2">{{ $t("table_header.currency") }}</th>
@@ -184,7 +184,7 @@
                 </tr>
               </tbody>
             </q-markup-table>
-            <q-markup-table square separator="none">
+            <q-markup-table square separator="none" v-if="!siteStore.isCredit">
               <thead thead class="bg-success">
                 <tr>
                   <th rowspan="2">{{ $t("table_header.currency") }}</th>
@@ -233,6 +233,42 @@
                 </tr>
               </tbody>
             </q-markup-table>
+
+            <!--信用版-->
+            <q-markup-table square separator="none" v-if="siteStore.isCredit">
+              <thead thead class="bg-success">
+                <tr>
+                  <th rowspan="2">{{ $t("table_header.currency") }}</th>
+                  <th colspan="1">{{ $t("table_header.level_up_condition") }}</th>
+                </tr>
+                <tr>
+                  <th>{{ $t("table_header.validate_bet") }}</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <tr v-for="item in queryStore.currencyList" :key="item.value">
+                  <!-- 幣別 -->
+                  <td key="currency">
+                    {{ $t(item.label) }}
+                  </td>
+
+                  <!-- 有效投注 -->
+                  <q-td key="valid_betting">
+                    <q-number
+                      v-model="form.valid_bet_amount[item.value]"
+                      :options="generalOptions"
+                      outlined
+                      dense
+                      hide-bottom-space
+                      outline
+                      borderless
+                      :placeholder="$t('common.please_enter_content')"
+                    />
+                  </q-td>
+                </tr>
+              </tbody>
+            </q-markup-table>
           </div>
         </div>
       </q-card-section>
@@ -269,9 +305,9 @@
   import type * as Request from "@/api/request.type"
   import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
-  import { getCurrencyList } from "@/api/common"
   import { useEnv } from "src/hook/useEnv"
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
+
   interface newItemType {
     label?: string
     value?: number
@@ -296,6 +332,7 @@
     nullValue: "0"
   }
 
+  // 多語系（套用）
   const languageList = computed(() => {
     const languageList = siteStore.langList
     return languageList.map((e) => {
@@ -307,29 +344,14 @@
       }
     })
   })
+
   const language = reactive({
     list: languageList,
-    current: languageList.value[0].value
+    current: languageList?.value[0] ? languageList?.value[0].value : 0
   })
 
   const { enumToArray } = useCommon()
   const currencyList = reactive<newItemType[]>([])
-
-  const getCurrency = async () => {
-    const { data } = await getCurrencyList()
-
-    if (!data || !Object.keys(data).length) {
-      currencyList.length = 0
-      return
-    }
-    for (const [currency, value] of Object.entries(data)) {
-      const newItem = {
-        label: currency,
-        value: value
-      } as newItemType
-      currencyList.push(newItem)
-    }
-  }
 
   const memberLevelId = ref(0)
   const loading = ref(false)
@@ -348,14 +370,7 @@
   const form = ref<FormType>({
     remark: "",
     img: "",
-    lang: {
-      en: "",
-      th: "",
-      id: "",
-      vi: "",
-      "zh-cn": "",
-      "zh-tw": ""
-    },
+    lang: {},
     withdraw_count: 0,
     promotion_type: 0,
     valid_bet_amount: {},
@@ -413,7 +428,6 @@
 
   function updateImgUrl(value: string) {
     form.value.img = value
-    console.log(updateImgUrl)
   }
   const levelUpTags = computed(() =>
     Object.values(LEVEL_UP_TYPE.Enums)
@@ -449,6 +463,7 @@
     }
     const payload: Request.updateMemberLevel = {
       id: Number(route.params.id as string),
+      img: form.value.img,
       lang: form.value.lang,
       valid_bet_amount: form.value.valid_bet_amount,
       deposit_amount: form.value.deposit_amount,
@@ -469,28 +484,32 @@
 
     // 晉級設置
     Object.keys(form.value.valid_bet_amount).forEach((currency) => {
-      let label = currencyList.find((x) => x.value?.toString() == currency)?.label
-      if (label) {
-        payload.condition[label] = {
-          deposit_amount: form.value.deposit_amount[currency] || 0,
-          valid_bet_amount: form.value.valid_bet_amount[currency] || 0
+      let val = queryStore.currencyList.find((x) => x.value?.toString() == currency)?.value
+
+      if (val) {
+        payload.condition[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] = {
+          deposit_amount: form.value.deposit_amount[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] || 0,
+          valid_bet_amount: form.value.valid_bet_amount[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] || 0
         }
       } else {
-        console.warn(`No label found for currency: ${currency}`)
+        console.warn(`No label found for currency: ${CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]}`)
       }
     })
+
     // 晉級設置
-    Object.keys(form.value.promotion_bonus).forEach((currency) => {
-      let label = currencyList.find((x) => x.value?.toString() == currency)?.label
-      if (label) {
-        payload.reward[label] = {
-          promotion_bonus: form.value.promotion_bonus[currency] || 0,
-          birthday_bonus: form.value.promotion_birthday_bonus[currency] || 0
+    if (!siteStore.isCredit) {
+      Object.keys(form.value.promotion_bonus).forEach((currency) => {
+        let val = queryStore.currencyList.find((x) => x.value?.toString() == currency)?.value
+        if (val) {
+          payload.reward[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] = {
+            promotion_bonus: form.value.promotion_bonus[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] || 0,
+            birthday_bonus: form.value.promotion_birthday_bonus[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] || 0
+          }
+        } else {
+          console.warn(`No label found for currency: ${CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]}`)
         }
-      } else {
-        console.warn(`No label found for currency: ${currency}`)
-      }
-    })
+      })
+    }
     loading.value = true
     console.log(payload)
     const { code, msg } = await updateMemberLevelSettings(payload)
@@ -541,7 +560,8 @@
   }
 
   onMounted(async () => {
-    await getCurrency()
+    await queryStore.getCurrencyList()
+
     memberLevelId.value = parseInt(route.params.id as string)
     await search(memberLevelId.value)
 
@@ -567,6 +587,7 @@
 
     form.value.withdraw_count = data.withdraw_count
     form.value.promotion_type = data.promotion_type
+    console.log(form)
   })
 </script>
 
@@ -574,5 +595,9 @@
   @import "@/css/memberLevelSettings.scss";
   .tip {
     margin: 0.4rem 0 1.7rem 0;
+  }
+  ::v-deep(.q-table thead th) {
+    border-right: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
+    border-bottom: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
   }
 </style>

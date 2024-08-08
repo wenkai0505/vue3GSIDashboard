@@ -2,6 +2,7 @@ import { defineStore } from "pinia"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { useQueryStore } from "@/stores/queryStore"
+import { CURRENCY_TYPE } from "@/utils/constants"
 
 export const useMemberLevelStore = defineStore("memberLevelStore", {
   state: () => {
@@ -52,7 +53,7 @@ export const useMemberLevelStore = defineStore("memberLevelStore", {
       const queryStore = useQueryStore()
       await queryStore.getCurrencyList()
       queryStore.currencyList.forEach((e) => {
-        const key = e.label
+        const key = CURRENCY_TYPE.Enums[e.value as CURRENCY_TYPE.Enums]
         if (!this.memberLevelItem.valid_bet_amount[key]) {
           this.memberLevelItem.valid_bet_amount[key] = "0"
         }

@@ -66,7 +66,7 @@
         </div>
       </div>
       <!-- 取款設置 -->
-      <div class="row items-center">
+      <div class="row items-center" v-if="!siteStore.isCredit">
         <div class="text-bold q-mb-md text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
         <div class="col">
           <q-input
@@ -166,13 +166,13 @@
       value: MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]
     }))
   )
-  function checkLangValidity(lang: string): boolean {
+  function checkLangValidity(lang: { [key: string]: string }): boolean {
     for (let key in lang) {
       const langKey = siteStore.langList.map((lang) => lang.label)
-      if (langKey.hasOwnProperty(key) && lang[key] === "") {
+      if (langKey.includes(key) && lang[key] === "") {
         $q.notify({
           type: "negative",
-          message: `${t("error_msg.form_validate_error_tip")} (${langKey[key]})`,
+          message: `${t("error_msg.form_validate_error_tip")} (${key})`,
           position: "top",
           timeout: 1000
         })
