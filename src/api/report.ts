@@ -611,7 +611,7 @@ export const getDayReportDateDetail = async (params: Request.GetDayReportDetail)
   const fakeList = fakeData.dayReportDateDetail
 
   const fakeRes: Response.BaseResponse<Response.GetDayReportDateDetailList> = {
-    code: ERROR_CODE.Enums.Success,
+    code: ERROR_CODE.Enums.SUCCESS,
     msg: "",
     data: [],
     pagination: {
@@ -636,7 +636,7 @@ export const getDayReportRegistDetail = async (params: Request.GetDayReportDetai
   const fakeList = fakeData.dayReportRegistDetail
 
   const fakeRes: Response.BaseResponse<Response.GetDayReportRegistDetailList> = {
-    code: ERROR_CODE.Enums.Success,
+    code: ERROR_CODE.Enums.SUCCESS,
     msg: "",
     data: [],
     pagination: {

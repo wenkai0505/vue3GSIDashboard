@@ -1,4 +1,7 @@
 import { getCurrentInstance, ref } from "vue"
+import { ERROR_CODE } from "@/utils/constants"
+import { Notify } from "quasar"
+import { useRouterStore } from "src/stores/routerStore"
 
 export function useSearch(searchFunction?: any) {
   // const router = useRouter()
@@ -14,7 +17,7 @@ export function useSearch(searchFunction?: any) {
   const clearListData = () => (tableData.value = [])
   const isSuccess = ref<boolean>()
   const message = ref("")
-
+  const { go } = useRouterStore()
   // const params = ref(condition)
   const search = async (params: any = {}) => {
     if (!searchFunction) {
@@ -24,26 +27,68 @@ export function useSearch(searchFunction?: any) {
 
     spinShow.value = true
 
-    await searchFunction(params).then((res: any) => {
-      if (res.code !== 0) {
-        spinShow.value = false
-        isSuccess.value = false
-        // proxy.$Message['error']({
-        //   background: true,
-        //   content: `${resInfo.message}`,
-        // });
-        return
-      }
-      isSuccess.value = true
-      tableData.value = res.data?.list || res.data
-      totalSize.value = res.data?.pagination?.total || undefined
-      pageSize.value = res.data?.pagination?.size || undefined
+    try {
+      const response = await searchFunction(params)
+      console.log(response, "response")
+      isSuccess.value = response.status
+      tableData.value = response.data?.list || response.data || []
+      totalSize.value = response.data?.pagination?.total || undefined
+      pageSize.value = response.data?.pagination?.size || undefined
       spinShow.value = false
-      tableTotal.value = res.data?.summary?.total || undefined
-      tableSubTotal.value = res.data?.summary?.page || undefined
-      message.value = res.message
-    })
+      tableTotal.value = response.data?.summary?.total || undefined
+      tableSubTotal.value = response.data?.summary?.page || undefined
+      message.value = response.msg
+
+      if (!isSuccess.value) {
+        switch (response.code) {
+          case ERROR_CODE.Enums.WHITELIST_FOUND:
+            localStorage.removeItem("publicToken")
+            localStorage.removeItem("tabData")
+            localStorage.removeItem("userData")
+            go("Login")
+            break
+          case ERROR_CODE.Enums.CORE_JWT_TOKEN_PARSE_FAILED:
+          case ERROR_CODE.Enums.CORE_JWT_TOKEN_EXPIRED:
+          case ERROR_CODE.Enums.CORE_JWT_TOKEN_PARSE_FAILED:
+          case ERROR_CODE.Enums.CORE_JWT_TOKEN_USER_NOT_FOUND:
+          case ERROR_CODE.Enums.CORE_JWT_TOKEN_COMPARISON_ACCESS_TOKEN_FAILED:
+          case ERROR_CODE.Enums.CORE_JWT_TOKEN_GET_ENTRANCE_LAYER_FAILED:
+          case ERROR_CODE.Enums.CORE_JWT_TOKEN_ENTRANCE_LAYER_NOT_FOUND:
+          case ERROR_CODE.Enums.CORE_JWT_TOKEN_INVALID_TOKEN:
+          case ERROR_CODE.Enums.A_USER_IS_DISABLE:
+          case ERROR_CODE.Enums.A_USER_IS_BAN:
+            tableData.value = []
+            Notify.create({
+              type: "negative",
+              position: "top",
+              message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+              icon: "warning",
+              timeout: 1000
+            })
+
+            sessionStorage.removeItem("publicToken")
+            sessionStorage.removeItem("tabData")
+            sessionStorage.removeItem("userData")
+            go("Login")
+            break
+          default:
+            // 統一顯示錯誤訊息
+            Notify.create({
+              type: "negative",
+              position: "top",
+              message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+              icon: "warning",
+              timeout: 1000
+            })
+        }
+      }
+    } catch (err) {
+      console.error("Failed to fetch data:", err)
+    } finally {
+      spinShow.value = false
+    }
   }
+
   // 提供不打search 時  仍然能改變 list loading 狀態的窗口
   const changeLoading = (status: boolean) => {
     spinShow.value = status
