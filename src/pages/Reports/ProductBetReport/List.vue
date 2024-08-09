@@ -65,7 +65,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { CustomQTableProps } from "quasar"
+  import { CustomQTableProps, Notify } from "quasar"
   import { computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
@@ -238,17 +238,15 @@
   }
   // 匯出
   const onExport = async (params: GetProductBetReportList) => {
-    try {
-      const response = await getProductBetReportExport(params)
-      const url = window.URL.createObjectURL(response as any)
-      const link = document.createElement("a")
-      link.href = url
-      link.download = "export_product_report.xlsx"
-      document.body.appendChild(link)
-      link.click()
-      document.body.removeChild(link)
-    } catch (error) {
-      console.error(error)
+    const response: any = await getProductBetReportExport(params)
+    if (!response?.status) {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 1000
+      })
     }
   }
 
