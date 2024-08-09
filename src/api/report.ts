@@ -36,7 +36,7 @@ export const getCashReportExport = async (params: Request.GetCashReportList) => 
     offset: params.offset,
     size: params.size
   }
-  const response = await get<any>("/cash/report/list/export", payload, {
+  const response = await get<Blob>("/cash/report/list/export", payload, {
     name: "getCashReportExport",
     responseType: "blob"
   })

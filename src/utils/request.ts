@@ -85,8 +85,8 @@ instance.interceptors.request.use(
 )
 
 instance.interceptors.response.use(
-  (response) => {
-    const { status: httpStatusCode, data: httpResponseData } = response
+  async (response) => {
+    const { status: httpStatusCode, data: httpResponseData, config, headers } = response
 
     if (!httpResponseData) {
       return Promise.resolve({
@@ -110,14 +110,48 @@ instance.interceptors.response.use(
       })
     }
 
-    const { code, msg, data } = httpResponseData
+    const isJson = headers["content-type"].includes("application/json")
+    const isXlsx =
+      headers["content-type"].includes("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet") ||
+      headers["content-type"].includes("application/octet-stream")
 
-    return Promise.resolve({
-      status: code === ERROR_CODE.Enums.SUCCESS,
-      msg,
-      code,
-      data: data || null
-    })
+    if (isJson) {
+      if (config.responseType === "blob") {
+        const jsonResponseData = await blobToJson(response.data)
+        const { code, msg, data } = jsonResponseData
+        return Promise.resolve({
+          status: code === ERROR_CODE.Enums.SUCCESS,
+          msg,
+          code,
+          data
+        })
+      }
+      const { code, msg, data } = httpResponseData
+      return Promise.resolve({
+        status: code === ERROR_CODE.Enums.SUCCESS,
+        msg,
+        code,
+        data
+      })
+    }
+
+    if (isXlsx) {
+      const file = new Blob([httpResponseData], { type: headers["content-type"] })
+      const blobUrl = URL.createObjectURL(file)
+      const link = document.createElement("a")
+      link.href = blobUrl
+      link.download = `export_report_${config.name}.xlsx`
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+
+      return Promise.resolve({
+        status: httpResponseData !== null,
+        msg: "xlsx file is empty.",
+        code: ERROR_CODE.Enums.EXCEL_IS_EMPTY,
+        data: httpResponseData
+      })
+    }
   },
   (error: any) => {
     const { status, data } = error.response
@@ -161,3 +195,27 @@ export const deleteData = async function <T>(
 }
 
 export default instance
+
+async function blobToJson(blob: Blob): Promise<any> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+
+    reader.onload = () => {
+      try {
+        // 读取完成后解析为 JSON
+        const text = reader.result as string
+        const json = JSON.parse(text)
+        resolve(json)
+      } catch (error: any) {
+        reject(new Error("Failed to parse JSON: " + error.message))
+      }
+    }
+
+    reader.onerror = () => {
+      reject(new Error("Failed to read Blob: " + reader.error?.message))
+    }
+
+    // 读取 Blob 为文本
+    reader.readAsText(blob)
+  })
+}
