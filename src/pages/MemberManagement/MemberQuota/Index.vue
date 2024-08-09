@@ -417,7 +417,7 @@
 <script lang="ts" setup>
   import { reactive, computed, ref, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps } from "quasar"
+  import { QTableProps, Notify } from "quasar"
   import { useQueryStore } from "@/stores/queryStore"
   import { useQuasar } from "quasar"
   import { useCommon } from "@/hook/useCommon"
@@ -1050,17 +1050,15 @@
 
   // 匯出
   const onExport = async (params: MemberQuotaList) => {
-    try {
-      const response = await getQuotaExport(params)
-      const url = window.URL.createObjectURL(response as any)
-      const link = document.createElement("a")
-      link.href = url
-      link.download = "export_Quota_Export.xlsx"
-      document.body.appendChild(link)
-      link.click()
-      document.body.removeChild(link)
-    } catch (error) {
-      console.error(error)
+    const response: any = await getQuotaExport(params)
+    if (!response?.status) {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 1000
+      })
     }
   }
 </script>
