@@ -9,12 +9,11 @@ export const getGameNameDropdown = async (params?: Request.GetGameNameDropdown) 
 
 // 遊戲入口設置
 export const getGameList = async (params?: Request.GetGameList) => {
-  console.log(params)
   const payload: Request.GetGameList = {
     offset: params?.offset,
     size: params?.size,
     ids: params?.gameName?.join(","),
-    product_code: params?.code,
+    product_code: params?.gameCode,
     name: params?.keyword,
     game_type: params?.game_type
   }
