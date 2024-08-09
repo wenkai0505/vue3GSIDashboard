@@ -66,7 +66,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { CustomQTableProps } from "quasar"
+  import { CustomQTableProps, Notify } from "quasar"
   import { computed, reactive, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
@@ -188,20 +188,18 @@
 
   // 匯出
   const onExport = async () => {
-    try {
-      const payload: GetUserReportGeneralAgentExport = {
-        date: route.params.date as string
-      }
-      const response = await getUserReportGeneralAgentExport(payload)
-      const url = window.URL.createObjectURL(response as any)
-      const link = document.createElement("a")
-      link.href = url
-      link.download = "export_user_report.xlsx"
-      document.body.appendChild(link)
-      link.click()
-      document.body.removeChild(link)
-    } catch (error) {
-      console.error("Export request error:", error)
+    const payload: GetUserReportGeneralAgentExport = {
+      date: route.params.date as string
+    }
+    const response: any = await getUserReportGeneralAgentExport(payload)
+    if (!response?.status) {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 1000
+      })
     }
   }
   function onBackTo() {
