@@ -59,7 +59,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { CustomQTableProps, useQuasar } from "quasar"
+  import { CustomQTableProps, useQuasar, Notify } from "quasar"
   import { computed, reactive, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter, useRoute } from "vue-router"
@@ -147,34 +147,15 @@
 
   // 匯出
   const onExport = async () => {
-    try {
-      const response = (await getAgentCashReportAgentExport(catchQueryForm)) as any as Blob
-      let reader = new FileReader()
-      reader.onload = function (event) {
-        let blobData = event.target?.result as string
-        const regex = /\{"code":423/
-
-        if (regex.test(blobData)) {
-          const result = JSON.parse(blobData)
-          $q.notify({
-            type: "negative",
-            message: result.msg,
-            position: "top",
-            timeout: 1000
-          })
-          return
-        }
-        const url = window.URL.createObjectURL(response as any)
-        const link = document.createElement("a")
-        link.href = url
-        link.download = "export_cash_report.xlsx"
-        document.body.appendChild(link)
-        link.click()
-        document.body.removeChild(link)
-      }
-      await reader.readAsText(response)
-    } catch (error) {
-      console.error("Export request error:", error)
+    const response: any = await getAgentCashReportAgentExport(catchQueryForm)
+    if (!response?.status) {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 1000
+      })
     }
   }
   const goMemberDetail = async (item: cashReportItemDetail) => {
