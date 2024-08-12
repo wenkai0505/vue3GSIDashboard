@@ -457,6 +457,28 @@
     isImgUploaded.value = true
   }
 
+  const validateAmounts = (payload: {
+    [key: string]: {
+      deposit_amount?: string | number
+      valid_bet_amount?: string | number
+    }
+  }): boolean => {
+    for (const [currency, values] of Object.entries(payload)) {
+      for (const [key, value] of Object.entries(values)) {
+        if (Number(value) === 0) {
+          $q.notify({
+            type: "negative",
+            message: `${t("error_msg.the_amount_greater_than_0")} (${currency})`,
+            position: "top",
+            timeout: 1000
+          })
+          return false
+        }
+      }
+    }
+    return true
+  }
+
   async function onSubmit() {
     if (!canSendApi()) {
       return
@@ -465,10 +487,6 @@
       id: Number(route.params.id as string),
       img: form.value.img,
       lang: form.value.lang,
-      valid_bet_amount: form.value.valid_bet_amount,
-      deposit_amount: form.value.deposit_amount,
-      promotion_bonus: form.value.promotion_bonus,
-      promotion_birthday_bonus: form.value.promotion_birthday_bonus,
       remark: form.value.remark,
       // 晉級計算方式
       promotion_type: form.value.promotion_type,
@@ -483,23 +501,22 @@
     }
 
     // 晉級設置
-    Object.keys(form.value.valid_bet_amount).forEach((currency) => {
-      let val = queryStore.currencyList.find((x) => x.value?.toString() == currency)?.value
-
-      if (val) {
-        payload.condition[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] = {
-          deposit_amount: form.value.deposit_amount[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] || 0,
-          valid_bet_amount: form.value.valid_bet_amount[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] || 0
-        }
-      } else {
-        console.warn(`No label found for currency: ${CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]}`)
-      }
-    })
-
-    // 晉級設置
+    //現金版
     if (!siteStore.isCredit) {
+      Object.keys(form.value.valid_bet_amount).forEach((currency) => {
+        let val = queryStore.currencyList.find((c) => c.value?.toString() == currency)?.value
+
+        if (val) {
+          payload.condition[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] = {
+            deposit_amount: form.value.deposit_amount[val] || 0,
+            valid_bet_amount: form.value.valid_bet_amount[val] || 0
+          }
+        } else {
+          console.warn(`No label found for currency: ${CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]}`)
+        }
+      })
       Object.keys(form.value.promotion_bonus).forEach((currency) => {
-        let val = queryStore.currencyList.find((x) => x.value?.toString() == currency)?.value
+        let val = queryStore.currencyList.find((c) => c.value?.toString() == currency)?.value
         if (val) {
           payload.reward[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] = {
             promotion_bonus: form.value.promotion_bonus[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] || 0,
@@ -509,9 +526,25 @@
           console.warn(`No label found for currency: ${CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]}`)
         }
       })
+    } else {
+      //信用版
+      Object.keys(form.value.valid_bet_amount).forEach((currency) => {
+        let val = queryStore.currencyList.find((c) => c.value?.toString() == currency)?.value
+        if (val) {
+          payload.condition[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] = {
+            deposit_amount: form.value.valid_bet_amount[val] || 0,
+            valid_bet_amount: form.value.valid_bet_amount[val] || 0
+          }
+        }
+      })
+    }
+
+    //判斷輸入金額
+    const isValid = validateAmounts(payload.condition)
+    if (!isValid) {
+      return
     }
     loading.value = true
-    console.log(payload)
     const { code, msg } = await updateMemberLevelSettings(payload)
     if (code === 0) {
       $q.notify({
@@ -568,8 +601,9 @@
     const data = tableData.value
 
     form.value.remark = data.remark
-    form.value.img = `${VITE_APP_BASE_API}/${data.img}`
+    form.value.img = data.img_base64
     form.value.lang = data.lang
+
     form.value.valid_bet_amount = {}
     form.value.deposit_amount = {}
     form.value.promotion_bonus = {}
@@ -599,5 +633,8 @@
   ::v-deep(.q-table thead th) {
     border-right: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
     border-bottom: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
+  }
+  .avatarImg {
+    background: #fff !important;
   }
 </style>

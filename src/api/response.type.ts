@@ -238,10 +238,13 @@ export type MemberLevelItem = {
   promotion_birthday_bonus: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue
-  withdraw_count: CurrencyValue
+  withdraw_count: number
   deposit_method: CurrencyValue
   withdraw_method: CurrencyValue
   is_default: boolean
+  condition: CurrencyValue
+  reward: CurrencyValue
+  img_base64: string
 }
 export type GetMemberLevelList = MemberLevelItem[]
 

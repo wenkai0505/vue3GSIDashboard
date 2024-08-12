@@ -34,8 +34,10 @@
 <script lang="ts" setup>
   import { ref, onMounted, reactive } from "vue"
   import { useRoute, useRouter } from "vue-router"
+  import { useSiteStore } from "@/stores/siteStore"
 
   const splitterModel = ref(100)
+  const siteStore = useSiteStore()
 
   const tabs = reactive({
     list: [
@@ -62,6 +64,10 @@
   const route = useRoute()
   const router = useRouter()
   onMounted(() => {
+    //信用版隱藏派發清單
+    if (siteStore.isCredit) {
+      tabs.list = tabs.list.filter((tab) => tab.routerName !== "MemberLevelRewardList")
+    }
     if (route.name === "MemberLevelSetting") {
       router
         .push({

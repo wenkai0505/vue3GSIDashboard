@@ -199,30 +199,49 @@
         value: item
       }))
   )
+
+  const validateAmounts = (payload: {
+    [key: string]: {
+      deposit_amount?: string | number
+      valid_bet_amount?: string | number
+    }
+  }): boolean => {
+    for (const [currency, values] of Object.entries(payload)) {
+      for (const [key, value] of Object.entries(values)) {
+        if (Number(value) === 0) {
+          $q.notify({
+            type: "negative",
+            message: `${t("error_msg.the_amount_greater_than_0")} (${currency})`,
+            position: "top",
+            timeout: 1000
+          })
+          return false
+        }
+      }
+    }
+    return true
+  }
+
   async function onSubmit() {
-    const payload: Request.AddMemberLevel = {
+    let payload: Request.AddMemberLevel = {
       img: form.value.img,
       lang: objectFilterEmptyValues(form.value.lang) as any,
-      valid_bet_amount: form.value.valid_bet_amount,
-      deposit_amount: form.value.deposit_amount,
-      promotion_bonus: form.value.promotion_bonus,
-      promotion_birthday_bonus: form.value.promotion_birthday_bonus,
       remark: form.value.remark,
       // 晉級計算方式
       promotion_type: form.value.promotion_type,
       // 每日取款次數
-      withdraw_count: form.value.ratio,
+      withdraw_count: form.value.withdraw_count,
       condition: {},
       reward: {}
     }
-    // 晉級設置
-    Object.keys(form.value.deposit_amount).forEach((currency) => {
-      payload.condition[currency] = {
-        deposit_amount: parseInt(form.value.deposit_amount[currency] as string) || 0,
-        valid_bet_amount: parseInt(form.value.valid_bet_amount[currency] as string) || 0
-      }
-    })
+
     if (!siteStore.isCredit) {
+      Object.keys(form.value.deposit_amount).forEach((currency) => {
+        payload.condition[currency] = {
+          deposit_amount: parseInt(form.value.deposit_amount[currency] as string) || 0,
+          valid_bet_amount: parseInt(form.value.valid_bet_amount[currency] as string) || 0
+        }
+      })
       // 晉級設置
       Object.keys(form.value.promotion_bonus).forEach((currency) => {
         payload.reward[currency] = {
@@ -230,6 +249,20 @@
           promotion_birthday_bonus: parseInt(form.value.promotion_birthday_bonus[currency] as string) || 0
         }
       })
+    } else {
+      //信用版
+      Object.keys(form.value.valid_bet_amount).forEach((currency) => {
+        payload.condition[currency] = {
+          deposit_amount: parseInt(form.value.valid_bet_amount[currency] as string) || 0,
+          valid_bet_amount: parseInt(form.value.valid_bet_amount[currency] as string) || 0
+        }
+      })
+    }
+
+    //判斷輸入金額
+    const isValid = validateAmounts(payload.condition)
+    if (!isValid) {
+      return
     }
 
     // 輸出結果

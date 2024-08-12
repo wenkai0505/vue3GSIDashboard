@@ -580,7 +580,7 @@
   import {
     getLevelSettings,
     getMemberLevelSettings,
-    getMemberLevelDetail,
+    getMemberLevelSingleDetail,
     updateMemberLevelSettings,
     deleteMemberLevelSettings
   } from "@/api/memberLevel"
@@ -860,7 +860,7 @@
   async function onCopy(item: Response.MemberLevelItem) {
     $q.loading.show()
     try {
-      const { code, data, msg } = await getMemberLevelDetail(item.id)
+      const { code, data, msg } = await getMemberLevelSingleDetail(item.id)
       if (code === 0) {
         await memberLevetStore.copyMemberLevelItem(data)
         router.push({

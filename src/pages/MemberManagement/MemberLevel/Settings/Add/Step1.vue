@@ -70,7 +70,7 @@
         <div class="text-bold q-mb-md text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
         <div class="col">
           <q-input
-            v-model.number="form.ratio"
+            v-model.number="form.withdraw_count"
             outlined
             dense
             hide-bottom-space
@@ -156,7 +156,7 @@
   }
 
   function addRatio(num: number) {
-    form.value.ratio += num
+    form.value.withdraw_count += num
   }
   const levelList = computed(() =>
     enumToArray(MEMBER_LEVEL.Enums).map((item) => ({
@@ -212,4 +212,7 @@
 
 <style lang="scss" scoped>
   @import "@/css/memberLevelSettings.scss";
+  .avatarImg {
+    background: transparent !important;
+  }
 </style>
