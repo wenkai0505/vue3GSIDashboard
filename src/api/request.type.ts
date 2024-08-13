@@ -857,6 +857,7 @@ export interface promotionGatewayItem {
 }
 
 export type AddPromotionItem = {
+  mode: string
   type: EVENT_TYPE.Enums
   category: CATEGORY_TYPE.Enums
   offer_type: PROMO_TIME.Enums

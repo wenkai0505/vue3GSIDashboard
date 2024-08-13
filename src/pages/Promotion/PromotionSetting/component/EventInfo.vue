@@ -212,7 +212,12 @@
           <div class="q-pb-xs">{{ $t("table_header.settle_cycle") }}</div>
           <div class="q-pt-sm">
             <div class="row items-center col-12">
-              <q-radio v-model="form.settlement_type" :val="1" :label="$t('settlement_cycle.daily')" />
+              <q-radio
+                v-model="form.settlement_type"
+                :val="1"
+                :label="$t('settlement_cycle.daily')"
+                :disable="form.mode === 'edit'"
+              />
               <div class="q-ml-md">
                 <q-icon name="schedule" class="q-mr-xs" />
                 00:00
@@ -222,7 +227,12 @@
               </div>
             </div>
             <div class="row items-center col-12">
-              <q-radio v-model="form.settlement_type" :val="2" :label="$t('settlement_cycle.weekly')" />
+              <q-radio
+                v-model="form.settlement_type"
+                :val="2"
+                :label="$t('settlement_cycle.weekly')"
+                :disable="form.mode === 'edit'"
+              />
               <div class="q-ml-md row items-center">
                 <span class="">{{ $t("common.every_week") }}</span>
                 <q-select
