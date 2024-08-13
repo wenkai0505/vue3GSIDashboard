@@ -18,6 +18,7 @@ export const usePromotionStore = defineStore("promotionStore", {
   actions: {
     initPromotionItem() {
       this.promotionItem = {
+        mode: "",
         type: EVENT_TYPE.Enums.DepositBonus,
         category: CATEGORY_TYPE.Enums.NewMember,
         offer_type: PROMO_TIME.Enums.Once,

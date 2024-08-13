@@ -82,6 +82,7 @@
         if (!isSuccess.value) {
           goBack()
         }
+        form.value.mode = "edit"
         form.value.id = tableData.value.id
         form.value.type = tableData.value.type
         form.value.category = tableData.value.category
@@ -115,6 +116,7 @@
           })
         } else {
           //投注優惠
+          form.value.mode = "edit"
           form.value.reward = tableData.value.reward
           form.value.settlement_type = tableData.value.settlement_type
           form.value.settlement_week = tableData.value.settlement_week
