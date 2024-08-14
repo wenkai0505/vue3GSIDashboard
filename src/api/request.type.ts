@@ -86,6 +86,7 @@ export type AddMemberLevel = {
       birthday_bonus?: string | number
     }
   }
+  mode: string
 }
 
 export type updateMemberLevel = AddMemberLevel & {

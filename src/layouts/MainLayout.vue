@@ -218,7 +218,7 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermissionStore } from "src/stores/permissionStore"
-  import { REPORT_TIMEZONE_TYPE } from "src/utils/constants"
+  import { REPORT_TIMEZONE_TYPE, PERMISSION } from "src/utils/constants"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
   import { authWhiteIp } from "@/api/systemSettings"
 
@@ -420,6 +420,10 @@
 
               menushow = foundViewPermission
 
+              //現金版隱藏會員層級
+              if (!siteStore.isCredit && permissionNames[0] === PERMISSION.Enums.A_F_MEMBER_LEVEL) {
+                menushow = false
+              }
               //暫時等候端好
               //menushow = true
             }

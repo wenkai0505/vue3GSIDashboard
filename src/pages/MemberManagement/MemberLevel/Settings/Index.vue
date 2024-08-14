@@ -1,6 +1,7 @@
 <template>
   <div class="q-pa-md">
-    <q-card class="q-mb-md q-pb-md">
+    <!--信用版不要顯示-->
+    <q-card class="q-mb-md q-pb-md" v-if="!siteStore.isCredit">
       <q-form>
         <q-card-section>
           <div class="text-bold row items-center q-px-lg" v-if="permission.edit">
@@ -409,13 +410,14 @@
         color="primary"
         style="max-width: 10rem"
         @update:modelValue="onCurrentCurrencyList"
+        v-if="!siteStore.isCredit"
       />
       <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
         {{ $t("btn.add_level") }}
         <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
     </div>
-
+    <!--現金版-->
     <q-table
       square
       hide-pagination
@@ -423,6 +425,7 @@
       :rows="tableData"
       row-key="id"
       table-header-class="bg-success"
+      v-if="!siteStore.isCredit"
     >
       <template #header="props">
         <q-tr :props="props">
@@ -491,6 +494,61 @@
         <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
       </template>
     </q-table>
+    <!--信用版-->
+    <q-table
+      square
+      hide-pagination
+      :rows-per-page-options="[0]"
+      :rows="tableData"
+      row-key="id"
+      table-header-class="bg-success"
+      v-else
+    >
+      <template #header="props">
+        <q-tr :props="props">
+          <q-th rowspan="2">{{ $t("table_header.distribution_level") }}</q-th>
+          <q-th rowspan="2">{{ $t("table_header.level_name") }}</q-th>
+          <q-th colspan="1">{{ $t("table_header.level_up_condition") }}</q-th>
+          <q-th rowspan="2">{{ $t("table_header.remark") }}</q-th>
+          <q-th rowspan="2" v-if="permission.edit">{{ $t("table_header.actions") }}</q-th>
+        </q-tr>
+        <q-tr>
+          <q-th>{{ $t("table_header.validate_bet") }}</q-th>
+        </q-tr>
+      </template>
+      <template #body="props">
+        <q-tr :props="props">
+          <!-- 派發等級 -->
+          <q-td>{{ props.row.level }}</q-td>
+          <!-- 層級名稱 -->
+          <q-td>{{ getDynamicLangValue(props.row.lang) }}</q-td>
+
+          <!-- 有效投注 -->
+          <q-td>{{ moneyFormat(props.row.condition[0]?.valid_bet_amount) }}</q-td>
+
+          <!-- 備註 -->
+          <q-td>{{ props.row.remark }}</q-td>
+
+          <!-- 功能 -->
+          <q-td v-if="permission.edit">
+            <!-- 編輯 -->
+            <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
+              {{ $t("btn.edit") }}
+            </q-btn>
+            <!-- 複製 -->
+            <q-btn flat fab-mini color="blue" @click="onCopy(props.row)">
+              {{ $t("btn.copy") }}
+            </q-btn>
+            <q-btn v-if="!props.row.is_default" flat fab-mini color="red" @click="onDelete(props.row)">
+              {{ $t("common.delete") }}
+            </q-btn>
+          </q-td>
+        </q-tr>
+      </template>
+      <template #no-data>
+        <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+      </template>
+    </q-table>
   </div>
 
   <!-- 刪除彈窗 -->
@@ -522,7 +580,7 @@
   import {
     getLevelSettings,
     getMemberLevelSettings,
-    getMemberLevelDetail,
+    getMemberLevelSingleDetail,
     updateMemberLevelSettings,
     deleteMemberLevelSettings
   } from "@/api/memberLevel"
@@ -530,7 +588,9 @@
   import { getCurrencyList } from "@/api/common"
   import memberTagOption from "@/components/forms/memberTagOption.vue"
   import { usePermission } from "@/hook/usePermission"
+  import { useSiteStore } from "@/stores/siteStore"
 
+  const siteStore = useSiteStore()
   const { t } = useI18n()
   const { moneyFormat, genTimeFormat, roundTo } = useCommon()
   const router = useRouter()
@@ -800,12 +860,13 @@
   async function onCopy(item: Response.MemberLevelItem) {
     $q.loading.show()
     try {
-      const { code, data, msg } = await getMemberLevelDetail(item.id)
+      const { code, data, msg } = await getMemberLevelSingleDetail(item.id)
       if (code === 0) {
         await memberLevetStore.copyMemberLevelItem(data)
         router.push({
           name: "AddMemberLevelSetting"
         })
+        $q.loading.hide()
       } else {
         $q.notify({
           type: "negative",
@@ -813,11 +874,11 @@
           position: "top",
           timeout: 1000
         })
+        $q.loading.hide()
       }
     } catch (error) {
       $q.loading.hide()
     }
-    $q.loading.hide()
   }
   function onEdit(item: Response.MemberLevelItem) {
     router.push({
@@ -960,5 +1021,9 @@
         text-align: center;
       }
     }
+  }
+  ::v-deep(.q-table thead th) {
+    border-right: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
+    border-bottom: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
   }
 </style>

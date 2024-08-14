@@ -1,7 +1,8 @@
 <template>
   <q-card class="no-shadow bg-transparent">
     <q-card-section align="center" style="max-width: 43.75rem" class="q-mx-auto">
-      <div class="row q-col-gutter-md">
+      <!--現金版-->
+      <div class="row q-col-gutter-md" v-if="!siteStore.isCredit">
         <!-- 晉級設置 -->
         <div class="col-12 q-mb-md">
           <div class="text-bold q-mb-md text-left">{{ $t("common.promotion_settings") }}</div>
@@ -25,13 +26,13 @@
               <tr v-for="(item, index) in queryStore.currencyList" :key="index">
                 <!-- 幣別 -->
                 <td>
-                  {{ item.label }}
+                  {{ $t(item.label) }}
                 </td>
 
                 <!-- 有效投注 -->
                 <td key="valid_betting">
                   <q-number
-                    v-model.number="form.valid_bet_amount[item.label]"
+                    v-model.number="form.valid_bet_amount[ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums]]"
                     :options="generalOptions"
                     outlined
                     dense
@@ -45,7 +46,7 @@
                 <!-- 存款金額 -->
                 <td key="deposit_amount">
                   <q-number
-                    v-model.number="form.deposit_amount[item.label]"
+                    v-model.number="form.deposit_amount[ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums]]"
                     :options="generalOptions"
                     outlined
                     dense
@@ -77,13 +78,13 @@
               <tr v-for="(item, index) in queryStore.currencyList" :key="index">
                 <!-- 幣別 -->
                 <td>
-                  {{ item.label }}
+                  {{ $t(item.label) }}
                 </td>
 
                 <!-- 晉級禮金 -->
                 <q-td key="level_up_reward">
                   <q-number
-                    v-model="form.promotion_bonus[item.label]"
+                    v-model="form.promotion_bonus[ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums]]"
                     :options="generalOptions"
                     outlined
                     dense
@@ -97,7 +98,7 @@
                 <!-- 生日禮金 -->
                 <q-td key="birthday_reward">
                   <q-number
-                    v-model="form.promotion_birthday_bonus[item.label]"
+                    v-model="form.promotion_birthday_bonus[ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums]]"
                     :options="generalOptions"
                     outlined
                     dense
@@ -112,6 +113,46 @@
           </q-markup-table>
         </div>
       </div>
+      <!--信用版-->
+      <div class="row q-col-gutter-md" v-else>
+        <!-- 晉級設置 -->
+        <div class="col-12 q-mb-md">
+          <div class="text-bold q-mb-md text-left">{{ $t("common.promotion_settings") }}</div>
+          <q-markup-table square separator="none">
+            <thead class="bg-success">
+              <tr>
+                <th rowspan="2">{{ $t("table_header.currency") }}</th>
+                <th colspan="2">{{ $t("table_header.level_up_condition") }}</th>
+              </tr>
+              <tr>
+                <th>{{ $t("table_header.validate_bet") }}</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr v-for="(item, index) in queryStore.currencyList" :key="index">
+                <!-- 幣別 -->
+                <td>
+                  {{ $t(item.label) }}
+                </td>
+                <!-- 有效投注 -->
+                <td key="valid_betting">
+                  <q-number
+                    v-model.number="form.valid_bet_amount[ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums]]"
+                    :options="generalOptions"
+                    outlined
+                    dense
+                    hide-bottom-space
+                    outline
+                    borderless
+                    :placeholder="$t('common.please_enter_content')"
+                  />
+                </td>
+              </tr>
+            </tbody>
+          </q-markup-table>
+        </div>
+      </div>
     </q-card-section>
     <q-card-section align="center">
       <q-btn color="main-color" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
@@ -121,7 +162,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed } from "vue"
+  import { computed, onMounted } from "vue"
   import { useQuasar } from "quasar"
   import { storeToRefs } from "pinia"
   import { useI18n } from "vue-i18n"
@@ -132,6 +173,9 @@
   import { useCommon } from "@/hook/useCommon"
   import { LEVEL_UP_TYPE } from "@/utils/constants"
   import type * as Request from "@/api/request.type"
+  import { useSiteStore } from "@/stores/siteStore"
+  import { CURRENCY_TYPE } from "@/utils/constants"
+
   const { nextPrevStep } = useStepper()
   const queryStore = useQueryStore()
   const memberLevelStore = useMemberLevelStore()
@@ -139,6 +183,7 @@
   const { t } = useI18n()
   const $q = useQuasar()
   const { objectFilterEmptyValues } = useCommon()
+  const siteStore = useSiteStore()
 
   const generalOptions = {
     min: 0,
@@ -154,38 +199,72 @@
         value: item
       }))
   )
+
+  const validateAmounts = (payload: {
+    [key: string]: {
+      deposit_amount?: string | number
+      valid_bet_amount?: string | number
+    }
+  }): boolean => {
+    for (const [currency, values] of Object.entries(payload)) {
+      for (const [key, value] of Object.entries(values)) {
+        if (Number(value) === 0) {
+          $q.notify({
+            type: "negative",
+            message: `${t("error_msg.the_amount_greater_than_0")} (${currency})`,
+            position: "top",
+            timeout: 1000
+          })
+          return false
+        }
+      }
+    }
+    return true
+  }
+
   async function onSubmit() {
-    const payload: Request.AddMemberLevel = {
+    let payload: Request.AddMemberLevel = {
       img: form.value.img,
       lang: objectFilterEmptyValues(form.value.lang) as any,
-      valid_bet_amount: form.value.valid_bet_amount,
-      deposit_amount: form.value.deposit_amount,
-      promotion_bonus: form.value.promotion_bonus,
-      promotion_birthday_bonus: form.value.promotion_birthday_bonus,
       remark: form.value.remark,
       // 晉級計算方式
       promotion_type: form.value.promotion_type,
       // 每日取款次數
-      withdraw_count: form.value.ratio,
+      withdraw_count: form.value.withdraw_count,
       condition: {},
       reward: {}
     }
-    // 晉級設置
-    Object.keys(form.value.deposit_amount).forEach((currency) => {
-      payload.condition[currency] = {
-        deposit_amount: parseInt(form.value.deposit_amount[currency] as string) || 0,
-        valid_bet_amount: parseInt(form.value.valid_bet_amount[currency] as string) || 0
-      }
-    })
-    // 晉級設置
-    Object.keys(form.value.promotion_bonus).forEach((currency) => {
-      payload.reward[currency] = {
-        promotion_bonus: parseInt(form.value.promotion_bonus[currency] as string) || 0,
-        promotion_birthday_bonus: parseInt(form.value.promotion_birthday_bonus[currency] as string) || 0
-      }
-    })
 
-    console.log(payload)
+    if (!siteStore.isCredit) {
+      Object.keys(form.value.deposit_amount).forEach((currency) => {
+        payload.condition[currency] = {
+          deposit_amount: parseInt(form.value.deposit_amount[currency] as string) || 0,
+          valid_bet_amount: parseInt(form.value.valid_bet_amount[currency] as string) || 0
+        }
+      })
+      // 晉級設置
+      Object.keys(form.value.promotion_bonus).forEach((currency) => {
+        payload.reward[currency] = {
+          promotion_bonus: parseInt(form.value.promotion_bonus[currency] as string) || 0,
+          promotion_birthday_bonus: parseInt(form.value.promotion_birthday_bonus[currency] as string) || 0
+        }
+      })
+    } else {
+      //信用版
+      Object.keys(form.value.valid_bet_amount).forEach((currency) => {
+        payload.condition[currency] = {
+          deposit_amount: parseInt(form.value.valid_bet_amount[currency] as string) || 0,
+          valid_bet_amount: parseInt(form.value.valid_bet_amount[currency] as string) || 0
+        }
+      })
+    }
+
+    //判斷輸入金額
+    const isValid = validateAmounts(payload.condition)
+    if (!isValid) {
+      return
+    }
+
     // 輸出結果
     const { code, msg } = await addMemberLevelSettings(payload)
     if (code === 0) {
@@ -200,3 +279,9 @@
     }
   }
 </script>
+<style lang="scss" scoped>
+  ::v-deep(.q-table thead th) {
+    border-right: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
+    border-bottom: 0.15vw solid rgba(255, 255, 255, 0.71) !important;
+  }
+</style>
