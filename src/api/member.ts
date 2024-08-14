@@ -255,7 +255,7 @@ export const updateMemberLevelModify = (params: updateMemberLevelModifyBatch) =>
 export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistory) => {
   const payload = {
     account: params.memberAccount,
-    member_level: params.memberLevel,
+    level_id: params.memberLevel,
     start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     offset: params.offset,

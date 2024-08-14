@@ -483,10 +483,17 @@
     if (!canSendApi()) {
       return
     }
+    const filterelan = {}
+
+    for (let key in form.value.lang) {
+      if (language.list.some((item) => item.label === key)) {
+        filterelan[key] = form.value.lang[key]
+      }
+    }
     const payload: Request.updateMemberLevel = {
       id: Number(route.params.id as string),
       img: form.value.img,
-      lang: form.value.lang,
+      lang: filterelan,
       remark: form.value.remark,
       // 晉級計算方式
       promotion_type: form.value.promotion_type,

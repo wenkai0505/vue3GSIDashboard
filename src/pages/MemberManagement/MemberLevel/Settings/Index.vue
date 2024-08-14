@@ -866,6 +866,7 @@
         router.push({
           name: "AddMemberLevelSetting"
         })
+        $q.loading.hide()
       } else {
         $q.notify({
           type: "negative",
@@ -873,11 +874,11 @@
           position: "top",
           timeout: 1000
         })
+        $q.loading.hide()
       }
     } catch (error) {
       $q.loading.hide()
     }
-    $q.loading.hide()
   }
   function onEdit(item: Response.MemberLevelItem) {
     router.push({

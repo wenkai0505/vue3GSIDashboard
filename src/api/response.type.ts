@@ -305,6 +305,7 @@ export type MemberLevelModifyItem = {
   birthday: string
   member_tag: number
   member_status: number
+  member_level_id: number
 }
 
 export type GetMemberLevelModify = MemberLevelModifyItem[]
