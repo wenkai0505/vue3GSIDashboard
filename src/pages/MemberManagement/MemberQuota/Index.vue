@@ -266,6 +266,54 @@
             <q-separator />
           </q-card-section>
         </div>
+        <div class="col-12">
+          <q-btn :outline="quotaModes !== 1" color="amber-9" @click="changeMode(1)">
+            {{ $t("btn.single_adjustment") }}
+          </q-btn>
+          <q-btn :outline="quotaModes !== 2" color="amber-9" class="q-ml-md" @click="changeMode(2)">
+            {{ $t("btn.batch_adjustment") }}
+          </q-btn>
+        </div>
+        <!--上傳檔案-->
+        <div class="col-12">
+          <q-file
+            ref="fileInput"
+            outlined
+            bottom-slots
+            v-model="memberListCsv"
+            :label="$t('btn.please_select_file')"
+            max-files="1"
+            accept=".csv"
+            @update:model-value="handleFileUpload"
+          >
+            <template v-slot:append>
+              <q-btn round dense flat icon="add" @click="triggerFileUpload" />
+            </template>
+          </q-file>
+        </div>
+        <div class="col-12" style="height: 200px; overflow-y: auto">
+          <q-table
+            square
+            hide-pagination
+            :rows="csvResultData"
+            :columns="csvColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr :props="props">
+                <q-td key="member_account" :props="props">
+                  {{ props.row.member_account }}
+                </q-td>
+                <q-td key="results" :props="props">
+                  <q-icon v-if="props.row.results" name="check" />
+                  <q-icon v-else name="close" />
+                </q-td>
+              </q-tr>
+            </template>
+          </q-table>
+        </div>
+
         <!--會員帳號-->
         <div class="col-12">
           <q-select
@@ -444,7 +492,9 @@
     getMemberTagList,
     getPromotionList,
     getPromotionDetail,
-    getQuotaExport
+    getQuotaExport,
+    MemberQuotaDepositBatch,
+    MemberQuotaWithdrawBatch
   } from "@/api/member"
 
   //import { getPromotionList } from "@/api/promotion"
@@ -458,6 +508,8 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { useRoute } from "vue-router"
   import { usePermission } from "@/hook/usePermission"
+  import Papa from "papaparse"
+
   const { t } = useI18n()
   const store = useQueryStore()
   const $q = useQuasar()
@@ -702,6 +754,39 @@
     getMemberTag()
   })
 
+  const quotaModes = ref(1)
+  const fileInput = ref(null)
+  const memberListCsv = ref(null)
+  const csvResultData = ref([
+    { member_account: "aaa", results: 1 },
+    { member_account: "aaa", results: 1 },
+    { member_account: "aaa", results: 0 },
+    { member_account: "aaa", results: 1 },
+    { member_account: "aaa", results: 1 }
+  ])
+  const changeMode = (modes: number) => {
+    quotaModes.value = modes
+  }
+  const triggerFileUpload = () => {
+    fileInput.value?.pickFiles()
+  }
+  const handleFileUpload = (file: File | null) => {
+    if (file) {
+      Papa.parse(file, {
+        header: true,
+        skipEmptyLines: true,
+        complete: handleParsedData,
+        error: handleParseError
+      })
+    }
+  }
+  const handleParsedData = (result: Papa.ParseResult<unknown>) => {
+    console.log("Parsed CSV Data:", result.data)
+  }
+  const handleParseError = (error: Papa.ParseError) => {
+    console.error("Error parsing CSV:", error.message)
+  }
+
   const errorMsg = (msg: string) => {
     $q.notify({
       type: "negative",
@@ -733,7 +818,7 @@
     dialogData.add.amount = 0
     dialogData.add.promotion_id = 0
     dialogData.add.remark = ""
-
+    dialogData.add.member_account_list = []
     //會員詳細
     dialogMemberData[0].id = 0
 
@@ -779,7 +864,8 @@
       reason_id: dialogData.add.reason_id,
       amount: amount,
       promotion_id: dialogData.add.promotion_id,
-      remark: dialogData.add.remark
+      remark: dialogData.add.remark,
+      member_account_list: []
       //trans_code: ""
     }
     if (!sendData.member_id) {
@@ -789,10 +875,16 @@
       errorMsg("error_msg.the_amount_greater_than_0")
       return
     }
-
-    const res =
-      dialogData.add.type === "deposit" ? await MemberQuotaDeposit(sendData) : await MemberQuotaWithdraw(sendData)
-    if (res.code === 0) {
+    let res
+    if (quotaModes.value == 1) {
+      res = dialogData.add.type === "deposit" ? await MemberQuotaDeposit(sendData) : await MemberQuotaWithdraw(sendData)
+    } else {
+      res =
+        dialogData.add.type === "deposit"
+          ? await MemberQuotaDepositBatch(sendData)
+          : await MemberQuotaWithdrawBatch(sendData)
+    }
+    if (res?.code === 0) {
       $q.notify({
         type: "positive",
         message: t("message.add_success"),

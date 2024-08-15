@@ -1509,6 +1509,7 @@ export type EditQuota = {
   trans_code: string
   account: string
   type: string
+  member_account_list: Object[]
 }
 
 export type memberTransactionReportItem = {
