@@ -266,8 +266,56 @@
             <q-separator />
           </q-card-section>
         </div>
+        <!--<div class="col-12">
+          <q-btn :outline="quotaModes !== 'single'" color="amber-9" @click="changeMode('single')">
+            {{ $t("btn.single_adjustment") }}
+          </q-btn>
+          <q-btn :outline="quotaModes !== 'batch'" color="amber-9" class="q-ml-md" @click="changeMode('batch')">
+            {{ $t("btn.batch_adjustment") }}
+          </q-btn>
+        </div>
+
+        <div class="col-12" v-if="quotaModes === 'batch'">
+          <q-file
+            ref="fileInput"
+            outlined
+            bottom-slots
+            v-model="memberListCsv"
+            :label="$t('btn.please_select_file')"
+            max-files="1"
+            accept=".csv"
+            @update:model-value="handleFileUpload"
+          >
+            <template v-slot:append>
+              <q-btn round dense flat icon="add" @click="triggerFileUpload" />
+            </template>
+          </q-file>
+        </div>
+        <div class="col-12" style="height: 200px; overflow-y: auto" v-if="quotaModes === 'batch'">
+          <q-table
+            square
+            hide-pagination
+            :rows="csvResultData"
+            :columns="csvColumn"
+            row-key="id"
+            table-header-class="bg-success"
+          >
+            <template #body="props">
+              <q-tr :props="props">
+                <q-td key="member_account" :props="props">
+                  {{ props.row.member_account }}
+                </q-td>
+                <q-td key="results" :props="props">
+                  <q-icon v-if="props.row.results" name="check" />
+                  <q-icon v-else name="close" />
+                </q-td>
+              </q-tr>
+            </template>
+          </q-table>
+        </div>-->
+
         <!--會員帳號-->
-        <div class="col-12">
+        <div class="col-12" v-if="quotaModes === 'single'">
           <q-select
             v-model="dialogData.add.member_id"
             :options="accountOption"
@@ -328,7 +376,9 @@
             :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
             @update:model-value="getMemberBalance(dialogData.add.member_id, dialogData.add.currency_id)"
           />
-          <div class="q-mt-md">{{ $t("common.current_balance") }} : {{ balance }}</div>
+          <div class="q-mt-md q-ml-xs" v-if="quotaModes === 'single'">
+            {{ $t("common.current_balance") }} : {{ balance }}
+          </div>
         </div>
 
         <!-- 異動原因 -->
@@ -368,6 +418,14 @@
             @update:model-value="getPromotionInfo()"
           />
         </div>
+
+        <div class="col-12" v-if="dialogData.add.type === 'Withdraw'">
+          <div class="q-mt-md q-ml-xs">{{ $t("common.amount_of_payment") }} : {{ turnover }}</div>
+        </div>
+        <div class="col-12" v-if="dialogData.add.type === 'Withdraw'">
+          <div class="q-mt-md q-ml-xs">{{ $t("common.withdrawal_audit") }} : {{ audit_turnover }}</div>
+        </div>
+
         <!-- 備註 -->
         <div class="col-12">
           <q-input
@@ -436,7 +494,10 @@
     getMemberTagList,
     getPromotionList,
     getPromotionDetail,
-    getQuotaExport
+    getQuotaExport,
+    MemberQuotaDepositBatch,
+    MemberQuotaWithdrawBatch,
+    MemberQuotaCheckAccount
   } from "@/api/member"
 
   //import { getPromotionList } from "@/api/promotion"
@@ -450,6 +511,8 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { useRoute } from "vue-router"
   import { usePermission } from "@/hook/usePermission"
+  import Papa from "papaparse"
+
   const { t } = useI18n()
   const store = useQueryStore()
   const $q = useQuasar()
@@ -504,7 +567,8 @@
       id: 0,
       member_level: 0,
       enable: 0,
-      member_tag: [] as Tag[]
+      member_tag: [] as Tag[],
+      wallets: []
     }
   ])
 
@@ -633,6 +697,22 @@
       align: "center"
     }
   ])
+  const csvColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "member_account",
+      label: t("table_header.member_account"),
+      field: "member_account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "results",
+      label: t("table_header.comparison_results"),
+      field: "results",
+      sortable: false,
+      align: "center"
+    }
+  ])
 
   const dialogModifyData = ref([
     {
@@ -693,6 +773,52 @@
     getMemberTag()
   })
 
+  const quotaModes = ref("single")
+  const fileInput = ref(null)
+  const memberListCsv = ref(null)
+  const csvResultData = ref([
+    { member_account: "aaa", results: 1 },
+    { member_account: "aaa", results: 1 },
+    { member_account: "aaa", results: 0 },
+    { member_account: "aaa", results: 1 },
+    { member_account: "aaa", results: 1 }
+  ])
+  const changeMode = (modes: string) => {
+    quotaModes.value = modes
+  }
+  const triggerFileUpload = () => {
+    fileInput.value?.pickFiles()
+  }
+  const handleFileUpload = (file: File | null) => {
+    if (file) {
+      Papa.parse(file, {
+        header: true,
+        skipEmptyLines: true,
+        complete: handleParsedData,
+        error: handleParseError
+      })
+    }
+  }
+  const handleParsedData = async (result: Papa.ParseResult<unknown>) => {
+    const member_account_list = result.data.map((item: {}) => Object.values(item)[0])
+    const res = await MemberQuotaCheckAccount(member_account_list)
+    return
+    openAddLoading()
+    if (res?.code === 0) {
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+      closeAddLoading()
+    }
+  }
+  const handleParseError = (error: Papa.ParseError) => {
+    console.error("Error parsing CSV:", error.message)
+  }
+
   const errorMsg = (msg: string) => {
     $q.notify({
       type: "negative",
@@ -724,7 +850,7 @@
     dialogData.add.amount = 0
     dialogData.add.promotion_id = 0
     dialogData.add.remark = ""
-
+    dialogData.add.member_account_list = []
     //會員詳細
     dialogMemberData[0].id = 0
 
@@ -770,20 +896,27 @@
       reason_id: dialogData.add.reason_id,
       amount: amount,
       promotion_id: dialogData.add.promotion_id,
-      remark: dialogData.add.remark
+      remark: dialogData.add.remark,
+      member_account_list: ["Jisdom1", "emma0626"]
       //trans_code: ""
     }
-    if (!sendData.member_id) {
+    if (!sendData.member_id && quotaModes.value === "single") {
       errorMsg("error_msg.please_select_member_account")
       return
     } else if (sendData.amount <= 0) {
       errorMsg("error_msg.the_amount_greater_than_0")
       return
     }
-
-    const res =
-      dialogData.add.type === "deposit" ? await MemberQuotaDeposit(sendData) : await MemberQuotaWithdraw(sendData)
-    if (res.code === 0) {
+    let res
+    if (quotaModes.value === "single") {
+      res = dialogData.add.type === "deposit" ? await MemberQuotaDeposit(sendData) : await MemberQuotaWithdraw(sendData)
+    } else {
+      res =
+        dialogData.add.type === "deposit"
+          ? await MemberQuotaDepositBatch(sendData)
+          : await MemberQuotaWithdrawBatch(sendData)
+    }
+    if (res?.code === 0) {
       $q.notify({
         type: "positive",
         message: t("message.add_success"),
@@ -900,6 +1033,8 @@
     }
   }
 
+  const turnover = ref(0)
+  const audit_turnover = ref(0)
   const setAccount = async (value: string) => {
     const member = accountOption.value.find((item: { label: string; value: number }) => item.label === value)
     if (member !== undefined) {
@@ -907,15 +1042,20 @@
       const sendData = {
         id: member["value"]
       }
+
       const res = await getMemberDetail(sendData)
       Object.assign(memberData, res.data)
       console.log(memberData)
+      console.log(dialogData.add.currency_id)
+
       dialogMemberData[0].id = memberData.id
       dialogMemberData[0].member_level = memberData.member_level
       dialogMemberData[0].enable = memberData.enabled
+      dialogMemberData[0].wallets = memberData.wallets
     }
   }
   //取得會員餘額
+
   const getMemberBalance = async (id: number, currency: number) => {
     if (!id || !currency) {
       return
@@ -926,6 +1066,18 @@
     }
     const res = await getMemberQuotaBalance(sendData)
     balance.value = res.code === 0 ? res.data.balance : 0
+
+    const currencys = store.currencyList.find((item) => item.value === currency)
+    if (currency) {
+      const wallets = dialogMemberData[0].wallets.find(
+        (item: { currency: string; audit_turnover: number; turnover: number }) =>
+          item.currency === currencys?.label.split(".")[1]
+      ) as { currency: string; audit_turnover: number; turnover: number } | undefined
+
+      audit_turnover.value = wallets?.audit_turnover || 0
+      turnover.value = wallets?.turnover || 0
+      console.log(wallets)
+    }
     getPromotion(currency)
   }
 
@@ -1005,7 +1157,7 @@
   }
 
   //取得該會員的詳細
-  const memberData = reactive({ id: 0, member_level: 0, enabled: 0, labels: [] })
+  const memberData = reactive({ id: 0, member_level: 0, enabled: 0, labels: [], wallets: [] })
   interface Tag {
     id: number
   }

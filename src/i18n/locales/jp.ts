@@ -278,7 +278,9 @@ export default {
     "png_files": "PNGファイル",
     "wide_version": "ワイド版",
     "square": "四角",
-    "browser_icon": "ブラウザアイコン"
+    "browser_icon": "ブラウザアイコン",
+    "amount_of_payment": "支払い金額とコーディング",
+    "withdrawal_audit": "出金監査"
   },
   "pagination": {
     "page": "ページ",
@@ -443,7 +445,10 @@ export default {
     "add_note": "新增備註",
     "opt": "OTP レコード",
     "batch_enable": "バッチ有効化",
-    "batch_disable": "バッチ非アクティブ化"
+    "batch_disable": "バッチ非アクティブ化",
+    "single_adjustment": "単一調整",
+    "batch_adjustment": "一括調整",
+    "please_select_file": "ファイルを選択してください"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -915,7 +920,9 @@ export default {
     "active_people": "活発な人数",
     "read_status": "読み取りステータス",
     "bankName": "銀行名",
-    "cardName": "カード名"
+    "cardName": "カード名",
+    "level_quota": "クォータ",
+    "comparison_results": "比較結果"
   },
   "message": {
     "success": "成功",
@@ -1101,7 +1108,8 @@ export default {
     "please_enter_date": "日付を入力してください",
     "lower_than_the_previous_level": "閾値金額は前のレベルより低くすることはできません",
     "query_time_cannot_two_months": "クエリの期間は2か月を超えることはできません",
-    "please_select_permission_level": "権限レベルを選択してください"
+    "please_select_permission_level": "権限レベルを選択してください",
+    "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1410,6 +1418,7 @@ export default {
     "member_level": "会員層級",
     "member_quota": "会員クレジット調整",
     "member_tag_management": "会員タグ管理",
+    "member_credit_limit_tiers": "会員のクレジット限度額レベル",
     "member_level_settings": "層級設定",
     "member_level_modify": "層級変更",
     "member_level_history": "変更履歴",
