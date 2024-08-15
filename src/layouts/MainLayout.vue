@@ -283,7 +283,6 @@
             console.log(error)
           })
           .finally(() => {
-            console.log("xxx")
             isLoading.value = true
           })
 
@@ -364,7 +363,6 @@
           meta = route.meta as RouteMeta
         }
 
-        console.log(meta)
         return meta.breadcrumb
           ? meta.breadcrumb.map((item) => ({
               name: item.i18nKey ? t(item.i18nKey) : item.name,
@@ -422,8 +420,6 @@
               menushow = foundViewPermission
 
               //現金版隱藏會員層級
-              console.log("isCredit" + siteStore.isCredit)
-              console.log(permissionNames[0] + ":" + PERMISSION.Enums.A_F_MEMBER_LEVEL)
               if (!siteStore.isCredit && permissionNames[0] === PERMISSION.Enums.A_F_MEMBER_LEVEL) {
                 menushow = false
               }
