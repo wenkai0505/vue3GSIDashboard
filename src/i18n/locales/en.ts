@@ -283,7 +283,9 @@ export default {
     "please_enter_currency_brand": "Please Enter Currency Brand",
     "please_enter_chain": "Please Enter Chain",
     "balance": "Balance",
-    "crypto_wallet": "Crypto wallet"
+    "crypto_wallet": "Crypto wallet",
+    "amount_of_payment": "Amount of payment and coding",
+    "withdrawal_audit": "Withdrawal audit"
   },
   "pagination": {
     "page": "Page",
@@ -448,7 +450,10 @@ export default {
     "add_note": "Add a note",
     "opt": "OTP records",
     "batch_enable": "Batch Enable",
-    "batch_disable": "Batch Disable"
+    "batch_disable": "Batch Disable",
+    "single_adjustment": "Single Adjustment",
+    "batch_adjustment": "Batch Adjustment",
+    "please_select_file": "Please select a file"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -923,7 +928,9 @@ export default {
     "currency_brand": "Currency Brand",
     "chain": "Chain",
     "bankName": "Bank name",
-    "cardName": "Card name"
+    "cardName": "Card name",
+    "level_quota": "Quota",
+    "comparison_results": "Comparison results"
   },
   "message": {
     "success": "Success",
@@ -1110,7 +1117,8 @@ export default {
     "please_enter_date": "Please enter date",
     "lower_than_the_previous_level": "The threshold amount cannot be lower than the previous level",
     "query_time_cannot_two_months": "The query time cannot exceed two months",
-    "please_select_permission_level": "Please select permission level"
+    "please_select_permission_level": "Please select permission level",
+    "Please_enter_the_quota_amount ": "Please enter the amount and the amount must be greater than 0"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
@@ -1419,6 +1427,7 @@ export default {
     "member_level": "Member level",
     "member_quota": "Member quota",
     "member_tag_management": "Member tags",
+    "member_credit_limit_tiers": "Member credit limit tiers",
     "member_level_settings": "Level settings",
     "member_level_modify": "Level modify",
     "member_level_history": "Modify history",

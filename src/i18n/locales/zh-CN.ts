@@ -283,7 +283,9 @@ export default {
     "please_enter_currency_brand": "请输入币别",
     "please_enter_chain": "请输入链",
     "balance": "余额",
-    "crypto_wallet": "虚拟钱包"
+    "crypto_wallet": "虚拟钱包",
+    "amount_of_payment": "出款打码量",
+    "withdrawal_audit": "出款稽核"
   },
   "pagination": {
     "page": "页",
@@ -448,7 +450,10 @@ export default {
     "add_note": "新增备注",
     "opt": "OTP纪录",
     "batch_enable": "批次启用",
-    "batch_disable": "批次停用"
+    "batch_disable": "批次停用",
+    "single_adjustment": "单笔调整",
+    "batch_adjustment": "批次调整",
+    "please_select_file": "请选择档案"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -923,7 +928,9 @@ export default {
     "currency_brand": "虚拟货币",
     "chain": "区块链",
     "bankName": "银行名称",
-    "cardName": "卡片名称"
+    "cardName": "卡片名称",
+    "level_quota": "额度",
+    "comparison_results": "比对结果"
   },
   "message": {
     "success": "成功",
@@ -1110,7 +1117,8 @@ export default {
     "please_enter_date": "请输入日期",
     "lower_than_the_previous_level": "门槛金额不可低于上一级",
     "query_time_cannot_two_months": "查询时间不可超过两个月",
-    "please_select_permission_level": "请选择权限等级"
+    "please_select_permission_level": "请选择权限等级",
+    "Please_enter_the_quota_amount ": "请输入额度和额度需大于0"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1419,6 +1427,7 @@ export default {
     "member_level": "会员层级",
     "member_quota": "会员额度调整",
     "member_tag_management": "会员标签管理",
+    "member_credit_limit_tiers": "会员信用额度层级",
     "member_level_settings": "层级设定",
     "member_level_modify": "层级异动",
     "member_level_history": "异动纪录",

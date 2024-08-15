@@ -328,7 +328,7 @@
             :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
             @update:model-value="getMemberBalance(dialogData.add.member_id, dialogData.add.currency_id)"
           />
-          <div class="q-mt-md">{{ $t("common.current_balance") }} : {{ balance }}</div>
+          <div class="q-mt-md q-ml-xs">{{ $t("common.current_balance") }} : {{ balance }}</div>
         </div>
 
         <!-- 異動原因 -->
@@ -368,6 +368,14 @@
             @update:model-value="getPromotionInfo()"
           />
         </div>
+
+        <div class="col-12" v-if="dialogData.add.type === 'Withdraw'">
+          <div class="q-mt-md q-ml-xs">{{ $t("common.amount_of_payment") }} : {{ turnover }}</div>
+        </div>
+        <div class="col-12" v-if="dialogData.add.type === 'Withdraw'">
+          <div class="q-mt-md q-ml-xs">{{ $t("common.withdrawal_audit") }} : {{ audit_turnover }}</div>
+        </div>
+
         <!-- 備註 -->
         <div class="col-12">
           <q-input
@@ -504,7 +512,8 @@
       id: 0,
       member_level: 0,
       enable: 0,
-      member_tag: [] as Tag[]
+      member_tag: [] as Tag[],
+      wallets: []
     }
   ])
 
@@ -900,6 +909,8 @@
     }
   }
 
+  const turnover = ref(0)
+  const audit_turnover = ref(0)
   const setAccount = async (value: string) => {
     const member = accountOption.value.find((item: { label: string; value: number }) => item.label === value)
     if (member !== undefined) {
@@ -907,15 +918,20 @@
       const sendData = {
         id: member["value"]
       }
+
       const res = await getMemberDetail(sendData)
       Object.assign(memberData, res.data)
       console.log(memberData)
+      console.log(dialogData.add.currency_id)
+
       dialogMemberData[0].id = memberData.id
       dialogMemberData[0].member_level = memberData.member_level
       dialogMemberData[0].enable = memberData.enabled
+      dialogMemberData[0].wallets = memberData.wallets
     }
   }
   //取得會員餘額
+
   const getMemberBalance = async (id: number, currency: number) => {
     if (!id || !currency) {
       return
@@ -926,6 +942,18 @@
     }
     const res = await getMemberQuotaBalance(sendData)
     balance.value = res.code === 0 ? res.data.balance : 0
+
+    const currencys = store.currencyList.find((item) => item.value === currency)
+    if (currency) {
+      const wallets = dialogMemberData[0].wallets.find(
+        (item: { currency: string; audit_turnover: number; turnover: number }) =>
+          item.currency === currencys?.label.split(".")[1]
+      ) as { currency: string; audit_turnover: number; turnover: number } | undefined
+
+      audit_turnover.value = wallets?.audit_turnover || 0
+      turnover.value = wallets?.turnover || 0
+      console.log(wallets)
+    }
     getPromotion(currency)
   }
 
@@ -1005,7 +1033,7 @@
   }
 
   //取得該會員的詳細
-  const memberData = reactive({ id: 0, member_level: 0, enabled: 0, labels: [] })
+  const memberData = reactive({ id: 0, member_level: 0, enabled: 0, labels: [], wallets: [] })
   interface Tag {
     id: number
   }

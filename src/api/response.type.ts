@@ -153,6 +153,7 @@ export type MemberItem = {
   member_tag: number
   enable_or_disable: number
   account_frozen: boolean
+  wallets: { currency: string; turnover: number; audit_turnover: number }
 }
 
 export type GetMemberList = MemberItem[]
