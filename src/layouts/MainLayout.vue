@@ -133,7 +133,7 @@
         </div>
       </q-toolbar>
 
-      <div class="absolute q-px-lg" style="bottom: 0; width: 100%">
+      <div class="absolute q-px-lg" style="bottom: 0; width: 100%" v-if="isLoading">
         <q-tabs
           v-model="tabModel"
           class="text-purple sub-menu"
@@ -278,14 +278,15 @@
       }
       const isLoading = ref(false)
       onMounted(async () => {
-        Promise.all([permissionStore.fetchPermissionList()])
+        Promise.all([permissionStore.fetchPermissionList(), siteStore.getSettings()])
           .catch((error) => {
             console.log(error)
           })
           .finally(() => {
+            console.log("xxx")
             isLoading.value = true
           })
-        await siteStore.getSettings()
+
         const storedLangCode = localStorage.getItem("lang") || "en"
         const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode)
 
@@ -422,9 +423,10 @@
 
               //現金版隱藏會員層級
               console.log("isCredit" + siteStore.isCredit)
-              /* if (!siteStore.isCredit && permissionNames[0] === PERMISSION.Enums.A_F_MEMBER_LEVEL) {
+              console.log(permissionNames[0] + ":" + PERMISSION.Enums.A_F_MEMBER_LEVEL)
+              if (!siteStore.isCredit && permissionNames[0] === PERMISSION.Enums.A_F_MEMBER_LEVEL) {
                 menushow = false
-              }*/
+              }
               //暫時等候端好
               //menushow = true
             }
