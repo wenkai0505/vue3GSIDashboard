@@ -266,16 +266,16 @@
             <q-separator />
           </q-card-section>
         </div>
-        <div class="col-12">
-          <q-btn :outline="quotaModes !== 1" color="amber-9" @click="changeMode(1)">
+        <!--<div class="col-12">
+          <q-btn :outline="quotaModes !== 'single'" color="amber-9" @click="changeMode('single')">
             {{ $t("btn.single_adjustment") }}
           </q-btn>
-          <q-btn :outline="quotaModes !== 2" color="amber-9" class="q-ml-md" @click="changeMode(2)">
+          <q-btn :outline="quotaModes !== 'batch'" color="amber-9" class="q-ml-md" @click="changeMode('batch')">
             {{ $t("btn.batch_adjustment") }}
           </q-btn>
         </div>
-        <!--上傳檔案-->
-        <div class="col-12">
+
+        <div class="col-12" v-if="quotaModes === 'batch'">
           <q-file
             ref="fileInput"
             outlined
@@ -291,7 +291,7 @@
             </template>
           </q-file>
         </div>
-        <div class="col-12" style="height: 200px; overflow-y: auto">
+        <div class="col-12" style="height: 200px; overflow-y: auto" v-if="quotaModes === 'batch'">
           <q-table
             square
             hide-pagination
@@ -312,10 +312,10 @@
               </q-tr>
             </template>
           </q-table>
-        </div>
+        </div>-->
 
         <!--會員帳號-->
-        <div class="col-12">
+        <div class="col-12" v-if="quotaModes === 'single'">
           <q-select
             v-model="dialogData.add.member_id"
             :options="accountOption"
@@ -376,7 +376,9 @@
             :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
             @update:model-value="getMemberBalance(dialogData.add.member_id, dialogData.add.currency_id)"
           />
-          <div class="q-mt-md q-ml-xs">{{ $t("common.current_balance") }} : {{ balance }}</div>
+          <div class="q-mt-md q-ml-xs" v-if="quotaModes === 'single'">
+            {{ $t("common.current_balance") }} : {{ balance }}
+          </div>
         </div>
 
         <!-- 異動原因 -->
@@ -494,7 +496,8 @@
     getPromotionDetail,
     getQuotaExport,
     MemberQuotaDepositBatch,
-    MemberQuotaWithdrawBatch
+    MemberQuotaWithdrawBatch,
+    MemberQuotaCheckAccount
   } from "@/api/member"
 
   //import { getPromotionList } from "@/api/promotion"
@@ -694,6 +697,22 @@
       align: "center"
     }
   ])
+  const csvColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "member_account",
+      label: t("table_header.member_account"),
+      field: "member_account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "results",
+      label: t("table_header.comparison_results"),
+      field: "results",
+      sortable: false,
+      align: "center"
+    }
+  ])
 
   const dialogModifyData = ref([
     {
@@ -754,7 +773,7 @@
     getMemberTag()
   })
 
-  const quotaModes = ref(1)
+  const quotaModes = ref("single")
   const fileInput = ref(null)
   const memberListCsv = ref(null)
   const csvResultData = ref([
@@ -764,7 +783,7 @@
     { member_account: "aaa", results: 1 },
     { member_account: "aaa", results: 1 }
   ])
-  const changeMode = (modes: number) => {
+  const changeMode = (modes: string) => {
     quotaModes.value = modes
   }
   const triggerFileUpload = () => {
@@ -780,8 +799,21 @@
       })
     }
   }
-  const handleParsedData = (result: Papa.ParseResult<unknown>) => {
-    console.log("Parsed CSV Data:", result.data)
+  const handleParsedData = async (result: Papa.ParseResult<unknown>) => {
+    const member_account_list = result.data.map((item: {}) => Object.values(item)[0])
+    const res = await MemberQuotaCheckAccount(member_account_list)
+    return
+    openAddLoading()
+    if (res?.code === 0) {
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+      closeAddLoading()
+    }
   }
   const handleParseError = (error: Papa.ParseError) => {
     console.error("Error parsing CSV:", error.message)
@@ -865,10 +897,10 @@
       amount: amount,
       promotion_id: dialogData.add.promotion_id,
       remark: dialogData.add.remark,
-      member_account_list: []
+      member_account_list: ["Jisdom1", "emma0626"]
       //trans_code: ""
     }
-    if (!sendData.member_id) {
+    if (!sendData.member_id && quotaModes.value === "single") {
       errorMsg("error_msg.please_select_member_account")
       return
     } else if (sendData.amount <= 0) {
@@ -876,7 +908,7 @@
       return
     }
     let res
-    if (quotaModes.value == 1) {
+    if (quotaModes.value === "single") {
       res = dialogData.add.type === "deposit" ? await MemberQuotaDeposit(sendData) : await MemberQuotaWithdraw(sendData)
     } else {
       res =

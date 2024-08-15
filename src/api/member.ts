@@ -420,6 +420,13 @@ export const MemberQuotaWithdrawBatch = (params: quotaDeposit) =>
     name: "memberQuotaBatchWithdraw",
     needToken: true
   })
+
+export const MemberQuotaCheckAccount = (params: { member_account_list: [] }) =>
+  post<Response.EditQuota>("/member_adjustment/check_member_account", params, {
+    name: "memberQuotaCheckAccount",
+    needToken: true
+  })
+
 export type GetPromotionList = {
   currency: number
   enable: boolean
