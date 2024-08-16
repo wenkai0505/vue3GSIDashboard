@@ -278,7 +278,7 @@
       }
       const isLoading = ref(false)
       onMounted(async () => {
-        Promise.all([permissionStore.fetchPermissionList(), siteStore.getSettings()])
+        await Promise.all([permissionStore.fetchPermissionList(), siteStore.getSettings()])
           .catch((error) => {
             console.log(error)
           })
