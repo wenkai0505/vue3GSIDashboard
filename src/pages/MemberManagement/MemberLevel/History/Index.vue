@@ -194,7 +194,7 @@
 
     const langValue = data[currentLang.toLowerCase()]
 
-    return langValue || ""
+    return langValue || Object.values(data)[0]
   }
 
   function getLevel(memberLevel: number) {
