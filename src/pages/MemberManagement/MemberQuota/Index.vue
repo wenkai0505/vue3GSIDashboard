@@ -266,7 +266,7 @@
             <q-separator />
           </q-card-section>
         </div>
-        <!--<div class="col-12">
+        <div class="col-12">
           <q-btn :outline="quotaModes !== 'single'" color="amber-9" @click="changeMode('single')">
             {{ $t("btn.single_adjustment") }}
           </q-btn>
@@ -274,7 +274,7 @@
             {{ $t("btn.batch_adjustment") }}
           </q-btn>
         </div>
-
+        <!--上傳檔案-->
         <div class="col-12" v-if="quotaModes === 'batch'">
           <q-file
             ref="fileInput"
@@ -306,13 +306,13 @@
                   {{ props.row.member_account }}
                 </q-td>
                 <q-td key="results" :props="props">
-                  <q-icon v-if="props.row.results" name="check" />
-                  <q-icon v-else name="close" />
+                  <q-icon v-if="props.row.results" name="check" color="green" size="20px" />
+                  <q-icon v-else name="close" color="red" size="20px" />
                 </q-td>
               </q-tr>
             </template>
           </q-table>
-        </div>-->
+        </div>
 
         <!--會員帳號-->
         <div class="col-12" v-if="quotaModes === 'single'">
@@ -776,13 +776,7 @@
   const quotaModes = ref("single")
   const fileInput = ref(null)
   const memberListCsv = ref(null)
-  const csvResultData = ref([
-    { member_account: "aaa", results: 1 },
-    { member_account: "aaa", results: 1 },
-    { member_account: "aaa", results: 0 },
-    { member_account: "aaa", results: 1 },
-    { member_account: "aaa", results: 1 }
-  ])
+  const csvResultData = ref([])
   const changeMode = (modes: string) => {
     quotaModes.value = modes
   }
@@ -800,11 +794,18 @@
     }
   }
   const handleParsedData = async (result: Papa.ParseResult<unknown>) => {
-    const member_account_list = result.data.map((item: {}) => Object.values(item)[0])
-    const res = await MemberQuotaCheckAccount(member_account_list)
-    return
+    const sendData = {
+      member_account_list: result.data.map((item: {}) => Object.values(item)[0])
+    }
+    const res = await MemberQuotaCheckAccount(sendData)
+
     openAddLoading()
     if (res?.code === 0) {
+      const member = res.data as EditQuota
+      csvResultData.value = sendData.member_account_list.map((member_account: string) => ({
+        member_account,
+        results: Object.values(member).includes(member_account) ? 0 : 1
+      }))
     } else {
       $q.notify({
         type: "negative",
@@ -872,6 +873,14 @@
     //餘額規0
     balance.value = 0
 
+    //匯入重製
+    quotaModes.value = "single"
+    memberListCsv.value = null
+    csvResultData.value = []
+
+    turnover.value = 0
+    audit_turnover.value = 0
+
     openAddDialog()
   }
 
@@ -897,7 +906,9 @@
       amount: amount,
       promotion_id: dialogData.add.promotion_id,
       remark: dialogData.add.remark,
-      member_account_list: ["Jisdom1", "emma0626"]
+      member_account_list: csvResultData.value
+        .filter((item: { member_account: string; results: number }) => item.results !== 0)
+        .map((item: { member_account: string; results: number }) => item.member_account)
       //trans_code: ""
     }
     if (!sendData.member_id && quotaModes.value === "single") {
@@ -1076,7 +1087,6 @@
 
       audit_turnover.value = wallets?.audit_turnover || 0
       turnover.value = wallets?.turnover || 0
-      console.log(wallets)
     }
     getPromotion(currency)
   }

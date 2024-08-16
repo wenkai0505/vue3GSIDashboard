@@ -412,19 +412,16 @@ export const MemberQuotaWithdraw = (params: quotaDeposit) =>
 
 export const MemberQuotaDepositBatch = (params: quotaDeposit) =>
   post<Response.EditQuota>("/member_adjustment/batch_deposit", params, {
-    name: "memberQuotaBatchDeposit",
-    needToken: true
+    name: "memberQuotaBatchDeposit"
   })
 export const MemberQuotaWithdrawBatch = (params: quotaDeposit) =>
   post<Response.EditQuota>("/member_adjustment/batch_withdraw", params, {
-    name: "memberQuotaBatchWithdraw",
-    needToken: true
+    name: "memberQuotaBatchWithdraw"
   })
 
 export const MemberQuotaCheckAccount = (params: { member_account_list: [] }) =>
   post<Response.EditQuota>("/member_adjustment/check_member_account", params, {
-    name: "memberQuotaCheckAccount",
-    needToken: true
+    name: "memberQuotaCheckAccount"
   })
 
 export type GetPromotionList = {
