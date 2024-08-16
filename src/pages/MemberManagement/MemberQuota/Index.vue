@@ -291,20 +291,23 @@
             </template>
           </q-file>
         </div>
-        <div class="col-12" style="height: 200px; overflow-y: auto" v-if="quotaModes === 'batch'">
+        <div
+          class="col-12"
+          style="height: 200px; overflow-y: auto"
+          v-if="quotaModes === 'batch' && csvResultData.length > 0"
+        >
           <q-table
             square
             hide-pagination
+            :rows-per-page-options="[0]"
             :rows="csvResultData"
             :columns="csvColumn"
-            row-key="id"
+            row-key="member_account"
             table-header-class="bg-success"
           >
             <template #body="props">
               <q-tr :props="props">
-                <q-td key="member_account" :props="props">
-                  {{ props.row.member_account }}
-                </q-td>
+                <q-td key="member_account" :props="props"> {{ props.row.member_account }} </q-td>
                 <q-td key="results" :props="props">
                   <q-icon v-if="props.row.results" name="check" color="green" size="20px" />
                   <q-icon v-else name="close" color="red" size="20px" />
