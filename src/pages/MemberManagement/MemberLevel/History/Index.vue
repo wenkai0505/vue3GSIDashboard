@@ -20,7 +20,7 @@
 
                 <!-- 操作人 -->
                 <q-td key="creater_title" :props="props">
-                  {{ props.row.creater_title }}
+                  {{ props.row.creater_title === "" ? "-" : props.row.creater_title }}
                 </q-td>
                 <!-- 異動後等級 -->
                 <q-td key="new_level" :props="props">LV{{ props.row.new_level }} </q-td>
@@ -85,7 +85,7 @@
 
                 <!-- 推薦人 -->
                 <q-td key="ref_member" :props="props">
-                  {{ props.row.ref_member }}
+                  {{ props.row.ref_member === "" ? "-" : props.row.ref_member }}
                 </q-td>
 
                 <!-- 會員層級 -->
@@ -106,7 +106,7 @@
 
                 <!-- 生日 -->
                 <q-td key="date_of_birth" :props="props">
-                  {{ props.row.date_of_birth }}
+                  {{ props.row.date_of_birth === "" ? "-" : props.row.date_of_birth }}
                 </q-td>
 
                 <!-- 會員標籤 -->
@@ -194,7 +194,7 @@
 
     const langValue = data[currentLang.toLowerCase()]
 
-    return langValue || ""
+    return langValue || Object.values(data)[0]
   }
 
   function getLevel(memberLevel: number) {
