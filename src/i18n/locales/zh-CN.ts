@@ -285,7 +285,8 @@ export default {
     "balance": "余额",
     "crypto_wallet": "虚拟钱包",
     "amount_of_payment": "出款打码量",
-    "withdrawal_audit": "出款稽核"
+    "withdrawal_audit": "出款稽核",
+    "membership_level": "会员层级"
   },
   "pagination": {
     "page": "页",
@@ -930,7 +931,8 @@ export default {
     "bankName": "银行名称",
     "cardName": "卡片名称",
     "level_quota": "额度",
-    "comparison_results": "比对结果"
+    "comparison_results": "比对结果",
+    "membership_level": "会员层级"
   },
   "message": {
     "success": "成功",

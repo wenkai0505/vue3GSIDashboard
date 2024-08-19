@@ -58,14 +58,14 @@
                 {{ props.row.ref_account || "-" }}
               </q-td>
 
-              <!-- 最後登入 -->
-              <q-td key="last_login" :props="props">
-                {{ props.row.last_login ? genTimeFormat(props.row.last_login) : "-" }}
-              </q-td>
-
               <!-- 註冊時間 -->
               <q-td key="created_at" :props="props">
                 {{ props.row.created_at ? genTimeFormat(props.row.created_at) : "-" }}
+              </q-td>
+
+              <!-- 最後登入 -->
+              <q-td key="last_login" :props="props">
+                {{ props.row.last_login ? genTimeFormat(props.row.last_login) : "-" }}
               </q-td>
 
               <!-- 會員層級 -->
@@ -285,16 +285,16 @@
         align: "center"
       },
       {
-        name: "last_login",
-        label: t("table_header.last_login_time"),
-        field: "last_login",
+        name: "created_at",
+        label: t("table_header.registration_time"),
+        field: "created_at",
         sortable: false,
         align: "center"
       },
       {
-        name: "created_at",
-        label: t("table_header.registration_time"),
-        field: "created_at",
+        name: "last_login",
+        label: t("table_header.last_login_time"),
+        field: "last_login",
         sortable: false,
         align: "center"
       },

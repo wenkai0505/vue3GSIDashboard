@@ -285,7 +285,8 @@ export default {
     "balance": "Balance",
     "crypto_wallet": "Crypto wallet",
     "amount_of_payment": "Amount of payment and coding",
-    "withdrawal_audit": "Withdrawal audit"
+    "withdrawal_audit": "Withdrawal audit",
+    "membership_level": "Membership level"
   },
   "pagination": {
     "page": "Page",
@@ -807,7 +808,7 @@ export default {
     "real_name": "actual name",
     "nick_name": "Nick name",
     "gender": "gender",
-    "communication_software": "Communication software",
+    "communication_software": "SNS Account",
     "order": "Order",
     "monitoring_type": "Monitoring Type",
     "monitoring_cycle": "Monitoring Cycle",
@@ -930,7 +931,8 @@ export default {
     "bankName": "Bank name",
     "cardName": "Card name",
     "level_quota": "Quota",
-    "comparison_results": "Comparison results"
+    "comparison_results": "Comparison results",
+    "membership_level": "Membership level"
   },
   "message": {
     "success": "Success",
