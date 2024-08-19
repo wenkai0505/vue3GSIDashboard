@@ -283,7 +283,10 @@ export default {
     "please_enter_currency_brand": "请输入币别",
     "please_enter_chain": "请输入链",
     "balance": "余额",
-    "crypto_wallet": "虚拟钱包"
+    "crypto_wallet": "虚拟钱包",
+    "amount_of_payment": "出款打码量",
+    "withdrawal_audit": "出款稽核",
+    "membership_level": "会员层级"
   },
   "pagination": {
     "page": "页",
@@ -923,7 +926,10 @@ export default {
     "currency_brand": "虚拟货币",
     "chain": "区块链",
     "bankName": "银行名称",
-    "cardName": "卡片名称"
+    "cardName": "卡片名称",
+    "level_quota": "额度",
+    "comparison_results": "比对结果",
+    "membership_level": "会员层级"
   },
   "message": {
     "success": "成功",

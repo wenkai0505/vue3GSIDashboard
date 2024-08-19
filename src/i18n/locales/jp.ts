@@ -278,7 +278,10 @@ export default {
     "png_files": "PNGファイル",
     "wide_version": "ワイド版",
     "square": "四角",
-    "browser_icon": "ブラウザアイコン"
+    "browser_icon": "ブラウザアイコン",
+    "amount_of_payment": "支払い金額とコーディング",
+    "withdrawal_audit": "出金監査",
+    "membership_level": "会員レベル"
   },
   "pagination": {
     "page": "ページ",
@@ -915,7 +918,10 @@ export default {
     "active_people": "活発な人数",
     "read_status": "読み取りステータス",
     "bankName": "銀行名",
-    "cardName": "カード名"
+    "cardName": "カード名",
+    "level_quota": "クォータ",
+    "comparison_results": "比較結果",
+    "membership_level": "会員レベル"
   },
   "message": {
     "success": "成功",
