@@ -1120,7 +1120,8 @@ export default {
     "lower_than_the_previous_level": "The threshold amount cannot be lower than the previous level",
     "query_time_cannot_two_months": "The query time cannot exceed two months",
     "please_select_permission_level": "Please select permission level",
-    "Please_enter_the_quota_amount ": "Please enter the amount and the amount must be greater than 0"
+    "Please_enter_the_quota_amount ": "Please enter the amount and the amount must be greater than 0",
+    "modify_reason_is_required": "Operation reason is required"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",

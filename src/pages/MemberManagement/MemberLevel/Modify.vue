@@ -489,6 +489,16 @@
   }
 
   async function handleBatchEdit() {
+    if (!dialogData.batchEdit.reason.trim()) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.modify_reason_is_required"),
+        position: "top",
+        timeout: 300
+      })
+      return
+    }
+
     const ids = selection.list.map((item) => item.id)
 
     openBatchEditLoading()
@@ -602,6 +612,16 @@
   }
 
   async function handleSingleEdit() {
+    if (!dialogData.singleEdit.reason.trim()) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.modify_reason_is_required"),
+        position: "top",
+        timeout: 300
+      })
+      return
+    }
+
     openSingleEditLoading()
 
     const sendData = {
