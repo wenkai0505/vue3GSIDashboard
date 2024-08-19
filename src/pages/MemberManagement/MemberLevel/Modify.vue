@@ -126,7 +126,7 @@
 
       <!-- 異動層級 -->
       <div class="row q-col-gutter-md items-baseline">
-        <div class="col-12 col-sm-6">* {{ $t("table_header.modify_level") }}</div>
+        <div class="col-12 col-sm-6">* {{ $t("common.modify_selected_member") }}</div>
         <div class="col-12 col-sm-6">
           <q-select
             v-model="dialogData.singleEdit.level"

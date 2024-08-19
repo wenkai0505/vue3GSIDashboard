@@ -176,7 +176,7 @@ export default {
     "withdrawal_prohibite": "出金を禁止",
     "matching_offer": "プロモーションと組み合わせる",
     "total": "合計",
-    "modify_selected_member": "選択した会員の変更",
+    "modify_selected_member": "会員レベルの変更",
     "upload_change_list": "変更リストのアップロード",
     "add_manual_deposit": "人工入金の追加",
     "add_manual_deduction": "人工出金の追加",

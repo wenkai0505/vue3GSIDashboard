@@ -176,7 +176,7 @@ export default {
     "withdrawal_prohibite": "禁止出款",
     "matching_offer": "搭配优惠",
     "total": "总计",
-    "modify_selected_member": "已选会员异动",
+    "modify_selected_member": "更改會員等級",
     "upload_change_list": "上传异动名单",
     "add_manual_deposit": "新增人工存款",
     "add_manual_deduction": "新增人工扣款",
