@@ -798,7 +798,7 @@
       fullname: formData.real_name,
       nickname: formData.nick_name,
       //待後端修復
-      //dob: formData.birthDay,
+      dob: formData.birthDay,
       gender: (formData.gender as unknown as { label: string; value: number }).value,
       phone: formData.phone,
       email: formData.email,
