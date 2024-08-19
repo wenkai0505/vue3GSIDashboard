@@ -808,7 +808,8 @@ export default {
     "real_name": "真实姓名",
     "nick_name": "昵称",
     "gender": "性别",
-    "communication_software": "通讯软体",
+    "communication_software1": "通讯软体1",
+    "communication_software2": "通讯软体2",
     "order": "排序",
     "monitoring_type": "监控类型",
     "monitoring_cycle": "侦测周期",
@@ -932,7 +933,8 @@ export default {
     "cardName": "卡片名称",
     "level_quota": "额度",
     "comparison_results": "比对结果",
-    "membership_level": "会员层级"
+    "membership_level": "会员层级",
+    "member_level_id": "派发等级"
   },
   "message": {
     "success": "成功",

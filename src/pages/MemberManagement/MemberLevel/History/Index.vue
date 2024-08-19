@@ -23,7 +23,7 @@
                   {{ props.row.creater_title === "" ? "-" : props.row.creater_title }}
                 </q-td>
                 <!-- 異動後等級 -->
-                <q-td key="new_level" :props="props">LV{{ props.row.new_level }} </q-td>
+                <q-td key="new_level" :props="props">{{ props.row.new_level }} </q-td>
                 <!-- 異動後層級 -->
                 <q-td key="new_level_lang" :props="props"> {{ getDynamicLangValue(props.row.new_level_lang) }} </q-td>
 
@@ -89,7 +89,7 @@
                 </q-td>
 
                 <!-- 會員層級 -->
-                <q-td key="old_level" :props="props"> LV{{ props.row.old_level }} </q-td>
+                <q-td key="old_level" :props="props"> {{ props.row.old_level }} </q-td>
 
                 <!-- 異動後層級 -->
                 <q-td key="old_level_lang" :props="props">

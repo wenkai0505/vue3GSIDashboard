@@ -808,7 +808,8 @@ export default {
     "real_name": "真實姓名",
     "nick_name": "暱稱",
     "gender": "性別",
-    "communication_software": "通訊軟體",
+    "communication_software1": "通訊軟體1",
+    "communication_software2": "通訊軟體2",
     "order": "排序",
     "monitoring_type": "監控類型",
     "monitoring_cycle": "偵測週期",
@@ -932,7 +933,8 @@ export default {
     "cardName": "卡片名稱",
     "level_quota": "額度",
     "comparison_results": "比對結果",
-    "membership_level": "會員層級"
+    "membership_level": "會員層級",
+    "member_level_id": "派發等級"
   },
   "message": {
     "success": "成功",
