@@ -808,7 +808,8 @@ export default {
     "real_name": "Actual name",
     "nick_name": "Nick name",
     "gender": "Gender",
-    "communication_software": "SNS Account",
+    "communication_software1": "SNS Account 1",
+    "communication_software2": "SNS Account 2",
     "order": "Order",
     "monitoring_type": "Monitoring Type",
     "monitoring_cycle": "Monitoring Cycle",
@@ -932,7 +933,8 @@ export default {
     "cardName": "Card name",
     "level_quota": "Quota",
     "comparison_results": "Comparison results",
-    "membership_level": "Membership level"
+    "membership_level": "Membership level",
+    "member_level_id": "Member Level ID"
   },
   "message": {
     "success": "Success",

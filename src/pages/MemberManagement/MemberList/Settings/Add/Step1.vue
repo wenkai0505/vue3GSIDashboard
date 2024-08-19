@@ -162,7 +162,7 @@
             v-model="form.contacts.contact1"
             outlined
             stack-label
-            :label="$t('table_header.communication_software') + 1"
+            :label="$t('table_header.communication_software1')"
             :placeholder="$t('common.please_enter_content')"
           />
         </div>
@@ -171,7 +171,7 @@
             v-model="form.contacts.contact2"
             outlined
             stack-label
-            :label="$t('table_header.communication_software') + 2"
+            :label="$t('table_header.communication_software2')"
             :placeholder="$t('common.please_enter_content')"
           />
         </div>
