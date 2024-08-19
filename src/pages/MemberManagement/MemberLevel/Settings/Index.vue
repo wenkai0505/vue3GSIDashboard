@@ -430,7 +430,7 @@
       <template #header="props">
         <q-tr :props="props">
           <q-th rowspan="2">{{ $t("table_header.distribution_level") }}</q-th>
-          <q-th rowspan="2">{{ $t("table_header.level_name") }}</q-th>
+          <q-th rowspan="2">{{ $t("table_header.membership_level") }}</q-th>
           <q-th colspan="2">{{ $t("table_header.level_up_condition") }}</q-th>
           <q-th colspan="2">{{ $t("table_header.level_up_offer") }}</q-th>
           <q-th rowspan="2">{{ $t("table_header.remark") }}</q-th>
@@ -507,7 +507,7 @@
       <template #header="props">
         <q-tr :props="props">
           <q-th rowspan="2">{{ $t("table_header.distribution_level") }}</q-th>
-          <q-th rowspan="2">{{ $t("table_header.level_name") }}</q-th>
+          <q-th rowspan="2">{{ $t("table_header.membership_level") }}</q-th>
           <q-th colspan="1">{{ $t("table_header.level_up_condition") }}</q-th>
           <q-th rowspan="2">{{ $t("table_header.remark") }}</q-th>
           <q-th rowspan="2" v-if="permission.edit">{{ $t("table_header.actions") }}</q-th>

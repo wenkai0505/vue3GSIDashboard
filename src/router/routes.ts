@@ -288,7 +288,7 @@ export const routes: RouteRecordRaw[] = [
               }
             ]
           },
-          /*{
+          {
             path: "/MemberManagement/Level",
             name: "MemberLevel",
             component: () => import("pages/MemberManagement/MemberLevel/Index.vue"),
@@ -343,7 +343,7 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
-          },*/
+          },
           {
             path: "/MemberManagement/Quota",
             name: "MemberQuota",

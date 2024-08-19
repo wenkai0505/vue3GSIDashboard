@@ -176,7 +176,7 @@ export default {
     "withdrawal_prohibite": "Withdrawal Prohibited",
     "matching_offer": "Matching offer",
     "total": "Total",
-    "modify_selected_member": "Changes in selected members",
+    "modify_selected_member": "Change Membership Level",
     "upload_change_list": "Upload change list",
     "add_manual_deposit": "Add manual deposit",
     "add_manual_deduction": "Add manual deduction",
@@ -283,7 +283,10 @@ export default {
     "please_enter_currency_brand": "Please Enter Currency Brand",
     "please_enter_chain": "Please Enter Chain",
     "balance": "Balance",
-    "crypto_wallet": "Crypto wallet"
+    "crypto_wallet": "Crypto wallet",
+    "amount_of_payment": "Amount of payment and coding",
+    "withdrawal_audit": "Withdrawal audit",
+    "membership_level": "Membership level"
   },
   "pagination": {
     "page": "Page",
@@ -448,7 +451,10 @@ export default {
     "add_note": "Add a note",
     "opt": "OTP records",
     "batch_enable": "Batch Enable",
-    "batch_disable": "Batch Disable"
+    "batch_disable": "Batch Disable",
+    "single_adjustment": "Single Adjustment",
+    "batch_adjustment": "Batch Adjustment",
+    "please_select_file": "Please select a file"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -540,7 +546,7 @@ export default {
     "recommender": "Recommender",
     "email": "Email",
     "member_tag": "Member tag",
-    "member_level": "Member level",
+    "member_level": "Membership level",
     "date_time_range": "Datetime range",
     "currency": "Currency",
     "quota_type": "Type",
@@ -597,7 +603,7 @@ export default {
     "all_member": "All Member",
     "single_member": "Single Member",
     "username": "Account",
-    "post_change_level": "Hierarchy after change"
+    "post_change_level": "Membership Level after change"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -802,7 +808,7 @@ export default {
     "real_name": "actual name",
     "nick_name": "Nick name",
     "gender": "gender",
-    "communication_software": "Communication software",
+    "communication_software": "SNS Account",
     "order": "Order",
     "monitoring_type": "Monitoring Type",
     "monitoring_cycle": "Monitoring Cycle",
@@ -913,17 +919,20 @@ export default {
     "subordinate_members": "Subordinate Members",
     "gift_type_name": "Gift Name",
     "collection_time": "Collection ime",
-    "level_after_change": "Level after change",
-    "post_change_level": "Hierarchy after change",
-    "level_before_change": "Level before change",
-    "Hierarchy_before_change": "Hierarchy before change",
+    "level_after_change": "Distribution Level after change",
+    "post_change_level": "Membership Level After Change",
+    "level_before_change": "Distribution Level after change",
+    "Hierarchy_before_change": "Membership Level After Change",
     "quota_type": "Type",
     "active_people": "Active Users",
     "read_status": "Read Status",
     "currency_brand": "Currency Brand",
     "chain": "Chain",
     "bankName": "Bank name",
-    "cardName": "Card name"
+    "cardName": "Card name",
+    "level_quota": "Quota",
+    "comparison_results": "Comparison results",
+    "membership_level": "Membership level"
   },
   "message": {
     "success": "Success",
@@ -1110,7 +1119,8 @@ export default {
     "please_enter_date": "Please enter date",
     "lower_than_the_previous_level": "The threshold amount cannot be lower than the previous level",
     "query_time_cannot_two_months": "The query time cannot exceed two months",
-    "please_select_permission_level": "Please select permission level"
+    "please_select_permission_level": "Please select permission level",
+    "Please_enter_the_quota_amount ": "Please enter the amount and the amount must be greater than 0"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
@@ -1419,6 +1429,7 @@ export default {
     "member_level": "Member level",
     "member_quota": "Member quota",
     "member_tag_management": "Member tags",
+    "member_credit_limit_tiers": "Member credit limit tiers",
     "member_level_settings": "Level settings",
     "member_level_modify": "Level modify",
     "member_level_history": "Modify history",
