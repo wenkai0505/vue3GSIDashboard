@@ -2,12 +2,13 @@ import { usePermissionStore } from "src/stores/permissionStore"
 import { ref } from "vue"
 import { useRoute } from "vue-router"
 import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
+import { PERMISSION_TYPE } from "@/utils/constants"
 
 export function usePermission() {
   const route = useRoute()
   const permissionStore = usePermissionStore()
   const pId = route.meta.permission as number[]
-  const pType = ["edit", "export"]
+  const pType = [PERMISSION_TYPE.Enums.Edit, PERMISSION_TYPE.Enums.Export]
   const permission = ref<{ edit?: boolean; export?: boolean }>({})
   const { envData } = useEnv()
   const appMode = envData().VITE_APP_MODE
@@ -15,6 +16,7 @@ export function usePermission() {
   for (let type of pType) {
     result[type] = false
   }
+
   const permissionList = permissionStore.permission
 
   for (let category in permissionList) {
