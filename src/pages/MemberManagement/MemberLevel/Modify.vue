@@ -41,6 +41,10 @@
                 {{ props.row.ref_account === null || props.row.ref_account === "" ? "-" : props.row.ref_account }}
               </q-td>
 
+              <q-td key="member_level_id" :props="props">
+                {{ props.row.member_level_id }}
+              </q-td>
+
               <!-- 會員層級 -->
               <q-td key="member_level" :props="props">
                 {{ getDynamicLangValue(props.row.member_level) }}
@@ -319,6 +323,9 @@
   async function onSubmit(queryForm: GetMemberLevelModify) {
     catchQueryForm = queryForm
     await search(queryForm)
+
+    // Log the tableData after fetching
+    console.log("Table Data:", tableData.value)
   }
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
@@ -341,6 +348,13 @@
         name: "recommender",
         label: t("table_header.recommender"),
         field: "recommender",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "member_level_id",
+        label: t("table_header.member_level_id"),
+        field: "member_level_id",
         sortable: false,
         align: "center"
       },
