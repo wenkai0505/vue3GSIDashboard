@@ -451,7 +451,10 @@ export default {
     "add_note": "新增備註",
     "opt": "OTP紀錄",
     "batch_enable": "批次啟用",
-    "batch_disable": "批次停用"
+    "batch_disable": "批次停用",
+    "single_adjustment": "單筆調整",
+    "batch_adjustment": "批次調整",
+    "please_select_file": "請選擇檔案"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1116,7 +1119,9 @@ export default {
     "please_enter_date": "請輸入日期",
     "lower_than_the_previous_level": "門檻金額不可低於上一級",
     "query_time_cannot_two_months": "查詢時間不可超過兩個月",
-    "please_select_permission_level": "請選擇權限等級"
+    "please_select_permission_level": "請選擇權限等級",
+    "Please_enter_the_quota_amount ": "請輸入額度和額度需大於0",
+    "modify_reason_is_required": "請填寫操作原因"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1425,6 +1430,7 @@ export default {
     "member_level": "會員層級",
     "member_quota": "會員額度調整",
     "member_tag_management": "會員標籤管理",
+    "member_credit_limit_tiers": "會員信用額度層級",
     "member_level_settings": "層級設定",
     "member_level_modify": "層級異動",
     "member_level_history": "異動紀錄",

@@ -176,7 +176,7 @@ export default {
     "withdrawal_prohibite": "禁止出款",
     "matching_offer": "搭配优惠",
     "total": "总计",
-    "modify_selected_member": "已选会员异动",
+    "modify_selected_member": "更改會員等級",
     "upload_change_list": "上传异动名单",
     "add_manual_deposit": "新增人工存款",
     "add_manual_deduction": "新增人工扣款",
@@ -451,7 +451,10 @@ export default {
     "add_note": "新增备注",
     "opt": "OTP纪录",
     "batch_enable": "批次启用",
-    "batch_disable": "批次停用"
+    "batch_disable": "批次停用",
+    "single_adjustment": "单笔调整",
+    "batch_adjustment": "批次调整",
+    "please_select_file": "请选择档案"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -1116,7 +1119,9 @@ export default {
     "please_enter_date": "请输入日期",
     "lower_than_the_previous_level": "门槛金额不可低于上一级",
     "query_time_cannot_two_months": "查询时间不可超过两个月",
-    "please_select_permission_level": "请选择权限等级"
+    "please_select_permission_level": "请选择权限等级",
+    "Please_enter_the_quota_amount ": "请输入额度和额度需大于0",
+    "modify_reason_is_required": "請填寫操作原因"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1425,6 +1430,7 @@ export default {
     "member_level": "会员层级",
     "member_quota": "会员额度调整",
     "member_tag_management": "会员标签管理",
+    "member_credit_limit_tiers": "会员信用额度层级",
     "member_level_settings": "层级设定",
     "member_level_modify": "层级异动",
     "member_level_history": "异动纪录",

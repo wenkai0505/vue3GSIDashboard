@@ -176,7 +176,7 @@ export default {
     "withdrawal_prohibite": "出金を禁止",
     "matching_offer": "プロモーションと組み合わせる",
     "total": "合計",
-    "modify_selected_member": "選択した会員の変更",
+    "modify_selected_member": "会員レベルの変更",
     "upload_change_list": "変更リストのアップロード",
     "add_manual_deposit": "人工入金の追加",
     "add_manual_deduction": "人工出金の追加",
@@ -446,7 +446,10 @@ export default {
     "add_note": "新增備註",
     "opt": "OTP レコード",
     "batch_enable": "バッチ有効化",
-    "batch_disable": "バッチ非アクティブ化"
+    "batch_disable": "バッチ非アクティブ化",
+    "single_adjustment": "単一調整",
+    "batch_adjustment": "一括調整",
+    "please_select_file": "ファイルを選択してください"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1107,7 +1110,9 @@ export default {
     "please_enter_date": "日付を入力してください",
     "lower_than_the_previous_level": "閾値金額は前のレベルより低くすることはできません",
     "query_time_cannot_two_months": "クエリの期間は2か月を超えることはできません",
-    "please_select_permission_level": "権限レベルを選択してください"
+    "please_select_permission_level": "権限レベルを選択してください",
+    "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません",
+    "modify_reason_is_required": "操作理由をご記入ください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1416,6 +1421,7 @@ export default {
     "member_level": "会員層級",
     "member_quota": "会員クレジット調整",
     "member_tag_management": "会員タグ管理",
+    "member_credit_limit_tiers": "会員のクレジット限度額レベル",
     "member_level_settings": "層級設定",
     "member_level_modify": "層級変更",
     "member_level_history": "変更履歴",
