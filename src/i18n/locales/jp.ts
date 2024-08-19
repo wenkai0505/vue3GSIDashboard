@@ -176,7 +176,7 @@ export default {
     "withdrawal_prohibite": "出金を禁止",
     "matching_offer": "プロモーションと組み合わせる",
     "total": "合計",
-    "modify_selected_member": "選択した会員の変更",
+    "modify_selected_member": "会員レベルの変更",
     "upload_change_list": "変更リストのアップロード",
     "add_manual_deposit": "人工入金の追加",
     "add_manual_deduction": "人工出金の追加",
@@ -278,7 +278,11 @@ export default {
     "png_files": "PNGファイル",
     "wide_version": "ワイド版",
     "square": "四角",
-    "browser_icon": "ブラウザアイコン"
+    "browser_icon": "ブラウザアイコン",
+    "balance": "現在の残高",
+    "amount_of_payment": "支払い金額とコーディング",
+    "withdrawal_audit": "出金監査",
+    "membership_level": "会員レベル"
   },
   "pagination": {
     "page": "ページ",
@@ -443,7 +447,10 @@ export default {
     "add_note": "新增備註",
     "opt": "OTP レコード",
     "batch_enable": "バッチ有効化",
-    "batch_disable": "バッチ非アクティブ化"
+    "batch_disable": "バッチ非アクティブ化",
+    "single_adjustment": "単一調整",
+    "batch_adjustment": "一括調整",
+    "please_select_file": "ファイルを選択してください"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -603,7 +610,7 @@ export default {
     "amount": "金額",
     "account_flow_before_amount": "取引前の残高",
     "account_flow_after_amount": "取引後の残高",
-    "recommender": "推薦者",
+    "recommender": "紹介者",
     "supplier": "提供業者",
     "betting_count": "ベット数",
     "new_rigister": "新規登録",
@@ -613,8 +620,8 @@ export default {
     "member_level": "会員レベル",
     "member_new_level": "変更後のレベル",
     "member_tag": "会員タグ",
-    "enable_or_disable": "起動/停止",
-    "account_frozen": "アカウントロック",
+    "enable_or_disable": "プレイ可/不可",
+    "account_frozen": "アカウント状態",
     "function": "機能",
     "deposit_number": "入金番号",
     "member_name": "会員名",
@@ -644,7 +651,7 @@ export default {
     "deposit_amount": "入金金額",
     "level_up_offer": "昇格特典",
     "level_up_reward": "昇格ボーナス",
-    "birthday_reward": "誕生日ボーナス",
+    "birthday_reward": "誕生日",
     "withdraw_limit_by_day": "毎日の出金制限",
     "withdraw_limit_amount": "出金制限額",
     "withdraw_limit_amount_by_single": "一度の出金制限額",
@@ -680,7 +687,7 @@ export default {
     "type": "タイプ",
     "order_number": "番号",
     "email": "メールアドレス",
-    "phone_number": "携帯電話",
+    "phone_number": "電話番号",
     "record": "レコード",
     "date": "日付",
     "keyword": "キーワード",
@@ -793,10 +800,11 @@ export default {
     "page": "ページ",
     "detail": "詳細情報",
     "commission_group": "コミッショングループ",
-    "real_name": "本名",
+    "real_name": "名前",
     "nick_name": "ニックネーム",
     "gender": "性別",
-    "communication_software": "通信ソフトウェア",
+    "communication_software1": "なまえ",
+    "communication_software2": "SNSアカウント",
     "order": "並べ替え",
     "monitoring_type": "監視タイプ",
     "monitoring_cycle": "検出周期",
@@ -915,7 +923,11 @@ export default {
     "active_people": "活発な人数",
     "read_status": "読み取りステータス",
     "bankName": "銀行名",
-    "cardName": "カード名"
+    "cardName": "カード名",
+    "level_quota": "クォータ",
+    "comparison_results": "比較結果",
+    "membership_level": "会員レベル",
+    "member_level_id": "メンバーレベルID"
   },
   "message": {
     "success": "成功",
@@ -1101,7 +1113,9 @@ export default {
     "please_enter_date": "日付を入力してください",
     "lower_than_the_previous_level": "閾値金額は前のレベルより低くすることはできません",
     "query_time_cannot_two_months": "クエリの期間は2か月を超えることはできません",
-    "please_select_permission_level": "権限レベルを選択してください"
+    "please_select_permission_level": "権限レベルを選択してください",
+    "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません",
+    "modify_reason_is_required": "操作理由をご記入ください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1410,6 +1424,7 @@ export default {
     "member_level": "会員層級",
     "member_quota": "会員クレジット調整",
     "member_tag_management": "会員タグ管理",
+    "member_credit_limit_tiers": "会員のクレジット限度額レベル",
     "member_level_settings": "層級設定",
     "member_level_modify": "層級変更",
     "member_level_history": "変更履歴",

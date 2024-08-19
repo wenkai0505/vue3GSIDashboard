@@ -283,7 +283,10 @@ export default {
     "please_enter_currency_brand": "請輸入幣別",
     "please_enter_chain": "請輸入鏈",
     "balance": "餘額",
-    "crypto_wallet": "虛擬錢包"
+    "crypto_wallet": "虛擬錢包",
+    "amount_of_payment": "出款打碼量",
+    "withdrawal_audit": "出款稽核",
+    "membership_level": "會員層級"
   },
   "pagination": {
     "page": "頁",
@@ -448,7 +451,10 @@ export default {
     "add_note": "新增備註",
     "opt": "OTP紀錄",
     "batch_enable": "批次啟用",
-    "batch_disable": "批次停用"
+    "batch_disable": "批次停用",
+    "single_adjustment": "單筆調整",
+    "batch_adjustment": "批次調整",
+    "please_select_file": "請選擇檔案"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -802,7 +808,8 @@ export default {
     "real_name": "真實姓名",
     "nick_name": "暱稱",
     "gender": "性別",
-    "communication_software": "通訊軟體",
+    "communication_software1": "通訊軟體1",
+    "communication_software2": "通訊軟體2",
     "order": "排序",
     "monitoring_type": "監控類型",
     "monitoring_cycle": "偵測週期",
@@ -923,7 +930,11 @@ export default {
     "currency_brand": "虛擬貨幣",
     "chain": "區塊鏈",
     "bankName": "銀行名稱",
-    "cardName": "卡片名稱"
+    "cardName": "卡片名稱",
+    "level_quota": "額度",
+    "comparison_results": "比對結果",
+    "membership_level": "會員層級",
+    "member_level_id": "派發等級"
   },
   "message": {
     "success": "成功",
@@ -1110,7 +1121,9 @@ export default {
     "please_enter_date": "請輸入日期",
     "lower_than_the_previous_level": "門檻金額不可低於上一級",
     "query_time_cannot_two_months": "查詢時間不可超過兩個月",
-    "please_select_permission_level": "請選擇權限等級"
+    "please_select_permission_level": "請選擇權限等級",
+    "Please_enter_the_quota_amount ": "請輸入額度和額度需大於0",
+    "modify_reason_is_required": "請填寫操作原因"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1419,6 +1432,7 @@ export default {
     "member_level": "會員層級",
     "member_quota": "會員額度調整",
     "member_tag_management": "會員標籤管理",
+    "member_credit_limit_tiers": "會員信用額度層級",
     "member_level_settings": "層級設定",
     "member_level_modify": "層級異動",
     "member_level_history": "異動紀錄",

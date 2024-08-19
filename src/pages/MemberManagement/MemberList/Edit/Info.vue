@@ -224,7 +224,7 @@
               outlined
               stack-label
               :loading="spinShow"
-              :label="`${$t('table_header.communication_software')}1`"
+              :label="`${$t('table_header.communication_software1')}`"
             />
           </div>
           <div class="col-3">
@@ -233,7 +233,7 @@
               outlined
               stack-label
               :loading="spinShow"
-              :label="`${$t('table_header.communication_software')}2`"
+              :label="`${$t('table_header.communication_software2')}`"
             />
           </div>
         </div>
