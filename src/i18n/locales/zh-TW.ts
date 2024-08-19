@@ -1120,7 +1120,8 @@ export default {
     "lower_than_the_previous_level": "門檻金額不可低於上一級",
     "query_time_cannot_two_months": "查詢時間不可超過兩個月",
     "please_select_permission_level": "請選擇權限等級",
-    "Please_enter_the_quota_amount ": "請輸入額度和額度需大於0"
+    "Please_enter_the_quota_amount ": "請輸入額度和額度需大於0",
+    "modify_reason_is_required": "請填寫操作原因"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

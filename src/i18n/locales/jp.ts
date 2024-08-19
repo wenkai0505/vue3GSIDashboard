@@ -1111,7 +1111,8 @@ export default {
     "lower_than_the_previous_level": "閾値金額は前のレベルより低くすることはできません",
     "query_time_cannot_two_months": "クエリの期間は2か月を超えることはできません",
     "please_select_permission_level": "権限レベルを選択してください",
-    "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません"
+    "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません",
+    "modify_reason_is_required": "操作理由をご記入ください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
