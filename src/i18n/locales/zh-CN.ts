@@ -176,7 +176,7 @@ export default {
     "withdrawal_prohibite": "禁止出款",
     "matching_offer": "搭配优惠",
     "total": "总计",
-    "modify_selected_member": "已选会员异动",
+    "modify_selected_member": "更改會員等級",
     "upload_change_list": "上传异动名单",
     "add_manual_deposit": "新增人工存款",
     "add_manual_deduction": "新增人工扣款",
@@ -285,7 +285,8 @@ export default {
     "balance": "余额",
     "crypto_wallet": "虚拟钱包",
     "amount_of_payment": "出款打码量",
-    "withdrawal_audit": "出款稽核"
+    "withdrawal_audit": "出款稽核",
+    "membership_level": "会员层级"
   },
   "pagination": {
     "page": "页",
@@ -807,7 +808,8 @@ export default {
     "real_name": "真实姓名",
     "nick_name": "昵称",
     "gender": "性别",
-    "communication_software": "通讯软体",
+    "communication_software1": "通讯软体1",
+    "communication_software2": "通讯软体2",
     "order": "排序",
     "monitoring_type": "监控类型",
     "monitoring_cycle": "侦测周期",
@@ -930,7 +932,9 @@ export default {
     "bankName": "银行名称",
     "cardName": "卡片名称",
     "level_quota": "额度",
-    "comparison_results": "比对结果"
+    "comparison_results": "比对结果",
+    "membership_level": "会员层级",
+    "member_level_id": "派发等级"
   },
   "message": {
     "success": "成功",
@@ -1118,7 +1122,9 @@ export default {
     "lower_than_the_previous_level": "门槛金额不可低于上一级",
     "query_time_cannot_two_months": "查询时间不可超过两个月",
     "please_select_permission_level": "请选择权限等级",
-    "Please_enter_the_quota_amount ": "请输入额度和额度需大于0"
+    "Please_enter_the_quota_amount ": "请输入额度和额度需大于0",
+    "modify_reason_is_required": "請填寫操作原因",
+    "insufficient_balance": "帐号，余额不足无法扣款"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
