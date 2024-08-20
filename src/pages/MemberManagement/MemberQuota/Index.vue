@@ -485,7 +485,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { QUOTA_TYPE, QUOTA_MODIFY_REASON, CURRENCY_TYPE } from "@/utils/constants"
+  import { QUOTA_TYPE, QUOTA_MODIFY_REASON, CURRENCY_TYPE, ERROR_CODE } from "@/utils/constants"
   import {
     getMemberQuotaList,
     getMemberQuotaMemberSearch,
@@ -941,12 +941,22 @@
       closeAddLoading()
       closeAddDialog()
     } else {
-      $q.notify({
-        type: "negative",
-        message: res.msg,
-        position: "top",
-        timeout: 300
-      })
+      if (res?.code === ERROR_CODE.Enums.INSUFFICIENT_BALANCE) {
+        $q.notify({
+          type: "negative",
+          message: `${t(res.msg.split(":")[0])}${t("error_msg.insufficient_balance")}`,
+          position: "top",
+          timeout: 300
+        })
+      } else {
+        $q.notify({
+          type: "negative",
+          message: res.msg,
+          position: "top",
+          timeout: 300
+        })
+      }
+
       closeAddLoading()
     }
   }

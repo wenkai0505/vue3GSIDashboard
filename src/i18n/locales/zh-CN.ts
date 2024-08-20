@@ -1123,7 +1123,8 @@ export default {
     "query_time_cannot_two_months": "查询时间不可超过两个月",
     "please_select_permission_level": "请选择权限等级",
     "Please_enter_the_quota_amount ": "请输入额度和额度需大于0",
-    "modify_reason_is_required": "請填寫操作原因"
+    "modify_reason_is_required": "請填寫操作原因",
+    "insufficient_balance": "帐号，余额不足无法扣款"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",

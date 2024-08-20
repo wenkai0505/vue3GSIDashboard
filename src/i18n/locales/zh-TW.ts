@@ -1123,7 +1123,8 @@ export default {
     "query_time_cannot_two_months": "查詢時間不可超過兩個月",
     "please_select_permission_level": "請選擇權限等級",
     "Please_enter_the_quota_amount ": "請輸入額度和額度需大於0",
-    "modify_reason_is_required": "請填寫操作原因"
+    "modify_reason_is_required": "請填寫操作原因",
+    "insufficient_balance": "帳號，餘額不足無法扣款"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

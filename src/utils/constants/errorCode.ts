@@ -27,5 +27,7 @@ export enum Enums {
   /** 前端寫死的 error code */
   SERVER_EXCEPTION = 999999,
   PAYLOAD_NOT_ALLOW = 999998,
-  EXCEL_IS_EMPTY = 999997
+  EXCEL_IS_EMPTY = 999997,
+  /**餘額不足*/
+  INSUFFICIENT_BALANCE = 304003
 }
