@@ -31,7 +31,7 @@ let responseErrorData: Error<object>
 // };
 const instance: AxiosInstance = axios.create({
   baseURL: import.meta.env.VITE_APP_ADMIN_BASE_API,
-  timeout: 30000,
+  timeout: 60000,
   headers: {
     "Content-type": "application/json"
   }
