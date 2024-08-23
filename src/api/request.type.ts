@@ -529,6 +529,16 @@ export type SetGameStatus = {
   status: boolean
 }
 
+export type SetGameHot = {
+  ids: number[]
+  hot: boolean
+}
+
+export type SetGameNew = {
+  ids: number[]
+  new: boolean
+}
+
 export type GetProductGameSetting = BaseRequest & {
   id?: number
   product_type?: string

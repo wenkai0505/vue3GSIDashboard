@@ -286,7 +286,13 @@ export default {
     "crypto_wallet": "Crypto wallet",
     "amount_of_payment": "Amount of payment and coding",
     "withdrawal_audit": "Withdrawal audit",
-    "membership_level": "Membership level"
+    "membership_level": "Membership level",
+    "link": "Link",
+    "redirect_method": "Redirect Method",
+    "new_tab": "New Tab",
+    "redirect": "Redirect",
+    "enter_link": "Enter Link",
+    "please_select_redirect_method": "Please select redirect method"
   },
   "pagination": {
     "page": "Page",
@@ -934,7 +940,9 @@ export default {
     "level_quota": "Quota",
     "comparison_results": "Comparison results",
     "membership_level": "Membership level",
-    "member_level_id": "Member Level ID"
+    "member_level_id": "Member Level ID",
+    "hot": "Hot",
+    "new": "New"
   },
   "message": {
     "success": "Success",

@@ -3,12 +3,12 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start q-gutter-xs top_control_bar" v-if="permission.edit">
-          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(true)">{{
-            $t("btn.batch_open")
-          }}</q-btn>
-          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(false)">{{
-            $t("btn.batch_close")
-          }}</q-btn>
+          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(true)">
+            {{ $t("btn.batch_open") }}
+          </q-btn>
+          <q-btn class="btn-purple q-ml-sm q-mt-sm" outline @click="batchSwitchSelected(false)">
+            {{ $t("btn.batch_close") }}
+          </q-btn>
         </div>
         <q-table
           v-model:selected="selected"
@@ -37,6 +37,35 @@
             </q-td>
           </template>
 
+          <!-- New Hot toggle column -->
+          <template #body-cell-hot="props">
+            <q-td :props="props">
+              <q-toggle
+                v-model="props.row.hot"
+                color="red"
+                :false-value="0"
+                :true-value="1"
+                :disable="!permission.edit"
+                @update:model-value="updateGameHotStatus($event, [props.row.id])"
+              />
+            </q-td>
+          </template>
+
+          <!-- New New toggle column -->
+          <template #body-cell-new="props">
+            <q-td :props="props">
+              <q-toggle
+                v-model="props.row.new"
+                color="blue"
+                :false-value="0"
+                :true-value="1"
+                :disable="!permission.edit"
+                @update:model-value="updateGameNewStatus($event, [props.row.id])"
+              />
+            </q-td>
+          </template>
+
+          <!-- Existing Personnel Switch toggle -->
           <template #body-cell-personnel_switch="props">
             <q-td :props="props">
               <q-toggle
@@ -50,7 +79,7 @@
             </q-td>
           </template>
 
-          <!-- 查無資料 -->
+          <!-- No data message -->
           <template #no-data>
             <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
           </template>
@@ -67,7 +96,7 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getGameList, setGameStstus } from "@/api/game"
+  import { getGameList, setGameStstus, setGameHot, setGameNew } from "@/api/game"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { useEnv } from "src/hook/useEnv"
@@ -76,7 +105,7 @@
   const { permission } = usePermission()
   const $q = useQuasar()
   const { t } = useI18n()
-  const selected = ref<Response.GetProductGameSetting>([])
+  const selected = ref<Response.GetProductGameSetting[]>([])
   let { isAgentMode } = useEnv()
   const queryStore = useQueryStore()
 
@@ -125,6 +154,20 @@
       align: "center"
     },
     {
+      name: "hot",
+      label: t("table_header.hot"),
+      field: "hot",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "new",
+      label: t("table_header.new"),
+      field: "new",
+      sortable: false,
+      align: "center"
+    },
+    {
       name: "personnel_switch",
       label: t("table_header.personnel_switch"),
       field: "personnel_switch",
@@ -141,6 +184,70 @@
     $q.loading.show()
     try {
       const { code, msg } = await setGameStstus(payload)
+      console.log("set Game status", payload)
+      if (code === 0) {
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      } else {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+      }
+      onSubmit(catchQueryForm)
+    } catch (error) {
+      $q.loading.hide()
+    }
+
+    $q.loading.hide()
+  }
+
+  const updateGameHotStatus = async (value: number, ids: number[]) => {
+    const payload: Request.SetGameHot = {
+      ids,
+      hot: value === 1 ? true : false
+    }
+    $q.loading.show()
+    try {
+      const { code, msg } = await setGameHot(payload)
+      if (code === 0) {
+        $q.notify({
+          color: "green",
+          message: t("message.edit_success"),
+          position: "top",
+          timeout: 1000
+        })
+      } else {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+      }
+      onSubmit(catchQueryForm)
+    } catch (error) {
+      $q.loading.hide()
+    }
+
+    $q.loading.hide()
+  }
+
+  const updateGameNewStatus = async (value: number, ids: number[]) => {
+    const payload: Request.SetGameNew = {
+      ids,
+      new: value === 1 ? true : false
+    }
+    $q.loading.show()
+    try {
+      const { code, msg } = await setGameNew(payload)
+      console.log("update new game", payload)
       if (code === 0) {
         $q.notify({
           color: "green",
@@ -171,6 +278,7 @@
     updateGameStatus(numberStatus, ids)
   }
 </script>
+
 <style>
   .top_control_bar .q-checkbox__inner--truthy {
     color: #6e39cb;

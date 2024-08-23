@@ -286,7 +286,13 @@ export default {
     "crypto_wallet": "虚拟钱包",
     "amount_of_payment": "出款打码量",
     "withdrawal_audit": "出款稽核",
-    "membership_level": "会员层级"
+    "membership_level": "会员层级",
+    "link": "连结",
+    "redirect_method": "开启方式",
+    "new_tab": "另开分页",
+    "redirect": "本页导转",
+    "enter_link": "输入连结",
+    "please_select_redirect_method": "请选择开启方式"
   },
   "pagination": {
     "page": "页",
@@ -934,7 +940,9 @@ export default {
     "level_quota": "额度",
     "comparison_results": "比对结果",
     "membership_level": "会员层级",
-    "member_level_id": "派发等级"
+    "member_level_id": "派发等级",
+    "hot": "热门",
+    "new": "新"
   },
   "message": {
     "success": "成功",
