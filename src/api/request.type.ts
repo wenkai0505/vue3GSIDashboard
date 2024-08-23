@@ -1260,6 +1260,8 @@ export type TypeNewBannerForm = {
   position: number
   game_type?: string
   product_code?: string
+  link: string
+  opening_method: number
 }
 
 export type AgentCommissionRewardItem = {

@@ -58,6 +58,31 @@
             </div>
           </div>
         </td>
+        <td key="link" class="image-preview_expanded_row">
+          <div class="row no-wrap">
+            <q-input
+              v-model="newBannerForm.link"
+              dense
+              outlined
+              :placeholder="$t('common.enter_link')"
+              style="width: 100%"
+            />
+          </div>
+          <div class="row no-wrap">
+            <q-select
+              v-bind="attrs"
+              v-model="newBannerForm.opening_method"
+              :options="link_options"
+              :label="$t('common.redirect_method')"
+              outlined
+              map-options
+              emit-value
+              dense
+              flex
+              style="width: 100%"
+            />
+          </div>
+        </td>
         <td key="actions" class="actions-field" v-if="permission.edit">
           <q-btn outline class="row bg-primary text-white" @click="onSave()">
             {{ $t("btn.add") }}
@@ -132,6 +157,33 @@
                 />
               </div>
             </td>
+            <td key="link" class="image-preview_expanded_row">
+              <div class="row no-wrap">
+                <q-input
+                  v-model="item.link"
+                  dense
+                  outlined
+                  :placeholder="$t('common.enter_link')"
+                  style="width: 100%"
+                  readonly
+                />
+              </div>
+              <div class="row no-wrap">
+                <q-select
+                  v-bind="attrs"
+                  v-model="item.opening_method"
+                  :options="link_options"
+                  :label="$t('common.redirect_method')"
+                  outlined
+                  map-options
+                  emit-value
+                  dense
+                  flex
+                  style="width: 100%"
+                  readonly
+                />
+              </div>
+            </td>
             <td key="actions" v-if="permission.edit">
               <q-btn color="red" :label="$t('common.delete')" @click="onDelete(item.id)" />
             </td>
@@ -196,6 +248,31 @@
                 </div>
               </div>
             </td>
+            <td key="link" class="image-preview_expanded_row">
+              <div class="row no-wrap">
+                <q-input
+                  v-model="item.link"
+                  dense
+                  outlined
+                  :placeholder="$t('common.enter_link')"
+                  style="width: 100%"
+                />
+              </div>
+              <div class="row no-wrap">
+                <q-select
+                  v-bind="attrs"
+                  v-model="item.opening_method"
+                  :options="link_options"
+                  :label="$t('common.redirect_method')"
+                  outlined
+                  map-options
+                  emit-value
+                  dense
+                  flex
+                  style="width: 100%"
+                />
+              </div>
+            </td>
             <td key="actions" v-if="permission.edit">
               <q-btn color="green" class="q-mr-xs" @click="onUpdate(item.id)">{{ $t("btn.save") }}</q-btn>
             </td>
@@ -219,7 +296,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, ref, reactive, onMounted, nextTick, toRefs } from "vue"
+  import { computed, ref, reactive, onMounted, nextTick, toRefs, useAttrs } from "vue"
   import { QTableProps } from "quasar"
   import { useI18n } from "vue-i18n"
   import { useRoute } from "vue-router"
@@ -267,11 +344,16 @@
       default: 0
     }
   })
+  const attrs = useAttrs()
   const { position, gameCode, productCode } = toRefs(props)
   const { permission } = usePermission()
   const { t } = useI18n()
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
+  const link_options = computed(() => [
+    { label: t("common.new_tab"), value: 0 },
+    { label: t("common.redirect"), value: 1 }
+  ])
   function onDragStart() {
     tableData.value.forEach((item) => {
       item.expand = false
@@ -406,11 +488,15 @@
       lang: string
       image: string
     }>
+    link: string
+    opening_method: number
   }>({
     title: "",
     date: { from: nowDate, to: nowDate },
     dateRange: { from: nowDate, to: nowDate },
-    images: []
+    images: [],
+    link: "",
+    opening_method: 0
   })
 
   const route = useRoute()
@@ -457,6 +543,13 @@
         align: "center"
       },
       {
+        name: "link",
+        label: t("common.link"),
+        field: "link",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "actions",
         label: t("table_header.actions"),
         field: "actions",
@@ -482,6 +575,13 @@
         name: "image_preview",
         label: t("table_header.picture_preview"),
         field: "image_preview",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "link",
+        label: t("common.link"),
+        field: "link",
         sortable: false,
         align: "center"
       },
@@ -521,6 +621,8 @@
       from: string
       to: string
     }
+    link: string
+    opening_method: number
   }
 
   type BannerSettingList = BannerSetting[]
@@ -642,6 +744,7 @@
     })
   }
   const onSave = async () => {
+    console.log(newBannerForm.value.opening_method)
     if (newBannerForm.value.title === "") {
       errorMsg("common.please_enter_title")
       return
@@ -671,6 +774,8 @@
       title: newBannerForm.value.title,
       start_date: genTimeFormat(new Date(newBannerForm.value.dateRange.from || ""), "yyyy-MM-dd 00:00:00") || "",
       end_date: genTimeFormat(new Date(newBannerForm.value.dateRange.to || ""), "yyyy-MM-dd 23:59:59") || "",
+      link: newBannerForm.value.link,
+      opening_method: newBannerForm.value.opening_method,
       images
     }
 
@@ -739,6 +844,8 @@
         image: ""
       })
     })
+    newBannerForm.value.link = ""
+    newBannerForm.value.opening_method = 0
   }
   const onUpdate = async (id: number) => {
     const row = tableData.value.find((row) => row.id === id && row.edit)
@@ -771,6 +878,8 @@
         start_date: genTimeFormat(new Date(row.dateRange.from || ""), "yyyy-MM-dd 00:00:00") || "",
         end_date: genTimeFormat(new Date(row.dateRange.to || ""), "yyyy-MM-dd 23:59:59") || "",
         position: 1,
+        link: row.link,
+        opening_method: row.opening_method,
         images: imagePath
       }
 

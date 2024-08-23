@@ -286,7 +286,13 @@ export default {
     "crypto_wallet": "虛擬錢包",
     "amount_of_payment": "出款打碼量",
     "withdrawal_audit": "出款稽核",
-    "membership_level": "會員層級"
+    "membership_level": "會員層級",
+    "link": "連結",
+    "redirect_method": "開啟方式",
+    "new_tab": "另開分頁",
+    "redirect": "本頁導轉",
+    "enter_link": "輸入連結",
+    "please_select_redirect_method": "請選擇開啟方式"
   },
   "pagination": {
     "page": "頁",

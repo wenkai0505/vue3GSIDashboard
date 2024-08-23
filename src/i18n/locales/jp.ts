@@ -282,7 +282,13 @@ export default {
     "balance": "現在の残高",
     "amount_of_payment": "支払い金額とコーディング",
     "withdrawal_audit": "出金監査",
-    "membership_level": "会員レベル"
+    "membership_level": "会員レベル",
+    "link": "リンク",
+    "redirect_method": "リダイレクト方法",
+    "new_tab": "新しいタブ",
+    "redirect": "リダイレクト",
+    "enter_link": "入力リンク",
+    "please_select_redirect_method": "開封方法を選択してください"
   },
   "pagination": {
     "page": "ページ",
