@@ -21,6 +21,8 @@ type BannerSetting = {
   created_by: number
   updated_at: string
   updated_by: number
+  link?: string
+  opening_method?: number
 }
 type BannerSettingResponse = {
   data: BannerSetting[]

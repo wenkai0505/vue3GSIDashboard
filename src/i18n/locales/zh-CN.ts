@@ -286,7 +286,13 @@ export default {
     "crypto_wallet": "虚拟钱包",
     "amount_of_payment": "出款打码量",
     "withdrawal_audit": "出款稽核",
-    "membership_level": "会员层级"
+    "membership_level": "会员层级",
+    "link": "连结",
+    "redirect_method": "开启方式",
+    "new_tab": "另开分页",
+    "redirect": "本页导转",
+    "enter_link": "输入连结",
+    "please_select_redirect_method": "请选择开启方式"
   },
   "pagination": {
     "page": "页",
@@ -1123,7 +1129,8 @@ export default {
     "query_time_cannot_two_months": "查询时间不可超过两个月",
     "please_select_permission_level": "请选择权限等级",
     "Please_enter_the_quota_amount ": "请输入额度和额度需大于0",
-    "modify_reason_is_required": "請填寫操作原因"
+    "modify_reason_is_required": "請填寫操作原因",
+    "insufficient_balance": "帐号，余额不足无法扣款"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",

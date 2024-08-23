@@ -282,7 +282,13 @@ export default {
     "balance": "現在の残高",
     "amount_of_payment": "支払い金額とコーディング",
     "withdrawal_audit": "出金監査",
-    "membership_level": "会員レベル"
+    "membership_level": "会員レベル",
+    "link": "リンク",
+    "redirect_method": "リダイレクト方法",
+    "new_tab": "新しいタブ",
+    "redirect": "リダイレクト",
+    "enter_link": "入力リンク",
+    "please_select_redirect_method": "開封方法を選択してください"
   },
   "pagination": {
     "page": "ページ",
@@ -1115,7 +1121,8 @@ export default {
     "query_time_cannot_two_months": "クエリの期間は2か月を超えることはできません",
     "please_select_permission_level": "権限レベルを選択してください",
     "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません",
-    "modify_reason_is_required": "操作理由をご記入ください"
+    "modify_reason_is_required": "操作理由をご記入ください",
+    "insufficient_balance": "口座番号、残高不足で引き落とし不可"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",

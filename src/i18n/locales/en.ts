@@ -286,7 +286,13 @@ export default {
     "crypto_wallet": "Crypto wallet",
     "amount_of_payment": "Amount of payment and coding",
     "withdrawal_audit": "Withdrawal audit",
-    "membership_level": "Membership level"
+    "membership_level": "Membership level",
+    "link": "Link",
+    "redirect_method": "Redirect Method",
+    "new_tab": "New Tab",
+    "redirect": "Redirect",
+    "enter_link": "Enter Link",
+    "please_select_redirect_method": "Please select redirect method"
   },
   "pagination": {
     "page": "Page",
@@ -1123,7 +1129,8 @@ export default {
     "query_time_cannot_two_months": "The query time cannot exceed two months",
     "please_select_permission_level": "Please select permission level",
     "Please_enter_the_quota_amount ": "Please enter the amount and the amount must be greater than 0",
-    "modify_reason_is_required": "Operation reason is required"
+    "modify_reason_is_required": "Operation reason is required",
+    "insufficient_balance": "Account number, insufficient balance cannot be deducted"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
