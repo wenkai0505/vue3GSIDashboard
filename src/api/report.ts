@@ -223,12 +223,15 @@ export const getProductBetReportList = async (params: Request.GetProductBetRepor
 
 // ProductBetReport Level One Report Export
 export const getProductBetReportExport = async (params: Request.GetProductBetReportList) => {
+  console.log(params, "params")
   const { genTimeFormat } = useCommon()
   const payload = {
     agent_id: params.agentAccount,
     currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    game_type: params.game_type,
+    product_code: params.code,
     offset: params.offset,
     size: params.size
   }
