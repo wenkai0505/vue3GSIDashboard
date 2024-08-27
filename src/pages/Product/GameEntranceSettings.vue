@@ -55,7 +55,7 @@
           <template #body-cell-new="props">
             <q-td :props="props">
               <q-toggle
-                v-model="props.row.new"
+                v-model="props.row.newly"
                 color="blue"
                 :false-value="0"
                 :true-value="1"
@@ -96,11 +96,12 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getGameList, setGameStstus, setGameHot, setGameNew } from "@/api/game"
+  import { getGameList, setGameStstus, setGameHot, setGameNewly, updateGameSort } from "@/api/game"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { useEnv } from "src/hook/useEnv"
   import { usePermission } from "@/hook/usePermission"
+  import { VueDraggableNext } from "vue-draggable-next"
 
   const { permission } = usePermission()
   const $q = useQuasar()
@@ -132,6 +133,8 @@
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
+    // { name: "id", label: t("table_header.sequence"), field: "id", sortable: false, align: "left" },
+
     {
       name: "product",
       label: t("table_header.product"),
@@ -213,6 +216,12 @@
       ids,
       hot: value === 1 ? true : false
     }
+
+    // Also toggle off 'newly' if 'hot' is being set to true
+    if (value === 1) {
+      await updateGameNewStatus(0, ids, false) // Set 'newly' to false
+    }
+
     $q.loading.show()
     try {
       const { code, msg } = await setGameHot(payload)
@@ -239,15 +248,20 @@
     $q.loading.hide()
   }
 
-  const updateGameNewStatus = async (value: number, ids: number[]) => {
+  const updateGameNewStatus = async (value: number, ids: number[], toggleHot = true) => {
     const payload: Request.SetGameNew = {
       ids,
-      new: value === 1 ? true : false
+      newly: value === 1 ? true : false
     }
+
+    // Also toggle off 'hot' if 'newly' is being set to true and toggleHot is true
+    if (value === 1 && toggleHot) {
+      await updateGameHotStatus(0, ids) // Set 'hot' to false
+    }
+
     $q.loading.show()
     try {
-      const { code, msg } = await setGameNew(payload)
-      console.log("update new game", payload)
+      const { code, msg } = await setGameNewly(payload)
       if (code === 0) {
         $q.notify({
           color: "green",

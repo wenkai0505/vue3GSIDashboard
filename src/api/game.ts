@@ -24,10 +24,16 @@ export const setGameStstus = async (params: Request.SetGameStatus) => {
   return put("/game/status", params)
 }
 
-export const setGameNew = async (params: Request.SetGameNew) => {
-  return put("/game/new", params)
-}
-
 export const setGameHot = async (params: Request.SetGameHot) => {
   return put("/game/hot", params)
+}
+
+export const setGameNewly = async (params: Request.SetGameNew) => {
+  return put("/game/newly", params)
+}
+
+export const updateGameSort = async (params: { ids: number[]; sorts: number[] }) => {
+  return put("/game/sort", params, {
+    name: "updateGameSort"
+  })
 }
