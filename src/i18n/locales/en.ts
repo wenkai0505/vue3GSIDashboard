@@ -940,7 +940,9 @@ export default {
     "level_quota": "Quota",
     "comparison_results": "Comparison results",
     "membership_level": "Membership level",
-    "member_level_id": "Member Level ID"
+    "member_level_id": "Member Level ID",
+    "hot": "Hot",
+    "new": "New"
   },
   "message": {
     "success": "Success",

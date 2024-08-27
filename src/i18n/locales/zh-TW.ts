@@ -940,7 +940,9 @@ export default {
     "level_quota": "額度",
     "comparison_results": "比對結果",
     "membership_level": "會員層級",
-    "member_level_id": "派發等級"
+    "member_level_id": "派發等級",
+    "hot": "熱門",
+    "new": "新"
   },
   "message": {
     "success": "成功",

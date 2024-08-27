@@ -933,7 +933,9 @@ export default {
     "level_quota": "クォータ",
     "comparison_results": "比較結果",
     "membership_level": "会員レベル",
-    "member_level_id": "メンバーレベルID"
+    "member_level_id": "メンバーレベルID",
+    "hot": "人気",
+    "new": "新しい"
   },
   "message": {
     "success": "成功",
