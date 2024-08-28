@@ -41,8 +41,8 @@
                 {{ props.row.ref_account === null || props.row.ref_account === "" ? "-" : props.row.ref_account }}
               </q-td>
 
-              <q-td key="member_level_id" :props="props">
-                {{ props.row.member_level_id }}
+              <q-td key="level" :props="props">
+                {{ props.row.level }}
               </q-td>
 
               <!-- 會員層級 -->
@@ -352,9 +352,9 @@
         align: "center"
       },
       {
-        name: "member_level_id",
-        label: t("table_header.member_level_id"),
-        field: "member_level_id",
+        name: "level",
+        label: t("table_header.distribution_level"),
+        field: "level",
         sortable: false,
         align: "center"
       },
@@ -619,7 +619,7 @@
     dialogData.singleEdit.id = row.id
     dialogData.singleEdit.account = row.member_account
     dialogData.singleEdit.originLevel = row.member_level
-    dialogData.singleEdit.level = row.member_level_id
+    dialogData.singleEdit.level = row.level
     dialogData.singleEdit.reason = ""
     console.log(dialogData)
     openSingleEditDialog()
