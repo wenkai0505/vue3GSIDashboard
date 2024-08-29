@@ -609,7 +609,7 @@ export default {
     "all_member": "All Member",
     "single_member": "Single Member",
     "username": "Account",
-    "post_change_level": "Membership Level after change"
+    "post_change_level": "Membership Level After Change"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -926,10 +926,10 @@ export default {
     "subordinate_members": "Subordinate Members",
     "gift_type_name": "Gift Name",
     "collection_time": "Collection ime",
-    "level_after_change": "Distribution Level after change",
+    "level_after_change": "Distribution Level After Change",
     "post_change_level": "Membership Level After Change",
-    "level_before_change": "Distribution Level after change",
-    "Hierarchy_before_change": "Membership Level After Change",
+    "level_before_change": "Distribution Level Before Change",
+    "Hierarchy_before_change": "Membership Level Before Change",
     "quota_type": "Type",
     "active_people": "Active Users",
     "read_status": "Read Status",
