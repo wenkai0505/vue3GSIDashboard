@@ -303,6 +303,7 @@ export type MemberLevelModifyItem = {
   member_account: string
   recommender: string
   member_level: MEMBER_LEVEL.Enums
+  member_level_id: number
   birthday: string
   member_tag: number
   member_status: number
