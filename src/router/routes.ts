@@ -937,6 +937,55 @@ export const routes: RouteRecordRaw[] = [
             ]
           },
           {
+            path: "/WebsiteSettings/Cms",
+            name: "Cms",
+            component: () => import("pages/WebsiteSettings/Cms/Index.vue"),
+            redirect: "/WebsiteSettings/Cms/Home",
+            meta: {
+              breadcrumb: [{ name: "Cms", i18nKey: "menu.cms", link: "/WebsiteSettings/Cms/Home" }],
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_BANNER_SETTINGS] //TODO: 功能完成後須修改回正確的 Permission ID
+            },
+            children: [
+              {
+                path: "Home",
+                name: "CmsHome",
+                component: () => import("pages/WebsiteSettings/Cms/Home.vue"),
+                meta: {}
+              },
+              {
+                path: "NavigationBar",
+                name: "CmsNavigationBar",
+                component: () => import("pages/WebsiteSettings/Cms/NavigationBar.vue"),
+                meta: {}
+              },
+              {
+                path: "Menu",
+                name: "CmsMenu",
+                component: () => import("pages/WebsiteSettings/Cms/Menu.vue"),
+                meta: {}
+              },
+              {
+                path: "H5FooterMenu",
+                name: "CmsH5FooterMenu",
+                component: () => import("pages/WebsiteSettings/Cms/H5FooterMenu.vue"),
+                meta: {}
+              },
+              {
+                path: "WebIntroduction",
+                name: "CmsWebIntroduction",
+                component: () => import("pages/WebsiteSettings/Cms/WebIntroduction.vue"),
+                meta: {}
+              },
+              {
+                path: "FooterSetting",
+                name: "CmsFooterSetting",
+                component: () => import("pages/WebsiteSettings/Cms/FooterSetting.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
             path: "/WebsiteSettings/ProductEntranceMap/:gameType?",
             name: "ProductEntranceMap",
             component: () => import("pages/WebsiteSettings/ProductEntranceMap/Index.vue"),
