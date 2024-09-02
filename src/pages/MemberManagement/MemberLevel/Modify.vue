@@ -616,10 +616,11 @@
   )
 
   const onSingleEdit = (row: MemberLevelModifyItem) => {
+    console.log(row.member_level)
     dialogData.singleEdit.id = row.id
     dialogData.singleEdit.account = row.member_account
     dialogData.singleEdit.originLevel = row.member_level
-    dialogData.singleEdit.level = row.level
+    dialogData.singleEdit.level = row.member_level_id
     dialogData.singleEdit.reason = ""
     console.log(dialogData)
     openSingleEditDialog()
