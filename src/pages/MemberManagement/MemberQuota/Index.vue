@@ -348,7 +348,7 @@
             <template #body="props">
               <q-tr>
                 <!-- 會員層級 -->
-                <q-td key="member_level" :props="props"> VIP {{ props.row.member_level }} </q-td>
+                <q-td key="member_level" :props="props"> {{ getLevel(props.row.member_level) }} </q-td>
                 <!-- 啟/停用 -->
                 <q-td key="enable" :props="props">
                   <span v-if="props.row.enable == 1">{{ $t("common.enable") }}</span>
@@ -762,12 +762,12 @@
       submitFunction: handleEdit
     }
   })
-
   const route = useRoute()
   const { permission } = usePermission()
 
-  onMounted(() => {
+  onMounted(async () => {
     queryConfigs.useExport = permission.value.export
+    await store.getMemberLevel()
     //await store.getCurrencyList()
     //取得異動原因
     getReason()
@@ -1236,6 +1236,14 @@
         timeout: 1000
       })
     }
+  }
+  function getLevel(memberLevel: number) {
+    for (const item of store.memberLevel) {
+      if (item.value === memberLevel) {
+        return item.label
+      }
+    }
+    return ""
   }
 </script>
 <style lang="scss" scoped>
