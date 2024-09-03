@@ -336,7 +336,7 @@
           />
         </div>
 
-        <div class="col-12" v-if="dialogMemberData[0].id !== 0">
+        <div class="col-12" v-if="dialogMemberData[0].id !== 0 && quotaModes === 'single'">
           <q-table
             square
             hide-pagination
@@ -421,13 +421,14 @@
             @update:model-value="getPromotionInfo()"
           />
         </div>
-
+        <!--
         <div class="col-12" v-if="dialogData.add.type === 'Withdraw'">
           <div class="q-mt-md q-ml-xs">{{ $t("common.amount_of_payment") }} : {{ turnover }}</div>
         </div>
         <div class="col-12" v-if="dialogData.add.type === 'Withdraw'">
           <div class="q-mt-md q-ml-xs">{{ $t("common.withdrawal_audit") }} : {{ audit_turnover }}</div>
         </div>
+        -->
 
         <!-- 備註 -->
         <div class="col-12">
