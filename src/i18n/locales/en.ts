@@ -286,7 +286,13 @@ export default {
     "crypto_wallet": "Crypto wallet",
     "amount_of_payment": "Amount of payment and coding",
     "withdrawal_audit": "Withdrawal audit",
-    "membership_level": "Membership level"
+    "membership_level": "Membership level",
+    "link": "Link",
+    "redirect_method": "Redirect Method",
+    "new_tab": "New Tab",
+    "redirect": "Redirect",
+    "enter_link": "Enter Link",
+    "please_select_redirect_method": "Please select redirect method"
   },
   "pagination": {
     "page": "Page",
@@ -603,7 +609,7 @@ export default {
     "all_member": "All Member",
     "single_member": "Single Member",
     "username": "Account",
-    "post_change_level": "Membership Level after change"
+    "post_change_level": "Membership Level After Change"
   },
   "table_header": {
     "member_account": "Member Account",
@@ -920,10 +926,10 @@ export default {
     "subordinate_members": "Subordinate Members",
     "gift_type_name": "Gift Name",
     "collection_time": "Collection ime",
-    "level_after_change": "Distribution Level after change",
+    "level_after_change": "Distribution Level After Change",
     "post_change_level": "Membership Level After Change",
-    "level_before_change": "Distribution Level after change",
-    "Hierarchy_before_change": "Membership Level After Change",
+    "level_before_change": "Distribution Level Before Change",
+    "Hierarchy_before_change": "Membership Level Before Change",
     "quota_type": "Type",
     "active_people": "Active Users",
     "read_status": "Read Status",
@@ -934,7 +940,9 @@ export default {
     "level_quota": "Quota",
     "comparison_results": "Comparison results",
     "membership_level": "Membership level",
-    "member_level_id": "Member Level ID"
+    "member_level_id": "Member Level ID",
+    "hot": "Hot",
+    "new": "New"
   },
   "message": {
     "success": "Success",
@@ -1123,7 +1131,8 @@ export default {
     "query_time_cannot_two_months": "The query time cannot exceed two months",
     "please_select_permission_level": "Please select permission level",
     "Please_enter_the_quota_amount ": "Please enter the amount and the amount must be greater than 0",
-    "modify_reason_is_required": "Operation reason is required"
+    "modify_reason_is_required": "Operation reason is required",
+    "insufficient_balance": "Account number, insufficient balance cannot be deducted"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",

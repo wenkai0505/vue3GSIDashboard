@@ -133,7 +133,7 @@
         </div>
       </q-toolbar>
 
-      <div class="absolute q-px-lg" style="bottom: 0; width: 100%">
+      <div class="absolute q-px-lg" style="bottom: 0; width: 100%" v-if="isLoading">
         <q-tabs
           v-model="tabModel"
           class="text-purple sub-menu"
@@ -218,7 +218,7 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermissionStore } from "src/stores/permissionStore"
-  import { REPORT_TIMEZONE_TYPE } from "src/utils/constants"
+  import { REPORT_TIMEZONE_TYPE, PERMISSION } from "src/utils/constants"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
   import { authWhiteIp } from "@/api/systemSettings"
 
@@ -278,14 +278,14 @@
       }
       const isLoading = ref(false)
       onMounted(async () => {
-        Promise.all([permissionStore.fetchPermissionList()])
+        await Promise.all([permissionStore.fetchPermissionList(), siteStore.getSettings()])
           .catch((error) => {
             console.log(error)
           })
           .finally(() => {
             isLoading.value = true
           })
-        await siteStore.getSettings()
+
         const storedLangCode = localStorage.getItem("lang") || "en"
         const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode)
 
@@ -363,7 +363,6 @@
           meta = route.meta as RouteMeta
         }
 
-        console.log(meta)
         return meta.breadcrumb
           ? meta.breadcrumb.map((item) => ({
               name: item.i18nKey ? t(item.i18nKey) : item.name,
@@ -420,6 +419,10 @@
 
               menushow = foundViewPermission
 
+              //現金版隱藏會員層級
+              if (!siteStore.isCredit && permissionNames[0] === PERMISSION.Enums.A_F_MEMBER_LEVEL) {
+                menushow = false
+              }
               //暫時等候端好
               //menushow = true
             }

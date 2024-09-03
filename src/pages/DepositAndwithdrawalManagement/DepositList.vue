@@ -3,10 +3,10 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start q-gutter-xs" v-if="permission.edit">
-          <!-- <q-btn outline color="main-color" @click="onExport">
+          <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="file_upload" />
-          </q-btn> -->
+          </q-btn>
           <!--<q-btn color="primary" @click="onTagSetting">{{ $t("btn.tag_settings") }}</q-btn>-->
         </div>
         <q-table
@@ -323,7 +323,7 @@
 <script lang="ts" setup>
   import { ref, reactive, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps, useQuasar } from "quasar"
+  import { QTableProps, useQuasar, Notify } from "quasar"
 
   import { FUND_METHOD_TYPE, SAVE_STATUS_TYPE, FIRST_DEPOSIT_TYPE, CURRENCY_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
@@ -338,7 +338,8 @@
     depositConfirm,
     depositReject,
     getCheckTag,
-    updateCheckTag
+    updateCheckTag,
+    exportDepositList
   } from "@/api/depositAndwithdrawal"
   import type { GetDepositAndWithdrawalList } from "@/api/request.type"
   import type { DepositAndWithdrawalItem } from "@/api/response.type"
@@ -874,7 +875,22 @@
     }
   }
 
-  function onExport() {
-    console.log("onExport")
+  // function onExport() {
+  //   console.log("onExport")
+  // }
+
+  const onExport = async () => {
+    const params: GetDepositAndWithdrawalList = catchQueryForm
+
+    const response: any = await exportDepositList(params)
+    if (!response?.status) {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 1000
+      })
+    }
   }
 </script>

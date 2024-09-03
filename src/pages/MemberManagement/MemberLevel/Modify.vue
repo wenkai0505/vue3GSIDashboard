@@ -41,15 +41,18 @@
                 {{ props.row.ref_account === null || props.row.ref_account === "" ? "-" : props.row.ref_account }}
               </q-td>
 
+              <q-td key="level" :props="props">
+                {{ props.row.level }}
+              </q-td>
+
               <!-- 會員層級 -->
               <q-td key="member_level" :props="props">
-                <!-- {{ $t(MEMBER_LEVEL.I18nKeys[props.row.member_level as MEMBER_LEVEL.Enums] || "common.unknow") }} -->
-                {{ props.row.member_level }}
+                {{ getDynamicLangValue(props.row.member_level) }}
               </q-td>
 
               <!-- 生日 -->
               <q-td key="birthday" :props="props">
-                {{ props.row.date_of_birth ? props.row.date_of_birth : "-" }}
+                {{ props.row.date_of_birth ? format(new Date(props.row.date_of_birth), "yyyy-MM-dd") : "-" }}
               </q-td>
 
               <!-- 會員標籤 -->
@@ -113,7 +116,7 @@
 
         </div>-->
         <div class="col-12 col-sm-6">
-          {{ dialogData.singleEdit.originLevel }}
+          {{ getDynamicLangValue(dialogData.singleEdit.originLevel) }}
         </div>
       </div>
 
@@ -127,7 +130,7 @@
 
       <!-- 異動層級 -->
       <div class="row q-col-gutter-md items-baseline">
-        <div class="col-12 col-sm-6">* {{ $t("table_header.modify_level") }}</div>
+        <div class="col-12 col-sm-6">* {{ $t("common.modify_selected_member") }}</div>
         <div class="col-12 col-sm-6">
           <q-select
             v-model="dialogData.singleEdit.level"
@@ -272,13 +275,15 @@
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
-  import { STATUS, MEMBER_LEVEL } from "@/utils/constants"
+  import { STATUS, MEMBER_LEVEL, LANGUAGE_TYPE } from "@/utils/constants"
 
   import { getMemberLevelModify, updateMemberLevelModify } from "@/api/member"
   import type { GetMemberLevelModify } from "@/api/request.type"
   import type { MemberLevelModifyItem } from "@/api/response.type"
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermission } from "@/hook/usePermission"
+  import { useLanguageStore } from "@/stores/languageStore"
+  import { format } from "date-fns"
 
   enum BATCH_EDIT_TYPE {
     /** 已選會員異動 */
@@ -293,6 +298,8 @@
 
   const queryStore = useQueryStore()
   const { permission } = usePermission()
+
+  const languageStore = useLanguageStore()
 
   onMounted(async () => {
     await queryStore.getMemberLevel()
@@ -316,6 +323,9 @@
   async function onSubmit(queryForm: GetMemberLevelModify) {
     catchQueryForm = queryForm
     await search(queryForm)
+
+    // Log the tableData after fetching
+    console.log("Table Data:", tableData.value)
   }
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
@@ -338,6 +348,13 @@
         name: "recommender",
         label: t("table_header.recommender"),
         field: "recommender",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "level",
+        label: t("table_header.distribution_level"),
+        field: "level",
         sortable: false,
         align: "center"
       },
@@ -486,6 +503,16 @@
   }
 
   async function handleBatchEdit() {
+    if (!dialogData.batchEdit.reason.trim()) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.modify_reason_is_required"),
+        position: "top",
+        timeout: 300
+      })
+      return
+    }
+
     const ids = selection.list.map((item) => item.id)
 
     openBatchEditLoading()
@@ -589,16 +616,27 @@
   )
 
   const onSingleEdit = (row: MemberLevelModifyItem) => {
+    console.log(row.member_level)
     dialogData.singleEdit.id = row.id
     dialogData.singleEdit.account = row.member_account
     dialogData.singleEdit.originLevel = row.member_level
-    dialogData.singleEdit.level = row.member_level
+    dialogData.singleEdit.level = row.member_level_id
     dialogData.singleEdit.reason = ""
-
+    console.log(dialogData)
     openSingleEditDialog()
   }
 
   async function handleSingleEdit() {
+    if (!dialogData.singleEdit.reason.trim()) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.modify_reason_is_required"),
+        position: "top",
+        timeout: 300
+      })
+      return
+    }
+
     openSingleEditLoading()
 
     const sendData = {
@@ -627,6 +665,26 @@
     }
 
     closeSingleEditLoading()
+  }
+
+  function getDynamicLangValue(data: Response.MemberLevelLangTitle): string {
+    if (!data || typeof data !== "object") {
+      console.error("Invalid data format:", data) // Log error
+      return ""
+    }
+
+    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
+    if (nowLang in data) {
+      return data[nowLang]
+    } else {
+      // Log to check the available keys
+      console.log("Available keys in data:", Object.keys(data))
+      // If the specific language key is not found, return the first value
+      for (const key in data) {
+        return data[key as LANGUAGE_TYPE.Enums]
+      }
+    }
+    return "N/A" // Default value if no valid key found
   }
 </script>
 

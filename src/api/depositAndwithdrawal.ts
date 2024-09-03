@@ -38,6 +38,41 @@ export const getDepositList = (params: Request.GetDepositAndWithdrawalList) => {
   })
 }
 
+export const exportDepositList = async (params: Request.GetDepositAndWithdrawalList) => {
+  const { genTimeFormat } = useCommon()
+
+  const payload = {
+    trans_code: params.depositNumber,
+    member_account: params.memberAccount,
+    payment_type: params.paymentType,
+    payment_gateway_id: params.payer,
+    level_id: params.tierWhenDepositing,
+    currency_id: params.currency,
+    is_first: params.firstDeposit,
+    status: params.saveStatus,
+    operator: params.operator,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    date_type: 0,
+    offset: params.offset,
+    size: params.size
+  }
+
+  if (params.firstDeposit !== undefined && params.firstDeposit !== null) {
+    payload.is_first = (params.firstDeposit as any) === 1
+  }
+
+  if (params.dateType !== undefined && params.dateType !== null) {
+    payload.date_type = params.dateType === 0 ? 1 : 2
+  }
+
+  const response = await get<any>("/deposit_entry/list/export", payload, {
+    name: "exportDepositList",
+    responseType: "blob"
+  })
+  return response
+}
+
 export const getDepositDetail = (params: Request.GetDepositAndWithdrawalDetail) =>
   get<Response.GetDepositAndWithdrawalList>(
     `/deposit_entry/${params.id}`,
@@ -86,6 +121,36 @@ export const getWithdrawsList = (params: Request.GetDepositAndWithdrawalList) =>
   return get<Response.GetDepositAndWithdrawalList>("/withdraw_entry/list", payload, {
     name: "getWithdrawsList"
   })
+}
+
+export const exportWithdrawalList = async (params: Request.GetDepositAndWithdrawalList) => {
+  const { genTimeFormat } = useCommon()
+
+  const payload = {
+    trans_code: params.withdrawalNumber,
+    member_account: params.memberAccount,
+    payment_type: params.paymentType,
+    payment_gateway_id: params.payer,
+    level_id: params.tierWhenDepositing,
+    currency_id: params.currency,
+    is_first: params.firstDeposit,
+    status: params.saveStatus,
+    operator: params.operator,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    date_type: params.dateType ? params.dateType : 1,
+    offset: params.offset,
+    size: params.size
+  }
+  if (params.firstDeposit !== undefined && params.firstDeposit !== null) {
+    payload.is_first = (params.firstDeposit as any) === 1
+  }
+
+  const response = await get<any>("/withdraw_entry/list/export", payload, {
+    name: "exportWithdrawalList",
+    responseType: "blob"
+  })
+  return response
 }
 
 export const depositConfirm = (params: Request.GetDepositAndWithdrawalDetail) =>

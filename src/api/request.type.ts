@@ -86,6 +86,7 @@ export type AddMemberLevel = {
       birthday_bonus?: string | number
     }
   }
+  mode: string
 }
 
 export type updateMemberLevel = AddMemberLevel & {
@@ -526,6 +527,16 @@ export type GetGameList = BaseRequest & {
 export type SetGameStatus = {
   ids: number[]
   status: boolean
+}
+
+export type SetGameHot = {
+  ids: number[]
+  hot: boolean
+}
+
+export type SetGameNew = {
+  ids: number[]
+  newly: boolean
 }
 
 export type GetProductGameSetting = BaseRequest & {
@@ -1259,6 +1270,8 @@ export type TypeNewBannerForm = {
   position: number
   game_type?: string
   product_code?: string
+  link: string
+  opening_method: number
 }
 
 export type AgentCommissionRewardItem = {

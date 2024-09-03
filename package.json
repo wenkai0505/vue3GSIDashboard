@@ -30,6 +30,7 @@
     "decimal.js": "^10.4.3",
     "echarts": "^5.4.3",
     "googleapis": "^129.0.0",
+    "papaparse": "^5.4.1",
     "pinia": "^2.0.11",
     "pinia-plugin-persistedstate": "^3.2.1",
     "quasar": "^2.6.0",

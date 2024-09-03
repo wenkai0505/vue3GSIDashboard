@@ -286,7 +286,13 @@ export default {
     "crypto_wallet": "虛擬錢包",
     "amount_of_payment": "出款打碼量",
     "withdrawal_audit": "出款稽核",
-    "membership_level": "會員層級"
+    "membership_level": "會員層級",
+    "link": "連結",
+    "redirect_method": "開啟方式",
+    "new_tab": "另開分頁",
+    "redirect": "本頁導轉",
+    "enter_link": "輸入連結",
+    "please_select_redirect_method": "請選擇開啟方式"
   },
   "pagination": {
     "page": "頁",
@@ -934,7 +940,9 @@ export default {
     "level_quota": "額度",
     "comparison_results": "比對結果",
     "membership_level": "會員層級",
-    "member_level_id": "派發等級"
+    "member_level_id": "派發等級",
+    "hot": "熱門",
+    "new": "新"
   },
   "message": {
     "success": "成功",
@@ -1123,7 +1131,8 @@ export default {
     "query_time_cannot_two_months": "查詢時間不可超過兩個月",
     "please_select_permission_level": "請選擇權限等級",
     "Please_enter_the_quota_amount ": "請輸入額度和額度需大於0",
-    "modify_reason_is_required": "請填寫操作原因"
+    "modify_reason_is_required": "請填寫操作原因",
+    "insufficient_balance": "帳號，餘額不足無法扣款"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
