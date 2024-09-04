@@ -940,7 +940,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/WebsiteSettings/Cms",
             name: "Cms",
             component: () => import("pages/WebsiteSettings/Cms/Index.vue"),
-            redirect: "/WebsiteSettings/Cms/Home",
+            redirect: "/WebsiteSettings/Cms/Home/List",
             meta: {
               breadcrumb: [{ name: "Cms", i18nKey: "menu.cms", link: "/WebsiteSettings/Cms/Home" }],
               menuShow: ["agent", "anibetAgent", "amusevip"],
@@ -950,32 +950,137 @@ export const routes: RouteRecordRaw[] = [
               {
                 path: "Home",
                 name: "CmsHome",
-                component: () => import("pages/WebsiteSettings/Cms/Home.vue"),
-                meta: {}
+                component: () => import("pages/WebsiteSettings/Cms/Home/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/Home/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/Home/List.vue"),
+                    name: "CmsHomeList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/Home/AddEdit.vue"),
+                    name: "CmsHomeAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/Home/AddEdit.vue"),
+                    name: "CmsHomeEdit",
+                    meta: {}
+                  }
+                ]
               },
               {
                 path: "NavigationBar",
                 name: "CmsNavigationBar",
-                component: () => import("pages/WebsiteSettings/Cms/NavigationBar.vue"),
-                meta: {}
+                component: () => import("pages/WebsiteSettings/Cms/NavigationBar/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/NavigationBar/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/NavigationBar/List.vue"),
+                    name: "CmsNavigationBarList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/NavigationBar/AddEdit.vue"),
+                    name: "CmsNavigationBarAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/NavigationBar/AddEdit.vue"),
+                    name: "CmsNavigationBarEdit",
+                    meta: {}
+                  }
+                ]
               },
               {
                 path: "Menu",
                 name: "CmsMenu",
-                component: () => import("pages/WebsiteSettings/Cms/Menu.vue"),
-                meta: {}
+                component: () => import("pages/WebsiteSettings/Cms/Menu/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/Menu/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/Menu/List.vue"),
+                    name: "CmsMenuList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/Menu/AddEdit.vue"),
+                    name: "CmsMenuAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/Menu/AddEdit.vue"),
+                    name: "CmsMenuEdit",
+                    meta: {}
+                  }
+                ]
               },
               {
                 path: "H5FooterMenu",
                 name: "CmsH5FooterMenu",
-                component: () => import("pages/WebsiteSettings/Cms/H5FooterMenu.vue"),
-                meta: {}
+                component: () => import("pages/WebsiteSettings/Cms/H5FooterMenu/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/H5FooterMenu/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/H5FooterMenu/List.vue"),
+                    name: "CmsH5FooterMenuList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/H5FooterMenu/AddEdit.vue"),
+                    name: "CmsH5FooterMenuAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/H5FooterMenu/AddEdit.vue"),
+                    name: "CmsH5FooterMenuEdit",
+                    meta: {}
+                  }
+                ]
               },
               {
                 path: "WebIntroduction",
                 name: "CmsWebIntroduction",
-                component: () => import("pages/WebsiteSettings/Cms/WebIntroduction.vue"),
-                meta: {}
+                component: () => import("pages/WebsiteSettings/Cms/WebIntroduction/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/WebIntroduction/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/WebIntroduction/List.vue"),
+                    name: "CmsWebIntroductionList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/WebIntroduction/AddEdit.vue"),
+                    name: "CmsWebIntroductionAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/WebIntroduction/AddEdit.vue"),
+                    name: "CmsWebIntroductionEdit",
+                    meta: {}
+                  }
+                ]
               },
               {
                 path: "FooterSetting",

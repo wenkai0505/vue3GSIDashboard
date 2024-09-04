@@ -1,8 +1,7 @@
 <template>
   <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
     <template #after>
-      Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu Menu
-      Menu Menu
+      <router-view></router-view>
     </template>
   </q-splitter>
 </template>
@@ -14,5 +13,5 @@
 </script>
 
 <style lang="scss" scoped>
-  @import "../../../css/_variable.sass";
+  @import "../../../../css/_variable.sass";
 </style>

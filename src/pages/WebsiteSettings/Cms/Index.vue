@@ -13,12 +13,13 @@
         >
           <q-route-tab
             v-for="(tab, key) in tabs.list"
-            :key="key"
-            :to="{ name: tab.routerName }"
-            :label="$t(tab.i18nKey || 'common.unknow')"
+            :key="tab.routerName"
             :name="tab.routerName"
+            :label="$t(tab.i18nKey || 'common.unknow')"
             content-class="q-py-xs tabLabel"
             class="tabItem q-mx-xs"
+            :class="{ active: isActive(tab.routerName) }"
+            :to="{ name: tab.routerName }"
             :ripple="false"
           />
         </q-tabs>
@@ -32,48 +33,36 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, onMounted, reactive, computed } from "vue"
-  import { useRoute, useRouter } from "vue-router"
-  import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
-  import { useEnvInfoStore } from "src/stores/envStore"
-  import { useUserInfo } from "src/hook/useUserInfo"
-
-  const { isAMUSEVIP } = useUserInfo()
-
-  const { isAgentMode } = useEnv()
+  import { ref, reactive, watch } from "vue"
+  import { useRoute } from "vue-router"
+  import { useCommon } from "src/hook/useCommon"
+  import { CMS_TYPE } from "src/utils/constants"
 
   const splitterModel = ref(100)
   const route = useRoute()
-  const router = useRouter()
-  const { envData } = useEnv()
-  const { envInfo } = useEnvInfoStore()
+  const { numberEnumToArray } = useCommon()
+
   const tabs = reactive({
-    list: [
-      {
-        routerName: "CmsHome",
-        i18nKey: "menu.home"
-      },
-      {
-        routerName: "CmsNavigationBar",
-        i18nKey: "menu.navigationBar"
-      },
-      {
-        routerName: "CmsMenu",
-        i18nKey: "menu.menu"
-      },
-      {
-        routerName: "CmsH5FooterMenu",
-        i18nKey: "menu.h5BottomMenu"
-      },
-      {
-        routerName: "CmsWebIntroduction",
-        i18nKey: "menu.webIntroduction"
-      },
-      {
-        routerName: "CmsFooterSetting",
-        i18nKey: "menu.footerSetting"
+    list: numberEnumToArray(CMS_TYPE.Enums).map((e) => {
+      return {
+        routerName: CMS_TYPE.RouterName[e as CMS_TYPE.Enums],
+        i18nKey: CMS_TYPE.I18nKeys[e as CMS_TYPE.Enums]
       }
-    ],
+    }),
     selector: ""
   })
+
+  const isActive = (tabRouterName: string) => {
+    const routeName = route.name as string
+    return routeName.includes(tabRouterName)
+  }
 </script>
+
+<style lang="scss" scoped>
+  @import "../../../css/_variable.sass";
+  .active {
+    color: white;
+    opacity: 1;
+    background-color: $mainColor;
+  }
+</style>
