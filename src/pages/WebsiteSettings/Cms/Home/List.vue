@@ -1,16 +1,132 @@
 <template>
-  Home list
-  <br />
-  <q-btn :to="{ name: 'CmsHomeAdd' }">go add</q-btn>
-  <br />
-  <q-btn :to="{ name: 'CmsHomeEdit', params: { id: 1 } }">go edit</q-btn>
+  <div class="q-pa-md">
+    <div class="row q-mb-md justify-start">
+      <q-btn outline color="main-color" :to="{ name: 'CmsHomeAdd' }">
+        {{ $t("btn.add") }}
+        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+      </q-btn>
+    </div>
+    <q-table
+      square
+      hide-pagination
+      :rows-per-page-options="[0]"
+      :rows="cmsList"
+      :columns="tableColumn"
+      row-key="id"
+      table-header-class="bg-success"
+    >
+      <template #body="props">
+        <q-tr>
+          <!-- TODO:排序 -->
+          <q-td key="sort" :props="props" width="100px">
+            <q-input v-model="props.row.sort" dense outlined class="sort-input"></q-input>
+          </q-td>
+          <!-- 標題 -->
+          <q-td key="title" :props="props">
+            {{ props.row.title }}
+          </q-td>
+          <!-- TODO: icon 確認api 資料 -->
+          <q-td key="icon" :props="props">
+            <img v-if="props.row.icon_path" :src="props.row.icon_path" alt="" class="icon-img" />
+            <img v-else :src="cmsIconDefault()" alt="" class="icon-img" />
+          </q-td>
+          <q-td key="enabled" :props="props">
+            <q-toggle
+              v-model="props.row.enabled"
+              color="green"
+              :false-value="false"
+              :true-value="true"
+              keep-color
+              @click="updateStatus(props.row)"
+            />
+          </q-td>
+          <!-- 功能 -->
+          <q-td key="actions" :props="props">
+            <q-btn flat fab-mini color="blue" :to="{ name: 'CmsHomeEdit', params: { id: props.row.id } }">
+              {{ $t("btn.edit") }}
+            </q-btn>
+          </q-td>
+        </q-tr>
+      </template>
+
+      <!-- 查無資料 -->
+      <template #no-data>
+        <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+      </template>
+    </q-table>
+  </div>
+
+  <div>{{ cmsList }}</div>
 </template>
 
 <script lang="ts" setup>
-  import { ref, onMounted, reactive } from "vue"
-  import { useRoute, useRouter } from "vue-router"
+  import { computed, onMounted } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { QTableProps } from "quasar"
+  import { useCms } from "src/composables/useCms"
+  import { useImage } from "src/hook/useImage"
+  import { CMS_TYPE } from "src/utils/constants"
+  import type * as Request from "src/api/request.type"
+  import type * as Response from "src/api/response.type"
+
+  const { t } = useI18n()
+  const { cmsList, handleGetCmsList, handleCmsItemSort, handleCmsItemStatus } = useCms()
+  const { cmsIconDefault } = useImage()
+
+  const tableColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "sort",
+      label: t("table_header.order"),
+      field: "sort",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "title",
+      label: t("table_header.title"),
+      field: "title",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "icon",
+      label: "icon",
+      field: "icon",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "enabled",
+      label: t("table_header.enable_or_disable"),
+      field: "enabled",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actions",
+      label: t("table_header.function"),
+      field: "actions",
+      sortable: false,
+      align: "center"
+    }
+  ])
+
+  function updateStatus(row: Response.CmsItem) {
+    console.log("row", row)
+    const params: Request.UpdateCmsItemStatus = {
+      id: row.id,
+      enabled: row.enabled,
+      type: CMS_TYPE.Enums.HOME
+    }
+    handleCmsItemStatus(params)
+  }
+
+  onMounted(() => {
+    handleGetCmsList(CMS_TYPE.Enums.HOME)
+  })
 </script>
 
 <style lang="scss" scoped>
   @import "../../../../css/_variable.sass";
+  @import "../../../../css/cms.scss";
 </style>

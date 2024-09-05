@@ -1,0 +1,13 @@
+.icon-img {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.sort-input {
+  width: 2.5rem;
+  margin: 0 auto;
+
+  :deep(.q-field__native) {
+    text-align: center;
+  }
+}

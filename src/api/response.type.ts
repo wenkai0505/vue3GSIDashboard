@@ -22,7 +22,12 @@ import {
   SETTLEMENT_CYCLE,
   RECEIVE_STATUS,
   REGISTER_METHOD,
-  AGENT_TYPE
+  AGENT_TYPE,
+  CMS_ARRANGEMENT,
+  CMS_ENTRANCE_SORT,
+  CMS_DISPLAY_LOGIN,
+  CMS_DISPLAY_DEVICE,
+  CMS_OPENING_METHOD
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -2002,4 +2007,58 @@ export type WithdrawSettingItem = {
   wallet_address: string
   currency_brand: string
   chain: string
+}
+
+export type CmsItem = {
+  id: number
+  sort: number
+  updated_time: number
+  title: string
+  enabled: boolean
+  icon_path: string
+}
+
+export type CmsList = CmsItem[]
+
+export type CmsLangTitle = Partial<Record<LANGUAGE_TYPE.Enums, string>>
+
+export type CmsSettingItem = {
+  lang: CmsLangTitle
+  icon: string
+  icon_base64: string
+  arrangement: CMS_ARRANGEMENT.Enums
+  entrance_sort: CMS_ENTRANCE_SORT.Enums
+  display_login: CMS_DISPLAY_LOGIN.Enums
+  display_device: CMS_DISPLAY_DEVICE.Enums
+  opening_method: CMS_OPENING_METHOD.Enums
+  updated_time: number
+}
+
+export type CmsEntranceItem = {
+  lang: CmsLangTitle
+  img: string
+  img_base64: string
+  link: string
+  opening_method: number
+  updated_time: number
+  game: {
+    product_code: number
+    game_type: GAME_TYPE.Enums
+    product_name: string
+    game_code: string
+    game_name: string
+  }
+}
+
+export type CmsPageItem = {
+  lang: LANGUAGE_TYPE.Enums
+  title: string
+  content: string
+  logo_sort: number[]
+}
+
+export type CmsDetail = {
+  Setting: CmsSettingItem
+  Entrance: CmsEntranceItem[]
+  Page: CmsPageItem[]
 }

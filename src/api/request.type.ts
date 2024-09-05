@@ -11,7 +11,8 @@ import {
   DISTRIBUTION_STATUS,
   SETTLEMENT_CYCLE,
   GIFT_TYPE,
-  RECEIVE_STATUS
+  RECEIVE_STATUS,
+  CMS_TYPE
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -1304,4 +1305,21 @@ export type GetGiftDetailList = BaseRequest & {
   end_date?: string
   start?: number
   end?: number
+}
+
+export type GetCmsList = {
+  type: CMS_TYPE.Enums
+}
+
+export type UpdateCmsItemSort = {
+  id: number
+  type: CMS_TYPE.Enums
+  title: string
+  sort: number
+}
+
+export type UpdateCmsItemStatus = {
+  id: number
+  enabled: boolean
+  type: CMS_TYPE.Enums
 }

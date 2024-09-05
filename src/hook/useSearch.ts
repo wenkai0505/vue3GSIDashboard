@@ -17,6 +17,7 @@ export function useSearch(searchFunction?: any) {
   const clearListData = () => (tableData.value = [])
   const isSuccess = ref<boolean>()
   const message = ref("")
+  const status = ref(false)
   const { go } = useRouterStore()
   // const params = ref(condition)
   const search = async (params: any = {}) => {
@@ -29,7 +30,6 @@ export function useSearch(searchFunction?: any) {
 
     try {
       const response = await searchFunction(params)
-      console.log(response, "response")
       isSuccess.value = response.status
       tableData.value = response.data?.list || response.data || []
       totalSize.value = response.data?.pagination?.total || undefined
@@ -38,6 +38,7 @@ export function useSearch(searchFunction?: any) {
       tableTotal.value = response.data?.summary?.total || undefined
       tableSubTotal.value = response.data?.summary?.page || undefined
       message.value = response.msg
+      status.value = response.code === ERROR_CODE.Enums.SUCCESS
 
       if (!isSuccess.value) {
         switch (response.code) {
@@ -104,6 +105,7 @@ export function useSearch(searchFunction?: any) {
     search,
     tableTotal,
     tableSubTotal,
-    message
+    message,
+    status
   }
 }
