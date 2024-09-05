@@ -20,13 +20,13 @@ import { useCommon } from "@/hook/useCommon"
 
 export const getMemberList = (params: Request.GetMemberList) => {
   const { genTimeFormat } = useCommon()
-
   const payload = {
     account: params.memberAccount,
     enabled: params.enable,
     block: params.frozenStatus,
     ref_account: params.recommender,
     label: params.memberTag,
+    not_label: params.not_label,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,

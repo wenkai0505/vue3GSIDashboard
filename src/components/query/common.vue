@@ -383,7 +383,8 @@
     "accountStatus",
     "giftType",
     "receiveStatus",
-    "memberLevelAfterChange"
+    "memberLevelAfterChange",
+    "excludeMemberTag"
   ]
 
   // 映射配置和相應的name值
@@ -399,6 +400,7 @@
     useFrozenStatus: "frozenStatus",
     useRecommender: "recommender",
     useMemberTag: "memberTag",
+    useExcludeMemberTag: "not_label",
     useMemberTagType: "memberTagType",
     useEmail: "email",
     useMemberLevel: "memberLevel",

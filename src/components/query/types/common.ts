@@ -66,6 +66,9 @@ export type IQueryConfig = {
   /** 是否啟用「會員標籤」 */
   useMemberTag?: boolean
 
+  /** 是否啟用「排除會員標籤」 */
+  useExcludeMemberTag?: boolean
+
   /** 是否啟用「會員標籤類型」 */
   useMemberTagType?: boolean
 
@@ -275,6 +278,7 @@ export type IQueryParams = {
   frozenStatus?: CONSTANTS.FROZEN_STATUS.Enums
   recommender?: string
   memberTag?: number
+  excludeMemberTag?: number
   memberTagType?: number
   email?: string
   memberLevel?: number

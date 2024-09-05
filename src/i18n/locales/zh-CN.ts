@@ -401,7 +401,13 @@ export default {
     "login_page": "登入页面",
     "dashBoard": "主控台",
     "website_image_settings": "网站图片设定",
-    "logo_settings": "Logo设定"
+    "logo_settings": "Logo设定",
+    "cms": "CMS",
+    "navigationBar": "NavigationBar",
+    "menu": "Menu",
+    "h5BottomMenu": "H5底部菜单",
+    "webIntroduction": "网站说明页",
+    "footerSetting": "Footer设置"
   },
   "btn": {
     "query": "筛选",
@@ -552,6 +558,7 @@ export default {
     "recommender": "推荐人",
     "email": "Email",
     "member_tag": "会员标签",
+    "exclude_member_tags": "排除會員標籤",
     "member_level": "会员层级",
     "date_time_range": "时间区间",
     "currency": "币别",

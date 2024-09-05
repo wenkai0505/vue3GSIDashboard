@@ -401,7 +401,13 @@ export default {
     "login_page": "登入頁面",
     "dashBoard": "主控台",
     "website_image_settings": "網站圖片設定",
-    "logo_settings": "Logo設定"
+    "logo_settings": "Logo設定",
+    "cms": "CMS",
+    "navigationBar": "NavigationBar",
+    "menu": "Menu",
+    "h5BottomMenu": "H5置底選單",
+    "webIntroduction": "網站說明頁",
+    "footerSetting": "Footer設置"
   },
   "btn": {
     "query": "篩選",
@@ -552,6 +558,7 @@ export default {
     "recommender": "推薦人",
     "email": "Email",
     "member_tag": "會員標籤",
+    "exclude_member_tags": "排除會員標籤",
     "member_level": "會員層級",
     "date_time_range": "時間區間",
     "currency": "幣別",

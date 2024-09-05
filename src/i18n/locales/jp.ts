@@ -397,7 +397,13 @@ export default {
     "login_page": "ログインページ",
     "dashBoard": "ダッシュボード",
     "website_image_settings": "Webサイトの画像設定",
-    "logo_settings": "ロゴの設定"
+    "logo_settings": "ロゴの設定",
+    "cms": "CMS",
+    "navigationBar": "NavigationBar",
+    "menu": "Menu",
+    "h5BottomMenu": "H5ボトムメニュー",
+    "webIntroduction": "サイト説明ページ",
+    "footerSetting": "フッター設定"
   },
   "btn": {
     "query": "フィルター",
@@ -548,6 +554,7 @@ export default {
     "recommender": "推薦者",
     "email": "Email",
     "member_tag": "会員タグ",
+    "exclude_member_tags": "メンバータグを除外する",
     "member_level": "会員レベル",
     "date_time_range": "時間帯",
     "currency": "通貨",

@@ -401,7 +401,13 @@ export default {
     "login_page": "Login Page",
     "dashBoard": "DashBoard",
     "website_image_settings": "Website Image Settings",
-    "logo_settings": "Logo Settings"
+    "logo_settings": "Logo Settings",
+    "cms": "CMS",
+    "navigationBar": "NavigationBar",
+    "menu": "Menu",
+    "h5BottomMenu": "H5 bottom menu",
+    "webIntroduction": "Website information",
+    "footerSetting": "Footer settings"
   },
   "btn": {
     "query": "params",
@@ -552,6 +558,7 @@ export default {
     "recommender": "Recommender",
     "email": "Email",
     "member_tag": "Member tag",
+    "exclude_member_tags": "Exclude member tags",
     "member_level": "Membership level",
     "date_time_range": "Datetime range",
     "currency": "Currency",

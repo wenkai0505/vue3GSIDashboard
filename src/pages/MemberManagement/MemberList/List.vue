@@ -253,6 +253,7 @@
     useFrozenStatus: true,
     useRecommender: true,
     useMemberTag: true,
+    useExcludeMemberTag: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "table_header.registration_time",
     dateTimeIsUnnecessary: true
