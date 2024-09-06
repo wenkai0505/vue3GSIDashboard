@@ -1,16 +1,136 @@
 <template>
-  WebIntroduction list
-  <br />
-  <q-btn :to="{ name: 'CmsWebIntroductionAdd' }">go add</q-btn>
-  <br />
-  <q-btn :to="{ name: 'CmsWebIntroductionEdit', params: { id: 1 } }">go edit</q-btn>
+  <div class="q-pa-md">
+    <div class="row q-mb-md justify-start">
+      <q-btn outline color="main-color" :to="{ name: 'CmsWebIntroductionAdd' }">
+        {{ $t("btn.add") }}
+        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+      </q-btn>
+    </div>
+    <q-table
+      square
+      hide-pagination
+      :rows-per-page-options="[0]"
+      :rows="cmsList"
+      :columns="tableColumn"
+      row-key="id"
+      table-header-class="bg-success"
+    >
+      <template #body="props">
+        <q-tr>
+          <!-- 排序 -->
+          <q-td key="sort" :props="props" width="100px">
+            <q-number
+              v-model="props.row.sort"
+              :options="optionsSort"
+              dense
+              outlined
+              class="sort-input"
+              @blur="handleSortInput(props.row)"
+              placeholder=""
+            />
+          </q-td>
+          <!-- 標題 -->
+          <q-td key="title" :props="props">
+            {{ props.row.title }}
+          </q-td>
+          <!-- 啟停用 -->
+          <q-td key="enabled" :props="props">
+            <q-toggle
+              v-model="props.row.enabled"
+              color="green"
+              :false-value="false"
+              :true-value="true"
+              keep-color
+              @click="updateStatus(props.row)"
+            />
+          </q-td>
+          <!-- 功能 -->
+          <q-td key="actions" :props="props">
+            <q-btn flat fab-mini color="blue" :to="{ name: 'CmsWebIntroductionEdit', params: { id: props.row.id } }">
+              {{ $t("btn.edit") }}
+            </q-btn>
+          </q-td>
+        </q-tr>
+      </template>
+
+      <!-- 查無資料 -->
+      <template #no-data>
+        <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+      </template>
+    </q-table>
+  </div>
 </template>
 
 <script lang="ts" setup>
-  import { ref, onMounted, reactive } from "vue"
-  import { useRoute, useRouter } from "vue-router"
+  import { computed, onMounted } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { QTableProps } from "quasar"
+  import { useCms } from "src/composables/useCms"
+  import { useImage } from "src/hook/useImage"
+  import { CMS_TYPE } from "src/utils/constants"
+  import type * as Request from "src/api/request.type"
+  import type * as Response from "src/api/response.type"
+
+  const { t } = useI18n()
+  const { optionsSort, cmsList, handleGetCmsList, handleCmsItemSort, handleCmsItemStatus } = useCms()
+  const { cmsIconDefault } = useImage()
+
+  const tableColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "sort",
+      label: t("table_header.order"),
+      field: "sort",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "title",
+      label: t("table_header.title"),
+      field: "title",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "enabled",
+      label: t("table_header.enable_or_disable"),
+      field: "enabled",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actions",
+      label: t("table_header.function"),
+      field: "actions",
+      sortable: false,
+      align: "center"
+    }
+  ])
+
+  function handleSortInput(row: Response.CmsItem) {
+    const params: Request.UpdateCmsItemSort = {
+      id: row.id,
+      sort: Number(row.sort),
+      title: row.title,
+      type: CMS_TYPE.Enums.WEBSITE_INFORMATION
+    }
+    handleCmsItemSort(params)
+  }
+
+  function updateStatus(row: Response.CmsItem) {
+    const params: Request.UpdateCmsItemStatus = {
+      id: row.id,
+      enabled: row.enabled,
+      type: CMS_TYPE.Enums.WEBSITE_INFORMATION
+    }
+    handleCmsItemStatus(params)
+  }
+
+  onMounted(() => {
+    handleGetCmsList(CMS_TYPE.Enums.WEBSITE_INFORMATION)
+  })
 </script>
 
 <style lang="scss" scoped>
   @import "../../../../css/_variable.sass";
+  @import "../../../../css/cms.scss";
 </style>

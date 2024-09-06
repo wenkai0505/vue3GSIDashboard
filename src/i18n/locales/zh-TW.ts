@@ -558,6 +558,7 @@ export default {
     "recommender": "推薦人",
     "email": "Email",
     "member_tag": "會員標籤",
+    "exclude_member_tags": "排除會員標籤",
     "member_level": "會員層級",
     "date_time_range": "時間區間",
     "currency": "幣別",
@@ -618,6 +619,7 @@ export default {
     "post_change_level": "異動後層級"
   },
   "table_header": {
+    "before_after_login": "登入前/後",
     "member_account": "會員帳號",
     "account_flow_number": "帳變編號",
     "account_flow_time": "帳變時間",
@@ -1015,6 +1017,15 @@ export default {
     "file_target_all_master": "文件目標所有主控",
     "file_target_all_agent": "文件目標所有代理",
     "file_target_specific_agent": "文件目標特定代理"
+  },
+  "cms": {
+    "single_column_slide": "一列滑動",
+    "multiple_columns": "多列",
+    "custom_sorting": "自訂排序",
+    "random_sorting": "隨機排序",
+    "no_restrictions": "不限制",
+    "before_login": "登入前",
+    "after_login": "登入後"
   },
   "action_type": {
     "deposit": "存款",

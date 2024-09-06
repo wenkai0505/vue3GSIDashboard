@@ -1,7 +1,7 @@
 import { ref, computed } from "vue"
 import { useI18n } from "vue-i18n"
 import { storeToRefs } from "pinia"
-import { useQuasar } from "quasar"
+import { useQuasar, QTableProps } from "quasar"
 import { useSearch } from "@/hook/useSearch"
 import { useSiteStore } from "src/stores/siteStore"
 import {
@@ -28,6 +28,58 @@ export function useCms() {
   const { t } = useI18n()
   const siteStore = useSiteStore()
   const { langList } = storeToRefs(siteStore)
+
+  const optionsSort = {
+    min: 0,
+    minimumFractionDigits: "0",
+    precision: "0",
+    nullValue: ""
+  }
+
+  const tableColumn = computed<QTableProps["columns"]>(() => [
+    {
+      name: "sort",
+      label: t("table_header.order"),
+      field: "sort",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "title",
+      label: t("table_header.title"),
+      field: "title",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "displayLogin",
+      label: t("table_header.before_after_login"),
+      field: "displayLogin",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "icon",
+      label: "icon",
+      field: "icon",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "enabled",
+      label: t("table_header.enable_or_disable"),
+      field: "enabled",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "actions",
+      label: t("table_header.function"),
+      field: "actions",
+      sortable: false,
+      align: "center"
+    }
+  ])
 
   const titleLangObj = computed(() => {
     const langObj: Response.CmsLangTitle = {}
@@ -91,7 +143,7 @@ export function useCms() {
     // await search({ type })
     // isLoading.value = false
 
-    // if (status) {
+    // if (status.value) {
     //   cmsList.value = tableData.value
     // }
 
@@ -130,7 +182,7 @@ export function useCms() {
     // await search(id)
     // isLoading.value = false
 
-    // if (status) {
+    // if (status.value) {
     //   cmsDetail.value = tableData.value
     // }
     cmsDetail.value = {
@@ -208,7 +260,7 @@ export function useCms() {
     isLoading.value = true
     await search(params)
     isLoading.value = false
-    if (status) {
+    if (status.value) {
       await handleGetCmsList(params.type)
       $q.notify({
         type: "positive",
@@ -224,7 +276,7 @@ export function useCms() {
     isLoading.value = true
     await search(params)
     isLoading.value = false
-    if (status) {
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -235,6 +287,12 @@ export function useCms() {
   }
 
   return {
+    /** sort input option */
+    optionsSort,
+
+    /** NavigationBar, Menu, H5置底選單共用表格欄位*/
+    tableColumn,
+
     /** 語系title object */
     titleLangObj,
 

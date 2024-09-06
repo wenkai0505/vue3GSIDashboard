@@ -554,6 +554,7 @@ export default {
     "recommender": "推薦者",
     "email": "Email",
     "member_tag": "会員タグ",
+    "exclude_member_tags": "メンバータグを除外する",
     "member_level": "会員レベル",
     "date_time_range": "時間帯",
     "currency": "通貨",
@@ -614,6 +615,7 @@ export default {
     "post_change_level": "変更後層級"
   },
   "table_header": {
+    "before_after_login": "ログイン前/後",
     "member_account": "会員アカウント",
     "account_flow_number": "取引番号",
     "account_flow_time": "取引時間",
@@ -1008,6 +1010,15 @@ export default {
     "file_target_all_master": "すべての管理者の文書ターゲット",
     "file_target_all_agent": "すべての代理店の文書ターゲット",
     "file_target_specific_agent": "特定の代理店の文書ターゲット"
+  },
+  "cms": {
+    "single_column_slide": "1列スライド",
+    "multiple_columns": "複数列",
+    "custom_sorting": "カスタム並び替え",
+    "random_sorting": "ランダム並び替え",
+    "no_restrictions": "制限なし",
+    "before_login": "ログイン前",
+    "after_login": "ログイン後"
   },
   "action_type": {
     "deposit": "入金",

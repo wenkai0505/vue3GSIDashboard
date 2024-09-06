@@ -1,16 +1,111 @@
 <template>
-  Menu list
-  <br />
-  <q-btn :to="{ name: 'CmsMenuAdd' }">go add</q-btn>
-  <br />
-  <q-btn :to="{ name: 'CmsMenuEdit', params: { id: 1 } }">go edit</q-btn>
+  <div class="q-pa-md">
+    <div class="row q-mb-md justify-start">
+      <q-btn outline color="main-color" :to="{ name: 'CmsMenuAdd' }">
+        {{ $t("btn.add") }}
+        <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
+      </q-btn>
+    </div>
+    <q-table
+      square
+      hide-pagination
+      :rows-per-page-options="[0]"
+      :rows="cmsList"
+      :columns="tableColumn"
+      row-key="id"
+      table-header-class="bg-success"
+    >
+      <template #body="props">
+        <q-tr>
+          <!-- 排序 -->
+          <q-td key="sort" :props="props" width="100px">
+            <q-number
+              v-model="props.row.sort"
+              :options="optionsSort"
+              dense
+              outlined
+              class="sort-input"
+              @blur="handleSortInput(props.row)"
+              placeholder=""
+            />
+          </q-td>
+          <!-- 標題 -->
+          <q-td key="title" :props="props">
+            {{ props.row.title }}
+          </q-td>
+          <!-- TODO: 登入前/後 -->
+          <q-td key="displayLogin" :props="props">
+            {{ $t(CMS_DISPLAY_DEVICE.I18nKeys[CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS]) }}
+          </q-td>
+          <!-- TODO: icon 確認api 資料 -->
+          <q-td key="icon" :props="props">
+            <img v-if="props.row.icon_path" :src="props.row.icon_path" alt="" class="icon-img" />
+            <img v-else :src="cmsIconDefault()" alt="" class="icon-img" />
+          </q-td>
+          <!-- 啟停用 -->
+          <q-td key="enabled" :props="props">
+            <q-toggle
+              v-model="props.row.enabled"
+              color="green"
+              :false-value="false"
+              :true-value="true"
+              keep-color
+              @click="updateStatus(props.row)"
+            />
+          </q-td>
+          <!-- 功能 -->
+          <q-td key="actions" :props="props">
+            <q-btn flat fab-mini color="blue" :to="{ name: 'CmsMenuEdit', params: { id: props.row.id } }">
+              {{ $t("btn.edit") }}
+            </q-btn>
+          </q-td>
+        </q-tr>
+      </template>
+
+      <!-- 查無資料 -->
+      <template #no-data>
+        <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+      </template>
+    </q-table>
+  </div>
 </template>
 
 <script lang="ts" setup>
-  import { ref, onMounted, reactive } from "vue"
-  import { useRoute, useRouter } from "vue-router"
+  import { onMounted } from "vue"
+  import { useCms } from "src/composables/useCms"
+  import { useImage } from "src/hook/useImage"
+  import { CMS_TYPE, CMS_DISPLAY_DEVICE } from "src/utils/constants"
+  import type * as Request from "src/api/request.type"
+  import type * as Response from "src/api/response.type"
+
+  const { optionsSort, tableColumn, cmsList, handleGetCmsList, handleCmsItemSort, handleCmsItemStatus } = useCms()
+  const { cmsIconDefault } = useImage()
+
+  function handleSortInput(row: Response.CmsItem) {
+    const params: Request.UpdateCmsItemSort = {
+      id: row.id,
+      sort: Number(row.sort),
+      title: row.title,
+      type: CMS_TYPE.Enums.MENU
+    }
+    handleCmsItemSort(params)
+  }
+
+  function updateStatus(row: Response.CmsItem) {
+    const params: Request.UpdateCmsItemStatus = {
+      id: row.id,
+      enabled: row.enabled,
+      type: CMS_TYPE.Enums.MENU
+    }
+    handleCmsItemStatus(params)
+  }
+
+  onMounted(() => {
+    handleGetCmsList(CMS_TYPE.Enums.MENU)
+  })
 </script>
 
 <style lang="scss" scoped>
   @import "../../../../css/_variable.sass";
+  @import "../../../../css/cms.scss";
 </style>

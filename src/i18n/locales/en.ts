@@ -558,6 +558,7 @@ export default {
     "recommender": "Recommender",
     "email": "Email",
     "member_tag": "Member tag",
+    "exclude_member_tags": "Exclude member tags",
     "member_level": "Membership level",
     "date_time_range": "Datetime range",
     "currency": "Currency",
@@ -618,6 +619,7 @@ export default {
     "post_change_level": "Membership Level After Change"
   },
   "table_header": {
+    "before_after_login": "Before/after login",
     "member_account": "Member Account",
     "account_flow_number": "ID",
     "account_flow_time": "Time",
@@ -1015,6 +1017,15 @@ export default {
     "file_target_all_master": "file target all master",
     "file_target_all_agent": "file target all agent",
     "file_target_specific_agent": "file target specific agent"
+  },
+  "cms": {
+    "single_column_slide": "Single Column Slide",
+    "multiple_columns": "Multiple Columns",
+    "custom_sorting": "Custom Sorting",
+    "random_sorting": "Random Sorting",
+    "no_restrictions": "No Restrictions",
+    "before_login": "Before Login",
+    "after_login": "After Login"
   },
   "action_type": {
     "deposit": "deposit",

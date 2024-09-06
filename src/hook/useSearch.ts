@@ -7,7 +7,7 @@ export function useSearch(searchFunction?: any) {
   // const router = useRouter()
   // 使用Vue.config.globalProperties實例上的方法在proxy裡面可以找到
   // 因此可以解決this.$Message 諸如此類問題
-  const { proxy }: any = getCurrentInstance()
+  // const { proxy }: any = getCurrentInstance()
   const spinShow = ref(false)
   const tableData: any = ref([])
   const tableTotal: any = ref({})

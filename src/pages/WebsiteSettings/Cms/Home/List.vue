@@ -17,9 +17,17 @@
     >
       <template #body="props">
         <q-tr>
-          <!-- TODO:排序 -->
+          <!-- 排序 -->
           <q-td key="sort" :props="props" width="100px">
-            <q-input v-model="props.row.sort" dense outlined class="sort-input"></q-input>
+            <q-number
+              v-model="props.row.sort"
+              :options="optionsSort"
+              dense
+              outlined
+              class="sort-input"
+              @blur="handleSortInput(props.row)"
+              placeholder=""
+            />
           </q-td>
           <!-- 標題 -->
           <q-td key="title" :props="props">
@@ -30,6 +38,7 @@
             <img v-if="props.row.icon_path" :src="props.row.icon_path" alt="" class="icon-img" />
             <img v-else :src="cmsIconDefault()" alt="" class="icon-img" />
           </q-td>
+          <!-- 啟停用 -->
           <q-td key="enabled" :props="props">
             <q-toggle
               v-model="props.row.enabled"
@@ -55,8 +64,6 @@
       </template>
     </q-table>
   </div>
-
-  <div>{{ cmsList }}</div>
 </template>
 
 <script lang="ts" setup>
@@ -70,7 +77,7 @@
   import type * as Response from "src/api/response.type"
 
   const { t } = useI18n()
-  const { cmsList, handleGetCmsList, handleCmsItemSort, handleCmsItemStatus } = useCms()
+  const { optionsSort, cmsList, handleGetCmsList, handleCmsItemSort, handleCmsItemStatus } = useCms()
   const { cmsIconDefault } = useImage()
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
@@ -111,8 +118,17 @@
     }
   ])
 
+  function handleSortInput(row: Response.CmsItem) {
+    const params: Request.UpdateCmsItemSort = {
+      id: row.id,
+      sort: Number(row.sort),
+      title: row.title,
+      type: CMS_TYPE.Enums.HOME
+    }
+    handleCmsItemSort(params)
+  }
+
   function updateStatus(row: Response.CmsItem) {
-    console.log("row", row)
     const params: Request.UpdateCmsItemStatus = {
       id: row.id,
       enabled: row.enabled,
