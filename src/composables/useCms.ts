@@ -8,6 +8,7 @@ import {
   CMS_TYPE,
   CMS_ARRANGEMENT,
   CMS_ENTRANCE_SORT,
+  CMS_ENTRANCE_TYPE,
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
@@ -91,46 +92,62 @@ export function useCms() {
 
   const emptyCmsEntrance = computed<Response.CmsEntranceItem>(() => {
     return {
-      lang: titleLangObj.value,
-      img: "",
-      img_base64: "",
-      link: "",
-      opening_method: CMS_OPENING_METHOD.Enums.NEW_TAB,
-      updated_time: 0,
-      game: {
+      type: CMS_ENTRANCE_TYPE.Enums.GAME_LINK,
+      payload: {
         product_code: 0,
         game_type: GAME_TYPE.Enums.SLOT,
-        product_name: "",
-        game_code: "",
-        game_name: ""
-      }
+        game_code: ""
+      },
+      lang: titleLangObj.value,
+      img: ""
     }
   })
 
   const isLoading = ref(false)
   const cmsList = ref<Response.CmsList>([])
-  const cmsDetail = ref<Response.CmsDetail>()
+  const cmsDetail = ref<Response.CmsDetail>({
+    type: CMS_TYPE.Enums.HOME,
+    title: "",
+    setting: {
+      lang: titleLangObj.value,
+      icon: "",
+      arrangement: CMS_ARRANGEMENT.Enums.SINGLE_COLUMN,
+      entrance_sort: CMS_ENTRANCE_SORT.Enums.CUSTOM,
+      display_login: CMS_DISPLAY_LOGIN.Enums.NO_RESTRICTIONS,
+      display_device: CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS,
+      opening_method: CMS_OPENING_METHOD.Enums.NEW_TAB,
+      logo_sort: []
+    },
+    entrance: [],
+    page: langList.value.map((e) => {
+      return {
+        lang: e.label,
+        title: "",
+        content: ""
+      }
+    })
+  })
 
-  function initCmsDetail() {
+  function initCmsDetail(type: CMS_TYPE.Enums) {
     cmsDetail.value = {
-      Setting: {
+      type: CMS_TYPE.Enums.HOME,
+      title: "",
+      setting: {
         lang: titleLangObj.value,
         icon: "",
-        icon_base64: "",
         arrangement: CMS_ARRANGEMENT.Enums.SINGLE_COLUMN,
         entrance_sort: CMS_ENTRANCE_SORT.Enums.CUSTOM,
         display_login: CMS_DISPLAY_LOGIN.Enums.NO_RESTRICTIONS,
         display_device: CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS,
         opening_method: CMS_OPENING_METHOD.Enums.NEW_TAB,
-        updated_time: 0
+        logo_sort: []
       },
-      Entrance: [],
-      Page: langList.value.map((e) => {
+      entrance: [],
+      page: langList.value.map((e) => {
         return {
           lang: e.label,
           title: "",
-          content: "",
-          logo_sort: []
+          content: ""
         }
       })
     }
@@ -186,70 +203,57 @@ export function useCms() {
     //   cmsDetail.value = tableData.value
     // }
     cmsDetail.value = {
-      Setting: {
+      type: 1,
+      title: "cms-home-1",
+      setting: {
         lang: {
-          en: "qazwsx",
-          "zh-tw": "踢機逼123"
+          "zh-tw": "首頁-1",
+          en: "home-1"
         },
-        icon: "uploads/cms/icons/1/4.png",
-        icon_base64: "data:image/png;base64,",
-        arrangement: 0,
+        icon: "data:image/png;base64,",
+        arrangement: 1,
         entrance_sort: 1,
-        display_login: 0,
-        display_device: 0,
-        opening_method: 0,
-        updated_time: 1725251650
+        display_login: 2,
+        display_device: 2,
+        opening_method: 1,
+        logo_sort: [1138, 1011, 1007]
       },
-      Entrance: [
+      entrance: [
         {
-          lang: {
-            en: "me",
-            "zh-tw": "密"
-          },
-          img: "uploads/cms_setting_entrance/imgs/4/1.png",
-          img_base64: "data:image/png;base64,",
-          link: "/aasss",
-          opening_method: 0,
-          updated_time: 1725251650,
-          game: {
+          type: 1,
+          payload: {
             product_code: 123,
             game_type: 3,
-            product_name: "pppp",
-            game_code: "asf",
-            game_name: "qqqq"
-          }
+            game_code: "asf"
+          },
+          lang: {
+            "zh-tw": "密",
+            en: "me"
+          },
+          img: "data:image/png;base64,"
         },
         {
-          lang: {
-            en: "aa1",
-            "zh-tw": "哀哀1"
+          type: 1,
+          payload: {
+            game_type: GAME_TYPE.Enums.SLOT
           },
-          img: "uploads/cms_setting_entrance/imgs/4/2.png",
-          img_base64: "data:image/png;base64,",
-          link: "/ddd/ddd",
-          opening_method: 1,
-          updated_time: 1725251650,
-          game: {
-            product_code: 2221,
-            game_type: 2,
-            product_name: "kkkkk",
-            game_code: "asfjj",
-            game_name: "qqqqjj"
-          }
+          lang: {
+            "zh-tw": "哀哀1",
+            en: "aa1"
+          },
+          img: "data:image/png;base64,"
         }
       ],
-      Page: [
-        {
-          lang: LANGUAGE_TYPE.Enums.EN,
-          title: "",
-          content: "<p>qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq11q<p>",
-          logo_sort: [5, 9, 2]
-        },
+      page: [
         {
           lang: LANGUAGE_TYPE.Enums.TW,
-          title: "",
-          content: "<p>充實的內容11<p>",
-          logo_sort: [9, 5, 1]
+          title: "標題111",
+          content: "<p>充實的內容11<p>"
+        },
+        {
+          lang: LANGUAGE_TYPE.Enums.EN,
+          title: "tttt11",
+          content: "<p>qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq11q<p>"
         }
       ]
     }

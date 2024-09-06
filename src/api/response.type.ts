@@ -25,9 +25,11 @@ import {
   AGENT_TYPE,
   CMS_ARRANGEMENT,
   CMS_ENTRANCE_SORT,
+  CMS_ENTRANCE_TYPE,
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
-  CMS_OPENING_METHOD
+  CMS_OPENING_METHOD,
+  CMS_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -2025,40 +2027,35 @@ export type CmsLangTitle = Partial<Record<LANGUAGE_TYPE.Enums, string>>
 export type CmsSettingItem = {
   lang: CmsLangTitle
   icon: string
-  icon_base64: string
   arrangement: CMS_ARRANGEMENT.Enums
   entrance_sort: CMS_ENTRANCE_SORT.Enums
   display_login: CMS_DISPLAY_LOGIN.Enums
   display_device: CMS_DISPLAY_DEVICE.Enums
   opening_method: CMS_OPENING_METHOD.Enums
-  updated_time: number
+  logo_sort: number[]
 }
 
 export type CmsEntranceItem = {
+  type: CMS_ENTRANCE_TYPE.Enums
+  payload: {
+    product_code?: number
+    game_type: GAME_TYPE.Enums
+    game_code?: string
+  }
   lang: CmsLangTitle
   img: string
-  img_base64: string
-  link: string
-  opening_method: number
-  updated_time: number
-  game: {
-    product_code: number
-    game_type: GAME_TYPE.Enums
-    product_name: string
-    game_code: string
-    game_name: string
-  }
 }
 
 export type CmsPageItem = {
   lang: LANGUAGE_TYPE.Enums
   title: string
   content: string
-  logo_sort: number[]
 }
 
 export type CmsDetail = {
-  Setting: CmsSettingItem
-  Entrance: CmsEntranceItem[]
-  Page: CmsPageItem[]
+  type: CMS_TYPE.Enums
+  title: string
+  setting: CmsSettingItem
+  entrance: CmsEntranceItem[]
+  page: CmsPageItem[]
 }

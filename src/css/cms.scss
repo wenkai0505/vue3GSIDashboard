@@ -13,3 +13,12 @@
     }
   }
 }
+
+.cms-form-input {
+  width: 16.875rem;
+  height: 2.25rem;
+
+  :deep(.q-field__control) {
+    border-radius: .25rem;
+  }
+}
