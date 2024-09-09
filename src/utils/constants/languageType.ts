@@ -30,3 +30,12 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.CN]: "common.simple",
   [Enums.TW]: "common.traditional"
 }
+
+export const Abbreviation: Record<Enums, string> = {
+  [Enums.EN]: "EN",
+  [Enums.TH]: "TH",
+  [Enums.ID]: "ID",
+  [Enums.VI]: "VI",
+  [Enums.CN]: "CN",
+  [Enums.TW]: "TW"
+}

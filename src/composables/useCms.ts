@@ -1,8 +1,11 @@
 import { ref, computed } from "vue"
 import { useI18n } from "vue-i18n"
+import { useRouter } from "vue-router"
 import { storeToRefs } from "pinia"
 import { useQuasar, QTableProps } from "quasar"
+import { clone } from "ramda"
 import { useSearch } from "@/hook/useSearch"
+import { useCommon } from "src/hook/useCommon"
 import { useSiteStore } from "src/stores/siteStore"
 import {
   CMS_TYPE,
@@ -12,10 +15,9 @@ import {
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
-  LANGUAGE_TYPE,
-  GAME_TYPE
+  LANGUAGE_TYPE
 } from "src/utils/constants"
-import { getCmsList, getCmsDetail, updateCmsItemSort, updateCmsItemStatus } from "src/api/cms"
+import { getCmsList, getCmsDetail, updateCmsItemSort, updateCmsItemStatus, addCmsItem, editCmsItem } from "src/api/cms"
 import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
 
@@ -27,8 +29,10 @@ export type CmsState = {
 export function useCms() {
   const $q = useQuasar()
   const { t } = useI18n()
+  const router = useRouter()
   const siteStore = useSiteStore()
   const { langList } = storeToRefs(siteStore)
+  const { numberEnumToArray } = useCommon()
 
   const optionsSort = {
     min: 0,
@@ -36,6 +40,50 @@ export function useCms() {
     precision: "0",
     nullValue: ""
   }
+
+  // 排列方式
+  const arrangementList = computed(() =>
+    numberEnumToArray(CMS_ARRANGEMENT.Enums).map((e) => {
+      const value = e as CMS_ARRANGEMENT.Enums
+      return {
+        label: t(CMS_ARRANGEMENT.I18nKeys[value]),
+        value
+      }
+    })
+  )
+
+  // 入口排序
+  const entranceSortList = computed(() =>
+    numberEnumToArray(CMS_ENTRANCE_SORT.Enums).map((e) => {
+      const value = e as CMS_ENTRANCE_SORT.Enums
+      return {
+        label: t(CMS_ENTRANCE_SORT.I18nKeys[value]),
+        value
+      }
+    })
+  )
+
+  // 入口連結類型
+  const entranceTypeList = computed(() =>
+    numberEnumToArray(CMS_ENTRANCE_TYPE.Enums).map((e) => {
+      const value = e as CMS_ENTRANCE_TYPE.Enums
+      return {
+        label: t(CMS_ENTRANCE_TYPE.I18nKeys[value]),
+        value
+      }
+    })
+  )
+
+  // 入口連結類型
+  const openingMethodList = computed(() =>
+    numberEnumToArray(CMS_OPENING_METHOD.Enums).map((e) => {
+      const value = e as CMS_OPENING_METHOD.Enums
+      return {
+        label: t(CMS_OPENING_METHOD.I18nKeys[value]),
+        value
+      }
+    })
+  )
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
@@ -93,12 +141,8 @@ export function useCms() {
   const emptyCmsEntrance = computed<Response.CmsEntranceItem>(() => {
     return {
       type: CMS_ENTRANCE_TYPE.Enums.GAME_LINK,
-      payload: {
-        product_code: 0,
-        game_type: GAME_TYPE.Enums.SLOT,
-        game_code: ""
-      },
-      lang: titleLangObj.value,
+      lang: clone(titleLangObj.value),
+      payload: {},
       img: ""
     }
   })
@@ -109,7 +153,7 @@ export function useCms() {
     type: CMS_TYPE.Enums.HOME,
     title: "",
     setting: {
-      lang: titleLangObj.value,
+      lang: clone(titleLangObj.value),
       icon: "",
       arrangement: CMS_ARRANGEMENT.Enums.SINGLE_COLUMN,
       entrance_sort: CMS_ENTRANCE_SORT.Enums.CUSTOM,
@@ -130,10 +174,10 @@ export function useCms() {
 
   function initCmsDetail(type: CMS_TYPE.Enums) {
     cmsDetail.value = {
-      type: CMS_TYPE.Enums.HOME,
+      type: type,
       title: "",
       setting: {
-        lang: titleLangObj.value,
+        lang: clone(titleLangObj.value),
         icon: "",
         arrangement: CMS_ARRANGEMENT.Enums.SINGLE_COLUMN,
         entrance_sort: CMS_ENTRANCE_SORT.Enums.CUSTOM,
@@ -153,110 +197,57 @@ export function useCms() {
     }
   }
 
+  function addCmsDetailEntrance() {
+    const deepCloneEntrance = clone(emptyCmsEntrance.value)
+    cmsDetail.value.entrance.push(deepCloneEntrance)
+  }
+
   async function handleGetCmsList(type: CMS_TYPE.Enums) {
-    // TODO: wait api
-    // const { search, status, tableData } = useSearch(getCmsList)
-    // isLoading.value = true
-    // await search({ type })
-    // isLoading.value = false
+    const { search, status, tableData } = useSearch(getCmsList)
+    isLoading.value = true
+    await search({ type })
+    isLoading.value = false
 
-    // if (status.value) {
-    //   cmsList.value = tableData.value
-    // }
-
-    cmsList.value = [
-      {
-        id: 1,
-        sort: 1,
-        updated_time: 1724829251,
-        title: "tgb",
-        enabled: true,
-        icon_path: ""
-      },
-      {
-        id: 2,
-        sort: 2,
-        updated_time: 1724854533,
-        title: "qwe",
-        enabled: true,
-        icon_path: ""
-      },
-      {
-        id: 3,
-        sort: 3,
-        updated_time: 1724912236,
-        title: "yuj",
-        enabled: true,
-        icon_path: ""
-      }
-    ]
+    if (status.value) {
+      cmsList.value = tableData.value
+    }
   }
 
   async function handleGetCmsDetail(id: number) {
-    // TODO: wait api
-    // const { search, status, tableData } = useSearch(getCmsDetail)
-    // isLoading.value = true
-    // await search(id)
-    // isLoading.value = false
+    const { search, status, tableData } = useSearch(getCmsDetail)
+    isLoading.value = true
+    await search(id)
+    isLoading.value = false
 
-    // if (status.value) {
-    //   cmsDetail.value = tableData.value
-    // }
-    cmsDetail.value = {
-      type: 1,
-      title: "cms-home-1",
-      setting: {
-        lang: {
-          "zh-tw": "首頁-1",
-          en: "home-1"
-        },
-        icon: "data:image/png;base64,",
-        arrangement: 1,
-        entrance_sort: 1,
-        display_login: 2,
-        display_device: 2,
-        opening_method: 1,
-        logo_sort: [1138, 1011, 1007]
-      },
-      entrance: [
-        {
-          type: 1,
-          payload: {
-            product_code: 123,
-            game_type: 3,
-            game_code: "asf"
-          },
-          lang: {
-            "zh-tw": "密",
-            en: "me"
-          },
-          img: "data:image/png;base64,"
-        },
-        {
-          type: 1,
-          payload: {
-            game_type: GAME_TYPE.Enums.SLOT
-          },
-          lang: {
-            "zh-tw": "哀哀1",
-            en: "aa1"
-          },
-          img: "data:image/png;base64,"
-        }
-      ],
-      page: [
-        {
-          lang: LANGUAGE_TYPE.Enums.TW,
-          title: "標題111",
-          content: "<p>充實的內容11<p>"
-        },
-        {
-          lang: LANGUAGE_TYPE.Enums.EN,
-          title: "tttt11",
-          content: "<p>qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq11q<p>"
-        }
-      ]
+    if (status.value) {
+      cmsDetail.value = tableData.value
+      cmsDetail.value.id = id
     }
+    checkLangList()
+  }
+
+  function checkLangList() {
+    // 如果後續有新開語系，要補上欄位供編輯
+    const pageLangList = cmsDetail.value.page.map((e) => e.lang)
+    console.log("pageLangList", pageLangList)
+    Object.keys(titleLangObj.value).forEach((e) => {
+      const lang = e as LANGUAGE_TYPE.Enums
+      if (!cmsDetail.value.setting.lang[lang]) {
+        cmsDetail.value.setting.lang[lang] = ""
+      }
+      cmsDetail.value.entrance.forEach((entrance) => {
+        if (!entrance.lang[lang]) {
+          entrance.lang[lang] = ""
+        }
+      })
+      if (!pageLangList.includes(lang)) {
+        cmsDetail.value.page.push({
+          lang,
+          title: "",
+          content: ""
+        })
+      }
+    })
   }
 
   async function handleCmsItemSort(params: Request.UpdateCmsItemSort) {
@@ -290,9 +281,66 @@ export function useCms() {
     }
   }
 
+  async function handleAddCmsItem() {
+    const { search, status } = useSearch(addCmsItem)
+    isLoading.value = true
+    await search(cmsDetail.value)
+    isLoading.value = false
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.add_success"),
+        position: "top",
+        timeout: 300
+      })
+      router.back()
+    }
+  }
+
+  async function handleEditCmsItem() {
+    const { search, status } = useSearch(editCmsItem)
+    isLoading.value = true
+    await search(cmsDetail.value)
+    isLoading.value = false
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
+  function handleEntranceType(item: Response.CmsEntranceItem) {
+    switch (item.type) {
+      case CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK:
+        item.payload = {
+          link: "",
+          opening_method: 0
+        }
+        break
+
+      default:
+        break
+    }
+  }
+
   return {
     /** sort input option */
     optionsSort,
+
+    // 排列方式
+    arrangementList,
+
+    // 入口排列
+    entranceSortList,
+
+    // 入口連結
+    entranceTypeList,
+
+    // 開啟連結方式
+    openingMethodList,
 
     /** NavigationBar, Menu, H5置底選單共用表格欄位*/
     tableColumn,
@@ -312,6 +360,9 @@ export function useCms() {
     /** 初始化cme detail */
     initCmsDetail,
 
+    /** 新增自訂入口 */
+    addCmsDetailEntrance,
+
     /** 取得cms列表 */
     handleGetCmsList,
 
@@ -322,6 +373,15 @@ export function useCms() {
     handleCmsItemSort,
 
     /** 調整cms啟停用 */
-    handleCmsItemStatus
+    handleCmsItemStatus,
+
+    /** 新增cms */
+    handleAddCmsItem,
+
+    /** 修改 */
+    handleEditCmsItem,
+
+    /** 自訂入口類型 */
+    handleEntranceType
   }
 }

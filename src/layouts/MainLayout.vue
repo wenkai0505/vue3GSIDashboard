@@ -363,7 +363,6 @@
           meta = route.meta as RouteMeta
         }
 
-        console.log(meta)
         return meta.breadcrumb
           ? meta.breadcrumb.map((item) => ({
               name: item.i18nKey ? t(item.i18nKey) : item.name,

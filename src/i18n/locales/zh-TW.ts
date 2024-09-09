@@ -761,6 +761,7 @@ export default {
     "real_deposit_amount": "實際存入",
     "display_target": "顯示對象",
     "title": "標題",
+    "content2": "內文",
     "display_time": "顯示時間",
     "content": "內容",
     "announcement_time": "公告時間",
@@ -1025,7 +1026,21 @@ export default {
     "random_sorting": "隨機排序",
     "no_restrictions": "不限制",
     "before_login": "登入前",
-    "after_login": "登入後"
+    "after_login": "登入後",
+    "game_link": "遊戲連結",
+    "category_lobby": "分類大廳",
+    "custom_link": "自訂連結",
+    "homepage_section": "首頁區塊",
+    "internal_page": "內部頁面",
+    "member_portal_title": "會員端標題",
+    "sorting_method": "排列方式",
+    "entrance_sorting": "入口排列",
+    "custom_entrance": "自訂入口",
+    "display_device": "顯示裝置",
+    "supplier_logo": "供應商LOGO",
+    "select_desired_supplier": "選擇要的供應商",
+    "supplier_sorting": "供應商排序",
+    "click_add_entrance": "點擊新增入口"
   },
   "action_type": {
     "deposit": "存款",
@@ -1278,6 +1293,9 @@ export default {
     "rebate_ratio": "返佣比例設定，會員平台盈利(輸錢)*返佣%",
     "single_commission_limit": "單次結算佣金上限",
     "add_document_tip": "檔案大小在100MB以內",
+    "image_dimensions": "尺寸：{width}*{height} {unit}",
+    "image_file_size": "檔案大小{limit}內",
+    "px": "px",
     "gift_money": "禮金"
   },
   "block_dispatch_tag": {

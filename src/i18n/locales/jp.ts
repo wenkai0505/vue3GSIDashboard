@@ -756,6 +756,7 @@ export default {
     "real_deposit_amount": "実際の入金額",
     "display_target": "表示対象",
     "title": "タイトル",
+    "content2": "本文",
     "display_time": "表示時間",
     "content": "内容",
     "announcement_time": "お知らせ時間",
@@ -1018,7 +1019,21 @@ export default {
     "random_sorting": "ランダム並び替え",
     "no_restrictions": "制限なし",
     "before_login": "ログイン前",
-    "after_login": "ログイン後"
+    "after_login": "ログイン後",
+    "game_link": "ゲームリンク",
+    "category_lobby": "カテゴリーロビー",
+    "custom_link": "カスタムリンク",
+    "homepage_section": "ホームページセクション",
+    "internal_page": "内部ページ",
+    "member_portal_title": "会員端タイトル",
+    "sorting_method": "並べ替え方法",
+    "entrance_sorting": "エントランス並べ替え",
+    "custom_entrance": "カスタムエントランス",
+    "display_device": "表示装置",
+    "supplier_logo": "サプライヤーロゴ",
+    "select_desired_supplier": "希望するサプライヤーを選択",
+    "supplier_sorting": "サプライヤーの並べ替え",
+    "click_add_entrance": "エントランスを追加するためにクリック"
   },
   "action_type": {
     "deposit": "入金",
@@ -1270,6 +1285,9 @@ export default {
     "rebate_ratio": "リベート率設定、会員プラットフォーム利益(負け)×リベート%",
     "single_commission_limit": "一回の清算コミッション上限",
     "add_document_tip": "ファイルサイズは100MB以内",
+    "image_dimensions": "サイズ：{width}*{height} {unit}",
+    "image_file_size": "ファイルサイズは{limit}以内",
+    "px": "ピクセル",
     "gift_money": "ボーナス"
   },
   "block_dispatch_tag": {

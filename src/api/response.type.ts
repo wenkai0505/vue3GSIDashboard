@@ -2039,8 +2039,11 @@ export type CmsEntranceItem = {
   type: CMS_ENTRANCE_TYPE.Enums
   payload: {
     product_code?: number
-    game_type: GAME_TYPE.Enums
+    game_type?: GAME_TYPE.Enums
     game_code?: string
+    link?: string
+    opening_method?: CMS_OPENING_METHOD.Enums
+    link_id?: CMS_ENTRANCE_TYPE.Enums
   }
   lang: CmsLangTitle
   img: string
@@ -2053,6 +2056,7 @@ export type CmsPageItem = {
 }
 
 export type CmsDetail = {
+  id?: number
   type: CMS_TYPE.Enums
   title: string
   setting: CmsSettingItem

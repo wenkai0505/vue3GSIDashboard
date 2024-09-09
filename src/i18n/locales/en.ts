@@ -761,6 +761,7 @@ export default {
     "real_deposit_amount": "Real deposit amount",
     "display_target": "Display Target",
     "title": "Title",
+    "content2": "Content",
     "display_time": "display time",
     "content": "Content",
     "announcement_time": "Announcement Time",
@@ -1025,7 +1026,21 @@ export default {
     "random_sorting": "Random Sorting",
     "no_restrictions": "No Restrictions",
     "before_login": "Before Login",
-    "after_login": "After Login"
+    "after_login": "After Login",
+    "game_link": "Game Link",
+    "category_lobby": "Category Lobby",
+    "custom_link": "Custom Link",
+    "homepage_section": "Homepage Section",
+    "internal_page": "Internal Page",
+    "member_portal_title": "Member Portal Title",
+    "sorting_method": "Sorting Method",
+    "entrance_sorting": "Entrance Sorting",
+    "custom_entrance": "Custom Entrance",
+    "display_device": "Display Device",
+    "supplier_logo": "Supplier Logo",
+    "select_desired_supplier": "Select Desired Supplier",
+    "supplier_sorting": "Supplier Sorting",
+    "click_add_entrance": "Click to Add Entrance"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1278,6 +1293,9 @@ export default {
     "rebate_ratio": "Rebate ratio setting, membership platform profit (lost money) * rebate %",
     "single_commission_limit": "Single settlement commission limit",
     "add_document_tip": "File size within 100MB",
+    "image_dimensions": "Size: {width}*{height} {unit}",
+    "image_file_size": "File size under {limit}",
+    "px": "px",
     "gift_money": "gift money"
   },
   "block_dispatch_tag": {

@@ -761,6 +761,7 @@ export default {
     "real_deposit_amount": "实际存入",
     "display_target": "显示对象",
     "title": "标题",
+    "content2": "内文",
     "display_time": "显示时间",
     "content": "内容",
     "announcement_time": "公告时间",
@@ -1025,7 +1026,21 @@ export default {
     "random_sorting": "随机排序",
     "no_restrictions": "不限制",
     "before_login": "登录前",
-    "after_login": "登录后"
+    "after_login": "登录后",
+    "game_link": "游戏链接",
+    "category_lobby": "分类大厅",
+    "custom_link": "自定义链接",
+    "homepage_section": "首页区块",
+    "internal_page": "内部页面",
+    "member_portal_title": "会员端标题",
+    "sorting_method": "排列方式",
+    "entrance_sorting": "入口排列",
+    "custom_entrance": "自定义入口",
+    "display_device": "显示装置",
+    "supplier_logo": "供应商LOGO",
+    "select_desired_supplier": "选择想要的供应商",
+    "supplier_sorting": "供应商排序",
+    "click_add_entrance": "点击新增入口"
   },
   "action_type": {
     "deposit": "存款",
@@ -1278,6 +1293,9 @@ export default {
     "rebate_ratio": "返佣比例设定，会员平台盈利(输钱)*返佣%",
     "single_commission_limit": "单次结算佣金上限",
     "add_document_tip": "文件大小在100MB以内",
+    "image_dimensions": "尺寸：{width}*{height} {unit}",
+    "image_file_size": "文件大小在{limit}以内",
+    "px": "px",
     "gift_money": "礼金"
   },
   "block_dispatch_tag": {

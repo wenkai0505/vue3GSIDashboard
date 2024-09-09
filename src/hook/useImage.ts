@@ -73,6 +73,11 @@ export function useImage() {
   const addLogoDefault = () => new URL(`../assets/images/common/homeLogo-default.jpg`, import.meta.url).href
 
   const cmsIconDefault = () => new URL(`../assets/images/common/cms-icon-default.png`, import.meta.url).href
+  const cmsIconUploadDefault = () =>
+    new URL(`../assets/images/common/cms-icon-upload-default.png`, import.meta.url).href
+  const btnSort = () => new URL(`../assets/images/common/btn-sort.png`, import.meta.url).href
+  const btnTrash = () => new URL(`../assets/images/common/btn-trash.png`, import.meta.url).href
+  const btnAdd = () => new URL(`../assets/images/common/btn-add.png`, import.meta.url).href
 
   return {
     statisticsImg,
@@ -91,6 +96,10 @@ export function useImage() {
     productEntranceMapDefault,
     addKycDefault,
     addLogoDefault,
-    cmsIconDefault
+    cmsIconDefault,
+    cmsIconUploadDefault,
+    btnSort,
+    btnTrash,
+    btnAdd
   }
 }

@@ -28,9 +28,11 @@ export const updateCmsItemSort = async (params: Request.UpdateCmsItemSort) => {
 export const updateCmsItemStatus = async (params: Request.UpdateCmsItemStatus) => {
   return put(`cms/enabled/${params.id}`, { enabled: params.enabled }, { name: "updateCmsItemStatus" })
 }
-// TODO
-// export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
-//   const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
-//   const endDate = format(new Date(params.end_date), "yyyy-MM-dd")
-//   return post(`promotions`, params, { name: "AddPromotionItem" })
-// }
+
+export const editCmsItem = async (params: Response.CmsDetail) => {
+  return post(`cms/detail/${params.id}`, params, { name: "editCmsItem" })
+}
+
+export const addCmsItem = async (params: Response.CmsDetail) => {
+  return post(`cms`, params, { name: "addCmsItem" })
+}
