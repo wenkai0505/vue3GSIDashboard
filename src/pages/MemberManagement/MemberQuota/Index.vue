@@ -433,14 +433,13 @@
             @update:model-value="getPromotionInfo()"
           />
         </div>
-        <!--
+
         <div class="col-12" v-if="dialogData.add.type === 'Withdraw'">
           <div class="q-mt-md q-ml-xs">{{ $t("common.amount_of_payment") }} : {{ turnover }}</div>
         </div>
         <div class="col-12" v-if="dialogData.add.type === 'Withdraw'">
           <div class="q-mt-md q-ml-xs">{{ $t("common.withdrawal_audit") }} : {{ audit_turnover }}</div>
         </div>
-        -->
 
         <!-- 備註 -->
         <div class="col-12">
@@ -1129,10 +1128,7 @@
   const getPromotion = async (currency: number) => {
     const sendData = {
       currency: currency,
-      enable: true,
-      size: 50,
-      start: format(subMonths(new Date(), 3), "yyyy-MM-dd"),
-      end: format(new Date(), "yyyy-MM-dd")
+      enable: true
     }
     const { data } = await getPromotionList(sendData)
 

@@ -428,14 +428,14 @@ export const MemberQuotaCheckAccount = (params: { member_account_list: [] }) =>
 export type GetPromotionList = {
   currency: number
   enable: boolean
-  start: string
-  end: string
 }
 
 export const getPromotionList = async (params: GetPromotionList) => {
   const payload = {
     currency_id: params.currency,
-    enable: params.enable
+    enable: params.enable,
+    activity: true,
+    size: 50
     /*start_date: params.start,
     end_date: params.end*/
   }
