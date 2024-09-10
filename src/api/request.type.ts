@@ -12,7 +12,14 @@ import {
   SETTLEMENT_CYCLE,
   GIFT_TYPE,
   RECEIVE_STATUS,
-  CMS_TYPE
+  GAME_TYPE,
+  CMS_TYPE,
+  CMS_ARRANGEMENT,
+  CMS_ENTRANCE_SORT,
+  CMS_ENTRANCE_TYPE,
+  CMS_DISPLAY_LOGIN,
+  CMS_DISPLAY_DEVICE,
+  CMS_OPENING_METHOD
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -1322,4 +1329,46 @@ export type UpdateCmsItemStatus = {
   id: number
   enabled: boolean
   type: CMS_TYPE.Enums
+}
+
+export type CmsLangTitle = Partial<Record<LANGUAGE_TYPE.Enums, string>>
+
+export type CmsSettingItem = {
+  lang: CmsLangTitle
+  icon: string
+  arrangement: CMS_ARRANGEMENT.Enums
+  entrance_sort: CMS_ENTRANCE_SORT.Enums
+  display_login: CMS_DISPLAY_LOGIN.Enums
+  display_device: CMS_DISPLAY_DEVICE.Enums
+  opening_method: CMS_OPENING_METHOD.Enums
+  logo_sort: number[]
+}
+
+export type CmsEntranceItem = {
+  type: CMS_ENTRANCE_TYPE.Enums
+  payload: {
+    product_code?: number
+    game_type?: GAME_TYPE.Enums
+    game_code?: string
+    link?: string
+    opening_method?: CMS_OPENING_METHOD.Enums
+    link_id?: CMS_ENTRANCE_TYPE.Enums
+  }
+  lang: CmsLangTitle
+  img: string
+}
+
+export type CmsPageItem = {
+  lang: LANGUAGE_TYPE.Enums
+  title: string
+  content: string
+}
+
+export type CmsForm = {
+  id?: number
+  type: CMS_TYPE.Enums
+  title: string
+  setting: CmsSettingItem
+  entrance: CmsEntranceItem[]
+  page: CmsPageItem[]
 }

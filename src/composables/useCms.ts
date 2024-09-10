@@ -7,6 +7,7 @@ import { clone } from "ramda"
 import { useSearch } from "@/hook/useSearch"
 import { useCommon } from "src/hook/useCommon"
 import { useSiteStore } from "src/stores/siteStore"
+import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
 import {
   CMS_TYPE,
   CMS_ARRANGEMENT,
@@ -20,11 +21,6 @@ import {
 import { getCmsList, getCmsDetail, updateCmsItemSort, updateCmsItemStatus, addCmsItem, editCmsItem } from "src/api/cms"
 import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
-
-export type CmsState = {
-  list: Response.CmsList
-  detailItem: Response.CmsDetail
-}
 
 export function useCms() {
   const $q = useQuasar()
@@ -138,7 +134,7 @@ export function useCms() {
     return langObj
   })
 
-  const emptyCmsEntrance = computed<Response.CmsEntranceItem>(() => {
+  const emptyCmsEntrance = computed<Request.CmsEntranceItem>(() => {
     return {
       type: CMS_ENTRANCE_TYPE.Enums.GAME_LINK,
       lang: clone(titleLangObj.value),
@@ -149,7 +145,7 @@ export function useCms() {
 
   const isLoading = ref(false)
   const cmsList = ref<Response.CmsList>([])
-  const cmsDetail = ref<Response.CmsDetail>({
+  const cmsForm = ref<Request.CmsForm>({
     type: CMS_TYPE.Enums.HOME,
     title: "",
     setting: {
@@ -172,8 +168,8 @@ export function useCms() {
     })
   })
 
-  function initCmsDetail(type: CMS_TYPE.Enums) {
-    cmsDetail.value = {
+  function initCmsForm(type: CMS_TYPE.Enums) {
+    cmsForm.value = {
       type: type,
       title: "",
       setting: {
@@ -197,9 +193,9 @@ export function useCms() {
     }
   }
 
-  function addCmsDetailEntrance() {
+  function addCmsFormEntrance() {
     const deepCloneEntrance = clone(emptyCmsEntrance.value)
-    cmsDetail.value.entrance.push(deepCloneEntrance)
+    cmsForm.value.entrance.push(deepCloneEntrance)
   }
 
   async function handleGetCmsList(type: CMS_TYPE.Enums) {
@@ -220,28 +216,66 @@ export function useCms() {
     isLoading.value = false
 
     if (status.value) {
-      cmsDetail.value = tableData.value
-      cmsDetail.value.id = id
+      cmsDetailToForm(tableData.value, id)
+      checkLangList()
     }
-    checkLangList()
+  }
+
+  function formatImg(item: { base64: string; path: string; updatedTime: number }) {
+    if (item.base64) {
+      return item.base64
+    }
+    if (item.path) {
+      return `${relativeToAbsoluteResource(item.path).href}?v=${item.updatedTime}`
+    }
+    return ""
+  }
+
+  function cmsDetailToForm(item: Response.CmsDetail, id: number) {
+    cmsForm.value.id = id
+    cmsForm.value.title = item.title
+    cmsForm.value.setting.lang = item.setting.lang
+    cmsForm.value.setting.icon = formatImg({
+      base64: item.setting.icon_base64,
+      path: item.setting.icon_path,
+      updatedTime: item.setting.updated_time
+    })
+    cmsForm.value.setting.arrangement = item.setting.payload.arrangement
+    cmsForm.value.setting.entrance_sort = item.setting.payload.entrance_sort
+    cmsForm.value.setting.display_login = item.setting.payload.display_login
+    cmsForm.value.setting.display_device = item.setting.payload.display_device
+    cmsForm.value.setting.opening_method = item.setting.payload.opening_method
+    cmsForm.value.setting.logo_sort = item.setting.logo_sort
+    cmsForm.value.entrance = item.entrance.map((e) => {
+      if (!e.payload) {
+        e.payload = {}
+        handleEntranceType(e as any as Request.CmsEntranceItem)
+      }
+      return {
+        type: e.type,
+        payload: e.payload,
+        lang: e.lang,
+        img: formatImg({ base64: e.img_base64, path: e.img_path, updatedTime: e.updated_time })
+      }
+    })
+    cmsForm.value.page = item.page
   }
 
   function checkLangList() {
     // 如果後續有新開語系，要補上欄位供編輯
-    const pageLangList = cmsDetail.value.page.map((e) => e.lang)
-    console.log("pageLangList", pageLangList)
+    const pageLangList = cmsForm.value.page.map((e) => e.lang)
     Object.keys(titleLangObj.value).forEach((e) => {
       const lang = e as LANGUAGE_TYPE.Enums
-      if (!cmsDetail.value.setting.lang[lang]) {
-        cmsDetail.value.setting.lang[lang] = ""
+      if (!cmsForm.value.setting.lang[lang]) {
+        cmsForm.value.setting.lang[lang] = ""
       }
-      cmsDetail.value.entrance.forEach((entrance) => {
+      cmsForm.value.entrance.forEach((entrance) => {
         if (!entrance.lang[lang]) {
           entrance.lang[lang] = ""
         }
       })
       if (!pageLangList.includes(lang)) {
-        cmsDetail.value.page.push({
+        cmsForm.value.page.push({
           lang,
           title: "",
           content: ""
@@ -281,10 +315,10 @@ export function useCms() {
     }
   }
 
-  async function handleAddCmsItem() {
+  async function handleAddCmsItem(routerName: string) {
     const { search, status } = useSearch(addCmsItem)
     isLoading.value = true
-    await search(cmsDetail.value)
+    await search(cmsForm.value)
     isLoading.value = false
     if (status.value) {
       $q.notify({
@@ -293,14 +327,18 @@ export function useCms() {
         position: "top",
         timeout: 300
       })
+      if (routerName) {
+        router.push({ name: routerName })
+        return
+      }
       router.back()
     }
   }
 
-  async function handleEditCmsItem() {
+  async function handleEditCmsItem(routerName: string) {
     const { search, status } = useSearch(editCmsItem)
     isLoading.value = true
-    await search(cmsDetail.value)
+    await search(cmsForm.value)
     isLoading.value = false
     if (status.value) {
       $q.notify({
@@ -309,10 +347,16 @@ export function useCms() {
         position: "top",
         timeout: 300
       })
+      if (routerName) {
+        router.push({ name: routerName })
+        return
+      }
+      router.back()
     }
   }
 
-  function handleEntranceType(item: Response.CmsEntranceItem) {
+  function handleEntranceType(item: Request.CmsEntranceItem) {
+    // TODO:
     switch (item.type) {
       case CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK:
         item.payload = {
@@ -354,14 +398,14 @@ export function useCms() {
     /** cms 列表 */
     cmsList,
 
-    /** cms 內容 */
-    cmsDetail,
+    /** cms 表單 */
+    cmsForm,
 
     /** 初始化cme detail */
-    initCmsDetail,
+    initCmsForm,
 
     /** 新增自訂入口 */
-    addCmsDetailEntrance,
+    addCmsFormEntrance,
 
     /** 取得cms列表 */
     handleGetCmsList,

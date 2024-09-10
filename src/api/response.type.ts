@@ -2026,27 +2026,33 @@ export type CmsLangTitle = Partial<Record<LANGUAGE_TYPE.Enums, string>>
 
 export type CmsSettingItem = {
   lang: CmsLangTitle
-  icon: string
-  arrangement: CMS_ARRANGEMENT.Enums
-  entrance_sort: CMS_ENTRANCE_SORT.Enums
-  display_login: CMS_DISPLAY_LOGIN.Enums
-  display_device: CMS_DISPLAY_DEVICE.Enums
-  opening_method: CMS_OPENING_METHOD.Enums
+  icon_path: string
+  icon_base64: string
+  payload: {
+    arrangement: CMS_ARRANGEMENT.Enums
+    entrance_sort: CMS_ENTRANCE_SORT.Enums
+    display_login: CMS_DISPLAY_LOGIN.Enums
+    display_device: CMS_DISPLAY_DEVICE.Enums
+    opening_method: CMS_OPENING_METHOD.Enums
+  }
   logo_sort: number[]
+  updated_time: number
 }
 
 export type CmsEntranceItem = {
+  lang: CmsLangTitle
+  img_path: string
+  img_base64: string
   type: CMS_ENTRANCE_TYPE.Enums
+  updated_time: number
   payload: {
     product_code?: number
-    game_type?: GAME_TYPE.Enums
     game_code?: string
+    game_type?: GAME_TYPE.Enums
     link?: string
     opening_method?: CMS_OPENING_METHOD.Enums
     link_id?: CMS_ENTRANCE_TYPE.Enums
   }
-  lang: CmsLangTitle
-  img: string
 }
 
 export type CmsPageItem = {
@@ -2056,8 +2062,6 @@ export type CmsPageItem = {
 }
 
 export type CmsDetail = {
-  id?: number
-  type: CMS_TYPE.Enums
   title: string
   setting: CmsSettingItem
   entrance: CmsEntranceItem[]

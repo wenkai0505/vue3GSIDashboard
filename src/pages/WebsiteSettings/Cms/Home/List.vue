@@ -35,7 +35,12 @@
           </q-td>
           <!-- TODO: icon 確認api 資料 -->
           <q-td key="icon" :props="props">
-            <img v-if="props.row.icon_path" :src="props.row.icon_path" alt="" class="icon-img" />
+            <img
+              v-if="props.row.icon_path"
+              :src="relativeToAbsoluteResource(props.row.icon_path).href"
+              alt=""
+              class="icon-img"
+            />
             <img v-else :src="cmsIconDefault()" alt="" class="icon-img" />
           </q-td>
           <!-- 啟停用 -->
@@ -75,6 +80,7 @@
   import { CMS_TYPE } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
+  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
 
   const { t } = useI18n()
   const { optionsSort, cmsList, handleGetCmsList, handleCmsItemSort, handleCmsItemStatus } = useCms()

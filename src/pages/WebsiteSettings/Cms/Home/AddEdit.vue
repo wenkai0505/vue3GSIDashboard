@@ -9,7 +9,7 @@
             <q-card-section class="row items-center q-gutter-md">
               <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("table_header.title") }}</h3>
               <q-input
-                v-model="cmsDetail.title"
+                v-model="cmsForm.title"
                 dense
                 outlined
                 class="cms-form-input"
@@ -20,10 +20,10 @@
             <q-card-section>
               <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.member_portal_title") }}</h3>
               <div class="row items-center q-gutter-md">
-                <div v-for="item in Object.keys(cmsDetail.setting.lang)" :key="item">
+                <div v-for="item in Object.keys(cmsForm.setting.lang)" :key="item">
                   <span>{{ item }}</span>
                   <q-input
-                    v-model="cmsDetail.setting.lang[item as LANGUAGE_TYPE.Enums]"
+                    v-model="cmsForm.setting.lang[item as LANGUAGE_TYPE.Enums]"
                     dense
                     outlined
                     class="cms-form-input"
@@ -39,7 +39,7 @@
                 <span>ICON</span>
                 <div class="row items-end" style="width: 16.875rem">
                   <PreviewImage
-                    :parentImage="cmsDetail.setting.icon"
+                    :parentImage="cmsForm.setting.icon"
                     :defaultImage="cmsIconUploadDefault()"
                     :aspectRatio="'64/64'"
                     :maxWidth="'64px'"
@@ -59,7 +59,7 @@
               <div>
                 <span>{{ $t("cms.sorting_method") }}</span>
                 <q-select
-                  v-model="cmsDetail.setting.entrance_sort"
+                  v-model="cmsForm.setting.entrance_sort"
                   :options="entranceSortList"
                   dense
                   options-dense
@@ -74,7 +74,7 @@
               <div>
                 <span>{{ $t("cms.entrance_sorting") }}</span>
                 <q-select
-                  v-model="cmsDetail.setting.arrangement"
+                  v-model="cmsForm.setting.arrangement"
                   :options="arrangementList"
                   dense
                   options-dense
@@ -91,78 +91,90 @@
               <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.custom_entrance") }}</h3>
               <div class="row items-start q-gutter-md">
                 <!-- 自訂入口卡片 -->
-                <div
-                  v-for="(entrance, entranceIndex) in cmsDetail.entrance"
-                  :key="`entrance-${entranceIndex}`"
-                  class="card-entrance"
+                <VueDraggableNext
+                  :list="cmsForm.entrance"
+                  :disabled="disabledDrag"
+                  class="drag-container row items-start q-gutter-md"
                 >
-                  <!-- header -->
-                  <div class="entrance-header">
-                    <div class="row items-center">
-                      <!-- TODO: 排序 -->
-                      <img :src="btnSort()" alt="sort-button" />
-                      <span class="text-weight-bold">{{ $t("table_header.order") }}{{ entranceIndex + 1 }}</span>
+                  <div
+                    v-for="(entrance, entranceIndex) in cmsForm.entrance"
+                    :key="`entrance-${entranceIndex}`"
+                    class="card-entrance"
+                  >
+                    <!-- header -->
+                    <div class="entrance-header">
+                      <div class="row items-center">
+                        <img
+                          :src="btnSort()"
+                          alt="sort-button"
+                          @mouseenter="disabledDrag = false"
+                          @mouseleave="disabledDrag = true"
+                          @touchstart="disabledDrag = false"
+                          @touchend="disabledDrag = true"
+                        />
+                        <span class="text-weight-bold">{{ $t("table_header.order") }}{{ entranceIndex + 1 }}</span>
+                      </div>
+                      <img :src="btnTrash()" alt="delete-button" @click="cmsForm.entrance.splice(entranceIndex, 1)" />
                     </div>
-                    <!-- TODO: 刪除 -->
-                    <img :src="btnTrash()" alt="delete-button" />
+                    <!-- img -->
+                    <div class="row justify-center items-center">
+                      <PreviewImage
+                        :parentImage="entrance.img"
+                        :defaultImage="cmsIconUploadDefault()"
+                        :aspectRatio="'1/1'"
+                        :maxWidth="'10rem'"
+                        @update:modelValue="updateEntranceImgUrl($event, entrance)"
+                        imageToBase64
+                      />
+                    </div>
+                    <!-- TODO: 拆組件連結 -->
+                    <div class="entrance-link">
+                      <q-select
+                        v-model="entrance.type"
+                        :options="entranceTypeList"
+                        dense
+                        options-dense
+                        outlined
+                        map-options
+                        emit-value
+                        class="cms-form-input"
+                        @update:modelValue="handleEntranceType(entrance)"
+                      >
+                      </q-select>
+                    </div>
+                    <div v-if="entrance.type === 3" class="entrance-link">
+                      <q-select
+                        v-model="entrance.payload.opening_method"
+                        :options="openingMethodList"
+                        dense
+                        options-dense
+                        outlined
+                        map-options
+                        emit-value
+                        class="cms-form-input"
+                      >
+                      </q-select>
+                    </div>
+                    <div v-if="entrance.type === 3" class="entrance-link">
+                      <q-input v-model="entrance.payload.link" dense outlined class="cms-form-input"> </q-input>
+                    </div>
+                    <div v-for="lang in Object.keys(entrance.lang)" :key="lang" class="entrance-title-row">
+                      <span>{{ LANGUAGE_TYPE.Abbreviation[lang as LANGUAGE_TYPE.Enums] }}</span>
+                      <q-input
+                        v-model="entrance.lang[lang as LANGUAGE_TYPE.Enums]"
+                        dense
+                        outlined
+                        class="cms-form-input"
+                        :placeholder="$t('common.please_enter_content')"
+                      ></q-input>
+                    </div>
                   </div>
-                  <!-- img -->
-                  <div class="row justify-center items-center">
-                    <PreviewImage
-                      :parentImage="entrance.img"
-                      :defaultImage="cmsIconUploadDefault()"
-                      :aspectRatio="'1/1'"
-                      :maxWidth="'10rem'"
-                      @update:modelValue="updateEntranceImgUrl($event, entrance)"
-                      imageToBase64
-                    />
-                  </div>
-                  <!-- TODO: 拆組件連結 -->
-                  <div class="entrance-link">
-                    <q-select
-                      v-model="entrance.type"
-                      :options="entranceTypeList"
-                      dense
-                      options-dense
-                      outlined
-                      map-options
-                      emit-value
-                      class="cms-form-input"
-                      @update:modelValue="handleEntranceType(entrance)"
-                    >
-                    </q-select>
-                  </div>
-                  <div v-if="entrance.type === 3" class="entrance-link">
-                    <q-select
-                      v-model="entrance.payload.opening_method"
-                      :options="openingMethodList"
-                      dense
-                      options-dense
-                      outlined
-                      map-options
-                      emit-value
-                      class="cms-form-input"
-                    >
-                    </q-select>
-                  </div>
-                  <div v-if="entrance.type === 3" class="entrance-link">
-                    <q-input v-model="entrance.payload.link" dense outlined class="cms-form-input"> </q-input>
-                  </div>
-                  <div v-for="lang in Object.keys(entrance.lang)" :key="lang" class="entrance-title-row">
-                    <span>{{ LANGUAGE_TYPE.Abbreviation[lang as LANGUAGE_TYPE.Enums] }}</span>
-                    <q-input
-                      v-model="entrance.lang[lang as LANGUAGE_TYPE.Enums]"
-                      dense
-                      outlined
-                      class="cms-form-input"
-                      :placeholder="$t('common.please_enter_content')"
-                    ></q-input>
-                  </div>
-                </div>
+                </VueDraggableNext>
+
                 <!-- 新增自訂入口 -->
                 <div class="card-entrance add-container">
                   <h4 class="add-title">{{ $t("cms.click_add_entrance") }}</h4>
-                  <img :src="btnAdd()" alt="add-button" class="add-img" @click="addCmsDetailEntrance" />
+                  <img :src="btnAdd()" alt="add-button" class="add-img" @click="addCmsFormEntrance" />
                 </div>
               </div>
             </q-card-section>
@@ -181,25 +193,27 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, onMounted } from "vue"
+  import { computed, onMounted, ref } from "vue"
   import { useRoute } from "vue-router"
   import { useImage } from "src/hook/useImage"
   import { useCms } from "src/composables/useCms"
   import { CMS_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
   import type * as Response from "src/api/response.type"
+  import type * as Request from "src/api/request.type"
   import SubPageOnlyTitle from "layouts/SubPage/OnlyTitle.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import { VueDraggableNext } from "vue-draggable-next"
 
   const route = useRoute()
   const { cmsIconUploadDefault, btnSort, btnTrash, btnAdd } = useImage()
   const {
-    cmsDetail,
+    cmsForm,
     entranceSortList,
     arrangementList,
     entranceTypeList,
     openingMethodList,
-    initCmsDetail,
-    addCmsDetailEntrance,
+    initCmsForm,
+    addCmsFormEntrance,
     handleGetCmsDetail,
     handleAddCmsItem,
     handleEditCmsItem,
@@ -209,30 +223,31 @@
 
   const isEditMode = computed(() => {
     const routeName = route.name as string
-    return routeName.includes("Edit")
+    return routeName.toLowerCase().includes("edit")
   })
+  const disabledDrag = ref(true)
 
   const updateIconUrl = (value: string) => {
-    cmsDetail.value.setting.icon = value
+    cmsForm.value.setting.icon = value
   }
 
-  const updateEntranceImgUrl = (value: string, item: Response.CmsEntranceItem) => {
+  const updateEntranceImgUrl = (value: string, item: Request.CmsEntranceItem) => {
     item.img = value
   }
 
   const handleSubmit = () => {
     if (isEditMode.value) {
-      handleEditCmsItem()
+      handleEditCmsItem("CmsHomeList")
       return
     }
-    handleAddCmsItem()
+    handleAddCmsItem("CmsHomeList")
   }
 
   onMounted(() => {
     if (isEditMode.value && cmsId.value) {
       handleGetCmsDetail(cmsId.value)
     } else {
-      initCmsDetail(CMS_TYPE.Enums.HOME)
+      initCmsForm(CMS_TYPE.Enums.HOME)
     }
   })
 </script>
@@ -240,4 +255,5 @@
 <style lang="scss" scoped>
   @import "../../../../css/_variable.sass";
   @import "../../../../css/cms.scss";
+  @import "../../../../css/dragTable.scss";
 </style>

@@ -18,7 +18,7 @@ export const getCmsList = async (params: Request.GetCmsList) => {
 }
 
 export const getCmsDetail = async (id: number) => {
-  return get<Response.GetPromotionDetail>(`cms/${id}`, null, { name: "getCmsDetail" })
+  return get<Response.GetPromotionDetail>(`cms/detail/${id}`, null, { name: "getCmsDetail" })
 }
 
 export const updateCmsItemSort = async (params: Request.UpdateCmsItemSort) => {
@@ -29,10 +29,10 @@ export const updateCmsItemStatus = async (params: Request.UpdateCmsItemStatus) =
   return put(`cms/enabled/${params.id}`, { enabled: params.enabled }, { name: "updateCmsItemStatus" })
 }
 
-export const editCmsItem = async (params: Response.CmsDetail) => {
-  return post(`cms/detail/${params.id}`, params, { name: "editCmsItem" })
+export const editCmsItem = async (params: Request.CmsForm) => {
+  return put(`cms/detail/${params.id}`, params, { name: "editCmsItem" })
 }
 
-export const addCmsItem = async (params: Response.CmsDetail) => {
+export const addCmsItem = async (params: Request.CmsForm) => {
   return post(`cms`, params, { name: "addCmsItem" })
 }
