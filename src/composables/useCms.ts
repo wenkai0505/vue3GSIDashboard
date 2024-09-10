@@ -7,6 +7,7 @@ import { clone } from "ramda"
 import { useSearch } from "@/hook/useSearch"
 import { useCommon } from "src/hook/useCommon"
 import { useSiteStore } from "src/stores/siteStore"
+import { useQueryStore } from "src/stores/queryStore"
 import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
 import {
   CMS_TYPE,
@@ -27,6 +28,7 @@ export function useCms() {
   const { t } = useI18n()
   const router = useRouter()
   const siteStore = useSiteStore()
+  const queryStore = useQueryStore()
   const { langList } = storeToRefs(siteStore)
   const { numberEnumToArray } = useCommon()
 
@@ -355,21 +357,31 @@ export function useCms() {
     }
   }
 
-  function handleEntranceType(item: Request.CmsEntranceItem) {
-    // TODO:
+  async function handleEntranceType(item: Request.CmsEntranceItem) {
+    // TODO: 遊戲連結；內部頁面
     switch (item.type) {
+      case CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY:
+        await queryStore.getGameTypeList()
+        item.payload = {
+          game_type: queryStore.gameTypeList.length ? (queryStore.gameTypeList[0].value as number) : 0
+        }
+        break
       case CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK:
         item.payload = {
           link: "",
           opening_method: 0
         }
         break
-
+      case CMS_ENTRANCE_TYPE.Enums.HOMEPAGE_SECTION:
+        await queryStore.getCmsHomeList()
+        item.payload = {
+          link_id: queryStore.cmsHomeList.length ? (queryStore.cmsHomeList[0].value as number) : 0
+        }
+        break
       default:
         break
     }
   }
-
   return {
     /** sort input option */
     optionsSort,

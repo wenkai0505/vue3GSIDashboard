@@ -11,6 +11,7 @@ import { useLanguageStore } from "@/stores/languageStore"
 import { getAdminAccountPermissionList } from "@/api/adminAccount"
 import { getAccountFlowType } from "@/api/report"
 import { getMemberTags } from "@/api/member"
+import { getCmsList } from "@/api/cms"
 
 /**
  * 暫時用來產假 enum 資料
@@ -95,6 +96,7 @@ export const useQueryStore = defineStore("queryStore", {
       agentDropdownList: [] as string[],
       productNameList: [] as string[],
       gameTypeList: [] as DropdownType[],
+      cmsHomeList: [] as DropdownType[],
       quotaTypeList: [] as Constants.QUOTA_TYPE.Enums[],
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
@@ -258,6 +260,26 @@ export const useQueryStore = defineStore("queryStore", {
 
       this.gameTypeList = sortedData.map((e) => {
         const label = e.game_type
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getCmsHomeList() {
+      if (this.cmsHomeList.length) {
+        return
+      }
+      const { data } = await getCmsList({ type: Constants.CMS_TYPE.Enums.HOME })
+      if (!data || !data.length) {
+        this.cmsHomeList.length = 0
+        return
+      }
+      const sortedData = data.sort((a, b) => a.id - b.id)
+
+      this.cmsHomeList = sortedData.map((e) => {
+        const label = e.title
         const value = e.id
         return {
           label,

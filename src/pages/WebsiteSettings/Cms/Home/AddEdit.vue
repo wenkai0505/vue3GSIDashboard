@@ -127,37 +127,7 @@
                         imageToBase64
                       />
                     </div>
-                    <!-- TODO: 拆組件連結 -->
-                    <div class="entrance-link">
-                      <q-select
-                        v-model="entrance.type"
-                        :options="entranceTypeList"
-                        dense
-                        options-dense
-                        outlined
-                        map-options
-                        emit-value
-                        class="cms-form-input"
-                        @update:modelValue="handleEntranceType(entrance)"
-                      >
-                      </q-select>
-                    </div>
-                    <div v-if="entrance.type === 3" class="entrance-link">
-                      <q-select
-                        v-model="entrance.payload.opening_method"
-                        :options="openingMethodList"
-                        dense
-                        options-dense
-                        outlined
-                        map-options
-                        emit-value
-                        class="cms-form-input"
-                      >
-                      </q-select>
-                    </div>
-                    <div v-if="entrance.type === 3" class="entrance-link">
-                      <q-input v-model="entrance.payload.link" dense outlined class="cms-form-input"> </q-input>
-                    </div>
+                    <EntranceLink v-model="entrance.type" :entrance="entrance" />
                     <div v-for="lang in Object.keys(entrance.lang)" :key="lang" class="entrance-title-row">
                       <span>{{ LANGUAGE_TYPE.Abbreviation[lang as LANGUAGE_TYPE.Enums] }}</span>
                       <q-input
@@ -198,11 +168,11 @@
   import { useImage } from "src/hook/useImage"
   import { useCms } from "src/composables/useCms"
   import { CMS_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
-  import type * as Response from "src/api/response.type"
   import type * as Request from "src/api/request.type"
+  import { VueDraggableNext } from "vue-draggable-next"
   import SubPageOnlyTitle from "layouts/SubPage/OnlyTitle.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
-  import { VueDraggableNext } from "vue-draggable-next"
+  import EntranceLink from "src/pages/WebsiteSettings/Cms/component/EntranceLink.vue"
 
   const route = useRoute()
   const { cmsIconUploadDefault, btnSort, btnTrash, btnAdd } = useImage()
@@ -210,14 +180,11 @@
     cmsForm,
     entranceSortList,
     arrangementList,
-    entranceTypeList,
-    openingMethodList,
     initCmsForm,
     addCmsFormEntrance,
     handleGetCmsDetail,
     handleAddCmsItem,
-    handleEditCmsItem,
-    handleEntranceType
+    handleEditCmsItem
   } = useCms()
   const cmsId = computed(() => Number(route.params.id) || 0)
 
