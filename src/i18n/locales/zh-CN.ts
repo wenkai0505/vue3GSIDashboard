@@ -292,7 +292,12 @@ export default {
     "new_tab": "另开分页",
     "redirect": "本页导转",
     "enter_link": "输入连结",
-    "please_select_redirect_method": "请选择开启方式"
+    "please_select_redirect_method": "请选择开启方式",
+    "search": "搜索...",
+    "no_result": "没有结果",
+    "supplier_logo": "供应商LOGO",
+    "select_supplier": "选择要的供应商",
+    "supplier_sorting": "供应商排序"
   },
   "pagination": {
     "page": "页",
@@ -1142,6 +1147,7 @@ export default {
     "date_type_is_required": "请至少选择一个时间类型",
     "file_size_exceeds_limit": "档案大小超过限制",
     "form_validate_error_tip": "请正确填写栏位",
+    "entrance_required": "最少要有一个自订入口",
     "please_select_member_account": "请选择会员帐号",
     "the_amount_greater_than_0": "金额需大于0",
     "please_check_permissions": "请勾选权限",

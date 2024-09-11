@@ -7,13 +7,15 @@
           <q-card flat>
             <!-- 標題 -->
             <q-card-section class="row items-center q-gutter-md">
-              <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("table_header.title") }}</h3>
+              <h3 class="text-subtitle1 text-weight-bold q-my-none">{{ $t("table_header.title") }}</h3>
               <q-input
                 v-model="cmsForm.title"
                 dense
                 outlined
                 class="cms-form-input"
                 :placeholder="$t('common.please_enter_content')"
+                lazy-rules
+                :rules="[Rules.required()]"
               ></q-input>
             </q-card-section>
             <!-- 會員端標題 -->
@@ -85,11 +87,26 @@
                 >
                 </q-select>
               </div>
+              <!-- 顯示裝置 -->
+              <div>
+                <span>{{ $t("cms.display_device") }}</span>
+                <q-select
+                  v-model="cmsForm.setting.display_device"
+                  :options="displayDeviceList"
+                  dense
+                  options-dense
+                  outlined
+                  map-options
+                  emit-value
+                  class="cms-form-input"
+                >
+                </q-select>
+              </div>
             </q-card-section>
             <!-- 自訂入口 -->
             <q-card-section>
-              <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.custom_entrance") }}</h3>
-              <div class="row items-start q-gutter-md">
+              <h3 class="text-subtitle1 text-weight-bold">{{ $t("cms.custom_entrance") }}</h3>
+              <div class="row items-start entrance-row">
                 <!-- 自訂入口卡片 -->
                 <VueDraggableNext
                   :list="cmsForm.entrance"
@@ -150,10 +167,19 @@
             </q-card-section>
             <!-- btns -->
             <q-card-actions class="btns q-mt-xl q-py-md" align="center">
-              <q-btn outline color="main-color" class="q-mr-sm col-2" size="md" :to="{ name: 'CmsHomeList' }">
+              <q-btn
+                outline
+                color="main-color"
+                class="q-mr-sm col-2"
+                size="md"
+                :to="{ name: 'CmsHomeList' }"
+                :loading="isLoading"
+              >
                 {{ $t("btn.cancel") }}
               </q-btn>
-              <q-btn color="main-color" class="col-2" size="md" type="submit">{{ $t("btn.save") }}</q-btn>
+              <q-btn color="main-color" class="col-2" size="md" type="submit" :loading="isLoading">{{
+                $t("btn.save")
+              }}</q-btn>
             </q-card-actions>
           </q-card>
         </q-form>
@@ -165,8 +191,11 @@
 <script lang="ts" setup>
   import { computed, onMounted, ref } from "vue"
   import { useRoute } from "vue-router"
+  import { useI18n } from "vue-i18n"
+  import { useQuasar } from "quasar"
   import { useImage } from "src/hook/useImage"
   import { useCms } from "src/composables/useCms"
+  import { useRule } from "src/hook/useRule"
   import { CMS_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import { VueDraggableNext } from "vue-draggable-next"
@@ -174,12 +203,17 @@
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import EntranceLink from "src/pages/WebsiteSettings/Cms/component/EntranceLink.vue"
 
+  const { t } = useI18n()
+  const $q = useQuasar()
   const route = useRoute()
   const { cmsIconUploadDefault, btnSort, btnTrash, btnAdd } = useImage()
+  const Rules = useRule()
   const {
+    isLoading,
     cmsForm,
     entranceSortList,
     arrangementList,
+    displayDeviceList,
     initCmsForm,
     addCmsFormEntrance,
     handleGetCmsDetail,
@@ -203,6 +237,16 @@
   }
 
   const handleSubmit = () => {
+    if (!cmsForm.value.entrance.length) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.entrance_required"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+
     if (isEditMode.value) {
       handleEditCmsItem("CmsHomeList")
       return
@@ -215,6 +259,7 @@
       handleGetCmsDetail(cmsId.value)
     } else {
       initCmsForm(CMS_TYPE.Enums.HOME)
+      addCmsFormEntrance()
     }
   })
 </script>

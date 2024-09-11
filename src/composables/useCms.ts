@@ -33,7 +33,7 @@ export function useCms() {
   const { numberEnumToArray } = useCommon()
 
   const optionsSort = {
-    min: 0,
+    min: 1,
     minimumFractionDigits: "0",
     precision: "0",
     nullValue: ""
@@ -67,6 +67,28 @@ export function useCms() {
       const value = e as CMS_ENTRANCE_TYPE.Enums
       return {
         label: t(CMS_ENTRANCE_TYPE.I18nKeys[value]),
+        value
+      }
+    })
+  )
+
+  // 登入前後
+  const displayLoginList = computed(() =>
+    numberEnumToArray(CMS_DISPLAY_LOGIN.Enums).map((e) => {
+      const value = e as CMS_DISPLAY_LOGIN.Enums
+      return {
+        label: t(CMS_DISPLAY_LOGIN.I18nKeys[value]),
+        value
+      }
+    })
+  )
+
+  // 顯示裝置
+  const displayDeviceList = computed(() =>
+    numberEnumToArray(CMS_DISPLAY_DEVICE.Enums).map((e) => {
+      const value = e as CMS_DISPLAY_DEVICE.Enums
+      return {
+        label: t(CMS_DISPLAY_DEVICE.I18nKeys[value]),
         value
       }
     })
@@ -195,8 +217,9 @@ export function useCms() {
     }
   }
 
-  function addCmsFormEntrance() {
+  async function addCmsFormEntrance() {
     const deepCloneEntrance = clone(emptyCmsEntrance.value)
+    await handleEntranceType(deepCloneEntrance)
     cmsForm.value.entrance.push(deepCloneEntrance)
   }
 
@@ -218,6 +241,8 @@ export function useCms() {
     isLoading.value = false
 
     if (status.value) {
+      await queryStore.getGameTypeList()
+      await queryStore.getCmsHomeList()
       cmsDetailToForm(tableData.value, id)
       checkLangList()
     }
@@ -333,7 +358,6 @@ export function useCms() {
         router.push({ name: routerName })
         return
       }
-      router.back()
     }
   }
 
@@ -353,13 +377,20 @@ export function useCms() {
         router.push({ name: routerName })
         return
       }
-      router.back()
     }
   }
 
   async function handleEntranceType(item: Request.CmsEntranceItem) {
-    // TODO: 遊戲連結；內部頁面
+    // TODO: 內部頁面
     switch (item.type) {
+      case CMS_ENTRANCE_TYPE.Enums.GAME_LINK:
+        await queryStore.getGameTypeList()
+        item.payload = {
+          game_type: queryStore.gameTypeList.length ? (queryStore.gameTypeList[0].value as number) : 0,
+          product_code: 0,
+          game_code: ""
+        }
+        break
       case CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY:
         await queryStore.getGameTypeList()
         item.payload = {
@@ -382,20 +413,29 @@ export function useCms() {
         break
     }
   }
+
   return {
+    /** call api 中 */
+    isLoading,
     /** sort input option */
     optionsSort,
 
-    // 排列方式
+    /** 排列方式 */
     arrangementList,
 
-    // 入口排列
+    /** 入口排列 */
     entranceSortList,
 
-    // 入口連結
+    /** 入口連結 */
     entranceTypeList,
 
-    // 開啟連結方式
+    /** 登入前後 */
+    displayLoginList,
+
+    /** 顯示裝置 */
+    displayDeviceList,
+
+    /** 開啟連結方式 */
     openingMethodList,
 
     /** NavigationBar, Menu, H5置底選單共用表格欄位*/

@@ -14,6 +14,99 @@
     </q-select>
   </div>
   <!-- 遊戲連結 -->
+  <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK">
+    <div class="entrance-link">
+      <q-select
+        v-model="entrance.payload.game_type"
+        :options="queryStore.gameTypeList"
+        dense
+        options-dense
+        outlined
+        map-options
+        emit-value
+        class="cms-form-input"
+        @update:model-value="handleGameType"
+      >
+      </q-select>
+    </div>
+    <div class="entrance-link">
+      <q-select
+        v-model="entrance.payload.product_code"
+        :options="filterProductList"
+        dense
+        options-dense
+        outlined
+        map-options
+        emit-value
+        class="cms-form-input"
+        @update:model-value="handleProductCode"
+      >
+        <template #before-options>
+          <q-input
+            v-model="productKeyword"
+            dense
+            outlined
+            class="search-input q-mt-sm q-mx-sm"
+            :placeholder="$t('common.search')"
+          >
+            <template v-slot:prepend> <q-icon name="search" /> </template
+          ></q-input>
+        </template>
+        <template v-slot:no-option>
+          <q-input
+            v-model="productKeyword"
+            dense
+            outlined
+            class="search-input q-mt-sm q-mx-sm"
+            :placeholder="$t('common.search')"
+          >
+            <template v-slot:prepend> <q-icon name="search" /> </template
+          ></q-input>
+          <q-item>
+            <q-item-section class="text-grey"> {{ $t("common.no_result") }} </q-item-section>
+          </q-item>
+        </template>
+      </q-select>
+    </div>
+    <div class="entrance-link">
+      <q-select
+        v-model="entrance.payload.game_code"
+        :options="filterGameList"
+        dense
+        options-dense
+        outlined
+        map-options
+        emit-value
+        class="cms-form-input"
+      >
+        <template #before-options>
+          <q-input
+            v-model="gameKeyword"
+            dense
+            outlined
+            class="search-input q-mt-sm q-mx-sm"
+            :placeholder="$t('common.search')"
+          >
+            <template v-slot:prepend> <q-icon name="search" /> </template
+          ></q-input>
+        </template>
+        <template v-slot:no-option>
+          <q-input
+            v-model="gameKeyword"
+            dense
+            outlined
+            class="search-input q-mt-sm q-mx-sm"
+            :placeholder="$t('common.search')"
+          >
+            <template v-slot:prepend> <q-icon name="search" /> </template
+          ></q-input>
+          <q-item>
+            <q-item-section class="text-grey"> {{ $t("common.no_result") }} </q-item-section>
+          </q-item>
+        </template>
+      </q-select>
+    </div>
+  </template>
   <!-- 分類大廳 -->
   <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.CATEGORY_LOBBY">
     <div class="entrance-link">
@@ -69,10 +162,12 @@
 </template>
 
 <script setup lang="ts">
-  import { PropType, defineProps, defineModel } from "vue"
+  import { PropType, defineProps, defineModel, ref, computed, onMounted, watchEffect } from "vue"
   import { useCms } from "src/composables/useCms"
-  import { useQueryStore } from "src/stores/queryStore"
+  import { useQueryStore, DropdownType } from "src/stores/queryStore"
   import { CMS_ENTRANCE_TYPE } from "src/utils/constants"
+  import { getGameNameDropdown } from "src/api/game"
+  import { getProductDropdown } from "src/api/product"
   import type * as Request from "src/api/request.type"
 
   const { entranceTypeList, openingMethodList, handleEntranceType } = useCms()
@@ -85,6 +180,88 @@
       required: false,
       default: () => {
         return {}
+      }
+    }
+  })
+
+  const productKeyword = ref("")
+  const productList = ref<DropdownType[]>([])
+  const filterProductList = computed(() => {
+    if (productKeyword.value) {
+      const keyword = productKeyword.value.toLowerCase()
+      return productList.value.filter((product) => product.label.toLowerCase().includes(keyword))
+    }
+    return productList.value
+  })
+  const gameKeyword = ref("")
+  const gameList = ref<DropdownType[]>([])
+  const filterGameList = computed(() => {
+    if (gameKeyword.value) {
+      const keyword = gameKeyword.value.toLowerCase()
+      return gameList.value.filter((game) => game.label.toLowerCase().includes(keyword))
+    }
+    return gameList.value
+  })
+
+  async function handleGameType() {
+    props.entrance.payload.product_code = 0
+    await getProductList()
+    handleProductCode()
+  }
+
+  async function getProductList() {
+    const game_type = props.entrance.payload.game_type
+    const { data } = await getProductDropdown({ game_type, only_actived: true })
+    if (!data || !data.length) {
+      productList.value.length = 0
+      return
+    }
+    productList.value = data.map((e) => {
+      return {
+        label: e.product_name,
+        value: e.product_code
+      }
+    })
+    if (!props.entrance.payload.product_code) {
+      props.entrance.payload.product_code = data[0].product_code
+    }
+  }
+
+  async function handleProductCode() {
+    props.entrance.payload.game_code = ""
+    await getGameList()
+  }
+
+  async function getGameList() {
+    const game_type = props.entrance.payload.game_type
+    const product_code = props.entrance.payload.product_code
+    const { data } = await getGameNameDropdown({ game_type, product_code })
+    if (!data || !data.length) {
+      gameList.value.length = 0
+      return
+    }
+    gameList.value = data.map((e) => {
+      return {
+        label: e.game_name,
+        value: e.game_code
+      }
+    })
+    if (!props.entrance.payload.game_code) {
+      props.entrance.payload.game_code = data[0].game_code
+    }
+  }
+
+  onMounted(async () => {
+    if (props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK) {
+      if (props.entrance.payload.product_code) {
+        await getProductList()
+        if (props.entrance.payload.game_code) {
+          await getGameList()
+        } else {
+          handleProductCode()
+        }
+      } else {
+        handleGameType()
       }
     }
   })
