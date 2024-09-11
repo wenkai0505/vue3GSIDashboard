@@ -333,7 +333,6 @@ export function useCms() {
         router.push({ name: routerName })
         return
       }
-      router.back()
     }
   }
 
@@ -353,7 +352,6 @@ export function useCms() {
         router.push({ name: routerName })
         return
       }
-      router.back()
     }
   }
 
