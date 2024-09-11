@@ -79,6 +79,8 @@ export function useImage() {
   const btnTrash = () => new URL(`../assets/images/common/btn-trash.png`, import.meta.url).href
   const btnAdd = () => new URL(`../assets/images/common/btn-add.png`, import.meta.url).href
 
+  const cmsFooter = () => new URL(`../assets/images/common/provide/dg.png`, import.meta.url).href
+
   return {
     statisticsImg,
     logoImg,
@@ -100,6 +102,7 @@ export function useImage() {
     cmsIconUploadDefault,
     btnSort,
     btnTrash,
-    btnAdd
+    btnAdd,
+    cmsFooter
   }
 }
