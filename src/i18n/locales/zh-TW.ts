@@ -292,7 +292,12 @@ export default {
     "new_tab": "另開分頁",
     "redirect": "本頁導轉",
     "enter_link": "輸入連結",
-    "please_select_redirect_method": "請選擇開啟方式"
+    "please_select_redirect_method": "請選擇開啟方式",
+    "search": "搜尋...",
+    "no_result": "沒有結果",
+    "supplier_logo": "供應商LOGO",
+    "select_supplier": "選擇要的供應商",
+    "supplier_sorting": "供應商排序"
   },
   "pagination": {
     "page": "頁",
@@ -1142,6 +1147,7 @@ export default {
     "date_type_is_required": "請至少選擇一個時間類型",
     "file_size_exceeds_limit": "檔案大小超過限制",
     "form_validate_error_tip": "請正確填寫欄位",
+    "entrance_required": "最少要有一個自訂入口",
     "please_select_member_account": "請選擇會員帳號",
     "the_amount_greater_than_0": "金額需大於0",
     "please_check_permissions": "請勾選權限",

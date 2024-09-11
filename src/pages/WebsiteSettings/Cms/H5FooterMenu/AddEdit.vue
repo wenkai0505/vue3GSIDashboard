@@ -1,21 +1,196 @@
 <template>
-  H5FooterMenu Add
-  <q-btn :to="{ name: 'CmsH5FooterMenuList' }">go list</q-btn>
-  <div>{{ isEditMode }}</div>
+  <div class="q-pl-md q-pt-md q-pr-md">
+    <SubPageOnlyTitle :backLabelI18nKey="isEditMode ? 'btn.edit' : 'btn.add'" />
+    <div class="q-pa-md">
+      <div class="q-pa-xl bg-white">
+        <q-form @submit="handleSubmit">
+          <q-card flat>
+            <!-- 標題 -->
+            <q-card-section class="row items-center q-gutter-md">
+              <h3 class="text-subtitle1 text-weight-bold q-my-none">{{ $t("table_header.title") }}</h3>
+              <q-input
+                v-model="cmsForm.title"
+                dense
+                outlined
+                class="cms-form-input"
+                :placeholder="$t('common.please_enter_content')"
+                lazy-rules
+                :rules="[Rules.required()]"
+              ></q-input>
+            </q-card-section>
+            <!-- 會員端標題 -->
+            <q-card-section>
+              <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.member_portal_title") }}</h3>
+              <div class="row items-center q-gutter-md">
+                <div v-for="item in Object.keys(cmsForm.setting.lang)" :key="item">
+                  <span>{{ item }}</span>
+                  <q-input
+                    v-model="cmsForm.setting.lang[item as LANGUAGE_TYPE.Enums]"
+                    dense
+                    outlined
+                    class="cms-form-input"
+                    :placeholder="$t('common.please_enter_content')"
+                  ></q-input>
+                </div>
+              </div>
+            </q-card-section>
+            <!-- icon、排序方式、入口排序 -->
+            <q-card-section class="row items-center q-gutter-md">
+              <!-- icon -->
+              <div>
+                <span>ICON</span>
+                <div class="row items-end" style="width: 16.875rem">
+                  <PreviewImage
+                    :parentImage="cmsForm.setting.icon"
+                    :defaultImage="cmsIconUploadDefault()"
+                    :aspectRatio="'64/64'"
+                    :maxWidth="'64px'"
+                    @update:modelValue="updateIconUrl"
+                    imageToBase64
+                    :maxFileSize="102400"
+                  />
+                  <div>
+                    <p class="q-mb-none">
+                      {{ $t("edit_form.image_dimensions", { width: "36", height: "36", unit: $t("edit_form.px") }) }}
+                    </p>
+                    <p class="q-mb-none">{{ $t("edit_form.image_file_size", { limit: "100KB" }) }}</p>
+                  </div>
+                </div>
+              </div>
+              <!-- 開啟方式 -->
+              <div>
+                <span>{{ $t("common.redirect_method") }}</span>
+                <q-select
+                  v-model="cmsForm.setting.opening_method"
+                  :options="openingMethodList"
+                  dense
+                  options-dense
+                  outlined
+                  map-options
+                  emit-value
+                  class="cms-form-input"
+                >
+                </q-select>
+              </div>
+              <!-- 登入前/後 -->
+              <div>
+                <span>{{ $t("table_header.before_after_login") }}</span>
+                <q-select
+                  v-model="cmsForm.setting.display_login"
+                  :options="displayLoginList"
+                  dense
+                  options-dense
+                  outlined
+                  map-options
+                  emit-value
+                  class="cms-form-input"
+                >
+                </q-select>
+              </div>
+            </q-card-section>
+            <!-- 自訂入口 -->
+            <q-card-section>
+              <h3 class="text-subtitle1 text-weight-bold q-mb">{{ $t("common.link") }}</h3>
+              <div class="row items-center q-gutter-md">
+                <div v-for="(entrance, entranceIndex) in cmsForm.entrance" :key="`entrance-${entranceIndex}`">
+                  <EntranceLink v-model="entrance.type" :entrance="entrance" />
+                </div>
+              </div>
+            </q-card-section>
+
+            <!-- btns -->
+            <q-card-actions class="btns q-mt-xl q-py-md" align="center">
+              <q-btn
+                outline
+                color="main-color"
+                class="q-mr-sm col-2"
+                size="md"
+                :to="{ name: backRouteName }"
+                :loading="isLoading"
+              >
+                {{ $t("btn.cancel") }}
+              </q-btn>
+              <q-btn color="main-color" class="col-2" size="md" type="submit" :loading="isLoading">{{
+                $t("btn.save")
+              }}</q-btn>
+            </q-card-actions>
+          </q-card>
+        </q-form>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script lang="ts" setup>
-  import { ref, computed, onMounted, reactive } from "vue"
-  import { useRoute, useRouter } from "vue-router"
+  import { computed, onMounted } from "vue"
+  import { useRoute } from "vue-router"
+  import { useI18n } from "vue-i18n"
+  import { useQuasar } from "quasar"
+  import { useImage } from "src/hook/useImage"
+  import { useCms } from "src/composables/useCms"
+  import { useRule } from "src/hook/useRule"
+  import { CMS_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
+  import SubPageOnlyTitle from "layouts/SubPage/OnlyTitle.vue"
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import EntranceLink from "src/pages/WebsiteSettings/Cms/component/EntranceLink.vue"
 
+  const { t } = useI18n()
+  const $q = useQuasar()
   const route = useRoute()
-
+  const { cmsIconUploadDefault } = useImage()
+  const Rules = useRule()
+  const {
+    isLoading,
+    cmsForm,
+    displayLoginList,
+    openingMethodList,
+    initCmsForm,
+    addCmsFormEntrance,
+    handleGetCmsDetail,
+    handleAddCmsItem,
+    handleEditCmsItem
+  } = useCms()
+  const cmsId = computed(() => Number(route.params.id) || 0)
+  const backRouteName = "CmsH5FooterMenuList"
   const isEditMode = computed(() => {
     const routeName = route.name as string
-    return routeName.includes("Edit")
+    return routeName.toLowerCase().includes("edit")
+  })
+
+  const updateIconUrl = (value: string) => {
+    cmsForm.value.setting.icon = value
+  }
+
+  const handleSubmit = () => {
+    if (!cmsForm.value.entrance.length) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.entrance_required"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+
+    if (isEditMode.value) {
+      handleEditCmsItem(backRouteName)
+      return
+    }
+    handleAddCmsItem(backRouteName)
+  }
+
+  onMounted(() => {
+    if (isEditMode.value && cmsId.value) {
+      handleGetCmsDetail(cmsId.value)
+    } else {
+      initCmsForm(CMS_TYPE.Enums.H5_BOTTOM_MENU)
+      addCmsFormEntrance()
+    }
   })
 </script>
 
 <style lang="scss" scoped>
   @import "../../../../css/_variable.sass";
+  @import "../../../../css/cms.scss";
+  @import "../../../../css/dragTable.scss";
 </style>

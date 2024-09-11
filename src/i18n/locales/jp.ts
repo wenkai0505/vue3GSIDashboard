@@ -288,7 +288,12 @@ export default {
     "new_tab": "新しいタブ",
     "redirect": "リダイレクト",
     "enter_link": "入力リンク",
-    "please_select_redirect_method": "開封方法を選択してください"
+    "please_select_redirect_method": "開封方法を選択してください",
+    "search": "検索...",
+    "no_result": "結果がありません",
+    "supplier_logo": "サプライヤーのロゴ",
+    "select_supplier": "希望のサプライヤーを選択してください",
+    "supplier_sorting": "サプライヤーの仕分け"
   },
   "pagination": {
     "page": "ページ",
@@ -1134,6 +1139,7 @@ export default {
     "date_type_is_required": "少なくとも1つの時間タイプを選択してください",
     "file_size_exceeds_limit": "ファイルサイズが制限を超えています",
     "form_validate_error_tip": "フィールドを正しく入力してください",
+    "entrance_required": "カスタムエントランスは少なくとも1つ必要です",
     "please_select_member_account": "会員アカウントを選択してください",
     "the_amount_greater_than_0": "金額は0より大きくする必要があります",
     "please_check_permissions": "権限にチェックを入れてください",

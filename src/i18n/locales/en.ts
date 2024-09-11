@@ -292,7 +292,12 @@ export default {
     "new_tab": "New Tab",
     "redirect": "Redirect",
     "enter_link": "Enter Link",
-    "please_select_redirect_method": "Please select redirect method"
+    "please_select_redirect_method": "Please select redirect method",
+    "search": "Search...",
+    "no_result": "No results",
+    "supplier_logo": "Supplier logo",
+    "select_supplier": "Select the desired supplier",
+    "supplier_sorting": "Supplier sorting"
   },
   "pagination": {
     "page": "Page",
@@ -1142,6 +1147,7 @@ export default {
     "date_type_is_required": "Please select at least one time type",
     "file_size_exceeds_limit": "File size exceeds limit",
     "form_validate_error_tip": "Please fill in the fields correctly",
+    "entrance_required": "There must be at least one custom entrance",
     "please_select_member_account": "Please select a member account",
     "the_amount_greater_than_0": "The amount needs to be greater than 0",
     "please_check_permissions": "Please check permissions",

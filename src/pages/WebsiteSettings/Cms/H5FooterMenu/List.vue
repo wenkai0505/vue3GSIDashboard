@@ -27,6 +27,7 @@
               class="sort-input"
               @blur="handleSortInput(props.row)"
               placeholder=""
+              :disable="isLoading"
             />
           </q-td>
           <!-- 標題 -->
@@ -37,9 +38,14 @@
           <q-td key="displayLogin" :props="props">
             {{ $t(CMS_DISPLAY_DEVICE.I18nKeys[CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS]) }}
           </q-td>
-          <!-- TODO: icon 確認api 資料 -->
+          <!-- icon 確認api 資料 -->
           <q-td key="icon" :props="props">
-            <img v-if="props.row.icon_path" :src="props.row.icon_path" alt="" class="icon-img" />
+            <img
+              v-if="props.row.icon_path"
+              :src="formatImg({ path: props.row.icon_path, updatedTime: props.row.updated_time })"
+              alt=""
+              class="icon-img"
+            />
             <img v-else :src="cmsIconDefault()" alt="" class="icon-img" />
           </q-td>
           <!-- 啟停用 -->
@@ -51,6 +57,7 @@
               :true-value="true"
               keep-color
               @click="updateStatus(props.row)"
+              :disable="isLoading"
             />
           </q-td>
           <!-- 功能 -->
@@ -78,7 +85,16 @@
   import type * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
 
-  const { optionsSort, tableColumn, cmsList, handleGetCmsList, handleCmsItemSort, handleCmsItemStatus } = useCms()
+  const {
+    isLoading,
+    optionsSort,
+    tableColumn,
+    cmsList,
+    handleGetCmsList,
+    handleCmsItemSort,
+    handleCmsItemStatus,
+    formatImg
+  } = useCms()
   const { cmsIconDefault } = useImage()
 
   function handleSortInput(row: Response.CmsItem) {

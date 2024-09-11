@@ -27,17 +27,17 @@
               class="sort-input"
               @blur="handleSortInput(props.row)"
               placeholder=""
+              :disable="isLoading"
             />
           </q-td>
           <!-- 標題 -->
           <q-td key="title" :props="props">
             {{ props.row.title }}
           </q-td>
-          <!-- TODO: icon 確認api 資料 -->
           <q-td key="icon" :props="props">
             <img
               v-if="props.row.icon_path"
-              :src="relativeToAbsoluteResource(props.row.icon_path).href"
+              :src="formatImg({ path: props.row.icon_path, updatedTime: props.row.updated_time })"
               alt=""
               class="icon-img"
             />
@@ -52,6 +52,7 @@
               :true-value="true"
               keep-color
               @click="updateStatus(props.row)"
+              :disable="isLoading"
             />
           </q-td>
           <!-- 功能 -->
@@ -80,10 +81,10 @@
   import { CMS_TYPE } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
-  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
 
   const { t } = useI18n()
-  const { optionsSort, cmsList, handleGetCmsList, handleCmsItemSort, handleCmsItemStatus } = useCms()
+  const { isLoading, optionsSort, cmsList, handleGetCmsList, handleCmsItemSort, handleCmsItemStatus, formatImg } =
+    useCms()
   const { cmsIconDefault } = useImage()
 
   const tableColumn = computed<QTableProps["columns"]>(() => [

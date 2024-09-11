@@ -27,6 +27,7 @@
               class="sort-input"
               @blur="handleSortInput(props.row)"
               placeholder=""
+              :disable="isLoading"
             />
           </q-td>
           <!-- 標題 -->
@@ -42,6 +43,7 @@
               :true-value="true"
               keep-color
               @click="updateStatus(props.row)"
+              :disable="isLoading"
             />
           </q-td>
           <!-- 功能 -->
@@ -66,14 +68,12 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
   import { useCms } from "src/composables/useCms"
-  import { useImage } from "src/hook/useImage"
   import { CMS_TYPE } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
 
   const { t } = useI18n()
-  const { optionsSort, cmsList, handleGetCmsList, handleCmsItemSort, handleCmsItemStatus } = useCms()
-  const { cmsIconDefault } = useImage()
+  const { isLoading, optionsSort, cmsList, handleGetCmsList, handleCmsItemSort, handleCmsItemStatus } = useCms()
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
