@@ -38,6 +38,7 @@
           <q-td key="displayLogin" :props="props">
             {{ $t(CMS_DISPLAY_DEVICE.I18nKeys[CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS]) }}
           </q-td>
+          <!-- icon -->
           <q-td key="icon" :props="props">
             <img
               v-if="props.row.icon_path"
