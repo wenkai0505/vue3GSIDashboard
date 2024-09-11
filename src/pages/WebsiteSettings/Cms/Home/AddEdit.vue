@@ -172,7 +172,7 @@
                 color="main-color"
                 class="q-mr-sm col-2"
                 size="md"
-                :to="{ name: 'CmsHomeList' }"
+                :to="{ name: backRouteName }"
                 :loading="isLoading"
               >
                 {{ $t("btn.cancel") }}
@@ -221,7 +221,7 @@
     handleEditCmsItem
   } = useCms()
   const cmsId = computed(() => Number(route.params.id) || 0)
-
+  const backRouteName = "CmsHomeList"
   const isEditMode = computed(() => {
     const routeName = route.name as string
     return routeName.toLowerCase().includes("edit")
@@ -248,10 +248,10 @@
     }
 
     if (isEditMode.value) {
-      handleEditCmsItem("CmsHomeList")
+      handleEditCmsItem(backRouteName)
       return
     }
-    handleAddCmsItem("CmsHomeList")
+    handleAddCmsItem(backRouteName)
   }
 
   onMounted(() => {

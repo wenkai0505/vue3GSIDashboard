@@ -248,7 +248,7 @@ export function useCms() {
     }
   }
 
-  function formatImg(item: { base64: string; path: string; updatedTime: number }) {
+  function formatImg(item: { base64?: string; path: string; updatedTime: number }) {
     if (item.base64) {
       return item.base64
     }
@@ -478,6 +478,9 @@ export function useCms() {
     handleEditCmsItem,
 
     /** 自訂入口類型 */
-    handleEntranceType
+    handleEntranceType,
+
+    /** 轉換img base64, url */
+    formatImg
   }
 }

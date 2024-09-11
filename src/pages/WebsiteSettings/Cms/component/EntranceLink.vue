@@ -9,7 +9,7 @@
       map-options
       emit-value
       class="cms-form-input"
-      @update:modelValue="handleEntranceType(props.entrance)"
+      @update:modelValue="updateEntranceType(props.entrance)"
     >
     </q-select>
   </div>
@@ -251,7 +251,12 @@
     }
   }
 
-  onMounted(async () => {
+  async function updateEntranceType(item: Request.CmsEntranceItem) {
+    await handleEntranceType(item)
+    initGameLinkPayload()
+  }
+
+  async function initGameLinkPayload() {
     if (props.entrance.type === CMS_ENTRANCE_TYPE.Enums.GAME_LINK) {
       if (props.entrance.payload.product_code) {
         await getProductList()
@@ -264,6 +269,10 @@
         handleGameType()
       }
     }
+  }
+
+  onMounted(() => {
+    initGameLinkPayload()
   })
 </script>
 
