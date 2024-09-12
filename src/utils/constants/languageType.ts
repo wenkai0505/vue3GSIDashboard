@@ -1,4 +1,3 @@
-// 對應 src/i18n/language-utils => availableLanguages backend key
 /* backend key
   英語：en
   泰語：th
@@ -17,7 +16,8 @@ export enum Enums {
   ID = "id",
   VI = "vi",
   CN = "zh-cn",
-  TW = "zh-tw"
+  TW = "zh-tw",
+  JP = "jp"
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {
@@ -28,5 +28,17 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.ID]: "common.india",
   [Enums.VI]: "common.vietnam",
   [Enums.CN]: "common.simple",
-  [Enums.TW]: "common.traditional"
+  [Enums.TW]: "common.traditional",
+  [Enums.JP]: "common.japan"
+}
+
+export const Labels: Record<Enums, string> = {
+  /** 未定義(全部) */
+  [Enums.EN]: "English",
+  [Enums.TH]: "ภาษาไทย",
+  [Enums.ID]: "Bahasa Indonesia",
+  [Enums.VI]: "Tiếng Việt",
+  [Enums.CN]: "中文（简体）",
+  [Enums.TW]: "中文（繁體）",
+  [Enums.JP]: "日本語"
 }

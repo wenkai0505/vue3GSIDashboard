@@ -101,10 +101,9 @@
             </q-menu>
           </q-btn>
 
-          <!-- language selector -->
           <q-select
             v-model="selectedLanguage"
-            :options="resolvedLanguageOptions"
+            :options="siteStore.boLangLabels"
             borderless
             flat
             dense
@@ -115,16 +114,18 @@
             @update:model-value="updateLanguage"
           >
             <template #selected>
-              <img :src="useGetImg(selectedLanguage)" class="flag" width="24" />
+              <img :src="useGetFlagImg(selectedLanguage)" class="flag" width="24" />
             </template>
             <template #option="scope">
               <div class="flag-item">
                 <q-item v-bind="scope.itemProps">
                   <q-item-section avatar>
-                    <img :src="useGetImg(scope.opt.imgFile)" :alt="scope.opt.label" class="flag" width="35" />
+                    <img :src="useGetFlagImg(scope.opt)" :alt="scope.opt.label" class="flag" width="35" />
                   </q-item-section>
                   <q-item-section>
-                    <q-item-label class="text-purple">{{ scope.opt.label }}</q-item-label>
+                    <q-item-label class="text-purple">{{
+                      LANGUAGE_TYPE.Labels[scope.opt as LANGUAGE_TYPE.Enums]
+                    }}</q-item-label>
                   </q-item-section>
                 </q-item>
               </div>
@@ -218,9 +219,10 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermissionStore } from "src/stores/permissionStore"
-  import { REPORT_TIMEZONE_TYPE, PERMISSION } from "src/utils/constants"
+  import { REPORT_TIMEZONE_TYPE, PERMISSION, LANGUAGE_TYPE } from "src/utils/constants"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
   import { authWhiteIp } from "@/api/systemSettings"
+  import { useLanguage } from "src/composables/useLanguage"
 
   export default defineComponent({
     name: "MainLayout",
@@ -240,6 +242,7 @@
       // 不起作用，因為破壞了響應, 裡面是reactive結構
       let router = useRouter()
       let route = useRoute()
+      const { getAgentSetting } = useLanguage()
       // In the parent component
 
       const username = sessionStorage.getItem("account")
@@ -247,7 +250,7 @@
       const leftDrawerOpen = ref(false)
       const $q = useQuasar()
 
-      const { t, locale } = useI18n()
+      const { t } = useI18n()
       const { envInfo } = useEnvInfoStore()
       const queryStore = useQueryStore()
       const siteStore = useSiteStore()
@@ -258,48 +261,21 @@
 
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData, isAgentMode } = useEnv()
-      const resolvedLanguageOptions = computed(() => {
-        const languageList = siteStore.boLangList
-        return languageList
-          .map((lang) => {
-            const match = languageStore.languageOptions.find((availableLang) => availableLang.backendKey === lang.label)
-            if (match) {
-              let imageUrl = match.path
-              return { ...match, imageUrl }
-            }
-            return null
-          })
-          .filter((item) => item !== null)
-      })
 
       const updateLanguage = (newLanguage: any) => {
-        selectedLanguage.value = newLanguage.imgFile
-        languageStore.setLanguage(newLanguage.value)
+        selectedLanguage.value = newLanguage
+        languageStore.setLanguage(newLanguage)
       }
       const isLoading = ref(false)
       onMounted(async () => {
-        await Promise.all([permissionStore.fetchPermissionList(), siteStore.getSettings()])
+        await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting()])
           .catch((error) => {
             console.log(error)
           })
           .finally(() => {
             isLoading.value = true
+            selectedLanguage.value = languageStore.currentLanguage
           })
-
-        const storedLangCode = localStorage.getItem("lang") || "en"
-        const selectedLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === storedLangCode)
-
-        if (selectedLangObj) {
-          selectedLanguage.value = selectedLangObj.imgFile
-
-          locale.value = storedLangCode
-        } else {
-          const defaultLangObj = resolvedLanguageOptions.value.find((lang) => lang.value === "en")
-
-          if (defaultLangObj) {
-            selectedLanguage.value = defaultLangObj.imgFile
-          }
-        }
       })
 
       const menuItems = computed(() => {
@@ -478,8 +454,8 @@
         router.push({ name: "Login" })
       }
 
-      const useGetImg = (url: string) => {
-        const result = new URL(`/src/assets/images/common/${url}`, import.meta.url).href
+      const useGetFlagImg = (url: string) => {
+        const result = new URL(`/src/assets/images/flag/${url}.png`, import.meta.url).href
         return result
       }
       const useGetSvg = (iconName: string) => {
@@ -503,12 +479,11 @@
           leftDrawerOpen.value = !leftDrawerOpen.value
         },
         t,
-        resolvedLanguageOptions,
         selectedLanguage,
         updateLanguage,
         getChildRouteLabel,
         username,
-        useGetImg,
+        useGetFlagImg,
         useGetSvg,
         changePasswordDialog,
         ENV_MODE_ENUM,
@@ -516,7 +491,9 @@
         timezoneStore,
         REPORT_TIMEZONE_TYPE,
         isAgentMode,
-        isLoading
+        isLoading,
+        siteStore,
+        LANGUAGE_TYPE
       }
     }
   })

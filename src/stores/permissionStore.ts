@@ -1,5 +1,4 @@
 import { defineStore } from "pinia"
-import { availableLanguages } from "../i18n/language-utils"
 import { getAccountAdminDetail, getAdminAccountPermission, getAccountPermissionDetail } from "@/api/adminAccount"
 import { useRouter } from "vue-router"
 
