@@ -7,7 +7,7 @@
           <div class="col-12 row q-col-gutter-md">
             <div class="col-12 col-sm q-mt-md languageTabsWrapper">
               <q-tabs
-                v-model="language.current"
+                v-model="currentLanguage"
                 dense
                 class="bg-transparent text-grey-8 lanarea"
                 active-color="main-color"
@@ -15,30 +15,31 @@
                 outside-arrows
               >
                 <q-tab
-                  v-for="(lang, key) in language.list"
+                  v-for="(lang, key) in Object.keys(cmsForm.setting.lang)"
                   :key="key"
-                  :name="lang.label"
-                  :label="lang.label"
+                  :name="lang"
+                  :label="lang"
                   class="q-px-none q-mr-sm"
                   content-class="languageTabItem"
                 />
               </q-tabs>
 
-              <q-tab-panels v-model="language.current" animated swipeable class="bg-transparent q-mt-md">
+              <q-tab-panels v-model="currentLanguage" animated swipeable class="bg-transparent q-mt-md">
                 <q-tab-panel
-                  v-for="(lang, key) in language.list"
-                  :name="lang.label"
-                  :label="lang.label"
+                  v-for="(lang, key) in Object.keys(cmsForm.setting.lang)"
+                  :name="lang"
+                  :label="lang"
                   class="q-px-none"
                 >
                   <div>
-                    <q-input
+                    <!-- <q-input
                       v-model.trim="currentContent"
                       rows="30"
                       type="textarea"
                       class="custom-textarea"
                       :placeholder="$t('common.please_enter_content')"
-                    />
+                    />-->
+                    <Editor :model-value="getPage(lang).content" @update:model-value="handelEditor" />
                   </div>
                 </q-tab-panel>
               </q-tab-panels>
@@ -66,7 +67,7 @@
                     class="q-mr-lg w-100"
                   >
                     <template v-slot:default>
-                      <q-img :src="cmsFooter()" class="game-img2" />
+                      <q-img :src="cmsFooter(item.value)" class="game-img2" />
                       <!-- 標籤 -->
                       <span class="game-item-label">
                         {{ item.label }}
@@ -109,7 +110,7 @@
                         <!-- 拖曳的Bar -->
                         <q-icon name="drag_handle" class="drag-bar" />
 
-                        <q-img :src="cmsFooter()" class="game-img" />
+                        <q-img :src="cmsFooter(item.value)" class="game-img" />
 
                         <!-- 標籤 -->
                         <span class="game-item-label">
@@ -132,45 +133,36 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, onMounted, reactive, computed } from "vue"
+  import { ref, onMounted, reactive, computed, watch } from "vue"
   import { useRoute, useRouter } from "vue-router"
-  import { useSiteStore } from "@/stores/siteStore"
   import { useCms } from "src/composables/useCms"
   import { CMS_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
   import { VueDraggableNext } from "vue-draggable-next"
   import { useImage } from "src/hook/useImage"
   import { useQuasar } from "quasar"
   import { getProductList } from "@/api/product"
+  import { useSearch } from "@/hook/useSearch"
+  import { addCmsItem, editCmsItem } from "src/api/cms"
+  import Editor from "@/components/editor/Editor.vue"
 
+  import { useI18n } from "vue-i18n"
+  import { truncate } from "fs"
   const { cmsFooter } = useImage()
 
   const splitterModel = ref(100)
 
-  const siteStore = useSiteStore()
+  const { t } = useI18n()
 
-  const languageList = computed(() => {
-    const languageList = siteStore.langList
-    return languageList.map((e) => {
-      const label = e.label
-      const value = e.value
-      return {
-        label,
-        value
-      }
-    })
-  })
   const $q = useQuasar()
   const isLoading = ref(false)
+
   function onDragEnd() {}
 
   interface dropdownItem {
     label: string
     value: number
   }
-  interface Item {
-    label: string
-    value: number
-  }
+
   //紀錄左邊的資料
   const originalList = ref<dropdownItem[]>([])
   //紀錄右邊新增的資料
@@ -232,22 +224,31 @@
     return a.value - b.value
   }
 
-  const language = reactive({
-    list: languageList,
-    current: languageList.value[0].label
-  })
-  const { initCmsDetail, cmsDetail, cmsList, handleGetCmsList, handleGetCmsDetail } = useCms()
+  const { initCmsForm, cmsForm, cmsList, handleGetCmsList, handleGetCmsDetail } = useCms()
+  const isAdd = ref(false)
+  const currentLanguage = ref(Object.keys(cmsForm.value.setting.lang)[0])
 
-  onMounted(() => {
-    getProduct()
-    handleGetCmsList(CMS_TYPE.Enums.FOOTER_SETTINGS)
+  onMounted(async () => {
+    await getProduct()
+    await handleGetCmsList(CMS_TYPE.Enums.FOOTER_SETTINGS)
     if (cmsList.value.length > 0) {
-      //handleGetCmsDetail()
+      await handleGetCmsDetail(cmsList.value[0].id)
+      originaValue.value = cmsForm.value.setting.logo_sort
+      toAdd()
     } else {
-      initCmsDetail(CMS_TYPE.Enums.FOOTER_SETTINGS)
-      console.log(cmsDetail.value)
+      isAdd.value = true
+      initCmsForm(CMS_TYPE.Enums.FOOTER_SETTINGS)
     }
   })
+
+  watch(
+    () => cmsForm.value.setting.lang,
+    (newLang) => {
+      currentLanguage.value = Object.keys(newLang)[0]
+    },
+    { deep: true }
+  )
+
   //取得活動列表
   const getProduct = async () => {
     const sendData = {
@@ -267,28 +268,59 @@
     })
   }
   const getPage = (lang: string) => {
-    return cmsDetail.value.page.find((p: { lang: string }) => p.lang === lang)
+    return cmsForm.value.page.find((p: { lang: string }) => p.lang === lang) || { title: "", content: "" }
   }
-  /*
+
   const handelEditor = (value: string) => {
-    const page = getPage(language.current)
+    const page = getPage(currentLanguage.value)
     if (page) {
       page.content = value
     }
-  }*/
-
+  }
+  /*
   const currentContent = computed({
     get() {
-      const page = getPage(language.current)
+      const page = getPage(currentLanguage.value)
       return page ? page.content : ""
     },
     set(value) {
-      const page = getPage(language.current)
+      const page = getPage(currentLanguage.value)
       if (page) {
         page.content = value
       }
     }
-  })
+  })*/
+  const onSubmit = async () => {
+    let api = editCmsItem
+    let msg = ""
+    cmsForm.value.setting.logo_sort.length = 0
+    productList.value.forEach((item) => {
+      cmsForm.value.setting.logo_sort.push(item.value)
+    })
+    if (isAdd.value) {
+      cmsForm.value.title = "footer"
+      api = addCmsItem
+      msg = t("message.add_success")
+    } else {
+      api = editCmsItem
+      msg = t("message.edit_success")
+    }
+    const { search, status } = useSearch(api)
+    isLoading.value = true
+    await search(cmsForm.value)
+    isLoading.value = false
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: msg,
+        position: "top",
+        timeout: 300
+      })
+      setTimeout(() => {
+        history.go(0)
+      }, 1000)
+    }
+  }
 </script>
 
 <style lang="scss" scoped>
@@ -302,9 +334,9 @@
     }
     .custom-textarea {
       border: 1px solid #c2c2ca;
-      ::v-deep(.q-textarea .q-field__native) {
-        padding-left: 1.25rem;
-      }
+    }
+    ::v-deep(.q-textarea .q-field__native) {
+      padding-left: 1.25rem;
     }
   }
   ::v-deep(.button-style) {

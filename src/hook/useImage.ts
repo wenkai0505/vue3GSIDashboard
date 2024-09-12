@@ -79,7 +79,7 @@ export function useImage() {
   const btnTrash = () => new URL(`../assets/images/common/btn-trash.png`, import.meta.url).href
   const btnAdd = () => new URL(`../assets/images/common/btn-add.png`, import.meta.url).href
 
-  const cmsFooter = () => new URL(`../assets/images/common/provide/dg.png`, import.meta.url).href
+  const cmsFooter = (url: number) => new URL(`../assets/images/common/footer_product/${url}.png`, import.meta.url).href
 
   return {
     statisticsImg,
