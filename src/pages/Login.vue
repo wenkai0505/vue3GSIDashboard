@@ -10,9 +10,7 @@
   import { defineAsyncComponent, computed, onMounted } from "vue"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
   import { authWhiteIp } from "@/api/systemSettings"
-  import { useLanguage } from "src/composables/useLanguage"
   const { envData } = useEnv()
-  const { getAgentSetting } = useLanguage()
 
   const envMode = computed(() => envData().VITE_APP_MODE)
   const loginPage = computed(() => {
@@ -28,7 +26,6 @@
 
   onMounted(async () => {
     await authWhiteIp()
-    await getAgentSetting()
   })
 </script>
 
