@@ -34,9 +34,9 @@
           <q-td key="title" :props="props">
             {{ props.row.title }}
           </q-td>
-          <!-- TODO: 登入前/後 -->
+          <!-- 登入前/後 -->
           <q-td key="displayLogin" :props="props">
-            {{ $t(CMS_DISPLAY_DEVICE.I18nKeys[CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS]) }}
+            {{ $t(CMS_DISPLAY_LOGIN.I18nKeys[props.row.display_login as CMS_DISPLAY_LOGIN.Enums]) }}
           </q-td>
           <!-- icon 確認api 資料 -->
           <q-td key="icon" :props="props">
@@ -81,7 +81,7 @@
   import { onMounted } from "vue"
   import { useCms } from "src/composables/useCms"
   import { useImage } from "src/hook/useImage"
-  import { CMS_TYPE, CMS_DISPLAY_DEVICE } from "src/utils/constants"
+  import { CMS_TYPE, CMS_DISPLAY_LOGIN } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
 
