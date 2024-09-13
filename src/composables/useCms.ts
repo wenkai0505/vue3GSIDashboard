@@ -243,6 +243,7 @@ export function useCms() {
     if (status.value) {
       await queryStore.getGameTypeList()
       await queryStore.getCmsHomeList()
+      // TODO: 內部頁面
       cmsDetailToForm(tableData.value, id)
       checkLangList()
     }
