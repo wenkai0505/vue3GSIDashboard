@@ -103,7 +103,7 @@
 
           <q-select
             v-model="selectedLanguage"
-            :options="siteStore.boLangLabels"
+            :options="availableLanguages"
             borderless
             flat
             dense
@@ -242,7 +242,7 @@
       // 不起作用，因為破壞了響應, 裡面是reactive結構
       let router = useRouter()
       let route = useRoute()
-      const { getAgentSetting } = useLanguage()
+      const { getAgentSetting, availableLanguages } = useLanguage()
       // In the parent component
 
       const username = sessionStorage.getItem("account")
@@ -492,7 +492,7 @@
         REPORT_TIMEZONE_TYPE,
         isAgentMode,
         isLoading,
-        siteStore,
+        availableLanguages,
         LANGUAGE_TYPE
       }
     }
