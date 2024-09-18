@@ -33,6 +33,8 @@ export type GetMemberList = BaseRequest & {
   recommender?: string
   memberTag?: number
   not_label?: number
+  memberLevel?: number
+  not_level?: number
   start: number
   end: number
 }

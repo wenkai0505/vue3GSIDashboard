@@ -616,7 +616,8 @@ export default {
     "all_member": "All Member",
     "single_member": "Single Member",
     "username": "Account",
-    "post_change_level": "Membership Level After Change"
+    "post_change_level": "Membership Level After Change",
+    "exclude_member_level": "Exclude membership tiers"
   },
   "table_header": {
     "member_account": "Member Account",

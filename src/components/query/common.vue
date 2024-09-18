@@ -384,7 +384,8 @@
     "giftType",
     "receiveStatus",
     "memberLevelAfterChange",
-    "excludeMemberTag"
+    "excludeMemberTag",
+    "excludeMemberLevel"
   ]
 
   // 映射配置和相應的name值
@@ -404,6 +405,7 @@
     useMemberTagType: "memberTagType",
     useEmail: "email",
     useMemberLevel: "memberLevel",
+    useExcludeMemberLevel: "not_level",
     useDepositNumber: "depositNumber",
     useWithdrawNumber: "withdrawNumber",
     useCurrency: "currency",

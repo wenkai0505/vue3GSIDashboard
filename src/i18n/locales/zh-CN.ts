@@ -616,7 +616,8 @@ export default {
     "all_member": "全部会员",
     "single_member": "指定会员",
     "username": "帐号",
-    "post_change_level": "异动后层级"
+    "post_change_level": "异动后层级",
+    "exclude_member_level": "排除会员层级"
   },
   "table_header": {
     "member_account": "会员帐号",
