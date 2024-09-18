@@ -422,7 +422,7 @@
         </div>
 
         <!--活動-->
-        <div class="col-12" v-if="dialogData.add.type === 'deposit' && siteStore.isCash">
+        <!-- <div class="col-12" v-if="dialogData.add.type === 'deposit' && siteStore.isCash">
           <q-select
             v-model="dialogData.add.promotion_id"
             :options="dropdownData.promotions"
@@ -432,7 +432,7 @@
             outlined
             @update:model-value="getPromotionInfo()"
           />
-        </div>
+        </div>-->
 
         <div class="col-12" v-if="dialogData.add.type === 'Withdraw'">
           <div class="q-mt-md q-ml-xs">{{ $t("common.amount_of_payment") }} : {{ turnover }}</div>
@@ -1121,7 +1121,7 @@
       audit_turnover.value = wallets?.audit_turnover || 0
       turnover.value = wallets?.turnover || 0
     }
-    getPromotion(currency)
+    //getPromotion(currency)
   }
 
   //取得活動列表
