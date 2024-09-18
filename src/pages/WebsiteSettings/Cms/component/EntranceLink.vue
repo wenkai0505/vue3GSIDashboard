@@ -159,6 +159,21 @@
     </div>
   </template>
   <!-- TODO:內部頁面 -->
+  <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.INTERNAL_PAGE">
+    <div class="entrance-link">
+      <q-select
+        v-model="entrance.payload.link_id"
+        :options="queryStore.cmsInternalList"
+        dense
+        options-dense
+        outlined
+        map-options
+        emit-value
+        class="cms-form-input"
+      >
+      </q-select>
+    </div>
+  </template>
 </template>
 
 <script setup lang="ts">

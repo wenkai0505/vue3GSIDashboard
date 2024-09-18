@@ -243,6 +243,7 @@ export function useCms() {
     if (status.value) {
       await queryStore.getGameTypeList()
       await queryStore.getCmsHomeList()
+      await queryStore.getCmsInternaslList()
       // TODO: 內部頁面
       cmsDetailToForm(tableData.value, id)
       checkLangList()
@@ -408,6 +409,12 @@ export function useCms() {
         await queryStore.getCmsHomeList()
         item.payload = {
           link_id: queryStore.cmsHomeList.length ? (queryStore.cmsHomeList[0].value as number) : 0
+        }
+        break
+      case CMS_ENTRANCE_TYPE.Enums.INTERNAL_PAGE:
+        await queryStore.getCmsInternaslList()
+        item.payload = {
+          link_id: queryStore.cmsInternalList.length ? (queryStore.cmsInternalList[0].value as number) : 0
         }
         break
       default:
