@@ -276,6 +276,7 @@
   import { useImage } from "@/hook/useImage"
   import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import { useEnv } from "src/hook/useEnv"
+  import { useLanguage } from "src/composables/useLanguage"
 
   const route = useRoute()
   const router = useRouter()
@@ -288,6 +289,7 @@
   const { addAvatarDefault } = useImage()
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
+  const { getAgentSetting } = useLanguage()
 
   interface Language {
     label: string
@@ -359,7 +361,7 @@
 
   onMounted(async () => {
     try {
-      await siteStore.getSettings()
+      await getAgentSetting()
       languageList = siteStore.langList.map((e) => {
         const label = e.label
         const value = e.value

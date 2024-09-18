@@ -10,8 +10,8 @@ import { watch } from "vue"
 
 const messages: any = {
   en: en,
-  "zh-CN": zhCN,
-  "zh-TW": zhTW,
+  "zh-cn": zhCN,
+  "zh-tw": zhTW,
   jp: jp
   // other locales...
 }

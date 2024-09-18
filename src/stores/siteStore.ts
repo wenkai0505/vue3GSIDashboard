@@ -1,6 +1,6 @@
 import * as Constants from "@/utils/constants"
 import { defineStore } from "pinia"
-import { getSettings } from "@/api/common"
+import type * as Response from "src/api/response.type"
 import { LANGUAGE_TYPE } from "@/utils/constants"
 import { useTimeZoneStore } from "src/stores/timezoneStore"
 const { setUtcOffset } = useTimeZoneStore()
@@ -8,6 +8,7 @@ const { setUtcOffset } = useTimeZoneStore()
 export const useSiteStore = defineStore("siteStore", {
   state: () => {
     return {
+      boDefaultLang: "",
       boLangList: [] as Array<{ label: LANGUAGE_TYPE.Enums; value: number }>,
       langList: [] as Array<{ label: LANGUAGE_TYPE.Enums; value: number }>,
       agentType: Constants.AGENT_TYPE.Enums.Cash
@@ -15,17 +16,16 @@ export const useSiteStore = defineStore("siteStore", {
   },
   getters: {
     isCash: (state) => state.agentType === Constants.AGENT_TYPE.Enums.Cash,
-    isCredit: (state) => state.agentType === Constants.AGENT_TYPE.Enums.Credit
+    isCredit: (state) => state.agentType === Constants.AGENT_TYPE.Enums.Credit,
+    boLangLabels: (state) => state.boLangList.map((e) => e.label)
   },
   actions: {
-    async getSettings() {
-      const { data } = await getSettings()
-
+    async updateSiteSetting(data: Response.GetSettings) {
       if (!data) {
         this.boLangList.length = 0
         return
       }
-
+      this.boDefaultLang = data.bo_default_language || ""
       // 處理語系清單資料
       this.boLangList = []
       let boLanguages: string[] = []

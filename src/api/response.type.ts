@@ -52,7 +52,7 @@ export type GetCurrencyList = {
 }
 
 export type GetSettings = {
-  bo_default_languate: string
+  bo_default_language: string
   bo_language: string
   default_language: string
   language: string
