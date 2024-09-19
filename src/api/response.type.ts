@@ -2035,6 +2035,8 @@ export type CmsSettingItem = {
     display_login: CMS_DISPLAY_LOGIN.Enums
     display_device: CMS_DISPLAY_DEVICE.Enums
     opening_method: CMS_OPENING_METHOD.Enums
+    row_show_pc: number
+    row_show_mob: number
   }
   logo_sort: number[]
   updated_time: number

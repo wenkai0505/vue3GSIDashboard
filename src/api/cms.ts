@@ -42,5 +42,5 @@ export const addCmsInternal = async () => {
 }
 
 export const getCmsInternalList = async () => {
-  return get<Response.CmsList>("internal_page/list", {}, { name: "getCmsInternalList" })
+  return get<Response.CmsList>("internal_page/dropdown", {}, { name: "getCmsInternalList" })
 }

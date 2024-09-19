@@ -289,9 +289,6 @@ export const useQueryStore = defineStore("queryStore", {
       })
     },
     async getCmsInternaslList() {
-      if (this.cmsInternalList.length) {
-        return
-      }
       const { data } = await getCmsInternalList()
 
       if (!data || !data.length) {

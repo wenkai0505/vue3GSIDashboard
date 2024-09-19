@@ -180,6 +180,8 @@ export function useCms() {
       display_login: CMS_DISPLAY_LOGIN.Enums.NO_RESTRICTIONS,
       display_device: CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS,
       opening_method: CMS_OPENING_METHOD.Enums.NEW_TAB,
+      row_show_pc: 0,
+      row_show_mob: 0,
       logo_sort: []
     },
     entrance: [],
@@ -204,6 +206,8 @@ export function useCms() {
         display_login: CMS_DISPLAY_LOGIN.Enums.NO_RESTRICTIONS,
         display_device: CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS,
         opening_method: CMS_OPENING_METHOD.Enums.NEW_TAB,
+        row_show_pc: 0,
+        row_show_mob: 0,
         logo_sort: []
       },
       entrance: [],
@@ -274,6 +278,8 @@ export function useCms() {
     cmsForm.value.setting.display_login = item.setting.payload.display_login
     cmsForm.value.setting.display_device = item.setting.payload.display_device
     cmsForm.value.setting.opening_method = item.setting.payload.opening_method
+    cmsForm.value.setting.row_show_pc = item.setting.payload.row_show_pc
+    cmsForm.value.setting.row_show_mob = item.setting.payload.row_show_mob
     cmsForm.value.setting.logo_sort = item.setting.logo_sort
     cmsForm.value.entrance = item.entrance.map((e) => {
       if (!e.payload) {

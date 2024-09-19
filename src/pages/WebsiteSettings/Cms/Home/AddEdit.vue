@@ -72,6 +72,21 @@
                 >
                 </q-select>
               </div>
+               <!-- 每列顯示數量 -->
+              <div>
+                <span>{{ $t("cms.display_quantity_per_colum") }}</span>
+                <q-select
+                  v-model="cmsForm.setting.entrance_sort"
+                  :options="entranceSortList"
+                  dense
+                  options-dense
+                  outlined
+                  map-options
+                  emit-value
+                  class="cms-form-input"
+                >
+                </q-select>
+              </div>
               <!-- 入口排序 -->
               <div>
                 <span>{{ $t("cms.entrance_sorting") }}</span>
