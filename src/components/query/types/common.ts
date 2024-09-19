@@ -78,6 +78,9 @@ export type IQueryConfig = {
   /** 是否啟用「會員層級」 */
   useMemberLevel?: boolean
 
+  /** 是否啟用「排除會員層級」 */
+  useExcludeMemberLevel?: boolean
+
   /** 是否啟用「存款編號」 */
   useDepositNumber?: boolean
 
@@ -282,6 +285,7 @@ export type IQueryParams = {
   memberTagType?: number
   email?: string
   memberLevel?: number
+  excludeMemberLevel?: number
   depositNumber?: string
   withdrawNumber?: string
   start?: number

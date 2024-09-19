@@ -612,7 +612,8 @@ export default {
     "all_member": "全ての会員",
     "single_member": "指定会員",
     "username": "アカウント",
-    "post_change_level": "変更後層級"
+    "post_change_level": "変更後層級",
+    "exclude_member_level": "メンバーシップ層を除外する"
   },
   "table_header": {
     "member_account": "会員アカウント",
