@@ -72,21 +72,7 @@
                 >
                 </q-select>
               </div>
-               <!-- 每列顯示數量 -->
-              <div>
-                <span>{{ $t("cms.display_quantity_per_colum") }}</span>
-                <q-select
-                  v-model="cmsForm.setting.entrance_sort"
-                  :options="entranceSortList"
-                  dense
-                  options-dense
-                  outlined
-                  map-options
-                  emit-value
-                  class="cms-form-input"
-                >
-                </q-select>
-              </div>
+
               <!-- 入口排序 -->
               <div>
                 <span>{{ $t("cms.entrance_sorting") }}</span>
@@ -99,8 +85,25 @@
                   map-options
                   emit-value
                   class="cms-form-input"
+                  @update:model-value="changeArrangement()"
                 >
                 </q-select>
+              </div>
+              <!-- 每列顯示數量 -->
+              <div>
+                <span>{{ $t("cms.display_quantity_per_colum") }}</span>
+                <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
+                  <span class="q-ml-sm">PC:</span>
+                  <q-btn size="md" square flat @click="rowReduce('pc')">-</q-btn>
+                  <q-input v-model="cmsForm.setting.row_show_pc" dense borderless square class="audit-multiple" />
+                  <q-btn size="md" square flat @click="rowAdd('pc')">+</q-btn>
+                </div>
+                <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
+                  <span class="q-ml-sm">MOB:</span>
+                  <q-btn size="md" square flat @click="rowReduce('mob')">-</q-btn>
+                  <q-input v-model="cmsForm.setting.row_show_mob" dense borderless square class="audit-multiple" />
+                  <q-btn size="md" square flat @click="rowAdd('mob')">+</q-btn>
+                </div>
               </div>
               <!-- 顯示裝置 -->
               <div>
@@ -251,6 +254,38 @@
     item.img = value
   }
 
+  const auditStep = ref(1)
+  const updateRowValue = (mode: string, operation: "add" | "reduce") => {
+    const key = mode === "pc" ? "row_show_pc" : "row_show_mob"
+
+    const currentValue =
+      typeof cmsForm.value.setting[key] === "string"
+        ? parseFloat(cmsForm.value.setting[key] as string) || 0
+        : (cmsForm.value.setting[key] as number)
+    const changeValue = operation === "add" ? auditStep.value : -auditStep.value
+
+    cmsForm.value.setting[key] = normalizeNumber(currentValue + changeValue)
+
+    if (cmsForm.value.setting[key] <= 0) {
+      cmsForm.value.setting[key] = 0
+    }
+  }
+
+  const rowReduce = (mode: string) => updateRowValue(mode, "reduce")
+  const rowAdd = (mode: string) => updateRowValue(mode, "add")
+
+  const normalizeNumber = (num: number) => Math.round(num * 10) / 10
+
+  const changeArrangement = () => {
+    if (cmsForm.value.setting.arrangement === 1) {
+      // 將 row_show_pc 和 row_show_mob 變整數
+      cmsForm.value.setting.row_show_pc = Math.floor(cmsForm.value.setting.row_show_pc)
+      cmsForm.value.setting.row_show_mob = Math.floor(cmsForm.value.setting.row_show_mob)
+    }
+
+    auditStep.value = cmsForm.value.setting.arrangement === 0 ? 0.1 : 1
+  }
+
   const handleSubmit = () => {
     if (!cmsForm.value.entrance.length) {
       $q.notify({
@@ -269,13 +304,14 @@
     handleAddCmsItem(backRouteName)
   }
 
-  onMounted(() => {
+  onMounted(async () => {
     if (isEditMode.value && cmsId.value) {
-      handleGetCmsDetail(cmsId.value)
+      await handleGetCmsDetail(cmsId.value)
     } else {
       initCmsForm(CMS_TYPE.Enums.HOME)
       addCmsFormEntrance()
     }
+    changeArrangement()
   })
 </script>
 

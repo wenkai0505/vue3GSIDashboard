@@ -125,6 +125,7 @@ export default {
     "current_balance": "当前余额",
     "step_num": "步骤 {num}",
     "english": "英",
+    "japan": "日",
     "thai": "泰",
     "india": "印",
     "vietnam": "越",
@@ -621,7 +622,8 @@ export default {
     "all_member": "全部会员",
     "single_member": "指定会员",
     "username": "帐号",
-    "post_change_level": "异动后层级"
+    "post_change_level": "异动后层级",
+    "exclude_member_level": "排除会员层级"
   },
   "table_header": {
     "before_after_login": "登入前/后",
@@ -1045,7 +1047,8 @@ export default {
     "supplier_logo": "供应商LOGO",
     "select_desired_supplier": "选择想要的供应商",
     "supplier_sorting": "供应商排序",
-    "click_add_entrance": "点击新增入口"
+    "click_add_entrance": "点击新增入口",
+    "display_quantity_per_colum": "每列显示数量"
   },
   "action_type": {
     "deposit": "存款",

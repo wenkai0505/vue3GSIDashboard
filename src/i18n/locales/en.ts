@@ -125,6 +125,7 @@ export default {
     "current_balance": "Current Balance",
     "step_num": "Step {num}",
     "english": "EN",
+    "japan": "JP",
     "thai": "TH",
     "india": "HI",
     "vietnam": "VI",
@@ -621,7 +622,8 @@ export default {
     "all_member": "All Member",
     "single_member": "Single Member",
     "username": "Account",
-    "post_change_level": "Membership Level After Change"
+    "post_change_level": "Membership Level After Change",
+    "exclude_member_level": "Exclude membership tiers"
   },
   "table_header": {
     "before_after_login": "Before/after login",
@@ -1045,7 +1047,8 @@ export default {
     "supplier_logo": "Supplier Logo",
     "select_desired_supplier": "Select Desired Supplier",
     "supplier_sorting": "Supplier Sorting",
-    "click_add_entrance": "Click to Add Entrance"
+    "click_add_entrance": "Click to Add Entrance",
+    "display_quantity_per_colum": "Display Quantity Per Column"
   },
   "action_type": {
     "deposit": "deposit",

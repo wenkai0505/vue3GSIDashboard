@@ -125,6 +125,7 @@ export default {
     "current_balance": "現在の残高",
     "step_num": "步骤 {num}",
     "english": "英語",
+    "japan": "日本語",
     "thai": "タイ語",
     "india": "インド語",
     "vietnam": "ベトナム語",
@@ -617,7 +618,8 @@ export default {
     "all_member": "全ての会員",
     "single_member": "指定会員",
     "username": "アカウント",
-    "post_change_level": "変更後層級"
+    "post_change_level": "変更後層級",
+    "exclude_member_level": "メンバーシップ層を除外する"
   },
   "table_header": {
     "before_after_login": "ログイン前/後",
@@ -1038,7 +1040,8 @@ export default {
     "supplier_logo": "サプライヤーロゴ",
     "select_desired_supplier": "希望するサプライヤーを選択",
     "supplier_sorting": "サプライヤーの並べ替え",
-    "click_add_entrance": "エントランスを追加するためにクリック"
+    "click_add_entrance": "エントランスを追加するためにクリック",
+    "display_quantity_per_colum": "列ごとの表示数量"
   },
   "action_type": {
     "deposit": "入金",

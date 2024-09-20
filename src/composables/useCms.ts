@@ -278,8 +278,8 @@ export function useCms() {
     cmsForm.value.setting.display_login = item.setting.payload.display_login
     cmsForm.value.setting.display_device = item.setting.payload.display_device
     cmsForm.value.setting.opening_method = item.setting.payload.opening_method
-    cmsForm.value.setting.row_show_pc = item.setting.payload.row_show_pc
-    cmsForm.value.setting.row_show_mob = item.setting.payload.row_show_mob
+    cmsForm.value.setting.row_show_pc = item.setting.payload.row_show_pc ?? 0
+    cmsForm.value.setting.row_show_mob = item.setting.payload.row_show_mob ?? 0
     cmsForm.value.setting.logo_sort = item.setting.logo_sort
     cmsForm.value.entrance = item.entrance.map((e) => {
       if (!e.payload) {
