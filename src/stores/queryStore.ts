@@ -304,7 +304,7 @@ export const useQueryStore = defineStore("queryStore", {
 
       this.cmsInternalList = sortedData.map((e) => {
         const label = e.did
-        const value = e.id
+        const value = e.did
         return {
           label,
           value
