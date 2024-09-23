@@ -11,7 +11,9 @@ import {
   DISTRIBUTION_STATUS,
   SETTLEMENT_CYCLE,
   GIFT_TYPE,
-  RECEIVE_STATUS
+  RECEIVE_STATUS,
+  WITHDRAWAL_PASSWORD,
+  OPEN_LOBBY_MODE
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -1320,4 +1322,19 @@ export type GetGiftDetailList = BaseRequest & {
   end_date?: string
   start?: number
   end?: number
+}
+
+export type CustomerSupportLinks = {
+  url: string
+  enable: boolean
+}
+
+export type PutSettings = {
+  require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums
+  customer_support_links: {
+    live_chat: CustomerSupportLinks
+    line: CustomerSupportLinks
+    telegram: CustomerSupportLinks
+  }
+  open_lobby_mode: OPEN_LOBBY_MODE.Enums
 }
