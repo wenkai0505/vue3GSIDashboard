@@ -125,6 +125,7 @@ export default {
     "current_balance": "現在の残高",
     "step_num": "步骤 {num}",
     "english": "英語",
+    "japan": "日本語",
     "thai": "タイ語",
     "india": "インド語",
     "vietnam": "ベトナム語",
@@ -137,6 +138,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "内容を入力",
+    "please_enter_link": "リンクを入力してください:",
     "withdrawal_method": "取款方式设置",
     "bank": "銀行",
     "sub_bank": "支店",
@@ -288,7 +290,12 @@ export default {
     "new_tab": "新しいタブ",
     "redirect": "リダイレクト",
     "enter_link": "入力リンク",
-    "please_select_redirect_method": "開封方法を選択してください"
+    "please_select_redirect_method": "開封方法を選択してください",
+    "search": "検索...",
+    "no_result": "結果がありません",
+    "supplier_logo": "サプライヤーのロゴ",
+    "select_supplier": "希望のサプライヤーを選択してください",
+    "supplier_sorting": "サプライヤーの仕分け"
   },
   "pagination": {
     "page": "ページ",
@@ -616,6 +623,7 @@ export default {
     "exclude_member_level": "メンバーシップ層を除外する"
   },
   "table_header": {
+    "before_after_login": "ログイン前/後",
     "member_account": "会員アカウント",
     "account_flow_number": "取引番号",
     "account_flow_time": "取引時間",
@@ -756,6 +764,7 @@ export default {
     "real_deposit_amount": "実際の入金額",
     "display_target": "表示対象",
     "title": "タイトル",
+    "content2": "本文",
     "display_time": "表示時間",
     "content": "内容",
     "announcement_time": "お知らせ時間",
@@ -1011,6 +1020,30 @@ export default {
     "file_target_all_agent": "すべての代理店の文書ターゲット",
     "file_target_specific_agent": "特定の代理店の文書ターゲット"
   },
+  "cms": {
+    "single_column_slide": "1列スライド",
+    "multiple_columns": "複数列",
+    "custom_sorting": "カスタム並び替え",
+    "random_sorting": "ランダム並び替え",
+    "no_restrictions": "制限なし",
+    "before_login": "ログイン前",
+    "after_login": "ログイン後",
+    "game_link": "ゲームリンク",
+    "category_lobby": "カテゴリーロビー",
+    "custom_link": "カスタムリンク",
+    "homepage_section": "ホームページセクション",
+    "internal_page": "内部ページ",
+    "member_portal_title": "会員端タイトル",
+    "sorting_method": "並べ替え方法",
+    "entrance_sorting": "エントランス並べ替え",
+    "custom_entrance": "カスタムエントランス",
+    "display_device": "表示装置",
+    "supplier_logo": "サプライヤーロゴ",
+    "select_desired_supplier": "希望するサプライヤーを選択",
+    "supplier_sorting": "サプライヤーの並べ替え",
+    "click_add_entrance": "エントランスを追加するためにクリック",
+    "display_quantity_per_colum": "列ごとの表示数量"
+  },
   "action_type": {
     "deposit": "入金",
     "withdrawal": "出金",
@@ -1110,6 +1143,7 @@ export default {
     "date_type_is_required": "少なくとも1つの時間タイプを選択してください",
     "file_size_exceeds_limit": "ファイルサイズが制限を超えています",
     "form_validate_error_tip": "フィールドを正しく入力してください",
+    "entrance_required": "カスタムエントランスは少なくとも1つ必要です",
     "please_select_member_account": "会員アカウントを選択してください",
     "the_amount_greater_than_0": "金額は0より大きくする必要があります",
     "please_check_permissions": "権限にチェックを入れてください",
@@ -1132,7 +1166,8 @@ export default {
     "please_select_permission_level": "権限レベルを選択してください",
     "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません",
     "modify_reason_is_required": "操作理由をご記入ください",
-    "insufficient_balance": "口座番号、残高不足で引き落とし不可"
+    "insufficient_balance": "口座番号、残高不足で引き落とし不可",
+    "invalid_link_format": "リンクの形式が間違っています"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1261,6 +1296,9 @@ export default {
     "rebate_ratio": "リベート率設定、会員プラットフォーム利益(負け)×リベート%",
     "single_commission_limit": "一回の清算コミッション上限",
     "add_document_tip": "ファイルサイズは100MB以内",
+    "image_dimensions": "サイズ：{width}*{height} {unit}",
+    "image_file_size": "ファイルサイズは{limit}以内",
+    "px": "ピクセル",
     "gift_money": "ボーナス"
   },
   "block_dispatch_tag": {
@@ -1314,6 +1352,14 @@ export default {
     "line": "LINEウォレット",
     "tg": "TGウォレット",
     "ul": "ULウォレット"
+  },
+  "website_settings": {
+    "open_lobby_mode": "ゲームロビーの開き方",
+    "require_withdrawal_password": "出金パスワードを有効にする",
+    "customer_support_links": "カスタマーサービスリンク",
+    "live_chat": "Live Chat",
+    "line": "Line",
+    "telegram": "TG"
   },
   "site_operation_type": {
     "in_operation": "運営中",

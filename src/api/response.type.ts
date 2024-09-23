@@ -22,7 +22,9 @@ import {
   SETTLEMENT_CYCLE,
   RECEIVE_STATUS,
   REGISTER_METHOD,
-  AGENT_TYPE
+  AGENT_TYPE,
+  OPEN_LOBBY_MODE,
+  WITHDRAWAL_PASSWORD
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -59,6 +61,11 @@ export type GetSettings = {
   register_method: REGISTER_METHOD.Enums
   agent_type: AGENT_TYPE.Enums
   utc_offset: number
+  member_bank_edit: number
+  member_bank_register: number
+  customer_support_links: string
+  open_lobby_mode: OPEN_LOBBY_MODE.Enums
+  withdrawal_password: WITHDRAWAL_PASSWORD.Enums
 }
 
 export type ChartItem = {
