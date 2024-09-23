@@ -37,10 +37,6 @@ export const addCmsItem = async (params: Request.CmsForm) => {
   return post(`cms`, params, { name: "addCmsItem" })
 }
 
-export const addCmsInternal = async () => {
-  return post<Response.CmsList>("internal_page", {}, { name: "addCmsInternal" })
-}
-
 export const getCmsInternalList = async () => {
   return get<Response.CmsList>("internal_page/dropdown", {}, { name: "getCmsInternalList" })
 }

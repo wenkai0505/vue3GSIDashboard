@@ -1355,6 +1355,7 @@ export type CmsEntranceItem = {
     link?: string
     opening_method?: CMS_OPENING_METHOD.Enums
     link_id?: CMS_ENTRANCE_TYPE.Enums
+    did?: string
   }
   lang: CmsLangTitle
   img: string

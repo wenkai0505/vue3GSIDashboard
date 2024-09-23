@@ -2019,6 +2019,7 @@ export type CmsItem = {
   enabled: boolean
   icon_path: string
   display_login: CMS_DISPLAY_LOGIN.Enums
+  did: string
 }
 
 export type CmsList = CmsItem[]

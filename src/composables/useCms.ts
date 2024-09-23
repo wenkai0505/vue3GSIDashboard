@@ -414,13 +414,15 @@ export function useCms() {
       case CMS_ENTRANCE_TYPE.Enums.HOMEPAGE_SECTION:
         await queryStore.getCmsHomeList()
         item.payload = {
-          link_id: queryStore.cmsHomeList.length ? (queryStore.cmsHomeList[0].value as number) : 0
+          link_id: queryStore.cmsHomeList.length ? (queryStore.cmsHomeList[0].value as number) : 0,
+          did: queryStore.cmsHomeList.length ? queryStore.cmsHomeList[0].label : ""
         }
         break
       case CMS_ENTRANCE_TYPE.Enums.INTERNAL_PAGE:
         await queryStore.getCmsInternaslList()
         item.payload = {
-          link_id: queryStore.cmsInternalList.length ? (queryStore.cmsInternalList[0].value as number) : 0
+          link_id: queryStore.cmsInternalList.length ? (queryStore.cmsInternalList[0].value as number) : 0,
+          did: queryStore.cmsInternalList.length ? queryStore.cmsInternalList[0].label : ""
         }
         break
       default:

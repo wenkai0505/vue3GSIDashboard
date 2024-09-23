@@ -11,7 +11,7 @@ import { useLanguageStore } from "@/stores/languageStore"
 import { getAdminAccountPermissionList } from "@/api/adminAccount"
 import { getAccountFlowType } from "@/api/report"
 import { getMemberTags } from "@/api/member"
-import { getCmsList, getCmsInternalList, addCmsInternal } from "@/api/cms"
+import { getCmsList, getCmsInternalList } from "@/api/cms"
 
 /**
  * 暫時用來產假 enum 資料
@@ -289,14 +289,12 @@ export const useQueryStore = defineStore("queryStore", {
       })
     },
     async getCmsInternaslList() {
+      if (this.cmsInternalList.length) {
+        return
+      }
       const { data } = await getCmsInternalList()
 
       if (!data || !data.length) {
-        //如果沒資料就要執行新增
-        const { code } = await addCmsInternal()
-        if (code === 0) {
-          this.getCmsInternaslList()
-        }
         this.cmsInternalList.length = 0
         return
       }

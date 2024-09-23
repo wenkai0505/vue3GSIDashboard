@@ -154,6 +154,7 @@
         map-options
         emit-value
         class="cms-form-input"
+        @update:model-value="changeHomeList()"
       >
       </q-select>
     </div>
@@ -170,6 +171,7 @@
         map-options
         emit-value
         class="cms-form-input"
+        @update:model-value="changeInternalList()"
       >
       </q-select>
     </div>
@@ -283,6 +285,18 @@
       } else {
         handleGameType()
       }
+    }
+  }
+  async function changeHomeList() {
+    const foundItem = queryStore.cmsHomeList.find((item) => item.value === props.entrance.payload.link_id)
+    if (foundItem) {
+      props.entrance.payload.did = foundItem.label
+    }
+  }
+  async function changeInternalList() {
+    const foundItem = queryStore.cmsInternalList.find((item) => item.value === props.entrance.payload.link_id)
+    if (foundItem) {
+      props.entrance.payload.did = foundItem.label
     }
   }
 
