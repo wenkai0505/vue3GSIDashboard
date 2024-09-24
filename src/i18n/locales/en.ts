@@ -1173,7 +1173,8 @@ export default {
     "please_select_permission_level": "Please select permission level",
     "Please_enter_the_quota_amount ": "Please enter the amount and the amount must be greater than 0",
     "modify_reason_is_required": "Operation reason is required",
-    "insufficient_balance": "Account number, insufficient balance cannot be deducted"
+    "insufficient_balance": "Account number, insufficient balance cannot be deducted",
+    "please_enter_column": "Please enter the quantity displayed in each column, the quantity cannot be 0"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",

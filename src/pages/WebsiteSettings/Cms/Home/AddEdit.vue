@@ -95,13 +95,27 @@
                 <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
                   <span class="q-ml-sm">PC:</span>
                   <q-btn size="md" square flat @click="rowReduce('pc')">-</q-btn>
-                  <q-input v-model="cmsForm.setting.row_show_pc" dense borderless square class="audit-multiple" />
+                  <q-input
+                    v-model.number="cmsForm.setting.row_show_pc"
+                    dense
+                    borderless
+                    square
+                    class="audit-multiple"
+                    @blur="changeArrangement()"
+                  />
                   <q-btn size="md" square flat @click="rowAdd('pc')">+</q-btn>
                 </div>
                 <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
                   <span class="q-ml-sm">MOB:</span>
                   <q-btn size="md" square flat @click="rowReduce('mob')">-</q-btn>
-                  <q-input v-model="cmsForm.setting.row_show_mob" dense borderless square class="audit-multiple" />
+                  <q-input
+                    v-model.number="cmsForm.setting.row_show_mob"
+                    dense
+                    borderless
+                    square
+                    class="audit-multiple"
+                    @blur="changeArrangement()"
+                  />
                   <q-btn size="md" square flat @click="rowAdd('mob')">+</q-btn>
                 </div>
               </div>
@@ -291,6 +305,20 @@
       $q.notify({
         type: "negative",
         message: t("error_msg.entrance_required"),
+        position: "top",
+        timeout: 1000
+      })
+      return
+    }
+    if (
+      !cmsForm.value.setting.row_show_pc ||
+      !cmsForm.value.setting.row_show_mob ||
+      Number(cmsForm.value.setting.row_show_pc) === 0 ||
+      Number(cmsForm.value.setting.row_show_mob) === 0
+    ) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.please_enter_column"),
         position: "top",
         timeout: 1000
       })

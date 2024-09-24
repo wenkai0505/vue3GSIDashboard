@@ -1173,7 +1173,8 @@ export default {
     "please_select_permission_level": "請選擇權限等級",
     "Please_enter_the_quota_amount ": "請輸入額度和額度需大於0",
     "modify_reason_is_required": "請填寫操作原因",
-    "insufficient_balance": "帳號，餘額不足無法扣款"
+    "insufficient_balance": "帳號，餘額不足無法扣款",
+    "please_enter_column": "請輸入每列顯示數量,數量不可為0"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

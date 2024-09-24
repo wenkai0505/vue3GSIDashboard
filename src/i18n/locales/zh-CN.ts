@@ -1173,7 +1173,8 @@ export default {
     "please_select_permission_level": "请选择权限等级",
     "Please_enter_the_quota_amount ": "请输入额度和额度需大于0",
     "modify_reason_is_required": "請填寫操作原因",
-    "insufficient_balance": "帐号，余额不足无法扣款"
+    "insufficient_balance": "帐号，余额不足无法扣款",
+    "please_enter_column": "请输入每列显示数量,数量不可为0"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",

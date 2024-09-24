@@ -1165,7 +1165,8 @@ export default {
     "please_select_permission_level": "権限レベルを選択してください",
     "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません",
     "modify_reason_is_required": "操作理由をご記入ください",
-    "insufficient_balance": "口座番号、残高不足で引き落とし不可"
+    "insufficient_balance": "口座番号、残高不足で引き落とし不可",
+    "please_enter_column": "各列に表示されている数量を入力してください。数量を 0 にすることはできません"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
