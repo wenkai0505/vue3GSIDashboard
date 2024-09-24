@@ -11,7 +11,8 @@ import {
   DISTRIBUTION_STATUS,
   SETTLEMENT_CYCLE,
   GIFT_TYPE,
-  RECEIVE_STATUS
+  RECEIVE_STATUS,
+  GAME_TYPE
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -1320,4 +1321,10 @@ export type GetGiftDetailList = BaseRequest & {
   end_date?: string
   start?: number
   end?: number
+}
+
+export type ProductManage = BaseRequest & {
+  game_type: GAME_TYPE.Enums
+  product_code: number
+  keyword: string
 }

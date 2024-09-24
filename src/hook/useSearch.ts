@@ -7,7 +7,7 @@ export function useSearch(searchFunction?: any) {
   // const router = useRouter()
   // 使用Vue.config.globalProperties實例上的方法在proxy裡面可以找到
   // 因此可以解決this.$Message 諸如此類問題
-  const { proxy }: any = getCurrentInstance()
+  // const { proxy }: any = getCurrentInstance()
   const spinShow = ref(false)
   const tableData: any = ref([])
   const tableTotal: any = ref({})
@@ -17,6 +17,7 @@ export function useSearch(searchFunction?: any) {
   const clearListData = () => (tableData.value = [])
   const isSuccess = ref<boolean>()
   const message = ref("")
+  const status = ref(false)
   const { go } = useRouterStore()
   // const params = ref(condition)
   const search = async (params: any = {}) => {
@@ -38,6 +39,7 @@ export function useSearch(searchFunction?: any) {
       tableTotal.value = response.data?.summary?.total || undefined
       tableSubTotal.value = response.data?.summary?.page || undefined
       message.value = response.msg
+      status.value = response.code === ERROR_CODE.Enums.SUCCESS
 
       if (!isSuccess.value) {
         switch (response.code) {
@@ -104,6 +106,7 @@ export function useSearch(searchFunction?: any) {
     search,
     tableTotal,
     tableSubTotal,
-    message
+    message,
+    status
   }
 }
