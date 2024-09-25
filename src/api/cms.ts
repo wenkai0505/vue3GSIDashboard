@@ -40,3 +40,7 @@ export const addCmsItem = async (params: Request.CmsForm) => {
 export const getCmsInternalList = async () => {
   return get<Response.CmsList>("internal_page/dropdown", {}, { name: "getCmsInternalList" })
 }
+
+export const getCmsWebIntroductionList = async () => {
+  return get<Response.CmsList>("website_description/dropdown", {}, { name: "getCmsWebIntroductionList" })
+}

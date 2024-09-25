@@ -1370,6 +1370,7 @@ export type CmsPageItem = {
 export type CmsForm = {
   id?: number
   type: CMS_TYPE.Enums
+  url_id?: number
   title: string
   setting: CmsSettingItem
   entrance: CmsEntranceItem[]

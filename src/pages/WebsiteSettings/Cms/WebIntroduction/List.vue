@@ -34,6 +34,10 @@
           <q-td key="title" :props="props">
             {{ props.row.title }}
           </q-td>
+          <!-- 指定連結 -->
+          <q-td key="url_id" :props="props">
+            {{ t(CMS_WEBINTRODUCTION_TYPE.I18nKeys[props.row.url_id as CMS_WEBINTRODUCTION_TYPE.Enums] || "") }}
+          </q-td>
           <!-- 啟停用 -->
           <q-td key="enabled" :props="props">
             <q-toggle
@@ -68,7 +72,7 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
   import { useCms } from "src/composables/useCms"
-  import { CMS_TYPE } from "src/utils/constants"
+  import { CMS_TYPE, CMS_WEBINTRODUCTION_TYPE } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
 
@@ -90,6 +94,14 @@
       sortable: false,
       align: "center"
     },
+    {
+      name: "url_id",
+      label: t("cms.page_address"),
+      field: "url_id",
+      sortable: false,
+      align: "center"
+    },
+
     {
       name: "enabled",
       label: t("table_header.enable_or_disable"),

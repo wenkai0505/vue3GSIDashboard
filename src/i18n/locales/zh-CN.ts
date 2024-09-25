@@ -138,6 +138,7 @@ export default {
     "mobile": "手机版",
     "desktop": "电脑版",
     "please_enter_content": "请输入内容",
+    "please_enter_link": "请输入链接:",
     "withdrawal_method": "取款方式设置",
     "bank": "銀行",
     "sub_bank": "分行",
@@ -462,6 +463,7 @@ export default {
     "details": "明细",
     "tip": "提示",
     "settings": "设置",
+    "game_settings": "游戏设定",
     "distribute_all": "全部派发",
     "view_details": "详细资料",
     "add_banner": "新增Banner",
@@ -1048,7 +1050,12 @@ export default {
     "select_desired_supplier": "选择想要的供应商",
     "supplier_sorting": "供应商排序",
     "click_add_entrance": "点击新增入口",
-    "display_quantity_per_colum": "每列显示数量"
+    "display_quantity_per_colum": "每列显示数量",
+    "page_address": "页面位址",
+    "about_us": "关于我们",
+    "term_condition": "条款与条件",
+    "privacy_policy": "隐私政策",
+    "responsible_gaming": "负责任游戏"
   },
   "action_type": {
     "deposit": "存款",
@@ -1174,6 +1181,7 @@ export default {
     "Please_enter_the_quota_amount ": "请输入额度和额度需大于0",
     "modify_reason_is_required": "請填寫操作原因",
     "insufficient_balance": "帐号，余额不足无法扣款",
+    "invalid_link_format": "链接格式错误",
     "please_enter_column": "请输入每列显示数量,数量不可为0"
   },
   "page_log_type": {
@@ -1359,6 +1367,14 @@ export default {
     "line": "LINE钱包",
     "tg": "TG钱包",
     "ul": "UL钱包"
+  },
+  "website_settings": {
+    "open_lobby_mode": "游戏大厅开启方式",
+    "require_withdrawal_password": "启用出款密码",
+    "customer_support_links": "客服链接",
+    "live_chat": "Live Chat",
+    "line": "Line",
+    "telegram": "TG"
   },
   "site_operation_type": {
     "in_operation": "营运中",

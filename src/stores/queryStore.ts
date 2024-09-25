@@ -11,8 +11,7 @@ import { useLanguageStore } from "@/stores/languageStore"
 import { getAdminAccountPermissionList } from "@/api/adminAccount"
 import { getAccountFlowType } from "@/api/report"
 import { getMemberTags } from "@/api/member"
-import { getCmsList, getCmsInternalList } from "@/api/cms"
-
+import { getCmsList, getCmsInternalList, getCmsWebIntroductionList } from "@/api/cms"
 /**
  * 暫時用來產假 enum 資料
  * @param enums
@@ -98,6 +97,7 @@ export const useQueryStore = defineStore("queryStore", {
       gameTypeList: [] as DropdownType[],
       cmsHomeList: [] as DropdownType[],
       cmsInternalList: [] as DropdownType[],
+      cmsWebIntroductionList: [] as DropdownType[],
       quotaTypeList: [] as Constants.QUOTA_TYPE.Enums[],
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
@@ -302,6 +302,31 @@ export const useQueryStore = defineStore("queryStore", {
 
       this.cmsInternalList = sortedData.map((e) => {
         const label = e.did
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getCmsWebIntroductionsList() {
+      if (this.cmsWebIntroductionList.length) {
+        return
+      }
+      const { data } = await getCmsWebIntroductionList()
+
+      if (!data || !data.length) {
+        this.cmsWebIntroductionList.length = 0
+        return
+      }
+      const sortedData = data.sort((a, b) => a.id - b.id)
+
+      if (data) {
+        this.cmsWebIntroductionList = []
+      }
+
+      this.cmsWebIntroductionList = sortedData.map((e) => {
+        const label = e.title
         const value = e.id
         return {
           label,

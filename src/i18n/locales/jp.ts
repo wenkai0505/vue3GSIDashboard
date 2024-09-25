@@ -138,6 +138,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "内容を入力",
+    "please_enter_link": "リンクを入力してください:",
     "withdrawal_method": "取款方式设置",
     "bank": "銀行",
     "sub_bank": "支店",
@@ -458,6 +459,7 @@ export default {
     "details": "詳細信息",
     "tip": "提示",
     "settings": "設置",
+    "game_settings": "ゲーム設定",
     "distribute_all": "全部派發",
     "view_details": "詳細資料",
     "add_banner": "新增橫幅廣告",
@@ -1041,7 +1043,12 @@ export default {
     "select_desired_supplier": "希望するサプライヤーを選択",
     "supplier_sorting": "サプライヤーの並べ替え",
     "click_add_entrance": "エントランスを追加するためにクリック",
-    "display_quantity_per_colum": "列ごとの表示数量"
+    "display_quantity_per_colum": "列ごとの表示数量",
+    "page_address": "ページアドレス",
+    "about_us": "私たちについて",
+    "term_condition": "利用規約",
+    "privacy_policy": "プライバシーポリシー",
+    "responsible_gaming": "責任あるゲーミング"
   },
   "action_type": {
     "deposit": "入金",
@@ -1166,6 +1173,7 @@ export default {
     "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません",
     "modify_reason_is_required": "操作理由をご記入ください",
     "insufficient_balance": "口座番号、残高不足で引き落とし不可",
+    "invalid_link_format": "リンクの形式が間違っています",
     "please_enter_column": "各列に表示されている数量を入力してください。数量を 0 にすることはできません"
   },
   "page_log_type": {
@@ -1351,6 +1359,14 @@ export default {
     "line": "LINEウォレット",
     "tg": "TGウォレット",
     "ul": "ULウォレット"
+  },
+  "website_settings": {
+    "open_lobby_mode": "ゲームロビーの開き方",
+    "require_withdrawal_password": "出金パスワードを有効にする",
+    "customer_support_links": "カスタマーサービスリンク",
+    "live_chat": "Live Chat",
+    "line": "Line",
+    "telegram": "TG"
   },
   "site_operation_type": {
     "in_operation": "運営中",

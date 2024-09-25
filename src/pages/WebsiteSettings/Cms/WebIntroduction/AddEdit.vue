@@ -19,6 +19,20 @@
               ></q-input>
             </q-card-section>
             <q-card-section class="row items-center q-gutter-md">
+              <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.page_address") }}</h3>
+              <q-select
+                v-model="cmsForm.url_id"
+                :options="cmsOptions"
+                dense
+                options-dense
+                outlined
+                map-options
+                emit-value
+                class="cms-form-input"
+              >
+              </q-select>
+            </q-card-section>
+            <q-card-section class="row items-center q-gutter-md">
               <div class="col-12 col-sm q-mt-md languageTabsWrapper">
                 <q-tabs
                   v-model="currentLanguage"
@@ -93,10 +107,11 @@
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
   import { useCms } from "src/composables/useCms"
-  import { CMS_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
+  import { CMS_TYPE, LANGUAGE_TYPE, CMS_WEBINTRODUCTION_TYPE } from "src/utils/constants"
   import SubPageOnlyTitle from "layouts/SubPage/OnlyTitle.vue"
   import Editor from "@/components/editor/Editor.vue"
   import { useRule } from "src/hook/useRule"
+  import { useQueryStore, DropdownType } from "src/stores/queryStore"
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -104,7 +119,8 @@
   const { isLoading, cmsForm, initCmsForm, handleGetCmsDetail, handleAddCmsItem, handleEditCmsItem } = useCms()
   const cmsId = computed(() => Number(route.params.id) || 0)
   const Rules = useRule()
-
+  const queryStore = useQueryStore()
+  const saveUrlId = ref(0)
   const backRouteName = "CmsWebIntroductionList"
   const isEditMode = computed(() => {
     const routeName = route.name as string
@@ -112,6 +128,10 @@
   })
 
   const handleSubmit = () => {
+    //如果他沒有換指定ID 跟 沒有選擇 就不要送url_id到後端
+    if (cmsForm.value.url_id === 0 || saveUrlId.value === cmsForm.value.url_id) {
+      delete cmsForm.value.url_id
+    }
     if (isEditMode.value) {
       handleEditCmsItem(backRouteName)
       return
@@ -119,12 +139,30 @@
     handleAddCmsItem(backRouteName)
   }
 
-  onMounted(() => {
+  onMounted(async () => {
+    await queryStore.getCmsWebIntroductionsList()
+
     if (isEditMode.value && cmsId.value) {
-      handleGetCmsDetail(cmsId.value)
+      await handleGetCmsDetail(cmsId.value)
     } else {
       initCmsForm(CMS_TYPE.Enums.WEBSITE_INFORMATION)
     }
+    saveUrlId.value = cmsForm.value.url_id ?? 0
+  })
+  const newOption = { label: t("table_header.please_select"), value: 0 }
+
+  const cmsOptions = computed(() => {
+    const options = [...queryStore.cmsWebIntroductionList].map((option) => {
+      return {
+        ...option,
+        label:
+          t(CMS_WEBINTRODUCTION_TYPE.I18nKeys[option.value as keyof typeof CMS_WEBINTRODUCTION_TYPE.I18nKeys]) ||
+          t("common.unknow")
+      }
+    })
+    console.log(options)
+    options.unshift(newOption)
+    return options
   })
 
   const currentLanguage = ref(Object.keys(cmsForm.value.setting.lang)[0])

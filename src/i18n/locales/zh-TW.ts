@@ -138,6 +138,7 @@ export default {
     "mobile": "手機版",
     "desktop": "電腦版",
     "please_enter_content": "請輸入內容",
+    "please_enter_link": "請輸入連結:",
     "withdrawal_method": "取款方式設置",
     "bank": "銀行",
     "sub_bank": "分行",
@@ -462,6 +463,7 @@ export default {
     "details": "明細",
     "tip": "提示",
     "settings": "設定",
+    "game_settings": "遊戲設定",
     "distribute_all": "全部派發",
     "view_details": "詳細資料",
     "add_banner": "新增Banner",
@@ -1048,7 +1050,12 @@ export default {
     "select_desired_supplier": "選擇要的供應商",
     "supplier_sorting": "供應商排序",
     "click_add_entrance": "點擊新增入口",
-    "display_quantity_per_colum": "每列顯示數量"
+    "display_quantity_per_colum": "每列顯示數量",
+    "page_address": "頁面位址",
+    "about_us": "關於我們",
+    "term_condition": "條款與條件",
+    "privacy_policy": "隱私權政策",
+    "responsible_gaming": "負責任遊戲"
   },
   "action_type": {
     "deposit": "存款",
@@ -1174,6 +1181,7 @@ export default {
     "Please_enter_the_quota_amount ": "請輸入額度和額度需大於0",
     "modify_reason_is_required": "請填寫操作原因",
     "insufficient_balance": "帳號，餘額不足無法扣款",
+    "invalid_link_format": "連結格式錯誤",
     "please_enter_column": "請輸入每列顯示數量,數量不可為0"
   },
   "page_log_type": {
@@ -1359,6 +1367,14 @@ export default {
     "line": "LINE錢包",
     "tg": "TG錢包",
     "ul": "UL錢包"
+  },
+  "website_settings": {
+    "open_lobby_mode": "遊戲大廳開啟方式",
+    "require_withdrawal_password": "啟用出款密碼",
+    "customer_support_links": "客服連結",
+    "live_chat": "Live Chat",
+    "line": "Line",
+    "telegram": "TG"
   },
   "site_operation_type": {
     "in_operation": "營運中",

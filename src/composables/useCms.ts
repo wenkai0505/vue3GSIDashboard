@@ -171,6 +171,7 @@ export function useCms() {
   const cmsList = ref<Response.CmsList>([])
   const cmsForm = ref<Request.CmsForm>({
     type: CMS_TYPE.Enums.HOME,
+    url_id: 0,
     title: "",
     setting: {
       lang: clone(titleLangObj.value),
@@ -197,6 +198,7 @@ export function useCms() {
   function initCmsForm(type: CMS_TYPE.Enums) {
     cmsForm.value = {
       type: type,
+      url_id: 0,
       title: "",
       setting: {
         lang: clone(titleLangObj.value),
@@ -248,6 +250,7 @@ export function useCms() {
       await queryStore.getGameTypeList()
       await queryStore.getCmsHomeList()
       await queryStore.getCmsInternaslList()
+
       // TODO: 內部頁面
       cmsDetailToForm(tableData.value, id)
       checkLangList()
@@ -266,7 +269,9 @@ export function useCms() {
 
   function cmsDetailToForm(item: Response.CmsDetail, id: number) {
     cmsForm.value.id = id
+    cmsForm.value.url_id = item.url_id
     cmsForm.value.title = item.title
+
     cmsForm.value.setting.lang = item.setting.lang
     cmsForm.value.setting.icon = formatImg({
       base64: item.setting.icon_base64,

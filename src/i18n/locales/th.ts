@@ -40,6 +40,7 @@ export default {
   "bank_card": {},
   "announcement_tag": {},
   "electronic_wallet": {},
+  "website_settings": {},
   "site_operation_type": {},
   "settlement_cycle": {},
   "send_type": {},
