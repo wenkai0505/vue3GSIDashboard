@@ -46,7 +46,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed } from "vue"
+  import { reactive, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
   import { useRouter } from "vue-router"
@@ -85,7 +85,6 @@
   ])
 
   const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
     useGameType: true,
@@ -100,10 +99,43 @@
 
   async function onSubmit(queryForm: Request.ProductManage) {
     // TODO: handle各種參數查詢情況
-    console.log("queryForm", queryForm)
-    // catchQueryForm = queryForm
-    // await search(queryForm)
+    const { game_type, product_code, keyword } = queryForm
+    if (queryForm.keyword) {
+      // go game setting
+      console.log("去第三層")
+      router.push({
+        name: "ProductManageGameSetting",
+        query: {
+          game_type,
+          product_code,
+          keyword
+        }
+      })
+      return
+    }
+
+    if (queryForm.product_code) {
+      // go setting
+      console.log("去第二層")
+      router.push({
+        name: "ProductManageSetting",
+        query: {
+          game_type,
+          code: product_code
+        }
+      })
+      return
+    }
+
+    if (queryForm.game_type) {
+      console.log("第一層查詢")
+      // await search(queryForm)
+    }
   }
+
+  onMounted(() => {
+    // await search(queryForm)
+  })
 </script>
 
 <style style="scss" scoped></style>

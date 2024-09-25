@@ -968,6 +968,11 @@ export type ProductItem = {
   created_at: string
   updated_at: string
   quote_count: number
+  product_id: number
+  agent_product_id: number
+  is_custom_image: boolean
+  custom_image_path: string
+  position: number
 }
 
 export type GetProductList = ProductItem[]

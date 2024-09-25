@@ -185,6 +185,9 @@ export const post = async function <T>(url: string, data: any, config?: AxiosReq
 export const put = async function <T>(url: string, data: any, config?: AxiosRequestConfig): Promise<BaseResponse<T>> {
   return instance.put(url, data, config)
 }
+export const patch = async function <T>(url: string, data: any, config?: AxiosRequestConfig): Promise<BaseResponse<T>> {
+  return instance.patch(url, data, config)
+}
 
 export const deleteData = async function <T>(
   url: string,

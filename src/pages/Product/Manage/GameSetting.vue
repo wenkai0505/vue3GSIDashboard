@@ -1,5 +1,5 @@
 <template>
-  <OnlyTitle backLabelI18nKey="btn.settings" />
+  <OnlyTitle backLabelI18nKey="btn.game_settings" />
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
@@ -106,6 +106,10 @@
   async function onSubmit(queryForm: Request.GetAdminAccount) {
     catchQueryForm = queryForm
     await search(queryForm)
+  }
+
+  function test() {
+    router.back()
   }
 </script>
 

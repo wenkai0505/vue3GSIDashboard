@@ -1,6 +1,6 @@
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { get, put } from "@/utils/request"
+import { get, put, patch } from "@/utils/request"
 
 // 產品類型下拉
 export const getProductGameType = async (params?: Request.GetProductGameType) => {
@@ -29,6 +29,14 @@ export const getProductList = async (params: Request.GetProductList) => {
 
 export const setProductStstus = async (params: Request.SetProductStatus) => {
   return put("/product/status", params)
+}
+
+export const setProductCustomImage = async (product_id: number, params: Request.SetProductCustomImage) => {
+  return put(`/product/${product_id}/custom_image`, params)
+}
+
+export const setProductPosition = async (product_id: number, params: Request.setProductPosition) => {
+  return patch(`/product/${product_id}/position`, params)
 }
 
 export const getProductMaintenSetting = async (params: Request.GetProductMaintenSetting) => {

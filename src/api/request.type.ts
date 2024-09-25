@@ -517,6 +517,19 @@ export type SetProductStatus = {
   status: boolean
 }
 
+export type SetProductCustomImage = {
+  enable_tab_image: boolean
+  enable_square_image: boolean
+  enable_wide_image: boolean
+  tab_image_code: string
+  square_image_code: string
+  wide_image_code: string
+}
+
+export type setProductPosition = {
+  position: number
+}
+
 export type GetGameList = BaseRequest & {
   ids?: string
   gameName?: number[]
