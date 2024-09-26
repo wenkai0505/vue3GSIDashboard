@@ -527,6 +527,7 @@ export type ProductCustomImageForm = {
 }
 
 export type SetProductCustomImage = {
+  product_id: number
   enable_tab_image: boolean
   enable_square_image: boolean
   enable_wide_image: boolean
@@ -536,6 +537,7 @@ export type SetProductCustomImage = {
 }
 
 export type setProductPosition = {
+  product_id: number
   position: number
 }
 

@@ -299,7 +299,9 @@ export default {
     "no_result": "没有结果",
     "supplier_logo": "供应商LOGO",
     "select_supplier": "选择要的供应商",
-    "supplier_sorting": "供应商排序"
+    "supplier_sorting": "供应商排序",
+    "default": "默认",
+    "custom": "自定义"
   },
   "pagination": {
     "page": "页",

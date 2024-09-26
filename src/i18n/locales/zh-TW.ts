@@ -299,7 +299,9 @@ export default {
     "no_result": "沒有結果",
     "supplier_logo": "供應商LOGO",
     "select_supplier": "選擇要的供應商",
-    "supplier_sorting": "供應商排序"
+    "supplier_sorting": "供應商排序",
+    "default": "預設",
+    "custom": "自訂"
   },
   "pagination": {
     "page": "頁",

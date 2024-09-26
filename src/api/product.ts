@@ -31,12 +31,12 @@ export const setProductStstus = async (params: Request.SetProductStatus) => {
   return put("/product/status", params)
 }
 
-export const setProductCustomImage = async (product_id: number, params: Request.SetProductCustomImage) => {
-  return put(`/product/${product_id}/custom_image`, params)
+export const setProductCustomImage = async (params: Request.SetProductCustomImage) => {
+  return put(`/product/${params.product_id}/custom_image`, params)
 }
 
-export const setProductPosition = async (product_id: number, params: Request.setProductPosition) => {
-  return patch(`/product/${product_id}/position`, params)
+export const setProductPosition = async (params: Request.setProductPosition) => {
+  return patch(`/product/${params.product_id}/position`, params)
 }
 
 export const getProductMaintenSetting = async (params: Request.GetProductMaintenSetting) => {

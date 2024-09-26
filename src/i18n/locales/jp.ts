@@ -295,7 +295,9 @@ export default {
     "no_result": "結果がありません",
     "supplier_logo": "サプライヤーのロゴ",
     "select_supplier": "希望のサプライヤーを選択してください",
-    "supplier_sorting": "サプライヤーの仕分け"
+    "supplier_sorting": "サプライヤーの仕分け",
+    "default": "デフォルト",
+    "custom": "カスタム"
   },
   "pagination": {
     "page": "ページ",

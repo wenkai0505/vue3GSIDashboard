@@ -299,7 +299,9 @@ export default {
     "no_result": "No results",
     "supplier_logo": "Supplier logo",
     "select_supplier": "Select the desired supplier",
-    "supplier_sorting": "Supplier sorting"
+    "supplier_sorting": "Supplier sorting",
+    "default": "Default",
+    "custom": "Custom"
   },
   "pagination": {
     "page": "Page",

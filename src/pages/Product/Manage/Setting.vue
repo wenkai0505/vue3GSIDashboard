@@ -83,17 +83,16 @@
     </onlyPagination>
     <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="34.25rem">
       <template #mainContent>
-        <!-- TODO: wait api -->
-        <div>{{ dialogData }}</div>
         <div class="custom-image-form">
+          <!-- TAB -->
           <div class="custom-image-content">
             <div class="title">TAB</div>
             <div class="custom-image-row">
               <div class="custom-image-col">
-                <q-radio v-model="dialogData.customImageForm.enable_tab_image" :val="0" label="預設" />
+                <q-radio v-model="dialogData.customImageForm.enable_tab_image" :val="0" :label="$t('common.default')" />
               </div>
               <div class="custom-image-col">
-                <q-radio v-model="dialogData.customImageForm.enable_tab_image" :val="1" label="自訂" />
+                <q-radio v-model="dialogData.customImageForm.enable_tab_image" :val="1" :label="$t('common.custom')" />
                 <PreviewImage
                   :parentImage="dialogData.customImageForm.tab_image_code"
                   :defaultImage="addProductCustomTabDefault()"
@@ -105,6 +104,68 @@
                 />
                 <div class="q-mt-xs">
                   {{ $t("edit_form.image_recommended_size", { width: "162", height: "54", unit: "px" }) }}
+                </div>
+                <div>{{ $t("edit_form.image_file_size", { limit: "200KB" }) }}</div>
+              </div>
+            </div>
+          </div>
+          <!-- 方形 -->
+          <div class="custom-image-content">
+            <div class="title">{{ $t("common.square") }}</div>
+            <div class="custom-image-row">
+              <div class="custom-image-col">
+                <q-radio
+                  v-model="dialogData.customImageForm.enable_square_image"
+                  :val="0"
+                  :label="$t('common.default')"
+                />
+              </div>
+              <div class="custom-image-col">
+                <q-radio
+                  v-model="dialogData.customImageForm.enable_square_image"
+                  :val="1"
+                  :label="$t('common.custom')"
+                />
+                <PreviewImage
+                  :parentImage="dialogData.customImageForm.square_image_code"
+                  :defaultImage="addProductCustomSquareDefault()"
+                  :aspectRatio="'165/139'"
+                  @update:modelValue="($event) => (dialogData.customImageForm.square_image_code = $event)"
+                  imageToBase64
+                  :maxFileSize="204800"
+                  max-width="165px"
+                />
+                <div class="q-mt-xs">
+                  {{ $t("edit_form.image_recommended_size", { width: "500", height: "424", unit: "px" }) }}
+                </div>
+                <div>{{ $t("edit_form.image_file_size", { limit: "200KB" }) }}</div>
+              </div>
+            </div>
+          </div>
+          <!-- 寬版 -->
+          <div class="custom-image-content">
+            <div class="title">{{ $t("common.wide_version") }}</div>
+            <div class="custom-image-row">
+              <div class="custom-image-col">
+                <q-radio
+                  v-model="dialogData.customImageForm.enable_wide_image"
+                  :val="0"
+                  :label="$t('common.default')"
+                />
+              </div>
+              <div class="custom-image-col">
+                <q-radio v-model="dialogData.customImageForm.enable_wide_image" :val="1" :label="$t('common.custom')" />
+                <PreviewImage
+                  :parentImage="dialogData.customImageForm.wide_image_code"
+                  :defaultImage="addProductCustomWideDefault()"
+                  :aspectRatio="'222/95'"
+                  @update:modelValue="($event) => (dialogData.customImageForm.wide_image_code = $event)"
+                  imageToBase64
+                  :maxFileSize="204800"
+                  max-width="165px"
+                />
+                <div class="q-mt-xs">
+                  {{ $t("edit_form.image_recommended_size", { width: "700", height: "300", unit: "px" }) }}
                 </div>
                 <div>{{ $t("edit_form.image_file_size", { limit: "200KB" }) }}</div>
               </div>
@@ -129,6 +190,7 @@
   import { usePermission } from "@/hook/usePermission"
   import { useImage } from "@/hook/useImage"
   import { GAME_TYPE } from "src/utils/constants"
+  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import OnlyTitle from "src/layouts/SubPage/OnlyTitle.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { useDialog } from "src/hook/useDialog"
@@ -229,8 +291,9 @@
     }
     $q.loading.show()
     try {
-      const { code, msg } = await setProductStstus(payload)
-      if (code === 0) {
+      const { search, status } = useSearch(setProductStstus)
+      await search(payload)
+      if (status) {
         $q.notify({
           color: "green",
           message: t("message.edit_success"),
@@ -239,12 +302,6 @@
         })
       } else {
         onSubmit(catchQueryForm)
-        $q.notify({
-          type: "negative",
-          message: msg,
-          position: "top",
-          timeout: 1000
-        })
       }
     } catch (error) {
       $q.loading.hide()
@@ -259,19 +316,17 @@
 
     $q.loading.show()
     try {
-      const { code, msg } = await setProductPosition(row.agent_product_id, { position })
-      if (code === 0) {
+      const { search, status } = useSearch(setProductPosition)
+      const payload: Request.setProductPosition = {
+        product_id: row.agent_product_id,
+        position
+      }
+      await search(payload)
+      if (status.value) {
         onSubmit(catchQueryForm)
         $q.notify({
           color: "green",
           message: t("message.edit_success"),
-          position: "top",
-          timeout: 1000
-        })
-      } else {
-        $q.notify({
-          type: "negative",
-          message: msg,
           position: "top",
           timeout: 1000
         })
@@ -290,7 +345,7 @@
       dialogLabelI18nKey: "btn.entrance_image",
       type: DialogType.EDIT,
       useActions: true,
-      submitFunction: handleRemove,
+      submitFunction: handleEdit,
       showLabelCloseBtn: true
     }
   })
@@ -322,39 +377,45 @@
   function onEdit(row: Response.ProductItem) {
     dialogData.productId = row.agent_product_id
     dialogData.customImageForm.enable_tab_image = row.use_tab_image ? 1 : 0
-    dialogData.customImageForm.tab_image_code = row.tab_image
+    dialogData.customImageForm.tab_image_code = row.tab_image.includes("uploads")
+      ? relativeToAbsoluteResource(row.tab_image).href
+      : row.tab_image
     dialogData.customImageForm.enable_square_image = row.use_square_image ? 1 : 0
-    dialogData.customImageForm.square_image_code = row.square_image
+    dialogData.customImageForm.square_image_code = row.square_image.includes("uploads")
+      ? relativeToAbsoluteResource(row.square_image).href
+      : row.square_image
     dialogData.customImageForm.enable_wide_image = row.use_wide_image ? 1 : 0
-    dialogData.customImageForm.wide_image_code = row.wide_image
+    dialogData.customImageForm.wide_image_code = row.wide_image.includes("uploads")
+      ? relativeToAbsoluteResource(row.wide_image).href
+      : row.wide_image
 
     openEditDialog()
   }
 
-  async function handleRemove() {
+  async function handleEdit() {
     openEditLoading()
-    closeEditLoading()
-    closeEdit()
-    // TODO: wait api
-    // const res = await deleteAdminAccount(dialogData.remove)
-    // if (res.code === 0) {
-    //   $q.notify({
-    //     type: "positive",
-    //     message: t("message.delete_success"),
-    //     position: "top",
-    //     timeout: 300
-    //   })
-    //   onSubmit(catchQueryForm)
-    //   closeRemoveLoading()
-    //   closeRemove()
-    // } else {
-    //   $q.notify({
-    //     type: "negative",
-    //     message: res.msg,
-    //     position: "top",
-    //     timeout: 1000
-    //   })
-    // }
+    const payload: Request.SetProductCustomImage = {
+      product_id: dialogData.productId,
+      enable_tab_image: dialogData.customImageForm.enable_tab_image ? true : false,
+      enable_square_image: dialogData.customImageForm.enable_square_image ? true : false,
+      enable_wide_image: dialogData.customImageForm.enable_wide_image ? true : false,
+      tab_image_code: dialogData.customImageForm.tab_image_code,
+      square_image_code: dialogData.customImageForm.square_image_code,
+      wide_image_code: dialogData.customImageForm.wide_image_code
+    }
+    const { search, status } = useSearch(setProductCustomImage)
+    await search(payload)
+    if (status) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+      closeEditLoading()
+      closeEdit()
+    }
   }
 </script>
 
@@ -371,7 +432,6 @@
   }
 
   .custom-image-form {
-    // width: 34.25rem;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
@@ -389,7 +449,7 @@
         justify-content: space-between;
         gap: 1.5rem;
         .custom-image-col {
-          // width: 18.75rem;
+          width: 45%;
         }
       }
     }
