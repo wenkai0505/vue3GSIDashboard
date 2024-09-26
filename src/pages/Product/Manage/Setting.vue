@@ -15,14 +15,15 @@
           <template #body="props">
             <q-tr>
               <!--  排序  -->
-              <q-td key="sequence" :props="props" width="150px">
+              <q-td key="sequence" :props="props">
                 <q-number
                   v-model="props.row.position"
                   :options="{
                     min: 1,
                     minimumFractionDigits: '0',
                     precision: '0',
-                    nullValue: ''
+                    nullValue: '',
+                    separator: ''
                   }"
                   dense
                   outlined
@@ -40,7 +41,7 @@
                 {{ props.row.name }}
               </q-td>
               <!--  產品類型 -->
-              <q-td v-if="showProductType" key="product" :props="props">
+              <q-td v-if="showProductType" key="product_type" :props="props">
                 {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums]) }}
               </q-td>
               <!--入口開關 -->
@@ -421,7 +422,7 @@
 
 <style scoped lang="scss">
   .sort-input {
-    width: 3.125rem;
+    width: 4.6875rem;
     margin: 0 auto;
 
     :deep(.q-field__native) {

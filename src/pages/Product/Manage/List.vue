@@ -107,7 +107,7 @@
         query: {
           game_type,
           product_code,
-          name: keyword
+          keyword
         }
       })
       return

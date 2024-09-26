@@ -567,6 +567,11 @@ export type SetGameNew = {
   newly: boolean
 }
 
+export type SetGameSort = {
+  id: number
+  sort: number
+}
+
 export type GetProductGameSetting = BaseRequest & {
   id?: number
   product_type?: string

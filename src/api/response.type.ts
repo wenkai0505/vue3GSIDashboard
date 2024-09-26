@@ -1010,21 +1010,19 @@ export type GameList = GameItem[]
 
 export type productGameSettingItem = {
   id: number
-  code: string
-  provider_id: number
-  game_type: number
+  agent_id: number
   status: number
-  created_at: string
-  updated_at: string
-  quote_count: number
-  // TODO: fake need remove
-  product_type: string
-  product: string
-  game_code: string
-  chinese_simplified: string
-  chinese_traditional: string
-  english: string
-  personnel_switch: number
+  newly: number
+  hot: number
+  sort: number
+  origin_sort?: number
+  name: string
+  code: string
+  product_name: string
+  game_type: number
+  provider_id: number
+  is_custom_image: boolean
+  custom_image: string
 }
 
 export type GetProductGameSetting = productGameSettingItem[]
