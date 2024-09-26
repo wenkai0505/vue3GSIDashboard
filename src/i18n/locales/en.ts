@@ -1314,6 +1314,7 @@ export default {
     "single_commission_limit": "Single settlement commission limit",
     "add_document_tip": "File size within 100MB",
     "image_dimensions": "Size: {width}*{height} {unit}",
+    "image_recommended_size": "Recommended size{width}*{height} {unit}",
     "image_file_size": "File size under {limit}",
     "px": "px",
     "gift_money": "gift money"

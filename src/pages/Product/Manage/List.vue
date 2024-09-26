@@ -1,12 +1,12 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <q-table
           square
           hide-pagination
           :rows-per-page-options="[0]"
-          :rows="queryStore.gameTypeList"
+          :rows="tableList"
           :columns="tableColumn"
           row-key="id"
           table-header-class="bg-success"
@@ -46,20 +46,20 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed, onMounted } from "vue"
+  import { reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps } from "quasar"
-  import { useRouter } from "vue-router"
-  import { useSearch } from "@/hook/useSearch"
+  import { useRoute, useRouter } from "vue-router"
   import { useQueryStore } from "src/stores/queryStore"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getAdminAccount } from "@/api/adminAccount"
   import type * as Request from "@/api/request.type"
-  import type * as Response from "@/api/response.type"
   import { GAME_TYPE } from "@/utils/constants"
+
   const { t } = useI18n()
   const router = useRouter()
+  const route = useRoute()
   const queryStore = useQueryStore()
+
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "id",
@@ -84,39 +84,36 @@
     }
   ])
 
+  const tableList = computed(() => {
+    if (route.query.game_type) {
+      const gameType = parseInt(route.query.game_type as string)
+      return queryStore.gameTypeList.filter((e) => e.value === gameType)
+    }
+    return queryStore.gameTypeList
+  })
+
   const queryConfigs = reactive<IQueryConfig>({
     allowSameSubmit: true,
-    usePagination: true,
     useGameType: true,
     useGameProductAll: true,
     useKeyword: true
   })
 
-  // TODO: 可能要換API需要分頁
-  let { search, tableData, totalSize } = useSearch(getAdminAccount)
-
-  let catchQueryForm: Request.ProductManage
-
   async function onSubmit(queryForm: Request.ProductManage) {
-    // TODO: handle各種參數查詢情況
     const { game_type, product_code, keyword } = queryForm
     if (queryForm.keyword) {
-      // go game setting
-      console.log("去第三層")
       router.push({
         name: "ProductManageGameSetting",
         query: {
           game_type,
           product_code,
-          keyword
+          name: keyword
         }
       })
       return
     }
 
     if (queryForm.product_code) {
-      // go setting
-      console.log("去第二層")
       router.push({
         name: "ProductManageSetting",
         query: {
@@ -126,16 +123,7 @@
       })
       return
     }
-
-    if (queryForm.game_type) {
-      console.log("第一層查詢")
-      // await search(queryForm)
-    }
   }
-
-  onMounted(() => {
-    // await search(queryForm)
-  })
 </script>
 
 <style style="scss" scoped></style>

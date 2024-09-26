@@ -517,6 +517,15 @@ export type SetProductStatus = {
   status: boolean
 }
 
+export type ProductCustomImageForm = {
+  enable_tab_image: number
+  enable_square_image: number
+  enable_wide_image: number
+  tab_image_code: string
+  square_image_code: string
+  wide_image_code: string
+}
+
 export type SetProductCustomImage = {
   enable_tab_image: boolean
   enable_square_image: boolean

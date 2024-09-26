@@ -72,6 +72,15 @@ export function useImage() {
   const addKycDefault = () => new URL(`../assets/images/common/kyc-default.jpg`, import.meta.url).href
   const addLogoDefault = () => new URL(`../assets/images/common/homeLogo-default.jpg`, import.meta.url).href
 
+  const addProductCustomTabDefault = () =>
+    new URL(`../assets/images/common/add-product-custom-tab-default.png`, import.meta.url).href
+  const addProductCustomSquareDefault = () =>
+    new URL(`../assets/images/common/add-product-custom-square-default.png`, import.meta.url).href
+  const addProductCustomWideDefault = () =>
+    new URL(`../assets/images/common/add-product-custom-wide-default.png`, import.meta.url).href
+  const addGameCustomDefault = () =>
+    new URL(`../assets/images/common/add-game-custom-default.png`, import.meta.url).href
+
   return {
     statisticsImg,
     logoImg,
@@ -88,6 +97,10 @@ export function useImage() {
     bannerGameLobby,
     productEntranceMapDefault,
     addKycDefault,
-    addLogoDefault
+    addLogoDefault,
+    addProductCustomTabDefault,
+    addProductCustomSquareDefault,
+    addProductCustomWideDefault,
+    addGameCustomDefault
   }
 }

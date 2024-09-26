@@ -959,7 +959,7 @@ export type ProductDropdownList = ProductDropdown[]
 export type ProductItem = {
   id: number
   name: string
-  code: string
+  code: number
   currency_id: number
   provider_id: number
   game_type: number
@@ -973,6 +973,13 @@ export type ProductItem = {
   is_custom_image: boolean
   custom_image_path: string
   position: number
+  origin_position?: number
+  tab_image: string
+  square_image: string
+  wide_image: string
+  use_square_image: boolean
+  use_tab_image: boolean
+  use_wide_image: boolean
 }
 
 export type GetProductList = ProductItem[]

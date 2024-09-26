@@ -7,15 +7,15 @@
           square
           hide-pagination
           :rows-per-page-options="[0]"
-          :rows="tableData"
+          :rows="tableList"
           :columns="tableColumn"
           row-key="id"
           table-header-class="bg-success"
         >
           <template #body="props">
             <q-tr>
-              <!--  TODO: 排序  -->
-              <q-td key="sequence" :props="props">
+              <!--  排序  -->
+              <q-td key="sequence" :props="props" width="150px">
                 <q-number
                   v-model="props.row.position"
                   :options="{
@@ -81,17 +81,43 @@
         </q-table>
       </template>
     </onlyPagination>
-    <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading">
+    <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="34.25rem">
       <template #mainContent>
         <!-- TODO: wait api -->
-        <div>{{ dialogData.product }}</div>
+        <div>{{ dialogData }}</div>
+        <div class="custom-image-form">
+          <div class="custom-image-content">
+            <div class="title">TAB</div>
+            <div class="custom-image-row">
+              <div class="custom-image-col">
+                <q-radio v-model="dialogData.customImageForm.enable_tab_image" :val="0" label="預設" />
+              </div>
+              <div class="custom-image-col">
+                <q-radio v-model="dialogData.customImageForm.enable_tab_image" :val="1" label="自訂" />
+                <PreviewImage
+                  :parentImage="dialogData.customImageForm.tab_image_code"
+                  :defaultImage="addProductCustomTabDefault()"
+                  :aspectRatio="'162/54'"
+                  @update:modelValue="($event) => (dialogData.customImageForm.tab_image_code = $event)"
+                  imageToBase64
+                  :maxFileSize="204800"
+                  max-width="162px"
+                />
+                <div class="q-mt-xs">
+                  {{ $t("edit_form.image_recommended_size", { width: "162", height: "54", unit: "px" }) }}
+                </div>
+                <div>{{ $t("edit_form.image_file_size", { limit: "200KB" }) }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </template>
     </dialog-comp>
   </div>
 </template>
 
 <script lang="ts" setup>
-  import { reactive, computed } from "vue"
+  import { ref, reactive, computed } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
   import { CustomQTableProps, useQuasar } from "quasar"
@@ -101,9 +127,10 @@
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { usePermission } from "@/hook/usePermission"
+  import { useImage } from "@/hook/useImage"
   import { GAME_TYPE } from "src/utils/constants"
   import OnlyTitle from "src/layouts/SubPage/OnlyTitle.vue"
-
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { useDialog } from "src/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
@@ -113,7 +140,7 @@
   const $q = useQuasar()
   const route = useRoute()
   const router = useRouter()
-
+  const { addProductCustomTabDefault, addProductCustomSquareDefault, addProductCustomWideDefault } = useImage()
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
@@ -122,14 +149,6 @@
     }
     return baseConfig
   })
-
-  const { search, tableData, totalSize } = useSearch(getProductList)
-
-  let catchQueryForm: Request.GetProductList
-  async function onSubmit(queryForm: Request.GetProductList) {
-    catchQueryForm = queryForm
-    await search(queryForm)
-  }
 
   const showProductType = computed(() => !!route.query.code)
 
@@ -188,9 +207,24 @@
     return result
   })
 
-  const updateProductStatus = async (value: number, product_id: number) => {
+  const tableList = ref<Response.GetProductList>([])
+
+  const { search, tableData, totalSize } = useSearch(getProductList)
+
+  let catchQueryForm: Request.GetProductList
+  async function onSubmit(queryForm: Request.GetProductList) {
+    catchQueryForm = queryForm
+    await search(queryForm)
+    const searchResult = tableData.value as Response.GetProductList
+    tableList.value = searchResult.map((e) => {
+      e.origin_position = e.position
+      return e
+    })
+  }
+
+  const updateProductStatus = async (value: number, product_code: number) => {
     const payload: Request.SetProductStatus = {
-      product_code: product_id,
+      product_code: product_code,
       status: value === 1 ? true : false
     }
     $q.loading.show()
@@ -219,14 +253,15 @@
     $q.loading.hide()
   }
 
-  // TODO: sort
   const handlePositionInput = async (row: Response.ProductItem) => {
-    console.log("handleSortInput", row)
     const position = row.position * 1
+    if (position === row.origin_position) return
+
     $q.loading.show()
     try {
-      const { code, msg } = await setProductPosition(row.id, { position })
+      const { code, msg } = await setProductPosition(row.agent_product_id, { position })
       if (code === 0) {
+        onSubmit(catchQueryForm)
         $q.notify({
           color: "green",
           message: t("message.edit_success"),
@@ -234,7 +269,6 @@
           timeout: 1000
         })
       } else {
-        onSubmit(catchQueryForm)
         $q.notify({
           type: "negative",
           message: msg,
@@ -262,9 +296,18 @@
   })
 
   const dialogData = reactive<{
-    product: Response.ProductItem | null
+    productId: number
+    customImageForm: Request.ProductCustomImageForm
   }>({
-    product: null
+    productId: 0,
+    customImageForm: {
+      enable_tab_image: 0,
+      enable_square_image: 0,
+      enable_wide_image: 0,
+      tab_image_code: "",
+      square_image_code: "",
+      wide_image_code: ""
+    }
   })
 
   const {
@@ -277,7 +320,14 @@
   } = useDialog()
 
   function onEdit(row: Response.ProductItem) {
-    dialogData.product = row
+    dialogData.productId = row.agent_product_id
+    dialogData.customImageForm.enable_tab_image = row.use_tab_image ? 1 : 0
+    dialogData.customImageForm.tab_image_code = row.tab_image
+    dialogData.customImageForm.enable_square_image = row.use_square_image ? 1 : 0
+    dialogData.customImageForm.square_image_code = row.square_image
+    dialogData.customImageForm.enable_wide_image = row.use_wide_image ? 1 : 0
+    dialogData.customImageForm.wide_image_code = row.wide_image
+
     openEditDialog()
   }
 
@@ -307,3 +357,41 @@
     // }
   }
 </script>
+
+<style scoped lang="scss">
+  .sort-input {
+    width: 3.125rem;
+    margin: 0 auto;
+
+    :deep(.q-field__native) {
+      .q-field__input {
+        text-align: center;
+      }
+    }
+  }
+
+  .custom-image-form {
+    // width: 34.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    .custom-image-content {
+      .title {
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.25rem;
+        padding-left: 0.625rem;
+        margin-top: 1.25rem;
+        margin-bottom: 0.625rem;
+      }
+      .custom-image-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 1.5rem;
+        .custom-image-col {
+          // width: 18.75rem;
+        }
+      }
+    }
+  }
+</style>

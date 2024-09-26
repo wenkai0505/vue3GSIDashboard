@@ -1306,6 +1306,7 @@ export default {
     "single_commission_limit": "一回の清算コミッション上限",
     "add_document_tip": "ファイルサイズは100MB以内",
     "image_dimensions": "サイズ：{width}*{height} {unit}",
+    "image_recommended_size": "推奨サイズ{width}*{height} {unit}",
     "image_file_size": "ファイルサイズは{limit}以内",
     "px": "ピクセル",
     "gift_money": "ボーナス"

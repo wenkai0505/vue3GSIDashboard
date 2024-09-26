@@ -1314,6 +1314,7 @@ export default {
     "single_commission_limit": "單次結算佣金上限",
     "add_document_tip": "檔案大小在100MB以內",
     "image_dimensions": "尺寸：{width}*{height} {unit}",
+    "image_recommended_size": "尺寸建議{width}*{height} {unit}",
     "image_file_size": "檔案大小{limit}內",
     "px": "px",
     "gift_money": "禮金"
