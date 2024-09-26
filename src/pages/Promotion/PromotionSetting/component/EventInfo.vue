@@ -393,22 +393,37 @@
       form.value.allow_same_ip = data.allow_same_ip
       form.value.auto_payout = data.auto_payout
       form.value.audit_rate = parseFloat(data.audit_rate)
-      form.value.info = data.details.map((e) => {
-        delete e.promotions_id
-        return e
-      })
+
       /*form.value.info.forEach(async (e) => {
           if (e.image.includes("uploads")) {
             await getInfoImage(e)
           }
         })*/
-      form.value.info = data.details.map((e: Response.PromotionDetail) => {
+      //API來的資料把沒有的語系資料過濾掉
+      const validLangs = siteStore.langList.map((item) => item.label)
+      let filtered = data.details.filter((item: any) => validLangs.includes(item.lang))
+      //如果API來的資料沒有目前設定的語系要加上去
+      const promotionId = data.details[0].promotions_id
+      const newEntries = siteStore.langList
+        .filter((item) => !filtered.some((a: { lang: string }) => a.lang === item.label))
+        .map((lang) => {
+          return {
+            promotion_id: promotionId,
+            lang: lang.label,
+            title: "",
+            content: "",
+            image: ""
+          }
+        })
+      filtered = [...filtered, ...newEntries]
+      form.value.info = filtered.map((e: Response.PromotionDetail) => {
         delete e.promotions_id
         if (e.image.includes("uploads")) {
           e.image = relativeToAbsoluteResource(e.image).href
         }
         return e
       })
+
       form.value.block_label_ids = data.block_lebel.map((e) => e.label_id)
       form.value.member_levels = data.member_level.map((e) => e.level_id)
 
