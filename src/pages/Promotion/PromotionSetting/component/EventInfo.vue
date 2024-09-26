@@ -321,8 +321,8 @@
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
-  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import { useSiteStore } from "@/stores/siteStore"
+  import { useEnv } from "src/hook/useEnv"
 
   const slots = useSlots()
   const { t } = useI18n()
@@ -333,6 +333,8 @@
   const languageStore = useLanguageStore()
   const promotionStore = usePromotionStore()
   const { promotionItem: form } = storeToRefs(promotionStore)
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   // 沿用設定
   const inheritEventId = ref(0)
   const promotionList = ref<Response.GetPromotionList>([])
@@ -419,7 +421,7 @@
       form.value.info = filtered.map((e: Response.PromotionDetail) => {
         delete e.promotions_id
         if (e.image.includes("uploads")) {
-          e.image = relativeToAbsoluteResource(e.image).href
+          e.image = `${VITE_APP_BASE_API}/${e.image}`
         }
         return e
       })

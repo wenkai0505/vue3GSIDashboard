@@ -49,7 +49,6 @@
   import { getPromotionDetail, updatePromotionItem } from "@/api/promotion"
   import type * as Response from "@/api/response.type"
   import { CURRENCY_TYPE, EVENT_TYPE } from "@/utils/constants"
-  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import EventInfo from "./component/EventInfo.vue"
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
@@ -59,6 +58,7 @@
   import PromotionAmount from "./component/PromotionAmount.vue"
   import PromotionlevelAmount from "./component/PromotionlevelAmount.vue"
   import Product from "./component/Product.vue"
+  import { useEnv } from "src/hook/useEnv"
 
   const promotionStore = usePromotionStore()
   promotionStore.initPromotionItem()
@@ -68,6 +68,9 @@
   const router = useRouter()
   const { t } = useI18n()
   const siteStore = useSiteStore()
+
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
 
   const showComponent = ref(false)
 
@@ -116,7 +119,7 @@
         form.value.info = filtered.map((e: Response.PromotionDetail) => {
           delete e.promotions_id
           if (e.image.includes("uploads")) {
-            e.image = relativeToAbsoluteResource(e.image).href
+            e.image = `${VITE_APP_BASE_API}/${e.image}`
           }
           return e
         })
