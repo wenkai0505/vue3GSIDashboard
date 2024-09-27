@@ -1,7 +1,10 @@
 import { STATISTICS } from "@/utils/constants"
-import { ENV_MODE_ENUM } from "src/hook/useEnv"
+import { ENV_MODE_ENUM, useEnv } from "src/hook/useEnv"
 
 export function useImage() {
+  const { envData } = useEnv()
+  const { VITE_APP_STATIC_RESOURCE_URL } = envData()
+
   const statisticsImg = (label: STATISTICS.Enums) => {
     switch (label) {
       case STATISTICS.Enums.TodayBetting:
@@ -81,6 +84,14 @@ export function useImage() {
   const addGameCustomDefault = () =>
     new URL(`../assets/images/common/add-game-custom-default.png`, import.meta.url).href
 
+  const setGameDefaultImg = (e: Event) => {
+    const imageElement = e.target as HTMLImageElement
+    imageElement.src = new URL(`../assets/images/common/default/game.png`, import.meta.url).href
+  }
+  function getGametImg(gameType: string, productCode: number, gameCode: string): string {
+    return `${VITE_APP_STATIC_RESOURCE_URL}/images/games/${productCode}/${gameType}/${gameCode}.png`
+  }
+
   return {
     statisticsImg,
     logoImg,
@@ -101,6 +112,8 @@ export function useImage() {
     addProductCustomTabDefault,
     addProductCustomSquareDefault,
     addProductCustomWideDefault,
-    addGameCustomDefault
+    addGameCustomDefault,
+    setGameDefaultImg,
+    getGametImg
   }
 }

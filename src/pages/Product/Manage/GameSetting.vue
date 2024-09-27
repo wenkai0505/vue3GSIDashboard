@@ -32,7 +32,7 @@
                   placeholder=""
                 />
               </q-td>
-              <!--  TODO:產品代碼 -->
+              <!--  產品代碼 -->
               <q-td key="product_code" :props="props">
                 {{ props.row.product_code }}
               </q-td>
@@ -99,25 +99,23 @@
     </onlyPagination>
     <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="26.1875rem">
       <template #mainContent>
-        <!-- TODO: s3圖片-->
         <div class="custom-image-form">
           <!-- 方形 -->
           <div class="custom-image-content">
             <div class="custom-image-row">
               <div class="custom-image-col">
                 <q-radio v-model="dialogData.is_custom_image" :val="0" :label="$t('common.default')" />
-                <img :src="getGameDefaultImg()" alt="" />
+                <img :src="getGameDefaultImg()" alt="" class="default-image" @error="setGameDefaultImg" />
               </div>
               <div class="custom-image-col">
                 <q-radio v-model="dialogData.is_custom_image" :val="1" :label="$t('common.custom')" />
                 <PreviewImage
                   :parentImage="dialogData.custom_image"
                   :defaultImage="addGameCustomDefault()"
-                  :aspectRatio="'160/160'"
+                  :aspectRatio="'1/1'"
                   @update:modelValue="($event) => (dialogData.custom_image = $event)"
                   imageToBase64
                   :maxFileSize="204800"
-                  max-width="160px"
                 />
                 <div class="q-mt-xs">* {{ $t("edit_form.recommended_square") }}</div>
                 <div>{{ $t("edit_form.image_file_size", { limit: "200KB" }) }}</div>
@@ -164,7 +162,7 @@
   const route = useRoute()
   const router = useRouter()
   const queryStore = useQueryStore()
-  const { addGameCustomDefault, getGametImg } = useImage()
+  const { addGameCustomDefault, getGametImg, setGameDefaultImg } = useImage()
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
@@ -372,9 +370,8 @@
   }
 
   const getGameDefaultImg = () => {
-    // dialogData.product_code, 1011
     const gameTypeString = queryStore.gameTypeIdMap[dialogData.game_type]
-    return getGametImg(gameTypeString, 1011, dialogData.code)
+    return getGametImg(gameTypeString, dialogData.product_code, dialogData.code)
   }
 
   const dialogConfigs = reactive<{
@@ -484,6 +481,10 @@
         gap: 1.5rem;
         .custom-image-col {
           width: 45%;
+          .default-image {
+            width: 100%;
+            aspect-ratio: 1/1;
+          }
         }
       }
     }
