@@ -129,7 +129,7 @@
 
   const handleSubmit = () => {
     //如果他沒有換指定ID 跟 沒有選擇 就不要送url_id到後端
-    if (cmsForm.value.url_id === 0 || saveUrlId.value === cmsForm.value.url_id) {
+    if (saveUrlId.value === cmsForm.value.url_id) {
       delete cmsForm.value.url_id
     }
     if (isEditMode.value) {

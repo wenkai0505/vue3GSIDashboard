@@ -367,7 +367,7 @@
     })
   })
 
-  const getInfoImage = (item: Response.PromotionDetail) => {
+  /*const getInfoImage = (item: Response.PromotionDetail) => {
     fetch(relativeToAbsoluteResource(item.image).href, { mode: "no-cors" })
       .then((response) => response.blob())
       .then((blob) => {
@@ -379,7 +379,7 @@
         reader.readAsDataURL(blob)
       })
       .catch((error) => console.error("发生错误:", error))
-  }
+  }*/
   const copyPromotion = async () => {
     form.value.show_component = false
     const { code, msg, data } = await getPromotionDetail(inheritEventId.value)

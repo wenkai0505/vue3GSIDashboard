@@ -176,6 +176,7 @@ export function useCms() {
     setting: {
       lang: clone(titleLangObj.value),
       icon: "",
+      selected_icon: "",
       arrangement: CMS_ARRANGEMENT.Enums.SINGLE_COLUMN,
       entrance_sort: CMS_ENTRANCE_SORT.Enums.CUSTOM,
       display_login: CMS_DISPLAY_LOGIN.Enums.NO_RESTRICTIONS,
@@ -203,6 +204,7 @@ export function useCms() {
       setting: {
         lang: clone(titleLangObj.value),
         icon: "",
+        selected_icon: "",
         arrangement: CMS_ARRANGEMENT.Enums.SINGLE_COLUMN,
         entrance_sort: CMS_ENTRANCE_SORT.Enums.CUSTOM,
         display_login: CMS_DISPLAY_LOGIN.Enums.NO_RESTRICTIONS,
@@ -278,6 +280,12 @@ export function useCms() {
       path: item.setting.icon_path,
       updatedTime: item.setting.updated_time
     })
+    cmsForm.value.setting.selected_icon = formatImg({
+      base64: "",
+      path: item.setting.selected_icon_path,
+      updatedTime: item.setting.updated_time
+    })
+
     cmsForm.value.setting.arrangement = item.setting.payload.arrangement
     cmsForm.value.setting.entrance_sort = item.setting.payload.entrance_sort
     cmsForm.value.setting.display_login = item.setting.payload.display_login
