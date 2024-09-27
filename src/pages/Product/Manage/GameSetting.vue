@@ -134,6 +134,7 @@
   import { useRoute, useRouter } from "vue-router"
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useSearch } from "@/hook/useSearch"
+  import { useEnv } from "src/hook/useEnv"
   import { useQueryStore } from "src/stores/queryStore"
   import onlyPagination, { IQueryConfig } from "@/components/query/onlyPagination.vue"
   import {
@@ -149,7 +150,6 @@
   import { usePermission } from "@/hook/usePermission"
   import { useImage } from "@/hook/useImage"
   import { GAME_TYPE } from "src/utils/constants"
-  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import OnlyTitle from "src/layouts/SubPage/OnlyTitle.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { useDialog } from "src/hook/useDialog"
@@ -163,6 +163,9 @@
   const router = useRouter()
   const queryStore = useQueryStore()
   const { addGameCustomDefault, getGametImg, setGameDefaultImg } = useImage()
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
+
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
@@ -414,7 +417,7 @@
     dialogData.id = row.id
     dialogData.is_custom_image = row.is_custom_image ? 1 : 0
     dialogData.custom_image = row.custom_image.includes("uploads")
-      ? `${relativeToAbsoluteResource(row.custom_image).href}?v=${row.updated_at}`
+      ? `${VITE_APP_BASE_API}/${row.custom_image}?v=${row.updated_at}`
       : row.custom_image
     dialogData.game_type = row.game_type
     dialogData.product_code = row.product_code

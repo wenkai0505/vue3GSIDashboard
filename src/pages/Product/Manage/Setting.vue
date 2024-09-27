@@ -184,6 +184,7 @@
   import { useRoute, useRouter } from "vue-router"
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useSearch } from "@/hook/useSearch"
+  import { useEnv } from "src/hook/useEnv"
   import onlyPagination, { IQueryConfig } from "@/components/query/onlyPagination.vue"
   import { getProductList, setProductStstus, setProductCustomImage, setProductPosition } from "@/api/product"
   import type * as Request from "@/api/request.type"
@@ -191,7 +192,6 @@
   import { usePermission } from "@/hook/usePermission"
   import { useImage } from "@/hook/useImage"
   import { GAME_TYPE } from "src/utils/constants"
-  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import OnlyTitle from "src/layouts/SubPage/OnlyTitle.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { useDialog } from "src/hook/useDialog"
@@ -204,6 +204,9 @@
   const route = useRoute()
   const router = useRouter()
   const { addProductCustomTabDefault, addProductCustomSquareDefault, addProductCustomWideDefault } = useImage()
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
+
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
@@ -379,15 +382,15 @@
     dialogData.productId = row.agent_product_id
     dialogData.customImageForm.enable_tab_image = row.use_tab_image ? 1 : 0
     dialogData.customImageForm.tab_image_code = row.tab_image.includes("uploads")
-      ? `${relativeToAbsoluteResource(row.tab_image).href}?v=${row.updated_at}`
+      ? `${VITE_APP_BASE_API}/${row.tab_image}?v=${row.updated_at}`
       : row.tab_image
     dialogData.customImageForm.enable_square_image = row.use_square_image ? 1 : 0
     dialogData.customImageForm.square_image_code = row.square_image.includes("uploads")
-      ? `${relativeToAbsoluteResource(row.square_image).href}?v=${row.updated_at}`
+      ? `${VITE_APP_BASE_API}/${row.square_image}?v=${row.updated_at}`
       : row.square_image
     dialogData.customImageForm.enable_wide_image = row.use_wide_image ? 1 : 0
     dialogData.customImageForm.wide_image_code = row.wide_image.includes("uploads")
-      ? `${relativeToAbsoluteResource(row.wide_image).href}?v=${row.updated_at}`
+      ? `${VITE_APP_BASE_API}/${row.wide_image}?v=${row.updated_at}`
       : row.wide_image
 
     openEditDialog()
