@@ -83,7 +83,7 @@
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
+                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)" :disable="!permission.edit">
                   {{ $t("btn.entrance_image") }}
                 </q-btn>
               </q-td>

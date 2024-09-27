@@ -68,7 +68,7 @@
                 >
                   {{ $t("btn.game_settings") }}
                 </q-btn>
-                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)">
+                <q-btn flat fab-mini color="blue" @click="onEdit(props.row)" :disable="!permission.edit">
                   {{ $t("btn.entrance_image") }}
                 </q-btn>
               </q-td>

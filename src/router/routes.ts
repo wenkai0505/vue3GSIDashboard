@@ -1101,13 +1101,21 @@ export const routes: RouteRecordRaw[] = [
                 path: "/Product/Manage/Setting",
                 name: "ProductManageSetting",
                 component: () => import("pages/Product/Manage/Setting.vue"),
-                meta: {}
+                meta: {
+                  permission: [
+                    PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+                    PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+                    PERMISSION.Enums.A_F_PRODUCT_SWITCH
+                  ]
+                }
               },
               {
                 path: "/Product/Manage/GameSetting",
                 name: "ProductManageGameSetting",
                 component: () => import("pages/Product/Manage/GameSetting.vue"),
-                meta: {}
+                meta: {
+                  permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
+                }
               }
             ]
           },
