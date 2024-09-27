@@ -379,15 +379,15 @@
     dialogData.productId = row.agent_product_id
     dialogData.customImageForm.enable_tab_image = row.use_tab_image ? 1 : 0
     dialogData.customImageForm.tab_image_code = row.tab_image.includes("uploads")
-      ? relativeToAbsoluteResource(row.tab_image).href
+      ? `${relativeToAbsoluteResource(row.tab_image).href}?v=${row.updated_at}`
       : row.tab_image
     dialogData.customImageForm.enable_square_image = row.use_square_image ? 1 : 0
     dialogData.customImageForm.square_image_code = row.square_image.includes("uploads")
-      ? relativeToAbsoluteResource(row.square_image).href
+      ? `${relativeToAbsoluteResource(row.square_image).href}?v=${row.updated_at}`
       : row.square_image
     dialogData.customImageForm.enable_wide_image = row.use_wide_image ? 1 : 0
     dialogData.customImageForm.wide_image_code = row.wide_image.includes("uploads")
-      ? relativeToAbsoluteResource(row.wide_image).href
+      ? `${relativeToAbsoluteResource(row.wide_image).href}?v=${row.updated_at}`
       : row.wide_image
 
     openEditDialog()

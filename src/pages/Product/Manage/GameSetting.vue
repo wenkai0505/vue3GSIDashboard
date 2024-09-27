@@ -414,7 +414,7 @@
     dialogData.id = row.id
     dialogData.is_custom_image = row.is_custom_image ? 1 : 0
     dialogData.custom_image = row.custom_image.includes("uploads")
-      ? relativeToAbsoluteResource(row.custom_image).href
+      ? `${relativeToAbsoluteResource(row.custom_image).href}?v=${row.updated_at}`
       : row.custom_image
     dialogData.game_type = row.game_type
     dialogData.product_code = row.product_code
