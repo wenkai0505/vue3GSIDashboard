@@ -294,7 +294,7 @@
     try {
       const { search, status } = useSearch(setProductStstus)
       await search(payload)
-      if (status) {
+      if (status.value) {
         $q.notify({
           color: "green",
           message: t("message.edit_success"),
@@ -406,15 +406,15 @@
     }
     const { search, status } = useSearch(setProductCustomImage)
     await search(payload)
-    if (status) {
+    closeEditLoading()
+    if (status.value) {
       $q.notify({
         type: "positive",
-        message: t("message.delete_success"),
+        message: t("message.edit_success"),
         position: "top",
         timeout: 300
       })
       onSubmit(catchQueryForm)
-      closeEditLoading()
       closeEdit()
     }
   }

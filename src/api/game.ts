@@ -36,3 +36,9 @@ export const updateGameSort = async (params: Request.SetGameSort) => {
     name: "updateGameSort"
   })
 }
+
+export const updateGameCustomImage = async (params: Request.SetGameCustomImage) => {
+  return put("/game/custom_image", params, {
+    name: "updateGameCustomImage"
+  })
+}

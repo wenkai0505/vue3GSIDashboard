@@ -744,6 +744,7 @@ export default {
     "inactive": "停用",
     "active": "啟用",
     "game_name": "遊戲名稱",
+    "product_name": "產品名稱",
     "route_switch": "集成開關",
     "master_agent_ID": "總代ID",
     "master_agent_account": "總代賬號",
@@ -1317,6 +1318,7 @@ export default {
     "add_document_tip": "檔案大小在100MB以內",
     "image_dimensions": "尺寸：{width}*{height} {unit}",
     "image_recommended_size": "尺寸建議{width}*{height} {unit}",
+    "recommended_square": "建議使用正方形比例的入口圖",
     "image_file_size": "檔案大小{limit}內",
     "px": "px",
     "gift_money": "禮金"

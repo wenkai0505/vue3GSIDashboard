@@ -572,6 +572,18 @@ export type SetGameSort = {
   sort: number
 }
 
+export type SetGameCustomImageForm = {
+  id: number
+  is_custom_image: number
+  custom_image: string
+}
+
+export type SetGameCustomImage = {
+  id: number
+  is_custom_image: boolean
+  custom_image: string
+}
+
 export type GetProductGameSetting = BaseRequest & {
   id?: number
   product_type?: string

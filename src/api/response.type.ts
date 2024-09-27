@@ -1004,6 +1004,12 @@ export type GameItem = {
   name: string
   code: string
   product_name: string
+  custom_image: string
+  hot: number
+  is_custom_image: boolean
+  newly: number
+  sort: number
+  product_code: number
 }
 
 export type GameList = GameItem[]

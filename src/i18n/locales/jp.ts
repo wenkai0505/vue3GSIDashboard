@@ -739,6 +739,7 @@ export default {
     "inactive": "停止",
     "active": "有効にする",
     "game_name": "ゲーム名",
+    "product_name": "製品名",
     "route_switch": "統合スイッチ",
     "master_agent_ID": "総代理ID",
     "master_agent_account": "総代理アカウント",
@@ -1309,6 +1310,7 @@ export default {
     "add_document_tip": "ファイルサイズは100MB以内",
     "image_dimensions": "サイズ：{width}*{height} {unit}",
     "image_recommended_size": "推奨サイズ{width}*{height} {unit}",
+    "recommended_square": "入口画像は正方形の比率を使用することをお勧めします",
     "image_file_size": "ファイルサイズは{limit}以内",
     "px": "ピクセル",
     "gift_money": "ボーナス"

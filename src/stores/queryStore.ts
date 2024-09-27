@@ -52,6 +52,10 @@ export type GameDropdownMap = {
   [key: number]: Response.GameNameItem
 }
 
+export type GameTypeIdMap = {
+  [key: number]: string
+}
+
 interface SubPermission {
   id: number
   name: string
@@ -95,6 +99,7 @@ export const useQueryStore = defineStore("queryStore", {
       agentDropdownList: [] as string[],
       productNameList: [] as string[],
       gameTypeList: [] as DropdownType[],
+      gameTypeIdMap: {} as GameTypeIdMap,
       quotaTypeList: [] as Constants.QUOTA_TYPE.Enums[],
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
@@ -257,6 +262,7 @@ export const useQueryStore = defineStore("queryStore", {
       const sortedData = data.sort((a, b) => a.id - b.id)
 
       this.gameTypeList = sortedData.map((e) => {
+        this.gameTypeIdMap[e.id] = e.game_type
         const label = e.game_type
         const value = e.id
         return {

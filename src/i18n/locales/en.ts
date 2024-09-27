@@ -744,6 +744,7 @@ export default {
     "inactive": "Inactive",
     "active": "Active",
     "game_name": "Game Name",
+    "product_name": "Product Name",
     "route_switch": "Route Switch",
     "master_agent_ID": "Master Agent ID",
     "master_agent_account": "Master Agent Account",
@@ -1317,6 +1318,7 @@ export default {
     "add_document_tip": "File size within 100MB",
     "image_dimensions": "Size: {width}*{height} {unit}",
     "image_recommended_size": "Recommended size{width}*{height} {unit}",
+    "recommended_square": "It is recommended to use a square ratio for the entrance image",
     "image_file_size": "File size under {limit}",
     "px": "px",
     "gift_money": "gift money"

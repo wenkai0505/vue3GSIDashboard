@@ -56,7 +56,7 @@
                   color="green"
                   :false-value="0"
                   :true-value="1"
-                  @update:model-value="updateGameHotStatus($event, [props.row.id])"
+                  @update:model-value="updateGameHotStatus($event, props.row)"
                 />
               </q-td>
               <!--newly -->
@@ -67,7 +67,7 @@
                   color="green"
                   :false-value="0"
                   :true-value="1"
-                  @update:model-value="updateGameNewStatus($event, [props.row.id])"
+                  @update:model-value="updateGameNewStatus($event, props.row)"
                 />
               </q-td>
               <!--入口開關 -->
@@ -97,93 +97,29 @@
         </q-table>
       </template>
     </onlyPagination>
-    <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="34.25rem">
+    <dialog-comp v-model="editDialog" :configs="dialogConfigs.edit" :loading="editLoading" max-width="26.1875rem">
       <template #mainContent>
-        <!-- TODO: -->
+        <!-- TODO: s3圖片-->
         <div class="custom-image-form">
-          <!-- TAB -->
-          <div class="custom-image-content">
-            <div class="title">TAB</div>
-            <div class="custom-image-row">
-              <div class="custom-image-col">
-                <q-radio v-model="dialogData.customImageForm.enable_tab_image" :val="0" :label="$t('common.default')" />
-              </div>
-              <div class="custom-image-col">
-                <q-radio v-model="dialogData.customImageForm.enable_tab_image" :val="1" :label="$t('common.custom')" />
-                <PreviewImage
-                  :parentImage="dialogData.customImageForm.tab_image_code"
-                  :defaultImage="addProductCustomTabDefault()"
-                  :aspectRatio="'162/54'"
-                  @update:modelValue="($event) => (dialogData.customImageForm.tab_image_code = $event)"
-                  imageToBase64
-                  :maxFileSize="204800"
-                  max-width="162px"
-                />
-                <div class="q-mt-xs">
-                  {{ $t("edit_form.image_recommended_size", { width: "162", height: "54", unit: "px" }) }}
-                </div>
-                <div>{{ $t("edit_form.image_file_size", { limit: "200KB" }) }}</div>
-              </div>
-            </div>
-          </div>
           <!-- 方形 -->
           <div class="custom-image-content">
-            <div class="title">{{ $t("common.square") }}</div>
             <div class="custom-image-row">
               <div class="custom-image-col">
-                <q-radio
-                  v-model="dialogData.customImageForm.enable_square_image"
-                  :val="0"
-                  :label="$t('common.default')"
-                />
+                <q-radio v-model="dialogData.is_custom_image" :val="0" :label="$t('common.default')" />
+                <img :src="getGameDefaultImg()" alt="" />
               </div>
               <div class="custom-image-col">
-                <q-radio
-                  v-model="dialogData.customImageForm.enable_square_image"
-                  :val="1"
-                  :label="$t('common.custom')"
-                />
+                <q-radio v-model="dialogData.is_custom_image" :val="1" :label="$t('common.custom')" />
                 <PreviewImage
-                  :parentImage="dialogData.customImageForm.square_image_code"
-                  :defaultImage="addProductCustomSquareDefault()"
-                  :aspectRatio="'165/139'"
-                  @update:modelValue="($event) => (dialogData.customImageForm.square_image_code = $event)"
+                  :parentImage="dialogData.custom_image"
+                  :defaultImage="addGameCustomDefault()"
+                  :aspectRatio="'160/160'"
+                  @update:modelValue="($event) => (dialogData.custom_image = $event)"
                   imageToBase64
                   :maxFileSize="204800"
-                  max-width="165px"
+                  max-width="160px"
                 />
-                <div class="q-mt-xs">
-                  {{ $t("edit_form.image_recommended_size", { width: "500", height: "424", unit: "px" }) }}
-                </div>
-                <div>{{ $t("edit_form.image_file_size", { limit: "200KB" }) }}</div>
-              </div>
-            </div>
-          </div>
-          <!-- 寬版 -->
-          <div class="custom-image-content">
-            <div class="title">{{ $t("common.wide_version") }}</div>
-            <div class="custom-image-row">
-              <div class="custom-image-col">
-                <q-radio
-                  v-model="dialogData.customImageForm.enable_wide_image"
-                  :val="0"
-                  :label="$t('common.default')"
-                />
-              </div>
-              <div class="custom-image-col">
-                <q-radio v-model="dialogData.customImageForm.enable_wide_image" :val="1" :label="$t('common.custom')" />
-                <PreviewImage
-                  :parentImage="dialogData.customImageForm.wide_image_code"
-                  :defaultImage="addProductCustomWideDefault()"
-                  :aspectRatio="'222/95'"
-                  @update:modelValue="($event) => (dialogData.customImageForm.wide_image_code = $event)"
-                  imageToBase64
-                  :maxFileSize="204800"
-                  max-width="165px"
-                />
-                <div class="q-mt-xs">
-                  {{ $t("edit_form.image_recommended_size", { width: "700", height: "300", unit: "px" }) }}
-                </div>
+                <div class="q-mt-xs">* {{ $t("edit_form.recommended_square") }}</div>
                 <div>{{ $t("edit_form.image_file_size", { limit: "200KB" }) }}</div>
               </div>
             </div>
@@ -195,14 +131,21 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, computed } from "vue"
+  import { ref, reactive, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useSearch } from "@/hook/useSearch"
+  import { useQueryStore } from "src/stores/queryStore"
   import onlyPagination, { IQueryConfig } from "@/components/query/onlyPagination.vue"
-  import { getProductList, setProductStstus, setProductCustomImage, setProductPosition } from "@/api/product"
-  import { getGameList, setGameStstus, setGameHot, setGameNewly, updateGameSort } from "@/api/game"
+  import {
+    getGameList,
+    setGameStstus,
+    setGameHot,
+    setGameNewly,
+    updateGameSort,
+    updateGameCustomImage
+  } from "@/api/game"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { usePermission } from "@/hook/usePermission"
@@ -220,7 +163,8 @@
   const $q = useQuasar()
   const route = useRoute()
   const router = useRouter()
-  const { addProductCustomTabDefault, addProductCustomSquareDefault, addProductCustomWideDefault } = useImage()
+  const queryStore = useQueryStore()
+  const { addGameCustomDefault, getGametImg } = useImage()
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
@@ -324,7 +268,7 @@
     try {
       const { search, status } = useSearch(setGameStstus)
       await search(payload)
-      if (status) {
+      if (status.value) {
         $q.notify({
           color: "green",
           message: t("message.edit_success"),
@@ -341,20 +285,21 @@
     $q.loading.hide()
   }
 
-  const updateGameHotStatus = async (value: number, ids: number[]) => {
+  const updateGameHotStatus = async (value: number, gameItem: Response.GameItem) => {
+    const ids = [gameItem.id]
     const payload: Request.SetGameHot = {
       ids,
       hot: value === 1 ? true : false
     }
     $q.loading.show()
     try {
-      if (value === 1) {
+      if (value === 1 && gameItem.newly) {
         await setGameNewly({ newly: false, ids })
       }
       const { search, status } = useSearch(setGameHot)
       await search(payload)
       onSubmit(catchQueryForm)
-      if (status) {
+      if (status.value) {
         $q.notify({
           color: "green",
           message: t("message.edit_success"),
@@ -369,20 +314,21 @@
     $q.loading.hide()
   }
 
-  const updateGameNewStatus = async (value: number, ids: number[]) => {
+  const updateGameNewStatus = async (value: number, gameItem: Response.GameItem) => {
+    const ids = [gameItem.id]
     const payload: Request.SetGameNew = {
       ids,
       newly: value === 1 ? true : false
     }
     $q.loading.show()
     try {
-      if (value === 1) {
+      if (value === 1 && gameItem.hot) {
         await setGameHot({ hot: false, ids })
       }
       const { search, status } = useSearch(setGameNewly)
       await search(payload)
       onSubmit(catchQueryForm)
-      if (status) {
+      if (status.value) {
         $q.notify({
           color: "green",
           message: t("message.edit_success"),
@@ -425,6 +371,12 @@
     $q.loading.hide()
   }
 
+  const getGameDefaultImg = () => {
+    // dialogData.product_code, 1011
+    const gameTypeString = queryStore.gameTypeIdMap[dialogData.game_type]
+    return getGametImg(gameTypeString, 1011, dialogData.code)
+  }
+
   const dialogConfigs = reactive<{
     edit: IDialogConfig
   }>({
@@ -436,20 +388,20 @@
       showLabelCloseBtn: true
     }
   })
-  // TODO:
-  const dialogData = reactive<{
-    productId: number
-    customImageForm: Request.ProductCustomImageForm
-  }>({
-    productId: 0,
-    customImageForm: {
-      enable_tab_image: 0,
-      enable_square_image: 0,
-      enable_wide_image: 0,
-      tab_image_code: "",
-      square_image_code: "",
-      wide_image_code: ""
+
+  const dialogData = reactive<
+    Request.SetGameCustomImageForm & {
+      game_type: GAME_TYPE.Enums
+      product_code: number
+      code: string
     }
+  >({
+    id: 0,
+    is_custom_image: 0,
+    custom_image: "",
+    game_type: 1,
+    product_code: 0,
+    code: ""
   })
 
   const {
@@ -460,50 +412,45 @@
     closeLoading: closeEditLoading,
     closeDialog: closeEdit
   } = useDialog()
-  // TODO:
-  function onEdit(row: Response.ProductItem) {
-    dialogData.productId = row.agent_product_id
-    dialogData.customImageForm.enable_tab_image = row.use_tab_image ? 1 : 0
-    dialogData.customImageForm.tab_image_code = row.tab_image.includes("uploads")
-      ? relativeToAbsoluteResource(row.tab_image).href
-      : row.tab_image
-    dialogData.customImageForm.enable_square_image = row.use_square_image ? 1 : 0
-    dialogData.customImageForm.square_image_code = row.square_image.includes("uploads")
-      ? relativeToAbsoluteResource(row.square_image).href
-      : row.square_image
-    dialogData.customImageForm.enable_wide_image = row.use_wide_image ? 1 : 0
-    dialogData.customImageForm.wide_image_code = row.wide_image.includes("uploads")
-      ? relativeToAbsoluteResource(row.wide_image).href
-      : row.wide_image
 
+  function onEdit(row: Response.GameItem) {
+    dialogData.id = row.id
+    dialogData.is_custom_image = row.is_custom_image ? 1 : 0
+    dialogData.custom_image = row.custom_image.includes("uploads")
+      ? relativeToAbsoluteResource(row.custom_image).href
+      : row.custom_image
+    dialogData.game_type = row.game_type
+    dialogData.product_code = row.product_code
+    dialogData.code = row.code
     openEditDialog()
   }
-  // TODO:
+
   async function handleEdit() {
     openEditLoading()
-    const payload: Request.SetProductCustomImage = {
-      product_id: dialogData.productId,
-      enable_tab_image: dialogData.customImageForm.enable_tab_image ? true : false,
-      enable_square_image: dialogData.customImageForm.enable_square_image ? true : false,
-      enable_wide_image: dialogData.customImageForm.enable_wide_image ? true : false,
-      tab_image_code: dialogData.customImageForm.tab_image_code,
-      square_image_code: dialogData.customImageForm.square_image_code,
-      wide_image_code: dialogData.customImageForm.wide_image_code
+    const payload: Request.SetGameCustomImage = {
+      id: dialogData.id,
+      is_custom_image: dialogData.is_custom_image ? true : false,
+      custom_image: dialogData.custom_image
     }
-    const { search, status } = useSearch(setProductCustomImage)
+
+    const { search, status } = useSearch(updateGameCustomImage)
     await search(payload)
-    if (status) {
+    closeEditLoading()
+    if (status.value) {
       $q.notify({
         type: "positive",
-        message: t("message.delete_success"),
+        message: t("message.edit_success"),
         position: "top",
         timeout: 300
       })
       onSubmit(catchQueryForm)
-      closeEditLoading()
       closeEdit()
     }
   }
+
+  onMounted(async () => {
+    await queryStore.getGameTypeList()
+  })
 </script>
 
 <style scoped lang="scss">

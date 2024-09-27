@@ -744,6 +744,7 @@ export default {
     "inactive": "停用",
     "active": "启用",
     "game_name": "游戏名称",
+    "product_name": "产品名称",
     "route_switch": "集成开关",
     "master_agent_ID": "总代ID",
     "master_agent_account": "总代账号",
@@ -1317,6 +1318,7 @@ export default {
     "add_document_tip": "文件大小在100MB以内",
     "image_dimensions": "尺寸：{width}*{height} {unit}",
     "image_recommended_size": "尺寸建议{width}*{height} {unit}",
+    "recommended_square": "建议使用正方形比例的入口图",
     "image_file_size": "文件大小在{limit}以内",
     "px": "px",
     "gift_money": "礼金"
