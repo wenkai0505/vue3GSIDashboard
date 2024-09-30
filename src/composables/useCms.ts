@@ -22,6 +22,7 @@ import {
 import { getCmsList, getCmsDetail, updateCmsItemSort, updateCmsItemStatus, addCmsItem, editCmsItem } from "src/api/cms"
 import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
+import { useEnv } from "src/hook/useEnv"
 
 export function useCms() {
   const $q = useQuasar()
@@ -31,6 +32,8 @@ export function useCms() {
   const queryStore = useQueryStore()
   const { langList } = storeToRefs(siteStore)
   const { numberEnumToArray } = useCommon()
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
 
   const optionsSort = {
     min: 1,
@@ -261,7 +264,7 @@ export function useCms() {
 
   function formatImg(item: { base64?: string; path: string; updatedTime: number }) {
     if (item.path) {
-      return `${relativeToAbsoluteResource(item.path).href}?v=${item.updatedTime}`
+      return `${VITE_APP_BASE_API}/${item.path}?updateTime=${item.updated_time}`
     }
     if (item.base64) {
       return item.base64
