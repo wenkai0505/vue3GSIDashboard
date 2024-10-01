@@ -398,7 +398,8 @@ export type quotaDeposit = {
   currency_id: number
   reason_id: number
   amount: number
-  //promotion_id: number
+  audit_rate: number | string
+  promotion_id: number
   remark: string
 }
 export const MemberQuotaDeposit = (params: quotaDeposit) =>
@@ -433,8 +434,12 @@ export type GetPromotionList = {
 
 export const getPromotionList = async (params: GetPromotionList) => {
   const payload = {
-    currency_id: params.currency
-    //enable: params.enable
+    currency_id: params.currency,
+    enable: params.enable,
+    activity: true,
+    size: 50
+    /*start_date: params.start,
+    end_date: params.end*/
   }
   return get<Response.BaseList<Response.GetPromotionList>>("promotions/list", payload, { name: "getPromotionList" })
 }
