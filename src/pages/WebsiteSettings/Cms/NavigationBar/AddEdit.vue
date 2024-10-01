@@ -57,6 +57,26 @@
                   </div>
                 </div>
               </div>
+              <div>
+                <span>Selected Icon</span>
+                <div class="row items-end" style="width: 16.875rem">
+                  <PreviewImage
+                    :parentImage="cmsForm.setting.selected_icon"
+                    :defaultImage="cmsIconUploadDefault()"
+                    :aspectRatio="'64/64'"
+                    :maxWidth="'64px'"
+                    @update:modelValue="updateSelectIconUrl"
+                    imageToBase64
+                    :maxFileSize="102400"
+                  />
+                  <div>
+                    <p class="q-mb-none">
+                      {{ $t("edit_form.image_dimensions", { width: "36", height: "36", unit: $t("edit_form.px") }) }}
+                    </p>
+                    <p class="q-mb-none">{{ $t("edit_form.image_file_size", { limit: "100KB" }) }}</p>
+                  </div>
+                </div>
+              </div>
               <!-- 登入前/後 -->
               <div>
                 <span>{{ $t("table_header.before_after_login") }}</span>
@@ -159,6 +179,9 @@
 
   const updateIconUrl = (value: string) => {
     cmsForm.value.setting.icon = value
+  }
+  const updateSelectIconUrl = (value: string) => {
+    cmsForm.value.setting.selected_icon = value
   }
 
   const handleSubmit = () => {
