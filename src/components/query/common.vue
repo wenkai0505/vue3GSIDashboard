@@ -583,14 +583,14 @@
       sevenDaysAgo.setDate(now.getDate() - 7)
       if (route.query.start) {
         try {
-          dateTimeSelector.from = genTimeFormat(parseInt(route.query.start as string), "yyyy/MM/dd")
+          dateTimeSelector.from = genTimeFormat(parseInt(route.query.start as string), "yyyy/MM/dd", false)
         } catch (e: any) {
           dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy/MM/dd")
         }
 
         if (props.configs.useTimePicker) {
           try {
-            dateTimeSelector.fromHms = genTimeFormat(parseInt(route.query.start as string), "HH:mm:ss")
+            dateTimeSelector.fromHms = genTimeFormat(parseInt(route.query.start as string), "HH:mm:ss", false)
           } catch (e: any) {
             dateTimeSelector.fromHms = "00:00:00"
           }
@@ -610,13 +610,13 @@
 
       if (route.query.end) {
         try {
-          dateTimeSelector.to = genTimeFormat(parseInt(route.query.end as string), "yyyy/MM/dd")
+          dateTimeSelector.to = genTimeFormat(parseInt(route.query.end as string), "yyyy/MM/dd", false)
         } catch (e: any) {
           dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd")
         }
         if (props.configs.useTimePicker) {
           try {
-            dateTimeSelector.toHms = genTimeFormat(parseInt(route.query.end as string), "HH:mm:ss")
+            dateTimeSelector.toHms = genTimeFormat(parseInt(route.query.end as string), "HH:mm:ss", false)
           } catch (e: any) {
             dateTimeSelector.toHms = "23:59:59"
           }
