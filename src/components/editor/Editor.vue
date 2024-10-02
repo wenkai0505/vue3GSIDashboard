@@ -22,7 +22,9 @@
   import "tinymce/plugins/emoticons/js/emojis.js"
   import "tinymce/plugins/table"
   import "tinymce/plugins/quickbars"
-
+  import "tinymce/plugins/image"
+  import "tinymce/plugins/imagetools"
+  import "tinymce/plugins/code"
   // // 語言包
   import "tinymce-i18n/langs5/zh_TW.js"
   import "tinymce-i18n/langs5/zh_CN.js"
@@ -37,12 +39,12 @@
     },
     plugins: {
       type: [String, Array],
-      default: "link quickbars emoticons table"
+      default: "link quickbars emoticons table image imagetools code"
     },
     toolbar: {
       type: [String, Array],
       default:
-        "link | bold italic underline strikethrough | fontsize fontfamily | forecolor backcolor | alignleft aligncenter alignright alignjustify|bullist numlist |outdent indent blockquote | undo redo | removeformat"
+        "code | link | bold italic underline strikethrough | fontsize fontfamily | forecolor backcolor | alignleft aligncenter alignright alignjustify|bullist numlist |outdent indent blockquote | undo redo | removeformat | image"
     }
   })
 
@@ -61,7 +63,8 @@
       plugins: props.plugins,
       default_link_target: "_blank",
       toolbar: props.toolbar,
-      quickbars_insert_toolbar: false,
+      quickbars_image_toolbar: "alignleft aligncenter alignright | rotateleft rotateright",
+      quickbars_insert_toolbar: true,
       default_link_target: "_blank",
       branding: false
     }
