@@ -526,6 +526,30 @@ export type SetProductStatus = {
   status: boolean
 }
 
+export type ProductCustomImageForm = {
+  enable_tab_image: number
+  enable_square_image: number
+  enable_wide_image: number
+  tab_image_code: string
+  square_image_code: string
+  wide_image_code: string
+}
+
+export type SetProductCustomImage = {
+  product_id: number
+  enable_tab_image: boolean
+  enable_square_image: boolean
+  enable_wide_image: boolean
+  tab_image_code: string
+  square_image_code: string
+  wide_image_code: string
+}
+
+export type setProductPosition = {
+  product_id: number
+  position: number
+}
+
 export type GetGameList = BaseRequest & {
   ids?: string
   gameName?: number[]
@@ -550,6 +574,23 @@ export type SetGameHot = {
 export type SetGameNew = {
   ids: number[]
   newly: boolean
+}
+
+export type SetGameSort = {
+  id: number
+  sort: number
+}
+
+export type SetGameCustomImageForm = {
+  id: number
+  is_custom_image: number
+  custom_image: string
+}
+
+export type SetGameCustomImage = {
+  id: number
+  is_custom_image: boolean
+  custom_image: string
 }
 
 export type GetProductGameSetting = BaseRequest & {
@@ -1408,4 +1449,9 @@ export type PutSettings = {
     telegram: CustomerSupportLinks
   }
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
+}
+export type ProductManage = BaseRequest & {
+  game_type: GAME_TYPE.Enums
+  product_code: number
+  keyword: string
 }

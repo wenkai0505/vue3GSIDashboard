@@ -1,7 +1,10 @@
 import { STATISTICS } from "@/utils/constants"
-import { ENV_MODE_ENUM } from "src/hook/useEnv"
+import { ENV_MODE_ENUM, useEnv } from "src/hook/useEnv"
 
 export function useImage() {
+  const { envData } = useEnv()
+  const { VITE_APP_STATIC_RESOURCE_URL } = envData()
+
   const statisticsImg = (label: STATISTICS.Enums) => {
     switch (label) {
       case STATISTICS.Enums.TodayBetting:
@@ -80,6 +83,22 @@ export function useImage() {
   const btnAdd = () => new URL(`../assets/images/common/btn-add.png`, import.meta.url).href
 
   const cmsFooter = (url: number) => new URL(`../assets/images/common/footer_product/${url}.png`, import.meta.url).href
+  const addProductCustomTabDefault = () =>
+    new URL(`../assets/images/common/add-product-custom-tab-default.png`, import.meta.url).href
+  const addProductCustomSquareDefault = () =>
+    new URL(`../assets/images/common/add-product-custom-square-default.png`, import.meta.url).href
+  const addProductCustomWideDefault = () =>
+    new URL(`../assets/images/common/add-product-custom-wide-default.png`, import.meta.url).href
+  const addGameCustomDefault = () =>
+    new URL(`../assets/images/common/add-game-custom-default.png`, import.meta.url).href
+
+  const setGameDefaultImg = (e: Event) => {
+    const imageElement = e.target as HTMLImageElement
+    imageElement.src = new URL(`../assets/images/common/default/game.png`, import.meta.url).href
+  }
+  function getGametImg(gameType: string, productCode: number, gameCode: string): string {
+    return `${VITE_APP_STATIC_RESOURCE_URL}/images/games/${productCode}/${gameType}/${gameCode}.png`
+  }
 
   return {
     statisticsImg,
@@ -103,6 +122,12 @@ export function useImage() {
     btnSort,
     btnTrash,
     btnAdd,
-    cmsFooter
+    cmsFooter,
+    addProductCustomTabDefault,
+    addProductCustomSquareDefault,
+    addProductCustomWideDefault,
+    addGameCustomDefault,
+    setGameDefaultImg,
+    getGametImg
   }
 }

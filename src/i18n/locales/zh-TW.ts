@@ -299,7 +299,13 @@ export default {
     "no_result": "沒有結果",
     "supplier_logo": "供應商LOGO",
     "select_supplier": "選擇要的供應商",
+<<<<<<< HEAD
     "supplier_sorting": "供應商排序"
+=======
+    "supplier_sorting": "供應商排序",
+    "default": "預設",
+    "custom": "自訂"
+>>>>>>> feat/product-manage
   },
   "pagination": {
     "page": "頁",
@@ -464,6 +470,10 @@ export default {
     "tip": "提示",
     "settings": "設定",
     "game_settings": "遊戲設定",
+<<<<<<< HEAD
+=======
+    "entrance_image": "入口圖",
+>>>>>>> feat/product-manage
     "distribute_all": "全部派發",
     "view_details": "詳細資料",
     "add_banner": "新增Banner",
@@ -728,6 +738,7 @@ export default {
     "bet_amount": "投注金額",
     "winlose": "盈虧",
     "product": "產品",
+    "product_code": "產品代碼",
     "bettors_quantity": "投注人數",
     "valid_bet": "有效投注",
     "product_type": "產品類型",
@@ -740,6 +751,7 @@ export default {
     "inactive": "停用",
     "active": "啟用",
     "game_name": "遊戲名稱",
+    "product_name": "產品名稱",
     "route_switch": "集成開關",
     "master_agent_ID": "總代ID",
     "master_agent_account": "總代賬號",
@@ -1051,15 +1063,21 @@ export default {
     "supplier_sorting": "供應商排序",
     "click_add_entrance": "點擊新增入口",
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> feat/product-manage
     "display_quantity_per_colum": "每列顯示數量",
     "page_address": "頁面位址",
     "about_us": "關於我們",
     "term_condition": "條款與條件",
     "privacy_policy": "隱私權政策",
     "responsible_gaming": "負責任遊戲"
+<<<<<<< HEAD
 =======
     "display_quantity_per_colum": "每列顯示數量"
 >>>>>>> feat/website-setting
+=======
+>>>>>>> feat/product-manage
   },
   "action_type": {
     "deposit": "存款",
@@ -1186,11 +1204,16 @@ export default {
     "modify_reason_is_required": "請填寫操作原因",
     "insufficient_balance": "帳號，餘額不足無法扣款",
 <<<<<<< HEAD
+<<<<<<< HEAD
     "invalid_link_format": "連結格式錯誤",
     "please_enter_column": "請輸入每列顯示數量,數量不可為0"
 =======
     "invalid_link_format": "連結格式錯誤"
 >>>>>>> feat/website-setting
+=======
+    "invalid_link_format": "連結格式錯誤",
+    "please_enter_column": "請輸入每列顯示數量,數量不可為0"
+>>>>>>> feat/product-manage
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1320,6 +1343,11 @@ export default {
     "single_commission_limit": "單次結算佣金上限",
     "add_document_tip": "檔案大小在100MB以內",
     "image_dimensions": "尺寸：{width}*{height} {unit}",
+<<<<<<< HEAD
+=======
+    "image_recommended_size": "尺寸建議{width}*{height} {unit}",
+    "recommended_square": "建議使用正方形比例的入口圖",
+>>>>>>> feat/product-manage
     "image_file_size": "檔案大小{limit}內",
     "px": "px",
     "gift_money": "禮金"

@@ -973,7 +973,7 @@ export type ProductDropdownList = ProductDropdown[]
 export type ProductItem = {
   id: number
   name: string
-  code: string
+  code: number
   currency_id: number
   provider_id: number
   game_type: number
@@ -982,6 +982,18 @@ export type ProductItem = {
   created_at: string
   updated_at: string
   quote_count: number
+  product_id: number
+  agent_product_id: number
+  is_custom_image: boolean
+  custom_image_path: string
+  position: number
+  origin_position?: number
+  tab_image: string
+  square_image: string
+  wide_image: string
+  use_square_image: boolean
+  use_tab_image: boolean
+  use_wide_image: boolean
 }
 
 export type GetProductList = ProductItem[]
@@ -1006,27 +1018,31 @@ export type GameItem = {
   name: string
   code: string
   product_name: string
+  custom_image: string
+  hot: number
+  is_custom_image: boolean
+  newly: number
+  sort: number
+  product_code: number
 }
 
 export type GameList = GameItem[]
 
 export type productGameSettingItem = {
   id: number
-  code: string
-  provider_id: number
-  game_type: number
+  agent_id: number
   status: number
-  created_at: string
-  updated_at: string
-  quote_count: number
-  // TODO: fake need remove
-  product_type: string
-  product: string
-  game_code: string
-  chinese_simplified: string
-  chinese_traditional: string
-  english: string
-  personnel_switch: number
+  newly: number
+  hot: number
+  sort: number
+  origin_sort?: number
+  name: string
+  code: string
+  product_name: string
+  game_type: number
+  provider_id: number
+  is_custom_image: boolean
+  custom_image: string
 }
 
 export type GetProductGameSetting = productGameSettingItem[]

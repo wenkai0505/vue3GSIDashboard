@@ -299,7 +299,13 @@ export default {
     "no_result": "No results",
     "supplier_logo": "Supplier logo",
     "select_supplier": "Select the desired supplier",
+<<<<<<< HEAD
     "supplier_sorting": "Supplier sorting"
+=======
+    "supplier_sorting": "Supplier sorting",
+    "default": "Default",
+    "custom": "Custom"
+>>>>>>> feat/product-manage
   },
   "pagination": {
     "page": "Page",
@@ -464,6 +470,10 @@ export default {
     "tip": "Tip",
     "settings": "Settings",
     "game_settings": "Game Settings",
+<<<<<<< HEAD
+=======
+    "entrance_image": "Entrance Image",
+>>>>>>> feat/product-manage
     "distribute_all": "Distribute All",
     "view_details": "Details",
     "add_banner": "Add Banner",
@@ -728,6 +738,7 @@ export default {
     "bet_amount": "Bet Amount",
     "winlose": "Win/Lose amount",
     "product": "Product",
+    "product_code": "Product Code",
     "bettors_quantity": "Bettors Quantity",
     "valid_bet": "Valid Bet",
     "product_type": "Product Type",
@@ -740,6 +751,7 @@ export default {
     "inactive": "Inactive",
     "active": "Active",
     "game_name": "Game Name",
+    "product_name": "Product Name",
     "route_switch": "Route Switch",
     "master_agent_ID": "Master Agent ID",
     "master_agent_account": "Master Agent Account",
@@ -1051,15 +1063,21 @@ export default {
     "supplier_sorting": "Supplier Sorting",
     "click_add_entrance": "Click to Add Entrance",
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> feat/product-manage
     "display_quantity_per_colum": "Display Quantity Per Column",
     "page_address": "Page address",
     "about_us": "About Us",
     "term_condition": "Term & Condition",
     "privacy_policy": "Privacy Policy",
     "responsible_gaming": "Responsible Gaming"
+<<<<<<< HEAD
 =======
     "display_quantity_per_colum": "Display Quantity Per Column"
 >>>>>>> feat/website-setting
+=======
+>>>>>>> feat/product-manage
   },
   "action_type": {
     "deposit": "deposit",
@@ -1186,11 +1204,16 @@ export default {
     "modify_reason_is_required": "Operation reason is required",
     "insufficient_balance": "Account number, insufficient balance cannot be deducted",
 <<<<<<< HEAD
+<<<<<<< HEAD
     "invalid_link_format": "Invalid link format",
     "please_enter_column": "Please enter the quantity displayed in each column, the quantity cannot be 0"
 =======
     "invalid_link_format": "Invalid link format"
 >>>>>>> feat/website-setting
+=======
+    "invalid_link_format": "Invalid link format",
+    "please_enter_column": "Please enter the quantity displayed in each column, the quantity cannot be 0"
+>>>>>>> feat/product-manage
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
@@ -1320,6 +1343,11 @@ export default {
     "single_commission_limit": "Single settlement commission limit",
     "add_document_tip": "File size within 100MB",
     "image_dimensions": "Size: {width}*{height} {unit}",
+<<<<<<< HEAD
+=======
+    "image_recommended_size": "Recommended size{width}*{height} {unit}",
+    "recommended_square": "It is recommended to use a square ratio for the entrance image",
+>>>>>>> feat/product-manage
     "image_file_size": "File size under {limit}",
     "px": "px",
     "gift_money": "gift money"

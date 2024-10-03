@@ -1217,7 +1217,7 @@ export const routes: RouteRecordRaw[] = [
       },
       {
         path: "/Product",
-        redirect: "/Product/ProductSwitch",
+        redirect: "/Product/Manage",
         meta: {
           breadcrumb: [{ name: "產品", i18nKey: "menu.product", link: "/" }],
           icon: "product",
@@ -1229,31 +1229,74 @@ export const routes: RouteRecordRaw[] = [
           ]
         },
         children: [
+          // {
+          //   path: "/Product/ProductSwitch",
+          //   component: () => import("pages/Product/ProductSwitch.vue"),
+          //   meta: {
+          //     breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
+          //     icon: "toggle_on",
+          //     menuShow: ["agent", "generalAgent", "anibetAgent", "amusevip"], // 總控隱藏
+          //     permission: [
+          //       PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+          //       PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+          //       PERMISSION.Enums.A_F_PRODUCT_SWITCH
+          //     ]
+          //   }
+          // },
+          // {
+          //   path: "/Product/GameEntranceSettings",
+          //   component: () => import("pages/Product/GameEntranceSettings.vue"),
+          //   meta: {
+          //     breadcrumb: [
+          //       { name: "遊戲入口設置", i18nKey: "menu.game_entrance_settings", link: "/Product/GameEntranceSettings" }
+          //     ],
+          //     icon: "construction",
+          //     menuShow: ["agent", "anibetAgent", "amusevip"], // 總控隱藏
+          //     permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
+          //   }
+          // },
           {
-            path: "/Product/ProductSwitch",
-            component: () => import("pages/Product/ProductSwitch.vue"),
+            path: "/Product/Manage",
+            component: () => import("pages/Product/Manage/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
+              breadcrumb: [{ name: "產品管理", i18nKey: "menu.product", link: "/" }],
               icon: "toggle_on",
-              menuShow: ["agent", "generalAgent", "anibetAgent", "amusevip"], // 總控隱藏
+              menuShow: ["agent", "anibetAgent", "amusevip"],
               permission: [
                 PERMISSION.Enums.S_F_PRODUCT_SWITCH,
                 PERMISSION.Enums.M_F_PRODUCT_SWITCH,
                 PERMISSION.Enums.A_F_PRODUCT_SWITCH
-              ]
-            }
-          },
-          {
-            path: "/Product/GameEntranceSettings",
-            component: () => import("pages/Product/GameEntranceSettings.vue"),
-            meta: {
-              breadcrumb: [
-                { name: "遊戲入口設置", i18nKey: "menu.game_entrance_settings", link: "/Product/GameEntranceSettings" }
               ],
-              icon: "construction",
-              menuShow: ["agent", "anibetAgent", "amusevip"], // 總控隱藏
-              permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
-            }
+              name: "ProductManage"
+            },
+            children: [
+              {
+                path: "",
+                name: "ProductManageList",
+                component: () => import("pages/Product/Manage/List.vue"),
+                meta: {}
+              },
+              {
+                path: "/Product/Manage/Setting",
+                name: "ProductManageSetting",
+                component: () => import("pages/Product/Manage/Setting.vue"),
+                meta: {
+                  permission: [
+                    PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+                    PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+                    PERMISSION.Enums.A_F_PRODUCT_SWITCH
+                  ]
+                }
+              },
+              {
+                path: "/Product/Manage/GameSetting",
+                name: "ProductManageGameSetting",
+                component: () => import("pages/Product/Manage/GameSetting.vue"),
+                meta: {
+                  permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
+                }
+              }
+            ]
           },
           {
             path: "/Product/ProductMaintenanceSettings",

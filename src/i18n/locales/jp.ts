@@ -295,7 +295,13 @@ export default {
     "no_result": "結果がありません",
     "supplier_logo": "サプライヤーのロゴ",
     "select_supplier": "希望のサプライヤーを選択してください",
+<<<<<<< HEAD
     "supplier_sorting": "サプライヤーの仕分け"
+=======
+    "supplier_sorting": "サプライヤーの仕分け",
+    "default": "デフォルト",
+    "custom": "カスタム"
+>>>>>>> feat/product-manage
   },
   "pagination": {
     "page": "ページ",
@@ -460,6 +466,10 @@ export default {
     "tip": "提示",
     "settings": "設置",
     "game_settings": "ゲーム設定",
+<<<<<<< HEAD
+=======
+    "entrance_image": "入口画像",
+>>>>>>> feat/product-manage
     "distribute_all": "全部派發",
     "view_details": "詳細資料",
     "add_banner": "新增橫幅廣告",
@@ -723,6 +733,7 @@ export default {
     "bet_amount": "ベット金額",
     "winlose": "損益",
     "product": "製品",
+    "product_code": "製品コード ",
     "bettors_quantity": "賭け人数",
     "valid_bet": "有効賭け",
     "product_type": "製品タイプ",
@@ -735,6 +746,7 @@ export default {
     "inactive": "停止",
     "active": "有効にする",
     "game_name": "ゲーム名",
+    "product_name": "製品名",
     "route_switch": "統合スイッチ",
     "master_agent_ID": "総代理ID",
     "master_agent_account": "総代理アカウント",
@@ -1044,15 +1056,21 @@ export default {
     "supplier_sorting": "サプライヤーの並べ替え",
     "click_add_entrance": "エントランスを追加するためにクリック",
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> feat/product-manage
     "display_quantity_per_colum": "列ごとの表示数量",
     "page_address": "ページアドレス",
     "about_us": "私たちについて",
     "term_condition": "利用規約",
     "privacy_policy": "プライバシーポリシー",
     "responsible_gaming": "責任あるゲーミング"
+<<<<<<< HEAD
 =======
     "display_quantity_per_colum": "列ごとの表示数量"
 >>>>>>> feat/website-setting
+=======
+>>>>>>> feat/product-manage
   },
   "action_type": {
     "deposit": "入金",
@@ -1178,11 +1196,16 @@ export default {
     "modify_reason_is_required": "操作理由をご記入ください",
     "insufficient_balance": "口座番号、残高不足で引き落とし不可",
 <<<<<<< HEAD
+<<<<<<< HEAD
     "invalid_link_format": "リンクの形式が間違っています",
     "please_enter_column": "各列に表示されている数量を入力してください。数量を 0 にすることはできません"
 =======
     "invalid_link_format": "リンクの形式が間違っています"
 >>>>>>> feat/website-setting
+=======
+    "invalid_link_format": "リンクの形式が間違っています",
+    "please_enter_column": "各列に表示されている数量を入力してください。数量を 0 にすることはできません"
+>>>>>>> feat/product-manage
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1312,6 +1335,11 @@ export default {
     "single_commission_limit": "一回の清算コミッション上限",
     "add_document_tip": "ファイルサイズは100MB以内",
     "image_dimensions": "サイズ：{width}*{height} {unit}",
+<<<<<<< HEAD
+=======
+    "image_recommended_size": "推奨サイズ{width}*{height} {unit}",
+    "recommended_square": "入口画像は正方形の比率を使用することをお勧めします",
+>>>>>>> feat/product-manage
     "image_file_size": "ファイルサイズは{limit}以内",
     "px": "ピクセル",
     "gift_money": "ボーナス"

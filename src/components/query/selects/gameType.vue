@@ -19,7 +19,9 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { GAME_TYPE } from "@/utils/constants"
   import { getProductGameType } from "@/api/product"
+  import { useQueryStore } from "src/stores/queryStore"
 
+  const queryStore = useQueryStore()
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
     name: {
@@ -43,14 +45,19 @@
   })
 
   onMounted(async () => {
-    const { data } = await getProductGameType({ only_actived: true })
-    if (!data || !data.length) {
+    await queryStore.getGameTypeList()
+    if (!queryStore.gameTypeList.length) {
       dropdownData.list.length = 0
       return
     }
-    dropdownData.list = data.map((e) => {
-      const label = GAME_TYPE.I18nKeys[e.id as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow"
-      const value = e.id
+    // const { data } = await getProductGameType({ only_actived: true })
+    // if (!data || !data.length) {
+    //   dropdownData.list.length = 0
+    //   return
+    // }
+    dropdownData.list = queryStore.gameTypeList.map((e) => {
+      const label = GAME_TYPE.I18nKeys[e.value as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow"
+      const value = e.value as number
       return {
         label,
         value
