@@ -295,13 +295,9 @@ export default {
     "no_result": "結果がありません",
     "supplier_logo": "サプライヤーのロゴ",
     "select_supplier": "希望のサプライヤーを選択してください",
-<<<<<<< HEAD
-    "supplier_sorting": "サプライヤーの仕分け"
-=======
     "supplier_sorting": "サプライヤーの仕分け",
     "default": "デフォルト",
     "custom": "カスタム"
->>>>>>> feat/product-manage
   },
   "pagination": {
     "page": "ページ",
@@ -466,10 +462,7 @@ export default {
     "tip": "提示",
     "settings": "設置",
     "game_settings": "ゲーム設定",
-<<<<<<< HEAD
-=======
     "entrance_image": "入口画像",
->>>>>>> feat/product-manage
     "distribute_all": "全部派發",
     "view_details": "詳細資料",
     "add_banner": "新增橫幅廣告",
@@ -1055,22 +1048,12 @@ export default {
     "select_desired_supplier": "希望するサプライヤーを選択",
     "supplier_sorting": "サプライヤーの並べ替え",
     "click_add_entrance": "エントランスを追加するためにクリック",
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> feat/product-manage
     "display_quantity_per_colum": "列ごとの表示数量",
     "page_address": "ページアドレス",
     "about_us": "私たちについて",
     "term_condition": "利用規約",
     "privacy_policy": "プライバシーポリシー",
     "responsible_gaming": "責任あるゲーミング"
-<<<<<<< HEAD
-=======
-    "display_quantity_per_colum": "列ごとの表示数量"
->>>>>>> feat/website-setting
-=======
->>>>>>> feat/product-manage
   },
   "action_type": {
     "deposit": "入金",
@@ -1195,17 +1178,11 @@ export default {
     "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません",
     "modify_reason_is_required": "操作理由をご記入ください",
     "insufficient_balance": "口座番号、残高不足で引き落とし不可",
-<<<<<<< HEAD
-<<<<<<< HEAD
     "invalid_link_format": "リンクの形式が間違っています",
-    "please_enter_column": "各列に表示されている数量を入力してください。数量を 0 にすることはできません"
-=======
-    "invalid_link_format": "リンクの形式が間違っています"
->>>>>>> feat/website-setting
-=======
-    "invalid_link_format": "リンクの形式が間違っています",
-    "please_enter_column": "各列に表示されている数量を入力してください。数量を 0 にすることはできません"
->>>>>>> feat/product-manage
+    "please_enter_column": "各列に表示されている数量を入力してください。数量を 0 にすることはできません",
+    "please_select_distribution_amount": "分配金額を選択してください",
+    "please_select_currency": "通貨を選択してください",
+    "please_select_payment_method": "お支払い方法を選択してください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1335,11 +1312,8 @@ export default {
     "single_commission_limit": "一回の清算コミッション上限",
     "add_document_tip": "ファイルサイズは100MB以内",
     "image_dimensions": "サイズ：{width}*{height} {unit}",
-<<<<<<< HEAD
-=======
     "image_recommended_size": "推奨サイズ{width}*{height} {unit}",
     "recommended_square": "入口画像は正方形の比率を使用することをお勧めします",
->>>>>>> feat/product-manage
     "image_file_size": "ファイルサイズは{limit}以内",
     "px": "ピクセル",
     "gift_money": "ボーナス"
