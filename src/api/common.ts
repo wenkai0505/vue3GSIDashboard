@@ -1,4 +1,4 @@
-import { get } from "@/utils/request"
+import { get, put } from "@/utils/request"
 import * as Request from "@/api/request.type"
 import * as Response from "@/api/response.type"
 
@@ -7,10 +7,16 @@ export const getCurrencyList = () =>
     name: "getCurrencyList"
   })
 
+/** 取得網站設定 */
 export const getSettings = () =>
   get<Response.GetSettings>("/settings", undefined, {
     name: "getSettings"
   })
+
+/** 更新網站設定 */
+export const putSettings = async (payload: Request.PutSettings) => {
+  return put("settings", payload, { name: "putSettings" })
+}
 
 export const getAdminAccountPermission = (params: Request.GetAdminAccountPermission) =>
   get<Response.GetAdminAccountPermission & { list: [] }>("/permission/role/list", undefined, {

@@ -39,7 +39,7 @@ export const updateMemberLevelSettings = async (params: Request.updateMemberLeve
 }
 
 export const deleteMemberLevelSettings = async (levelID: number) => {
-  return deleteData(`member/level/${levelID}`, null, {
+  return deleteData(`levels/${levelID}`, null, {
     name: "deleteMemberLevelSettings"
   })
 }

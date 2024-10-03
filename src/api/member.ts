@@ -20,13 +20,15 @@ import { useCommon } from "@/hook/useCommon"
 
 export const getMemberList = (params: Request.GetMemberList) => {
   const { genTimeFormat } = useCommon()
-
   const payload = {
     account: params.memberAccount,
     enabled: params.enable,
     block: params.frozenStatus,
     ref_account: params.recommender,
     label: params.memberTag,
+    not_label: params.not_label,
+    level: params.memberLevel,
+    not_level: params.not_level,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
@@ -255,7 +257,7 @@ export const updateMemberLevelModify = (params: updateMemberLevelModifyBatch) =>
 export const getMemberLevelHistory = async (params: Request.GetMemberLevelHistory) => {
   const payload = {
     account: params.memberAccount,
-    member_level: params.memberLevel,
+    level_id: params.memberLevel,
     start_date: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     end_date: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     offset: params.offset,
@@ -409,6 +411,21 @@ export const MemberQuotaWithdraw = (params: quotaDeposit) =>
     name: "memberQuotaWithdraw",
     needToken: true
   })
+
+export const MemberQuotaDepositBatch = (params: quotaDeposit) =>
+  post<Response.EditQuota>("/member_adjustment/batch_deposit", params, {
+    name: "memberQuotaBatchDeposit"
+  })
+export const MemberQuotaWithdrawBatch = (params: quotaDeposit) =>
+  post<Response.EditQuota>("/member_adjustment/batch_withdraw", params, {
+    name: "memberQuotaBatchWithdraw"
+  })
+
+export const MemberQuotaCheckAccount = (params: { member_account_list: [] }) =>
+  post<Response.EditQuota>("/member_adjustment/check_member_account", params, {
+    name: "memberQuotaCheckAccount"
+  })
+
 export type GetPromotionList = {
   currency: number
   enable: boolean

@@ -1050,12 +1050,16 @@ export default {
     "select_desired_supplier": "選擇要的供應商",
     "supplier_sorting": "供應商排序",
     "click_add_entrance": "點擊新增入口",
+<<<<<<< HEAD
     "display_quantity_per_colum": "每列顯示數量",
     "page_address": "頁面位址",
     "about_us": "關於我們",
     "term_condition": "條款與條件",
     "privacy_policy": "隱私權政策",
     "responsible_gaming": "負責任遊戲"
+=======
+    "display_quantity_per_colum": "每列顯示數量"
+>>>>>>> feat/website-setting
   },
   "action_type": {
     "deposit": "存款",
@@ -1181,8 +1185,12 @@ export default {
     "Please_enter_the_quota_amount ": "請輸入額度和額度需大於0",
     "modify_reason_is_required": "請填寫操作原因",
     "insufficient_balance": "帳號，餘額不足無法扣款",
+<<<<<<< HEAD
     "invalid_link_format": "連結格式錯誤",
     "please_enter_column": "請輸入每列顯示數量,數量不可為0"
+=======
+    "invalid_link_format": "連結格式錯誤"
+>>>>>>> feat/website-setting
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

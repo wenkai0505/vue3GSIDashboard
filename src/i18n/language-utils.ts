@@ -1,11 +1,5 @@
 export type Language = "en" | "fr-FR" | "es-ES" | "zh-CN" | "zh-TW"
 
-export interface LanguageOption {
-  label: string
-  value: Language
-  path: string
-}
-
 /* backend key
   英語：en
   泰語：th
@@ -30,7 +24,7 @@ export const availableLanguages = [
   },
   {
     label: "中文（简体）",
-    value: "zh-CN",
+    value: "zh-cn",
     path: "../assets/images/common/china.png",
     imgFile: "china.png",
     key: "zh_CN",
@@ -39,7 +33,7 @@ export const availableLanguages = [
   },
   {
     label: "中文（繁體）",
-    value: "zh-TW",
+    value: "zh-tw",
     path: "../assets/images/common/taiwan.png",
     imgFile: "taiwan.png",
     key: "zh_TW",

@@ -29,7 +29,9 @@ import {
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
-  CMS_TYPE
+  CMS_TYPE,
+  OPEN_LOBBY_MODE,
+  WITHDRAWAL_PASSWORD
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -59,13 +61,18 @@ export type GetCurrencyList = {
 }
 
 export type GetSettings = {
-  bo_default_languate: string
+  bo_default_language: string
   bo_language: string
   default_language: string
   language: string
   register_method: REGISTER_METHOD.Enums
   agent_type: AGENT_TYPE.Enums
   utc_offset: number
+  member_bank_edit: number
+  member_bank_register: number
+  customer_support_links: string
+  open_lobby_mode: OPEN_LOBBY_MODE.Enums
+  withdrawal_password: WITHDRAWAL_PASSWORD.Enums
 }
 
 export type ChartItem = {
@@ -160,6 +167,7 @@ export type MemberItem = {
   member_tag: number
   enable_or_disable: number
   account_frozen: boolean
+  wallets: { currency: string; turnover: number; audit_turnover: number }
 }
 
 export type GetMemberList = MemberItem[]
@@ -245,10 +253,13 @@ export type MemberLevelItem = {
   promotion_birthday_bonus: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue
-  withdraw_count: CurrencyValue
+  withdraw_count: number
   deposit_method: CurrencyValue
   withdraw_method: CurrencyValue
   is_default: boolean
+  condition: CurrencyValue
+  reward: CurrencyValue
+  img_base64: string
 }
 export type GetMemberLevelList = MemberLevelItem[]
 
@@ -306,9 +317,11 @@ export type MemberLevelModifyItem = {
   member_account: string
   recommender: string
   member_level: MEMBER_LEVEL.Enums
+  member_level_id: number
   birthday: string
   member_tag: number
   member_status: number
+  distribution_level: number
 }
 
 export type GetMemberLevelModify = MemberLevelModifyItem[]
@@ -1515,6 +1528,7 @@ export type EditQuota = {
   trans_code: string
   account: string
   type: string
+  member_account_list: Object[]
 }
 
 export type memberTransactionReportItem = {

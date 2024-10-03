@@ -19,7 +19,9 @@ import {
   CMS_ENTRANCE_TYPE,
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
-  CMS_OPENING_METHOD
+  CMS_OPENING_METHOD,
+  WITHDRAWAL_PASSWORD,
+  OPEN_LOBBY_MODE
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -40,6 +42,9 @@ export type GetMemberList = BaseRequest & {
   frozenStatus?: number
   recommender?: string
   memberTag?: number
+  not_label?: number
+  memberLevel?: number
+  not_level?: number
   start: number
   end: number
 }
@@ -94,6 +99,7 @@ export type AddMemberLevel = {
       birthday_bonus?: string | number
     }
   }
+  mode: string
 }
 
 export type updateMemberLevel = AddMemberLevel & {
@@ -534,6 +540,16 @@ export type GetGameList = BaseRequest & {
 export type SetGameStatus = {
   ids: number[]
   status: boolean
+}
+
+export type SetGameHot = {
+  ids: number[]
+  hot: boolean
+}
+
+export type SetGameNew = {
+  ids: number[]
+  newly: boolean
 }
 
 export type GetProductGameSetting = BaseRequest & {
@@ -1267,6 +1283,8 @@ export type TypeNewBannerForm = {
   position: number
   game_type?: string
   product_code?: string
+  link: string
+  opening_method: number
 }
 
 export type AgentCommissionRewardItem = {
@@ -1376,4 +1394,18 @@ export type CmsForm = {
   setting: CmsSettingItem
   entrance: CmsEntranceItem[]
   page: CmsPageItem[]
+}
+export type CustomerSupportLinks = {
+  url: string
+  enable: boolean
+}
+
+export type PutSettings = {
+  require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums
+  customer_support_links: {
+    live_chat: CustomerSupportLinks
+    line: CustomerSupportLinks
+    telegram: CustomerSupportLinks
+  }
+  open_lobby_mode: OPEN_LOBBY_MODE.Enums
 }

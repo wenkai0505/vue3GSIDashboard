@@ -218,12 +218,12 @@ export const routes: RouteRecordRaw[] = [
                       i18nKey: "menu.member_info"
                     }
                   },
-                  /*{
+                  {
                     path: "Level",
                     name: "EditMemberLevel",
                     component: () => import("pages/MemberManagement/MemberList/Edit/Level.vue"),
                     meta: { menuShow: ["agent", "amusevip"], i18nKey: "menu.member_level" }
-                  },*/
+                  },
                   {
                     path: "WithdrawSetting",
                     name: "EditWithdrawSetting",
@@ -1186,6 +1186,31 @@ export const routes: RouteRecordRaw[] = [
                 component: () => import("pages/WebsiteSettings/BannerSettings/GameLobby.vue"),
                 meta: {}
               }*/
+            ]
+          },
+          {
+            path: "/WebsiteSettings/ClinetSideSettings",
+            name: "ClinetSideSettings",
+            component: () => import("pages/WebsiteSettings/ClinetSideSettings/Index.vue"),
+            redirect: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings",
+            meta: {
+              breadcrumb: [
+                {
+                  name: "網站設定",
+                  i18nKey: "menu.website_settings",
+                  link: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings"
+                }
+              ],
+              menuShow: ["agent", "anibetAgent", "amusevip"], //TODO
+              permission: [PERMISSION.Enums.A_F_BANNER_SETTINGS] //TODO
+            },
+            children: [
+              {
+                path: "ClinetWebSiteSettings",
+                name: "ClinetWebSiteSettings",
+                component: () => import("pages/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings.vue"),
+                meta: {}
+              }
             ]
           }
         ]

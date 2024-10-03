@@ -1043,12 +1043,16 @@ export default {
     "select_desired_supplier": "希望するサプライヤーを選択",
     "supplier_sorting": "サプライヤーの並べ替え",
     "click_add_entrance": "エントランスを追加するためにクリック",
+<<<<<<< HEAD
     "display_quantity_per_colum": "列ごとの表示数量",
     "page_address": "ページアドレス",
     "about_us": "私たちについて",
     "term_condition": "利用規約",
     "privacy_policy": "プライバシーポリシー",
     "responsible_gaming": "責任あるゲーミング"
+=======
+    "display_quantity_per_colum": "列ごとの表示数量"
+>>>>>>> feat/website-setting
   },
   "action_type": {
     "deposit": "入金",
@@ -1173,8 +1177,12 @@ export default {
     "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません",
     "modify_reason_is_required": "操作理由をご記入ください",
     "insufficient_balance": "口座番号、残高不足で引き落とし不可",
+<<<<<<< HEAD
     "invalid_link_format": "リンクの形式が間違っています",
     "please_enter_column": "各列に表示されている数量を入力してください。数量を 0 にすることはできません"
+=======
+    "invalid_link_format": "リンクの形式が間違っています"
+>>>>>>> feat/website-setting
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",

@@ -1050,12 +1050,16 @@ export default {
     "select_desired_supplier": "选择想要的供应商",
     "supplier_sorting": "供应商排序",
     "click_add_entrance": "点击新增入口",
+<<<<<<< HEAD
     "display_quantity_per_colum": "每列显示数量",
     "page_address": "页面位址",
     "about_us": "关于我们",
     "term_condition": "条款与条件",
     "privacy_policy": "隐私政策",
     "responsible_gaming": "负责任游戏"
+=======
+    "display_quantity_per_colum": "每列显示数量"
+>>>>>>> feat/website-setting
   },
   "action_type": {
     "deposit": "存款",
@@ -1181,8 +1185,12 @@ export default {
     "Please_enter_the_quota_amount ": "请输入额度和额度需大于0",
     "modify_reason_is_required": "請填寫操作原因",
     "insufficient_balance": "帐号，余额不足无法扣款",
+<<<<<<< HEAD
     "invalid_link_format": "链接格式错误",
     "please_enter_column": "请输入每列显示数量,数量不可为0"
+=======
+    "invalid_link_format": "链接格式错误"
+>>>>>>> feat/website-setting
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
