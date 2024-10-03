@@ -2071,7 +2071,7 @@ export type CmsSettingItem = {
     row_show_pc: number
     row_show_mob: number
   }
-  logo_sort: number[]
+  logo_sort: string[]
   updated_time: number
 }
 

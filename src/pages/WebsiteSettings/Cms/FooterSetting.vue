@@ -45,84 +45,69 @@
               </q-tab-panels>
             </div>
           </div>
-          <div class="text-bold q-mb-sm text-left">{{ $t("common.supplier_logo") }}</div>
-          <div class="provider-choice-area">
-            <div class="q-mr-xl card card_left">
-              <div class="top">
-                <q-checkbox
-                  v-model="providerSelectAll"
-                  :label="$t('common.select_supplier')"
-                  @update:model-value="toggleProviderSelectAll"
-                  left-label
-                />
-              </div>
-              <div class="row">
-                <q-scroll-area class="game_list">
-                  <q-checkbox
-                    v-for="item in originalList"
-                    :key="item.value"
-                    v-model="originaValue"
-                    :val="item.value"
-                    left-label
-                    class="q-mr-lg w-100"
-                  >
-                    <template v-slot:default>
-                      <q-img :src="cmsFooter(item.value)" class="game-img2" />
-                      <!-- 標籤 -->
-                      <span class="game-item-label">
-                        {{ item.label }}
-                      </span>
-                    </template>
-                  </q-checkbox>
-                </q-scroll-area>
-              </div>
-            </div>
-            <div class="controll_bar">
-              <q-btn icon="chevron_left" color="main-color" outline class="q-mb-md btn" @click="toReduce()" />
-              <q-btn icon="navigate_next" color="main-color" outline class="btn" @click="toAdd()" />
-            </div>
-            <div class="q-ml-xl card card_right">
-              <div class="top">
-                <q-checkbox
-                  v-model="selectedAll"
-                  left-label
-                  :label="$t('common.supplier_sorting')"
-                  @update:model-value="selectedToggleSelectAll"
-                />
-              </div>
-              <div class="row">
-                <q-scroll-area class="game_list">
-                  <VueDraggableNext class="drag-container" :list="productList" tag="div" @end="onDragEnd">
-                    <q-checkbox
-                      v-for="(item, index) in productList"
-                      :key="item.value"
-                      v-model="selectedValue"
-                      :val="item.value"
-                      left-label
-                      class="q-mr-lg w-100"
-                    >
-                      <template v-slot:default>
-                        <!-- 排序 -->
-                        <div class="game-item-index">
-                          {{ index + 1 }}
-                        </div>
+          <div class="text-bold q-mb-sm text-left q-mt-md">{{ $t("common.supplier_logo") }}</div>
+          <q-card-section class="q-pt-xs">
+            <div class="row q-col-gutter-md">
+              <VueDraggableNext :list="providerData" class="drag-container q-mt-md" :disabled="disabledDrag">
+                <div class="col-3 q-mt-md" v-for="(imgitem, index) in providerData" :key="index">
+                  <div class="q-mr-md" v-if="index < providerData.length - 1">
+                    <PreviewImage
+                      :parentImage="providerData[index]"
+                      :defaultImage="addKycDefault()"
+                      :aspectRatio="'400/120'"
+                      :max-file-size="2097152"
+                      @update:modelValue="updateListImgUrl($event, index)"
+                      imageToBase64
+                    />
+                  </div>
+                  <div class="col q-mr-md q-pt-md text-left" v-if="index < providerData.length - 1">
+                    <div class="img_tool">
+                      <div class="left-btn">
+                        <img
+                          :src="btnSort()"
+                          alt="sort-button"
+                          @mouseenter="disabledDrag = false"
+                          @mouseleave="disabledDrag = true"
+                          @touchstart="disabledDrag = false"
+                          @touchend="disabledDrag = true"
+                        />
+                      </div>
+                      <div class="right-btn">
+                        <q-btn outline color="deep-orange" @click="removePic(index)">
+                          {{ $t("btn.remove") }}
+                          <q-icon class="q-ml-xs" size="xs" name="delete_outline" />
+                        </q-btn>
+                      </div>
+                    </div>
+                  </div>
+                  <div v-if="index === providerData.length - 1">
+                    <div class="q-mr-md">
+                      <PreviewImage
+                        :defaultImage="addKycDefault()"
+                        :aspectRatio="'210/120'"
+                        :max-file-size="2097152"
+                        @update:modelValue="addListImgUrl($event)"
+                        imageToBase64
+                      />
+                    </div>
+                  </div>
 
-                        <!-- 拖曳的Bar -->
-                        <q-icon name="drag_handle" class="drag-bar" />
-
-                        <q-img :src="cmsFooter(item.value)" class="game-img" />
-
-                        <!-- 標籤 -->
-                        <span class="game-item-label">
-                          {{ item.label }}
-                        </span>
-                      </template>
-                    </q-checkbox>
-                  </VueDraggableNext>
-                </q-scroll-area>
-              </div>
+                  <!--end-->
+                </div>
+              </VueDraggableNext>
+              <!--<div class="col-3" v-if="addImg">
+                <div class="q-mr-md">
+                  <PreviewImage
+                    :defaultImage="addKycDefault()"
+                    :aspectRatio="'210/120'"
+                    :max-file-size="2097152"
+                    @update:modelValue="addListImgUrl($event)"
+                    imageToBase64
+                  />
+                </div>
+              </div>-->
             </div>
-          </div>
+          </q-card-section>
           <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{
             $t("btn.check")
           }}</q-btn>
@@ -133,7 +118,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, onMounted, reactive, computed, watch } from "vue"
+  import { ref, onMounted, reactive, computed, watch, nextTick } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import { useCms } from "src/composables/useCms"
   import { CMS_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
@@ -144,10 +129,12 @@
   import { useSearch } from "@/hook/useSearch"
   import { addCmsItem, editCmsItem } from "src/api/cms"
   import Editor from "@/components/editor/Editor.vue"
+  import { useEnv } from "src/hook/useEnv"
 
   import { useI18n } from "vue-i18n"
-  import { truncate } from "fs"
-  const { cmsFooter } = useImage()
+  import PreviewImage from "@/components/forms/PreviewImage.vue"
+
+  const { addKycDefault, btnSort } = useImage()
 
   const splitterModel = ref(100)
 
@@ -163,82 +150,26 @@
     value: number
   }
 
-  //紀錄左邊的資料
-  const originalList = ref<dropdownItem[]>([])
-  //紀錄右邊新增的資料
-  const productList = ref<dropdownItem[]>([])
-
-  const originaValue = ref<number[]>([])
-  const selectedValue = ref<number[]>([])
-
-  const providerSelectAll = ref(false)
-  const selectedAll = ref(false)
-
-  //全選
-  const toggleProviderSelectAll = (value: boolean) => {
-    if (value) {
-      originaValue.value = originalList.value?.map((e) => e.value) as Array<any>
-    } else {
-      originaValue.value = []
-    }
-  }
-  const selectedToggleSelectAll = (value: boolean) => {
-    if (value) {
-      selectedValue.value = productList.value?.map((e) => e.value)
-    } else {
-      selectedValue.value = []
-    }
-  }
-  const toAdd = () => {
-    originaValue.value.forEach((value) => {
-      const selectedItem = originalList.value?.find((item: dropdownItem) => item.value === value)
-      const index = originalList.value?.findIndex((item: dropdownItem) => item.value === value)
-      if (index !== -1) {
-        originalList.value?.splice(index as number, 1)
-      }
-      if (selectedItem) {
-        productList.value?.push(selectedItem)
-      }
-      //groupOptions.value?.sort(sortByValue)
-    })
-    originaValue.value = []
-  }
-
-  const toReduce = () => {
-    selectedValue.value.forEach((value) => {
-      const selectedItem = productList.value?.find((item: { value: number }) => item.value === value)
-      const index = productList.value?.findIndex((item: { value: number }) => item.value === value)
-      if (index !== -1) {
-        productList.value?.splice(index as number, 1)
-      }
-      if (selectedItem) {
-        originalList.value?.push(selectedItem)
-      }
-      originalList.value?.sort(sortByValue)
-      //selectedValue.value = []
-    })
-    selectedValue.value = []
-  }
-
-  function sortByValue(a: any, b: any) {
-    return a.value - b.value
-  }
-
   const { initCmsForm, cmsForm, cmsList, handleGetCmsList, handleGetCmsDetail } = useCms()
   const isAdd = ref(false)
   const currentLanguage = ref(Object.keys(cmsForm.value.setting.lang)[0])
+  const providerData = ref<string[]>([])
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
+  const disabledDrag = ref(true)
+  const defaultImg = ref("")
+  const addImg = ref(true)
 
   onMounted(async () => {
-    await getProduct()
     await handleGetCmsList(CMS_TYPE.Enums.FOOTER_SETTINGS)
     if (cmsList.value.length > 0) {
       await handleGetCmsDetail(cmsList.value[0].id)
-      originaValue.value = cmsForm.value.setting.logo_sort
-      toAdd()
+      providerData.value = cmsForm.value.setting.logo_sort.map((item) => `${VITE_APP_BASE_API}/${item}`)
     } else {
       isAdd.value = true
       initCmsForm(CMS_TYPE.Enums.FOOTER_SETTINGS)
     }
+    providerData.value.push("")
   })
 
   watch(
@@ -249,24 +180,6 @@
     { deep: true }
   )
 
-  //取得活動列表
-  const getProduct = async () => {
-    const sendData = {
-      size: 100
-    }
-    const { data } = await getProductList(sendData)
-
-    if (!data || !Object.keys(data).length) {
-      return
-    }
-    data.list.forEach((item: { name: string; code: number }) => {
-      const newItem = {
-        label: item.name,
-        value: item.code
-      }
-      originalList.value.push(newItem)
-    })
-  }
   const getPage = (lang: string) => {
     return cmsForm.value.page.find((p: { lang: string }) => p.lang === lang) || { title: "", content: "" }
   }
@@ -276,6 +189,27 @@
     if (page) {
       page.content = value
     }
+  }
+
+  const addListImgUrl = (value: string) => {
+    addImg.value = false
+    const emptyStringIndex = providerData.value.indexOf("")
+    if (emptyStringIndex !== -1) {
+      providerData.value.splice(emptyStringIndex, 1)
+    }
+
+    providerData.value.push(value)
+    providerData.value.push("")
+    console.log(providerData.value)
+    setTimeout(() => {
+      addImg.value = true
+    }, 300)
+  }
+  const updateListImgUrl = (value: string, index: number) => {
+    providerData.value[index] = value
+  }
+  const removePic = (index: number) => {
+    providerData.value.splice(index, 1)
   }
   /*
   const currentContent = computed({
@@ -293,10 +227,12 @@
   const onSubmit = async () => {
     let api = editCmsItem
     let msg = ""
-    cmsForm.value.setting.logo_sort.length = 0
-    productList.value.forEach((item) => {
-      cmsForm.value.setting.logo_sort.push(item.value)
-    })
+
+    cmsForm.value.setting.logo_sort = [...providerData.value]
+    const emptyStringIndex = cmsForm.value.setting.logo_sort.indexOf("")
+    if (emptyStringIndex !== -1) {
+      cmsForm.value.setting.logo_sort.splice(emptyStringIndex, 1)
+    }
     if (isAdd.value) {
       cmsForm.value.title = "footer"
       api = addCmsItem
@@ -469,5 +405,33 @@
   .pd0 {
     padding-top: 0px;
     padding-bottom: 0px;
+  }
+  .img_tool {
+    display: flex;
+    align-items: center;
+    span {
+      font-size: 12px;
+    }
+  }
+  .left-btn,
+  .right-btn {
+    display: flex;
+    justify-content: center;
+  }
+  .left-btn {
+    cursor: pointer;
+    margin-right: 1.25rem;
+  }
+  .drag-container {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .disabled,
+  .disabled *,
+  [disabled],
+  [disabled] * {
+    opacity: 1 !important;
+    cursor: pointer !important;
   }
 </style>

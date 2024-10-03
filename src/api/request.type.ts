@@ -1403,7 +1403,7 @@ export type CmsSettingItem = {
   opening_method: CMS_OPENING_METHOD.Enums
   row_show_pc: number
   row_show_mob: number
-  logo_sort: number[]
+  logo_sort: string[]
 }
 
 export type CmsEntranceItem = {
