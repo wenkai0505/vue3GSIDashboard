@@ -125,6 +125,7 @@ export default {
     "current_balance": "Current Balance",
     "step_num": "Step {num}",
     "english": "EN",
+    "japan": "JP",
     "thai": "TH",
     "india": "HI",
     "vietnam": "VI",
@@ -137,6 +138,7 @@ export default {
     "mobile": "Mobile",
     "desktop": "Desktop",
     "please_enter_content": "Please Enter Content",
+    "please_enter_link": "Please enter the link:",
     "withdrawal_method": "Withdrawal Method",
     "bank": "Bank",
     "sub_bank": "Branch",
@@ -292,7 +294,14 @@ export default {
     "new_tab": "New Tab",
     "redirect": "Redirect",
     "enter_link": "Enter Link",
-    "please_select_redirect_method": "Please select redirect method"
+    "please_select_redirect_method": "Please select redirect method",
+    "search": "Search...",
+    "no_result": "No results",
+    "supplier_logo": "Supplier logo",
+    "select_supplier": "Select the desired supplier",
+    "supplier_sorting": "Supplier sorting",
+    "default": "Default",
+    "custom": "Custom"
   },
   "pagination": {
     "page": "Page",
@@ -456,6 +465,8 @@ export default {
     "details": "Details",
     "tip": "Tip",
     "settings": "Settings",
+    "game_settings": "Game Settings",
+    "entrance_image": "Entrance Image",
     "distribute_all": "Distribute All",
     "view_details": "Details",
     "add_banner": "Add Banner",
@@ -620,6 +631,7 @@ export default {
     "exclude_member_level": "Exclude membership tiers"
   },
   "table_header": {
+    "before_after_login": "Before/after login",
     "member_account": "Member Account",
     "account_flow_number": "ID",
     "account_flow_time": "Time",
@@ -719,6 +731,7 @@ export default {
     "bet_amount": "Bet Amount",
     "winlose": "Win/Lose amount",
     "product": "Product",
+    "product_code": "Product Code",
     "bettors_quantity": "Bettors Quantity",
     "valid_bet": "Valid Bet",
     "product_type": "Product Type",
@@ -731,6 +744,7 @@ export default {
     "inactive": "Inactive",
     "active": "Active",
     "game_name": "Game Name",
+    "product_name": "Product Name",
     "route_switch": "Route Switch",
     "master_agent_ID": "Master Agent ID",
     "master_agent_account": "Master Agent Account",
@@ -761,6 +775,7 @@ export default {
     "real_deposit_amount": "Real deposit amount",
     "display_target": "Display Target",
     "title": "Title",
+    "content2": "Content",
     "display_time": "display time",
     "content": "Content",
     "announcement_time": "Announcement Time",
@@ -1018,6 +1033,36 @@ export default {
     "file_target_all_agent": "file target all agent",
     "file_target_specific_agent": "file target specific agent"
   },
+  "cms": {
+    "single_column_slide": "Single Column Slide",
+    "multiple_columns": "Multiple Columns",
+    "custom_sorting": "Custom Sorting",
+    "random_sorting": "Random Sorting",
+    "no_restrictions": "No Restrictions",
+    "before_login": "Before Login",
+    "after_login": "After Login",
+    "game_link": "Game Link",
+    "category_lobby": "Category Lobby",
+    "custom_link": "Custom Link",
+    "homepage_section": "Homepage Section",
+    "internal_page": "Internal Page",
+    "customer_service_link": "Customer Service Link",
+    "member_portal_title": "Member Portal Title",
+    "sorting_method": "Sorting Method",
+    "entrance_sorting": "Entrance Sorting",
+    "custom_entrance": "Custom Entrance",
+    "display_device": "Display Device",
+    "supplier_logo": "Supplier Logo",
+    "select_desired_supplier": "Select Desired Supplier",
+    "supplier_sorting": "Supplier Sorting",
+    "click_add_entrance": "Click to Add Entrance",
+    "display_quantity_per_colum": "Display Quantity Per Column",
+    "page_address": "Page address",
+    "about_us": "About Us",
+    "term_condition": "Term & Condition",
+    "privacy_policy": "Privacy Policy",
+    "responsible_gaming": "Responsible Gaming"
+  },
   "action_type": {
     "deposit": "deposit",
     "withdrawal": "withdrawal",
@@ -1118,6 +1163,7 @@ export default {
     "date_type_is_required": "Please select at least one time type",
     "file_size_exceeds_limit": "File size exceeds limit",
     "form_validate_error_tip": "Please fill in the fields correctly",
+    "entrance_required": "There must be at least one custom entrance",
     "please_select_member_account": "Please select a member account",
     "the_amount_greater_than_0": "The amount needs to be greater than 0",
     "please_check_permissions": "Please check permissions",
@@ -1140,7 +1186,12 @@ export default {
     "please_select_permission_level": "Please select permission level",
     "Please_enter_the_quota_amount ": "Please enter the amount and the amount must be greater than 0",
     "modify_reason_is_required": "Operation reason is required",
-    "insufficient_balance": "Account number, insufficient balance cannot be deducted"
+    "insufficient_balance": "Account number, insufficient balance cannot be deducted",
+    "invalid_link_format": "Invalid link format",
+    "please_enter_column": "Please enter the quantity displayed in each column, the quantity cannot be 0",
+    "please_select_distribution_amount": "Please select the distribution amount",
+    "please_select_currency": "Please select currency",
+    "please_select_payment_method": "Please select a payment method"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
@@ -1269,6 +1320,11 @@ export default {
     "rebate_ratio": "Rebate ratio setting, membership platform profit (lost money) * rebate %",
     "single_commission_limit": "Single settlement commission limit",
     "add_document_tip": "File size within 100MB",
+    "image_dimensions": "Size: {width}*{height} {unit}",
+    "image_recommended_size": "Recommended size{width}*{height} {unit}",
+    "recommended_square": "It is recommended to use a square ratio for the entrance image",
+    "image_file_size": "File size under {limit}",
+    "px": "px",
     "gift_money": "gift money"
   },
   "block_dispatch_tag": {
@@ -1322,6 +1378,14 @@ export default {
     "line": "LINE wallet",
     "tg": "TG wallet",
     "ul": "UL wallet"
+  },
+  "website_settings": {
+    "open_lobby_mode": "How to open the game lobby",
+    "require_withdrawal_password": "Enable withdrawal password",
+    "customer_support_links": "Customer service link",
+    "live_chat": "Live Chat",
+    "line": "Line",
+    "telegram": "TG"
   },
   "site_operation_type": {
     "in_operation": "In Operation",

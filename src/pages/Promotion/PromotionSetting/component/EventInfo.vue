@@ -510,6 +510,10 @@
       reward.currency = data.reward[0].currency
       reward.amount = `${data.reward[0].amount}`
     }
+    //註冊獎金幣別預設
+    /*if (form.value.type === EVENT_TYPE.Enums.RegisterBonus) {
+      reward.currency = currencyDropdown.list[0].value
+    }*/
   }
 
   // 上傳圖片
@@ -692,8 +696,8 @@
 
   onMounted(async () => {
     formatDateTimeSelector(form.value)
+    await getCurrencyDropdown()
     formatReward(form.value)
-    getCurrencyDropdown()
   })
 </script>
 

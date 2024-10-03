@@ -39,6 +39,9 @@
     return true
   }
   function canSendApi(): boolean {
+    if (!checkInfoValidity(form.value.info)) {
+      return false
+    }
     if (!form.value.start_date || !form.value.end_date) {
       $q.notify({
         type: "negative",
@@ -48,7 +51,13 @@
       })
       return false
     }
-    if (!checkInfoValidity(form.value.info)) {
+    if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && form.value.reward.length <= 0) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.please_select_distribution_amount"),
+        position: "top",
+        timeout: 1000
+      })
       return false
     }
     return true
@@ -58,6 +67,7 @@
     if (!canSendApi()) {
       return
     }
+
     if (form.value.type === EVENT_TYPE.Enums.RegisterBonus || form.value.type === EVENT_TYPE.Enums.CustomizeBonus) {
       const { code, msg } = await AddPromotionItem(form.value)
       if (code !== 0) {

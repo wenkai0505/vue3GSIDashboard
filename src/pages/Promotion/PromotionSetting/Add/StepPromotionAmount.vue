@@ -22,7 +22,7 @@
   import SingleDepositThreshold from "@/pages/Promotion/PromotionSetting/component/SingleDepositThreshold.vue"
   import PromotionAmount from "@/pages/Promotion/PromotionSetting/component/PromotionAmount.vue"
   import PromotionlevelAmount from "@/pages/Promotion/PromotionSetting/component/PromotionlevelAmount.vue"
-  import { EVENT_TYPE } from "@/utils/constants"
+  import { EVENT_TYPE, PROMOTION_REWARD_TYPE } from "@/utils/constants"
 
   const $q = useQuasar()
   const { t } = useI18n()
@@ -52,6 +52,27 @@
       }
       nextPrevStep(true)
     } else {
+      form.value.reward = []
+      form.value.levelData.forEach((item) => {
+        item.currency.forEach((currency: any) => {
+          const rewardItem = {
+            currency: currency.currency,
+            condition: currency.condition !== "" ? parseFloat(currency.condition) : 0,
+            amount: currency.amount !== "" ? parseFloat(currency.amount) : 0,
+            level: item.level
+          }
+          form.value.reward.push(
+            rewardItem as {
+              currency: string
+              condition: number | string
+              type: PROMOTION_REWARD_TYPE.Enums
+              amount: number | string
+              limit?: string | number | undefined
+              level: number
+            }
+          )
+        })
+      })
       //投注優惠後面還有產品設定
       nextPrevStep(true)
     }

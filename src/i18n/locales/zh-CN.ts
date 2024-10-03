@@ -125,6 +125,7 @@ export default {
     "current_balance": "当前余额",
     "step_num": "步骤 {num}",
     "english": "英",
+    "japan": "日",
     "thai": "泰",
     "india": "印",
     "vietnam": "越",
@@ -137,6 +138,7 @@ export default {
     "mobile": "手机版",
     "desktop": "电脑版",
     "please_enter_content": "请输入内容",
+    "please_enter_link": "请输入链接:",
     "withdrawal_method": "取款方式设置",
     "bank": "銀行",
     "sub_bank": "分行",
@@ -292,7 +294,14 @@ export default {
     "new_tab": "另开分页",
     "redirect": "本页导转",
     "enter_link": "输入连结",
-    "please_select_redirect_method": "请选择开启方式"
+    "please_select_redirect_method": "请选择开启方式",
+    "search": "搜索...",
+    "no_result": "没有结果",
+    "supplier_logo": "供应商LOGO",
+    "select_supplier": "选择要的供应商",
+    "supplier_sorting": "供应商排序",
+    "default": "默认",
+    "custom": "自定义"
   },
   "pagination": {
     "page": "页",
@@ -456,6 +465,8 @@ export default {
     "details": "明细",
     "tip": "提示",
     "settings": "设置",
+    "game_settings": "游戏设定",
+    "entrance_image": "入口图",
     "distribute_all": "全部派发",
     "view_details": "详细资料",
     "add_banner": "新增Banner",
@@ -620,6 +631,7 @@ export default {
     "exclude_member_level": "排除会员层级"
   },
   "table_header": {
+    "before_after_login": "登入前/后",
     "member_account": "会员帐号",
     "account_flow_number": "帐变编号",
     "account_flow_time": "帐变时间",
@@ -719,6 +731,7 @@ export default {
     "bet_amount": "投注金额",
     "winlose": "盈亏",
     "product": "产品",
+    "product_code": "产品代码",
     "bettors_quantity": "投注人数",
     "valid_bet": "有效投注",
     "product_type": "产品类型",
@@ -731,6 +744,7 @@ export default {
     "inactive": "停用",
     "active": "启用",
     "game_name": "游戏名称",
+    "product_name": "产品名称",
     "route_switch": "集成开关",
     "master_agent_ID": "总代ID",
     "master_agent_account": "总代账号",
@@ -761,6 +775,7 @@ export default {
     "real_deposit_amount": "实际存入",
     "display_target": "显示对象",
     "title": "标题",
+    "content2": "内文",
     "display_time": "显示时间",
     "content": "内容",
     "announcement_time": "公告时间",
@@ -1018,6 +1033,36 @@ export default {
     "file_target_all_agent": "文件目标所有代理",
     "file_target_specific_agent": "文件目标特定代理"
   },
+  "cms": {
+    "single_column_slide": "一列滑动",
+    "multiple_columns": "多列",
+    "custom_sorting": "自定义排序",
+    "random_sorting": "随机排序",
+    "no_restrictions": "不限制",
+    "before_login": "登录前",
+    "after_login": "登录后",
+    "game_link": "游戏链接",
+    "category_lobby": "分类大厅",
+    "custom_link": "自定义链接",
+    "homepage_section": "首页区块",
+    "internal_page": "内部页面",
+    "customer_service_link": "客服链接",
+    "member_portal_title": "会员端标题",
+    "sorting_method": "排列方式",
+    "entrance_sorting": "入口排列",
+    "custom_entrance": "自定义入口",
+    "display_device": "显示装置",
+    "supplier_logo": "供应商LOGO",
+    "select_desired_supplier": "选择想要的供应商",
+    "supplier_sorting": "供应商排序",
+    "click_add_entrance": "点击新增入口",
+    "display_quantity_per_colum": "每列显示数量",
+    "page_address": "页面位址",
+    "about_us": "关于我们",
+    "term_condition": "条款与条件",
+    "privacy_policy": "隐私政策",
+    "responsible_gaming": "负责任游戏"
+  },
   "action_type": {
     "deposit": "存款",
     "withdrawal": "出款",
@@ -1118,6 +1163,7 @@ export default {
     "date_type_is_required": "请至少选择一个时间类型",
     "file_size_exceeds_limit": "档案大小超过限制",
     "form_validate_error_tip": "请正确填写栏位",
+    "entrance_required": "最少要有一个自订入口",
     "please_select_member_account": "请选择会员帐号",
     "the_amount_greater_than_0": "金额需大于0",
     "please_check_permissions": "请勾选权限",
@@ -1140,7 +1186,12 @@ export default {
     "please_select_permission_level": "请选择权限等级",
     "Please_enter_the_quota_amount ": "请输入额度和额度需大于0",
     "modify_reason_is_required": "請填寫操作原因",
-    "insufficient_balance": "帐号，余额不足无法扣款"
+    "insufficient_balance": "帐号，余额不足无法扣款",
+    "invalid_link_format": "链接格式错误",
+    "please_enter_column": "请输入每列显示数量,数量不可为0",
+    "please_select_distribution_amount": "请选择派发金额",
+    "please_select_currency": "请选择币别",
+    "please_select_payment_method": "请选择入款方式"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1269,6 +1320,11 @@ export default {
     "rebate_ratio": "返佣比例设定，会员平台盈利(输钱)*返佣%",
     "single_commission_limit": "单次结算佣金上限",
     "add_document_tip": "文件大小在100MB以内",
+    "image_dimensions": "尺寸：{width}*{height} {unit}",
+    "image_recommended_size": "尺寸建议{width}*{height} {unit}",
+    "recommended_square": "建议使用正方形比例的入口图",
+    "image_file_size": "文件大小在{limit}以内",
+    "px": "px",
     "gift_money": "礼金"
   },
   "block_dispatch_tag": {
@@ -1322,6 +1378,14 @@ export default {
     "line": "LINE钱包",
     "tg": "TG钱包",
     "ul": "UL钱包"
+  },
+  "website_settings": {
+    "open_lobby_mode": "游戏大厅开启方式",
+    "require_withdrawal_password": "启用出款密码",
+    "customer_support_links": "客服链接",
+    "live_chat": "Live Chat",
+    "line": "Line",
+    "telegram": "TG"
   },
   "site_operation_type": {
     "in_operation": "营运中",

@@ -13,7 +13,6 @@
   import { useQuasar } from "quasar"
 
   import { usePromotionStore } from "@/stores/promotionStore"
-  import { PROMOTION_REWARD_TYPE } from "@/utils/constants"
   import { useStepper } from "@/hook/useStepper"
   import { storeToRefs } from "pinia"
   import { useI18n } from "vue-i18n"
@@ -30,30 +29,6 @@
   const $q = useQuasar()
 
   async function onSubmit() {
-    form.value.reward = []
-    form.value.levelData.forEach((item) => {
-      item.currency.forEach((currency: any) => {
-        if (currency.condition !== "" || currency.amount !== "") {
-          const rewardItem = {
-            currency: currency.currency,
-            condition: currency.condition !== "" ? parseFloat(currency.condition) : 0,
-            amount: currency.amount !== "" ? parseFloat(currency.amount) : 0,
-            level: item.level
-          }
-          form.value.reward.push(
-            rewardItem as {
-              currency: string
-              condition: number | string
-              type: PROMOTION_REWARD_TYPE.Enums
-              amount: number | string
-              limit?: string | number | undefined
-              level: number
-            }
-          )
-        }
-      })
-    })
-    console.log(form.value)
     const { code, msg } = await AddPromotionItem(form.value)
     if (code !== 0) {
       $q.notify({
