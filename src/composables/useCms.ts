@@ -254,6 +254,7 @@ export function useCms() {
     if (status.value) {
       await queryStore.getGameTypeList()
       await queryStore.getCmsHomeList()
+      await queryStore.getCustomerServiceLinkList()
       await queryStore.getCmsInternaslList()
 
       // TODO: 內部頁面
@@ -439,6 +440,15 @@ export function useCms() {
         item.payload = {
           link_id: queryStore.cmsInternalList.length ? (queryStore.cmsInternalList[0].value as number) : 0,
           did: queryStore.cmsInternalList.length ? queryStore.cmsInternalList[0].label : ""
+        }
+        break
+      case CMS_ENTRANCE_TYPE.Enums.CUSTOMER_SERVICE_LINK:
+        await queryStore.getCustomerServiceLinkList()
+        item.payload = {
+          link_id: queryStore.customerServiceLinkList.length
+            ? (queryStore.customerServiceLinkList[0].value as number)
+            : 0,
+          did: queryStore.customerServiceLinkList.length ? queryStore.customerServiceLinkList[0].label : ""
         }
         break
       default:

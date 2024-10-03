@@ -12,7 +12,10 @@ export enum Enums {
   HOMEPAGE_SECTION,
 
   /** 內部頁面 */
-  INTERNAL_PAGE
+  INTERNAL_PAGE,
+
+  /** 客服連結 */
+  CUSTOMER_SERVICE_LINK
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -20,5 +23,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.CATEGORY_LOBBY]: "cms.category_lobby",
   [Enums.CUSTOM_LINK]: "cms.custom_link",
   [Enums.HOMEPAGE_SECTION]: "cms.homepage_section",
-  [Enums.INTERNAL_PAGE]: "cms.internal_page"
+  [Enums.INTERNAL_PAGE]: "cms.internal_page",
+  [Enums.CUSTOMER_SERVICE_LINK]: "cms.customer_service_link"
 }

@@ -5,7 +5,7 @@ import { defineStore } from "pinia"
 import type * as Response from "@/api/response.type"
 import { getProductDropdown, getProductGameType } from "@/api/product"
 import { getGameNameDropdown } from "@/api/game"
-import { getCurrencyList } from "@/api/common"
+import { getCurrencyList, getCustomerServiceList } from "@/api/common"
 import { getMemberLevelList } from "@/api/memberLevel"
 import { useLanguageStore } from "@/stores/languageStore"
 import { getAdminAccountPermissionList } from "@/api/adminAccount"
@@ -99,6 +99,7 @@ export const useQueryStore = defineStore("queryStore", {
       agentDropdownList: [] as string[],
       productNameList: [] as string[],
       gameTypeList: [] as DropdownType[],
+      customerServiceLinkList: [] as DropdownType[],
       cmsHomeList: [] as DropdownType[],
       cmsInternalList: [] as DropdownType[],
       cmsWebIntroductionList: [] as DropdownType[],
@@ -267,6 +268,26 @@ export const useQueryStore = defineStore("queryStore", {
       this.gameTypeList = sortedData.map((e) => {
         this.gameTypeIdMap[e.id] = e.game_type
         const label = e.game_type
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getCustomerServiceLinkList() {
+      if (this.customerServiceLinkList.length) {
+        return
+      }
+      const { data } = await getCustomerServiceList()
+      if (!data || !data.length) {
+        this.customerServiceLinkList.length = 0
+        return
+      }
+      const sortedData = data.sort((a, b) => a.id - b.id)
+
+      this.customerServiceLinkList = sortedData.map((e) => {
+        const label = e.title
         const value = e.id
         return {
           label,

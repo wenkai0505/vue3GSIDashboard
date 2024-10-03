@@ -1046,6 +1046,7 @@ export default {
     "custom_link": "Custom Link",
     "homepage_section": "Homepage Section",
     "internal_page": "Internal Page",
+    "customer_service_link": "Customer Service Link",
     "member_portal_title": "Member Portal Title",
     "sorting_method": "Sorting Method",
     "entrance_sorting": "Entrance Sorting",

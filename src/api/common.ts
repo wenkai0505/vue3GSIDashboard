@@ -18,6 +18,11 @@ export const putSettings = async (payload: Request.PutSettings) => {
   return put("settings", payload, { name: "putSettings" })
 }
 
+/** 取得客服連結列表 */
+export const getCustomerServiceList = async () => {
+  return get<Response.CustomerServiceLinkList>("customer_service/dropdown", {}, { name: "getCustomerServiceList" })
+}
+
 export const getAdminAccountPermission = (params: Request.GetAdminAccountPermission) =>
   get<Response.GetAdminAccountPermission & { list: [] }>("/permission/role/list", undefined, {
     name: "getAdminAccountPermission",

@@ -159,7 +159,7 @@
       </q-select>
     </div>
   </template>
-  <!-- TODO:內部頁面 -->
+  <!-- 內部頁面 -->
   <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.INTERNAL_PAGE">
     <div class="entrance-link">
       <q-select
@@ -172,6 +172,23 @@
         emit-value
         class="cms-form-input"
         @update:model-value="changeInternalList()"
+      >
+      </q-select>
+    </div>
+  </template>
+  <!-- 客服連結 -->
+  <template v-if="entrance.type === CMS_ENTRANCE_TYPE.Enums.CUSTOMER_SERVICE_LINK">
+    <div class="entrance-link">
+      <q-select
+        v-model="entrance.payload.link_id"
+        :options="queryStore.customerServiceLinkList"
+        dense
+        options-dense
+        outlined
+        map-options
+        emit-value
+        class="cms-form-input"
+        @update:model-value="changeCustomerServiceLink"
       >
       </q-select>
     </div>
@@ -295,6 +312,12 @@
   }
   async function changeInternalList() {
     const foundItem = queryStore.cmsInternalList.find((item) => item.value === props.entrance.payload.link_id)
+    if (foundItem) {
+      props.entrance.payload.did = foundItem.label
+    }
+  }
+  async function changeCustomerServiceLink() {
+    const foundItem = queryStore.customerServiceLinkList.find((item) => item.value === props.entrance.payload.link_id)
     if (foundItem) {
       props.entrance.payload.did = foundItem.label
     }

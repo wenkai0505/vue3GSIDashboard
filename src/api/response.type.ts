@@ -2104,3 +2104,10 @@ export type CmsDetail = {
   entrance: CmsEntranceItem[]
   page: CmsPageItem[]
 }
+
+export type CustomerServiceLink = {
+  id: number
+  title: string
+}
+
+export type CustomerServiceLinkList = CustomerServiceLink[]

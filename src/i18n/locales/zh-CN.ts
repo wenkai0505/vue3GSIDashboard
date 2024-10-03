@@ -1046,6 +1046,7 @@ export default {
     "custom_link": "自定义链接",
     "homepage_section": "首页区块",
     "internal_page": "内部页面",
+    "customer_service_link": "客服链接",
     "member_portal_title": "会员端标题",
     "sorting_method": "排列方式",
     "entrance_sorting": "入口排列",
