@@ -301,7 +301,8 @@ export default {
     "select_supplier": "选择要的供应商",
     "supplier_sorting": "供应商排序",
     "default": "默认",
-    "custom": "自定义"
+    "custom": "自定义",
+    "sure_to_delete_information": "确定删除这笔资料吗?"
   },
   "pagination": {
     "page": "页",

@@ -301,7 +301,8 @@ export default {
     "select_supplier": "希望のサプライヤーを選択してください",
     "supplier_sorting": "サプライヤーの仕分け",
     "default": "デフォルト",
-    "custom": "カスタム"
+    "custom": "カスタム",
+    "sure_to_delete_information": "この情報を削除してもよろしいですか?"
   },
   "pagination": {
     "page": "ページ",
