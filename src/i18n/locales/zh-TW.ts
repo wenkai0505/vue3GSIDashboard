@@ -301,7 +301,8 @@ export default {
     "select_supplier": "選擇要的供應商",
     "supplier_sorting": "供應商排序",
     "default": "預設",
-    "custom": "自訂"
+    "custom": "自訂",
+    "sure_to_delete_information": "確定刪除這筆資料嗎?"
   },
   "pagination": {
     "page": "頁",
@@ -1191,7 +1192,9 @@ export default {
     "please_enter_column": "請輸入每列顯示數量,數量不可為0",
     "please_select_distribution_amount": "請選擇派發金額",
     "please_select_currency": "請選擇幣別",
-    "please_select_payment_method": "請選擇入款方式"
+    "please_select_payment_method": "請選擇入款方式",
+    "please_enter_event_name": "請輸入活动名称",
+    "please_enter_content": "請輸入內容"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1563,7 +1566,8 @@ export default {
     "ip_whitelist_settings": "IP白名單設定",
     "note_settings": "備註設置",
     "template_settings": "版型設定",
-    "website_management": "網站設定"
+    "website_management": "網站設定",
+    "cms": "CMS設定"
   },
   "chart_header": {
     "total_betting": "總投注",

@@ -26,10 +26,26 @@
 
   function checkInfoValidity(info: Request.PromotionInfo[]): boolean {
     for (let obj of info) {
-      if (obj.title === "" || obj.content === "" || obj.image === "") {
+      if (obj.title === "") {
         $q.notify({
           type: "negative",
-          message: `${t("error_msg.form_validate_error_tip")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          message: `${t("error_msg.please_enter_event_name")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      } else if (obj.content === "") {
+        $q.notify({
+          type: "negative",
+          message: `${t("error_msg.please_enter_content")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      } else if (obj.image === "") {
+        $q.notify({
+          type: "negative",
+          message: `${t("error_msg.pictures_not_uploaded")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
           position: "top",
           timeout: 1000
         })

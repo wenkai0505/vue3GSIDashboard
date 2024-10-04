@@ -301,7 +301,8 @@ export default {
     "select_supplier": "Select the desired supplier",
     "supplier_sorting": "Supplier sorting",
     "default": "Default",
-    "custom": "Custom"
+    "custom": "Custom",
+    "sure_to_delete_information": "Are you sure you want to delete this information?"
   },
   "pagination": {
     "page": "Page",
@@ -1191,7 +1192,9 @@ export default {
     "please_enter_column": "Please enter the quantity displayed in each column, the quantity cannot be 0",
     "please_select_distribution_amount": "Please select the distribution amount",
     "please_select_currency": "Please select currency",
-    "please_select_payment_method": "Please select a payment method"
+    "please_select_payment_method": "Please select a payment method",
+    "please_enter_event_name": "Please enter event name",
+    "please_enter_content": "Please Enter Content"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
@@ -1563,7 +1566,8 @@ export default {
     "ip_whitelist_settings": "IP Whitelist Settings",
     "note_settings": "Note Settings",
     "template_settings": "Template Settings",
-    "website_management": "Website Settings"
+    "website_management": "Website Settings",
+    "cms": "CMS Settings"
   },
   "chart_header": {
     "total_betting": "Total Bet",

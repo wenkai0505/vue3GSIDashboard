@@ -301,7 +301,8 @@ export default {
     "select_supplier": "希望のサプライヤーを選択してください",
     "supplier_sorting": "サプライヤーの仕分け",
     "default": "デフォルト",
-    "custom": "カスタム"
+    "custom": "カスタム",
+    "sure_to_delete_information": "この情報を削除してもよろしいですか?"
   },
   "pagination": {
     "page": "ページ",
@@ -1191,7 +1192,9 @@ export default {
     "please_enter_column": "各列に表示されている数量を入力してください。数量を 0 にすることはできません",
     "please_select_distribution_amount": "分配金額を選択してください",
     "please_select_currency": "通貨を選択してください",
-    "please_select_payment_method": "お支払い方法を選択してください"
+    "please_select_payment_method": "お支払い方法を選択してください",
+    "please_enter_event_name": "イベント名を入力してください",
+    "please_enter_content": "内容を入力"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1563,7 +1566,8 @@ export default {
     "ip_whitelist_settings": "IPホワイトリスト設定",
     "note_settings": "メモ設定",
     "template_settings": "レイアウト設定",
-    "website_management": "ウェブサイト設定"
+    "website_management": "ウェブサイト設定",
+    "cms": "CMS設定"
   },
   "chart_header": {
     "total_betting": "総投注額",

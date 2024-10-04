@@ -301,7 +301,8 @@ export default {
     "select_supplier": "选择要的供应商",
     "supplier_sorting": "供应商排序",
     "default": "默认",
-    "custom": "自定义"
+    "custom": "自定义",
+    "sure_to_delete_information": "确定删除这笔资料吗?"
   },
   "pagination": {
     "page": "页",
@@ -1191,7 +1192,9 @@ export default {
     "please_enter_column": "请输入每列显示数量,数量不可为0",
     "please_select_distribution_amount": "请选择派发金额",
     "please_select_currency": "请选择币别",
-    "please_select_payment_method": "请选择入款方式"
+    "please_select_payment_method": "请选择入款方式",
+    "please_enter_event_name": "请输入活动名称",
+    "please_enter_content": "请输入内容"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1563,7 +1566,8 @@ export default {
     "ip_whitelist_settings": "IP白名单设定",
     "note_settings": "备注设置",
     "template_settings": "版型设定",
-    "website_management": "网站设定"
+    "website_management": "网站设定",
+    "cms": "CMS设定"
   },
   "chart_header": {
     "total_betting": "总投注",
