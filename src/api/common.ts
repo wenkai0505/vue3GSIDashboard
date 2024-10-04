@@ -1,4 +1,4 @@
-import { get } from "@/utils/request"
+import { get, post } from "@/utils/request"
 import * as Request from "@/api/request.type"
 import * as Response from "@/api/response.type"
 
@@ -47,6 +47,10 @@ export const getDashboard = (params: Request.GetDashboard) =>
   get<Response.GetDashboard>("/dashboard", params, {
     name: "getDashboard"
   })
+
+export const addEditImg = async (params: { image: string }) => {
+  return post(`/images`, params, { name: "addEditImg" })
+}
 
 // 代理端 dashboard 假資料
 // export const getDashboard = (params: Request.GetDashboard) => ({
