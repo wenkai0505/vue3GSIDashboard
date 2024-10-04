@@ -19,7 +19,15 @@ import {
   CMS_OPENING_METHOD,
   LANGUAGE_TYPE
 } from "src/utils/constants"
-import { getCmsList, getCmsDetail, updateCmsItemSort, updateCmsItemStatus, addCmsItem, editCmsItem } from "src/api/cms"
+import {
+  getCmsList,
+  getCmsDetail,
+  updateCmsItemSort,
+  updateCmsItemStatus,
+  addCmsItem,
+  editCmsItem,
+  delCmsItem
+} from "src/api/cms"
 import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
 import { useEnv } from "src/hook/useEnv"
@@ -242,6 +250,23 @@ export function useCms() {
 
     if (status.value) {
       cmsList.value = tableData.value
+    }
+  }
+
+  async function handleDelCmsList(item: { type: CMS_TYPE.Enums; id: number }) {
+    const { search, status } = useSearch(delCmsItem)
+    isLoading.value = true
+    await search(item.id)
+    isLoading.value = false
+
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      handleGetCmsList(item.type)
     }
   }
 
@@ -523,6 +548,9 @@ export function useCms() {
     handleEntranceType,
 
     /** 轉換img base64, url */
-    formatImg
+    formatImg,
+
+    /** 刪除CMS */
+    handleDelCmsList
   }
 }

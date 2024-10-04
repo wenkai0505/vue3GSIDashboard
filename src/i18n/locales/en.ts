@@ -301,7 +301,8 @@ export default {
     "select_supplier": "Select the desired supplier",
     "supplier_sorting": "Supplier sorting",
     "default": "Default",
-    "custom": "Custom"
+    "custom": "Custom",
+    "sure_to_delete_information": "Are you sure you want to delete this information?"
   },
   "pagination": {
     "page": "Page",

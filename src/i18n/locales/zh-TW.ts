@@ -301,7 +301,8 @@ export default {
     "select_supplier": "選擇要的供應商",
     "supplier_sorting": "供應商排序",
     "default": "預設",
-    "custom": "自訂"
+    "custom": "自訂",
+    "sure_to_delete_information": "確定刪除這筆資料嗎?"
   },
   "pagination": {
     "page": "頁",
