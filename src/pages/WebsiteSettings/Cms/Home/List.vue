@@ -1,7 +1,7 @@
 <template>
   <div class="q-pa-md">
     <div class="row q-mb-md justify-start">
-      <q-btn outline color="main-color" :to="{ name: 'CmsHomeAdd' }">
+      <q-btn outline color="main-color" :to="{ name: 'CmsHomeAdd' }" v-if="permission.edit">
         {{ $t("btn.add") }}
         <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
@@ -27,7 +27,7 @@
               class="sort-input"
               @blur="handleSortInput(props.row)"
               placeholder=""
-              :disable="isLoading"
+              :disable="isLoading || !permission.edit"
             />
           </q-td>
           <!-- 標題 -->
@@ -52,7 +52,7 @@
               :true-value="true"
               keep-color
               @click="updateStatus(props.row)"
-              :disable="isLoading"
+              :disable="isLoading || !permission.edit"
             />
           </q-td>
           <!-- 功能 -->
@@ -93,6 +93,7 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
+  import { usePermission } from "@/hook/usePermission"
 
   const { t } = useI18n()
   const {
@@ -106,44 +107,49 @@
     handleDelCmsList
   } = useCms()
   const { cmsIconDefault } = useImage()
+  const { permission } = usePermission()
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "sort",
-      label: t("table_header.order"),
-      field: "sort",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "title",
-      label: t("table_header.title"),
-      field: "title",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "icon",
-      label: "icon",
-      field: "icon",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "enabled",
-      label: t("table_header.enable_or_disable"),
-      field: "enabled",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.function"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      {
+        name: "sort",
+        label: t("table_header.order"),
+        field: "sort",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "title",
+        label: t("table_header.title"),
+        field: "title",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "icon",
+        label: "icon",
+        field: "icon",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "enabled",
+        label: t("table_header.enable_or_disable"),
+        field: "enabled",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
   }>({

@@ -944,7 +944,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "Cms", i18nKey: "menu.cms", link: "/WebsiteSettings/Cms/Home" }],
               menuShow: ["agent", "anibetAgent", "amusevip"],
-              permission: [PERMISSION.Enums.A_F_BANNER_SETTINGS] //TODO: 功能完成後須修改回正確的 Permission ID
+              permission: [PERMISSION.Enums.A_F_CMS_SETTINGS]
             },
             children: [
               {
@@ -1170,7 +1170,7 @@ export const routes: RouteRecordRaw[] = [
                 }
               ],
               menuShow: ["agent", "anibetAgent", "amusevip"],
-              permission: [PERMISSION.Enums.A_F_BANNER_SETTINGS]
+              permission: [PERMISSION.Enums.A_F_WEBIMAGE_SETTINGS]
             },
             children: [
               {
@@ -1202,7 +1202,7 @@ export const routes: RouteRecordRaw[] = [
                 }
               ],
               menuShow: ["agent", "anibetAgent", "amusevip"], //TODO
-              permission: [PERMISSION.Enums.A_F_BANNER_SETTINGS] //TODO
+              permission: [PERMISSION.Enums.A_F_WEB_SETTINGS] //TODO
             },
             children: [
               {

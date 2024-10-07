@@ -1,7 +1,7 @@
 <template>
   <div class="q-pa-md">
     <div class="row q-mb-md justify-start">
-      <q-btn outline color="main-color" :to="{ name: 'CmsWebIntroductionAdd' }">
+      <q-btn outline color="main-color" :to="{ name: 'CmsWebIntroductionAdd' }" v-if="permission.edit">
         {{ $t("btn.add") }}
         <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
@@ -27,7 +27,7 @@
               class="sort-input"
               @blur="handleSortInput(props.row)"
               placeholder=""
-              :disable="isLoading"
+              :disable="isLoading || !permission.edit"
             />
           </q-td>
           <!-- 標題 -->
@@ -47,7 +47,7 @@
               :true-value="true"
               keep-color
               @click="updateStatus(props.row)"
-              :disable="isLoading"
+              :disable="isLoading || !permission.edit"
             />
           </q-td>
           <!-- 功能 -->
@@ -75,48 +75,54 @@
   import { CMS_TYPE, CMS_WEBINTRODUCTION_TYPE } from "src/utils/constants"
   import type * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
+  import { usePermission } from "@/hook/usePermission"
 
   const { t } = useI18n()
   const { isLoading, optionsSort, cmsList, handleGetCmsList, handleCmsItemSort, handleCmsItemStatus } = useCms()
+  const { permission } = usePermission()
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "sort",
-      label: t("table_header.order"),
-      field: "sort",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "title",
-      label: t("table_header.title"),
-      field: "title",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "url_id",
-      label: t("cms.page_address"),
-      field: "url_id",
-      sortable: false,
-      align: "center"
-    },
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns: QTableProps["columns"] = [
+      {
+        name: "sort",
+        label: t("table_header.order"),
+        field: "sort",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "title",
+        label: t("table_header.title"),
+        field: "title",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "url_id",
+        label: t("cms.page_address"),
+        field: "url_id",
+        sortable: false,
+        align: "center"
+      },
 
-    {
-      name: "enabled",
-      label: t("table_header.enable_or_disable"),
-      field: "enabled",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.function"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
+      {
+        name: "enabled",
+        label: t("table_header.enable_or_disable"),
+        field: "enabled",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
 
   function handleSortInput(row: Response.CmsItem) {
     const params: Request.UpdateCmsItemSort = {

@@ -2,6 +2,7 @@
   <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
     <template #after>
       <q-card class="no-shadow bg-transparent memberLevelSettingsWrapper">
+        <div class="msk" v-if="!permission.edit"></div>
         <q-card-section align="center" class="q-mx-auto card-section">
           <div class="text-bold q-mb-sm text-left">{{ $t("table_header.content2") }}</div>
           <div class="col-12 row q-col-gutter-md">
@@ -108,7 +109,7 @@
               </div>-->
             </div>
           </q-card-section>
-          <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{
+          <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit" v-if="permission.edit">{{
             $t("btn.check")
           }}</q-btn>
         </q-card-section>
@@ -133,6 +134,7 @@
 
   import { useI18n } from "vue-i18n"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
+  import { usePermission } from "@/hook/usePermission"
 
   const { addKycDefault, btnSort } = useImage()
 
@@ -159,6 +161,7 @@
   const disabledDrag = ref(true)
   const defaultImg = ref("")
   const addImg = ref(true)
+  const { permission } = usePermission()
 
   onMounted(async () => {
     await handleGetCmsList(CMS_TYPE.Enums.FOOTER_SETTINGS)
@@ -433,5 +436,12 @@
   [disabled] * {
     opacity: 1 !important;
     cursor: pointer !important;
+  }
+  .msk {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 99;
+    cursor: not-allowed;
   }
 </style>

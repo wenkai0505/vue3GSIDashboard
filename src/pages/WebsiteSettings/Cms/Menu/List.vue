@@ -1,7 +1,7 @@
 <template>
   <div class="q-pa-md">
     <div class="row q-mb-md justify-start">
-      <q-btn outline color="main-color" :to="{ name: 'CmsMenuAdd' }">
+      <q-btn outline color="main-color" :to="{ name: 'CmsMenuAdd' }" v-if="permission.edit">
         {{ $t("btn.add") }}
         <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
       </q-btn>
@@ -27,7 +27,7 @@
               class="sort-input"
               @blur="handleSortInput(props.row)"
               placeholder=""
-              :disable="isLoading"
+              :disable="isLoading || !permission.edit"
             />
           </q-td>
           <!-- 標題 -->
@@ -57,7 +57,7 @@
               :true-value="true"
               keep-color
               @click="updateStatus(props.row)"
-              :disable="isLoading"
+              :disable="isLoading || !permission.edit"
             />
           </q-td>
           <!-- 功能 -->
@@ -96,6 +96,7 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
+  import { usePermission } from "@/hook/usePermission"
 
   const {
     isLoading,
@@ -109,6 +110,7 @@
     handleDelCmsList
   } = useCms()
   const { cmsIconDefault } = useImage()
+  const { permission } = usePermission()
 
   function handleSortInput(row: Response.CmsItem) {
     const params: Request.UpdateCmsItemSort = {

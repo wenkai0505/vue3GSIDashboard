@@ -1,6 +1,7 @@
 <template>
   <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
     <template #after>
+      <div class="msk" v-if="!permission.edit"></div>
       <q-form class="form-container" @submit="setSettings">
         <q-card class="q-pa-md bg-transparent" flat>
           <q-card-section class="row q-gutter-xl q-pa-none">
@@ -82,6 +83,7 @@
   import * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
   import { WITHDRAWAL_PASSWORD, OPEN_LOBBY_MODE } from "src/utils/constants"
+  import { usePermission } from "@/hook/usePermission"
 
   type LinksKey = keyof Request.PutSettings["customer_support_links"]
   const $q = useQuasar()
@@ -96,7 +98,7 @@
       }
     })
   )
-
+  const { permission } = usePermission()
   const isLoading = ref(false)
   const splitterModel = ref(100)
   const form = reactive<Request.PutSettings>({
@@ -230,5 +232,12 @@
       font-size: 1rem;
       border-radius: 6px;
     }
+  }
+  .msk {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 99;
+    cursor: not-allowed;
   }
 </style>

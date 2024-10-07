@@ -31,6 +31,7 @@ import {
 import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
 import { useEnv } from "src/hook/useEnv"
+import { usePermission } from "@/hook/usePermission"
 
 export function useCms() {
   const $q = useQuasar()
@@ -42,6 +43,7 @@ export function useCms() {
   const { numberEnumToArray } = useCommon()
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
+  const { permission } = usePermission()
 
   const optionsSort = {
     min: 1,
@@ -116,50 +118,55 @@ export function useCms() {
     })
   )
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "sort",
-      label: t("table_header.order"),
-      field: "sort",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "title",
-      label: t("table_header.title"),
-      field: "title",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "displayLogin",
-      label: t("table_header.before_after_login"),
-      field: "displayLogin",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "icon",
-      label: "icon",
-      field: "icon",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "enabled",
-      label: t("table_header.enable_or_disable"),
-      field: "enabled",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.function"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<QTableProps["columns"]>(() => {
+    const columns = [
+      {
+        name: "sort",
+        label: t("table_header.order"),
+        field: "sort",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "title",
+        label: t("table_header.title"),
+        field: "title",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "displayLogin",
+        label: t("table_header.before_after_login"),
+        field: "displayLogin",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "icon",
+        label: "icon",
+        field: "icon",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "enabled",
+        label: t("table_header.enable_or_disable"),
+        field: "enabled",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    // 剔除 actions 列
+    return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
+  })
 
   const titleLangObj = computed(() => {
     const langObj: Response.CmsLangTitle = {}

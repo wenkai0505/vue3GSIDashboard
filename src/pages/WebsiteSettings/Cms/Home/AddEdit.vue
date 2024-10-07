@@ -297,6 +297,12 @@
       cmsForm.value.setting.row_show_mob = Math.floor(cmsForm.value.setting.row_show_mob)
     }
 
+    if (cmsForm.value.setting.row_show_pc < 1) {
+      cmsForm.value.setting.row_show_pc = 1
+    }
+    if (cmsForm.value.setting.row_show_mob < 1) {
+      cmsForm.value.setting.row_show_mob = 1
+    }
     auditStep.value = cmsForm.value.setting.arrangement === 0 ? 0.1 : 1
   }
 
