@@ -45,10 +45,10 @@
   import { storeToRefs } from "pinia"
   import { usePromotionStore } from "@/stores/promotionStore"
   import { useSearch } from "@/hook/useSearch"
+  import { useSiteStore } from "@/stores/siteStore"
   import { getPromotionDetail, updatePromotionItem } from "@/api/promotion"
   import type * as Response from "@/api/response.type"
   import { CURRENCY_TYPE, EVENT_TYPE } from "@/utils/constants"
-  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import EventInfo from "./component/EventInfo.vue"
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
@@ -58,6 +58,7 @@
   import PromotionAmount from "./component/PromotionAmount.vue"
   import PromotionlevelAmount from "./component/PromotionlevelAmount.vue"
   import Product from "./component/Product.vue"
+  import { useEnv } from "src/hook/useEnv"
 
   const promotionStore = usePromotionStore()
   promotionStore.initPromotionItem()
@@ -66,6 +67,10 @@
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
+  const siteStore = useSiteStore()
+
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
 
   const showComponent = ref(false)
 
@@ -93,13 +98,32 @@
         form.value.allow_same_ip = tableData.value.allow_same_ip
         form.value.auto_payout = tableData.value.auto_payout
         form.value.audit_rate = tableData.value.audit_rate
-        form.value.info = tableData.value.details.map((e: Response.PromotionDetail) => {
+
+        //API來的資料把沒有的語系資料過濾掉
+        const validLangs = siteStore.langList.map((item) => item.label)
+        let filtered = tableData.value.details.filter((item: any) => validLangs.includes(item.lang))
+        //如果API來的資料沒有目前設定的語系要加上去
+        const promotionId = tableData.value.details[0].promotion_id
+        const newEntries = siteStore.langList
+          .filter((item) => !filtered.some((a: { lang: string }) => a.lang === item.label))
+          .map((lang) => {
+            return {
+              promotion_id: promotionId,
+              lang: lang.label,
+              title: "",
+              content: "",
+              image: ""
+            }
+          })
+        filtered = [...filtered, ...newEntries]
+        form.value.info = filtered.map((e: Response.PromotionDetail) => {
           delete e.promotions_id
           if (e.image.includes("uploads")) {
-            e.image = relativeToAbsoluteResource(e.image).href
+            e.image = `${VITE_APP_BASE_API}/${e.image}`
           }
           return e
         })
+
         form.value.block_label_ids = tableData.value.block_lebel.map((e: Response.PromotionBlockLebel) => e.label_id)
         form.value.member_levels = tableData.value.member_level.map((e: Response.PromotionMemberLevel) => e.level_id)
         form.value.payment_gateway = tableData.value.payment_gateway
