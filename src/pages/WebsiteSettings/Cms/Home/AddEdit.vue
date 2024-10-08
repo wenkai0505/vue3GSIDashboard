@@ -101,7 +101,7 @@
                     borderless
                     square
                     class="audit-multiple"
-                    @blur="changeArrangement()"
+                    @update:model-value="changeArrangement()"
                   />
                   <q-btn size="md" square flat @click="rowAdd('pc')">+</q-btn>
                 </div>
@@ -114,7 +114,7 @@
                     borderless
                     square
                     class="audit-multiple"
-                    @blur="changeArrangement()"
+                    @update:model-value="changeArrangement()"
                   />
                   <q-btn size="md" square flat @click="rowAdd('mob')">+</q-btn>
                 </div>
@@ -188,13 +188,12 @@
                       ></q-input>
                     </div>
                   </div>
+                  <!-- 新增自訂入口 -->
+                  <div class="card-entrance add-container">
+                    <h4 class="add-title">{{ $t("cms.click_add_entrance") }}</h4>
+                    <img :src="btnAdd()" alt="add-button" class="add-img" @click="addCmsFormEntrance" />
+                  </div>
                 </VueDraggableNext>
-
-                <!-- 新增自訂入口 -->
-                <div class="card-entrance add-container">
-                  <h4 class="add-title">{{ $t("cms.click_add_entrance") }}</h4>
-                  <img :src="btnAdd()" alt="add-button" class="add-img" @click="addCmsFormEntrance" />
-                </div>
               </div>
             </q-card-section>
             <!-- btns -->
