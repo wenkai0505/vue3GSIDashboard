@@ -1436,19 +1436,17 @@ export type CmsForm = {
   entrance: CmsEntranceItem[]
   page: CmsPageItem[]
 }
-export type CustomerSupportLinks = {
-  url: string
-  enable: boolean
-}
 
 export type PutSettings = {
   require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums
-  customer_support_links: {
-    live_chat: CustomerSupportLinks
-    line: CustomerSupportLinks
-    telegram: CustomerSupportLinks
-  }
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
+  customer_services: {
+    "Unus Live Chat": {
+      appID: string
+      compID: string
+      enable: boolean
+    }
+  }
 }
 export type ProductManage = BaseRequest & {
   game_type: GAME_TYPE.Enums

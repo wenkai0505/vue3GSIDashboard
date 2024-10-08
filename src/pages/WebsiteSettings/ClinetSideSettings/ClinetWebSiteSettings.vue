@@ -36,30 +36,44 @@
           <q-card-section class="q-pa-none q-mt-lg">
             <div>{{ $t("website_settings.customer_support_links") }}</div>
             <div class="q-mt-xs link-container">
-              <div v-for="linkKey in Object.keys(form.customer_support_links)" :key="linkKey" class="link-row">
-                <div class="title">{{ $t(`website_settings.${linkKey}`) }}</div>
-                <div class="row q-gutter-md items-end no-wrap">
-                  <div class="enable">
-                    <q-toggle
-                      v-model="form.customer_support_links[linkKey as  LinksKey].enable"
-                      :color="form.customer_support_links[linkKey as  LinksKey].enable ? 'positive' : 'negative'"
-                      :false-value="false"
-                      :true-value="true"
-                      stack-label
-                      size="lg"
-                      :label="form.customer_support_links[linkKey as  LinksKey].enable ? $t('common.enable') : $t('common.disable')"
-                    />
+              <div v-for="service in Object.keys(form.customer_services)" :key="service" class="link-row">
+                <div class="title">{{ service }}</div>
+                <!-- 不同的客服連結，欄位不同 -->
+                <template v-if="service === CUSTOMER_SERVICES.StringKeys[CUSTOMER_SERVICES.Enums.Unus]">
+                  <div class="column q-gutter-md no-wrap q-pt-xs">
+                    <div class="enable">
+                      <q-toggle
+                        v-model="form.customer_services[service as  ServiceKey].enable"
+                        :color="form.customer_services[service as  ServiceKey].enable ? 'positive' : 'negative'"
+                        :false-value="false"
+                        :true-value="true"
+                        stack-label
+                        size="lg"
+                        :label="form.customer_services[service as  ServiceKey].enable ? $t('common.enable') : $t('common.disable')"
+                      />
+                    </div>
+                    <q-input
+                      v-model="form.customer_services[service as  ServiceKey].appID"
+                      dense
+                      outlined
+                      class="input-url"
+                    >
+                      <template v-slot:before>
+                        <span class="text-subtitle2 text-black q-pl-sm"> appID </span>
+                      </template>
+                    </q-input>
+                    <q-input
+                      v-model="form.customer_services[service as  ServiceKey].compID"
+                      dense
+                      outlined
+                      class="input-url"
+                    >
+                      <template v-slot:before>
+                        <span class="text-subtitle2 text-black q-pl-sm q-mr-lg"> compID </span>
+                      </template>
+                    </q-input>
                   </div>
-                  <q-input
-                    v-model="form.customer_support_links[linkKey as  LinksKey].url"
-                    dense
-                    outlined
-                    class="input-url"
-                    :placeholder="$t('common.please_enter_link')"
-                    lazy-rules
-                    :rules="[(val) => isUrlHttp(val) || $t('error_msg.invalid_link_format')]"
-                  ></q-input>
-                </div>
+                </template>
               </div>
             </div>
           </q-card-section>
@@ -82,10 +96,10 @@
   import { getSettings, putSettings } from "src/api/common"
   import * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
-  import { WITHDRAWAL_PASSWORD, OPEN_LOBBY_MODE } from "src/utils/constants"
+  import { WITHDRAWAL_PASSWORD, OPEN_LOBBY_MODE, CUSTOMER_SERVICES } from "src/utils/constants"
   import { usePermission } from "@/hook/usePermission"
 
-  type LinksKey = keyof Request.PutSettings["customer_support_links"]
+  type ServiceKey = keyof Request.PutSettings["customer_services"]
   const $q = useQuasar()
   const { t } = useI18n()
   const { stringEnumToArray } = useCommon()
@@ -103,21 +117,14 @@
   const splitterModel = ref(100)
   const form = reactive<Request.PutSettings>({
     require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums.Require,
-    customer_support_links: {
-      live_chat: {
-        url: "",
-        enable: false
-      },
-      line: {
-        url: "",
-        enable: false
-      },
-      telegram: {
-        url: "",
+    open_lobby_mode: OPEN_LOBBY_MODE.Enums.NEW_TAB,
+    customer_services: {
+      "Unus Live Chat": {
+        appID: "",
+        compID: "",
         enable: false
       }
-    },
-    open_lobby_mode: OPEN_LOBBY_MODE.Enums.NEW_TAB
+    }
   })
 
   async function setSettings() {
@@ -153,11 +160,11 @@
         form.open_lobby_mode = result.open_lobby_mode
       }
 
-      if ("customer_support_links" in result) {
-        const links = JSON.parse(result.customer_support_links)
-        Object.keys(links).forEach((link) => {
-          const linksKey = link as LinksKey
-          form.customer_support_links[linksKey] = links[linksKey]
+      if ("customer_services" in result) {
+        const services = JSON.parse(result.customer_services)
+        Object.keys(services).forEach((service) => {
+          const serviceKey = service as ServiceKey
+          form.customer_services[serviceKey] = services[serviceKey]
         })
       }
     }
@@ -187,8 +194,11 @@
       }
     }
     .input-url {
-      width: 29.9375rem;
+      width: 35.625rem;
       height: 2.25rem;
+      :deep(.q-field__before) {
+        width: 4.5625rem;
+      }
       :deep(.q-field__control) {
         border-radius: 0.25rem;
         min-height: 2.25rem;
@@ -208,6 +218,8 @@
       }
     }
     .enable {
+      width: 8.5rem;
+      height: 3.0625rem;
       border: 1px solid #c2c2ca;
       border-radius: 6px;
       padding-right: 45px;

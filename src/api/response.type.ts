@@ -70,7 +70,7 @@ export type GetSettings = {
   utc_offset: number
   member_bank_edit: number
   member_bank_register: number
-  customer_support_links: string
+  customer_services: string
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
   withdrawal_password: WITHDRAWAL_PASSWORD.Enums
 }
