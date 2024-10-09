@@ -294,9 +294,9 @@
     }
     $q.loading.show()
     try {
-      if (value === 1 && gameItem.newly) {
+      /* if (value === 1 && gameItem.newly) {
         await setGameNewly({ newly: false, ids })
-      }
+      }*/
       const { search, status } = useSearch(setGameHot)
       await search(payload)
       onSubmit(catchQueryForm)
@@ -323,9 +323,9 @@
     }
     $q.loading.show()
     try {
-      if (value === 1 && gameItem.hot) {
+      /* if (value === 1 && gameItem.hot) {
         await setGameHot({ hot: false, ids })
-      }
+      }*/
       const { search, status } = useSearch(setGameNewly)
       await search(payload)
       onSubmit(catchQueryForm)
