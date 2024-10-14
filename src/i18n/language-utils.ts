@@ -48,5 +48,14 @@ export const availableLanguages = [
     key: "jp",
     i18nKey: "japan",
     backendKey: "jp"
+  },
+  {
+    label: "ไทย",
+    value: "th",
+    path: "../assets/images/common/flag-th.png",
+    imgFile: "flag-th.png",
+    key: "th",
+    i18nKey: "th",
+    backendKey: "th"
   }
 ]
