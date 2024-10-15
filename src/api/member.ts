@@ -50,6 +50,23 @@ export const batchMemberState = (params: { enabled: boolean }) =>
   put<Response.GetMemberList>(`/member/enabled/all`, params, {
     name: "batchMemberState"
   })
+//會員列表匯出
+export const getMemberListExport = async (params: Request.GetBetRecordList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    currency_id: params.currency,
+    member_account: params.memberAccount,
+    start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
+    offset: params.offset,
+    size: params.size
+  }
+  const response = await get<any>("/wager/list/export", payload, {
+    name: "getBetRecordListExport",
+    responseType: "blob"
+  })
+  return response
+}
 
 export const getMemberDetail = (params: Request.GetMemberDetail) =>
   get<Response.GetMemberList & { member_level: number }>(

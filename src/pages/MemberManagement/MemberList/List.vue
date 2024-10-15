@@ -35,6 +35,10 @@
             v-if="permission.edit"
             @click="onBatch(2)"
           />
+          <q-btn outline color="main-color" @click="onExport" class="q-ml-md">
+            {{ $t("btn.export") }}
+            <q-icon class="q-ml-xs" size="xs" name="archive" />
+          </q-btn>
         </div>
 
         <q-table
@@ -139,7 +143,7 @@
 <script lang="ts" setup>
   import { reactive, computed, onMounted, watch, ref } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps, useQuasar } from "quasar"
+  import { QTableProps, useQuasar, Notify } from "quasar"
   import { useRouter, useRoute } from "vue-router"
 
   import { SORT_BY } from "@/utils/constants"
@@ -147,7 +151,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getMemberList, batchMemberState, updateMemberState } from "@/api/member"
+  import { getMemberList, batchMemberState, updateMemberState, getMemberListExport } from "@/api/member"
   import type { GetMemberList } from "@/api/request.type"
   import type { MemberItem } from "@/api/response.type"
   import { useQueryStore } from "@/stores/queryStore"
@@ -386,6 +390,18 @@
     return moneyFormat(format?.balance) || ""
   }
 
+  const onExport = async (params: GetMemberList) => {
+    const response: any = await getMemberListExport(params)
+    if (!response?.status) {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 1000
+      })
+    }
+  }
   watch(
     () => languageStore.currentLanguageOption.backendKey,
     (val) => {
