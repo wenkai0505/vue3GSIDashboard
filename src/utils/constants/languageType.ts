@@ -49,5 +49,6 @@ export const Abbreviation: Record<Enums, string> = {
   [Enums.ID]: "ID",
   [Enums.VI]: "VI",
   [Enums.CN]: "CN",
-  [Enums.TW]: "TW"
+  [Enums.TW]: "TW",
+  [Enums.JP]: "JP"
 }
