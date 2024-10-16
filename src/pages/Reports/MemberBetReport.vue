@@ -88,6 +88,8 @@
     useCurrency: true,
     useDatePicker: true,
     useTimePicker: true,
+    useMemberTag: true,
+    useExcludeMemberTag: true,
     useExport: permission.value.export
   })
 
