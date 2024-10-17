@@ -40,7 +40,7 @@
             v-if="permission.edit"
             @click="onBatch(2)"
           />
-          <q-btn outline color="main-color" @click="onExport" class="q-ml-md" :loading="isLoading">
+          <q-btn outline color="main-color" @click="onExport" class="q-ml-md">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="archive" />
           </q-btn>
@@ -172,7 +172,6 @@
   const $q = useQuasar()
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
-  const isLoading = ref(false)
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     remove: {
       dialogLabelI18nKey: "btn.tip",
@@ -409,7 +408,6 @@
 
     const res = await getMemberListExport(params)
 
-    isLoading.value = true
     if (res?.code === 0) {
       getExport(res.data.export_uuid)
     } else {
@@ -435,7 +433,6 @@
       document.body.appendChild(a)
       a.click()
       document.body.removeChild(a)
-      isLoading.value = false
     } else if (res?.code === ERROR_CODE.Enums.PROCESSING) {
       setTimeout(() => {
         getExport(uuid)
@@ -447,7 +444,6 @@
         position: "top",
         timeout: 300
       })
-      isLoading.value = false
     }
   }
   watch(
