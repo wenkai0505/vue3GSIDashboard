@@ -50,22 +50,26 @@ export const batchMemberState = (params: { enabled: boolean }) =>
   put<Response.GetMemberList>(`/member/enabled/all`, params, {
     name: "batchMemberState"
   })
+
 //會員列表匯出
-export const getMemberListExport = async (params: Request.GetBetRecordList) => {
+export const getMemberListExport = async (params: Request.GetMemberList) => {
   const { genTimeFormat } = useCommon()
   const payload = {
-    currency_id: params.currency,
-    member_account: params.memberAccount,
-    start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
-    end_date: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
-    offset: params.offset,
-    size: params.size
+    account: params.memberAccount,
+    enabled: params.enable,
+    block: params.frozenStatus,
+    ref_account: params.recommender,
+    label: params.memberTag,
+    not_label: params.not_label,
+    level: params.memberLevel,
+    not_level: params.not_level,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false)
   }
-  const response = await get<any>("/wager/list/export", payload, {
-    name: "getBetRecordListExport",
-    responseType: "blob"
+  return get<Response.exportItem>("/member/list/export", payload, {
+    name: "getMemberListExport",
+    needToken: true
   })
-  return response
 }
 
 export const getMemberDetail = (params: Request.GetMemberDetail) =>

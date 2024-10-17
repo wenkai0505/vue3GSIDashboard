@@ -1,6 +1,11 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query
+      v-model:total="totalSize"
+      :configs="queryConfigs"
+      @query-update="onSubmit"
+      @query-catchForm="catchQueryForms"
+    >
       <template #mainContent>
         <div class="row q-mb-md justify-start">
           <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
@@ -146,22 +151,27 @@
   import { QTableProps, useQuasar, Notify } from "quasar"
   import { useRouter, useRoute } from "vue-router"
 
-  import { SORT_BY } from "@/utils/constants"
+  import { ERROR_CODE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { getMemberList, batchMemberState, updateMemberState, getMemberListExport } from "@/api/member"
+  import { getExportExcel } from "@/api/common"
+
   import type { GetMemberList } from "@/api/request.type"
   import type { MemberItem } from "@/api/response.type"
   import { useQueryStore } from "@/stores/queryStore"
   import { useLanguageStore } from "@/stores/languageStore"
   import { usePermission } from "@/hook/usePermission"
+  import { useEnv } from "src/hook/useEnv"
 
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
   const $q = useQuasar()
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
 
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     remove: {
@@ -273,6 +283,10 @@
   async function onSubmit(queryForm: GetMemberList) {
     catchQueryForm = queryForm
     await search(queryForm)
+  }
+
+  const catchQueryForms = (params: GetMemberList) => {
+    catchQueryForm = params
   }
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
@@ -390,16 +404,43 @@
     return moneyFormat(format?.balance) || ""
   }
 
-  const onExport = async (params: GetMemberList) => {
-    const response: any = await getMemberListExport(params)
-    if (!response?.status) {
-      Notify.create({
+  const onExport = async () => {
+    const params: GetMemberList = catchQueryForm
+
+    const res = await getMemberListExport(params)
+    $q.loading.show()
+    if (res?.code === 0) {
+      getExport(res.data.export_uuid)
+    } else {
+      $q.notify({
         type: "negative",
+        message: res.msg,
         position: "top",
-        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-        icon: "warning",
-        timeout: 1000
+        timeout: 300
       })
+    }
+  }
+  const getExport = async (uuid: string) => {
+    const sendData = {
+      uuid: uuid
+    }
+    const res = await getExportExcel(sendData)
+    if (res?.code === 0) {
+      const fileUrl = `${VITE_APP_BASE_API}/${res.data.path}`
+      window.open(fileUrl, "_blank")
+      $q.loading.hide()
+    } else if (res?.code === ERROR_CODE.Enums.PROCESSING) {
+      setTimeout(() => {
+        getExport(uuid)
+      }, 3000)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+      $q.loading.hide()
     }
   }
   watch(

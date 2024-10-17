@@ -48,6 +48,16 @@ export const getDashboard = (params: Request.GetDashboard) =>
     name: "getDashboard"
   })
 
+export const getExportExcel = async (params: { uuid: string }) => {
+  return await get<Response.exportItem>(
+    `/export/process_check/${params.uuid}`,
+    {},
+    {
+      name: "getExportExcel"
+    }
+  )
+}
+
 // 代理端 dashboard 假資料
 // export const getDashboard = (params: Request.GetDashboard) => ({
 //   code: 0,
