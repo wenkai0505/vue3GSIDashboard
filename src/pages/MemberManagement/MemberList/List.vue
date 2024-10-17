@@ -40,7 +40,7 @@
             v-if="permission.edit"
             @click="onBatch(2)"
           />
-          <q-btn outline color="main-color" @click="onExport" class="q-ml-md">
+          <q-btn outline color="main-color" @click="onExport" class="q-ml-md" :loading="isLoading">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="archive" />
           </q-btn>
@@ -172,7 +172,7 @@
   const $q = useQuasar()
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
-
+  const isLoading = ref(false)
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     remove: {
       dialogLabelI18nKey: "btn.tip",
@@ -408,7 +408,8 @@
     const params: GetMemberList = catchQueryForm
 
     const res = await getMemberListExport(params)
-    $q.loading.show()
+
+    isLoading.value = true
     if (res?.code === 0) {
       getExport(res.data.export_uuid)
     } else {
@@ -427,8 +428,14 @@
     const res = await getExportExcel(sendData)
     if (res?.code === 0) {
       const fileUrl = `${VITE_APP_BASE_API}/${res.data.path}`
-      window.open(fileUrl, "_blank")
-      $q.loading.hide()
+      // 生成一個隱藏的 <a> 標籤
+      const a = document.createElement("a")
+      a.href = fileUrl
+      a.style.display = "none"
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      isLoading.value = false
     } else if (res?.code === ERROR_CODE.Enums.PROCESSING) {
       setTimeout(() => {
         getExport(uuid)
@@ -440,7 +447,7 @@
         position: "top",
         timeout: 300
       })
-      $q.loading.hide()
+      isLoading.value = false
     }
   }
   watch(
