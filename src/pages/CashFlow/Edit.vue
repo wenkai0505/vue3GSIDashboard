@@ -530,24 +530,27 @@
       })
       return false
     }
-    if (!form.logo_image_id && !form.logoImgFile) {
-      $q.notify({
-        type: "negative",
-        message: t("error_msg.logo_image_is_required"),
-        position: "top",
-        timeout: 1000
-      })
-      return false
+    if (customizePayment.value) {
+      if (!form.logo_image_id && !form.logoImgFile) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.logo_image_is_required"),
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+      if (!bankInfo.image_id && !bankInfo.qrcodeImgFile) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.qrcode_image_is_required"),
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
     }
-    if (!bankInfo.image_id && !bankInfo.qrcodeImgFile) {
-      $q.notify({
-        type: "negative",
-        message: t("error_msg.qrcode_image_is_required"),
-        position: "top",
-        timeout: 1000
-      })
-      return false
-    }
+
     return true
   }
 
