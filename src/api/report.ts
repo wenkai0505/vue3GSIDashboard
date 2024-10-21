@@ -675,6 +675,8 @@ export const getMemberBetReportList = async (params: Request.GetMemberBetReportL
     currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    label: params.memberTag,
+    not_label: params.not_label,
     offset: params.offset,
     size: params.size
   }
@@ -689,6 +691,8 @@ export const getMemberBetReportExport = async (params: Request.GetMemberBetRepor
   const payload = {
     member_account: params.memberAccount,
     currency_id: params.currency,
+    label: params.memberTag,
+    not_label: params.not_label,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false)
   }

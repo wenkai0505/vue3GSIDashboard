@@ -432,6 +432,8 @@ export type GetMemberBetReportList = BaseRequest & {
   currency_id: number
   memberAccount?: string
   member_account: string
+  memberTag?: number
+  not_label?: number
   start?: string
   start_date: string
   end?: string
