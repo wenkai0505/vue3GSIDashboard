@@ -68,6 +68,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
   import { usePermission } from "@/hook/usePermission"
+  import { useExport } from "@/hook/useExport"
   const { permission } = usePermission()
 
   const { isAdminMode, isGeneralAgentMode } = useEnv()
@@ -170,9 +171,12 @@
     })
   }
   // 匯出
+  const { getExportPath } = useExport()
   const onExport = async (params: GetCashReportList) => {
     const response: any = await getCashReportExport(params)
-    if (!response?.status) {
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
       Notify.create({
         type: "negative",
         position: "top",

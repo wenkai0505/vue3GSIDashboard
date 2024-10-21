@@ -92,6 +92,8 @@
   import { useSearch } from "@/hook/useSearch"
   import { CURRENCY_TYPE, SETTLEMENT_TYPE } from "@/utils/constants"
   import { usePermission } from "@/hook/usePermission"
+  import { useExport } from "@/hook/useExport"
+
   const { permission } = usePermission()
 
   const { t } = useI18n()
@@ -226,15 +228,19 @@
   function handleDetails() {
     console.log("details")
   }
+
+  const { getExportPath } = useExport()
   const onExport = async (params: GetBetRecordList) => {
     const response: any = await getBetRecordListExport(params)
-    if (!response?.status) {
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
       Notify.create({
         type: "negative",
         position: "top",
         message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
         icon: "warning",
-        timeout: 1000
+        timeout: 3000
       })
     }
   }

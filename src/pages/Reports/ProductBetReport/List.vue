@@ -78,6 +78,8 @@
   import { useEnv } from "src/hook/useEnv"
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermission } from "@/hook/usePermission"
+  import { useExport } from "@/hook/useExport"
+
   const { permission } = usePermission()
 
   const { t } = useI18n()
@@ -237,9 +239,12 @@
     })
   }
   // 匯出
+  const { getExportPath } = useExport()
   const onExport = async (params: GetProductBetReportList) => {
     const response: any = await getProductBetReportExport(params)
-    if (!response?.status) {
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
       Notify.create({
         type: "negative",
         position: "top",
@@ -249,7 +254,6 @@
       })
     }
   }
-
   onMounted(async () => {
     await queryStore.getGameTypeList()
   })

@@ -440,8 +440,7 @@ export const getBetRecordListExport = async (params: Request.GetBetRecordList) =
     size: params.size
   }
   const response = await get<any>("/wager/list/export", payload, {
-    name: "getBetRecordListExport",
-    responseType: "blob"
+    name: "getBetRecordListExport"
   })
   return response
 }

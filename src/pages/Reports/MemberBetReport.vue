@@ -74,6 +74,8 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { usePermission } from "@/hook/usePermission"
+  import { useExport } from "@/hook/useExport"
+
   const { permission } = usePermission()
 
   const { t } = useI18n()
@@ -209,10 +211,13 @@
       }
     })
   }
-  // 匯出
+
+  const { getExportPath } = useExport()
   const onExport = async (params: Resquest.GetMemberBetReportList) => {
     const response: any = await getMemberBetReportExport(params)
-    if (!response?.status) {
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
       Notify.create({
         type: "negative",
         position: "top",
