@@ -79,7 +79,7 @@
               </div>
 
               <!-- 開啟方式 -->
-              <div>
+              <div v-if="!isCustomLink">
                 <span>{{ $t("common.redirect_method") }}</span>
                 <q-select
                   v-model="cmsForm.setting.opening_method"
@@ -143,14 +143,14 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, onMounted } from "vue"
+  import { computed, onMounted, watch, ref } from "vue"
   import { useRoute } from "vue-router"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
   import { useImage } from "src/hook/useImage"
   import { useCms } from "src/composables/useCms"
   import { useRule } from "src/hook/useRule"
-  import { CMS_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
+  import { CMS_TYPE, LANGUAGE_TYPE, CMS_ENTRANCE_TYPE } from "src/utils/constants"
   import SubPageOnlyTitle from "layouts/SubPage/OnlyTitle.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import EntranceLink from "src/pages/WebsiteSettings/Cms/component/EntranceLink.vue"
@@ -173,6 +173,7 @@
   } = useCms()
   const cmsId = computed(() => Number(route.params.id) || 0)
   const backRouteName = "CmsH5FooterMenuList"
+  const isCustomLink = ref(false)
   const isEditMode = computed(() => {
     const routeName = route.name as string
     return routeName.toLowerCase().includes("edit")
@@ -211,6 +212,12 @@
       addCmsFormEntrance()
     }
   })
+  watch(
+    () => cmsForm.value.entrance[0],
+    (newVal) => {
+      isCustomLink.value = newVal.type === CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK
+    }
+  )
 </script>
 
 <style lang="scss" scoped>
