@@ -124,7 +124,6 @@
   import { type IQueryConfig, type IQueryParams } from "@/components/query/types/common"
   export { IQueryConfig }
 </script>
-
 <script lang="ts" setup>
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import dynamicComponent from "@/components/query/dynamicComponent.vue"
@@ -142,7 +141,18 @@
   import { storeToRefs } from "pinia"
   import { useQuasar } from "quasar"
   import { equals } from "ramda"
-  import { PropType, defineProps, nextTick, onMounted, onUnmounted, reactive, ref, watchEffect, computed } from "vue"
+  import {
+    PropType,
+    defineProps,
+    nextTick,
+    onMounted,
+    onUnmounted,
+    reactive,
+    ref,
+    watchEffect,
+    computed,
+    watch
+  } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
   import GameCode from "@/components/query/selects/gameCode.vue"
@@ -182,7 +192,7 @@
     }
   })
 
-  const emit = defineEmits(["queryUpdate", "queryExport"])
+  const emit = defineEmits(["queryUpdate", "queryExport", "queryCatchForm"])
 
   const queryForm = reactive<Partial<IQueryParams>>({})
 
@@ -224,6 +234,13 @@
     pagination.total = props.total
   })
 
+  watch(
+    () => queryForm,
+    () => {
+      onQueryForm()
+    },
+    { deep: true }
+  )
   let cacheQuery = {}
 
   function onSubmit() {
@@ -325,12 +342,14 @@
       dateTimeSelector.fromHms = undefined
       dateTimeSelector.to = undefined
       dateTimeSelector.toHms = undefined
+      onQueryForm()
       return
     }
     dateTimeSelector.from = newValue.from
     dateTimeSelector.fromHms = newValue.fromHms
     dateTimeSelector.to = newValue.to
     dateTimeSelector.toHms = newValue.toHms
+    onQueryForm()
   }
 
   function getComponentName(cname: string) {
@@ -679,6 +698,38 @@
     })
     return list.slice(0, 2)
   })
+
+  function onQueryForm() {
+    // 過濾掉 undefined、空字串、null，或是空陣列 的參數
+    const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
+      (filteredQuery, [key, value]) => {
+        // 如果 value 不是 undefined、空字符串、null、空数组或数组长度为 0，则保留该参数
+        if (value !== undefined && value !== "" && value !== null && !(Array.isArray(value) && value.length === 0)) {
+          filteredQuery[key] = value
+        }
+        return filteredQuery
+      },
+      {}
+    )
+    if (dateTimeSelector.from) {
+      let fromHms = "00:00:00"
+      if (props.configs.useTimePicker && dateTimeSelector.fromHms) {
+        fromHms = dateTimeSelector.fromHms
+      }
+      // 插入 start 参数
+      filterQueryForm["start"] = new Date(`${dateTimeSelector.from} ${fromHms}.000`).valueOf()
+    }
+    if (dateTimeSelector.to) {
+      let toHms = "23:59:59"
+      if (props.configs.useTimePicker && dateTimeSelector.toHms) {
+        toHms = dateTimeSelector.toHms
+      }
+      // 插入 end 参数
+      filterQueryForm["end"] = new Date(`${dateTimeSelector.to} ${toHms}.999`).valueOf()
+    }
+
+    emit("queryCatchForm", filterQueryForm)
+  }
 
   onUnmounted(() => {
     eventbus.off("toggleVisibles")
