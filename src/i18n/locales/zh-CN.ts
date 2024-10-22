@@ -417,7 +417,10 @@ export default {
     "menu": "Menu",
     "h5BottomMenu": "H5底部菜单",
     "webIntroduction": "网站说明页",
-    "footerSetting": "Footer设置"
+    "footerSetting": "Footer设置",
+    "floatingIcon": "悬浮icon",
+    "contactUs": "联络我们",
+    "indexPageImage": "首页形象图"
   },
   "btn": {
     "query": "筛选",
@@ -1049,6 +1052,7 @@ export default {
     "internal_page": "内部页面",
     "customer_service_link": "客服链接",
     "member_portal_title": "会员端标题",
+    "display_title": "显示标题",
     "sorting_method": "排列方式",
     "entrance_sorting": "入口排列",
     "custom_entrance": "自定义入口",
@@ -1192,7 +1196,9 @@ export default {
     "please_enter_column": "请输入每列显示数量,数量不可为0",
     "please_select_distribution_amount": "请选择派发金额",
     "please_select_currency": "请选择币别",
-    "please_select_payment_method": "请选择入款方式"
+    "please_select_payment_method": "请选择入款方式",
+    "please_enter_event_name": "请输入活动名称",
+    "please_enter_content": "请输入内容"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1564,7 +1570,8 @@ export default {
     "ip_whitelist_settings": "IP白名单设定",
     "note_settings": "备注设置",
     "template_settings": "版型设定",
-    "website_management": "网站设定"
+    "website_management": "网站设定",
+    "cms": "CMS设定"
   },
   "chart_header": {
     "total_betting": "总投注",

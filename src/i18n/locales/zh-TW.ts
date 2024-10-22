@@ -417,7 +417,10 @@ export default {
     "menu": "Menu",
     "h5BottomMenu": "H5置底選單",
     "webIntroduction": "網站說明頁",
-    "footerSetting": "Footer設置"
+    "footerSetting": "Footer設置",
+    "floatingIcon": "懸浮icon",
+    "contactUs": "聯絡我們",
+    "indexPageImage": "首頁形象圖"
   },
   "btn": {
     "query": "篩選",
@@ -1049,6 +1052,7 @@ export default {
     "internal_page": "內部頁面",
     "customer_service_link": "客服連結",
     "member_portal_title": "會員端標題",
+    "display_title": "顯示標題",
     "sorting_method": "排列方式",
     "entrance_sorting": "入口排列",
     "custom_entrance": "自訂入口",
@@ -1192,7 +1196,9 @@ export default {
     "please_enter_column": "請輸入每列顯示數量,數量不可為0",
     "please_select_distribution_amount": "請選擇派發金額",
     "please_select_currency": "請選擇幣別",
-    "please_select_payment_method": "請選擇入款方式"
+    "please_select_payment_method": "請選擇入款方式",
+    "please_enter_event_name": "請輸入活动名称",
+    "please_enter_content": "請輸入內容"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1564,7 +1570,8 @@ export default {
     "ip_whitelist_settings": "IP白名單設定",
     "note_settings": "備註設置",
     "template_settings": "版型設定",
-    "website_management": "網站設定"
+    "website_management": "網站設定",
+    "cms": "CMS設定"
   },
   "chart_header": {
     "total_betting": "總投注",

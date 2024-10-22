@@ -417,7 +417,10 @@ export default {
     "menu": "Menu",
     "h5BottomMenu": "H5 bottom menu",
     "webIntroduction": "Website information",
-    "footerSetting": "Footer settings"
+    "footerSetting": "Footer settings",
+    "floatingIcon": "Floating icon",
+    "contactUs": "Contact us",
+    "indexPageImage": "Home page Image"
   },
   "btn": {
     "query": "params",
@@ -1049,6 +1052,7 @@ export default {
     "internal_page": "Internal Page",
     "customer_service_link": "Customer Service Link",
     "member_portal_title": "Member Portal Title",
+    "display_title": "Display title",
     "sorting_method": "Sorting Method",
     "entrance_sorting": "Entrance Sorting",
     "custom_entrance": "Custom Entrance",
@@ -1192,7 +1196,9 @@ export default {
     "please_enter_column": "Please enter the quantity displayed in each column, the quantity cannot be 0",
     "please_select_distribution_amount": "Please select the distribution amount",
     "please_select_currency": "Please select currency",
-    "please_select_payment_method": "Please select a payment method"
+    "please_select_payment_method": "Please select a payment method",
+    "please_enter_event_name": "Please enter event name",
+    "please_enter_content": "Please Enter Content"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
@@ -1564,7 +1570,8 @@ export default {
     "ip_whitelist_settings": "IP Whitelist Settings",
     "note_settings": "Note Settings",
     "template_settings": "Template Settings",
-    "website_management": "Website Settings"
+    "website_management": "Website Settings",
+    "cms": "CMS Settings"
   },
   "chart_header": {
     "total_betting": "Total Bet",

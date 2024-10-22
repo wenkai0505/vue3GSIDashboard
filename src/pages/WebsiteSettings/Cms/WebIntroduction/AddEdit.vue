@@ -60,7 +60,7 @@
                     class="q-px-none"
                   >
                     <div class="q-mb-md">
-                      <div class="q-pb-sm">{{ $t("cms.member_portal_title") }}</div>
+                      <div class="q-pb-sm">{{ $t("cms.display_title") }}</div>
                       <q-input
                         v-model.trim="getPage(lang).title"
                         dense

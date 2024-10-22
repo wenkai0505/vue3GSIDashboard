@@ -417,7 +417,10 @@ export default {
     "menu": "Menu",
     "h5BottomMenu": "H5ボトムメニュー",
     "webIntroduction": "サイト説明ページ",
-    "footerSetting": "フッター設定"
+    "footerSetting": "フッター設定",
+    "floatingIcon": "フローティングアイコン",
+    "contactUs": "お問い合わせ",
+    "indexPageImage": "ホームページの画像"
   },
   "btn": {
     "query": "フィルター",
@@ -1049,6 +1052,7 @@ export default {
     "internal_page": "内部ページ",
     "customer_service_link": "カスタマーサービスリンク",
     "member_portal_title": "会員端タイトル",
+    "display_title": "タイトルを表示",
     "sorting_method": "並べ替え方法",
     "entrance_sorting": "エントランス並べ替え",
     "custom_entrance": "カスタムエントランス",
@@ -1192,7 +1196,9 @@ export default {
     "please_enter_column": "各列に表示されている数量を入力してください。数量を 0 にすることはできません",
     "please_select_distribution_amount": "分配金額を選択してください",
     "please_select_currency": "通貨を選択してください",
-    "please_select_payment_method": "お支払い方法を選択してください"
+    "please_select_payment_method": "お支払い方法を選択してください",
+    "please_enter_event_name": "イベント名を入力してください",
+    "please_enter_content": "内容を入力"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1564,7 +1570,8 @@ export default {
     "ip_whitelist_settings": "IPホワイトリスト設定",
     "note_settings": "メモ設定",
     "template_settings": "レイアウト設定",
-    "website_management": "ウェブサイト設定"
+    "website_management": "ウェブサイト設定",
+    "cms": "CMS設定"
   },
   "chart_header": {
     "total_betting": "総投注額",

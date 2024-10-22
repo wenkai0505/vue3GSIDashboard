@@ -20,7 +20,7 @@
             </q-card-section>
             <!-- 會員端標題 -->
             <q-card-section>
-              <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.member_portal_title") }}</h3>
+              <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.display_title") }}</h3>
               <div class="row items-center q-gutter-md">
                 <div v-for="item in Object.keys(cmsForm.setting.lang)" :key="item">
                   <span>{{ item }}</span>
