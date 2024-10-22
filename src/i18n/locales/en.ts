@@ -302,7 +302,9 @@ export default {
     "supplier_sorting": "Supplier sorting",
     "default": "Default",
     "custom": "Custom",
-    "sure_to_delete_information": "Are you sure you want to delete this information?"
+    "sure_to_delete_information": "Are you sure you want to delete this information?",
+    "generally": "Generally",
+    "wallet_bonus": "Bonus"
   },
   "pagination": {
     "page": "Page",
@@ -383,6 +385,7 @@ export default {
     "commision_report": "Rebate record",
     "betting_report": "Betting record",
     "private_message": "Member site message",
+    "mail_box": "Mail box",
     "operation_report": "Operation log",
     "private_remark": "Internal remarks",
     "member_withdrawal_settings": "Member Withdrawal Settings",
@@ -417,7 +420,10 @@ export default {
     "menu": "Menu",
     "h5BottomMenu": "H5 bottom menu",
     "webIntroduction": "Website information",
-    "footerSetting": "Footer settings"
+    "footerSetting": "Footer settings",
+    "floatingIcon": "Floating icon",
+    "contactUs": "Contact us",
+    "indexPageImage": "Home page Image"
   },
   "btn": {
     "query": "params",
@@ -629,7 +635,8 @@ export default {
     "single_member": "Single Member",
     "username": "Account",
     "post_change_level": "Membership Level After Change",
-    "exclude_member_level": "Exclude membership tiers"
+    "exclude_member_level": "Exclude membership tiers",
+    "wallet_type": "Wallet Type"
   },
   "table_header": {
     "before_after_login": "Before/after login",
@@ -966,7 +973,8 @@ export default {
     "membership_level": "Membership level",
     "member_level_id": "Member Level ID",
     "hot": "Hot",
-    "new": "New"
+    "new": "New",
+    "wallet_type": "Wallet Type"
   },
   "message": {
     "success": "Success",
@@ -1049,6 +1057,7 @@ export default {
     "internal_page": "Internal Page",
     "customer_service_link": "Customer Service Link",
     "member_portal_title": "Member Portal Title",
+    "display_title": "Display title",
     "sorting_method": "Sorting Method",
     "entrance_sorting": "Entrance Sorting",
     "custom_entrance": "Custom Entrance",

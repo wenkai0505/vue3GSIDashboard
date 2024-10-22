@@ -261,6 +261,9 @@ export type IQueryConfig = {
   /*啟用異動後層級*/
   useMemberLevelAfterChange?: boolean
 
+  /*錢包類型*/
+  useWalletType?: boolean
+
   [key: string]: boolean | string | undefined // 添加索引签名
 }
 
@@ -341,6 +344,7 @@ export type IQueryParams = {
   giftType?: CONSTANTS.GIFT_TYPE.Enums
   receiveStatus?: CONSTANTS.RECEIVE_STATUS.Enums
   account?: string
+  walletType?: number
   [key: string]:
     | string
     | number

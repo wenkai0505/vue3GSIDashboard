@@ -181,6 +181,7 @@ export type MemberQuotaList = {
   quotaModifyReason?: number
   currency?: string
   orderNumber?: string
+  wallet_type?: number
   start?: string
   end?: string
   offset: number
@@ -385,6 +386,7 @@ export type GetMemberBetReportDetail = BaseRequest & {
   code?: number
   settled_start: string
   settled_end: string
+  wallet_type: number
 }
 
 export type GetBetReportDetail = BaseRequest & {
@@ -982,6 +984,7 @@ export type GetMemberTransactionReport = BaseRequest & {
   paymentType: number
   tradingActionType: number
   transactionNumber: number
+  wallet_type: number
   start: string
   end: string
   offset: number

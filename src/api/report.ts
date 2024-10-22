@@ -340,6 +340,7 @@ export const getMemberBetReportDetail = async (params: Request.GetMemberBetRepor
     settled_end: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
     code: params.betNumber,
     game_type: params.game_type,
+    wallet_type: params.wallet_type,
     offset: params.offset,
     size: params.size
   }

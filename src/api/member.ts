@@ -333,6 +333,7 @@ export const getMemberQuotaList = (params: Request.MemberQuotaList) => {
     reason_id: params.quotaModifyReason,
     currency_id: params.currency,
     trans_code: params.orderNumber,
+    wallet_type: params.wallet_type,
     start: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     offset: params.offset,
@@ -401,6 +402,7 @@ export type quotaDeposit = {
   audit_rate: number | string
   promotion_id: number
   remark: string
+  wallet_type: number
 }
 export const MemberQuotaDeposit = (params: quotaDeposit) =>
   post<Response.EditQuota>("/member_adjustment/deposit", params, {
@@ -639,6 +641,7 @@ export const getMemberTransactionReport = async (params: Request.GetMemberTransa
     offset: number
     size: number
     date_type: number
+    wallet_type: number
     start_date?: string
     end_date?: string
   }
@@ -648,6 +651,7 @@ export const getMemberTransactionReport = async (params: Request.GetMemberTransa
     payment_type: params.paymentType,
     action_type: params.tradingActionType,
     code: params.transactionNumber,
+    wallet_type: params.wallet_type,
     offset: params.offset,
     size: params.size,
     date_type: typeof params.dateType === "string" ? 0 : params.dateType,

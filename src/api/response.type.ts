@@ -1515,6 +1515,7 @@ export type EditQuota = {
   account: string
   type: string
   member_account_list: Object[]
+  wallet_type: number
 }
 
 export type memberTransactionReportItem = {
