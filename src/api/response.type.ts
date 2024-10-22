@@ -2010,3 +2010,8 @@ export type WithdrawSettingItem = {
   currency_brand: string
   chain: string
 }
+
+export type exportItem = {
+  export_uuid: string
+  path: string
+}

@@ -51,6 +51,27 @@ export const batchMemberState = (params: { enabled: boolean }) =>
     name: "batchMemberState"
   })
 
+//會員列表匯出
+export const getMemberListExport = async (params: Request.GetMemberList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    account: params.memberAccount,
+    enabled: params.enable,
+    block: params.frozenStatus,
+    ref_account: params.recommender,
+    label: params.memberTag,
+    not_label: params.not_label,
+    level: params.memberLevel,
+    not_level: params.not_level,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false)
+  }
+  return get<Response.exportItem>("/member/list/export", payload, {
+    name: "getMemberListExport",
+    needToken: true
+  })
+}
+
 export const getMemberDetail = (params: Request.GetMemberDetail) =>
   get<Response.GetMemberList & { member_level: number }>(
     "/member/" + params.id + "/info",
