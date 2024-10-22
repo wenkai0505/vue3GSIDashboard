@@ -91,7 +91,7 @@
               <q-input v-model="dialogData.edit.send_time" outlined>
                 <template v-slot:prepend>
                   <q-icon name="event" class="cursor-pointer">
-                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                    <!-- <q-popup-proxy cover transition-show="scale" transition-hide="scale">
                       <q-date v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm">
                         <div class="row items-center justify-end">
                           <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
@@ -101,9 +101,20 @@
                         <div class="row items-center justify-end">
                           <q-btn v-close-popup label="Close" color="primary" flat style="height: 56px"></q-btn></div
                       ></q-time>
-                    </q-popup-proxy>
+                    </q-popup-proxy> -->
                   </q-icon>
                 </template>
+                <q-menu fit anchor="bottom middle" self="top middle">
+                  <q-date v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm">
+                    <div class="row items-center justify-end">
+                      <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
+                    </div>
+                  </q-date>
+                  <q-time v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm" format24h>
+                    <div class="row items-center justify-end">
+                      <q-btn v-close-popup label="Close" color="primary" flat style="height: 56px"></q-btn></div
+                  ></q-time>
+                </q-menu>
               </q-input>
             </div>
           </div>
@@ -164,7 +175,7 @@
               <q-input v-model="dialogData.add.send_time" outlined>
                 <template v-slot:prepend>
                   <q-icon name="event" class="cursor-pointer">
-                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                    <!-- <q-popup-proxy cover transition-show="scale" transition-hide="scale">
                       <q-date v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm">
                         <div class="row items-center justify-end">
                           <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
@@ -174,9 +185,20 @@
                         <div class="row items-center justify-end">
                           <q-btn v-close-popup label="Close" color="primary" flat style="height: 56px"></q-btn></div
                       ></q-time>
-                    </q-popup-proxy>
+                    </q-popup-proxy> -->
                   </q-icon>
                 </template>
+                <q-menu fit anchor="bottom middle" self="top middle">
+                  <q-date v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm">
+                    <div class="row items-center justify-end">
+                      <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
+                    </div>
+                  </q-date>
+                  <q-time v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm" format24h>
+                    <div class="row items-center justify-end">
+                      <q-btn v-close-popup label="Close" color="primary" flat style="height: 56px"></q-btn></div
+                  ></q-time>
+                </q-menu>
               </q-input>
             </div>
           </div>
@@ -675,6 +697,27 @@
     }
     .dialogMainWrapper {
       max-height: 80vh;
+    }
+  }
+</style>
+
+<style lang="scss">
+  @import "../../../../css/_variable.sass";
+  .q-menu {
+    @include phone-width {
+      top: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      max-width: 100vw !important;
+      height: 100vh !important;
+      max-height: 100vh !important;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      background: transparent;
     }
   }
 </style>
