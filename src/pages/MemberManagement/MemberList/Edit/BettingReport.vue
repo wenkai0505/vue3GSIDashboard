@@ -28,6 +28,13 @@
               <q-td key="currency" :props="props">
                 {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
               </q-td>
+              <q-td key="wallet_type" :props="props">
+                {{
+                  props.row.wallet_type
+                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
+                    : "-"
+                }}
+              </q-td>
               <q-td key="product_title" :props="props">
                 {{ props.row.product_title }}
               </q-td>
@@ -90,7 +97,7 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { CURRENCY_TYPE, SETTLEMENT_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, SETTLEMENT_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useRoute, useRouter } from "vue-router"
   import { useQueryStore } from "@/stores/queryStore"
   const { t } = useI18n()
@@ -103,6 +110,7 @@
     useGameType: true,
     useGameCode: true,
     useBetNumber: true,
+    useWalletType: true,
     useDatePicker: true,
     useVisibleBtn: false,
     useDateType: true
@@ -154,6 +162,13 @@
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "wallet_type",
+      label: t("table_header.wallet_type"),
+      field: "wallet_type",
       sortable: false,
       align: "center"
     },

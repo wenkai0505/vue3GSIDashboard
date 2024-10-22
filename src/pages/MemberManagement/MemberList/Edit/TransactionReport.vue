@@ -35,6 +35,13 @@
                     : "-"
                 }}
               </q-td>
+              <q-td key="wallet_type" :props="props">
+                {{
+                  props.row.wallet_type
+                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
+                    : "-"
+                }}
+              </q-td>
               <q-td key="deposit_amount" :props="props">
                 {{ props.row.deposit_amount }}
               </q-td>
@@ -84,7 +91,7 @@
   import { computed, onMounted, reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
-  import { CURRENCY_TYPE, FUND_METHOD_TYPE, ACTION_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, FUND_METHOD_TYPE, ACTION_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
 
   const { t } = useI18n()
   const store = useQueryStore()
@@ -98,6 +105,7 @@
     useCurrency: true,
     useTradingActionType: true,
     usePaymentType: true,
+    useWalletType: true,
     useDatePicker: true,
     useDateType: true,
     useTransactionNumber: true,
@@ -155,6 +163,13 @@
       name: "payment_type",
       label: t("table_header.fund_method"),
       field: "payment_type",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "wallet_type",
+      label: t("table_header.wallet_type"),
+      field: "wallet_type",
       sortable: false,
       align: "center"
     },
