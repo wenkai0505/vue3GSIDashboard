@@ -84,7 +84,7 @@
         },
         {
           routerName: "EditPrivateMessage",
-          i18nKey: "menu.private_message"
+          i18nKey: "menu.mail_box"
         },
         {
           routerName: "EditOperationReport",

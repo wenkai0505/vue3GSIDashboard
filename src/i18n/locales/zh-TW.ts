@@ -383,6 +383,7 @@ export default {
     "commision_report": "返水紀錄",
     "betting_report": "投注紀錄",
     "private_message": "會員站內信",
+    "mail_box": "郵箱",
     "operation_report": "操作日誌",
     "private_remark": "內部備註",
     "member_withdrawal_settings": "取款設定",
@@ -417,7 +418,10 @@ export default {
     "menu": "Menu",
     "h5BottomMenu": "H5置底選單",
     "webIntroduction": "網站說明頁",
-    "footerSetting": "Footer設置"
+    "footerSetting": "Footer設置",
+    "floatingIcon": "懸浮icon",
+    "contactUs": "聯絡我們",
+    "indexPageImage": "首頁形象圖"
   },
   "btn": {
     "query": "篩選",
@@ -1049,6 +1053,7 @@ export default {
     "internal_page": "內部頁面",
     "customer_service_link": "客服連結",
     "member_portal_title": "會員端標題",
+    "display_title": "顯示標題",
     "sorting_method": "排列方式",
     "entrance_sorting": "入口排列",
     "custom_entrance": "自訂入口",

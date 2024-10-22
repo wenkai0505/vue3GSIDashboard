@@ -383,6 +383,7 @@ export default {
     "commision_report": "บันทึกส่วนลด",
     "betting_report": "บันทึกการเดิมพัน",
     "private_message": "ข้อความของเว็บไซต์สมาชิก",
+    "mail_box": "กล่องจดหมาย",
     "operation_report": "บันทึกการดำเนินงาน",
     "private_remark": "หมายเหตุภายใน",
     "member_withdrawal_settings": "การตั้งค่าการถอนสมาชิก",
@@ -417,7 +418,10 @@ export default {
     "menu": "เมนู",
     "h5BottomMenu": "เมนูล่าง H5",
     "webIntroduction": "ข้อมูลเว็บไซต์",
-    "footerSetting": "การตั้งค่าส่วนท้าย"
+    "footerSetting": "การตั้งค่าส่วนท้าย",
+    "floatingIcon": "ไอคอนลอย",
+    "contactUs": "ติดต่อเรา",
+    "indexPageImage": "รูปภาพหน้าแรก"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1048,6 +1052,7 @@ export default {
     "homepage_section": "ส่วนหน้าแรก",
     "internal_page": "หน้าภายใน",
     "member_portal_title": "ชื่อพอร์ทัลสมาชิก",
+    "display_title": "แสดงชื่อเรื่อง",
     "sorting_method": "วิธีการเรียงลำดับ",
     "entrance_sorting": "การเรียงลำดับทางเข้า",
     "custom_entrance": "ทางเข้าที่กำหนดเอง",

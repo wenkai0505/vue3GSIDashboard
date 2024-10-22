@@ -383,6 +383,7 @@ export default {
     "commision_report": "Rebate record",
     "betting_report": "Betting record",
     "private_message": "Member site message",
+    "mail_box": "Mail box",
     "operation_report": "Operation log",
     "private_remark": "Internal remarks",
     "member_withdrawal_settings": "Member Withdrawal Settings",
@@ -417,7 +418,10 @@ export default {
     "menu": "Menu",
     "h5BottomMenu": "H5 bottom menu",
     "webIntroduction": "Website information",
-    "footerSetting": "Footer settings"
+    "footerSetting": "Footer settings",
+    "floatingIcon": "Floating icon",
+    "contactUs": "Contact us",
+    "indexPageImage": "Home page Image"
   },
   "btn": {
     "query": "params",
@@ -1049,6 +1053,7 @@ export default {
     "internal_page": "Internal Page",
     "customer_service_link": "Customer Service Link",
     "member_portal_title": "Member Portal Title",
+    "display_title": "Display title",
     "sorting_method": "Sorting Method",
     "entrance_sorting": "Entrance Sorting",
     "custom_entrance": "Custom Entrance",
