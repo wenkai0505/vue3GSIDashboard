@@ -10,7 +10,7 @@ export enum Enums {
 }
 
 export const I18nKeys: Record<Enums, string> = {
-  [Enums.NO_RESTRICTIONS]: "cms.no_restrictions",
+  [Enums.NO_RESTRICTIONS]: "common.all",
   [Enums.DESKTOP]: "common.desktop",
   [Enums.MOBILE]: "common.mobile"
 }
