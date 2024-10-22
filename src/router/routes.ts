@@ -1087,6 +1087,33 @@ export const routes: RouteRecordRaw[] = [
                 name: "CmsFooterSetting",
                 component: () => import("pages/WebsiteSettings/Cms/FooterSetting.vue"),
                 meta: {}
+              },
+              {
+                path: "IndexPageImage",
+                name: "CmsIndexPageImage",
+                component: () => import("pages/WebsiteSettings/Cms/IndexPageImage/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/IndexPageImage/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/IndexPageImage/List.vue"),
+                    name: "CmsIndexPageImageList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/IndexPageImage/AddEdit.vue"),
+                    name: "CmsIndexPageImageAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/IndexPageImage/AddEdit.vue"),
+                    name: "CmsIndexPageImageEdit",
+                    meta: {}
+                  }
+                ]
               }
             ]
           },

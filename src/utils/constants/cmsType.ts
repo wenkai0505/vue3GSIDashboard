@@ -15,7 +15,16 @@ export enum Enums {
   WEBSITE_INFORMATION = 5,
 
   /** Footer設置 */
-  FOOTER_SETTINGS = 6
+  FOOTER_SETTINGS = 6,
+
+  /** 懸浮icon */
+  /*FLOATING_ICON = 7,*/
+
+  /** 聯絡我們 */
+  /*CONTACT_US = 8,*/
+
+  /** 首頁形象圖設置 */
+  INDEXPAGEIMAGE = 9
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -24,7 +33,10 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.MENU]: "menu.menu",
   [Enums.H5_BOTTOM_MENU]: "menu.h5BottomMenu",
   [Enums.WEBSITE_INFORMATION]: "menu.webIntroduction",
-  [Enums.FOOTER_SETTINGS]: "menu.footerSetting"
+  [Enums.FOOTER_SETTINGS]: "menu.footerSetting",
+  /*[Enums.FLOATING_ICON]: "menu.floatingIcon",
+  [Enums.CONTACT_US]: "menu.contactUs",*/
+  [Enums.INDEXPAGEIMAGE]: "menu.indexPageImage"
 }
 
 export const RouterName: Record<Enums, string> = {
@@ -33,5 +45,8 @@ export const RouterName: Record<Enums, string> = {
   [Enums.MENU]: "CmsMenu",
   [Enums.H5_BOTTOM_MENU]: "CmsH5FooterMenu",
   [Enums.WEBSITE_INFORMATION]: "CmsWebIntroduction",
-  [Enums.FOOTER_SETTINGS]: "CmsFooterSetting"
+  [Enums.FOOTER_SETTINGS]: "CmsFooterSetting",
+  /* [Enums.FLOATING_ICON]: "CmsFloatingIcon",
+  [Enums.CONTACT_US]: "CmsContactUs",*/
+  [Enums.INDEXPAGEIMAGE]: "CmsIndexPageImage"
 }

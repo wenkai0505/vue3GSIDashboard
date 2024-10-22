@@ -2062,6 +2062,7 @@ export type CmsSettingItem = {
   icon_base64: string
   selected_icon_path: string
   selected_icon_base64: string
+  img_lang: CmsLangTitle
   payload: {
     arrangement: CMS_ARRANGEMENT.Enums
     entrance_sort: CMS_ENTRANCE_SORT.Enums

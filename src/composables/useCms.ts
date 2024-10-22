@@ -202,7 +202,8 @@ export function useCms() {
       opening_method: CMS_OPENING_METHOD.Enums.NEW_TAB,
       row_show_pc: 0,
       row_show_mob: 0,
-      logo_sort: []
+      logo_sort: [],
+      img_lang: clone(titleLangObj.value)
     },
     entrance: [],
     page: langList.value.map((e) => {
@@ -230,7 +231,8 @@ export function useCms() {
         opening_method: CMS_OPENING_METHOD.Enums.NEW_TAB,
         row_show_pc: 0,
         row_show_mob: 0,
-        logo_sort: []
+        logo_sort: [],
+        img_lang: clone(titleLangObj.value)
       },
       entrance: [],
       page: langList.value.map((e) => {
@@ -342,6 +344,18 @@ export function useCms() {
         img: formatImg({ base64: e.img_base64, path: e.img_path, updatedTime: e.updated_time })
       }
     })
+
+    //首頁形象圖
+    cmsForm.value.setting.img_lang = item.setting.img_lang
+    Object.keys(cmsForm.value.setting.img_lang).forEach((key) => {
+      const imgLangKey = key as keyof typeof cmsForm.value.setting.img_lang
+
+      cmsForm.value.setting.img_lang[imgLangKey] = formatImg({
+        path: cmsForm.value.setting.img_lang[imgLangKey] as string,
+        updatedTime: Date.now()
+      })
+    })
+
     cmsForm.value.page = item.page
   }
 
