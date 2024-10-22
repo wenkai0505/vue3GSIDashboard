@@ -616,6 +616,7 @@
 </script>
 
 <style lang="scss" scoped>
+  @import "../../../../css/_variable.sass";
   .button-area {
     span {
       padding-top: 0.2rem;
@@ -664,8 +665,13 @@
       max-height: 100% !important;
     }
     .q-card {
-      width: 100%;
-      max-width: 26.75rem;
+      width: 50vw;
+      max-width: 53.5rem;
+
+      @include pad-width {
+        width: 80vw;
+        max-width: 26.75rem;
+      }
     }
     .dialogMainWrapper {
       max-height: 80vh;
