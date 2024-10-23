@@ -62,7 +62,7 @@
 
     <!-- 活動資訊 -->
     <q-card-section class="q-pt-s">
-      <div class="row q-col-gutter-md q-mt-md">
+      <div class="row q-col-gutter-md">
         <!-- 活動日期 -->
         <!--<div class="col-4">
           <div class="q-pb-xs">{{ $t("edit_form.event_date") }}</div>
@@ -77,7 +77,7 @@
         </div>-->
 
         <!-- 結算週期 -->
-        <div class="col-4">
+        <div class="col-12">
           <div class="q-pb-xs">{{ $t("table_header.settle_cycle") }}</div>
           <div class="q-pt-sm">
             <div class="row items-center col-12">
@@ -112,6 +112,22 @@
             </div>-->
           </div>
         </div>
+        <div class="col-4">
+          <div class="q-pb-xs">{{ $t("table_header.wallet_type") }}</div>
+          <div class="row q-mt-md">
+            <q-select
+              v-model="form.wallet_type"
+              :options="bounsDropdownList"
+              class="edit-input"
+              borderless
+              dense
+              emit-value
+              map-options
+              standout="bg-white text-black"
+              rounded
+            />
+          </div>
+        </div>
       </div>
     </q-card-section>
   </div>
@@ -127,7 +143,7 @@
   import { useCommon } from "@/hook/useCommon"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
-  import { LANGUAGE_TYPE, CURRENCY_TYPE } from "@/utils/constants"
+  import { LANGUAGE_TYPE, CURRENCY_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useSiteStore } from "@/stores/siteStore"
   const props = defineProps({
     readOnly: {
@@ -145,7 +161,7 @@
   const slots = useSlots()
   const { t } = useI18n()
   const $q = useQuasar()
-  const { genWeeksStartSun } = useCommon()
+  const { genWeeksStartSun, numberEnumToArray } = useCommon()
 
   const languageStore = useLanguageStore()
   const store = useAgentCommissionStore()
@@ -159,6 +175,16 @@
       return {
         label,
         value: e.value
+      }
+    })
+  })
+
+  const bounsDropdownList = computed(() => {
+    return numberEnumToArray(BONUS_WALLET_TYPE.Enums).map((item) => {
+      const label = t(BONUS_WALLET_TYPE.I18nKeys[item as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) || "common.unknow"
+      return {
+        label,
+        value: item as number
       }
     })
   })

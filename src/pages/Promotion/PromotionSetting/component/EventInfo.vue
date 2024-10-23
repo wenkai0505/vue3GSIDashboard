@@ -144,6 +144,21 @@
             ]"
           />
         </div>
+        <!--錢包類型-->
+        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
+          <div class="q-pb-xs">{{ $t("table_header.wallet_type") }}</div>
+          <q-select
+            v-model="form.wallet_type"
+            :options="bounsDropdownList"
+            class="edit-input"
+            borderless
+            dense
+            emit-value
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
         <!-- 同IP重複派發 -->
         <div v-if="form.type === EVENT_TYPE.Enums.RegisterBonus" class="col-2">
           <div class="q-pb-xs">{{ $t("edit_form.allow_same_ip") }}</div>
@@ -316,7 +331,8 @@
     LANGUAGE_TYPE,
     CATEGORY_TYPE,
     CURRENCY_TYPE,
-    PROMOTION_REWARD_TYPE
+    PROMOTION_REWARD_TYPE,
+    BONUS_WALLET_TYPE
   } from "@/utils/constants"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import Editor from "@/components/editor/Editor.vue"
@@ -328,7 +344,7 @@
   const { t } = useI18n()
   const $q = useQuasar()
   const { preciseAdd, preciseSubtract } = useDecimal()
-  const { genWeeksStartSun } = useCommon()
+  const { genWeeksStartSun, numberEnumToArray } = useCommon()
   const siteStore = useSiteStore()
   const languageStore = useLanguageStore()
   const promotionStore = usePromotionStore()
@@ -369,19 +385,6 @@
     })
   })
 
-  const getInfoImage = (item: Response.PromotionDetail) => {
-    fetch(relativeToAbsoluteResource(item.image).href, { mode: "no-cors" })
-      .then((response) => response.blob())
-      .then((blob) => {
-        var reader = new FileReader()
-        reader.onload = function () {
-          var base64data = reader.result
-          item.image = base64data as string
-        }
-        reader.readAsDataURL(blob)
-      })
-      .catch((error) => console.error("发生错误:", error))
-  }
   const copyPromotion = async () => {
     form.value.show_component = false
     const { code, msg, data } = await getPromotionDetail(inheritEventId.value)
@@ -395,7 +398,7 @@
       form.value.allow_same_ip = data.allow_same_ip
       form.value.auto_payout = data.auto_payout
       form.value.audit_rate = parseFloat(data.audit_rate)
-
+      form.value.wallet_type = data.wallet_type || BONUS_WALLET_TYPE.Enums.GENERALLY
       /*form.value.info.forEach(async (e) => {
           if (e.image.includes("uploads")) {
             await getInfoImage(e)
@@ -581,6 +584,16 @@
       return e
     })
   )
+  //錢包類型
+  const bounsDropdownList = computed(() => {
+    return numberEnumToArray(BONUS_WALLET_TYPE.Enums).map((item) => {
+      const label = t(BONUS_WALLET_TYPE.I18nKeys[item as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) || "common.unknow"
+      return {
+        label,
+        value: item as number
+      }
+    })
+  })
   // 自動派發
   const autoPayoutOptions = computed(() => [
     {

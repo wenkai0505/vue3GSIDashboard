@@ -161,6 +161,18 @@
             </template>
           </q-table>
         </div>
+        <!--錢包類型-->
+        <div class="col-12">
+          <q-select
+            v-model="dialogData.edit.wallet_type"
+            :options="dropdownData.walletList"
+            emit-value
+            :label="`* ${$t('query_params.wallet_type')}`"
+            map-options
+            outlined
+            disable
+          />
+        </div>
         <!-- 幣別 -->
         <div class="col-12">
           <q-select
@@ -172,7 +184,7 @@
             map-options
             outlined
             disable
-            @update:model-value="getMemberBalance(dialogData.edit.member_id, dialogData.edit.currency_id)"
+            :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
           />
           <div class="q-mt-md">{{ $t("common.current_balance") }} : {{ balance }}</div>
         </div>
@@ -910,7 +922,7 @@
 
     dialogData.add.member_account_list = []
 
-    dialogData.add.wallet_type = 0
+    dialogData.add.wallet_type = BONUS_WALLET_TYPE.Enums.GENERALLY
 
     //會員詳細
     dialogMemberData[0].id = 0

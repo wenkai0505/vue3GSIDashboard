@@ -48,7 +48,7 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { getPromotionDetail, updatePromotionItem } from "@/api/promotion"
   import type * as Response from "@/api/response.type"
-  import { CURRENCY_TYPE, EVENT_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, EVENT_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
   import EventInfo from "./component/EventInfo.vue"
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
@@ -99,6 +99,7 @@
         form.value.auto_payout = tableData.value.auto_payout
         form.value.audit_rate = tableData.value.audit_rate
 
+        form.value.wallet_type = tableData.value.wallet_type || BONUS_WALLET_TYPE.Enums.GENERALLY
         //API來的資料把沒有的語系資料過濾掉
         const validLangs = siteStore.langList.map((item) => item.label)
         let filtered = tableData.value.details.filter((item: any) => validLangs.includes(item.lang))

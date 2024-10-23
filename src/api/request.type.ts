@@ -11,7 +11,8 @@ import {
   DISTRIBUTION_STATUS,
   SETTLEMENT_CYCLE,
   GIFT_TYPE,
-  RECEIVE_STATUS
+  RECEIVE_STATUS,
+  BONUS_WALLET_TYPE
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -845,6 +846,7 @@ export type GetPromotionList = BaseRequest & {
   start_date?: string
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
+  wallet_type?: BONUS_WALLET_TYPE.Enums
   start?: number
   end?: number
 }
@@ -902,6 +904,7 @@ export type AddPromotionItem = {
   thirdPayment?: number[]
   filteredGatewayList?: promotionGatewayItem[]
   payment_gateway?: number[]
+  wallet_type?: BONUS_WALLET_TYPE.Enums
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {
@@ -1305,6 +1308,7 @@ export type AddAgentCommissionItem = {
   settlement_type?: SETTLEMENT_CYCLE.Enums
   settlement_week?: number
   billing_type: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type UpdateAgentCommissionItem = AddAgentCommissionItem & {

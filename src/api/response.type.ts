@@ -22,7 +22,8 @@ import {
   SETTLEMENT_CYCLE,
   RECEIVE_STATUS,
   REGISTER_METHOD,
-  AGENT_TYPE
+  AGENT_TYPE,
+  BONUS_WALLET_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -1393,6 +1394,7 @@ export type GetPromotionDetail = {
   settlement_week: number
   game_type_json: string
   product_code_json: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type PromotionReviewBlockLabel = {
