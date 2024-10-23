@@ -105,7 +105,7 @@
                   </q-icon>
                 </template>
                 <q-menu fit anchor="bottom middle" self="top middle" class="inbox-menu">
-                  <q-date v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm" class="inbox-date">
+                  <q-date v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm">
                     <div class="row items-center justify-end">
                       <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
                     </div>
@@ -189,7 +189,7 @@
                   </q-icon>
                 </template>
                 <q-menu fit anchor="bottom middle" self="top middle" class="inbox-menu">
-                  <q-date v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm" class="inbox-date">
+                  <q-date v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm">
                     <div class="row items-center justify-end">
                       <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
                     </div>
