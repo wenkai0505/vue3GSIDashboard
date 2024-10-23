@@ -104,15 +104,15 @@
                     </q-popup-proxy> -->
                   </q-icon>
                 </template>
-                <q-menu fit anchor="bottom middle" self="top middle">
-                  <q-date v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm">
+                <q-menu fit anchor="bottom middle" self="top middle" class="inbox-menu">
+                  <q-date v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm" class="inbox-date">
                     <div class="row items-center justify-end">
                       <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
                     </div>
                   </q-date>
                   <q-time v-model="dialogData.edit.send_time" mask="YYYY-MM-DD HH:mm" format24h>
                     <div class="row items-center justify-end">
-                      <q-btn v-close-popup label="Close" color="primary" flat style="height: 56px"></q-btn></div
+                      <q-btn v-close-popup label="Close" color="primary" flat></q-btn></div
                   ></q-time>
                 </q-menu>
               </q-input>
@@ -188,15 +188,15 @@
                     </q-popup-proxy> -->
                   </q-icon>
                 </template>
-                <q-menu fit anchor="bottom middle" self="top middle">
-                  <q-date v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm">
+                <q-menu fit anchor="bottom middle" self="top middle" class="inbox-menu">
+                  <q-date v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm" class="inbox-date">
                     <div class="row items-center justify-end">
                       <q-btn v-close-popup label="Close" color="primary" flat></q-btn>
                     </div>
                   </q-date>
                   <q-time v-model="dialogData.add.send_time" mask="YYYY-MM-DD HH:mm" format24h>
                     <div class="row items-center justify-end">
-                      <q-btn v-close-popup label="Close" color="primary" flat style="height: 56px"></q-btn></div
+                      <q-btn v-close-popup label="Close" color="primary" flat></q-btn></div
                   ></q-time>
                 </q-menu>
               </q-input>
@@ -703,7 +703,12 @@
 
 <style lang="scss">
   @import "../../../../css/_variable.sass";
-  .q-menu {
+  .inbox-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
     @include phone-width {
       top: 0 !important;
       right: 0 !important;
@@ -713,10 +718,6 @@
       max-width: 100vw !important;
       height: 100vh !important;
       max-height: 100vh !important;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
       background: transparent;
     }
   }
