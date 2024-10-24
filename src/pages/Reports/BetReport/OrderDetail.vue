@@ -40,6 +40,9 @@
                   )
                 }}
               </q-td>
+              <q-td key="wallet_type" :props="props">
+                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+              </q-td>
               <q-td key="product_title" :props="props">
                 {{ props.row.product_title }}
               </q-td>
@@ -94,7 +97,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { useCommon } from "@/hook/useCommon"
   import SubPage from "layouts/SubPage/Index.vue"
-  import { SETTLEMENT_TYPE } from "@/utils/constants"
+  import { SETTLEMENT_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
 
   const { t } = useI18n()
   const route = useRoute()
@@ -103,6 +106,7 @@
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
+    useWalletType: true,
     usePagination: true
   })
 
@@ -170,6 +174,13 @@
       sortable: false,
       align: "center",
       useSubTotalColumn: false
+    },
+    {
+      name: "wallet_type",
+      label: t("table_header.wallet_type"),
+      field: "wallet_type",
+      sortable: false,
+      align: "center"
     },
     {
       name: "product_title",

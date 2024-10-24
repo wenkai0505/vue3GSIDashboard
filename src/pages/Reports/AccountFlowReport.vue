@@ -30,6 +30,9 @@
               <q-td key="currency" :props="props">
                 {{ $t(currencyFormat(props.row.currency_id)) }}
               </q-td>
+              <q-td key="wallet_type" :props="props">
+                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+              </q-td>
               <q-td key="wallet_trans_type_id" :props="props">
                 {{ accountFlowTypeFormat(props.row.wallet_trans_type_id) }}
               </q-td>
@@ -111,6 +114,7 @@
   import { useLanguageStore } from "@/stores/languageStore"
   import { ACCOUNT_FLOW_TYPE, QUOTA_TYPE } from "@/utils/constants"
   import { usePermission } from "@/hook/usePermission"
+  import { BONUS_WALLET_TYPE } from "@/utils/constants"
   const { permission } = usePermission()
 
   const { t } = useI18n()
@@ -165,6 +169,13 @@
       name: "currency",
       label: t("table_header.currency"),
       field: "currency",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "wallet_type",
+      label: t("table_header.wallet_type"),
+      field: "wallet_type",
       sortable: false,
       align: "center"
     },
