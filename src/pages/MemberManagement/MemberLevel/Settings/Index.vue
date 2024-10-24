@@ -27,7 +27,7 @@
             <div class="col-3 col-sm-1">{{ $t("table_header.settle_cycle") }}</div>
             <div class="col">
               <q-option-group
-                v-model="levelSettings.settlementCycle"
+                v-model="levelSettings.settlement_type"
                 color="primary"
                 :options="settlementCycleList"
                 :disable="!allowEdit"
@@ -48,7 +48,7 @@
                     <div class="col row items-center q-ml-xl">
                       {{ $t("common.every_week") }}
                       <q-select
-                        v-model="cycleSettings.week"
+                        v-model="levelSettings.settlement_week"
                         :options="dropdownData.weeks"
                         outlined
                         dense
@@ -59,8 +59,11 @@
                       >
                         <template #selected>
                           {{
-                            dropdownData.weeks.filter((item) => item.value === cycleSettings.week)[0]
-                              ? $t(dropdownData.weeks.filter((item) => item.value === cycleSettings.week)[0].label)
+                            dropdownData.weeks.filter((item) => item.value === levelSettings.settlement_week)[0]
+                              ? $t(
+                                  dropdownData.weeks.filter((item) => item.value === levelSettings.settlement_week)[0]
+                                    .label
+                                )
                               : $t("common.unknow")
                           }}
                         </template>
@@ -149,16 +152,19 @@
               <!-- 有效投注 -->
               <div>
                 <q-checkbox
-                  v-model="levelSettings.levelUpCondition.validBetting.status"
+                  v-model="isValidBettingChecked"
                   :label="$t('table_header.validate_bet')"
                   :disable="!allowEdit"
+                  @update:model-value="updatePromotionCondition(1, $event)"
                 />
                 <q-checkbox
-                  v-model="levelSettings.levelUpCondition.withdrawAmount.status"
+                  v-model="isWithdrawAmountChecked"
                   :label="$t('table_header.deposit_amount')"
                   :disable="!allowEdit"
+                  @update:model-value="updatePromotionCondition(2, $event)"
                 />
               </div>
+
               <!--<div class="q-pl-md row">
                 <q-option-group
                   v-model="levelSettings.levelUpCondition.validBetting.type"
@@ -260,7 +266,7 @@
             <div class="col-3 col-sm-1">{{ $t("common.skip_level") }}</div>
             <div class="col">
               <q-option-group
-                v-model="levelSettings.skip"
+                v-model="levelSettings.can_skip"
                 color="primary"
                 :options="skipList"
                 :disable="!allowEdit"
@@ -274,7 +280,7 @@
             <div class="col-3 col-sm-1">{{ $t("table_header.reward_type") }}</div>
             <div class="col">
               <q-option-group
-                v-model="levelSettings.sendType"
+                v-model="levelSettings.auto_payout"
                 color="primary"
                 :options="sendTypeList"
                 :disable="!allowEdit"
@@ -288,7 +294,7 @@
             <div class="col-3 col-sm-1">{{ $t("edit_form.repeat_distribution") }}</div>
             <div class="col">
               <q-option-group
-                v-model="levelSettings.repeatDistributionType"
+                v-model="levelSettings.is_repeat"
                 color="primary"
                 :options="repeatDistributionTypeList"
                 :disable="!allowEdit"
@@ -345,7 +351,7 @@
               <div class="q-mt-xs row items-center no-wrap audit-multiple-container" style="max-width: 10rem">
                 <q-btn size="md" square flat @click="addRatio(-0.5)">-</q-btn>
                 <q-number
-                  v-model="levelSettings.ratio"
+                  v-model="levelSettings.audit_rate"
                   dense
                   borderless
                   square
@@ -356,11 +362,29 @@
               </div>
             </div>
           </div>
+          <!--錢包-->
+          <div class="text-bold row items-baseline q-mb-md">
+            <div class="col-3 col-sm-1">{{ $t("table_header.wallet_type") }}</div>
+            <div class="col">
+              <div class="q-mt-xs row items-center no-wrap" style="max-width: 10rem">
+                <q-select
+                  v-model="levelSettings.wallet_type"
+                  :options="bounsDropdownList"
+                  class="edit-input"
+                  outlined
+                  dense
+                  emit-value
+                  map-options
+                  standout="bg-white text-black"
+                />
+              </div>
+            </div>
+          </div>
 
           <!-- 阻擋派發標籤 -->
           <div class="text-bold row items-baseline q-mb-md">
             <div class="col-3 col-sm-1">{{ $t("common.block_send_tag") }}</div>
-            <div class="col q-pt-lg">
+            <div class="col">
               <memberTagOption :parent-value="levelSettings.block_lebel" @update:labelValue="handelBlockTags" />
               <!--
               <div class="col-12">
@@ -575,13 +599,15 @@
     PROTECT_LEVEL,
     BLOCK_TAG,
     LANGUAGE_TYPE,
-    REPEAT_DISTRIBUTION_TYPE
+    REPEAT_DISTRIBUTION_TYPE,
+    BONUS_WALLET_TYPE
   } from "@/utils/constants"
   import {
     getLevelSettings,
     getMemberLevelSettings,
     getMemberLevelSingleDetail,
-    updateMemberLevelSettings,
+    updateCashMemberLevelSettings,
+    getCashMemberLevelSettings,
     deleteMemberLevelSettings
   } from "@/api/memberLevel"
   import type * as Response from "@/api/response.type"
@@ -592,7 +618,7 @@
 
   const siteStore = useSiteStore()
   const { t } = useI18n()
-  const { moneyFormat, genTimeFormat, roundTo } = useCommon()
+  const { moneyFormat, genTimeFormat, roundTo, numberEnumToArray } = useCommon()
   const router = useRouter()
   const $q = useQuasar()
   const memberLevetStore = useMemberLevelStore()
@@ -604,26 +630,14 @@
 
   const allowEdit = ref(false)
   const levelSettings = reactive({
-    settlementCycle: SETTLEMENT_CYCLE.Enums.Daily,
-    sendType: SEND_TYPE.Enums.Auto,
-    repeatDistributionType: REPEAT_DISTRIBUTION_TYPE.Enums.repeat,
-    levelUpCondition: {
-      validBetting: {
-        status: true,
-        type: LEVEL_UP_CONDITION_SINCE.Enums.FromBeginning,
-        currentDate: genTimeFormat(new Date(), "yyyy/MM/dd")
-      },
-      withdrawAmount: {
-        status: true,
-        type: LEVEL_UP_CONDITION_SINCE.Enums.FromBeginning,
-        currentDate: genTimeFormat(new Date(), "yyyy/MM/dd")
-      }
-    },
-    skip: true,
-    protectLevel: PROTECT_LEVEL.Enums.Never,
-    ratio: 0,
+    settlement_type: SETTLEMENT_CYCLE.Enums.Daily,
+    settlement_week: 0,
+    auto_payout: false,
+    promotion_condition: 1,
+    is_repeat: false,
+    can_skip: false,
+    audit_rate: 0,
     period: 0,
-    periodCurrency: 0,
     block_lebel: [],
     /*blockSendTags: {
       withdraw: {
@@ -653,7 +667,8 @@
         list: [BLOCK_TAG.Enums.Deposit]
       }
     },*/
-    currentCurrency: 2
+    currentCurrency: 2,
+    wallet_type: BONUS_WALLET_TYPE.Enums.GENERALLY
   })
 
   interface newItemType {
@@ -705,7 +720,7 @@
       .filter((v) => !isNaN(Number(v)))
       .map((item) => ({
         label: t(SEND_TYPE.I18nKeys[item as keyof typeof SEND_TYPE.I18nKeys]),
-        value: item
+        value: item === SEND_TYPE.Enums.Auto // 将 value 设置为 true 或 false
       }))
   )
 
@@ -714,7 +729,7 @@
       .filter((v) => !isNaN(Number(v)))
       .map((item) => ({
         label: t(REPEAT_DISTRIBUTION_TYPE.I18nKeys[item as keyof typeof REPEAT_DISTRIBUTION_TYPE.I18nKeys]),
-        value: item
+        value: item === REPEAT_DISTRIBUTION_TYPE.Enums.repeat // 将 value 设置为 true 或 false
       }))
   )
 
@@ -751,7 +766,16 @@
         value: item
       }))
   )
-
+  //錢包類型
+  const bounsDropdownList = computed(() => {
+    return numberEnumToArray(BONUS_WALLET_TYPE.Enums).map((item) => {
+      const label = t(BONUS_WALLET_TYPE.I18nKeys[item as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) || "common.unknow"
+      return {
+        label,
+        value: item as number
+      }
+    })
+  })
   const cycleSettings = reactive({
     week: 0,
     month: 0,
@@ -766,7 +790,7 @@
   })
 
   function addRatio(num: number) {
-    levelSettings.ratio = roundTo((levelSettings.ratio += num), 2)
+    levelSettings.audit_rate = roundTo((levelSettings.audit_rate += num), 2)
   }
 
   function addPeriod(num: number) {
@@ -787,9 +811,30 @@
   }
 
   const loading = ref(false)
+  const isValidBettingChecked = computed(() => {
+    return levelSettings.promotion_condition === 1
+  })
 
+  const isWithdrawAmountChecked = computed(() => {
+    return levelSettings.promotion_condition === 2
+  })
+  const updatePromotionCondition = (value: number, isChecked: boolean) => {
+    /*if (isChecked) {
+      if (!levelSettings.promotion_condition.includes(value)) {
+        levelSettings.promotion_condition.push(value)
+      }
+    } else {
+      levelSettings.promotion_condition = levelSettings.promotion_condition.filter((item) => item !== value)
+    }*/
+    if (value === 1) {
+      levelSettings.promotion_condition = isChecked ? 1 : 0
+    } else if (value === 2) {
+      levelSettings.promotion_condition = isChecked ? 2 : 0 // 如果需要更新为 2
+    }
+  }
   async function onSave() {
     loading.value = true
+    levelSettings.settlement_week = cycleSettings.week
     const payload = {
       ...levelSettings
     }
@@ -797,7 +842,7 @@
     console.log("Payload:", levelSettings)
 
     try {
-      const { code, msg } = await updateMemberLevelSettings(payload)
+      const { code, msg } = await updateCashMemberLevelSettings(payload)
       if (code === 0) {
         $q.notify({
           type: "positive",
@@ -833,8 +878,8 @@
   }
 
   watchEffect(() => {
-    if (!levelSettings.ratio || isNaN(levelSettings.ratio) || levelSettings.ratio < 0) {
-      levelSettings.ratio = 0
+    if (!levelSettings.audit_rate || isNaN(levelSettings.audit_rate) || levelSettings.audit_rate < 0) {
+      levelSettings.audit_rate = 0
     }
   })
 
@@ -843,7 +888,19 @@
     getCurrency()
 
     await search()
-    console.log(tableData.value)
+
+    if (!siteStore.isCredit) {
+      const { data } = await getCashMemberLevelSettings()
+      levelSettings.settlement_type = data.settlement_type
+      levelSettings.settlement_week = data.settlement_week
+      levelSettings.can_skip = data.can_skip
+      levelSettings.auto_payout = data.auto_payout
+      levelSettings.is_repeat = data.is_repeat
+      levelSettings.promotion_condition = data.promotion_condition
+      console.log(levelSettings)
+      console.log(settlementCycleList)
+    }
+
     cycleSettings.week = dropdownData.weeks[0].value
     cycleSettings.month = dropdownData.months[0].value
     cycleSettings.season = dropdownData.months[0].value
