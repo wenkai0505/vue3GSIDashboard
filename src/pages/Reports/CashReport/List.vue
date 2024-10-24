@@ -94,6 +94,8 @@
       baseConfig.useAdminAgentAccount = true
     }
     baseConfig.useCurrency = true
+    baseConfig.useWalletType = true
+
     baseConfig.useDatePicker = true
     return baseConfig
   })

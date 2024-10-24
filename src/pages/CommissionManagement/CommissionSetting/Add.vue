@@ -17,7 +17,7 @@
             <template #step1>
               <q-card-section>
                 <div class="row col-12 col-sm languageTabsWrapper">
-                  <div class="col-6">
+                  <div class="col-11">
                     <q-tabs
                       v-model="language.current"
                       dense
@@ -61,9 +61,9 @@
                   </div>
                 </div>
                 <!-- 結算週期 -->
-                <div class="text-bold row items-baseline q-mb-md">
+                <div class="text-bold row items-baseline q-mt-lg">
                   <div class="col-3 col-sm-1">{{ $t("table_header.settle_cycle") }}</div>
-                  <div class="col">
+                  <div class="col-6">
                     <q-option-group
                       v-model="formData.period_type"
                       color="primary"
@@ -72,17 +72,17 @@
                     >
                       <!-- 日結算 -->
                       <template v-slot:label-0="opt">
-                        <div class="row items-center" style="min-width: 15rem">
-                          <div class="text-weight-bold" style="width: 10em">{{ opt.label }}</div>
-                          <div class="col q-ml-xl">00:00 - 23:59</div>
+                        <div class="row items-center">
+                          <div class="text-weight-bold">{{ opt.label }}</div>
+                          <div class="col q-ml-md">00:00 - 23:59</div>
                         </div>
                       </template>
 
                       <!-- 週結算 -->
                       <template v-slot:label-1="opt">
-                        <div class="row items-center text-left" style="min-width: 15rem">
-                          <div class="text-weight-bold" style="width: 10em">{{ opt.label }}</div>
-                          <div class="col row items-center q-ml-xl">
+                        <div class="row items-center text-left">
+                          <div class="text-weight-bold">{{ opt.label }}</div>
+                          <div class="col row items-center q-ml-md">
                             {{ $t("common.every_week") }}
                             <q-select
                               v-model="cycleSettings.week"
@@ -117,9 +117,9 @@
 
                       <!-- 月結算 -->
                       <template v-slot:label-2="opt">
-                        <div class="row items-center text-left" style="min-width: 15rem">
-                          <div class="text-weight-bold" style="width: 10em">{{ opt.label }}</div>
-                          <div class="col row items-center q-ml-xl">
+                        <div class="row items-center text-left">
+                          <div class="text-weight-bold">{{ opt.label }}</div>
+                          <div class="col row items-center q-ml-md">
                             {{ $t("common.every_month") }}
                             {{ cycleSettings.month }}
                             <q-select
@@ -139,7 +139,7 @@
                       </template>
                     </q-option-group>
                   </div>
-                  <div class="col-4">
+                  <div class="col-2 q-mr-xl">
                     <div class="q-pt-sm">
                       <!-- 有效时间 -->
                       <label>{{ $t("common.effective_time") }}</label>
@@ -160,28 +160,49 @@
                           </div>
                         </div>
                       </div>
-                      <!-- 稽核倍數 -->
-                      <div class="q-pt-md">
-                        <label>{{ $t("edit_form.audit_multiple") }}</label>
+                    </div>
+                  </div>
+                  <div class="col-2">
+                    <div class="q-pt-sm">
+                      <div class="col-3 col-sm-1">{{ $t("table_header.wallet_type") }}</div>
+                      <div class="text-bold row items-baseline q-mb-md">
+                        <q-select
+                          v-model="formData.wallet_type"
+                          :options="bounsDropdownList"
+                          class="edit-input"
+                          outlined
+                          dense
+                          emit-value
+                          map-options
+                          standout="bg-white text-black"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-bold row items-baseline q-mb-md">
+                  <div class="col-4">
+                    <!-- 稽核倍數 -->
+                    <div class="q-pt-md">
+                      <label>{{ $t("edit_form.audit_multiple") }}</label>
 
-                        <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-                          <q-btn
-                            size="md"
-                            square
-                            flat
-                            @click="formData.audit_rate ? (formData.audit_rate -= auditMultipleStep) : 0"
-                            >-</q-btn
-                          >
-                          <q-number
-                            v-model="formData.audit_rate"
-                            :options="generalOptions"
-                            dense
-                            borderless
-                            square
-                            class="audit-multiple"
-                          />
-                          <q-btn size="md" square flat @click="formData.audit_rate += auditMultipleStep">+</q-btn>
-                        </div>
+                      <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
+                        <q-btn
+                          size="md"
+                          square
+                          flat
+                          @click="formData.audit_rate ? (formData.audit_rate -= auditMultipleStep) : 0"
+                          >-</q-btn
+                        >
+                        <q-number
+                          v-model="formData.audit_rate"
+                          :options="generalOptions"
+                          dense
+                          borderless
+                          square
+                          class="audit-multiple"
+                        />
+                        <q-btn size="md" square flat @click="formData.audit_rate += auditMultipleStep">+</q-btn>
                       </div>
                     </div>
                   </div>
@@ -441,7 +462,14 @@
   import { useQuasar, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
   import { postCommssionSetting } from "@/api/commissionManagement"
-  import { CURRENCY_TYPE, GAME_TYPE, LANGUAGE_TYPE, SETTLEMENT_CYCLE, SEND_TYPE } from "@/utils/constants"
+  import {
+    CURRENCY_TYPE,
+    GAME_TYPE,
+    LANGUAGE_TYPE,
+    SETTLEMENT_CYCLE,
+    SEND_TYPE,
+    BONUS_WALLET_TYPE
+  } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/gameType"
   import BlockTags from "./component/BlockTags.vue"
@@ -495,7 +523,7 @@
     min: 0,
     minimumFractionDigits: "2"
   }
-  const { genWeeks, genMonths, genTimeFormat } = useCommon()
+  const { genWeeks, genMonths, genTimeFormat, numberEnumToArray } = useCommon()
   const dropdownData = reactive({
     weeks: genWeeks(),
     months: genMonths()
@@ -526,6 +554,16 @@
   })
   const filteredGameTypeDropdownList = computed(() => {
     return gameTypeDropdownList.filter((item) => item.value !== 0)
+  })
+
+  const bounsDropdownList = computed(() => {
+    return numberEnumToArray(BONUS_WALLET_TYPE.Enums).map((item) => {
+      const label = t(BONUS_WALLET_TYPE.I18nKeys[item as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) || "common.unknow"
+      return {
+        label,
+        value: item as number
+      }
+    })
   })
 
   const languageList = computed(() => {
@@ -866,6 +904,10 @@
 </script>
 
 <style scoped>
+  .editWrapper {
+    width: 900px;
+    margin: 0 auto;
+  }
   .radio-group {
     display: flex;
     flex-direction: column;

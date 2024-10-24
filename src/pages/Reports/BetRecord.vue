@@ -108,7 +108,8 @@
     useGameCode: true,
     useDatePicker: true,
     useTimePicker: true,
-    useMultiBetReportDateType: true
+    useMultiBetReportDateType: true,
+    useWalletType: true
   })
 
   const { search, tableData, totalSize, tableSubTotal, tableTotal } = useSearch(getBetRecordList)

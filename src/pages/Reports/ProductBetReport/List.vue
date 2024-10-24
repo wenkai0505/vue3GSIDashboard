@@ -101,6 +101,7 @@
       baseConfig.useAdminAgentAccount = true
     }
     baseConfig.useCurrency = true
+    baseConfig.useWalletType = true
     baseConfig.useGameType = true
     baseConfig.useGameCode = true
     baseConfig.useDatePicker = true

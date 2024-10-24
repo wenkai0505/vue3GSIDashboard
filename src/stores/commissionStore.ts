@@ -1,6 +1,6 @@
 import { defineStore } from "pinia"
 import type * as Request from "@/api/request.type"
-
+import { BONUS_WALLET_TYPE } from "@/utils/constants"
 export const useCommissionStore = defineStore("commissionStore", {
   state: () => {
     return {
@@ -21,7 +21,8 @@ export const useCommissionStore = defineStore("commissionStore", {
         label_ids: [],
         rebate_rate_config: [],
         start_at: "",
-        end_at: ""
+        end_at: "",
+        wallet_type: BONUS_WALLET_TYPE.Enums.GENERALLY
       }
     }
   },

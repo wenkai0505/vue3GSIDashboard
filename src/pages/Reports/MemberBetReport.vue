@@ -90,7 +90,8 @@
     useTimePicker: true,
     useMemberTag: true,
     useExcludeMemberTag: true,
-    useExport: permission.value.export
+    useExport: permission.value.export,
+    useWalletType: true
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMemberBetReportList)

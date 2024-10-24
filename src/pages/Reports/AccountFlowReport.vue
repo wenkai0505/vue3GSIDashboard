@@ -124,6 +124,7 @@
     useCurrency: true,
     useDatePicker: true,
     useTimePicker: true,
+    useWalletType: true,
     useAccountFlowType: true,
     // 目前沒有功能暫時隱藏
     // useExport: permission.value.export
