@@ -117,9 +117,10 @@
     return methods.filter(
       (method) =>
         ![
-          FUND_METHOD_TYPE.Enums.ElectronicWallet,
+          FUND_METHOD_TYPE.Enums.ThirdPartyPayment,
           FUND_METHOD_TYPE.Enums.ApplePay,
-          FUND_METHOD_TYPE.Enums.Paypal
+          FUND_METHOD_TYPE.Enums.Paypal,
+          FUND_METHOD_TYPE.Enums.CryptoWallet
         ].includes(method as FUND_METHOD_TYPE.Enums)
     )
   })
