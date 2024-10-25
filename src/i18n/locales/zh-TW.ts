@@ -302,7 +302,9 @@ export default {
     "supplier_sorting": "供應商排序",
     "default": "預設",
     "custom": "自訂",
-    "sure_to_delete_information": "確定刪除這筆資料嗎?"
+    "sure_to_delete_information": "確定刪除這筆資料嗎?",
+    "generally": "一般",
+    "wallet_bonus": "贈金"
   },
   "pagination": {
     "page": "頁",
@@ -383,6 +385,7 @@ export default {
     "commision_report": "返水紀錄",
     "betting_report": "投注紀錄",
     "private_message": "會員站內信",
+    "mail_box": "郵箱",
     "operation_report": "操作日誌",
     "private_remark": "內部備註",
     "member_withdrawal_settings": "取款設定",
@@ -420,7 +423,21 @@ export default {
     "footerSetting": "Footer設置",
     "floatingIcon": "懸浮icon",
     "contactUs": "聯絡我們",
-    "indexPageImage": "首頁形象圖"
+    "indexPageImage": "首頁形象圖",
+    "register": "註冊頁",
+    "forgetPassword": "忘記密碼",
+    "vip": "VIP",
+    "basicInformation": "基本資料",
+    "withdrawalSettings": "出款設定",
+    "siteMessage": "站內信",
+    "historicalRecord": "歷史紀錄",
+    "order": "處理中訂單",
+    "agentDetails": "代理詳情",
+    "download": "APP下載頁面",
+    "websiteInformation": "網站資訊",
+    "getMoney": "領取禮金",
+    "kyc": "KYC",
+    "news": "NEWS"
   },
   "btn": {
     "query": "篩選",
@@ -632,7 +649,8 @@ export default {
     "single_member": "指定會員",
     "username": "帳號",
     "post_change_level": "異動後層級",
-    "exclude_member_level": "排除會員層級"
+    "exclude_member_level": "排除會員層級",
+    "wallet_type": "錢包類型"
   },
   "table_header": {
     "before_after_login": "登入前/後",
@@ -969,7 +987,8 @@ export default {
     "membership_level": "會員層級",
     "member_level_id": "派發等級",
     "hot": "熱門",
-    "new": "新"
+    "new": "新",
+    "wallet_type": "錢包類型"
   },
   "message": {
     "success": "成功",
@@ -1432,7 +1451,8 @@ export default {
     "electronic_wallet": "電子錢包",
     "crypto_wallet": "虛擬貨幣錢包",
     "apple_pay": "蘋果支付",
-    "paypal": "貝寶"
+    "paypal": "貝寶",
+    "third_party_payment": "第三方支付"
   },
   "service_type": {
     "deposit_flow": "存款",

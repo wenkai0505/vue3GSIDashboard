@@ -302,7 +302,9 @@ export default {
     "supplier_sorting": "サプライヤーの仕分け",
     "default": "デフォルト",
     "custom": "カスタム",
-    "sure_to_delete_information": "この情報を削除してもよろしいですか?"
+    "sure_to_delete_information": "この情報を削除してもよろしいですか?",
+    "generally": "一般的に",
+    "wallet_bonus": "ボーナス"
   },
   "pagination": {
     "page": "ページ",
@@ -383,6 +385,7 @@ export default {
     "commision_report": "リベート記録",
     "betting_report": "ベット履歴",
     "private_message": "会員内部メッセージ",
+    "mail_box": "メールボックス",
     "operation_report": "操作ログ",
     "private_remark": "内部メモ",
     "member_withdrawal_settings": "出金設定",
@@ -420,7 +423,21 @@ export default {
     "footerSetting": "フッター設定",
     "floatingIcon": "フローティングアイコン",
     "contactUs": "お問い合わせ",
-    "indexPageImage": "ホームページの画像"
+    "indexPageImage": "ホームページの画像",
+    "register": "登録ページ",
+    "forgetPassword": "パスワードを忘れる",
+    "vip": "VIP",
+    "basicInformation": "基本情報",
+    "withdrawalSettings": "出金設定",
+    "siteMessage": "内部メッセージ",
+    "historicalRecord": "歴史的記録",
+    "order": "保留中",
+    "agentDetails": "エージェントの詳細",
+    "download": "APPダウンロードページ",
+    "websiteInformation": "ウェブサイト情報",
+    "getMoney": "ギフトお金を手に入れる",
+    "kyc": "KYC",
+    "news": "NEWS"
   },
   "btn": {
     "query": "フィルター",
@@ -632,7 +649,8 @@ export default {
     "single_member": "指定会員",
     "username": "アカウント",
     "post_change_level": "変更後層級",
-    "exclude_member_level": "メンバーシップ層を除外する"
+    "exclude_member_level": "メンバーシップ層を除外する",
+    "wallet_type": "財布の種類"
   },
   "table_header": {
     "before_after_login": "ログイン前/後",
@@ -969,7 +987,8 @@ export default {
     "membership_level": "会員レベル",
     "member_level_id": "メンバーレベルID",
     "hot": "人気",
-    "new": "新しい"
+    "new": "新しい",
+    "wallet_type": "財布の種類"
   },
   "message": {
     "success": "成功",
@@ -1432,7 +1451,8 @@ export default {
     "electronic_wallet": "電子財布",
     "crypto_wallet": "暗号通貨財布",
     "apple_pay": "Apple Pay",
-    "paypal": "PayPal"
+    "paypal": "PayPal",
+    "third_party_payment": "第三者支払い"
   },
   "service_type": {
     "deposit_flow": "入金",

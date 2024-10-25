@@ -216,7 +216,8 @@
     () => cmsForm.value.entrance[0],
     (newVal) => {
       isCustomLink.value = newVal.type === CMS_ENTRANCE_TYPE.Enums.CUSTOM_LINK
-    }
+    },
+    { deep: true }
   )
 </script>
 

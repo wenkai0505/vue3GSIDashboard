@@ -170,7 +170,7 @@
     <div class="entrance-link">
       <q-select
         v-model="entrance.payload.link_id"
-        :options="queryStore.cmsInternalList"
+        :options="internalList"
         dense
         options-dense
         outlined
@@ -204,8 +204,9 @@
 <script setup lang="ts">
   import { PropType, defineProps, defineModel, ref, computed, onMounted, watchEffect } from "vue"
   import { useCms } from "src/composables/useCms"
+  import { useI18n } from "vue-i18n"
   import { useQueryStore, DropdownType } from "src/stores/queryStore"
-  import { CMS_ENTRANCE_TYPE } from "src/utils/constants"
+  import { CMS_ENTRANCE_TYPE, CMS_INTERNALPAGE } from "src/utils/constants"
   import { getGameNameDropdown } from "src/api/game"
   import { getProductDropdown } from "src/api/product"
   import { GAME_TYPE } from "@/utils/constants"
@@ -225,7 +226,7 @@
       }
     }
   })
-
+  const { t } = useI18n()
   const productKeyword = ref("")
   const productList = ref<DropdownType[]>([])
   const filterProductList = computed(() => {
@@ -237,12 +238,20 @@
   })
   const gameKeyword = ref("")
   const gameList = ref<DropdownType[]>([])
+
   const filterGameList = computed(() => {
     if (gameKeyword.value) {
       const keyword = gameKeyword.value.toLowerCase()
       return gameList.value.filter((game) => game.label.toLowerCase().includes(keyword))
     }
     return gameList.value
+  })
+
+  const internalList = computed(() => {
+    return queryStore.cmsInternalList.map((option) => ({
+      label: t(CMS_INTERNALPAGE.I18nKeys[option.value as CMS_INTERNALPAGE.Enums]),
+      value: option.value
+    }))
   })
 
   async function handleGameType() {
