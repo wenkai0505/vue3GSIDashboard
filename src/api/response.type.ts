@@ -1989,6 +1989,7 @@ export type giftDetailItem = {
   }
   created_at: string
   received_at: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetGiftDetailList = giftDetailItem[]
