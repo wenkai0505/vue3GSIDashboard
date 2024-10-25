@@ -302,7 +302,9 @@ export default {
     "supplier_sorting": "การเรียงลำดับซัพพลายเออร์",
     "default": "ค่าเริ่มต้น",
     "custom": "กำหนดเอง",
-    "sure_to_delete_information": "คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลนี้"
+    "sure_to_delete_information": "คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลนี้",
+    "generally": "โดยทั่วไป",
+    "wallet_bonus": "โบนัส"
   },
   "pagination": {
     "page": "หน้าหนังสือ",
@@ -383,6 +385,7 @@ export default {
     "commision_report": "บันทึกส่วนลด",
     "betting_report": "บันทึกการเดิมพัน",
     "private_message": "ข้อความของเว็บไซต์สมาชิก",
+    "mail_box": "กล่องจดหมาย",
     "operation_report": "บันทึกการดำเนินงาน",
     "private_remark": "หมายเหตุภายใน",
     "member_withdrawal_settings": "การตั้งค่าการถอนสมาชิก",
@@ -417,7 +420,10 @@ export default {
     "menu": "เมนู",
     "h5BottomMenu": "เมนูล่าง H5",
     "webIntroduction": "ข้อมูลเว็บไซต์",
-    "footerSetting": "การตั้งค่าส่วนท้าย"
+    "footerSetting": "การตั้งค่าส่วนท้าย",
+    "floatingIcon": "ไอคอนลอย",
+    "contactUs": "ติดต่อเรา",
+    "indexPageImage": "รูปภาพหน้าแรก"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -629,7 +635,8 @@ export default {
     "single_member": "สมาชิกคนเดียว",
     "username": "บัญชี",
     "post_change_level": "ระดับสมาชิกหลังการเปลี่ยนแปลง",
-    "exclude_member_level": "ไม่รวมระดับสมาชิก"
+    "exclude_member_level": "ไม่รวมระดับสมาชิก",
+    "wallet_type": "ประเภทกระเป๋าสตางค์"
   },
   "table_header": {
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
@@ -966,7 +973,8 @@ export default {
     "membership_level": "ระดับสมาชิก",
     "member_level_id": "รหัสระดับสมาชิก",
     "hot": "ร้อน",
-    "new": "ใหม่"
+    "new": "ใหม่",
+    "wallet_type": "ประเภทกระเป๋าสตางค์"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1048,6 +1056,7 @@ export default {
     "homepage_section": "ส่วนหน้าแรก",
     "internal_page": "หน้าภายใน",
     "member_portal_title": "ชื่อพอร์ทัลสมาชิก",
+    "display_title": "แสดงชื่อเรื่อง",
     "sorting_method": "วิธีการเรียงลำดับ",
     "entrance_sorting": "การเรียงลำดับทางเข้า",
     "custom_entrance": "ทางเข้าที่กำหนดเอง",
@@ -1427,7 +1436,8 @@ export default {
     "electronic_wallet": "กระเป๋าเงินอิเล็กทรอนิกส์",
     "crypto_wallet": "กระเป๋าเงินคริปโต",
     "apple_pay": "แอปเปิ้ลเพย์",
-    "paypal": "เพย์พาว"
+    "paypal": "เพย์พาว",
+    "third_party_payment": "การชำระเงินของบุคคลที่สาม"
   },
   "service_type": {
     "deposit_flow": "กระแสการฝากเงิน",
