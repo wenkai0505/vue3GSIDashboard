@@ -270,7 +270,7 @@ export const routes: RouteRecordRaw[] = [
                     path: "PrivateMessage",
                     name: "EditPrivateMessage",
                     component: () => import("pages/MemberManagement/MemberList/Edit/PrivateMessage.vue"),
-                    meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.private_message" }
+                    meta: { menuShow: ["agent", "anibetAgent", "amusevip"], i18nKey: "menu.mail_box" }
                   },
                   /* {
                     path: "OperationReport",

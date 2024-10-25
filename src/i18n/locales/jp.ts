@@ -383,6 +383,7 @@ export default {
     "commision_report": "リベート記録",
     "betting_report": "ベット履歴",
     "private_message": "会員内部メッセージ",
+    "mail_box": "メールボックス",
     "operation_report": "操作ログ",
     "private_remark": "内部メモ",
     "member_withdrawal_settings": "出金設定",
@@ -417,7 +418,10 @@ export default {
     "menu": "Menu",
     "h5BottomMenu": "H5ボトムメニュー",
     "webIntroduction": "サイト説明ページ",
-    "footerSetting": "フッター設定"
+    "footerSetting": "フッター設定",
+    "floatingIcon": "フローティングアイコン",
+    "contactUs": "お問い合わせ",
+    "indexPageImage": "ホームページの画像"
   },
   "btn": {
     "query": "フィルター",
@@ -1049,6 +1053,7 @@ export default {
     "internal_page": "内部ページ",
     "customer_service_link": "カスタマーサービスリンク",
     "member_portal_title": "会員端タイトル",
+    "display_title": "タイトルを表示",
     "sorting_method": "並べ替え方法",
     "entrance_sorting": "エントランス並べ替え",
     "custom_entrance": "カスタムエントランス",

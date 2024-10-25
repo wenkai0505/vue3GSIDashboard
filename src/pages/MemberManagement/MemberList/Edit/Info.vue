@@ -1,5 +1,5 @@
 <template>
-  <q-card class="q-py-md no-shadow editWrapper">
+  <q-card ref="observedElement" class="q-py-xl no-shadow editWrapper">
     <q-form>
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
@@ -373,8 +373,8 @@
           </q-tr>
         </template>
       </q-table>
-
-      <q-card-actions class="q-py-md" align="center">
+      <!-- :style="width: elementWidth+'px'" -->
+      <q-card-actions class="action-btns" :style="{ width: elementWidth + 'px' }" align="center">
         <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
           {{ $t("btn.cancel") }}
         </q-btn>
@@ -425,7 +425,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { Ref, ref, reactive, onMounted, computed } from "vue"
+  import { Ref, ref, reactive, onMounted, onBeforeUnmount, computed, nextTick } from "vue"
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
@@ -482,6 +482,11 @@
     created_at: string
     created_by: number
   }
+
+  const elementWidth = ref<number>(0)
+  const observedElement = ref<any>(null)
+  let resizeObserver: ResizeObserver | null = null
+
   const form = reactive<GetMemberInformation>([
     {
       id: 0,
@@ -660,6 +665,32 @@
         // 取得資料失敗則踢回上一頁
         goBack()
       })
+  })
+
+  onMounted(() => {
+    nextTick(() => {
+      if (observedElement.value?.$el) {
+        const element = observedElement.value.$el as HTMLElement
+
+        resizeObserver = new ResizeObserver((entries) => {
+          for (let entry of entries) {
+            elementWidth.value = entry.contentRect.width
+          }
+        })
+
+        resizeObserver.observe(element)
+      } else {
+        console.error("observedElement or $el is null")
+      }
+    })
+  })
+
+  onBeforeUnmount(() => {
+    if (resizeObserver && observedElement.value?.$el) {
+      const element = observedElement.value.$el as HTMLElement
+      resizeObserver.unobserve(element)
+      resizeObserver.disconnect()
+    }
   })
 
   const handelBlockTags = (value: []) => {
@@ -1009,5 +1040,11 @@
         height: 18px;
       }
     }
+  }
+  .action-btns {
+    background: #fff;
+    position: fixed;
+    bottom: 1.875rem;
+    z-index: 1;
   }
 </style>
