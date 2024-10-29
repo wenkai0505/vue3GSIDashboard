@@ -1394,6 +1394,7 @@ export type CmsLangTitle = Partial<Record<LANGUAGE_TYPE.Enums, string>>
 
 export type CmsSettingItem = {
   lang: CmsLangTitle
+  contact_lang: CmsLangTitle
   icon: string
   selected_icon: string
   arrangement: CMS_ARRANGEMENT.Enums
@@ -1405,6 +1406,8 @@ export type CmsSettingItem = {
   row_show_mob: number
   logo_sort: string[]
   img_lang: CmsLangTitle
+  icon_lang: CmsLangTitle
+  contact_img_lang: CmsLangTitle
 }
 
 export type CmsEntranceItem = {

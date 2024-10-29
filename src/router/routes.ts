@@ -1114,6 +1114,60 @@ export const routes: RouteRecordRaw[] = [
                     meta: {}
                   }
                 ]
+              },
+              {
+                path: "FloatingIcon",
+                name: "CmsFloatingIcon",
+                component: () => import("pages/WebsiteSettings/Cms/FloatingIcon/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/FloatingIcon/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/FloatingIcon/List.vue"),
+                    name: "CmsFloatingIconList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/FloatingIcon/AddEdit.vue"),
+                    name: "CmsFloatingIconAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/FloatingIcon/AddEdit.vue"),
+                    name: "CmsFloatingIconEdit",
+                    meta: {}
+                  }
+                ]
+              },
+              {
+                path: "ContactUs",
+                name: "CmsContactUs",
+                component: () => import("pages/WebsiteSettings/Cms/ContactUs/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/ContactUs/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/ContactUs/List.vue"),
+                    name: "CmsContactUsList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/ContactUs/AddEdit.vue"),
+                    name: "CmsContactUsAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/ContactUs/AddEdit.vue"),
+                    name: "CmsContactUsEdit",
+                    meta: {}
+                  }
+                ]
               }
             ]
           },

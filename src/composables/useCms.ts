@@ -193,6 +193,7 @@ export function useCms() {
     title: "",
     setting: {
       lang: clone(titleLangObj.value),
+      contact_lang: clone(titleLangObj.value),
       icon: "",
       selected_icon: "",
       arrangement: CMS_ARRANGEMENT.Enums.SINGLE_COLUMN,
@@ -203,7 +204,9 @@ export function useCms() {
       row_show_pc: 0,
       row_show_mob: 0,
       logo_sort: [],
-      img_lang: clone(titleLangObj.value)
+      img_lang: clone(titleLangObj.value),
+      icon_lang: clone(titleLangObj.value),
+      contact_img_lang: clone(titleLangObj.value)
     },
     entrance: [],
     page: langList.value.map((e) => {
@@ -222,6 +225,7 @@ export function useCms() {
       title: "",
       setting: {
         lang: clone(titleLangObj.value),
+        contact_lang: clone(titleLangObj.value),
         icon: "",
         selected_icon: "",
         arrangement: CMS_ARRANGEMENT.Enums.SINGLE_COLUMN,
@@ -232,7 +236,9 @@ export function useCms() {
         row_show_pc: 0,
         row_show_mob: 0,
         logo_sort: [],
-        img_lang: clone(titleLangObj.value)
+        img_lang: clone(titleLangObj.value),
+        icon_lang: clone(titleLangObj.value),
+        contact_img_lang: clone(titleLangObj.value)
       },
       entrance: [],
       page: langList.value.map((e) => {
@@ -313,6 +319,7 @@ export function useCms() {
     cmsForm.value.title = item.title
 
     cmsForm.value.setting.lang = item.setting.lang
+    cmsForm.value.setting.contact_lang = item.setting.contact_lang
     cmsForm.value.setting.icon = formatImg({
       base64: item.setting.icon_base64,
       path: item.setting.icon_path,
@@ -352,6 +359,27 @@ export function useCms() {
 
       cmsForm.value.setting.img_lang[imgLangKey] = formatImg({
         path: cmsForm.value.setting.img_lang[imgLangKey] as string,
+        updatedTime: Date.now()
+      })
+    })
+
+    //icon多語
+    cmsForm.value.setting.icon_lang = item.setting.icon_lang
+    Object.keys(cmsForm.value.setting.icon_lang).forEach((key) => {
+      const imgLangKey = key as keyof typeof cmsForm.value.setting.icon_lang
+
+      cmsForm.value.setting.icon_lang[imgLangKey] = formatImg({
+        path: cmsForm.value.setting.icon_lang[imgLangKey] as string,
+        updatedTime: Date.now()
+      })
+    })
+    //聯繫多語
+    cmsForm.value.setting.contact_img_lang = item.setting.contact_img_lang
+    Object.keys(cmsForm.value.setting.contact_img_lang).forEach((key) => {
+      const imgLangKey = key as keyof typeof cmsForm.value.setting.contact_img_lang
+
+      cmsForm.value.setting.contact_img_lang[imgLangKey] = formatImg({
+        path: cmsForm.value.setting.contact_img_lang[imgLangKey] as string,
         updatedTime: Date.now()
       })
     })
