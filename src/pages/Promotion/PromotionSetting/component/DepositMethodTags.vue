@@ -59,7 +59,7 @@
 
   const bankCardTags = computed(() => mapFilteredGatewayList(FUND_METHOD_TYPE.Enums.MoneyTransfer))
 
-  const electronicWalletTags = computed(() => mapFilteredGatewayList(FUND_METHOD_TYPE.Enums.ElectronicWallet))
+  const electronicWalletTags = computed(() => mapFilteredGatewayList(FUND_METHOD_TYPE.Enums.ThirdPartyPayment))
 
   const handelBankCardTags = (value: number[]) => {
     form.value.bankCardTags = value
@@ -94,7 +94,7 @@
               if (Array.isArray(form.value.bankCardTags)) {
                 form.value.bankCardTags.push(id)
               }
-            } else if (tag.type === FUND_METHOD_TYPE.Enums.ElectronicWallet) {
+            } else if (tag.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment) {
               if (Array.isArray(form.value.electronicWallet)) {
                 form.value.electronicWallet.push(id)
               }

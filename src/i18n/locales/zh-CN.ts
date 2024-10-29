@@ -302,7 +302,9 @@ export default {
     "supplier_sorting": "供应商排序",
     "default": "默认",
     "custom": "自定义",
-    "sure_to_delete_information": "确定删除这笔资料吗?"
+    "sure_to_delete_information": "确定删除这笔资料吗?",
+    "generally": "一般",
+    "wallet_bonus": "赠金"
   },
   "pagination": {
     "page": "页",
@@ -633,7 +635,8 @@ export default {
     "single_member": "指定会员",
     "username": "帐号",
     "post_change_level": "异动后层级",
-    "exclude_member_level": "排除会员层级"
+    "exclude_member_level": "排除会员层级",
+    "wallet_type": "钱包类型"
   },
   "table_header": {
     "before_after_login": "登入前/后",
@@ -970,7 +973,8 @@ export default {
     "membership_level": "会员层级",
     "member_level_id": "派发等级",
     "hot": "热门",
-    "new": "新"
+    "new": "新",
+    "wallet_type": "钱包类型"
   },
   "message": {
     "success": "成功",
@@ -1433,7 +1437,8 @@ export default {
     "electronic_wallet": "电子钱包",
     "crypto_wallet": "虚拟货币钱包",
     "apple_pay": "苹果支付",
-    "paypal": "贝宝"
+    "paypal": "贝宝",
+    "third_party_payment": "第三方支付"
   },
   "service_type": {
     "deposit_flow": "存款",

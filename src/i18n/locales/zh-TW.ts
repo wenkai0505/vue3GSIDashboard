@@ -302,7 +302,9 @@ export default {
     "supplier_sorting": "供應商排序",
     "default": "預設",
     "custom": "自訂",
-    "sure_to_delete_information": "確定刪除這筆資料嗎?"
+    "sure_to_delete_information": "確定刪除這筆資料嗎?",
+    "generally": "一般",
+    "wallet_bonus": "贈金"
   },
   "pagination": {
     "page": "頁",
@@ -633,7 +635,8 @@ export default {
     "single_member": "指定會員",
     "username": "帳號",
     "post_change_level": "異動後層級",
-    "exclude_member_level": "排除會員層級"
+    "exclude_member_level": "排除會員層級",
+    "wallet_type": "錢包類型"
   },
   "table_header": {
     "before_after_login": "登入前/後",
@@ -970,7 +973,8 @@ export default {
     "membership_level": "會員層級",
     "member_level_id": "派發等級",
     "hot": "熱門",
-    "new": "新"
+    "new": "新",
+    "wallet_type": "錢包類型"
   },
   "message": {
     "success": "成功",
@@ -1433,7 +1437,8 @@ export default {
     "electronic_wallet": "電子錢包",
     "crypto_wallet": "虛擬貨幣錢包",
     "apple_pay": "蘋果支付",
-    "paypal": "貝寶"
+    "paypal": "貝寶",
+    "third_party_payment": "第三方支付"
   },
   "service_type": {
     "deposit_flow": "存款",

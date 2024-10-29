@@ -302,7 +302,9 @@ export default {
     "supplier_sorting": "サプライヤーの仕分け",
     "default": "デフォルト",
     "custom": "カスタム",
-    "sure_to_delete_information": "この情報を削除してもよろしいですか?"
+    "sure_to_delete_information": "この情報を削除してもよろしいですか?",
+    "generally": "一般的に",
+    "wallet_bonus": "ボーナス"
   },
   "pagination": {
     "page": "ページ",
@@ -633,7 +635,8 @@ export default {
     "single_member": "指定会員",
     "username": "アカウント",
     "post_change_level": "変更後層級",
-    "exclude_member_level": "メンバーシップ層を除外する"
+    "exclude_member_level": "メンバーシップ層を除外する",
+    "wallet_type": "財布の種類"
   },
   "table_header": {
     "before_after_login": "ログイン前/後",
@@ -970,7 +973,8 @@ export default {
     "membership_level": "会員レベル",
     "member_level_id": "メンバーレベルID",
     "hot": "人気",
-    "new": "新しい"
+    "new": "新しい",
+    "wallet_type": "財布の種類"
   },
   "message": {
     "success": "成功",
@@ -1433,7 +1437,8 @@ export default {
     "electronic_wallet": "電子財布",
     "crypto_wallet": "暗号通貨財布",
     "apple_pay": "Apple Pay",
-    "paypal": "PayPal"
+    "paypal": "PayPal",
+    "third_party_payment": "第三者支払い"
   },
   "service_type": {
     "deposit_flow": "入金",

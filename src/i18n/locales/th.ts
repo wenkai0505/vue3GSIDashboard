@@ -302,7 +302,9 @@ export default {
     "supplier_sorting": "การเรียงลำดับซัพพลายเออร์",
     "default": "ค่าเริ่มต้น",
     "custom": "กำหนดเอง",
-    "sure_to_delete_information": "คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลนี้"
+    "sure_to_delete_information": "คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลนี้",
+    "generally": "โดยทั่วไป",
+    "wallet_bonus": "โบนัส"
   },
   "pagination": {
     "page": "หน้าหนังสือ",
@@ -633,7 +635,8 @@ export default {
     "single_member": "สมาชิกคนเดียว",
     "username": "บัญชี",
     "post_change_level": "ระดับสมาชิกหลังการเปลี่ยนแปลง",
-    "exclude_member_level": "ไม่รวมระดับสมาชิก"
+    "exclude_member_level": "ไม่รวมระดับสมาชิก",
+    "wallet_type": "ประเภทกระเป๋าสตางค์"
   },
   "table_header": {
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
@@ -970,7 +973,8 @@ export default {
     "membership_level": "ระดับสมาชิก",
     "member_level_id": "รหัสระดับสมาชิก",
     "hot": "ร้อน",
-    "new": "ใหม่"
+    "new": "ใหม่",
+    "wallet_type": "ประเภทกระเป๋าสตางค์"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1432,7 +1436,8 @@ export default {
     "electronic_wallet": "กระเป๋าเงินอิเล็กทรอนิกส์",
     "crypto_wallet": "กระเป๋าเงินคริปโต",
     "apple_pay": "แอปเปิ้ลเพย์",
-    "paypal": "เพย์พาว"
+    "paypal": "เพย์พาว",
+    "third_party_payment": "การชำระเงินของบุคคลที่สาม"
   },
   "service_type": {
     "deposit_flow": "กระแสการฝากเงิน",

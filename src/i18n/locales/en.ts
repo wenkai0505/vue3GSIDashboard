@@ -302,7 +302,9 @@ export default {
     "supplier_sorting": "Supplier sorting",
     "default": "Default",
     "custom": "Custom",
-    "sure_to_delete_information": "Are you sure you want to delete this information?"
+    "sure_to_delete_information": "Are you sure you want to delete this information?",
+    "generally": "Generally",
+    "wallet_bonus": "Bonus"
   },
   "pagination": {
     "page": "Page",
@@ -633,7 +635,8 @@ export default {
     "single_member": "Single Member",
     "username": "Account",
     "post_change_level": "Membership Level After Change",
-    "exclude_member_level": "Exclude membership tiers"
+    "exclude_member_level": "Exclude membership tiers",
+    "wallet_type": "Wallet Type"
   },
   "table_header": {
     "before_after_login": "Before/after login",
@@ -970,7 +973,8 @@ export default {
     "membership_level": "Membership level",
     "member_level_id": "Member Level ID",
     "hot": "Hot",
-    "new": "New"
+    "new": "New",
+    "wallet_type": "Wallet Type"
   },
   "message": {
     "success": "Success",
@@ -1433,7 +1437,8 @@ export default {
     "electronic_wallet": "Electronic Wallet",
     "crypto_wallet": "Crypto Wallet",
     "apple_pay": "Apple Pay",
-    "paypal": "Paypal"
+    "paypal": "Paypal",
+    "third_party_payment": "Third Party Payment"
   },
   "service_type": {
     "deposit_flow": "Deposit Flow",
