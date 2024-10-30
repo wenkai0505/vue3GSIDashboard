@@ -67,6 +67,17 @@ export const updateMemberInfo = (params: Request.GetMemberDetail) =>
     needToken: true
   })
 
+export const updateMemberRestWithdrawalPw = (id: number) =>
+  put<Response.GetMemberList>(
+    `/member/${id}/reset_withdrawal_password`,
+    {},
+    {
+      name: "updateMemberRestWithdrawalPw",
+
+      needToken: true
+    }
+  )
+
 export const addMemberAccount = (params: Request.GetMemberDetail) => {
   return post<Response.GetMemberList>("/member", params, {
     name: "addMemberAccount"

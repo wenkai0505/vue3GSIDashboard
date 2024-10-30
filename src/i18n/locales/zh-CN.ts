@@ -1085,7 +1085,8 @@ export default {
     "about_us": "关于我们",
     "term_condition": "条款与条件",
     "privacy_policy": "隐私政策",
-    "responsible_gaming": "负责任游戏"
+    "responsible_gaming": "负责任游戏",
+    "contact_information": "联系资讯"
   },
   "action_type": {
     "deposit": "存款",
@@ -1411,7 +1412,10 @@ export default {
     "customer_support_links": "客服链接",
     "live_chat": "Live Chat",
     "line": "Line",
-    "telegram": "TG"
+    "telegram": "TG",
+    "withdrawal_password": "出款密码",
+    "remove": "移除",
+    "not_set": "未设定"
   },
   "site_operation_type": {
     "in_operation": "营运中",

@@ -1085,7 +1085,8 @@ export default {
     "about_us": "About Us",
     "term_condition": "Term & Condition",
     "privacy_policy": "Privacy Policy",
-    "responsible_gaming": "Responsible Gaming"
+    "responsible_gaming": "Responsible Gaming",
+    "contact_information": "Contact information"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1411,7 +1412,10 @@ export default {
     "customer_support_links": "Customer service link",
     "live_chat": "Live Chat",
     "line": "Line",
-    "telegram": "TG"
+    "telegram": "TG",
+    "withdrawal_password": "Withdrawal password",
+    "remove": "Remove",
+    "not_set": "Not set"
   },
   "site_operation_type": {
     "in_operation": "In Operation",

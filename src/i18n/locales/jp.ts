@@ -1085,7 +1085,8 @@ export default {
     "about_us": "私たちについて",
     "term_condition": "利用規約",
     "privacy_policy": "プライバシーポリシー",
-    "responsible_gaming": "責任あるゲーミング"
+    "responsible_gaming": "責任あるゲーミング",
+    "contact_information": "連絡先"
   },
   "action_type": {
     "deposit": "入金",
@@ -1411,7 +1412,10 @@ export default {
     "customer_support_links": "カスタマーサービスリンク",
     "live_chat": "Live Chat",
     "line": "Line",
-    "telegram": "TG"
+    "telegram": "TG",
+    "withdrawal_password": "出金パスワード",
+    "remove": "取り除く",
+    "not_set": "未設定"
   },
   "site_operation_type": {
     "in_operation": "運営中",

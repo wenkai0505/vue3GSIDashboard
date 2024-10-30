@@ -42,7 +42,37 @@
               disable
             />
           </div>
+          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("website_settings.withdrawal_password") }}</div>
+            </q-card-section>
 
+            <q-card-actions align="left">
+              <q-btn color="grey-7" class="q-mr-sm" style="width: 60px" v-if="!formData.has_withdrawal_pass">
+                {{ $t("website_settings.not_set") }}
+              </q-btn>
+              <q-btn color="red-7" class="q-mr-md" style="width: 60px" @click="removeWithdrawalPw" v-else>
+                {{ $t("website_settings.remove") }}
+              </q-btn>
+            </q-card-actions>
+          </q-card>
+          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("query_params.account_status") }}</div>
+            </q-card-section>
+
+            <q-card-actions align="left">
+              <q-btn-toggle
+                v-model="formData.is_ban"
+                toggle-color="main-color"
+                map-options
+                :options="[
+                  { label: t('common.un_frozen'), value: false },
+                  { label: t('common.frozen'), value: true }
+                ]"
+              />
+            </q-card-actions>
+          </q-card>
           <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
               <div>{{ $t("table_header.status") }}</div>
@@ -74,6 +104,7 @@
               </div>
             </q-card-actions>
           </q-card>
+
           <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
               <div>{{ $t("query_params.account_status") }}</div>
@@ -431,7 +462,12 @@
   import { useI18n } from "vue-i18n"
 
   import { useSearch } from "@/hook/useSearch"
-  import { getMemberDetail, updateMemberInfo, getMemberQuotaMemberSearch } from "@/api/member"
+  import {
+    getMemberDetail,
+    updateMemberInfo,
+    getMemberQuotaMemberSearch,
+    updateMemberRestWithdrawalPw
+  } from "@/api/member"
   import { GENDER, COUNTRY_PHONE_CODE } from "@/utils/constants"
   import { QTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
@@ -512,7 +548,8 @@
       blockWithdrawalTags: [],
       blockPromotionTags: [],
       agent_id: 0,
-      img: []
+      img: [],
+      has_withdrawal_pass: false
     }
   ])
   //刪除跟更換圖片都要寫入delImgId 給後端
@@ -608,6 +645,8 @@
         formData.country = data.country
         formData.way_to_register = data.way_to_register
         formData.last_ip = data.last_ip.String
+
+        formData.has_withdrawal_pass = data.has_withdrawal_pass
 
         formData.last_deposit_time = data.last_deposit_at
           ? format(new Date(data.last_deposit_at), "yyyy-MM-dd HH:mm:ss")
@@ -890,6 +929,28 @@
       // 将新对象添加到 accountOption 数组中
       accountOption.value.push(newItem as never)
     })
+  }
+
+  //移除取款密碼
+  const removeWithdrawalPw = async () => {
+    const res = await updateMemberRestWithdrawalPw(parseInt(route.params.id as string))
+
+    if (res?.code === 0) {
+      formData.has_withdrawal_pass = false
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
   }
 
   const dialogConfigs = reactive<{

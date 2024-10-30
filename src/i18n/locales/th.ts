@@ -1084,7 +1084,8 @@ export default {
     "about_us": "เกี่ยวกับเรา",
     "term_condition": "ข้อกำหนดและเงื่อนไข",
     "privacy_policy": "นโยบายความเป็นส่วนตัว",
-    "responsible_gaming": "การเล่นเกมอย่างมีความรับผิดชอบ"
+    "responsible_gaming": "การเล่นเกมอย่างมีความรับผิดชอบ",
+    "contact_information": "ข้อมูลการติดต่อ"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -1410,7 +1411,10 @@ export default {
     "customer_support_links": "ลิงค์บริการลูกค้า",
     "live_chat": "แชทสด",
     "line": "เส้น",
-    "telegram": "ทีจี"
+    "telegram": "ทีจี",
+    "withdrawal_password": "การถอนรหัสผ่าน",
+    "remove": "ลบ",
+    "not_set": "ไม่ได้ตั้งค่า"
   },
   "site_operation_type": {
     "in_operation": "ในการดำเนินงาน",

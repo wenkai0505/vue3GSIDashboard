@@ -168,6 +168,7 @@ export type MemberItem = {
   enable_or_disable: number
   account_frozen: boolean
   wallets: { currency: string; turnover: number; audit_turnover: number }
+  has_withdrawal_pass: boolean
 }
 
 export type GetMemberList = MemberItem[]
@@ -220,6 +221,7 @@ export type MemberInformationItem = {
   blockPromotionTags: number[]
   agent_id: number
   img: ImageItem[]
+  has_withdrawal_pass: boolean
 }
 export type GetMemberInformation = MemberInformationItem[]
 
