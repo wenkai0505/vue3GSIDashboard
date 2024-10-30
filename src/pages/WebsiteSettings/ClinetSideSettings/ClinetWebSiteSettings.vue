@@ -223,6 +223,9 @@
       border: 1px solid #c2c2ca;
       border-radius: 6px;
       padding-right: 45px;
+      :deep(.q-toggle) {
+        width: 100px;
+      }
     }
     .link-container {
       width: 43.75rem;
