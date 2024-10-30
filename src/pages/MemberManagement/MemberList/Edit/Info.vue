@@ -48,10 +48,10 @@
             </q-card-section>
 
             <q-card-actions align="left">
-              <q-btn color="grey-7" class="q-mr-sm" style="width: 60px" v-if="!formData.has_withdrawal_pass">
+              <q-btn color="grey-7" class="q-mr-sm" v-if="!formData.has_withdrawal_pass">
                 {{ $t("website_settings.not_set") }}
               </q-btn>
-              <q-btn color="red-7" class="q-mr-md" style="width: 60px" @click="removeWithdrawalPw" v-else>
+              <q-btn color="red-7" class="q-mr-md" @click="removeWithdrawalPw" v-else>
                 {{ $t("website_settings.remove") }}
               </q-btn>
             </q-card-actions>
