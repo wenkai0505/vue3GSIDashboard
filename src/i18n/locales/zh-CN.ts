@@ -304,7 +304,9 @@ export default {
     "custom": "自定义",
     "sure_to_delete_information": "确定删除这笔资料吗?",
     "generally": "一般",
-    "wallet_bonus": "赠金"
+    "wallet_bonus": "赠金",
+    "self_excluded": "已排除",
+    "self_active": "活跃"
   },
   "pagination": {
     "page": "页",
@@ -423,7 +425,21 @@ export default {
     "footerSetting": "Footer设置",
     "floatingIcon": "悬浮icon",
     "contactUs": "联络我们",
-    "indexPageImage": "首页形象图"
+    "indexPageImage": "首页形象图",
+    "register": "注册页",
+    "forgetPassword": "忘记密码",
+    "vip": "VIP",
+    "basicInformation": "基本资料",
+    "withdrawalSettings": "出款设定",
+    "siteMessage": "站内信",
+    "historicalRecord": "历史纪录",
+    "order": "处理中订单",
+    "agentDetails": "代理详情",
+    "download": "APP下载页面",
+    "websiteInformation": "网站资讯",
+    "getMoney": "领取礼金",
+    "kyc": "KYC",
+    "news": "NEWS"
   },
   "btn": {
     "query": "筛选",
@@ -636,7 +652,8 @@ export default {
     "username": "帐号",
     "post_change_level": "异动后层级",
     "exclude_member_level": "排除会员层级",
-    "wallet_type": "钱包类型"
+    "wallet_type": "钱包类型",
+    "self_exclusion_status": "自主停用状态"
   },
   "table_header": {
     "before_after_login": "登入前/后",
@@ -1071,7 +1088,8 @@ export default {
     "about_us": "关于我们",
     "term_condition": "条款与条件",
     "privacy_policy": "隐私政策",
-    "responsible_gaming": "负责任游戏"
+    "responsible_gaming": "负责任游戏",
+    "contact_information": "联系资讯"
   },
   "action_type": {
     "deposit": "存款",
@@ -1397,7 +1415,10 @@ export default {
     "customer_support_links": "客服链接",
     "live_chat": "Live Chat",
     "line": "Line",
-    "telegram": "TG"
+    "telegram": "TG",
+    "withdrawal_password": "出款密码",
+    "remove": "移除",
+    "not_set": "未设定"
   },
   "site_operation_type": {
     "in_operation": "营运中",

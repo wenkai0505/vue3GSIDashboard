@@ -304,7 +304,9 @@ export default {
     "custom": "Custom",
     "sure_to_delete_information": "Are you sure you want to delete this information?",
     "generally": "Generally",
-    "wallet_bonus": "Bonus"
+    "wallet_bonus": "Bonus",
+    "self_excluded": "Excluded",
+    "self_active": "Active"
   },
   "pagination": {
     "page": "Page",
@@ -423,7 +425,21 @@ export default {
     "footerSetting": "Footer settings",
     "floatingIcon": "Floating icon",
     "contactUs": "Contact us",
-    "indexPageImage": "Home page Image"
+    "indexPageImage": "Home page Image",
+    "register": "Registration page",
+    "forgetPassword": "Forget password",
+    "vip": "VIP",
+    "basicInformation": "Basic information",
+    "withdrawalSettings": "Withdrawal settings",
+    "siteMessage": "Site message",
+    "historicalRecord": "Historical record",
+    "order": "Pending Status",
+    "agentDetails": "Agent details",
+    "download": "APP download page",
+    "websiteInformation": "Website Information",
+    "getMoney": "Get gift money",
+    "kyc": "KYC",
+    "news": "NEWS"
   },
   "btn": {
     "query": "params",
@@ -636,7 +652,8 @@ export default {
     "username": "Account",
     "post_change_level": "Membership Level After Change",
     "exclude_member_level": "Exclude membership tiers",
-    "wallet_type": "Wallet Type"
+    "wallet_type": "Wallet Type",
+    "self_exclusion_status": "Self Exclusion Status"
   },
   "table_header": {
     "before_after_login": "Before/after login",
@@ -1071,7 +1088,8 @@ export default {
     "about_us": "About Us",
     "term_condition": "Term & Condition",
     "privacy_policy": "Privacy Policy",
-    "responsible_gaming": "Responsible Gaming"
+    "responsible_gaming": "Responsible Gaming",
+    "contact_information": "Contact information"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1397,7 +1415,10 @@ export default {
     "customer_support_links": "Customer service link",
     "live_chat": "Live Chat",
     "line": "Line",
-    "telegram": "TG"
+    "telegram": "TG",
+    "withdrawal_password": "Withdrawal password",
+    "remove": "Remove",
+    "not_set": "Not set"
   },
   "site_operation_type": {
     "in_operation": "In Operation",

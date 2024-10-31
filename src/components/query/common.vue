@@ -404,7 +404,8 @@
     "receiveStatus",
     "memberLevelAfterChange",
     "excludeMemberTag",
-    "excludeMemberLevel"
+    "excludeMemberLevel",
+    "selfExclusionStatus"
   ]
 
   // 映射配置和相應的name值
@@ -483,7 +484,8 @@
     useReceiveStatus: "receiveStatus",
     useUsername: "username",
     useAccount: "account",
-    useMemberLevelAfterChange: "memberLevel"
+    useMemberLevelAfterChange: "memberLevel",
+    useSelfExclusionStatus: "selfExclusionStatus"
   }
 
   const resetFields = Object.keys(configToNameMap)

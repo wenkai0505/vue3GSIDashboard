@@ -206,6 +206,7 @@ export type MemberInformationItem = {
   blockPromotionTags: number[]
   agent_id: number
   img: ImageItem[]
+  self_exclusion_at: number
 }
 export type GetMemberInformation = MemberInformationItem[]
 

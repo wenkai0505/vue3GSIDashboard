@@ -37,6 +37,7 @@ export type GetMemberList = BaseRequest & {
   not_level?: number
   start: number
   end: number
+  selfExclusionStatus: string
 }
 
 export type GetMemberLevelSettings = BaseRequest
