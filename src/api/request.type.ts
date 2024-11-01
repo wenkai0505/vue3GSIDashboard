@@ -129,6 +129,7 @@ export type GetDepositAndWithdrawalList = BaseRequest & {
   start: number
   end: number
   dateType: number
+  selfExclusionStatus: string
 }
 export type GetDepositAndWithdrawalDetail = {
   id?: number

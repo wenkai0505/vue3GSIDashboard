@@ -66,7 +66,7 @@ export const getMemberListExport = async (params: Request.GetMemberList) => {
     not_level: params.not_level,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
-    self_exclusion_status: params.self_exclusion_status
+    self_exclusion_status: params.selfExclusionStatus
   }
   return get<Response.exportItem>("/member/list/export", payload, {
     name: "getMemberListExport",
