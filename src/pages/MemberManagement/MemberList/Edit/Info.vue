@@ -536,7 +536,8 @@
       blockPromotionTags: [],
       agent_id: 0,
       img: [],
-      self_exclusion_at: 0
+      self_exclusion_at: 0,
+      has_withdrawal_pass: false
     }
   ])
   //刪除跟更換圖片都要寫入delImgId 給後端
