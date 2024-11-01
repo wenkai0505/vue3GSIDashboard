@@ -55,8 +55,7 @@ export const exportDepositList = async (params: Request.GetDepositAndWithdrawalL
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
     date_type: 0,
     offset: params.offset,
-    size: params.size,
-    self_exclusion_status: params.selfExclusionStatus
+    size: params.size
   }
 
   if (params.firstDeposit !== undefined && params.firstDeposit !== null) {
