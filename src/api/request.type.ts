@@ -21,7 +21,8 @@ import {
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
   WITHDRAWAL_PASSWORD,
-  OPEN_LOBBY_MODE
+  OPEN_LOBBY_MODE,
+  KYC_TYPE
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -1441,6 +1442,18 @@ export type CmsForm = {
   page: CmsPageItem[]
 }
 
+export type kycSettingLangItem = {
+  code: LANGUAGE_TYPE.Enums
+  title: string
+  description: string
+}
+
+export type kycSetting = {
+  display: boolean
+  type: KYC_TYPE.Enums,
+  lang: kycSettingLangItem[]
+}
+
 export type PutSettings = {
   require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
@@ -1450,7 +1463,8 @@ export type PutSettings = {
       compID: string
       enable: boolean
     }
-  }
+  },
+  kyc_setting: kycSetting[]
 }
 export type ProductManage = BaseRequest & {
   game_type: GAME_TYPE.Enums

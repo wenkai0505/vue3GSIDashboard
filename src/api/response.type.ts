@@ -73,6 +73,7 @@ export type GetSettings = {
   customer_services: string
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
   withdrawal_password: WITHDRAWAL_PASSWORD.Enums
+  kyc_setting: string
 }
 
 export type ChartItem = {

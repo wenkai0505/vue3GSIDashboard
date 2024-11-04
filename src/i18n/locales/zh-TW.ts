@@ -304,7 +304,9 @@ export default {
     "custom": "自訂",
     "sure_to_delete_information": "確定刪除這筆資料嗎?",
     "generally": "一般",
-    "wallet_bonus": "贈金"
+    "wallet_bonus": "贈金",
+    "self_excluded": "已排除",
+    "self_active": "活躍"
   },
   "pagination": {
     "page": "頁",
@@ -650,7 +652,8 @@ export default {
     "username": "帳號",
     "post_change_level": "異動後層級",
     "exclude_member_level": "排除會員層級",
-    "wallet_type": "錢包類型"
+    "wallet_type": "錢包類型",
+    "self_exclusion_status": "自我排除狀態"
   },
   "table_header": {
     "before_after_login": "登入前/後",
@@ -1415,7 +1418,8 @@ export default {
     "telegram": "TG",
     "withdrawal_password": "出款密碼",
     "remove": "移除",
-    "not_set": "未設定"
+    "not_set": "未設定",
+    "kyc_setting": "KYC設定"
   },
   "site_operation_type": {
     "in_operation": "營運中",
@@ -1625,5 +1629,12 @@ export default {
     "promoton_bonus": "优惠活动",
     "rebate": "返水",
     "commission": "代理"
+  },
+  "kyc_type": {
+    "id": "身分證",
+    "driver_license": "駕照",
+    "selfie": "自拍照",
+    "insurance": "保險證",
+    "payslip": "薪資單"
   }
 };

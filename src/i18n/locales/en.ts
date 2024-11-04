@@ -304,7 +304,9 @@ export default {
     "custom": "Custom",
     "sure_to_delete_information": "Are you sure you want to delete this information?",
     "generally": "Generally",
-    "wallet_bonus": "Bonus"
+    "wallet_bonus": "Bonus",
+    "self_excluded": "Excluded",
+    "self_active": "Active"
   },
   "pagination": {
     "page": "Page",
@@ -650,7 +652,8 @@ export default {
     "username": "Account",
     "post_change_level": "Membership Level After Change",
     "exclude_member_level": "Exclude membership tiers",
-    "wallet_type": "Wallet Type"
+    "wallet_type": "Wallet Type",
+    "self_exclusion_status": "Self-Exclusion Status"
   },
   "table_header": {
     "before_after_login": "Before/after login",
@@ -1415,7 +1418,8 @@ export default {
     "telegram": "TG",
     "withdrawal_password": "Withdrawal password",
     "remove": "Remove",
-    "not_set": "Not set"
+    "not_set": "Not set",
+    "kyc_setting": "KYC Setting"
   },
   "site_operation_type": {
     "in_operation": "In Operation",
@@ -1625,5 +1629,12 @@ export default {
     "promoton_bonus": "Promotions",
     "rebate": "Rebate",
     "commission": "Commission"
+  },
+  "kyc_type": {
+    "id": "ID card",
+    "driver_license": "drving license",
+    "selfie": "Selfie",
+    "insurance": "Insurance",
+    "payslip": "Payslip"
   }
 };
