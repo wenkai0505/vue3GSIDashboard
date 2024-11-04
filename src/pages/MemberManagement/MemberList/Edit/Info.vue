@@ -983,16 +983,19 @@
   const formattedDate = computed<string>(() => {
     return formData.self_exclusion_at
       ? date.formatDate(formData.self_exclusion_at * 1000, "YYYY/MM/DD")
-      : date.formatDate(Date.now(), "YYYY/MM/DD")
+      : ''
   })
 
   const updateSelfExclusionAtToUnix = (newDate: string) => {
-    formData.self_exclusion_at = Math.floor(new Date(newDate).getTime() / 1000)
+    const d = new Date(newDate)
+    d.setHours(23, 59, 59, 0)
+
+    formData.self_exclusion_at = Math.floor(new Date(d).getTime() / 1000)
   }
 
   const isSelfExcluded = () => {
-    let maxDate = date.addToDate(Date.now(), { days: 1 })
-    maxDate.setHours(0, 0, 0, 0)
+    let maxDate = date.addToDate(Date.now(), { days: 0 })
+    maxDate.setHours(23, 59, 59, 0)
 
     return formData.self_exclusion_at ? formData.self_exclusion_at >= Math.floor(maxDate.getTime() / 1000) : false
   }
