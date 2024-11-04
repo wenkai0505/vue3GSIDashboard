@@ -9,3 +9,8 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.GENERALLY]: "common.generally",
   [Enums.BONUS]: "common.wallet_bonus"
 }
+
+export const LongI18nKeys: Record<Enums, string> = {
+  [Enums.GENERALLY]: "common.cash_wallet",
+  [Enums.BONUS]: "common.gift_wallet"
+}

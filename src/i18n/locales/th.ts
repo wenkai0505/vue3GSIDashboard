@@ -304,7 +304,11 @@ export default {
     "custom": "กำหนดเอง",
     "sure_to_delete_information": "คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลนี้",
     "generally": "โดยทั่วไป",
-    "wallet_bonus": "โบนัส"
+    "wallet_bonus": "โบนัส",
+    "cash_wallet": "กระเป๋าเงินสด",
+    "gift_wallet": "กระเป๋าเงินของขวัญ",
+    "self_excluded": "ไม่รวม",
+    "self_active": "คล่องแคล่ว"
   },
   "pagination": {
     "page": "หน้าหนังสือ",
@@ -423,7 +427,21 @@ export default {
     "footerSetting": "การตั้งค่าส่วนท้าย",
     "floatingIcon": "ไอคอนลอย",
     "contactUs": "ติดต่อเรา",
-    "indexPageImage": "รูปภาพหน้าแรก"
+    "indexPageImage": "รูปภาพหน้าแรก",
+    "register": "หน้าลงทะเบียน",
+    "forgetPassword": "ลืมรหัสผ่าน",
+    "vip": "VIP",
+    "basicInformation": "ข้อมูลพื้นฐาน",
+    "withdrawalSettings": "การตั้งค่าการถอนเงิน",
+    "siteMessage": "ข้อความของไซต์",
+    "historicalRecord": "บันทึกประวัติศาสตร์",
+    "order": "สถานะรอดำเนินการ",
+    "agentDetails": "รายละเอียดตัวแทน",
+    "download": "หน้าดาวน์โหลดแอพ",
+    "websiteInformation": "การตั้งค่าข้อมูลเว็บไซต์",
+    "getMoney": "รับเงินของขวัญ",
+    "kyc": "KYC",
+    "news": "NEWS"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -636,7 +654,8 @@ export default {
     "username": "บัญชี",
     "post_change_level": "ระดับสมาชิกหลังการเปลี่ยนแปลง",
     "exclude_member_level": "ไม่รวมระดับสมาชิก",
-    "wallet_type": "ประเภทกระเป๋าสตางค์"
+    "wallet_type": "ประเภทกระเป๋าสตางค์",
+    "self_exclusion_status": "สถานะการยกเว้นตนเอง"
   },
   "table_header": {
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
@@ -1070,7 +1089,8 @@ export default {
     "about_us": "เกี่ยวกับเรา",
     "term_condition": "ข้อกำหนดและเงื่อนไข",
     "privacy_policy": "นโยบายความเป็นส่วนตัว",
-    "responsible_gaming": "การเล่นเกมอย่างมีความรับผิดชอบ"
+    "responsible_gaming": "การเล่นเกมอย่างมีความรับผิดชอบ",
+    "contact_information": "ข้อมูลการติดต่อ"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -1396,7 +1416,14 @@ export default {
     "customer_support_links": "ลิงค์บริการลูกค้า",
     "live_chat": "แชทสด",
     "line": "เส้น",
-    "telegram": "ทีจี"
+    "telegram": "ทีจี",
+    "withdrawal_password": "การถอนรหัสผ่าน",
+    "remove": "ลบ",
+    "not_set": "ไม่ได้ตั้งค่า",
+    "kyc_setting": "การตั้งค่า KYC",
+    "gift_wallet_settings": "การตั้งค่ากระเป๋าเงินของขวัญ",
+    "enable_gift_wallet": "เปิดใช้งานกระเป๋าเงินของขวัญ",
+    "deduct_from_bets_first": "หักออกจากเดิมพันก่อน"
   },
   "site_operation_type": {
     "in_operation": "ในการดำเนินงาน",
@@ -1436,7 +1463,8 @@ export default {
     "electronic_wallet": "กระเป๋าเงินอิเล็กทรอนิกส์",
     "crypto_wallet": "กระเป๋าเงินคริปโต",
     "apple_pay": "แอปเปิ้ลเพย์",
-    "paypal": "เพย์พาว"
+    "paypal": "เพย์พาว",
+    "third_party_payment": "การชำระเงินของบุคคลที่สาม"
   },
   "service_type": {
     "deposit_flow": "กระแสการฝากเงิน",
@@ -1605,5 +1633,11 @@ export default {
     "promoton_bonus": "โปรโมชั่น",
     "rebate": "ส่วนลด",
     "commission": "คอมมิชชั่น"
+  },
+  "kyc_type": {
+    "id": "บัตรประจำตัวประชาชน",
+    "driver_license": "ใบขับขี่",
+    "selfie": "เซลฟี่",
+    "insurance": "ประกันภัย"
   }
 };

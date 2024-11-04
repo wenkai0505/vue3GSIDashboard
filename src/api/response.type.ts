@@ -60,6 +60,8 @@ export type GetSettings = {
   register_method: REGISTER_METHOD.Enums
   agent_type: AGENT_TYPE.Enums
   utc_offset: number
+  wallet_type_bonus_flag: boolean
+  wallet_type_order: BONUS_WALLET_TYPE.Enums
 }
 
 export type ChartItem = {

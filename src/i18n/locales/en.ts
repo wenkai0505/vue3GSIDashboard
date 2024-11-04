@@ -304,7 +304,11 @@ export default {
     "custom": "Custom",
     "sure_to_delete_information": "Are you sure you want to delete this information?",
     "generally": "Generally",
-    "wallet_bonus": "Bonus"
+    "wallet_bonus": "Bonus",
+    "cash_wallet": "Cash Wallet",
+    "gift_wallet": "Gift Wallet",
+    "self_excluded": "Excluded",
+    "self_active": "Active"
   },
   "pagination": {
     "page": "Page",
@@ -423,7 +427,21 @@ export default {
     "footerSetting": "Footer settings",
     "floatingIcon": "Floating icon",
     "contactUs": "Contact us",
-    "indexPageImage": "Home page Image"
+    "indexPageImage": "Home page Image",
+    "register": "Registration page",
+    "forgetPassword": "Forget password",
+    "vip": "VIP",
+    "basicInformation": "Basic information",
+    "withdrawalSettings": "Withdrawal settings",
+    "siteMessage": "Site message",
+    "historicalRecord": "Historical record",
+    "order": "Pending Status",
+    "agentDetails": "Agent details",
+    "download": "APP download page",
+    "websiteInformation": "Website Information",
+    "getMoney": "Get gift money",
+    "kyc": "KYC",
+    "news": "NEWS"
   },
   "btn": {
     "query": "params",
@@ -636,7 +654,8 @@ export default {
     "username": "Account",
     "post_change_level": "Membership Level After Change",
     "exclude_member_level": "Exclude membership tiers",
-    "wallet_type": "Wallet Type"
+    "wallet_type": "Wallet Type",
+    "self_exclusion_status": "Self-Exclusion Status"
   },
   "table_header": {
     "before_after_login": "Before/after login",
@@ -1071,7 +1090,8 @@ export default {
     "about_us": "About Us",
     "term_condition": "Term & Condition",
     "privacy_policy": "Privacy Policy",
-    "responsible_gaming": "Responsible Gaming"
+    "responsible_gaming": "Responsible Gaming",
+    "contact_information": "Contact information"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1397,7 +1417,14 @@ export default {
     "customer_support_links": "Customer service link",
     "live_chat": "Live Chat",
     "line": "Line",
-    "telegram": "TG"
+    "telegram": "TG",
+    "withdrawal_password": "Withdrawal password",
+    "remove": "Remove",
+    "not_set": "Not set",
+    "kyc_setting": "KYC Setting",
+    "gift_wallet_settings": "Gift Wallet Settings",
+    "enable_gift_wallet": "Enable Gift Wallet",
+    "deduct_from_bets_first": "Deduct from Bets First"
   },
   "site_operation_type": {
     "in_operation": "In Operation",
@@ -1437,7 +1464,8 @@ export default {
     "electronic_wallet": "Electronic Wallet",
     "crypto_wallet": "Crypto Wallet",
     "apple_pay": "Apple Pay",
-    "paypal": "Paypal"
+    "paypal": "Paypal",
+    "third_party_payment": "Third Party Payment"
   },
   "service_type": {
     "deposit_flow": "Deposit Flow",
@@ -1606,5 +1634,12 @@ export default {
     "promoton_bonus": "Promotions",
     "rebate": "Rebate",
     "commission": "Commission"
+  },
+  "kyc_type": {
+    "id": "ID card",
+    "driver_license": "drving license",
+    "selfie": "Selfie",
+    "insurance": "Insurance",
+    "payslip": "Payslip"
   }
 };

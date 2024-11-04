@@ -304,7 +304,11 @@ export default {
     "custom": "カスタム",
     "sure_to_delete_information": "この情報を削除してもよろしいですか?",
     "generally": "一般的に",
-    "wallet_bonus": "ボーナス"
+    "wallet_bonus": "ボーナス",
+    "cash_wallet": "現金ウォレット",
+    "gift_wallet": "贈金ウォレット",
+    "self_excluded": "除外される",
+    "self_active": "アクティブ"
   },
   "pagination": {
     "page": "ページ",
@@ -423,7 +427,21 @@ export default {
     "footerSetting": "フッター設定",
     "floatingIcon": "フローティングアイコン",
     "contactUs": "お問い合わせ",
-    "indexPageImage": "ホームページの画像"
+    "indexPageImage": "ホームページの画像",
+    "register": "登録ページ",
+    "forgetPassword": "パスワードを忘れる",
+    "vip": "VIP",
+    "basicInformation": "基本情報",
+    "withdrawalSettings": "出金設定",
+    "siteMessage": "内部メッセージ",
+    "historicalRecord": "歴史的記録",
+    "order": "保留中",
+    "agentDetails": "エージェントの詳細",
+    "download": "APPダウンロードページ",
+    "websiteInformation": "ウェブサイト情報",
+    "getMoney": "ギフトお金を手に入れる",
+    "kyc": "KYC",
+    "news": "NEWS"
   },
   "btn": {
     "query": "フィルター",
@@ -636,7 +654,8 @@ export default {
     "username": "アカウント",
     "post_change_level": "変更後層級",
     "exclude_member_level": "メンバーシップ層を除外する",
-    "wallet_type": "財布の種類"
+    "wallet_type": "財布の種類",
+    "self_exclusion_status": "自己排除ステータス"
   },
   "table_header": {
     "before_after_login": "ログイン前/後",
@@ -1071,7 +1090,8 @@ export default {
     "about_us": "私たちについて",
     "term_condition": "利用規約",
     "privacy_policy": "プライバシーポリシー",
-    "responsible_gaming": "責任あるゲーミング"
+    "responsible_gaming": "責任あるゲーミング",
+    "contact_information": "連絡先"
   },
   "action_type": {
     "deposit": "入金",
@@ -1397,7 +1417,14 @@ export default {
     "customer_support_links": "カスタマーサービスリンク",
     "live_chat": "Live Chat",
     "line": "Line",
-    "telegram": "TG"
+    "telegram": "TG",
+    "withdrawal_password": "出金パスワード",
+    "remove": "取り除く",
+    "not_set": "未設定",
+    "kyc_setting": "KYC設定",
+    "gift_wallet_settings": "贈金ウォレット設定",
+    "enable_gift_wallet": "贈金ウォレットを有効化",
+    "deduct_from_bets_first": "ベットから優先的に差し引く"
   },
   "site_operation_type": {
     "in_operation": "運営中",
@@ -1437,7 +1464,8 @@ export default {
     "electronic_wallet": "電子財布",
     "crypto_wallet": "暗号通貨財布",
     "apple_pay": "Apple Pay",
-    "paypal": "PayPal"
+    "paypal": "PayPal",
+    "third_party_payment": "第三者支払い"
   },
   "service_type": {
     "deposit_flow": "入金",
@@ -1606,5 +1634,12 @@ export default {
     "promoton_bonus": "プロモーション",
     "rebate": "キャッシュバック",
     "commission": "代理"
+  },
+  "kyc_type": {
+    "id": "IDカード",
+    "driver_license": "運転免許証",
+    "selfie": "自分撮り",
+    "insurance": "保険",
+    "payslip": "สลิปเงินเดือน"
   }
 };
