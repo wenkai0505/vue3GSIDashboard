@@ -75,7 +75,7 @@
             </q-card-actions>
           </q-card>
 
-          <q-card class="my-card col-4 q-mr-xl q-mt-sm bg-transparent">
+          <q-card class="my-card q-mr-xl q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
               <div>{{ $t("query_params.self_exclusion_status") }}</div>
             </q-card-section>
@@ -641,6 +641,9 @@
           ? format(new Date(data.last_withdrawal_at), "yyyy-MM-dd HH:mm:ss")
           : ""
 
+
+        formData.self_exclusion_at = data.self_exclusion_at
+
         //formData.referral_code = window.location.hostname + "#/Register?Referral=" + data.account
 
         formData.label = data.labels ? data.labels : []
@@ -681,7 +684,6 @@
           })
         }
 
-        formData.self_exclusion_at = data.self_exclusion_at
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
