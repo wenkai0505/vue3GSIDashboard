@@ -1048,7 +1048,7 @@ export const routes: RouteRecordRaw[] = [
                 }
               ],
               menuShow: ["agent", "anibetAgent", "amusevip"], //TODO
-              permission: [PERMISSION.Enums.A_F_BANNER_SETTINGS] //TODO
+              permission: [PERMISSION.Enums.A_F_WEB_SETTINGS] //TODO
             },
             children: [
               {
