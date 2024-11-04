@@ -90,7 +90,6 @@
   import { ref, reactive, computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
-  import isUrlHttp from "is-url-http"
   import { useCommon } from "src/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { getSettings, putSettings } from "src/api/common"
