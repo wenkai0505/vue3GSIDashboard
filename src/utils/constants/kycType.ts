@@ -12,9 +12,8 @@ export enum Enums {
   INSURANCE = 4,
 
   /** 工資明細 */
-  PAYSLIP = 5,
+  PAYSLIP = 5
 }
-
 
 export const I18nKeys: Record<Enums, string> = {
   [Enums.ID]: "kyc_type.id",

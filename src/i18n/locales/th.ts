@@ -131,6 +131,7 @@ export default {
     "vietnam": "เวียดนาม",
     "simple": "ตัวอย่าง",
     "traditional": "ดั้งเดิม",
+    "bn": "เบงกาลี",
     "promotion_settings": "การตั้งค่าโปรโมชัน",
     "template_selection": "การเลือกเทมเพลต",
     "deposit_method_settings": "การตั้งค่าวิธีการฝากเงิน",
@@ -305,6 +306,8 @@ export default {
     "sure_to_delete_information": "คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลนี้",
     "generally": "โดยทั่วไป",
     "wallet_bonus": "โบนัส",
+    "cash_wallet": "กระเป๋าเงินสด",
+    "gift_wallet": "กระเป๋าเงินของขวัญ",
     "self_excluded": "ไม่รวม",
     "self_active": "คล่องแคล่ว"
   },
@@ -1418,7 +1421,10 @@ export default {
     "withdrawal_password": "การถอนรหัสผ่าน",
     "remove": "ลบ",
     "not_set": "ไม่ได้ตั้งค่า",
-    "kyc_setting": "การตั้งค่า KYC"
+    "kyc_setting": "การตั้งค่า KYC",
+    "gift_wallet_settings": "การตั้งค่ากระเป๋าเงินของขวัญ",
+    "enable_gift_wallet": "เปิดใช้งานกระเป๋าเงินของขวัญ",
+    "deduct_from_bets_first": "หักออกจากเดิมพันก่อน"
   },
   "site_operation_type": {
     "in_operation": "ในการดำเนินงาน",
@@ -1633,6 +1639,21 @@ export default {
     "id": "บัตรประจำตัวประชาชน",
     "driver_license": "ใบขับขี่",
     "selfie": "เซลฟี่",
-    "insurance": "ประกันภัย"
+    "insurance": "ประกันภัย",
+    "payslip": "สลิปเงินเดือน"
+  },
+  "kyc_status": {
+    "reviewing": "กำลังตรวจสอบ",
+    "verified": "ยืนยันแล้ว",
+    "rejected": "ปฏิเสธแล้ว",
+    "unsubmitted": "ยังไม่ได้ส่ง"
+  },
+  "kyc_common": {
+    "title": "ชื่อเรื่อง",
+    "type": "ประเภท",
+    "status": "สถานะ",
+    "approve_status": "สถานะการอนุมัติ",
+    "verified": "ยืนยันแล้ว",
+    "unverified": "ยังไม่ได้ยืนยัน"
   }
 };

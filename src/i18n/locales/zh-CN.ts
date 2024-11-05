@@ -131,6 +131,7 @@ export default {
     "vietnam": "越",
     "simple": "简",
     "traditional": "繁",
+    "bn": "孟",
     "promotion_settings": "晉級設置",
     "template_selection": "版型选择",
     "deposit_method_settings": "存款方式设置",
@@ -305,6 +306,8 @@ export default {
     "sure_to_delete_information": "确定删除这笔资料吗?",
     "generally": "一般",
     "wallet_bonus": "赠金",
+    "cash_wallet": "现金钱包",
+    "gift_wallet": "赠金钱包",
     "self_excluded": "已排除",
     "self_active": "活跃"
   },
@@ -1419,7 +1422,10 @@ export default {
     "withdrawal_password": "出款密码",
     "remove": "移除",
     "not_set": "未设定",
-    "kyc_setting": "KYC设定"
+    "kyc_setting": "KYC设定",
+    "gift_wallet_settings": "赠金钱包设置",
+    "enable_gift_wallet": "启用赠金钱包",
+    "deduct_from_bets_first": "投注优先扣除"
   },
   "site_operation_type": {
     "in_operation": "营运中",
@@ -1636,5 +1642,19 @@ export default {
     "selfie": "自拍照",
     "insurance": "保险证",
     "payslip": "薪资单"
+  },
+  "kyc_status": {
+    "reviewing": "审核中",
+    "verified": "已验证",
+    "rejected": "已拒绝",
+    "unsubmitted": "未提交"
+  },
+  "kyc_common": {
+    "title": "标题",
+    "type": "类型",
+    "status": "状态",
+    "approve_status": "审批状态",
+    "verified": "已验证",
+    "unverified": "未验证"
   }
 };

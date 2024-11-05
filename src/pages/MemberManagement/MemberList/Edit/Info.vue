@@ -269,19 +269,33 @@
           </div>
         </div>
       </q-card-section>
+
       <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold">KYC NEW</div>
+        <div class="row">
+          <div class="text-h6 text-bold q-mr-md">KYC</div>
+          <div class="col-grow">
+            <q-btn-toggle
+              v-model="kycOnlyShowVerifed"
+              toggle-color="main-color"
+              map-options
+              :options="[
+                { label: t('kyc_common.unverified'), value: false },
+                { label: t('kyc_common.verified'), value: true }
+              ]"
+            />
+          </div>
+        </div>
       </q-card-section>
 
-      <q-card-section class="q-pt-xs">
-        <div class="row q-col-gutter-md kyc-container">
-          <q-card bordered class="kyc-item" v-for="kycSetting in kycSettings" :key="kycSetting.id">
-            <template v-if="matchedKycItem(kycSetting.id)">
-              <div>
-
-              </div>
-            </template>
-          </q-card>
+      <q-card-section>
+        <div class="row q-col-gutter-md" :key="kycOnlyShowVerifed.toString()">
+          <KycCard
+            v-for="kycSetting in kycSettings"
+            :key="formData.kycs.length"
+            :kycSetting="kycSetting"
+            :kycItems="formData.kycs"
+            :only-show-verified="kycOnlyShowVerifed"
+          />
         </div>
       </q-card-section>
 
@@ -506,7 +520,7 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
   import { getSettings } from "src/api/common"
-import { get } from "http"
+  import KycCard from "./Kyc/KycCard.vue"
 
   type CurrencyBalances = {
     [key: string]: number
@@ -723,7 +737,6 @@ import { get } from "http"
         // 取得資料失敗則踢回上一頁
         goBack()
       })
-
   })
 
   const handelBlockTags = (value: []) => {
@@ -1011,6 +1024,7 @@ import { get } from "http"
 
   // KYC相關
   const kycSettings = ref<KycSetting[]>([])
+  const kycOnlyShowVerifed = ref<boolean>(false)
 
   const parseKycSetting = async () => {
     const { search, tableData, status } = useSearch(getSettings)
@@ -1026,14 +1040,6 @@ import { get } from "http"
       }
     }
   }
-
-  const matchedKycItem = (settingID: number): KycItem | undefined => {
-    // 找指定kyc設定檔對應的已上傳圖片
-    return formData.kycs.find(item => item.id == settingID)
-  }
-
-
-
 </script>
 
 <style lang="scss" scoped>

@@ -22,7 +22,8 @@ import {
   CMS_OPENING_METHOD,
   WITHDRAWAL_PASSWORD,
   OPEN_LOBBY_MODE,
-  KYC_TYPE
+  KYC_TYPE,
+  KYC_STATUS_CODE
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -1451,8 +1452,8 @@ export type KycSettingLangItem = {
 export type KycSetting = {
   id: number
   display: boolean
-  type: KYC_TYPE.Enums,
-  lang: KycSettingLangItem[],
+  type: KYC_TYPE.Enums
+  lang: KycSettingLangItem[]
 }
 
 export type PutSettings = {
@@ -1464,7 +1465,7 @@ export type PutSettings = {
       compID: string
       enable: boolean
     }
-  },
+  }
   kyc_setting: KycSetting[]
 }
 export type ProductManage = BaseRequest & {

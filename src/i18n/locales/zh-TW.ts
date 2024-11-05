@@ -131,6 +131,7 @@ export default {
     "vietnam": "越",
     "simple": "簡",
     "traditional": "繁",
+    "bn": "孟",
     "promotion_settings": "晉級設置",
     "template_selection": "版型選擇",
     "deposit_method_settings": "存款方式設置",
@@ -305,6 +306,8 @@ export default {
     "sure_to_delete_information": "確定刪除這筆資料嗎?",
     "generally": "一般",
     "wallet_bonus": "贈金",
+    "cash_wallet": "現金錢包",
+    "gift_wallet": "贈金錢包",
     "self_excluded": "已排除",
     "self_active": "活躍"
   },
@@ -1419,7 +1422,10 @@ export default {
     "withdrawal_password": "出款密碼",
     "remove": "移除",
     "not_set": "未設定",
-    "kyc_setting": "KYC設定"
+    "kyc_setting": "KYC設定",
+    "gift_wallet_settings": "贈金錢包設定",
+    "enable_gift_wallet": "啟用贈金錢包",
+    "deduct_from_bets_first": "投注優先扣除"
   },
   "site_operation_type": {
     "in_operation": "營運中",
@@ -1636,5 +1642,19 @@ export default {
     "selfie": "自拍照",
     "insurance": "保險證",
     "payslip": "薪資單"
+  },
+  "kyc_status": {
+    "reviewing": "審核中",
+    "verified": "已驗證",
+    "rejected": "已拒絕",
+    "unsubmitted": "未提交"
+  },
+  "kyc_common": {
+    "title": "標題",
+    "type": "類型",
+    "status": "狀態",
+    "approve_status": "審批狀態",
+    "verified": "已驗證",
+    "unverified": "未驗證"
   }
 };

@@ -131,6 +131,7 @@ export default {
     "vietnam": "VI",
     "simple": "ZH-CN",
     "traditional": "ZH-TW",
+    "bn": "BN",
     "promotion_settings": "Promotion Settings",
     "template_selection": "Template Selection",
     "deposit_method_settings": "Deposit Method Settings",
@@ -305,6 +306,8 @@ export default {
     "sure_to_delete_information": "Are you sure you want to delete this information?",
     "generally": "Generally",
     "wallet_bonus": "Bonus",
+    "cash_wallet": "Cash Wallet",
+    "gift_wallet": "Gift Wallet",
     "self_excluded": "Excluded",
     "self_active": "Active"
   },
@@ -1419,7 +1422,10 @@ export default {
     "withdrawal_password": "Withdrawal password",
     "remove": "Remove",
     "not_set": "Not set",
-    "kyc_setting": "KYC Setting"
+    "kyc_setting": "KYC Setting",
+    "gift_wallet_settings": "Gift Wallet Settings",
+    "enable_gift_wallet": "Enable Gift Wallet",
+    "deduct_from_bets_first": "Deduct from Bets First"
   },
   "site_operation_type": {
     "in_operation": "In Operation",
@@ -1636,5 +1642,19 @@ export default {
     "selfie": "Selfie",
     "insurance": "Insurance",
     "payslip": "Payslip"
+  },
+  "kyc_status": {
+    "reviewing": "Reviewing",
+    "verified": "Verified",
+    "rejected": "Rejected",
+    "unsubmitted": "Unsubmitted"
+  },
+  "kyc_common": {
+    "title": "Title",
+    "type": "Type",
+    "status": "Status",
+    "approve_status": "Approve Status",
+    "verified": "Verified",
+    "unverified": "Unverified"
   }
 };
