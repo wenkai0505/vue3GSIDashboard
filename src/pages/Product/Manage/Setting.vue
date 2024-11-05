@@ -52,7 +52,7 @@
                   color="green"
                   :false-value="0"
                   :true-value="1"
-                  @update:model-value="updateProductStatus($event, props.row.code)"
+                  @update:model-value="updateProductStatus($event, props.row)"
                 />
               </q-td>
               <!-- 功能 -->
@@ -288,9 +288,10 @@
     })
   }
 
-  const updateProductStatus = async (value: number, product_code: number) => {
+  const updateProductStatus = async (value: number, item: Response.ProductItem) => {
     const payload: Request.SetProductStatus = {
-      product_code: product_code,
+      product_code: item.code,
+      game_type: item.game_type,
       status: value === 1 ? true : false
     }
     $q.loading.show()

@@ -523,6 +523,7 @@ export type GetProductList = BaseRequest & {
 
 export type SetProductStatus = {
   product_code: number
+  game_type: number
   status: boolean
 }
 
