@@ -344,10 +344,14 @@ export function useCms() {
         e.payload = {}
         handleEntranceType(e as any as Request.CmsEntranceItem)
       }
+      const sortedLang: { [key: string]: string } = {}
+      Object.keys(titleLangObj.value).forEach((key: string) => {
+        sortedLang[key] = e.lang[key as keyof typeof e.lang] || ""
+      })
       return {
         type: e.type,
         payload: e.payload,
-        lang: e.lang,
+        lang: sortedLang,
         img: formatImg({ base64: e.img_base64, path: e.img_path, updatedTime: e.updated_time })
       }
     })
