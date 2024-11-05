@@ -131,6 +131,7 @@ export default {
     "vietnam": "เวียดนาม",
     "simple": "ตัวอย่าง",
     "traditional": "ดั้งเดิม",
+    "bn": "เบงกาลี",
     "promotion_settings": "การตั้งค่าโปรโมชัน",
     "template_selection": "การเลือกเทมเพลต",
     "deposit_method_settings": "การตั้งค่าวิธีการฝากเงิน",
@@ -304,7 +305,11 @@ export default {
     "custom": "กำหนดเอง",
     "sure_to_delete_information": "คุณแน่ใจหรือไม่ว่าต้องการลบข้อมูลนี้",
     "generally": "โดยทั่วไป",
-    "wallet_bonus": "โบนัส"
+    "wallet_bonus": "โบนัส",
+    "cash_wallet": "กระเป๋าเงินสด",
+    "gift_wallet": "กระเป๋าเงินของขวัญ",
+    "self_excluded": "ไม่รวม",
+    "self_active": "คล่องแคล่ว"
   },
   "pagination": {
     "page": "หน้าหนังสือ",
@@ -650,7 +655,8 @@ export default {
     "username": "บัญชี",
     "post_change_level": "ระดับสมาชิกหลังการเปลี่ยนแปลง",
     "exclude_member_level": "ไม่รวมระดับสมาชิก",
-    "wallet_type": "ประเภทกระเป๋าสตางค์"
+    "wallet_type": "ประเภทกระเป๋าสตางค์",
+    "self_exclusion_status": "สถานะการยกเว้นตนเอง"
   },
   "table_header": {
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
@@ -1414,7 +1420,11 @@ export default {
     "telegram": "ทีจี",
     "withdrawal_password": "การถอนรหัสผ่าน",
     "remove": "ลบ",
-    "not_set": "ไม่ได้ตั้งค่า"
+    "not_set": "ไม่ได้ตั้งค่า",
+    "kyc_setting": "การตั้งค่า KYC",
+    "gift_wallet_settings": "การตั้งค่ากระเป๋าเงินของขวัญ",
+    "enable_gift_wallet": "เปิดใช้งานกระเป๋าเงินของขวัญ",
+    "deduct_from_bets_first": "หักออกจากเดิมพันก่อน"
   },
   "site_operation_type": {
     "in_operation": "ในการดำเนินงาน",
@@ -1624,5 +1634,11 @@ export default {
     "promoton_bonus": "โปรโมชั่น",
     "rebate": "ส่วนลด",
     "commission": "คอมมิชชั่น"
+  },
+  "kyc_type": {
+    "id": "บัตรประจำตัวประชาชน",
+    "driver_license": "ใบขับขี่",
+    "selfie": "เซลฟี่",
+    "insurance": "ประกันภัย"
   }
 };

@@ -131,6 +131,7 @@ export default {
     "vietnam": "ベトナム語",
     "simple": "簡体字",
     "traditional": "繁体字",
+    "bn": "ベンガル語",
     "promotion_settings": "晋級设置",
     "template_selection": "版型选择",
     "deposit_method_settings": "存款方式设置",
@@ -304,7 +305,11 @@ export default {
     "custom": "カスタム",
     "sure_to_delete_information": "この情報を削除してもよろしいですか?",
     "generally": "一般的に",
-    "wallet_bonus": "ボーナス"
+    "wallet_bonus": "ボーナス",
+    "cash_wallet": "現金ウォレット",
+    "gift_wallet": "贈金ウォレット",
+    "self_excluded": "除外される",
+    "self_active": "アクティブ"
   },
   "pagination": {
     "page": "ページ",
@@ -650,7 +655,8 @@ export default {
     "username": "アカウント",
     "post_change_level": "変更後層級",
     "exclude_member_level": "メンバーシップ層を除外する",
-    "wallet_type": "財布の種類"
+    "wallet_type": "財布の種類",
+    "self_exclusion_status": "自己排除ステータス"
   },
   "table_header": {
     "before_after_login": "ログイン前/後",
@@ -1415,7 +1421,11 @@ export default {
     "telegram": "TG",
     "withdrawal_password": "出金パスワード",
     "remove": "取り除く",
-    "not_set": "未設定"
+    "not_set": "未設定",
+    "kyc_setting": "KYC設定",
+    "gift_wallet_settings": "贈金ウォレット設定",
+    "enable_gift_wallet": "贈金ウォレットを有効化",
+    "deduct_from_bets_first": "ベットから優先的に差し引く"
   },
   "site_operation_type": {
     "in_operation": "運営中",
@@ -1625,5 +1635,12 @@ export default {
     "promoton_bonus": "プロモーション",
     "rebate": "キャッシュバック",
     "commission": "代理"
+  },
+  "kyc_type": {
+    "id": "IDカード",
+    "driver_license": "運転免許証",
+    "selfie": "自分撮り",
+    "insurance": "保険",
+    "payslip": "สลิปเงินเดือน"
   }
 };
