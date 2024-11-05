@@ -74,21 +74,39 @@
               </div>
             </q-card-actions>
           </q-card>
-          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+
+          <q-card class="my-card q-mr-xl q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("query_params.account_status") }}</div>
+              <div>{{ $t("query_params.self_exclusion_status") }}</div>
             </q-card-section>
 
             <q-card-actions align="left">
-              <q-btn-toggle
-                v-model="formData.is_ban"
-                toggle-color="main-color"
-                map-options
-                :options="[
-                  { label: t('common.un_frozen'), value: false },
-                  { label: t('common.frozen'), value: true }
-                ]"
-              />
+              <div class="flex items-center no-wrap">
+                <q-input class="q-mr-sm" dense filled :model-value="formattedDate">
+                  <template v-slot:append>
+                    <q-icon name="event" class="cursor-pointer">
+                      <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                        <q-date v-model="formattedDate" @update:model-value="updateSelfExclusionAtToUnix">
+                          <div class="row items-center justify-end">
+                            <q-btn v-close-popup :label="$t('btn.check')" color="primary" flat />
+                          </div>
+                        </q-date>
+                      </q-popup-proxy>
+                    </q-icon>
+                  </template>
+                </q-input>
+
+                <q-btn-toggle
+                  readonly
+                  :model-value="isSelfExcluded()"
+                  toggle-color="main-color"
+                  map-options
+                  :options="[
+                    { label: $t('common.self_active'), value: false },
+                    { label: $t('common.self_excluded'), value: true }
+                  ]"
+                />
+              </div>
             </q-card-actions>
           </q-card>
 
@@ -427,7 +445,7 @@
 <script lang="ts" setup>
   import { Ref, ref, reactive, onMounted, onBeforeUnmount, computed, nextTick } from "vue"
   import { useRoute, useRouter } from "vue-router"
-  import { useQuasar } from "quasar"
+  import { useQuasar, date } from "quasar"
   import { useI18n } from "vue-i18n"
 
   import { useSearch } from "@/hook/useSearch"
@@ -517,7 +535,9 @@
       blockWithdrawalTags: [],
       blockPromotionTags: [],
       agent_id: 0,
-      img: []
+      img: [],
+      self_exclusion_at: 0,
+      has_withdrawal_pass: false
     }
   ])
   //刪除跟更換圖片都要寫入delImgId 給後端
@@ -621,6 +641,9 @@
           ? format(new Date(data.last_withdrawal_at), "yyyy-MM-dd HH:mm:ss")
           : ""
 
+
+        formData.self_exclusion_at = data.self_exclusion_at
+
         //formData.referral_code = window.location.hostname + "#/Register?Referral=" + data.account
 
         formData.label = data.labels ? data.labels : []
@@ -660,6 +683,7 @@
             created_by: 0
           })
         }
+
       })
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
@@ -840,7 +864,8 @@
       label: formData.label,
       country: formData.country,
       imgs: base64Imgs,
-      del_img_ids: filteredDelArr
+      del_img_ids: filteredDelArr,
+      self_exclusion_at: formData.self_exclusion_at
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {
@@ -952,6 +977,27 @@
       dialogData.view.permissionList = res.data.parent_permission
       openViewDialog()
     }*/
+  }
+
+  // 自主停用狀態時間
+  const formattedDate = computed<string>(() => {
+    return formData.self_exclusion_at
+      ? date.formatDate(formData.self_exclusion_at * 1000, "YYYY/MM/DD")
+      : ''
+  })
+
+  const updateSelfExclusionAtToUnix = (newDate: string) => {
+    const d = new Date(newDate)
+    d.setHours(23, 59, 59, 0)
+
+    formData.self_exclusion_at = Math.floor(new Date(d).getTime() / 1000)
+  }
+
+  const isSelfExcluded = () => {
+    let maxDate = date.addToDate(Date.now(), { days: 0 })
+    maxDate.setHours(23, 59, 59, 0)
+
+    return formData.self_exclusion_at ? formData.self_exclusion_at >= Math.floor(maxDate.getTime() / 1000) : false
   }
 </script>
 

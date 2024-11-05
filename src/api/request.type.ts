@@ -37,6 +37,7 @@ export type GetMemberList = BaseRequest & {
   not_level?: number
   start: number
   end: number
+  selfExclusionStatus: string
 }
 
 export type GetMemberLevelSettings = BaseRequest
@@ -128,6 +129,7 @@ export type GetDepositAndWithdrawalList = BaseRequest & {
   start: number
   end: number
   dateType: number
+  selfExclusionStatus: string
 }
 export type GetDepositAndWithdrawalDetail = {
   id?: number

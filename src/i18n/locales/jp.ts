@@ -304,7 +304,9 @@ export default {
     "custom": "カスタム",
     "sure_to_delete_information": "この情報を削除してもよろしいですか?",
     "generally": "一般的に",
-    "wallet_bonus": "ボーナス"
+    "wallet_bonus": "ボーナス",
+    "self_excluded": "除外される",
+    "self_active": "アクティブ"
   },
   "pagination": {
     "page": "ページ",
@@ -423,7 +425,21 @@ export default {
     "footerSetting": "フッター設定",
     "floatingIcon": "フローティングアイコン",
     "contactUs": "お問い合わせ",
-    "indexPageImage": "ホームページの画像"
+    "indexPageImage": "ホームページの画像",
+    "register": "登録ページ",
+    "forgetPassword": "パスワードを忘れる",
+    "vip": "VIP",
+    "basicInformation": "基本情報",
+    "withdrawalSettings": "出金設定",
+    "siteMessage": "内部メッセージ",
+    "historicalRecord": "歴史的記録",
+    "order": "保留中",
+    "agentDetails": "エージェントの詳細",
+    "download": "APPダウンロードページ",
+    "websiteInformation": "ウェブサイト情報",
+    "getMoney": "ギフトお金を手に入れる",
+    "kyc": "KYC",
+    "news": "NEWS"
   },
   "btn": {
     "query": "フィルター",
@@ -636,7 +652,8 @@ export default {
     "username": "アカウント",
     "post_change_level": "変更後層級",
     "exclude_member_level": "メンバーシップ層を除外する",
-    "wallet_type": "財布の種類"
+    "wallet_type": "財布の種類",
+    "self_exclusion_status": "自律的な非アクティブ化状態"
   },
   "table_header": {
     "before_after_login": "ログイン前/後",
@@ -1071,7 +1088,8 @@ export default {
     "about_us": "私たちについて",
     "term_condition": "利用規約",
     "privacy_policy": "プライバシーポリシー",
-    "responsible_gaming": "責任あるゲーミング"
+    "responsible_gaming": "責任あるゲーミング",
+    "contact_information": "連絡先"
   },
   "action_type": {
     "deposit": "入金",
@@ -1397,7 +1415,10 @@ export default {
     "customer_support_links": "カスタマーサービスリンク",
     "live_chat": "Live Chat",
     "line": "Line",
-    "telegram": "TG"
+    "telegram": "TG",
+    "withdrawal_password": "出金パスワード",
+    "remove": "取り除く",
+    "not_set": "未設定"
   },
   "site_operation_type": {
     "in_operation": "運営中",

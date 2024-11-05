@@ -304,7 +304,9 @@ export default {
     "custom": "自訂",
     "sure_to_delete_information": "確定刪除這筆資料嗎?",
     "generally": "一般",
-    "wallet_bonus": "贈金"
+    "wallet_bonus": "贈金",
+    "self_excluded": "已排除",
+    "self_active": "活躍"
   },
   "pagination": {
     "page": "頁",
@@ -423,7 +425,21 @@ export default {
     "footerSetting": "Footer設置",
     "floatingIcon": "懸浮icon",
     "contactUs": "聯絡我們",
-    "indexPageImage": "首頁形象圖"
+    "indexPageImage": "首頁形象圖",
+    "register": "註冊頁",
+    "forgetPassword": "忘記密碼",
+    "vip": "VIP",
+    "basicInformation": "基本資料",
+    "withdrawalSettings": "出款設定",
+    "siteMessage": "站內信",
+    "historicalRecord": "歷史紀錄",
+    "order": "處理中訂單",
+    "agentDetails": "代理詳情",
+    "download": "APP下載頁面",
+    "websiteInformation": "網站資訊",
+    "getMoney": "領取禮金",
+    "kyc": "KYC",
+    "news": "NEWS"
   },
   "btn": {
     "query": "篩選",
@@ -636,7 +652,8 @@ export default {
     "username": "帳號",
     "post_change_level": "異動後層級",
     "exclude_member_level": "排除會員層級",
-    "wallet_type": "錢包類型"
+    "wallet_type": "錢包類型",
+    "self_exclusion_status": "自主停用狀態"
   },
   "table_header": {
     "before_after_login": "登入前/後",
@@ -1071,7 +1088,8 @@ export default {
     "about_us": "關於我們",
     "term_condition": "條款與條件",
     "privacy_policy": "隱私權政策",
-    "responsible_gaming": "負責任遊戲"
+    "responsible_gaming": "負責任遊戲",
+    "contact_information": "聯繫資訊"
   },
   "action_type": {
     "deposit": "存款",
@@ -1397,7 +1415,10 @@ export default {
     "customer_support_links": "客服連結",
     "live_chat": "Live Chat",
     "line": "Line",
-    "telegram": "TG"
+    "telegram": "TG",
+    "withdrawal_password": "出款密碼",
+    "remove": "移除",
+    "not_set": "未設定"
   },
   "site_operation_type": {
     "in_operation": "營運中",
