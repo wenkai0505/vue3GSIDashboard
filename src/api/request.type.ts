@@ -1442,16 +1442,17 @@ export type CmsForm = {
   page: CmsPageItem[]
 }
 
-export type kycSettingLangItem = {
+export type KycSettingLangItem = {
   code: LANGUAGE_TYPE.Enums
   title: string
   description: string
 }
 
-export type kycSetting = {
+export type KycSetting = {
+  id: number
   display: boolean
   type: KYC_TYPE.Enums,
-  lang: kycSettingLangItem[]
+  lang: KycSettingLangItem[],
 }
 
 export type PutSettings = {
@@ -1464,7 +1465,7 @@ export type PutSettings = {
       enable: boolean
     }
   },
-  kyc_setting: kycSetting[]
+  kyc_setting: KycSetting[]
 }
 export type ProductManage = BaseRequest & {
   game_type: GAME_TYPE.Enums

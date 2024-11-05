@@ -270,6 +270,22 @@
         </div>
       </q-card-section>
       <q-card-section class="q-pb-xs">
+        <div class="text-h6 text-bold">KYC NEW</div>
+      </q-card-section>
+
+      <q-card-section class="q-pt-xs">
+        <div class="row q-col-gutter-md kyc-container">
+          <q-card bordered class="kyc-item" v-for="kycSetting in kycSettings" :key="kycSetting.id">
+            <template v-if="matchedKycItem(kycSetting.id)">
+              <div>
+
+              </div>
+            </template>
+          </q-card>
+        </div>
+      </q-card-section>
+
+      <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">KYC</div>
       </q-card-section>
       <q-card-section class="q-pt-xs">
@@ -302,7 +318,6 @@
                 </div>
               </div>
             </div>
-            <!--end-->
           </div>
         </div>
       </q-card-section>
@@ -468,11 +483,12 @@
     getMemberQuotaMemberSearch,
     updateMemberRestWithdrawalPw
   } from "@/api/member"
-  import { GENDER, COUNTRY_PHONE_CODE } from "@/utils/constants"
+  import { GENDER, COUNTRY_PHONE_CODE, KYC_TYPE } from "@/utils/constants"
   import { QTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
 
-  import type { GetMemberInformation } from "@/api/response.type"
+  import type { KycSetting } from "@/api/request.type"
+  import type { KycItem, GetMemberInformation, GetSettings } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import memberTagOption from "@/components/forms/memberTagOption.vue"
   import { useQueryStore } from "@/stores/queryStore"
@@ -488,6 +504,9 @@
   import { useDialog } from "src/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+
+  import { getSettings } from "src/api/common"
+import { get } from "http"
 
   type CurrencyBalances = {
     [key: string]: number
@@ -549,7 +568,8 @@
       blockPromotionTags: [],
       agent_id: 0,
       img: [],
-      has_withdrawal_pass: false
+      has_withdrawal_pass: false,
+      kycs: []
     }
   ])
   //刪除跟更換圖片都要寫入delImgId 給後端
@@ -614,6 +634,7 @@
     })
     //搜尋會員
     getMember("")
+    await parseKycSetting()
 
     const id = route.params.id as string
 
@@ -679,6 +700,9 @@
           //}
         })
 
+        // kyc 相關
+        formData.kycs = data.kycs
+
         //圖片相關
         formData.img = data.imgs.map((item: ImageItem) => ({
           ...item,
@@ -699,6 +723,7 @@
         // 取得資料失敗則踢回上一頁
         goBack()
       })
+
   })
 
   const handelBlockTags = (value: []) => {
@@ -983,6 +1008,32 @@
       openViewDialog()
     }*/
   }
+
+  // KYC相關
+  const kycSettings = ref<KycSetting[]>([])
+
+  const parseKycSetting = async () => {
+    const { search, tableData, status } = useSearch(getSettings)
+    isLoading.value = true
+    await search()
+    isLoading.value = false
+
+    if (status) {
+      const result = tableData.value as GetSettings
+
+      if ("kyc_setting" in result) {
+        kycSettings.value = JSON.parse(result.kyc_setting)
+      }
+    }
+  }
+
+  const matchedKycItem = (settingID: number): KycItem | undefined => {
+    // 找指定kyc設定檔對應的已上傳圖片
+    return formData.kycs.find(item => item.id == settingID)
+  }
+
+
+
 </script>
 
 <style lang="scss" scoped>
