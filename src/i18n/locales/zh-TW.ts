@@ -1642,5 +1642,21 @@ export default {
     "selfie": "自拍照",
     "insurance": "保險證",
     "payslip": "薪資單"
+  },
+  "kyc_status": {
+    "reviewing": "審核中",
+    "verified": "已驗證",
+    "rejected": "已拒絕",
+    "unsubmitted": "未提交"
+  },
+  "kyc_common": {
+    "title": "標題",
+    "type": "類型",
+    "status": "狀態",
+    "approve_status": "審批狀態",
+    "verified": "已驗證",
+    "unverified": "未驗證",
+    "frontend_display": "將在前台顯示",
+    "frontend_hidden": "在前台隱藏"
   }
 };

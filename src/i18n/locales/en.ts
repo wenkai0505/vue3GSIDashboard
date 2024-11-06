@@ -1642,5 +1642,21 @@ export default {
     "selfie": "Selfie",
     "insurance": "Insurance",
     "payslip": "Payslip"
+  },
+  "kyc_status": {
+    "reviewing": "Reviewing",
+    "verified": "Verified",
+    "rejected": "Rejected",
+    "unsubmitted": "Unsubmitted"
+  },
+  "kyc_common": {
+    "title": "Title",
+    "type": "Type",
+    "status": "Status",
+    "approve_status": "Approve Status",
+    "verified": "Verified",
+    "unverified": "Unverified",
+    "frontend_display": "Display on the frontend",
+    "frontend_hidden": "Hide on the frontend"
   }
 };

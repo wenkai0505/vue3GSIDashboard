@@ -1641,6 +1641,22 @@ export default {
     "driver_license": "運転免許証",
     "selfie": "自分撮り",
     "insurance": "保険",
-    "payslip": "สลิปเงินเดือน"
+    "payslip": ""
+  },
+  "kyc_status": {
+    "reviewing": "レビュー中",
+    "verified": "確認済み",
+    "rejected": "却下",
+    "unsubmitted": "未提出"
+  },
+  "kyc_common": {
+    "title": "タイトル",
+    "type": "タイプ",
+    "status": "ステータス",
+    "approve_status": "承認ステータス",
+    "verified": "確認済み",
+    "unverified": "未確認",
+    "frontend_display": "フロントエンドに表示",
+    "frontend_hidden": "フロントエンドで非表示"
   }
 };

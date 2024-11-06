@@ -269,6 +269,36 @@
           </div>
         </div>
       </q-card-section>
+
+      <q-card-section class="q-pb-xs">
+        <div class="row">
+          <div class="text-h6 text-bold q-mr-md">KYC</div>
+          <div class="col-grow">
+            <q-btn-toggle
+              v-model="kycOnlyShowVerifed"
+              toggle-color="main-color"
+              map-options
+              :options="[
+                { label: `${t('kyc_common.unverified')} ( ${getKycItemCountByApproveStatus(false)} )`, value: false },
+                { label: `${t('kyc_common.verified')} ( ${getKycItemCountByApproveStatus(true)} )`, value: true }
+              ]"
+            />
+          </div>
+        </div>
+      </q-card-section>
+
+      <q-card-section>
+        <div class="row q-col-gutter-md" :key="kycOnlyShowVerifed.toString()">
+          <KycCard
+            v-for="kycSetting in kycSettings"
+            :key="formData.kycs.length"
+            :kycSetting="kycSetting"
+            :kycItems="formData.kycs"
+            :only-show-verified="kycOnlyShowVerifed"
+          />
+        </div>
+      </q-card-section>
+
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">KYC</div>
       </q-card-section>
@@ -302,7 +332,6 @@
                 </div>
               </div>
             </div>
-            <!--end-->
           </div>
         </div>
       </q-card-section>
@@ -468,11 +497,12 @@
     getMemberQuotaMemberSearch,
     updateMemberRestWithdrawalPw
   } from "@/api/member"
-  import { GENDER, COUNTRY_PHONE_CODE } from "@/utils/constants"
+  import { GENDER, COUNTRY_PHONE_CODE, KYC_TYPE, KYC_STATUS_CODE } from "@/utils/constants"
   import { QTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
 
-  import type { GetMemberInformation } from "@/api/response.type"
+  import type { KycSetting } from "@/api/request.type"
+  import type { KycItem, GetMemberInformation, GetSettings } from "@/api/response.type"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import memberTagOption from "@/components/forms/memberTagOption.vue"
   import { useQueryStore } from "@/stores/queryStore"
@@ -488,6 +518,9 @@
   import { useDialog } from "src/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+
+  import { getSettings } from "src/api/common"
+  import KycCard from "./Kyc/KycCard.vue"
 
   type CurrencyBalances = {
     [key: string]: number
@@ -549,7 +582,8 @@
       blockPromotionTags: [],
       agent_id: 0,
       img: [],
-      has_withdrawal_pass: false
+      has_withdrawal_pass: false,
+      kycs: []
     }
   ])
   //刪除跟更換圖片都要寫入delImgId 給後端
@@ -614,6 +648,7 @@
     })
     //搜尋會員
     getMember("")
+    await parseKycSetting()
 
     const id = route.params.id as string
 
@@ -678,6 +713,9 @@
 
           //}
         })
+
+        // kyc 相關
+        formData.kycs = data.kycs
 
         //圖片相關
         formData.img = data.imgs.map((item: ImageItem) => ({
@@ -848,7 +886,8 @@
       label: formData.label,
       country: formData.country,
       imgs: base64Imgs,
-      del_img_ids: filteredDelArr
+      del_img_ids: filteredDelArr,
+      kycs: formData.kycs
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {
@@ -982,6 +1021,36 @@
       dialogData.view.permissionList = res.data.parent_permission
       openViewDialog()
     }*/
+  }
+
+  // KYC相關
+  const kycSettings = ref<KycSetting[]>([])
+  const kycOnlyShowVerifed = ref<boolean>(false)
+
+  const parseKycSetting = async () => {
+    const { search, tableData, status } = useSearch(getSettings)
+    isLoading.value = true
+    await search()
+    isLoading.value = false
+
+    if (status) {
+      const result = tableData.value as GetSettings
+
+      if ("kyc_setting" in result) {
+        kycSettings.value = JSON.parse(result.kyc_setting)
+      }
+    }
+  }
+
+  const getKycItemCountByApproveStatus = (status: boolean) => {
+    return formData.kycs.filter((item) => {
+      const isMatchedSetting = kycSettings.value.findIndex((setting) => setting.id == item.correspondence)
+
+      const isVerified = item.status == KYC_STATUS_CODE.Enums.VERIFIED
+
+      if (isMatchedSetting == -1) return false
+      return status ? isVerified : !isVerified
+    }).length
   }
 </script>
 

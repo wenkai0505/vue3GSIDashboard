@@ -31,7 +31,9 @@ import {
   CMS_OPENING_METHOD,
   CMS_TYPE,
   OPEN_LOBBY_MODE,
-  WITHDRAWAL_PASSWORD
+  WITHDRAWAL_PASSWORD,
+  KYC_TYPE,
+  KYC_STATUS_CODE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -73,6 +75,7 @@ export type GetSettings = {
   customer_services: string
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
   withdrawal_password: WITHDRAWAL_PASSWORD.Enums
+  kyc_setting: string
 }
 
 export type ChartItem = {
@@ -222,6 +225,7 @@ export type MemberInformationItem = {
   agent_id: number
   img: ImageItem[]
   has_withdrawal_pass: boolean
+  kycs: KycItem[]
 }
 export type GetMemberInformation = MemberInformationItem[]
 
@@ -2117,3 +2121,14 @@ export type CustomerServiceLink = {
 }
 
 export type CustomerServiceLinkList = CustomerServiceLink[]
+
+export type KycItem = {
+  id: number
+  member_id: number
+  img: string
+  type: KYC_TYPE.Enums
+  status: KYC_STATUS_CODE.Enums
+  correspondence: number
+  created_at: string
+  created_by: number
+}

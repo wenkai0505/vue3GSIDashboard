@@ -1639,6 +1639,23 @@ export default {
     "id": "บัตรประจำตัวประชาชน",
     "driver_license": "ใบขับขี่",
     "selfie": "เซลฟี่",
-    "insurance": "ประกันภัย"
+    "insurance": "ประกันภัย",
+    "payslip": "สลิปเงินเดือน"
+  },
+  "kyc_status": {
+    "reviewing": "กำลังตรวจสอบ",
+    "verified": "ยืนยันแล้ว",
+    "rejected": "ปฏิเสธแล้ว",
+    "unsubmitted": "ยังไม่ได้ส่ง"
+  },
+  "kyc_common": {
+    "title": "ชื่อเรื่อง",
+    "type": "ประเภท",
+    "status": "สถานะ",
+    "approve_status": "สถานะการอนุมัติ",
+    "verified": "ยืนยันแล้ว",
+    "unverified": "ยังไม่ได้ยืนยัน",
+    "frontend_display": "แสดงในหน้าเว็บ",
+    "frontend_hidden": "ซ่อนในหน้าเว็บ"
   }
 };

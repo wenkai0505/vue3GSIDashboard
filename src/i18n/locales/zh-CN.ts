@@ -1642,5 +1642,21 @@ export default {
     "selfie": "自拍照",
     "insurance": "保险证",
     "payslip": "薪资单"
+  },
+  "kyc_status": {
+    "reviewing": "审核中",
+    "verified": "已验证",
+    "rejected": "已拒绝",
+    "unsubmitted": "未提交"
+  },
+  "kyc_common": {
+    "title": "标题",
+    "type": "类型",
+    "status": "状态",
+    "approve_status": "审批状态",
+    "verified": "已验证",
+    "unverified": "未验证",
+    "frontend_display": "将在前台显示",
+    "frontend_hidden": "在前台隐藏"
   }
 };
