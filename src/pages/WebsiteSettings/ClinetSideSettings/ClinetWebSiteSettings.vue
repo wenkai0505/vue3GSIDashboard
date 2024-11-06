@@ -18,7 +18,7 @@
                 map-options
               />
             </div>
-            <div class="q-pl-xl">
+            <!-- <div class="q-pl-xl">
               <div>{{ $t("website_settings.require_withdrawal_password") }}</div>
               <div class="enable q-mt-xs">
                 <q-toggle
@@ -31,7 +31,7 @@
                   :label="form.require_withdrawal_password ? $t('common.enable') : $t('common.disable')"
                 />
               </div>
-            </div>
+            </div> -->
           </q-card-section>
           <q-card-section class="q-pa-none q-mt-lg">
             <div>{{ $t("website_settings.customer_support_links") }}</div>
@@ -115,7 +115,7 @@
   const isLoading = ref(false)
   const splitterModel = ref(100)
   const form = reactive<Request.PutSettings>({
-    require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums.Require,
+    // require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums.Require,
     open_lobby_mode: OPEN_LOBBY_MODE.Enums.NEW_TAB,
     customer_services: {
       "Unus Live Chat": {
@@ -151,9 +151,9 @@
     if (status) {
       const result = tableData.value as Response.GetSettings
 
-      if ("withdrawal_password" in result) {
-        form.require_withdrawal_password = result.withdrawal_password
-      }
+      // if ("withdrawal_password" in result) {
+      //   form.require_withdrawal_password = result.withdrawal_password
+      // }
 
       if ("open_lobby_mode" in result) {
         form.open_lobby_mode = result.open_lobby_mode

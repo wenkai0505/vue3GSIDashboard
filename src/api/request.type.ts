@@ -1443,7 +1443,7 @@ export type CmsForm = {
 }
 
 export type PutSettings = {
-  require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums
+  // require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
   customer_services: {
     "Unus Live Chat": {
