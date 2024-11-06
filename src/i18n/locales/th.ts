@@ -1654,6 +1654,8 @@ export default {
     "status": "สถานะ",
     "approve_status": "สถานะการอนุมัติ",
     "verified": "ยืนยันแล้ว",
-    "unverified": "ยังไม่ได้ยืนยัน"
+    "unverified": "ยังไม่ได้ยืนยัน",
+    "frontend_display": "แสดงในหน้าเว็บ",
+    "frontend_hidden": "ซ่อนในหน้าเว็บ"
   }
 };

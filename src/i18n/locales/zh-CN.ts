@@ -1655,6 +1655,8 @@ export default {
     "status": "状态",
     "approve_status": "审批状态",
     "verified": "已验证",
-    "unverified": "未验证"
+    "unverified": "未验证",
+    "frontend_display": "将在前台显示",
+    "frontend_hidden": "在前台隐藏"
   }
 };

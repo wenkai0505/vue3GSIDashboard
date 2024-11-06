@@ -1655,6 +1655,8 @@ export default {
     "status": "Status",
     "approve_status": "Approve Status",
     "verified": "Verified",
-    "unverified": "Unverified"
+    "unverified": "Unverified",
+    "frontend_display": "Display on the frontend",
+    "frontend_hidden": "Hide on the frontend"
   }
 };

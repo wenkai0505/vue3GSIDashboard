@@ -1655,6 +1655,8 @@ export default {
     "status": "ステータス",
     "approve_status": "承認ステータス",
     "verified": "確認済み",
-    "unverified": "未確認"
+    "unverified": "未確認",
+    "frontend_display": "フロントエンドに表示",
+    "frontend_hidden": "フロントエンドで非表示"
   }
 };

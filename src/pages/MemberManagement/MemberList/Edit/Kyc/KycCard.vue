@@ -1,7 +1,7 @@
 <template>
   <div
     class="col-2"
-    style="min-width: 18rem"
+    style="min-width: 23.8rem"
     v-if="
       onlyShowVerified
         ? kycItem.status === KYC_STATUS_CODE.Enums.VERIFIED
@@ -17,11 +17,15 @@
             :color="kycSetting.display ? 'primary' : 'grey'"
             flat
             dense
-          />
+          >
+            <q-tooltip class="text-caption" :class="{ 'bg-purple': kycSetting.display }">
+              {{ kycSetting.display ? $t("kyc_common.frontend_display") : $t("kyc_common.frontend_hidden") }}
+            </q-tooltip>
+          </q-btn>
         </div>
         <div class="col-auto" v-if="isSubmitted">
           <q-btn icon="zoom_in" color="positive" flat dense @click="zoomingImage = true" />
-          <q-btn icon="delete" color="negative" flat dense />
+          <q-btn icon="delete" color="negative" flat dense @click="onDelete" />
         </div>
       </div>
       <q-img
@@ -31,13 +35,23 @@
         :placeholder-src="imgPlaceholder"
         style="border: 1px solid #eee; border-radius: 0.5rem"
       />
-      <div class="text-right text-caption" style="height: 2.25rem">
-        <template v-if="isSubmitted">
-          <p class="q-mb-none">{{ filename(kycItem.img) }}</p>
-          <p class="text-weight-bold">{{ kycItem.created_at.split("T")[0] }}</p></template
-        >
+      <div class="text-right text-caption" style="min-height: 2.25rem">
+        <q-list>
+          <!-- 標題 -->
+          <q-item :clickable="false" dense :style="{ backgroundColor: '#fff' }">
+            <q-item-section>
+              <q-item-label></q-item-label>
+            </q-item-section>
+            <q-item-section side>
+              <template v-if="isSubmitted">
+                <p class="q-mb-none">{{ filename(kycItem.img) }}</p>
+                <p class="q-mb-none text-weight-bold">{{ kycItem.created_at.split("T")[0] }}</p></template
+              >
+            </q-item-section>
+          </q-item>
+        </q-list>
       </div>
-      <div class="q-mt-md">
+      <div class="q-mt-sm">
         <q-list>
           <!-- 類型 -->
           <q-item :clickable="false" dense :style="{ backgroundColor: '#fff' }">
@@ -47,8 +61,14 @@
             <q-item-section side>
               <q-select
                 v-model="kycItem.status"
+                @update:model-value="(val) => (kycItem.status = val.value)"
                 :readonly="isSubmitted ? false : true"
                 :options="kycStatusDropdownList"
+                :option-disable="
+                  (opt) =>
+                    kycItem.status != KYC_STATUS_CODE.Enums.UNSUBMITTED &&
+                    opt.value == KYC_STATUS_CODE.Enums.UNSUBMITTED
+                "
                 dense
                 outlined
                 map-options
@@ -82,7 +102,7 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, onMounted, reactive, ref } from "vue"
+  import { computed, onMounted, reactive, ref, watch, watchEffect } from "vue"
   import { useI18n } from "vue-i18n"
   import { useEnv } from "src/hook/useEnv"
   import { KYC_TYPE, KYC_STATUS_CODE } from "@/utils/constants"
@@ -129,6 +149,10 @@
   const kycStatusDropdownList = computed(() => {
     return genEnumToDropdown(KYC_STATUS_CODE.Enums, KYC_STATUS_CODE.I18nKeys).map((e) => {
       e.label = t(e.label)
+
+      if (kycItem.value.status != KYC_STATUS_CODE.Enums.UNSUBMITTED && e.value != KYC_STATUS_CODE.Enums.UNSUBMITTED) {
+        e.disabled = true
+      }
       return e
     })
   })
@@ -152,6 +176,10 @@
     } catch (error) {
       return ""
     }
+  }
+
+  const onDelete = () => {
+    props.kycItems.splice(props.kycItems.indexOf(kycItem.value), 1)
   }
 
   onMounted(() => {

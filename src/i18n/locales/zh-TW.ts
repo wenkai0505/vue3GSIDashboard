@@ -1655,6 +1655,8 @@ export default {
     "status": "狀態",
     "approve_status": "審批狀態",
     "verified": "已驗證",
-    "unverified": "未驗證"
+    "unverified": "未驗證",
+    "frontend_display": "將在前台顯示",
+    "frontend_hidden": "在前台隱藏"
   }
 };

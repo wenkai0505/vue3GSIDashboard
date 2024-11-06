@@ -279,8 +279,8 @@
               toggle-color="main-color"
               map-options
               :options="[
-                { label: t('kyc_common.unverified'), value: false },
-                { label: t('kyc_common.verified'), value: true }
+                { label: `${t('kyc_common.unverified')} ( ${getKycItemCountByApproveStatus(false)} )`, value: false },
+                { label: `${t('kyc_common.verified')} ( ${getKycItemCountByApproveStatus(true)} )`, value: true }
               ]"
             />
           </div>
@@ -497,7 +497,7 @@
     getMemberQuotaMemberSearch,
     updateMemberRestWithdrawalPw
   } from "@/api/member"
-  import { GENDER, COUNTRY_PHONE_CODE, KYC_TYPE } from "@/utils/constants"
+  import { GENDER, COUNTRY_PHONE_CODE, KYC_TYPE, KYC_STATUS_CODE } from "@/utils/constants"
   import { QTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
 
@@ -886,7 +886,8 @@
       label: formData.label,
       country: formData.country,
       imgs: base64Imgs,
-      del_img_ids: filteredDelArr
+      del_img_ids: filteredDelArr,
+      kyc: formData.kycs
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {
@@ -1039,6 +1040,17 @@
         kycSettings.value = JSON.parse(result.kyc_setting)
       }
     }
+  }
+
+  const getKycItemCountByApproveStatus = (status: boolean) => {
+    return formData.kycs.filter((item) => {
+      const isMatchedSetting = kycSettings.value.findIndex((setting) => setting.id == item.correspondence)
+
+      const isVerified = item.status == KYC_STATUS_CODE.Enums.VERIFIED
+
+      if (isMatchedSetting == -1) return false
+      return status ? isVerified : !isVerified
+    }).length
   }
 </script>
 
