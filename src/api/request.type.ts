@@ -1451,7 +1451,7 @@ export type KycSettingLangItem = {
 }
 
 export type KycSetting = {
-  id: number
+  id?: number | null
   display: boolean
   type: KYC_TYPE.Enums
   lang: KycSettingLangItem[]
