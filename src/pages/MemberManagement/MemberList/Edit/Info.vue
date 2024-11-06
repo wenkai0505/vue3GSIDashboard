@@ -887,7 +887,7 @@
       country: formData.country,
       imgs: base64Imgs,
       del_img_ids: filteredDelArr,
-      kyc: formData.kycs
+      kycs: formData.kycs
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {
