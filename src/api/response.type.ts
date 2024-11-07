@@ -250,6 +250,19 @@ export type MemberLevelItem = {
 }
 export type GetMemberLevelList = MemberLevelItem[]
 
+export type MemberLevelSettingItem = {
+  settlement_type: SETTLEMENT_CYCLE.Enums.Daily
+  settlement_week: number
+  auto_payout: boolean
+  is_repeat: boolean
+  can_skip: boolean
+  promotion_condition: number
+  audit_rate: number
+  block_lebel: number[]
+  wallet_type: number
+}
+export type GetMemberLevelSetting = MemberLevelSettingItem
+
 export type DepositAndWithdrawalItem = {
   id: number
   member_id: number

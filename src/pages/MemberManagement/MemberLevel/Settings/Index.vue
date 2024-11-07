@@ -27,7 +27,7 @@
             <div class="col-3 col-sm-1">{{ $t("table_header.settle_cycle") }}</div>
             <div class="col">
               <q-option-group
-                v-model="levelSettings.settlementCycle"
+                v-model="levelSettings.settlement_type"
                 color="primary"
                 :options="settlementCycleList"
                 :disable="!allowEdit"
@@ -48,7 +48,7 @@
                     <div class="col row items-center q-ml-xl">
                       {{ $t("common.every_week") }}
                       <q-select
-                        v-model="cycleSettings.week"
+                        v-model="levelSettings.settlement_week"
                         :options="dropdownData.weeks"
                         outlined
                         dense
@@ -59,8 +59,11 @@
                       >
                         <template #selected>
                           {{
-                            dropdownData.weeks.filter((item) => item.value === cycleSettings.week)[0]
-                              ? $t(dropdownData.weeks.filter((item) => item.value === cycleSettings.week)[0].label)
+                            dropdownData.weeks.filter((item) => item.value === levelSettings.settlement_week)[0]
+                              ? $t(
+                                  dropdownData.weeks.filter((item) => item.value === levelSettings.settlement_week)[0]
+                                    .label
+                                )
                               : $t("common.unknow")
                           }}
                         </template>
@@ -149,12 +152,14 @@
               <!-- 有效投注 -->
               <div>
                 <q-checkbox
-                  v-model="levelSettings.levelUpCondition.validBetting.status"
+                  :model-value="levelSettings.promotion_condition === 1"
+                  @update:model-value="(val) => (levelSettings.promotion_condition = val ? 1 : 0)"
                   :label="$t('table_header.validate_bet')"
                   :disable="!allowEdit"
                 />
                 <q-checkbox
-                  v-model="levelSettings.levelUpCondition.withdrawAmount.status"
+                  :model-value="levelSettings.promotion_condition === 2"
+                  @update:model-value="(val) => (levelSettings.promotion_condition = val ? 2 : 0)"
                   :label="$t('table_header.deposit_amount')"
                   :disable="!allowEdit"
                 />
@@ -260,7 +265,7 @@
             <div class="col-3 col-sm-1">{{ $t("common.skip_level") }}</div>
             <div class="col">
               <q-option-group
-                v-model="levelSettings.skip"
+                v-model="levelSettings.can_skip"
                 color="primary"
                 :options="skipList"
                 :disable="!allowEdit"
@@ -274,7 +279,7 @@
             <div class="col-3 col-sm-1">{{ $t("table_header.reward_type") }}</div>
             <div class="col">
               <q-option-group
-                v-model="levelSettings.sendType"
+                v-model="levelSettings.auto_payout"
                 color="primary"
                 :options="sendTypeList"
                 :disable="!allowEdit"
@@ -288,7 +293,7 @@
             <div class="col-3 col-sm-1">{{ $t("edit_form.repeat_distribution") }}</div>
             <div class="col">
               <q-option-group
-                v-model="levelSettings.repeatDistributionType"
+                v-model="levelSettings.is_repeat"
                 color="primary"
                 :options="repeatDistributionTypeList"
                 :disable="!allowEdit"
@@ -339,13 +344,13 @@
           </div>
         -->
           <!-- 稽核倍率 -->
-          <div class="text-bold row items-baseline q-mb-md">
+          <div class="text-bold row items-baseline">
             <div class="col-3 col-sm-1">{{ $t("common.audit_ratio") }}</div>
             <div class="col">
               <div class="q-mt-xs row items-center no-wrap audit-multiple-container" style="max-width: 10rem">
                 <q-btn size="md" square flat @click="addRatio(-0.5)">-</q-btn>
                 <q-number
-                  v-model="levelSettings.ratio"
+                  v-model="levelSettings.audit_rate"
                   dense
                   borderless
                   square
@@ -563,12 +568,14 @@
   import { clone } from "ramda"
   import { useMemberLevelStore } from "@/stores/memberLevel"
   import { useLanguageStore } from "@/stores/languageStore"
+  import { useQueryStore } from "@/stores/queryStore"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import {
+    CURRENCY_TYPE,
     SETTLEMENT_CYCLE,
     SEND_TYPE,
     LEVEL_UP_CONDITION_SINCE,
@@ -581,7 +588,8 @@
     getLevelSettings,
     getMemberLevelSettings,
     getMemberLevelSingleDetail,
-    updateMemberLevelSettings,
+    updateMemberLevelDefaultSettings,
+    getMemberLevelDefaultSettings,
     deleteMemberLevelSettings
   } from "@/api/memberLevel"
   import type * as Response from "@/api/response.type"
@@ -597,34 +605,22 @@
   const $q = useQuasar()
   const memberLevetStore = useMemberLevelStore()
   const languageStore = useLanguageStore()
-
+  const store = useQueryStore()
   const { permission } = usePermission()
 
   const { search, tableData, totalSize } = useSearch(getLevelSettings)
 
   const allowEdit = ref(false)
   const levelSettings = reactive({
-    settlementCycle: SETTLEMENT_CYCLE.Enums.Daily,
-    sendType: SEND_TYPE.Enums.Auto,
-    repeatDistributionType: REPEAT_DISTRIBUTION_TYPE.Enums.repeat,
-    levelUpCondition: {
-      validBetting: {
-        status: true,
-        type: LEVEL_UP_CONDITION_SINCE.Enums.FromBeginning,
-        currentDate: genTimeFormat(new Date(), "yyyy/MM/dd")
-      },
-      withdrawAmount: {
-        status: true,
-        type: LEVEL_UP_CONDITION_SINCE.Enums.FromBeginning,
-        currentDate: genTimeFormat(new Date(), "yyyy/MM/dd")
-      }
-    },
-    skip: true,
-    protectLevel: PROTECT_LEVEL.Enums.Never,
-    ratio: 0,
-    period: 0,
-    periodCurrency: 0,
+    settlement_type: SETTLEMENT_CYCLE.Enums.Daily,
+    settlement_week: 1,
+    auto_payout: true,
+    is_repeat: true,
+    can_skip: true,
+    promotion_condition: 1,
+    audit_rate: 0,
     block_lebel: [],
+    wallet_type: 1,
     /*blockSendTags: {
       withdraw: {
         status: true,
@@ -653,7 +649,7 @@
         list: [BLOCK_TAG.Enums.Deposit]
       }
     },*/
-    currentCurrency: 2
+    currentCurrency: 0
   })
 
   interface newItemType {
@@ -683,8 +679,8 @@
     }
   }
   const currencyTags = computed(() =>
-    currencyList.map((e) => {
-      const label = e.label
+    store.currencyList.map((e) => {
+      const label = CURRENCY_TYPE.Enums[e.value as CURRENCY_TYPE.Enums]
       const value = e.value
       return { label, value }
     })
@@ -701,21 +697,17 @@
   )
 
   const sendTypeList = computed(() =>
-    Object.values(SEND_TYPE.Enums)
-      .filter((v) => !isNaN(Number(v)))
-      .map((item) => ({
-        label: t(SEND_TYPE.I18nKeys[item as keyof typeof SEND_TYPE.I18nKeys]),
-        value: item
-      }))
+    [true, false].map((item) => ({
+      label: item ? t("send_type.auto") : t("send_type.manual"),
+      value: item
+    }))
   )
 
   const repeatDistributionTypeList = computed(() =>
-    Object.values(REPEAT_DISTRIBUTION_TYPE.Enums)
-      .filter((v) => !isNaN(Number(v)))
-      .map((item) => ({
-        label: t(REPEAT_DISTRIBUTION_TYPE.I18nKeys[item as keyof typeof REPEAT_DISTRIBUTION_TYPE.I18nKeys]),
-        value: item
-      }))
+    [true, false].map((item) => ({
+      label: item ? t("repeat_distribution_type.repeat") : t("repeat_distribution_type.not_repeating"),
+      value: item
+    }))
   )
 
   const levelUpConditionSinceList = computed(() =>
@@ -759,19 +751,19 @@
     halfYear: 0
   })
 
-  const { genWeeks, genMonths } = useCommon()
+  const { genWeeksStartSun, genMonths } = useCommon()
   const dropdownData = reactive({
-    weeks: genWeeks(),
+    weeks: genWeeksStartSun(),
     months: genMonths()
   })
 
   function addRatio(num: number) {
-    levelSettings.ratio = roundTo((levelSettings.ratio += num), 2)
+    levelSettings.audit_rate = roundTo((levelSettings.audit_rate += num), 2)
   }
 
-  function addPeriod(num: number) {
+  /*function addPeriod(num: number) {
     levelSettings.period = roundTo((levelSettings.period += num), 2)
-  }
+  }*/
 
   let cacheLevelSettings: Partial<typeof levelSettings> = {}
   function onSettings() {
@@ -797,7 +789,7 @@
     console.log("Payload:", levelSettings)
 
     try {
-      const { code, msg } = await updateMemberLevelSettings(payload)
+      const { code, msg } = await updateMemberLevelDefaultSettings(payload)
       if (code === 0) {
         $q.notify({
           type: "positive",
@@ -833,14 +825,44 @@
   }
 
   watchEffect(() => {
-    if (!levelSettings.ratio || isNaN(levelSettings.ratio) || levelSettings.ratio < 0) {
-      levelSettings.ratio = 0
+    if (!levelSettings.audit_rate || isNaN(levelSettings.audit_rate) || levelSettings.audit_rate < 0) {
+      levelSettings.audit_rate = 0
     }
   })
 
+  //取得層級設定
+  async function getLevelDefaultSettings() {
+    const res = await getMemberLevelDefaultSettings()
+
+    if (res?.code === 0) {
+      console.log(res.data)
+
+      levelSettings.settlement_type = res.data.settlement_type
+      levelSettings.settlement_week = res.data.settlement_week
+      levelSettings.can_skip = res.data.can_skip
+      levelSettings.auto_payout = res.data.auto_payout
+      levelSettings.is_repeat = res.data.is_repeat
+      levelSettings.audit_rate = res.data.audit_rate
+      levelSettings.wallet_type = res.data.wallet_type
+      levelSettings.promotion_condition = res.data.promotion_condition
+      levelSettings.block_lebel = res.data.block_lebel
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
   onMounted(async () => {
-    console.log("on settings")
-    getCurrency()
+    await store.getCurrencyList()
+    levelSettings.currentCurrency = store.currencyList[0].value
+    //取得上方的層級編輯資料
+    if (!siteStore.isCredit) {
+      getLevelDefaultSettings()
+    }
 
     await search()
     console.log(tableData.value)
