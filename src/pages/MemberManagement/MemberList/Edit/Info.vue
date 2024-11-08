@@ -300,7 +300,7 @@
       </q-card-section>
 
       <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold">KYC</div>
+        <div class="text-h6 text-bold" v-if="formData.img.length > 0">KYC</div>
       </q-card-section>
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">

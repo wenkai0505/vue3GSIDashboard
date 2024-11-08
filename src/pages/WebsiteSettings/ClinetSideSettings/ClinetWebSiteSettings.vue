@@ -82,7 +82,7 @@
             <div>{{ $t("website_settings.kyc_setting") }}</div>
             <div class="q-mt-xs row kyc">
               <template v-for="kycSetting,i in form.kyc_setting" :key="kycSetting">
-                <div class="col-6 kyc-outline">
+                <div class="col-3 kyc-outline">
                   <div class="kyc-container">
                   <!-- KYC 顯示控制 -->
                   <div>
@@ -266,7 +266,7 @@
 <style lang="scss" scoped>
   @import "../../../css/_variable.sass";
   .form-container {
-    max-width: 57.5rem;
+    max-width: 100%;
     .select-open-lobby {
       width: 14.125rem;
       height: 2.25rem;
@@ -335,6 +335,7 @@
     }
     .kyc {
       .kyc-outline {
+        width: 32.625rem;
         padding-right: 1rem;
         padding-bottom: 1rem;
         .kyc-container {
