@@ -411,6 +411,7 @@ export default {
     "ip_whitelist_settings": "IP白名单设定",
     "note_settings": "备注设置",
     "website_settings": "网站设定",
+    "language_settings": "语系设定",
     "home_page_dynamic_column_settings": "首页动态列设置",
     "product_entrance_picture_settings": "产品入口图设置",
     "popular_games_sort": "热门游戏排序",
@@ -1088,11 +1089,13 @@ export default {
     "click_add_entrance": "点击新增入口",
     "display_quantity_per_colum": "每列显示数量",
     "page_address": "页面位址",
+    "page_url": "页面网址",
     "about_us": "关于我们",
     "term_condition": "条款与条件",
     "privacy_policy": "隐私政策",
     "responsible_gaming": "负责任游戏",
-    "contact_information": "联系资讯"
+    "contact_information": "联系资讯",
+    "member_language_department": "会员端语系"
   },
   "action_type": {
     "deposit": "存款",
@@ -1224,7 +1227,9 @@ export default {
     "please_select_currency": "请选择币别",
     "please_select_payment_method": "请选择入款方式",
     "please_enter_event_name": "请输入活动名称",
-    "please_enter_content": "请输入内容"
+    "please_enter_content": "请输入内容",
+    "open_lan_must_item": "开放语系必须选择1项",
+    "default_language_error": "预设语系必须是选择有勾选的开放语系"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1425,7 +1430,11 @@ export default {
     "kyc_setting": "KYC设定",
     "gift_wallet_settings": "赠金钱包设置",
     "enable_gift_wallet": "启用赠金钱包",
-    "deduct_from_bets_first": "投注优先扣除"
+    "deduct_from_bets_first": "投注优先扣除",
+    "member_language_department": "会员端语系",
+    "default_language": "预设语系",
+    "open_language": "开放语系",
+    "agent_language": "代理端语系"
   },
   "site_operation_type": {
     "in_operation": "营运中",

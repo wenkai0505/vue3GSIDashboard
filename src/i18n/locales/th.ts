@@ -411,6 +411,7 @@ export default {
     "ip_whitelist_settings": "การตั้งค่ารายการที่อนุญาต IP",
     "note_settings": "หมายเหตุการตั้งค่า",
     "website_settings": "การตั้งค่าเว็บไซต์",
+    "language_settings": "การตั้งค่าภาษา",
     "home_page_dynamic_column_settings": "การตั้งค่าคอลัมน์ไดนามิกของหน้าแรก",
     "product_entrance_picture_settings": "การตั้งค่ารูปภาพทางเข้าผลิตภัณฑ์",
     "popular_games_sort": "เรียงลำดับเกมยอดนิยม",
@@ -1087,11 +1088,13 @@ export default {
     "click_add_entrance": "คลิกเพื่อเพิ่มทางเข้า",
     "display_quantity_per_colum": "แสดงปริมาณต่อคอลัมน์",
     "page_address": "ที่อยู่เพจ",
+    "page_url": "URL ของหน้า",
     "about_us": "เกี่ยวกับเรา",
     "term_condition": "ข้อกำหนดและเงื่อนไข",
     "privacy_policy": "นโยบายความเป็นส่วนตัว",
     "responsible_gaming": "การเล่นเกมอย่างมีความรับผิดชอบ",
-    "contact_information": "ข้อมูลการติดต่อ"
+    "contact_information": "ข้อมูลการติดต่อ",
+    "member_language_department": "แผนกภาษาสมาชิก"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -1223,7 +1226,9 @@ export default {
     "please_select_currency": "กรุณาเลือกสกุลเงิน",
     "please_select_payment_method": "กรุณาเลือกวิธีการชำระเงิน",
     "please_enter_event_name": "กรุณากรอกชื่อกิจกรรม",
-    "please_enter_content": "กรุณากรอกเนื้อหา"
+    "please_enter_content": "กรุณากรอกเนื้อหา",
+    "open_lan_must_item": "ภาษาที่เปิดต้องเลือก 1 รายการ",
+    "default_language_error": "ภาษาเริ่มต้นจะต้องเป็นภาษาเปิดโดยเลือกเครื่องหมายถูกไว้"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1424,7 +1429,11 @@ export default {
     "kyc_setting": "การตั้งค่า KYC",
     "gift_wallet_settings": "การตั้งค่ากระเป๋าเงินของขวัญ",
     "enable_gift_wallet": "เปิดใช้งานกระเป๋าเงินของขวัญ",
-    "deduct_from_bets_first": "หักออกจากเดิมพันก่อน"
+    "deduct_from_bets_first": "หักออกจากเดิมพันก่อน",
+    "member_language_department": "แผนกภาษาสมาชิก",
+    "default_language": "ภาษาเริ่มต้น",
+    "open_language": "ภาษาเปิด",
+    "agent_language": "ภาษาตัวแทน"
   },
   "site_operation_type": {
     "in_operation": "ในการดำเนินงาน",

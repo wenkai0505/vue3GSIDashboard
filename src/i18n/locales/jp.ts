@@ -411,6 +411,7 @@ export default {
     "ip_whitelist_settings": "IPホワイトリスト設定",
     "note_settings": "備考設定",
     "website_settings": "ウェブサイト設定",
+    "language_settings": "言語設定",
     "home_page_dynamic_column_settings": "ホームページダイナミックバー設定",
     "product_entrance_picture_settings": "製品エントリー画像設定",
     "popular_games_sort": "人気ゲームの並べ替え",
@@ -1088,11 +1089,13 @@ export default {
     "click_add_entrance": "エントランスを追加するためにクリック",
     "display_quantity_per_colum": "列ごとの表示数量",
     "page_address": "ページアドレス",
+    "page_url": "ページURL",
     "about_us": "私たちについて",
     "term_condition": "利用規約",
     "privacy_policy": "プライバシーポリシー",
     "responsible_gaming": "責任あるゲーミング",
-    "contact_information": "連絡先"
+    "contact_information": "連絡先",
+    "member_language_department": "メンバー言語部門"
   },
   "action_type": {
     "deposit": "入金",
@@ -1224,7 +1227,9 @@ export default {
     "please_select_currency": "通貨を選択してください",
     "please_select_payment_method": "お支払い方法を選択してください",
     "please_enter_event_name": "イベント名を入力してください",
-    "please_enter_content": "内容を入力"
+    "please_enter_content": "内容を入力",
+    "open_lan_must_item": "オープン言語では 1 つの項目を選択する必要があります",
+    "default_language_error": "デフォルトの言語は、チェック マークがオンになっているオープン言語である必要があります。"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1425,7 +1430,11 @@ export default {
     "kyc_setting": "KYC設定",
     "gift_wallet_settings": "贈金ウォレット設定",
     "enable_gift_wallet": "贈金ウォレットを有効化",
-    "deduct_from_bets_first": "ベットから優先的に差し引く"
+    "deduct_from_bets_first": "ベットから優先的に差し引く",
+    "member_language_department": "メンバー言語部門",
+    "default_language": "デフォルトの言語",
+    "open_language": "オープンランゲージ",
+    "agent_language": "エージェント言語"
   },
   "site_operation_type": {
     "in_operation": "運営中",

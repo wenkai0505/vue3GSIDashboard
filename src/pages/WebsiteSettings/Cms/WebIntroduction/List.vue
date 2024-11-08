@@ -38,6 +38,8 @@
           <q-td key="url_id" :props="props">
             {{ t(CMS_WEBINTRODUCTION_TYPE.I18nKeys[props.row.url_id as CMS_WEBINTRODUCTION_TYPE.Enums] || "") }}
           </q-td>
+          <!-- 網頁連結 -->
+          <q-td key="id" :props="props"> #/webInformationCms/{{ props.row.id }} </q-td>
           <!-- 啟停用 -->
           <q-td key="enabled" :props="props">
             <q-toggle
@@ -104,7 +106,13 @@
         sortable: false,
         align: "center"
       },
-
+      {
+        name: "id",
+        label: t("cms.page_url"),
+        field: "id",
+        sortable: false,
+        align: "center"
+      },
       {
         name: "enabled",
         label: t("table_header.enable_or_disable"),

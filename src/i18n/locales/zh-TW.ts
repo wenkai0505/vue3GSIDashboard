@@ -411,6 +411,7 @@ export default {
     "ip_whitelist_settings": "IP白名單設定",
     "note_settings": "備註設置",
     "website_settings": "網站設定",
+    "language_settings": "語系設定",
     "home_page_dynamic_column_settings": "首頁動態列設置",
     "product_entrance_picture_settings": "產品入口圖設置",
     "popular_games_sort": "熱門遊戲排序",
@@ -1088,11 +1089,13 @@ export default {
     "click_add_entrance": "點擊新增入口",
     "display_quantity_per_colum": "每列顯示數量",
     "page_address": "頁面位址",
+    "page_url": "頁面網址",
     "about_us": "關於我們",
     "term_condition": "條款與條件",
     "privacy_policy": "隱私權政策",
     "responsible_gaming": "負責任遊戲",
-    "contact_information": "聯繫資訊"
+    "contact_information": "聯繫資訊",
+    "member_language_department": "會員端語系"
   },
   "action_type": {
     "deposit": "存款",
@@ -1224,7 +1227,9 @@ export default {
     "please_select_currency": "請選擇幣別",
     "please_select_payment_method": "請選擇入款方式",
     "please_enter_event_name": "請輸入活动名称",
-    "please_enter_content": "請輸入內容"
+    "please_enter_content": "請輸入內容",
+    "open_lan_must_item": "開放語系必須選擇1項",
+    "default_language_error": "預設語系必須是選擇有勾選的開放語系"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1425,7 +1430,11 @@ export default {
     "kyc_setting": "KYC設定",
     "gift_wallet_settings": "贈金錢包設定",
     "enable_gift_wallet": "啟用贈金錢包",
-    "deduct_from_bets_first": "投注優先扣除"
+    "deduct_from_bets_first": "投注優先扣除",
+    "member_language_department": "會員端語系",
+    "default_language": "預設語系",
+    "open_language": "開放語系",
+    "agent_language": "代理端語系"
   },
   "site_operation_type": {
     "in_operation": "營運中",

@@ -411,6 +411,7 @@ export default {
     "ip_whitelist_settings": "IP Whitelist Settings",
     "note_settings": "Note Settings",
     "website_settings": "Website Settings",
+    "language_settings": "Language Settings",
     "home_page_dynamic_column_settings": "Home Page Dynamic Column Settings",
     "product_entrance_picture_settings": "Product Entrance Picture Settings",
     "popular_games_sort": "Popular Games Sort",
@@ -1088,11 +1089,13 @@ export default {
     "click_add_entrance": "Click to Add Entrance",
     "display_quantity_per_colum": "Display Quantity Per Column",
     "page_address": "Page address",
+    "page_url": "Page URL",
     "about_us": "About Us",
     "term_condition": "Term & Condition",
     "privacy_policy": "Privacy Policy",
     "responsible_gaming": "Responsible Gaming",
-    "contact_information": "Contact information"
+    "contact_information": "Contact information",
+    "member_language_department": "Member language department"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1224,7 +1227,9 @@ export default {
     "please_select_currency": "Please select currency",
     "please_select_payment_method": "Please select a payment method",
     "please_enter_event_name": "Please enter event name",
-    "please_enter_content": "Please Enter Content"
+    "please_enter_content": "Please Enter Content",
+    "open_lan_must_item": "Open language must select 1 item",
+    "default_language_error": "The default language must be an open language with a check mark selected"
   },
   "page_log_type": {
     "general_agent_management": "General agent account management",
@@ -1425,7 +1430,11 @@ export default {
     "kyc_setting": "KYC Setting",
     "gift_wallet_settings": "Gift Wallet Settings",
     "enable_gift_wallet": "Enable Gift Wallet",
-    "deduct_from_bets_first": "Deduct from Bets First"
+    "deduct_from_bets_first": "Deduct from Bets First",
+    "member_language_department": "Member Language Department",
+    "default_language": "Default Language",
+    "open_language": "Open Language",
+    "agent_language": "Agent Language"
   },
   "site_operation_type": {
     "in_operation": "In Operation",
