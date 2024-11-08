@@ -34,6 +34,9 @@
               <q-td key="valid_bet_amount" :props="props">
                 {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
+              <q-td key="payout" :props="props">
+                {{ moneyFormat(props.row.payout, 2) }}
+              </q-td>
               <q-td key="profit" :props="props">
                 {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
@@ -174,6 +177,16 @@
         useSubTotalColumn: currency ? true : false,
         subTotalColumn: currency ? "valid_bet_amount" : "",
         totalColumn: currency ? "valid_bet_amount" : ""
+      },
+      {
+        name: "payout",
+        label: t("table_header.payout"),
+        field: "payout",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: currency ? true : false,
+        subTotalColumn: currency ? "payout" : "",
+        totalColumn: currency ? "payout" : ""
       },
       {
         name: "profit",

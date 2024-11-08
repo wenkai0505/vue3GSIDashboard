@@ -16,6 +16,9 @@
               <q-td key="code" :props="props">
                 {{ props.row.code }}
               </q-td>
+              <q-td key="game_site" :props="props">
+                {{ props.row.game_site }}
+              </q-td>
               <q-td key="member_account" :props="props">
                 {{ props.row.member_account }}
               </q-td>
@@ -42,16 +45,19 @@
                 {{ props.row.game_title }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount) }}
+                {{ moneyFormat(props.row.bet_amount, 2) }}
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount) }}
+                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+              </q-td>
+              <q-td key="payout" :props="props">
+                {{ moneyFormat(props.row.payout, 2) }}
               </q-td>
               <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit) }}
+                {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
               <q-td key="event_amount" :props="props">
-                {{ props.row.event_amount || "-" }}
+                {{ moneyFormat(props.row.event_amount, 2) || "-" }}
               </q-td>
               <!-- <q-td key="detail" :props="props">
                 <q-btn color="primary" @click="handleDetails()">
@@ -134,6 +140,13 @@
       align: "center"
     },
     {
+      name: "game_site",
+      label: t("table_header.game_site"),
+      field: "game_site",
+      sortable: false,
+      align: "center"
+    },
+    {
       name: "member_account",
       label: t("table_header.member_account"),
       field: "member_account",
@@ -208,6 +221,16 @@
       useSubTotalColumn: true,
       totalColumn: "valid_bet_amount",
       subTotalColumn: "valid_bet_amount"
+    },
+    {
+      name: "payout",
+      label: t("table_header.payout"),
+      field: "payout",
+      sortable: false,
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "payout",
+      subTotalColumn: "payout"
     },
     {
       name: "profit",

@@ -1469,8 +1469,12 @@ export default {
     "member_language_department": "會員端語系",
     "default_language": "預設語系",
     "open_language": "開放語系",
+<<<<<<< HEAD
     "agent_language": "代理端語系",
     "Field name": "欄位名稱(預設)"
+=======
+    "agent_language": "代理端語系"
+>>>>>>> b86713fe (feat: 報表新增[派彩]欄位)
   },
   "site_operation_type": {
     "in_operation": "營運中",
@@ -1707,6 +1711,7 @@ export default {
     "unverified": "未驗證",
     "frontend_display": "將在前台顯示",
     "frontend_hidden": "在前台隱藏"
+<<<<<<< HEAD
   },
   "website_settings_reg": {
     "account": "帳號",
@@ -1744,5 +1749,7 @@ export default {
     "country": "國碼",
     "bank_card_cannot_edited": "銀行卡不可編輯",
     "sms_otp": "OTP"
+=======
+>>>>>>> b86713fe (feat: 報表新增[派彩]欄位)
   }
 };

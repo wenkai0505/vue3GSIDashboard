@@ -1469,8 +1469,12 @@ export default {
     "member_language_department": "メンバー言語部門",
     "default_language": "デフォルトの言語",
     "open_language": "オープンランゲージ",
+<<<<<<< HEAD
     "agent_language": "エージェント言語",
     "Field name": "フィールド名 (デフォルト)"
+=======
+    "agent_language": "エージェント言語"
+>>>>>>> b86713fe (feat: 報表新增[派彩]欄位)
   },
   "site_operation_type": {
     "in_operation": "運営中",
@@ -1707,6 +1711,7 @@ export default {
     "unverified": "未確認",
     "frontend_display": "フロントエンドに表示",
     "frontend_hidden": "フロントエンドで非表示"
+<<<<<<< HEAD
   },
   "website_settings_reg": {
     "account": "アカウント",
@@ -1744,5 +1749,7 @@ export default {
     "country": "国コード",
     "bank_card_cannot_edited": "銀行カードは編集できません",
     "sms_otp": "OTP"
+=======
+>>>>>>> b86713fe (feat: 報表新增[派彩]欄位)
   }
 };
