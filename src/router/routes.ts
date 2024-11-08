@@ -1273,19 +1273,25 @@ export const routes: RouteRecordRaw[] = [
             path: "/WebsiteSettings/ClinetSideSettings",
             name: "ClinetSideSettings",
             component: () => import("pages/WebsiteSettings/ClinetSideSettings/Index.vue"),
-            redirect: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings",
+            redirect: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteLanguageSettings",
             meta: {
               breadcrumb: [
                 {
                   name: "網站設定",
                   i18nKey: "menu.website_settings",
-                  link: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings"
+                  link: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteLanguageSettings"
                 }
               ],
               menuShow: ["agent", "anibetAgent", "amusevip"], //TODO
               permission: [PERMISSION.Enums.A_F_WEB_SETTINGS] //TODO
             },
             children: [
+              {
+                path: "ClinetWebSiteLanguageSettings",
+                name: "ClinetWebSiteLanguageSettings",
+                component: () => import("pages/WebsiteSettings/ClinetSideSettings/ClinetWebSiteLanguageSettings.vue"),
+                meta: {}
+              },
               {
                 path: "ClinetWebSiteSettings",
                 name: "ClinetWebSiteSettings",

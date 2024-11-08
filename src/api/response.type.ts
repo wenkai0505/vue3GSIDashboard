@@ -78,6 +78,11 @@ export type GetSettings = {
   kyc_setting: string
 }
 
+export type GetLanSettings = {
+  default_language: LANGUAGE_TYPE.Enums
+  languages: CmsLangTitle[]
+}
+
 export type ChartItem = {
   date: string
   bet_amount: string

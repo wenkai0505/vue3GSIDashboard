@@ -7,6 +7,28 @@ export const getCurrencyList = () =>
     name: "getCurrencyList"
   })
 
+/** 取得語系設定 */
+export const getLanSettings = async (type: string) => {
+  //會員端
+  if (type === "member") {
+    return get<Response.GetLanSettings>("/language/member", {}, { name: "getLanSettings" })
+  } else {
+    return get<Response.GetLanSettings>("/language/panel", {}, { name: "getLanSettings" })
+  }
+}
+/** 更新語系設定 */
+export const putLanSettings = async (
+  payload: { languages: Response.CmsLangTitle[]; default_language: string },
+  type: string
+) => {
+  //會員端
+  if (type === "member") {
+    return put("/language/member", payload, { name: "putLanSettings" })
+  } else {
+    return put("/language/panel", payload, { name: "putLanSettings" })
+  }
+}
+
 /** 取得網站設定 */
 export const getSettings = () =>
   get<Response.GetSettings>("/settings", undefined, {

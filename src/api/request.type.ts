@@ -1474,3 +1474,14 @@ export type ProductManage = BaseRequest & {
   product_code: number
   keyword: string
 }
+
+export type webSiteLanguageSetting = BaseRequest & {
+  client: {
+    languages: CmsLangTitle[]
+    default_language: LANGUAGE_TYPE.Enums
+  }
+  agent: {
+    languages: CmsLangTitle[]
+    default_language: LANGUAGE_TYPE.Enums
+  }
+}
