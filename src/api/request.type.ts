@@ -252,7 +252,6 @@ export type GetMemberDetail = {
   label?: number[]
   country?: string
   imgs: ImageItem[]
-  active_status: ACTIVE_STATUS_TYPE.Enums
 }
 
 export type GetSingleDocumentDownload = BaseRequest & {
