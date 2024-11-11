@@ -7,6 +7,11 @@ export const getCurrencyList = () =>
     name: "getCurrencyList"
   })
 
+/*取得語系列表*/
+export const getLanSettingList = async () => {
+  return get<{ name: string; code: string }[]>("/options/languages", {}, { name: "getLanSettingList" })
+}
+
 /** 取得語系設定 */
 export const getLanSettings = async (type: string) => {
   //會員端

@@ -11,7 +11,7 @@
                 <div class="title q-mr-md">{{ $t("website_settings.open_language") }}</div>
                 <div class="no-wrap q-pt-xs row">
                   <q-checkbox
-                    v-for="item in langList"
+                    v-for="item in lanList"
                     :key="item.value"
                     :label="item.label"
                     :val="item.label"
@@ -25,7 +25,7 @@
                 <div class="no-wrap row">
                   <q-select
                     v-model="form.client.default_language"
-                    :options="langList"
+                    :options="lanList"
                     class="select-open-lobby"
                     dense
                     options-dense
@@ -55,7 +55,7 @@
                 <div class="title q-mr-md">{{ $t("website_settings.open_language") }}</div>
                 <div class="no-wrap q-pt-xs row">
                   <q-checkbox
-                    v-for="item in boLangList"
+                    v-for="item in lanList"
                     :key="item.value"
                     :label="item.label"
                     :val="item.label"
@@ -69,7 +69,7 @@
                 <div class="no-wrap row">
                   <q-select
                     v-model="form.agent.default_language"
-                    :options="boLangList"
+                    :options="lanList"
                     class="select-open-lobby"
                     dense
                     options-dense
@@ -104,7 +104,7 @@
   import { useQuasar } from "quasar"
   import { useCommon } from "src/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { getLanSettings, putLanSettings } from "src/api/common"
+  import { getLanSettings, putLanSettings, getLanSettingList } from "src/api/common"
   import * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
   import { LANGUAGE_TYPE } from "src/utils/constants"
@@ -112,7 +112,6 @@
   import { useSiteStore } from "src/stores/siteStore"
   import { storeToRefs } from "pinia"
 
-  type ServiceKey = keyof Request.PutSettings["customer_services"]
   const $q = useQuasar()
   const { t } = useI18n()
 
@@ -123,14 +122,24 @@
   const isLoading = ref(false)
   const splitterModel = ref(100)
 
+  interface Language {
+    name: string
+    code: string
+  }
+  interface TransformedLanguage {
+    label: string
+    value: string
+  }
+  const lanList = ref<TransformedLanguage[]>([])
+
   const form = reactive<Request.webSiteLanguageSetting>({
     client: {
       languages: [],
-      default_language: langList.value[0].label as LANGUAGE_TYPE.Enums
+      default_language: "" as LANGUAGE_TYPE.Enums
     },
     agent: {
       languages: [],
-      default_language: langList.value[0].label as LANGUAGE_TYPE.Enums
+      default_language: "" as LANGUAGE_TYPE.Enums
     }
   })
 
@@ -189,7 +198,7 @@
     if (res?.code === 0) {
       $q.notify({
         type: "positive",
-        message: t("message.add_success"),
+        message: t("message.edit_success"),
         position: "top",
         timeout: 300
       })
@@ -206,8 +215,12 @@
   }
 
   onMounted(async () => {
-    Promise.all([getLanSettings("member"), getLanSettings("agent")])
-      .then(([member, agent]) => {
+    Promise.all([getLanSettingList(), getLanSettings("member"), getLanSettings("agent")])
+      .then(([lan, member, agent]) => {
+        lanList.value = lan.data.map((item: Language) => ({
+          label: item.code.toUpperCase(),
+          value: item.code
+        }))
         form.client.languages = member.data.languages
         form.client.default_language = member.data.default_language
         form.agent.languages = agent.data.languages
@@ -218,11 +231,16 @@
   function updateDefaultLanguage(value: any, type: string) {
     let selectedOption
     if (type === "member") {
-      selectedOption = langList.value.find((option) => option.value === value)
-      form.client.default_language = selectedOption ? selectedOption.label : ("" as LANGUAGE_TYPE.Enums)
+      selectedOption = lanList.value.find((option) => option.value === value)
+
+      form.client.default_language = selectedOption
+        ? (selectedOption.label as LANGUAGE_TYPE.Enums)
+        : ("" as LANGUAGE_TYPE.Enums)
     } else {
-      selectedOption = boLangList.value.find((option) => option.value === value)
-      form.agent.default_language = selectedOption ? selectedOption.label : ("" as LANGUAGE_TYPE.Enums)
+      selectedOption = lanList.value.find((option) => option.value === value)
+      form.agent.default_language = selectedOption
+        ? (selectedOption.label as LANGUAGE_TYPE.Enums)
+        : ("" as LANGUAGE_TYPE.Enums)
     }
   }
 </script>
