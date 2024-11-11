@@ -14,7 +14,7 @@
                     v-for="item in lanList"
                     :key="item.value"
                     :label="item.label"
-                    :val="item.label"
+                    :val="item.value"
                     v-model="form.client.languages"
                     class="uppercase-label"
                   />
@@ -58,7 +58,7 @@
                     v-for="item in lanList"
                     :key="item.value"
                     :label="item.label"
-                    :val="item.label"
+                    :val="item.value"
                     v-model="form.agent.languages"
                     class="uppercase-label"
                   />
@@ -146,7 +146,7 @@
   async function setSettings(type: string) {
     let sendData = {
       languages: form.client.languages,
-      default_language: form.client.default_language
+      default_language: form.client.default_language.toLowerCase() as LANGUAGE_TYPE.Enums
     }
 
     if (type === "agent") {
@@ -159,7 +159,7 @@
         })
         return
       }
-      if (!form.agent.languages.includes(form.agent.default_language)) {
+      if (!form.agent.languages.includes(form.agent.default_language.toLowerCase())) {
         $q.notify({
           type: "positive",
           message: t("error_msg.default_language_error"),
@@ -170,7 +170,7 @@
       }
       sendData = {
         languages: form.agent.languages,
-        default_language: form.agent.default_language
+        default_language: form.agent.default_language.toLowerCase() as LANGUAGE_TYPE.Enums
       }
     } else {
       if (form.client.languages.length <= 0) {
@@ -182,7 +182,7 @@
         })
         return
       }
-      if (!form.client.languages.includes(form.client.default_language)) {
+      if (!form.client.languages.includes(form.client.default_language.toLowerCase())) {
         $q.notify({
           type: "positive",
           message: t("error_msg.default_language_error"),
@@ -194,6 +194,8 @@
     }
 
     isLoading.value = true
+    console.log(sendData)
+
     let res = await putLanSettings(sendData, type)
     if (res?.code === 0) {
       $q.notify({
@@ -232,7 +234,6 @@
     let selectedOption
     if (type === "member") {
       selectedOption = lanList.value.find((option) => option.value === value)
-
       form.client.default_language = selectedOption
         ? (selectedOption.label as LANGUAGE_TYPE.Enums)
         : ("" as LANGUAGE_TYPE.Enums)
