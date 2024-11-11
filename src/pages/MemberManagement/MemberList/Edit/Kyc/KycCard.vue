@@ -83,7 +83,7 @@
             <q-item-section>
               <q-item-label>{{ $t("kyc_common.type") }}</q-item-label>
             </q-item-section>
-            <q-item-section side>{{ $t(KYC_TYPE.I18nKeys[kycItem.type]) }}</q-item-section>
+            <q-item-section side>{{ $t(KYC_TYPE.I18nKeys[kycSetting.type]) }}</q-item-section>
           </q-item>
 
           <!-- 標題 -->
