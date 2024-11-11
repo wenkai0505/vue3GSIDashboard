@@ -83,6 +83,24 @@ export type GetLanSettings = {
   languages: CmsLangTitle[]
 }
 
+export type GetRegSettings = {
+  id: number
+  column_name: string
+  lang: CmsLangTitle
+  player_register_required: boolean
+  player_register_display: boolean
+  player_center_required: boolean
+  player_center_display: boolean
+  player_center_edit: boolean
+  agent_create_required: boolean
+  agent_create_display: boolean
+  agent_edit_required: boolean
+  agent_edit_display: boolean
+  agent_edit_edit: boolean
+  relational_id: number
+  sort: number
+}
+
 export type ChartItem = {
   date: string
   bet_amount: string
