@@ -91,7 +91,7 @@
             <q-item-section>
               <q-item-label>{{ $t("kyc_common.title") }}</q-item-label>
             </q-item-section>
-            <q-item-section side>{{ isSubmitted ? kycSettingTitle : "" }}</q-item-section>
+            <q-item-section side>{{ kycSettingTitle }}</q-item-section>
           </q-item>
         </q-list>
       </div>
