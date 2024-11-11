@@ -42,7 +42,7 @@
               disable
             />
           </div>
-          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+          <q-card class="my-card col-3 q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
               <div>{{ $t("website_settings.withdrawal_password") }}</div>
             </q-card-section>
@@ -56,7 +56,7 @@
               </q-btn>
             </q-card-actions>
           </q-card>
-          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+          <q-card class="my-card col-3 q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
               <div>{{ $t("query_params.account_status") }}</div>
             </q-card-section>
@@ -73,7 +73,7 @@
               />
             </q-card-actions>
           </q-card>
-          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+          <q-card class="my-card col-3 q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
               <div>{{ $t("table_header.status") }}</div>
             </q-card-section>
@@ -102,24 +102,6 @@
                   :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
                 />
               </div>
-            </q-card-actions>
-          </q-card>
-
-          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("query_params.account_status") }}</div>
-            </q-card-section>
-
-            <q-card-actions align="left">
-              <q-btn-toggle
-                v-model="formData.is_ban"
-                toggle-color="main-color"
-                map-options
-                :options="[
-                  { label: t('common.un_frozen'), value: false },
-                  { label: t('common.frozen'), value: true }
-                ]"
-              />
             </q-card-actions>
           </q-card>
 
