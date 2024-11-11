@@ -105,7 +105,7 @@
             </q-card-actions>
           </q-card>
 
-          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+          <q-card class="my-card col-3 q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
               <div>{{ $t("table_header.active_status") }} ： {{ $t(ACTIVE_STATUS_TYPE.I18nKeys[activeStatus]) }}</div>
             </q-card-section>
