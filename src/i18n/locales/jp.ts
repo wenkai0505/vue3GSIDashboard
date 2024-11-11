@@ -310,6 +310,7 @@ export default {
     "gift_wallet": "贈金ウォレット",
     "self_excluded": "除外される",
     "self_active": "アクティブ",
+<<<<<<< HEAD
     "self_inactive": "非アクティブ",
     "validate": {
       "noDataAvailable": "データはありません",
@@ -338,6 +339,9 @@ export default {
       "amountExceedMinLimit": "金額が下限を下回っています",
       "rulesForCreatingPasswords": "パスワード作成のルール"
     }
+=======
+    "self_inactive": "非アクティブ"
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   },
   "pagination": {
     "page": "ページ",
@@ -1469,8 +1473,12 @@ export default {
     "member_language_department": "メンバー言語部門",
     "default_language": "デフォルトの言語",
     "open_language": "オープンランゲージ",
+<<<<<<< HEAD
     "agent_language": "エージェント言語",
     "Field name": "フィールド名 (デフォルト)"
+=======
+    "agent_language": "エージェント言語"
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   },
   "site_operation_type": {
     "in_operation": "運営中",
@@ -1707,6 +1715,7 @@ export default {
     "unverified": "未確認",
     "frontend_display": "フロントエンドに表示",
     "frontend_hidden": "フロントエンドで非表示"
+<<<<<<< HEAD
   },
   "website_settings_reg": {
     "account": "アカウント",
@@ -1744,5 +1753,7 @@ export default {
     "country": "国コード",
     "bank_card_cannot_edited": "銀行カードは編集できません",
     "sms_otp": "OTP"
+=======
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   }
 };

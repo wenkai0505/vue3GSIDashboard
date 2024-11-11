@@ -310,6 +310,7 @@ export default {
     "gift_wallet": "Gift Wallet",
     "self_excluded": "Excluded",
     "self_active": "Active",
+<<<<<<< HEAD
     "self_inactive": "Inactive",
     "validate": {
       "noDataAvailable": "No data available",
@@ -338,6 +339,9 @@ export default {
       "amountExceedMinLimit": "The amount is below the minimum limit",
       "rulesForCreatingPasswords": "Rules for Creating Passwords"
     }
+=======
+    "self_inactive": "Inactive"
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   },
   "pagination": {
     "page": "Page",
@@ -1469,8 +1473,12 @@ export default {
     "member_language_department": "Member Language Department",
     "default_language": "Default Language",
     "open_language": "Open Language",
+<<<<<<< HEAD
     "agent_language": "Agent Language",
     "Field name": "Field name"
+=======
+    "agent_language": "Agent Language"
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   },
   "site_operation_type": {
     "in_operation": "In Operation",
@@ -1707,6 +1715,7 @@ export default {
     "unverified": "Unverified",
     "frontend_display": "Display on the frontend",
     "frontend_hidden": "Hide on the frontend"
+<<<<<<< HEAD
   },
   "website_settings_reg": {
     "account": "Account",
@@ -1744,5 +1753,7 @@ export default {
     "country": "Country Code",
     "bank_card_cannot_edited": "Bank card cannot be edited",
     "sms_otp": "OTP"
+=======
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   }
 };

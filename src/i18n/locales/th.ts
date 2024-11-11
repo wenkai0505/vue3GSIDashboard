@@ -310,6 +310,7 @@ export default {
     "gift_wallet": "กระเป๋าเงินของขวัญ",
     "self_excluded": "ไม่รวม",
     "self_active": "คล่องแคล่ว",
+<<<<<<< HEAD
     "self_inactive": "ไม่ได้ใช้งาน",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
@@ -338,6 +339,9 @@ export default {
       "amountExceedMinLimit": "จำนวนเงินต่ำกว่าขีดจำกัดขั้นต่ำ",
       "rulesForCreatingPasswords": "กฎสำหรับการสร้างรหัสผ่าน"
     }
+=======
+    "self_inactive": "ไม่ได้ใช้งาน"
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   },
   "pagination": {
     "page": "หน้าหนังสือ",
@@ -1469,8 +1473,12 @@ export default {
     "member_language_department": "แผนกภาษาสมาชิก",
     "default_language": "ภาษาเริ่มต้น",
     "open_language": "ภาษาเปิด",
+<<<<<<< HEAD
     "agent_language": "ภาษาตัวแทน",
     "Field name": "ชื่อฟิลด์ (ค่าเริ่มต้น)"
+=======
+    "agent_language": "ภาษาตัวแทน"
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   },
   "site_operation_type": {
     "in_operation": "ในการดำเนินงาน",
@@ -1707,6 +1715,7 @@ export default {
     "unverified": "ยังไม่ได้ยืนยัน",
     "frontend_display": "แสดงในหน้าเว็บ",
     "frontend_hidden": "ซ่อนในหน้าเว็บ"
+<<<<<<< HEAD
   },
   "website_settings_reg": {
     "account": "บัญชี",
@@ -1744,5 +1753,7 @@ export default {
     "country": "รหัสประเทศ",
     "bank_card_cannot_edited": "บัตรเครดิตธนาคารไม่สามารถแก้ไขได้",
     "sms_otp": "OTP"
+=======
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   }
 };

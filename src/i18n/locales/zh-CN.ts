@@ -310,6 +310,7 @@ export default {
     "gift_wallet": "赠金钱包",
     "self_excluded": "已排除",
     "self_active": "活跃",
+<<<<<<< HEAD
     "self_inactive": "不活跃",
     "validate": {
       "noDataAvailable": "查無資料",
@@ -338,6 +339,9 @@ export default {
       "amountExceedMinLimit": "金额低于最小限制",
       "rulesForCreatingPasswords": "创建密码的规则"
     }
+=======
+    "self_inactive": "不活跃"
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   },
   "pagination": {
     "page": "页",
@@ -1469,8 +1473,12 @@ export default {
     "member_language_department": "会员端语系",
     "default_language": "预设语系",
     "open_language": "开放语系",
+<<<<<<< HEAD
     "agent_language": "代理端语系",
     "Field name": "栏位名称(预设)"
+=======
+    "agent_language": "代理端语系"
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   },
   "site_operation_type": {
     "in_operation": "营运中",
@@ -1707,6 +1715,7 @@ export default {
     "unverified": "未验证",
     "frontend_display": "将在前台显示",
     "frontend_hidden": "在前台隐藏"
+<<<<<<< HEAD
   },
   "website_settings_reg": {
     "account": "帐号",
@@ -1744,5 +1753,7 @@ export default {
     "country": "国码",
     "bank_card_cannot_edited": "银行卡不可编辑",
     "sms_otp": "OTP"
+=======
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   }
 };

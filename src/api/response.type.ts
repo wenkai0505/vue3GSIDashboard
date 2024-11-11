@@ -34,7 +34,8 @@ import {
   WITHDRAWAL_PASSWORD,
   KYC_TYPE,
   KYC_STATUS_CODE,
-  BONUS_WALLET_TYPE
+  BONUS_WALLET_TYPE,
+  ACTIVE_STATUS_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -196,6 +197,7 @@ export type MemberItem = {
   member_tag: number
   enable_or_disable: number
   account_frozen: boolean
+  active_status: ACTIVE_STATUS_TYPE.Enums
   wallets: { currency: string; turnover: number; audit_turnover: number }
   has_withdrawal_pass: boolean
 }

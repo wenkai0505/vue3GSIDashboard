@@ -1,7 +1,11 @@
 export default {
+<<<<<<< HEAD
   "common": {
     "validate": {}
   },
+=======
+  "common": {},
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   "pagination": {},
   "dialog": {
     "changePassword": {}
@@ -71,6 +75,10 @@ export default {
   "account_flow_type": {},
   "kyc_type": {},
   "kyc_status": {},
+<<<<<<< HEAD
   "kyc_common": {},
   "website_settings_reg": {}
+=======
+  "kyc_common": {}
+>>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
 };
