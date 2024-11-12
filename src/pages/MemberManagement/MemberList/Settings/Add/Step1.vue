@@ -1,181 +1,182 @@
 <template>
-  <q-card class="no-shadow bg-transparent add_card">
-    <q-card-section>
-      <div class="row q-col-gutter-md">
-        <div class="col-6">
-          <q-input
-            v-model="form.account"
-            outlined
-            stack-label
-            :label="`* ${$t('table_header.account')}`"
-            :placeholder="$t('step_input_tip.member_account')"
-          />
-        </div>
-        <div class="col-6">
-          <q-input
-            v-model="form.password"
-            type="password"
-            outlined
-            stack-label
-            :label="`* ${$t('table_header.password')}`"
-            :placeholder="$t('step_input_tip.member_pw')"
-          />
-        </div>
-        <div class="col-6">
-          <q-select
-            v-model="form.member_level"
-            outlined
-            :options="dropdownData.memberLevelList"
-            map-options
-            emit-value
-            :label="$t('table_header.member_level')"
-          />
-        </div>
-
-        <div class="col-6">
-          <q-select
-            v-model="form.ref_id"
-            :options="accountOption"
-            use-input
-            hide-selected
-            fill-input
-            map-options
-            input-debounce="0"
-            @filter="filterAccount"
-            :label="$t('table_header.recommender')"
-            outlined
-          />
-        </div>
-        <div class="col-6">
-          <span>{{ $t("table_header.enable_or_disable") }}</span>
-          <div class="enable">
-            <q-toggle
-              v-model="form.enabled"
-              :color="form.enabled ? 'positive' : 'negative'"
-              :false-value="false"
-              :true-value="true"
+  <q-form @submit="onSubmit">
+    <q-card class="no-shadow bg-transparent add_card">
+      <q-card-section>
+        <div class="row q-col-gutter-md">
+          <div class="col-6">
+            <q-input
+              v-model="form.account"
+              outlined
               stack-label
-              map-options
-              :label="form.enabled ? $t('common.enable') : $t('common.disable')"
+              :label="`* ${$t('table_header.account')}`"
+              :placeholder="$t('step_input_tip.member_account')"
             />
           </div>
-        </div>
-        <div class="col-6">
-          <span style="display: block">{{ $t("table_header.status") }}</span>
-          <q-btn-toggle
-            v-model="form.block"
-            toggle-color="main-color"
-            map-options
-            :options="[
-              { label: t('common.un_frozen'), value: false },
-              { label: t('common.frozen'), value: true }
-            ]"
-          />
-        </div>
-
-        <div class="col-6">
-          <q-input
-            v-model="form.fullname"
-            outlined
-            stack-label
-            :label="$t('table_header.real_name')"
-            :placeholder="$t('common.please_enter_content')"
-          />
-        </div>
-        <div class="col-6">
-          <q-input
-            v-model="form.nickname"
-            outlined
-            stack-label
-            :label="$t('table_header.nick_name')"
-            :placeholder="$t('common.please_enter_content')"
-          />
-        </div>
-
-        <div class="col-6">
-          <q-input
-            v-model="form.dob"
-            outlined
-            stack-label
-            :label="$t('table_header.birthday')"
-            :placeholder="$t('common.please_enter_content')"
-          >
-            <template #prepend>
-              <q-icon name="event" class="cursor-pointer">
-                <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                  <q-date v-model="form.dob" mask="YYYY-MM-DD">
-                    <div class="row items-center justify-end">
-                      <q-btn v-close-popup label="Close" color="primary" flat />
-                    </div>
-                  </q-date>
-                </q-popup-proxy>
-              </q-icon>
-            </template>
-          </q-input>
-        </div>
-
-        <div class="col-6">
-          <q-select
-            v-model="form.gender"
-            outlined
-            :options="genderList"
-            map-options
-            emit-value
-            :label="$t('table_header.gender')"
-          />
-        </div>
-
-        <div class="col-6">
-          <div class="q-flex">
-            <q-select
-              v-model="form.country"
-              :label="$t('common.country_code')"
-              outlined
-              stack-label
-              :options="countryCode"
-              class="q-mr-xs"
-            />
-
+          <div class="col-6">
             <q-input
-              v-model="form.phone"
+              v-model="form.password"
+              type="password"
               outlined
               stack-label
-              :label="$t('table_header.phone_number')"
-              class="q-mr-xs"
+              :label="`* ${$t('table_header.password')}`"
+              :placeholder="$t('step_input_tip.member_pw')"
+            />
+          </div>
+          <div class="col-6">
+            <q-select
+              v-model="form.member_level"
+              outlined
+              :options="dropdownData.memberLevelList"
+              map-options
+              emit-value
+              :label="$t('table_header.member_level')"
+            />
+          </div>
+
+          <div class="col-6">
+            <q-select
+              v-model="form.ref_id"
+              :options="accountOption"
+              use-input
+              hide-selected
+              fill-input
+              map-options
+              input-debounce="0"
+              @filter="filterAccount"
+              :label="$t('table_header.recommender')"
+              outlined
+            />
+          </div>
+          <div class="col-6">
+            <span>{{ $t("table_header.enable_or_disable") }}</span>
+            <div class="enable">
+              <q-toggle
+                v-model="form.enabled"
+                :color="form.enabled ? 'positive' : 'negative'"
+                :false-value="false"
+                :true-value="true"
+                stack-label
+                map-options
+                :label="form.enabled ? $t('common.enable') : $t('common.disable')"
+              />
+            </div>
+          </div>
+          <div class="col-6">
+            <span style="display: block">{{ $t("table_header.status") }}</span>
+            <q-btn-toggle
+              v-model="form.block"
+              toggle-color="main-color"
+              map-options
+              :options="[
+                { label: t('common.un_frozen'), value: false },
+                { label: t('common.frozen'), value: true }
+              ]"
+            />
+          </div>
+
+          <div class="col-6">
+            <q-input
+              v-model="form.fullname"
+              outlined
+              stack-label
+              :label="$t('table_header.real_name')"
+              :placeholder="$t('common.please_enter_content')"
+            />
+          </div>
+          <div class="col-6">
+            <q-input
+              v-model="form.nickname"
+              outlined
+              stack-label
+              :label="$t('table_header.nick_name')"
+              :placeholder="$t('common.please_enter_content')"
+            />
+          </div>
+
+          <div class="col-6">
+            <q-input
+              v-model="form.dob"
+              outlined
+              stack-label
+              :label="$t('table_header.birthday')"
               :placeholder="$t('common.please_enter_content')"
             >
+              <template #prepend>
+                <q-icon name="event" class="cursor-pointer">
+                  <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                    <q-date v-model="form.dob" mask="YYYY-MM-DD">
+                      <div class="row items-center justify-end">
+                        <q-btn v-close-popup label="Close" color="primary" flat />
+                      </div>
+                    </q-date>
+                  </q-popup-proxy>
+                </q-icon>
+              </template>
             </q-input>
           </div>
-        </div>
 
-        <div class="col-6">
-          <q-input
-            v-model="form.email"
-            outlined
-            stack-label
-            :label="$t('table_header.email')"
-            :placeholder="$t('common.please_enter_content')"
-          />
-        </div>
-        <div class="col-6">
-          <q-input
-            v-model="form.contacts.contact1"
-            outlined
-            stack-label
-            :label="$t('table_header.communication_software1')"
-            :placeholder="$t('common.please_enter_content')"
-          />
-        </div>
-        <div class="col-6">
-          <q-input
-            v-model="form.contacts.contact2"
-            outlined
-            stack-label
-            :label="$t('table_header.communication_software2')"
-            :placeholder="$t('common.please_enter_content')"
-          />
-        </div>
-        <!-- <div class="col-12">KYC</div>
+          <div class="col-6">
+            <q-select
+              v-model="form.gender"
+              outlined
+              :options="genderList"
+              map-options
+              emit-value
+              :label="$t('table_header.gender')"
+            />
+          </div>
+
+          <div class="col-6">
+            <div class="q-flex">
+              <q-select
+                v-model="form.country"
+                :label="$t('common.country_code')"
+                outlined
+                stack-label
+                :options="countryCode"
+                class="q-mr-xs"
+              />
+
+              <q-input
+                v-model="form.phone"
+                outlined
+                stack-label
+                :label="$t('table_header.phone_number')"
+                class="q-mr-xs"
+                :placeholder="$t('common.please_enter_content')"
+              >
+              </q-input>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <q-input
+              v-model="form.email"
+              outlined
+              stack-label
+              :label="$t('table_header.email')"
+              :placeholder="$t('common.please_enter_content')"
+            />
+          </div>
+          <div class="col-6">
+            <q-input
+              v-model="form.contacts.contact1"
+              outlined
+              stack-label
+              :label="$t('table_header.communication_software1')"
+              :placeholder="$t('common.please_enter_content')"
+            />
+          </div>
+          <div class="col-6">
+            <q-input
+              v-model="form.contacts.contact2"
+              outlined
+              stack-label
+              :label="$t('table_header.communication_software2')"
+              :placeholder="$t('common.please_enter_content')"
+            />
+          </div>
+          <!-- <div class="col-12">KYC</div>
         <div class="col-6" v-for="(imgitem, index) in form.imgs" :key="index">
           <div class="q-mr-md">
             <PreviewImage
@@ -205,21 +206,22 @@
             </div>
           </div>
         </div> -->
-      </div>
-    </q-card-section>
+        </div>
+      </q-card-section>
 
-    <q-card-section align="center">
-      <q-btn color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
-    </q-card-section>
-    <Teleport to="body">
-      <vue-easy-lightbox
-        :visible="showFullscreenImage"
-        :imgs="showPic"
-        @hide="onHide"
-        :rotateDisabled="true"
-      ></vue-easy-lightbox>
-    </Teleport>
-  </q-card>
+      <q-card-section align="center">
+        <q-btn color="main-color" type="submit">{{ $t("btn.next_step") }}</q-btn>
+      </q-card-section>
+      <Teleport to="body">
+        <vue-easy-lightbox
+          :visible="showFullscreenImage"
+          :imgs="showPic"
+          @hide="onHide"
+          :rotateDisabled="true"
+        ></vue-easy-lightbox>
+      </Teleport>
+    </q-card>
+  </q-form>
 </template>
 
 <script lang="ts" setup>
@@ -227,7 +229,9 @@
   import { useStepper } from "@/hook/useStepper"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
+  import { storeToRefs } from "pinia"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useMemberColumnStore } from "src/stores/memberColumnStore"
   import { getMemberQuotaMemberSearch } from "@/api/member"
   import { format } from "date-fns"
   import type { GetMemberDetail } from "@/api/request.type"
@@ -245,7 +249,10 @@
   const emits = defineEmits(["step1Submit"])
   const $q = useQuasar()
   const { t } = useI18n()
-  const store = useQueryStore()
+  const queryStore = useQueryStore()
+  const memberColumnStore = useMemberColumnStore()
+  const { memberColumnMap, memberColumnList } = storeToRefs(memberColumnStore)
+  const { getMemberColumn } = memberColumnStore
   interface IDropdownItem<T> {
     label: string
     value: string | number
@@ -326,8 +333,9 @@
   const onHide = () => (showFullscreenImage.value = false)
 
   onMounted(async () => {
-    await store.getMemberLevel()
-    store.memberLevel.forEach((level) => {
+    getMemberColumn()
+    await queryStore.getMemberLevel()
+    queryStore.memberLevel.forEach((level) => {
       dropdownData.memberLevelList.push({
         label: level.label,
         value: level.value
