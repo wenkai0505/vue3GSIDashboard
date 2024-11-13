@@ -1,0 +1,650 @@
+<template>
+  <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
+    <template #after>
+      <div class="msk" v-if="!permission.edit"></div>
+      <q-form class="form-container" @submit="setSettings">
+        <q-card class="q-pa-md bg-transparent" flat>
+          <q-card-section class="row">
+            <div class="custom-select-box">
+              <div class="q-mr-md">{{ $t("website_settings_reg.account_registration_login") }}</div>
+              <q-select
+                v-model="settingForm.register_method"
+                :options="regTypeList"
+                class="select-open-lobby q-mt-xs"
+                dense
+                options-dense
+                outlined
+                emit-value
+                map-options
+              />
+            </div>
+          </q-card-section>
+          <q-card-section class="row q-mb-md">
+            <div class="custom-select-box">
+              <div class="q-mr-md">{{ $t("website_settings_reg.mobile_registration_ogin") }}</div>
+
+              <q-toggle
+                v-model="settingForm.member_bank_register"
+                color="green"
+                :false-value="0"
+                :true-value="1"
+                keep-color
+                :disable="!permission.edit"
+              />
+            </div>
+          </q-card-section>
+
+          <q-card-section class="row q-gutter-xl q-pa-none" style="overflow-x: auto; width: 100%">
+            <div class="col-12 row q-col-gutter-md">
+              <div class="col-12 col-sm q-mt-md">
+                <q-card-section class="q-pt-xs" style="width: 101.625rem">
+                  <div class="row q-col-gutter-md" style="flex-wrap: nowrap">
+                    <div class="custom-box q-mr-md">
+                      <div class="custom-top c-flex">
+                        <div class="lines title" style="width: 55px">
+                          <span>{{ $t("website_settings_reg.order") }}</span>
+                        </div>
+                        <div class="lines title" style="width: 150px">
+                          <span>{{ $t("website_settings_reg.field_name") }}</span>
+                        </div>
+                        <div class="lines title" v-for="(lang, key) in langList" style="width: 120px">
+                          <span>{{ lang.label }}</span>
+                        </div>
+                      </div>
+                      <VueDraggableNext :list="form" class="drag-container" @end="onDragEnd">
+                        <div v-for="(item, index) in form" :key="index" class="custom-top c-flex">
+                          <div class="lines title sort">
+                            <q-icon
+                              name="menu"
+                              class="drag-icon"
+                              @mouseenter="disabledDrag = false"
+                              @mouseleave="disabledDrag = true"
+                              @touchstart="disabledDrag = false"
+                              @touchend="disabledDrag = true"
+                            />
+                            {{ item.sort }}
+                          </div>
+                          <div class="lines title" style="width: 150px">
+                            {{ $t(`website_settings_reg.${item.column_name}`) }}
+                          </div>
+                          <div class="lines title" v-for="(value, key) in item.lang" :key="key" style="width: 120px">
+                            <span>
+                              <q-input v-model="item.lang[key]" outlined />
+                            </span>
+                          </div>
+                        </div>
+                      </VueDraggableNext>
+                    </div>
+
+                    <div class="custom-box custom-box-2 q-mr-md q-mb-xl">
+                      <div class="custom-title">{{ $t("website_settings_reg.member_registration") }}</div>
+                      <div class="custom-top c-flex">
+                        <div class="lines center-title">
+                          <span>{{ $t("common.required") }}</span>
+                        </div>
+                        <div class="center-title">
+                          <span>{{ $t("website_settings_reg.view") }}</span>
+                        </div>
+                      </div>
+                      <div class="custom-center c-center-flex" v-for="(item, index) in form" :key="index">
+                        <div class="radios lines">
+                          <q-toggle
+                            v-model="item.player_register_required"
+                            color="green"
+                            :false-value="false"
+                            :true-value="true"
+                            keep-color
+                            :disable="!permission.edit"
+                            v-if="item.column_name !== 'member_level'"
+                            @update:model-value="
+                              (value) => updateRequireStatus(item.id, 'player_register_display', value)
+                            "
+                          />
+                          <span v-else>-</span>
+                        </div>
+                        <div class="radios">
+                          <q-toggle
+                            v-model="item.player_register_display"
+                            color="green"
+                            :false-value="false"
+                            :true-value="true"
+                            keep-color
+                            :disable="!permission.edit"
+                            v-if="item.column_name !== 'member_level'"
+                            @update:model-value="
+                              (value) =>
+                                updateDisplayStatus(item.id, 'player_register_required', value, item.column_name)
+                            "
+                          />
+                          <span v-else>-</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="custom-box custom-box-3 q-mr-md">
+                      <div class="custom-title">{{ $t("website_settings_reg.member_center") }}</div>
+                      <div class="custom-top c-flex">
+                        <div class="lines center-title">
+                          <span>{{ $t("common.required") }}</span>
+                        </div>
+                        <div class="lines center-title">
+                          <span>{{ $t("website_settings_reg.view") }}</span>
+                        </div>
+                        <div class="center-title">
+                          <span>{{ $t("website_settings_reg.editable") }}</span>
+                        </div>
+                      </div>
+                      <div class="custom-center c-center-flex" v-for="(item, index) in form" :key="index">
+                        <div class="radios lines">
+                          <q-toggle
+                            v-model="item.player_center_required"
+                            color="green"
+                            :false-value="false"
+                            :true-value="true"
+                            keep-color
+                            :disable="!permission.edit"
+                            v-if="
+                              item.column_name !== 'account' &&
+                              item.column_name !== 'password' &&
+                              item.column_name !== 'affiliate' &&
+                              item.column_name !== 'confirm_password' &&
+                              item.column_name !== 'member_level'
+                            "
+                            @update:model-value="
+                              (value) => updateRequireStatus(item.id, 'player_center_display', value)
+                            "
+                          />
+                          <span v-else>-</span>
+                        </div>
+                        <div class="radios lines">
+                          <q-toggle
+                            v-model="item.player_center_display"
+                            color="green"
+                            :false-value="false"
+                            :true-value="true"
+                            keep-color
+                            :disable="!permission.edit"
+                            v-if="
+                              item.column_name !== 'account' &&
+                              item.column_name !== 'password' &&
+                              item.column_name !== 'confirm_password' &&
+                              item.column_name !== 'member_level'
+                            "
+                            @update:model-value="
+                              (value) => updateDisplayStatus(item.id, 'player_center_required', value, item.column_name)
+                            "
+                          />
+                          <span v-else>-</span>
+                        </div>
+                        <div class="radios">
+                          <q-toggle
+                            v-model="item.player_center_edit"
+                            color="green"
+                            :false-value="false"
+                            :true-value="true"
+                            keep-color
+                            :disable="!permission.edit"
+                            v-if="
+                              item.column_name !== 'account' &&
+                              item.column_name !== 'password' &&
+                              item.column_name !== 'affiliate' &&
+                              item.column_name !== 'confirm_password' &&
+                              item.column_name !== 'member_level'
+                            "
+                          />
+                          <span v-else>-</span>
+                        </div>
+                      </div>
+                    </div>
+                    <!--end-->
+                    <div class="custom-box custom-box-2 q-mr-md">
+                      <div class="custom-title">{{ $t("website_settings_reg.add_new_members") }}</div>
+                      <div class="custom-top c-flex">
+                        <div class="lines center-title">
+                          <span>{{ $t("common.required") }}</span>
+                        </div>
+                        <div class="center-title">
+                          <span>{{ $t("website_settings_reg.view") }}</span>
+                        </div>
+                      </div>
+                      <div class="custom-center c-center-flex" v-for="(item, index) in form" :key="index">
+                        <div class="radios lines">
+                          <q-toggle
+                            v-model="item.agent_create_required"
+                            color="green"
+                            :false-value="false"
+                            :true-value="true"
+                            keep-color
+                            :disable="!permission.edit"
+                            v-if="
+                              item.column_name !== 'account' &&
+                              item.column_name !== 'confirm_password' &&
+                              item.column_name !== 'member_level'
+                            "
+                            @update:model-value="(value) => updateRequireStatus(item.id, 'agent_create_display', value)"
+                          />
+                          <span v-else>-</span>
+                        </div>
+                        <div class="radios">
+                          <q-toggle
+                            v-model="item.agent_create_display"
+                            color="green"
+                            :false-value="false"
+                            :true-value="true"
+                            keep-color
+                            :disable="!permission.edit"
+                            v-if="
+                              item.column_name !== 'account' &&
+                              item.column_name !== 'confirm_password' &&
+                              item.column_name !== 'member_level'
+                            "
+                            @update:model-value="
+                              (value) => updateDisplayStatus(item.id, 'agent_create_required', value, item.column_name)
+                            "
+                          />
+                          <span v-else>-</span>
+                        </div>
+                      </div>
+                    </div>
+                    <!--end-->
+                    <div class="custom-box custom-box-3 q-mr-md">
+                      <div class="custom-title">{{ $t("website_settings_reg.backstage_member") }}</div>
+                      <div class="custom-top c-flex">
+                        <div class="lines center-title">
+                          <span>{{ $t("common.required") }}</span>
+                        </div>
+                        <div class="lines center-title">
+                          <span>{{ $t("website_settings_reg.view") }}</span>
+                        </div>
+                        <div class="center-title">
+                          <span>{{ $t("website_settings_reg.editable") }}</span>
+                        </div>
+                      </div>
+                      <div class="custom-center c-center-flex" v-for="(item, index) in form" :key="index">
+                        <div class="radios lines">
+                          <q-toggle
+                            v-model="item.agent_edit_required"
+                            color="green"
+                            :false-value="false"
+                            :true-value="true"
+                            keep-color
+                            :disable="!permission.edit"
+                            v-if="
+                              item.column_name !== 'account' &&
+                              item.column_name !== 'confirm_password' &&
+                              item.column_name !== 'affiliate' &&
+                              item.column_name !== 'member_level'
+                            "
+                            @update:model-value="(value) => updateRequireStatus(item.id, 'agent_edit_display', value)"
+                          />
+                          <span v-else>-</span>
+                        </div>
+                        <div class="radios lines">
+                          <q-toggle
+                            v-model="item.agent_edit_display"
+                            color="green"
+                            :false-value="false"
+                            :true-value="true"
+                            keep-color
+                            :disable="!permission.edit"
+                            v-if="item.column_name !== 'account' && item.column_name !== 'confirm_password'"
+                            @update:model-value="
+                              (value) => updateDisplayStatus(item.id, 'agent_edit_required', value, item.column_name)
+                            "
+                          />
+                          <span v-else>-</span>
+                        </div>
+                        <div class="radios">
+                          <q-toggle
+                            v-model="item.agent_edit_edit"
+                            color="green"
+                            :false-value="false"
+                            :true-value="true"
+                            keep-color
+                            :disable="!permission.edit"
+                            v-if="
+                              item.column_name !== 'account' &&
+                              item.column_name !== 'confirm_password' &&
+                              item.column_name !== 'affiliate' &&
+                              item.column_name !== 'member_level'
+                            "
+                          />
+                          <span v-else>-</span>
+                        </div>
+                      </div>
+                    </div>
+                    <!--end-->
+                  </div>
+                </q-card-section>
+              </div>
+            </div>
+          </q-card-section>
+
+          <q-card-section class="q-pa-none q-mt-xl row justify-center">
+            <q-btn color="primary" class="submit-btn" type="submit" :loading="isLoading">{{ $t("btn.save") }}</q-btn>
+          </q-card-section>
+        </q-card>
+      </q-form>
+    </template>
+  </q-splitter>
+</template>
+
+<script lang="ts" setup>
+  import { ref, reactive, computed, onMounted, watchEffect } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { useQuasar } from "quasar"
+  import { useCommon } from "src/hook/useCommon"
+  import { useSearch } from "@/hook/useSearch"
+  import { useSiteStore } from "src/stores/siteStore"
+  import { getSettings, putSettings } from "src/api/common"
+  import { getWebSiteRegSetting, updateWebSiteRegSetting } from "src/api/webSiteSetting"
+  import * as Request from "src/api/request.type"
+  import type * as Response from "src/api/response.type"
+  import { REGMETHOD } from "src/utils/constants"
+  import { usePermission } from "@/hook/usePermission"
+  import { storeToRefs } from "pinia"
+  import { VueDraggableNext } from "vue-draggable-next"
+
+  type ServiceKey = keyof Request.PutSettings["customer_services"]
+  const $q = useQuasar()
+  const { t } = useI18n()
+
+  const siteStore = useSiteStore()
+  const { langList } = storeToRefs(siteStore)
+
+  const { permission } = usePermission()
+  const isLoading = ref(false)
+  const splitterModel = ref(100)
+  const disabledDrag = ref(false)
+
+  // 註冊類型
+  const { numberEnumToArray } = useCommon()
+
+  const regTypeList = computed(() =>
+    numberEnumToArray(REGMETHOD.Enums).map((e) => {
+      return {
+        label: t(REGMETHOD.I18nKeys[e as REGMETHOD.Enums]),
+        value: e
+      }
+    })
+  )
+  const form = ref<Response.GetRegSettings[]>([])
+  const settingForm = ref<{ register_method: number; member_bank_register: number }>({
+    register_method: 0,
+    member_bank_register: 0
+  })
+  async function setSettings() {
+    console.log(form.value)
+
+    Promise.all([
+      putSettings(settingForm.value as any),
+      updateWebSiteRegSetting(form.value as Request.webSiteRegSetting[])
+    ])
+      .then(([settingData, regData]) => {
+        console.log(settingData)
+        if (settingData.code === 0 && regData.code === 0) {
+          $q.notify({
+            type: "positive",
+            message: t("message.edit_success"),
+            position: "top",
+            timeout: 300
+          })
+        } else {
+          let msg
+          if (settingData.code !== 0) {
+            msg = settingData.msg
+          } else if (regData.code !== 0) {
+            msg = regData.msg
+          }
+
+          $q.notify({
+            type: "negative",
+            message: msg,
+            position: "top",
+            timeout: 300
+          })
+        }
+
+        isLoading.value = false
+      })
+      .catch((e: any) => {})
+  }
+
+  onMounted(async () => {
+    isLoading.value = true
+    Promise.all([getWebSiteRegSetting(), getSettings()])
+      .then(([regData, settingData]) => {
+        console.log(regData.data)
+        form.value = regData.data
+        form.value = form.value.map((item) => {
+          // 確保 lang 物件存在
+          item.lang = item.lang || {}
+
+          langList.value.forEach((lang) => {
+            // 如果 lang 中沒有該語言標籤，則補上空字串
+            if (!(lang.label in item.lang)) {
+              item.lang[lang.label] = ""
+            }
+          })
+
+          return item
+        })
+        settingForm.value.register_method = settingData.data.register_method
+        settingForm.value.member_bank_register = settingData.data.member_bank_register
+        isLoading.value = false
+      })
+      .catch((e: any) => {})
+    /*const { search, tableData, status } = useSearch(getWebSiteRegSetting)
+    isLoading.value = true
+    await search()
+    isLoading.value = false
+
+    if (status) {
+      form.value = tableData.value as Response.GetRegSettings[]
+      form.value = form.value.map((item) => {
+        // 確保 lang 物件存在
+        item.lang = item.lang || {}
+
+        langList.value.forEach((lang) => {
+          // 如果 lang 中沒有該語言標籤，則補上空字串
+          if (!(lang.label in item.lang)) {
+            item.lang[lang.label] = ""
+          }
+        })
+
+        return item
+      })
+    }*/
+  })
+  async function onDragEnd() {
+    form.value.forEach((item, index) => {
+      item.sort = index + 1
+    })
+  }
+
+  interface webSiteRegSetting {
+    player_register_required: boolean
+    player_register_display: boolean
+    player_center_required: boolean
+    player_center_display: boolean
+    player_center_edit: boolean
+    agent_create_required: boolean
+    agent_create_display: boolean
+    agent_edit_required: boolean
+    agent_edit_display: boolean
+    agent_edit_edit: boolean
+  }
+  function updateRequireStatus(id: number, field: keyof webSiteRegSetting, value: boolean) {
+    form.value.forEach((item, index) => {
+      if (item.id === id) {
+        if (value) {
+          item[field] = true
+        }
+      }
+    })
+  }
+  function updateDisplayStatus(id: number, field: keyof webSiteRegSetting, value: boolean, column_name: string) {
+    if (
+      (column_name === "affiliate" && field === "player_center_required") ||
+      (column_name === "affiliate" && field === "agent_edit_required") ||
+      (column_name === "member_level" && field === "agent_edit_required")
+    ) {
+      return
+    }
+    form.value.forEach((item, index) => {
+      if (item.id === id) {
+        if (!value) {
+          item[field] = false
+        }
+      }
+    })
+  }
+</script>
+
+<style lang="scss" scoped>
+  @import "../../../css/_variable.sass";
+  .form-container {
+    .custom-select-box {
+      display: flex;
+      align-items: center;
+    }
+
+    .flex-column-top {
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::v-deep(.q-tabs__content) {
+      justify-content: flex-start;
+    }
+    ::v-deep(.q-panel-parent) {
+      overflow: unset;
+    }
+
+    .custom-box-2 {
+      width: 260px;
+    }
+    .custom-box-3 {
+      width: 390px;
+    }
+    .custom-box {
+      font-family: Noto Sans TC;
+      font-size: 14px;
+      font-weight: 500;
+      padding: 0;
+      text-align: left;
+      position: relative;
+      cursor: pointer;
+      ::v-deep(.q-field__control) {
+        min-height: 20px;
+        height: 25px;
+      }
+      ::v-deep(.q-field__control) {
+        height: 35px;
+      }
+      align-items: center;
+      .custom-title {
+        position: absolute;
+        top: -40px;
+        left: 8px;
+      }
+      .custom-top {
+        padding-top: 10px;
+        padding-bottom: 10px;
+        text-align: center;
+        width: 100%;
+        border: 1px solid #c2c2ca;
+        height: 45px;
+      }
+      .custom-center {
+        padding-top: 5px;
+        padding-bottom: 5px;
+        padding-left: 10px;
+        border: 1px solid #c2c2ca;
+        .title {
+          display: flex;
+          justify-content: center;
+          line-height: 41px;
+          span {
+            margin-left: 8px;
+            margin-right: 8px;
+          }
+        }
+      }
+      .lines {
+        border-right: 1px solid #c2c2ca;
+      }
+      .space {
+        justify-content: space-around;
+      }
+      .c-flex {
+        display: flex;
+
+        padding-top: 0px;
+        padding-bottom: 0px;
+        .title {
+          display: flex;
+          justify-content: center;
+          line-height: 41px;
+          align-items: center;
+          span {
+            margin-left: 8px;
+            margin-right: 8px;
+          }
+        }
+        .sort {
+          width: 55px;
+          align-items: center;
+        }
+        .center-title {
+          display: flex;
+          justify-content: center;
+          line-height: 41px;
+          width: 50%;
+          span {
+            margin-left: 8px;
+            margin-right: 8px;
+          }
+        }
+      }
+      .c-center-flex {
+        display: flex;
+        justify-content: space-around;
+        padding: 0;
+        height: 45px;
+        ::v-deep(.q-radio) {
+          margin-left: 6px;
+          margin-right: 6px;
+        }
+        .lines {
+          border-right: 1px solid #c2c2ca;
+        }
+        .radios {
+          display: flex;
+          width: 50%;
+          justify-content: center;
+          line-height: 41px;
+        }
+      }
+    }
+    /*.custom-box:last-child {
+      border-bottom: none;
+    }*/
+    .submit-btn {
+      width: 12rem;
+      height: 2.875rem;
+      font-size: 1rem;
+      border-radius: 6px;
+    }
+  }
+  .msk {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 99;
+    cursor: not-allowed;
+  }
+  .drag-container {
+    // display: flex;
+    flex-wrap: wrap;
+  }
+</style>

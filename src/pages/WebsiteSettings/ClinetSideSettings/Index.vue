@@ -47,6 +47,10 @@
       {
         routerName: "ClinetWebSiteSettings",
         i18nKey: "menu.website_settings"
+      },
+      {
+        routerName: "ClinetWebSiteRegSettings",
+        i18nKey: "menu.login_registration_settings"
       }
     ],
     selector: ""

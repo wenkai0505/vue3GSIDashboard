@@ -1519,7 +1519,11 @@ export default {
   "display_object_type": {
     "announcement type general": "announcement type general",
     "announcement_type_game": "announcement type game",
-    "announcement_type_function": "announcement type function"
+    "announcement_type_function": "announcement type function",
+    "active_message": "Event news",
+    "game_news": "Game news",
+    "feature_update": "Feature updates",
+    "website_announce": "Website announcement"
   },
   "save_status_type": {
     "success": "Success",
@@ -1706,10 +1710,10 @@ export default {
     "account": "Account",
     "password": "Password",
     "confirm_password": "Confirm password",
-    "referral_account": "Recommender",
+    "affiliate": "Recommender",
     "fullname": "Actual name",
     "nickname": "Nick name",
-    "date_of_birth": "Birthday",
+    "dob": "Birthday",
     "phone": "Phone",
     "email": "Email",
     "sns_account_1": "SNS Account 1",
@@ -1732,6 +1736,9 @@ export default {
     "mobile_registration_ogin": "Mobile phone registration and login",
     "editable": "Edit",
     "view": "View",
-    "order": "Order"
+    "order": "Order",
+    "member_level": "Membership level",
+    "gender": "Gender",
+    "country": "Country Code"
   }
 };

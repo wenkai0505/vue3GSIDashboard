@@ -1519,7 +1519,11 @@ export default {
   "display_object_type": {
     "announcement type general": "一般公告類型",
     "announcement_type_game": "公告類型遊戲",
-    "announcement_type_function": "公告類型功能"
+    "announcement_type_function": "公告類型功能",
+    "active_message": "活動消息",
+    "game_news": "遊戲消息",
+    "feature_update": "功能更新",
+    "website_announce": "網站公告"
   },
   "save_status_type": {
     "success": "成功",
@@ -1706,10 +1710,10 @@ export default {
     "account": "帳號",
     "password": "密碼",
     "confirm_password": "確認密碼",
-    "referral_account": "推薦人",
+    "affiliate": "推薦人",
     "fullname": "真實姓名",
     "nickname": "暱稱",
-    "date_of_birth": "生日",
+    "dob": "生日",
     "phone": "手機",
     "email": "Email",
     "sns_account_1": "通訊軟體1",
@@ -1732,6 +1736,9 @@ export default {
     "mobile_registration_ogin": "手機註冊登入",
     "editable": "可編輯",
     "view": "顯示",
-    "order": "排序"
+    "order": "排序",
+    "member_level": "會員層級",
+    "gender": "性別",
+    "country": "國碼"
   }
 };

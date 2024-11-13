@@ -1519,7 +1519,11 @@ export default {
   "display_object_type": {
     "announcement type general": "一般的なお知らせタイプ",
     "announcement_type_game": "ゲームのお知らせタイプ",
-    "announcement_type_function": "機能のお知らせタイプ"
+    "announcement_type_function": "機能のお知らせタイプ",
+    "active_message": "イベントニュース",
+    "game_news": "ゲームニュース",
+    "feature_update": "機能の更新",
+    "website_announce": "ウェブサイトでのお知らせ"
   },
   "save_status_type": {
     "success": "成功",
@@ -1706,10 +1710,10 @@ export default {
     "account": "アカウント",
     "password": "パスワード",
     "confirm_password": "確認パスワード",
-    "referral_account": "推薦者",
+    "affiliate": "推薦者",
     "fullname": "名前",
     "nickname": "ニックネーム",
-    "date_of_birth": "誕生日",
+    "dob": "誕生日",
     "phone": "電話番号",
     "email": "Email",
     "sns_account_1": "なまえ",
@@ -1732,6 +1736,9 @@ export default {
     "mobile_registration_ogin": "携帯電話の登録とログイン",
     "editable": "編集可",
     "view": "表示",
-    "order": "並替"
+    "order": "並替",
+    "member_level": "会員レベル",
+    "gender": "性別",
+    "country": "国コード"
   }
 };

@@ -567,7 +567,7 @@ export default {
     "add_new_payment": "Thêm thanh toán mới",
     "currency_limit_deposit_information": "Thông tin tiền tệ và hạn mức, tiền gửi",
     "effective_betting": "Ngưỡng cá cược và tiền thưởng hiệu quả",
-    "rebate_ratio": "Cài đặt tỷ lệ hoàn tiền, lợi nhuận nền tảng thành viên (mất tiền) * % hoàn tiền",
+    "rebate_ratio": "Cài đặt tỷ lệ hoàn tiền, lợi nhuận của nền tảng thành viên (mất tiền) * % hoàn tiền",
     "single_commission_limit": "Giới hạn hoa hồng thanh toán một lần",
     "commission_distribution_setting": "Cài đặt phân phối hoa hồng"
   },
@@ -669,8 +669,8 @@ export default {
     "tier_when_depositing": "Cấp độ khi gửi tiền",
     "payer": "Nhà cung cấp thanh toán",
     "operator": "Toán tử",
-    "withdrawal_number": "Số tiền rút",
-    "tier_when_withdrawal": "Cấp khi rút tiền",
+    "withdrawal_number": "Số rút tiền",
+    "tier_when_withdrawal": "Bậc khi rút tiền",
     "commission_group": "Nhóm hoa hồng",
     "bet_number": "ID cược",
     "type": "Kiểu",
@@ -699,7 +699,7 @@ export default {
     "account_flow_before_amount": "Trước số dư",
     "account_flow_after_amount": "Sau khi cân bằng",
     "recommender": "người giới thiệu",
-    "supplier": "nhà cung cấp",
+    "supplier": "Nhà cung cấp",
     "betting_count": "Số lượng người đặt cược",
     "new_rigister": "Người bảo vệ mới",
     "active_player": "Người chơi đang hoạt động",
@@ -729,8 +729,8 @@ export default {
     "review_date": "Ngày xem xét",
     "date_of_application": "Ngày nộp đơn",
     "operator": "Toán tử",
-    "withdrawal_number": "Số tiền rút",
-    "tier_when_withdrawal": "Cấp khi rút tiền",
+    "withdrawal_number": "Số rút tiền",
+    "tier_when_withdrawal": "Bậc khi rút tiền",
     "withdrawal_currency": "Loại tiền rút",
     "actual_withdrawal": "Rút tiền thực tế",
     "first_withdrawal": "Lần rút tiền đầu tiên",
@@ -765,7 +765,7 @@ export default {
     "settle_cycle": "Chu kỳ giải quyết",
     "level_up_count": "Số lần lên cấp",
     "birthday_count": "Số ngày sinh nhật",
-    "reward_count": "Số lượng người",
+    "reward_count": "Số người",
     "block_reward_count": "Số lượng bị chặn",
     "reward_type": "Loại phần thưởng",
     "permission_level": "Cấp phép",
@@ -933,7 +933,7 @@ export default {
     "deposit_fee": "Phí đặt cọc",
     "failure_to_meet_fees": "Không đáp ứng được phí",
     "withdrawal_fee": "Phí rút tiền",
-    "deposit_and_withdrawal_number": "ID gửi tiền/rút tiền",
+    "deposit_and_withdrawal_number": "ID gửi/rút tiền",
     "motion": "Hoạt động",
     "total_deposit": "Tổng số tiền gửi",
     "auditors": "Kiểm toán viên",
@@ -1097,7 +1097,7 @@ export default {
     "file_target_specific_agent": "tác nhân cụ thể của mục tiêu tập tin"
   },
   "cms": {
-    "single_column_slide": "Trang trình bày cột đơn",
+    "single_column_slide": "Trang trình bày một cột",
     "multiple_columns": "Nhiều cột",
     "custom_sorting": "Sắp xếp tùy chỉnh",
     "random_sorting": "Sắp xếp ngẫu nhiên",
@@ -1253,7 +1253,7 @@ export default {
     "please_select_permission_level": "Vui lòng chọn cấp độ quyền",
     "Please_enter_the_quota_amount ": "Vui lòng nhập số tiền và số tiền phải lớn hơn 0",
     "modify_reason_is_required": "Lý do hoạt động là bắt buộc",
-    "insufficient_balance": "Số tài khoản, số dư không đủ không thể khấu trừ",
+    "insufficient_balance": "Số tài khoản, số dư không đủ thì không được trừ",
     "invalid_link_format": "Định dạng liên kết không hợp lệ",
     "please_enter_column": "Vui lòng nhập số lượng hiển thị ở mỗi cột, số lượng không được bằng 0",
     "please_select_distribution_amount": "Vui lòng chọn số tiền phân phối",
@@ -1388,9 +1388,9 @@ export default {
     "collection_period": "Kỳ thu tiền",
     "after_distribution": "Sau khi phân phối",
     "automatically_receive": "Tự động nhận",
-    "rebate_ratio": "Cài đặt tỷ lệ hoàn tiền, lợi nhuận nền tảng thành viên (mất tiền) * % hoàn tiền",
+    "rebate_ratio": "Cài đặt tỷ lệ hoàn tiền, lợi nhuận của nền tảng thành viên (mất tiền) * % hoàn tiền",
     "single_commission_limit": "Giới hạn hoa hồng thanh toán một lần",
-    "add_document_tip": "Kích thước tệp trong vòng 100MB",
+    "add_document_tip": "Kích thước tệp trong vòng 100 MB",
     "image_dimensions": "Kích thước: {width}*{height} {unit}",
     "image_recommended_size": "Kích thước đề xuất{width}*{height} {unit}",
     "recommended_square": "Nên sử dụng tỷ lệ hình vuông cho hình ảnh lối vào",
@@ -1478,7 +1478,7 @@ export default {
     "daily": "quyết toán hàng ngày",
     "weekly": "quyết toán hàng tuần",
     "monthly": "quyết toán hàng tháng",
-    "sessionly": "quyết toán hàng quý",
+    "sessionly": "Quyết toán hàng quý",
     "half_year": "Quyết toán nửa năm"
   },
   "send_type": {
@@ -1519,11 +1519,15 @@ export default {
   "display_object_type": {
     "announcement type general": "loại thông báo chung",
     "announcement_type_game": "trò chơi kiểu thông báo",
-    "announcement_type_function": "chức năng loại thông báo"
+    "announcement_type_function": "chức năng loại thông báo",
+    "active_message": "Tin tức sự kiện",
+    "game_news": "tin tức trò chơi",
+    "feature_update": "Cập nhật tính năng",
+    "website_announce": "Thông báo trang web"
   },
   "save_status_type": {
     "success": "Thành công",
-    "under_review": "Đang xem xét",
+    "under_review": "Đang được xem xét",
     "fail": "Thất bại",
     "failed_tag_blocking": "Chặn thẻ không thành công"
   },
@@ -1562,7 +1566,7 @@ export default {
     "tuesday": "thứ ba",
     "wednesday": "Thứ tư",
     "thursday": "Thứ năm",
-    "friday": "Thứ Sáu",
+    "friday": "Thứ sáu",
     "saturday": "Đã ngồi",
     "sunday": "Mặt trời"
   },
@@ -1706,10 +1710,10 @@ export default {
     "account": "Tài khoản",
     "password": "Mật khẩu",
     "confirm_password": "Xác nhận mật khẩu",
-    "referral_account": "Người giới thiệu",
+    "affiliate": "Người giới thiệu",
     "fullname": "Tên thật",
     "nickname": "biệt danh",
-    "date_of_birth": "Sinh nhật",
+    "dob": "Sinh nhật",
     "phone": "Điện thoại",
     "email": "E-mail",
     "sns_account_1": "Tài khoản SNS 1",
@@ -1732,6 +1736,9 @@ export default {
     "mobile_registration_ogin": "Đăng ký và đăng nhập điện thoại di động",
     "editable": "Biên tập",
     "view": "Xem",
-    "order": "Đặt hàng"
+    "order": "Đặt hàng",
+    "member_level": "Cấp độ thành viên",
+    "gender": "Giới tính",
+    "country": "Mã nước"
   }
 };

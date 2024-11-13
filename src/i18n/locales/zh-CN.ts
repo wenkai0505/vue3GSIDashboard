@@ -1519,7 +1519,11 @@ export default {
   "display_object_type": {
     "announcement type general": "一般公告类型",
     "announcement_type_game": "公告类型游戏",
-    "announcement_type_function": "公告类型功能"
+    "announcement_type_function": "公告类型功能",
+    "active_message": "活动消息",
+    "game_news": "游戏消息",
+    "feature_update": "功能更新",
+    "website_announce": "网站公告"
   },
   "save_status_type": {
     "success": "成功",
@@ -1706,10 +1710,10 @@ export default {
     "account": "帐号",
     "password": "密码",
     "confirm_password": "确认密码",
-    "referral_account": "推荐人",
+    "affiliate": "推荐人",
     "fullname": "真实姓名",
     "nickname": "昵称",
-    "date_of_birth": "生日",
+    "dob": "生日",
     "phone": "手机",
     "email": "Email",
     "sns_account_1": "通讯软体1",
@@ -1732,6 +1736,9 @@ export default {
     "mobile_registration_ogin": "手机注册登入",
     "editable": "可编辑",
     "view": "显示",
-    "order": "排序"
+    "order": "排序",
+    "member_level": "会员层级",
+    "gender": "性别",
+    "country": "国码"
   }
 };

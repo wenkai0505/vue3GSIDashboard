@@ -1519,7 +1519,11 @@ export default {
   "display_object_type": {
     "announcement type general": "ประเภทการประกาศทั่วไป",
     "announcement_type_game": "เกมประเภทการประกาศ",
-    "announcement_type_function": "ฟังก์ชั่นประเภทการประกาศ"
+    "announcement_type_function": "ฟังก์ชั่นประเภทการประกาศ",
+    "active_message": "ข่าวกิจกรรม",
+    "game_news": "ข่าวเกม",
+    "feature_update": "การอัปเดตคุณสมบัติ",
+    "website_announce": "ประกาศทางเว็บไซต์"
   },
   "save_status_type": {
     "success": "ความสำเร็จ",
@@ -1706,10 +1710,10 @@ export default {
     "account": "บัญชี",
     "password": "ตัวตรวจสอบสิทธิ์แบบสองปัจจัย",
     "confirm_password": "การตั้งค่าผลิตภัณฑ์",
-    "referral_account": "ผู้แนะนำ",
+    "affiliate": "ผู้แนะนำ",
     "fullname": "ชื่อจริง",
     "nickname": "ชื่อเล่น",
-    "date_of_birth": "วันเกิด",
+    "dob": "วันเกิด",
     "phone": "โทรศัพท์",
     "email": "อีเมล",
     "sns_account_1": "บัญชีโซเชียลเน็ตเวิร์ก 1",
@@ -1732,6 +1736,9 @@ export default {
     "mobile_registration_ogin": "การลงทะเบียนและเข้าสู่ระบบโทรศัพท์มือถือ",
     "editable": "แก้ไขได้",
     "view": "ยืนยันรหัสผ่าน",
-    "order": "คำสั่ง"
+    "order": "คำสั่ง",
+    "member_level": "ระดับสมาชิก",
+    "gender": "เพศ",
+    "country": "รหัสประเทศ"
   }
 };
