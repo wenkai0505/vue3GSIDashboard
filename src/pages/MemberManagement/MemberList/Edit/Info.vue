@@ -1,6 +1,157 @@
 <template>
   <q-card class="q-py-md no-shadow editWrapper">
     <q-form>
+      <q-card-section class="q-pt-xs">
+        <div class="row q-col-gutter-md">
+          <div class="col-3">
+            <q-input v-model="formData.account" outlined readonly stack-label :label="$t('table_header.account')" />
+          </div>
+          <div class="col-3">
+            <q-input
+              v-model="formData.password"
+              outlined
+              type="password"
+              stack-label
+              :loading="spinShow"
+              :label="$t('table_header.password')"
+            />
+          </div>
+          <div class="col-3">
+            <q-select
+              v-model="formData.member_level"
+              outlined
+              :options="dropdownData.memberLevelList"
+              disable
+              map-options
+              emit-value
+              :label="$t('table_header.member_level')"
+            />
+          </div>
+          <div class="col-3">
+            <q-select
+              v-model="formData.ref_id"
+              :options="accountOption"
+              use-input
+              hide-selected
+              fill-input
+              map-options
+              input-debounce="0"
+              @filter="filterAccount"
+              :label="`* ${$t('table_header.recommender')}`"
+              outlined
+              disable
+            />
+          </div>
+          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("website_settings.withdrawal_password") }}</div>
+            </q-card-section>
+
+            <q-card-actions align="left">
+              <q-btn color="grey-7" class="q-mr-sm" v-if="!formData.has_withdrawal_pass">
+                {{ $t("website_settings.not_set") }}
+              </q-btn>
+              <q-btn color="red-7" class="q-mr-md" @click="removeWithdrawalPw" v-else>
+                {{ $t("website_settings.remove") }}
+              </q-btn>
+            </q-card-actions>
+          </q-card>
+          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("query_params.account_status") }}</div>
+            </q-card-section>
+
+            <q-card-actions align="left">
+              <q-btn-toggle
+                v-model="formData.is_ban"
+                toggle-color="main-color"
+                map-options
+                :options="[
+                  { label: t('common.un_frozen'), value: false },
+                  { label: t('common.frozen'), value: true }
+                ]"
+              />
+            </q-card-actions>
+          </q-card>
+          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("table_header.status") }}</div>
+            </q-card-section>
+
+            <q-card-actions align="left">
+              <!--<q-btn-toggle
+                  v-model="formData.enabled"
+                  toggle-color="main-color"
+                  :options="[
+                    {
+                      label: t('common.enable'),
+                      value: 0
+                    },
+                    { label: t('common.disable'), value: 1 }
+                  ]"
+                />-->
+              <div class="enable">
+                <q-toggle
+                  v-model="formData.enabled"
+                  :color="formData.enabled ? 'positive' : 'negative'"
+                  :false-value="false"
+                  :true-value="true"
+                  stack-label
+                  map-options
+                  :loading="spinShow"
+                  :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
+                />
+              </div>
+            </q-card-actions>
+          </q-card>
+
+          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("query_params.account_status") }}</div>
+            </q-card-section>
+
+            <q-card-actions align="left">
+              <q-btn-toggle
+                v-model="formData.is_ban"
+                toggle-color="main-color"
+                map-options
+                :options="[
+                  { label: t('common.un_frozen'), value: false },
+                  { label: t('common.frozen'), value: true }
+                ]"
+              />
+            </q-card-actions>
+          </q-card>
+
+          <!-- <div class="col-6 col-md-3 col-lg-auto">
+              <q-toggle
+                v-model="formData.enabled"
+                :color="formData.enabled ? 'positive' : 'negative'"
+                :false-value="0"
+                :true-value="1"
+
+                stack-label
+                :loading="spinShow"
+                :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
+              />
+            </div>-->
+        </div>
+      </q-card-section>
+
+      <q-card-section>
+        <q-separator />
+      </q-card-section>
+      <q-card-section class="q-pb-xs">
+        <div class="text-h6 text-bold">{{ $t("table_header.member_tag") }}</div>
+      </q-card-section>
+      <q-card-section class="q-pt-xs">
+        <div class="col-12" v-if="!spinShow">
+          <memberTagOption :parent-value="formData.label" @update:labelValue="handelBlockTags" />
+        </div>
+      </q-card-section>
+      <q-card-section>
+        <q-separator />
+      </q-card-section>
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.account_info") }}</div>
       </q-card-section>
@@ -116,158 +267,7 @@
               :label="`${$t('table_header.communication_software2')}`"
             />
           </div>
-          <div class="col-3">
-            <q-input v-model="formData.account" outlined readonly stack-label :label="$t('table_header.account')" />
-          </div>
-          <div class="col-3">
-            <q-input
-              v-model="formData.password"
-              outlined
-              type="password"
-              stack-label
-              :loading="spinShow"
-              :label="$t('table_header.password')"
-            />
-          </div>
-          <div class="col-3">
-            <q-select
-              v-model="formData.member_level"
-              outlined
-              :options="dropdownData.memberLevelList"
-              disable
-              map-options
-              emit-value
-              :label="$t('table_header.member_level')"
-            />
-          </div>
-          <div class="col-3">
-            <q-select
-              v-model="formData.ref_id"
-              :options="accountOption"
-              use-input
-              hide-selected
-              fill-input
-              map-options
-              input-debounce="0"
-              @filter="filterAccount"
-              :label="`* ${$t('table_header.recommender')}`"
-              outlined
-              disable
-            />
-          </div>
         </div>
-      </q-card-section>
-      <q-card-section class="q-pt-xs">
-        <div class="row q-col-gutter-md">
-          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("website_settings.withdrawal_password") }}</div>
-            </q-card-section>
-
-            <q-card-actions align="left">
-              <q-btn color="grey-7" class="q-mr-sm" v-if="!formData.has_withdrawal_pass">
-                {{ $t("website_settings.not_set") }}
-              </q-btn>
-              <q-btn color="red-7" class="q-mr-md" @click="removeWithdrawalPw" v-else>
-                {{ $t("website_settings.remove") }}
-              </q-btn>
-            </q-card-actions>
-          </q-card>
-          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("query_params.account_status") }}</div>
-            </q-card-section>
-
-            <q-card-actions align="left">
-              <q-btn-toggle
-                v-model="formData.is_ban"
-                toggle-color="main-color"
-                map-options
-                :options="[
-                  { label: t('common.un_frozen'), value: false },
-                  { label: t('common.frozen'), value: true }
-                ]"
-              />
-            </q-card-actions>
-          </q-card>
-          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("table_header.status") }}</div>
-            </q-card-section>
-
-            <q-card-actions align="left">
-              <!--<q-btn-toggle
-                  v-model="formData.enabled"
-                  toggle-color="main-color"
-                  :options="[
-                    {
-                      label: t('common.enable'),
-                      value: 0
-                    },
-                    { label: t('common.disable'), value: 1 }
-                  ]"
-                />-->
-              <div class="enable">
-                <q-toggle
-                  v-model="formData.enabled"
-                  :color="formData.enabled ? 'positive' : 'negative'"
-                  :false-value="false"
-                  :true-value="true"
-                  stack-label
-                  map-options
-                  :loading="spinShow"
-                  :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
-                />
-              </div>
-            </q-card-actions>
-          </q-card>
-          <!--
-          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("query_params.account_status") }}</div>
-            </q-card-section>
-
-            <q-card-actions align="left">
-              <q-btn-toggle
-                v-model="formData.is_ban"
-                toggle-color="main-color"
-                map-options
-                :options="[
-                  { label: t('common.un_frozen'), value: false },
-                  { label: t('common.frozen'), value: true }
-                ]"
-              />
-            </q-card-actions>
-          </q-card> -->
-
-          <!-- <div class="col-6 col-md-3 col-lg-auto">
-              <q-toggle
-                v-model="formData.enabled"
-                :color="formData.enabled ? 'positive' : 'negative'"
-                :false-value="0"
-                :true-value="1"
-
-                stack-label
-                :loading="spinShow"
-                :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
-              />
-            </div>-->
-        </div>
-      </q-card-section>
-
-      <q-card-section>
-        <q-separator />
-      </q-card-section>
-      <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold">{{ $t("table_header.member_tag") }}</div>
-      </q-card-section>
-      <q-card-section class="q-pt-xs">
-        <div class="col-12" v-if="!spinShow">
-          <memberTagOption :parent-value="formData.label" @update:labelValue="handelBlockTags" />
-        </div>
-      </q-card-section>
-      <q-card-section>
-        <q-separator />
       </q-card-section>
 
       <q-card-section class="q-pb-xs">
