@@ -2,11 +2,6 @@
   <div
     class="col-2"
     style="min-width: 23.8rem"
-    v-if="
-      onlyShowVerified
-        ? kycItem.status === KYC_STATUS_CODE.Enums.VERIFIED
-        : kycItem.status != KYC_STATUS_CODE.Enums.VERIFIED
-    "
   >
     <q-card bordered flat class="q-pa-md">
       <div class="row">
@@ -123,10 +118,6 @@
     },
     kycItems: {
       type: Array as () => KycItem[],
-      required: true
-    },
-    onlyShowVerified: {
-      type: Boolean,
       required: true
     }
   })

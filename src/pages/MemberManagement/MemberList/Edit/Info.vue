@@ -254,15 +254,18 @@
 
       <q-card-section class="q-pb-xs">
         <div class="row">
-          <div class="text-h6 text-bold q-mr-md">KYC</div>
+          <div class="text-h5 text-bold q-mr-md">KYC</div>
+        </div>
+        <div class="row items-center q-mt-md">
+          <div class="text-subtitle1 text-bold q-mr-md">{{ $t('kyc_common.approve_status') }}</div>
           <div class="col-grow">
             <q-btn-toggle
-              v-model="kycOnlyShowVerifed"
+              v-model="formData.approval_status"
               toggle-color="main-color"
               map-options
               :options="[
-                { label: `${t('kyc_common.unverified')} ( ${getKycItemCountByApproveStatus(false)} )`, value: false },
-                { label: `${t('kyc_common.verified')} ( ${getKycItemCountByApproveStatus(true)} )`, value: true }
+                { label: `${t('kyc_common.unverified')}`, value: 0 },
+                { label: `${t('kyc_common.verified')}`, value: 1 }
               ]"
             />
           </div>
@@ -270,13 +273,12 @@
       </q-card-section>
 
       <q-card-section>
-        <div class="row q-col-gutter-md" :key="kycOnlyShowVerifed.toString()">
+        <div class="row q-col-gutter-md">
           <KycCard
             v-for="kycSetting in kycSettings"
             :key="formData.kycs.length"
             :kycSetting="kycSetting"
             :kycItems="formData.kycs"
-            :only-show-verified="kycOnlyShowVerifed"
           />
         </div>
       </q-card-section>
@@ -565,7 +567,8 @@
       agent_id: 0,
       img: [],
       has_withdrawal_pass: false,
-      kycs: []
+      kycs: [],
+      approval_status: 0
     }
   ])
   //刪除跟更換圖片都要寫入delImgId 給後端
@@ -698,6 +701,7 @@
 
         // kyc 相關
         formData.kycs = data.kycs
+        formData.approval_status = data.approval_status
 
         //圖片相關
         formData.img = data.imgs.map((item: ImageItem) => ({
@@ -869,7 +873,8 @@
       country: formData.country,
       imgs: base64Imgs,
       del_img_ids: filteredDelArr,
-      kycs: formData.kycs
+      kycs: formData.kycs,
+      approve_status: formData.approval_status
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {
@@ -1007,7 +1012,6 @@
 
   // KYC相關
   const kycSettings = ref<KycSetting[]>([])
-  const kycOnlyShowVerifed = ref<boolean>(false)
 
   const parseKycSetting = async () => {
     const { search, tableData, status } = useSearch(getSettings)

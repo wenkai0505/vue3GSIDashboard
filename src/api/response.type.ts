@@ -231,6 +231,7 @@ export type MemberInformationItem = {
   img: ImageItem[]
   has_withdrawal_pass: boolean
   kycs: KycItem[]
+  approval_status: number
 }
 export type GetMemberInformation = MemberInformationItem[]
 
