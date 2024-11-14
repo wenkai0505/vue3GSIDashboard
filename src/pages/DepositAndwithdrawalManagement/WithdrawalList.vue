@@ -697,20 +697,20 @@
     dialogData.detail.trans_code = data.trans_code
 
     dialogData.detail.status = data.status
+    dialogData.detail.remark = data.status === 1 ? "" : data.remark
+
     //紀錄存款時的層級
     dialogMemberData[0].member_level = data.level_id
 
     //彈窗-金流明細
     /* const currencyLabel = currencyList?.find((item) => item.value === parseInt(data.currency))
-    console.log(data.currency)*/
+      console.log(data.currency)*/
     dialogBankData[0].currency = data.currency
     dialogBankData[0].payment_type = t(FUND_METHOD_TYPE.I18nKeys[data.payment_type as Enums])
     dialogBankData[0].payment_gateway_name = data.payment_gateway_name
 
-    /*dialogBankData[0].bank_account = data.bank_detail.bank_account ? data.bank_detail.bank_account : ""
-    dialogData.detail.remark_template = dialogData.detail.status === 1 ? 0 : data.remark.id
-    dialogData.detail.remark = dialogData.detail.status === 1 ? "" : data.remark.desc
-*/
+    dialogBankData[0].bank_account = data.bank_detail.bank_account ? (data.bank_detail.bank_account as string) : ""
+
     //彈窗存款明細
     dialogAmountData[0].amount = data.amount
     dialogAmountData[0].deduction_fee = data.deduction_fee
@@ -773,7 +773,7 @@
 
   const languageStore = useLanguageStore()
 
-  function getDynamicLangValue(data) {
+  function getDynamicLangValue(data: any) {
     if (data === null || data === "") {
       return ""
     }
@@ -835,15 +835,15 @@
   const onConfirm = async (id: number, remark: number = 0, content: string = "") => {
     //取得該會員的標籤
     /*await getMemberInfo(row.member_id)
-    //核對是否有彈窗設定的標籤 有的話要跳出警告
-    const memberTags = checkLabel.filter((tag) => memberTagIds.includes(tag.id))
-    if (memberTags.length > 0) {
-    }*/
+      //核對是否有彈窗設定的標籤 有的話要跳出警告
+      const memberTags = checkLabel.filter((tag) => memberTagIds.includes(tag.id))
+      if (memberTags.length > 0) {
+      }*/
     let sendData = {
       id: id,
-      remark: remark,
-      content: content
+      remark: content
     }
+
     const res = await withdrawConfirm(sendData)
     if (res.code === 0) {
       $q.notify({
@@ -853,6 +853,7 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
+      closeDetailDialog()
     } else {
       $q.notify({
         type: "negative",
@@ -865,9 +866,9 @@
   const onReject = async (id: number, remark: number = 0, content: string = "") => {
     let sendData = {
       id: id,
-      remark: remark,
-      content: content
+      remark: content
     }
+
     const res = await withdrawReject(sendData)
     if (res.code === 0) {
       $q.notify({
@@ -877,6 +878,7 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
+      closeDetailDialog()
     } else {
       $q.notify({
         type: "negative",

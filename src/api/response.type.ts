@@ -273,7 +273,7 @@ export type DepositAndWithdrawalItem = {
   operator: string
   trans_code: string
   remark_template: number
-  remark: string
+  remark: string | number
 }
 
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
