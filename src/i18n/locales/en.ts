@@ -731,7 +731,7 @@ export default {
     "operator": "Operator",
     "withdrawal_number": "Withdrawal Number",
     "tier_when_withdrawal": "Tier When Withdrawal",
-    "withdrawal_currency": "Withdrawal currency",
+    "withdrawal_amounts": "Withdrawal Amount",
     "actual_withdrawal": "Actual Withdrawal",
     "first_withdrawal": "First Withdrawal",
     "save_withdrawal_status": "Save Withdrawal Status",
@@ -1020,6 +1020,7 @@ export default {
     "read_status": "Read Status",
     "currency_brand": "Currency Brand",
     "chain": "Chain",
+    "withdrawal_currency": "Withdrawal currency",
     "bankName": "Bank name",
     "cardName": "Card name",
     "level_quota": "Quota",
@@ -1739,6 +1740,7 @@ export default {
     "order": "Order",
     "member_level": "Membership level",
     "gender": "Gender",
-    "country": "Country Code"
+    "country": "Country Code",
+    "bank_card_cannot_edited": "Bank card cannot be edited"
   }
 };

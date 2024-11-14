@@ -731,7 +731,7 @@ export default {
     "operator": "操作人",
     "withdrawal_number": "出款編號",
     "tier_when_withdrawal": "出款時層級",
-    "withdrawal_currency": "出款幣別",
+    "withdrawal_amounts": "出款金額",
     "actual_withdrawal": "實際出款",
     "first_withdrawal": "首出",
     "save_withdrawal_status": "出款狀態",
@@ -1020,6 +1020,7 @@ export default {
     "read_status": "讀取狀態",
     "currency_brand": "虛擬貨幣",
     "chain": "區塊鏈",
+    "withdrawal_currency": "出款幣別",
     "bankName": "銀行名稱",
     "cardName": "卡片名稱",
     "level_quota": "額度",
@@ -1739,6 +1740,7 @@ export default {
     "order": "排序",
     "member_level": "會員層級",
     "gender": "性別",
-    "country": "國碼"
+    "country": "國碼",
+    "bank_card_cannot_edited": "銀行卡不可編輯"
   }
 };

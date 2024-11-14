@@ -21,7 +21,7 @@
           </q-card-section>
           <q-card-section class="row q-mb-md">
             <div class="custom-select-box">
-              <div class="q-mr-md">{{ $t("website_settings_reg.mobile_registration_ogin") }}</div>
+              <div class="q-mr-md">{{ $t("website_settings_reg.register_card") }}</div>
 
               <q-toggle
                 v-model="settingForm.member_bank_register"
@@ -29,7 +29,19 @@
                 :false-value="0"
                 :true-value="1"
                 keep-color
-                :disable="!permission.edit"
+              />
+            </div>
+          </q-card-section>
+          <q-card-section class="row q-mb-md">
+            <div class="custom-select-box">
+              <div class="q-mr-md">{{ $t("website_settings_reg.bank_card_cannot_edited") }}</div>
+
+              <q-toggle
+                v-model="settingForm.member_bank_edit"
+                color="green"
+                :false-value="0"
+                :true-value="1"
+                keep-color
               />
             </div>
           </q-card-section>
@@ -368,9 +380,10 @@
     })
   )
   const form = ref<Response.GetRegSettings[]>([])
-  const settingForm = ref<{ register_method: number; member_bank_register: number }>({
+  const settingForm = ref<{ register_method: number; member_bank_register: number; member_bank_edit: number }>({
     register_method: 0,
-    member_bank_register: 0
+    member_bank_register: 0,
+    member_bank_edit: 0
   })
   async function setSettings() {
     console.log(form.value)
@@ -380,7 +393,6 @@
       updateWebSiteRegSetting(form.value as Request.webSiteRegSetting[])
     ])
       .then(([settingData, regData]) => {
-        console.log(settingData)
         if (settingData.code === 0 && regData.code === 0) {
           $q.notify({
             type: "positive",
@@ -428,8 +440,11 @@
 
           return item
         })
+        form.value = form.value.sort((a, b) => a.sort - b.sort)
         settingForm.value.register_method = settingData.data.register_method
         settingForm.value.member_bank_register = settingData.data.member_bank_register
+        settingForm.value.member_bank_edit = settingData.data.member_bank_edit
+
         isLoading.value = false
       })
       .catch((e: any) => {})

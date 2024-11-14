@@ -731,7 +731,7 @@ export default {
     "operator": "ผู้ดำเนินการ",
     "withdrawal_number": "หมายเลขถอนเงิน",
     "tier_when_withdrawal": "ระดับเมื่อถอนออก",
-    "withdrawal_currency": "สกุลเงินที่ถอนออก",
+    "withdrawal_amounts": "สกุลเงินถอน",
     "actual_withdrawal": "การถอนเงินจริง",
     "first_withdrawal": "การถอนเงินครั้งแรก",
     "save_withdrawal_status": "บันทึกสถานะการถอนเงิน",
@@ -1020,6 +1020,7 @@ export default {
     "read_status": "อ่านสถานะ",
     "currency_brand": "แบรนด์สกุลเงิน",
     "chain": "โซ่",
+    "withdrawal_currency": "สกุลเงินที่ถอนออก",
     "bankName": "ชื่อธนาคาร",
     "cardName": "ชื่อการ์ด",
     "level_quota": "โควต้า",
@@ -1739,6 +1740,7 @@ export default {
     "order": "คำสั่ง",
     "member_level": "ระดับสมาชิก",
     "gender": "เพศ",
-    "country": "รหัสประเทศ"
+    "country": "รหัสประเทศ",
+    "bank_card_cannot_edited": "บัตรเครดิตธนาคารไม่สามารถแก้ไขได้"
   }
 };

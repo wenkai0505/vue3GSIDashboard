@@ -731,7 +731,7 @@ export default {
     "operator": "操作者",
     "withdrawal_number": "出金番号",
     "tier_when_withdrawal": "出金時のレベル",
-    "withdrawal_currency": "",
+    "withdrawal_amounts": "出金額",
     "actual_withdrawal": "実際の出金額",
     "first_withdrawal": "初回出金特典",
     "save_withdrawal_status": "出金状態",
@@ -1020,6 +1020,7 @@ export default {
     "read_status": "読み取りステータス",
     "currency_brand": "",
     "chain": "",
+    "withdrawal_currency": "出金通貨",
     "bankName": "銀行名",
     "cardName": "カード名",
     "level_quota": "クォータ",
@@ -1739,6 +1740,7 @@ export default {
     "order": "並替",
     "member_level": "会員レベル",
     "gender": "性別",
-    "country": "国コード"
+    "country": "国コード",
+    "bank_card_cannot_edited": "銀行カードは編集できません"
   }
 };
