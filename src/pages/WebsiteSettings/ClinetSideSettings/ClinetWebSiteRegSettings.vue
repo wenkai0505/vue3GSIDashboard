@@ -59,7 +59,7 @@
                         <div class="lines title" style="width: 150px">
                           <span>{{ $t("website_settings_reg.field_name") }}</span>
                         </div>
-                        <div class="lines title" v-for="(lang, key) in langList" style="width: 120px">
+                        <div class="lines title" v-for="(lang, key) in langListSort" style="width: 120px">
                           <span>{{ lang.label }}</span>
                         </div>
                       </div>
@@ -362,7 +362,7 @@
 
   const siteStore = useSiteStore()
   const { langList } = storeToRefs(siteStore)
-
+  const langListSort = ref<{ label: Response.MemberLevelLangTitle; value: number }[]>([])
   const { permission } = usePermission()
   const isLoading = ref(false)
   const splitterModel = ref(100)
@@ -441,6 +441,14 @@
           return item
         })
         form.value = form.value.sort((a, b) => a.sort - b.sort)
+        const langOrder = Object.keys(form.value[0].lang)
+        langListSort.value = langList.value.slice().sort((a, b) => {
+          return langOrder.indexOf(a.label) - langOrder.indexOf(b.label)
+        })
+
+        console.log(form.value)
+        console.log(langList.value)
+
         settingForm.value.register_method = settingData.data.register_method
         settingForm.value.member_bank_register = settingData.data.member_bank_register
         settingForm.value.member_bank_edit = settingData.data.member_bank_edit
@@ -448,27 +456,6 @@
         isLoading.value = false
       })
       .catch((e: any) => {})
-    /*const { search, tableData, status } = useSearch(getWebSiteRegSetting)
-    isLoading.value = true
-    await search()
-    isLoading.value = false
-
-    if (status) {
-      form.value = tableData.value as Response.GetRegSettings[]
-      form.value = form.value.map((item) => {
-        // 確保 lang 物件存在
-        item.lang = item.lang || {}
-
-        langList.value.forEach((lang) => {
-          // 如果 lang 中沒有該語言標籤，則補上空字串
-          if (!(lang.label in item.lang)) {
-            item.lang[lang.label] = ""
-          }
-        })
-
-        return item
-      })
-    }*/
   })
   async function onDragEnd() {
     form.value.forEach((item, index) => {
