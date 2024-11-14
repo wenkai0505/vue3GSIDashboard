@@ -1297,6 +1297,12 @@ export const routes: RouteRecordRaw[] = [
                 name: "ClinetWebSiteSettings",
                 component: () => import("pages/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings.vue"),
                 meta: {}
+              },
+              {
+                path: "ClinetWebSiteRegSettings",
+                name: "ClinetWebSiteRegSettings",
+                component: () => import("pages/WebsiteSettings/ClinetSideSettings/ClinetWebSiteRegSettings.vue"),
+                meta: {}
               }
             ]
           }
