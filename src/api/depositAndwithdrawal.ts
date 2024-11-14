@@ -83,7 +83,7 @@ export const getDepositDetail = (params: Request.GetDepositAndWithdrawalDetail) 
   )
 
 export const getWithdrawDetail = (params: Request.GetDepositAndWithdrawalDetail) =>
-  get<Response.GetDepositAndWithdrawalList>(
+  get<Response.DepositAndWithdrawalDetailItem>(
     `/withdraw_entry/${params.id}`,
     {},
     {

@@ -297,6 +297,13 @@ export type DepositAndWithdrawalDetailItem = {
   review_date: string
   operator: string
   trans_code: string
+  bank_detail: {
+    bank_account: string | number
+  }
+  remark: {
+    id: number
+    desc: string
+  }
 }
 
 export type MemberLevelModifyItem = {
