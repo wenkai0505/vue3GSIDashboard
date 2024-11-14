@@ -892,7 +892,7 @@
       imgs: base64Imgs,
       del_img_ids: filteredDelArr,
       kycs: formData.kycs,
-      approve_status: formData.approval_status
+      approval_status: formData.approval_status
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {
