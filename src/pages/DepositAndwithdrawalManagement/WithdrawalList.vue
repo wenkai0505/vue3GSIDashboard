@@ -227,6 +227,7 @@
                 <q-td key="content" :props="props">
                   {{ props.row.bank_account }}
                   <q-btn
+                    v-if="props.row.bank_account"
                     icon="content_copy"
                     size="sm"
                     color="primary"
@@ -324,7 +325,7 @@
               <q-btn
                 color="green"
                 :disable="dialogData.detail.status !== 1"
-                @click="onConfirm(dialogData.detail.id, dialogData.detail.remark_template, dialogData.detail.remark)"
+                @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
                 class="q-ml-sm"
               >
                 {{ $t("btn.pass") }}
@@ -332,7 +333,7 @@
               <q-btn
                 color="red"
                 :disable="dialogData.detail.status !== 1"
-                @click="onReject(dialogData.detail.id, dialogData.detail.remark_template, dialogData.detail.remark)"
+                @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
                 class="q-ml-sm"
               >
                 {{ $t("btn.reject") }}
@@ -832,7 +833,7 @@
   const handelBlockTags = (value: []) => {
     tagLabel = value
   }
-  const onConfirm = async (id: number, remark: number = 0, content: string = "") => {
+  const onConfirm = async (id: number, content: string | number = "") => {
     //取得該會員的標籤
     /*await getMemberInfo(row.member_id)
       //核對是否有彈窗設定的標籤 有的話要跳出警告
@@ -863,7 +864,7 @@
       })
     }
   }
-  const onReject = async (id: number, remark: number = 0, content: string = "") => {
+  const onReject = async (id: number, content: string | number = "") => {
     let sendData = {
       id: id,
       remark: content
