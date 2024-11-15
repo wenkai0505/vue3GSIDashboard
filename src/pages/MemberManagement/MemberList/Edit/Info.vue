@@ -75,6 +75,24 @@
             </q-card-actions>
           </q-card>
 
+          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("query_params.account_status") }}</div>
+            </q-card-section>
+
+            <q-card-actions align="left">
+              <q-btn-toggle
+                v-model="formData.is_ban"
+                toggle-color="main-color"
+                map-options
+                :options="[
+                  { label: t('common.un_frozen'), value: false },
+                  { label: t('common.frozen'), value: true }
+                ]"
+              />
+            </q-card-actions>
+          </q-card>
+
           <q-card class="my-card q-mr-xl q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
               <div>{{ $t("query_params.self_exclusion_status") }}</div>
