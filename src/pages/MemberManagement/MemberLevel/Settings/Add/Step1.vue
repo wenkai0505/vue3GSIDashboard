@@ -26,7 +26,7 @@
             <q-tab-panel v-for="(lang, key) in language.list" :name="lang.label" :label="lang.label" class="q-px-none">
               <div class="text-h6">
                 <q-input
-                  v-model.trim="form.lang[language.current]"
+                  v-model.trim="form.titles[language.current]"
                   outlined
                   dense
                   hide-bottom-space
@@ -68,7 +68,7 @@
       <!-- 取款設置 -->
       <div class="row items-center" v-if="!siteStore.isCredit">
         <div class="text-bold q-mb-md text-left">{{ $t("table_header.number_of_withdrawals") }}</div>
-        <div class="col">
+        <div class="text-center">
           <q-input
             v-model.number="form.withdraw_count"
             outlined
@@ -191,7 +191,7 @@
       })
       return false
     }
-    if (!checkLangValidity(form.value.lang)) {
+    if (!checkLangValidity(form.value.titles)) {
       return false
     }
     return true

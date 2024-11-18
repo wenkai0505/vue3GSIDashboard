@@ -65,7 +65,7 @@ export type AddMemberLevel = {
   promotion_deposit: CurrencyValue
   valid_bet_amount: CurrencyValue
   promotion_bonus: CurrencyValue
-  promotion_birthday_bonus: CurrencyValue
+  birthday_bonus: CurrencyValue
   deposit_amount: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue
@@ -101,7 +101,7 @@ export type updateMemberLevel = AddMemberLevel & {
   promotion_deposit: CurrencyValue
   valid_bet_amount: CurrencyValue
   promotion_bonus: CurrencyValue
-  promotion_birthday_bonus: CurrencyValue
+  birthday_bonus: CurrencyValue
   deposit_amount: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue

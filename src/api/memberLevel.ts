@@ -9,7 +9,16 @@ export const getMemberLevelSettings = async () => {
 }
 
 export const getLevelSettings = async () => {
-  return get<Response.GetMemberLevelList>("levels", null, {
+  return get<Response.GetMemberLevelList>(
+    "levels",
+    {},
+    {
+      name: "getLevelSettings"
+    }
+  )
+}
+export const getCashLevelSettings = async (params: { currency_id: number }) => {
+  return get<Response.GetMemberLevelList>("levels", params, {
     name: "getLevelSettings"
   })
 }

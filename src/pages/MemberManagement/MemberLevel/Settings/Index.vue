@@ -363,7 +363,7 @@
           </div>
 
           <!-- 阻擋派發標籤 -->
-          <div class="text-bold row items-baseline q-mb-md">
+          <div class="text-bold row items-baseline q-mb-md" v-if="!loading">
             <div class="col-3 col-sm-1">{{ $t("common.block_send_tag") }}</div>
             <div class="col q-pt-lg">
               <memberTagOption :parent-value="levelSettings.block_lebel" @update:labelValue="handelBlockTags" />
@@ -453,7 +453,7 @@
           <!-- 派發等級 -->
           <q-td>{{ props.row.level }}</q-td>
           <!-- 層級名稱 -->
-          <q-td>{{ getDynamicLangValue(props.row.lang) }}</q-td>
+          <q-td>{{ getDynamicLangValue(props.row.titles) }}</q-td>
 
           <!-- 有效投注 -->
           <q-td>{{ moneyFormat(props.row.condition[0]?.valid_bet_amount) }}</q-td>
@@ -526,7 +526,7 @@
           <!-- 派發等級 -->
           <q-td>{{ props.row.level }}</q-td>
           <!-- 層級名稱 -->
-          <q-td>{{ getDynamicLangValue(props.row.lang) }}</q-td>
+          <q-td>{{ getDynamicLangValue(props.row.titles) }}</q-td>
 
           <!-- 有效投注 -->
           <q-td>{{ moneyFormat(props.row.condition[0]?.valid_bet_amount) }}</q-td>
@@ -586,6 +586,7 @@
   } from "@/utils/constants"
   import {
     getLevelSettings,
+    getCashLevelSettings,
     getMemberLevelSettings,
     getMemberLevelSingleDetail,
     updateMemberLevelDefaultSettings,
@@ -608,8 +609,6 @@
   const store = useQueryStore()
   const { permission } = usePermission()
 
-  const { search, tableData, totalSize } = useSearch(getLevelSettings)
-
   const allowEdit = ref(false)
   const levelSettings = reactive({
     settlement_type: SETTLEMENT_CYCLE.Enums.Daily,
@@ -618,8 +617,8 @@
     is_repeat: true,
     can_skip: true,
     promotion_condition: 1,
-    audit_rate: 0,
-    block_lebel: [],
+    audit_rate: 0 as number,
+    block_lebel: [] as number[],
     wallet_type: 1,
     /*blockSendTags: {
       withdraw: {
@@ -651,6 +650,8 @@
     },*/
     currentCurrency: 0
   })
+
+  const { search, tableData, totalSize } = useSearch(getLevelSettings)
 
   interface newItemType {
     label?: string
@@ -758,6 +759,7 @@
   })
 
   function addRatio(num: number) {
+    //levelSettings.audit_rate += num
     levelSettings.audit_rate = roundTo((levelSettings.audit_rate += num), 2)
   }
 
@@ -797,7 +799,7 @@
           position: "top",
           timeout: 300
         })
-        await search()
+        getLevelSettingsList()
         allowEdit.value = false
       } else {
         $q.notify({
@@ -821,7 +823,7 @@
 
   async function onCurrentCurrencyList() {
     console.log(levelSettings.currentCurrency, "num,")
-    await search()
+    getLevelSettingsList()
   }
 
   watchEffect(() => {
@@ -832,20 +834,22 @@
 
   //取得層級設定
   async function getLevelDefaultSettings() {
+    loading.value = true
     const res = await getMemberLevelDefaultSettings()
 
     if (res?.code === 0) {
       console.log(res.data)
 
       levelSettings.settlement_type = res.data.settlement_type
-      levelSettings.settlement_week = res.data.settlement_week
+      levelSettings.settlement_week = res.data.settlement_week === 0 ? 1 : res.data.settlement_week
       levelSettings.can_skip = res.data.can_skip
       levelSettings.auto_payout = res.data.auto_payout
       levelSettings.is_repeat = res.data.is_repeat
-      levelSettings.audit_rate = res.data.audit_rate
+      levelSettings.audit_rate = res.data.audit_rate ? parseFloat(res.data.audit_rate) : 0
       levelSettings.wallet_type = res.data.wallet_type
       levelSettings.promotion_condition = res.data.promotion_condition
       levelSettings.block_lebel = res.data.block_lebel
+      loading.value = false
     } else {
       $q.notify({
         type: "negative",
@@ -856,6 +860,26 @@
     }
   }
 
+  //取得列表
+  async function getLevelSettingsList() {
+    //現金版
+    if (!siteStore.isCredit) {
+      const res = await getCashLevelSettings({ currency_id: levelSettings.currentCurrency })
+      if (res?.code === 0) {
+        tableData.value = res.data
+      } else {
+        $q.notify({
+          type: "negative",
+          message: res.msg,
+          position: "top",
+          timeout: 300
+        })
+      }
+    } else {
+      await search()
+    }
+  }
+
   onMounted(async () => {
     await store.getCurrencyList()
     levelSettings.currentCurrency = store.currencyList[0].value
@@ -863,8 +887,8 @@
     if (!siteStore.isCredit) {
       getLevelDefaultSettings()
     }
+    getLevelSettingsList()
 
-    await search()
     console.log(tableData.value)
     cycleSettings.week = dropdownData.weeks[0].value
     cycleSettings.month = dropdownData.months[0].value
@@ -944,7 +968,7 @@
     const { code, msg } = await deleteMemberLevelSettings(dialogData.delete.id)
 
     if (code === 0) {
-      await search()
+      getLevelSettingsList()
       $q.notify({
         type: "positive",
         message: t("message.delete_success"),
