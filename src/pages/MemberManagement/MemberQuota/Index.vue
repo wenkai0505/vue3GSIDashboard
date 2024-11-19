@@ -162,7 +162,7 @@
           </q-table>
         </div>
         <!--錢包類型-->
-        <div class="col-12">
+        <!-- <div class="col-12">
           <q-select
             v-model="dialogData.edit.wallet_type"
             :options="dropdownData.walletList"
@@ -172,7 +172,7 @@
             outlined
             disable
           />
-        </div>
+        </div>-->
         <!-- 幣別 -->
         <div class="col-12">
           <q-select
@@ -385,7 +385,7 @@
           </q-table>
         </div>
         <!--錢包類型-->
-        <div class="col-12">
+        <!-- <div class="col-12">
           <q-select
             v-model="dialogData.add.wallet_type"
             :options="dropdownData.walletList"
@@ -394,7 +394,7 @@
             map-options
             outlined
           />
-        </div>
+        </div>-->
         <!-- 幣別 -->
         <div class="col-12">
           <q-select
@@ -973,6 +973,7 @@
     } else {
       amount = dialogData.add.amount
     }
+
     const sendData = {
       member_id: dialogData.add.member_id,
       currency_id: dialogData.add.currency_id,
@@ -981,7 +982,8 @@
       audit_rate: auditRate,
       promotion_id: dialogData.add.promotion_id,
       remark: dialogData.add.remark,
-      wallet_type: dialogData.add.wallet_type,
+      //wallet_type: dialogData.add.wallet_type,
+      wallet_type: 1, //1119收到通知 先隱藏錢包
       member_account_list: csvResultData.value
         .filter((item: { member_account: string; results: number }) => item.results !== 0)
         .map((item: { member_account: string; results: number }) => item.member_account)
