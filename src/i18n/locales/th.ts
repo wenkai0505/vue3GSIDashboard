@@ -1742,6 +1742,7 @@ export default {
     "member_level": "ระดับสมาชิก",
     "gender": "เพศ",
     "country": "รหัสประเทศ",
-    "bank_card_cannot_edited": "บัตรเครดิตธนาคารไม่สามารถแก้ไขได้"
+    "bank_card_cannot_edited": "บัตรเครดิตธนาคารไม่สามารถแก้ไขได้",
+    "sms_otp": "OTP"
   }
 };

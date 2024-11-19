@@ -1742,6 +1742,7 @@ export default {
     "member_level": "Membership level",
     "gender": "Gender",
     "country": "Country Code",
-    "bank_card_cannot_edited": "Bank card cannot be edited"
+    "bank_card_cannot_edited": "Bank card cannot be edited",
+    "sms_otp": "OTP"
   }
 };

@@ -1742,6 +1742,7 @@ export default {
     "member_level": "会員レベル",
     "gender": "性別",
     "country": "国コード",
-    "bank_card_cannot_edited": "銀行カードは編集できません"
+    "bank_card_cannot_edited": "銀行カードは編集できません",
+    "sms_otp": "OTP"
   }
 };

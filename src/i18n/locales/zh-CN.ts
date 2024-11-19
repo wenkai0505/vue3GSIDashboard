@@ -1742,6 +1742,7 @@ export default {
     "member_level": "会员层级",
     "gender": "性别",
     "country": "国码",
-    "bank_card_cannot_edited": "银行卡不可编辑"
+    "bank_card_cannot_edited": "银行卡不可编辑",
+    "sms_otp": "OTP"
   }
 };
