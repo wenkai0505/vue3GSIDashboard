@@ -1098,6 +1098,7 @@
   //搜尋會員
   const getMember = async (name: string | "") => {
     const sendData = {
+      type: 1,
       account: name + "%",
       offset: 0,
       size: 100

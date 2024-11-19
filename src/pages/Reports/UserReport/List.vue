@@ -82,6 +82,7 @@
   import { useEnv } from "src/hook/useEnv"
   import { usePermission } from "@/hook/usePermission"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
+  import { useExport } from "@/hook/useExport"
 
   const { permission } = usePermission()
   const timezoneStore = useTimeZoneStore()
@@ -293,9 +294,13 @@
   }
 
   // 匯出
+
+  const { getExportPath } = useExport()
   const onExport = async (params: GetUserReportList) => {
     const response: any = await getUserReportExport(params)
-    if (!response?.status) {
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
       Notify.create({
         type: "negative",
         position: "top",

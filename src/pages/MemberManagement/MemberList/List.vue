@@ -269,6 +269,7 @@
     useExcludeMemberTag: true,
     useMemberLevel: true,
     useExcludeMemberLevel: true,
+    useSelfExclusionStatus: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "table_header.registration_time",
     dateTimeIsUnnecessary: true
