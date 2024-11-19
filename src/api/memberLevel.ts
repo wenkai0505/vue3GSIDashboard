@@ -37,6 +37,20 @@ export const updateMemberLevelSettings = async (params: Request.updateMemberLeve
     name: "updateMemberLevelSettings"
   })
 }
+export const updateCashMemberLevelSettings = async (params: Request.updateMemberLevel) => {
+  return put(`levels/settings`, params, {
+    name: "updateCashMemberLevelSettings"
+  })
+}
+export const getCashMemberLevelSettings = async () => {
+  return get(
+    `levels/settings`,
+    {},
+    {
+      name: "updateMemberLevelSettings"
+    }
+  )
+}
 
 export const deleteMemberLevelSettings = async (levelID: number) => {
   return deleteData(`levels/${levelID}`, null, {

@@ -22,7 +22,8 @@ import {
   SETTLEMENT_CYCLE,
   RECEIVE_STATUS,
   REGISTER_METHOD,
-  AGENT_TYPE
+  AGENT_TYPE,
+  BONUS_WALLET_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -59,6 +60,8 @@ export type GetSettings = {
   register_method: REGISTER_METHOD.Enums
   agent_type: AGENT_TYPE.Enums
   utc_offset: number
+  wallet_type_bonus_flag: boolean
+  wallet_type_order: BONUS_WALLET_TYPE.Enums
 }
 
 export type ChartItem = {
@@ -1394,6 +1397,7 @@ export type GetPromotionDetail = {
   settlement_week: number
   game_type_json: string
   product_code_json: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type PromotionReviewBlockLabel = {
@@ -1516,6 +1520,7 @@ export type EditQuota = {
   account: string
   type: string
   member_account_list: Object[]
+  wallet_type: number
 }
 
 export type memberTransactionReportItem = {
@@ -1987,6 +1992,7 @@ export type giftDetailItem = {
   }
   created_at: string
   received_at: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetGiftDetailList = giftDetailItem[]

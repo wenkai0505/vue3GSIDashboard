@@ -53,7 +53,13 @@
                     ?.label.replace("currency.", "")
                 }}
               </q-td>
-
+              <q-td key="wallet_type" :props="props">
+                {{
+                  props.row.wallet_type
+                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
+                    : "-"
+                }}
+              </q-td>
               <!-- 異動原因 -->
               <q-td key="reason_id" :props="props">
                 {{ t(QUOTA_MODIFY_REASON.I18nKeys[props.row.reason_id as QUOTA_MODIFY_REASON.Enums]) }}
@@ -155,6 +161,18 @@
             </template>
           </q-table>
         </div>
+        <!--錢包類型-->
+        <div class="col-12">
+          <q-select
+            v-model="dialogData.edit.wallet_type"
+            :options="dropdownData.walletList"
+            emit-value
+            :label="`* ${$t('query_params.wallet_type')}`"
+            map-options
+            outlined
+            disable
+          />
+        </div>
         <!-- 幣別 -->
         <div class="col-12">
           <q-select
@@ -166,7 +184,7 @@
             map-options
             outlined
             disable
-            @update:model-value="getMemberBalance(dialogData.edit.member_id, dialogData.edit.currency_id)"
+            :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
           />
           <div class="q-mt-md">{{ $t("common.current_balance") }} : {{ balance }}</div>
         </div>
@@ -366,6 +384,17 @@
             </template>
           </q-table>
         </div>
+        <!--錢包類型-->
+        <div class="col-12">
+          <q-select
+            v-model="dialogData.add.wallet_type"
+            :options="dropdownData.walletList"
+            emit-value
+            :label="`* ${$t('query_params.wallet_type')}`"
+            map-options
+            outlined
+          />
+        </div>
         <!-- 幣別 -->
         <div class="col-12">
           <q-select
@@ -522,6 +551,7 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import DialogComp from "@/components/dialogs/index.vue"
   import type { MemberQuotaItem, EditQuota, I18nTab } from "@/api/response.type"
+  import { BONUS_WALLET_TYPE } from "@/utils/constants"
 
   import { format, differenceInMonths, fromUnixTime, subMonths } from "date-fns"
   import { useLanguageStore } from "src/stores/languageStore"
@@ -543,6 +573,7 @@
     useMemberAccount: true,
     useQuotaType: true,
     useCurrency: true,
+    useWalletType: true,
     useQuotaModifyReason: true,
     useOrderNumber: true,
     useDatePicker: true,
@@ -552,7 +583,7 @@
 
   const balance = ref(0)
 
-  const { genTimeFormat, moneyFormat } = useCommon()
+  const { genTimeFormat, moneyFormat, numberEnumToArray } = useCommon()
 
   const { search, tableData, totalSize } = useSearch(getMemberQuotaList)
   let catchQueryForm: GetMemberQuota
@@ -622,6 +653,13 @@
       name: "currency_id",
       label: t("table_header.currency"),
       field: "currency_id",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "wallet_type",
+      label: t("table_header.wallet_type"),
+      field: "wallet_type",
       sortable: false,
       align: "center"
     },
@@ -753,10 +791,15 @@
       label: string
       value: number
     }[]
+    walletList: {
+      label: string
+      value: number
+    }[]
   }>({
     currencyList: [],
     modifyReason: [],
-    promotions: [{ label: "", value: 0 }]
+    promotions: [{ label: "", value: 0 }],
+    walletList: []
   })
 
   const dialogConfigs = reactive<{
@@ -788,6 +831,14 @@
     getMember("")
     //取得會員標籤
     getMemberTag()
+
+    //錢包類型
+    numberEnumToArray(BONUS_WALLET_TYPE.Enums).forEach((item) => {
+      dropdownData.walletList.push({
+        label: t(BONUS_WALLET_TYPE.I18nKeys[item as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) || "common.unknow",
+        value: item as number
+      })
+    })
   })
 
   const quotaModes = ref("single")
@@ -868,7 +919,11 @@
     dialogData.add.amount = 0
     dialogData.add.promotion_id = 0
     dialogData.add.remark = ""
+
     dialogData.add.member_account_list = []
+
+    dialogData.add.wallet_type = BONUS_WALLET_TYPE.Enums.GENERALLY
+
     //會員詳細
     dialogMemberData[0].id = 0
 
@@ -926,6 +981,7 @@
       audit_rate: auditRate,
       promotion_id: dialogData.add.promotion_id,
       remark: dialogData.add.remark,
+      wallet_type: dialogData.add.wallet_type,
       member_account_list: csvResultData.value
         .filter((item: { member_account: string; results: number }) => item.results !== 0)
         .map((item: { member_account: string; results: number }) => item.member_account)
@@ -999,6 +1055,8 @@
     dialogData.edit.amount = item.amount
     dialogData.edit.promotion_id = item.promotion_id
     dialogData.edit.remark = item.remark
+    dialogData.edit.wallet_type = item.wallet_type
+
     getMemberBalance(item.member_id, item.currency_id)
     getMemberInfo("edit")
     dialogMemberData[0].id = 0

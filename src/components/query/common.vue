@@ -405,6 +405,7 @@
     "memberLevelAfterChange",
     "excludeMemberTag",
     "excludeMemberLevel",
+    "walletType",
     "selfExclusionStatus"
   ]
 
@@ -485,6 +486,7 @@
     useUsername: "username",
     useAccount: "account",
     useMemberLevelAfterChange: "memberLevel",
+    useWalletType: "wallet_type",
     useSelfExclusionStatus: "selfExclusionStatus"
   }
 

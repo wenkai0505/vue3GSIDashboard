@@ -20,6 +20,7 @@ export const getPromotionList = async (params?: Request.GetPromotionList) => {
     type: params?.type ? params.type : undefined,
     currency_id: params?.currency ? params.currency : undefined,
     enable: params?.enable ? params.enable : undefined,
+    wallet_type: params.wallet_type,
     start_date: genTimeFormat(params?.start as number, "yyyy-MM-dd"),
     end_date: genTimeFormat(params?.end as number, "yyyy-MM-dd"),
     offset: params?.offset,
@@ -56,7 +57,8 @@ export const updatePromotionItem = async (params: Request.UpdatePromotionItem) =
     block_label_ids: params.block_label_ids,
     member_levels: params.member_levels,
     reward: params.reward,
-    payment_gateway: params.payment_gateway
+    payment_gateway: params.payment_gateway,
+    wallet_type: params.wallet_type
   }
   if (params.type !== EVENT_TYPE.Enums.BetBonus) {
     payload.reward = params.reward.map((e) => {
@@ -130,7 +132,8 @@ export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
     block_label_ids: params.block_label_ids,
     member_levels: params.member_levels,
     reward: params.reward,
-    payment_gateway: params.payment_gateway
+    payment_gateway: params.payment_gateway,
+    wallet_type: params.wallet_type
   }
   if (params.type !== EVENT_TYPE.Enums.BetBonus) {
     payload.reward = params.reward.map((e) => {
@@ -167,7 +170,8 @@ export const getPromotionReviewList = async (params: Request.GetPromotionReviewL
     currency_id: params.currency,
     status: params.status,
     start_date: genTimeFormat(params.start as number, "yyyy-MM-dd"),
-    end_date: genTimeFormat(params.end as number, "yyyy-MM-dd")
+    end_date: genTimeFormat(params.end as number, "yyyy-MM-dd"),
+    wallet_type: params.wallet_type
   }
   return get<Response.BaseList<Response.GetPromotionReviewList>>("promotions/review/list", payload, {
     name: "getPromotionReviewList"

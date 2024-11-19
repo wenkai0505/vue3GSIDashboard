@@ -36,6 +36,13 @@
               <q-td key="currency" :props="props">
                 {{ props.row.currency }}
               </q-td>
+              <q-td key="wallet_type" :props="props">
+                {{
+                  props.row.wallet_type
+                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
+                    : "-"
+                }}
+              </q-td>
               <q-td key="reward_amount" :props="props">
                 {{ props.row.amount }}
               </q-td>
@@ -124,7 +131,13 @@
   } from "@/api/promotion"
   import type { GetPromotionList } from "@/api/request.type"
   import type { generalPromotionListItem } from "@/api/response.type"
-  import { EVENT_TYPE, REWARD_TYPE, DISTRIBUTION_STATUS, AUTO_PAYOUT_REASON } from "@/utils/constants"
+  import {
+    EVENT_TYPE,
+    REWARD_TYPE,
+    DISTRIBUTION_STATUS,
+    AUTO_PAYOUT_REASON,
+    BONUS_WALLET_TYPE
+  } from "@/utils/constants"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { usePermission } from "@/hook/usePermission"
@@ -141,6 +154,7 @@
     useEventName: true,
     useEventType: true,
     useCurrency: true,
+    useWalletType: true,
     useDistributionStatus: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "query_params.query_scope"
@@ -189,6 +203,13 @@
         name: "currency",
         label: t("table_header.currency"),
         field: "currency",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "wallet_type",
+        label: t("table_header.wallet_type"),
+        field: "wallet_type",
         sortable: false,
         align: "center"
       },

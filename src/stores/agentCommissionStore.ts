@@ -4,7 +4,8 @@ import {
   PROMO_TIME,
   LANGUAGE_TYPE,
   PROMOTION_REWARD_TYPE,
-  SETTLEMENT_CYCLE
+  SETTLEMENT_CYCLE,
+  BONUS_WALLET_TYPE
 } from "@/utils/constants"
 import { defineStore } from "pinia"
 import type * as Request from "@/api/request.type"
@@ -56,7 +57,8 @@ export const useAgentCommissionStore = defineStore("agentCommissionStore", {
         rewardType: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
         settlement_type: SETTLEMENT_CYCLE.Enums.Daily,
         settlement_week: 1,
-        billing_type: ""
+        billing_type: "",
+        wallet_type: BONUS_WALLET_TYPE.Enums.GENERALLY
       }
     }
   }

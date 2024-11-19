@@ -19,6 +19,9 @@
               <q-td key="currency" :props="props">
                 {{ props.row.currency || $t("common.unknow") }}
               </q-td>
+              <q-td key="wallet_type" :props="props">
+                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+              </q-td>
               <q-td key="player_count" :props="props">
                 {{ props.row.player_count || "" }}
               </q-td>
@@ -78,6 +81,7 @@
   import { useEnv } from "src/hook/useEnv"
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermission } from "@/hook/usePermission"
+  import { BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useExport } from "@/hook/useExport"
 
   const { permission } = usePermission()
@@ -93,6 +97,7 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
+      useWalletType: true,
       useExport: permission.value.export
     }
     // 區分環境
@@ -103,6 +108,7 @@
       baseConfig.useAdminAgentAccount = true
     }
     baseConfig.useCurrency = true
+    baseConfig.useWalletType = true
     baseConfig.useGameType = true
     baseConfig.useGameCode = true
     baseConfig.useDatePicker = true
@@ -137,6 +143,13 @@
         sortable: false,
         align: "center",
         useSubTotalColumn: false
+      },
+      {
+        name: "wallet_type",
+        label: t("table_header.wallet_type"),
+        field: "wallet_type",
+        sortable: false,
+        align: "center"
       },
       {
         name: "player_count",

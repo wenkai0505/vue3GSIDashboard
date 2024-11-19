@@ -1033,6 +1033,31 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }*/
             ]
+          },
+          {
+            path: "/WebsiteSettings/ClinetSideSettings",
+            name: "ClinetSideSettings",
+            component: () => import("pages/WebsiteSettings/ClinetSideSettings/Index.vue"),
+            redirect: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings",
+            meta: {
+              breadcrumb: [
+                {
+                  name: "網站設定",
+                  i18nKey: "menu.website_settings",
+                  link: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings"
+                }
+              ],
+              menuShow: ["agent", "anibetAgent", "amusevip"], //TODO
+              permission: [PERMISSION.Enums.A_F_WEB_SETTINGS] //TODO
+            },
+            children: [
+              {
+                path: "ClinetWebSiteSettings",
+                name: "ClinetWebSiteSettings",
+                component: () => import("pages/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings.vue"),
+                meta: {}
+              }
+            ]
           }
         ]
       },

@@ -376,7 +376,7 @@
         :rows-per-page-options="[0]"
         :rows="currency"
         :columns="balanceTableColumn"
-        row-key="id"
+        row-key="currency"
         table-header-class="bg-success"
       >
         <template #body="props">
@@ -397,7 +397,7 @@
         :rows-per-page-options="[0]"
         :rows="currentAuditcurrency"
         :columns="balanceTableColumn"
-        row-key="id"
+        row-key="currency"
         table-header-class="bg-success"
         v-if="!siteStore.isCredit"
       >
@@ -468,7 +468,7 @@
 
   import { useSearch } from "@/hook/useSearch"
   import { getMemberDetail, updateMemberInfo, getMemberQuotaMemberSearch } from "@/api/member"
-  import { GENDER, COUNTRY_PHONE_CODE } from "@/utils/constants"
+  import { GENDER, COUNTRY_PHONE_CODE, BONUS_WALLET_TYPE } from "@/utils/constants"
   import { QTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
 
@@ -600,8 +600,8 @@
   }
   const onHide = () => (showFullscreenImage.value = false)
 
-  const currency: Ref<CurrencyBalances[]> = ref([{}])
-  const currentAuditcurrency: Ref<CurrencyBalances[]> = ref([{}])
+  const currency: Ref<CurrencyBalances[]> = ref([])
+  const currentAuditcurrency: Ref<CurrencyBalances[]> = ref([])
 
   function goBack() {
     router.back()
@@ -665,26 +665,42 @@
         //formData.referral_code = window.location.hostname + "#/Register?Referral=" + data.account
 
         formData.label = data.labels ? data.labels : []
-        data.wallets.forEach((wallet: { currency: string; balance: number; audit_turnover: number }) => {
-          //if (wallet.balance > 0) {
-          balanceTableColumn.value?.push({
-            name: wallet.currency,
-            label: wallet.currency,
-            field: wallet.currency,
-            sortable: false,
-            align: "center"
-          })
-          currency.value[0] = {
-            ...currency.value[0],
-            [wallet.currency]: wallet.balance
-          }
-          currentAuditcurrency.value[0] = {
-            ...currentAuditcurrency.value[0],
-            [wallet.currency]: wallet.remaining_turnover
-          }
 
-          //}
-        })
+        const addedCurrencies = new Set<string>()
+        data.wallets.forEach(
+          (wallet: { wallet_type: number; currency: string; balance: string; remaining_turnover: string }) => {
+            if (!addedCurrencies.has(wallet.currency)) {
+              // 如果沒有，則添加到 balanceTableColumn
+              balanceTableColumn.value?.push({
+                name: wallet.currency,
+                label: wallet.currency,
+                field: wallet.currency,
+                sortable: false,
+                align: "center"
+              })
+
+              // 將該幣別標記為已添加
+              addedCurrencies.add(wallet.currency)
+            }
+            if (!currency.value[wallet.wallet_type]) {
+              currency.value[wallet.wallet_type] = {
+                wallet_type:
+                  t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
+                  "common.unknow"
+              }
+            }
+            if (!currentAuditcurrency.value[wallet.wallet_type]) {
+              currentAuditcurrency.value[wallet.wallet_type] = {
+                wallet_type:
+                  t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
+                  "common.unknow"
+              }
+            }
+            // 將當前錢包的 balance 值寫入對應的貨幣
+            currency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
+            currentAuditcurrency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_turnover)
+          }
+        )
 
         //圖片相關
         formData.img = data.imgs.map((item: ImageItem) => ({
@@ -756,7 +772,15 @@
   ])
   const countryCode = ref(COUNTRY_PHONE_CODE.countryPhoneCodes)
 
-  const balanceTableColumn = ref<QTableProps["columns"]>([])
+  const balanceTableColumn = ref<QTableProps["columns"]>([
+    {
+      name: "wallet_type",
+      label: t("table_header.wallet_type"),
+      field: "wallet_type",
+      sortable: false,
+      align: "center"
+    }
+  ])
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
