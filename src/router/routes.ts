@@ -1273,21 +1273,13 @@ export const routes: RouteRecordRaw[] = [
             path: "/WebsiteSettings/ClinetSideSettings",
             name: "ClinetSideSettings",
             component: () => import("pages/WebsiteSettings/ClinetSideSettings/Index.vue"),
-<<<<<<< HEAD
             redirect: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteLanguageSettings",
-=======
-            redirect: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings",
->>>>>>> main
             meta: {
               breadcrumb: [
                 {
                   name: "網站設定",
                   i18nKey: "menu.website_settings",
-<<<<<<< HEAD
                   link: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteLanguageSettings"
-=======
-                  link: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings"
->>>>>>> main
                 }
               ],
               menuShow: ["agent", "anibetAgent", "amusevip"], //TODO
@@ -1295,28 +1287,22 @@ export const routes: RouteRecordRaw[] = [
             },
             children: [
               {
-<<<<<<< HEAD
                 path: "ClinetWebSiteLanguageSettings",
                 name: "ClinetWebSiteLanguageSettings",
                 component: () => import("pages/WebsiteSettings/ClinetSideSettings/ClinetWebSiteLanguageSettings.vue"),
                 meta: {}
               },
               {
-=======
->>>>>>> main
                 path: "ClinetWebSiteSettings",
                 name: "ClinetWebSiteSettings",
                 component: () => import("pages/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings.vue"),
                 meta: {}
-<<<<<<< HEAD
               },
               {
                 path: "ClinetWebSiteRegSettings",
                 name: "ClinetWebSiteRegSettings",
                 component: () => import("pages/WebsiteSettings/ClinetSideSettings/ClinetWebSiteRegSettings.vue"),
                 meta: {}
-=======
->>>>>>> main
               }
             ]
           }
