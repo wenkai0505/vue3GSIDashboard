@@ -339,24 +339,24 @@ export default {
       "rulesForCreatingPasswords": "建立密碼的規則"
     }
   },
-  pagination: {
-    page: "頁",
-    show: "顯示",
-    of: "共",
-    to: "至",
-    items: "項"
+  "pagination": {
+    "page": "頁",
+    "show": "顯示",
+    "of": "共",
+    "to": "至",
+    "items": "項"
   },
-  dialog: {
-    account: "帳號",
-    username: "名稱",
-    remark: "備註",
-    file_download: "檔案下載",
-    changePassword: {
-      original_password: "原始密碼",
-      new_password: "新密碼",
-      confirm_new_password: "確認新密碼",
-      enter_dynamic_code: "輸入動態碼",
-      password_rule_tip: "8-20位字母數字"
+  "dialog": {
+    "account": "帳號",
+    "username": "名稱",
+    "remark": "備註",
+    "file_download": "檔案下載",
+    "changePassword": {
+      "original_password": "原始密碼",
+      "new_password": "新密碼",
+      "confirm_new_password": "確認新密碼",
+      "enter_dynamic_code": "輸入動態碼",
+      "password_rule_tip": "8-20位字母數字"
     }
   },
   "menu": {
@@ -535,78 +535,78 @@ export default {
     "batch_adjustment": "批次調整",
     "please_select_file": "請選擇檔案"
   },
-  game: {
-    bingoKitty: "喵喵賓果",
-    andarBahar: "安達巴哈",
-    magician: "魔術師",
-    thorsHammer: "雷神之鎚",
-    secretScrollOfNinja: "忍法秘傳書",
-    billionaireParty: "富豪派對"
+  "game": {
+    "bingoKitty": "喵喵賓果",
+    "andarBahar": "安達巴哈",
+    "magician": "魔術師",
+    "thorsHammer": "雷神之鎚",
+    "secretScrollOfNinja": "忍法秘傳書",
+    "billionaireParty": "富豪派對"
   },
-  step_label: {
-    add_level: "新增層級",
-    level_up_setting: "晉級、取款設定",
-    withdraw_deposit_setting: "存款、出款方式設置",
-    add_new_member: "新增會員帳號",
-    member_tag: "會員標籤",
-    finish: "完成",
-    add_commission_group: "新增佣金群组",
-    distribution_blocking_membership: "派发， 阻挡会员等级",
-    available_currency: "可开币别",
-    add_promotion: "新增活動",
-    block_tag_member_level: "阻擋派發標籤、綁定會員層級",
-    currency_deposit_method: "可開幣別、入款方式",
-    amount_setting: "金額設定",
-    add_account: "新增帳號",
-    permission_information: "權限資訊",
-    add_agent: "新增代理",
-    commission_ratio_setting: "佣金比例設定",
-    add_new_general_agent: "新增總代",
-    product_setting: "產品設定",
-    available_currencies: "可開幣別",
-    add_new_payment: "新增支付",
-    currency_limit_deposit_information: "幣別及限額、存款資訊",
-    effective_betting: "有效投注門檻及獎金",
-    rebate_ratio: "返佣比例設定，會員平台盈利(輸錢)*返佣%",
-    single_commission_limit: "單次結算佣金上限",
-    commission_distribution_setting: "設定佣金派發"
+  "step_label": {
+    "add_level": "新增層級",
+    "level_up_setting": "晉級、取款設定",
+    "withdraw_deposit_setting": "存款、出款方式設置",
+    "add_new_member": "新增會員帳號",
+    "member_tag": "會員標籤",
+    "finish": "完成",
+    "add_commission_group": "新增佣金群组",
+    "distribution_blocking_membership": "派发， 阻挡会员等级",
+    "available_currency": "可开币别",
+    "add_promotion": "新增活動",
+    "block_tag_member_level": "阻擋派發標籤、綁定會員層級",
+    "currency_deposit_method": "可開幣別、入款方式",
+    "amount_setting": "金額設定",
+    "add_account": "新增帳號",
+    "permission_information": "權限資訊",
+    "add_agent": "新增代理",
+    "commission_ratio_setting": "佣金比例設定",
+    "add_new_general_agent": "新增總代",
+    "product_setting": "產品設定",
+    "available_currencies": "可開幣別",
+    "add_new_payment": "新增支付",
+    "currency_limit_deposit_information": "幣別及限額、存款資訊",
+    "effective_betting": "有效投注門檻及獎金",
+    "rebate_ratio": "返佣比例設定，會員平台盈利(輸錢)*返佣%",
+    "single_commission_limit": "單次結算佣金上限",
+    "commission_distribution_setting": "設定佣金派發"
   },
-  step_tip: {
-    input_level_info: "設定層級基本資料",
-    set_level_up_condition: "設定晉級、取款條件",
-    choose_withdraw_deposit_way: "選擇此層級可使用的出入款方式",
-    member_information_settings: "會員基本資訊設置",
-    check_the_membership_tab: "勾選會員標籤",
-    added_successfully: "做得好!新增成功!",
-    set_promotion_info: "設定會員端顯示內容及優惠基本設置",
-    set_block_tag_member_level: "設定要禁止派發的標籤及可參加活動的層級",
-    set_currency_deposit_method: "設定那些金流支付可使用此活動",
-    set_amount_setting: "設定優惠獎金的相關門檻",
-    basic_account_information_settings: "帳號基本資訊設置",
-    check_permission_information: "勾選權限資訊",
-    set_product_setting: "設定該總代旗下站點可開放的產品",
-    set_agent_info: "代理基本諮詢設置",
-    set_commission_settlement_rules: "設定佣金結算規則",
-    set_commission_distribution_rules_1: "設定佣金派發規則1",
-    set_commission_distribution_rules_2: "設定佣金派發規則2",
-    set_commission_rates_all_products: "設定所有產品佣金比例",
-    general_agent_basic_information_settings: "總代理基本資訊設置",
-    set_general_agent_currencies: "設定該總代旗下站點可開放的幣別",
-    set_name_setting: "設定名稱及服務設定",
-    set_currency_deposit_information: "設定幣別、存款資訊",
-    set_tags_prohibit_distribution: "設定要禁止派發的標籤",
-    betting_thresholds_and_bonuses: "有效投注門檻及獎金",
-    set_betting_thresholds_and_bonuses: "設定有效投注門檻及獎金",
-    commission_distribution_rules_setting: "設定佣金派發規則",
-    commission_distribution_rules_setting_1: "設定佣金派發規則1",
-    commission_distribution_rules_setting_2: "設定佣金派發規則2",
-    product_commission_ratio_setting: "設定所有產品佣金比例"
+  "step_tip": {
+    "input_level_info": "設定層級基本資料",
+    "set_level_up_condition": "設定晉級、取款條件",
+    "choose_withdraw_deposit_way": "選擇此層級可使用的出入款方式",
+    "member_information_settings": "會員基本資訊設置",
+    "check_the_membership_tab": "勾選會員標籤",
+    "added_successfully": "做得好!新增成功!",
+    "set_promotion_info": "設定會員端顯示內容及優惠基本設置",
+    "set_block_tag_member_level": "設定要禁止派發的標籤及可參加活動的層級",
+    "set_currency_deposit_method": "設定那些金流支付可使用此活動",
+    "set_amount_setting": "設定優惠獎金的相關門檻",
+    "basic_account_information_settings": "帳號基本資訊設置",
+    "check_permission_information": "勾選權限資訊",
+    "set_product_setting": "設定該總代旗下站點可開放的產品",
+    "set_agent_info": "代理基本諮詢設置",
+    "set_commission_settlement_rules": "設定佣金結算規則",
+    "set_commission_distribution_rules_1": "設定佣金派發規則1",
+    "set_commission_distribution_rules_2": "設定佣金派發規則2",
+    "set_commission_rates_all_products": "設定所有產品佣金比例",
+    "general_agent_basic_information_settings": "總代理基本資訊設置",
+    "set_general_agent_currencies": "設定該總代旗下站點可開放的幣別",
+    "set_name_setting": "設定名稱及服務設定",
+    "set_currency_deposit_information": "設定幣別、存款資訊",
+    "set_tags_prohibit_distribution": "設定要禁止派發的標籤",
+    "betting_thresholds_and_bonuses": "有效投注門檻及獎金",
+    "set_betting_thresholds_and_bonuses": "設定有效投注門檻及獎金",
+    "commission_distribution_rules_setting": "設定佣金派發規則",
+    "commission_distribution_rules_setting_1": "設定佣金派發規則1",
+    "commission_distribution_rules_setting_2": "設定佣金派發規則2",
+    "product_commission_ratio_setting": "設定所有產品佣金比例"
   },
-  step_input_tip: {
-    account: "請輸入ID,小寫英數4字內",
-    password: "請輸入6-12英數混和字元",
-    member_account: "請輸入8~20字內，禁止開頭為0及( ) / ' * #等特殊字元",
-    member_pw: "請輸入8~20字內，至少包含1個大寫字母，1個小寫字母和1個號碼"
+  "step_input_tip": {
+    "account": "請輸入ID,小寫英數4字內",
+    "password": "請輸入6-12英數混和字元",
+    "member_account": "請輸入8~20字內，禁止開頭為0及( ) / ' * #等特殊字元",
+    "member_pw": "請輸入8~20字內，至少包含1個大寫字母，1個小寫字母和1個號碼"
   },
   "query_params": {
     "member_account": "會員帳號",
@@ -1032,71 +1032,71 @@ export default {
     "new": "新",
     "wallet_type": "錢包類型"
   },
-  message: {
-    success: "成功",
-    edit_success: "修改成功",
-    add_success: "新增成功",
-    delete_success: "刪除成功",
-    apply_success: "套用成功",
-    distribute_success: "派發成功",
-    reject_success: "拒絕成功",
-    copy_completed: "複製完成",
-    unbind_success: "解綁成功",
-    distributed_success: "派發成功",
-    distributed_failed: "派發失敗",
-    download_successful: "下載成功",
-    agent_id_exists: "代理ID已存在"
+  "message": {
+    "success": "成功",
+    "edit_success": "修改成功",
+    "add_success": "新增成功",
+    "delete_success": "刪除成功",
+    "apply_success": "套用成功",
+    "distribute_success": "派發成功",
+    "reject_success": "拒絕成功",
+    "copy_completed": "複製完成",
+    "unbind_success": "解綁成功",
+    "distributed_success": "派發成功",
+    "distributed_failed": "派發失敗",
+    "download_successful": "下載成功",
+    "agent_id_exists": "代理ID已存在"
   },
-  member_level: {
-    modify_by_single: "單筆異動",
-    modify_by_multi: "批次異動",
-    modify_by_file_import: "檔案匯入",
-    URL: "網址"
+  "member_level": {
+    "modify_by_single": "單筆異動",
+    "modify_by_multi": "批次異動",
+    "modify_by_file_import": "檔案匯入",
+    "URL": "網址"
   },
-  reward_type: {
-    auto: "自動派發",
-    manual: "手動派發",
-    today_bet: "今日投注",
-    today_winlose: "今日盈虧",
-    yesterday_bet: "昨日投注",
-    yesterday_winlose: "昨日盈虧",
-    today_bet_details: "今日投注詳情",
-    today_traffic_ranking: "今日流量排行",
-    today_deposit_ranking: "今日存款排行",
-    today_bet_ranking: "今日投注排行",
-    today_hot_product: "今日熱門產品",
-    today_hot_supplier: "今日熱門供應商",
-    today_traffic: "今日流量",
-    today_deposit_withdraw: "今日存提款"
+  "reward_type": {
+    "auto": "自動派發",
+    "manual": "手動派發",
+    "today_bet": "今日投注",
+    "today_winlose": "今日盈虧",
+    "yesterday_bet": "昨日投注",
+    "yesterday_winlose": "昨日盈虧",
+    "today_bet_details": "今日投注詳情",
+    "today_traffic_ranking": "今日流量排行",
+    "today_deposit_ranking": "今日存款排行",
+    "today_bet_ranking": "今日投注排行",
+    "today_hot_product": "今日熱門產品",
+    "today_hot_supplier": "今日熱門供應商",
+    "today_traffic": "今日流量",
+    "today_deposit_withdraw": "今日存提款"
   },
-  reward_status: {
-    done: "已派發",
-    pending: "未派發"
+  "reward_status": {
+    "done": "已派發",
+    "pending": "未派發"
   },
-  commission_group: {
-    default: "預設佣金",
-    vip1: "vip1"
+  "commission_group": {
+    "default": "預設佣金",
+    "vip1": "vip1"
   },
-  member_tag_type: {
-    deposit: "入款標籤",
-    withdraw: "出款標籤",
-    betting: "投注標籤",
-    promotion: "優惠標籤",
-    other: "其他",
-    deposit_prohibited: "禁止入款",
-    xxx_pay_deposit_prohibited: "禁止XXX Pay入款",
-    label_A: "標籤A"
+  "member_tag_type": {
+    "deposit": "入款標籤",
+    "withdraw": "出款標籤",
+    "betting": "投注標籤",
+    "promotion": "優惠標籤",
+    "other": "其他",
+    "deposit_prohibited": "禁止入款",
+    "xxx_pay_deposit_prohibited": "禁止XXX Pay入款",
+    "label_A": "標籤A"
   },
-  download_type: {
-    file_type_general: "文件類型一般",
-    file_type_request: "文件類型請求",
-    file_type_manual: "文件類型手冊",
-    file_type_customer_service: "文件類型客戶服務"
+  "download_type": {
+    "file_type_general": "文件類型一般",
+    "file_type_request": "文件類型請求",
+    "file_type_manual": "文件類型手冊",
+    "file_type_customer_service": "文件類型客戶服務"
   },
-  download_object: {
-    file_target_all_master: "文件目標所有主控",
-    file_target_all_agent: "文件目標所有代理",
-    file_target_specific_agent: "文件目標特定代理"
+  "download_object": {
+    "file_target_all_master": "文件目標所有主控",
+    "file_target_all_agent": "文件目標所有代理",
+    "file_target_specific_agent": "文件目標特定代理"
   },
   "cms": {
     "single_column_slide": "一列滑動",
@@ -1140,95 +1140,93 @@ export default {
     "transfer": "遊戲交易",
     "withdrawal_rejected": "出款拒絕"
   },
-  action_type: {
-    deposit: "存款",
-    withdrawal: "出款",
-    adjusment_deposit: "人工存款",
-    adjusment_withdrawal: "人工扣款",
-    transfer: "遊戲交易",
-    withdrawal_rejected: "出款拒絕"
+  "currency": {
+    "AED": "阿聯迪拉姆",
+    "AMD": "亞美尼亞德拉姆",
+    "ARS": "阿根廷比索",
+    "AUD": "澳大利亞元",
+    "AZN": "亞塞拜然馬納特",
+    "BDT": "孟加拉塔卡",
+    "BGN": "保加利亞列弗\r",
+    "BND": "汶萊元",
+    "BRL": "巴西雷亞爾",
+    "CAD": "加拿大元",
+    "CHF": "瑞士法郎",
+    "CLP": "智利比索",
+    "CNY": "人民幣元",
+    "COP": "哥倫比亞比索",
+    "CZK": "捷克克朗",
+    "DKK": "丹麥克朗",
+    "EGP": "埃及鎊",
+    "EUR": "歐元",
+    "GBP": "英鎊",
+    "HKD": "港幣",
+    "HRK": "克羅埃西亞庫納",
+    "HUF": "匈牙利福林",
+    "IDR": "印尼盾",
+    "IDR2": "印尼盾2",
+    "INR": "印度盧比",
+    "JPY": "日圓",
+    "KES": "肯亞先令",
+    "KHR": "柬埔寨瑞爾",
+    "KHR2": "柬埔寨瑞爾2",
+    "KRW": "韓圓",
+    "KRW2": "韓圓2",
+    "KSH": "肯亞先令",
+    "LAK": "寮國基普",
+    "LAK2": "寮國基普2",
+    "LKR": "斯里蘭卡盧比",
+    "MAD": "摩洛哥迪爾汗",
+    "MMK": "緬元",
+    "MMK2": "緬元2",
+    "MNT": "蒙古圖格里克",
+    "MXN": "墨西哥比索",
+    "MYR": "令吉",
+    "NGN": "奈及利亞奈拉",
+    "NOK": "挪威克朗",
+    "NPR": "尼泊爾盧比",
+    "NTD": "新台幣",
+    "NZD": "紐西蘭元",
+    "PEN": "秘魯索爾",
+    "PHP": "菲律賓披索",
+    "PKR": "巴基斯坦盧比",
+    "PLN": "波蘭茲羅提",
+    "RON": "羅馬尼亞列伊",
+    "RUB": "俄羅斯盧布",
+    "SAR": "沙特里亞爾",
+    "SEK": "瑞典克朗",
+    "SGD": "新加坡幣",
+    "THB": "泰銖",
+    "TND": "突尼西亞戴納",
+    "TRY": "土耳其里拉",
+    "TWD": "新台幣",
+    "UAH": "烏克蘭格里夫納",
+    "UGX": "烏干達先令",
+    "USD": "美元",
+    "USDT": "USDT",
+    "VES": "委內瑞拉玻利瓦爾",
+    "VND": "越南盾",
+    "VND2": "越南盾2",
+    "ZAR": "南非蘭特",
+    "ZMW": "尚比亞克瓦查"
   },
-  currency: {
-    AED: "阿聯迪拉姆",
-    AMD: "亞美尼亞德拉姆",
-    ARS: "阿根廷比索",
-    AUD: "澳大利亞元",
-    AZN: "亞塞拜然馬納特",
-    BDT: "孟加拉塔卡",
-    BGN: "保加利亞列弗\r",
-    BND: "汶萊元",
-    BRL: "巴西雷亞爾",
-    CAD: "加拿大元",
-    CHF: "瑞士法郎",
-    CLP: "智利比索",
-    CNY: "人民幣元",
-    COP: "哥倫比亞比索",
-    CZK: "捷克克朗",
-    DKK: "丹麥克朗",
-    EGP: "埃及鎊",
-    EUR: "歐元",
-    GBP: "英鎊",
-    HKD: "港幣",
-    HRK: "克羅埃西亞庫納",
-    HUF: "匈牙利福林",
-    IDR: "印尼盾",
-    IDR2: "印尼盾2",
-    INR: "印度盧比",
-    JPY: "日圓",
-    KES: "肯亞先令",
-    KHR: "柬埔寨瑞爾",
-    KHR2: "柬埔寨瑞爾2",
-    KRW: "韓圓",
-    KRW2: "韓圓2",
-    KSH: "肯亞先令",
-    LAK: "寮國基普",
-    LAK2: "寮國基普2",
-    LKR: "斯里蘭卡盧比",
-    MAD: "摩洛哥迪爾汗",
-    MMK: "緬元",
-    MMK2: "緬元2",
-    MNT: "蒙古圖格里克",
-    MXN: "墨西哥比索",
-    MYR: "令吉",
-    NGN: "奈及利亞奈拉",
-    NOK: "挪威克朗",
-    NPR: "尼泊爾盧比",
-    NTD: "新台幣",
-    NZD: "紐西蘭元",
-    PEN: "秘魯索爾",
-    PHP: "菲律賓披索",
-    PKR: "巴基斯坦盧比",
-    PLN: "波蘭茲羅提",
-    RON: "羅馬尼亞列伊",
-    RUB: "俄羅斯盧布",
-    SAR: "沙特里亞爾",
-    SEK: "瑞典克朗",
-    SGD: "新加坡幣",
-    THB: "泰銖",
-    TND: "突尼西亞戴納",
-    TRY: "土耳其里拉",
-    TWD: "新台幣",
-    UAH: "烏克蘭格里夫納",
-    UGX: "烏干達先令",
-    USD: "美元",
-    USDT: "USDT",
-    VES: "委內瑞拉玻利瓦爾",
-    VND: "越南盾",
-    VND2: "越南盾2",
-    ZAR: "南非蘭特",
-    ZMW: "尚比亞克瓦查"
+  "statistics_label": {
+    "today_betting": "今日投注",
+    "today_winloss": "今日盈虧",
+    "yesterday_betting": "昨日投注",
+    "yesterday_winloss": "昨日盈虧",
+    "today_viewer": "瀏覽人數",
+    "today_login": "登入人數",
+    "betting_number": "下注人數",
+    "deposit": "存款",
+    "withdraw": "提款",
+    "winlose": "淨出入"
   },
-  statistics_label: {
-    today_betting: "今日投注",
-    today_winloss: "今日盈虧",
-    yesterday_betting: "昨日投注",
-    yesterday_winloss: "昨日盈虧",
-    today_viewer: "瀏覽人數",
-    today_login: "登入人數",
-    betting_number: "下注人數",
-    deposit: "存款",
-    withdraw: "提款",
-    winlose: "淨出入"
+  "settlement_type": {
+    "un_settlement": "未結算",
+    "tip": "派彩中",
+    "settled": "已結算",
+    "void": "已撤銷"
   },
   "error_msg": {
     "date_type_is_required": "請至少選擇一個時間類型",
@@ -1268,51 +1266,51 @@ export default {
     "open_lan_must_item": "開放語系必須選擇1項",
     "default_language_error": "預設語系必須是選擇有勾選的開放語系"
   },
-  page_log_type: {
-    general_agent_management: "總代帳號管理",
-    agent_management: "代理帳號管理",
-    cash_report: "現金報表",
-    member_management: "會員管理"
+  "page_log_type": {
+    "general_agent_management": "總代帳號管理",
+    "agent_management": "代理帳號管理",
+    "cash_report": "現金報表",
+    "member_management": "會員管理"
   },
-  permission_level: {
-    admin: "admin",
-    custom_service: "客服",
-    technical: "技術專員",
-    custom_service_leader: "客服主管"
+  "permission_level": {
+    "admin": "admin",
+    "custom_service": "客服",
+    "technical": "技術專員",
+    "custom_service_leader": "客服主管"
   },
-  announcement_type: {
-    announcement_target_all_master: "公告目標全主",
-    announcement_target_all_agent: "公告對象為所有代理商",
-    announcement_target_specific_agent: "公告目標特定代理",
-    announcement_target_frontend: "公告目標前端"
+  "announcement_type": {
+    "announcement_target_all_master": "公告目標全主",
+    "announcement_target_all_agent": "公告對象為所有代理商",
+    "announcement_target_specific_agent": "公告目標特定代理",
+    "announcement_target_frontend": "公告目標前端"
   },
-  event_type: {
-    deposit_bonus: "存款優惠",
-    register_bonus: "註冊獎金",
-    bet_bonus: "投注優惠",
-    customize_bonus: "自訂優惠",
-    rescue_bonus: "救援金"
+  "event_type": {
+    "deposit_bonus": "存款優惠",
+    "register_bonus": "註冊獎金",
+    "bet_bonus": "投注優惠",
+    "customize_bonus": "自訂優惠",
+    "rescue_bonus": "救援金"
   },
-  category_type: {
-    new_member: "新人優惠",
-    mixed_offers: "綜合優惠"
+  "category_type": {
+    "new_member": "新人優惠",
+    "mixed_offers": "綜合優惠"
   },
-  distribution_type: {
-    auto_distribution: "自動派發",
-    manual_distribution: "人工派發",
-    distributed: "已派發",
-    not_distributed: "未派發",
-    rejected: "已拒絕"
+  "distribution_type": {
+    "auto_distribution": "自動派發",
+    "manual_distribution": "人工派發",
+    "distributed": "已派發",
+    "not_distributed": "未派發",
+    "rejected": "已拒絕"
   },
-  promo_time: {
-    promo_time_title: "優惠次數",
-    every_time: "每次存款",
-    only_once: "僅限一次",
-    only_first_time: "僅限首存"
+  "promo_time": {
+    "promo_time_title": "優惠次數",
+    "every_time": "每次存款",
+    "only_once": "僅限一次",
+    "only_first_time": "僅限首存"
   },
-  auto_payout_reason: {
-    same_ip: "同IP重複註冊",
-    block_label: "標籤阻擋"
+  "auto_payout_reason": {
+    "same_ip": "同IP重複註冊",
+    "block_label": "標籤阻擋"
   },
   "edit_form": {
     "front_end_type": "會員端分類",
@@ -1402,57 +1400,57 @@ export default {
     "px": "px",
     "gift_money": "禮金"
   },
-  block_dispatch_tag: {
-    deposit_prohibited: "禁止入款",
-    deposit_prohibited_apay: "禁止A+ PAY入款",
-    deposit_prohibited_gcash: "禁止GCASH入款",
-    deposit_prohibited_help2: "禁止Help2Pay入款",
-    withdrawal_prohibited: "禁止出款",
-    withdrawals_prohibited_bank_card: "禁止銀行卡出款",
-    withdrawals_prohibited_gcash: "禁止GCASH出款",
-    withdrawals_prohibited_help2: "禁止Help2Pay出款",
-    distribution_prohibited_rebate: "禁止派發返水佣金",
-    distribution_prohibited_referral: "禁止派發推薦佣金",
-    distribution_prohibited_promotions: "禁止派發存款優惠",
-    distribution_prohibited_vip_upgrade: "禁止派發VIP晉級優惠",
-    distribution_prohibited_relief_funds: "禁止派發救援金",
-    tag_a: "標籤A"
+  "block_dispatch_tag": {
+    "deposit_prohibited": "禁止入款",
+    "deposit_prohibited_apay": "禁止A+ PAY入款",
+    "deposit_prohibited_gcash": "禁止GCASH入款",
+    "deposit_prohibited_help2": "禁止Help2Pay入款",
+    "withdrawal_prohibited": "禁止出款",
+    "withdrawals_prohibited_bank_card": "禁止銀行卡出款",
+    "withdrawals_prohibited_gcash": "禁止GCASH出款",
+    "withdrawals_prohibited_help2": "禁止Help2Pay出款",
+    "distribution_prohibited_rebate": "禁止派發返水佣金",
+    "distribution_prohibited_referral": "禁止派發推薦佣金",
+    "distribution_prohibited_promotions": "禁止派發存款優惠",
+    "distribution_prohibited_vip_upgrade": "禁止派發VIP晉級優惠",
+    "distribution_prohibited_relief_funds": "禁止派發救援金",
+    "tag_a": "標籤A"
   },
-  membership_level: {
-    initial_member: "預設層級",
-    black_list: "黑名單",
-    general_member: "一般會員",
-    bronze_vip: "青銅VIP",
-    silver_vip: "白銀VIP",
-    gold_vip: "黃金VIP",
-    platinum_vip: "白金VIP",
-    diamond_vip: "鑽石VIP",
-    pick_all: "全選"
+  "membership_level": {
+    "initial_member": "預設層級",
+    "black_list": "黑名單",
+    "general_member": "一般會員",
+    "bronze_vip": "青銅VIP",
+    "silver_vip": "白銀VIP",
+    "gold_vip": "黃金VIP",
+    "platinum_vip": "白金VIP",
+    "diamond_vip": "鑽石VIP",
+    "pick_all": "全選"
   },
-  bank_card: {
-    farmers: "農民銀行",
-    hsbc: "匯豐銀行",
-    mega: "兆豐銀行",
-    tcb: "TBC銀行",
-    rakuten: "樂天銀行",
-    international: "國際銀行"
+  "bank_card": {
+    "farmers": "農民銀行",
+    "hsbc": "匯豐銀行",
+    "mega": "兆豐銀行",
+    "tcb": "TBC銀行",
+    "rakuten": "樂天銀行",
+    "international": "國際銀行"
   },
-  announcement_tag: {
-    home: "首頁",
-    member_centre: "會員中心",
-    slots_game: "SLOTS遊戲大廳",
-    live_game: "LIVE遊戲大廳",
-    sport_game: "SPORT遊戲大廳",
-    card_game: "CARD遊戲大廳"
+  "announcement_tag": {
+    "home": "首頁",
+    "member_centre": "會員中心",
+    "slots_game": "SLOTS遊戲大廳",
+    "live_game": "LIVE遊戲大廳",
+    "sport_game": "SPORT遊戲大廳",
+    "card_game": "CARD遊戲大廳"
   },
-  electronic_wallet: {
-    gc: "GC錢包",
-    btc: "BTC錢包",
-    go: "GO錢包",
-    alipay: "支付寶錢包",
-    line: "LINE錢包",
-    tg: "TG錢包",
-    ul: "UL錢包"
+  "electronic_wallet": {
+    "gc": "GC錢包",
+    "btc": "BTC錢包",
+    "go": "GO錢包",
+    "alipay": "支付寶錢包",
+    "line": "LINE錢包",
+    "tg": "TG錢包",
+    "ul": "UL錢包"
   },
   "website_settings": {
     "open_lobby_mode": "遊戲大廳開啟方式",
@@ -1478,30 +1476,34 @@ export default {
     "in_operation": "營運中",
     "close": "關閉"
   },
-  site_operation_type: {
-    in_operation: "營運中",
-    close: "關閉"
+  "settlement_cycle": {
+    "daily": "日結算",
+    "weekly": "週結算",
+    "monthly": "月結算",
+    "sessionly": "季結算",
+    "half_year": "半年結算"
   },
-  settlement_cycle: {
-    daily: "日結算",
-    weekly: "週結算",
-    monthly: "月結算",
-    sessionly: "季結算",
-    half_year: "半年結算"
+  "send_type": {
+    "auto": "自動",
+    "manual": "手動"
   },
-  send_type: {
-    auto: "自動",
-    manual: "手動"
+  "level_up_condition_since": {
+    "from_beginning": "註冊日期累積",
+    "from_current": "指定日期累積"
   },
-  level_up_condition_since: {
-    from_beginning: "註冊日期累積",
-    from_current: "指定日期累積"
+  "protect_level": {
+    "infinity": "無限",
+    "month": "一個月",
+    "week": "一周",
+    "day": "一天"
   },
-  protect_level: {
-    infinity: "無限",
-    month: "一個月",
-    week: "一周",
-    day: "一天"
+  "block_tag": {
+    "deposit": "禁止入款",
+    "xxxpay": "禁止XXX Pay入款",
+    "tag_a": "標籤A",
+    "tag_b": "標籤B",
+    "tag_c": "標籤C",
+    "tag_d": "標籤D"
   },
   "fund_method_type": {
     "money_transfer": "銀行轉帳",
@@ -1511,20 +1513,12 @@ export default {
     "paypal": "貝寶",
     "third_party_payment": "第三方支付"
   },
-  fund_method_type: {
-    money_transfer: "銀行轉帳",
-    electronic_wallet: "電子錢包",
-    crypto_wallet: "虛擬貨幣錢包",
-    apple_pay: "蘋果支付",
-    paypal: "貝寶",
-    third_party_payment: "第三方支付"
+  "service_type": {
+    "deposit_flow": "存款",
+    "withdrawal_flow": "出款",
+    "deposit_and_withdrawal_flow": "存款/出款"
   },
-  service_type: {
-    deposit_flow: "存款",
-    withdrawal_flow: "出款",
-    deposit_and_withdrawal_flow: "存款/出款"
-  },
-  display_object_type: {
+  "display_object_type": {
     "announcement type general": "一般公告類型",
     "announcement_type_game": "公告類型遊戲",
     "announcement_type_function": "公告類型功能",
@@ -1533,101 +1527,101 @@ export default {
     "feature_update": "功能更新",
     "website_announce": "網站公告"
   },
-  save_status_type: {
-    success: "成功",
-    under_review: "審核中",
-    fail: "失敗",
-    failed_tag_blocking: "失敗-標籤阻擋"
+  "save_status_type": {
+    "success": "成功",
+    "under_review": "審核中",
+    "fail": "失敗",
+    "failed_tag_blocking": "失敗-標籤阻擋"
   },
-  first_deposit_type: {
-    yes: "是",
-    no: "否"
+  "first_deposit_type": {
+    "yes": "是",
+    "no": "否"
   },
-  tier_when_depositing: {
-    bronze_vip: "青銅VIP",
-    silver_vip: "白銀VIP",
-    gold_vip: "黃金VIP",
-    platinum_vip: "白金VIP",
-    diamond_vip: "鑽石VIP"
+  "tier_when_depositing": {
+    "bronze_vip": "青銅VIP",
+    "silver_vip": "白銀VIP",
+    "gold_vip": "黃金VIP",
+    "platinum_vip": "白金VIP",
+    "diamond_vip": "鑽石VIP"
   },
-  payer_list: {
-    bigpayz_internet_banking: "Bigpayz Internet Banking",
-    a_plus_pay: "A+pay",
-    help_two_pay: "Help2Pay",
-    gspay: "GSPAY",
-    gspay_thb: "GSPAY THB",
-    tongspay_usdt: "Tongspay USDT"
+  "payer_list": {
+    "bigpayz_internet_banking": "Bigpayz Internet Banking",
+    "a_plus_pay": "A+pay",
+    "help_two_pay": "Help2Pay",
+    "gspay": "GSPAY",
+    "gspay_thb": "GSPAY THB",
+    "tongspay_usdt": "Tongspay USDT"
   },
-  operator_list: {
-    admin: "admin",
-    jack: "Jack001",
-    andy: "Andy777",
-    jones: "Jones555",
-    kevin: "Kevin666"
+  "operator_list": {
+    "admin": "admin",
+    "jack": "Jack001",
+    "andy": "Andy777",
+    "jones": "Jones555",
+    "kevin": "Kevin666"
   },
-  gift_type: {
-    level_up: "晉級禮金",
-    birthday: "生日禮金"
+  "gift_type": {
+    "level_up": "晉級禮金",
+    "birthday": "生日禮金"
   },
-  week_abridge: {
-    monday: "一",
-    tuesday: "二",
-    wednesday: "三",
-    thursday: "四",
-    friday: "五",
-    saturday: "六",
-    sunday: "日"
+  "week_abridge": {
+    "monday": "一",
+    "tuesday": "二",
+    "wednesday": "三",
+    "thursday": "四",
+    "friday": "五",
+    "saturday": "六",
+    "sunday": "日"
   },
-  week_full: {
-    monday: "週一",
-    tuesday: "週二",
-    wednesday: "週三",
-    thursday: "週四",
-    friday: "週五",
-    saturday: "週六",
-    sunday: "週日"
+  "week_full": {
+    "monday": "週一",
+    "tuesday": "週二",
+    "wednesday": "週三",
+    "thursday": "週四",
+    "friday": "週五",
+    "saturday": "週六",
+    "sunday": "週日"
   },
-  site_message_type: {
-    discount_notification: "優惠通知",
-    winning_notification: "中獎通知"
+  "site_message_type": {
+    "discount_notification": "優惠通知",
+    "winning_notification": "中獎通知"
   },
-  announcement_object: {
-    designated_agent: "指定代理",
-    full_agent: "全代理"
+  "announcement_object": {
+    "designated_agent": "指定代理",
+    "full_agent": "全代理"
   },
-  account_management: {
-    account_management: "帳號管理",
-    master_agent_management: "後台賬號",
-    permission_management: "權限設定",
-    action_log: "操作記錄",
-    agent_management: "代理管理",
-    agent_account_management: "代理帳號管理",
-    annoucement_management: "公告管理",
-    latest_annoucement: "最新公告",
-    member_management: "會員管理",
-    member_list: "會員列表",
-    member_level: "會員層級",
-    member_quota: "會員額度調整",
-    member_tag_management: "會員標籤管理",
-    member_credit_limit_tiers: "會員信用額度層級",
-    member_level_settings: "層級設定",
-    member_level_modify: "層級異動",
-    member_level_history: "異動紀錄",
-    send_rewards_list: "派發清單",
-    statistic_report: "統計報表",
-    cash_report: "現金報表",
-    deposit_record_inquiry: "存款記錄查詢",
-    withdrawal_record_inquiry: "出款記錄查詢",
-    product_bet_report: "產品投注報表",
-    account_flow_report: "帳變明細",
-    master_agent_bet_report: "總代投注報表",
-    agent_bet_report: "代理投注報表",
-    bet_report: "投注報表",
-    bet_record_inquiry: "投注記錄查詢",
-    user_report: "用戶報表",
-    day_report: "每日報表",
-    file_management: "文件管理",
-    file_download: "文檔下載"
+  "account_management": {
+    "account_management": "帳號管理",
+    "master_agent_management": "後台賬號",
+    "permission_management": "權限設定",
+    "action_log": "操作記錄",
+    "agent_management": "代理管理",
+    "agent_account_management": "代理帳號管理",
+    "annoucement_management": "公告管理",
+    "latest_annoucement": "最新公告",
+    "member_management": "會員管理",
+    "member_list": "會員列表",
+    "member_level": "會員層級",
+    "member_quota": "會員額度調整",
+    "member_tag_management": "會員標籤管理",
+    "member_credit_limit_tiers": "會員信用額度層級",
+    "member_level_settings": "層級設定",
+    "member_level_modify": "層級異動",
+    "member_level_history": "異動紀錄",
+    "send_rewards_list": "派發清單",
+    "statistic_report": "統計報表",
+    "cash_report": "現金報表",
+    "deposit_record_inquiry": "存款記錄查詢",
+    "withdrawal_record_inquiry": "出款記錄查詢",
+    "product_bet_report": "產品投注報表",
+    "account_flow_report": "帳變明細",
+    "master_agent_bet_report": "總代投注報表",
+    "agent_bet_report": "代理投注報表",
+    "bet_report": "投注報表",
+    "bet_record_inquiry": "投注記錄查詢",
+    "user_report": "用戶報表",
+    "day_report": "每日報表",
+    "file_management": "文件管理",
+    "file_download": "文檔下載"
   },
   "permission_menu": {
     "account_management": "帳號管理",
@@ -1662,23 +1656,23 @@ export default {
     "website_management": "網站設定",
     "cms": "CMS設定"
   },
-  chart_header: {
-    total_betting: "總投注",
-    total_winloss: "盈虧",
-    total_trend: "走勢"
+  "chart_header": {
+    "total_betting": "總投注",
+    "total_winloss": "盈虧",
+    "total_trend": "走勢"
   },
-  repeat_distribution_type: {
-    repeat: "重複",
-    not_repeating: "不重複"
+  "repeat_distribution_type": {
+    "repeat": "重複",
+    "not_repeating": "不重複"
   },
-  level_up_type: {
-    achieved_in_all_currencies: "全幣別達成",
-    single_currency_achieved: "單一幣別達成"
+  "level_up_type": {
+    "achieved_in_all_currencies": "全幣別達成",
+    "single_currency_achieved": "單一幣別達成"
   },
-  receive_status: {
-    received: "已領取",
-    unaccalimed: "未領取",
-    cancel: "取消"
+  "receive_status": {
+    "received": "已領取",
+    "unaccalimed": "未領取",
+    "cancel": "取消"
   },
   "account_flow_type": {
     "deposit": "存款",
