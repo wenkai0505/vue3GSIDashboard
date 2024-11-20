@@ -90,6 +90,16 @@ export const addEditImg = async (params: { image: string }) => {
   return post(`/images`, params, { name: "addEditImg" })
 }
 
+export const getExportExcel = async (params: { uuid: string }) => {
+  return await get<Response.exportItem>(
+    `/export/process_check/${params.uuid}`,
+    {},
+    {
+      name: "getExportExcel"
+    }
+  )
+}
+
 // 代理端 dashboard 假資料
 // export const getDashboard = (params: Request.GetDashboard) => ({
 //   code: 0,

@@ -339,24 +339,24 @@ export default {
       "rulesForCreatingPasswords": "Rules for Creating Passwords"
     }
   },
-  "pagination": {
-    "page": "Page",
-    "show": "Show",
-    "of": "of",
-    "to": "to",
-    "items": "items"
+  pagination: {
+    page: "Page",
+    show: "Show",
+    of: "of",
+    to: "to",
+    items: "items"
   },
-  "dialog": {
-    "account": "Account",
-    "username": "Username",
-    "remark": "Remark",
-    "file_download": "File download",
-    "changePassword": {
-      "original_password": "original password",
-      "new_password": "New Password",
-      "confirm_new_password": "Confirm the new password",
-      "enter_dynamic_code": "Enter dynamic code",
-      "password_rule_tip": "8-20 alphanumeric characters"
+  dialog: {
+    account: "Account",
+    username: "Username",
+    remark: "Remark",
+    file_download: "File download",
+    changePassword: {
+      original_password: "original password",
+      new_password: "New Password",
+      confirm_new_password: "Confirm the new password",
+      enter_dynamic_code: "Enter dynamic code",
+      password_rule_tip: "8-20 alphanumeric characters"
     }
   },
   "menu": {
@@ -535,78 +535,81 @@ export default {
     "batch_adjustment": "Batch Adjustment",
     "please_select_file": "Please select a file"
   },
-  "game": {
-    "bingoKitty": "Kitty Bingo",
-    "andarBahar": "Andar Bahar ",
-    "magician": "Magician",
-    "thorsHammer": "Thor's Hammer",
-    "secretScrollOfNinja": "Secret Scroll of Ninja",
-    "billionaireParty": "Billionaire Party"
+  game: {
+    bingoKitty: "Kitty Bingo",
+    andarBahar: "Andar Bahar ",
+    magician: "Magician",
+    thorsHammer: "Thor's Hammer",
+    secretScrollOfNinja: "Secret Scroll of Ninja",
+    billionaireParty: "Billionaire Party"
   },
-  "step_label": {
-    "add_level": "Add level",
-    "level_up_setting": "Promotion and withdrawal settings",
-    "withdraw_deposit_setting": "Deposit and withdrawal method settings",
-    "add_new_member": "Add New Member Account",
-    "member_tag": "Member Tag",
-    "finish": "Finish",
-    "add_commission_group": "Add Commission Group",
-    "distribution_blocking_membership": "Distribution, blocking membership levels",
-    "available_currency": "Available currencies",
-    "add_promotion": "Add new activity",
-    "block_tag_member_level": "Block distribution of labels and bind membership levels",
-    "currency_deposit_method": "Available currencies and deposit methods",
-    "amount_setting": "Amount setting",
-    "add_account": "Add Account",
-    "permission_information": "Permission Information",
-    "add_agent": "Add agent",
-    "commission_ratio_setting": "Commission ratio setting",
-    "add_new_general_agent": "Add new general agent",
-    "product_setting": "Product setting",
-    "available_currencies": "Available currencies",
-    "add_new_payment": "Add new payment",
-    "currency_limit_deposit_information": "Currency and limit, deposit information",
-    "effective_betting": "Effective betting thresholds and bonuses",
-    "rebate_ratio": "Rebate ratio setting, membership platform profit (lost money) * rebate %",
-    "single_commission_limit": "Single settlement commission limit",
-    "commission_distribution_setting": "Commission Distribution Setting"
+  step_label: {
+    add_level: "Add level",
+    level_up_setting: "Promotion and withdrawal settings",
+    withdraw_deposit_setting: "Deposit and withdrawal method settings",
+    add_new_member: "Add New Member Account",
+    member_tag: "Member Tag",
+    finish: "Finish",
+    add_commission_group: "Add Commission Group",
+    distribution_blocking_membership: "Distribution, blocking membership levels",
+    available_currency: "Available currencies",
+    add_promotion: "Add new activity",
+    block_tag_member_level: "Block distribution of labels and bind membership levels",
+    currency_deposit_method: "Available currencies and deposit methods",
+    amount_setting: "Amount setting",
+    add_account: "Add Account",
+    permission_information: "Permission Information",
+    add_agent: "Add agent",
+    commission_ratio_setting: "Commission ratio setting",
+    add_new_general_agent: "Add new general agent",
+    product_setting: "Product setting",
+    available_currencies: "Available currencies",
+    add_new_payment: "Add new payment",
+    currency_limit_deposit_information: "Currency and limit, deposit information",
+    effective_betting: "Effective betting thresholds and bonuses",
+    rebate_ratio: "Rebate ratio setting, membership platform profit (lost money) * rebate %",
+    single_commission_limit: "Single settlement commission limit",
+    commission_distribution_setting: "Commission Distribution Setting"
   },
-  "step_tip": {
-    "input_level_info": "Set basic level information",
-    "set_level_up_condition": "Set promotion and withdrawal conditions",
-    "choose_withdraw_deposit_way": "Select the deposit and withdrawal methods available at this level",
-    "member_information_settings": "Member basic information settings",
-    "check_the_membership_tab": "Check the membership tab",
-    "added_successfully": "Well done! Added successfully!",
-    "set_promotion_info": "Set the basic settings for display content and discounts on the member terminal",
-    "set_block_tag_member_level": "Set the tags to be prohibited from distribution and the level at which you can participate in the event",
-    "set_currency_deposit_method": "Set which cash flow payments can use this activity",
-    "set_amount_setting": "Set relevant thresholds for preferential bonuses",
-    "basic_account_information_settings": "Basic account information settings",
-    "check_permission_information": "Check permission information",
-    "set_product_setting": "Set available products for agents' website",
-    "set_agent_info": "Set agent information",
-    "set_commission_settlement_rules": "Set commission settlement rules",
-    "set_commission_distribution_rules_1": "Set commission distribution rules 1",
-    "set_commission_distribution_rules_2": "Set commission distribution rules 2",
-    "set_commission_rates_all_products": "Set commission rates for all products",
-    "general_agent_basic_information_settings": "General Agent Basic Information Settings",
-    "set_general_agent_currencies": "Set The Currencies That Can Be Opened By The General Agent's Sites",
-    "set_name_setting": "Set name and service settings",
-    "set_currency_deposit_information": "Set currency and deposit information",
-    "set_tags_prohibit_distribution": "Set tags to prohibit distribution",
-    "betting_thresholds_and_bonuses": "Effective betting thresholds and bonuses",
-    "set_betting_thresholds_and_bonuses": "Set Effective betting thresholds and bonuses",
-    "commission_distribution_rules_setting": "Commission DIstribution Rules Setting",
-    "commission_distribution_rules_setting_1": "Commission DIstribution Rules Setting 1",
-    "commission_distribution_rules_setting_2": "Commission DIstribution Rules Setting 2",
-    "product_commission_ratio_setting": "Product Commission Ratio Setting"
+  step_tip: {
+    input_level_info: "Set basic level information",
+    set_level_up_condition: "Set promotion and withdrawal conditions",
+    choose_withdraw_deposit_way: "Select the deposit and withdrawal methods available at this level",
+    member_information_settings: "Member basic information settings",
+    check_the_membership_tab: "Check the membership tab",
+    added_successfully: "Well done! Added successfully!",
+    set_promotion_info: "Set the basic settings for display content and discounts on the member terminal",
+    set_block_tag_member_level:
+      "Set the tags to be prohibited from distribution and the level at which you can participate in the event",
+    set_currency_deposit_method: "Set which cash flow payments can use this activity",
+    set_amount_setting: "Set relevant thresholds for preferential bonuses",
+    basic_account_information_settings: "Basic account information settings",
+    check_permission_information: "Check permission information",
+    set_product_setting: "Set available products for agents' website",
+    set_agent_info: "Set agent information",
+    set_commission_settlement_rules: "Set commission settlement rules",
+    set_commission_distribution_rules_1: "Set commission distribution rules 1",
+    set_commission_distribution_rules_2: "Set commission distribution rules 2",
+    set_commission_rates_all_products: "Set commission rates for all products",
+    general_agent_basic_information_settings: "General Agent Basic Information Settings",
+    set_general_agent_currencies: "Set The Currencies That Can Be Opened By The General Agent's Sites",
+    set_name_setting: "Set name and service settings",
+    set_currency_deposit_information: "Set currency and deposit information",
+    set_tags_prohibit_distribution: "Set tags to prohibit distribution",
+    betting_thresholds_and_bonuses: "Effective betting thresholds and bonuses",
+    set_betting_thresholds_and_bonuses: "Set Effective betting thresholds and bonuses",
+    commission_distribution_rules_setting: "Commission DIstribution Rules Setting",
+    commission_distribution_rules_setting_1: "Commission DIstribution Rules Setting 1",
+    commission_distribution_rules_setting_2: "Commission DIstribution Rules Setting 2",
+    product_commission_ratio_setting: "Product Commission Ratio Setting"
   },
-  "step_input_tip": {
-    "account": "Please enter your ID, within 4 characters in lowercase letters",
-    "password": "Please enter 6-12 alphanumeric characters",
-    "member_account": "Please enter  within 8 to 20 characters. Special characters starting with 0 and ( ) / ' * # are prohibited.",
-    "member_pw": "Please enter  within 8 to 20 characters, including at least 1 uppercase letter, 1 lowercase letter and 1 number"
+  step_input_tip: {
+    account: "Please enter your ID, within 4 characters in lowercase letters",
+    password: "Please enter 6-12 alphanumeric characters",
+    member_account:
+      "Please enter  within 8 to 20 characters. Special characters starting with 0 and ( ) / ' * # are prohibited.",
+    member_pw:
+      "Please enter  within 8 to 20 characters, including at least 1 uppercase letter, 1 lowercase letter and 1 number"
   },
   "query_params": {
     "member_account": "Member account",
@@ -1032,71 +1035,71 @@ export default {
     "new": "New",
     "wallet_type": "Wallet Type"
   },
-  "message": {
-    "success": "Success",
-    "edit_success": "Edit success",
-    "add_success": "Added success",
-    "delete_success": "Deleted success",
-    "apply_success": "Apply Success",
-    "distribute_success": "Distributed Success",
-    "reject_success": "Reject Success",
-    "copy_completed": "Copy completed",
-    "unbind_success": "Unbind success",
-    "distributed_success": "Distributed successfully",
-    "distributed_failed": "Distribution failed",
-    "download_successful": "download successful",
-    "agent_id_exists": "Agent ID Exists"
+  message: {
+    success: "Success",
+    edit_success: "Edit success",
+    add_success: "Added success",
+    delete_success: "Deleted success",
+    apply_success: "Apply Success",
+    distribute_success: "Distributed Success",
+    reject_success: "Reject Success",
+    copy_completed: "Copy completed",
+    unbind_success: "Unbind success",
+    distributed_success: "Distributed successfully",
+    distributed_failed: "Distribution failed",
+    download_successful: "download successful",
+    agent_id_exists: "Agent ID Exists"
   },
-  "member_level": {
-    "modify_by_single": "Single change",
-    "modify_by_multi": "Batch changes",
-    "modify_by_file_import": "File import",
-    "URL": "URL"
+  member_level: {
+    modify_by_single: "Single change",
+    modify_by_multi: "Batch changes",
+    modify_by_file_import: "File import",
+    URL: "URL"
   },
-  "reward_type": {
-    "auto": "Auto",
-    "manual": "Manual",
-    "today_bet": "Today Bet",
-    "today_winlose": "Today Win / Lose",
-    "yesterday_bet": "Yesterday Bet",
-    "yesterday_winlose": "Yesterday Win / Lose",
-    "today_bet_details": "Today Bet Details",
-    "today_traffic_ranking": "Today Traffic Ranking",
-    "today_deposit_ranking": "Today Deposit Ranking",
-    "today_bet_ranking": "Today Bet Ranking",
-    "today_hot_product": "Today Hot Product",
-    "today_hot_supplier": "Today Hot Suppliers",
-    "today_traffic": "Today's traffic",
-    "today_deposit_withdraw": "Today's deposit and withdraw"
+  reward_type: {
+    auto: "Auto",
+    manual: "Manual",
+    today_bet: "Today Bet",
+    today_winlose: "Today Win / Lose",
+    yesterday_bet: "Yesterday Bet",
+    yesterday_winlose: "Yesterday Win / Lose",
+    today_bet_details: "Today Bet Details",
+    today_traffic_ranking: "Today Traffic Ranking",
+    today_deposit_ranking: "Today Deposit Ranking",
+    today_bet_ranking: "Today Bet Ranking",
+    today_hot_product: "Today Hot Product",
+    today_hot_supplier: "Today Hot Suppliers",
+    today_traffic: "Today's traffic",
+    today_deposit_withdraw: "Today's deposit and withdraw"
   },
-  "reward_status": {
-    "done": "Distributed",
-    "pending": "Pending"
+  reward_status: {
+    done: "Distributed",
+    pending: "Pending"
   },
-  "commission_group": {
-    "default": "Default commission",
-    "vip1": "vip1"
+  commission_group: {
+    default: "Default commission",
+    vip1: "vip1"
   },
-  "member_tag_type": {
-    "deposit": "deposit tag",
-    "withdraw": "withdraw tag",
-    "betting": "betting tag",
-    "promotion": "promotion tag",
-    "other": "other tag",
-    "deposit_prohibited": "Deposit Prohibited",
-    "xxx_pay_deposit_prohibited": "XXX Pay Deposit Prohibited",
-    "label_A": "Label A"
+  member_tag_type: {
+    deposit: "deposit tag",
+    withdraw: "withdraw tag",
+    betting: "betting tag",
+    promotion: "promotion tag",
+    other: "other tag",
+    deposit_prohibited: "Deposit Prohibited",
+    xxx_pay_deposit_prohibited: "XXX Pay Deposit Prohibited",
+    label_A: "Label A"
   },
-  "download_type": {
-    "file_type_general": "file type general",
-    "file_type_request": "file type request",
-    "file_type_manual": "file type manual",
-    "file_type_customer_service": "file type customer service"
+  download_type: {
+    file_type_general: "file type general",
+    file_type_request: "file type request",
+    file_type_manual: "file type manual",
+    file_type_customer_service: "file type customer service"
   },
-  "download_object": {
-    "file_target_all_master": "file target all master",
-    "file_target_all_agent": "file target all agent",
-    "file_target_specific_agent": "file target specific agent"
+  download_object: {
+    file_target_all_master: "file target all master",
+    file_target_all_agent: "file target all agent",
+    file_target_specific_agent: "file target specific agent"
   },
   "cms": {
     "single_column_slide": "Single Column Slide",
@@ -1140,93 +1143,95 @@ export default {
     "transfer": "Game Trading",
     "withdrawal_rejected": "Withdrawal Refused"
   },
-  "currency": {
-    "AED": "AED",
-    "AMD": "AMD",
-    "ARS": "ARS",
-    "AUD": "AUD",
-    "AZN": "AZN",
-    "BDT": "BDT",
-    "BGN": "BGN",
-    "BND": "BND",
-    "BRL": "BRL",
-    "CAD": "CAD",
-    "CHF": "CHF",
-    "CLP": "CLP",
-    "CNY": "CNY",
-    "COP": "COP",
-    "CZK": "CZK",
-    "DKK": "DKK",
-    "EGP": "EGP",
-    "EUR": "EUR",
-    "GBP": "GBP",
-    "HKD": "HKD",
-    "HRK": "HRK",
-    "HUF": "HUF",
-    "IDR": "IDR",
-    "IDR2": "IDR2",
-    "INR": "INR",
-    "JPY": "JPY",
-    "KES": "KES",
-    "KHR": "KHR",
-    "KHR2": "KHR2",
-    "KRW": "KRW",
-    "KRW2": "KRW2",
-    "KSH": "KSH",
-    "LAK": "LAK",
-    "LAK2": "LAK2",
-    "LKR": "LKR",
-    "MAD": "MAD",
-    "MMK": "MMK",
-    "MMK2": "MMK2",
-    "MNT": "MNT",
-    "MXN": "MXN",
-    "MYR": "MYR",
-    "NGN": "NGN",
-    "NOK": "NOK",
-    "NPR": "NPR",
-    "NTD": "NTD",
-    "NZD": "NZD",
-    "PEN": "PEN",
-    "PHP": "PHP",
-    "PKR": "PKR",
-    "PLN": "PLN",
-    "RON": "RON",
-    "RUB": "RUB",
-    "SAR": "SAR",
-    "SEK": "SEK",
-    "SGD": "SGD",
-    "THB": "THB",
-    "TND": "TND",
-    "TRY": "TRY",
-    "TWD": "TWD",
-    "UAH": "UAH",
-    "UGX": "UGX",
-    "USD": "USD",
-    "USDT": "USDT",
-    "VES": "VES",
-    "VND": "VND",
-    "VND2": "VND2",
-    "ZAR": "ZAR",
-    "ZMW": "ZMW"
+  action_type: {
+    deposit: "deposit",
+    withdrawal: "withdrawal",
+    adjusment_deposit: "Manual Deposit",
+    adjusment_withdrawal: "Manual Withdrawal",
+    transfer: "Game Trading",
+    withdrawal_rejected: "Withdrawal Refused"
   },
-  "statistics_label": {
-    "today_betting": "Betting today",
-    "today_winloss": "Win/loss today",
-    "yesterday_betting": "Yesterday's betting",
-    "yesterday_winloss": "Yesterday's win/loss",
-    "today_viewer": "Number of visitors",
-    "today_login": "Number of logged in",
-    "betting_number": "Number of bettors",
-    "deposit": "Deposit",
-    "withdraw": "Withdraw",
-    "winlose": "Net entry and exit"
+  currency: {
+    AED: "AED",
+    AMD: "AMD",
+    ARS: "ARS",
+    AUD: "AUD",
+    AZN: "AZN",
+    BDT: "BDT",
+    BGN: "BGN",
+    BND: "BND",
+    BRL: "BRL",
+    CAD: "CAD",
+    CHF: "CHF",
+    CLP: "CLP",
+    CNY: "CNY",
+    COP: "COP",
+    CZK: "CZK",
+    DKK: "DKK",
+    EGP: "EGP",
+    EUR: "EUR",
+    GBP: "GBP",
+    HKD: "HKD",
+    HRK: "HRK",
+    HUF: "HUF",
+    IDR: "IDR",
+    IDR2: "IDR2",
+    INR: "INR",
+    JPY: "JPY",
+    KES: "KES",
+    KHR: "KHR",
+    KHR2: "KHR2",
+    KRW: "KRW",
+    KRW2: "KRW2",
+    KSH: "KSH",
+    LAK: "LAK",
+    LAK2: "LAK2",
+    LKR: "LKR",
+    MAD: "MAD",
+    MMK: "MMK",
+    MMK2: "MMK2",
+    MNT: "MNT",
+    MXN: "MXN",
+    MYR: "MYR",
+    NGN: "NGN",
+    NOK: "NOK",
+    NPR: "NPR",
+    NTD: "NTD",
+    NZD: "NZD",
+    PEN: "PEN",
+    PHP: "PHP",
+    PKR: "PKR",
+    PLN: "PLN",
+    RON: "RON",
+    RUB: "RUB",
+    SAR: "SAR",
+    SEK: "SEK",
+    SGD: "SGD",
+    THB: "THB",
+    TND: "TND",
+    TRY: "TRY",
+    TWD: "TWD",
+    UAH: "UAH",
+    UGX: "UGX",
+    USD: "USD",
+    USDT: "USDT",
+    VES: "VES",
+    VND: "VND",
+    VND2: "VND2",
+    ZAR: "ZAR",
+    ZMW: "ZMW"
   },
-  "settlement_type": {
-    "un_settlement": "BET",
-    "tip": "TIP",
-    "settled": "SETTLED",
-    "void": "VOID"
+  statistics_label: {
+    today_betting: "Betting today",
+    today_winloss: "Win/loss today",
+    yesterday_betting: "Yesterday's betting",
+    yesterday_winloss: "Yesterday's win/loss",
+    today_viewer: "Number of visitors",
+    today_login: "Number of logged in",
+    betting_number: "Number of bettors",
+    deposit: "Deposit",
+    withdraw: "Withdraw",
+    winlose: "Net entry and exit"
   },
   "error_msg": {
     "date_type_is_required": "Please select at least one time type",
@@ -1266,51 +1271,51 @@ export default {
     "open_lan_must_item": "Open language must select 1 item",
     "default_language_error": "The default language must be an open language with a check mark selected"
   },
-  "page_log_type": {
-    "general_agent_management": "General agent account management",
-    "agent_management": "Agent account management",
-    "cash_report": "cash statement",
-    "member_management": "Member management"
+  page_log_type: {
+    general_agent_management: "General agent account management",
+    agent_management: "Agent account management",
+    cash_report: "cash statement",
+    member_management: "Member management"
   },
-  "permission_level": {
-    "admin": "admin",
-    "custom_service": "customer service",
-    "technical": "Technical Specialist",
-    "custom_service_leader": "Customer service supervisor"
+  permission_level: {
+    admin: "admin",
+    custom_service: "customer service",
+    technical: "Technical Specialist",
+    custom_service_leader: "Customer service supervisor"
   },
-  "announcement_type": {
-    "announcement_target_all_master": "announcement target all master",
-    "announcement_target_all_agent": "announcement target all agent",
-    "announcement_target_specific_agent": "announcement target specific agent",
-    "announcement_target_frontend": "announcement target frontend"
+  announcement_type: {
+    announcement_target_all_master: "announcement target all master",
+    announcement_target_all_agent: "announcement target all agent",
+    announcement_target_specific_agent: "announcement target specific agent",
+    announcement_target_frontend: "announcement target frontend"
   },
-  "event_type": {
-    "deposit_bonus": "Deposit Bonus",
-    "register_bonus": "Register Bonus",
-    "bet_bonus": "Betting Bonus",
-    "customize_bonus": "Customize Bonus",
-    "rescue_bonus": "Rescue Bonus"
+  event_type: {
+    deposit_bonus: "Deposit Bonus",
+    register_bonus: "Register Bonus",
+    bet_bonus: "Betting Bonus",
+    customize_bonus: "Customize Bonus",
+    rescue_bonus: "Rescue Bonus"
   },
-  "category_type": {
-    "new_member": "New Member",
-    "mixed_offers": "Mixed Offers"
+  category_type: {
+    new_member: "New Member",
+    mixed_offers: "Mixed Offers"
   },
-  "distribution_type": {
-    "auto_distribution": "Auto Distribution",
-    "manual_distribution": "Manual Distribution",
-    "distributed": "Distributed",
-    "not_distributed": "Not Distributed",
-    "rejected": "Rejected"
+  distribution_type: {
+    auto_distribution: "Auto Distribution",
+    manual_distribution: "Manual Distribution",
+    distributed: "Distributed",
+    not_distributed: "Not Distributed",
+    rejected: "Rejected"
   },
-  "promo_time": {
-    "promo_time_title": "Promo Times",
-    "every_time": "Every Deposit",
-    "only_once": "Only Once",
-    "only_first_time": "First Deposit Only"
+  promo_time: {
+    promo_time_title: "Promo Times",
+    every_time: "Every Deposit",
+    only_once: "Only Once",
+    only_first_time: "First Deposit Only"
   },
-  "auto_payout_reason": {
-    "same_ip": "Repeated registration with the same IP",
-    "block_label": "Label Blocking"
+  auto_payout_reason: {
+    same_ip: "Repeated registration with the same IP",
+    block_label: "Label Blocking"
   },
   "edit_form": {
     "front_end_type": "Front End Type",
@@ -1400,57 +1405,57 @@ export default {
     "px": "px",
     "gift_money": "gift money"
   },
-  "block_dispatch_tag": {
-    "deposit_prohibited": "Deposit Prohibited",
-    "deposit_prohibited_apay": "A+ PAY Deposit Prohibited",
-    "deposit_prohibited_gcash": "GCASH Deposit Prohibited",
-    "deposit_prohibited_help2": "Help2Pay Deposit Prohibited",
-    "withdrawal_prohibited": "Withdrawal Prohibited",
-    "withdrawals_prohibited_bank_card": "Bank Card Withdrawals Are Prohibited",
-    "withdrawals_prohibited_gcash": "Disable GCASH Withdrawals",
-    "withdrawals_prohibited_help2": "Disable Help2Pay Withdrawals",
-    "distribution_prohibited_rebate": "Distribution Of Rebate Commissions Is Prohibited",
-    "distribution_prohibited_referral": "Distribution Of Referral Commissions Is Prohibited",
-    "distribution_prohibited_promotions": "Deposit Promotions Are Prohibited",
-    "distribution_prohibited_vip_upgrade": "Distribution Of VIP Promotion Discounts Is Prohibited",
-    "distribution_prohibited_relief_funds": "Distribution Of Relief Funds Prohibited",
-    "tag_a": "Tag A"
+  block_dispatch_tag: {
+    deposit_prohibited: "Deposit Prohibited",
+    deposit_prohibited_apay: "A+ PAY Deposit Prohibited",
+    deposit_prohibited_gcash: "GCASH Deposit Prohibited",
+    deposit_prohibited_help2: "Help2Pay Deposit Prohibited",
+    withdrawal_prohibited: "Withdrawal Prohibited",
+    withdrawals_prohibited_bank_card: "Bank Card Withdrawals Are Prohibited",
+    withdrawals_prohibited_gcash: "Disable GCASH Withdrawals",
+    withdrawals_prohibited_help2: "Disable Help2Pay Withdrawals",
+    distribution_prohibited_rebate: "Distribution Of Rebate Commissions Is Prohibited",
+    distribution_prohibited_referral: "Distribution Of Referral Commissions Is Prohibited",
+    distribution_prohibited_promotions: "Deposit Promotions Are Prohibited",
+    distribution_prohibited_vip_upgrade: "Distribution Of VIP Promotion Discounts Is Prohibited",
+    distribution_prohibited_relief_funds: "Distribution Of Relief Funds Prohibited",
+    tag_a: "Tag A"
   },
-  "membership_level": {
-    "initial_member": "Initial Level",
-    "black_list": "Block",
-    "general_member": "General Member",
-    "bronze_vip": "Bronze VIP",
-    "silver_vip": "Silver VIP",
-    "gold_vip": "Gold VIP",
-    "platinum_vip": "Platinum VIP",
-    "diamond_vip": "Diamond VIP",
-    "pick_all": "Pick all"
+  membership_level: {
+    initial_member: "Initial Level",
+    black_list: "Block",
+    general_member: "General Member",
+    bronze_vip: "Bronze VIP",
+    silver_vip: "Silver VIP",
+    gold_vip: "Gold VIP",
+    platinum_vip: "Platinum VIP",
+    diamond_vip: "Diamond VIP",
+    pick_all: "Pick all"
   },
-  "bank_card": {
-    "farmers": "Farmers Bank of China",
-    "hsbc": "HSBC",
-    "mega": "Mega Bank",
-    "tcb": "TCB Bank",
-    "rakuten": "Rakuten Bank",
-    "international": "International Bank"
+  bank_card: {
+    farmers: "Farmers Bank of China",
+    hsbc: "HSBC",
+    mega: "Mega Bank",
+    tcb: "TCB Bank",
+    rakuten: "Rakuten Bank",
+    international: "International Bank"
   },
-  "announcement_tag": {
-    "home": "Home",
-    "member_centre": "Member Centre",
-    "slots_game": "Slots Game Hall",
-    "live_game": "Live Game Hall",
-    "sport_game": "Sport Game Hall",
-    "card_game": "Card Game Hall"
+  announcement_tag: {
+    home: "Home",
+    member_centre: "Member Centre",
+    slots_game: "Slots Game Hall",
+    live_game: "Live Game Hall",
+    sport_game: "Sport Game Hall",
+    card_game: "Card Game Hall"
   },
-  "electronic_wallet": {
-    "gc": "GC wallet",
-    "btc": "BTC wallet",
-    "go": "GO wallet",
-    "alipay": "Alipay wallet",
-    "line": "LINE wallet",
-    "tg": "TG wallet",
-    "ul": "UL wallet"
+  electronic_wallet: {
+    gc: "GC wallet",
+    btc: "BTC wallet",
+    go: "GO wallet",
+    alipay: "Alipay wallet",
+    line: "LINE wallet",
+    tg: "TG wallet",
+    ul: "UL wallet"
   },
   "website_settings": {
     "open_lobby_mode": "How to open the game lobby",
@@ -1476,34 +1481,30 @@ export default {
     "in_operation": "In Operation",
     "close": "Close"
   },
-  "settlement_cycle": {
-    "daily": "Daily settlement",
-    "weekly": "Weekly settlement",
-    "monthly": "Monthly settlement",
-    "sessionly": "Quarterly settlement",
-    "half_year": "Half-year settlement"
+  site_operation_type: {
+    in_operation: "In Operation",
+    close: "Close"
   },
-  "send_type": {
-    "auto": "Automatic",
-    "manual": "Manual"
+  settlement_cycle: {
+    daily: "Daily settlement",
+    weekly: "Weekly settlement",
+    monthly: "Monthly settlement",
+    sessionly: "Quarterly settlement",
+    half_year: "Half-year settlement"
   },
-  "level_up_condition_since": {
-    "from_beginning": "Accumulated from registration date",
-    "from_current": "Accumulated from specified date"
+  send_type: {
+    auto: "Automatic",
+    manual: "Manual"
   },
-  "protect_level": {
-    "infinity": "Unlimited",
-    "month": "A month",
-    "week": "A week",
-    "day": "One day"
+  level_up_condition_since: {
+    from_beginning: "Accumulated from registration date",
+    from_current: "Accumulated from specified date"
   },
-  "block_tag": {
-    "deposit": "Deposit prohibited",
-    "xxxpay": "XXX Pay deposit prohibited",
-    "tag_a": "Tag A",
-    "tag_b": "Tag B",
-    "tag_c": "Tag C",
-    "tag_d": "Tag D"
+  protect_level: {
+    infinity: "Unlimited",
+    month: "A month",
+    week: "A week",
+    day: "One day"
   },
   "fund_method_type": {
     "money_transfer": "Bank Transfer",
@@ -1513,12 +1514,20 @@ export default {
     "paypal": "Paypal",
     "third_party_payment": "Third Party Payment"
   },
-  "service_type": {
-    "deposit_flow": "Deposit Flow",
-    "withdrawal_flow": "Withdrawal Flow",
-    "deposit_and_withdrawal_flow": "Deposit And Withdrawal Flow"
+  fund_method_type: {
+    money_transfer: "Bank Transfer",
+    electronic_wallet: "Electronic Wallet",
+    crypto_wallet: "Crypto Wallet",
+    apple_pay: "Apple Pay",
+    paypal: "Paypal",
+    third_party_payment: "Third Party Payment"
   },
-  "display_object_type": {
+  service_type: {
+    deposit_flow: "Deposit Flow",
+    withdrawal_flow: "Withdrawal Flow",
+    deposit_and_withdrawal_flow: "Deposit And Withdrawal Flow"
+  },
+  display_object_type: {
     "announcement type general": "announcement type general",
     "announcement_type_game": "announcement type game",
     "announcement_type_function": "announcement type function",
@@ -1527,101 +1536,101 @@ export default {
     "feature_update": "Feature updates",
     "website_announce": "Website announcement"
   },
-  "save_status_type": {
-    "success": "Success",
-    "under_review": "Under Review",
-    "fail": "Fail",
-    "failed_tag_blocking": "Failed  Tag Blocking"
+  save_status_type: {
+    success: "Success",
+    under_review: "Under Review",
+    fail: "Fail",
+    failed_tag_blocking: "Failed  Tag Blocking"
   },
-  "first_deposit_type": {
-    "yes": "Y",
-    "no": "N"
+  first_deposit_type: {
+    yes: "Y",
+    no: "N"
   },
-  "tier_when_depositing": {
-    "bronze_vip": "Bronze VIP",
-    "silver_vip": "Silver VIP",
-    "gold_vip": "Gold VIP",
-    "platinum_vip": "Platinum VIP",
-    "diamond_vip": "Diamond VIP"
+  tier_when_depositing: {
+    bronze_vip: "Bronze VIP",
+    silver_vip: "Silver VIP",
+    gold_vip: "Gold VIP",
+    platinum_vip: "Platinum VIP",
+    diamond_vip: "Diamond VIP"
   },
-  "payer_list": {
-    "bigpayz_internet_banking": "Bigpayz Internet Banking",
-    "a_plus_pay": "A+pay",
-    "help_two_pay": "Help2Pay",
-    "gspay": "GSPAY",
-    "gspay_thb": "GSPAY THB",
-    "tongspay_usdt": "Tongspay USDT"
+  payer_list: {
+    bigpayz_internet_banking: "Bigpayz Internet Banking",
+    a_plus_pay: "A+pay",
+    help_two_pay: "Help2Pay",
+    gspay: "GSPAY",
+    gspay_thb: "GSPAY THB",
+    tongspay_usdt: "Tongspay USDT"
   },
-  "operator_list": {
-    "admin": "admin",
-    "jack": "Jack001",
-    "andy": "Andy777",
-    "jones": "Jones555",
-    "kevin": "Kevin666"
+  operator_list: {
+    admin: "admin",
+    jack: "Jack001",
+    andy: "Andy777",
+    jones: "Jones555",
+    kevin: "Kevin666"
   },
-  "gift_type": {
-    "level_up": "Promotion bonus",
-    "birthday": "Birthday bonus"
+  gift_type: {
+    level_up: "Promotion bonus",
+    birthday: "Birthday bonus"
   },
-  "week_abridge": {
-    "monday": "Mon",
-    "tuesday": "Tue",
-    "wednesday": "Wed",
-    "thursday": "Thu",
-    "friday": "Fri",
-    "saturday": "Sat",
-    "sunday": "Sun"
+  week_abridge: {
+    monday: "Mon",
+    tuesday: "Tue",
+    wednesday: "Wed",
+    thursday: "Thu",
+    friday: "Fri",
+    saturday: "Sat",
+    sunday: "Sun"
   },
-  "week_full": {
-    "monday": "Monday",
-    "tuesday": "Tuesday",
-    "wednesday": "Wednesday",
-    "thursday": "Thursday",
-    "friday": "Friday",
-    "saturday": "Saturday",
-    "sunday": "Sunday"
+  week_full: {
+    monday: "Monday",
+    tuesday: "Tuesday",
+    wednesday: "Wednesday",
+    thursday: "Thursday",
+    friday: "Friday",
+    saturday: "Saturday",
+    sunday: "Sunday"
   },
-  "site_message_type": {
-    "discount_notification": "Discount Notification",
-    "winning_notification": "Winning Notification"
+  site_message_type: {
+    discount_notification: "Discount Notification",
+    winning_notification: "Winning Notification"
   },
-  "announcement_object": {
-    "designated_agent": "Designated Agent",
-    "full_agent": "Full Agent"
+  announcement_object: {
+    designated_agent: "Designated Agent",
+    full_agent: "Full Agent"
   },
-  "account_management": {
-    "account_management": "Account Management",
-    "master_agent_management": "Backoffice Account",
-    "permission_management": "Permission Setting",
-    "action_log": "User Action Log",
-    "agent_management": "Agency Management",
-    "agent_account_management": "Agent Account",
-    "annoucement_management": "Announcement Management",
-    "latest_annoucement": "Newest Announcement",
-    "member_management": "Member management",
-    "member_list": "Member list",
-    "member_level": "Member level",
-    "member_quota": "Member quota",
-    "member_tag_management": "Member tags",
-    "member_credit_limit_tiers": "Member credit limit tiers",
-    "member_level_settings": "Level settings",
-    "member_level_modify": "Level modify",
-    "member_level_history": "Modify history",
-    "send_rewards_list": "Rewards list",
-    "statistic_report": "Report",
-    "cash_report": "Cash Report",
-    "deposit_record_inquiry": "Deposit Record Inquiry",
-    "withdrawal_record_inquiry": "WIthdrawal Record Inquiry",
-    "product_bet_report": "Product Bet Report",
-    "account_flow_report": "Account Flow Report",
-    "master_agent_bet_report": "Master Agent Bet Report",
-    "agent_bet_report": "Agent Bet Report",
-    "bet_report": "Bet Report",
-    "bet_record_inquiry": "Bet Record Inquiry",
-    "user_report": "User Report",
-    "day_report": "Day Report",
-    "file_management": "File Management",
-    "file_download": "Document Download"
+  account_management: {
+    account_management: "Account Management",
+    master_agent_management: "Backoffice Account",
+    permission_management: "Permission Setting",
+    action_log: "User Action Log",
+    agent_management: "Agency Management",
+    agent_account_management: "Agent Account",
+    annoucement_management: "Announcement Management",
+    latest_annoucement: "Newest Announcement",
+    member_management: "Member management",
+    member_list: "Member list",
+    member_level: "Member level",
+    member_quota: "Member quota",
+    member_tag_management: "Member tags",
+    member_credit_limit_tiers: "Member credit limit tiers",
+    member_level_settings: "Level settings",
+    member_level_modify: "Level modify",
+    member_level_history: "Modify history",
+    send_rewards_list: "Rewards list",
+    statistic_report: "Report",
+    cash_report: "Cash Report",
+    deposit_record_inquiry: "Deposit Record Inquiry",
+    withdrawal_record_inquiry: "WIthdrawal Record Inquiry",
+    product_bet_report: "Product Bet Report",
+    account_flow_report: "Account Flow Report",
+    master_agent_bet_report: "Master Agent Bet Report",
+    agent_bet_report: "Agent Bet Report",
+    bet_report: "Bet Report",
+    bet_record_inquiry: "Bet Record Inquiry",
+    user_report: "User Report",
+    day_report: "Day Report",
+    file_management: "File Management",
+    file_download: "Document Download"
   },
   "permission_menu": {
     "account_management": "Account Management",
@@ -1656,23 +1665,23 @@ export default {
     "website_management": "Website Settings",
     "cms": "CMS Settings"
   },
-  "chart_header": {
-    "total_betting": "Total Bet",
-    "total_winloss": "Win/Lose amount",
-    "total_trend": "Trend"
+  chart_header: {
+    total_betting: "Total Bet",
+    total_winloss: "Win/Lose amount",
+    total_trend: "Trend"
   },
-  "repeat_distribution_type": {
-    "repeat": "repeat",
-    "not_repeating": "Not repeating"
+  repeat_distribution_type: {
+    repeat: "repeat",
+    not_repeating: "Not repeating"
   },
-  "level_up_type": {
-    "achieved_in_all_currencies": "Achieved in all currencies",
-    "single_currency_achieved": "Single currency achieved"
+  level_up_type: {
+    achieved_in_all_currencies: "Achieved in all currencies",
+    single_currency_achieved: "Single currency achieved"
   },
-  "receive_status": {
-    "received": "Received",
-    "unaccalimed": "Unaccalimed",
-    "cancel": "Cancel"
+  receive_status: {
+    received: "Received",
+    unaccalimed: "Unaccalimed",
+    cancel: "Cancel"
   },
   "account_flow_type": {
     "deposit": "Deposit",

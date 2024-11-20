@@ -26,10 +26,26 @@
 
   function checkInfoValidity(info: Request.PromotionInfo[]): boolean {
     for (let obj of info) {
-      if (obj.title === "" || obj.content === "" || obj.image === "") {
+      if (obj.title === "") {
         $q.notify({
           type: "negative",
-          message: `${t("error_msg.form_validate_error_tip")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          message: `${t("error_msg.please_enter_event_name")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      } else if (obj.content === "") {
+        $q.notify({
+          type: "negative",
+          message: `${t("error_msg.please_enter_content")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      } else if (obj.image === "") {
+        $q.notify({
+          type: "negative",
+          message: `${t("error_msg.pictures_not_uploaded")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
           position: "top",
           timeout: 1000
         })
@@ -39,6 +55,9 @@
     return true
   }
   function canSendApi(): boolean {
+    if (!checkInfoValidity(form.value.info)) {
+      return false
+    }
     if (!form.value.start_date || !form.value.end_date) {
       $q.notify({
         type: "negative",
@@ -48,7 +67,13 @@
       })
       return false
     }
-    if (!checkInfoValidity(form.value.info)) {
+    if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && form.value.reward.length <= 0) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.please_select_distribution_amount"),
+        position: "top",
+        timeout: 1000
+      })
       return false
     }
     return true
@@ -58,6 +83,7 @@
     if (!canSendApi()) {
       return
     }
+
     if (form.value.type === EVENT_TYPE.Enums.RegisterBonus || form.value.type === EVENT_TYPE.Enums.CustomizeBonus) {
       const { code, msg } = await AddPromotionItem(form.value)
       if (code !== 0) {

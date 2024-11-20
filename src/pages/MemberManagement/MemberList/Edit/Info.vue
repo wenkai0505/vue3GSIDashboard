@@ -1,5 +1,5 @@
 <template>
-  <q-card class="q-py-md no-shadow editWrapper">
+  <q-card ref="observedElement" class="q-py-xl no-shadow editWrapper">
     <q-form>
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
@@ -100,6 +100,59 @@
                   map-options
                   :loading="spinShow"
                   :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
+                />
+              </div>
+            </q-card-actions>
+          </q-card>
+
+          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("query_params.account_status") }}</div>
+            </q-card-section>
+
+            <q-card-actions align="left">
+              <q-btn-toggle
+                v-model="formData.is_ban"
+                toggle-color="main-color"
+                map-options
+                :options="[
+                  { label: t('common.un_frozen'), value: false },
+                  { label: t('common.frozen'), value: true }
+                ]"
+              />
+            </q-card-actions>
+          </q-card>
+
+          <q-card class="my-card q-mr-xl q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("query_params.self_exclusion_status") }}</div>
+            </q-card-section>
+
+            <q-card-actions align="left">
+              <div class="flex items-center no-wrap">
+                <q-input class="q-mr-sm" dense filled :model-value="formattedDate">
+                  <template v-slot:append>
+                    <q-icon name="event" class="cursor-pointer">
+                      <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                        <q-date v-model="formattedDate" @update:model-value="updateSelfExclusionAtToUnix">
+                          <div class="row items-center justify-end">
+                            <q-btn v-close-popup :label="$t('btn.check')" color="primary" flat />
+                          </div>
+                        </q-date>
+                      </q-popup-proxy>
+                    </q-icon>
+                  </template>
+                </q-input>
+
+                <q-btn-toggle
+                  readonly
+                  :model-value="isSelfExcluded()"
+                  toggle-color="main-color"
+                  map-options
+                  :options="[
+                    { label: $t('common.self_active'), value: false },
+                    { label: $t('common.self_excluded'), value: true }
+                  ]"
                 />
               </div>
             </q-card-actions>
@@ -257,7 +310,7 @@
           <div class="text-h5 text-bold q-mr-md">KYC</div>
         </div>
         <div class="row items-center q-mt-md">
-          <div class="text-subtitle1 text-bold q-mr-md">{{ $t('kyc_common.approve_status') }}</div>
+          <div class="text-subtitle1 text-bold q-mr-md">{{ $t("kyc_common.approve_status") }}</div>
           <div class="col-grow">
             <q-btn-toggle
               v-model="formData.approval_status"
@@ -384,7 +437,7 @@
         :rows-per-page-options="[0]"
         :rows="currency"
         :columns="balanceTableColumn"
-        row-key="id"
+        row-key="currency"
         table-header-class="bg-success"
       >
         <template #body="props">
@@ -405,7 +458,7 @@
         :rows-per-page-options="[0]"
         :rows="currentAuditcurrency"
         :columns="balanceTableColumn"
-        row-key="id"
+        row-key="currency"
         table-header-class="bg-success"
         v-if="!siteStore.isCredit"
       >
@@ -417,8 +470,8 @@
           </q-tr>
         </template>
       </q-table>
-
-      <q-card-actions class="q-py-md" align="center">
+      <!-- :style="width: elementWidth+'px'" -->
+      <q-card-actions class="action-btns" :style="{ width: elementWidth + 'px' }" align="center">
         <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
           {{ $t("btn.cancel") }}
         </q-btn>
@@ -469,9 +522,9 @@
 </template>
 
 <script lang="ts" setup>
-  import { Ref, ref, reactive, onMounted, computed } from "vue"
+  import { Ref, ref, reactive, onMounted, onBeforeUnmount, computed, nextTick } from "vue"
   import { useRoute, useRouter } from "vue-router"
-  import { useQuasar } from "quasar"
+  import { useQuasar, date } from "quasar"
   import { useI18n } from "vue-i18n"
 
   import { useSearch } from "@/hook/useSearch"
@@ -481,7 +534,7 @@
     getMemberQuotaMemberSearch,
     updateMemberRestWithdrawalPw
   } from "@/api/member"
-  import { GENDER, COUNTRY_PHONE_CODE, KYC_TYPE, KYC_STATUS_CODE } from "@/utils/constants"
+  import { GENDER, COUNTRY_PHONE_CODE, KYC_TYPE, KYC_STATUS_CODE, BONUS_WALLET_TYPE } from "@/utils/constants"
   import { QTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
 
@@ -535,6 +588,11 @@
     created_at: string
     created_by: number
   }
+
+  const elementWidth = ref<number>(0)
+  const observedElement = ref<any>(null)
+  let resizeObserver: ResizeObserver | null = null
+
   const form = reactive<GetMemberInformation>([
     {
       id: 0,
@@ -566,6 +624,7 @@
       blockPromotionTags: [],
       agent_id: 0,
       img: [],
+      self_exclusion_at: 0,
       has_withdrawal_pass: false,
       kycs: [],
       approval_status: 0
@@ -613,8 +672,8 @@
   }
   const onHide = () => (showFullscreenImage.value = false)
 
-  const currency: Ref<CurrencyBalances[]> = ref([{}])
-  const currentAuditcurrency: Ref<CurrencyBalances[]> = ref([{}])
+  const currency: Ref<CurrencyBalances[]> = ref([])
+  const currentAuditcurrency: Ref<CurrencyBalances[]> = ref([])
 
   function goBack() {
     router.back()
@@ -675,29 +734,47 @@
           ? format(new Date(data.last_withdrawal_at), "yyyy-MM-dd HH:mm:ss")
           : ""
 
+        formData.self_exclusion_at = data.self_exclusion_at
+
         //formData.referral_code = window.location.hostname + "#/Register?Referral=" + data.account
 
         formData.label = data.labels ? data.labels : []
-        data.wallets.forEach((wallet: { currency: string; balance: number; audit_turnover: number }) => {
-          //if (wallet.balance > 0) {
-          balanceTableColumn.value?.push({
-            name: wallet.currency,
-            label: wallet.currency,
-            field: wallet.currency,
-            sortable: false,
-            align: "center"
-          })
-          currency.value[0] = {
-            ...currency.value[0],
-            [wallet.currency]: wallet.balance
-          }
-          currentAuditcurrency.value[0] = {
-            ...currentAuditcurrency.value[0],
-            [wallet.currency]: wallet.remaining_turnover
-          }
 
-          //}
-        })
+        const addedCurrencies = new Set<string>()
+        data.wallets.forEach(
+          (wallet: { wallet_type: number; currency: string; balance: string; remaining_turnover: string }) => {
+            if (!addedCurrencies.has(wallet.currency)) {
+              // 如果沒有，則添加到 balanceTableColumn
+              balanceTableColumn.value?.push({
+                name: wallet.currency,
+                label: wallet.currency,
+                field: wallet.currency,
+                sortable: false,
+                align: "center"
+              })
+
+              // 將該幣別標記為已添加
+              addedCurrencies.add(wallet.currency)
+            }
+            if (!currency.value[wallet.wallet_type]) {
+              currency.value[wallet.wallet_type] = {
+                wallet_type:
+                  t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
+                  "common.unknow"
+              }
+            }
+            if (!currentAuditcurrency.value[wallet.wallet_type]) {
+              currentAuditcurrency.value[wallet.wallet_type] = {
+                wallet_type:
+                  t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
+                  "common.unknow"
+              }
+            }
+            // 將當前錢包的 balance 值寫入對應的貨幣
+            currency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
+            currentAuditcurrency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_turnover)
+          }
+        )
 
         // kyc 相關
         formData.kycs = data.kycs
@@ -725,6 +802,32 @@
       })
   })
 
+  onMounted(() => {
+    nextTick(() => {
+      if (observedElement.value?.$el) {
+        const element = observedElement.value.$el as HTMLElement
+
+        resizeObserver = new ResizeObserver((entries) => {
+          for (let entry of entries) {
+            elementWidth.value = entry.contentRect.width
+          }
+        })
+
+        resizeObserver.observe(element)
+      } else {
+        console.error("observedElement or $el is null")
+      }
+    })
+  })
+
+  onBeforeUnmount(() => {
+    if (resizeObserver && observedElement.value?.$el) {
+      const element = observedElement.value.$el as HTMLElement
+      resizeObserver.unobserve(element)
+      resizeObserver.disconnect()
+    }
+  })
+
   const handelBlockTags = (value: []) => {
     formData.label = value
     console.log(formData.label)
@@ -746,7 +849,15 @@
   ])
   const countryCode = ref(COUNTRY_PHONE_CODE.countryPhoneCodes)
 
-  const balanceTableColumn = ref<QTableProps["columns"]>([])
+  const balanceTableColumn = ref<QTableProps["columns"]>([
+    {
+      name: "wallet_type",
+      label: t("table_header.wallet_type"),
+      field: "wallet_type",
+      sortable: false,
+      align: "center"
+    }
+  ])
 
   const tableColumn = computed<QTableProps["columns"]>(() => [
     {
@@ -874,7 +985,8 @@
       imgs: base64Imgs,
       del_img_ids: filteredDelArr,
       kycs: formData.kycs,
-      approval_status: formData.approval_status
+      approval_status: formData.approval_status,
+      self_exclusion_at: formData.self_exclusion_at
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {
@@ -1038,6 +1150,25 @@
       return status ? isVerified : !isVerified
     }).length
   }
+
+  // 自主停用狀態時間
+  const formattedDate = computed<string>(() => {
+    return formData.self_exclusion_at ? date.formatDate(formData.self_exclusion_at * 1000, "YYYY/MM/DD") : ""
+  })
+
+  const updateSelfExclusionAtToUnix = (newDate: string) => {
+    const d = new Date(newDate)
+    d.setHours(23, 59, 59, 0)
+
+    formData.self_exclusion_at = Math.floor(new Date(d).getTime() / 1000)
+  }
+
+  const isSelfExcluded = () => {
+    let maxDate = date.addToDate(Date.now(), { days: 0 })
+    maxDate.setHours(23, 59, 59, 0)
+
+    return formData.self_exclusion_at ? formData.self_exclusion_at >= Math.floor(maxDate.getTime() / 1000) : false
+  }
 </script>
 
 <style lang="scss" scoped>
@@ -1125,5 +1256,11 @@
         height: 18px;
       }
     }
+  }
+  .action-btns {
+    background: #fff;
+    position: fixed;
+    bottom: 1.875rem;
+    z-index: 1;
   }
 </style>

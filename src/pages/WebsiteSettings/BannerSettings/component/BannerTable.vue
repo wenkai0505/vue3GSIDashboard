@@ -148,9 +148,9 @@
 
             <td key="image_preview" class="image-preview_expanded_row">
               <div class="row no-wrap" @click="showEdit(item.id)">
-                <span class="uploader-language-code">en</span>
+                <span class="uploader-language-code">{{ Object.keys(item.imgPath)[0] }}</span>
                 <PreviewImage
-                  :parent-image="item.imgPath.en"
+                  :parent-image="item.imgPath[Object.keys(item.imgPath)[0]]"
                   :default-image="websiteHomeBannerDefault()"
                   :aspect-ratio="'270/70'"
                   disabled
@@ -696,7 +696,6 @@
             acc[key] = `${VITE_APP_BASE_API}/${relativePath}?updateTime=${item.updated_time}`
             return acc
           }, {})
-
           // 返回更新后的对象，包括独立的 imgPath
           return {
             ...item,

@@ -32,7 +32,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive } from "vue"
+  import { ref, reactive, computed } from "vue"
   import { useRoute } from "vue-router"
 
   const splitterModel = ref(100)

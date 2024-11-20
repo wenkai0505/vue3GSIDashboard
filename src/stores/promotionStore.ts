@@ -4,7 +4,8 @@ import {
   PROMO_TIME,
   LANGUAGE_TYPE,
   PROMOTION_REWARD_TYPE,
-  SETTLEMENT_CYCLE
+  SETTLEMENT_CYCLE,
+  BONUS_WALLET_TYPE
 } from "@/utils/constants"
 import { defineStore } from "pinia"
 import type * as Request from "@/api/request.type"
@@ -44,7 +45,8 @@ export const usePromotionStore = defineStore("promotionStore", {
         electronicWallet: [],
         thirdPayment: [],
         filteredGatewayList: [],
-        payment_gateway: []
+        payment_gateway: [],
+        wallet_type: BONUS_WALLET_TYPE.Enums.GENERALLY
       }
     }
   },

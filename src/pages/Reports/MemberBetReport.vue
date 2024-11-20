@@ -19,6 +19,9 @@
               <q-td key="currency" :props="props">
                 {{ props.row.currency || $t("common.unknow") }}
               </q-td>
+              <q-td key="wallet_type" :props="props">
+                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+              </q-td>
               <q-td key="bet_count" :props="props">
                 {{ moneyFormat(props.row.bet_count, 2) }}
               </q-td>
@@ -74,6 +77,9 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { usePermission } from "@/hook/usePermission"
+  import { BONUS_WALLET_TYPE } from "@/utils/constants"
+  import { useExport } from "@/hook/useExport"
+
   const { permission } = usePermission()
 
   const { t } = useI18n()
@@ -88,7 +94,10 @@
     useCurrency: true,
     useDatePicker: true,
     useTimePicker: true,
-    useExport: permission.value.export
+    useMemberTag: true,
+    useExcludeMemberTag: true,
+    useExport: permission.value.export,
+    useWalletType: true
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMemberBetReportList)
@@ -118,6 +127,13 @@
         sortable: false,
         align: "center",
         useSubTotalColumn: false
+      },
+      {
+        name: "wallet_type",
+        label: t("table_header.wallet_type"),
+        field: "wallet_type",
+        sortable: false,
+        align: "center"
       },
       {
         name: "bet_count",
@@ -209,10 +225,13 @@
       }
     })
   }
-  // 匯出
+
+  const { getExportPath } = useExport()
   const onExport = async (params: Resquest.GetMemberBetReportList) => {
     const response: any = await getMemberBetReportExport(params)
-    if (!response?.status) {
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
       Notify.create({
         type: "negative",
         position: "top",

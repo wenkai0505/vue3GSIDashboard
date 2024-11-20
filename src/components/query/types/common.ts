@@ -261,6 +261,12 @@ export type IQueryConfig = {
   /*啟用異動後層級*/
   useMemberLevelAfterChange?: boolean
 
+  /*錢包類型*/
+  useWalletType?: boolean
+
+  /*啟用帳號停用 SelfExclude */
+  useSelfExclusionStatus?: boolean
+
   [key: string]: boolean | string | undefined // 添加索引签名
 }
 
@@ -341,6 +347,9 @@ export type IQueryParams = {
   giftType?: CONSTANTS.GIFT_TYPE.Enums
   receiveStatus?: CONSTANTS.RECEIVE_STATUS.Enums
   account?: string
+  walletType?: number
+  selfExclusionStatus?: CONSTANTS.SELF_EXCLUSION_STATUS.Enums
+
   [key: string]:
     | string
     | number
@@ -363,5 +372,6 @@ export type IQueryParams = {
     | CONSTANTS.TRADING_ACTION_TYPE.Enums
     | CONSTANTS.GIFT_TYPE.Enums
     | CONSTANTS.RECEIVE_STATUS.Enums
+    | CONSTANTS.SELF_EXCLUSION_STATUS.Enums
     | undefined
 }

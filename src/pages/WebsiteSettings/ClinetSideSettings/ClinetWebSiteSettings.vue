@@ -4,7 +4,11 @@
       <div class="msk" v-if="!permission.edit"></div>
       <q-form class="form-container" @submit="setSettings">
         <q-card class="q-pa-md bg-transparent" flat>
+<<<<<<< HEAD
           <q-card-section class="row q-gutter-xl q-pa-none">
+=======
+          <!-- <q-card-section class="row q-gutter-xl q-pa-none">
+>>>>>>> main
             <div>
               <div>{{ $t("website_settings.open_lobby_mode") }}</div>
               <q-select
@@ -18,7 +22,11 @@
                 map-options
               />
             </div>
+<<<<<<< HEAD
             <!-- <div class="q-pl-xl">
+=======
+            <div class="q-pl-xl">
+>>>>>>> main
               <div>{{ $t("website_settings.require_withdrawal_password") }}</div>
               <div class="enable q-mt-xs">
                 <q-toggle
@@ -31,14 +39,22 @@
                   :label="form.require_withdrawal_password ? $t('common.enable') : $t('common.disable')"
                 />
               </div>
+<<<<<<< HEAD
             </div> -->
+=======
+            </div>
+>>>>>>> main
           </q-card-section>
           <q-card-section class="q-pa-none q-mt-lg">
             <div>{{ $t("website_settings.customer_support_links") }}</div>
             <div class="q-mt-xs link-container">
               <div v-for="service in Object.keys(form.customer_services)" :key="service" class="link-row">
                 <div class="title">{{ service }}</div>
+<<<<<<< HEAD
                 <!-- 不同的客服連結，欄位不同 -->
+=======
+
+>>>>>>> main
                 <template v-if="service === CUSTOMER_SERVICES.StringKeys[CUSTOMER_SERVICES.Enums.Unus]">
                   <div class="column q-gutter-md no-wrap q-pt-xs">
                     <div class="enable">
@@ -76,6 +92,7 @@
                 </template>
               </div>
             </div>
+<<<<<<< HEAD
           </q-card-section>
           <!-- KYC -->
           <q-card-section class="q-pa-none q-mt-lg">
@@ -124,6 +141,41 @@
               </div>
             </div>
           </q-card-section>
+=======
+          </q-card-section> -->
+
+          <q-card-section class="q-pa-none q-mt-lg">
+            <div>{{ $t("website_settings.gift_wallet_settings") }}</div>
+            <div class="q-mt-xs link-container">
+              <div class="row items-center q-gutter-md">
+                <div>{{ $t("website_settings.enable_gift_wallet") }}：</div>
+                <div class="enable">
+                  <q-toggle
+                    v-model="form.wallet_type_bonus_flag"
+                    :color="form.wallet_type_bonus_flag ? 'positive' : 'negative'"
+                    stack-label
+                    size="lg"
+                    :label="form.wallet_type_bonus_flag ? $t('common.enable') : $t('common.disable')"
+                  />
+                </div>
+              </div>
+              <div class="row items-center q-gutter-md">
+                <div>{{ $t("website_settings.deduct_from_bets_first") }}：</div>
+                <q-select
+                  v-model="form.wallet_type_order"
+                  :options="walletTypeOrderDropdownList"
+                  class="select-open-lobby q-mt-xs"
+                  dense
+                  options-dense
+                  outlined
+                  emit-value
+                  map-options
+                />
+              </div>
+            </div>
+          </q-card-section>
+
+>>>>>>> main
           <q-card-section class="q-pa-none q-mt-xl row justify-end">
             <q-btn color="primary" class="submit-btn" type="submit" :loading="isLoading">{{ $t("btn.save") }}</q-btn>
           </q-card-section>
@@ -139,6 +191,7 @@
   import { useQuasar } from "quasar"
   import { useCommon } from "src/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+<<<<<<< HEAD
   import { useSiteStore } from "src/stores/siteStore"
   import { getSettings, putSettings } from "src/api/common"
   import * as Request from "src/api/request.type"
@@ -156,10 +209,38 @@
     stringEnumToArray(OPEN_LOBBY_MODE.Enums).map((e) => {
       return {
         label: t(OPEN_LOBBY_MODE.I18nKeys[e as OPEN_LOBBY_MODE.Enums]),
+=======
+  import { getSettings, putSettings } from "src/api/common"
+  import * as Request from "src/api/request.type"
+  import type * as Response from "src/api/response.type"
+  import { BONUS_WALLET_TYPE } from "src/utils/constants"
+  import { usePermission } from "@/hook/usePermission"
+
+  const $q = useQuasar()
+  const { t } = useI18n()
+  const { numberEnumToArray } = useCommon()
+
+  // 活動類型
+  // const openLobbyModeDropdownList = computed(() =>
+  //   stringEnumToArray(OPEN_LOBBY_MODE.Enums).map((e) => {
+  //     return {
+  //       label: t(OPEN_LOBBY_MODE.I18nKeys[e as OPEN_LOBBY_MODE.Enums]),
+  //       value: e
+  //     }
+  //   })
+  // )
+
+  // 優先使用錢包類型
+  const walletTypeOrderDropdownList = computed(() =>
+    numberEnumToArray(BONUS_WALLET_TYPE.Enums).map((e) => {
+      return {
+        label: t(BONUS_WALLET_TYPE.LongI18nKeys[e as BONUS_WALLET_TYPE.Enums]),
+>>>>>>> main
         value: e
       }
     })
   )
+<<<<<<< HEAD
   // KYC 類型
   const kycTypeList = computed(() => numberEnumToArray(KYC_TYPE.Enums).map((e) => {
     return {
@@ -168,10 +249,13 @@
       }
   }))
 
+=======
+>>>>>>> main
   const { permission } = usePermission()
   const isLoading = ref(false)
   const splitterModel = ref(100)
   const form = reactive<Request.PutSettings>({
+<<<<<<< HEAD
     // require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums.Require,
     open_lobby_mode: OPEN_LOBBY_MODE.Enums.NEW_TAB,
     customer_services: {
@@ -182,6 +266,10 @@
       }
     },
     kyc_setting: []
+=======
+    wallet_type_bonus_flag: false,
+    wallet_type_order: BONUS_WALLET_TYPE.Enums.GENERALLY
+>>>>>>> main
   })
 
   async function setSettings() {
@@ -200,6 +288,7 @@
     }
   }
 
+<<<<<<< HEAD
   function updateKycCard(index?: number) {
     if (index !== undefined) {
       form.kyc_setting.splice(index, 1)
@@ -212,6 +301,8 @@
     }
   }
 
+=======
+>>>>>>> main
   onMounted(async () => {
     const { search, tableData, status } = useSearch(getSettings)
     isLoading.value = true
@@ -225,6 +316,7 @@
       //   form.require_withdrawal_password = result.withdrawal_password
       // }
 
+<<<<<<< HEAD
       if ("open_lobby_mode" in result) {
         form.open_lobby_mode = result.open_lobby_mode
       }
@@ -259,6 +351,27 @@
 
         })
       })
+=======
+      // if ("open_lobby_mode" in result) {
+      //   form.open_lobby_mode = result.open_lobby_mode
+      // }
+
+      // if ("customer_services" in result) {
+      //   const services = JSON.parse(result.customer_services)
+      //   Object.keys(services).forEach((service) => {
+      //     const serviceKey = service as ServiceKey
+      //     form.customer_services[serviceKey] = services[serviceKey]
+      //   })
+      // }
+
+      if ("wallet_type_bonus_flag" in result) {
+        form.wallet_type_bonus_flag = result.wallet_type_bonus_flag
+      }
+
+      if ("wallet_type_order" in result) {
+        form.wallet_type_order = result.wallet_type_order
+      }
+>>>>>>> main
     }
   })
 </script>
@@ -266,7 +379,11 @@
 <style lang="scss" scoped>
   @import "../../../css/_variable.sass";
   .form-container {
+<<<<<<< HEAD
     max-width: 100%;
+=======
+    max-width: 57.5rem;
+>>>>>>> main
     .select-open-lobby {
       width: 14.125rem;
       height: 2.25rem;
@@ -333,6 +450,7 @@
         color: #040207e0;
       }
     }
+<<<<<<< HEAD
     .kyc {
       .kyc-outline {
         width: 32.625rem;
@@ -375,6 +493,8 @@
         }
       }
     }
+=======
+>>>>>>> main
     .submit-btn {
       width: 12rem;
       height: 2.875rem;

@@ -62,6 +62,14 @@
         <div class="col-12 col-sm-8">
           <p>{{ dialogData.view.currency }}</p>
         </div>
+        <div class="col-12 col-sm-4">{{ $t("table_header.wallet_type") }} :</div>
+        <div class="col-12 col-sm-8">
+          <p>
+            {{
+              $t(BONUS_WALLET_TYPE.I18nKeys[dialogData.view.wallet_type as BONUS_WALLET_TYPE.Enums] || "common.unknow")
+            }}
+          </p>
+        </div>
         <div class="col-12 col-sm-4">{{ $t("table_header.amount") }} :</div>
         <div class="col-12 col-sm-8">
           <p>{{ dialogData.view.amount }}</p>
@@ -97,6 +105,7 @@
   import { useQueryStore } from "@/stores/queryStore"
   import { format } from "date-fns"
   import { usePermission } from "@/hook/usePermission"
+  import { BONUS_WALLET_TYPE } from "@/utils/constants"
 
   const { permission } = usePermission()
   const { t } = useI18n()
@@ -189,6 +198,7 @@
       type: number
       amount: number
       currency: string
+      wallet_type: number
     }
     remove: {
       id: number
@@ -199,7 +209,8 @@
       member_account: "",
       type: 0,
       amount: 0,
-      currency: ""
+      currency: "",
+      wallet_type: BONUS_WALLET_TYPE.Enums.GENERALLY
     },
     remove: { id: 0 }
   })
@@ -211,7 +222,7 @@
     dialogData.view.member_account = row.member_account
     dialogData.view.type = row.type
     dialogData.view.amount = row.options.amount[0]
-
+    dialogData.view.wallet_type = row.wallet_type
     const currency_id = row.options.currency
     const currency_labels = store.currencyList
       .filter((item) => currency_id.includes(item.value))

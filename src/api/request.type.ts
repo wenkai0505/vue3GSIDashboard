@@ -23,7 +23,8 @@ import {
   WITHDRAWAL_PASSWORD,
   OPEN_LOBBY_MODE,
   KYC_TYPE,
-  KYC_STATUS_CODE
+  KYC_STATUS_CODE,
+  BONUS_WALLET_TYPE
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -49,6 +50,7 @@ export type GetMemberList = BaseRequest & {
   not_level?: number
   start: number
   end: number
+  selfExclusionStatus: string
 }
 
 export type GetMemberLevelSettings = BaseRequest
@@ -140,6 +142,7 @@ export type GetDepositAndWithdrawalList = BaseRequest & {
   start: number
   end: number
   dateType: number
+  selfExclusionStatus: string
 }
 export type GetDepositAndWithdrawalDetail = {
   id?: number
@@ -193,6 +196,7 @@ export type MemberQuotaList = {
   quotaModifyReason?: number
   currency?: string
   orderNumber?: string
+  wallet_type?: number
   start?: string
   end?: string
   offset: number
@@ -294,6 +298,7 @@ export type GetCashReportList = BaseRequest & {
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetCashReportDetail = BaseRequest & {
@@ -357,6 +362,7 @@ export type GetProductBetReportList = BaseRequest & {
   total_entry_exit: string
   gameProductCode: string
   gameName: string[]
+  wallet_type?: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetProductBetReportDetail = BaseRequest & {
@@ -378,6 +384,7 @@ export type GetBetReportList = BaseRequest & {
   total_withdrawal_amount: string
   total_entry_exit: string
   multiDateType?: number[]
+  wallet_type?: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetMemberBetReportDetail = BaseRequest & {
@@ -397,6 +404,7 @@ export type GetMemberBetReportDetail = BaseRequest & {
   code?: number
   settled_start: string
   settled_end: string
+  wallet_type: number
 }
 
 export type GetBetReportDetail = BaseRequest & {
@@ -444,6 +452,9 @@ export type GetMemberBetReportList = BaseRequest & {
   currency_id: number
   memberAccount?: string
   member_account: string
+  memberTag?: number
+  not_label?: number
+  wallet_type?: BONUS_WALLET_TYPE.Enums
   start?: string
   start_date: string
   end?: string
@@ -694,6 +705,7 @@ export type GetAccountFlowList = BaseRequest & {
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetBetRecordList = BaseRequest & {
@@ -706,6 +718,7 @@ export type GetBetRecordList = BaseRequest & {
   memberAccount?: string
   betNumber?: string
   multiDateType?: number[]
+  wallet_type?: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetUserReportGeneralAgentExport = {
@@ -895,6 +908,7 @@ export type GetPromotionList = BaseRequest & {
   start_date?: string
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
+  wallet_type?: BONUS_WALLET_TYPE.Enums
   start?: number
   end?: number
 }
@@ -952,6 +966,7 @@ export type AddPromotionItem = {
   thirdPayment?: number[]
   filteredGatewayList?: promotionGatewayItem[]
   payment_gateway?: number[]
+  wallet_type?: BONUS_WALLET_TYPE.Enums
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {
@@ -971,6 +986,7 @@ export type GetPromotionReviewList = BaseRequest & {
   start_date?: string
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
+  wallet_type?: BONUS_WALLET_TYPE.Enums
   start?: number
   end?: number
 }
@@ -1036,6 +1052,7 @@ export type GetMemberTransactionReport = BaseRequest & {
   paymentType: number
   tradingActionType: number
   transactionNumber: number
+  wallet_type: number
   start: string
   end: string
   offset: number
@@ -1269,6 +1286,7 @@ export type GetCommissionDetailList = BaseRequest & {
   group_name?: string
   currency?: string
   rewardType?: number
+  wallet_type: BONUS_WALLET_TYPE.Enums
   start: number
   end: number
 }
@@ -1314,6 +1332,7 @@ export type GetCommissionSettingList = BaseRequest & {
   rebate_rate_config: string[]
   start_at?: string
   end_at?: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type TypeNewBannerForm = {
@@ -1354,10 +1373,16 @@ export type AddAgentCommissionItem = {
   settlement_type?: SETTLEMENT_CYCLE.Enums
   settlement_week?: number
   billing_type: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type UpdateAgentCommissionItem = AddAgentCommissionItem & {
   id?: number
+}
+
+export type PutSettings = {
+  wallet_type_bonus_flag: boolean
+  wallet_type_order: BONUS_WALLET_TYPE.Enums
 }
 
 export type agentCommissionInfo = {

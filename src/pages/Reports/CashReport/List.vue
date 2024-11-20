@@ -16,6 +16,9 @@
               <q-td key="date" :props="props" class="text-blue cursor-pointer" @click="goDetail(props.row)">
                 {{ genTimeFormat(props.row.date, "yyyy-MM-dd") }}
               </q-td>
+              <q-td key="wallet_type" :props="props">
+                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+              </q-td>
               <q-td key="currency" :props="props">
                 {{ props.row.currency }}
               </q-td>
@@ -68,6 +71,8 @@
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
   import { usePermission } from "@/hook/usePermission"
+  import { BONUS_WALLET_TYPE } from "@/utils/constants"
+  import { useExport } from "@/hook/useExport"
   const { permission } = usePermission()
 
   const { isAdminMode, isGeneralAgentMode } = useEnv()
@@ -84,6 +89,7 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
+      useWalletType: true,
       useExport: !isAdminMode && permission.value.export ? true : false
     }
     // 區分環境
@@ -94,6 +100,8 @@
       baseConfig.useAdminAgentAccount = true
     }
     baseConfig.useCurrency = true
+    baseConfig.useWalletType = true
+
     baseConfig.useDatePicker = true
     return baseConfig
   })
@@ -110,6 +118,13 @@
       name: "date",
       label: t("table_header.date"),
       field: "date",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "wallet_type",
+      label: t("table_header.wallet_type"),
+      field: "wallet_type",
       sortable: false,
       align: "center"
     },
@@ -170,9 +185,12 @@
     })
   }
   // 匯出
+  const { getExportPath } = useExport()
   const onExport = async (params: GetCashReportList) => {
     const response: any = await getCashReportExport(params)
-    if (!response?.status) {
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
       Notify.create({
         type: "negative",
         position: "top",

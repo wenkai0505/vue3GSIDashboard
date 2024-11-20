@@ -11,14 +11,41 @@
 </template>
 
 <script lang="ts" setup>
+  import { useQuasar } from "quasar"
+  import { storeToRefs } from "pinia"
+  import { useI18n } from "vue-i18n"
+  import { usePromotionStore } from "@/stores/promotionStore"
   import { useStepper } from "@/hook/useStepper"
   import CurrencyTags from "@/pages/Promotion/PromotionSetting/component/CurrencyTags.vue"
   import DepositMethodTags from "@/pages/Promotion/PromotionSetting/component/DepositMethodTags.vue"
-
+  const $q = useQuasar()
+  const { t } = useI18n()
   const { nextPrevStep } = useStepper()
-
+  const promotionStore = usePromotionStore()
+  const { promotionItem: form } = storeToRefs(promotionStore)
   function onSubmit() {
-    // 檢查欄位規則，不符合則return掉
+    if (form.value.reward.length <= 0) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.please_select_currency"),
+        position: "top",
+        timeout: 1000
+      })
+      return false
+    } else if (
+      form.value.reward.length > 0 &&
+      (form.value.payment_gateway?.length ?? 0) < 1 &&
+      form.value.filteredGatewayList.length > 0
+    ) {
+      $q.notify({
+        type: "negative",
+        message: t("error_msg.please_select_payment_method"),
+        position: "top",
+        timeout: 1000
+      })
+      return false
+    }
+
     nextPrevStep(true)
   }
 </script>

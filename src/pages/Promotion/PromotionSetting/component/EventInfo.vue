@@ -144,6 +144,21 @@
             ]"
           />
         </div>
+        <!--錢包類型-->
+        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
+          <div class="q-pb-xs">{{ $t("table_header.wallet_type") }}</div>
+          <q-select
+            v-model="form.wallet_type"
+            :options="bounsDropdownList"
+            class="edit-input"
+            borderless
+            dense
+            emit-value
+            map-options
+            standout="bg-white text-black"
+            rounded
+          />
+        </div>
         <!-- 同IP重複派發 -->
         <div v-if="form.type === EVENT_TYPE.Enums.RegisterBonus" class="col-2">
           <div class="q-pb-xs">{{ $t("edit_form.allow_same_ip") }}</div>
@@ -316,23 +331,26 @@
     LANGUAGE_TYPE,
     CATEGORY_TYPE,
     CURRENCY_TYPE,
-    PROMOTION_REWARD_TYPE
+    PROMOTION_REWARD_TYPE,
+    BONUS_WALLET_TYPE
   } from "@/utils/constants"
   import DateTimePicker from "@/components/query/dateTimePicker.vue"
   import Editor from "@/components/editor/Editor.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
-  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
   import { useSiteStore } from "@/stores/siteStore"
+  import { useEnv } from "src/hook/useEnv"
 
   const slots = useSlots()
   const { t } = useI18n()
   const $q = useQuasar()
   const { preciseAdd, preciseSubtract } = useDecimal()
-  const { genWeeksStartSun } = useCommon()
+  const { genWeeksStartSun, numberEnumToArray } = useCommon()
   const siteStore = useSiteStore()
   const languageStore = useLanguageStore()
   const promotionStore = usePromotionStore()
   const { promotionItem: form } = storeToRefs(promotionStore)
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   // 沿用設定
   const inheritEventId = ref(0)
   const promotionList = ref<Response.GetPromotionList>([])
@@ -380,6 +398,7 @@
       })
       .catch((error) => console.error("发生错误:", error))
   }*/
+
   const copyPromotion = async () => {
     form.value.show_component = false
     const { code, msg, data } = await getPromotionDetail(inheritEventId.value)
@@ -393,22 +412,37 @@
       form.value.allow_same_ip = data.allow_same_ip
       form.value.auto_payout = data.auto_payout
       form.value.audit_rate = parseFloat(data.audit_rate)
-      form.value.info = data.details.map((e) => {
-        delete e.promotions_id
-        return e
-      })
+      form.value.wallet_type = data.wallet_type || BONUS_WALLET_TYPE.Enums.GENERALLY
       /*form.value.info.forEach(async (e) => {
           if (e.image.includes("uploads")) {
             await getInfoImage(e)
           }
         })*/
-      form.value.info = data.details.map((e: Response.PromotionDetail) => {
+      //API來的資料把沒有的語系資料過濾掉
+      const validLangs = siteStore.langList.map((item) => item.label)
+      let filtered = data.details.filter((item: any) => validLangs.includes(item.lang))
+      //如果API來的資料沒有目前設定的語系要加上去
+      const promotionId = data.details[0].promotions_id
+      const newEntries = siteStore.langList
+        .filter((item) => !filtered.some((a: { lang: string }) => a.lang === item.label))
+        .map((lang) => {
+          return {
+            promotion_id: promotionId,
+            lang: lang.label,
+            title: "",
+            content: "",
+            image: ""
+          }
+        })
+      filtered = [...filtered, ...newEntries]
+      form.value.info = filtered.map((e: Response.PromotionDetail) => {
         delete e.promotions_id
         if (e.image.includes("uploads")) {
-          e.image = relativeToAbsoluteResource(e.image).href
+          e.image = `${VITE_APP_BASE_API}/${e.image}`
         }
         return e
       })
+
       form.value.block_label_ids = data.block_lebel.map((e) => e.label_id)
       form.value.member_levels = data.member_level.map((e) => e.level_id)
 
@@ -510,6 +544,10 @@
       reward.currency = data.reward[0].currency
       reward.amount = `${data.reward[0].amount}`
     }
+    //註冊獎金幣別預設
+    /*if (form.value.type === EVENT_TYPE.Enums.RegisterBonus) {
+      reward.currency = currencyDropdown.list[0].value
+    }*/
   }
 
   // 上傳圖片
@@ -560,6 +598,16 @@
       return e
     })
   )
+  //錢包類型
+  const bounsDropdownList = computed(() => {
+    return numberEnumToArray(BONUS_WALLET_TYPE.Enums).map((item) => {
+      const label = t(BONUS_WALLET_TYPE.I18nKeys[item as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) || "common.unknow"
+      return {
+        label,
+        value: item as number
+      }
+    })
+  })
   // 自動派發
   const autoPayoutOptions = computed(() => [
     {
@@ -692,8 +740,8 @@
 
   onMounted(async () => {
     formatDateTimeSelector(form.value)
+    await getCurrencyDropdown()
     formatReward(form.value)
-    getCurrencyDropdown()
   })
 </script>
 

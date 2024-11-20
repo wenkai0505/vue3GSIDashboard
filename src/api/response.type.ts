@@ -33,7 +33,8 @@ import {
   OPEN_LOBBY_MODE,
   WITHDRAWAL_PASSWORD,
   KYC_TYPE,
-  KYC_STATUS_CODE
+  KYC_STATUS_CODE,
+  BONUS_WALLET_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -76,6 +77,8 @@ export type GetSettings = {
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
   withdrawal_password: WITHDRAWAL_PASSWORD.Enums
   kyc_setting: string
+  wallet_type_bonus_flag: boolean
+  wallet_type_order: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetLanSettings = {
@@ -250,6 +253,7 @@ export type MemberInformationItem = {
   has_withdrawal_pass: boolean
   kycs: KycItem[]
   approval_status: number
+  self_exclusion_at: number
 }
 export type GetMemberInformation = MemberInformationItem[]
 
@@ -1453,6 +1457,7 @@ export type GetPromotionDetail = {
   settlement_week: number
   game_type_json: string
   product_code_json: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type PromotionReviewBlockLabel = {
@@ -1575,6 +1580,7 @@ export type EditQuota = {
   account: string
   type: string
   member_account_list: Object[]
+  wallet_type: number
 }
 
 export type memberTransactionReportItem = {
@@ -2046,6 +2052,7 @@ export type giftDetailItem = {
   }
   created_at: string
   received_at: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetGiftDetailList = giftDetailItem[]
@@ -2155,4 +2162,9 @@ export type KycItem = {
   correspondence: number
   created_at: string
   created_by: number
+}
+
+export type exportItem = {
+  export_uuid: string
+  path: string
 }

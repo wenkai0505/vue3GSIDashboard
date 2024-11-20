@@ -92,14 +92,14 @@
                     <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.DepositFlow]) }}</q-item-label>
                   </q-item-section>
                 </q-item>
-                <!--<q-item>
+                <q-item>
                   <q-item-section avatar>
                     <q-checkbox v-model="form.withdraw" color="primary" disable />
                   </q-item-section>
                   <q-item-section class="text-body1 text-wrap">
                     <q-item-label>{{ $t(SERVICE_TYPE.I18nKeys[SERVICE_TYPE.Enums.WithdrawalFlow]) }}</q-item-label>
                   </q-item-section>
-                </q-item>-->
+                </q-item>
               </q-list>
             </div>
           </div>
@@ -176,7 +176,7 @@
               </div>
               <div
                 class="col-6 row q-col-gutter-md items-center"
-                v-if="form.type === FUND_METHOD_TYPE.Enums.ElectronicWallet"
+                v-if="form.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment"
               >
                 <div>{{ $t("common.withdrawal_limit") }}</div>
                 <div class="col-4">
@@ -490,11 +490,7 @@
     const methods = genEnumToArray(FUND_METHOD_TYPE.Enums)
     return methods.filter(
       (method) =>
-        ![
-          FUND_METHOD_TYPE.Enums.ElectronicWallet,
-          FUND_METHOD_TYPE.Enums.ApplePay,
-          FUND_METHOD_TYPE.Enums.Paypal
-        ].includes(method as FUND_METHOD_TYPE.Enums)
+        ![FUND_METHOD_TYPE.Enums.ApplePay, FUND_METHOD_TYPE.Enums.Paypal].includes(method as FUND_METHOD_TYPE.Enums)
     )
   })
   const agentList = ref<Response.GetAdminAgentList>([])
@@ -530,24 +526,27 @@
       })
       return false
     }
-    if (!form.logo_image_id && !form.logoImgFile) {
-      $q.notify({
-        type: "negative",
-        message: t("error_msg.logo_image_is_required"),
-        position: "top",
-        timeout: 1000
-      })
-      return false
+    if (customizePayment.value) {
+      if (!form.logo_image_id && !form.logoImgFile) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.logo_image_is_required"),
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+      if (!bankInfo.image_id && !bankInfo.qrcodeImgFile) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.qrcode_image_is_required"),
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
     }
-    if (!bankInfo.image_id && !bankInfo.qrcodeImgFile) {
-      $q.notify({
-        type: "negative",
-        message: t("error_msg.qrcode_image_is_required"),
-        position: "top",
-        timeout: 1000
-      })
-      return false
-    }
+
     return true
   }
 

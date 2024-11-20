@@ -53,7 +53,13 @@
                     ?.label.replace("currency.", "")
                 }}
               </q-td>
-
+              <q-td key="wallet_type" :props="props">
+                {{
+                  props.row.wallet_type
+                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
+                    : "-"
+                }}
+              </q-td>
               <!-- 異動原因 -->
               <q-td key="reason_id" :props="props">
                 {{ t(QUOTA_MODIFY_REASON.I18nKeys[props.row.reason_id as QUOTA_MODIFY_REASON.Enums]) }}
@@ -155,6 +161,18 @@
             </template>
           </q-table>
         </div>
+        <!--錢包類型-->
+        <!-- <div class="col-12">
+          <q-select
+            v-model="dialogData.edit.wallet_type"
+            :options="dropdownData.walletList"
+            emit-value
+            :label="`* ${$t('query_params.wallet_type')}`"
+            map-options
+            outlined
+            disable
+          />
+        </div>-->
         <!-- 幣別 -->
         <div class="col-12">
           <q-select
@@ -166,7 +184,7 @@
             map-options
             outlined
             disable
-            @update:model-value="getMemberBalance(dialogData.edit.member_id, dialogData.edit.currency_id)"
+            :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
           />
           <div class="q-mt-md">{{ $t("common.current_balance") }} : {{ balance }}</div>
         </div>
@@ -366,6 +384,17 @@
             </template>
           </q-table>
         </div>
+        <!--錢包類型-->
+        <!-- <div class="col-12">
+          <q-select
+            v-model="dialogData.add.wallet_type"
+            :options="dropdownData.walletList"
+            emit-value
+            :label="`* ${$t('query_params.wallet_type')}`"
+            map-options
+            outlined
+          />
+        </div>-->
         <!-- 幣別 -->
         <div class="col-12">
           <q-select
@@ -409,8 +438,20 @@
           />
         </div>
 
+        <!-- 稽核倍數 -->
+        <div class="col-12" v-if="dialogData.add.type === 'deposit'">
+          <q-input
+            v-model.trim="dialogModifyData[0].audit_multiple"
+            type="text"
+            class=""
+            outlined
+            :label="`* ${$t('edit_form.audit_multiple')}`"
+            @update:modelValue="handleAmountChange"
+          />
+        </div>
+
         <!--活動-->
-        <div class="col-12" v-if="dialogData.add.type === 'deposit' && siteStore.isCash">
+        <!-- <div class="col-12" v-if="dialogData.add.type === 'deposit' && siteStore.isCash">
           <q-select
             v-model="dialogData.add.promotion_id"
             :options="dropdownData.promotions"
@@ -420,15 +461,14 @@
             outlined
             @update:model-value="getPromotionInfo()"
           />
-        </div>
-        <!--
+        </div>-->
+        <!--後端尚有BUG 先隱藏
         <div class="col-12" v-if="dialogData.add.type === 'Withdraw'">
           <div class="q-mt-md q-ml-xs">{{ $t("common.amount_of_payment") }} : {{ turnover }}</div>
         </div>
         <div class="col-12" v-if="dialogData.add.type === 'Withdraw'">
           <div class="q-mt-md q-ml-xs">{{ $t("common.withdrawal_audit") }} : {{ audit_turnover }}</div>
-        </div>
-        -->
+        </div>-->
 
         <!-- 備註 -->
         <div class="col-12">
@@ -458,14 +498,16 @@
               <q-tr>
                 <q-td key="deposit_project" :props="props"> {{ props.row.deposit_project }} </q-td>
                 <q-td key="deposits" :props="props"> {{ props.row.deposits }} </q-td>
-                <q-td key="audit_multiple" :props="props"> {{ props.row.audit_multiple }} </q-td>
-                <q-td key="audit" :props="props"> {{ props.row.audit }} </q-td>
+                <q-td key="audit_multiple" :props="props">
+                  {{ props.row.audit_multiple === "" ? 0 : props.row.audit_multiple }}
+                </q-td>
+                <q-td key="audit" :props="props"> {{ moneyFormat(props.row.audit, 2) }} </q-td>
               </q-tr>
             </template>
             <template #bottom-row="props">
               <q-tr :props="props">
                 <q-td v-for="col in dialogModifyColumn" :key="col.name">
-                  {{ isTotalColumn(col.name) ? sumTotal(col.name) : $t("common.total") }}
+                  {{ isTotalColumn(col.name) ? moneyFormat(sumTotal(col.name), 2) : $t("common.total") }}
                 </q-td>
               </q-tr>
             </template>
@@ -509,8 +551,9 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import DialogComp from "@/components/dialogs/index.vue"
   import type { MemberQuotaItem, EditQuota, I18nTab } from "@/api/response.type"
+  import { BONUS_WALLET_TYPE } from "@/utils/constants"
 
-  import { format, differenceInMonths, fromUnixTime } from "date-fns"
+  import { format, differenceInMonths, fromUnixTime, subMonths } from "date-fns"
   import { useLanguageStore } from "src/stores/languageStore"
   import { useSiteStore } from "@/stores/siteStore"
   import { useRoute } from "vue-router"
@@ -530,6 +573,7 @@
     useMemberAccount: true,
     useQuotaType: true,
     useCurrency: true,
+    useWalletType: true,
     useQuotaModifyReason: true,
     useOrderNumber: true,
     useDatePicker: true,
@@ -539,7 +583,7 @@
 
   const balance = ref(0)
 
-  const { genTimeFormat, moneyFormat } = useCommon()
+  const { genTimeFormat, moneyFormat, numberEnumToArray } = useCommon()
 
   const { search, tableData, totalSize } = useSearch(getMemberQuotaList)
   let catchQueryForm: GetMemberQuota
@@ -609,6 +653,13 @@
       name: "currency_id",
       label: t("table_header.currency"),
       field: "currency_id",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "wallet_type",
+      label: t("table_header.wallet_type"),
+      field: "wallet_type",
       sortable: false,
       align: "center"
     },
@@ -740,10 +791,15 @@
       label: string
       value: number
     }[]
+    walletList: {
+      label: string
+      value: number
+    }[]
   }>({
     currencyList: [],
     modifyReason: [],
-    promotions: [{ label: "", value: 0 }]
+    promotions: [{ label: "", value: 0 }],
+    walletList: []
   })
 
   const dialogConfigs = reactive<{
@@ -775,6 +831,14 @@
     getMember("")
     //取得會員標籤
     getMemberTag()
+
+    //錢包類型
+    numberEnumToArray(BONUS_WALLET_TYPE.Enums).forEach((item) => {
+      dropdownData.walletList.push({
+        label: t(BONUS_WALLET_TYPE.I18nKeys[item as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) || "common.unknow",
+        value: item as number
+      })
+    })
   })
 
   const quotaModes = ref("single")
@@ -855,7 +919,11 @@
     dialogData.add.amount = 0
     dialogData.add.promotion_id = 0
     dialogData.add.remark = ""
+
     dialogData.add.member_account_list = []
+
+    dialogData.add.wallet_type = BONUS_WALLET_TYPE.Enums.GENERALLY
+
     //會員詳細
     dialogMemberData[0].id = 0
 
@@ -890,31 +958,40 @@
 
   const getTotalAudit = () => {
     if (dialogModifyData.value.length === 1) {
-      return dialogModifyData.value[0].audit
+      return dialogModifyData.value[0].deposits
     }
 
-    return dialogModifyData.value.reduce((total, item) => total + item.audit, 0)
+    return dialogModifyData.value.reduce((total, item) => total + Number(item.deposits), 0)
   }
   async function handleAdd() {
     openAddLoading()
     let amount = 0
+    let auditRate
     if (dialogData.add.type === "deposit") {
       amount = getTotalAudit()
+      auditRate = dialogModifyData.value[0].audit_multiple ? dialogModifyData.value[0].audit_multiple : 0
     } else {
       amount = dialogData.add.amount
     }
+
     const sendData = {
       member_id: dialogData.add.member_id,
       currency_id: dialogData.add.currency_id,
       reason_id: dialogData.add.reason_id,
       amount: amount,
+      audit_rate: auditRate,
       promotion_id: dialogData.add.promotion_id,
       remark: dialogData.add.remark,
+      //wallet_type: dialogData.add.wallet_type,
+      wallet_type: 1, //1119收到通知 先隱藏錢包
       member_account_list: csvResultData.value
         .filter((item: { member_account: string; results: number }) => item.results !== 0)
         .map((item: { member_account: string; results: number }) => item.member_account)
       //trans_code: ""
     }
+    /*console.log(auditRate)
+    return*/
+
     if (!sendData.member_id && quotaModes.value === "single") {
       errorMsg("error_msg.please_select_member_account")
       return
@@ -980,6 +1057,8 @@
     dialogData.edit.amount = item.amount
     dialogData.edit.promotion_id = item.promotion_id
     dialogData.edit.remark = item.remark
+    dialogData.edit.wallet_type = item.wallet_type
+
     getMemberBalance(item.member_id, item.currency_id)
     getMemberInfo("edit")
     dialogMemberData[0].id = 0
@@ -987,8 +1066,8 @@
   }
 
   const sumTotal = (columnName: string) => {
-    // 在這裡計算總和
-    return dialogModifyData.value.reduce((sum, rows: any) => sum + parseFloat(rows[columnName]), 0)
+    const total = dialogModifyData.value.reduce((sum, rows: any) => sum + parseFloat(rows[columnName]) || 0, 0)
+    return total
   }
 
   const isTotalColumn = (columnName: string) => {
@@ -1021,6 +1100,7 @@
   //搜尋會員
   const getMember = async (name: string | "") => {
     const sendData = {
+      type: 1,
       account: name + "%",
       offset: 0,
       size: 100
@@ -1102,7 +1182,7 @@
       audit_turnover.value = wallets?.audit_turnover || 0
       turnover.value = wallets?.turnover || 0
     }
-    getPromotion(currency)
+    //getPromotion(currency)
   }
 
   //取得活動列表
@@ -1110,9 +1190,6 @@
     const sendData = {
       currency: currency,
       enable: true
-      /*
-        start: "2024-01-01",
-        end: format(new Date(), "yyyy-MM-dd")*/
     }
     const { data } = await getPromotionList(sendData)
 
@@ -1128,6 +1205,10 @@
       }
       dropdownData.promotions.push(newItem)
     })
+    if (dialogData.add.promotion_id !== 0) {
+      dialogData.add.promotion_id = 0
+      dialogModifyData.value.splice(-1, 1)
+    }
   }
 
   //取得活動的稽核倍數跟金額
@@ -1170,7 +1251,8 @@
   //金額輸入計算
   const handleAmountChange = () => {
     dialogModifyData.value[0].deposits = dialogData.add.amount || 0
-    dialogModifyData.value[0].audit = dialogModifyData.value[0].deposits * dialogModifyData.value[0].audit_multiple
+    dialogModifyData.value[0].audit =
+      (dialogModifyData.value[0].deposits * dialogModifyData.value[0].audit_multiple) | 0
   }
 
   //變更原因

@@ -339,24 +339,24 @@ export default {
       "rulesForCreatingPasswords": "パスワード作成のルール"
     }
   },
-  "pagination": {
-    "page": "ページ",
-    "show": "表示",
-    "of": "合計",
-    "to": "まで",
-    "items": "件"
+  pagination: {
+    page: "ページ",
+    show: "表示",
+    of: "合計",
+    to: "まで",
+    items: "件"
   },
-  "dialog": {
-    "account": "アカウント",
-    "username": "名前",
-    "remark": "備考",
-    "file_download": "ファイルのダウンロード",
-    "changePassword": {
-      "original_password": "元のパスワード",
-      "new_password": "新しいパスワード",
-      "confirm_new_password": "新しいパスワードを確認",
-      "enter_dynamic_code": "ワンタイムパスコードを入力",
-      "password_rule_tip": "8-20文字の英数字"
+  dialog: {
+    account: "アカウント",
+    username: "名前",
+    remark: "備考",
+    file_download: "ファイルのダウンロード",
+    changePassword: {
+      original_password: "元のパスワード",
+      new_password: "新しいパスワード",
+      confirm_new_password: "新しいパスワードを確認",
+      enter_dynamic_code: "ワンタイムパスコードを入力",
+      password_rule_tip: "8-20文字の英数字"
     }
   },
   "menu": {
@@ -535,78 +535,78 @@ export default {
     "batch_adjustment": "一括調整",
     "please_select_file": "ファイルを選択してください"
   },
-  "game": {
-    "bingoKitty": "喵喵賓果",
-    "andarBahar": "安達巴哈",
-    "magician": "魔術師",
-    "thorsHammer": "雷神之鎚",
-    "secretScrollOfNinja": "忍法秘傳書",
-    "billionaireParty": "富豪派對"
+  game: {
+    bingoKitty: "喵喵賓果",
+    andarBahar: "安達巴哈",
+    magician: "魔術師",
+    thorsHammer: "雷神之鎚",
+    secretScrollOfNinja: "忍法秘傳書",
+    billionaireParty: "富豪派對"
   },
-  "step_label": {
-    "add_level": "新規層",
-    "level_up_setting": "昇格、出金設定",
-    "withdraw_deposit_setting": "入金、出金方法の設定",
-    "add_new_member": "新規会員アカウント",
-    "member_tag": "会員タグ",
-    "finish": "完了",
-    "add_commission_group": "新規コミッショングループ",
-    "distribution_blocking_membership": "派遣、会員レベルのブロック",
-    "available_currency": "通貨種別を開始できます",
-    "add_promotion": "新規イベント",
-    "block_tag_member_level": "ブロックディストリビューションタグ、会員レベルのバインド",
-    "currency_deposit_method": "通貨種別、入金方法を開始できます",
-    "amount_setting": "金額設定",
-    "add_account": "新規アカウント",
-    "permission_information": "権限情報",
-    "add_agent": "新規代理店",
-    "commission_ratio_setting": "コミッション率設定",
-    "add_new_general_agent": "新規総代理",
-    "product_setting": "製品設定",
-    "available_currencies": "通貨種別を開始できます",
-    "add_new_payment": "新規支払い",
-    "currency_limit_deposit_information": "通貨種別と制限額、入金情報",
-    "effective_betting": "有効なベット閾値とボーナス",
-    "rebate_ratio": "コミッション率設定、会員プラットフォームの収益（損失）*コミッション％",
-    "single_commission_limit": "一度の清算の最高コミッション上限",
-    "commission_distribution_setting": "コミッション派遣の設定"
+  step_label: {
+    add_level: "新規層",
+    level_up_setting: "昇格、出金設定",
+    withdraw_deposit_setting: "入金、出金方法の設定",
+    add_new_member: "新規会員アカウント",
+    member_tag: "会員タグ",
+    finish: "完了",
+    add_commission_group: "新規コミッショングループ",
+    distribution_blocking_membership: "派遣、会員レベルのブロック",
+    available_currency: "通貨種別を開始できます",
+    add_promotion: "新規イベント",
+    block_tag_member_level: "ブロックディストリビューションタグ、会員レベルのバインド",
+    currency_deposit_method: "通貨種別、入金方法を開始できます",
+    amount_setting: "金額設定",
+    add_account: "新規アカウント",
+    permission_information: "権限情報",
+    add_agent: "新規代理店",
+    commission_ratio_setting: "コミッション率設定",
+    add_new_general_agent: "新規総代理",
+    product_setting: "製品設定",
+    available_currencies: "通貨種別を開始できます",
+    add_new_payment: "新規支払い",
+    currency_limit_deposit_information: "通貨種別と制限額、入金情報",
+    effective_betting: "有効なベット閾値とボーナス",
+    rebate_ratio: "コミッション率設定、会員プラットフォームの収益（損失）*コミッション％",
+    single_commission_limit: "一度の清算の最高コミッション上限",
+    commission_distribution_setting: "コミッション派遣の設定"
   },
-  "step_tip": {
-    "input_level_info": "層級基本情報設定",
-    "set_level_up_condition": "昇格条件、出金条件設定",
-    "choose_withdraw_deposit_way": "この層級で利用可能な入出金方法を選択する",
-    "member_information_settings": "会員基本情報設定",
-    "check_the_membership_tab": "会員タグを選択する",
-    "added_successfully": "成功しました！追加が完了しました！",
-    "set_promotion_info": "会員画面表示内容とプロモーション基本設定を設定する",
-    "set_block_tag_member_level": "派遣禁止のタグと参加可能なレベルの設定",
-    "set_currency_deposit_method": "どの金流支払いがこのプロモーションに使用できるかを設定する",
-    "set_amount_setting": "プロモーション賞金の関連閾値を設定する",
-    "basic_account_information_settings": "アカウント基本情報設定",
-    "check_permission_information": "権限情報を選択する",
-    "set_product_setting": "総代理店のサイトで開放できる製品を設定する",
-    "set_agent_info": "代理店の基本相談設定",
-    "set_commission_settlement_rules": "コミッション精算ルールを設定する",
-    "set_commission_distribution_rules_1": "コミッション派遣ルール1を設定する",
-    "set_commission_distribution_rules_2": "コミッション派遣ルール2を設定する",
-    "set_commission_rates_all_products": "すべての製品のコミッション率を設定する",
-    "general_agent_basic_information_settings": "総代理店の基本情報設定",
-    "set_general_agent_currencies": "総代理店のサイトで開放できる通貨を設定する",
-    "set_name_setting": "名前とサービス設定を設定する",
-    "set_currency_deposit_information": "通貨、入金情報を設定する",
-    "set_tags_prohibit_distribution": "派遣禁止のタグを設定する",
-    "betting_thresholds_and_bonuses": "有効ベット閾値とボーナスを設定する",
-    "set_betting_thresholds_and_bonuses": "有効ベット閾値とボーナスを設定する",
-    "commission_distribution_rules_setting": "コミッション派遣ルールを設定する",
-    "commission_distribution_rules_setting_1": "コミッション派遣ルール1を設定する",
-    "commission_distribution_rules_setting_2": "コミッション派遣ルール2を設定する",
-    "product_commission_ratio_setting": "すべての製品のコミッション率を設定する"
+  step_tip: {
+    input_level_info: "層級基本情報設定",
+    set_level_up_condition: "昇格条件、出金条件設定",
+    choose_withdraw_deposit_way: "この層級で利用可能な入出金方法を選択する",
+    member_information_settings: "会員基本情報設定",
+    check_the_membership_tab: "会員タグを選択する",
+    added_successfully: "成功しました！追加が完了しました！",
+    set_promotion_info: "会員画面表示内容とプロモーション基本設定を設定する",
+    set_block_tag_member_level: "派遣禁止のタグと参加可能なレベルの設定",
+    set_currency_deposit_method: "どの金流支払いがこのプロモーションに使用できるかを設定する",
+    set_amount_setting: "プロモーション賞金の関連閾値を設定する",
+    basic_account_information_settings: "アカウント基本情報設定",
+    check_permission_information: "権限情報を選択する",
+    set_product_setting: "総代理店のサイトで開放できる製品を設定する",
+    set_agent_info: "代理店の基本相談設定",
+    set_commission_settlement_rules: "コミッション精算ルールを設定する",
+    set_commission_distribution_rules_1: "コミッション派遣ルール1を設定する",
+    set_commission_distribution_rules_2: "コミッション派遣ルール2を設定する",
+    set_commission_rates_all_products: "すべての製品のコミッション率を設定する",
+    general_agent_basic_information_settings: "総代理店の基本情報設定",
+    set_general_agent_currencies: "総代理店のサイトで開放できる通貨を設定する",
+    set_name_setting: "名前とサービス設定を設定する",
+    set_currency_deposit_information: "通貨、入金情報を設定する",
+    set_tags_prohibit_distribution: "派遣禁止のタグを設定する",
+    betting_thresholds_and_bonuses: "有効ベット閾値とボーナスを設定する",
+    set_betting_thresholds_and_bonuses: "有効ベット閾値とボーナスを設定する",
+    commission_distribution_rules_setting: "コミッション派遣ルールを設定する",
+    commission_distribution_rules_setting_1: "コミッション派遣ルール1を設定する",
+    commission_distribution_rules_setting_2: "コミッション派遣ルール2を設定する",
+    product_commission_ratio_setting: "すべての製品のコミッション率を設定する"
   },
-  "step_input_tip": {
-    "account": "IDを入力してください。小文字英数字で4文字以内",
-    "password": "6〜12文字の英数字の組み合わせを入力してください",
-    "member_account": "8〜20文字以内で、0から始まる、または( ) / ' * #などの特殊文字は使用できません",
-    "member_pw": "8〜20文字以内で、少なくとも1つの大文字、1つの小文字、および1つの数字を含む必要があります"
+  step_input_tip: {
+    account: "IDを入力してください。小文字英数字で4文字以内",
+    password: "6〜12文字の英数字の組み合わせを入力してください",
+    member_account: "8〜20文字以内で、0から始まる、または( ) / ' * #などの特殊文字は使用できません",
+    member_pw: "8〜20文字以内で、少なくとも1つの大文字、1つの小文字、および1つの数字を含む必要があります"
   },
   "query_params": {
     "member_account": "会員アカウント",
@@ -1032,71 +1032,71 @@ export default {
     "new": "新しい",
     "wallet_type": "財布の種類"
   },
-  "message": {
-    "success": "成功",
-    "edit_success": "変更が成功しました",
-    "add_success": "追加が成功しました",
-    "delete_success": "削除が成功しました",
-    "apply_success": "適用が成功しました",
-    "distribute_success": "派遣が成功しました",
-    "reject_success": "拒否が成功しました",
-    "copy_completed": "コピーが完了しました",
-    "unbind_success": "解除が成功しました",
-    "distributed_success": "派遣が成功しました",
-    "distributed_failed": "派遣が失敗しました",
-    "download_successful": "ダウンロードが成功しました",
-    "agent_id_exists": "エージェントIDが既に存在します"
+  message: {
+    success: "成功",
+    edit_success: "変更が成功しました",
+    add_success: "追加が成功しました",
+    delete_success: "削除が成功しました",
+    apply_success: "適用が成功しました",
+    distribute_success: "派遣が成功しました",
+    reject_success: "拒否が成功しました",
+    copy_completed: "コピーが完了しました",
+    unbind_success: "解除が成功しました",
+    distributed_success: "派遣が成功しました",
+    distributed_failed: "派遣が失敗しました",
+    download_successful: "ダウンロードが成功しました",
+    agent_id_exists: "エージェントIDが既に存在します"
   },
-  "member_level": {
-    "modify_by_single": "単一の変更",
-    "modify_by_multi": "一括変更",
-    "modify_by_file_import": "ファイルインポート",
-    "URL": "URL"
+  member_level: {
+    modify_by_single: "単一の変更",
+    modify_by_multi: "一括変更",
+    modify_by_file_import: "ファイルインポート",
+    URL: "URL"
   },
-  "reward_type": {
-    "auto": "自動配布",
-    "manual": "手動配布",
-    "today_bet": "今日の賭け",
-    "today_winlose": "今日の収支",
-    "yesterday_bet": "昨日の賭け",
-    "yesterday_winlose": "昨日の収支",
-    "today_bet_details": "今日の賭けの詳細",
-    "today_traffic_ranking": "今日のトラフィックランキング",
-    "today_deposit_ranking": "今日の入金ランキング",
-    "today_bet_ranking": "今日の賭けランキング",
-    "today_hot_product": "今日の人気商品",
-    "today_hot_supplier": "今日の人気サプライヤー",
-    "today_traffic": "今日のトラフィック",
-    "today_deposit_withdraw": "今日の入出金"
+  reward_type: {
+    auto: "自動配布",
+    manual: "手動配布",
+    today_bet: "今日の賭け",
+    today_winlose: "今日の収支",
+    yesterday_bet: "昨日の賭け",
+    yesterday_winlose: "昨日の収支",
+    today_bet_details: "今日の賭けの詳細",
+    today_traffic_ranking: "今日のトラフィックランキング",
+    today_deposit_ranking: "今日の入金ランキング",
+    today_bet_ranking: "今日の賭けランキング",
+    today_hot_product: "今日の人気商品",
+    today_hot_supplier: "今日の人気サプライヤー",
+    today_traffic: "今日のトラフィック",
+    today_deposit_withdraw: "今日の入出金"
   },
-  "reward_status": {
-    "done": "派遣済み",
-    "pending": "未派遣"
+  reward_status: {
+    done: "派遣済み",
+    pending: "未派遣"
   },
-  "commission_group": {
-    "default": "デフォルトの手数料",
-    "vip1": "VIP1"
+  commission_group: {
+    default: "デフォルトの手数料",
+    vip1: "VIP1"
   },
-  "member_tag_type": {
-    "deposit": "入金タグ",
-    "withdraw": "出金タグ",
-    "betting": "ベットタグ",
-    "promotion": "プロモーションタグ",
-    "other": "その他",
-    "deposit_prohibited": "入金禁止",
-    "xxx_pay_deposit_prohibited": "XXX Pay 入金禁止",
-    "label_A": "タグA"
+  member_tag_type: {
+    deposit: "入金タグ",
+    withdraw: "出金タグ",
+    betting: "ベットタグ",
+    promotion: "プロモーションタグ",
+    other: "その他",
+    deposit_prohibited: "入金禁止",
+    xxx_pay_deposit_prohibited: "XXX Pay 入金禁止",
+    label_A: "タグA"
   },
-  "download_type": {
-    "file_type_general": "一般文書タイプ",
-    "file_type_request": "請求書タイプ",
-    "file_type_manual": "マニュアルタイプ",
-    "file_type_customer_service": "カスタマーサービスタイプ"
+  download_type: {
+    file_type_general: "一般文書タイプ",
+    file_type_request: "請求書タイプ",
+    file_type_manual: "マニュアルタイプ",
+    file_type_customer_service: "カスタマーサービスタイプ"
   },
-  "download_object": {
-    "file_target_all_master": "すべての管理者の文書ターゲット",
-    "file_target_all_agent": "すべての代理店の文書ターゲット",
-    "file_target_specific_agent": "特定の代理店の文書ターゲット"
+  download_object: {
+    file_target_all_master: "すべての管理者の文書ターゲット",
+    file_target_all_agent: "すべての代理店の文書ターゲット",
+    file_target_specific_agent: "特定の代理店の文書ターゲット"
   },
   "cms": {
     "single_column_slide": "1列スライド",
@@ -1210,23 +1210,87 @@ export default {
     "ZAR": "南アフリカランド",
     "ZMW": "ザンビアクワチャ"
   },
-  "statistics_label": {
-    "today_betting": "今日の賭け",
-    "today_winloss": "今日の収益/損失",
-    "yesterday_betting": "昨日の賭け",
-    "yesterday_winloss": "昨日の収益/損失",
-    "today_viewer": "閲覧数",
-    "today_login": "ログイン数",
-    "betting_number": "ベッティング数",
-    "deposit": "デポジット",
-    "withdraw": "引き出し",
-    "winlose": "純収支"
+  currency: {
+    AED: "アラブ首長国連邦ディルハム",
+    AMD: "アルメニアドラム",
+    ARS: "アルゼンチンペソ",
+    AUD: "オーストラリアドル",
+    AZN: "アゼルバイジャンマナト",
+    BDT: "バングラデシュタカ",
+    BGN: "ブルガリアレフ",
+    BND: "",
+    BRL: "ブルネイドル",
+    CAD: "ブラジルレアル",
+    CHF: "カナダドル",
+    CLP: "スイスフラン",
+    CNY: "チリペソ",
+    COP: "中国人民元",
+    CZK: "コロンビアペソ",
+    DKK: "チェココルナ",
+    EGP: "デンマーククローネ",
+    EUR: "エジプトポンド",
+    GBP: "ユーロ",
+    HKD: "イギリスポンド",
+    HRK: "香港ドル",
+    HUF: "クロアチアクーナ",
+    IDR: "ハンガリーフォリント",
+    IDR2: "インドネシアルピア",
+    INR: "インドネシアルピア2",
+    JPY: "日本円",
+    KES: "ケニアシリング",
+    KHR: "カンボジアリエル",
+    KHR2: "カンボジアリエル2",
+    KRW: "韓国ウォン",
+    KRW2: "韓国ウォン2",
+    KSH: "ケニア シリング",
+    LAK: "ラオキップ",
+    LAK2: "ラオキップ2",
+    LKR: "スリランカ ルピー",
+    MAD: "ディルハン、モロッコ",
+    MMK: "チャット",
+    MMK2: "チャット 2",
+    MNT: "モンゴルトグルグ",
+    MXN: "メキシコペソ",
+    MYR: "マレーシアリンギット",
+    NGN: "ナイジェリアナイラ",
+    NOK: "ノルウェークローネ",
+    NPR: "ネパールルピー",
+    NTD: "新台湾ドル",
+    NZD: "ニュージーランドドル",
+    PEN: "ペルーソル",
+    PHP: "フィリピンペソ",
+    PKR: "パキスタンルピー",
+    PLN: "ポーランドズウォティ",
+    RON: "ルーマニアレウ",
+    RUB: "ロシアルーブル",
+    SAR: "サウジリヤル",
+    SEK: "スウェーデンクローナ",
+    SGD: "シンガポールドル",
+    THB: "タイバーツ",
+    TND: "チュニジアディナール",
+    TRY: "トルコリラ",
+    TWD: "新台湾ドル",
+    UAH: "ウクライナフリブナ",
+    UGX: "ウガンダシリング",
+    USD: "米ドル",
+    USDT: "USDT（テザー）",
+    VES: "ベネズエラボリバル",
+    VND: "ベトナムドン",
+    VND2: "ベトナムドン2",
+    ZAR: "南アフリカランド",
+    ZMW: "ザンビアクワチャ"
   },
-  "settlement_type": {
-    "un_settlement": "未決済",
-    "tip": "ペイアウト",
-    "settled": "決済済み",
-    "void": "取り消し済み"
+  statistics_label: {
+    today_betting: "今日の賭け",
+    today_winloss: "今日の収益/損失",
+    yesterday_betting: "昨日の賭け",
+    yesterday_winloss: "昨日の収益/損失",
+    today_viewer: "閲覧数",
+    today_login: "ログイン数",
+    betting_number: "ベッティング数",
+    deposit: "デポジット",
+    withdraw: "引き出し",
+    winlose: "純収支"
   },
   "error_msg": {
     "date_type_is_required": "少なくとも1つの時間タイプを選択してください",
@@ -1266,51 +1330,51 @@ export default {
     "open_lan_must_item": "オープン言語では 1 つの項目を選択する必要があります",
     "default_language_error": "デフォルトの言語は、チェック マークがオンになっているオープン言語である必要があります。"
   },
-  "page_log_type": {
-    "general_agent_management": "総代理アカウント管理",
-    "agent_management": "代理アカウント管理",
-    "cash_report": "現金レポート",
-    "member_management": "会員管理"
+  page_log_type: {
+    general_agent_management: "総代理アカウント管理",
+    agent_management: "代理アカウント管理",
+    cash_report: "現金レポート",
+    member_management: "会員管理"
   },
-  "permission_level": {
-    "admin": "admin",
-    "custom_service": "カスタマーサービス",
-    "technical": "技術専門員",
-    "custom_service_leader": "カスタマーサービス主管"
+  permission_level: {
+    admin: "admin",
+    custom_service: "カスタマーサービス",
+    technical: "技術専門員",
+    custom_service_leader: "カスタマーサービス主管"
   },
-  "announcement_type": {
-    "announcement_target_all_master": "公告目標全主",
-    "announcement_target_all_agent": "公告対象はすべての代理店",
-    "announcement_target_specific_agent": "公告目標特定代理",
-    "announcement_target_frontend": "公告目標前端"
+  announcement_type: {
+    announcement_target_all_master: "公告目標全主",
+    announcement_target_all_agent: "公告対象はすべての代理店",
+    announcement_target_specific_agent: "公告目標特定代理",
+    announcement_target_frontend: "公告目標前端"
   },
-  "event_type": {
-    "deposit_bonus": "入金ボーナス",
-    "register_bonus": "登録ボーナス",
-    "bet_bonus": "ベットボーナス",
-    "customize_bonus": "カスタムボーナス",
-    "rescue_bonus": "救済金"
+  event_type: {
+    deposit_bonus: "入金ボーナス",
+    register_bonus: "登録ボーナス",
+    bet_bonus: "ベットボーナス",
+    customize_bonus: "カスタムボーナス",
+    rescue_bonus: "救済金"
   },
-  "category_type": {
-    "new_member": "新規特典",
-    "mixed_offers": "総合特典"
+  category_type: {
+    new_member: "新規特典",
+    mixed_offers: "総合特典"
   },
-  "distribution_type": {
-    "auto_distribution": "自動配布",
-    "manual_distribution": "手動配布",
-    "distributed": "配布済み",
-    "not_distributed": "未配布",
-    "rejected": "拒否済み"
+  distribution_type: {
+    auto_distribution: "自動配布",
+    manual_distribution: "手動配布",
+    distributed: "配布済み",
+    not_distributed: "未配布",
+    rejected: "拒否済み"
   },
-  "promo_time": {
-    "promo_time_title": "優待回数",
-    "every_time": "毎回の入金",
-    "only_once": "一回限り",
-    "only_first_time": "初回入金のみ"
+  promo_time: {
+    promo_time_title: "優待回数",
+    every_time: "毎回の入金",
+    only_once: "一回限り",
+    only_first_time: "初回入金のみ"
   },
-  "auto_payout_reason": {
-    "same_ip": "同一IPでの重複登録",
-    "block_label": "タグブロック"
+  auto_payout_reason: {
+    same_ip: "同一IPでの重複登録",
+    block_label: "タグブロック"
   },
   "edit_form": {
     "front_end_type": "メンバーポータルカテゴリ",
@@ -1400,57 +1464,57 @@ export default {
     "px": "ピクセル",
     "gift_money": "ボーナス"
   },
-  "block_dispatch_tag": {
-    "deposit_prohibited": "入金禁止",
-    "deposit_prohibited_apay": "A+ PAY入金禁止",
-    "deposit_prohibited_gcash": "GCASH入金禁止",
-    "deposit_prohibited_help2": "Help2Pay入金禁止",
-    "withdrawal_prohibited": "出金禁止",
-    "withdrawals_prohibited_bank_card": "銀行カード出金禁止",
-    "withdrawals_prohibited_gcash": "GCASH出金禁止",
-    "withdrawals_prohibited_help2": "Help2Pay出金禁止",
-    "distribution_prohibited_rebate": "リベートボーナス発行禁止",
-    "distribution_prohibited_referral": "紹介ボーナス発行禁止",
-    "distribution_prohibited_promotions": "入金ボーナス発行禁止",
-    "distribution_prohibited_vip_upgrade": "VIP昇格ボーナス発行禁止",
-    "distribution_prohibited_relief_funds": "救済ボーナス発行禁止",
-    "tag_a": "タグA"
+  block_dispatch_tag: {
+    deposit_prohibited: "入金禁止",
+    deposit_prohibited_apay: "A+ PAY入金禁止",
+    deposit_prohibited_gcash: "GCASH入金禁止",
+    deposit_prohibited_help2: "Help2Pay入金禁止",
+    withdrawal_prohibited: "出金禁止",
+    withdrawals_prohibited_bank_card: "銀行カード出金禁止",
+    withdrawals_prohibited_gcash: "GCASH出金禁止",
+    withdrawals_prohibited_help2: "Help2Pay出金禁止",
+    distribution_prohibited_rebate: "リベートボーナス発行禁止",
+    distribution_prohibited_referral: "紹介ボーナス発行禁止",
+    distribution_prohibited_promotions: "入金ボーナス発行禁止",
+    distribution_prohibited_vip_upgrade: "VIP昇格ボーナス発行禁止",
+    distribution_prohibited_relief_funds: "救済ボーナス発行禁止",
+    tag_a: "タグA"
   },
-  "membership_level": {
-    "initial_member": "デフォルトレベル",
-    "black_list": "ブラックリスト",
-    "general_member": "一般会員",
-    "bronze_vip": "ブロンズVIP",
-    "silver_vip": "シルバーVIP",
-    "gold_vip": "ゴールドVIP",
-    "platinum_vip": "プラチナVIP",
-    "diamond_vip": "ダイヤモンドVIP",
-    "pick_all": "全選"
+  membership_level: {
+    initial_member: "デフォルトレベル",
+    black_list: "ブラックリスト",
+    general_member: "一般会員",
+    bronze_vip: "ブロンズVIP",
+    silver_vip: "シルバーVIP",
+    gold_vip: "ゴールドVIP",
+    platinum_vip: "プラチナVIP",
+    diamond_vip: "ダイヤモンドVIP",
+    pick_all: "全選"
   },
-  "bank_card": {
-    "farmers": "農民銀行",
-    "hsbc": "HSBC銀行",
-    "mega": "兆豐銀行",
-    "tcb": "TBC銀行",
-    "rakuten": "楽天銀行",
-    "international": "国際銀行"
+  bank_card: {
+    farmers: "農民銀行",
+    hsbc: "HSBC銀行",
+    mega: "兆豐銀行",
+    tcb: "TBC銀行",
+    rakuten: "楽天銀行",
+    international: "国際銀行"
   },
-  "announcement_tag": {
-    "home": "首頁",
-    "member_centre": "会員中心",
-    "slots_game": "SLOTSゲームロビー",
-    "live_game": "LIVEゲームロビー",
-    "sport_game": "SPORTゲームロビー",
-    "card_game": "CARDゲームロビー"
+  announcement_tag: {
+    home: "首頁",
+    member_centre: "会員中心",
+    slots_game: "SLOTSゲームロビー",
+    live_game: "LIVEゲームロビー",
+    sport_game: "SPORTゲームロビー",
+    card_game: "CARDゲームロビー"
   },
-  "electronic_wallet": {
-    "gc": "GCウォレット",
-    "btc": "BTCウォレット",
-    "go": "GOウォレット",
-    "alipay": "Alipayウォレット",
-    "line": "LINEウォレット",
-    "tg": "TGウォレット",
-    "ul": "ULウォレット"
+  electronic_wallet: {
+    gc: "GCウォレット",
+    btc: "BTCウォレット",
+    go: "GOウォレット",
+    alipay: "Alipayウォレット",
+    line: "LINEウォレット",
+    tg: "TGウォレット",
+    ul: "ULウォレット"
   },
   "website_settings": {
     "open_lobby_mode": "ゲームロビーの開き方",
@@ -1476,34 +1540,30 @@ export default {
     "in_operation": "運営中",
     "close": "閉鎖"
   },
-  "settlement_cycle": {
-    "daily": "日次決済",
-    "weekly": "週次決済",
-    "monthly": "月次決済",
-    "sessionly": "四半期決済",
-    "half_year": "半期決済"
+  site_operation_type: {
+    in_operation: "運営中",
+    close: "閉鎖"
   },
-  "send_type": {
-    "auto": "自動",
-    "manual": "手動"
+  settlement_cycle: {
+    daily: "日次決済",
+    weekly: "週次決済",
+    monthly: "月次決済",
+    sessionly: "四半期決済",
+    half_year: "半期決済"
   },
-  "level_up_condition_since": {
-    "from_beginning": "登録日累積",
-    "from_current": "指定日累積"
+  send_type: {
+    auto: "自動",
+    manual: "手動"
   },
-  "protect_level": {
-    "infinity": "無制限",
-    "month": "1か月",
-    "week": "1週間",
-    "day": "1日"
+  level_up_condition_since: {
+    from_beginning: "登録日累積",
+    from_current: "指定日累積"
   },
-  "block_tag": {
-    "deposit": "入金禁止",
-    "xxxpay": "XXX Pay入金禁止",
-    "tag_a": "ラベルA",
-    "tag_b": "ラベルB",
-    "tag_c": "ラベルC",
-    "tag_d": "ラベルD"
+  protect_level: {
+    infinity: "無制限",
+    month: "1か月",
+    week: "1週間",
+    day: "1日"
   },
   "fund_method_type": {
     "money_transfer": "銀行振込",
@@ -1513,12 +1573,20 @@ export default {
     "paypal": "PayPal",
     "third_party_payment": "第三者支払い"
   },
-  "service_type": {
-    "deposit_flow": "入金",
-    "withdrawal_flow": "出金",
-    "deposit_and_withdrawal_flow": "入金/出金"
+  fund_method_type: {
+    money_transfer: "銀行振込",
+    electronic_wallet: "電子財布",
+    crypto_wallet: "暗号通貨財布",
+    apple_pay: "Apple Pay",
+    paypal: "PayPal",
+    third_party_payment: "第三者支払い"
   },
-  "display_object_type": {
+  service_type: {
+    deposit_flow: "入金",
+    withdrawal_flow: "出金",
+    deposit_and_withdrawal_flow: "入金/出金"
+  },
+  display_object_type: {
     "announcement type general": "一般的なお知らせタイプ",
     "announcement_type_game": "ゲームのお知らせタイプ",
     "announcement_type_function": "機能のお知らせタイプ",
@@ -1527,101 +1595,101 @@ export default {
     "feature_update": "機能の更新",
     "website_announce": "ウェブサイトでのお知らせ"
   },
-  "save_status_type": {
-    "success": "成功",
-    "under_review": "審査中",
-    "fail": "失敗",
-    "failed_tag_blocking": "失敗 - ラベルブロック"
+  save_status_type: {
+    success: "成功",
+    under_review: "審査中",
+    fail: "失敗",
+    failed_tag_blocking: "失敗 - ラベルブロック"
   },
-  "first_deposit_type": {
-    "yes": "はい",
-    "no": "いいえ"
+  first_deposit_type: {
+    yes: "はい",
+    no: "いいえ"
   },
-  "tier_when_depositing": {
-    "bronze_vip": "青銅VIP",
-    "silver_vip": "白銀VIP",
-    "gold_vip": "黄金VIP",
-    "platinum_vip": "白金VIP",
-    "diamond_vip": "ダイヤモンドVIP"
+  tier_when_depositing: {
+    bronze_vip: "青銅VIP",
+    silver_vip: "白銀VIP",
+    gold_vip: "黄金VIP",
+    platinum_vip: "白金VIP",
+    diamond_vip: "ダイヤモンドVIP"
   },
-  "payer_list": {
-    "bigpayz_internet_banking": "Bigpayz Internet Banking",
-    "a_plus_pay": "A+pay",
-    "help_two_pay": "Help2Pay",
-    "gspay": "GSPAY",
-    "gspay_thb": "GSPAY THB",
-    "tongspay_usdt": "Tongspay USDT"
+  payer_list: {
+    bigpayz_internet_banking: "Bigpayz Internet Banking",
+    a_plus_pay: "A+pay",
+    help_two_pay: "Help2Pay",
+    gspay: "GSPAY",
+    gspay_thb: "GSPAY THB",
+    tongspay_usdt: "Tongspay USDT"
   },
-  "operator_list": {
-    "admin": "admin",
-    "jack": "Jack001",
-    "andy": "Andy777",
-    "jones": "Jones555",
-    "kevin": "Kevin666"
+  operator_list: {
+    admin: "admin",
+    jack: "Jack001",
+    andy: "Andy777",
+    jones: "Jones555",
+    kevin: "Kevin666"
   },
-  "gift_type": {
-    "level_up": "晋級礼金",
-    "birthday": "誕生日礼金"
+  gift_type: {
+    level_up: "晋級礼金",
+    birthday: "誕生日礼金"
   },
-  "week_abridge": {
-    "monday": "一",
-    "tuesday": "二",
-    "wednesday": "三",
-    "thursday": "四",
-    "friday": "五",
-    "saturday": "六",
-    "sunday": "日"
+  week_abridge: {
+    monday: "一",
+    tuesday: "二",
+    wednesday: "三",
+    thursday: "四",
+    friday: "五",
+    saturday: "六",
+    sunday: "日"
   },
-  "week_full": {
-    "monday": "週一",
-    "tuesday": "週二",
-    "wednesday": "週三",
-    "thursday": "週四",
-    "friday": "週五",
-    "saturday": "週六",
-    "sunday": "週日"
+  week_full: {
+    monday: "週一",
+    tuesday: "週二",
+    wednesday: "週三",
+    thursday: "週四",
+    friday: "週五",
+    saturday: "週六",
+    sunday: "週日"
   },
-  "site_message_type": {
-    "discount_notification": "優惠通知",
-    "winning_notification": "中獎通知"
+  site_message_type: {
+    discount_notification: "優惠通知",
+    winning_notification: "中獎通知"
   },
-  "announcement_object": {
-    "designated_agent": "指定代理",
-    "full_agent": "全代理"
+  announcement_object: {
+    designated_agent: "指定代理",
+    full_agent: "全代理"
   },
-  "account_management": {
-    "account_management": "帳号管理",
-    "master_agent_management": "バックエンドアカウント",
-    "permission_management": "権限設定",
-    "action_log": "操作記録",
-    "agent_management": "代理管理",
-    "agent_account_management": "代理アカウント管理",
-    "annoucement_management": "公告管理",
-    "latest_annoucement": "最新公告",
-    "member_management": "会員管理",
-    "member_list": "会員リスト",
-    "member_level": "会員層級",
-    "member_quota": "会員クレジット調整",
-    "member_tag_management": "会員タグ管理",
-    "member_credit_limit_tiers": "会員のクレジット限度額レベル",
-    "member_level_settings": "層級設定",
-    "member_level_modify": "層級変更",
-    "member_level_history": "変更履歴",
-    "send_rewards_list": "派発リスト",
-    "statistic_report": "統計レポート",
-    "cash_report": "現金レポート",
-    "deposit_record_inquiry": "入金履歴検索",
-    "withdrawal_record_inquiry": "出金履歴検索",
-    "product_bet_report": "製品賭けレポート",
-    "account_flow_report": "取引明細",
-    "master_agent_bet_report": "総代賭けレポート",
-    "agent_bet_report": "代理賭けレポート",
-    "bet_report": "賭けレポート",
-    "bet_record_inquiry": "賭け記録検索",
-    "user_report": "ユーザーレポート",
-    "day_report": "日次レポート",
-    "file_management": "文書管理",
-    "file_download": "文書ダウンロード"
+  account_management: {
+    account_management: "帳号管理",
+    master_agent_management: "バックエンドアカウント",
+    permission_management: "権限設定",
+    action_log: "操作記録",
+    agent_management: "代理管理",
+    agent_account_management: "代理アカウント管理",
+    annoucement_management: "公告管理",
+    latest_annoucement: "最新公告",
+    member_management: "会員管理",
+    member_list: "会員リスト",
+    member_level: "会員層級",
+    member_quota: "会員クレジット調整",
+    member_tag_management: "会員タグ管理",
+    member_credit_limit_tiers: "会員のクレジット限度額レベル",
+    member_level_settings: "層級設定",
+    member_level_modify: "層級変更",
+    member_level_history: "変更履歴",
+    send_rewards_list: "派発リスト",
+    statistic_report: "統計レポート",
+    cash_report: "現金レポート",
+    deposit_record_inquiry: "入金履歴検索",
+    withdrawal_record_inquiry: "出金履歴検索",
+    product_bet_report: "製品賭けレポート",
+    account_flow_report: "取引明細",
+    master_agent_bet_report: "総代賭けレポート",
+    agent_bet_report: "代理賭けレポート",
+    bet_report: "賭けレポート",
+    bet_record_inquiry: "賭け記録検索",
+    user_report: "ユーザーレポート",
+    day_report: "日次レポート",
+    file_management: "文書管理",
+    file_download: "文書ダウンロード"
   },
   "permission_menu": {
     "account_management": "アカウント管理",
@@ -1656,23 +1724,23 @@ export default {
     "website_management": "ウェブサイト設定",
     "cms": "CMS設定"
   },
-  "chart_header": {
-    "total_betting": "総投注額",
-    "total_winloss": "収支",
-    "total_trend": "トレンド"
+  chart_header: {
+    total_betting: "総投注額",
+    total_winloss: "収支",
+    total_trend: "トレンド"
   },
-  "repeat_distribution_type": {
-    "repeat": "重複",
-    "not_repeating": "非重複"
+  repeat_distribution_type: {
+    repeat: "重複",
+    not_repeating: "非重複"
   },
-  "level_up_type": {
-    "achieved_in_all_currencies": "全ての通貨達成",
-    "single_currency_achieved": "単一の通貨達成"
+  level_up_type: {
+    achieved_in_all_currencies: "全ての通貨達成",
+    single_currency_achieved: "単一の通貨達成"
   },
-  "receive_status": {
-    "received": "受領済み",
-    "unaccalimed": "未受領",
-    "cancel": "取消"
+  receive_status: {
+    received: "受領済み",
+    unaccalimed: "未受領",
+    cancel: "取消"
   },
   "account_flow_type": {
     "deposit": "入金",

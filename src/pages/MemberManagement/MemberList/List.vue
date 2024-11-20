@@ -1,6 +1,11 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
+    <query
+      v-model:total="totalSize"
+      :configs="queryConfigs"
+      @query-update="onSubmit"
+      @query-catchForm="catchQueryForms"
+    >
       <template #mainContent>
         <div class="row q-mb-md justify-start">
           <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
@@ -35,6 +40,10 @@
             v-if="permission.edit"
             @click="onBatch(2)"
           />
+          <q-btn outline color="main-color" @click="onExport" class="q-ml-md">
+            {{ $t("btn.export") }}
+            <q-icon class="q-ml-xs" size="xs" name="archive" />
+          </q-btn>
         </div>
 
         <q-table
@@ -139,26 +148,30 @@
 <script lang="ts" setup>
   import { reactive, computed, onMounted, watch, ref } from "vue"
   import { useI18n } from "vue-i18n"
-  import { QTableProps, useQuasar } from "quasar"
+  import { QTableProps, useQuasar, Notify } from "quasar"
   import { useRouter, useRoute } from "vue-router"
 
-  import { SORT_BY } from "@/utils/constants"
+  import { ERROR_CODE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getMemberList, batchMemberState, updateMemberState } from "@/api/member"
+  import { getMemberList, batchMemberState, updateMemberState, getMemberListExport } from "@/api/member"
+  import { getExportExcel } from "@/api/common"
+
   import type { GetMemberList } from "@/api/request.type"
   import type { MemberItem } from "@/api/response.type"
   import { useQueryStore } from "@/stores/queryStore"
   import { useLanguageStore } from "@/stores/languageStore"
   import { usePermission } from "@/hook/usePermission"
+  import { useEnv } from "src/hook/useEnv"
 
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
 
   const $q = useQuasar()
-
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   const dialogConfigs = reactive<{ [key: string]: IDialogConfig }>({
     remove: {
       dialogLabelI18nKey: "btn.tip",
@@ -256,6 +269,7 @@
     useExcludeMemberTag: true,
     useMemberLevel: true,
     useExcludeMemberLevel: true,
+    useSelfExclusionStatus: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "table_header.registration_time",
     dateTimeIsUnnecessary: true
@@ -269,6 +283,10 @@
   async function onSubmit(queryForm: GetMemberList) {
     catchQueryForm = queryForm
     await search(queryForm)
+  }
+
+  const catchQueryForms = (params: GetMemberList) => {
+    catchQueryForm = params
   }
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
@@ -386,6 +404,49 @@
     return moneyFormat(format?.balance) || ""
   }
 
+  const onExport = async () => {
+    const params: GetMemberList = catchQueryForm
+
+    const res = await getMemberListExport(params)
+
+    if (res?.code === 0) {
+      getExport(res.data.export_uuid)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+  const getExport = async (uuid: string) => {
+    const sendData = {
+      uuid: uuid
+    }
+    const res = await getExportExcel(sendData)
+    if (res?.code === 0) {
+      const fileUrl = `${VITE_APP_BASE_API}/${res.data.path}`
+      // 生成一個隱藏的 <a> 標籤
+      const a = document.createElement("a")
+      a.href = fileUrl
+      a.style.display = "none"
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+    } else if (res?.code === ERROR_CODE.Enums.PROCESSING) {
+      setTimeout(() => {
+        getExport(uuid)
+      }, 3000)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
   watch(
     () => languageStore.currentLanguageOption.backendKey,
     (val) => {

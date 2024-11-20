@@ -12,6 +12,7 @@ export const getCommissionDetailList = async (params: Request.GetCommissionDetai
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
     dispatch_type: params.rewardType,
+    wallet_type: params.wallet_type,
     offset: params.offset,
     size: params.size
   }
@@ -68,6 +69,7 @@ export const getCommssionSettingList = async (params: Request.GetCommissionSetti
     dispatch_type: params.rewardType,
     enable: params.enable,
     lang: params.lang,
+    wallet_type: params.wallet_type,
     offset: params.offset,
     size: params.size
   }

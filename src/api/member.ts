@@ -32,7 +32,8 @@ export const getMemberList = (params: Request.GetMemberList) => {
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
-    size: params.size
+    size: params.size,
+    self_exclusion_status: params.selfExclusionStatus
   }
   return get<Response.GetMemberList>("/member/list", payload, {
     name: "getMemberList",
@@ -50,6 +51,28 @@ export const batchMemberState = (params: { enabled: boolean }) =>
   put<Response.GetMemberList>(`/member/enabled/all`, params, {
     name: "batchMemberState"
   })
+
+//會員列表匯出
+export const getMemberListExport = async (params: Request.GetMemberList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    account: params.memberAccount,
+    enabled: params.enable,
+    block: params.frozenStatus,
+    ref_account: params.recommender,
+    label: params.memberTag,
+    not_label: params.not_label,
+    level: params.memberLevel,
+    not_level: params.not_level,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    self_exclusion_status: params.selfExclusionStatus
+  }
+  return get<Response.exportItem>("/member/list/export", payload, {
+    name: "getMemberListExport",
+    needToken: true
+  })
+}
 
 export const getMemberDetail = (params: Request.GetMemberDetail) =>
   get<Response.GetMemberList & { member_level: number }>(
@@ -344,6 +367,7 @@ export const getMemberQuotaList = (params: Request.MemberQuotaList) => {
     reason_id: params.quotaModifyReason,
     currency_id: params.currency,
     trans_code: params.orderNumber,
+    wallet_type: params.wallet_type,
     start: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
     offset: params.offset,
@@ -409,8 +433,10 @@ export type quotaDeposit = {
   currency_id: number
   reason_id: number
   amount: number
-  //promotion_id: number
+  audit_rate: number | string
+  promotion_id: number
   remark: string
+  wallet_type: number
 }
 export const MemberQuotaDeposit = (params: quotaDeposit) =>
   post<Response.EditQuota>("/member_adjustment/deposit", params, {
@@ -444,8 +470,12 @@ export type GetPromotionList = {
 
 export const getPromotionList = async (params: GetPromotionList) => {
   const payload = {
-    currency_id: params.currency
-    //enable: params.enable
+    currency_id: params.currency,
+    enable: params.enable,
+    activity: true,
+    size: 50
+    /*start_date: params.start,
+    end_date: params.end*/
   }
   return get<Response.BaseList<Response.GetPromotionList>>("promotions/list", payload, { name: "getPromotionList" })
 }
@@ -645,6 +675,7 @@ export const getMemberTransactionReport = async (params: Request.GetMemberTransa
     offset: number
     size: number
     date_type: number
+    wallet_type: number
     start_date?: string
     end_date?: string
   }
@@ -654,6 +685,7 @@ export const getMemberTransactionReport = async (params: Request.GetMemberTransa
     payment_type: params.paymentType,
     action_type: params.tradingActionType,
     code: params.transactionNumber,
+    wallet_type: params.wallet_type,
     offset: params.offset,
     size: params.size,
     date_type: typeof params.dateType === "string" ? 0 : params.dateType,
