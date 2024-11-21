@@ -305,7 +305,7 @@
         </div>
       </q-card-section>
 
-      <q-card-section class="q-pb-xs"  v-if="false">
+      <q-card-section class="q-pb-xs">
         <div class="row">
           <div class="text-h5 text-bold q-mr-md">KYC</div>
         </div>
@@ -325,7 +325,7 @@
         </div>
       </q-card-section>
 
-      <q-card-section v-if="false">
+      <q-card-section>
         <div class="row q-col-gutter-md">
           <KycCard
             v-for="kycSetting in kycSettings"
