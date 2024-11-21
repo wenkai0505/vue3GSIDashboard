@@ -6,7 +6,8 @@
           <div class="col-12 col-md-6">
             <div class="row items-center justify-center q-mx-auto" style="width: 17.375rem">
               <div class="q-mx-auto text-center q-pa-lg logoWrapper">
-                <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" />
+                <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" v-if="siteStore.siteLogo !== ''" />
+                <q-img class="logo" :src="`${envData().VITE_APP_BASE_API}/${siteStore.siteLogo}`" v-else />
               </div>
 
               <h5 class="col-12 text-center text-bold q-mt-none q-mb-md">{{ $t("btn.login") }}</h5>
@@ -109,8 +110,11 @@
   import { useUserInfo } from "src/hook/useUserInfo"
   import { useImage } from "@/hook/useImage"
   import { login, LoginData } from "@/api/login"
+  import { getGeneralAgentLogo } from "@/api/common"
   import { useI18n } from "vue-i18n"
   import { useRule } from "src/hook/useRule"
+  import { useSiteStore } from "src/stores/siteStore"
+
   const { t } = useI18n()
 
   const { genTimeFormat } = useCommon()
@@ -118,7 +122,7 @@
   const rules = useRule()
   const $q = useQuasar()
   const router = useRouter()
-
+  const siteStore = useSiteStore()
   const nowYear = computed(() => genTimeFormat(new Date(), "yyyy"))
 
   const className = computed(() => {
@@ -142,7 +146,7 @@
   const recaptchaRef = ref()
 
   const { envData } = useEnv()
-
+  const { VITE_APP_BASE_API } = envData()
   const formData = reactive({
     account: "",
     password: "",
@@ -228,7 +232,12 @@
     recaptchaRef.value.resetValidation()
   }
 
-  onMounted(() => {})
+  onMounted(async () => {
+    const res = await getGeneralAgentLogo()
+    if (res.code === 0) {
+      await siteStore.updateSiteLogo(res.data.path)
+    }
+  })
 </script>
 
 <style lang="scss" scoped>

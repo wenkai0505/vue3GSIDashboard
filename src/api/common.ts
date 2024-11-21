@@ -100,6 +100,17 @@ export const getExportExcel = async (params: { uuid: string }) => {
   )
 }
 
+/*取得後台LOGO*/
+export const getGeneralAgentLogo = async () => {
+  return await get<Response.exportItem>(
+    "/user/master/logo/path",
+    {},
+    {
+      name: "getExportExcel"
+    }
+  )
+}
+
 // 代理端 dashboard 假資料
 // export const getDashboard = (params: Request.GetDashboard) => ({
 //   code: 0,
