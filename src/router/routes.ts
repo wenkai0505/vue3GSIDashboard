@@ -937,6 +937,241 @@ export const routes: RouteRecordRaw[] = [
             ]
           },
           {
+            path: "/WebsiteSettings/Cms",
+            name: "Cms",
+            component: () => import("pages/WebsiteSettings/Cms/Index.vue"),
+            redirect: "/WebsiteSettings/Cms/Home/List",
+            meta: {
+              breadcrumb: [{ name: "Cms", i18nKey: "menu.cms", link: "/WebsiteSettings/Cms/Home" }],
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_CMS_SETTINGS]
+            },
+            children: [
+              {
+                path: "Home",
+                name: "CmsHome",
+                component: () => import("pages/WebsiteSettings/Cms/Home/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/Home/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/Home/List.vue"),
+                    name: "CmsHomeList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/Home/AddEdit.vue"),
+                    name: "CmsHomeAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/Home/AddEdit.vue"),
+                    name: "CmsHomeEdit",
+                    meta: {}
+                  }
+                ]
+              },
+              {
+                path: "NavigationBar",
+                name: "CmsNavigationBar",
+                component: () => import("pages/WebsiteSettings/Cms/NavigationBar/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/NavigationBar/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/NavigationBar/List.vue"),
+                    name: "CmsNavigationBarList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/NavigationBar/AddEdit.vue"),
+                    name: "CmsNavigationBarAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/NavigationBar/AddEdit.vue"),
+                    name: "CmsNavigationBarEdit",
+                    meta: {}
+                  }
+                ]
+              },
+              {
+                path: "Menu",
+                name: "CmsMenu",
+                component: () => import("pages/WebsiteSettings/Cms/Menu/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/Menu/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/Menu/List.vue"),
+                    name: "CmsMenuList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/Menu/AddEdit.vue"),
+                    name: "CmsMenuAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/Menu/AddEdit.vue"),
+                    name: "CmsMenuEdit",
+                    meta: {}
+                  }
+                ]
+              },
+              {
+                path: "H5FooterMenu",
+                name: "CmsH5FooterMenu",
+                component: () => import("pages/WebsiteSettings/Cms/H5FooterMenu/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/H5FooterMenu/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/H5FooterMenu/List.vue"),
+                    name: "CmsH5FooterMenuList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/H5FooterMenu/AddEdit.vue"),
+                    name: "CmsH5FooterMenuAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/H5FooterMenu/AddEdit.vue"),
+                    name: "CmsH5FooterMenuEdit",
+                    meta: {}
+                  }
+                ]
+              },
+              {
+                path: "WebIntroduction",
+                name: "CmsWebIntroduction",
+                component: () => import("pages/WebsiteSettings/Cms/WebIntroduction/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/WebIntroduction/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/WebIntroduction/List.vue"),
+                    name: "CmsWebIntroductionList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/WebIntroduction/AddEdit.vue"),
+                    name: "CmsWebIntroductionAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/WebIntroduction/AddEdit.vue"),
+                    name: "CmsWebIntroductionEdit",
+                    meta: {}
+                  }
+                ]
+              },
+              {
+                path: "FooterSetting",
+                name: "CmsFooterSetting",
+                component: () => import("pages/WebsiteSettings/Cms/FooterSetting.vue"),
+                meta: {}
+              },
+              {
+                path: "IndexPageImage",
+                name: "CmsIndexPageImage",
+                component: () => import("pages/WebsiteSettings/Cms/IndexPageImage/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/IndexPageImage/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/IndexPageImage/List.vue"),
+                    name: "CmsIndexPageImageList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/IndexPageImage/AddEdit.vue"),
+                    name: "CmsIndexPageImageAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/IndexPageImage/AddEdit.vue"),
+                    name: "CmsIndexPageImageEdit",
+                    meta: {}
+                  }
+                ]
+              },
+              {
+                path: "FloatingIcon",
+                name: "CmsFloatingIcon",
+                component: () => import("pages/WebsiteSettings/Cms/FloatingIcon/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/FloatingIcon/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/FloatingIcon/List.vue"),
+                    name: "CmsFloatingIconList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/FloatingIcon/AddEdit.vue"),
+                    name: "CmsFloatingIconAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/FloatingIcon/AddEdit.vue"),
+                    name: "CmsFloatingIconEdit",
+                    meta: {}
+                  }
+                ]
+              },
+              {
+                path: "ContactUs",
+                name: "CmsContactUs",
+                component: () => import("pages/WebsiteSettings/Cms/ContactUs/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/ContactUs/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/ContactUs/List.vue"),
+                    name: "CmsContactUsList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/ContactUs/AddEdit.vue"),
+                    name: "CmsContactUsAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/ContactUs/AddEdit.vue"),
+                    name: "CmsContactUsEdit",
+                    meta: {}
+                  }
+                ]
+              }
+            ]
+          },
+          {
             path: "/WebsiteSettings/ProductEntranceMap/:gameType?",
             name: "ProductEntranceMap",
             component: () => import("pages/WebsiteSettings/ProductEntranceMap/Index.vue"),
@@ -1016,7 +1251,7 @@ export const routes: RouteRecordRaw[] = [
                 }
               ],
               menuShow: ["agent", "anibetAgent", "amusevip"],
-              permission: [PERMISSION.Enums.A_F_BANNER_SETTINGS]
+              permission: [PERMISSION.Enums.A_F_WEBIMAGE_SETTINGS]
             },
             children: [
               {
@@ -1038,13 +1273,13 @@ export const routes: RouteRecordRaw[] = [
             path: "/WebsiteSettings/ClinetSideSettings",
             name: "ClinetSideSettings",
             component: () => import("pages/WebsiteSettings/ClinetSideSettings/Index.vue"),
-            redirect: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings",
+            redirect: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteLanguageSettings",
             meta: {
               breadcrumb: [
                 {
                   name: "網站設定",
                   i18nKey: "menu.website_settings",
-                  link: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings"
+                  link: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteLanguageSettings"
                 }
               ],
               menuShow: ["agent", "anibetAgent", "amusevip"], //TODO
@@ -1052,9 +1287,21 @@ export const routes: RouteRecordRaw[] = [
             },
             children: [
               {
+                path: "ClinetWebSiteLanguageSettings",
+                name: "ClinetWebSiteLanguageSettings",
+                component: () => import("pages/WebsiteSettings/ClinetSideSettings/ClinetWebSiteLanguageSettings.vue"),
+                meta: {}
+              },
+              {
                 path: "ClinetWebSiteSettings",
                 name: "ClinetWebSiteSettings",
                 component: () => import("pages/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings.vue"),
+                meta: {}
+              },
+              {
+                path: "ClinetWebSiteRegSettings",
+                name: "ClinetWebSiteRegSettings",
+                component: () => import("pages/WebsiteSettings/ClinetSideSettings/ClinetWebSiteRegSettings.vue"),
                 meta: {}
               }
             ]
@@ -1063,7 +1310,7 @@ export const routes: RouteRecordRaw[] = [
       },
       {
         path: "/Product",
-        redirect: "/Product/ProductSwitch",
+        redirect: "/Product/Manage",
         meta: {
           breadcrumb: [{ name: "產品", i18nKey: "menu.product", link: "/" }],
           icon: "product",
@@ -1081,7 +1328,7 @@ export const routes: RouteRecordRaw[] = [
             meta: {
               breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
               icon: "toggle_on",
-              menuShow: ["agent", "generalAgent", "anibetAgent", "amusevip"], // 總控隱藏
+              menuShow: ["generalAgent"], // 總控隱藏
               permission: [
                 PERMISSION.Enums.S_F_PRODUCT_SWITCH,
                 PERMISSION.Enums.M_F_PRODUCT_SWITCH,
@@ -1089,17 +1336,60 @@ export const routes: RouteRecordRaw[] = [
               ]
             }
           },
+          // {
+          //   path: "/Product/GameEntranceSettings",
+          //   component: () => import("pages/Product/GameEntranceSettings.vue"),
+          //   meta: {
+          //     breadcrumb: [
+          //       { name: "遊戲入口設置", i18nKey: "menu.game_entrance_settings", link: "/Product/GameEntranceSettings" }
+          //     ],
+          //     icon: "construction",
+          //     menuShow: ["agent", "anibetAgent", "amusevip"], // 總控隱藏
+          //     permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
+          //   }
+          // },
           {
-            path: "/Product/GameEntranceSettings",
-            component: () => import("pages/Product/GameEntranceSettings.vue"),
+            path: "/Product/Manage",
+            component: () => import("pages/Product/Manage/Index.vue"),
             meta: {
-              breadcrumb: [
-                { name: "遊戲入口設置", i18nKey: "menu.game_entrance_settings", link: "/Product/GameEntranceSettings" }
+              breadcrumb: [{ name: "產品管理", i18nKey: "menu.product", link: "/" }],
+              icon: "toggle_on",
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [
+                PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+                PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+                PERMISSION.Enums.A_F_PRODUCT_SWITCH
               ],
-              icon: "construction",
-              menuShow: ["agent", "anibetAgent", "amusevip"], // 總控隱藏
-              permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
-            }
+              name: "ProductManage"
+            },
+            children: [
+              {
+                path: "",
+                name: "ProductManageList",
+                component: () => import("pages/Product/Manage/List.vue"),
+                meta: {}
+              },
+              {
+                path: "/Product/Manage/Setting",
+                name: "ProductManageSetting",
+                component: () => import("pages/Product/Manage/Setting.vue"),
+                meta: {
+                  permission: [
+                    PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+                    PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+                    PERMISSION.Enums.A_F_PRODUCT_SWITCH
+                  ]
+                }
+              },
+              {
+                path: "/Product/Manage/GameSetting",
+                name: "ProductManageGameSetting",
+                component: () => import("pages/Product/Manage/GameSetting.vue"),
+                meta: {
+                  permission: [PERMISSION.Enums.S_F_GAME_ENTRANCE_SETTINGS, PERMISSION.Enums.A_F_GAME_ENTRANCE_SETTINGS]
+                }
+              }
+            ]
           },
           {
             path: "/Product/ProductMaintenanceSettings",

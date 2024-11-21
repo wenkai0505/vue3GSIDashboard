@@ -1,4 +1,4 @@
-import { get, put } from "@/utils/request"
+import { get, put, post } from "@/utils/request"
 import * as Request from "@/api/request.type"
 import * as Response from "@/api/response.type"
 
@@ -6,6 +6,33 @@ export const getCurrencyList = () =>
   get<Response.GetCurrencyList>("/payment/currency", undefined, {
     name: "getCurrencyList"
   })
+
+/*取得語系列表*/
+export const getLanSettingList = async () => {
+  return get<{ name: string; code: string }[]>("/options/languages", {}, { name: "getLanSettingList" })
+}
+
+/** 取得語系設定 */
+export const getLanSettings = async (type: string) => {
+  //會員端
+  if (type === "member") {
+    return get<Response.GetLanSettings>("/language/member", {}, { name: "getLanSettings" })
+  } else {
+    return get<Response.GetLanSettings>("/language/panel", {}, { name: "getLanSettings" })
+  }
+}
+/** 更新語系設定 */
+export const putLanSettings = async (
+  payload: { languages: Response.CmsLangTitle[]; default_language: string },
+  type: string
+) => {
+  //會員端
+  if (type === "member") {
+    return put("/language/member", payload, { name: "putLanSettings" })
+  } else {
+    return put("/language/panel", payload, { name: "putLanSettings" })
+  }
+}
 
 /** 取得網站設定 */
 export const getSettings = () =>
@@ -16,6 +43,11 @@ export const getSettings = () =>
 /** 更新網站設定 */
 export const putSettings = async (payload: Request.PutSettings) => {
   return put("settings", payload, { name: "putSettings" })
+}
+
+/** 取得客服連結列表 */
+export const getCustomerServiceList = async () => {
+  return get<Response.CustomerServiceLinkList>("customer_service/dropdown", {}, { name: "getCustomerServiceList" })
 }
 
 export const getAdminAccountPermission = (params: Request.GetAdminAccountPermission) =>
@@ -53,6 +85,10 @@ export const getDashboard = (params: Request.GetDashboard) =>
   get<Response.GetDashboard>("/dashboard", params, {
     name: "getDashboard"
   })
+
+export const addEditImg = async (params: { image: string }) => {
+  return post(`/images`, params, { name: "addEditImg" })
+}
 
 export const getExportExcel = async (params: { uuid: string }) => {
   return await get<Response.exportItem>(

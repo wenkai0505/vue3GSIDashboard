@@ -32,21 +32,27 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, computed } from "vue"
+  import { ref, reactive, computed } from "vue"
   import { useRoute } from "vue-router"
 
   const splitterModel = ref(100)
   const route = useRoute()
 
-  const tabs = computed(() => {
-    return {
-      list: [
-        {
-          routerName: "ClinetWebSiteSettings",
-          i18nKey: "menu.website_settings"
-        }
-      ],
-      selector: ""
-    }
+  const tabs = reactive({
+    list: [
+      {
+        routerName: "ClinetWebSiteLanguageSettings",
+        i18nKey: "menu.language_settings"
+      },
+      {
+        routerName: "ClinetWebSiteSettings",
+        i18nKey: "menu.website_settings"
+      },
+      {
+        routerName: "ClinetWebSiteRegSettings",
+        i18nKey: "menu.login_registration_settings"
+      }
+    ],
+    selector: ""
   })
 </script>

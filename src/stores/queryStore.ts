@@ -5,13 +5,13 @@ import { defineStore } from "pinia"
 import type * as Response from "@/api/response.type"
 import { getProductDropdown, getProductGameType } from "@/api/product"
 import { getGameNameDropdown } from "@/api/game"
-import { getCurrencyList } from "@/api/common"
+import { getCurrencyList, getCustomerServiceList } from "@/api/common"
 import { getMemberLevelList } from "@/api/memberLevel"
 import { useLanguageStore } from "@/stores/languageStore"
 import { getAdminAccountPermissionList } from "@/api/adminAccount"
 import { getAccountFlowType } from "@/api/report"
 import { getMemberTags } from "@/api/member"
-
+import { getCmsList, getCmsInternalList, getCmsWebIntroductionList } from "@/api/cms"
 /**
  * 暫時用來產假 enum 資料
  * @param enums
@@ -50,6 +50,10 @@ export type ProductDropdownMap = {
 
 export type GameDropdownMap = {
   [key: number]: Response.GameNameItem
+}
+
+export type GameTypeIdMap = {
+  [key: number]: string
 }
 
 interface SubPermission {
@@ -95,6 +99,11 @@ export const useQueryStore = defineStore("queryStore", {
       agentDropdownList: [] as string[],
       productNameList: [] as string[],
       gameTypeList: [] as DropdownType[],
+      customerServiceLinkList: [] as DropdownType[],
+      cmsHomeList: [] as DropdownType[],
+      cmsInternalList: [] as DropdownType[],
+      cmsWebIntroductionList: [] as DropdownType[],
+      gameTypeIdMap: {} as GameTypeIdMap,
       quotaTypeList: [] as Constants.QUOTA_TYPE.Enums[],
       quotaModifyReasonList: [] as Constants.QUOTA_MODIFY_REASON.Enums[],
       permissionLevel: [] as any[],
@@ -257,7 +266,94 @@ export const useQueryStore = defineStore("queryStore", {
       const sortedData = data.sort((a, b) => a.id - b.id)
 
       this.gameTypeList = sortedData.map((e) => {
+        this.gameTypeIdMap[e.id] = e.game_type
         const label = e.game_type
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getCustomerServiceLinkList() {
+      if (this.customerServiceLinkList.length) {
+        return
+      }
+      const { data } = await getCustomerServiceList()
+      if (!data || !data.length) {
+        this.customerServiceLinkList.length = 0
+        return
+      }
+      const sortedData = data.sort((a, b) => a.id - b.id)
+
+      this.customerServiceLinkList = sortedData.map((e) => {
+        const label = e.title
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getCmsHomeList() {
+      if (this.cmsHomeList.length) {
+        return
+      }
+      const { data } = await getCmsList({ type: Constants.CMS_TYPE.Enums.HOME })
+      if (!data || !data.length) {
+        this.cmsHomeList.length = 0
+        return
+      }
+      const sortedData = data.sort((a, b) => a.id - b.id)
+
+      this.cmsHomeList = sortedData.map((e) => {
+        const label = e.title
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getCmsInternaslList() {
+      if (this.cmsInternalList.length) {
+        return
+      }
+      const { data } = await getCmsInternalList()
+
+      if (!data || !data.length) {
+        this.cmsInternalList.length = 0
+        return
+      }
+      const sortedData = data.sort((a, b) => a.id - b.id)
+
+      this.cmsInternalList = sortedData.map((e) => {
+        const label = e.did
+        const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getCmsWebIntroductionsList() {
+      if (this.cmsWebIntroductionList.length) {
+        return
+      }
+      const { data } = await getCmsWebIntroductionList()
+
+      if (!data || !data.length) {
+        this.cmsWebIntroductionList.length = 0
+        return
+      }
+      const sortedData = data.sort((a, b) => a.id - b.id)
+
+      if (data) {
+        this.cmsWebIntroductionList = []
+      }
+
+      this.cmsWebIntroductionList = sortedData.map((e) => {
+        const label = e.title
         const value = e.id
         return {
           label,

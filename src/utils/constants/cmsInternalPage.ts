@@ -1,0 +1,88 @@
+export enum Enums {
+  /** 註冊 */
+  REGISTER = 1,
+
+  /** 首頁 */
+  HOMEPAGE = 2,
+
+  /** 忘記密碼 */
+  FORGET_PASSWORD = 3,
+
+  /** 會員公告 */
+  ANNOUNCEMENT = 4,
+
+  /** 產品大廳-各供應商入口 */
+  PRODUCT_HALL = 5,
+
+  /** VIP */
+  VIP = 6,
+
+  /** 基本資料 */
+  BASIC_INFORMATION = 7,
+
+  /** 出款設定 */
+  WITHDRAWAL_SETTING = 8,
+
+  /** 修改密碼 */
+  CHANGE_PASSWORD = 9,
+
+  /** 站內信 */
+  SITE_MESSAGE = 10,
+
+  /** 歷史紀錄 */
+  HISTORY = 11,
+
+  /** 存款 */
+  DEPOSIT = 12,
+
+  /** 出款 */
+  WITHDRAWAL = 13,
+
+  /** 處理中訂單 */
+  PROCESSING_ORDER = 14,
+
+  /** 代理詳情 */
+  AFFILIATE_DETAIL = 15,
+
+  /** 優惠活動 */
+  PROMOTION = 16,
+
+  /** APP下載頁面 */
+  APP_DOWNLOAD = 17,
+
+  /** 網站資訊 */
+  WEBSITE_INFORMATION = 18,
+
+  /** 領取禮金 */
+  RECEIVE_BONUS = 19,
+
+  /** KYC */
+  KYC = 20,
+
+  /** NEWS */
+  NEWS = 21
+}
+
+export const I18nKeys: Record<Enums, string> = {
+  [Enums.REGISTER]: "menu.register",
+  [Enums.HOMEPAGE]: "menu.home",
+  [Enums.FORGET_PASSWORD]: "menu.forgetPassword",
+  [Enums.ANNOUNCEMENT]: "menu.member_announcement",
+  [Enums.PRODUCT_HALL]: "menu.product_lobby",
+  [Enums.VIP]: "menu.vip",
+  [Enums.BASIC_INFORMATION]: "menu.basicInformation",
+  [Enums.WITHDRAWAL_SETTING]: "menu.withdrawalSettings",
+  [Enums.CHANGE_PASSWORD]: "common.change_password",
+  [Enums.SITE_MESSAGE]: "menu.siteMessage",
+  [Enums.HISTORY]: "menu.historicalRecord",
+  [Enums.DEPOSIT]: "common.deposit_flow_type",
+  [Enums.WITHDRAWAL]: "common.withdrawal_flow_type",
+  [Enums.PROCESSING_ORDER]: "menu.order",
+  [Enums.AFFILIATE_DETAIL]: "menu.agentDetails",
+  [Enums.PROMOTION]: "common.promotion",
+  [Enums.APP_DOWNLOAD]: "menu.download",
+  [Enums.WEBSITE_INFORMATION]: "menu.websiteInformation",
+  [Enums.RECEIVE_BONUS]: "menu.getMoney",
+  [Enums.KYC]: "menu.kyc",
+  [Enums.NEWS]: "menu.news"
+}

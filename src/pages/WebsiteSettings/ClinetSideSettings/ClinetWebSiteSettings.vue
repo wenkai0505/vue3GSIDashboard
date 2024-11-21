@@ -4,7 +4,8 @@
       <div class="msk" v-if="!permission.edit"></div>
       <q-form class="form-container" @submit="setSettings">
         <q-card class="q-pa-md bg-transparent" flat>
-          <!-- <q-card-section class="row q-gutter-xl q-pa-none">
+          <q-card-section class="row q-gutter-xl q-pa-none">
+            <!-- 遊戲大廳開啟方式 -->
             <div>
               <div>{{ $t("website_settings.open_lobby_mode") }}</div>
               <q-select
@@ -18,7 +19,8 @@
                 map-options
               />
             </div>
-            <div class="q-pl-xl">
+            <!-- 出款密碼 only okbet -->
+            <!-- <div class="q-pl-xl">
               <div>{{ $t("website_settings.require_withdrawal_password") }}</div>
               <div class="enable q-mt-xs">
                 <q-toggle
@@ -31,14 +33,14 @@
                   :label="form.require_withdrawal_password ? $t('common.enable') : $t('common.disable')"
                 />
               </div>
-            </div>
+            </div> -->
           </q-card-section>
           <q-card-section class="q-pa-none q-mt-lg">
             <div>{{ $t("website_settings.customer_support_links") }}</div>
             <div class="q-mt-xs link-container">
               <div v-for="service in Object.keys(form.customer_services)" :key="service" class="link-row">
                 <div class="title">{{ service }}</div>
-
+                <!-- 不同的客服連結，欄位不同 -->
                 <template v-if="service === CUSTOMER_SERVICES.StringKeys[CUSTOMER_SERVICES.Enums.Unus]">
                   <div class="column q-gutter-md no-wrap q-pt-xs">
                     <div class="enable">
@@ -76,8 +78,67 @@
                 </template>
               </div>
             </div>
-          </q-card-section> -->
+          </q-card-section>
+          <!-- KYC -->
+          <q-card-section class="q-pa-none q-mt-lg" v-if="false">
+            <div>{{ $t("website_settings.kyc_setting") }}</div>
+            <div class="q-mt-xs row kyc">
+              <template v-for="(kycSetting, i) in form.kyc_setting" :key="kycSetting">
+                <div class="col-3 kyc-outline">
+                  <div class="kyc-container">
+                    <!-- KYC 顯示控制 -->
+                    <div>
+                      <span class="text-subtitle2 text-black q-mr-sm">{{ $t("btn.show") }}</span>
+                      <q-toggle dense v-model="kycSetting.display" />
+                      <q-btn color="red" size="sm" class="q-ml-md" @click="updateKycCard(i)">{{
+                        $t("btn.remove")
+                      }}</q-btn>
+                    </div>
+                    <!-- KYC 類型 -->
+                    <div class="q-mt-md">
+                      <q-select
+                        class="kyc-select"
+                        dense
+                        options-dense
+                        outlined
+                        emit-value
+                        map-options
+                        v-model="kycSetting.type"
+                        :options="kycTypeList"
+                      >
+                        <template v-slot:before>
+                          <span class="text-subtitle2 text-black q-mr-sm">{{ $t("query_params.type") }}</span>
+                        </template>
+                      </q-select>
+                    </div>
+                    <!-- KYC 標題 -->
+                    <div class="q-mt-md row">
+                      <template v-for="lang in kycSetting.lang" :key="lang">
+                        <div class="col q-pr-md" v-if="langList.some((item) => item.label === lang.code)">
+                          <div>{{ lang.code.toLocaleUpperCase() }}:</div>
+                          <div>
+                            <q-input outlined v-model="lang.title" :label="$t('table_header.title')"></q-input>
+                            <q-input
+                              outlined
+                              class="q-mt-sm"
+                              type="textarea"
+                              v-model="lang.description"
+                              :label="$t('table_header.content2')"
+                            ></q-input>
+                          </div>
+                        </div>
+                      </template>
+                    </div>
+                  </div>
+                </div>
+              </template>
+              <div class="col-6 kyc-outline">
+                <div class="kyc-container kyc-add" @click="updateKycCard()">+</div>
+              </div>
+            </div>
+          </q-card-section>
 
+          <!-- 贈金錢包 -->
           <q-card-section class="q-pa-none q-mt-lg">
             <div>{{ $t("website_settings.gift_wallet_settings") }}</div>
             <div class="q-mt-xs link-container">
@@ -119,30 +180,39 @@
 </template>
 
 <script lang="ts" setup>
-  import { ref, reactive, computed, onMounted } from "vue"
+  import { ref, reactive, computed, onMounted, watchEffect } from "vue"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
   import { useCommon } from "src/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+  import { useSiteStore } from "src/stores/siteStore"
   import { getSettings, putSettings } from "src/api/common"
   import * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
-  import { BONUS_WALLET_TYPE } from "src/utils/constants"
+  import {
+    WITHDRAWAL_PASSWORD,
+    OPEN_LOBBY_MODE,
+    CUSTOMER_SERVICES,
+    KYC_TYPE,
+    BONUS_WALLET_TYPE
+  } from "src/utils/constants"
   import { usePermission } from "@/hook/usePermission"
 
+  type ServiceKey = keyof Request.PutSettings["customer_services"]
   const $q = useQuasar()
   const { t } = useI18n()
-  const { numberEnumToArray } = useCommon()
+  const { langList } = useSiteStore()
+  const { stringEnumToArray, numberEnumToArray } = useCommon()
 
   // 活動類型
-  // const openLobbyModeDropdownList = computed(() =>
-  //   stringEnumToArray(OPEN_LOBBY_MODE.Enums).map((e) => {
-  //     return {
-  //       label: t(OPEN_LOBBY_MODE.I18nKeys[e as OPEN_LOBBY_MODE.Enums]),
-  //       value: e
-  //     }
-  //   })
-  // )
+  const openLobbyModeDropdownList = computed(() =>
+    stringEnumToArray(OPEN_LOBBY_MODE.Enums).map((e) => {
+      return {
+        label: t(OPEN_LOBBY_MODE.I18nKeys[e as OPEN_LOBBY_MODE.Enums]),
+        value: e
+      }
+    })
+  )
 
   // 優先使用錢包類型
   const walletTypeOrderDropdownList = computed(() =>
@@ -153,10 +223,30 @@
       }
     })
   )
+  // KYC 類型
+  const kycTypeList = computed(() =>
+    numberEnumToArray(KYC_TYPE.Enums).map((e) => {
+      return {
+        label: t(KYC_TYPE.I18nKeys[e as KYC_TYPE.Enums]),
+        value: e
+      }
+    })
+  )
+
   const { permission } = usePermission()
   const isLoading = ref(false)
   const splitterModel = ref(100)
   const form = reactive<Request.PutSettings>({
+    // require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums.Require,
+    open_lobby_mode: OPEN_LOBBY_MODE.Enums.NEW_TAB,
+    customer_services: {
+      "Unus Live Chat": {
+        appID: "",
+        compID: "",
+        enable: false
+      }
+    },
+    kyc_setting: [],
     wallet_type_bonus_flag: false,
     wallet_type_order: BONUS_WALLET_TYPE.Enums.GENERALLY
   })
@@ -177,6 +267,18 @@
     }
   }
 
+  function updateKycCard(index?: number) {
+    if (index !== undefined) {
+      form.kyc_setting.splice(index, 1)
+    } else {
+      form.kyc_setting.push({
+        display: false,
+        type: KYC_TYPE.Enums.ID,
+        lang: []
+      })
+    }
+  }
+
   onMounted(async () => {
     const { search, tableData, status } = useSearch(getSettings)
     isLoading.value = true
@@ -190,17 +292,21 @@
       //   form.require_withdrawal_password = result.withdrawal_password
       // }
 
-      // if ("open_lobby_mode" in result) {
-      //   form.open_lobby_mode = result.open_lobby_mode
-      // }
+      if ("open_lobby_mode" in result) {
+        form.open_lobby_mode = result.open_lobby_mode
+      }
 
-      // if ("customer_services" in result) {
-      //   const services = JSON.parse(result.customer_services)
-      //   Object.keys(services).forEach((service) => {
-      //     const serviceKey = service as ServiceKey
-      //     form.customer_services[serviceKey] = services[serviceKey]
-      //   })
-      // }
+      if ("customer_services" in result) {
+        const services = JSON.parse(result.customer_services)
+        Object.keys(services).forEach((service) => {
+          const serviceKey = service as ServiceKey
+          form.customer_services[serviceKey] = services[serviceKey]
+        })
+      }
+
+      if ("kyc_setting" in result) {
+        form.kyc_setting = JSON.parse(result.kyc_setting)
+      }
 
       if ("wallet_type_bonus_flag" in result) {
         form.wallet_type_bonus_flag = result.wallet_type_bonus_flag
@@ -211,12 +317,30 @@
       }
     }
   })
+
+  watchEffect(() => {
+    if (form.kyc_setting) {
+      form.kyc_setting.forEach((kycSetting) => {
+        langList.forEach((lang) => {
+          const langExist = kycSetting.lang.find((item) => item.code === lang.label)
+
+          if (!langExist) {
+            kycSetting.lang.push({
+              code: lang.label,
+              title: "",
+              description: ""
+            })
+          }
+        })
+      })
+    }
+  })
 </script>
 
 <style lang="scss" scoped>
   @import "../../../css/_variable.sass";
   .form-container {
-    max-width: 57.5rem;
+    max-width: 100%;
     .select-open-lobby {
       width: 14.125rem;
       height: 2.25rem;
@@ -281,6 +405,48 @@
         font-size: 0.875rem;
         line-height: 1.25rem;
         color: #040207e0;
+      }
+    }
+    .kyc {
+      .kyc-outline {
+        width: 32.625rem;
+        padding-right: 1rem;
+        padding-bottom: 1rem;
+        .kyc-container {
+          border: 1px solid #c2c2ca;
+          border-radius: 0.5rem;
+          padding: 1rem;
+          .kyc-select {
+            height: 2.25rem;
+            :deep(.q-field__control) {
+              border-radius: 0.25rem;
+              min-height: 2.25rem;
+              height: 2.25rem;
+              :deep(.q-field__native) {
+                min-height: 2.25rem;
+                height: 2.25rem;
+              }
+            }
+            :deep(.q-field__append) {
+              border-radius: 0.25rem;
+              min-height: 2.25rem;
+              height: 2.25rem;
+            }
+          }
+          &.kyc-add {
+            height: 100%;
+            min-height: 20rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            line-height: 0;
+            cursor: pointer;
+            &:hover {
+              background-color: #c2c2ca;
+            }
+          }
+        }
       }
     }
     .submit-btn {

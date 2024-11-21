@@ -30,7 +30,6 @@ export function useSearch(searchFunction?: any) {
 
     try {
       const response = await searchFunction(params)
-      console.log(response, "response")
       isSuccess.value = response.status
       tableData.value = response.data?.list || response.data || []
       totalSize.value = response.data?.pagination?.total || undefined

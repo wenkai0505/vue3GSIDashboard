@@ -1742,6 +1742,7 @@ export default {
     "member_level": "Cấp độ thành viên",
     "gender": "Giới tính",
     "country": "Mã nước",
-    "bank_card_cannot_edited": "Thẻ ngân hàng không thể chỉnh sửa được"
+    "bank_card_cannot_edited": "Thẻ ngân hàng không thể chỉnh sửa được",
+    "sms_otp": "OTP"
   }
 };
