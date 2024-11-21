@@ -80,7 +80,7 @@
             </div>
           </q-card-section>
           <!-- KYC -->
-          <q-card-section class="q-pa-none q-mt-lg">
+          <q-card-section class="q-pa-none q-mt-lg" v-if="false">
             <div>{{ $t("website_settings.kyc_setting") }}</div>
             <div class="q-mt-xs row kyc">
               <template v-for="(kycSetting, i) in form.kyc_setting" :key="kycSetting">
