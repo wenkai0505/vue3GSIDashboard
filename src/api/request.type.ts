@@ -1380,11 +1380,6 @@ export type UpdateAgentCommissionItem = AddAgentCommissionItem & {
   id?: number
 }
 
-export type PutSettings = {
-  wallet_type_bonus_flag: boolean
-  wallet_type_order: BONUS_WALLET_TYPE.Enums
-}
-
 export type agentCommissionInfo = {
   lang: LANGUAGE_TYPE.Enums
   title: string
@@ -1493,6 +1488,8 @@ export type PutSettings = {
     }
   }
   kyc_setting: KycSetting[]
+  wallet_type_bonus_flag: boolean
+  wallet_type_order: BONUS_WALLET_TYPE.Enums
 }
 export type ProductManage = BaseRequest & {
   game_type: GAME_TYPE.Enums
