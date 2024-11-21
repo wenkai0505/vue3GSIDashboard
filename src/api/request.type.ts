@@ -234,6 +234,31 @@ export type ImageItem = {
   created_at: string
   created_by: number
 }
+
+// TODO: 確定api
+export type AddMemberAccount = {
+  account: string
+  password: string
+  ref_account: string
+  member_level: number
+  fullname: string
+  nickname: string
+  dob: string
+  gender: number
+  country: string
+  phone: string
+  email: string
+  sns_account_1: string
+  sns_account_2: string
+  nationality: string
+  place_of_birth: string
+  present_address: string
+  permanent_address: string
+  nature_of_work: string
+  source_of_income: string
+  gaming_site: string
+}
+
 export type GetMemberDetail = {
   id?: number
   account?: string

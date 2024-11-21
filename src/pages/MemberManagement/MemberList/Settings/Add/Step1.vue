@@ -2,6 +2,7 @@
   <q-card class="no-shadow bg-transparent add_card">
     <q-card-section>
       <div class="row q-col-gutter-md">
+        <div>{{ memberColumnList }}</div>
         <div class="col-6">
           <q-input
             v-model="form.account"
@@ -211,14 +212,6 @@
     <q-card-section align="center">
       <q-btn color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
     </q-card-section>
-    <Teleport to="body">
-      <vue-easy-lightbox
-        :visible="showFullscreenImage"
-        :imgs="showPic"
-        @hide="onHide"
-        :rotateDisabled="true"
-      ></vue-easy-lightbox>
-    </Teleport>
   </q-card>
 </template>
 
@@ -231,10 +224,9 @@
   import { getMemberQuotaMemberSearch } from "@/api/member"
   import { format } from "date-fns"
   import type { GetMemberDetail } from "@/api/request.type"
-  import { useImage } from "@/hook/useImage"
   import { countryPhoneCodes } from "@/utils/constants/countryPhoneCode"
-  import PreviewImage from "@/components/forms/PreviewImage.vue"
-  import VueEasyLightbox from "vue-easy-lightbox"
+  import { useMember } from "src/composables/useMember"
+  import { MEMBER_COLUMN_TYPE } from "src/utils/constants"
 
   // Define props
   const { formData } = defineProps<{
@@ -246,6 +238,8 @@
   const $q = useQuasar()
   const { t } = useI18n()
   const store = useQueryStore()
+  const { memberForm, memberColumnList, handleGetMemberColumn } = useMember()
+
   interface IDropdownItem<T> {
     label: string
     value: string | number
@@ -274,58 +268,8 @@
     imgs: []
   })
 
-  export type ImageItem = {
-    id: number
-    member_id: number
-    img: string
-    created_at: string
-    created_by: number
-  }
-  const { addKycDefault } = useImage()
-
-  //刪除跟更換圖片都要寫入delImgId 給後端
-  const delImgId: number[] = []
-  const updateListImgUrl = (value: string, index: number) => {
-    const imgData = form.imgs[index]
-    imgData.img = value
-    //只要是更換圖
-    if (value.includes("base64,")) {
-      if (imgData.id !== -1) {
-        delImgId.push(imgData.id)
-      } /*else {
-        imgData.id = 0
-      }*/
-    }
-    //如果是最後一張圖上傳再開啟下一個
-    if (form.imgs.length < 5 && imgData.id == -1 && value.includes("base64,")) {
-      imgData.id = 0
-      form.imgs.push({
-        id: -1,
-        member_id: 0,
-        img: "",
-        created_at: "",
-        created_by: 0
-      })
-    }
-  }
-
-  const removePic = (index: number) => {
-    if (index >= 0 && index < form.imgs.length && form.imgs[index].img !== "" && form.imgs[index].id !== -1) {
-      //form.img[index].img = ""
-      delImgId.push(form.imgs[index].id)
-      form.imgs.splice(index, 1)
-    }
-  }
-  const showFullscreenImage = ref(false)
-  let showPic = ""
-
-  const onShow = (index: number) => {
-    showPic = form.imgs[index].img
-    showFullscreenImage.value = true
-  }
-  const onHide = () => (showFullscreenImage.value = false)
-
   onMounted(async () => {
+    await handleGetMemberColumn(MEMBER_COLUMN_TYPE.Enums.REGISTER)
     await store.getMemberLevel()
     store.memberLevel.forEach((level) => {
       dropdownData.memberLevelList.push({

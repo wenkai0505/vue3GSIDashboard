@@ -9,7 +9,8 @@ import {
   REWARD_STATUS,
   REWARD_TYPE,
   SITE_MESSAGE_TYPE,
-  FUND_METHOD_TYPE
+  FUND_METHOD_TYPE,
+  MEMBER_COLUMN_TYPE
 } from "@/utils/constants"
 
 import * as fakeData from "@/api/fakeData/member"
@@ -947,6 +948,16 @@ export const delMemberPrivateMessage = async (params: privateMessage) => {
     {},
     {
       name: "delMemberPrivateMessage"
+    }
+  )
+}
+
+export const getMemberColumn = async (type: MEMBER_COLUMN_TYPE.Enums) => {
+  return await get<Response.MemberColumnList>(
+    "/member/customize_column/list",
+    { type },
+    {
+      name: "getMemberColumn"
     }
   )
 }

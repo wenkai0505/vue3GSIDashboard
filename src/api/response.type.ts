@@ -35,7 +35,8 @@ import {
   KYC_TYPE,
   KYC_STATUS_CODE,
   BONUS_WALLET_TYPE,
-  ACTIVE_STATUS_TYPE
+  ACTIVE_STATUS_TYPE,
+  INPUT_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -1957,6 +1958,25 @@ export type MemberPrivateMessageItem = {
 }
 
 export type GetMemberPrivateMessage = MemberPrivateMessageItem[]
+
+export interface Values {
+  label: string
+  value: number | string
+}
+
+export type BaseMemberColumn = Record<string, string>
+
+export interface MemberColumn {
+  column_name: string
+  customize: boolean
+  lang: CmsLangTitle
+  required: boolean
+  edit: boolean
+  type: INPUT_TYPE.Enums
+  values: Values[]
+}
+
+export type MemberColumnList = MemberColumn[]
 
 export type adminAgentItem = {
   id?: number
