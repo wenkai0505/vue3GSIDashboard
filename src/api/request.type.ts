@@ -240,7 +240,6 @@ export type AddMemberAccount = {
   account: string
   password: string
   ref_account: string
-  member_level: number
   fullname: string
   nickname: string
   dob: string
@@ -256,7 +255,11 @@ export type AddMemberAccount = {
   permanent_address: string
   nature_of_work: string
   source_of_income: string
-  gaming_site: string
+  gaming_site: number
+  // 以下後台寫死
+  enabled: boolean
+  block: boolean
+  label: number[]
 }
 
 export type GetMemberDetail = {

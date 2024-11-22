@@ -38,6 +38,7 @@ import {
   ACTIVE_STATUS_TYPE,
   INPUT_TYPE
 } from "@/utils/constants"
+import type * as Request from "src/api/request.type"
 
 export type BaseList<T> = {
   list: T
@@ -1967,7 +1968,7 @@ export interface Values {
 export type BaseMemberColumn = Record<string, string>
 
 export interface MemberColumn {
-  column_name: string
+  column_name: keyof Request.AddMemberAccount
   customize: boolean
   lang: CmsLangTitle
   required: boolean

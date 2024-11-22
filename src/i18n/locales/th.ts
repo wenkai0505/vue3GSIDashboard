@@ -1744,6 +1744,11 @@ export default {
     "country": "รหัสประเทศ",
     "bank_card_cannot_edited": "บัตรเครดิตธนาคารไม่สามารถแก้ไขได้",
     "sms_otp": "OTP"
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
   },
   "member_customize_column": {
     "male": "ชาย",
@@ -1753,6 +1758,22 @@ export default {
     "business": "ธุรกิจ",
     "inheritance": "มรดก",
     "investment": "การลงทุน",
+<<<<<<< HEAD
     "pension": "บำนาญ"
+=======
+    "pension": "บำนาญ",
+    "savings": "การออม",
+    "dividends": "เงินปันผล",
+    "others": "อื่น ๆ",
+    "venue_1": "สถานที่ หนึ่ง",
+    "venue_2": "สถานที่ สอง",
+    "venue_3": "สถานที่ สาม",
+    "venue_4": "สถานที่ สี่",
+    "venue_5": "สถานที่ ห้า",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
+>>>>>>> fd71aa3a (feat: 完成動態會員註冊畫面)
+>>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
   }
 };

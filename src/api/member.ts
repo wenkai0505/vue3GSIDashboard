@@ -104,7 +104,7 @@ export const updateMemberRestWithdrawalPw = (id: number) =>
     }
   )
 
-export const addMemberAccount = (params: Request.GetMemberDetail) => {
+export const addMemberAccount = (params: Request.AddMemberAccount) => {
   return post<Response.GetMemberList>("/member", params, {
     name: "addMemberAccount"
   })
@@ -407,8 +407,12 @@ export type GetMemberSearch = {
   offset: number
   size: number
 }
+export type MemberSearch = {
+  id: number
+  account: string
+}
 export const getMemberQuotaMemberSearch = (params: GetMemberSearch) =>
-  get<GetMemberSearch & { list: object[] }>("/member_adjustment/member/account/search", params, {
+  get<Response.BaseList<MemberSearch[]>>("/member_adjustment/member/account/search", params, {
     name: "getMemberQuotaMemberSearch",
     needToken: true
   })

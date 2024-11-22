@@ -81,6 +81,21 @@ export default {
     "business": "비즈니스",
     "inheritance": "상속",
     "investment": "투자",
+<<<<<<< HEAD
     "pension": "연금"
+=======
+    "pension": "연금",
+    "savings": "저축",
+    "dividends": "배당금",
+    "others": "기타",
+    "venue_1": "장소 일",
+    "venue_2": "장소 이",
+    "venue_3": "장소 삼",
+    "venue_4": "장소 사",
+    "venue_5": "장소 오",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
+>>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
   }
 };

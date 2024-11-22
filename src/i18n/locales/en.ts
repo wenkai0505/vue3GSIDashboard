@@ -1744,6 +1744,11 @@ export default {
     "country": "Country Code",
     "bank_card_cannot_edited": "Bank card cannot be edited",
     "sms_otp": "OTP"
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
   },
   "member_customize_column": {
     "male": "Male",
@@ -1753,6 +1758,22 @@ export default {
     "business": "Business",
     "inheritance": "Inheritance",
     "investment": "Investment",
+<<<<<<< HEAD
     "pension": "Pension"
+=======
+    "pension": "Pension",
+    "savings": "Savings",
+    "dividends": "Dividends",
+    "others": "Others",
+    "venue_1": "VENUE 1",
+    "venue_2": "VENUE 2",
+    "venue_3": "VENUE 3",
+    "venue_4": "VENUE 4",
+    "venue_5": "VENUE 5",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
+>>>>>>> fd71aa3a (feat: 完成動態會員註冊畫面)
+>>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
   }
 };

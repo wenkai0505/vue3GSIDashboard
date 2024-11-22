@@ -1,5 +1,6 @@
 export enum Enums {
   ACCOUNT = "account",
+  PASSWORD = "password",
   REF_ACCOUNT = "ref_account",
   FULLNAME = "fullname",
   NICKNAME = "nickname",

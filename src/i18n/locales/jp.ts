@@ -1744,6 +1744,11 @@ export default {
     "country": "国コード",
     "bank_card_cannot_edited": "銀行カードは編集できません",
     "sms_otp": "OTP"
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
   },
   "member_customize_column": {
     "male": "だんせい",
@@ -1753,6 +1758,22 @@ export default {
     "business": "ビジネス",
     "inheritance": "相続",
     "investment": "とうし",
+<<<<<<< HEAD
     "pension": "年金"
+=======
+    "pension": "年金",
+    "savings": "貯金",
+    "dividends": "配当金",
+    "others": "ほかの",
+    "venue_1": "会場 一",
+    "venue_2": "会場 二",
+    "venue_3": "会場 三",
+    "venue_4": "会場 四",
+    "venue_5": "会場 五",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
+>>>>>>> fd71aa3a (feat: 完成動態會員註冊畫面)
+>>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
   }
 };

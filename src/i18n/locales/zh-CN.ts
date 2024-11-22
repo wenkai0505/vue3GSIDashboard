@@ -1744,6 +1744,11 @@ export default {
     "country": "国码",
     "bank_card_cannot_edited": "银行卡不可编辑",
     "sms_otp": "OTP"
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
   },
   "member_customize_column": {
     "male": "男",
@@ -1753,6 +1758,22 @@ export default {
     "business": "商业",
     "inheritance": "继承",
     "investment": "投资",
+<<<<<<< HEAD
     "pension": "养老金"
+=======
+    "pension": "养老金",
+    "savings": "储蓄",
+    "dividends": "股息",
+    "others": "其他",
+    "venue_1": "场地 一",
+    "venue_2": "场地 二",
+    "venue_3": "场地 三",
+    "venue_4": "场地 四",
+    "venue_5": "场地 五",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
+>>>>>>> fd71aa3a (feat: 完成動態會員註冊畫面)
+>>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
   }
 };
