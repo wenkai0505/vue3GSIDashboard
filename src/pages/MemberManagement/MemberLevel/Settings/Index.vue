@@ -414,7 +414,6 @@
         map-options
         color="primary"
         style="max-width: 10rem"
-        @update:modelValue="onCurrentCurrencyList"
         v-if="!siteStore.isCredit"
       />
       <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
@@ -456,16 +455,16 @@
           <q-td>{{ getDynamicLangValue(props.row.titles) }}</q-td>
 
           <!-- 有效投注 -->
-          <q-td>{{ moneyFormat(props.row.condition[0]?.valid_bet_amount) }}</q-td>
+          <q-td>{{ getCurrencyValue(props.row.condition, "valid_bet_amount") }}</q-td>
 
           <!-- 存款金額 -->
-          <q-td>{{ moneyFormat(props.row.condition[0]?.deposit_amount) }}</q-td>
+          <q-td>{{ getCurrencyValue(props.row.condition, "deposit_amount") }}</q-td>
 
           <!-- 晉級禮金 -->
-          <q-td>{{ moneyFormat(props.row.reward[0]?.promotion_bonus) }}</q-td>
+          <q-td>{{ getCurrencyValue(props.row.reward, "promotion_bonus") }}</q-td>
 
           <!-- 生日禮金 -->
-          <q-td>{{ moneyFormat(props.row.reward[0]?.birthday_bonus) }}</q-td>
+          <q-td>{{ getCurrencyValue(props.row.reward, "birthday_bonus") }}</q-td>
           <!-- 取款限額 -->
           <!-- <q-td>{{
             `${moneyFormat(getDynamicCurrencySingleWithdraw(props.row.single_withdraw_limit).min)} - ${moneyFormat(
@@ -821,9 +820,9 @@
     }
   }
 
-  async function onCurrentCurrencyList() {
-    console.log(levelSettings.currentCurrency, "num,")
-    getLevelSettingsList()
+  function getCurrencyValue(dataList: Array<any>, key: string): string {
+    const currencyData = dataList.find((item) => item.currency_id === levelSettings.currentCurrency)
+    return currencyData ? currencyData[key] : ""
   }
 
   watchEffect(() => {
