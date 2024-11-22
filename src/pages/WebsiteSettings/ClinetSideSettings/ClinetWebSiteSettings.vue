@@ -114,7 +114,7 @@
                     <!-- KYC 標題 -->
                     <div class="q-mt-md row">
                       <template v-for="lang in kycSetting.lang" :key="lang">
-                        <div class="col q-pr-md" v-if="langList.some((item) => item.label === lang.code)">
+                        <div class="col q-pr-md" v-if="boLangList.some((item) => item.label === lang.code)">
                           <div>{{ lang.code.toLocaleUpperCase() }}:</div>
                           <div>
                             <q-input outlined v-model="lang.title" :label="$t('table_header.title')"></q-input>
@@ -187,6 +187,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { useSiteStore } from "src/stores/siteStore"
   import { getSettings, putSettings } from "src/api/common"
+  import { useLanguage } from "@/composables/useLanguage"
   import * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
   import {
@@ -201,7 +202,8 @@
   type ServiceKey = keyof Request.PutSettings["customer_services"]
   const $q = useQuasar()
   const { t } = useI18n()
-  const { langList } = useSiteStore()
+  const { boLangList } = useSiteStore()
+
   const { stringEnumToArray, numberEnumToArray } = useCommon()
 
   // 活動類型
@@ -321,7 +323,9 @@
   watchEffect(() => {
     if (form.kyc_setting) {
       form.kyc_setting.forEach((kycSetting) => {
-        langList.forEach((lang) => {
+        console.log(boLangList);
+
+        boLangList.forEach((lang) => {
           const langExist = kycSetting.lang.find((item) => item.code === lang.label)
 
           if (!langExist) {
