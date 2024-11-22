@@ -160,7 +160,8 @@
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-main-light-color" :width="270">
       <q-item class="divLogo">
         <div class="logo-style logo-custom">
-          <img :src="logoImg()" />
+          <img :src="logoImg()" v-if="siteStore.siteLogo === ''" />
+          <img :src="siteStore.siteLogo" v-else />
         </div>
       </q-item>
       <q-list class="menu-style menu-list">
@@ -493,7 +494,8 @@
         isAgentMode,
         isLoading,
         availableLanguages,
-        LANGUAGE_TYPE
+        LANGUAGE_TYPE,
+        siteStore
       }
     }
   })

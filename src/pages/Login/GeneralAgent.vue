@@ -5,7 +5,8 @@
         <div class="row q-col-gutter-md">
           <div class="col-12">
             <div class="q-mx-auto text-center q-pa-lg logoWrapper">
-              <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" />
+              <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" v-if="siteStore.siteLogo === ''" />
+              <q-img class="logo" :src="siteStore.siteLogo" v-else />
             </div>
 
             <div class="row items-center justify-center q-mx-auto" style="width: 17.375rem">
@@ -84,10 +85,10 @@
               </div>
 
               <p class="text-center q-mb-none text-grey-6 copyright">
-                Copyright &copy;{{ nowYear }} GamingSoft. All rights reserved.
+                Copyright &copy;{{ nowYear }} {{ webSite }}. All rights reserved.
               </p>
               <p class="text-center q-mb-xl text-grey-6 copyright">
-                {{ $t("common.copy_right") }} &copy;{{ nowYear }} GamingSoft.
+                {{ $t("common.copy_right") }} &copy;{{ nowYear }} {{ webSite }}.
               </p>
             </div>
           </div>
@@ -106,8 +107,10 @@
   import { useUserInfo } from "src/hook/useUserInfo"
   import { useImage } from "@/hook/useImage"
   import { login, LoginData } from "@/api/login"
+  import { getGeneralAgentLogo } from "@/api/common"
   import { useI18n } from "vue-i18n"
   import { useRule } from "src/hook/useRule"
+  import { useSiteStore } from "src/stores/siteStore"
 
   const { t } = useI18n()
   const rules = useRule()
@@ -115,6 +118,7 @@
   const { userInfo } = useUserInfo()
   const $q = useQuasar()
   const router = useRouter()
+  const siteStore = useSiteStore()
 
   const nowYear = computed(() => genTimeFormat(new Date(), "yyyy"))
 
@@ -138,6 +142,7 @@
   const passwordRef = ref()
   const recaptchaRef = ref()
 
+  const webSite = ref("Gamingsoft")
   const { envData } = useEnv()
 
   const formData = reactive({
@@ -212,7 +217,20 @@
     recaptchaRef.value.resetValidation()
   }
 
-  onMounted(() => {})
+  onMounted(async () => {
+    const res = await getGeneralAgentLogo()
+    if (res.code === 0) {
+      const { path, name } = res.data
+
+      if (path) {
+        siteStore.updateSiteLogo(`${envData().VITE_APP_BASE_API}/${path}`)
+      }
+
+      if (name) {
+        webSite.value = name
+      }
+    }
+  })
 </script>
 
 <style lang="scss" scoped>

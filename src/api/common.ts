@@ -102,7 +102,7 @@ export const getExportExcel = async (params: { uuid: string }) => {
 
 /*取得後台LOGO*/
 export const getGeneralAgentLogo = async () => {
-  return await get<Response.exportItem>(
+  return await get<{ path: string; name: string }>(
     "/user/master/logo/path",
     {},
     {

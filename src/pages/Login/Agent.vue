@@ -6,8 +6,8 @@
           <div class="col-12 col-md-6">
             <div class="row items-center justify-center q-mx-auto" style="width: 17.375rem">
               <div class="q-mx-auto text-center q-pa-lg logoWrapper">
-                <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" v-if="siteStore.siteLogo !== ''" />
-                <q-img class="logo" :src="`${envData().VITE_APP_BASE_API}/${siteStore.siteLogo}`" v-else />
+                <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" v-if="siteStore.siteLogo === ''" />
+                <q-img class="logo" :src="siteStore.siteLogo" v-else />
               </div>
 
               <h5 class="col-12 text-center text-bold q-mt-none q-mb-md">{{ $t("btn.login") }}</h5>
@@ -85,10 +85,10 @@
               </div>
 
               <p class="text-center q-mb-none text-grey-6 copyright">
-                Copyright &copy;{{ nowYear }} GamingSoft. All rights reserved.
+                Copyright &copy;{{ nowYear }} {{ webSite }}. All rights reserved.
               </p>
               <p class="text-center q-mb-xl text-grey-6 copyright">
-                {{ $t("common.copy_right") }} &copy;{{ nowYear }} GamingSoft.
+                {{ $t("common.copy_right") }} &copy;{{ nowYear }} {{ webSite }}.
               </p>
             </div>
           </div>
@@ -145,8 +145,9 @@
   const passwordRef = ref()
   const recaptchaRef = ref()
 
+  const webSite = ref("Gamingsoft")
   const { envData } = useEnv()
-  const { VITE_APP_BASE_API } = envData()
+
   const formData = reactive({
     account: "",
     password: "",
@@ -235,7 +236,15 @@
   onMounted(async () => {
     const res = await getGeneralAgentLogo()
     if (res.code === 0) {
-      await siteStore.updateSiteLogo(res.data.path)
+      const { path, name } = res.data
+
+      if (path) {
+        siteStore.updateSiteLogo(`${envData().VITE_APP_BASE_API}/${path}`)
+      }
+
+      if (name) {
+        webSite.value = name
+      }
     }
   })
 </script>
