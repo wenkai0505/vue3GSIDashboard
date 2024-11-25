@@ -16,27 +16,27 @@
                 <div class="col-6 q-flex justify-between">
                   <SelectColumn
                     v-if="columnCountryCode"
-                    v-model="memberAddForm[columnCountryCode.column_name] as string "
+                    v-model="memberAddForm[columnCountryCode.column_name]"
                     :item="columnCountryCode"
                   />
-                  <InputColumn v-model="memberAddForm[item.column_name] as string" :item="item" />
+                  <InputColumn v-model="memberAddForm[item.column_name]" :item="item" />
                 </div>
               </template>
             </template>
             <div v-else-if="item.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT" class="col-6">
               <div class="col-6">
-                <RefAccountColumn v-model="memberAddForm[item.column_name ] as string " :item="item" />
+                <RefAccountColumn v-model="memberAddForm[item.column_name]" :item="item" />
               </div>
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.INPUT" class="col-6">
-              <InputColumn v-model="memberAddForm[item.column_name] as string" :item="item" />
+              <InputColumn v-model="memberAddForm[item.column_name]" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.SELECT" class="col-6">
-              <SelectColumn v-model="memberAddForm[item.column_name ] as string | number" :item="item" />
+              <SelectColumn v-model="memberAddForm[item.column_name]" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.DATE" class="col-6">
               <div class="col-6">
-                <DateColumn v-model="memberAddForm[item.column_name] as string" :item="item" />
+                <DateColumn v-model="memberAddForm[item.column_name]" :item="item" />
               </div>
             </div>
           </template>

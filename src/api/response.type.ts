@@ -1965,10 +1965,10 @@ export interface Values {
   value: number | string
 }
 
-export type BaseMemberColumn = Record<string, string>
+export type BaseMemberColumn = Record<keyof Request.CustomizeMemberAccount, string>
 
 export interface MemberColumn {
-  column_name: keyof Request.AddMemberAccount
+  column_name: keyof Request.CustomizeMemberAccount
   customize: boolean
   lang: CmsLangTitle
   required: boolean

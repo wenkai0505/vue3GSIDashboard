@@ -6,11 +6,13 @@
     use-input
     hide-selected
     fill-input
+    map-options
+    emit-value
     input-debounce="0"
     @filter="filterAccount"
-    :label="`${item.required ? '*' : ''} ${$t(memberColumnLabelI18n[item.column_name])}`"
-    :disable="!item.edit"
-    :rules="item.required ? [Rules.required()] : []"
+    :label="`${props.item.required ? '*' : ''} ${$t(memberColumnLabelI18n[props.item.column_name])}`"
+    :disable="!props.item.edit"
+    :rules="props.item.required ? [Rules.required()] : [Rules.noRule]"
   />
 </template>
 
@@ -41,18 +43,16 @@
       required: true
     }
   })
-  const { item } = props
 
   const { memberColumnLabelI18n } = useMember()
   const Rules = useRule()
 
-  const accountOption = ref<string[]>([])
+  const accountOption = ref([])
   const filterAccount = (val: string, update: Function, abort: Function) => {
     update(() => {
       const needle = val.toLowerCase()
       if (needle === "") {
-        model.value = ""
-        return
+        model.value = 0
       }
 
       getMember(needle)
@@ -74,9 +74,11 @@
     }
     accountOption.value.length = 0
     data.list.forEach((item: any) => {
-      if (item.account) {
-        accountOption.value.push(item.account)
+      const newItem = {
+        label: item.account,
+        value: item.id
       }
+      accountOption.value.push(newItem as never)
     })
   }
 

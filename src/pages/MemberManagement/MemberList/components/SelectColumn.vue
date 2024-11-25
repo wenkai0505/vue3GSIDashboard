@@ -2,13 +2,13 @@
   <q-select
     v-model="model"
     outlined
-    :options="item.values"
+    :options="props.item.values"
     map-options
     emit-value
     :hide-selected="!model"
-    :label="`${item.required ? '*' : ''} ${$t(memberColumnLabelI18n[item.column_name])}`"
-    :disable="!item.edit"
-    :rules="item.required ? [Rules.required()] : []"
+    :label="`${props.item.required ? '*' : ''} ${$t(memberColumnLabelI18n[props.item.column_name])}`"
+    :disable="!props.item.edit"
+    :rules="props.item.required ? [Rules.required()] : [Rules.noRule]"
   />
 </template>
 
@@ -38,7 +38,6 @@
       required: true
     }
   })
-  const { item } = props
 
   const { memberColumnLabelI18n } = useMember()
   const Rules = useRule()

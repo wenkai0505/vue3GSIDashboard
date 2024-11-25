@@ -59,10 +59,7 @@ export function useMember() {
     nature_of_work: "website_settings_reg.nature_of_work",
     source_of_income: "website_settings_reg.source_of_income",
     gaming_site: "website_settings_reg.gaming_site",
-    member_level: "table_header.member_level",
-    enabled: "table_header.enable_or_disable",
-    block: "table_header.status",
-    label: ""
+    member_level: "table_header.member_level"
   }
 
   const memberColumnPlaceholderI18n: Response.BaseMemberColumn = {
@@ -85,10 +82,7 @@ export function useMember() {
     nature_of_work: "common.please_enter_content",
     source_of_income: "",
     gaming_site: "",
-    member_level: "",
-    enabled: "",
-    block: "",
-    label: ""
+    member_level: ""
   }
 
   async function handleGetMemberColumn(type: MEMBER_COLUMN_TYPE.Enums) {
@@ -103,9 +97,6 @@ export function useMember() {
   async function handleAddMemberAccount(): Promise<{
     status: boolean
   }> {
-    console.log("memberAddForm", memberAddForm.value)
-    return { status: true }
-    // TODO: 等新的api確認
     const { search, status } = useSearch(addMemberAccount)
     isLoading.value = true
     await search(memberAddForm.value)

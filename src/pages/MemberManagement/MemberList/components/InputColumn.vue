@@ -4,11 +4,11 @@
     outlined
     stack-label
     :type="isPassword ? 'password' : 'text'"
-    :label="`${item.required ? '*' : ''} ${$t(memberColumnLabelI18n[item.column_name])}`"
-    :placeholder="$t(memberColumnPlaceholderI18n[item.column_name])"
-    :disable="!item.edit"
-    :rules="item.required ? [Rules.required()] : []"
-    :autocomplete="isPassword ? 'current-password' : item.column_name"
+    :label="`${props.item.required ? '*' : ''} ${$t(memberColumnLabelI18n[props.item.column_name])}`"
+    :placeholder="$t(memberColumnPlaceholderI18n[props.item.column_name])"
+    :disable="!props.item.edit"
+    :rules="props.item.required ? [Rules.required()] : [Rules.noRule]"
+    :autocomplete="isPassword ? 'current-password' : props.item.column_name"
   />
 </template>
 
@@ -19,7 +19,7 @@
   import { useRule } from "src/hook/useRule"
   import type * as Response from "src/api/response.type"
 
-  const model = defineModel<string>()
+  const model = defineModel<string | number>()
 
   const props = defineProps({
     item: {
@@ -38,9 +38,8 @@
       required: true
     }
   })
-  const { item } = props
 
-  const isPassword = computed(() => item.column_name === MEMBER_COLUMN_NAME.Enums.PASSWORD)
+  const isPassword = computed(() => props.item.column_name === MEMBER_COLUMN_NAME.Enums.PASSWORD)
 
   const { memberColumnLabelI18n, memberColumnPlaceholderI18n } = useMember()
   const Rules = useRule()

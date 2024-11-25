@@ -107,7 +107,7 @@
                             :true-value="true"
                             keep-color
                             :disable="!permission.edit"
-                            v-if="item.column_name !== 'member_level'"
+                            v-if="item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL"
                             @update:model-value="
                               (value) => updateRequireStatus(item.id, 'player_register_display', value)
                             "
@@ -122,7 +122,7 @@
                             :true-value="true"
                             keep-color
                             :disable="!permission.edit"
-                            v-if="item.column_name !== 'member_level'"
+                            v-if="item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL"
                             @update:model-value="
                               (value) =>
                                 updateDisplayStatus(item.id, 'player_register_required', value, item.column_name)
@@ -155,11 +155,12 @@
                             keep-color
                             :disable="!permission.edit"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'password' &&
-                              item.column_name !== 'affiliate' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="
                               (value) => updateRequireStatus(item.id, 'player_center_display', value)
@@ -176,10 +177,11 @@
                             keep-color
                             :disable="!permission.edit"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'password' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="
                               (value) => updateDisplayStatus(item.id, 'player_center_required', value, item.column_name)
@@ -196,11 +198,12 @@
                             keep-color
                             :disable="!permission.edit"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'password' &&
-                              item.column_name !== 'affiliate' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                           />
                           <span v-else>-</span>
@@ -228,9 +231,9 @@
                             keep-color
                             :disable="!permission.edit"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="(value) => updateRequireStatus(item.id, 'agent_create_display', value)"
                           />
@@ -245,9 +248,9 @@
                             keep-color
                             :disable="!permission.edit"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="
                               (value) => updateDisplayStatus(item.id, 'agent_create_required', value, item.column_name)
@@ -281,10 +284,11 @@
                             keep-color
                             :disable="!permission.edit"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'affiliate' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="(value) => updateRequireStatus(item.id, 'agent_edit_display', value)"
                           />
@@ -298,7 +302,11 @@
                             :true-value="true"
                             keep-color
                             :disable="!permission.edit"
-                            v-if="item.column_name !== 'account' && item.column_name !== 'confirm_password'"
+                            v-if="
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                            "
                             @update:model-value="
                               (value) => updateDisplayStatus(item.id, 'agent_edit_required', value, item.column_name)
                             "
@@ -314,10 +322,11 @@
                             keep-color
                             :disable="!permission.edit"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'affiliate' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                           />
                           <span v-else>-</span>
@@ -351,7 +360,7 @@
   import { getWebSiteRegSetting, updateWebSiteRegSetting } from "src/api/webSiteSetting"
   import * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
-  import { REGMETHOD } from "src/utils/constants"
+  import { REGMETHOD, MEMBER_COLUMN_NAME } from "src/utils/constants"
   import { usePermission } from "@/hook/usePermission"
   import { storeToRefs } from "pinia"
   import { VueDraggableNext } from "vue-draggable-next"
@@ -486,9 +495,9 @@
   }
   function updateDisplayStatus(id: number, field: keyof webSiteRegSetting, value: boolean, column_name: string) {
     if (
-      (column_name === "affiliate" && field === "player_center_required") ||
-      (column_name === "affiliate" && field === "agent_edit_required") ||
-      (column_name === "member_level" && field === "agent_edit_required")
+      (column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT && field === "player_center_required") ||
+      (column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT && field === "agent_edit_required") ||
+      (column_name === MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL && field === "agent_edit_required")
     ) {
       return
     }

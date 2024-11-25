@@ -235,8 +235,7 @@ export type ImageItem = {
   created_by: number
 }
 
-// TODO: 確定api
-export type AddMemberAccount = {
+export type CustomizeMemberAccount = {
   account: string
   password: string
   ref_account: string
@@ -256,7 +255,11 @@ export type AddMemberAccount = {
   nature_of_work: string
   source_of_income: string
   gaming_site: number
-  // 以下後台寫死
+  member_level: number
+}
+
+export type AddMemberAccount = CustomizeMemberAccount & {
+  // 前端寫死
   enabled: boolean
   block: boolean
   label: number[]

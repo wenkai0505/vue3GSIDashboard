@@ -23,6 +23,7 @@ export const useMemberStore = defineStore("memberStore", () => {
     nature_of_work: "",
     source_of_income: "",
     gaming_site: 0,
+    member_level: 0,
     enabled: true,
     block: false,
     label: []
@@ -48,6 +49,7 @@ export const useMemberStore = defineStore("memberStore", () => {
     memberAddForm.nature_of_work = ""
     memberAddForm.source_of_income = ""
     memberAddForm.gaming_site = 0
+    memberAddForm.member_level = 0
     memberAddForm.enabled = true
     memberAddForm.block = false
     memberAddForm.label = []

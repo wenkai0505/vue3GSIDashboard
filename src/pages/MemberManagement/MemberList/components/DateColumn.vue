@@ -3,10 +3,10 @@
     v-model="model"
     outlined
     stack-label
-    :label="`${item.required ? '*' : ''} ${$t(memberColumnLabelI18n[item.column_name])}`"
-    :placeholder="$t(memberColumnPlaceholderI18n[item.column_name])"
-    :disable="!item.edit"
-    :rules="item.required ? [Rules.required()] : []"
+    :label="`${props.item.required ? '*' : ''} ${$t(memberColumnLabelI18n[props.item.column_name])}`"
+    :placeholder="$t(memberColumnPlaceholderI18n[props.item.column_name])"
+    :disable="!props.item.edit"
+    :rules="props.item.required ? [Rules.required()] : [Rules.noRule]"
   >
     <template #prepend>
       <q-icon name="event" class="cursor-pointer">
@@ -29,7 +29,7 @@
   import { useRule } from "src/hook/useRule"
   import type * as Response from "src/api/response.type"
 
-  const model = defineModel<string>()
+  const model = defineModel<string | number>()
 
   const props = defineProps({
     item: {
@@ -48,7 +48,6 @@
       required: true
     }
   })
-  const { item } = props
 
   const { memberColumnLabelI18n, memberColumnPlaceholderI18n } = useMember()
   const Rules = useRule()

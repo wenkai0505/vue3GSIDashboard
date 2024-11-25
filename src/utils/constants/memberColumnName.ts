@@ -1,6 +1,7 @@
 export enum Enums {
   ACCOUNT = "account",
   PASSWORD = "password",
+  CONFIRM_PASSWORD = "confirm_password",
   REF_ACCOUNT = "ref_account",
   FULLNAME = "fullname",
   NICKNAME = "nickname",
@@ -18,5 +19,7 @@ export enum Enums {
   NATURE_OF_WORK = "nature_of_work",
   SOURCE_OF_INCOME = "source_of_income",
   GAMING_SITE = "gaming_site",
-  SELF_EXCLUSION_AT = "self_exclusion_at"
+  SELF_EXCLUSION_AT = "self_exclusion_at",
+  MEMBER_LEVEL = "member_level",
+  SMS_OTP = "sms_otp"
 }
