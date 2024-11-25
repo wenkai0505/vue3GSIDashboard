@@ -310,7 +310,6 @@ export default {
     "gift_wallet": "贈金錢包",
     "self_excluded": "已排除",
     "self_active": "活躍",
-<<<<<<< HEAD
     "self_inactive": "不活躍",
     "validate": {
       "noDataAvailable": "查無資料",
@@ -339,9 +338,6 @@ export default {
       "amountExceedMinLimit": "金額低於最小限制",
       "rulesForCreatingPasswords": "建立密碼的規則"
     }
-=======
-    "self_inactive": "不活躍"
->>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   },
   "pagination": {
     "page": "頁",
@@ -1473,12 +1469,8 @@ export default {
     "member_language_department": "會員端語系",
     "default_language": "預設語系",
     "open_language": "開放語系",
-<<<<<<< HEAD
     "agent_language": "代理端語系",
     "Field name": "欄位名稱(預設)"
-=======
-    "agent_language": "代理端語系"
->>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   },
   "site_operation_type": {
     "in_operation": "營運中",
@@ -1715,7 +1707,6 @@ export default {
     "unverified": "未驗證",
     "frontend_display": "將在前台顯示",
     "frontend_hidden": "在前台隱藏"
-<<<<<<< HEAD
   },
   "website_settings_reg": {
     "account": "帳號",
@@ -1753,7 +1744,15 @@ export default {
     "country": "國碼",
     "bank_card_cannot_edited": "銀行卡不可編輯",
     "sms_otp": "OTP"
-=======
->>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
+  },
+  "member_customize_column": {
+    "male": "男",
+    "female": "女",
+    "unspecified": "未指定",
+    "salary": "薪水",
+    "business": "商業",
+    "inheritance": "繼承",
+    "investment": "投資",
+    "pension": "養老金"
   }
 };

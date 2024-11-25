@@ -1,11 +1,7 @@
 export default {
-<<<<<<< HEAD
   "common": {
     "validate": {}
   },
-=======
-  "common": {},
->>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
   "pagination": {},
   "dialog": {
     "changePassword": {}
@@ -75,10 +71,16 @@ export default {
   "account_flow_type": {},
   "kyc_type": {},
   "kyc_status": {},
-<<<<<<< HEAD
   "kyc_common": {},
-  "website_settings_reg": {}
-=======
-  "kyc_common": {}
->>>>>>> bd3b7590 (feat: 新增非活躍玩家判斷)
+  "website_settings_reg": {},
+  "member_customize_column": {
+    "male": "남성",
+    "female": "여성",
+    "unspecified": "미지정",
+    "salary": "월급",
+    "business": "비즈니스",
+    "inheritance": "상속",
+    "investment": "투자",
+    "pension": "연금"
+  }
 };
