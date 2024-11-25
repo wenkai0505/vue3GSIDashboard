@@ -1,11 +1,7 @@
 export default {
-<<<<<<< HEAD
   "common": {
     "validate": {}
   },
-=======
-  "common": {},
->>>>>>> b86713fe (feat: 報表新增[派彩]欄位)
   "pagination": {},
   "dialog": {
     "changePassword": {}
@@ -75,10 +71,7 @@ export default {
   "account_flow_type": {},
   "kyc_type": {},
   "kyc_status": {},
-<<<<<<< HEAD
   "kyc_common": {},
-  "website_settings_reg": {}
-=======
-  "kyc_common": {}
->>>>>>> b86713fe (feat: 報表新增[派彩]欄位)
+  "website_settings_reg": {},
+  "member_customize_column": {}
 };

@@ -1469,12 +1469,8 @@ export default {
     "member_language_department": "会员端语系",
     "default_language": "预设语系",
     "open_language": "开放语系",
-<<<<<<< HEAD
     "agent_language": "代理端语系",
     "Field name": "栏位名称(预设)"
-=======
-    "agent_language": "代理端语系"
->>>>>>> b86713fe (feat: 報表新增[派彩]欄位)
   },
   "site_operation_type": {
     "in_operation": "营运中",
@@ -1711,7 +1707,6 @@ export default {
     "unverified": "未验证",
     "frontend_display": "将在前台显示",
     "frontend_hidden": "在前台隐藏"
-<<<<<<< HEAD
   },
   "website_settings_reg": {
     "account": "帐号",
@@ -1749,7 +1744,15 @@ export default {
     "country": "国码",
     "bank_card_cannot_edited": "银行卡不可编辑",
     "sms_otp": "OTP"
-=======
->>>>>>> b86713fe (feat: 報表新增[派彩]欄位)
+  },
+  "member_customize_column": {
+    "male": "男",
+    "female": "女",
+    "unspecified": "未指定",
+    "salary": "薪水",
+    "business": "商业",
+    "inheritance": "继承",
+    "investment": "投资",
+    "pension": "养老金"
   }
 };

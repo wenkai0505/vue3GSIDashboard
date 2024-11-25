@@ -1469,12 +1469,8 @@ export default {
     "member_language_department": "Member Language Department",
     "default_language": "Default Language",
     "open_language": "Open Language",
-<<<<<<< HEAD
     "agent_language": "Agent Language",
     "Field name": "Field name"
-=======
-    "agent_language": "Agent Language"
->>>>>>> b86713fe (feat: 報表新增[派彩]欄位)
   },
   "site_operation_type": {
     "in_operation": "In Operation",
@@ -1711,7 +1707,6 @@ export default {
     "unverified": "Unverified",
     "frontend_display": "Display on the frontend",
     "frontend_hidden": "Hide on the frontend"
-<<<<<<< HEAD
   },
   "website_settings_reg": {
     "account": "Account",
@@ -1749,7 +1744,15 @@ export default {
     "country": "Country Code",
     "bank_card_cannot_edited": "Bank card cannot be edited",
     "sms_otp": "OTP"
-=======
->>>>>>> b86713fe (feat: 報表新增[派彩]欄位)
+  },
+  "member_customize_column": {
+    "male": "Male",
+    "female": "Female",
+    "unspecified": "Unspecified",
+    "salary": "Salary",
+    "business": "Business",
+    "inheritance": "Inheritance",
+    "investment": "Investment",
+    "pension": "Pension"
   }
 };

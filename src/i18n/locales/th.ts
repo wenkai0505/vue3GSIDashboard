@@ -1469,12 +1469,8 @@ export default {
     "member_language_department": "แผนกภาษาสมาชิก",
     "default_language": "ภาษาเริ่มต้น",
     "open_language": "ภาษาเปิด",
-<<<<<<< HEAD
     "agent_language": "ภาษาตัวแทน",
     "Field name": "ชื่อฟิลด์ (ค่าเริ่มต้น)"
-=======
-    "agent_language": "ภาษาตัวแทน"
->>>>>>> b86713fe (feat: 報表新增[派彩]欄位)
   },
   "site_operation_type": {
     "in_operation": "ในการดำเนินงาน",
@@ -1711,7 +1707,6 @@ export default {
     "unverified": "ยังไม่ได้ยืนยัน",
     "frontend_display": "แสดงในหน้าเว็บ",
     "frontend_hidden": "ซ่อนในหน้าเว็บ"
-<<<<<<< HEAD
   },
   "website_settings_reg": {
     "account": "บัญชี",
@@ -1749,7 +1744,15 @@ export default {
     "country": "รหัสประเทศ",
     "bank_card_cannot_edited": "บัตรเครดิตธนาคารไม่สามารถแก้ไขได้",
     "sms_otp": "OTP"
-=======
->>>>>>> b86713fe (feat: 報表新增[派彩]欄位)
+  },
+  "member_customize_column": {
+    "male": "ชาย",
+    "female": "หญิง",
+    "unspecified": "ม่ระบุ",
+    "salary": "เงินเดือน",
+    "business": "ธุรกิจ",
+    "inheritance": "มรดก",
+    "investment": "การลงทุน",
+    "pension": "บำนาญ"
   }
 };
