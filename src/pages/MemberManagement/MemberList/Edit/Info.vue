@@ -271,7 +271,6 @@
               {{ $t("btn.verify") }}
             </q-btn>-->
           </div>
-
           <div class="col-3">
             <q-input
               v-model="formData.communicationSoftware1"
@@ -290,6 +289,59 @@
               :label="`${$t('table_header.communication_software2')}`"
             />
           </div>
+          <!-- 出款密碼 -->
+          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("website_settings.withdrawal_password") }}</div>
+            </q-card-section>
+
+            <q-card-actions align="left">
+              <q-btn color="grey-7" class="q-mr-sm" v-if="!formData.has_withdrawal_pass">
+                {{ $t("website_settings.not_set") }}
+              </q-btn>
+              <q-btn color="red-7" class="q-mr-md" @click="removeWithdrawalPw" v-else>
+                {{ $t("website_settings.remove") }}
+              </q-btn>
+            </q-card-actions>
+          </q-card>
+          <!-- 啟停用 -->
+          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("table_header.status123") }}</div>
+            </q-card-section>
+            <q-card-actions align="left">
+              <div class="enable">
+                <q-toggle
+                  v-model="formData.enabled"
+                  :color="formData.enabled ? 'positive' : 'negative'"
+                  :false-value="false"
+                  :true-value="true"
+                  stack-label
+                  map-options
+                  :loading="spinShow"
+                  :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
+                />
+              </div>
+            </q-card-actions>
+          </q-card>
+          <!-- 凍結 -->
+          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("query_params.account_status") }}</div>
+            </q-card-section>
+
+            <q-card-actions align="left">
+              <q-btn-toggle
+                v-model="formData.is_ban"
+                toggle-color="main-color"
+                map-options
+                :options="[
+                  { label: t('common.un_frozen'), value: false },
+                  { label: t('common.frozen'), value: true }
+                ]"
+              />
+            </q-card-actions>
+          </q-card>
         </div>
       </q-card-section>
 
@@ -323,7 +375,6 @@
           />
         </div>
       </q-card-section>
-
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold" v-if="formData.img.length > 0">KYC</div>
       </q-card-section>
@@ -361,6 +412,7 @@
         </div>
       </q-card-section>
 
+      <!-- 帳戶狀態表單 -->
       <q-table
         square
         hide-pagination
@@ -416,6 +468,7 @@
         </template>
       </q-table>
 
+      <!-- 當前餘額 -->
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.current_balance") }}</div>
       </q-card-section>
@@ -437,6 +490,7 @@
         </template>
       </q-table>
 
+      <!-- 當前稽核 -->
       <q-card-section class="q-pb-xs" v-if="!siteStore.isCredit">
         <div class="text-h6 text-bold">{{ $t("common.current_audit") }}</div>
       </q-card-section>
@@ -463,7 +517,7 @@
         <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
           {{ $t("btn.cancel") }}
         </q-btn>
-        <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
+        <q-btn color="main-color" class="btnSubmit" :loading="isLoading" type="submit">{{ $t("btn.check") }}</q-btn>
       </q-card-actions>
     </q-form>
   </q-card>
@@ -554,12 +608,20 @@
   import { getSettings } from "src/api/common"
   import KycCard from "./Kyc/KycCard.vue"
 
+  import { useMember } from "src/composables/useMember"
+  import { MEMBER_COLUMN_TYPE, MEMBER_COLUMN_NAME, INPUT_TYPE } from "src/utils/constants"
+  import InputColumn from "src/pages/MemberManagement/MemberList/components/InputColumn.vue"
+  import SelectColumn from "src/pages/MemberManagement/MemberList/components/SelectColumn.vue"
+  import DateColumn from "src/pages/MemberManagement/MemberList/components/DateColumn.vue"
+  import RefAccountColumn from "src/pages/MemberManagement/MemberList/components/RefAccountColumn.vue"
+
   type CurrencyBalances = {
     [key: string]: number
   }
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
-
+  const { memberAddForm, memberColumnList, needCountryCodePhone, columnCountryCode, handleGetMemberColumn } =
+    useMember()
   const { addKycDefault } = useImage()
   const route = useRoute()
   const router = useRouter()
@@ -679,6 +741,7 @@
   const [formData] = form
 
   onMounted(async () => {
+    await handleGetMemberColumn(MEMBER_COLUMN_TYPE.Enums.EDIT)
     await store.getMemberLevel()
     store.memberLevel.forEach((level) => {
       dropdownData.memberLevelList.push({
