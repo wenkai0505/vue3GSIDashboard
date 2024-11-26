@@ -300,7 +300,7 @@
             </div>
           </div>
           <!--錢包-->
-          <div class="text-bold row items-baseline q-mb-md">
+          <div class="text-bold row items-baseline q-mt-lg">
             <div class="col-3 col-sm-1">{{ $t("table_header.wallet_type") }}</div>
             <div class="col">
               <div class="q-mt-xs row items-center no-wrap" style="max-width: 10rem">
@@ -735,7 +735,7 @@
   }
   async function onSave() {
     loading.value = true
-    levelSettings.settlement_week = cycleSettings.week
+    //levelSettings.settlement_week = cycleSettings.week
     const payload = {
       ...levelSettings
     }
@@ -838,11 +838,6 @@
       getLevelDefaultSettings()
     }
     getLevelSettingsList()
-
-    cycleSettings.week = dropdownData.weeks[0].value
-    cycleSettings.month = dropdownData.months[0].value
-    cycleSettings.season = dropdownData.months[0].value
-    cycleSettings.halfYear = dropdownData.months[0].value
   })
 
   function onAdd() {
@@ -857,6 +852,7 @@
     try {
       const { code, data, msg } = await getMemberLevelSingleDetail(item.id)
       if (code === 0) {
+        memberLevetStore.initMemberLevelItem()
         await memberLevetStore.copyMemberLevelItem(data)
         router.push({
           name: "AddMemberLevelSetting"
