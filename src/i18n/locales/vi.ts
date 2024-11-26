@@ -1744,5 +1744,15 @@ export default {
     "country": "Mã nước",
     "bank_card_cannot_edited": "Thẻ ngân hàng không thể chỉnh sửa được",
     "sms_otp": "OTP"
+  },
+  "member_customize_column": {
+    "male": "giới",
+    "female": "Nữ",
+    "unspecified": "Không xác định",
+    "salary": "Lương",
+    "business": "Kinh doanh",
+    "inheritance": "Thừa kế",
+    "investment": "Đầu tư",
+    "pension": "Lương hưu"
   }
 };

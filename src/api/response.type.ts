@@ -645,6 +645,7 @@ export type productBetReportItem = {
   jackpot_amount: number
   bet_amount: number
   valid_bet_amount: number
+  payout: number
   winlose_amount: number
   winrate_count: string
   event_amount: number
@@ -665,6 +666,7 @@ export type GetProductBetReportList = {
       win_count: string
       bet_amount: string
       valid_bet_amount: string
+      payout: string
       profit: string
       profit_rate: string
       bonus: string
@@ -675,6 +677,7 @@ export type GetProductBetReportList = {
       win_count: string
       bet_amount: string
       valid_bet_amount: string
+      payout: string
       profit: string
       profit_rate: string
       bonus: string
@@ -691,6 +694,7 @@ export type productBetReportDetailItem = {
   profit: number
   profit_rate: number
   valid_bet_amount: number
+  payout: number
   win_count: number
 }
 export type GetProductBetReportDetail = {
@@ -708,6 +712,7 @@ export type GetProductBetReportDetail = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      payout: string
       win_count: number
     }
     total: {
@@ -717,6 +722,7 @@ export type GetProductBetReportDetail = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      payout: string
       win_count: number
     }
   }
@@ -736,6 +742,7 @@ export type ProductDetail = {
   profit: string
   profit_rate: string
   valid_bet_amount: string
+  payout: string
   win_count: number
 }
 
@@ -751,11 +758,13 @@ export type GetBetReportProductDetail = {
       bet_count: number
       player_count: number
       win_count: number
+      payout: number
     }
     total: {
       bet_count: number
       player_count: number
       win_count: number
+      payout: number
     }
   }
 }
@@ -788,6 +797,7 @@ export type GetMemberBetReportDetail = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      prize_amount: string
       win_count: number
     }
     total: {
@@ -797,6 +807,7 @@ export type GetMemberBetReportDetail = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      prize_amount: string
       win_count: number
     }
   }
@@ -811,6 +822,7 @@ export type betReportItem = {
   win_count: number
   bet_amount: number
   valid_bet_amount: number
+  payout: number
   profit: number
   profit_rate: string
   bonus: number
@@ -832,6 +844,7 @@ export type GetBetReportList = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      payout: string
       win_count: number
     }
     total: {
@@ -841,6 +854,7 @@ export type GetBetReportList = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      payout: string
       win_count: number
     }
   }
@@ -906,6 +920,7 @@ export type MemberBetReportItem = {
   win_count: number
   bet_amount: string
   valid_bet_amount: string
+  payout: string
   profit: string
   profit_rate: string
   bonus: string
@@ -924,6 +939,7 @@ export type GetMemberBetReportList = {
       win_count: number
       bet_amount: string
       valid_bet_amount: string
+      payout: string
       profit: string
       profit_rate: string
       bonus: string
@@ -933,6 +949,7 @@ export type GetMemberBetReportList = {
       win_count: number
       bet_amount: string
       valid_bet_amount: string
+      payout: string
       profit: string
       profit_rate: string
       bonus: string
@@ -1156,9 +1173,11 @@ export type betRecordItem = {
   games: string
   bet_amount: string
   valid_bet_amount: string
+  payout: string
   winrate_count: string
   winlose_amount: string
   event_amount: string
+  game_site: string
 }
 
 export type GetBetRecordList = betRecordItem[]

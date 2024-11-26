@@ -1744,5 +1744,15 @@ export default {
     "country": "國碼",
     "bank_card_cannot_edited": "銀行卡不可編輯",
     "sms_otp": "OTP"
+  },
+  "member_customize_column": {
+    "male": "男",
+    "female": "女",
+    "unspecified": "未指定",
+    "salary": "薪水",
+    "business": "商業",
+    "inheritance": "繼承",
+    "investment": "投資",
+    "pension": "養老金"
   }
 };

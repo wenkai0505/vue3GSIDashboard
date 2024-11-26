@@ -43,10 +43,13 @@
                 {{ props.row.game_title }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ props.row.bet_amount }}
+                {{ moneyFormat(props.row.bet_amount, 2) }}
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
-                {{ props.row.valid_bet_amount }}
+                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+              </q-td>
+              <q-td key="prize_amount" :props="props">
+                {{ moneyFormat(props.row.prize_amount, 2) }}
               </q-td>
               <q-td key="profit" :props="props"> {{ moneyFormat(props.row.profit, 2) }} </q-td>
               <!-- <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td> -->
@@ -197,6 +200,16 @@
       useSubTotalColumn: true,
       subTotalColumn: "valid_bet_amount",
       totalColumn: "valid_bet_amount"
+    },
+    {
+      name: "prize_amount",
+      label: t("table_header.payout"),
+      field: "prize_amount",
+      sortable: false,
+      align: "right",
+      useSubTotalColumn: true,
+      subTotalColumn: "prize_amount",
+      totalColumn: "prize_amount"
     },
     {
       name: "profit",

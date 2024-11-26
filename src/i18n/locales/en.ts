@@ -1744,5 +1744,15 @@ export default {
     "country": "Country Code",
     "bank_card_cannot_edited": "Bank card cannot be edited",
     "sms_otp": "OTP"
+  },
+  "member_customize_column": {
+    "male": "Male",
+    "female": "Female",
+    "unspecified": "Unspecified",
+    "salary": "Salary",
+    "business": "Business",
+    "inheritance": "Inheritance",
+    "investment": "Investment",
+    "pension": "Pension"
   }
 };

@@ -1744,5 +1744,15 @@ export default {
     "country": "国コード",
     "bank_card_cannot_edited": "銀行カードは編集できません",
     "sms_otp": "OTP"
+  },
+  "member_customize_column": {
+    "male": "だんせい",
+    "female": "じょせい",
+    "unspecified": "みしてい",
+    "salary": "給料",
+    "business": "ビジネス",
+    "inheritance": "相続",
+    "investment": "とうし",
+    "pension": "年金"
   }
 };

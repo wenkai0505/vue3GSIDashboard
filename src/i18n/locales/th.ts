@@ -1744,5 +1744,15 @@ export default {
     "country": "รหัสประเทศ",
     "bank_card_cannot_edited": "บัตรเครดิตธนาคารไม่สามารถแก้ไขได้",
     "sms_otp": "OTP"
+  },
+  "member_customize_column": {
+    "male": "ชาย",
+    "female": "หญิง",
+    "unspecified": "ม่ระบุ",
+    "salary": "เงินเดือน",
+    "business": "ธุรกิจ",
+    "inheritance": "มรดก",
+    "investment": "การลงทุน",
+    "pension": "บำนาญ"
   }
 };
