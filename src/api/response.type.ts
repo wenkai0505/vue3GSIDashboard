@@ -22,7 +22,20 @@ import {
   SETTLEMENT_CYCLE,
   RECEIVE_STATUS,
   REGISTER_METHOD,
-  AGENT_TYPE
+  AGENT_TYPE,
+  CMS_ARRANGEMENT,
+  CMS_ENTRANCE_SORT,
+  CMS_ENTRANCE_TYPE,
+  CMS_DISPLAY_LOGIN,
+  CMS_DISPLAY_DEVICE,
+  CMS_OPENING_METHOD,
+  CMS_TYPE,
+  OPEN_LOBBY_MODE,
+  WITHDRAWAL_PASSWORD,
+  KYC_TYPE,
+  KYC_STATUS_CODE,
+  BONUS_WALLET_TYPE,
+  ACTIVE_STATUS_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -59,6 +72,37 @@ export type GetSettings = {
   register_method: REGISTER_METHOD.Enums
   agent_type: AGENT_TYPE.Enums
   utc_offset: number
+  member_bank_edit: number
+  member_bank_register: number
+  customer_services: string
+  open_lobby_mode: OPEN_LOBBY_MODE.Enums
+  withdrawal_password: WITHDRAWAL_PASSWORD.Enums
+  kyc_setting: string
+  wallet_type_bonus_flag: boolean
+  wallet_type_order: BONUS_WALLET_TYPE.Enums
+}
+
+export type GetLanSettings = {
+  default_language: LANGUAGE_TYPE.Enums
+  languages: CmsLangTitle[]
+}
+
+export type GetRegSettings = {
+  id: number
+  column_name: string
+  lang: CmsLangTitle
+  player_register_required: boolean
+  player_register_display: boolean
+  player_center_required: boolean
+  player_center_display: boolean
+  player_center_edit: boolean
+  agent_create_required: boolean
+  agent_create_display: boolean
+  agent_edit_required: boolean
+  agent_edit_display: boolean
+  agent_edit_edit: boolean
+  relational_id: number
+  sort: number
 }
 
 export type ChartItem = {
@@ -153,7 +197,9 @@ export type MemberItem = {
   member_tag: number
   enable_or_disable: number
   account_frozen: boolean
+  active_status: ACTIVE_STATUS_TYPE.Enums
   wallets: { currency: string; turnover: number; audit_turnover: number }
+  has_withdrawal_pass: boolean
 }
 
 export type GetMemberList = MemberItem[]
@@ -206,6 +252,9 @@ export type MemberInformationItem = {
   blockPromotionTags: number[]
   agent_id: number
   img: ImageItem[]
+  has_withdrawal_pass: boolean
+  kycs: KycItem[]
+  approval_status: number
   self_exclusion_at: number
 }
 export type GetMemberInformation = MemberInformationItem[]
@@ -612,6 +661,7 @@ export type productBetReportItem = {
   jackpot_amount: number
   bet_amount: number
   valid_bet_amount: number
+  payout: number
   winlose_amount: number
   winrate_count: string
   event_amount: number
@@ -632,6 +682,7 @@ export type GetProductBetReportList = {
       win_count: string
       bet_amount: string
       valid_bet_amount: string
+      payout: string
       profit: string
       profit_rate: string
       bonus: string
@@ -642,6 +693,7 @@ export type GetProductBetReportList = {
       win_count: string
       bet_amount: string
       valid_bet_amount: string
+      payout: string
       profit: string
       profit_rate: string
       bonus: string
@@ -658,6 +710,7 @@ export type productBetReportDetailItem = {
   profit: number
   profit_rate: number
   valid_bet_amount: number
+  payout: number
   win_count: number
 }
 export type GetProductBetReportDetail = {
@@ -675,6 +728,7 @@ export type GetProductBetReportDetail = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      payout: string
       win_count: number
     }
     total: {
@@ -684,6 +738,7 @@ export type GetProductBetReportDetail = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      payout: string
       win_count: number
     }
   }
@@ -703,6 +758,7 @@ export type ProductDetail = {
   profit: string
   profit_rate: string
   valid_bet_amount: string
+  payout: string
   win_count: number
 }
 
@@ -718,11 +774,13 @@ export type GetBetReportProductDetail = {
       bet_count: number
       player_count: number
       win_count: number
+      payout: number
     }
     total: {
       bet_count: number
       player_count: number
       win_count: number
+      payout: number
     }
   }
 }
@@ -755,6 +813,7 @@ export type GetMemberBetReportDetail = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      prize_amount: string
       win_count: number
     }
     total: {
@@ -764,6 +823,7 @@ export type GetMemberBetReportDetail = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      prize_amount: string
       win_count: number
     }
   }
@@ -778,6 +838,7 @@ export type betReportItem = {
   win_count: number
   bet_amount: number
   valid_bet_amount: number
+  payout: number
   profit: number
   profit_rate: string
   bonus: number
@@ -799,6 +860,7 @@ export type GetBetReportList = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      payout: string
       win_count: number
     }
     total: {
@@ -808,6 +870,7 @@ export type GetBetReportList = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      payout: string
       win_count: number
     }
   }
@@ -873,6 +936,7 @@ export type MemberBetReportItem = {
   win_count: number
   bet_amount: string
   valid_bet_amount: string
+  payout: string
   profit: string
   profit_rate: string
   bonus: string
@@ -891,6 +955,7 @@ export type GetMemberBetReportList = {
       win_count: number
       bet_amount: string
       valid_bet_amount: string
+      payout: string
       profit: string
       profit_rate: string
       bonus: string
@@ -900,6 +965,7 @@ export type GetMemberBetReportList = {
       win_count: number
       bet_amount: string
       valid_bet_amount: string
+      payout: string
       profit: string
       profit_rate: string
       bonus: string
@@ -974,7 +1040,7 @@ export type ProductDropdownList = ProductDropdown[]
 export type ProductItem = {
   id: number
   name: string
-  code: string
+  code: number
   currency_id: number
   provider_id: number
   game_type: number
@@ -983,6 +1049,18 @@ export type ProductItem = {
   created_at: string
   updated_at: string
   quote_count: number
+  product_id: number
+  agent_product_id: number
+  is_custom_image: boolean
+  custom_image_path: string
+  position: number
+  origin_position?: number
+  tab_image: string
+  square_image: string
+  wide_image: string
+  use_square_image: boolean
+  use_tab_image: boolean
+  use_wide_image: boolean
 }
 
 export type GetProductList = ProductItem[]
@@ -1007,27 +1085,31 @@ export type GameItem = {
   name: string
   code: string
   product_name: string
+  custom_image: string
+  hot: number
+  is_custom_image: boolean
+  newly: number
+  sort: number
+  product_code: number
 }
 
 export type GameList = GameItem[]
 
 export type productGameSettingItem = {
   id: number
-  code: string
-  provider_id: number
-  game_type: number
+  agent_id: number
   status: number
-  created_at: string
-  updated_at: string
-  quote_count: number
-  // TODO: fake need remove
-  product_type: string
-  product: string
-  game_code: string
-  chinese_simplified: string
-  chinese_traditional: string
-  english: string
-  personnel_switch: number
+  newly: number
+  hot: number
+  sort: number
+  origin_sort?: number
+  name: string
+  code: string
+  product_name: string
+  game_type: number
+  provider_id: number
+  is_custom_image: boolean
+  custom_image: string
 }
 
 export type GetProductGameSetting = productGameSettingItem[]
@@ -1107,9 +1189,11 @@ export type betRecordItem = {
   games: string
   bet_amount: string
   valid_bet_amount: string
+  payout: string
   winrate_count: string
   winlose_amount: string
   event_amount: string
+  game_site: string
 }
 
 export type GetBetRecordList = betRecordItem[]
@@ -1408,6 +1492,7 @@ export type GetPromotionDetail = {
   settlement_week: number
   game_type_json: string
   product_code_json: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type PromotionReviewBlockLabel = {
@@ -1530,6 +1615,7 @@ export type EditQuota = {
   account: string
   type: string
   member_account_list: Object[]
+  wallet_type: number
 }
 
 export type memberTransactionReportItem = {
@@ -2001,6 +2087,7 @@ export type giftDetailItem = {
   }
   created_at: string
   received_at: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetGiftDetailList = giftDetailItem[]
@@ -2024,6 +2111,92 @@ export type WithdrawSettingItem = {
   wallet_address: string
   currency_brand: string
   chain: string
+}
+
+export type CmsItem = {
+  id: number
+  sort: number
+  updated_time: number
+  title: string
+  enabled: boolean
+  icon_path: string
+  display_login: CMS_DISPLAY_LOGIN.Enums
+  did: string
+}
+
+export type CmsList = CmsItem[]
+
+export type CmsLangTitle = Partial<Record<LANGUAGE_TYPE.Enums, string>>
+
+export type CmsSettingItem = {
+  lang: CmsLangTitle
+  contact_lang: CmsLangTitle
+  icon_path: string
+  icon_base64: string
+  selected_icon_path: string
+  selected_icon_base64: string
+  img_lang: CmsLangTitle
+  icon_lang: CmsLangTitle
+  contact_img_lang: CmsLangTitle
+  payload: {
+    arrangement: CMS_ARRANGEMENT.Enums
+    entrance_sort: CMS_ENTRANCE_SORT.Enums
+    display_login: CMS_DISPLAY_LOGIN.Enums
+    display_device: CMS_DISPLAY_DEVICE.Enums
+    opening_method: CMS_OPENING_METHOD.Enums
+    row_show_pc: number
+    row_show_mob: number
+  }
+  logo_sort: string[]
+  updated_time: number
+}
+
+export type CmsEntranceItem = {
+  lang: CmsLangTitle
+  img_path: string
+  img_base64: string
+  type: CMS_ENTRANCE_TYPE.Enums
+  updated_time: number
+  payload: {
+    product_code?: number
+    game_code?: string
+    game_type?: GAME_TYPE.Enums
+    link?: string
+    opening_method?: CMS_OPENING_METHOD.Enums
+    link_id?: CMS_ENTRANCE_TYPE.Enums
+  }
+}
+
+export type CmsPageItem = {
+  lang: LANGUAGE_TYPE.Enums
+  title: string
+  content: string
+}
+
+export type CmsDetail = {
+  url_id: number
+  title: string
+  setting: CmsSettingItem
+  entrance: CmsEntranceItem[]
+  page: CmsPageItem[]
+}
+
+export type CustomerServiceLink = {
+  id: number
+  title: string
+}
+
+export type CustomerServiceLinkList = CustomerServiceLink[]
+
+export type KycItem = {
+  id: number
+  member_id: number
+  img: string
+  type: KYC_TYPE.Enums
+  status: KYC_STATUS_CODE.Enums
+  correspondence: number
+  created_at: string
+  created_by: number
 }
 
 export type exportItem = {

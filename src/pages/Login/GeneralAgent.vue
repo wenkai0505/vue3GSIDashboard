@@ -21,7 +21,7 @@
                 lazy-rules
                 color="primary"
                 class="col-12 q-mb-xs"
-                :rules="[(val) => !!val || $t('common.mustNotBeEmpty')]"
+                :rules="[rules.required()]"
               >
                 <template #prepend>
                   <q-icon name="group" color="primary" />
@@ -38,7 +38,7 @@
                 lazy-rules
                 color="primary"
                 class="col-12 q-mb-xs"
-                :rules="[(val) => !!val || $t('common.mustNotBeEmpty')]"
+                :rules="[rules.required()]"
               >
                 <template #prepend>
                   <q-icon name="account_circle" color="primary" />
@@ -56,7 +56,7 @@
                 lazy-rules
                 color="primary"
                 class="col-12 q-mb-xs"
-                :rules="[(val) => !!val || $t('common.mustNotBeEmpty')]"
+                :rules="[rules.required()]"
               >
                 <template #prepend>
                   <q-icon name="lock" color="primary" />
@@ -107,8 +107,10 @@
   import { useImage } from "@/hook/useImage"
   import { login, LoginData } from "@/api/login"
   import { useI18n } from "vue-i18n"
-  const { t } = useI18n()
+  import { useRule } from "src/hook/useRule"
 
+  const { t } = useI18n()
+  const rules = useRule()
   const { genTimeFormat } = useCommon()
   const { userInfo } = useUserInfo()
   const $q = useQuasar()
@@ -167,7 +169,7 @@
         color: "red-5",
         textColor: "white",
         icon: "warning",
-        message: t("common.verificationError"),
+        message: t("common.validate.verificationError"),
         position: "top"
       })
     }

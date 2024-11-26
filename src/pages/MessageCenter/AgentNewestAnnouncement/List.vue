@@ -6,7 +6,7 @@
           square
           hide-pagination
           :rows-per-page-options="[0]"
-          :rows="tableData"
+          :rows="tableData.value?.list || []"
           :columns="tableColumn"
           table-header-class="bg-success"
           row-key="id"

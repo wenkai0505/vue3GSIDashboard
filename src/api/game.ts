@@ -12,8 +12,7 @@ export const getGameList = async (params?: Request.GetGameList) => {
   const payload: Request.GetGameList = {
     offset: params?.offset,
     size: params?.size,
-    ids: params?.gameName?.join(","),
-    product_code: params?.gameCode,
+    product_code: params?.product_code,
     name: params?.keyword,
     game_type: params?.game_type
   }
@@ -32,8 +31,14 @@ export const setGameNewly = async (params: Request.SetGameNew) => {
   return put("/game/newly", params)
 }
 
-export const updateGameSort = async (params: { ids: number[]; sorts: number[] }) => {
-  return put("/game/sort", params, {
+export const updateGameSort = async (params: Request.SetGameSort) => {
+  return put(`/game/sort/${params.id}`, params, {
     name: "updateGameSort"
+  })
+}
+
+export const updateGameCustomImage = async (params: Request.SetGameCustomImage) => {
+  return put("/game/custom_image", params, {
+    name: "updateGameCustomImage"
   })
 }

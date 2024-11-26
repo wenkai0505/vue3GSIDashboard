@@ -373,6 +373,8 @@
     "accountFlowType",
     "product",
     "gameType",
+    "gameTypeAll",
+    "gameProductAll",
     "gameCode",
     "gameProductCode",
     "gameName",
@@ -405,7 +407,9 @@
     "memberLevelAfterChange",
     "excludeMemberTag",
     "excludeMemberLevel",
-    "selfExclusionStatus"
+    "walletType",
+    "selfExclusionStatus",
+    "activeStatus"
   ]
 
   // 映射配置和相應的name值
@@ -431,6 +435,7 @@
     useCurrency: "currency",
     useProduct: "product",
     useGameType: "game_type",
+    useGameProductAll: "product_code",
     useGameCode: "code",
     useDateType: "dateType",
     useMultiDateType: "dateType",
@@ -485,7 +490,9 @@
     useUsername: "username",
     useAccount: "account",
     useMemberLevelAfterChange: "memberLevel",
-    useSelfExclusionStatus: "selfExclusionStatus"
+    useWalletType: "wallet_type",
+    useSelfExclusionStatus: "selfExclusionStatus",
+    useActiveStatus: "activeStatus"
   }
 
   const resetFields = Object.keys(configToNameMap)

@@ -178,6 +178,21 @@ export const enum Enums {
   A_A_PRODUCT_ENTRANCE_SETTINGS_VIEW = 3120201,
   A_A_PRODUCT_ENTRANCE_SETTINGS_EDIT = 3120202,
 
+  /** 網站設定 */
+  A_F_WEB_SETTINGS = 3120600,
+  A_A_WEB_SETTINGS_VIEW = 3120601,
+  A_A_WEB_SETTINGS_EDIT = 3120602,
+
+  /** 網站圖片設定 */
+  A_F_WEBIMAGE_SETTINGS = 3120700,
+  A_A_WEBIMAGE_SETTINGS_VIEW = 3120701,
+  A_A_WEBIMAGE_SETTINGS_EDIT = 3120702,
+
+  /** CMS設定 */
+  A_F_CMS_SETTINGS = 3120800,
+  A_A_CMS_SETTINGS_VIEW = 3120801,
+  A_A_CMS_SETTINGS_EDIT = 3120802,
+
   /** 產品熱門遊戲排序 */
   A_F_POPULAR_GAME_SORT = 3120300,
   A_A_POPULAR_GAME_SORT_VIEW = 3120301,
@@ -450,6 +465,9 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_POPULAR_GAME_SORT]: "menu.popular_games_sort",
   [Enums.A_F_HOME_POP_SLOT_SETTINGS]: "menu.home_page_popular_slots_sorting",
   [Enums.A_F_HOME_DYNAMIC_PANEL_SETTINGS]: "menu.home_page_dynamic_column_settings",
+  [Enums.A_F_WEB_SETTINGS]: "menu.website_settings",
+  [Enums.A_F_WEBIMAGE_SETTINGS]: "menu.website_image_settings",
+  [Enums.A_F_CMS_SETTINGS]: "menu.cms",
 
   [Enums.S_M_PRODUCT_MANAGEMENT]: "menu.product",
   [Enums.M_M_PRODUCT_MANAGEMENT]: "menu.product",

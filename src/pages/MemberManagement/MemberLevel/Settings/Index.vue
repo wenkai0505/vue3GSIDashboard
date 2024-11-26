@@ -101,6 +101,7 @@
                   :disable="!allowEdit"
                 />
               </div>
+
               <!--<div class="q-pl-md row">
                 <q-option-group
                   v-model="levelSettings.levelUpCondition.validBetting.type"
@@ -298,11 +299,29 @@
               </div>
             </div>
           </div>
+          <!--錢包-->
+          <div class="text-bold row items-baseline q-mb-md">
+            <div class="col-3 col-sm-1">{{ $t("table_header.wallet_type") }}</div>
+            <div class="col">
+              <div class="q-mt-xs row items-center no-wrap" style="max-width: 10rem">
+                <q-select
+                  v-model="levelSettings.wallet_type"
+                  :options="bounsDropdownList"
+                  class="edit-input"
+                  outlined
+                  dense
+                  emit-value
+                  map-options
+                  standout="bg-white text-black"
+                />
+              </div>
+            </div>
+          </div>
 
           <!-- 阻擋派發標籤 -->
           <div class="text-bold row items-baseline q-mb-md" v-if="!loading">
             <div class="col-3 col-sm-1">{{ $t("common.block_send_tag") }}</div>
-            <div class="col q-pt-lg">
+            <div class="col">
               <memberTagOption :parent-value="levelSettings.block_lebel" @update:labelValue="handelBlockTags" />
               <!--
               <div class="col-12">
@@ -518,7 +537,8 @@
     PROTECT_LEVEL,
     BLOCK_TAG,
     LANGUAGE_TYPE,
-    REPEAT_DISTRIBUTION_TYPE
+    REPEAT_DISTRIBUTION_TYPE,
+    BONUS_WALLET_TYPE
   } from "@/utils/constants"
   import {
     getLevelSettings,
@@ -536,7 +556,7 @@
 
   const siteStore = useSiteStore()
   const { t } = useI18n()
-  const { moneyFormat, genTimeFormat, roundTo } = useCommon()
+  const { moneyFormat, genTimeFormat, roundTo, numberEnumToArray } = useCommon()
   const router = useRouter()
   const $q = useQuasar()
   const memberLevetStore = useMemberLevelStore()
@@ -554,8 +574,8 @@
     promotion_condition: 1,
     audit_rate: 0 as number,
     block_lebel: [] as number[],
-    wallet_type: 1,
-    currentCurrency: 0
+    currentCurrency: 0,
+    wallet_type: BONUS_WALLET_TYPE.Enums.GENERALLY
   })
 
   const { search, tableData, totalSize } = useSearch(getLevelSettings)
@@ -651,7 +671,16 @@
         value: item
       }))
   )
-
+  //錢包類型
+  const bounsDropdownList = computed(() => {
+    return numberEnumToArray(BONUS_WALLET_TYPE.Enums).map((item) => {
+      const label = t(BONUS_WALLET_TYPE.I18nKeys[item as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) || "common.unknow"
+      return {
+        label,
+        value: item as number
+      }
+    })
+  })
   const cycleSettings = reactive({
     week: 0,
     month: 0,
@@ -683,9 +712,30 @@
   }
 
   const loading = ref(false)
+  const isValidBettingChecked = computed(() => {
+    return levelSettings.promotion_condition === 1
+  })
 
+  const isWithdrawAmountChecked = computed(() => {
+    return levelSettings.promotion_condition === 2
+  })
+  const updatePromotionCondition = (value: number, isChecked: boolean) => {
+    /*if (isChecked) {
+        if (!levelSettings.promotion_condition.includes(value)) {
+          levelSettings.promotion_condition.push(value)
+        }
+      } else {
+        levelSettings.promotion_condition = levelSettings.promotion_condition.filter((item) => item !== value)
+      }*/
+    if (value === 1) {
+      levelSettings.promotion_condition = isChecked ? 1 : 0
+    } else if (value === 2) {
+      levelSettings.promotion_condition = isChecked ? 2 : 0 // 如果需要更新为 2
+    }
+  }
   async function onSave() {
     loading.value = true
+    levelSettings.settlement_week = cycleSettings.week
     const payload = {
       ...levelSettings
     }

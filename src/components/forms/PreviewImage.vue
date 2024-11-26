@@ -230,4 +230,10 @@
   .none-preview-image-icon {
     justify-content: flex-start;
   }
+  .disabled,
+  .disabled *,
+  [disabled],
+  [disabled] * {
+    cursor: pointer !important;
+  }
 </style>

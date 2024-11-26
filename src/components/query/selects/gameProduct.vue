@@ -42,7 +42,7 @@
 
   const dropdownData = reactive<{
     list: {
-      label: string | number
+      label: string
       value: number
     }[]
   }>({
@@ -62,7 +62,7 @@
       return
     }
     dropdownData.list = data.map((item) => ({
-      label: item.product_name || item.product_code,
+      label: item.product_name || `${item.product_code}`,
       value: item.product_code
     }))
   })

@@ -33,6 +33,9 @@
                   )
                 }}
               </q-td>
+              <q-td key="wallet_type" :props="props">
+                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+              </q-td>
               <q-td key="product_code" :props="props">
                 {{ props.row.product_title }}
               </q-td>
@@ -40,10 +43,13 @@
                 {{ props.row.game_title }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ props.row.bet_amount }}
+                {{ moneyFormat(props.row.bet_amount, 2) }}
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
-                {{ props.row.valid_bet_amount }}
+                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+              </q-td>
+              <q-td key="prize_amount" :props="props">
+                {{ moneyFormat(props.row.prize_amount, 2) }}
               </q-td>
               <q-td key="profit" :props="props"> {{ moneyFormat(props.row.profit, 2) }} </q-td>
               <!-- <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td> -->
@@ -94,7 +100,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { useCommon } from "@/hook/useCommon"
   import SubPage from "layouts/SubPage/Index.vue"
-  import { GAME_TYPE, SETTLEMENT_TYPE } from "@/utils/constants"
+  import { GAME_TYPE, SETTLEMENT_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useQueryStore } from "@/stores/queryStore"
 
   const { t } = useI18n()
@@ -105,6 +111,7 @@
     submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
+    useWalletType: true,
     // 目前沒有功能暫時隱藏
     // useExport: Boolean(route.query.export)
     useExport: false
@@ -152,6 +159,13 @@
       useSubTotalColumn: false
     },
     {
+      name: "wallet_type",
+      label: t("table_header.wallet_type"),
+      field: "wallet_type",
+      sortable: false,
+      align: "center"
+    },
+    {
       name: "product_code",
       label: t("table_header.product"),
       field: "product_code",
@@ -186,6 +200,16 @@
       useSubTotalColumn: true,
       subTotalColumn: "valid_bet_amount",
       totalColumn: "valid_bet_amount"
+    },
+    {
+      name: "prize_amount",
+      label: t("table_header.payout"),
+      field: "prize_amount",
+      sortable: false,
+      align: "right",
+      useSubTotalColumn: true,
+      subTotalColumn: "prize_amount",
+      totalColumn: "prize_amount"
     },
     {
       name: "profit",

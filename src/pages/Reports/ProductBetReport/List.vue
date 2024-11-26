@@ -19,6 +19,9 @@
               <q-td key="currency" :props="props">
                 {{ props.row.currency || $t("common.unknow") }}
               </q-td>
+              <q-td key="wallet_type" :props="props">
+                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+              </q-td>
               <q-td key="player_count" :props="props">
                 {{ props.row.player_count || "" }}
               </q-td>
@@ -33,6 +36,9 @@
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
                 {{ moneyFormat(props.row.valid_bet_amount, 2) || "" }}
+              </q-td>
+              <q-td key="payout" :props="props">
+                {{ moneyFormat(props.row.payout, 2) || "" }}
               </q-td>
               <q-td key="profit" :props="props">
                 {{ moneyFormat(props.row.profit, 2) || "" }}
@@ -78,6 +84,7 @@
   import { useEnv } from "src/hook/useEnv"
   import { useQueryStore } from "@/stores/queryStore"
   import { usePermission } from "@/hook/usePermission"
+  import { BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useExport } from "@/hook/useExport"
 
   const { permission } = usePermission()
@@ -93,6 +100,7 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
+      useWalletType: true,
       useExport: permission.value.export
     }
     // 區分環境
@@ -103,6 +111,7 @@
       baseConfig.useAdminAgentAccount = true
     }
     baseConfig.useCurrency = true
+    baseConfig.useWalletType = true
     baseConfig.useGameType = true
     baseConfig.useGameCode = true
     baseConfig.useDatePicker = true
@@ -137,6 +146,13 @@
         sortable: false,
         align: "center",
         useSubTotalColumn: false
+      },
+      {
+        name: "wallet_type",
+        label: t("table_header.wallet_type"),
+        field: "wallet_type",
+        sortable: false,
+        align: "center"
       },
       {
         name: "player_count",
@@ -185,6 +201,16 @@
         useSubTotalColumn: currency ? true : false,
         subTotalColumn: currency ? "valid_bet_amount" : "",
         totalColumn: currency ? "valid_bet_amount" : ""
+      },
+      {
+        name: "payout",
+        label: t("table_header.payout"),
+        field: "payout",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: currency ? true : false,
+        subTotalColumn: currency ? "payout" : "",
+        totalColumn: currency ? "payout" : ""
       },
       {
         name: "profit",

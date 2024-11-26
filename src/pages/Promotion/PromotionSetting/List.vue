@@ -190,6 +190,7 @@
     usePagination: true,
     useEventName: true,
     useEventType: true,
+    useWalletType: true,
     useEnableStatus: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "query_params.event_time",
