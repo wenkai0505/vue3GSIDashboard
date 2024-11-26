@@ -114,7 +114,7 @@
                     <!-- KYC 標題 -->
                     <div class="q-mt-md row">
                       <template v-for="lang in kycSetting.lang" :key="lang">
-                        <div class="col q-pr-md" v-if="boLangList.some((item) => item.label === lang.code)">
+                        <div class="col q-pr-md" v-if="langList.some((item) => item.label === lang.code)">
                           <div>{{ lang.code.toLocaleUpperCase() }}:</div>
                           <div>
                             <q-input outlined v-model="lang.title" :label="$t('table_header.title')"></q-input>
@@ -202,7 +202,7 @@
   type ServiceKey = keyof Request.PutSettings["customer_services"]
   const $q = useQuasar()
   const { t } = useI18n()
-  const { boLangList } = useSiteStore()
+  const { langList } = useSiteStore()
 
   const { stringEnumToArray, numberEnumToArray } = useCommon()
 
@@ -323,9 +323,7 @@
   watchEffect(() => {
     if (form.kyc_setting) {
       form.kyc_setting.forEach((kycSetting) => {
-        console.log(boLangList);
-
-        boLangList.forEach((lang) => {
+        langList.forEach((lang) => {
           const langExist = kycSetting.lang.find((item) => item.code === lang.label)
 
           if (!langExist) {
