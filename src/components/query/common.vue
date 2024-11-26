@@ -408,7 +408,8 @@
     "excludeMemberTag",
     "excludeMemberLevel",
     "walletType",
-    "selfExclusionStatus"
+    "selfExclusionStatus",
+    "activeStatus"
   ]
 
   // 映射配置和相應的name值
@@ -490,7 +491,8 @@
     useAccount: "account",
     useMemberLevelAfterChange: "memberLevel",
     useWalletType: "wallet_type",
-    useSelfExclusionStatus: "selfExclusionStatus"
+    useSelfExclusionStatus: "selfExclusionStatus",
+    useActiveStatus: "activeStatus"
   }
 
   const resetFields = Object.keys(configToNameMap)

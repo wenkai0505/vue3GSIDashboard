@@ -105,22 +105,10 @@
             </q-card-actions>
           </q-card>
 
-          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+          <q-card class="my-card col-3 q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("query_params.account_status") }}</div>
+              <div>{{ $t("table_header.active_status") }} ： {{ $t(ACTIVE_STATUS_TYPE.I18nKeys[activeStatus]) }}</div>
             </q-card-section>
-
-            <q-card-actions align="left">
-              <q-btn-toggle
-                v-model="formData.is_ban"
-                toggle-color="main-color"
-                map-options
-                :options="[
-                  { label: t('common.un_frozen'), value: false },
-                  { label: t('common.frozen'), value: true }
-                ]"
-              />
-            </q-card-actions>
           </q-card>
 
           <q-card class="my-card q-mr-xl q-mt-sm bg-transparent">
@@ -305,7 +293,7 @@
         </div>
       </q-card-section>
 
-      <q-card-section class="q-pb-xs"  v-if="false">
+      <q-card-section class="q-pb-xs" v-if="false">
         <div class="row">
           <div class="text-h5 text-bold q-mr-md">KYC</div>
         </div>
@@ -534,7 +522,14 @@
     getMemberQuotaMemberSearch,
     updateMemberRestWithdrawalPw
   } from "@/api/member"
-  import { GENDER, COUNTRY_PHONE_CODE, KYC_TYPE, KYC_STATUS_CODE, BONUS_WALLET_TYPE } from "@/utils/constants"
+  import {
+    GENDER,
+    COUNTRY_PHONE_CODE,
+    KYC_TYPE,
+    KYC_STATUS_CODE,
+    BONUS_WALLET_TYPE,
+    ACTIVE_STATUS_TYPE
+  } from "@/utils/constants"
   import { QTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
 
@@ -592,6 +587,7 @@
   const elementWidth = ref<number>(0)
   const observedElement = ref<any>(null)
   let resizeObserver: ResizeObserver | null = null
+  const activeStatus = ref<ACTIVE_STATUS_TYPE.Enums>(ACTIVE_STATUS_TYPE.Enums.Active)
 
   const form = reactive<GetMemberInformation>([
     {
@@ -703,6 +699,7 @@
           goBack()
         }
         let data = tableData.value
+        activeStatus.value = data.active_status
         formData.account = data.account
         formData.ref_id = data.ref_id
         formData.member_level = data.member_level

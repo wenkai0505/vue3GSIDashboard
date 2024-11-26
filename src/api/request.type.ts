@@ -24,7 +24,8 @@ import {
   OPEN_LOBBY_MODE,
   KYC_TYPE,
   KYC_STATUS_CODE,
-  BONUS_WALLET_TYPE
+  BONUS_WALLET_TYPE,
+  ACTIVE_STATUS_TYPE
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -51,6 +52,7 @@ export type GetMemberList = BaseRequest & {
   start: number
   end: number
   selfExclusionStatus: string
+  activeStatus: ACTIVE_STATUS_TYPE.Enums
 }
 
 export type GetMemberLevelSettings = BaseRequest
