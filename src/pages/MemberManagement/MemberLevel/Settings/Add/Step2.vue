@@ -221,7 +221,7 @@
     }
     return true
   }
-  const validateAmounts2 = (payload: {
+  const validateRewardAmount = (payload: {
     [key: string]: {
       promotion_bonus?: string | number
       birthday_bonus?: string | number
@@ -271,7 +271,7 @@
       })
       //判斷輸入金額
       const isValid = validateAmounts(payload.condition)
-      const isValid2 = validateAmounts2(payload.reward)
+      const isValid2 = validateRewardAmount(payload.reward)
       if (!isValid || !isValid2) {
         return
       }

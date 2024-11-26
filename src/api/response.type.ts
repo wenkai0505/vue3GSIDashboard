@@ -231,7 +231,7 @@ export type MemberLevelItem = {
   agent_id: number
   img: string
   remark: string
-  lang: MemberLevelLangTitle
+  titles: MemberLevelLangTitle
   promotion_valid_bet: CurrencyValue
   promotion_deposit: CurrencyValue
   valid_bet_amount: CurrencyValue

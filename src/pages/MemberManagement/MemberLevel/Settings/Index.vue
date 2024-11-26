@@ -78,69 +78,6 @@
                     </div>
                   </div>
                 </template>
-
-                <!-- 月結算 -->
-                <!-- <template v-slot:label-2="opt">
-                  <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
-                    <div class="col row items-center q-ml-xl">
-                      {{ $t("common.every_month") }}
-                      <q-select
-                        v-model="cycleSettings.month"
-                        :options="dropdownData.months"
-                        outlined
-                        dense
-                        emit-value
-                        map-options
-                        color="primary"
-                        class="q-mx-sm"
-                      />
-                      {{ $t("common.day") }}
-                    </div>
-                  </div>
-                </template> -->
-
-                <!-- 季結算 -->
-                <!-- <template v-slot:label-3="opt">
-                  <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
-                    <div class="col row items-center q-ml-xl">
-                      {{ $t("common.every_season_tip") }}
-                      <q-select
-                        v-model="cycleSettings.season"
-                        :options="dropdownData.months"
-                        outlined
-                        dense
-                        emit-value
-                        map-options
-                        color="primary"
-                        class="q-mx-sm"
-                      />
-                      {{ $t("common.day") }}
-                    </div>
-                  </div>
-                </template> -->
-
-                <!-- 半年結算 -->
-                <!-- <template v-slot:label-4="opt">
-                  <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold">{{ opt.label }}</div>
-                    <div class="col row items-center q-ml-xl">
-                      {{ $t("common.every_half_tip") }}
-                      <q-select
-                        v-model="cycleSettings.halfYear"
-                        :options="dropdownData.months"
-                        outlined
-                        dense
-                        emit-value
-                        map-options
-                        color="primary"
-                        class="q-mx-sm"
-                      />
-                      {{ $t("common.day") }}
-                    </div>
-                  </div>
-                </template> -->
               </q-option-group>
             </div>
           </div>
@@ -586,7 +523,6 @@
   import {
     getLevelSettings,
     getCashLevelSettings,
-    getMemberLevelSettings,
     getMemberLevelSingleDetail,
     updateMemberLevelDefaultSettings,
     getMemberLevelDefaultSettings,
@@ -619,34 +555,6 @@
     audit_rate: 0 as number,
     block_lebel: [] as number[],
     wallet_type: 1,
-    /*blockSendTags: {
-      withdraw: {
-        status: true,
-        list: [BLOCK_TAG.Enums.Deposit]
-      },
-      deposit: {
-        status: true,
-        list: [BLOCK_TAG.Enums.Deposit]
-      },
-      promotion: {
-        status: true,
-        list: [BLOCK_TAG.Enums.Deposit]
-      }
-    },
-    blockLevelUpTags: {
-      withdraw: {
-        status: true,
-        list: [BLOCK_TAG.Enums.Deposit]
-      },
-      deposit: {
-        status: true,
-        list: [BLOCK_TAG.Enums.Deposit]
-      },
-      promotion: {
-        status: true,
-        list: [BLOCK_TAG.Enums.Deposit]
-      }
-    },*/
     currentCurrency: 0
   })
 
@@ -758,13 +666,8 @@
   })
 
   function addRatio(num: number) {
-    //levelSettings.audit_rate += num
     levelSettings.audit_rate = roundTo((levelSettings.audit_rate += num), 2)
   }
-
-  /*function addPeriod(num: number) {
-    levelSettings.period = roundTo((levelSettings.period += num), 2)
-  }*/
 
   let cacheLevelSettings: Partial<typeof levelSettings> = {}
   function onSettings() {
@@ -786,8 +689,6 @@
     const payload = {
       ...levelSettings
     }
-
-    console.log("Payload:", levelSettings)
 
     try {
       const { code, msg } = await updateMemberLevelDefaultSettings(payload)
@@ -888,7 +789,6 @@
     }
     getLevelSettingsList()
 
-    console.log(tableData.value)
     cycleSettings.week = dropdownData.weeks[0].value
     cycleSettings.month = dropdownData.months[0].value
     cycleSettings.season = dropdownData.months[0].value

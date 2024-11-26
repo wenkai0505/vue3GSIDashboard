@@ -303,12 +303,10 @@
   import SubPage from "layouts/SubPage/Index.vue"
   import { CURRENCY_TYPE, LANGUAGE_TYPE, LEVEL_UP_TYPE, MEMBER_LEVEL } from "@/utils/constants"
   import { getMemberLevelSingleDetail, updateMemberLevelSettings } from "@/api/memberLevel"
-  import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
   import type * as Request from "@/api/request.type"
   import { useSiteStore } from "@/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
   import { useEnv } from "src/hook/useEnv"
-  import relativeToAbsoluteResource from "@/utils/relativeToAbsoluteResource"
 
   interface newItemType {
     label?: string
@@ -385,45 +383,6 @@
     form.value.withdraw_count += num
   }
 
-  const dataModel = reactive<{
-    levelName: {
-      [key: string]: string
-    }
-    remark: string
-    depositSettings: {
-      bankList: number[]
-      electronWalletList: number[]
-      thirdPayList: number[]
-    }
-    withdrawSettings: {
-      bankList: number[]
-      electronWalletList: number[]
-      thirdPayList: number[]
-    }
-  }>({
-    levelName: {},
-    remark: "",
-    depositSettings: {
-      bankList: [],
-      electronWalletList: [],
-      thirdPayList: []
-    },
-    withdrawSettings: {
-      bankList: [],
-      electronWalletList: [],
-      thirdPayList: []
-    }
-  })
-
-  const levelList = computed(() =>
-    enumToArray(MEMBER_LEVEL.Enums).map((item) => ({
-      label: MEMBER_LEVEL.I18nKeys[MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]]
-        ? t(MEMBER_LEVEL.I18nKeys[MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]])
-        : t("common.unknow"),
-      value: MEMBER_LEVEL.Enums[item as keyof typeof MEMBER_LEVEL.Enums]
-    }))
-  )
-
   function onDeleteAvatar() {
     form.value.img = ""
   }
@@ -481,7 +440,7 @@
     return true
   }
 
-  const validateAmounts2 = (payload: {
+  const validateRewardAmount = (payload: {
     [key: string]: {
       promotion_bonus?: string | number
       birthday_bonus?: string | number
@@ -559,7 +518,7 @@
       })
       //判斷輸入金額
       const isValid = validateAmounts(payload.condition)
-      const isValid2 = validateAmounts2(payload.reward)
+      const isValid2 = validateRewardAmount(payload.reward)
       if (!isValid || !isValid2) {
         return
       }
@@ -607,26 +566,6 @@
 
   function onCancel() {
     router.push({ name: "MemberLevelSetting" })
-  }
-
-  // TODO: 先跳過
-  const handelBankCardTags = (value: number[]) => {
-    dataModel.depositSettings.bankList = value
-  }
-  const handelElectronicWalletTags = (value: number[]) => {
-    dataModel.depositSettings.electronWalletList = value
-  }
-  const handelThirdPaymentTags = (value: number[]) => {
-    dataModel.depositSettings.thirdPayList = value
-  }
-  const handelWithdrawBankCardTags = (value: number[]) => {
-    dataModel.withdrawSettings.bankList = value
-  }
-  const handelWithdrawElectronicWalletTags = (value: number[]) => {
-    dataModel.withdrawSettings.electronWalletList = value
-  }
-  const handelWithdrawThirdPaymentTags = (value: number[]) => {
-    dataModel.withdrawSettings.thirdPayList = value
   }
 
   onMounted(async () => {

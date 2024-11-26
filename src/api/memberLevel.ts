@@ -1,5 +1,6 @@
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
+import { SETTLEMENT_CYCLE } from "@/utils/constants"
 import { get, post, put, deleteData } from "@/utils/request"
 
 export const getMemberLevelSettings = async () => {
@@ -46,8 +47,19 @@ export const updateMemberLevelSettings = async (params: Request.updateMemberLeve
     name: "updateMemberLevelSettings"
   })
 }
-
-export const updateMemberLevelDefaultSettings = async (params: Request.updateMemberLevel) => {
+interface levelSetting {
+  settlement_type: SETTLEMENT_CYCLE.Enums
+  settlement_week: number
+  auto_payout: boolean
+  is_repeat: boolean
+  can_skip: boolean
+  promotion_condition: number
+  audit_rate: number
+  block_lebel: number[]
+  wallet_type: number
+  currentCurrency: number
+}
+export const updateMemberLevelDefaultSettings = async (params: levelSetting) => {
   return put(`levels/settings`, params, {
     name: "updateMemberLevelListSettings"
   })
