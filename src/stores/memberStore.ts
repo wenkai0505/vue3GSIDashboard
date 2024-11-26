@@ -6,7 +6,7 @@ export const useMemberStore = defineStore("memberStore", () => {
   const memberAddForm = reactive<Request.AddMemberAccount>({
     account: "",
     password: "",
-    ref_account: "",
+    ref_account: 0,
     fullname: "",
     nickname: "",
     dob: "",
@@ -32,7 +32,7 @@ export const useMemberStore = defineStore("memberStore", () => {
   function initMemberAddForm() {
     memberAddForm.account = ""
     memberAddForm.password = ""
-    memberAddForm.ref_account = ""
+    memberAddForm.ref_account = 0
     memberAddForm.fullname = ""
     memberAddForm.nickname = ""
     memberAddForm.dob = ""

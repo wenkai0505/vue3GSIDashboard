@@ -238,7 +238,7 @@ export type ImageItem = {
 export type CustomizeMemberAccount = {
   account: string
   password: string
-  ref_account: string
+  ref_account: number
   fullname: string
   nickname: string
   dob: string

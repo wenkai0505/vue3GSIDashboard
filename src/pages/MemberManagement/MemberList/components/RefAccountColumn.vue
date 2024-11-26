@@ -24,7 +24,7 @@
   import type * as Response from "src/api/response.type"
   import { getMemberQuotaMemberSearch } from "@/api/member"
 
-  const model = defineModel<string | number>()
+  const model = defineModel<number>()
 
   const props = defineProps({
     item: {

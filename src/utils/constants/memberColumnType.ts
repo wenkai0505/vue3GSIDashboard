@@ -3,5 +3,5 @@ export enum Enums {
   REGISTER = "register",
 
   /** 會員編輯 */
-  EDIT = "edit"
+  MANAGE = "manage"
 }

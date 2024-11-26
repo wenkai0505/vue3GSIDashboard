@@ -224,11 +224,8 @@ export type ImageItem = {
   created_at: string
   created_by: number
 }
-export type MemberInformationItem = {
+export type MemberInformationItem = Request.CustomizeMemberAccount & {
   id: number
-  account: string
-  password: string
-  ref_id: number
   member_level: number
   enabled: boolean
   is_ban: boolean
@@ -238,16 +235,7 @@ export type MemberInformationItem = {
   last_ip: string
   last_deposit_time: string
   last_withdrawal_time: string
-  country: string
   referral_code: string
-  real_name?: string
-  nick_name?: string
-  birthDay?: string
-  gender?: GENDER.Enums
-  phone?: string
-  email?: string
-  communicationSoftware1?: string
-  communicationSoftware2?: string
   label: number[]
   blockDepositTags: number[]
   blockWithdrawalTags: number[]
