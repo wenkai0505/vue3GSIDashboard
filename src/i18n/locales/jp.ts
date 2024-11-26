@@ -458,6 +458,7 @@ export default {
     "footerSetting": "フッター設定",
     "floatingIcon": "フローティングアイコン",
     "contactUs": "お問い合わせ",
+    "popManagement": "ポップアップウィンドウの管理",
     "indexPageImage": "ホームページの画像",
     "register": "登録ページ",
     "forgetPassword": "パスワードを忘れる",
@@ -1690,7 +1691,7 @@ export default {
     "driver_license": "運転免許証",
     "selfie": "自分撮り",
     "insurance": "保険",
-    "payslip": ""
+    "payslip": "給与明細"
   },
   "kyc_status": {
     "reviewing": "レビュー中",
@@ -1744,5 +1745,14 @@ export default {
     "country": "国コード",
     "bank_card_cannot_edited": "銀行カードは編集できません",
     "sms_otp": "OTP"
+  },
+  "member_customize_column": {
+    "male": "だんせい",
+    "female": "じょせい",
+    "unspecified": "みしてい",
+    "salary": "給料",
+    "business": "ビジネス",
+    "inheritance": "相続",
+    "investment": "とうし"
   }
 };
