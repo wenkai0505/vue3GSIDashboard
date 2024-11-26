@@ -1,6 +1,9 @@
 <template>
   <q-card ref="observedElement" class="q-py-xl no-shadow editWrapper">
     <q-form>
+      <q-card-section class="q-pb-xs">
+        <div class="text-h6 text-bold">{{ $t("common.account_info") }}</div>
+      </q-card-section>
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
           <div class="col-3">
@@ -42,144 +45,7 @@
               disable
             />
           </div>
-          <q-card class="my-card col-3 q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("website_settings.withdrawal_password") }}</div>
-            </q-card-section>
 
-            <q-card-actions align="left">
-              <q-btn color="grey-7" class="q-mr-sm" v-if="!formData.has_withdrawal_pass">
-                {{ $t("website_settings.not_set") }}
-              </q-btn>
-              <q-btn color="red-7" class="q-mr-md" @click="removeWithdrawalPw" v-else>
-                {{ $t("website_settings.remove") }}
-              </q-btn>
-            </q-card-actions>
-          </q-card>
-          <q-card class="my-card col-3 q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("query_params.account_status") }}</div>
-            </q-card-section>
-
-            <q-card-actions align="left">
-              <q-btn-toggle
-                v-model="formData.is_ban"
-                toggle-color="main-color"
-                map-options
-                :options="[
-                  { label: t('common.un_frozen'), value: false },
-                  { label: t('common.frozen'), value: true }
-                ]"
-              />
-            </q-card-actions>
-          </q-card>
-          <q-card class="my-card col-3 q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("table_header.status") }}</div>
-            </q-card-section>
-
-            <q-card-actions align="left">
-              <!--<q-btn-toggle
-                  v-model="formData.enabled"
-                  toggle-color="main-color"
-                  :options="[
-                    {
-                      label: t('common.enable'),
-                      value: 0
-                    },
-                    { label: t('common.disable'), value: 1 }
-                  ]"
-                />-->
-              <div class="enable">
-                <q-toggle
-                  v-model="formData.enabled"
-                  :color="formData.enabled ? 'positive' : 'negative'"
-                  :false-value="false"
-                  :true-value="true"
-                  stack-label
-                  map-options
-                  :loading="spinShow"
-                  :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
-                />
-              </div>
-            </q-card-actions>
-          </q-card>
-
-          <q-card class="my-card col-3 q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("table_header.active_status") }} ： {{ $t(ACTIVE_STATUS_TYPE.I18nKeys[activeStatus]) }}</div>
-            </q-card-section>
-          </q-card>
-
-          <q-card class="my-card q-mr-xl q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("query_params.self_exclusion_status") }}</div>
-            </q-card-section>
-
-            <q-card-actions align="left">
-              <div class="flex items-center no-wrap">
-                <q-input class="q-mr-sm" dense filled :model-value="formattedDate">
-                  <template v-slot:append>
-                    <q-icon name="event" class="cursor-pointer">
-                      <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                        <q-date v-model="formattedDate" @update:model-value="updateSelfExclusionAtToUnix">
-                          <div class="row items-center justify-end">
-                            <q-btn v-close-popup :label="$t('btn.check')" color="primary" flat />
-                          </div>
-                        </q-date>
-                      </q-popup-proxy>
-                    </q-icon>
-                  </template>
-                </q-input>
-
-                <q-btn-toggle
-                  readonly
-                  :model-value="isSelfExcluded()"
-                  toggle-color="main-color"
-                  map-options
-                  :options="[
-                    { label: $t('common.self_active'), value: false },
-                    { label: $t('common.self_excluded'), value: true }
-                  ]"
-                />
-              </div>
-            </q-card-actions>
-          </q-card>
-
-          <!-- <div class="col-6 col-md-3 col-lg-auto">
-              <q-toggle
-                v-model="formData.enabled"
-                :color="formData.enabled ? 'positive' : 'negative'"
-                :false-value="0"
-                :true-value="1"
-
-                stack-label
-                :loading="spinShow"
-                :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
-              />
-            </div>-->
-        </div>
-      </q-card-section>
-
-      <q-card-section>
-        <q-separator />
-      </q-card-section>
-      <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold">{{ $t("table_header.member_tag") }}</div>
-      </q-card-section>
-      <q-card-section class="q-pt-xs">
-        <div class="col-12" v-if="!spinShow">
-          <memberTagOption :parent-value="formData.label" @update:labelValue="handelBlockTags" />
-        </div>
-      </q-card-section>
-      <q-card-section>
-        <q-separator />
-      </q-card-section>
-      <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold">{{ $t("common.account_info") }}</div>
-      </q-card-section>
-      <q-card-section class="q-pt-xs">
-        <div class="row q-col-gutter-md">
           <div class="col-3">
             <q-input v-model="formData.real_name" outlined stack-label :label="$t('table_header.real_name')" />
           </div>
@@ -342,9 +208,63 @@
               />
             </q-card-actions>
           </q-card>
+
+          <!-- 自我排除 -->
+          <q-card class="my-card q-mr-xl q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("query_params.self_exclusion_status") }}</div>
+            </q-card-section>
+
+            <q-card-actions align="left">
+              <div class="flex items-center no-wrap">
+                <q-input class="q-mr-sm" dense filled :model-value="formattedDate">
+                  <template v-slot:append>
+                    <q-icon name="event" class="cursor-pointer">
+                      <q-popup-proxy cover transition-show="scale" transition-hide="scale">
+                        <q-date v-model="formattedDate" @update:model-value="updateSelfExclusionAtToUnix">
+                          <div class="row items-center justify-end">
+                            <q-btn v-close-popup :label="$t('btn.check')" color="primary" flat />
+                          </div>
+                        </q-date>
+                      </q-popup-proxy>
+                    </q-icon>
+                  </template>
+                </q-input>
+
+                <q-btn-toggle
+                  readonly
+                  :model-value="isSelfExcluded()"
+                  toggle-color="main-color"
+                  map-options
+                  :options="[
+                    { label: $t('common.self_active'), value: false },
+                    { label: $t('common.self_excluded'), value: true }
+                  ]"
+                />
+              </div>
+            </q-card-actions>
+          </q-card>
         </div>
       </q-card-section>
 
+      <q-card-section>
+        <q-separator />
+      </q-card-section>
+
+      <!-- 會員標籤 -->
+      <q-card-section class="q-pb-xs">
+        <div class="text-h6 text-bold">{{ $t("table_header.member_tag") }}</div>
+      </q-card-section>
+      <q-card-section class="q-pt-xs">
+        <div class="col-12" v-if="!spinShow">
+          <memberTagOption :parent-value="formData.label" @update:labelValue="handelBlockTags" />
+        </div>
+      </q-card-section>
+      <q-card-section>
+        <q-separator />
+      </q-card-section>
+
+      <!-- KYC -->
       <q-card-section class="q-pb-xs" v-if="false">
         <div class="row">
           <div class="text-h5 text-bold q-mr-md">KYC</div>
@@ -364,7 +284,6 @@
           </div>
         </div>
       </q-card-section>
-
       <q-card-section v-if="false">
         <div class="row q-col-gutter-md">
           <KycCard
@@ -512,7 +431,7 @@
           </q-tr>
         </template>
       </q-table>
-      <!-- :style="width: elementWidth+'px'" -->
+
       <q-card-actions class="action-btns" :style="{ width: elementWidth + 'px' }" align="center">
         <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
           {{ $t("btn.cancel") }}
