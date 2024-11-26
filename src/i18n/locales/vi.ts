@@ -1753,6 +1753,21 @@ export default {
     "business": "Kinh doanh",
     "inheritance": "Thừa kế",
     "investment": "Đầu tư",
+<<<<<<< HEAD
     "pension": "Lương hưu"
+=======
+    "pension": "Lương hưu",
+    "savings": "Tiết kiệm",
+    "dividends": "Cổ tức",
+    "others": "Khác",
+    "venue_1": "Địa điểm Một",
+    "venue_2": "Địa điểm Hai",
+    "venue_3": "Địa điểm Ba",
+    "venue_4": "Địa điểm Bốn",
+    "venue_5": "Địa điểm Năm",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
+>>>>>>> 22708d87 (fix: 字典檔)
   }
 };

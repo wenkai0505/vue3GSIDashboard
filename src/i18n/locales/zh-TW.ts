@@ -1745,10 +1745,13 @@ export default {
     "bank_card_cannot_edited": "銀行卡不可編輯",
     "sms_otp": "OTP"
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 <<<<<<< HEAD
 =======
 >>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
+=======
+>>>>>>> 22708d87 (fix: 字典檔)
   },
   "member_customize_column": {
     "male": "男",
@@ -1773,7 +1776,10 @@ export default {
     "+86": "+86",
     "+886": "+886",
     "+81": "+81"
+<<<<<<< HEAD
 >>>>>>> fd71aa3a (feat: 完成動態會員註冊畫面)
 >>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
+=======
+>>>>>>> 22708d87 (fix: 字典檔)
   }
 };
