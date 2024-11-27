@@ -1273,13 +1273,13 @@ export const routes: RouteRecordRaw[] = [
             path: "/WebsiteSettings/ClinetSideSettings",
             name: "ClinetSideSettings",
             component: () => import("pages/WebsiteSettings/ClinetSideSettings/Index.vue"),
-            redirect: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteLanguageSettings",
+            redirect: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings",
             meta: {
               breadcrumb: [
                 {
                   name: "網站設定",
                   i18nKey: "menu.website_settings",
-                  link: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteLanguageSettings"
+                  link: "/WebsiteSettings/ClinetSideSettings/ClinetWebSiteSettings"
                 }
               ],
               menuShow: ["agent", "anibetAgent", "amusevip"], //TODO
