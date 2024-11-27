@@ -458,6 +458,7 @@ export default {
     "footerSetting": "Footer設置",
     "floatingIcon": "懸浮icon",
     "contactUs": "聯絡我們",
+    "popManagement": "彈窗管理",
     "indexPageImage": "首頁形象圖",
     "register": "註冊頁",
     "forgetPassword": "忘記密碼",
@@ -1752,7 +1753,6 @@ export default {
     "salary": "薪水",
     "business": "商業",
     "inheritance": "繼承",
-    "investment": "投資",
-    "pension": "養老金"
+    "investment": "投資"
   }
 };

@@ -1168,6 +1168,12 @@ export const routes: RouteRecordRaw[] = [
                     meta: {}
                   }
                 ]
+              },
+              {
+                path: "PopManagement",
+                name: "CmsPpopManagement",
+                component: () => import("pages/WebsiteSettings/Cms/PopManagement.vue"),
+                meta: {}
               }
             ]
           },
