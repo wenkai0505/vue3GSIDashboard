@@ -458,6 +458,7 @@ export default {
     "footerSetting": "Footer settings",
     "floatingIcon": "Floating icon",
     "contactUs": "Contact us",
+    "popManagement": "Pop-up management",
     "indexPageImage": "Home page Image",
     "register": "Registration page",
     "forgetPassword": "Forget password",
@@ -1744,14 +1745,6 @@ export default {
     "country": "Country Code",
     "bank_card_cannot_edited": "Bank card cannot be edited",
     "sms_otp": "OTP"
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
->>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
-=======
->>>>>>> 22708d87 (fix: 字典檔)
   },
   "member_customize_column": {
     "male": "Male",
@@ -1761,9 +1754,6 @@ export default {
     "business": "Business",
     "inheritance": "Inheritance",
     "investment": "Investment",
-<<<<<<< HEAD
-    "pension": "Pension"
-=======
     "pension": "Pension",
     "savings": "Savings",
     "dividends": "Dividends",
@@ -1776,10 +1766,5 @@ export default {
     "+86": "+86",
     "+886": "+886",
     "+81": "+81"
-<<<<<<< HEAD
->>>>>>> fd71aa3a (feat: 完成動態會員註冊畫面)
->>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
-=======
->>>>>>> 22708d87 (fix: 字典檔)
   }
 };

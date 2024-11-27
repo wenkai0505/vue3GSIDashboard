@@ -458,6 +458,7 @@ export default {
     "footerSetting": "Cài đặt chân trang",
     "floatingIcon": "Biểu tượng nổi",
     "contactUs": "Liên hệ với chúng tôi",
+    "popManagement": "Quản lý cửa sổ bật lên",
     "indexPageImage": "Hình ảnh trang chủ",
     "register": "Trang đăng ký",
     "forgetPassword": "Quên mật khẩu",
@@ -1753,9 +1754,6 @@ export default {
     "business": "Kinh doanh",
     "inheritance": "Thừa kế",
     "investment": "Đầu tư",
-<<<<<<< HEAD
-    "pension": "Lương hưu"
-=======
     "pension": "Lương hưu",
     "savings": "Tiết kiệm",
     "dividends": "Cổ tức",
@@ -1768,6 +1766,5 @@ export default {
     "+86": "+86",
     "+886": "+886",
     "+81": "+81"
->>>>>>> 22708d87 (fix: 字典檔)
   }
 };

@@ -72,20 +72,6 @@ export default {
   "kyc_type": {},
   "kyc_status": {},
   "kyc_common": {},
-<<<<<<< HEAD
-<<<<<<< HEAD
   "website_settings_reg": {},
   "member_customize_column": {}
-=======
-<<<<<<< HEAD
-  "website_settings_reg": {}
-=======
-  "website_settings_reg": {},
-  "member_customize_column": {}
->>>>>>> fd71aa3a (feat: 完成動態會員註冊畫面)
->>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
-=======
-  "website_settings_reg": {},
-  "member_customize_column": {}
->>>>>>> 22708d87 (fix: 字典檔)
 };

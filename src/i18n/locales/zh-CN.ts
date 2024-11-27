@@ -458,6 +458,7 @@ export default {
     "footerSetting": "Footer设置",
     "floatingIcon": "悬浮icon",
     "contactUs": "联络我们",
+    "popManagement": "弹窗管理",
     "indexPageImage": "首页形象图",
     "register": "注册页",
     "forgetPassword": "忘记密码",
@@ -1744,14 +1745,6 @@ export default {
     "country": "国码",
     "bank_card_cannot_edited": "银行卡不可编辑",
     "sms_otp": "OTP"
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
->>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
-=======
->>>>>>> 22708d87 (fix: 字典檔)
   },
   "member_customize_column": {
     "male": "男",
@@ -1761,9 +1754,6 @@ export default {
     "business": "商业",
     "inheritance": "继承",
     "investment": "投资",
-<<<<<<< HEAD
-    "pension": "养老金"
-=======
     "pension": "养老金",
     "savings": "储蓄",
     "dividends": "股息",
@@ -1776,10 +1766,5 @@ export default {
     "+86": "+86",
     "+886": "+886",
     "+81": "+81"
-<<<<<<< HEAD
->>>>>>> fd71aa3a (feat: 完成動態會員註冊畫面)
->>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
-=======
->>>>>>> 22708d87 (fix: 字典檔)
   }
 };

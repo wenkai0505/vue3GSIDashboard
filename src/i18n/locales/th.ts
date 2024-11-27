@@ -458,6 +458,7 @@ export default {
     "footerSetting": "การตั้งค่าส่วนท้าย",
     "floatingIcon": "ไอคอนลอย",
     "contactUs": "ติดต่อเรา",
+    "popManagement": "การจัดการหน้าต่างป๊อปอัป",
     "indexPageImage": "รูปภาพหน้าแรก",
     "register": "หน้าลงทะเบียน",
     "forgetPassword": "ลืมรหัสผ่าน",
@@ -1744,14 +1745,6 @@ export default {
     "country": "รหัสประเทศ",
     "bank_card_cannot_edited": "บัตรเครดิตธนาคารไม่สามารถแก้ไขได้",
     "sms_otp": "OTP"
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
->>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
-=======
->>>>>>> 22708d87 (fix: 字典檔)
   },
   "member_customize_column": {
     "male": "ชาย",
@@ -1761,9 +1754,6 @@ export default {
     "business": "ธุรกิจ",
     "inheritance": "มรดก",
     "investment": "การลงทุน",
-<<<<<<< HEAD
-    "pension": "บำนาญ"
-=======
     "pension": "บำนาญ",
     "savings": "การออม",
     "dividends": "เงินปันผล",
@@ -1776,10 +1766,5 @@ export default {
     "+86": "+86",
     "+886": "+886",
     "+81": "+81"
-<<<<<<< HEAD
->>>>>>> fd71aa3a (feat: 完成動態會員註冊畫面)
->>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
-=======
->>>>>>> 22708d87 (fix: 字典檔)
   }
 };

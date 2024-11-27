@@ -81,9 +81,6 @@ export default {
     "business": "비즈니스",
     "inheritance": "상속",
     "investment": "투자",
-<<<<<<< HEAD
-    "pension": "연금"
-=======
     "pension": "연금",
     "savings": "저축",
     "dividends": "배당금",
@@ -96,6 +93,5 @@ export default {
     "+86": "+86",
     "+886": "+886",
     "+81": "+81"
->>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
   }
 };

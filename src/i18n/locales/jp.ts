@@ -458,6 +458,7 @@ export default {
     "footerSetting": "フッター設定",
     "floatingIcon": "フローティングアイコン",
     "contactUs": "お問い合わせ",
+    "popManagement": "ポップアップウィンドウの管理",
     "indexPageImage": "ホームページの画像",
     "register": "登録ページ",
     "forgetPassword": "パスワードを忘れる",
@@ -1690,7 +1691,7 @@ export default {
     "driver_license": "運転免許証",
     "selfie": "自分撮り",
     "insurance": "保険",
-    "payslip": ""
+    "payslip": "給与明細"
   },
   "kyc_status": {
     "reviewing": "レビュー中",
@@ -1744,14 +1745,6 @@ export default {
     "country": "国コード",
     "bank_card_cannot_edited": "銀行カードは編集できません",
     "sms_otp": "OTP"
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
->>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
-=======
->>>>>>> 22708d87 (fix: 字典檔)
   },
   "member_customize_column": {
     "male": "だんせい",
@@ -1761,9 +1754,6 @@ export default {
     "business": "ビジネス",
     "inheritance": "相続",
     "investment": "とうし",
-<<<<<<< HEAD
-    "pension": "年金"
-=======
     "pension": "年金",
     "savings": "貯金",
     "dividends": "配当金",
@@ -1776,10 +1766,5 @@ export default {
     "+86": "+86",
     "+886": "+886",
     "+81": "+81"
-<<<<<<< HEAD
->>>>>>> fd71aa3a (feat: 完成動態會員註冊畫面)
->>>>>>> 7abca424 (feat: 完成動態會員註冊畫面)
-=======
->>>>>>> 22708d87 (fix: 字典檔)
   }
 };
