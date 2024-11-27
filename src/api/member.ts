@@ -35,7 +35,8 @@ export const getMemberList = (params: Request.GetMemberList) => {
     offset: params.offset,
     size: params.size,
     self_exclusion_status: params.selfExclusionStatus,
-    active_status: params.activeStatus
+    active_status: params.activeStatus,
+    gaming_site: params.gaming_site
   }
   return get<Response.GetMemberList>("/member/list", payload, {
     name: "getMemberList",
@@ -964,4 +965,11 @@ export const getMemberColumn = async (type: MEMBER_COLUMN_TYPE.Enums) => {
       name: "getMemberColumn"
     }
   )
+}
+
+export const getGameSiteList = () => {
+  return get<Response.GetGameSiteList[]>("/member/gaming_site/dropdown", null, {
+    name: "getGameSiteList",
+    needToken: true
+  })
 }

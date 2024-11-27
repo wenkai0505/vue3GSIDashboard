@@ -1953,6 +1953,11 @@ export interface Values {
   value: number | string
 }
 
+export interface GetGameSiteList {
+  title: string
+  value: number
+}
+
 export type BaseMemberColumn = Record<keyof Request.CustomizeMemberAccount, string>
 
 export interface MemberColumn {
