@@ -1558,4 +1558,5 @@ export type webSiteRegSetting = BaseRequest & {
   agent_edit_edit: boolean
   relational_id: number
   sort: number
+  disable: boolean
 }

@@ -105,6 +105,7 @@ export type GetRegSettings = {
   agent_edit_edit: boolean
   relational_id: number
   sort: number
+  disable: boolean
 }
 
 export type ChartItem = {
