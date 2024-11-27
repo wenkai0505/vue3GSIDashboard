@@ -5,10 +5,9 @@
       <q-form class="form-container" @submit="setSettings">
         <q-card class="q-pa-md bg-transparent" flat>
           <q-card-section class="q-pa-none q-mt-lg">
-            <div>{{ $t("website_settings.gift_wallet_settings") }}</div>
+            <div>{{ $t("query_params.stop_or_enable") }}</div>
             <div class="q-mt-xs link-container">
               <div class="row items-center q-gutter-md">
-                <div>{{ $t("website_settings.enable_gift_wallet") }}：</div>
                 <div class="enable">
                   <q-toggle
                     v-model="form.age_confirmation"
@@ -147,9 +146,8 @@
     }
     .link-container {
       width: 43.75rem;
-      border: 1px solid #c2c2ca;
       border-radius: 0.5rem;
-      padding: 1.5rem;
+      padding-top: 1rem;
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
