@@ -6,7 +6,7 @@
       </q-card-section>
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
-          <template v-for="item in memberColumnList" :key="item.column_name">
+          <template v-for="item in memberColumnList.filter((e) => e.column_name in formData)" :key="item.column_name">
             <template
               v-if="
                 needCountryCodePhone &&
