@@ -5,8 +5,8 @@
         <div class="row q-col-gutter-md">
           <div class="col-12">
             <div class="q-mx-auto text-center q-pa-lg logoWrapper">
-              <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" v-if="siteStore.siteLogo === ''" />
-              <q-img class="logo" :src="siteStore.siteLogo" v-else />
+              <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" v-if="webSiteLogo === ''" />
+              <q-img class="logo" :src="webSiteLogo" v-else />
             </div>
 
             <div class="row items-center justify-center q-mx-auto" style="width: 17.375rem">
@@ -85,10 +85,10 @@
               </div>
 
               <p class="text-center q-mb-none text-grey-6 copyright">
-                Copyright &copy;{{ nowYear }} {{ webSite }}. All rights reserved.
+                Copyright &copy;{{ nowYear }} {{ webSiteTitle }}. All rights reserved.
               </p>
               <p class="text-center q-mb-xl text-grey-6 copyright">
-                {{ $t("common.copy_right") }} &copy;{{ nowYear }} {{ webSite }}.
+                {{ $t("common.copy_right") }} &copy;{{ nowYear }} {{ webSiteTitle }}.
               </p>
             </div>
           </div>
@@ -107,7 +107,7 @@
   import { useUserInfo } from "src/hook/useUserInfo"
   import { useImage } from "@/hook/useImage"
   import { login, LoginData } from "@/api/login"
-  import { getGeneralAgentLogo } from "@/api/common"
+  import { getSiteLogo } from "@/api/common"
   import { useI18n } from "vue-i18n"
   import { useRule } from "src/hook/useRule"
   import { useSiteStore } from "src/stores/siteStore"
@@ -142,7 +142,8 @@
   const passwordRef = ref()
   const recaptchaRef = ref()
 
-  const webSite = ref("Gamingsoft")
+  const webSiteTitle = ref("")
+  const webSiteLogo = ref("")
   const { envData } = useEnv()
 
   const formData = reactive({
@@ -218,17 +219,15 @@
   }
 
   onMounted(async () => {
-    const res = await getGeneralAgentLogo()
+    const res = await getSiteLogo()
     if (res.code === 0) {
-      const { path, name } = res.data
+      const { bo_logo, title, updated_time } = res.data
 
-      if (path) {
-        siteStore.updateSiteLogo(`${envData().VITE_APP_BASE_API}/${path}`)
+      if (bo_logo !== "") {
+        webSiteLogo.value = `${envData().VITE_APP_BASE_API}/${bo_logo}?updateTime=${updated_time}`
       }
 
-      if (name) {
-        webSite.value = name
-      }
+      webSiteTitle.value = title
     }
   })
 </script>
