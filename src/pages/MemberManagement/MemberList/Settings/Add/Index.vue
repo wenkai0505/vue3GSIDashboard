@@ -58,7 +58,7 @@
 
 <style lang="scss" scoped>
   .add_card {
-    width: 570px;
+    width: 43.75rem;
     margin: 0 auto;
   }
 </style>

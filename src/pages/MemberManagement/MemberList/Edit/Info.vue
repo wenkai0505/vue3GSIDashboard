@@ -15,13 +15,14 @@
               "
             >
               <template v-if="item.column_name === MEMBER_COLUMN_NAME.Enums.PHONE">
-                <div class="col-3 q-flex justify-between">
+                <div class="col-3 row justify-between no-wrap">
                   <SelectColumn
                     v-if="columnCountryCode"
                     v-model="formData[columnCountryCode.column_name]"
                     :item="columnCountryCode"
+                    class="col-4"
                   />
-                  <InputColumn v-model="formData[item.column_name]" :item="item" />
+                  <InputColumn v-model="formData[item.column_name]" :item="item" class="col-7" />
                 </div>
               </template>
             </template>

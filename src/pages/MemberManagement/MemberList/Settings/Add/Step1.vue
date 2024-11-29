@@ -3,7 +3,10 @@
     <q-form @submit="onSubmit">
       <q-card-section>
         <div class="row q-col-gutter-md">
-          <template v-for="item in memberColumnList" :key="item.column_name">
+          <template
+            v-for="item in memberColumnList.filter((e) => e.column_name in memberAddForm)"
+            :key="item.column_name"
+          >
             <!-- 國碼+號碼 -->
             <template
               v-if="
@@ -13,13 +16,14 @@
               "
             >
               <template v-if="item.column_name === MEMBER_COLUMN_NAME.Enums.PHONE">
-                <div class="col-6 q-flex justify-between">
+                <div class="col-6 row justify-between no-wrap">
                   <SelectColumn
                     v-if="columnCountryCode"
                     v-model="memberAddForm[columnCountryCode.column_name]"
                     :item="columnCountryCode"
+                    class="col-4"
                   />
-                  <InputColumn v-model="memberAddForm[item.column_name]" :item="item" />
+                  <InputColumn v-model="memberAddForm[item.column_name]" :item="item" class="col-7" />
                 </div>
               </template>
             </template>
