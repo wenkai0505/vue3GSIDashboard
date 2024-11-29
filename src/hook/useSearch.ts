@@ -2,6 +2,7 @@ import { getCurrentInstance, ref } from "vue"
 import { ERROR_CODE } from "@/utils/constants"
 import { Notify } from "quasar"
 import { useRouterStore } from "src/stores/routerStore"
+import { useQueryStore } from "@/stores/queryStore"
 
 export function useSearch(searchFunction?: any) {
   // const router = useRouter()
@@ -19,6 +20,7 @@ export function useSearch(searchFunction?: any) {
   const message = ref("")
   const status = ref(false)
   const { go } = useRouterStore()
+  const store = useQueryStore()
   // const params = ref(condition)
   const search = async (params: any = {}) => {
     if (!searchFunction) {
@@ -27,7 +29,7 @@ export function useSearch(searchFunction?: any) {
     }
 
     spinShow.value = true
-
+    store.toggleSpinner()
     try {
       const response = await searchFunction(params)
       isSuccess.value = response.status
@@ -87,6 +89,7 @@ export function useSearch(searchFunction?: any) {
       console.error("Failed to fetch data:", err)
     } finally {
       spinShow.value = false
+      store.toggleSpinner()
     }
   }
 
