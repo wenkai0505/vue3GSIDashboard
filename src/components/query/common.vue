@@ -94,7 +94,9 @@
             </div>
             <!-- 查詢 -->
             <div class="col-6 col-sm-3 col-md-3 col-lg-1">
-              <q-btn color="success" class="full-width full-height" @click="onSubmit()">{{ $t("btn.search") }}</q-btn>
+              <q-btn color="success" class="full-width full-height" @click="onSubmit()" :loading="spinShow">{{
+                $t("btn.search")
+              }}</q-btn>
             </div>
           </div>
         </q-slide-transition>
@@ -549,7 +551,7 @@
   }
 
   const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-2")
-  const { visible } = storeToRefs(store)
+  const { visible, spinShow } = storeToRefs(store)
 
   // 初始化元件
   onMounted(async () => {

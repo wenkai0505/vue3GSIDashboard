@@ -89,6 +89,7 @@ export const useQueryStore = defineStore("queryStore", {
   state: () => {
     return {
       visible: true,
+      spinShow: false,
       dateType: [] as Constants.DATE_TYPE.Enums[],
       depositStatus: [] as Constants.DEPOSIT_STATUS.Enums[],
       withdrawStatus: [] as Constants.WITHDRAW_STATUS.Enums[],
@@ -124,6 +125,9 @@ export const useQueryStore = defineStore("queryStore", {
   actions: {
     toggleVisible() {
       this.visible = !this.visible
+    },
+    toggleSpinner() {
+      this.spinShow = !this.spinShow
     },
     async getMemberTag() {
       if (this.memberTags.length) {
