@@ -13,6 +13,7 @@ import {
   GIFT_TYPE,
   RECEIVE_STATUS,
   GAME_TYPE,
+  CUSTOMER_SERVICES,
   CMS_TYPE,
   CMS_ARRANGEMENT,
   CMS_ENTRANCE_SORT,
@@ -1483,9 +1484,13 @@ export type PutSettings = {
   // require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
   customer_services: {
-    "Unus Live Chat": {
+    [CUSTOMER_SERVICES.Enums.Unus]: {
       appID: string
       compID: string
+      enable: boolean
+    }
+    [CUSTOMER_SERVICES.Enums.TextLiveChat]: {
+      appID: string
       enable: boolean
     }
   }
