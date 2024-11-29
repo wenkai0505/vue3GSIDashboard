@@ -10,7 +10,7 @@
     emit-value
     input-debounce="0"
     @filter="filterAccount"
-    :label="`${props.item.required ? '*' : ''} ${$t(memberColumnLabelI18n[props.item.column_name])}`"
+    :label="`${props.item.required ? '*' : ''} ${$t(`website_settings_reg.${props.item.column_name}`)}`"
     :disable="!props.item.edit"
     :rules="props.item.required ? [Rules.required()] : [Rules.noRule]"
   />
@@ -18,7 +18,6 @@
 
 <script setup lang="ts">
   import { defineModel, PropType, ref, onMounted } from "vue"
-  import { useMember } from "src/composables/useMember"
   import { MEMBER_COLUMN_NAME, INPUT_TYPE } from "src/utils/constants"
   import { useRule } from "src/hook/useRule"
   import type * as Response from "src/api/response.type"
@@ -44,7 +43,6 @@
     }
   })
 
-  const { memberColumnLabelI18n } = useMember()
   const Rules = useRule()
 
   const accountOption = ref([])

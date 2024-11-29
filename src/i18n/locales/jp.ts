@@ -1718,7 +1718,7 @@ export default {
     "nickname": "ニックネーム",
     "dob": "誕生日",
     "phone": "電話番号",
-    "email": "Email",
+    "email": "E-mail",
     "sns_account_1": "なまえ",
     "sns_account_2": "SNSアカウント",
     "nationality": "国籍",

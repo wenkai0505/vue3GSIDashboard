@@ -3,7 +3,7 @@
     v-model="model"
     outlined
     stack-label
-    :label="`${props.item.required ? '*' : ''} ${$t(memberColumnLabelI18n[props.item.column_name])}`"
+    :label="`${props.item.required ? '*' : ''} ${$t(`website_settings_reg.${props.item.column_name}`)}`"
     :placeholder="$t(memberColumnPlaceholderI18n[props.item.column_name])"
     :disable="!props.item.edit"
     :rules="props.item.required ? [Rules.required()] : [Rules.noRule]"
@@ -49,7 +49,7 @@
     }
   })
 
-  const { memberColumnLabelI18n, memberColumnPlaceholderI18n } = useMember()
+  const { memberColumnPlaceholderI18n } = useMember()
   const Rules = useRule()
 </script>
 
