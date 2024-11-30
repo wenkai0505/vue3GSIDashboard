@@ -778,10 +778,13 @@
         formData.approval_status = data.approval_status
 
         //圖片相關
-        formData.img = data.imgs.map((item: ImageItem) => ({
-          ...item,
-          img: `${VITE_APP_BASE_API}/${item.img}`
-        }))
+        formData.img =
+          data.imgs && data.imgs.length
+            ? data.imgs.map((item: ImageItem) => ({
+                ...item,
+                img: `${VITE_APP_BASE_API}/${item.img}`
+              }))
+            : []
 
         if (formData.img.length < 5) {
           formData.img.push({
@@ -794,6 +797,7 @@
         }
       })
       .catch((e: any) => {
+        console.log(e)
         // 取得資料失敗則踢回上一頁
         goBack()
       })
