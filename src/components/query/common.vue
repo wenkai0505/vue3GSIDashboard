@@ -94,7 +94,9 @@
             </div>
             <!-- 查詢 -->
             <div class="col-6 col-sm-3 col-md-3 col-lg-1">
-              <q-btn color="success" class="full-width full-height" @click="onSubmit()">{{ $t("btn.search") }}</q-btn>
+              <q-btn color="success" class="full-width full-height" @click="onSubmit()" :loading="spinShow">{{
+                $t("btn.search")
+              }}</q-btn>
             </div>
           </div>
         </q-slide-transition>
@@ -373,6 +375,8 @@
     "accountFlowType",
     "product",
     "gameType",
+    "gameTypeAll",
+    "gameProductAll",
     "gameCode",
     "gameProductCode",
     "gameName",
@@ -405,7 +409,9 @@
     "memberLevelAfterChange",
     "excludeMemberTag",
     "excludeMemberLevel",
-    "selfExclusionStatus"
+    "walletType",
+    "selfExclusionStatus",
+    "activeStatus"
   ]
 
   // 映射配置和相應的name值
@@ -431,6 +437,7 @@
     useCurrency: "currency",
     useProduct: "product",
     useGameType: "game_type",
+    useGameProductAll: "product_code",
     useGameCode: "code",
     useDateType: "dateType",
     useMultiDateType: "dateType",
@@ -485,7 +492,9 @@
     useUsername: "username",
     useAccount: "account",
     useMemberLevelAfterChange: "memberLevel",
-    useSelfExclusionStatus: "selfExclusionStatus"
+    useWalletType: "wallet_type",
+    useSelfExclusionStatus: "selfExclusionStatus",
+    useActiveStatus: "activeStatus"
   }
 
   const resetFields = Object.keys(configToNameMap)
@@ -542,7 +551,7 @@
   }
 
   const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-2")
-  const { visible } = storeToRefs(store)
+  const { visible, spinShow } = storeToRefs(store)
 
   // 初始化元件
   onMounted(async () => {

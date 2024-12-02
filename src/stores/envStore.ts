@@ -35,6 +35,7 @@ export const useEnvInfoStore = defineStore("envInfo", () => {
     mode: ENV_MODE_ENUM.AGENT,
     VITE_IS_MOCK: !!process.env.VITE_IS_MOCK,
     VITE_APP_MOCK_BASE_API_PATH: process.env.VITE_APP_MOCK_BASE_API_PATH || "",
+    staticResourceUrl: "",
     agentCode: ENV_MODE_ENUM.AMUSEVIP
   })
 

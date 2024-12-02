@@ -771,6 +771,7 @@ export default {
     "permission_level": "权限等级",
     "account_management": "帐号管理",
     "created_date": "新增时间",
+    "edit_time": "编辑时间",
     "permission_content": "权限内容",
     "active_disabled": "启/停用",
     "status": "状态",
@@ -1711,7 +1712,7 @@ export default {
     "account": "帐号",
     "password": "密码",
     "confirm_password": "确认密码",
-    "affiliate": "推荐人",
+    "ref_account": "推荐人",
     "fullname": "真实姓名",
     "nickname": "昵称",
     "dob": "生日",
@@ -1740,6 +1741,18 @@ export default {
     "order": "排序",
     "member_level": "会员层级",
     "gender": "性别",
-    "country": "国码"
+    "country": "国码",
+    "bank_card_cannot_edited": "银行卡不可编辑",
+    "sms_otp": "OTP"
+  },
+  "member_customize_column": {
+    "male": "男",
+    "female": "女",
+    "unspecified": "未指定",
+    "salary": "薪水",
+    "business": "商业",
+    "inheritance": "继承",
+    "investment": "投资",
+    "pension": "养老金"
   }
 };

@@ -771,6 +771,7 @@ export default {
     "permission_level": "権限レベル",
     "account_management": "アカウント管理",
     "created_date": "追加時間",
+    "edit_time": "編集時間",
     "permission_content": "権限内容",
     "active_disabled": "有効/停止",
     "status": "状態",
@@ -1711,7 +1712,7 @@ export default {
     "account": "アカウント",
     "password": "パスワード",
     "confirm_password": "確認パスワード",
-    "affiliate": "推薦者",
+    "ref_account": "推薦者",
     "fullname": "名前",
     "nickname": "ニックネーム",
     "dob": "誕生日",
@@ -1740,6 +1741,18 @@ export default {
     "order": "並替",
     "member_level": "会員レベル",
     "gender": "性別",
-    "country": "国コード"
+    "country": "国コード",
+    "bank_card_cannot_edited": "銀行カードは編集できません",
+    "sms_otp": "OTP"
+  },
+  "member_customize_column": {
+    "male": "だんせい",
+    "female": "じょせい",
+    "unspecified": "みしてい",
+    "salary": "給料",
+    "business": "ビジネス",
+    "inheritance": "相続",
+    "investment": "とうし",
+    "pension": "年金"
   }
 };

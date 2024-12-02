@@ -2,12 +2,13 @@ import { getCurrentInstance, ref } from "vue"
 import { ERROR_CODE } from "@/utils/constants"
 import { Notify } from "quasar"
 import { useRouterStore } from "src/stores/routerStore"
+import { useQueryStore } from "@/stores/queryStore"
 
 export function useSearch(searchFunction?: any) {
   // const router = useRouter()
   // 使用Vue.config.globalProperties實例上的方法在proxy裡面可以找到
   // 因此可以解決this.$Message 諸如此類問題
-  const { proxy }: any = getCurrentInstance()
+  // const { proxy }: any = getCurrentInstance()
   const spinShow = ref(false)
   const tableData: any = ref([])
   const tableTotal: any = ref({})
@@ -17,7 +18,9 @@ export function useSearch(searchFunction?: any) {
   const clearListData = () => (tableData.value = [])
   const isSuccess = ref<boolean>()
   const message = ref("")
+  const status = ref(false)
   const { go } = useRouterStore()
+  const store = useQueryStore()
   // const params = ref(condition)
   const search = async (params: any = {}) => {
     if (!searchFunction) {
@@ -26,10 +29,9 @@ export function useSearch(searchFunction?: any) {
     }
 
     spinShow.value = true
-
+    store.toggleSpinner()
     try {
       const response = await searchFunction(params)
-      console.log(response, "response")
       isSuccess.value = response.status
       tableData.value = response.data?.list || response.data || []
       totalSize.value = response.data?.pagination?.total || undefined
@@ -38,6 +40,7 @@ export function useSearch(searchFunction?: any) {
       tableTotal.value = response.data?.summary?.total || undefined
       tableSubTotal.value = response.data?.summary?.page || undefined
       message.value = response.msg
+      status.value = response.code === ERROR_CODE.Enums.SUCCESS
 
       if (!isSuccess.value) {
         switch (response.code) {
@@ -86,6 +89,7 @@ export function useSearch(searchFunction?: any) {
       console.error("Failed to fetch data:", err)
     } finally {
       spinShow.value = false
+      store.toggleSpinner()
     }
   }
 
@@ -104,6 +108,7 @@ export function useSearch(searchFunction?: any) {
     search,
     tableTotal,
     tableSubTotal,
-    message
+    message,
+    status
   }
 }

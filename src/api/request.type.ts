@@ -11,7 +11,22 @@ import {
   DISTRIBUTION_STATUS,
   SETTLEMENT_CYCLE,
   GIFT_TYPE,
-  RECEIVE_STATUS
+  RECEIVE_STATUS,
+  GAME_TYPE,
+  CUSTOMER_SERVICES,
+  CMS_TYPE,
+  CMS_ARRANGEMENT,
+  CMS_ENTRANCE_SORT,
+  CMS_ENTRANCE_TYPE,
+  CMS_DISPLAY_LOGIN,
+  CMS_DISPLAY_DEVICE,
+  CMS_OPENING_METHOD,
+  WITHDRAWAL_PASSWORD,
+  OPEN_LOBBY_MODE,
+  KYC_TYPE,
+  KYC_STATUS_CODE,
+  BONUS_WALLET_TYPE,
+  ACTIVE_STATUS_TYPE
 } from "@/utils/constants"
 
 export type BaseRequest = {
@@ -38,6 +53,7 @@ export type GetMemberList = BaseRequest & {
   start: number
   end: number
   selfExclusionStatus: string
+  activeStatus: ACTIVE_STATUS_TYPE.Enums
 }
 
 export type GetMemberLevelSettings = BaseRequest
@@ -183,6 +199,7 @@ export type MemberQuotaList = {
   quotaModifyReason?: number
   currency?: string
   orderNumber?: string
+  wallet_type?: number
   start?: string
   end?: string
   offset: number
@@ -284,6 +301,7 @@ export type GetCashReportList = BaseRequest & {
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetCashReportDetail = BaseRequest & {
@@ -347,6 +365,7 @@ export type GetProductBetReportList = BaseRequest & {
   total_entry_exit: string
   gameProductCode: string
   gameName: string[]
+  wallet_type?: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetProductBetReportDetail = BaseRequest & {
@@ -368,6 +387,7 @@ export type GetBetReportList = BaseRequest & {
   total_withdrawal_amount: string
   total_entry_exit: string
   multiDateType?: number[]
+  wallet_type?: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetMemberBetReportDetail = BaseRequest & {
@@ -387,6 +407,7 @@ export type GetMemberBetReportDetail = BaseRequest & {
   code?: number
   settled_start: string
   settled_end: string
+  wallet_type: number
 }
 
 export type GetBetReportDetail = BaseRequest & {
@@ -436,6 +457,7 @@ export type GetMemberBetReportList = BaseRequest & {
   member_account: string
   memberTag?: number
   not_label?: number
+  wallet_type?: BONUS_WALLET_TYPE.Enums
   start?: string
   start_date: string
   end?: string
@@ -517,7 +539,32 @@ export type GetProductList = BaseRequest & {
 
 export type SetProductStatus = {
   product_code: number
+  game_type: number
   status: boolean
+}
+
+export type ProductCustomImageForm = {
+  enable_tab_image: number
+  enable_square_image: number
+  enable_wide_image: number
+  tab_image_code: string
+  square_image_code: string
+  wide_image_code: string
+}
+
+export type SetProductCustomImage = {
+  product_id: number
+  enable_tab_image: boolean
+  enable_square_image: boolean
+  enable_wide_image: boolean
+  tab_image_code: string
+  square_image_code: string
+  wide_image_code: string
+}
+
+export type setProductPosition = {
+  product_id: number
+  position: number
 }
 
 export type GetGameList = BaseRequest & {
@@ -544,6 +591,23 @@ export type SetGameHot = {
 export type SetGameNew = {
   ids: number[]
   newly: boolean
+}
+
+export type SetGameSort = {
+  id: number
+  sort: number
+}
+
+export type SetGameCustomImageForm = {
+  id: number
+  is_custom_image: number
+  custom_image: string
+}
+
+export type SetGameCustomImage = {
+  id: number
+  is_custom_image: boolean
+  custom_image: string
 }
 
 export type GetProductGameSetting = BaseRequest & {
@@ -644,6 +708,7 @@ export type GetAccountFlowList = BaseRequest & {
   total_deposit: string
   total_withdrawal_amount: string
   total_entry_exit: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetBetRecordList = BaseRequest & {
@@ -656,6 +721,7 @@ export type GetBetRecordList = BaseRequest & {
   memberAccount?: string
   betNumber?: string
   multiDateType?: number[]
+  wallet_type?: BONUS_WALLET_TYPE.Enums
 }
 
 export type GetUserReportGeneralAgentExport = {
@@ -845,6 +911,7 @@ export type GetPromotionList = BaseRequest & {
   start_date?: string
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
+  wallet_type?: BONUS_WALLET_TYPE.Enums
   start?: number
   end?: number
 }
@@ -902,6 +969,7 @@ export type AddPromotionItem = {
   thirdPayment?: number[]
   filteredGatewayList?: promotionGatewayItem[]
   payment_gateway?: number[]
+  wallet_type?: BONUS_WALLET_TYPE.Enums
 }
 
 export type UpdatePromotionItem = AddPromotionItem & {
@@ -921,6 +989,7 @@ export type GetPromotionReviewList = BaseRequest & {
   start_date?: string
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
+  wallet_type?: BONUS_WALLET_TYPE.Enums
   start?: number
   end?: number
 }
@@ -986,6 +1055,7 @@ export type GetMemberTransactionReport = BaseRequest & {
   paymentType: number
   tradingActionType: number
   transactionNumber: number
+  wallet_type: number
   start: string
   end: string
   offset: number
@@ -1219,6 +1289,7 @@ export type GetCommissionDetailList = BaseRequest & {
   group_name?: string
   currency?: string
   rewardType?: number
+  wallet_type: BONUS_WALLET_TYPE.Enums
   start: number
   end: number
 }
@@ -1264,6 +1335,7 @@ export type GetCommissionSettingList = BaseRequest & {
   rebate_rate_config: string[]
   start_at?: string
   end_at?: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type TypeNewBannerForm = {
@@ -1304,6 +1376,7 @@ export type AddAgentCommissionItem = {
   settlement_type?: SETTLEMENT_CYCLE.Enums
   settlement_week?: number
   billing_type: string
+  wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
 export type UpdateAgentCommissionItem = AddAgentCommissionItem & {
@@ -1324,4 +1397,138 @@ export type GetGiftDetailList = BaseRequest & {
   end_date?: string
   start?: number
   end?: number
+}
+
+export type GetCmsList = {
+  type: CMS_TYPE.Enums
+}
+
+export type UpdateCmsItemSort = {
+  id: number
+  type: CMS_TYPE.Enums
+  title: string
+  sort: number
+}
+
+export type UpdateCmsItemStatus = {
+  id: number
+  enabled: boolean
+  type: CMS_TYPE.Enums
+}
+
+export type CmsLangTitle = Partial<Record<LANGUAGE_TYPE.Enums, string>>
+
+export type CmsSettingItem = {
+  lang: CmsLangTitle
+  contact_lang: CmsLangTitle
+  icon: string
+  selected_icon: string
+  arrangement: CMS_ARRANGEMENT.Enums
+  entrance_sort: CMS_ENTRANCE_SORT.Enums
+  display_login: CMS_DISPLAY_LOGIN.Enums
+  display_device: CMS_DISPLAY_DEVICE.Enums
+  opening_method: CMS_OPENING_METHOD.Enums
+  row_show_pc: number
+  row_show_mob: number
+  logo_sort: string[]
+  img_lang: CmsLangTitle
+  icon_lang: CmsLangTitle
+  contact_img_lang: CmsLangTitle
+}
+
+export type CmsEntranceItem = {
+  type: CMS_ENTRANCE_TYPE.Enums
+  payload: {
+    product_code?: number
+    game_type?: GAME_TYPE.Enums
+    game_code?: string
+    link?: string
+    opening_method?: CMS_OPENING_METHOD.Enums
+    link_id?: CMS_ENTRANCE_TYPE.Enums
+    did?: string
+  }
+  lang: CmsLangTitle
+  img: string
+}
+
+export type CmsPageItem = {
+  lang: LANGUAGE_TYPE.Enums
+  title: string
+  content: string
+}
+
+export type CmsForm = {
+  id?: number
+  type: CMS_TYPE.Enums
+  url_id?: number
+  title: string
+  setting: CmsSettingItem
+  entrance: CmsEntranceItem[]
+  page: CmsPageItem[]
+}
+
+export type KycSettingLangItem = {
+  code: LANGUAGE_TYPE.Enums
+  title: string
+  description: string
+}
+
+export type KycSetting = {
+  id?: number | null
+  display: boolean
+  type: KYC_TYPE.Enums
+  lang: KycSettingLangItem[]
+}
+
+export type PutSettings = {
+  // require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums
+  open_lobby_mode: OPEN_LOBBY_MODE.Enums
+  customer_services: {
+    [CUSTOMER_SERVICES.Enums.Unus]: {
+      appID: string
+      compID: string
+      enable: boolean
+    }
+    [CUSTOMER_SERVICES.Enums.TextLiveChat]: {
+      appID: string
+      enable: boolean
+    }
+  }
+  kyc_setting: KycSetting[]
+  wallet_type_bonus_flag: boolean
+  wallet_type_order: BONUS_WALLET_TYPE.Enums
+}
+export type ProductManage = BaseRequest & {
+  game_type: GAME_TYPE.Enums
+  product_code: number
+  keyword: string
+}
+
+export type webSiteLanguageSetting = BaseRequest & {
+  client: {
+    languages: CmsLangTitle[]
+    default_language: LANGUAGE_TYPE.Enums
+  }
+  agent: {
+    languages: CmsLangTitle[]
+    default_language: LANGUAGE_TYPE.Enums
+  }
+}
+
+export type webSiteRegSetting = BaseRequest & {
+  id: number
+  column_name: string
+  lang: CmsLangTitle
+  player_register_required: boolean
+  player_register_display: boolean
+  player_center_required: boolean
+  player_center_display: boolean
+  player_center_edit: boolean
+  agent_create_required: boolean
+  agent_create_display: boolean
+  agent_edit_required: boolean
+  agent_edit_display: boolean
+  agent_edit_edit: boolean
+  relational_id: number
+  sort: number
 }

@@ -1,5 +1,6 @@
 <template>
   <div class="q-pa-md" style="min-height: 290px">
+    <div class="msk" v-if="!permission.edit"></div>
     <div class="row q-mt-lg">
       <div class="col-12">
         <div class="drag-container">
@@ -251,6 +252,7 @@
 
   import { getWebsiteLogo, updateWebsiteLogo } from "@/api/webSiteSetting"
   import { useEnv } from "src/hook/useEnv"
+  import { usePermission } from "@/hook/usePermission"
 
   const { t } = useI18n()
 
@@ -280,6 +282,7 @@
   const $q = useQuasar()
 
   const reLoadImg = (id: number, language: string) => {}
+  const { permission } = usePermission()
 
   const updateListImgUrl = async (value: string, id: number) => {
     let image = logo.value.img.find((image) => image.logo_type === id)
@@ -454,5 +457,12 @@
     .save {
       align-items: center;
     }
+  }
+  .msk {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 99;
+    cursor: not-allowed;
   }
 </style>

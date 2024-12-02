@@ -771,6 +771,7 @@ export default {
     "permission_level": "ระดับการอนุญาต",
     "account_management": "การจัดการบัญชี",
     "created_date": "วันที่สร้าง",
+    "edit_time": "แก้ไขเวลา",
     "permission_content": "เนื้อหาการอนุญาต",
     "active_disabled": "เปิด/ปิดการใช้งาน",
     "status": "สถานะ",
@@ -1711,7 +1712,7 @@ export default {
     "account": "บัญชี",
     "password": "ตัวตรวจสอบสิทธิ์แบบสองปัจจัย",
     "confirm_password": "การตั้งค่าผลิตภัณฑ์",
-    "affiliate": "ผู้แนะนำ",
+    "ref_account": "ผู้แนะนำ",
     "fullname": "ชื่อจริง",
     "nickname": "ชื่อเล่น",
     "dob": "วันเกิด",
@@ -1740,6 +1741,18 @@ export default {
     "order": "คำสั่ง",
     "member_level": "ระดับสมาชิก",
     "gender": "เพศ",
-    "country": "รหัสประเทศ"
+    "country": "รหัสประเทศ",
+    "bank_card_cannot_edited": "บัตรเครดิตธนาคารไม่สามารถแก้ไขได้",
+    "sms_otp": "OTP"
+  },
+  "member_customize_column": {
+    "male": "ชาย",
+    "female": "หญิง",
+    "unspecified": "ม่ระบุ",
+    "salary": "เงินเดือน",
+    "business": "ธุรกิจ",
+    "inheritance": "มรดก",
+    "investment": "การลงทุน",
+    "pension": "บำนาญ"
   }
 };

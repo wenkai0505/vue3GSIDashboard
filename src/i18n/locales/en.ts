@@ -771,6 +771,7 @@ export default {
     "permission_level": "Permission Level",
     "account_management": "Account Management",
     "created_date": "Created Date",
+    "edit_time": "Edit Time",
     "permission_content": "Permission Content",
     "active_disabled": "Enabled/Disabled",
     "status": "Status",
@@ -1711,7 +1712,7 @@ export default {
     "account": "Account",
     "password": "Password",
     "confirm_password": "Confirm password",
-    "affiliate": "Recommender",
+    "ref_account": "Recommender",
     "fullname": "Actual name",
     "nickname": "Nick name",
     "dob": "Birthday",
@@ -1740,6 +1741,18 @@ export default {
     "order": "Order",
     "member_level": "Membership level",
     "gender": "Gender",
-    "country": "Country Code"
+    "country": "Country Code",
+    "bank_card_cannot_edited": "Bank card cannot be edited",
+    "sms_otp": "OTP"
+  },
+  "member_customize_column": {
+    "male": "Male",
+    "female": "Female",
+    "unspecified": "Unspecified",
+    "salary": "Salary",
+    "business": "Business",
+    "inheritance": "Inheritance",
+    "investment": "Investment",
+    "pension": "Pension"
   }
 };

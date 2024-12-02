@@ -74,7 +74,7 @@
 
         form.value.name = tableData.value.name
         form.value.billing_type = tableData.value.billing_type
-
+        form.value.wallet_type = tableData.value.wallet_type
         accountOption.value = tableData.value.members
 
         if (form.value.billing_type === "daily") {

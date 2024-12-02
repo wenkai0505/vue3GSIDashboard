@@ -83,3 +83,22 @@ export const updateWebsiteLogo = async (params: { logo_type: number; img: string
     name: "updateWebsiteLogo"
   })
 }
+
+export const getWebSiteRegSetting = async () => {
+  return get<Request.webSiteRegSetting>(
+    `/member_customize_column/list`,
+    {},
+    {
+      name: "getWebSiteRegSetting"
+    }
+  )
+}
+
+export const updateWebSiteRegSetting = async (params: Request.webSiteRegSetting[]) => {
+  const payload = {
+    member_customize_columns: params
+  }
+  return put<Request.webSiteRegSetting[]>(`/member_customize_column`, payload, {
+    name: "updateWebSiteRegSetting"
+  })
+}

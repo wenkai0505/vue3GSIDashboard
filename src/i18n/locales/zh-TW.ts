@@ -771,6 +771,7 @@ export default {
     "permission_level": "權限等級",
     "account_management": "帳號管理",
     "created_date": "新增時間",
+    "edit_time": "編輯時間",
     "permission_content": "權限內容",
     "active_disabled": "啟/停用",
     "status": "狀態",
@@ -1711,7 +1712,7 @@ export default {
     "account": "帳號",
     "password": "密碼",
     "confirm_password": "確認密碼",
-    "affiliate": "推薦人",
+    "ref_account": "推薦人",
     "fullname": "真實姓名",
     "nickname": "暱稱",
     "dob": "生日",
@@ -1740,6 +1741,18 @@ export default {
     "order": "排序",
     "member_level": "會員層級",
     "gender": "性別",
-    "country": "國碼"
+    "country": "國碼",
+    "bank_card_cannot_edited": "銀行卡不可編輯",
+    "sms_otp": "OTP"
+  },
+  "member_customize_column": {
+    "male": "男",
+    "female": "女",
+    "unspecified": "未指定",
+    "salary": "薪水",
+    "business": "商業",
+    "inheritance": "繼承",
+    "investment": "投資",
+    "pension": "養老金"
   }
 };

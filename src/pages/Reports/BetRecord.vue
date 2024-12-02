@@ -16,6 +16,9 @@
               <q-td key="code" :props="props">
                 {{ props.row.code }}
               </q-td>
+              <q-td key="game_site" :props="props">
+                {{ props.row.game_site }}
+              </q-td>
               <q-td key="member_account" :props="props">
                 {{ props.row.member_account }}
               </q-td>
@@ -32,6 +35,9 @@
               <q-td key="currency_id" :props="props">
                 {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
               </q-td>
+              <q-td key="wallet_type" :props="props">
+                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+              </q-td>
               <q-td key="product_title" :props="props">
                 {{ props.row.product_title }}
               </q-td>
@@ -39,16 +45,19 @@
                 {{ props.row.game_title }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount) }}
+                {{ moneyFormat(props.row.bet_amount, 2) }}
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount) }}
+                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+              </q-td>
+              <q-td key="payout" :props="props">
+                {{ moneyFormat(props.row.payout, 2) }}
               </q-td>
               <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit) }}
+                {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
               <q-td key="event_amount" :props="props">
-                {{ props.row.event_amount || "-" }}
+                {{ moneyFormat(props.row.event_amount, 2) || "-" }}
               </q-td>
               <!-- <q-td key="detail" :props="props">
                 <q-btn color="primary" @click="handleDetails()">
@@ -90,7 +99,7 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
-  import { CURRENCY_TYPE, SETTLEMENT_TYPE } from "@/utils/constants"
+  import { CURRENCY_TYPE, SETTLEMENT_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
   import { usePermission } from "@/hook/usePermission"
   import { useExport } from "@/hook/useExport"
 
@@ -110,7 +119,8 @@
     useGameCode: true,
     useDatePicker: true,
     useTimePicker: true,
-    useMultiBetReportDateType: true
+    useMultiBetReportDateType: true,
+    useWalletType: true
   })
 
   const { search, tableData, totalSize, tableSubTotal, tableTotal } = useSearch(getBetRecordList)
@@ -126,6 +136,13 @@
       name: "code",
       label: t("table_header.bet_number"),
       field: "code",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "game_site",
+      label: t("table_header.game_site"),
+      field: "game_site",
       sortable: false,
       align: "center"
     },
@@ -165,6 +182,13 @@
       align: "center"
     },
     {
+      name: "wallet_type",
+      label: t("table_header.wallet_type"),
+      field: "wallet_type",
+      sortable: false,
+      align: "center"
+    },
+    {
       name: "product_title",
       label: t("table_header.product"),
       field: "product_title",
@@ -197,6 +221,16 @@
       useSubTotalColumn: true,
       totalColumn: "valid_bet_amount",
       subTotalColumn: "valid_bet_amount"
+    },
+    {
+      name: "payout",
+      label: t("table_header.payout"),
+      field: "payout",
+      sortable: false,
+      align: "center",
+      useSubTotalColumn: true,
+      totalColumn: "payout",
+      subTotalColumn: "payout"
     },
     {
       name: "profit",

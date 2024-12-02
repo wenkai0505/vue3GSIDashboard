@@ -19,6 +19,9 @@
               <q-td key="currency" :props="props">
                 {{ props.row.currency || $t("common.unknow") }}
               </q-td>
+              <q-td key="wallet_type" :props="props">
+                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+              </q-td>
               <q-td key="bet_count" :props="props">
                 {{ moneyFormat(props.row.bet_count, 2) }}
               </q-td>
@@ -30,6 +33,9 @@
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
                 {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+              </q-td>
+              <q-td key="payout" :props="props">
+                {{ moneyFormat(props.row.payout, 2) }}
               </q-td>
               <q-td key="profit" :props="props">
                 {{ moneyFormat(props.row.profit, 2) }}
@@ -74,6 +80,7 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { usePermission } from "@/hook/usePermission"
+  import { BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useExport } from "@/hook/useExport"
 
   const { permission } = usePermission()
@@ -92,7 +99,8 @@
     useTimePicker: true,
     useMemberTag: true,
     useExcludeMemberTag: true,
-    useExport: permission.value.export
+    useExport: permission.value.export,
+    useWalletType: true
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMemberBetReportList)
@@ -122,6 +130,13 @@
         sortable: false,
         align: "center",
         useSubTotalColumn: false
+      },
+      {
+        name: "wallet_type",
+        label: t("table_header.wallet_type"),
+        field: "wallet_type",
+        sortable: false,
+        align: "center"
       },
       {
         name: "bet_count",
@@ -162,6 +177,16 @@
         useSubTotalColumn: currency ? true : false,
         subTotalColumn: currency ? "valid_bet_amount" : "",
         totalColumn: currency ? "valid_bet_amount" : ""
+      },
+      {
+        name: "payout",
+        label: t("table_header.payout"),
+        field: "payout",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: currency ? true : false,
+        subTotalColumn: currency ? "payout" : "",
+        totalColumn: currency ? "payout" : ""
       },
       {
         name: "profit",

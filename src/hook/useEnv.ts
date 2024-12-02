@@ -20,7 +20,8 @@ export function useEnv() {
       VITE_APP_BASE_API_PATH: envInfo.apiPath,
       VITE_APP_MODE: envInfo.mode,
       VITE_IS_MOCK: VITE_IS_MOCK,
-      VITE_APP_MOCK_BASE_API_PATH
+      VITE_APP_MOCK_BASE_API_PATH,
+      VITE_APP_STATIC_RESOURCE_URL: envInfo.staticResourceUrl || ""
     }
   }
   const envData = () => getModeEnv()

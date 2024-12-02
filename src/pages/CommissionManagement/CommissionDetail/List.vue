@@ -36,6 +36,13 @@
               <q-td key="dispatch_type" :props="props">
                 {{ $t(SEND_TYPE.I18nKeys[props.row.dispatch_type as SEND_TYPE.Enums] || "common.unknow") }}
               </q-td>
+              <q-td key="wallet_type" :props="props">
+                {{
+                  props.row.wallet_type
+                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
+                    : "-"
+                }}
+              </q-td>
 
               <!-- 明細 -->
               <q-td key="actions" :props="props">
@@ -59,7 +66,7 @@
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps } from "quasar"
   import { useRoute, useRouter } from "vue-router"
-  import { SEND_TYPE } from "@/utils/constants"
+  import { SEND_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
@@ -72,6 +79,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useCurrency: true,
+    useWalletType: true,
     useDatePicker: true,
     useRewardType: true,
     useGroupName: true
@@ -129,6 +137,13 @@
       name: "dispatch_type",
       label: t("table_header.reward_type"),
       field: "dispatch_type",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "wallet_type",
+      label: t("table_header.wallet_type"),
+      field: "wallet_type",
       sortable: false,
       align: "center"
     },
