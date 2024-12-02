@@ -5,7 +5,7 @@
         <div class="row q-col-gutter-md">
           <div class="col-12 col-md-6">
             <div class="row items-center justify-center q-mx-auto" style="width: 17.375rem">
-              <div class="q-mx-auto text-center q-pa-lg logoWrapper">
+              <div class="q-mx-auto text-center q-pa-lg logoWrapper" v-if="!loading">
                 <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" v-if="webSiteLogo === ''" />
                 <q-img class="logo" :src="webSiteLogo" v-else />
               </div>
@@ -114,7 +114,7 @@
   import { useI18n } from "vue-i18n"
   import { useRule } from "src/hook/useRule"
   import { useSiteStore } from "src/stores/siteStore"
-
+  import { useFavicon } from "@vueuse/core"
   const { t } = useI18n()
 
   const { genTimeFormat } = useCommon()
@@ -158,7 +158,7 @@
 
   const { loginLogoImg } = useImage()
 
-  const loading = ref(false)
+  const loading = ref(true)
 
   const onSubmit = async () => {
     // const userInfoStore = useUserInfoStore()
@@ -235,14 +235,25 @@
   }
 
   onMounted(async () => {
+    loading.value = true
     const res = await getSiteLogo()
     if (res.code === 0) {
       const { bo_logo, title, updated_time } = res.data
       if (bo_logo !== "") {
         webSiteLogo.value = `${envData().VITE_APP_BASE_API}/${bo_logo}?updateTime=${updated_time}`
+        /*useFavicon(`/${bo_logo}?updateTime=${updated_time}`, {
+          baseUrl: envData().VITE_APP_BASE_API,
+          rel: "icon"
+        })*/
+        useFavicon("/favicon2.ico", {
+          baseUrl: "../../icons",
+          rel: "icon"
+        })
+        //link.href = "../../icons/favicon2.ico"
       }
 
       webSiteTitle.value = title
+      loading.value = false
     }
   })
 </script>
