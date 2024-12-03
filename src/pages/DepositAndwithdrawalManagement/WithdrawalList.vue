@@ -68,10 +68,14 @@
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn color="green" :disable="props.row.status !== 1" class="q-mr-xs" @click="onConfirm(props.row)">{{
-                  $t("btn.pass")
-                }}</q-btn>
-                <q-btn color="red" :disable="props.row.status !== 1" @click="onReject(props.row)">{{
+                <q-btn
+                  color="green"
+                  :disable="props.row.status !== 1"
+                  class="q-mr-xs"
+                  @click="onConfirm(props.row.id)"
+                  >{{ $t("btn.pass") }}</q-btn
+                >
+                <q-btn color="red" :disable="props.row.status !== 1" @click="onReject(props.row.id)">{{
                   $t("btn.reject")
                 }}</q-btn>
               </q-td>
@@ -223,6 +227,7 @@
                 <q-td key="content" :props="props">
                   {{ props.row.bank_account }}
                   <q-btn
+                    v-if="props.row.bank_account"
                     icon="content_copy"
                     size="sm"
                     color="primary"
@@ -248,7 +253,7 @@
             <template #body="props">
               <q-tr>
                 <q-td key="project" :props="props">
-                  {{ $t("table_header.withdrawal_currency") }}
+                  {{ $t("table_header.withdrawal_amounts") }}
                 </q-td>
                 <q-td key="withdrawal_currency" :props="props">
                   {{ props.row.amount }}
@@ -259,7 +264,8 @@
                   {{ $t("table_header.fee") }}
                 </q-td>
                 <q-td key="withdrawal_currency" :props="props">
-                  <span class="text-deep-pink">-{{ props.row.deduction_fee }}</span>
+                  <span class="text-deep-pink" v-if="props.row.deduction_fee > 0">-{{ props.row.deduction_fee }}</span>
+                  <span class="text-deep-pink" v-else>0</span>
                 </q-td>
               </q-tr>
               <q-tr>
@@ -267,7 +273,8 @@
                   {{ $t("table_header.failure_to_meet_audit") }}
                 </q-td>
                 <q-td key="withdrawal_currency" :props="props">
-                  <span class="text-deep-pink">-{{ props.row.audit_amount }}</span>
+                  <span class="text-deep-pink" v-if="props.row.audit_amount > 0">-{{ props.row.audit_amount }}</span>
+                  <span class="text-deep-pink" v-else>0</span>
                 </q-td>
               </q-tr>
               <q-tr>
@@ -280,6 +287,7 @@
               </q-tr>
             </template>
           </q-table>
+
           <div class="q-my-md">
             {{ $t("table_header.private_remark") }}
           </div>
@@ -294,7 +302,7 @@
                 outlined
               />
             </div>
-            <div class="col-4">
+            <div class="col-4" style="display: flex; align-items: center">
               <q-btn outline color="main-color" @click="changeTemplate">
                 {{ $t("btn.apply") }}
               </q-btn>
@@ -307,6 +315,29 @@
                 type="textarea"
                 :label="$t('table_header.remark')"
               />
+            </div>
+          </div>
+          <div class="row q-col-gutter-sm">
+            <div class="col-12 q-mt-lg" style="justify-content: end; display: flex">
+              <q-btn outline color="primary" @click="closeDetailDialog">
+                {{ $t("btn.cancel") }}
+              </q-btn>
+              <q-btn
+                color="green"
+                :disable="dialogData.detail.status !== 1"
+                @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
+                class="q-ml-sm"
+              >
+                {{ $t("btn.pass") }}
+              </q-btn>
+              <q-btn
+                color="red"
+                :disable="dialogData.detail.status !== 1"
+                @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
+                class="q-ml-sm"
+              >
+                {{ $t("btn.reject") }}
+              </q-btn>
             </div>
           </div>
         </div>
@@ -555,7 +586,7 @@
     },
     {
       name: "withdrawal_currency",
-      label: t("table_header.withdrawal_currency"),
+      label: t("table_header.withdrawal_amounts"),
       field: "withdrawal_currency",
       sortable: false,
       align: "center"
@@ -571,7 +602,7 @@
     detail: {
       dialogLabelI18nKey: "",
       type: DialogType.ADD,
-      useActions: true,
+      useActions: false,
       submitFunction: handleOpenDetail
     },
     edit: {
@@ -624,7 +655,8 @@
     openDialog: openDetailDialog,
     loading: detailLoading,
     openLoading: openDetailLoading,
-    closeLoading: closeDetailLoading
+    closeLoading: closeDetailLoading,
+    closeDialog: closeDetailDialog
   } = useDialog()
 
   function onOpenDetail(row: DepositAndWithdrawalItem) {
@@ -664,20 +696,21 @@
 
     dialogData.detail.member_id = data.member_id
     dialogData.detail.trans_code = data.trans_code
-    dialogData.detail.remark_template = 0
-    dialogData.detail.remark = ""
+
+    dialogData.detail.status = data.status
+    dialogData.detail.remark = data.status === 1 ? "" : data.remark
 
     //紀錄存款時的層級
     dialogMemberData[0].member_level = data.level_id
 
     //彈窗-金流明細
     /* const currencyLabel = currencyList?.find((item) => item.value === parseInt(data.currency))
-    console.log(data.currency)*/
+      console.log(data.currency)*/
     dialogBankData[0].currency = data.currency
     dialogBankData[0].payment_type = t(FUND_METHOD_TYPE.I18nKeys[data.payment_type as Enums])
     dialogBankData[0].payment_gateway_name = data.payment_gateway_name
-    //缺銀行帳號
-    dialogBankData[0].bank_account = "123456"
+
+    dialogBankData[0].bank_account = data.bank_detail.bank_account ? (data.bank_detail.bank_account as string) : ""
 
     //彈窗存款明細
     dialogAmountData[0].amount = data.amount
@@ -741,7 +774,7 @@
 
   const languageStore = useLanguageStore()
 
-  function getDynamicLangValue(data) {
+  function getDynamicLangValue(data: any) {
     if (data === null || data === "") {
       return ""
     }
@@ -800,17 +833,18 @@
   const handelBlockTags = (value: []) => {
     tagLabel = value
   }
-  const onConfirm = async (row: DepositAndWithdrawalItem) => {
+  const onConfirm = async (id: number, content: string | number = "") => {
     //取得該會員的標籤
     /*await getMemberInfo(row.member_id)
-    //核對是否有彈窗設定的標籤 有的話要跳出警告
-    const memberTags = checkLabel.filter((tag) => memberTagIds.includes(tag.id))
-    if (memberTags.length > 0) {
-    }*/
-
+      //核對是否有彈窗設定的標籤 有的話要跳出警告
+      const memberTags = checkLabel.filter((tag) => memberTagIds.includes(tag.id))
+      if (memberTags.length > 0) {
+      }*/
     let sendData = {
-      id: row.id
+      id: id,
+      remark: content
     }
+
     const res = await withdrawConfirm(sendData)
     if (res.code === 0) {
       $q.notify({
@@ -820,6 +854,7 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
+      closeDetailDialog()
     } else {
       $q.notify({
         type: "negative",
@@ -829,10 +864,12 @@
       })
     }
   }
-  const onReject = async (row: DepositAndWithdrawalItem) => {
+  const onReject = async (id: number, content: string | number = "") => {
     let sendData = {
-      id: row.id
+      id: id,
+      remark: content
     }
+
     const res = await withdrawReject(sendData)
     if (res.code === 0) {
       $q.notify({
@@ -842,6 +879,7 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
+      closeDetailDialog()
     } else {
       $q.notify({
         type: "negative",
