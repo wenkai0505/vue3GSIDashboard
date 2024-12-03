@@ -454,7 +454,7 @@
             condition: parseFloat(e.condition),
             type: e.type,
             amount: parseFloat(e.amount),
-            limit: parseFloat(e.limit)
+            limit: e.limit === "0" ? "" : e.limit
           }
         })
       } else {
@@ -683,10 +683,10 @@
     form.value.start_date = newValue.from || ""
     form.value.end_date = newValue.to || ""
   })
-  watch(
+  /*watch(
     reward,
     (newValue) => {
-      if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
+      if (form.value.type !== EVENT_TYPE.Enums.BetBonus && form.value.mode !== "edit") {
         const rewardItem: Request.PromotionRewardItem = {
           currency: newValue.currency,
           amount: parseFloat(newValue.amount),
@@ -698,7 +698,7 @@
       }
     },
     { deep: true }
-  )
+  )*/
   watch(languageList, (newValue) => {
     language.current = newValue[0].label
     language.apply = newValue[0].value

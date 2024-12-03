@@ -136,7 +136,7 @@
               condition: parseFloat(e.condition),
               type: e.type,
               amount: parseFloat(e.amount),
-              limit: parseFloat(e.limit)
+              limit: e.limit === "0" ? "" : e.limit
             }
           })
         } else {
