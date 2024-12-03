@@ -218,12 +218,7 @@ export const routes: RouteRecordRaw[] = [
                       i18nKey: "menu.member_info"
                     }
                   },
-                  {
-                    path: "Level",
-                    name: "EditMemberLevel",
-                    component: () => import("pages/MemberManagement/MemberList/Edit/Level.vue"),
-                    meta: { menuShow: ["agent", "amusevip"], i18nKey: "menu.member_level" }
-                  },
+
                   {
                     path: "WithdrawSetting",
                     name: "EditWithdrawSetting",
