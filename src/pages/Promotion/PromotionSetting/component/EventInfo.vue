@@ -448,6 +448,7 @@
 
       if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
         form.value.reward = data.reward.map((e) => {
+          form.value.rewardType = e.type
           return {
             currency: CURRENCY_TYPE.Enums[e.currency_id],
             condition: parseFloat(e.condition),
