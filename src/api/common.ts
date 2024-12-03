@@ -108,7 +108,7 @@ export const getSiteLogo = async () => {
   if (envData().VITE_APP_MODE !== ENV_MODE_ENUM.AGENT) {
     api = "/white_label_settings"
   }
-  return await get<{ bo_logo: string; title: string; updated_time: string }>(
+  return await get<{ bo_logo: string; bo_ico: string; title: string; updated_time: string }>(
     api,
     {},
     {

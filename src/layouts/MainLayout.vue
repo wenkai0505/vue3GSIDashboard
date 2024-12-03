@@ -225,6 +225,7 @@
   import { authWhiteIp } from "@/api/systemSettings"
   import { getSiteLogo } from "@/api/common"
   import { useLanguage } from "src/composables/useLanguage"
+  import { useFavicon } from "@vueuse/core"
 
   export default defineComponent({
     name: "MainLayout",
@@ -274,9 +275,15 @@
         await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getSiteLogo()])
           .then(([permissionListRes, agentSettingRes, siteLogoRes]) => {
             if (siteLogoRes.code === 0) {
-              const { bo_logo, updated_time } = siteLogoRes.data
+              const { bo_logo, bo_ico, updated_time } = siteLogoRes.data
               if (bo_logo !== "") {
                 webSiteLogo.value = `${envData().VITE_APP_BASE_API}/${bo_logo}?updateTime=${updated_time}`
+              }
+              if (bo_ico !== "") {
+                useFavicon(`/${bo_ico}?updateTime=${updated_time}`, {
+                  baseUrl: envData().VITE_APP_BASE_API,
+                  rel: "icon"
+                })
               }
             }
           })

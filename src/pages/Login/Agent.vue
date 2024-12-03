@@ -238,20 +238,16 @@
     loading.value = true
     const res = await getSiteLogo()
     if (res.code === 0) {
-      const { bo_logo, title, updated_time } = res.data
+      const { bo_logo, bo_ico, title, updated_time } = res.data
       if (bo_logo !== "") {
         webSiteLogo.value = `${envData().VITE_APP_BASE_API}/${bo_logo}?updateTime=${updated_time}`
-        /*useFavicon(`/${bo_logo}?updateTime=${updated_time}`, {
+      }
+      if (bo_ico !== "") {
+        useFavicon(`/${bo_ico}?updateTime=${updated_time}`, {
           baseUrl: envData().VITE_APP_BASE_API,
           rel: "icon"
-        })*/
-        useFavicon("/favicon2.ico", {
-          baseUrl: "../../icons",
-          rel: "icon"
         })
-        //link.href = "../../icons/favicon2.ico"
       }
-
       webSiteTitle.value = title
       loading.value = false
     }
