@@ -1167,8 +1167,29 @@ export const routes: RouteRecordRaw[] = [
               {
                 path: "PopManagement",
                 name: "CmsPpopManagement",
-                component: () => import("pages/WebsiteSettings/Cms/PopManagement.vue"),
-                meta: {}
+                component: () => import("pages/WebsiteSettings/Cms/PopManagement/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/PopManagement/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/PopManagement/List.vue"),
+                    name: "CmsPopList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add",
+                    component: () => import("pages/WebsiteSettings/Cms/PopManagement/AddEdit.vue"),
+                    name: "CmsPopAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:mode/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/PopManagement/AddEdit.vue"),
+                    name: "CmsPopEdit",
+                    meta: {}
+                  }
+                ]
               }
             ]
           },

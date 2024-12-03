@@ -1434,6 +1434,9 @@ export type CmsSettingItem = {
   img_lang: CmsLangTitle
   icon_lang: CmsLangTitle
   contact_img_lang: CmsLangTitle
+  pop_up_img: string[]
+  comfirm_button_lang: CmsLangTitle
+  reject_button_lang: CmsLangTitle
 }
 
 export type CmsEntranceItem = {
