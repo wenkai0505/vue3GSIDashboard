@@ -4,7 +4,7 @@
       <q-form class="items-center justify-center">
         <div class="row q-col-gutter-md">
           <div class="col-12">
-            <div class="q-mx-auto text-center q-pa-lg logoWrapper" v-if="!loading">
+            <div class="q-mx-auto text-center q-pa-lg logoWrapper" v-if="!siteLoading">
               <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" v-if="webSiteLogo === ''" />
               <q-img class="logo" :src="webSiteLogo" v-else />
             </div>
@@ -156,7 +156,8 @@
 
   const { loginLogoImg } = useImage()
 
-  const loading = ref(true)
+  const loading = ref(false)
+  const siteLoading = ref(true)
 
   const onSubmit = async () => {
     // const userInfoStore = useUserInfoStore()
@@ -221,7 +222,6 @@
   }
 
   onMounted(async () => {
-    loading.value = true
     const res = await getSiteLogo()
     if (res.code === 0) {
       const { bo_logo, bo_ico, title, updated_time } = res.data
@@ -235,7 +235,7 @@
         })
       }
       webSiteTitle.value = title
-      loading.value = false
+      siteLoading.value = false
     }
   })
 </script>
