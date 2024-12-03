@@ -80,6 +80,7 @@ export type GetSettings = {
   kyc_setting: string
   wallet_type_bonus_flag: boolean
   wallet_type_order: BONUS_WALLET_TYPE.Enums
+  age_confirmation: number
 }
 
 export type GetLanSettings = {

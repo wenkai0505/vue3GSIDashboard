@@ -458,6 +458,7 @@ export default {
     "footerSetting": "フッター設定",
     "floatingIcon": "フローティングアイコン",
     "contactUs": "お問い合わせ",
+    "popManagement": "ポップアップウィンドウの管理",
     "indexPageImage": "ホームページの画像",
     "register": "登録ページ",
     "forgetPassword": "パスワードを忘れる",
@@ -1752,7 +1753,6 @@ export default {
     "salary": "給料",
     "business": "ビジネス",
     "inheritance": "相続",
-    "investment": "とうし",
-    "pension": "年金"
+    "investment": "とうし"
   }
 };

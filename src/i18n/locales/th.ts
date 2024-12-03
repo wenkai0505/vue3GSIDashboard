@@ -458,6 +458,7 @@ export default {
     "footerSetting": "การตั้งค่าส่วนท้าย",
     "floatingIcon": "ไอคอนลอย",
     "contactUs": "ติดต่อเรา",
+    "popManagement": "การจัดการหน้าต่างป๊อปอัป",
     "indexPageImage": "รูปภาพหน้าแรก",
     "register": "หน้าลงทะเบียน",
     "forgetPassword": "ลืมรหัสผ่าน",
@@ -1752,7 +1753,6 @@ export default {
     "salary": "เงินเดือน",
     "business": "ธุรกิจ",
     "inheritance": "มรดก",
-    "investment": "การลงทุน",
-    "pension": "บำนาญ"
+    "investment": "การลงทุน"
   }
 };

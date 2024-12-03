@@ -458,6 +458,7 @@ export default {
     "footerSetting": "Footer settings",
     "floatingIcon": "Floating icon",
     "contactUs": "Contact us",
+    "popManagement": "Pop-up management",
     "indexPageImage": "Home page Image",
     "register": "Registration page",
     "forgetPassword": "Forget password",
@@ -1752,7 +1753,6 @@ export default {
     "salary": "Salary",
     "business": "Business",
     "inheritance": "Inheritance",
-    "investment": "Investment",
-    "pension": "Pension"
+    "investment": "Investment"
   }
 };

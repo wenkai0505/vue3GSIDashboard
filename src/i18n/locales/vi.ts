@@ -458,6 +458,7 @@ export default {
     "footerSetting": "Cài đặt chân trang",
     "floatingIcon": "Biểu tượng nổi",
     "contactUs": "Liên hệ với chúng tôi",
+    "popManagement": "Quản lý cửa sổ bật lên",
     "indexPageImage": "Hình ảnh trang chủ",
     "register": "Trang đăng ký",
     "forgetPassword": "Quên mật khẩu",
@@ -1752,7 +1753,6 @@ export default {
     "salary": "Lương",
     "business": "Kinh doanh",
     "inheritance": "Thừa kế",
-    "investment": "Đầu tư",
-    "pension": "Lương hưu"
+    "investment": "Đầu tư"
   }
 };

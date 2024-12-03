@@ -80,7 +80,6 @@ export default {
     "salary": "월급",
     "business": "비즈니스",
     "inheritance": "상속",
-    "investment": "투자",
-    "pension": "연금"
+    "investment": "투자"
   }
 };
