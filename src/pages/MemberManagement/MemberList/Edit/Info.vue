@@ -337,9 +337,9 @@
       </q-card-section>
 
       <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold" v-if="formData.img.length > 0">KYC</div>
+        <div class="text-h6 text-bold" v-if="formData.img.filter((item) => item.img !== '').length > 0">KYC</div>
       </q-card-section>
-      <q-card-section class="q-pt-xs">
+      <q-card-section class="q-pt-xs" v-if="formData.img.filter((item) => item.img !== '').length > 0">
         <div class="row q-col-gutter-md">
           <div class="col-3" v-for="(imgitem, index) in formData.img" :key="index">
             <div class="q-mr-md">
