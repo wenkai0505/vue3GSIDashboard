@@ -6,7 +6,7 @@
       </q-card-section>
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
-          <template v-for="item in memberColumnList.filter((e) => e.column_name in formData)" :key="item.column_name">
+          <template v-for="item in memberColumnList" :key="item.column_name">
             <template
               v-if="
                 needCountryCodePhone &&
@@ -18,25 +18,25 @@
                 <div class="col-3 row justify-between no-wrap">
                   <SelectColumn
                     v-if="columnCountryCode"
-                    v-model="formData[columnCountryCode.column_name]"
+                    v-model="accountInfoForm[columnCountryCode.column_name]"
                     :item="columnCountryCode"
                     class="col-4"
                   />
-                  <InputColumn v-model="formData[item.column_name]" :item="item" class="col-7" />
+                  <InputColumn v-model="accountInfoForm[item.column_name]" :item="item" class="col-7" />
                 </div>
               </template>
             </template>
             <div v-else-if="item.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT" class="col-3">
-              <RefAccountColumn v-model="formData[item.column_name]" :item="item" />
+              <RefAccountColumn v-model="accountInfoForm[item.column_name]" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.INPUT" class="col-3">
-              <InputColumn v-model="formData[item.column_name]" :item="item" />
+              <InputColumn v-model="accountInfoForm[item.column_name]" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.SELECT" class="col-3">
-              <SelectColumn v-model="formData[item.column_name]" :item="item" />
+              <SelectColumn v-model="accountInfoForm[item.column_name]" :item="item" />
             </div>
             <div v-else-if="item.type === INPUT_TYPE.Enums.DATE" class="col-3">
-              <DateColumn v-model="formData[item.column_name]" :item="item" />
+              <DateColumn v-model="accountInfoForm[item.column_name]" :item="item" />
             </div>
           </template>
 
@@ -462,26 +462,6 @@
   const form = reactive<GetMemberInformation>([
     {
       id: 0,
-      account: "",
-      password: "",
-      ref_account: 0,
-      fullname: "",
-      nickname: "",
-      dob: "",
-      gender: GENDER.Enums.Unknow,
-      country: "",
-      phone: "",
-      email: "",
-      sns_account_1: "",
-      sns_account_2: "",
-      nationality: "",
-      place_of_birth: "",
-      present_address: "",
-      permanent_address: "",
-      nature_of_work: "",
-      source_of_income: "",
-      gaming_site: 0,
-      member_level: 0,
       enabled: false,
       is_ban: false,
       last_login_time: "",
@@ -503,6 +483,8 @@
       approval_status: 0
     }
   ])
+
+  const accountInfoForm = reactive<{ [key: string]: any }>({})
   //刪除跟更換圖片都要寫入delImgId 給後端
   const delImgId: number[] = []
   const updateListImgUrl = (value: string, index: number) => {
@@ -579,25 +561,9 @@
 
         activeStatus.value = data.active_status
 
-        formData.account = data.account
-        formData.ref_account = data.ref_account
-        formData.fullname = data.fullname
-        formData.nickname = data.nickname
-        formData.dob = data.dob ? format(new Date(data.dob), "yyyy-MM-dd") : ""
-        formData.gender = data.gender
-        formData.country = data.country
-        formData.phone = data.phone
-        formData.email = data.email
-        formData.sns_account_1 = data.sns_account_1
-        formData.sns_account_2 = data.sns_account_2
-        formData.nationality = data.nationality
-        formData.place_of_birth = data.place_of_birth
-        formData.present_address = data.present_address
-        formData.permanent_address = data.permanent_address
-        formData.nature_of_work = data.nature_of_work
-        formData.source_of_income = data.source_of_income
-        formData.gaming_site = data.gaming_site
-        formData.member_level = data.member_level
+        memberColumnList.value.forEach((e) => {
+          accountInfoForm[e.column_name] = data[e.column_name]
+        })
 
         formData.last_login_time = data.last_login ? format(new Date(data.last_login), "yyyy-MM-dd HH:mm:ss") : ""
         formData.registration_time = data.created_at ? format(new Date(data.created_at), "yyyy-MM-dd HH:mm:ss") : ""
@@ -817,27 +783,7 @@
 
     const sendData = {
       id: parseInt(id),
-      account: formData.account,
-      password: formData.password,
-      ref_account: formData.ref_account,
-      fullname: formData.fullname,
-      nickname: formData.nickname,
-      dob: formData.dob,
-      gender: formData.gender,
-      country: formData.country,
-      phone: formData.phone,
-      email: formData.email,
-      sns_account_1: formData.sns_account_1,
-      sns_account_2: formData.sns_account_2,
-      nationality: formData.nationality,
-      place_of_birth: formData.place_of_birth,
-      present_address: formData.present_address,
-      permanent_address: formData.permanent_address,
-      nature_of_work: formData.nature_of_work,
-      source_of_income: formData.source_of_income,
-      gaming_site: formData.gaming_site,
-      member_level: formData.member_level,
-
+      ...accountInfoForm,
       enabled: formData.enabled,
       block: formData.is_ban,
       //待後端修復

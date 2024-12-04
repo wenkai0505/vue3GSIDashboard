@@ -225,9 +225,9 @@ export type ImageItem = {
   created_at: string
   created_by: number
 }
-export type MemberInformationItem = Request.CustomizeMemberAccount & {
+export type MemberInformationItem = {
   id: number
-  member_level: number
+  [key: string]: any
   enabled: boolean
   is_ban: boolean
   last_login_time: string
@@ -1962,7 +1962,7 @@ export interface GetGameSiteList {
 export type BaseMemberColumn = Record<string, string>
 
 export interface MemberColumn {
-  column_name: keyof Request.CustomizeMemberAccount
+  column_name: string
   customize: boolean
   lang: CmsLangTitle
   required: boolean

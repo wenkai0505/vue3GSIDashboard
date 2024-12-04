@@ -236,29 +236,6 @@ export type ImageItem = {
   created_by: number
 }
 
-export type CustomizeMemberAccount = {
-  account: string
-  password: string
-  ref_account: number
-  fullname: string
-  nickname: string
-  dob: string
-  gender: number
-  country: string
-  phone: string
-  email: string
-  sns_account_1: string
-  sns_account_2: string
-  nationality: string
-  place_of_birth: string
-  present_address: string
-  permanent_address: string
-  nature_of_work: string
-  source_of_income: string
-  gaming_site: number
-  member_level: number
-}
-
 export type AddMemberAccount = {
   // 前端寫死
   [key: string]: any
