@@ -2,10 +2,8 @@
   <q-input
     v-model="model"
     outlined
-    stack-label
     :type="isPassword ? 'password' : 'text'"
     :label="`${props.item.required ? '*' : ''} ${$t(`website_settings_reg.${props.item.column_name}`)}`"
-    :placeholder="$t(memberColumnPlaceholderI18n[props.item.column_name] || '')"
     :disable="!props.item.edit"
     :rules="props.item.required ? [Rules.required()] : [Rules.noRule]"
     :autocomplete="isPassword ? 'current-password' : props.item.column_name"
@@ -14,7 +12,6 @@
 
 <script setup lang="ts">
   import { computed } from "vue"
-  import { useMember } from "src/composables/useMember"
   import { MEMBER_COLUMN_NAME, INPUT_TYPE } from "src/utils/constants"
   import { useRule } from "src/hook/useRule"
   import type * as Response from "src/api/response.type"
@@ -57,7 +54,6 @@
 
   const isPassword = computed(() => props.item.column_name === MEMBER_COLUMN_NAME.Enums.PASSWORD)
 
-  const { memberColumnPlaceholderI18n } = useMember()
   const Rules = useRule()
 </script>
 

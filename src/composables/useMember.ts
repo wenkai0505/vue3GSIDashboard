@@ -62,29 +62,6 @@ export function useMember() {
     member_level: "table_header.member_level"
   }
 
-  const memberColumnPlaceholderI18n: Response.BaseMemberColumn = {
-    account: "step_input_tip.member_account",
-    password: "step_input_tip.member_pw",
-    ref_account: "table_header.please_select",
-    fullname: "common.please_enter_content",
-    nickname: "common.please_enter_content",
-    dob: "common.please_enter_content",
-    gender: "table_header.please_select",
-    country: "",
-    phone: "common.please_enter_content",
-    email: "common.please_enter_content",
-    sns_account_1: "common.please_enter_content",
-    sns_account_2: "common.please_enter_content",
-    nationality: "common.please_enter_content",
-    place_of_birth: "common.please_enter_content",
-    present_address: "common.please_enter_content",
-    permanent_address: "common.please_enter_content",
-    nature_of_work: "common.please_enter_content",
-    source_of_income: "",
-    gaming_site: "",
-    member_level: ""
-  }
-
   async function handleGetMemberColumn(type: MEMBER_COLUMN_TYPE.Enums) {
     const { search, status, tableData } = useSearch(getMemberColumn)
     isLoading.value = true
@@ -120,9 +97,6 @@ export function useMember() {
 
     /** 會員欄位標籤i18n */
     memberColumnLabelI18n,
-
-    /** 會員欄位提示i18n */
-    memberColumnPlaceholderI18n,
 
     /** 取得會員動態欄位 */
     handleGetMemberColumn,

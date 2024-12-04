@@ -48,7 +48,7 @@
             :label="$t('table_header.member_level')"
           />
         </div> -->
-
+          <div class="col-12"></div>
           <!-- 起停用 -->
           <div class="col-6">
             <span>{{ $t("table_header.enable_or_disable") }}</span>
