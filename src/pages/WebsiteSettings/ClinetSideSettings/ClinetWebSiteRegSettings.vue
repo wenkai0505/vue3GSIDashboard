@@ -542,19 +542,16 @@
       const { register_method } = settingForm.value
       fieldsToUpdate.forEach((field) => {
         if (field in item) {
+          const isPlayerCenterField =
+            field === "player_center_required" || field === "player_center_display" || field === "player_center_edit"
+
           if (register_method === 0) {
-            //帳號註冊 會員中心-帳號密碼都強制為false
-            if (
-              field === "player_center_required" ||
-              field === "player_center_display" ||
-              field === "player_center_edit"
-            ) {
-              item[field] = false
-            } else {
-              item[field] = value
-            }
+            // 帳號註冊：會員中心相關欄位強制為 false
+            item[field] = isPlayerCenterField ? false : value
           } else {
-            item[field] = value
+            // 非帳號註冊：針對 SMS_OTP 欄位進行特殊處理
+            const isSmsOtpField = item.column_name === MEMBER_COLUMN_NAME.Enums.SMS_OTP
+            item[field] = isSmsOtpField && isPlayerCenterField ? false : value
           }
         }
       })
