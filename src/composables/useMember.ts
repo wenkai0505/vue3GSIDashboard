@@ -13,7 +13,7 @@ export function useMember() {
   const { t } = useI18n()
   const memberStore = useMemberStore()
   const { memberAddForm } = storeToRefs(memberStore)
-  const { setMemberInfo, initMemberAddForm } = memberStore
+  const { initMemberAddForm } = memberStore
 
   const isLoading = ref(false)
   const memberColumn = ref<Response.MemberColumnList>([])

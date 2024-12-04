@@ -3,10 +3,7 @@
     <q-form @submit="onSubmit">
       <q-card-section>
         <div class="row q-col-gutter-md">
-          <template
-            v-for="item in memberColumnList.filter((e) => e.column_name in memberAddForm)"
-            :key="item.column_name"
-          >
+          <template v-for="item in memberColumnList" :key="item.column_name">
             <!-- 國碼+號碼 -->
             <template
               v-if="

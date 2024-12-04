@@ -13,28 +13,44 @@
 </template>
 
 <script setup lang="ts">
-  import { defineModel, PropType } from "vue"
-  import { MEMBER_COLUMN_NAME, INPUT_TYPE } from "src/utils/constants"
+  import { computed } from "vue"
+  import { INPUT_TYPE } from "src/utils/constants"
   import { useRule } from "src/hook/useRule"
   import type * as Response from "src/api/response.type"
 
-  const model = defineModel<string | number>()
-
-  const props = defineProps({
+  interface Props {
+    modelValue: any // 欄位為動態, 無法預先定義
     item: {
-      type: Object as PropType<Response.MemberColumn>,
-      default: () => {
-        return {
-          column_name: MEMBER_COLUMN_NAME.Enums.ACCOUNT,
-          customize: false,
-          lang: {},
-          required: false,
-          edit: false,
-          type: INPUT_TYPE.Enums.INPUT,
-          values: []
-        }
-      },
-      required: true
+      column_name: string
+      customize: boolean
+      edit: boolean
+      lang?: {
+        [key: string]: string
+      }
+      required: boolean
+      type: number
+      values: Response.Values[]
+    }
+  }
+
+  const props = withDefaults(defineProps<Props>(), {
+    modelValue: "", // 欄位為動態, 無法預先定義
+    item: () => ({
+      column_name: "",
+      customize: false,
+      edit: false,
+      required: false,
+      type: INPUT_TYPE.Enums.SELECT,
+      values: []
+    })
+  })
+
+  const emit = defineEmits(["update:modelValue"])
+
+  const model = computed({
+    get: () => props.modelValue,
+    set: (value) => {
+      emit("update:modelValue", value)
     }
   })
 

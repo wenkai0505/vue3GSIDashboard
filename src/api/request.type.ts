@@ -259,8 +259,9 @@ export type CustomizeMemberAccount = {
   member_level: number
 }
 
-export type AddMemberAccount = CustomizeMemberAccount & {
+export type AddMemberAccount = {
   // 前端寫死
+  [key: string]: any
   enabled: boolean
   block: boolean
   label: number[]
