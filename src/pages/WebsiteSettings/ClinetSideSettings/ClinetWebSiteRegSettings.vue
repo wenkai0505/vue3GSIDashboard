@@ -397,7 +397,6 @@
   })
   async function setSettings() {
     console.log(form.value)
-
     Promise.all([
       putSettings(settingForm.value as any),
       updateWebSiteRegSetting(form.value as Request.webSiteRegSetting[])
@@ -544,6 +543,12 @@
         if (field in item) {
           const isPlayerCenterField =
             field === "player_center_required" || field === "player_center_display" || field === "player_center_edit"
+          const isAgentCenterField =
+            field === "agent_create_required" ||
+            field === "agent_create_display" ||
+            field === "agent_edit_required" ||
+            field === "agent_edit_display" ||
+            field === "agent_edit_edit"
 
           if (register_method === 0) {
             // 帳號註冊：會員中心相關欄位強制為 false
@@ -551,7 +556,7 @@
           } else {
             // 非帳號註冊：針對 SMS_OTP 欄位進行特殊處理
             const isSmsOtpField = item.column_name === MEMBER_COLUMN_NAME.Enums.SMS_OTP
-            item[field] = isSmsOtpField && isPlayerCenterField ? false : value
+            item[field] = isSmsOtpField && (isPlayerCenterField || isAgentCenterField) ? false : value
           }
         }
       })
