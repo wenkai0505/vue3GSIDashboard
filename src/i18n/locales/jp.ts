@@ -1131,7 +1131,13 @@ export default {
     "privacy_policy": "プライバシーポリシー",
     "responsible_gaming": "責任あるゲーミング",
     "contact_information": "連絡先",
-    "member_language_department": "メンバー言語部門"
+    "member_language_department": "メンバー言語部門",
+    "batchCheck": "バッチチェックオプション",
+    "popContent": "ポップアップコンテンツ",
+    "playerAgreesButton": "プレーヤーはボタンの内容に同意します",
+    "playerRejectButton": "プレーヤー拒否ボタンの内容",
+    "popImgUpload": "ポップアップ画像のアップロード",
+    "popWindowTitle": "ポップアップウィンドウのタイトル"
   },
   "action_type": {
     "deposit": "入金",
@@ -1691,7 +1697,7 @@ export default {
     "driver_license": "運転免許証",
     "selfie": "自分撮り",
     "insurance": "保険",
-    "payslip": ""
+    "payslip": "給与明細"
   },
   "kyc_status": {
     "reviewing": "レビュー中",
@@ -1718,7 +1724,7 @@ export default {
     "nickname": "ニックネーム",
     "dob": "誕生日",
     "phone": "電話番号",
-    "email": "Email",
+    "email": "E-mail",
     "sns_account_1": "なまえ",
     "sns_account_2": "SNSアカウント",
     "nationality": "国籍",
@@ -1740,19 +1746,6 @@ export default {
     "editable": "編集可",
     "view": "表示",
     "order": "並替",
-    "member_level": "会員レベル",
-    "gender": "性別",
-    "country": "国コード",
-    "bank_card_cannot_edited": "銀行カードは編集できません",
-    "sms_otp": "OTP"
-  },
-  "member_customize_column": {
-    "male": "だんせい",
-    "female": "じょせい",
-    "unspecified": "みしてい",
-    "salary": "給料",
-    "business": "ビジネス",
-    "inheritance": "相続",
-    "investment": "とうし"
+    "member_level": "会員レベル"
   }
 };

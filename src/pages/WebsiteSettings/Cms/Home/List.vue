@@ -26,7 +26,6 @@
               outlined
               class="sort-input"
               @blur="handleSortInput(props.row)"
-              placeholder=""
               :disable="isLoading || !permission.edit"
             />
           </q-td>

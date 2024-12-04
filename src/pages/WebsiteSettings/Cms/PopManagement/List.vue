@@ -24,7 +24,7 @@
           </q-card-section>
 
           <q-card-section class="q-pa-none q-mt-xl">
-            <div>{{ $t("query_params.stop_or_enable") }}</div>
+            <div>{{ $t("cms.popWindowTitle") }}</div>
             <div class="q-mt-xs">
               <div class="row items-center q-gutter-md">
                 <q-table
@@ -68,7 +68,7 @@
           </q-card-section>
 
           <q-card-section class="q-pa-none q-mt-xl">
-            <div>{{ $t("query_params.stop_or_enable") }}</div>
+            <div>{{ $t("cms.popImgUpload") }}</div>
             <div class="q-mt-xs link-container">
               <div class="row items-center q-gutter-md">
                 <div>
@@ -130,7 +130,7 @@
             <div class="q-mt-xs">
               <div class="row items-center q-gutter-md">
                 <div>
-                  <div>{{ $t("query_params.stop_or_enable") }}</div>
+                  <div>{{ $t("cms.playerAgreesButton") }}</div>
                   <q-tabs
                     v-model="language.agreeCurrent"
                     dense
@@ -171,7 +171,7 @@
                   </q-tab-panels>
                 </div>
                 <div>
-                  <div>{{ $t("query_params.stop_or_enable") }}</div>
+                  <div>{{ $t("cms.playerRejectButton") }}</div>
                   <q-tabs
                     v-model="language.rejectCurrent"
                     dense
@@ -216,8 +216,17 @@
           </q-card-section>
 
           <q-card-section class="q-pa-none q-mt-xl">
-            <div>{{ $t("query_params.stop_or_enable") }}</div>
-            <q-btn class="q-mt-md" outline color="main-color" :to="{ name: 'CmsPupEdit' }" v-if="permission.edit">
+            <div>{{ $t("cms.popContent") }}</div>
+            <q-btn
+              class="q-mt-md"
+              outline
+              color="main-color"
+              :to="{
+                name: 'CmsPopAdd',
+                params: { mode: 'entrance', id: cmsForm.id }
+              }"
+              v-if="permission.edit"
+            >
               {{ $t("btn.add") }}
               <q-icon class="q-ml-xs" size="xs" name="add_circle_outline" />
             </q-btn>
@@ -237,25 +246,38 @@
                     <q-tr>
                       <!-- 排序 -->
                       <q-td key="sort" :props="props" width="100px">
-                        <!--<q-number
+                        <q-btn outline color="gray" :disable="true" v-if="props.rowIndex === 0">
+                          {{ $t("cms.batchCheck") }}
+                        </q-btn>
+                        <q-number
+                          v-else
                           v-model="props.row.sort"
                           :options="optionsSort"
                           dense
                           outlined
                           class="sort-input"
                           @blur="handleSortInput(props.row)"
-                          placeholder=""
-                          :disable="isLoading || !permission.edit"
-                        />-->
+                        />
                       </q-td>
                       <!-- 標題 -->
                       <q-td key="title" :props="props">
-                        {{ getDynamicLangValue(props.row.lang) }}
+                        <div v-html="truncatedHtmlContent(props.row.lang)" class="centered-content"></div>
                       </q-td>
 
                       <!-- 功能 -->
                       <q-td key="actions" :props="props">
-                        <q-btn flat fab-mini color="blue" :to="{ name: 'CmsPupEdit', params: { id: props.row.id } }">
+                        <q-btn
+                          flat
+                          fab-mini
+                          color="blue"
+                          :to="{
+                            name: 'CmsPopEdit',
+                            params: { mode: 'entrance', id: cmsForm.id },
+                            query: {
+                              index: props.rowIndex
+                            }
+                          }"
+                        >
                           {{ $t("btn.edit") }}
                         </q-btn>
                       </q-td>
@@ -418,9 +440,10 @@
       cmsForm.value.title = "POPMANAGEMENT"
       cmsForm.value.entrance = [
         {
-          type: CMS_TYPE.Enums.POPMANAGEMENT,
-          lang: clone(titleLangObj.value),
-          sort: 0
+          type: CMS_TYPE.Enums.POPMANAGEMENT as number,
+          payload: {},
+          lang: clone(titleLangObj.value) as Request.CmsLangTitle,
+          img: ""
         }
       ]
       await search(cmsForm.value)
@@ -441,7 +464,6 @@
     }
     language.agreeCurrent = languageList.value[0].label
   })
-  const onSubmit = async () => {}
 
   const tableColumnTitle = computed<QTableProps["columns"]>(() => {
     const columns: QTableProps["columns"] = [
@@ -491,25 +513,6 @@
     return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
   })
 
-  function getDynamicLangValue(data: Response.MemberLevelLangTitle): string {
-    if (!data || typeof data !== "object") {
-      console.error("Invalid data format:", data) // Log error
-      return ""
-    }
-
-    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
-    if (nowLang in data) {
-      return data[nowLang]
-    } else {
-      // Log to check the available keys
-      console.log("Available keys in data:", Object.keys(data))
-      // If the specific language key is not found, return the first value
-      for (const key in data) {
-        return data[key as LANGUAGE_TYPE.Enums]
-      }
-    }
-    return "N/A" // Default value if no valid key found
-  }
   function truncatedHtmlContent(data: any, maxLength = 30) {
     if (data === null || data === "") {
       return ""
@@ -552,7 +555,7 @@
       }
     }
 
-    for (let child of tempDiv.childNodes) {
+    for (let child of tempDiv.childNodes as any) {
       traverseNodes(child)
       if (length >= maxLength) {
         break
@@ -681,8 +684,8 @@
     }
   }
   .centered-content {
-    display: inline-block;
+    display: flex;
     vertical-align: middle;
-    cursor: pointer;
+    justify-content: center;
   }
 </style>

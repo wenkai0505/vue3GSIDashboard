@@ -72,6 +72,5 @@ export default {
   "kyc_type": {},
   "kyc_status": {},
   "kyc_common": {},
-  "website_settings_reg": {},
-  "member_customize_column": {}
+  "website_settings_reg": {}
 };

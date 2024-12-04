@@ -1131,7 +1131,13 @@ export default {
     "privacy_policy": "隱私權政策",
     "responsible_gaming": "負責任遊戲",
     "contact_information": "聯繫資訊",
-    "member_language_department": "會員端語系"
+    "member_language_department": "會員端語系",
+    "batchCheck": "批次勾選項",
+    "popContent": "彈窗內容",
+    "playerAgreesButton": "玩家同意按鈕內容",
+    "playerRejectButton": "玩家拒絕按鈕內容",
+    "popImgUpload": "彈窗圖片上傳",
+    "popWindowTitle": "彈窗標題"
   },
   "action_type": {
     "deposit": "存款",
@@ -1717,8 +1723,8 @@ export default {
     "fullname": "真實姓名",
     "nickname": "暱稱",
     "dob": "生日",
-    "phone": "手機",
-    "email": "Email",
+    "phone": "電話",
+    "email": "電子郵箱",
     "sns_account_1": "通訊軟體1",
     "sns_account_2": "通訊軟體2",
     "nationality": "國籍",
@@ -1740,19 +1746,6 @@ export default {
     "editable": "可編輯",
     "view": "顯示",
     "order": "排序",
-    "member_level": "會員層級",
-    "gender": "性別",
-    "country": "國碼",
-    "bank_card_cannot_edited": "銀行卡不可編輯",
-    "sms_otp": "OTP"
-  },
-  "member_customize_column": {
-    "male": "男",
-    "female": "女",
-    "unspecified": "未指定",
-    "salary": "薪水",
-    "business": "商業",
-    "inheritance": "繼承",
-    "investment": "投資"
+    "member_level": "會員層級"
   }
 };

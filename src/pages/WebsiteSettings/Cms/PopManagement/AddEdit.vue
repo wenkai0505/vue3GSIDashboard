@@ -8,7 +8,7 @@
             <!-- 自訂入口 -->
             <q-card-section>
               <div class="text-bold q-mb-sm text-left">{{ $t("table_header.content2") }}</div>
-              <div class="row q-col-gutter-md">
+              <div class="row q-col-gutter-md" v-if="isShow">
                 <div class="col-6">
                   <q-tabs
                     v-model="currentLanguage"
@@ -50,7 +50,13 @@
                 </div>
 
                 <div class="col-12">
-                  <q-tab-panels v-model="currentLanguage" animated swipeable class="bg-transparent q-mt-md">
+                  <q-tab-panels
+                    v-model="currentLanguage"
+                    animated
+                    swipeable
+                    class="bg-transparent q-mt-md"
+                    v-if="cmsMode === 'title'"
+                  >
                     <q-tab-panel
                       v-for="(lang, key) in Object.keys(cmsForm.setting.lang)"
                       :name="lang"
@@ -60,6 +66,21 @@
                       <div>
                         <Editor
                           :model-value="cmsForm.setting.lang[lang as LANGUAGE_TYPE.Enums]"
+                          @update:model-value="handelEditorTitle"
+                        />
+                      </div>
+                    </q-tab-panel>
+                  </q-tab-panels>
+                  <q-tab-panels v-model="currentLanguage" animated swipeable class="bg-transparent q-mt-md" v-else>
+                    <q-tab-panel
+                      v-for="(lang, key) in Object.keys(cmsForm.entrance[index].lang)"
+                      :name="lang"
+                      :label="lang"
+                      class="q-px-none"
+                    >
+                      <div>
+                        <Editor
+                          :model-value="cmsForm.entrance[index].lang[lang as LANGUAGE_TYPE.Enums]"
                           @update:model-value="handelEditorTitle"
                         />
                       </div>
@@ -97,7 +118,7 @@
   import { useRoute } from "vue-router"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
-  import { useImage } from "src/hook/useImage"
+  import * as Request from "src/api/request.type"
   import { useCms } from "src/composables/useCms"
   import { useRule } from "src/hook/useRule"
   import { CMS_TYPE, LANGUAGE_TYPE } from "src/utils/constants"
@@ -105,12 +126,13 @@
   import Editor from "@/components/editor/Editor.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useSiteStore } from "src/stores/siteStore"
+  import { clone } from "ramda"
 
   const { t } = useI18n()
   const $q = useQuasar()
   const route = useRoute()
   const Rules = useRule()
-  const { isLoading, cmsForm, handleEditCmsItem, handleGetCmsDetail } = useCms()
+  const { isLoading, cmsForm, handleEditCmsItem, handleGetCmsDetail, titleLangObj } = useCms()
   const cmsMode = computed(() => route.params.mode)
   const cmsId = computed(() => Number(route.params.id) || 0)
   const siteStore = useSiteStore()
@@ -140,18 +162,51 @@
   const currentLanguage = ref(Object.keys(cmsForm.value.setting.lang)[0])
 
   const handleSubmit = () => {
-    if (isEditMode.value) {
-      handleEditCmsItem(backRouteName)
-      return
-    } else {
-    }
+    handleEditCmsItem(backRouteName)
   }
 
   const handelEditorTitle = (value: string) => {
-    cmsForm.value.setting.lang[currentLanguage.value as LANGUAGE_TYPE.Enums] = value
+    if (cmsMode.value === "title") {
+      cmsForm.value.setting.lang[currentLanguage.value as LANGUAGE_TYPE.Enums] = value
+    } else {
+      cmsForm.value.entrance[index.value].lang[currentLanguage.value as LANGUAGE_TYPE.Enums] = value
+    }
   }
-  onMounted(() => {
-    handleGetCmsDetail(cmsId.value)
+  const applyToOtherLanguage = () => {
+    const fromLanguage = currentLanguage.value
+    const applyValue = Number(language.apply)
+    const toLanguage = languageList.value[applyValue].label
+    if (fromLanguage !== toLanguage) {
+      if (cmsMode.value === "title") {
+        cmsForm.value.setting.lang[toLanguage] = cmsForm.value.setting.lang[fromLanguage as LANGUAGE_TYPE.Enums]
+      } else {
+        cmsForm.value.entrance[index.value].lang[toLanguage] =
+          cmsForm.value.entrance[index.value].lang[fromLanguage as LANGUAGE_TYPE.Enums]
+      }
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+  const index = ref(Number(route.query.index))
+  const isShow = ref(false)
+  onMounted(async () => {
+    await handleGetCmsDetail(cmsId.value)
+
+    if (!isEditMode.value) {
+      cmsForm.value.entrance.push({
+        type: CMS_TYPE.Enums.POPMANAGEMENT as number,
+        payload: {},
+        lang: clone(titleLangObj.value) as Request.CmsLangTitle,
+        img: ""
+      })
+
+      index.value = cmsForm.value.entrance.length - 1
+    }
+    isShow.value = true
   })
 </script>
 

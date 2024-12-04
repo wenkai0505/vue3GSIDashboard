@@ -72,14 +72,5 @@ export default {
   "kyc_type": {},
   "kyc_status": {},
   "kyc_common": {},
-  "website_settings_reg": {},
-  "member_customize_column": {
-    "male": "남성",
-    "female": "여성",
-    "unspecified": "미지정",
-    "salary": "월급",
-    "business": "비즈니스",
-    "inheritance": "상속",
-    "investment": "투자"
-  }
+  "website_settings_reg": {}
 };

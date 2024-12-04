@@ -1178,7 +1178,7 @@ export const routes: RouteRecordRaw[] = [
                     meta: {}
                   },
                   {
-                    path: "Add",
+                    path: "Add/:mode/:id",
                     component: () => import("pages/WebsiteSettings/Cms/PopManagement/AddEdit.vue"),
                     name: "CmsPopAdd",
                     meta: {}

@@ -486,7 +486,6 @@ export function useCms() {
   async function handleEditCmsItem(routerName: string) {
     const { search, status } = useSearch(editCmsItem)
     isLoading.value = true
-    console.log(cmsForm.value)
     await search(cmsForm.value)
     isLoading.value = false
     if (status.value) {

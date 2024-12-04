@@ -1131,7 +1131,13 @@ export default {
     "privacy_policy": "Chính sách bảo mật",
     "responsible_gaming": "Chơi game có trách nhiệm",
     "contact_information": "Thông tin liên hệ",
-    "member_language_department": "Phòng ngôn ngữ thành viên"
+    "member_language_department": "Phòng ngôn ngữ thành viên",
+    "batchCheck": "Tùy chọn kiểm tra hàng loạt",
+    "popContent": "Nội dung bật lên",
+    "playerAgreesButton": "Người chơi đồng ý với nội dung nút",
+    "playerRejectButton": "Nội dung nút từ chối người chơi",
+    "popImgUpload": "Tải lên hình ảnh bật lên",
+    "popWindowTitle": "Tiêu đề cửa sổ bật lên"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -1740,19 +1746,6 @@ export default {
     "editable": "Biên tập",
     "view": "Xem",
     "order": "Đặt hàng",
-    "member_level": "Cấp độ thành viên",
-    "gender": "Giới tính",
-    "country": "Mã nước",
-    "bank_card_cannot_edited": "Thẻ ngân hàng không thể chỉnh sửa được",
-    "sms_otp": "OTP"
-  },
-  "member_customize_column": {
-    "male": "giới",
-    "female": "Nữ",
-    "unspecified": "Không xác định",
-    "salary": "Lương",
-    "business": "Kinh doanh",
-    "inheritance": "Thừa kế",
-    "investment": "Đầu tư"
+    "member_level": "Cấp độ thành viên"
   }
 };
