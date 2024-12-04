@@ -539,9 +539,23 @@
     ]
 
     const updateFields = (item: any, value: boolean, disable?: boolean) => {
+      const { register_method } = settingForm.value
       fieldsToUpdate.forEach((field) => {
         if (field in item) {
-          item[field] = value
+          if (register_method === 0) {
+            //帳號註冊 會員中心-帳號密碼都強制為false
+            if (
+              field === "player_center_required" ||
+              field === "player_center_display" ||
+              field === "player_center_edit"
+            ) {
+              item[field] = false
+            } else {
+              item[field] = value
+            }
+          } else {
+            item[field] = value
+          }
         }
       })
       if (disable !== undefined) {
