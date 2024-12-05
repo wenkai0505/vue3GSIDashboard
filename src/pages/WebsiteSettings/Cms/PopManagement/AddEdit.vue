@@ -19,10 +19,10 @@
                     outside-arrows
                   >
                     <q-tab
-                      v-for="(lang, key) in Object.keys(cmsForm.setting.lang)"
+                      v-for="(lang, key) in language.list"
                       :key="key"
-                      :name="lang"
-                      :label="lang"
+                      :name="lang.label"
+                      :label="lang.label"
                       class="q-px-none q-mr-sm"
                       content-class="languageTabItem"
                     />
@@ -58,14 +58,14 @@
                     v-if="cmsMode === 'title'"
                   >
                     <q-tab-panel
-                      v-for="(lang, key) in Object.keys(cmsForm.setting.lang)"
-                      :name="lang"
-                      :label="lang"
+                      v-for="(lang, key) in language.list"
+                      :name="lang.label"
+                      :label="lang.label"
                       class="q-px-none"
                     >
                       <div>
                         <Editor
-                          :model-value="cmsForm.setting.lang[lang as LANGUAGE_TYPE.Enums]"
+                          :model-value="cmsForm.setting.lang[lang.label as LANGUAGE_TYPE.Enums]"
                           @update:model-value="handelEditorTitle"
                         />
                       </div>
@@ -73,14 +73,14 @@
                   </q-tab-panels>
                   <q-tab-panels v-model="currentLanguage" animated swipeable class="bg-transparent q-mt-md" v-else>
                     <q-tab-panel
-                      v-for="(lang, key) in Object.keys(cmsForm.entrance[index].lang)"
-                      :name="lang"
-                      :label="lang"
+                      v-for="(lang, key) in language.list"
+                      :name="lang.label"
+                      :label="lang.label"
                       class="q-px-none"
                     >
                       <div>
                         <Editor
-                          :model-value="cmsForm.entrance[index].lang[lang as LANGUAGE_TYPE.Enums]"
+                          :model-value="cmsForm.entrance[index].lang[lang.label as LANGUAGE_TYPE.Enums]"
                           @update:model-value="handelEditorTitle"
                         />
                       </div>
@@ -161,7 +161,29 @@
   })
   const currentLanguage = ref(Object.keys(cmsForm.value.setting.lang)[0])
 
+  function checkLangValidity(lang: { [key: string]: string }): boolean {
+    for (let key in lang) {
+      const langKey = siteStore.langList.map((lang) => lang.label)
+      if (langKey.includes(key as LANGUAGE_TYPE.Enums) && lang[key] === "") {
+        $q.notify({
+          type: "negative",
+          message: `${t("error_msg.form_validate_error_tip")} (${key})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+    }
+    return true
+  }
+
   const handleSubmit = () => {
+    if (cmsMode.value === "title" && !checkLangValidity(cmsForm.value.setting.lang)) {
+      return false
+    }
+    if (cmsMode.value === "entrance" && !checkLangValidity(cmsForm.value.entrance[index.value].lang)) {
+      return false
+    }
     handleEditCmsItem(backRouteName)
   }
 

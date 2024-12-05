@@ -256,6 +256,7 @@
                           dense
                           outlined
                           class="sort-input"
+                          placeholder=""
                           @blur="handleSortInput(props.row)"
                         />
                       </q-td>
@@ -280,6 +281,9 @@
                         >
                           {{ $t("btn.edit") }}
                         </q-btn>
+                        <q-btn flat fab-mini color="red" @click="onRemove(props.rowIndex)" v-if="props.rowIndex !== 0">
+                          {{ $t("btn.remove") }}
+                        </q-btn>
                       </q-td>
                     </q-tr>
                   </template>
@@ -300,6 +304,12 @@
       </q-form>
     </template>
   </q-splitter>
+  <!-- 刪除彈窗 -->
+  <dialog-comp v-model="removeDialog" :configs="dialogConfigs.remove" :loading="removeLoading">
+    <template #mainContent>
+      <div>{{ $t("common.sure_to_delete_information") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -321,6 +331,9 @@
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { addCmsItem, editCmsItem } from "src/api/cms"
   import { clone } from "ramda"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { useDialog } from "src/hook/useDialog"
 
   const $q = useQuasar()
   const { t } = useI18n()
@@ -386,15 +399,23 @@
     cmsForm.value.setting.pop_up_img[index] = ""
   }
 
-  function handleSortInput(row: Response.CmsItem) {
-    /*const params: Request.UpdateCmsItemSort = {
-      id: row.id,
-      sort: Number(row.sort),
-      title: row.title,
-      type: CMS_TYPE.Enums.HOME
+  async function handleSortInput(row: Response.CmsItem) {
+    cmsForm.value.entrance.sort((a, b) => Number(a.sort) - Number(b.sort)) // 將 sort 轉為數字進行排序
+    cmsForm.value.entrance.forEach((item, index) => {
+      item.sort = index
+    })
+    const { search, status } = useSearch(editCmsItem)
+    await search(cmsForm.value)
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
     }
-    handleCmsItemSort(params)*/
   }
+
   async function setSettings() {
     cmsForm.value.setting.pop_up_img = cmsForm.value.setting.pop_up_img.filter((item) => item !== "")
 
@@ -432,6 +453,10 @@
       isLoading.value = true
       await handleGetCmsDetail(cmsList.value[0].id)
       isLoading.value = false
+
+      cmsForm.value.entrance.forEach((item, index) => {
+        item.sort = index
+      })
     } else {
       isAdd.value = true
       initCmsForm(CMS_TYPE.Enums.POPMANAGEMENT)
@@ -518,7 +543,13 @@
       return ""
     }
     const currentLang = languageStore.currentLanguage
-    const langValue = data[currentLang.toLowerCase()]
+    let langValue = data[currentLang.toLowerCase()]
+
+    if (langValue === undefined) {
+      const firstLangKey = Object.keys(data)[0]
+      langValue = data[firstLangKey.toLowerCase()]
+    }
+
     //return langValue.content || ""
     const tempDiv = document.createElement("div")
     tempDiv.innerHTML = langValue || ""
@@ -567,6 +598,57 @@
       truncatedContent += "..."
     }
     return truncatedContent
+  }
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    remove: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleRemove
+    }
+  })
+
+  const dialogData = reactive<{
+    remove: {
+      id: number
+    }
+  }>({
+    remove: { id: 0 }
+  })
+  const {
+    dialog: removeDialog,
+    openDialog: openRemoveDialog,
+    loading: removeLoading,
+    openLoading: openRemoveLoading,
+    closeLoading: closeRemoveLoading,
+    closeDialog: closeRemove
+  } = useDialog()
+
+  function onRemove(index: number) {
+    dialogData.remove.id = index
+    openRemoveDialog(index)
+  }
+  async function handleRemove() {
+    openRemoveLoading()
+
+    cmsForm.value.entrance.splice(dialogData.remove.id, 1)
+    const { search, status } = useSearch(editCmsItem)
+    await search(cmsForm.value)
+    if (status.value) {
+      $q.notify({
+        type: "positive",
+        message: t("message.delete_success"),
+        position: "top",
+        timeout: 300
+      })
+      setTimeout(() => {
+        location.reload()
+      }, 1000)
+    }
+    closeRemoveLoading()
+    closeRemove()
   }
 </script>
 
