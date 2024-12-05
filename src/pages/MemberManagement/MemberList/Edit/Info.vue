@@ -546,7 +546,7 @@
   import VueEasyLightbox from "vue-easy-lightbox"
   import { useEnv } from "src/hook/useEnv"
   import { useSiteStore } from "@/stores/siteStore"
-
+  import { useWalletBouns } from "@/hook/useWalletBouns"
   import { useDialog } from "src/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
@@ -568,6 +568,7 @@
   const labelLoaded = ref(false)
   const store = useQueryStore()
   const siteStore = useSiteStore()
+  const { walletSwitch } = useWalletBouns()
 
   interface IDropdownItem<T> {
     label: string
@@ -753,23 +754,25 @@
               // 將該幣別標記為已添加
               addedCurrencies.add(wallet.currency)
             }
-            if (!currency.value[wallet.wallet_type]) {
-              currency.value[wallet.wallet_type] = {
-                wallet_type:
-                  t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
-                  "common.unknow"
+            if (wallet.wallet_type !== BONUS_WALLET_TYPE.Enums.BONUS || walletSwitch.value) {
+              if (!currency.value[wallet.wallet_type]) {
+                currency.value[wallet.wallet_type] = {
+                  wallet_type:
+                    t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
+                    "common.unknow"
+                }
               }
-            }
-            if (!currentAuditcurrency.value[wallet.wallet_type]) {
-              currentAuditcurrency.value[wallet.wallet_type] = {
-                wallet_type:
-                  t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
-                  "common.unknow"
+              if (!currentAuditcurrency.value[wallet.wallet_type]) {
+                currentAuditcurrency.value[wallet.wallet_type] = {
+                  wallet_type:
+                    t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
+                    "common.unknow"
+                }
               }
+              // 將當前錢包的 balance 值寫入對應的貨幣
+              currency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
+              currentAuditcurrency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_turnover)
             }
-            // 將當前錢包的 balance 值寫入對應的貨幣
-            currency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
-            currentAuditcurrency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_turnover)
           }
         )
 
