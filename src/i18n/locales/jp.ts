@@ -1131,7 +1131,13 @@ export default {
     "privacy_policy": "プライバシーポリシー",
     "responsible_gaming": "責任あるゲーミング",
     "contact_information": "連絡先",
-    "member_language_department": "メンバー言語部門"
+    "member_language_department": "メンバー言語部門",
+    "batchCheck": "バッチチェックオプション",
+    "popContent": "ポップアップコンテンツ",
+    "playerAgreesButton": "プレーヤーはボタンの内容に同意します",
+    "playerRejectButton": "プレーヤー拒否ボタンの内容",
+    "popImgUpload": "ポップアップ画像のアップロード",
+    "popWindowTitle": "ポップアップウィンドウのタイトル"
   },
   "action_type": {
     "deposit": "入金",
@@ -1744,7 +1750,17 @@ export default {
     "gender": "性別",
     "country": "国コード",
     "bank_card_cannot_edited": "銀行カードは編集できません",
-    "sms_otp": "OTP"
+    "sms_otp": "OTP",
+    "middle_name": "ミドルネーム",
+    "last_name": "姓",
+    "city": "市",
+    "country_name": "国",
+    "region": "地域",
+    "province": "州／県",
+    "area": "エリア",
+    "postal_code": "郵便番号",
+    "job_type_details": "職種の詳細",
+    "income_source_details": "収入源の詳細"
   },
   "member_customize_column": {
     "male": "だんせい",

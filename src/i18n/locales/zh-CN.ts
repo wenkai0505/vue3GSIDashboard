@@ -1131,7 +1131,13 @@ export default {
     "privacy_policy": "隐私政策",
     "responsible_gaming": "负责任游戏",
     "contact_information": "联系资讯",
-    "member_language_department": "会员端语系"
+    "member_language_department": "会员端语系",
+    "batchCheck": "批次勾选项",
+    "popContent": "弹窗内容",
+    "playerAgreesButton": "玩家同意按钮内容",
+    "playerRejectButton": "玩家拒绝按钮内容",
+    "popImgUpload": "弹窗图片上传",
+    "popWindowTitle": "弹窗标题"
   },
   "action_type": {
     "deposit": "存款",
@@ -1744,7 +1750,17 @@ export default {
     "gender": "性别",
     "country": "国码",
     "bank_card_cannot_edited": "银行卡不可编辑",
-    "sms_otp": "OTP"
+    "sms_otp": "OTP",
+    "middle_name": "中间名",
+    "last_name": "姓氏",
+    "city": "城市",
+    "country_name": "国家",
+    "region": "地区",
+    "province": "省",
+    "area": "区域",
+    "postal_code": "邮政编码",
+    "job_type_details": "工作性质详情",
+    "income_source_details": "收入来源详情"
   },
   "member_customize_column": {
     "male": "男",

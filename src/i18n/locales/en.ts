@@ -1131,7 +1131,13 @@ export default {
     "privacy_policy": "Privacy Policy",
     "responsible_gaming": "Responsible Gaming",
     "contact_information": "Contact information",
-    "member_language_department": "Member language department"
+    "member_language_department": "Member language department",
+    "batchCheck": "Batch check options",
+    "popContent": "Pop-up content",
+    "playerAgreesButton": "Player agrees to button content",
+    "playerRejectButton": "Player reject button content",
+    "popImgUpload": "Pop-up image upload",
+    "popWindowTitle": "Pop-up window title"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1289,7 +1295,7 @@ export default {
     "deposit_bonus": "Deposit Bonus",
     "register_bonus": "Register Bonus",
     "bet_bonus": "Betting Bonus",
-    "customize_bonus": "Customize Bonus",
+    "customize_bonus": "Others Bonus",
     "rescue_bonus": "Rescue Bonus"
   },
   "category_type": {
@@ -1744,7 +1750,17 @@ export default {
     "gender": "Gender",
     "country": "Country code",
     "bank_card_cannot_edited": "Bank card cannot be edited",
-    "sms_otp": "OTP"
+    "sms_otp": "OTP",
+    "middle_name": "Middle Name",
+    "last_name": "Last Name",
+    "city": "City",
+    "country_name": "Country",
+    "region": "Region",
+    "province": "Province",
+    "area": "Area",
+    "postal_code": "Postal Code",
+    "job_type_details": "Job Type Details",
+    "income_source_details": "Income Source Details"
   },
   "member_customize_column": {
     "male": "Male",
