@@ -17,6 +17,7 @@ import {
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
+  CMS_VIEW_SHOW,
   LANGUAGE_TYPE
 } from "src/utils/constants"
 import {
@@ -118,6 +119,16 @@ export function useCms() {
     })
   )
 
+  // view_all
+  const viewAllList = computed(() =>
+    numberEnumToArray(CMS_VIEW_SHOW.Enums).map((e) => {
+      const value = e as CMS_VIEW_SHOW.Enums
+      return {
+        label: t(CMS_VIEW_SHOW.I18nKeys[value]),
+        value
+      }
+    })
+  )
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const columns = [
       {
@@ -200,6 +211,7 @@ export function useCms() {
       entrance_sort: CMS_ENTRANCE_SORT.Enums.CUSTOM,
       display_login: CMS_DISPLAY_LOGIN.Enums.NO_RESTRICTIONS,
       display_device: CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS,
+      view_all: CMS_VIEW_SHOW.Enums.HIDE,
       opening_method: CMS_OPENING_METHOD.Enums.NEW_TAB,
       row_show_pc: 0,
       row_show_mob: 0,
@@ -232,6 +244,7 @@ export function useCms() {
         entrance_sort: CMS_ENTRANCE_SORT.Enums.CUSTOM,
         display_login: CMS_DISPLAY_LOGIN.Enums.NO_RESTRICTIONS,
         display_device: CMS_DISPLAY_DEVICE.Enums.NO_RESTRICTIONS,
+        view_all: CMS_VIEW_SHOW.Enums.HIDE,
         opening_method: CMS_OPENING_METHOD.Enums.NEW_TAB,
         row_show_pc: 0,
         row_show_mob: 0,
@@ -335,6 +348,7 @@ export function useCms() {
     cmsForm.value.setting.entrance_sort = item.setting.payload.entrance_sort
     cmsForm.value.setting.display_login = item.setting.payload.display_login
     cmsForm.value.setting.display_device = item.setting.payload.display_device
+    cmsForm.value.setting.view_all = item.setting.payload.view_all ?? 0
     cmsForm.value.setting.opening_method = item.setting.payload.opening_method
     cmsForm.value.setting.row_show_pc = item.setting.payload.row_show_pc ?? 0
     cmsForm.value.setting.row_show_mob = item.setting.payload.row_show_mob ?? 0
@@ -554,6 +568,9 @@ export function useCms() {
 
     /** 顯示裝置 */
     displayDeviceList,
+
+    /** 顯示View all */
+    viewAllList,
 
     /** 開啟連結方式 */
     openingMethodList,

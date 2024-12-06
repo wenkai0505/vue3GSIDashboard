@@ -21,6 +21,7 @@ import {
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
+  CMS_VIEW_SHOW,
   WITHDRAWAL_PASSWORD,
   OPEN_LOBBY_MODE,
   KYC_TYPE,
@@ -1427,6 +1428,7 @@ export type CmsSettingItem = {
   entrance_sort: CMS_ENTRANCE_SORT.Enums
   display_login: CMS_DISPLAY_LOGIN.Enums
   display_device: CMS_DISPLAY_DEVICE.Enums
+  view_all: CMS_VIEW_SHOW.Enums
   opening_method: CMS_OPENING_METHOD.Enums
   row_show_pc: number
   row_show_mob: number

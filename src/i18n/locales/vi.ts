@@ -1131,7 +1131,14 @@ export default {
     "privacy_policy": "Chính sách bảo mật",
     "responsible_gaming": "Chơi game có trách nhiệm",
     "contact_information": "Thông tin liên hệ",
-    "member_language_department": "Phòng ngôn ngữ thành viên"
+    "member_language_department": "Phòng ngôn ngữ thành viên",
+    "batchCheck": "Tùy chọn kiểm tra hàng loạt",
+    "popContent": "Nội dung bật lên",
+    "playerAgreesButton": "Người chơi đồng ý với nội dung nút",
+    "playerRejectButton": "Nội dung nút từ chối người chơi",
+    "popImgUpload": "Tải lên hình ảnh bật lên",
+    "popWindowTitle": "Tiêu đề cửa sổ bật lên",
+    "view_all": "hiển thị xem tất cả"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -1744,7 +1751,17 @@ export default {
     "gender": "Giới tính",
     "country": "Mã nước",
     "bank_card_cannot_edited": "Thẻ ngân hàng không thể chỉnh sửa được",
-    "sms_otp": "OTP"
+    "sms_otp": "OTP",
+    "middle_name": "Tên đệm",
+    "last_name": "Họ",
+    "city": "Thành phố",
+    "country_name": "Quốc gia",
+    "region": "Khu vực",
+    "province": "Tỉnh",
+    "area": "Khu vực",
+    "postal_code": "Mã bưu điện",
+    "job_type_details": "Chi tiết loại công việc",
+    "income_source_details": "Chi tiết nguồn thu nhập"
   },
   "member_customize_column": {
     "male": "giới",
@@ -1753,6 +1770,18 @@ export default {
     "salary": "Lương",
     "business": "Kinh doanh",
     "inheritance": "Thừa kế",
-    "investment": "Đầu tư"
+    "investment": "Đầu tư",
+    "pension": "Lương hưu",
+    "savings": "Tiết kiệm",
+    "dividends": "Cổ tức",
+    "others": "Khác",
+    "venue_1": "Địa điểm Một",
+    "venue_2": "Địa điểm Hai",
+    "venue_3": "Địa điểm Ba",
+    "venue_4": "Địa điểm Bốn",
+    "venue_5": "Địa điểm Năm",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
   }
 };
