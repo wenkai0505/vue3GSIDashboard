@@ -20,7 +20,7 @@ export const getPromotionList = async (params?: Request.GetPromotionList) => {
     type: params?.type ? params.type : undefined,
     currency_id: params?.currency ? params.currency : undefined,
     enable: params?.enable ? params.enable : undefined,
-    wallet_type: params.wallet_type,
+    wallet_type: params?.wallet_type,
     start_date: genTimeFormat(params?.start as number, "yyyy-MM-dd"),
     end_date: genTimeFormat(params?.end as number, "yyyy-MM-dd"),
     offset: params?.offset,

@@ -145,7 +145,7 @@
           />
         </div>
         <!--錢包類型-->
-        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
+        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus && walletSwitch" class="col-2">
           <div class="q-pb-xs">{{ $t("table_header.wallet_type") }}</div>
           <q-select
             v-model="form.wallet_type"
@@ -320,6 +320,7 @@
   import { useImage } from "@/hook/useImage"
   import { useDecimal } from "@/hook/useDecimal"
   import { useCommon } from "@/hook/useCommon"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { getPromotionList, getPromotionDetail } from "@/api/promotion"
@@ -348,6 +349,7 @@
   const siteStore = useSiteStore()
   const languageStore = useLanguageStore()
   const promotionStore = usePromotionStore()
+  const { walletSwitch } = useWalletBouns()
   const { promotionItem: form } = storeToRefs(promotionStore)
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()

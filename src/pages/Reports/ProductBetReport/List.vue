@@ -86,6 +86,7 @@
   import { usePermission } from "@/hook/usePermission"
   import { BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useExport } from "@/hook/useExport"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
 
   const { permission } = usePermission()
 
@@ -93,6 +94,7 @@
   const route = useRoute()
   const router = useRouter()
   const queryStore = useQueryStore()
+  const { walletSwitch } = useWalletBouns()
   const { isAdminMode, isGeneralAgentMode, isAgentMode } = useEnv()
 
   const queryConfigs = computed<IQueryConfig>(() => {
@@ -100,7 +102,6 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
-      useWalletType: true,
       useExport: permission.value.export
     }
     // 區分環境
@@ -111,7 +112,9 @@
       baseConfig.useAdminAgentAccount = true
     }
     baseConfig.useCurrency = true
-    baseConfig.useWalletType = true
+    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+      baseConfig.useWalletType = true
+    }
     baseConfig.useGameType = true
     baseConfig.useGameCode = true
     baseConfig.useDatePicker = true
@@ -130,7 +133,7 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const { currency } = route.query
-    return [
+    const baseColumns: CustomQTableProps["columns"] = [
       {
         name: "product_code",
         label: t("table_header.product"),
@@ -244,7 +247,10 @@
         totalColumn: currency ? "bonus" : ""
       }
     ]
+
+    return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
   })
+
   function onAction(row: GetProductBetReportList) {
     const { start, end, game_type, code } = route.query
     router.push({

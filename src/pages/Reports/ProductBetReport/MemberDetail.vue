@@ -102,19 +102,27 @@
   import SubPage from "layouts/SubPage/Index.vue"
   import { GAME_TYPE, SETTLEMENT_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
 
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
   const queryStore = useQueryStore()
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useWalletType: true,
-    // 目前沒有功能暫時隱藏
-    // useExport: Boolean(route.query.export)
-    useExport: false
+  const { walletSwitch } = useWalletBouns()
+
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true
+    }
+
+    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+      baseConfig.useWalletType = true
+    }
+    baseConfig.useExport = true
+
+    return baseConfig
   })
 
   const { moneyFormat, genTimeFormat } = useCommon()
@@ -124,133 +132,129 @@
   const formatTableData = reactive({
     list: []
   })
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const baseColumns: CustomQTableProps["columns"] = [
+      {
+        name: "code",
+        label: t("table_header.bet_number"),
+        field: "code",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: false
+      },
+      {
+        name: "created_at",
+        label: t("table_header.bet_date"),
+        field: "created_at",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: false
+      },
+      {
+        name: "settled_at",
+        label: t("table_header.end_date"),
+        field: "settled_at",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: false
+      },
+      {
+        name: "status",
+        label: t("table_header.status"),
+        field: "status",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: false
+      },
+      {
+        name: "wallet_type",
+        label: t("table_header.wallet_type"),
+        field: "wallet_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "product_code",
+        label: t("table_header.product"),
+        field: "product_code",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: false
+      },
+      {
+        name: "game_type",
+        label: t("table_header.game"),
+        field: "game_type",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: false
+      },
+      {
+        name: "bet_amount",
+        label: t("table_header.bet_amount"),
+        field: "bet_amount",
+        sortable: false,
+        align: "right",
+        useSubTotalColumn: true,
+        subTotalColumn: "bet_amount",
+        totalColumn: "bet_amount"
+      },
+      {
+        name: "valid_bet_amount",
+        label: t("table_header.valid_bet"),
+        field: "valid_bet_amount",
+        sortable: false,
+        align: "right",
+        useSubTotalColumn: true,
+        subTotalColumn: "valid_bet_amount",
+        totalColumn: "valid_bet_amount"
+      },
+      {
+        name: "prize_amount",
+        label: t("table_header.payout"),
+        field: "prize_amount",
+        sortable: false,
+        align: "right",
+        useSubTotalColumn: true,
+        subTotalColumn: "prize_amount",
+        totalColumn: "prize_amount"
+      },
+      {
+        name: "profit",
+        label: t("table_header.winlose"),
+        field: "profit",
+        sortable: false,
+        align: "right",
+        useSubTotalColumn: true,
+        subTotalColumn: "profit",
+        totalColumn: "profit"
+      },
+      // {
+      //   name: "profit_rate",
+      //   label: t("table_header.winrate_count"),
+      //   field: "profit_rate",
+      //   sortable: false,
+      //   align: "right",
+      //   useSubTotalColumn: true,
+      //   subTotalColumn: "profit_rate",
+      //   totalColumn: "profit_rate",
+      //   appendStringI18nKey: "%"
+      // },
+      {
+        name: "bonus",
+        label: t("table_header.event_amount"),
+        field: "bonus",
+        sortable: false,
+        align: "right",
+        useSubTotalColumn: true,
+        subTotalColumn: "bonus",
+        totalColumn: "bonus"
+      }
+    ]
 
-  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    {
-      name: "code",
-      label: t("table_header.bet_number"),
-      field: "code",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: false
-    },
-    {
-      name: "created_at",
-      label: t("table_header.bet_date"),
-      field: "created_at",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: false
-    },
-    {
-      name: "settled_at",
-      label: t("table_header.end_date"),
-      field: "settled_at",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: false
-    },
-    {
-      name: "status",
-      label: t("table_header.status"),
-      field: "status",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: false
-    },
-    {
-      name: "wallet_type",
-      label: t("table_header.wallet_type"),
-      field: "wallet_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "product_code",
-      label: t("table_header.product"),
-      field: "product_code",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: false
-    },
-    {
-      name: "game_type",
-      label: t("table_header.game"),
-      field: "game_type",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: false
-    },
-    {
-      name: "bet_amount",
-      label: t("table_header.bet_amount"),
-      field: "bet_amount",
-      sortable: false,
-      align: "right",
-      useSubTotalColumn: true,
-      subTotalColumn: "bet_amount",
-      totalColumn: "bet_amount"
-    },
-    {
-      name: "valid_bet_amount",
-      label: t("table_header.valid_bet"),
-      field: "valid_bet_amount",
-      sortable: false,
-      align: "right",
-      useSubTotalColumn: true,
-      subTotalColumn: "valid_bet_amount",
-      totalColumn: "valid_bet_amount"
-    },
-    {
-      name: "prize_amount",
-      label: t("table_header.payout"),
-      field: "prize_amount",
-      sortable: false,
-      align: "right",
-      useSubTotalColumn: true,
-      subTotalColumn: "prize_amount",
-      totalColumn: "prize_amount"
-    },
-    {
-      name: "profit",
-      label: t("table_header.winlose"),
-      field: "profit",
-      sortable: false,
-      align: "right",
-      useSubTotalColumn: true,
-      subTotalColumn: "profit",
-      totalColumn: "profit"
-    },
-    // {
-    //   name: "profit_rate",
-    //   label: t("table_header.winrate_count"),
-    //   field: "profit_rate",
-    //   sortable: false,
-    //   align: "right",
-    //   useSubTotalColumn: true,
-    //   subTotalColumn: "profit_rate",
-    //   totalColumn: "profit_rate",
-    //   appendStringI18nKey: "%"
-    // },
-    {
-      name: "bonus",
-      label: t("table_header.event_amount"),
-      field: "bonus",
-      sortable: false,
-      align: "right",
-      useSubTotalColumn: true,
-      subTotalColumn: "bonus",
-      totalColumn: "bonus"
-    }
-    // {
-    //   name: "detail",
-    //   label: t("table_header.detail"),
-    //   field: "detail",
-    //   sortable: false,
-    //   align: "right",
-    //   useSubTotalColumn: false
-    // }
-  ])
+    return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
+  })
+
   const message = computed(() => {
     const { currency_title, member_account, product_title } = route.query
     return `${product_title}(${currency_title}) / ${member_account}`
