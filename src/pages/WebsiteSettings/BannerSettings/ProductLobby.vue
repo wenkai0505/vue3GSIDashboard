@@ -57,7 +57,7 @@
 
   onMounted(async () => {
     await store.getGameTypeList()
-    store.gameTypeList = []
+
     tabs.list = store.gameTypeList.map((item) => ({
       gameType: item.label,
       i18nKey: t((CONSTANTS.GAME_TYPE.I18nKeys as any)[item.value] || "common.unknow")
@@ -67,7 +67,7 @@
     const filteredItem = store.gameTypeList.filter((item) => item.label === gameType)[0]
     gameCode.value = filteredItem ? Number(filteredItem.value) : 0
 
-    if (route.name === routeName && !gameType && tabs.list.length > 0) {
+    if (route.name === routeName && !gameType) {
       router
         .push({
           name: routeName,
@@ -76,11 +76,6 @@
         .then(() => {
           tabs.selector = tabs.list[0].gameType
         })
-    } else {
-      router.push({
-        name: routeName,
-        params: { gameType: "" }
-      })
     }
     loading.value = true
   })
