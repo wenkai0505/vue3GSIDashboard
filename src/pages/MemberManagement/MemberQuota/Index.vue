@@ -523,7 +523,7 @@
   import { useI18n } from "vue-i18n"
   import { QTableProps, Notify } from "quasar"
   import { useQueryStore } from "@/stores/queryStore"
-  import { useQuasar } from "quasar"
+  import { useQuasar, CustomQTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -552,12 +552,13 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import type { MemberQuotaItem, EditQuota, I18nTab } from "@/api/response.type"
   import { BONUS_WALLET_TYPE } from "@/utils/constants"
-
   import { format, differenceInMonths, fromUnixTime, subMonths } from "date-fns"
   import { useLanguageStore } from "src/stores/languageStore"
   import { useSiteStore } from "@/stores/siteStore"
   import { useRoute } from "vue-router"
   import { usePermission } from "@/hook/usePermission"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
+
   import Papa from "papaparse"
 
   const { t } = useI18n()
@@ -565,20 +566,29 @@
   const $q = useQuasar()
   const siteStore = useSiteStore()
   const languageStore = useLanguageStore()
+  const { walletSwitch } = useWalletBouns()
   type i18nKeys = keyof I18nTab<undefined>
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useMemberAccount: true,
-    useQuotaType: true,
-    useCurrency: true,
-    useWalletType: true,
-    useQuotaModifyReason: true,
-    useOrderNumber: true,
-    useDatePicker: true,
-    useExport: true,
-    customDateTimeLabelI18nKey: "query_params.modify_time"
+
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true,
+      useMemberAccount: true,
+      useQuotaType: true,
+      useCurrency: true,
+      customDateTimeLabelI18nKey: "query_params.modify_time"
+    }
+
+    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+      baseConfig.useWalletType = true
+    }
+    baseConfig.useQuotaModifyReason = true
+    baseConfig.useOrderNumber = true
+    baseConfig.useDatePicker = true
+    baseConfig.useExport = true
+
+    return baseConfig
   })
 
   const balance = ref(0)
@@ -619,86 +629,90 @@
       wallets: []
     }
   ])
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const baseColumns: CustomQTableProps["columns"] = [
+      {
+        name: "trans_code",
+        label: t("table_header.order_number"),
+        field: "trans_code",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "created_at",
+        label: t("table_header.modify_time"),
+        field: "created_at",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "account",
+        label: t("table_header.member_account"),
+        field: "account",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "action_type",
+        label: t("table_header.quota_type"),
+        field: "action_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "currency_id",
+        label: t("table_header.currency"),
+        field: "currency_id",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "wallet_type",
+        label: t("table_header.wallet_type"),
+        field: "wallet_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "reason_id",
+        label: t("table_header.modify_reason"),
+        field: "reason_id",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "amount",
+        label: t("table_header.modify_amount"),
+        field: "amount",
+        sortable: false,
+        align: "right"
+      },
+      {
+        name: "audit_amount",
+        label: t("table_header.audit"),
+        field: "audit_amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "updated_by",
+        label: t("table_header.operator"),
+        field: "updated_by",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "remark",
+        label: t("table_header.remark"),
+        field: "remark",
+        sortable: false,
+        align: "center"
+      }
+    ]
 
-  const tableColumn = computed<QTableProps["columns"]>(() => [
-    {
-      name: "trans_code",
-      label: t("table_header.order_number"),
-      field: "trans_code",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "created_at",
-      label: t("table_header.modify_time"),
-      field: "created_at",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "account",
-      label: t("table_header.member_account"),
-      field: "account",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "action_type",
-      label: t("table_header.quota_type"),
-      field: "action_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "currency_id",
-      label: t("table_header.currency"),
-      field: "currency_id",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "wallet_type",
-      label: t("table_header.wallet_type"),
-      field: "wallet_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "reason_id",
-      label: t("table_header.modify_reason"),
-      field: "reason_id",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "amount",
-      label: t("table_header.modify_amount"),
-      field: "amount",
-      sortable: false,
-      align: "right"
-    },
-    {
-      name: "audit_amount",
-      label: t("table_header.audit"),
-      field: "audit_amount",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "updated_by",
-      label: t("table_header.operator"),
-      field: "updated_by",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "remark",
-      label: t("table_header.remark"),
-      field: "remark",
-      sortable: false,
-      align: "center"
-    }
-  ])
+    return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
+  })
+
   const dialogAccountColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "member_level",

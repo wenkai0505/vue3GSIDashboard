@@ -141,23 +141,32 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { usePermission } from "@/hook/usePermission"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
 
   const { permission } = usePermission()
+  const { walletSwitch } = useWalletBouns()
   const { t } = useI18n()
   const $q = useQuasar()
   const store = usePromotionStore()
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useEventName: true,
-    useEventType: true,
-    useCurrency: true,
-    useWalletType: true,
-    useDistributionStatus: true,
-    useDatePicker: true,
-    customDateTimeLabelI18nKey: "query_params.query_scope"
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true,
+      useEventName: true,
+      useEventType: true,
+      useCurrency: true,
+      customDateTimeLabelI18nKey: "query_params.query_scope"
+    }
+
+    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+      baseConfig.useWalletType = true
+    }
+    baseConfig.useDistributionStatus = true
+    baseConfig.useDatePicker = true
+
+    return baseConfig
   })
 
   let { search, tableData, totalSize } = useSearch(getPromotionReviewList)
@@ -170,7 +179,7 @@
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
-    const columns: CustomQTableProps["columns"] = [
+    const baseColumns: CustomQTableProps["columns"] = [
       {
         name: "settle_cycle",
         label: t("table_header.settle_cycle"),
@@ -257,8 +266,7 @@
       }
     ]
 
-    // 如果無編輯權限 actions 移除
-    return permission.value.edit ? columns : columns.filter((column) => column.name !== "operate")
+    return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
   })
 
   const dialogConfigs = reactive<{

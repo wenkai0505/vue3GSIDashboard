@@ -83,22 +83,31 @@
   import tableTotalComp from "@/components/tableTotal/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
   import { useRoute, useRouter } from "vue-router"
 
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useCurrency: true,
-    useGameType: true,
-    useGameCode: true,
-    useDatePicker: true,
-    useTimePicker: true,
-    useMultiBetReportDateType: true,
-    useWalletType: true
+  const { walletSwitch } = useWalletBouns()
+
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true,
+      useCurrency: true,
+      useGameType: true,
+      useGameCode: true,
+      useDatePicker: true,
+      useTimePicker: true,
+      useMultiBetReportDateType: true
+    }
+
+    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+      baseConfig.useWalletType = true
+    }
+    return baseConfig
   })
 
   const { search, tableData, totalSize, tableSubTotal, tableTotal } = useSearch(getBetReportList)
@@ -111,7 +120,7 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const { currency } = route.query
-    return [
+    const baseColumns: CustomQTableProps["columns"] = [
       {
         name: "currency",
         label: t("table_header.currency"),
@@ -212,6 +221,8 @@
         totalColumn: currency ? "bonus" : ""
       }
     ]
+
+    return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
   })
 
   function onAction(row: GetBetReportList) {
