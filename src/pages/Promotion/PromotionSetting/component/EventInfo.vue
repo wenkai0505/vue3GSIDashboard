@@ -701,6 +701,23 @@
     },
     { deep: true }
   )*/
+  //註冊優惠
+  watch(
+    reward,
+    (newValue) => {
+      if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && form.value.mode !== "edit") {
+        const rewardItem: Request.PromotionRewardItem = {
+          currency: newValue.currency,
+          amount: parseFloat(newValue.amount),
+          type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
+          condition: 0,
+          limit: ""
+        }
+        form.value.reward[0] = rewardItem
+      }
+    },
+    { deep: true }
+  )
   watch(languageList, (newValue) => {
     language.current = newValue[0].label
     language.apply = newValue[0].value
