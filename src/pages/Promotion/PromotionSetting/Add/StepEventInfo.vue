@@ -67,6 +67,7 @@
       })
       return false
     }
+    console.log(form.value.reward)
     if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && form.value.reward.length <= 0) {
       $q.notify({
         type: "negative",
@@ -83,7 +84,6 @@
     if (!canSendApi()) {
       return
     }
-
     if (form.value.type === EVENT_TYPE.Enums.RegisterBonus || form.value.type === EVENT_TYPE.Enums.CustomizeBonus) {
       const { code, msg } = await AddPromotionItem(form.value)
       if (code !== 0) {
