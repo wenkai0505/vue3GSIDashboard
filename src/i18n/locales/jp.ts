@@ -1131,7 +1131,14 @@ export default {
     "privacy_policy": "プライバシーポリシー",
     "responsible_gaming": "責任あるゲーミング",
     "contact_information": "連絡先",
-    "member_language_department": "メンバー言語部門"
+    "member_language_department": "メンバー言語部門",
+    "batchCheck": "バッチチェックオプション",
+    "popContent": "ポップアップコンテンツ",
+    "playerAgreesButton": "プレーヤーはボタンの内容に同意します",
+    "playerRejectButton": "プレーヤー拒否ボタンの内容",
+    "popImgUpload": "ポップアップ画像のアップロード",
+    "popWindowTitle": "ポップアップウィンドウのタイトル",
+    "view_all": "すべて表示する"
   },
   "action_type": {
     "deposit": "入金",
@@ -1512,7 +1519,8 @@ export default {
     "crypto_wallet": "暗号通貨財布",
     "apple_pay": "Apple Pay",
     "paypal": "PayPal",
-    "third_party_payment": "第三者支払い"
+    "third_party_payment": "第三者支払い",
+    "external_channel_transfer": "追加チャンネル"
   },
   "service_type": {
     "deposit_flow": "入金",
@@ -1691,7 +1699,7 @@ export default {
     "driver_license": "運転免許証",
     "selfie": "自分撮り",
     "insurance": "保険",
-    "payslip": ""
+    "payslip": "給与明細"
   },
   "kyc_status": {
     "reviewing": "レビュー中",
@@ -1718,7 +1726,7 @@ export default {
     "nickname": "ニックネーム",
     "dob": "誕生日",
     "phone": "電話番号",
-    "email": "Email",
+    "email": "E-mail",
     "sns_account_1": "なまえ",
     "sns_account_2": "SNSアカウント",
     "nationality": "国籍",
@@ -1744,7 +1752,17 @@ export default {
     "gender": "性別",
     "country": "国コード",
     "bank_card_cannot_edited": "銀行カードは編集できません",
-    "sms_otp": "OTP"
+    "sms_otp": "OTP",
+    "middle_name": "ミドルネーム",
+    "last_name": "姓",
+    "city": "市",
+    "country_name": "国",
+    "region": "地域",
+    "province": "州／県",
+    "area": "エリア",
+    "postal_code": "郵便番号",
+    "job_type_details": "職種の詳細",
+    "income_source_details": "収入源の詳細"
   },
   "member_customize_column": {
     "male": "だんせい",
@@ -1753,6 +1771,18 @@ export default {
     "salary": "給料",
     "business": "ビジネス",
     "inheritance": "相続",
-    "investment": "とうし"
+    "investment": "とうし",
+    "pension": "年金",
+    "savings": "貯金",
+    "dividends": "配当金",
+    "others": "ほかの",
+    "venue_1": "会場 一",
+    "venue_2": "会場 二",
+    "venue_3": "会場 三",
+    "venue_4": "会場 四",
+    "venue_5": "会場 五",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
   }
 };

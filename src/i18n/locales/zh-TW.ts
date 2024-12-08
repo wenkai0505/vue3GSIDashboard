@@ -1131,7 +1131,14 @@ export default {
     "privacy_policy": "隱私權政策",
     "responsible_gaming": "負責任遊戲",
     "contact_information": "聯繫資訊",
-    "member_language_department": "會員端語系"
+    "member_language_department": "會員端語系",
+    "batchCheck": "批次勾選項",
+    "popContent": "彈窗內容",
+    "playerAgreesButton": "玩家同意按鈕內容",
+    "playerRejectButton": "玩家拒絕按鈕內容",
+    "popImgUpload": "彈窗圖片上傳",
+    "popWindowTitle": "彈窗標題",
+    "view_all": "顯示view all"
   },
   "action_type": {
     "deposit": "存款",
@@ -1512,7 +1519,8 @@ export default {
     "crypto_wallet": "虛擬貨幣錢包",
     "apple_pay": "蘋果支付",
     "paypal": "貝寶",
-    "third_party_payment": "第三方支付"
+    "third_party_payment": "第三方支付",
+    "external_channel_transfer": "額外通道"
   },
   "service_type": {
     "deposit_flow": "存款",
@@ -1717,8 +1725,8 @@ export default {
     "fullname": "真實姓名",
     "nickname": "暱稱",
     "dob": "生日",
-    "phone": "手機",
-    "email": "Email",
+    "phone": "電話",
+    "email": "電子郵箱",
     "sns_account_1": "通訊軟體1",
     "sns_account_2": "通訊軟體2",
     "nationality": "國籍",
@@ -1744,7 +1752,17 @@ export default {
     "gender": "性別",
     "country": "國碼",
     "bank_card_cannot_edited": "銀行卡不可編輯",
-    "sms_otp": "OTP"
+    "sms_otp": "OTP",
+    "middle_name": "中間名",
+    "last_name": "姓氏",
+    "city": "城市",
+    "country_name": "國家",
+    "region": "地區",
+    "province": "省",
+    "area": "區域",
+    "postal_code": "郵遞區號",
+    "job_type_details": "工作性質詳情",
+    "income_source_details": "收入來源詳情"
   },
   "member_customize_column": {
     "male": "男",
@@ -1753,6 +1771,18 @@ export default {
     "salary": "薪水",
     "business": "商業",
     "inheritance": "繼承",
-    "investment": "投資"
+    "investment": "投資",
+    "pension": "養老金",
+    "savings": "儲蓄",
+    "dividends": "股息",
+    "others": "其他",
+    "venue_1": "場地 一",
+    "venue_2": "場地 二",
+    "venue_3": "場地 三",
+    "venue_4": "場地 四",
+    "venue_5": "場地 五",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
   }
 };

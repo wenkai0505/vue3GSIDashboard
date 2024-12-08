@@ -1131,7 +1131,14 @@ export default {
     "privacy_policy": "นโยบายความเป็นส่วนตัว",
     "responsible_gaming": "การเล่นเกมอย่างมีความรับผิดชอบ",
     "contact_information": "ข้อมูลการติดต่อ",
-    "member_language_department": "แผนกภาษาสมาชิก"
+    "member_language_department": "แผนกภาษาสมาชิก",
+    "batchCheck": "ตัวเลือกการตรวจสอบแบทช์",
+    "popContent": "เนื้อหาป๊อปอัป",
+    "playerAgreesButton": "ผู้เล่นตกลงที่จะเนื้อหาปุ่ม",
+    "playerRejectButton": "เนื้อหาปุ่มปฏิเสธของผู้เล่น",
+    "popImgUpload": "การอัพโหลดภาพป๊อปอัป",
+    "popWindowTitle": "ชื่อหน้าต่างป๊อปอัป",
+    "view_all": "แสดง ดูทั้งหมด"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -1512,7 +1519,8 @@ export default {
     "crypto_wallet": "กระเป๋าเงินคริปโต",
     "apple_pay": "แอปเปิ้ลเพย์",
     "paypal": "เพย์พาว",
-    "third_party_payment": "การชำระเงินของบุคคลที่สาม"
+    "third_party_payment": "การชำระเงินของบุคคลที่สาม",
+    "external_channel_transfer": "ช่องพิเศษ"
   },
   "service_type": {
     "deposit_flow": "กระแสการฝากเงิน",
@@ -1744,7 +1752,17 @@ export default {
     "gender": "เพศ",
     "country": "รหัสประเทศ",
     "bank_card_cannot_edited": "บัตรเครดิตธนาคารไม่สามารถแก้ไขได้",
-    "sms_otp": "OTP"
+    "sms_otp": "OTP",
+    "middle_name": "ชื่อกลาง",
+    "last_name": "นามสกุล",
+    "city": "เมือง",
+    "country_name": "ประเทศ",
+    "region": "ภูมิภาค",
+    "province": "จังหวัด",
+    "area": "พื้นที่",
+    "postal_code": "รหัสไปรษณีย์",
+    "job_type_details": "รายละเอียดประเภทงาน",
+    "income_source_details": "รายละเอียดแหล่งรายได้"
   },
   "member_customize_column": {
     "male": "ชาย",
@@ -1753,6 +1771,18 @@ export default {
     "salary": "เงินเดือน",
     "business": "ธุรกิจ",
     "inheritance": "มรดก",
-    "investment": "การลงทุน"
+    "investment": "การลงทุน",
+    "pension": "บำนาญ",
+    "savings": "การออม",
+    "dividends": "เงินปันผล",
+    "others": "อื่น ๆ",
+    "venue_1": "สถานที่ หนึ่ง",
+    "venue_2": "สถานที่ สอง",
+    "venue_3": "สถานที่ สาม",
+    "venue_4": "สถานที่ สี่",
+    "venue_5": "สถานที่ ห้า",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
   }
 };

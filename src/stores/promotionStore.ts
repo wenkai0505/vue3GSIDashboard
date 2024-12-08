@@ -43,6 +43,7 @@ export const usePromotionStore = defineStore("promotionStore", {
         show_component: true,
         bankCardTags: [],
         electronicWallet: [],
+        ExternalChannelTags: [],
         thirdPayment: [],
         filteredGatewayList: [],
         payment_gateway: [],
