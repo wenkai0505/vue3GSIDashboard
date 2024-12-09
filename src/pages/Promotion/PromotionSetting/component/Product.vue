@@ -6,6 +6,7 @@
       :parent-value="form.game_type"
       :group-options="productType"
       :topStyle="false"
+      :select-type="'produtc'"
       @update:parentValue="handelproductType"
       class="q-mb-md"
     />
@@ -28,6 +29,7 @@
       :parent-value="form.product_code"
       :group-options="ProductCodeSearch"
       :topStyle="false"
+      :select-type="'produtc'"
       @update:parentValue="handelproductCode"
     />
   </q-card-section>
@@ -58,6 +60,7 @@
   const search = ref("")
   const productType = reactive<GameType[]>([])
   const productCode = reactive<GameType[]>([])
+
   const ProductCodeSearch = reactive<GameType[]>([])
   let fliterProduct = reactive<GameType[]>([])
 
