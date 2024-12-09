@@ -98,11 +98,10 @@
 
   // 初始化已選擇的標籤
   const initializeTags = () => {
-    if (
-      Array.isArray(form.value.payment_gateway) &&
-      form.value.payment_gateway.length &&
-      Array.isArray(form.value.filteredGatewayList)
-    ) {
+    if (Array.isArray(form.value.payment_gateway) && Array.isArray(form.value.filteredGatewayList)) {
+      form.value.bankCardTags = []
+      form.value.electronicWallet = []
+      form.value.ExternalChannelTags = []
       form.value.payment_gateway.forEach((id: number) => {
         if (Array.isArray(form.value.filteredGatewayList)) {
           const tag = form.value.filteredGatewayList.find((item: Request.promotionGatewayItem) => item.id === id)
@@ -129,11 +128,10 @@
   watch(
     () => form.value.filteredGatewayList,
     (newValue) => {
-      if (Array.isArray(newValue) && newValue.length) {
-        initializeTags()
-      }
-    },
-    { immediate: true }
+      // if (Array.isArray(newValue) && newValue.length) {
+      initializeTags()
+      // }
+    }
   )
 
   onMounted(() => {
