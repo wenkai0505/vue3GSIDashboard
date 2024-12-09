@@ -15,7 +15,16 @@ export enum Enums {
   API_TRANSFER = 5,
 
   /** 出款拒絕 */
-  WITHDRAWAL_REJECTED = 6
+  WITHDRAWAL_REJECTED = 6,
+
+  /** 優惠活動 */
+  PROMOTON_BONUS = 7,
+
+  /** 返水 */
+  REBATE = 8,
+
+  /** 代理 */
+  COMMISSION = 9
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -24,5 +33,8 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.ADJUSMENT_DEPOSIT]: "action_type.adjusment_deposit",
   [Enums.ADJUSMENT_WITHDRAWAL]: "action_type.adjusment_withdrawal",
   [Enums.API_TRANSFER]: "action_type.transfer",
-  [Enums.WITHDRAWAL_REJECTED]: "action_type.withdrawal_rejected"
+  [Enums.WITHDRAWAL_REJECTED]: "action_type.withdrawal_rejected",
+  [Enums.PROMOTON_BONUS]: "account_flow_type.promoton_bonus",
+  [Enums.REBATE]: "account_flow_type.rebate",
+  [Enums.COMMISSION]: "account_flow_type.commission"
 }
