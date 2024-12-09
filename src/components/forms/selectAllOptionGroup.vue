@@ -117,11 +117,6 @@
       type: Array<any>,
       required: false,
       default: () => []
-    },
-    selectType: {
-      type: String,
-      required: false,
-      default: ""
     }
   })
   const { parentValue, groupOptions, selectAllLabel, disableArray } = toRefs(props)
@@ -168,18 +163,7 @@
     })
   })
   function checkAll() {
-    //const hasAllOptions = groupOptions.value?.every((e) => groupValue.value.includes(e.value))
-    let hasAllOptions
-    if (props.selectType !== "") {
-      hasAllOptions =
-        groupOptions.value !== undefined &&
-        groupOptions.value.length > 0 &&
-        groupOptions.value.every((e) => groupValue.value.includes(e.value))
-    } else {
-      hasAllOptions = groupOptions.value?.every((e) => groupValue.value.includes(e.value))
-    }
-
-    console.log(groupOptions.value)
+    const hasAllOptions = groupOptions.value?.every((e) => groupValue.value.includes(e.value))
 
     if (hasAllOptions) {
       selectAll.value = true

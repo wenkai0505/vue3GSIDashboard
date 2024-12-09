@@ -1,12 +1,11 @@
 <template>
-  <q-card-section class="q-pb-xs">
+  <q-card-section class="q-pb-xs" v-if="isLoading">
     <q-radio v-model="form.choice_game_type" :val="1" :label="$t('common.product_type')" />
 
     <SelectAllOptionGroup
       :parent-value="form.game_type"
       :group-options="productType"
       :topStyle="false"
-      :select-type="'produtc'"
       @update:parentValue="handelproductType"
       class="q-mb-md"
     />
@@ -29,7 +28,6 @@
       :parent-value="form.product_code"
       :group-options="ProductCodeSearch"
       :topStyle="false"
-      :select-type="'produtc'"
       @update:parentValue="handelproductCode"
     />
   </q-card-section>
@@ -49,7 +47,7 @@
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
-
+  const isLoading = ref(false)
   const { nextPrevStep } = useStepper()
   interface GameType {
     label: string
@@ -98,6 +96,7 @@
         } else if (form.value && Array.isArray(form.value.product_code) && form.value.product_code.length > 0) {
           form.value.choice_game_type = 2
         }
+        isLoading.value = true
       })
       .catch((e: any) => {})
   })
