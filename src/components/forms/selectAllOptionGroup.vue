@@ -154,23 +154,28 @@
   })
 
   watch(groupValue, (newValue) => {
+    checkAll()
     emit("update:parentValue", newValue)
   })
   watchEffect(() => {
     setTimeout(() => {
-      const hasAllOptions = groupOptions.value?.every((e) => groupValue.value.includes(e.value))
-      if (hasAllOptions) {
-        selectAll.value = true
-        selectAllRadio.value = "true"
-      } else {
-        selectAll.value = false
-        selectAllRadio.value = ""
-      }
-      if (groupValue.value.length === 0) {
-        selectAllRadio.value = "false"
-      }
+      checkAll()
     })
   })
+  function checkAll() {
+    const hasAllOptions = groupOptions.value?.every((e) => groupValue.value.includes(e.value))
+    if (hasAllOptions) {
+      selectAll.value = true
+      selectAllRadio.value = "true"
+    } else {
+      selectAll.value = false
+      selectAllRadio.value = ""
+    }
+    if (groupValue.value.length === 0) {
+      selectAll.value = false
+      selectAllRadio.value = "false"
+    }
+  }
 </script>
 
 <style lang="scss" scoped>

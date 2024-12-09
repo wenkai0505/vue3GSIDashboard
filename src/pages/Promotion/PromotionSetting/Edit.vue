@@ -48,7 +48,8 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { getPromotionDetail, updatePromotionItem } from "@/api/promotion"
   import type * as Response from "@/api/response.type"
-  import { CURRENCY_TYPE, EVENT_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
+  import type * as Request from "@/api/request.type"
+  import { CURRENCY_TYPE, EVENT_TYPE, BONUS_WALLET_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
   import EventInfo from "./component/EventInfo.vue"
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
@@ -162,9 +163,42 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
+  function checkInfoValidity(info: Request.PromotionInfo[]): boolean {
+    for (let obj of info) {
+      if (obj.title === "") {
+        $q.notify({
+          type: "negative",
+          message: `${t("error_msg.please_enter_event_name")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      } else if (obj.content === "") {
+        $q.notify({
+          type: "negative",
+          message: `${t("error_msg.please_enter_content")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      } else if (obj.image === "") {
+        $q.notify({
+          type: "negative",
+          message: `${t("error_msg.pictures_not_uploaded")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+    }
+    return true
+  }
   async function onSubmit() {
+    if (!checkInfoValidity(form.value.info)) {
+      return false
+    }
+
     isLoading.value = true
-    console.log(form.value, "form.value")
     const { code, msg } = await updatePromotionItem(form.value)
     if (code !== 0) {
       $q.notify({
