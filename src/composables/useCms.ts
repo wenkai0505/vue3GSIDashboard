@@ -17,7 +17,8 @@ import {
   CMS_DISPLAY_LOGIN,
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
-  LANGUAGE_TYPE
+  LANGUAGE_TYPE,
+  GAME_TYPE
 } from "src/utils/constants"
 import {
   getCmsList,
@@ -114,6 +115,16 @@ export function useCms() {
       return {
         label: t(CMS_OPENING_METHOD.I18nKeys[value]),
         value
+      }
+    })
+  )
+
+  //遊戲類別
+  const gameTypeList = computed(() =>
+    queryStore.gameTypeList.map((item) => {
+      return {
+        ...item,
+        label: t(GAME_TYPE.I18nKeys[item.value as keyof typeof GAME_TYPE.I18nKeys] || "common.unknow")
       }
     })
   )
@@ -557,6 +568,9 @@ export function useCms() {
 
     /** 開啟連結方式 */
     openingMethodList,
+
+    /** 遊戲類別 */
+    gameTypeList,
 
     /** NavigationBar, Menu, H5置底選單共用表格欄位*/
     tableColumn,
