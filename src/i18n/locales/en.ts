@@ -1131,7 +1131,14 @@ export default {
     "privacy_policy": "Privacy Policy",
     "responsible_gaming": "Responsible Gaming",
     "contact_information": "Contact information",
-    "member_language_department": "Member language department"
+    "member_language_department": "Member language department",
+    "batchCheck": "Batch check options",
+    "popContent": "Pop-up content",
+    "playerAgreesButton": "Player agrees to button content",
+    "playerRejectButton": "Player reject button content",
+    "popImgUpload": "Pop-up image upload",
+    "popWindowTitle": "Pop-up window title",
+    "view_all": "Show View All"
   },
   "action_type": {
     "deposit": "deposit",
@@ -1289,7 +1296,7 @@ export default {
     "deposit_bonus": "Deposit Bonus",
     "register_bonus": "Register Bonus",
     "bet_bonus": "Betting Bonus",
-    "customize_bonus": "Customize Bonus",
+    "customize_bonus": "Others Bonus",
     "rescue_bonus": "Rescue Bonus"
   },
   "category_type": {
@@ -1512,7 +1519,8 @@ export default {
     "crypto_wallet": "Crypto Wallet",
     "apple_pay": "Apple Pay",
     "paypal": "Paypal",
-    "third_party_payment": "Third Party Payment"
+    "third_party_payment": "Third Party Payment",
+    "external_channel_transfer": "Extra channel"
   },
   "service_type": {
     "deposit_flow": "Deposit Flow",
@@ -1712,22 +1720,22 @@ export default {
   "website_settings_reg": {
     "account": "Account",
     "password": "Password",
-    "confirm_password": "Confirm password",
-    "ref_account": "Recommender",
-    "fullname": "Actual name",
+    "confirm_password": "Confirm Password",
+    "ref_account": "Affiliate",
+    "fullname": "Full Name",
     "nickname": "Nick name",
     "dob": "Birthday",
-    "phone": "Phone",
-    "email": "Email",
+    "phone": "Phone number",
+    "email": "E-mail",
     "sns_account_1": "SNS Account 1",
     "sns_account_2": "SNS Account 2",
-    "nationality": "Country",
+    "nationality": "Nationality",
     "place_of_birth": "Place of birth",
-    "present_address": "Current address",
-    "permanent_address": "Permanent Address",
+    "present_address": "Present address",
+    "permanent_address": "Permanent address",
     "nature_of_work": "Nature of work",
     "source_of_income": "Source of income",
-    "gaming_site": "Game ground",
+    "gaming_site": "Gaming Site",
     "field_name": "Field name (default)",
     "member_registration": "Register Page",
     "member_center": "Member Center",
@@ -1740,11 +1748,21 @@ export default {
     "editable": "Edit",
     "view": "View",
     "order": "Order",
-    "member_level": "Membership level",
+    "member_level": "Member level",
     "gender": "Gender",
-    "country": "Country Code",
+    "country": "Country code",
     "bank_card_cannot_edited": "Bank card cannot be edited",
-    "sms_otp": "OTP"
+    "sms_otp": "OTP",
+    "middle_name": "Middle Name",
+    "last_name": "Last Name",
+    "city": "City",
+    "country_name": "Country",
+    "region": "Region",
+    "province": "Province",
+    "area": "Area",
+    "postal_code": "Postal Code",
+    "job_type_details": "Job Type Details",
+    "income_source_details": "Income Source Details"
   },
   "member_customize_column": {
     "male": "Male",
@@ -1753,6 +1771,18 @@ export default {
     "salary": "Salary",
     "business": "Business",
     "inheritance": "Inheritance",
-    "investment": "Investment"
+    "investment": "Investment",
+    "pension": "Pension",
+    "savings": "Savings",
+    "dividends": "Dividends",
+    "others": "Others",
+    "venue_1": "VENUE 1",
+    "venue_2": "VENUE 2",
+    "venue_3": "VENUE 3",
+    "venue_4": "VENUE 4",
+    "venue_5": "VENUE 5",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
   }
 };

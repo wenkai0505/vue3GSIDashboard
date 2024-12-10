@@ -966,6 +966,7 @@ export type AddPromotionItem = {
   show_component: boolean
   bankCardTags?: number[]
   electronicWallet?: number[]
+  ExternalChannelTags?: number[]
   thirdPayment?: number[]
   filteredGatewayList?: promotionGatewayItem[]
   payment_gateway?: number[]
