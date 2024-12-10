@@ -344,9 +344,6 @@
     } else if (form.name.length < 4) {
       errorMsg("error_msg.enter_name_four_characters_error")
       return
-    } else if (forbiddenChars.test(form.name)) {
-      errorMsg("error_msg.enter_account_forbidden_error")
-      return
     } else if (permission.length <= 0) {
       errorMsg("error_msg.please_check_permissions")
       return

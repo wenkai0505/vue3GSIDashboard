@@ -1,5 +1,5 @@
 <template>
-  <div class="q-pa-md">
+  <div class="q-pa-md" v-if="isShow">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template #mainContent>
         <q-table
@@ -123,7 +123,7 @@
   const { t } = useI18n()
   const store = useQueryStore()
   const languageStore = useLanguageStore()
-
+  const isShow = ref(false)
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       submitOnLoaded: true,
@@ -337,9 +337,17 @@
   const promotionTitleFormat = (id: number) => {
     let promotionTitleFormat: Record<string, string> = {}
     if (promotionList.value) {
-      promotionTitleFormat = promotionList.value.find((promotion: Promotion) => promotion.id === id).title
+      const foundPromotion = promotionList.value.find((promotion: Promotion) => promotion.id === id)
+      if (foundPromotion) {
+        promotionTitleFormat = foundPromotion.title
+      }
     }
-    return promotionTitleFormat ? promotionTitleFormat[selectedLanguage.value] : ""
+    if (promotionTitleFormat) {
+      // 如果 selectedLanguage.value 對應語言不在，默認返回第一筆
+      return promotionTitleFormat[selectedLanguage.value] ?? Object.values(promotionTitleFormat)[0] ?? ""
+    }
+
+    return ""
   }
   const gameNameFormat = (productCode: number, gameCode: string) => {
     const gameNameFormat = store.gameDropdown.find(
@@ -354,6 +362,7 @@
     const day = format(row.updated_at, "dd")
     return `${year}${mounth}${day}${row.id}`
   }
+
   onMounted(async () => {
     await store.getProductDropdownList()
     await store.getGameDropdownList()
@@ -361,6 +370,7 @@
     if (code === 0) {
       promotionList.value = [...data.list]
     }
+    isShow.value = true
   })
 </script>
 

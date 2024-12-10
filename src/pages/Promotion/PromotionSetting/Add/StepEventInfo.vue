@@ -67,7 +67,7 @@
       })
       return false
     }
-    console.log(form.value.reward)
+
     if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && form.value.reward.length <= 0) {
       $q.notify({
         type: "negative",

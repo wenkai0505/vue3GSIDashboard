@@ -467,6 +467,9 @@
         form.value.product_code = JSON.parse(data.product_code_json)
         form.value.reward = data.reward
       }
+
+      formatReward(form.value)
+
       form.value.show_component = true
       $q.notify({
         type: "positive",
