@@ -337,9 +337,11 @@
   const promotionTitleFormat = (id: number) => {
     let promotionTitleFormat: Record<string, string> = {}
     if (promotionList.value) {
-      promotionTitleFormat = promotionList.value.find((promotion: Promotion) => promotion.id === id).title
+      const foundPromotion = promotionList.value.find((promotion: Promotion) => promotion.id === id)
+      if (foundPromotion) {
+        promotionTitleFormat = foundPromotion.title
+      }
     }
-
     if (promotionTitleFormat) {
       // 如果 selectedLanguage.value 對應語言不在，默認返回第一筆
       return promotionTitleFormat[selectedLanguage.value] ?? Object.values(promotionTitleFormat)[0] ?? ""
