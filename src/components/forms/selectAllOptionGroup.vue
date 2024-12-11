@@ -149,22 +149,34 @@
   }
 
   const emit = defineEmits(["update:parentValue"])
+
   watch(parentValue, (newValue) => {
     groupValue.value = newValue
+    checkAll()
   })
 
   watch(groupValue, (newValue) => {
     checkAll()
     emit("update:parentValue", newValue)
   })
+
+  //產品搜尋
+  watch(
+    groupOptions,
+    () => {
+      checkAll()
+    },
+    { deep: true }
+  )
+
   watchEffect(() => {
     setTimeout(() => {
       checkAll()
     })
   })
+
   function checkAll() {
     const hasAllOptions = groupOptions.value?.every((e) => groupValue.value.includes(e.value))
-
     if (hasAllOptions) {
       selectAll.value = true
       selectAllRadio.value = "true"

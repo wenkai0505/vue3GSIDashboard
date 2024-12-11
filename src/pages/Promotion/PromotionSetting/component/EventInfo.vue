@@ -414,7 +414,8 @@
       form.value.allow_same_ip = data.allow_same_ip
       form.value.auto_payout = data.auto_payout
       form.value.audit_rate = parseFloat(data.audit_rate)
-      form.value.wallet_type = data.wallet_type || BONUS_WALLET_TYPE.Enums.GENERALLY
+
+      form.value.wallet_type = walletSwitch.value ? data.wallet_type : BONUS_WALLET_TYPE.Enums.GENERALLY
       /*form.value.info.forEach(async (e) => {
           if (e.image.includes("uploads")) {
             await getInfoImage(e)
