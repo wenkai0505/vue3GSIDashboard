@@ -303,7 +303,7 @@
                 @update:imgFile="updateQrcodeImgFile"
               />
             </div>
-            <div class="row items-end" v-if="bankInfo.qrcodeImgUrl === ''">
+            <div class="row items-end">
               <q-btn outline color="red" icon-right="delete_outline" class="q-ml-md" @click="deleteQrcodeImage">{{
                 $t("common.delete")
               }}</q-btn>
