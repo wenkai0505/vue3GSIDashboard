@@ -50,7 +50,7 @@
           <q-card-section class="row q-gutter-xl q-pa-none" style="overflow-x: auto; width: 100%">
             <div class="col-12 row q-col-gutter-md">
               <div class="col-12 col-sm q-mt-md">
-                <q-card-section class="q-pt-xs" style="width: 101.625rem">
+                <q-card-section class="q-pt-xs" style="width: 120.625rem">
                   <div class="row q-col-gutter-md" style="flex-wrap: nowrap">
                     <div class="custom-box q-mr-md">
                       <div class="custom-top c-flex">
@@ -283,7 +283,7 @@
                             :false-value="false"
                             :true-value="true"
                             keep-color
-                            :disable="item.disable"
+                            :disable="item.disable && item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD"
                             v-if="
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
@@ -302,7 +302,7 @@
                             :false-value="false"
                             :true-value="true"
                             keep-color
-                            :disable="item.disable"
+                            :disable="item.disable && item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD"
                             v-if="
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
@@ -321,7 +321,7 @@
                             :false-value="false"
                             :true-value="true"
                             keep-color
-                            :disable="item.disable"
+                            :disable="item.disable && item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD"
                             v-if="
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
@@ -550,9 +550,17 @@
             field === "agent_edit_display" ||
             field === "agent_edit_edit"
 
+          const isAgentPasswordCenter =
+            field === "agent_edit_required" || field === "agent_edit_display" || field === "agent_edit_edit"
+
           if (register_method === 0) {
-            // 帳號註冊：會員中心相關欄位強制為 false
-            item[field] = isPlayerCenterField ? false : value
+            //後臺編輯-密碼不要強制
+            if (isAgentPasswordCenter && item["column_name"] === MEMBER_COLUMN_NAME.Enums.PASSWORD) {
+              //....預留
+            } else {
+              // 帳號註冊：會員中心相關欄位強制為 false
+              item[field] = isPlayerCenterField ? false : value
+            }
           } else {
             // 非帳號註冊：針對 SMS_OTP 欄位進行特殊處理
             const isSmsOtpField = item.column_name === MEMBER_COLUMN_NAME.Enums.SMS_OTP
@@ -568,7 +576,6 @@
     form.value.forEach((item) => {
       const { column_name } = item
       const { register_method } = settingForm.value
-
       // 預設 disable 狀態
       item["disable"] =
         column_name === MEMBER_COLUMN_NAME.Enums.ACCOUNT ||

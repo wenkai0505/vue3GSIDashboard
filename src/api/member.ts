@@ -70,7 +70,8 @@ export const getMemberListExport = async (params: Request.GetMemberList) => {
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     self_exclusion_status: params.selfExclusionStatus,
-    active_status: params.activeStatus
+    active_status: params.activeStatus,
+    gaming_site: params.gaming_site
   }
   return get<Response.exportItem>("/member/list/export", payload, {
     name: "getMemberListExport",
