@@ -500,7 +500,7 @@
   const resetFields = Object.keys(configToNameMap)
 
   function onReset() {
-    const nowDate = genTimeFormat(new Date(), "yyyy/MM/dd")
+    const nowDate = genTimeFormat(new Date(), "yyyy-MM-dd")
     const resetValues: Record<string, string | undefined> = {
       from: nowDate,
       fromHms: "00:00:00",
@@ -613,9 +613,10 @@
       sevenDaysAgo.setDate(now.getDate() - 7)
       if (route.query.start) {
         try {
-          dateTimeSelector.from = genTimeFormat(parseInt(route.query.start as string), "yyyy/MM/dd", false)
+          dateTimeSelector.from = genTimeFormat(parseInt(route.query.start as string), "yyyy-MM-dd", false)
+          console.log(dateTimeSelector.from)
         } catch (e: any) {
-          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy/MM/dd")
+          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy-MM-dd")
         }
 
         if (props.configs.useTimePicker) {
@@ -630,7 +631,7 @@
           // 若時間篩選條件非必填，則預設值為 undefined
           dateTimeSelector.from = undefined
         } else {
-          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy/MM/dd")
+          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy-MM-dd")
 
           if (props.configs.useTimePicker) {
             dateTimeSelector.fromHms = "00:00:00"
@@ -640,9 +641,9 @@
 
       if (route.query.end) {
         try {
-          dateTimeSelector.to = genTimeFormat(parseInt(route.query.end as string), "yyyy/MM/dd", false)
+          dateTimeSelector.to = genTimeFormat(parseInt(route.query.end as string), "yyyy-MM-dd", false)
         } catch (e: any) {
-          dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd")
+          dateTimeSelector.to = genTimeFormat(now, "yyyy-MM-dd")
         }
         if (props.configs.useTimePicker) {
           try {
@@ -656,7 +657,7 @@
           // 若時間篩選條件非必填，則預設值為 undefined
           dateTimeSelector.to = undefined
         } else {
-          dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd", false)
+          dateTimeSelector.to = genTimeFormat(now, "yyyy-MM-dd", false)
 
           if (props.configs.useTimePicker) {
             dateTimeSelector.toHms = "23:59:59"

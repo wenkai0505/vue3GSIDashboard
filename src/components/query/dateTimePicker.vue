@@ -19,7 +19,7 @@
           @show="isProxyShow = true"
           @hide="isProxyShow = false"
         >
-          <q-date v-model="bindDateRange" range mask="YYYY/MM/DD" minimal>
+          <q-date v-model="bindDateRange" range mask="YYYY-MM-DD" minimal>
             <template v-if="bindDateRange && useTimePicker" #default>
               <div class="q-gutter-md" style="max-width: 100%">
                 <q-card flat>

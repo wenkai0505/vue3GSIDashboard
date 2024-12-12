@@ -1157,7 +1157,7 @@
 
   // 自主停用狀態時間
   const formattedDate = computed<string>(() => {
-    return formData.self_exclusion_at ? date.formatDate(formData.self_exclusion_at * 1000, "YYYY/MM/DD") : ""
+    return formData.self_exclusion_at ? date.formatDate(formData.self_exclusion_at * 1000, "YYYY-MM-DD") : ""
   })
 
   const updateSelfExclusionAtToUnix = (newDate: string) => {
