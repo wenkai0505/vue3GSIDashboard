@@ -1259,6 +1259,7 @@ export default {
     "pictures_not_uploaded": "Có hình ảnh chưa được tải lên",
     "please_enter_date": "Vui lòng nhập ngày",
     "lower_than_the_previous_level": "Số ngưỡng không thể thấp hơn mức trước đó",
+    "bonus_cannot_be_0": "Tiền thưởng không thể bằng 0",
     "query_time_cannot_two_months": "Thời gian truy vấn không thể vượt quá hai tháng",
     "please_select_permission_level": "Vui lòng chọn cấp độ quyền",
     "Please_enter_the_quota_amount ": "Vui lòng nhập số tiền và số tiền phải lớn hơn 0",

@@ -1259,6 +1259,7 @@ export default {
     "pictures_not_uploaded": "There are pictures not uploaded",
     "please_enter_date": "Please enter date",
     "lower_than_the_previous_level": "The threshold amount cannot be lower than the previous level",
+    "bonus_cannot_be_0": "Bonus cannot be 0",
     "query_time_cannot_two_months": "The query time cannot exceed two months",
     "please_select_permission_level": "Please select permission level",
     "Please_enter_the_quota_amount ": "Please enter the amount and the amount must be greater than 0",

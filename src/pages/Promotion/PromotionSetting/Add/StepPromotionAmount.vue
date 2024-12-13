@@ -31,6 +31,28 @@
   const { nextPrevStep } = useStepper()
   const { promotionItem } = promotionStore
 
+  //投注優惠金額有設定門檻時獎金是否為０
+  function checkLevelDataValidity() {
+    for (const levelItem of form.value.levelData) {
+      const level = levelItem.level
+
+      for (const currencyItem of levelItem.currency) {
+        const { currency, condition, amount } = currencyItem
+
+        if (condition !== "" && (Math.round(amount) === 0 || amount === "")) {
+          $q.notify({
+            color: "green",
+            message: `LV${level} 的 ${currency} ${t("error_msg.bonus_cannot_be_0")}`,
+            position: "top",
+            timeout: 1000
+          })
+          return false
+        }
+      }
+    }
+
+    return true
+  }
   async function onSubmit() {
     if (promotionItem.type !== EVENT_TYPE.Enums.BetBonus) {
       const { code, msg } = await AddPromotionItem(form.value)
@@ -73,6 +95,10 @@
           )
         })
       })
+      //投注優惠
+      if (!checkLevelDataValidity() && form.value.type === EVENT_TYPE.Enums.BetBonus) {
+        return false
+      }
       //投注優惠後面還有產品設定
       nextPrevStep(true)
     }

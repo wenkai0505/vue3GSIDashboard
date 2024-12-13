@@ -17,7 +17,14 @@
       <tbody>
         <tr>
           <td v-for="item in form.reward" :key="item.currency">
-            <q-number v-model="item.amount" :options="generalOptions" dense borderless square />
+            <q-number
+              v-model="item.amount"
+              :options="optionsLimit"
+              dense
+              borderless
+              square
+              @focus="clearIfZero(item)"
+            />
           </td>
         </tr>
       </tbody>
@@ -39,7 +46,7 @@
         <tr>
           <td>{{ $t("edit_form.magnification") }}</td>
           <td v-for="item in form.reward" :key="item.currency">
-            <q-number v-model="item.amount" :options="optionsLimit" dense borderless square>
+            <q-number v-model="item.amount" :options="optionsLimit" dense borderless square @focus="clearIfZero(item)">
               <template v-slot:append> % </template>
             </q-number>
           </td>
@@ -85,6 +92,11 @@
     max: 100,
     minimumFractionDigits: "2",
     nullValue: 0
+  }
+  const clearIfZero = (item: { amount: any }) => {
+    if (item.amount <= 0) {
+      item.amount = ""
+    }
   }
 </script>
 

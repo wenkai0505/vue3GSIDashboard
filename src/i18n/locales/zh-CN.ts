@@ -1259,6 +1259,7 @@ export default {
     "pictures_not_uploaded": "有图片未上传",
     "please_enter_date": "请输入日期",
     "lower_than_the_previous_level": "门槛金额不可低于上一级",
+    "bonus_cannot_be_0": "奖金不可为0",
     "query_time_cannot_two_months": "查询时间不可超过两个月",
     "please_select_permission_level": "请选择权限等级",
     "Please_enter_the_quota_amount ": "请输入额度和额度需大于0",
