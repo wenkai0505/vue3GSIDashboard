@@ -3,6 +3,11 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start" v-if="permission.edit">
+          <q-btn outline color="main-color" class="q-mr-md" @click="onExport">
+            {{ $t("btn.export") }}
+            <q-icon class="q-ml-xs" size="xs" name="archive" />
+          </q-btn>
+
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onDistributeAll()">
             {{ $t("btn.distribute_all") }}
           </q-btn>
@@ -117,7 +122,7 @@
 <script lang="ts" setup>
   import { reactive, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
-  import { CustomQTableProps, useQuasar } from "quasar"
+  import { CustomQTableProps, useQuasar, Notify } from "quasar"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -411,6 +416,21 @@
 
   function onDistributeAll() {
     openDistributeAllDialog()
+  }
+
+  // 匯出
+  const onExport = async (params: GetPromotionList) => {
+    console.log("export")
+    // const response: any = await getQuotaExport(params)
+    // if (!response?.status) {
+    //   Notify.create({
+    //     type: "negative",
+    //     position: "top",
+    //     message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+    //     icon: "warning",
+    //     timeout: 1000
+    //   })
+    // }
   }
 
   async function handleDistributeAll() {
