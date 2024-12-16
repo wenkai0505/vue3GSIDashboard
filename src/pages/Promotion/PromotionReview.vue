@@ -147,6 +147,8 @@
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { usePermission } from "@/hook/usePermission"
   import { useWalletBouns } from "@/hook/useWalletBouns"
+  import { getPromotionExport } from "@/api/report"
+  import * as XLSX from "xlsx"
 
   const { permission } = usePermission()
   const { walletSwitch } = useWalletBouns()
@@ -420,17 +422,31 @@
 
   // 匯出
   const onExport = async (params: GetPromotionList) => {
-    console.log("export")
-    // const response: any = await getQuotaExport(params)
-    // if (!response?.status) {
-    //   Notify.create({
-    //     type: "negative",
-    //     position: "top",
-    //     message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
-    //     icon: "warning",
-    //     timeout: 1000
-    //   })
-    // }
+    const response: any = await getPromotionExport(params)
+    if (!response?.status) {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 1000
+      })
+    } else {
+      if (Array.isArray(response.data.list) && response.data.list.length > 0) {
+        const exportData = response.data.list
+        const worksheet = XLSX.utils.json_to_sheet(exportData)
+        const workbook = XLSX.utils.book_new()
+        XLSX.utils.book_append_sheet(workbook, worksheet, "Promotions")
+
+        const excelBuffer = XLSX.write(workbook, { bookType: "xlsx", type: "array" })
+        const blob = new Blob([excelBuffer], { type: "application/octet-stream" })
+
+        const link = document.createElement("a")
+        link.href = URL.createObjectURL(blob)
+        link.download = "promotion_export.xlsx"
+        link.click()
+      }
+    }
   }
 
   async function handleDistributeAll() {
