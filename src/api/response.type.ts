@@ -967,6 +967,45 @@ export type GetMemberBetReportList = {
   }
 }
 
+export type DailyOverviewtSetting = {
+  multiplier: number
+  fields: string[]
+}
+
+export type DailyOverviewtReportItem = {
+  date: string
+  new_users: number
+  first_depositors_count: number
+  first_deposit_amount: number
+  avg_first_deposit_amount: number
+  retained_deposit_users: number
+  depositors_count: number
+  deposit_count: number
+  deposit_amount: number
+  avg_deposit_amount: number
+  avg_deposit_count: number
+  withdrawers_count: number
+  withdrawal_count: number
+  withdrawal_amount: number
+  avg_withdrawal_amount: number
+  avg_withdrawal_count: number
+  turnover: number
+  bettors_amount: number
+  bet_count: number
+  bet_amount: number
+  avg_betting_amount: number
+  avg_betting_count: number
+  payout_amount: number
+  ggr: number
+  promo_spend: number
+  net_ggr: number
+  d_ggr: number
+  unique_logins: number
+  unique_bets: number
+}
+
+export type GetDailyOverviewtReportList = DailyOverviewtReportItem[]
+
 export type adminAccountItem = {
   id: number
   account: string
