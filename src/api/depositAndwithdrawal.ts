@@ -135,6 +135,7 @@ export const exportWithdrawalList = async (params: Request.GetDepositAndWithdraw
     currency_id: params.currency,
     is_first: params.firstDeposit,
     status: params.saveStatus,
+    failure_message: params.remark,
     operator: params.operator,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),

@@ -1031,7 +1031,8 @@ export default {
     "member_level_id": "メンバーレベルID",
     "hot": "人気",
     "new": "新しい",
-    "wallet_type": "財布の種類"
+    "wallet_type": "財布の種類",
+    "failure_message": "失敗メッセージ"
   },
   "message": {
     "success": "成功",
@@ -1259,6 +1260,7 @@ export default {
     "pictures_not_uploaded": "画像がアップロードされていない項目があります",
     "please_enter_date": "日付を入力してください",
     "lower_than_the_previous_level": "閾値金額は前のレベルより低くすることはできません",
+    "bonus_cannot_be_0": "ボーナスを0にすることはできません",
     "query_time_cannot_two_months": "クエリの期間は2か月を超えることはできません",
     "please_select_permission_level": "権限レベルを選択してください",
     "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません",
