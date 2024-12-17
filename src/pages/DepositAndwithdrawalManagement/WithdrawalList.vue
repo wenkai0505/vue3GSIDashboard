@@ -65,7 +65,7 @@
               </q-td>
               <!-- 失敗訊息 -->
               <q-td key="remark" :props="props">
-                {{ props.row.failure_message }}
+                {{ props.row.remark }}
               </q-td>
               <q-td key="label_count" :props="props">
                 {{ props.row.label_count }}
