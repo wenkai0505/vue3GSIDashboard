@@ -98,6 +98,7 @@
     updateDailyOverviewtSetting
   } from "@/api/report"
   import type * as Request from "@/api/request.type"
+  import type * as Response from "@/api/response.type"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useQueryStore } from "@/stores/queryStore"
   import { useCommon } from "@/hook/useCommon"
@@ -213,8 +214,12 @@
 
   const saveMenuValues = async () => {
     searchText.value = ""
+    const paylaod: Response.DailyOverviewtSetting = {
+      multiplier: multiplier.value,
+      fields: exportColumnGroup.value
+    }
     const { search, status } = useSearch(updateDailyOverviewtSetting)
-    await search()
+    await search(paylaod)
 
     if (status.value) {
       $q.notify({
