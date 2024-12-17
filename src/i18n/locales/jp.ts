@@ -1147,6 +1147,7 @@ export default {
     "adjusment_deposit": "手動入金",
     "adjusment_withdrawal": "手動引き落とし",
     "transfer": "ゲームトランザクション",
+    "betting_records": "BETTING_RECORDS",
     "withdrawal_rejected": "出金拒否"
   },
   "currency": {
@@ -1691,6 +1692,7 @@ export default {
     "adjusment_deposit": "人工入金",
     "adjusment_withdrawal": "人工出金",
     "api_transfer": "ベット/ペイアウト",
+    "betting_records": "ベット履歴",
     "withdrawal_rejected": "出金キャンセル",
     "promoton_bonus": "プロモーション",
     "rebate": "キャッシュバック",

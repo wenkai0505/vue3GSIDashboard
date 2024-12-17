@@ -24,7 +24,10 @@ export const enum Enums {
   REBATE = 8,
 
   /** 代理 */
-  COMMISSION = 9
+  COMMISSION = 9,
+
+  /** 投注紀錄 */
+  BETTING_RECORDS = 10
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -34,6 +37,7 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.ADJUSMENT_DEPOSIT]: "account_flow_type.adjusment_deposit",
   [Enums.ADJUSMENT_WITHDRAWAL]: "account_flow_type.adjusment_withdrawal",
   [Enums.API_TRANSFER]: "account_flow_type.api_transfer",
+  [Enums.BETTING_RECORDS]: "account_flow_type.betting_records",
   [Enums.WITHDRAWAL_REJECTED]: "account_flow_type.withdrawal_rejected",
   [Enums.PROMOTON_BONUS]: "account_flow_type.promoton_bonus",
   [Enums.REBATE]: "account_flow_type.rebate",

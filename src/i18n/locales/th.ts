@@ -1147,6 +1147,7 @@ export default {
     "adjusment_deposit": "การฝากเงินด้วยตนเอง",
     "adjusment_withdrawal": "การถอนด้วยตนเอง",
     "transfer": "การซื้อขายเกม",
+    "betting_records": "BETTING_RECORDS",
     "withdrawal_rejected": "การถอนเงินถูกปฏิเสธ"
   },
   "currency": {
@@ -1691,6 +1692,7 @@ export default {
     "adjusment_deposit": "ปรับเงินมัดจำ",
     "adjusment_withdrawal": "การปรับการถอนเงิน",
     "api_transfer": "การเดิมพัน/การจ่ายเงิน",
+    "betting_records": "ประวัติการเดิมพัน",
     "withdrawal_rejected": "ยกเลิกการถอนเงินแล้ว",
     "promoton_bonus": "โปรโมชั่น",
     "rebate": "ส่วนลด",

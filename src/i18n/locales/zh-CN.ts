@@ -1147,6 +1147,7 @@ export default {
     "adjusment_deposit": "人工存款",
     "adjusment_withdrawal": "人工扣款",
     "transfer": "游戏交易",
+    "betting_records": "投注纪录",
     "withdrawal_rejected": "出款拒绝"
   },
   "currency": {
@@ -1691,6 +1692,7 @@ export default {
     "adjusment_deposit": "人工入款",
     "adjusment_withdrawal": "人工出款",
     "api_transfer": "投注/派彩",
+    "betting_records": "投注纪录",
     "withdrawal_rejected": "出款取消",
     "promoton_bonus": "優惠活動",
     "rebate": "返水",
