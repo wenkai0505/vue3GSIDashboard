@@ -148,7 +148,8 @@
   import { usePermission } from "@/hook/usePermission"
   import { useWalletBouns } from "@/hook/useWalletBouns"
   import { getPromotionExport } from "@/api/report"
-  import * as XLSX from "xlsx"
+  import { useExport } from "@/hook/useExport"
+  import type * as Resquest from "@/api/request.type"
 
   const { permission } = usePermission()
   const { walletSwitch } = useWalletBouns()
@@ -421,9 +422,12 @@
   }
 
   // 匯出
-  const onExport = async (params: GetPromotionList) => {
+  const { getExportPath } = useExport()
+  const onExport = async (params: Resquest.GetPromotionList) => {
     const response: any = await getPromotionExport(params)
-    if (!response?.status) {
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
       Notify.create({
         type: "negative",
         position: "top",
@@ -431,21 +435,6 @@
         icon: "warning",
         timeout: 1000
       })
-    } else {
-      if (Array.isArray(response.data.list) && response.data.list.length > 0) {
-        const exportData = response.data.list
-        const worksheet = XLSX.utils.json_to_sheet(exportData)
-        const workbook = XLSX.utils.book_new()
-        XLSX.utils.book_append_sheet(workbook, worksheet, "Promotions")
-
-        const excelBuffer = XLSX.write(workbook, { bookType: "xlsx", type: "array" })
-        const blob = new Blob([excelBuffer], { type: "application/octet-stream" })
-
-        const link = document.createElement("a")
-        link.href = URL.createObjectURL(blob)
-        link.download = "promotion_export.xlsx"
-        link.click()
-      }
     }
   }
 

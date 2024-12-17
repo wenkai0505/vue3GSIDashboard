@@ -717,12 +717,12 @@ export const getPromotionExport = async (params: Request.GetPromotionList) => {
     enable: params.enable,
     currency: params.currency,
     wallet_type: params.wallet_type,
-    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     offset: params.offset,
     size: params.size
   }
-  const response = await get<any>("/promotions/review/list", payload, {
+  const response = await get<any>("/promotions/review/list/export", payload, {
     name: "getPromotionExport",
     responseType: "blob"
   })
