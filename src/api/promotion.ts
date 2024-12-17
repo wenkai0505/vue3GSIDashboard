@@ -171,7 +171,9 @@ export const getPromotionReviewList = async (params: Request.GetPromotionReviewL
     status: params.status,
     start_date: genTimeFormat(params.start as number, "yyyy-MM-dd"),
     end_date: genTimeFormat(params.end as number, "yyyy-MM-dd"),
-    wallet_type: params.wallet_type
+    wallet_type: params.wallet_type,
+    offset: params.offset,
+    size: params.size
   }
   return get<Response.BaseList<Response.GetPromotionReviewList>>("promotions/review/list", payload, {
     name: "getPromotionReviewList"

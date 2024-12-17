@@ -421,6 +421,10 @@
   const { getExportPath } = useExport()
   const onExport = async () => {
     const params: GetPromotionList = catchQueryForm
+
+    // 匯出所有搜尋結果
+    params.size = totalSize.value
+
     const response: any = await getPromotionExport(params)
     if (response?.code === 0) {
       getExportPath(response.data.export_uuid)
