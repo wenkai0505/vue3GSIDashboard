@@ -215,7 +215,8 @@
     searchText.value = ""
     const { search, status } = useSearch(updateDailyOverviewtSetting)
     await search()
-    if (status) {
+
+    if (status.value) {
       $q.notify({
         color: "green",
         message: t("message.edit_success"),
@@ -476,17 +477,18 @@
   const getExportColumns = async () => {
     const { search, tableData, status } = useSearch(getDailyOverviewtFieldsAvailable)
     await search()
-    if (status) {
-      exportColumns.value = tableData
+    if (status.value) {
+      exportColumns.value = tableData.value || []
     }
   }
 
   const getExportSetting = async () => {
     const { search, tableData, status } = useSearch(getDailyOverviewtSetting)
     await search()
-    if (status) {
-      multiplier.value = tableData.multiplier
-      exportColumnGroup.value = tableData.fields
+
+    if (status.value) {
+      multiplier.value = tableData.value.multiplier || 100
+      exportColumnGroup.value = tableData.value.fields || []
     }
   }
 
