@@ -4,6 +4,7 @@ import cloneDeep from "clone-deep"
 import { storeToRefs } from "pinia"
 import { useMemberStore } from "src/stores/memberStore"
 import { useSearch } from "src/hook/useSearch"
+import { useCommon } from "src/hook/useCommon"
 import { getMemberColumn, addMemberAccount } from "src/api/member"
 import type * as Request from "src/api/request.type"
 import type * as Response from "src/api/response.type"
@@ -11,6 +12,7 @@ import { MEMBER_COLUMN_NAME, MEMBER_COLUMN_TYPE, INPUT_TYPE } from "src/utils/co
 
 export function useMember() {
   const { t } = useI18n()
+  const { isValidDateFormat } = useCommon()
   const memberStore = useMemberStore()
   const { memberAddForm } = storeToRefs(memberStore)
   const { initMemberAddForm } = memberStore
@@ -74,6 +76,9 @@ export function useMember() {
   async function handleAddMemberAccount(): Promise<{
     status: boolean
   }> {
+    if (memberAddForm.value.dob && !isValidDateFormat(memberAddForm.value.dob)) {
+      memberAddForm.value.dob = ""
+    }
     const { search, status } = useSearch(addMemberAccount)
     isLoading.value = true
     await search(memberAddForm.value)

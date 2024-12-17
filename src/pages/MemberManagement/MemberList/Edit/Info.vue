@@ -434,7 +434,7 @@
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const { genTimeFormat, moneyFormat } = useCommon()
+  const { genTimeFormat, moneyFormat, isValidDateFormat } = useCommon()
   const labelLoaded = ref(false)
   const store = useQueryStore()
   const siteStore = useSiteStore()
@@ -780,6 +780,10 @@
     const base64Imgs = formData.img.filter((entry) => entry.img.startsWith("data:image")).map((entry) => entry.img)
     //只刪除或更新的id
     const filteredDelArr = delImgId.filter((num) => num !== 0 && num !== -1)
+
+    if (accountInfoForm.dob && !isValidDateFormat(accountInfoForm.dob)) {
+      accountInfoForm.dob = ""
+    }
 
     const sendData = {
       id: parseInt(id),
