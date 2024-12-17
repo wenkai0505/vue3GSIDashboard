@@ -708,3 +708,22 @@ export const getMemberBetReportExport = async (params: Request.GetMemberBetRepor
   })
   return response
 }
+
+export const getPromotionExport = async (params: Request.GetPromotionList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    title: params.title,
+    type: params.type,
+    currency_id: params.currency_id,
+    status: params.status,
+    offset: params.offset,
+    size: params.size,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false)
+  }
+  const response = await get<any>("/promotions/review/list/export", payload, {
+    name: "getPromotionExport",
+    responseType: "blob"
+  })
+  return response
+}

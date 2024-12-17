@@ -915,6 +915,7 @@ export type GetPromotionList = BaseRequest & {
   wallet_type?: BONUS_WALLET_TYPE.Enums
   start?: number
   end?: number
+  status?: string
 }
 
 export type PromotionInfo = {
