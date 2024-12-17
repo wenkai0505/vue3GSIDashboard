@@ -1031,7 +1031,8 @@ export default {
     "member_level_id": "รหัสระดับสมาชิก",
     "hot": "ร้อน",
     "new": "ใหม่",
-    "wallet_type": "ประเภทกระเป๋าสตางค์"
+    "wallet_type": "ประเภทกระเป๋าสตางค์",
+    "failure_message": "ข้อความล้มเหลว"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1259,6 +1260,7 @@ export default {
     "pictures_not_uploaded": "มีรูปภาพที่ไม่ได้อัพโหลด",
     "please_enter_date": "กรุณากรอกวันที่",
     "lower_than_the_previous_level": "จำนวนเงินเกณฑ์ต้องไม่ต่ำกว่าระดับก่อนหน้า",
+    "bonus_cannot_be_0": "Tiền thưởng không thể bằng 0",
     "query_time_cannot_two_months": "เวลาในการสืบค้นต้องไม่เกินสองเดือน",
     "please_select_permission_level": "โปรดเลือกระดับการอนุญาต",
     "Please_enter_the_quota_amount ": "กรุณากรอกจำนวนเงินและจำนวนเงินต้องมากกว่า 0",

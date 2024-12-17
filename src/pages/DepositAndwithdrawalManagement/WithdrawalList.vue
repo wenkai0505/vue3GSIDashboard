@@ -63,6 +63,10 @@
               <q-td key="status" :props="props">
                 {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums]) }}
               </q-td>
+              <!-- 失敗訊息 -->
+              <q-td key="remark" :props="props">
+                {{ props.row.remark }}
+              </q-td>
               <q-td key="label_count" :props="props">
                 {{ props.row.label_count }}
               </q-td>
@@ -520,6 +524,13 @@
         align: "center"
       },
       {
+        name: "remark",
+        label: t("table_header.failure_message"),
+        field: "remark",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "label_count",
         label: t("table_header.member_tag"),
         field: "label_count",
@@ -896,6 +907,9 @@
 
   const onExport = async () => {
     const params: GetDepositAndWithdrawalList = catchQueryForm
+
+    // 匯出所有搜尋結果
+    params.size = totalSize.value
 
     const response: any = await exportWithdrawalList(params)
     if (!response?.status) {
