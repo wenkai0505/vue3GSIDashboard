@@ -419,7 +419,8 @@
 
   // 匯出
   const { getExportPath } = useExport()
-  const onExport = async (params: Resquest.GetPromotionList) => {
+  const onExport = async () => {
+    const params: GetPromotionList = catchQueryForm
     const response: any = await getPromotionExport(params)
     if (response?.code === 0) {
       getExportPath(response.data.export_uuid)
