@@ -17,10 +17,10 @@
                 {{ props.row.code }}
               </q-td>
               <q-td key="created_at" :props="props">
-                {{ genTimeFormat(props.row.created_at) }}
+                {{ genTimeFormat(props.row.settled_at) }}
               </q-td>
               <q-td key="settled_at" :props="props">
-                {{ genTimeFormat(props.row.settled_at) }}
+                {{ genTimeFormat(props.row.created_at) }}
               </q-td>
               <q-td key="status" :props="props">
                 {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status as SETTLEMENT_TYPE.Enums] || "common.unknow") }}
