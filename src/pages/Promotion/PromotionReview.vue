@@ -1,8 +1,12 @@
 <template>
   <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start" v-if="permission.edit">
+          <q-btn outline color="main-color" class="q-mr-md" @click="onExport">
+            {{ $t("btn.export") }}
+            <q-icon class="q-ml-xs" size="xs" name="archive" />
+          </q-btn>
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onDistributeAll()">
             {{ $t("btn.distribute_all") }}
           </q-btn>
@@ -160,8 +164,7 @@
       useEventName: true,
       useEventType: true,
       useCurrency: true,
-      customDateTimeLabelI18nKey: "query_params.query_scope",
-      useExport: true
+      customDateTimeLabelI18nKey: "query_params.query_scope"
     }
 
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
