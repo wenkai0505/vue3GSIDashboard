@@ -993,6 +993,7 @@ export type GetPromotionReviewList = BaseRequest & {
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  memberAccount: string
   start?: number
   end?: number
 }
