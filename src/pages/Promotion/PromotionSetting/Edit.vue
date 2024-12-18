@@ -222,7 +222,7 @@
       const { currency, condition, amount } = currencyItem
 
       // 檢查 condition 為 0 或 amount 等於 0
-      if (condition === 0 || condition === "" || Number(amount) === 0 || amount === "") {
+      if (Number(condition) === 0 || condition === "" || Number(amount) === 0 || amount === "") {
         $q.notify({
           color: "green",
           message: `${currency} ${t("error_msg.amount_cannot_be_0")}`,

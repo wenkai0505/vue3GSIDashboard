@@ -53,8 +53,33 @@
 
     return true
   }
+  //存款優惠金額獎金是否為０
+  function checkCurrencyDataValidity() {
+    for (const currencyItem of form.value.reward) {
+      const { currency, condition, amount } = currencyItem
+
+      // 檢查 condition 為 0 或 amount 等於 0
+      if (Number(condition) === 0 || condition === "" || Number(amount) === 0 || amount === "") {
+        $q.notify({
+          color: "green",
+          message: `${currency} ${t("error_msg.amount_cannot_be_0")}`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+    }
+
+    return true
+  }
   async function onSubmit() {
     if (promotionItem.type !== EVENT_TYPE.Enums.BetBonus) {
+      //存款優惠
+      if (form.value.type === EVENT_TYPE.Enums.DepositBonus) {
+        if (!checkCurrencyDataValidity()) {
+          return false
+        }
+      }
       const { code, msg } = await AddPromotionItem(form.value)
       if (code !== 0) {
         $q.notify({
@@ -95,10 +120,14 @@
           )
         })
       })
+
       //投注優惠
-      if (!checkLevelDataValidity() && form.value.type === EVENT_TYPE.Enums.BetBonus) {
-        return false
+      if (form.value.type === EVENT_TYPE.Enums.BetBonus) {
+        if (!checkLevelDataValidity()) {
+          return false
+        }
       }
+
       //投注優惠後面還有產品設定
       nextPrevStep(true)
     }
