@@ -337,6 +337,40 @@
             </div>
           </div>
         </q-card-section>
+
+        <!--存款備註-->
+        <q-card-section v-if="isAdminMode || customizePayment || virtualCurrencyPayment">
+          <div class="q-pb-xs">{{ $t("edit_form.deposit_remarks") }}</div>
+
+          <div class="row q-col-gutter-md" v-for="(entrance, entranceIndex) in form.entrance">
+            <div class="col-1" v-for="lang in Object.keys(entrance)" :key="lang">
+              <span>{{ LANGUAGE_TYPE.Abbreviation[lang as LANGUAGE_TYPE.Enums] }}</span>
+              <q-input
+                v-model="entrance[lang as LANGUAGE_TYPE.Enums]"
+                square
+                borderless
+                dense
+                class="edit-input"
+                :placeholder="$t('common.please_enter_content')"
+              ></q-input>
+            </div>
+            <div class="col-1">
+              <q-btn
+                icon="delete"
+                round
+                flat
+                style="margin-top: 20px"
+                color="red"
+                @click="form.entrance?.splice(entranceIndex, 1)"
+              />
+            </div>
+          </div>
+          <div class="d-flex q-pt-md q-pb-lg">
+            <q-btn outline color="main-color" icon="add" align="center" style="width: 100%" @click="addEntrance">
+            </q-btn>
+          </div>
+        </q-card-section>
+
         <q-card-actions class="q-py-xl" align="center">
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="goBack">
             {{ $t("btn.cancel") }}
@@ -363,10 +397,12 @@
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
-  import { equals } from "ramda"
+  import { equals, clone } from "ramda"
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "@/hook/useEnv"
   import { useImage } from "@/hook/useImage"
+  import { storeToRefs } from "pinia"
+  import { useSiteStore } from "src/stores/siteStore"
   import CurrencySelect from "@/components/query/selects/currency.vue"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { genEnumToArray } from "@/stores/queryStore"
@@ -385,6 +421,7 @@
   } from "@/api/paymentGateway"
   import type * as Response from "@/api/response.type"
   import type * as Request from "@/api/request.type"
+  import { LANGUAGE_TYPE } from "src/utils/constants"
 
   const route = useRoute()
   const router = useRouter()
@@ -392,9 +429,22 @@
   const { t } = useI18n()
   const { isAdminMode, isGeneralAgentMode, isAgentMode } = useEnv()
 
+  const siteStore = useSiteStore()
+  const { langList } = storeToRefs(siteStore)
+
   const customizePayment = computed(() => form.type === 1)
+  const virtualCurrencyPayment = computed(() => form.type === 3) //虛擬幣
+
   const isLoading = ref(false)
   const gatewayId = ref(0)
+
+  const titleLangObj = computed(() => {
+    const langObj: Response.CmsLangTitle = {}
+    langList.value.forEach((e) => {
+      langObj[e.label] = ""
+    })
+    return langObj
+  })
 
   const generalOptions = {
     min: 0,
@@ -410,6 +460,7 @@
       enable_agent_ids: number[]
       logoImgUrl: string
       logoImgFile?: File
+      entrance?: Request.CmsLangTitle[]
     }
   >({
     id: 1,
@@ -432,7 +483,8 @@
     operational_status: false,
     logo_image_id: 0,
     logoImgUrl: "",
-    logoImgFile: undefined
+    logoImgFile: undefined,
+    entrance: []
   })
 
   type configKeys = keyof Request.GatewayConfig
@@ -462,6 +514,12 @@
     qrcodeImgUrl: "",
     qrcodeImgFile: undefined
   })
+
+  //新增欄位
+  const addEntrance = () => {
+    const deepCloneEntrance = clone(titleLangObj.value)
+    form.entrance?.push(deepCloneEntrance)
+  }
 
   const updateLogoImgFile = (value: File) => {
     form.logoImgFile = value
