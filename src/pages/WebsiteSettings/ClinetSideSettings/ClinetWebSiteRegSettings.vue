@@ -557,6 +557,9 @@
             //後臺編輯-密碼不要強制
             if (isAgentPasswordCenter && item["column_name"] === MEMBER_COLUMN_NAME.Enums.PASSWORD) {
               //....預留
+            } else if (isAgentCenterField && item["column_name"] === MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD) {
+              //確認密碼預設false
+              item[field] = isAgentCenterField ? false : value
             } else {
               // 帳號註冊：會員中心相關欄位強制為 false
               item[field] = isPlayerCenterField ? false : value
