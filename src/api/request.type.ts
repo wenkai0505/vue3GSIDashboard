@@ -840,6 +840,7 @@ export type SetAgentGatewayInfo = {
   display?: boolean
   remark?: string
   logo_image_id?: number
+  crypto?: string
 }
 
 export type SetGatewayMasterIds = {
@@ -860,6 +861,12 @@ export type GatewayBankInfo = {
   account: string
   image_id: number
 }
+export type GatewayCryptoInfo = {
+  id?: number
+  wallet_address: string
+  chain: string
+  image_id: number
+}
 export type GatewayConfig = {
   id?: number
   deposit_min: string
@@ -873,6 +880,15 @@ export type GatewayConfig = {
   usdt_rate: string
 }
 
+export type GatewayExtraContent = {
+  lang: string // 表示语言代码，如 "en", "cn"
+  title: string // 表示该语言下的标题内容
+}
+
+export type GatewayExtraItem = {
+  type: number
+  content: GatewayExtraContent[]
+}
 export type GatewayItemDetail = GatewayConfig & {
   name: string
   type: number
@@ -889,6 +905,11 @@ export type GatewayItemDetail = GatewayConfig & {
   logo_image_id?: number
   logoImgUrl?: string
   logoImgFile?: File
+  wallet_address: string
+  chain: string
+  image_id: number
+  crypto: string
+  extra_remark: GatewayExtraItem[]
 }
 
 export type cashFlowItem = {

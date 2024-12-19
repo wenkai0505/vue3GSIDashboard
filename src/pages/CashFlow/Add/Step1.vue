@@ -119,8 +119,7 @@
         ![
           FUND_METHOD_TYPE.Enums.ThirdPartyPayment,
           FUND_METHOD_TYPE.Enums.ApplePay,
-          FUND_METHOD_TYPE.Enums.Paypal,
-          FUND_METHOD_TYPE.Enums.CryptoWallet
+          FUND_METHOD_TYPE.Enums.Paypal
         ].includes(method as FUND_METHOD_TYPE.Enums)
     )
   })

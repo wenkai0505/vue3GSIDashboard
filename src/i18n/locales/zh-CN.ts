@@ -1441,7 +1441,8 @@ export default {
     "image_file_size": "文件大小在{limit}以内",
     "px": "像素",
     "gift_money": "礼金",
-    "deposit_remarks": "存款备注"
+    "deposit_remarks": "存款备注",
+    "protocol": "协议"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1551,11 +1552,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "银行转帐",
     "electronic_wallet": "电子钱包",
-    "crypto_wallet": "虚拟货币钱包",
+    "crypto_wallet_trans": "虚拟货币钱包(转帐)",
     "apple_pay": "苹果支付",
     "paypal": "贝宝",
     "third_party_payment": "第三方支付",
-    "external_channel_transfer": "额外通道"
+    "external_channel_transfer": "额外通道",
+    "crypto_wallet_third": "虚拟货币钱包(三方)"
   },
   "service_type": {
     "deposit_flow": "存款",

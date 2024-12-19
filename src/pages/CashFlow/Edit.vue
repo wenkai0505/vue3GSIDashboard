@@ -9,17 +9,24 @@
           <q-separator />
         </q-card-section>
         <q-card-section class="q-pt-xs q-mt-md">
-          <div v-if="customizePayment" class="text-subtitle2 text-bold q-pb-md">
+          <div v-if="customizePayment || virtualCurrencyPayment" class="text-subtitle2 text-bold q-pb-md">
             {{ $t("edit_form.front_end_information") }}
           </div>
           <div class="row q-col-gutter-md">
             <!-- 支付商名稱 -->
             <div class="col-6">
               <div class="q-pb-xs">{{ $t("table_header.payer_name") }}</div>
-              <q-input v-model="form.name" dense square borderless class="edit-input" :readonly="!customizePayment" />
+              <q-input
+                v-model="form.name"
+                dense
+                square
+                borderless
+                class="edit-input"
+                :readonly="!customizePayment && !virtualCurrencyPayment"
+              />
             </div>
             <!-- LOGO -->
-            <div v-if="isAgentMode && customizePayment" class="col-6">
+            <div v-if="(isAgentMode && customizePayment) || virtualCurrencyPayment" class="col-6">
               <div class="q-pb-xs">LOGO</div>
               <PreviewImage
                 :parentImage="form.logoImgUrl"
@@ -105,7 +112,7 @@
           </div>
         </q-card-section>
         <!-- 出款銀行 -->
-        <q-card-section v-if="!customizePayment">
+        <q-card-section v-if="!customizePayment && !virtualCurrencyPayment">
           <div class="text-subtitle2 text-bold q-pb-md">{{ $t("edit_form.drawing_bank") }}</div>
           <div class="row q-col-gutter-md text-weight-regular">
             <div v-for="bank in tableData.support_bank" class="col-3">{{ bank }}</div>
@@ -141,7 +148,7 @@
             <div class="col-3">
               <CurrencySelect
                 v-model="form.currency"
-                :readonly="!customizePayment"
+                :readonly="!customizePayment && !virtualCurrencyPayment"
                 label=""
                 name="currency"
                 class="edit-input no-label"
@@ -243,7 +250,7 @@
                   </div>
                 </div>
               </div>
-              <div v-if="customizePayment" class="col-6 row q-col-gutter-md items-center">
+              <div v-if="customizePayment || virtualCurrencyPayment" class="col-6 row q-col-gutter-md items-center">
                 <div class="q-mr-sm">{{ $t("edit_form.usdt_rate") }}</div>
                 <div>
                   <q-number
@@ -310,6 +317,58 @@
             </div>
           </div>
         </q-card-section>
+
+        <!--虛擬幣-->
+        <q-card-section v-if="isAgentMode && virtualCurrencyPayment" class="q-pt-md">
+          <div class="text-subtitle2 text-bold q-pb-xs">{{ $t("edit_form.deposit_information") }}</div>
+          <div class="row q-col-gutter-md q-pt-md q-mb-md items-center">
+            <div>
+              {{ $t("edit_form.protoco") }}
+            </div>
+            <div class="col-3">
+              <q-input
+                v-model="crypto_info.chain"
+                square
+                borderless
+                dense
+                class="edit-input q-ml-md"
+                :placeholder="$t('common.please_enter_content')"
+              />
+            </div>
+          </div>
+          <div class="row q-col-gutter-md q-pt-md q-mb-md items-center">
+            <div>
+              {{ $t("table_header.wallet_address") }}
+            </div>
+            <div class="col-3">
+              <q-input
+                v-model="crypto_info.wallet_address"
+                square
+                borderless
+                dense
+                class="edit-input q-ml-md"
+                :placeholder="$t('common.please_enter_content')"
+              />
+            </div>
+          </div>
+          <div class="row q-col-gutter-md q-pt-md q-mb-md">
+            <div>{{ $t("table_header.wallet_address") }}</div>
+            <div class="col-3">
+              <PreviewImage
+                :parentImage="crypto_info.qrcodeImgUrl"
+                :defaultImage="addQrcodeDefault()"
+                :aspectRatio="'100/100'"
+                @update:modelValue="updateQrcodeImgUrl"
+                @update:imgFile="updateQrcodeImgFile"
+              />
+            </div>
+            <div class="row items-end">
+              <q-btn outline color="red" icon-right="delete_outline" class="q-ml-md" @click="deleteQrcodeImage">{{
+                $t("common.delete")
+              }}</q-btn>
+            </div>
+          </div>
+        </q-card-section>
         <!-- 開放代理 -->
         <q-card-section v-if="isAdminMode || isGeneralAgentMode">
           <div class="text-subtitle2 text-boldq-pb-xs">{{ $t("table_header.activate_master_agent") }}</div>
@@ -329,7 +388,7 @@
           </div>
         </q-card-section>
         <!-- 備註 -->
-        <q-card-section v-if="isAdminMode || customizePayment">
+        <q-card-section v-if="isAdminMode || customizePayment || virtualCurrencyPayment">
           <div class="q-pb-xs">{{ $t("table_header.remark") }}</div>
           <div class="row q-col-gutter-md">
             <div class="col-12">
@@ -342,11 +401,15 @@
         <q-card-section v-if="isAdminMode || customizePayment || virtualCurrencyPayment">
           <div class="q-pb-xs">{{ $t("edit_form.deposit_remarks") }}</div>
 
-          <div class="row q-col-gutter-md" v-for="(entrance, entranceIndex) in form.entrance">
-            <div class="col-1" v-for="lang in Object.keys(entrance)" :key="lang">
-              <span>{{ LANGUAGE_TYPE.Abbreviation[lang as LANGUAGE_TYPE.Enums] }}</span>
+          <div
+            class="row q-col-gutter-md"
+            v-for="(extra_remark, extra_remarkIndex) in form.extra_remark"
+            :key="extra_remarkIndex"
+          >
+            <div class="col-1" v-for="(langItem, langIndex) in extra_remark.content" :key="langIndex">
+              <span>{{ LANGUAGE_TYPE.Abbreviation[langItem.lang] }}</span>
               <q-input
-                v-model="entrance[lang as LANGUAGE_TYPE.Enums]"
+                v-model="langItem.title"
                 square
                 borderless
                 dense
@@ -361,7 +424,7 @@
                 flat
                 style="margin-top: 20px"
                 color="red"
-                @click="form.entrance?.splice(entranceIndex, 1)"
+                @click="form.extra_remark?.splice(extra_remarkIndex, 1)"
               />
             </div>
           </div>
@@ -416,6 +479,7 @@
     setAgentGatewayInfo,
     setGatewayConfig,
     setGatewayBank,
+    setGatewayCrypto,
     uploadPaymentImage,
     getPaymentImage
   } from "@/api/paymentGateway"
@@ -433,7 +497,7 @@
   const { langList } = storeToRefs(siteStore)
 
   const customizePayment = computed(() => form.type === 1)
-  const virtualCurrencyPayment = computed(() => form.type === 3) //虛擬幣
+  const virtualCurrencyPayment = computed(() => form.type === 3 || form.type === 7) //虛擬幣
 
   const isLoading = ref(false)
   const gatewayId = ref(0)
@@ -460,7 +524,11 @@
       enable_agent_ids: number[]
       logoImgUrl: string
       logoImgFile?: File
-      entrance?: Request.CmsLangTitle[]
+      wallet_address: string
+      chain: string
+      image_id: number
+      crypto: string
+      extra_remark: Request.GatewayExtraItem[]
     }
   >({
     id: 1,
@@ -484,7 +552,11 @@
     logo_image_id: 0,
     logoImgUrl: "",
     logoImgFile: undefined,
-    entrance: []
+    wallet_address: "",
+    chain: "",
+    image_id: 0,
+    crypto: "USDT",
+    extra_remark: []
   })
 
   type configKeys = keyof Request.GatewayConfig
@@ -515,10 +587,32 @@
     qrcodeImgFile: undefined
   })
 
-  //新增欄位
+  type cryInfoKeys = keyof Request.GatewayCryptoInfo
+  const crypto_info = reactive<
+    Request.GatewayCryptoInfo & {
+      qrcodeImgUrl: string
+      qrcodeImgFile?: File
+    }
+  >({
+    wallet_address: "",
+    chain: "",
+    image_id: 0,
+    qrcodeImgUrl: "",
+    qrcodeImgFile: undefined
+  })
+
+  //新增備註欄位
   const addEntrance = () => {
-    const deepCloneEntrance = clone(titleLangObj.value)
-    form.entrance?.push(deepCloneEntrance)
+    const content = Object.keys(titleLangObj.value).map((lang) => ({
+      lang,
+      title: ""
+    }))
+    let dtype = form.deposit ? 1 : 2
+    const newRemark = {
+      type: dtype,
+      content
+    }
+    form.extra_remark.push(newRemark)
   }
 
   const updateLogoImgFile = (value: File) => {
@@ -533,15 +627,29 @@
     form.logo_image_id = 0
   }
   const updateQrcodeImgFile = (value: File) => {
-    bankInfo.qrcodeImgFile = value
+    if (customizePayment) {
+      bankInfo.qrcodeImgFile = value
+    } else {
+      crypto_info.qrcodeImgFile = value
+    }
   }
   const updateQrcodeImgUrl = (value: string) => {
-    bankInfo.qrcodeImgUrl = value
+    if (customizePayment) {
+      bankInfo.qrcodeImgUrl = value
+    } else {
+      crypto_info.qrcodeImgUrl = value
+    }
   }
   const deleteQrcodeImage = () => {
-    bankInfo.qrcodeImgUrl = ""
-    bankInfo.qrcodeImgFile = undefined
-    bankInfo.image_id = 0
+    if (customizePayment) {
+      bankInfo.qrcodeImgUrl = ""
+      bankInfo.qrcodeImgFile = undefined
+      bankInfo.image_id = 0
+    } else {
+      crypto_info.qrcodeImgUrl = ""
+      crypto_info.qrcodeImgFile = undefined
+      crypto_info.image_id = 0
+    }
   }
 
   const fundMethods = computed(() => {
@@ -584,7 +692,7 @@
       })
       return false
     }
-    if (customizePayment.value) {
+    if (customizePayment.value || virtualCurrencyPayment.value) {
       if (!form.logo_image_id && !form.logoImgFile) {
         $q.notify({
           type: "negative",
@@ -629,6 +737,24 @@
       }
       bankInfo.image_id = data.image_id
     }
+    //虛擬幣
+    if (crypto_info.qrcodeImgFile) {
+      const payload: Request.UploadPaymentImage = {
+        image: crypto_info.qrcodeImgFile
+      }
+      const { code, data, msg } = await uploadPaymentImage(payload)
+      if (code !== 0) {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        return
+      }
+      crypto_info.image_id = data.image_id
+    }
+
     if (form.logoImgFile) {
       const payload: Request.UploadPaymentImage = {
         image: form.logoImgFile
@@ -654,7 +780,8 @@
       "currency",
       "display",
       "remark",
-      "logo_image_id"
+      "logo_image_id",
+      "crypto"
     ]
     const checkFormEdit = agentGatewayInfoColumn.map((e) => form[e] !== tableData.value[e]).includes(true)
 
@@ -663,13 +790,14 @@
         id: gatewayId.value,
         display: form.display
       }
-      if (customizePayment.value) {
+      if (customizePayment.value || virtualCurrencyPayment.value) {
         payload.name = form.name
         payload.deposit = form.deposit
         payload.withdraw = form.withdraw
         payload.currency = form.currency
         payload.remark = form.remark
         payload.logo_image_id = form.logo_image_id
+        payload.crypto = form.crypto
       }
       tasks.push(setAgentGatewayInfo(payload))
     }
@@ -712,6 +840,21 @@
         image_id: bankInfo.image_id
       }
       tasks.push(setGatewayBank(payload))
+    }
+
+    //虛擬幣
+    const CryptoColumn: cryInfoKeys[] = ["wallet_address", "chain", "image_id"]
+    const checkCryptoInfoEdit = CryptoColumn.map((e) => crypto_info[e] !== tableData.value.crypto_info[e]).includes(
+      true
+    )
+    if (checkCryptoInfoEdit) {
+      const payload: Request.GatewayCryptoInfo = {
+        id: form.id,
+        wallet_address: crypto_info.wallet_address,
+        chain: crypto_info.chain,
+        image_id: crypto_info.image_id
+      }
+      tasks.push(setGatewayCrypto(payload))
     }
 
     onSubmit(tasks)
@@ -831,6 +974,12 @@
           bankInfo.account = tableData.value.bank_info.account
           bankInfo.image_id = tableData.value.bank_info.image_id
 
+          form.crypto = tableData.value.crypto
+          crypto_info.wallet_address = tableData.value.crypto_info.wallet_address
+          crypto_info.chain = tableData.value.crypto_info.chain
+          crypto_info.image_id = tableData.value.crypto_info.image_id
+          form.extra_remark = tableData.value.extra_remark
+
           if (tableData.value.logo_image_id) {
             const { code, data } = await getPaymentImage(tableData.value.logo_image_id)
             if (code === 0) {
@@ -842,6 +991,12 @@
             const { code, data } = await getPaymentImage(tableData.value.bank_info.image_id)
             if (code === 0) {
               bankInfo.qrcodeImgUrl = data
+            }
+          }
+          if (tableData.value.crypto_info.image_id) {
+            const { code, data } = await getPaymentImage(tableData.value.crypto_info.image_id)
+            if (code === 0) {
+              crypto_info.qrcodeImgUrl = data
             }
           }
         }
@@ -862,7 +1017,7 @@
       .catch((e: any) => {
         // 取得資料失敗則踢回上一頁
         console.log("err", e)
-        goBack()
+        // goBack()
       })
   })
 </script>

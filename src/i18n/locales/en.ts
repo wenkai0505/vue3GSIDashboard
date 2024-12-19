@@ -1441,7 +1441,8 @@ export default {
     "image_file_size": "File size under {limit}",
     "px": "px",
     "gift_money": "gift money",
-    "deposit_remarks": "Deposit remarks"
+    "deposit_remarks": "Deposit remarks",
+    "protocol": "Protocol"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -1551,11 +1552,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "Bank Transfer",
     "electronic_wallet": "Electronic Wallet",
-    "crypto_wallet": "Crypto Wallet",
+    "crypto_wallet_trans": "Crypto Wallet (Transfer)",
     "apple_pay": "Apple Pay",
     "paypal": "Paypal",
     "third_party_payment": "Third Party Payment",
-    "external_channel_transfer": "Extra channel"
+    "external_channel_transfer": "Extra channel",
+    "crypto_wallet_third": "Crypto Wallet (Third-Party)"
   },
   "service_type": {
     "deposit_flow": "Deposit Flow",

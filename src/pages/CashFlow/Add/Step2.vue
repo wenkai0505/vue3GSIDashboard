@@ -11,6 +11,22 @@
             <CurrencySelect v-model="form.currency" label="" name="currency" class="edit-input no-label q-ml-md" />
           </div>
         </div>
+        <div class="row items-center col-6 p_select" v-if="form.type === 3 || form.type === 7">
+          <span>{{ $t("table_header.virtual_currency") }}</span>
+          <div class="col-6" v-if="loadings">
+            <q-select
+              v-model="form.crypto"
+              borderless
+              dense
+              standout="bg-white text-black"
+              rounded
+              emit-value
+              :options="cryptoDropdownList"
+              map-options
+              class="edit-input no-label q-ml-md"
+            />
+          </div>
+        </div>
       </div>
     </q-card-section>
     <q-card-section>
@@ -112,55 +128,109 @@
     <q-card-section>
       <div class="text-h6 text-bold">{{ $t("edit_form.deposit_information") }}</div>
     </q-card-section>
-    <q-card-section>
-      <div class="row">
-        <div class="row items-center col-6 p_select">
-          <span>{{ $t("edit_form.branch_name") }}</span>
-          <q-input
-            v-model="form.bank_name"
-            square
-            borderless
-            dense
-            class="edit-input q-ml-md"
-            :placeholder="$t('common.please_enter_content')"
-          />
+    <div v-if="form.type !== 3 && form.type !== 7">
+      <q-card-section>
+        <div class="row">
+          <div class="row items-center col-6 p_select">
+            <span>{{ $t("edit_form.branch_name") }}</span>
+            <q-input
+              v-model="form.bank_name"
+              square
+              borderless
+              dense
+              class="edit-input q-ml-md"
+              :placeholder="$t('common.please_enter_content')"
+            />
+          </div>
         </div>
-      </div>
-    </q-card-section>
-    <q-card-section>
-      <div class="row">
-        <div class="row items-center col-6 p_select">
-          <span>{{ $t("edit_form.bank_account") }}</span>
-          <q-input
-            v-model="form.bank_account"
-            square
-            borderless
-            dense
-            class="edit-input q-ml-md"
-            :placeholder="$t('common.please_enter_content')"
-          />
+      </q-card-section>
+      <q-card-section>
+        <div class="row">
+          <div class="row items-center col-6 p_select">
+            <span>{{ $t("edit_form.bank_account") }}</span>
+            <q-input
+              v-model="form.bank_account"
+              square
+              borderless
+              dense
+              class="edit-input q-ml-md"
+              :placeholder="$t('common.please_enter_content')"
+            />
+          </div>
         </div>
-      </div>
-    </q-card-section>
-    <q-card-section>
-      <div>QR Code</div>
-      <div class="row">
-        <div class="col-2">
-          <PreviewImage
-            :parentImage="form.qrcodeImgUrl"
-            :defaultImage="addQrcodeDefault()"
-            :aspectRatio="'100/100'"
-            @update:modelValue="updateImgUrl"
-            @update:imgFile="updateImgFile"
-          />
+      </q-card-section>
+      <q-card-section>
+        <div>QR Code</div>
+        <div class="row">
+          <div class="col-2">
+            <PreviewImage
+              :parentImage="form.qrcodeImgUrl"
+              :defaultImage="addQrcodeDefault()"
+              :aspectRatio="'100/100'"
+              @update:modelValue="updateImgUrl"
+              @update:imgFile="updateImgFile"
+            />
+          </div>
+          <div class="row items-end">
+            <q-btn outline color="red" icon-right="delete_outline" class="q-ml-md" @click="deleteImage">{{
+              $t("common.delete")
+            }}</q-btn>
+          </div>
         </div>
-        <div class="row items-end">
-          <q-btn outline color="red" icon-right="delete_outline" class="q-ml-md" @click="deleteImage">{{
-            $t("common.delete")
-          }}</q-btn>
+      </q-card-section>
+    </div>
+    <!--虛擬幣-->
+    <div v-else>
+      <q-card-section>
+        <div class="row">
+          <div class="row items-center col-6 p_select">
+            <span>{{ $t("edit_form.protocol") }}</span>
+            <q-input
+              v-model="form.chain"
+              square
+              borderless
+              dense
+              class="edit-input q-ml-md"
+              :placeholder="$t('common.please_enter_content')"
+            />
+          </div>
         </div>
-      </div>
-    </q-card-section>
+      </q-card-section>
+      <q-card-section>
+        <div class="row">
+          <div class="row items-center col-6 p_select">
+            <span>{{ $t("table_header.wallet_address") }}</span>
+            <q-input
+              v-model="form.wallet_address"
+              square
+              borderless
+              dense
+              class="edit-input q-ml-md"
+              :placeholder="$t('common.please_enter_content')"
+            />
+          </div>
+        </div>
+      </q-card-section>
+      <q-card-section>
+        <div>{{ $t("table_header.wallet_address") }}</div>
+        <div class="row">
+          <div class="col-2">
+            <PreviewImage
+              :parentImage="form.qrcodeImgUrl"
+              :defaultImage="addQrcodeDefault()"
+              :aspectRatio="'100/100'"
+              @update:modelValue="updateImgUrl"
+              @update:imgFile="updateImgFile"
+            />
+          </div>
+          <div class="row items-end">
+            <q-btn outline color="red" icon-right="delete_outline" class="q-ml-md" @click="deleteImage">{{
+              $t("common.delete")
+            }}</q-btn>
+          </div>
+        </div>
+      </q-card-section>
+    </div>
     <q-card-section>
       <span>{{ $t("edit_form.remark") }}</span>
       <q-input
@@ -173,6 +243,41 @@
         :placeholder="t('common.please_enter_content')"
       />
     </q-card-section>
+    <!--存款備註-->
+    <q-card-section>
+      <div class="q-pb-xs">{{ $t("edit_form.deposit_remarks") }}</div>
+      <div
+        class="row q-col-gutter-md"
+        v-for="(extra_remark, extra_remarkIndex) in form.extra_remark"
+        :key="extra_remarkIndex"
+      >
+        <div class="col-1" v-for="(langItem, langIndex) in extra_remark.content" :key="langIndex">
+          <span>{{ LANGUAGE_TYPE.Abbreviation[langItem.lang] }}</span>
+          <q-input
+            v-model="langItem.title"
+            square
+            borderless
+            dense
+            class="edit-input"
+            :placeholder="$t('common.please_enter_content')"
+          ></q-input>
+        </div>
+        <div class="col-1">
+          <q-btn
+            icon="delete"
+            round
+            flat
+            style="margin-top: 20px"
+            color="red"
+            @click="form.extra_remark.splice(extra_remarkIndex, 1)"
+          />
+        </div>
+      </div>
+      <div class="d-flex q-pt-md q-pb-lg">
+        <q-btn outline color="main-color" icon="add" align="center" style="width: 100%" @click="addEntrance"> </q-btn>
+      </div>
+    </q-card-section>
+
     <q-card-section align="center" class="q-mt-xl">
       <q-btn color="main-color" class="q-px-xl" outline @click="nextPrevStep(false)">{{ $t("btn.prev_step") }}</q-btn>
       <q-btn class="q-ml-md q-px-xl" color="main-color" @click="onSubmit">{{ $t("btn.next_step") }}</q-btn>
@@ -181,6 +286,7 @@
 </template>
 
 <script lang="ts" setup>
+  import { computed, ref, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
   import { storeToRefs } from "pinia"
@@ -191,13 +297,60 @@
   import type * as Request from "@/api/request.type"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import CurrencySelect from "@/components/query/selects/currency.vue"
-  import { FUND_METHOD_TYPE } from "@/utils/constants"
+  import { FUND_METHOD_TYPE, CRYPTO_WALLET } from "@/utils/constants"
+  import { LANGUAGE_TYPE } from "src/utils/constants"
+  import { useSiteStore } from "src/stores/siteStore"
+  import type * as Response from "@/api/response.type"
+  import { clone } from "ramda"
+  import { getCryptoList } from "@/api/paymentGateway"
 
   const { nextPrevStep } = useStepper()
   const { t } = useI18n()
   const $q = useQuasar()
   const cashFlowStore = useCashFlowStore()
 
+  const siteStore = useSiteStore()
+  const { langList } = storeToRefs(siteStore)
+
+  const titleLangObj = computed(() => {
+    const langObj: Response.CmsLangTitle = {}
+    langList.value.forEach((e) => {
+      langObj[e.label] = ""
+    })
+    return langObj
+  })
+  /*
+    const bounsDropdownList = computed(() => {
+      return numberEnumToArray(BONUS_WALLET_TYPE.Enums).map((item) => {
+        const label = t(BONUS_WALLET_TYPE.I18nKeys[item as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) || "common.unknow"
+        return {
+          label,
+          value: item as number
+        }
+      })
+    })*/
+
+  type DropdownType = {
+    label: string
+    value: string | number
+  }
+  let cryptoDropdownList = ref<DropdownType[]>([])
+  const loadings = ref(false)
+  const getCrypto = async () => {
+    const { data } = await getCryptoList()
+    cryptoDropdownList.value = data.map((e: { id: number; code: string | number }) => {
+      const label = e.code
+      const value = e.code
+      return {
+        label,
+        value
+      }
+    })
+  }
+  onMounted(async () => {
+    await getCrypto()
+    loadings.value = true
+  })
   const { gatewayItem: form } = storeToRefs(cashFlowStore)
   const generalOptions = {
     min: 0,
@@ -223,6 +376,23 @@
       position: "top",
       timeout: 1000
     })
+  }
+  //新增備註欄位
+  const addEntrance = () => {
+    /*const deepCloneEntrance = clone(titleLangObj.value)
+      console.log(titleLangObj.value)
+      form.value.entrance?.push(deepCloneEntrance)*/
+
+    const content = Object.keys(titleLangObj.value).map((lang) => ({
+      lang,
+      title: ""
+    }))
+    let dtype = form.value.deposit ? 1 : 2
+    const newRemark = {
+      type: dtype,
+      content
+    }
+    form.value.extra_remark.push(newRemark)
   }
 
   const canSendApi = (): boolean => {
@@ -261,21 +431,35 @@
       showErrorMsg(msg)
       return false
     }
-    if (!form.value.bank_name) {
+    if (!form.value.bank_name && form.value.type !== 3 && form.value.type !== 7) {
       const msg = `${t("table_header.please_enter")}${t("edit_form.branch_name")}`
       showErrorMsg(msg)
       return false
     }
-    if (!form.value.bank_account) {
+    if (!form.value.bank_account && form.value.type !== 3 && form.value.type !== 7) {
       const msg = `${t("table_header.please_enter")}${t("edit_form.bank_account")}`
       showErrorMsg(msg)
       return false
     }
+
+    if (form.value.type === 3 || form.value.type === 7) {
+      if (!form.value.chain) {
+        const msg = `${t("table_header.please_enter")}${t("edit_form.protocol")}`
+        showErrorMsg(msg)
+        return false
+      }
+      if (!form.value.wallet_address) {
+        const msg = `${t("table_header.please_enter")}${t("table_header.wallet_address")}`
+        showErrorMsg(msg)
+        return false
+      }
+    }
+
     /* if (!form.value.qrcode_image_id && !form.value.qrcodeImgFile) {
-      const msg = t("error_msg.qrcode_image_is_required")
-      showErrorMsg(msg)
-      return false
-    }*/
+        const msg = t("error_msg.qrcode_image_is_required")
+        showErrorMsg(msg)
+        return false
+      }*/
     return true
   }
 

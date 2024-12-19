@@ -1551,11 +1551,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "โอนเงินผ่านธนาคาร",
     "electronic_wallet": "กระเป๋าเงินอิเล็กทรอนิกส์",
-    "crypto_wallet": "กระเป๋าเงินคริปโต",
+    "crypto_wallet_trans": "กระเป๋าเงินคริปโต (โอน)",
     "apple_pay": "แอปเปิ้ลเพย์",
     "paypal": "เพย์พาว",
     "third_party_payment": "การชำระเงินของบุคคลที่สาม",
-    "external_channel_transfer": "ช่องพิเศษ"
+    "external_channel_transfer": "ช่องพิเศษ",
+    "crypto_wallet_third": "กระเป๋าเงินคริปโต (บุคคลที่สาม)"
   },
   "service_type": {
     "deposit_flow": "กระแสการฝากเงิน",

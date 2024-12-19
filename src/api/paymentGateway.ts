@@ -85,3 +85,11 @@ export const getPaymentImage = async (id: number) => {
 export const deletePaymentGateway = async (id: number) => {
   return deleteData(`payment/gateway/${id}`, null, { name: "deletePaymentGateway" })
 }
+
+export const setGatewayCrypto = async (params: Request.GatewayCryptoInfo) => {
+  return put(`payment/gateway/${params.id}/edit/crypto`, params, { name: "setGatewayCrypto" })
+}
+
+export const getCryptoList = async () => {
+  return get<{ id: number; code: string | number }[]>(`payment/crypto`, null, { name: "getCryptoList" })
+}

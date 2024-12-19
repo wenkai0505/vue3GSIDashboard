@@ -25,7 +25,7 @@ export const useCashFlowStore = defineStore("cashFlowStore", {
         fee_type: 1,
         fee_amount: "0.00",
         fee_rate: "0.00",
-        usdt_rate: "0.00",
+        usdt_rate: "1",
         bank_name: "",
         bank_account: "",
         qrcode_image_id: 0,
@@ -33,7 +33,12 @@ export const useCashFlowStore = defineStore("cashFlowStore", {
         qrcodeImgFile: undefined,
         logo_image_id: 0,
         logoImgUrl: "",
-        logoImgFile: undefined
+        logoImgFile: undefined,
+        wallet_address: "",
+        chain: "",
+        image_id: 0,
+        crypto: "USDT",
+        extra_remark: []
       }
     }
   },

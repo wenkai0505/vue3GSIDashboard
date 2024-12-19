@@ -1551,11 +1551,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "Chuyển khoản ngân hàng",
     "electronic_wallet": "Ví điện tử",
-    "crypto_wallet": "Ví tiền điện tử",
+    "crypto_wallet_trans": "Ví tiền điện tử (Chuyển khoản)",
     "apple_pay": "Apple Pay",
     "paypal": "Paypal",
     "third_party_payment": "Thanh toán của bên thứ ba",
-    "external_channel_transfer": "kênh phụ"
+    "external_channel_transfer": "kênh phụ",
+    "crypto_wallet_third": "Ví tiền điện tử (Bên thứ ba)"
   },
   "service_type": {
     "deposit_flow": "Dòng tiền gửi",
