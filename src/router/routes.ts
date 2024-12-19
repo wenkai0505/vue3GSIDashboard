@@ -2047,7 +2047,7 @@ export const routes: RouteRecordRaw[] = [
               icon: "account_balance_wallet",
               // TODO: menuShow、permission
               menuShow: ["agent", "anibetAgent", "amusevip"],
-              permission: [PERMISSION.Enums.A_F_MEMBER_BET_REPORT]
+              permission: [PERMISSION.Enums.A_F_OVERVIEW_REPORT]
             }
           }
           /*{
