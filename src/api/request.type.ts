@@ -481,8 +481,6 @@ export type GetDailyOverviewtReportExport = BaseRequest & {
   start_date: string
   end?: string
   end_date: string
-  multiplier: number
-  fileds: string[]
 }
 
 export type GetAdminAccount = BaseRequest & {

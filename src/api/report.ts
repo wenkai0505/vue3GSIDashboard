@@ -776,9 +776,7 @@ export const getDailyOverviewtReportExport = async (params: Request.GetDailyOver
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
     offset: params.offset,
-    size: params.size,
-    multiplier: params.multiplier,
-    fileds: params.fileds
+    size: params.size
   }
 
   const response = await get<Blob>("/report/daily-overview/export", payload, {

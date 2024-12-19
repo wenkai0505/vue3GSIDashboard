@@ -10,7 +10,13 @@
                 <q-card-section class="row items-center">
                   <div class="text-subtitle1">{{ $t("table_header.value_multiplier") }}：</div>
                   <q-btn flat round dense icon="remove" class="q-ml-sm" @click="multiplier--" />
-                  <q-number v-model="multiplier" dense style="width: 80px" class="q-mx-sm input-multiplier" />
+                  <q-number
+                    v-model="multiplier"
+                    dense
+                    style="width: 80px"
+                    class="q-mx-sm input-multiplier"
+                    :loading="spinShow"
+                  />
                   <div>%</div>
                   <q-btn flat round dense icon="add" class="q-ml-sm" @click="multiplier++" />
                   <q-btn
@@ -20,10 +26,16 @@
                     class="q-mx-sm"
                     @click="restoreMenuValues"
                     v-close-popup
+                    :loading="spinShow"
                   />
-                  <q-btn color="primary" :label="$t('btn.confirm')" v-close-popup @click="saveMenuValues" />
+                  <q-btn
+                    color="primary"
+                    :label="$t('btn.confirm')"
+                    v-close-popup
+                    :loading="spinShow"
+                    @click="saveExportSetting"
+                  />
                 </q-card-section>
-
                 <q-card-section class="q-pt-none">
                   <q-input v-model="searchText" dense outlined class="q-mb-md">
                     <template v-slot:append>
@@ -133,44 +145,13 @@
     await search(queryForm)
   }
 
-  const multiplier = ref(100)
+  const multiplier = ref(0)
   const searchText = ref("")
   const selectAll = ref(false)
   const deselectAll = ref(false)
   const exportColumnGroup = ref<string[]>([])
   const exportColumns = ref<string[]>([])
-  /**
-   * [
-    "new_users",
-    "first_depositors_count",
-    "first_deposit_amount",
-    "avg_first_deposit_amount",
-    "retained_deposit_users",
-    "depositors_count",
-    "deposit_count",
-    "deposit_amount",
-    "avg_deposit_amount",
-    "avg_deposit_count",
-    "withdrawers_count",
-    "withdrawal_count",
-    "withdrawal_amount",
-    "avg_withdrawal_amount",
-    "avg_withdrawal_count",
-    "turnover",
-    "bettors_amount",
-    "bet_count",
-    "bet_amount",
-    "avg_betting_amount",
-    "avg_betting_count",
-    "payout_amount",
-    "ggr",
-    "promo_spend",
-    "net_ggr",
-    "d_ggr",
-    "unique_logins",
-    "unique_bets"
-  ]
-   */
+
   const exportColumnoptions = computed(() => {
     const result = exportColumns.value.map((e) => {
       return {
@@ -210,25 +191,6 @@
     selectAll.value = backupValues.value.selectAll
     deselectAll.value = backupValues.value.deselectAll
     exportColumnGroup.value = [...backupValues.value.exportColumnGroup]
-  }
-
-  const saveMenuValues = async () => {
-    searchText.value = ""
-    const paylaod: Response.DailyOverviewtSetting = {
-      multiplier: multiplier.value,
-      fields: exportColumnGroup.value
-    }
-    const { search, status } = useSearch(updateDailyOverviewtSetting)
-    await search(paylaod)
-
-    if (status.value) {
-      $q.notify({
-        color: "green",
-        message: t("message.edit_success"),
-        position: "top",
-        timeout: 1000
-      })
-    }
   }
 
   const integerColumns = [
@@ -457,15 +419,12 @@
   const onExport = async () => {
     const queryForm = queryRef.value?.queryForm
     const params: Request.GetDailyOverviewtReportExport = {
-      ...queryForm,
-      multiplier: multiplier.value,
-      fileds: exportColumnGroup.value
+      ...queryForm
     }
 
     toggleSpinner()
     const response: any = await getDailyOverviewtReportExport(params)
     toggleSpinner()
-    console.log("response", response)
     if (response?.code === 0) {
       getExportPath(response.data.export_uuid)
     } else {
@@ -480,6 +439,8 @@
   }
 
   const getExportColumns = async () => {
+    if (exportColumns.value.length) return
+
     const { search, tableData, status } = useSearch(getDailyOverviewtFieldsAvailable)
     await search()
     if (status.value) {
@@ -492,8 +453,26 @@
     await search()
 
     if (status.value) {
-      multiplier.value = tableData.value.multiplier || 100
+      multiplier.value = Number(tableData.value.multiplier) || 0
       exportColumnGroup.value = tableData.value.fields || []
+    }
+  }
+
+  const saveExportSetting = async () => {
+    const paylaod: Response.DailyOverviewtSetting = {
+      multiplier: Number(multiplier.value),
+      fields: exportColumnGroup.value
+    }
+    const { search, status } = useSearch(updateDailyOverviewtSetting)
+    await search(paylaod)
+
+    if (status.value) {
+      $q.notify({
+        color: "green",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 1000
+      })
     }
   }
 
