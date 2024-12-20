@@ -119,7 +119,7 @@
     baseConfig.useGameCode = true
     baseConfig.useDatePicker = true
     baseConfig.useTimePicker = false
-    baseConfig.useMultiBetReportDateType = true
+    baseConfig.useMultiBetReportDateType = false
     return baseConfig
   })
 

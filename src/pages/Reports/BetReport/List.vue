@@ -101,7 +101,7 @@
       useGameCode: true,
       useDatePicker: true,
       useTimePicker: false,
-      useMultiBetReportDateType: true
+      useMultiBetReportDateType: false
     }
 
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
