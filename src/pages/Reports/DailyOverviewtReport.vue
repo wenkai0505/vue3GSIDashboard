@@ -460,7 +460,7 @@
 
   const saveExportSetting = async () => {
     const paylaod: Response.DailyOverviewtSetting = {
-      multiplier: Number(multiplier.value),
+      multiplier: parseFloat(Number(multiplier.value).toFixed(2)),
       fields: exportColumnGroup.value
     }
     const { search, status } = useSearch(updateDailyOverviewtSetting)
