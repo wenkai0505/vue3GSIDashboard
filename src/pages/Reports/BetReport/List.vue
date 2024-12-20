@@ -21,7 +21,7 @@
         >
           <template #body="props">
             <q-tr v-if="tableData.length">
-              <q-td key="currency" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
+              <q-td key="currency" :props="props" class="cursor-pointer" @click="onAction(props.row)">
                 {{ props.row.currency || $t("common.unknow") }}
               </q-td>
               <q-td key="player_count" :props="props">
@@ -100,8 +100,8 @@
       useGameType: true,
       useGameCode: true,
       useDatePicker: true,
-      useTimePicker: true,
-      useMultiBetReportDateType: true
+      useTimePicker: false,
+      useMultiBetReportDateType: false
     }
 
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
@@ -226,6 +226,8 @@
   })
 
   function onAction(row: GetBetReportList) {
+    // 投注報表、產品投注報表暫不提供點進第二層明細
+    return
     const { start, end, game_type, code } = route.query
     router.push({
       name: "BetReportProductDetail",

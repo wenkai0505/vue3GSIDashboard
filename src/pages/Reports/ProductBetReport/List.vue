@@ -13,7 +13,7 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="product_code" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
+              <q-td key="product_code" :props="props" class="cursor-pointer" @click="onAction(props.row)">
                 {{ props.row.product_title }}
               </q-td>
               <q-td key="currency" :props="props">
@@ -118,8 +118,8 @@
     baseConfig.useGameType = true
     baseConfig.useGameCode = true
     baseConfig.useDatePicker = true
-    baseConfig.useTimePicker = true
-    baseConfig.useMultiBetReportDateType = true
+    baseConfig.useTimePicker = false
+    baseConfig.useMultiBetReportDateType = false
     return baseConfig
   })
 
@@ -252,6 +252,8 @@
   })
 
   function onAction(row: GetProductBetReportList) {
+    // 投注報表、產品投注報表暫不提供點進第二層明細
+    return
     const { start, end, game_type, code } = route.query
     router.push({
       name: "ProductBetReportDetail",
