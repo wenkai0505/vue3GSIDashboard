@@ -382,6 +382,12 @@ export const enum Enums {
   A_A_MEMBER_BET_REPORT_EDIT = 3040902,
   A_A_MEMBER_BET_REPORT_EXPORT = 3040903,
 
+  /**每日綜合報表 */
+  A_F_OVERVIEW_REPORT = 3041000, // Function 每日綜合報表
+  A_A_OVERVIEW_REPORT_VIEW = 3041001, // Action 每日綜合報表_VIEW
+  A_A_OVERVIEW_REPORT_EDIT = 3041002, // Action 每日綜合報表_EDIT
+  A_A_OVERVIEW_REPORT_EXPORT = 3041003, // Action 每日綜合報表_EXPORT
+
   /** 訊息中心 */
   A_M_MESSAGE_CENTER = 3130000,
   A_F_NEWEST_ANNOUCEMENT = 3130100,
@@ -519,6 +525,7 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_BET_REPORT]: "account_management.bet_report",
   [Enums.A_F_BET_RECORD_INQUIRY]: "account_management.bet_record_inquiry",
   [Enums.A_F_MEMBER_BET_REPORT]: "menu.member_bet_report",
+  [Enums.A_F_OVERVIEW_REPORT]: "menu.daily_comprehensive_report",
 
   [Enums.A_M_MESSAGE_CENTER]: "menu.message_center",
   [Enums.A_F_NEWEST_ANNOUCEMENT]: "menu.newest_announcement",

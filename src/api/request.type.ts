@@ -465,6 +465,24 @@ export type GetMemberBetReportList = BaseRequest & {
   end_date: string
 }
 
+export type GetDailyOverviewtReportList = BaseRequest & {
+  currency?: number
+  currency_id: number
+  start?: string
+  start_date: string
+  end?: string
+  end_date: string
+}
+
+export type GetDailyOverviewtReportExport = BaseRequest & {
+  currency?: number
+  currency_id: number
+  start?: string
+  start_date: string
+  end?: string
+  end_date: string
+}
+
 export type GetAdminAccount = BaseRequest & {
   id?: number
   account?: string

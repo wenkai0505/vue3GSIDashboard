@@ -198,6 +198,10 @@
 
   const queryForm = reactive<Partial<IQueryParams>>({})
 
+  defineExpose({
+    queryForm
+  })
+
   function standoutColor(c) {
     switch (c) {
       case "member_account":
