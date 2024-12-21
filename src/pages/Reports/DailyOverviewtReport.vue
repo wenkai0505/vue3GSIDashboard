@@ -81,7 +81,7 @@
                   {{ genTimeFormat(col.value, "yyyy-MM-dd") }}
                 </span>
                 <span v-else-if="integerColumns.includes(col.name)"> {{ moneyFormat(roundTo(col.value, 0)) }} </span>
-                <span v-else-if="percentColumn.includes(col.name)"> {{ roundTo(col.value, 2) }}% </span>
+                <span v-else-if="percentColumn.includes(col.name)"> {{ preciseMultiply(col.value, 100) }}% </span>
                 <span v-else> {{ moneyFormat(col.value, 2) }} </span>
               </q-td>
             </q-tr>
@@ -114,6 +114,7 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useQueryStore } from "@/stores/queryStore"
   import { useCommon } from "@/hook/useCommon"
+  import { useDecimal } from "@/hook/useDecimal"
   import { useSearch } from "@/hook/useSearch"
   import { usePermission } from "@/hook/usePermission"
   import { useExport } from "@/hook/useExport"
@@ -140,6 +141,7 @@
   const { search, tableData, totalSize } = useSearch(getDailyOverviewtReportList)
 
   const { genTimeFormat, moneyFormat, roundTo } = useCommon()
+  const { preciseMultiply } = useDecimal()
 
   async function onSubmit(queryForm: Request.GetDailyOverviewtReportList) {
     await search(queryForm)

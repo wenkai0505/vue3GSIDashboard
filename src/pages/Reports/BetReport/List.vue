@@ -24,9 +24,9 @@
               <q-td key="currency" :props="props" class="cursor-pointer" @click="onAction(props.row)">
                 {{ props.row.currency || $t("common.unknow") }}
               </q-td>
-              <q-td key="player_count" :props="props">
+              <!-- <q-td key="player_count" :props="props">
                 {{ moneyFormat(props.row.player_count, 2) }}
-              </q-td>
+              </q-td> -->
               <q-td key="bet_count" :props="props">
                 {{ moneyFormat(props.row.bet_count, 2) }}
               </q-td>
@@ -129,16 +129,16 @@
         align: "center",
         useSubTotalColumn: false
       },
-      {
-        name: "player_count",
-        label: t("table_header.bet_quantity"),
-        field: "player_count",
-        sortable: false,
-        align: "right",
-        useSubTotalColumn: true,
-        subTotalColumn: "player_count",
-        totalColumn: "player_count"
-      },
+      // {
+      //   name: "player_count",
+      //   label: t("table_header.bet_quantity"),
+      //   field: "player_count",
+      //   sortable: false,
+      //   align: "right",
+      //   useSubTotalColumn: true,
+      //   subTotalColumn: "player_count",
+      //   totalColumn: "player_count"
+      // },
       {
         name: "bet_count",
         label: t("table_header.order_amount"),
