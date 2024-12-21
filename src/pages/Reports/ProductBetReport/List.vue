@@ -22,9 +22,9 @@
               <q-td key="wallet_type" :props="props">
                 {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
               </q-td>
-              <q-td key="player_count" :props="props">
+              <!-- <q-td key="player_count" :props="props">
                 {{ props.row.player_count || "" }}
-              </q-td>
+              </q-td> -->
               <q-td key="bet_count" :props="props">
                 {{ moneyFormat(props.row.bet_count, 2) || "" }}
               </q-td>
@@ -157,14 +157,14 @@
         sortable: false,
         align: "center"
       },
-      {
-        name: "player_count",
-        label: t("table_header.bet_quantity"),
-        field: "player_count",
-        sortable: false,
-        align: "center",
-        totalColumn: "player_count"
-      },
+      // {
+      //   name: "player_count",
+      //   label: t("table_header.bet_quantity"),
+      //   field: "player_count",
+      //   sortable: false,
+      //   align: "center",
+      //   totalColumn: "player_count"
+      // },
       {
         name: "bet_count",
         label: t("table_header.order_amount"),
