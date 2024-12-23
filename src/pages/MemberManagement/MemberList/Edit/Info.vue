@@ -26,6 +26,9 @@
                 </div>
               </template>
             </template>
+            <div v-else-if="item.column_name === MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL" class="col-3">
+              <MemberLevel v-model="accountInfoForm[item.column_name]" :item="item" />
+            </div>
             <div v-else-if="item.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT" class="col-3">
               <RefAccountColumn v-model="accountInfoForm[item.column_name]" :item="item" />
             </div>
@@ -423,6 +426,7 @@
   import SelectColumn from "src/pages/MemberManagement/MemberList/components/SelectColumn.vue"
   import DateColumn from "src/pages/MemberManagement/MemberList/components/DateColumn.vue"
   import RefAccountColumn from "src/pages/MemberManagement/MemberList/components/RefAccountColumn.vue"
+  import MemberLevel from "src/pages/MemberManagement/MemberList/components/MemberLevel.vue"
 
   type CurrencyBalances = {
     [key: string]: number
