@@ -88,7 +88,7 @@
             <div class="col">
               <!-- 有效投注 -->
               <div>
-                <q-checkbox
+                <!--<q-checkbox
                   :model-value="levelSettings.promotion_condition === 1"
                   @update:model-value="(val) => (levelSettings.promotion_condition = val ? 1 : 0)"
                   :label="$t('table_header.validate_bet')"
@@ -97,6 +97,18 @@
                 <q-checkbox
                   :model-value="levelSettings.promotion_condition === 2"
                   @update:model-value="(val) => (levelSettings.promotion_condition = val ? 2 : 0)"
+                  :label="$t('table_header.deposit_amount')"
+                  :disable="!allowEdit"
+                />-->
+                <q-checkbox
+                  :model-value="promotionCondition.includes(1)"
+                  @update:model-value="(val) => updatePromotionConditions(1, val)"
+                  :label="$t('table_header.validate_bet')"
+                  :disable="!allowEdit"
+                />
+                <q-checkbox
+                  :model-value="promotionCondition.includes(2)"
+                  @update:model-value="(val) => updatePromotionConditions(2, val)"
                   :label="$t('table_header.deposit_amount')"
                   :disable="!allowEdit"
                 />
@@ -571,7 +583,7 @@
     auto_payout: true,
     is_repeat: true,
     can_skip: true,
-    promotion_condition: 1,
+    promotion_condition: [1],
     audit_rate: 0 as number,
     block_lebel: [] as number[],
     currentCurrency: 0,
@@ -712,13 +724,14 @@
   }
 
   const loading = ref(false)
+  /*
   const isValidBettingChecked = computed(() => {
     return levelSettings.promotion_condition === 1
   })
 
   const isWithdrawAmountChecked = computed(() => {
     return levelSettings.promotion_condition === 2
-  })
+  })*/
   const updatePromotionCondition = (value: number, isChecked: boolean) => {
     /*if (isChecked) {
         if (!levelSettings.promotion_condition.includes(value)) {
@@ -727,11 +740,23 @@
       } else {
         levelSettings.promotion_condition = levelSettings.promotion_condition.filter((item) => item !== value)
       }*/
-    if (value === 1) {
+    /*if (value === 1) {
       levelSettings.promotion_condition = isChecked ? 1 : 0
     } else if (value === 2) {
       levelSettings.promotion_condition = isChecked ? 2 : 0 // 如果需要更新为 2
+    }*/
+  }
+
+  const adjustPromotionCondition = (promotionCondition: number[]) => {
+    if (Array.isArray(promotionCondition)) {
+      // 如果包含 1 和 2，改成 [3]
+      if (promotionCondition.includes(1) && promotionCondition.includes(2)) {
+        return 3
+      }
+      // 否則維持原本的排序
+      return parseInt(promotionCondition.sort().join(","))
     }
+    return promotionCondition // 非陣列時直接返回原值（防呆）
   }
   async function onSave() {
     loading.value = true
@@ -739,6 +764,7 @@
     const payload = {
       ...levelSettings
     }
+    payload.promotion_condition = adjustPromotionCondition(payload.promotion_condition)
 
     try {
       const { code, msg } = await updateMemberLevelDefaultSettings(payload)
@@ -781,7 +807,24 @@
       levelSettings.audit_rate = 0
     }
   })
-
+  // 防呆處理函數
+  const processPromotionCondition = (condition: string | number) => {
+    if (condition === 3) {
+      return [1, 2]
+    }
+    if (typeof condition === "string") {
+      // 將逗號分隔的字串轉換為數字陣列
+      return condition
+        .split(",")
+        .map((item) => parseInt(item.trim(), 10)) // 去除空格並轉換為數字
+        .filter((item) => !isNaN(item)) // 過濾掉非數字的值
+    } else if (typeof condition === "number") {
+      // 如果是數字，直接包裝為陣列
+      return [condition]
+    }
+    // 預設為空陣列
+    return []
+  }
   //取得層級設定
   async function getLevelDefaultSettings() {
     loading.value = true
@@ -797,7 +840,7 @@
       levelSettings.is_repeat = res.data.is_repeat
       levelSettings.audit_rate = res.data.audit_rate ? parseFloat(res.data.audit_rate) : 0
       levelSettings.wallet_type = res.data.wallet_type
-      levelSettings.promotion_condition = res.data.promotion_condition
+      levelSettings.promotion_condition = processPromotionCondition(res.data.promotion_condition)
       levelSettings.block_lebel = res.data.block_lebel
       loading.value = false
     } else {
@@ -840,6 +883,24 @@
     getLevelSettingsList()
   })
 
+  // 更新多選邏輯
+  const updatePromotionConditions = (condition: number, isChecked: boolean) => {
+    if (isChecked) {
+      if (!levelSettings.promotion_condition.includes(condition)) {
+        levelSettings.promotion_condition.push(condition)
+      }
+    } else {
+      levelSettings.promotion_condition = levelSettings.promotion_condition.filter((item) => item !== condition)
+    }
+  }
+
+  // 用 computed 轉換為後端所需格式 (逗號分隔字串)
+  const promotionCondition = computed({
+    get: () => levelSettings.promotion_condition,
+    set: (value: number[]) => {
+      levelSettings.promotion_condition = value
+    }
+  })
   function onAdd() {
     memberLevetStore.initMemberLevelItem()
     router.push({

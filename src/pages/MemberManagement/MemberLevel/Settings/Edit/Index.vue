@@ -124,7 +124,7 @@
       <q-card-section>
         <div class="row q-col-gutter-md">
           <!-- 晉級設置 -->
-          <div class="col-12 col-md-12 q-mb-md">
+          <div class="col-6 q-mb-md">
             <div class="text-bold q-mb-md text-left">{{ $t("common.promotion_settings") }}</div>
             <div class="row items-center" v-if="!siteStore.isCredit">
               <div class="text-bold q-mb-md text-left">{{ $t("table_header.promotion_calculation_method") }}</div>
@@ -133,10 +133,11 @@
                 :options="levelUpTags"
                 color="primary"
                 class="row q-mb-md"
+                :disable="isDefault"
               />
             </div>
             <div style="display: flex; justify-content: space-between">
-              <q-markup-table square separator="none" v-if="!siteStore.isCredit">
+              <q-markup-table square separator="none" v-if="!siteStore.isCredit" class="q-mr-md">
                 <thead thead class="bg-success">
                   <tr>
                     <th rowspan="2">{{ $t("table_header.currency") }}</th>
@@ -166,6 +167,7 @@
                         outline
                         borderless
                         :placeholder="$t('common.please_enter_content')"
+                        :disable="isDefault"
                       />
                     </q-td>
 
@@ -180,6 +182,7 @@
                         outline
                         borderless
                         :placeholder="$t('common.please_enter_content')"
+                        :disable="isDefault"
                       />
                     </q-td>
                   </tr>
@@ -215,6 +218,7 @@
                         outline
                         borderless
                         :placeholder="$t('common.please_enter_content')"
+                        :disable="isDefault"
                       />
                     </q-td>
 
@@ -229,6 +233,7 @@
                         outline
                         borderless
                         :placeholder="$t('common.please_enter_content')"
+                        :disable="isDefault"
                       />
                     </q-td>
                   </tr>
@@ -325,6 +330,7 @@
   const { search, tableData } = useSearch(getMemberLevelSingleDetail)
   const { addAvatarDefault } = useImage()
   const { convertValuesToNumber } = useForm()
+  const isDefault = ref(false)
 
   const generalOptions = {
     min: 0,
@@ -517,10 +523,13 @@
         }
       })
       //判斷輸入金額
-      const isValid = validateAmounts(payload.condition)
-      const isValid2 = validateRewardAmount(payload.reward)
-      if (!isValid || !isValid2) {
-        return
+      if (!isDefault.value) {
+        const isValid = validateAmounts(payload.condition)
+        const isValid2 = validateRewardAmount(payload.reward)
+
+        if (!isValid || !isValid2) {
+          return
+        }
       }
     } else {
       //信用版
@@ -597,7 +606,7 @@
 
     form.value.withdraw_count = data.withdraw_count
     form.value.promotion_type = data.promotion_type
-    console.log(form)
+    isDefault.value = data.is_default
   })
 </script>
 
