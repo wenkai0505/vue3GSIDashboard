@@ -207,7 +207,7 @@
                       {{ $t(item.label) }}
                     </td>
 
-                    <!-- 有效投注 -->
+                    <!-- 晉級禮金 -->
                     <q-td key="valid_betting">
                       <q-number
                         v-model="form.promotion_bonus[item.value]"
@@ -218,11 +218,10 @@
                         outline
                         borderless
                         :placeholder="$t('common.please_enter_content')"
-                        :disable="isDefault"
                       />
                     </q-td>
 
-                    <!-- 存款金額 -->
+                    <!-- 生日禮金 -->
                     <q-td key="deposit_amount">
                       <q-number
                         v-model="form.birthday_bonus[item.value]"
@@ -233,7 +232,6 @@
                         outline
                         borderless
                         :placeholder="$t('common.please_enter_content')"
-                        :disable="isDefault"
                       />
                     </q-td>
                   </tr>
