@@ -311,6 +311,8 @@ export default {
     "self_excluded": "已排除",
     "self_active": "活躍",
     "self_inactive": "不活躍",
+    "deposit_message": "存款訊息",
+    "detailed_upload": "明細上傳",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -1552,12 +1554,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "銀行轉帳",
     "electronic_wallet": "電子錢包",
-    "crypto_wallet_trans": "虛擬貨幣錢包(轉帳)",
+    "crypto_wallet_trans": "虛擬貨幣(轉帳)",
     "apple_pay": "蘋果支付",
     "paypal": "貝寶",
     "third_party_payment": "第三方支付",
     "external_channel_transfer": "額外通道",
-    "crypto_wallet_third": "虛擬貨幣錢包(三方)"
+    "crypto_wallet_third": "虛擬貨幣(三方)"
   },
   "service_type": {
     "deposit_flow": "存款",

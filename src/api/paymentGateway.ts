@@ -93,3 +93,9 @@ export const setGatewayCrypto = async (params: Request.GatewayCryptoInfo) => {
 export const getCryptoList = async () => {
   return get<{ id: number; code: string | number }[]>(`payment/crypto`, null, { name: "getCryptoList" })
 }
+
+export const getGatewayRemark = async (params: { trans_code: string; lang: string }) => {
+  return get<{ content: string[]; image: string[] }>(`payment/remark/${params.trans_code}`, null, {
+    name: "getGatewayRemark"
+  })
+}

@@ -311,6 +311,8 @@ export default {
     "self_excluded": "ไม่รวม",
     "self_active": "คล่องแคล่ว",
     "self_inactive": "ไม่ได้ใช้งาน",
+    "deposit_message": "ข้อความฝาก",
+    "detailed_upload": "อัพโหลดแบบละเอียด",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -1441,7 +1443,8 @@ export default {
     "image_file_size": "ขนาดไฟล์ต่ำกว่า {limit}",
     "px": "พิกเซล",
     "gift_money": "เงินของขวัญ",
-    "deposit_remarks": "หมายเหตุการฝากเงิน"
+    "deposit_remarks": "หมายเหตุการฝากเงิน",
+    "protocol": "โปรโตคอล"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

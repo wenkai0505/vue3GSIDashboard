@@ -311,6 +311,8 @@ export default {
     "self_excluded": "Excluded",
     "self_active": "Active",
     "self_inactive": "Inactive",
+    "deposit_message": "Deposit message",
+    "detailed_upload": "Detailed upload",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",

@@ -311,6 +311,8 @@ export default {
     "self_excluded": "Đã loại trừ",
     "self_active": "Tích cực",
     "self_inactive": "Không tích cực",
+    "deposit_message": "Tin nhắn gửi tiền",
+    "detailed_upload": "Tải lên chi tiết",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -1441,7 +1443,8 @@ export default {
     "image_file_size": "Kích thước tệp dưới {limit}",
     "px": "px",
     "gift_money": "tiền quà tặng",
-    "deposit_remarks": "nhận xét gửi tiền"
+    "deposit_remarks": "nhận xét gửi tiền",
+    "protocol": "Giao thức"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

@@ -311,6 +311,8 @@ export default {
     "self_excluded": "除外される",
     "self_active": "アクティブ",
     "self_inactive": "非アクティブ",
+    "deposit_message": "デポジットメッセージ",
+    "detailed_upload": "詳細なアップロード",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -1441,7 +1443,8 @@ export default {
     "image_file_size": "ファイルサイズは{limit}以内",
     "px": "ピクセル",
     "gift_money": "ボーナス",
-    "deposit_remarks": "デポジットの備考"
+    "deposit_remarks": "デポジットの備考",
+    "protocol": "プロトコル"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
