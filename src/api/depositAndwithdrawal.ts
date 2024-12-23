@@ -20,7 +20,7 @@ export const getDepositList = (params: Request.GetDepositAndWithdrawalList) => {
     operator: params.operator,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
-    date_type: 0,
+    date_type: params.dateType ? params.dateType : 1,
     offset: params.offset,
     size: params.size
   }
@@ -28,10 +28,10 @@ export const getDepositList = (params: Request.GetDepositAndWithdrawalList) => {
   if (params.firstDeposit !== undefined && params.firstDeposit !== null) {
     payload.is_first = (params.firstDeposit as any) === 1
   }
-
+  /*
   if (params.dateType !== undefined && params.dateType !== null) {
-    payload.date_type = params.dateType === 0 ? 1 : 2
-  }
+    payload.date_type = params.dateType
+  }*/
 
   return get<Response.GetDepositAndWithdrawalList>("/deposit_entry/list", payload, {
     name: "getDepositList"
