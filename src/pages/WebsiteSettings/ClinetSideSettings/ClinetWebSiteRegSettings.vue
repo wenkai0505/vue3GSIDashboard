@@ -686,7 +686,7 @@
         .title {
           display: flex;
           justify-content: center;
-          line-height: 41px;
+
           align-items: center;
           span {
             margin-left: 8px;
