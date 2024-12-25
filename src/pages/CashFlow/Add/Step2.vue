@@ -186,7 +186,7 @@
           <div class="row items-center col-6 p_select">
             <span>{{ $t("edit_form.protocol") }}</span>
             <q-input
-              v-model="form.chain"
+              v-model="form.crypto_info.chain"
               square
               borderless
               dense
@@ -201,7 +201,7 @@
           <div class="row items-center col-6 p_select">
             <span>{{ $t("table_header.wallet_address") }}</span>
             <q-input
-              v-model="form.wallet_address"
+              v-model="form.crypto_info.wallet_address"
               square
               borderless
               dense
@@ -251,7 +251,7 @@
         v-for="(extra_remark, extra_remarkIndex) in form.extra_remark"
         :key="extra_remarkIndex"
       >
-        <div class="col-1" v-for="(langItem, langIndex) in extra_remark.content" :key="langIndex">
+        <div class="col-1" v-for="(langItem, langIndex) in extra_remark.titles" :key="langIndex">
           <span>{{ LANGUAGE_TYPE.Abbreviation[langItem.lang] }}</span>
           <q-input
             v-model="langItem.title"
@@ -297,7 +297,7 @@
   import type * as Request from "@/api/request.type"
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import CurrencySelect from "@/components/query/selects/currency.vue"
-  import { FUND_METHOD_TYPE, CRYPTO_WALLET } from "@/utils/constants"
+  import { FUND_METHOD_TYPE } from "@/utils/constants"
   import { LANGUAGE_TYPE } from "src/utils/constants"
   import { useSiteStore } from "src/stores/siteStore"
   import type * as Response from "@/api/response.type"
@@ -330,9 +330,10 @@
       })
     })*/
 
+  //取得虛擬幣選項
   type DropdownType = {
-    label: string
-    value: string | number
+    label: string | number
+    value: number
   }
   let cryptoDropdownList = ref<DropdownType[]>([])
   const loadings = ref(false)
@@ -340,7 +341,7 @@
     const { data } = await getCryptoList()
     cryptoDropdownList.value = data.map((e: { id: number; code: string | number }) => {
       const label = e.code
-      const value = e.code
+      const value = e.id
       return {
         label,
         value
@@ -379,18 +380,14 @@
   }
   //新增備註欄位
   const addEntrance = () => {
-    /*const deepCloneEntrance = clone(titleLangObj.value)
-      console.log(titleLangObj.value)
-      form.value.entrance?.push(deepCloneEntrance)*/
-
-    const content = Object.keys(titleLangObj.value).map((lang) => ({
+    const titles = Object.keys(titleLangObj.value).map((lang) => ({
       lang,
       title: ""
     }))
     let dtype = form.value.deposit ? 1 : 2
     const newRemark = {
       type: dtype,
-      content
+      titles
     }
     form.value.extra_remark.push(newRemark)
   }
@@ -443,12 +440,12 @@
     }
 
     if (form.value.type === 3 || form.value.type === 7) {
-      if (!form.value.chain) {
+      if (!form.value.crypto_info.chain) {
         const msg = `${t("table_header.please_enter")}${t("edit_form.protocol")}`
         showErrorMsg(msg)
         return false
       }
-      if (!form.value.wallet_address) {
+      if (!form.value.crypto_info.wallet_address) {
         const msg = `${t("table_header.please_enter")}${t("table_header.wallet_address")}`
         showErrorMsg(msg)
         return false
@@ -464,6 +461,7 @@
   }
 
   const onSubmit = async () => {
+    console.log(form.value.crypto)
     if (!canSendApi()) {
       return
     }
@@ -482,6 +480,7 @@
         return
       }
       form.value.qrcode_image_id = data.image_id
+      form.value.crypto_info.image_id = data.image_id
     }
     const payload: Request.GatewayItemDetail = {
       ...form.value

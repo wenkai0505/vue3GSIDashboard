@@ -840,7 +840,9 @@ export type SetAgentGatewayInfo = {
   display?: boolean
   remark?: string
   logo_image_id?: number
-  crypto?: string
+  crypto?: number
+  crypto_info?: GatewayCryptoInfo
+  extra_remark?: GatewayExtraItem[]
 }
 
 export type SetGatewayMasterIds = {
@@ -887,7 +889,7 @@ export type GatewayExtraContent = {
 
 export type GatewayExtraItem = {
   type: number
-  content: GatewayExtraContent[]
+  titles: GatewayExtraContent[]
 }
 export type GatewayItemDetail = GatewayConfig & {
   name: string
@@ -905,10 +907,8 @@ export type GatewayItemDetail = GatewayConfig & {
   logo_image_id?: number
   logoImgUrl?: string
   logoImgFile?: File
-  wallet_address: string
-  chain: string
-  image_id: number
-  crypto: string
+  crypto_info: { wallet_address: string; chain: string; image_id: number }
+  crypto: number
   extra_remark: GatewayExtraItem[]
 }
 

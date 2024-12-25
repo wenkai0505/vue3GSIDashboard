@@ -119,11 +119,11 @@
         ![
           FUND_METHOD_TYPE.Enums.ThirdPartyPayment,
           FUND_METHOD_TYPE.Enums.ApplePay,
-          FUND_METHOD_TYPE.Enums.Paypal
+          FUND_METHOD_TYPE.Enums.Paypal,
+          FUND_METHOD_TYPE.Enums.CryptoWalletThird
         ].includes(method as FUND_METHOD_TYPE.Enums)
     )
   })
-  console.log(fundMethods)
   // 上傳圖片
   const { addPaymentLogoDefault } = useImage()
   const updateImgFile = (value: File) => {

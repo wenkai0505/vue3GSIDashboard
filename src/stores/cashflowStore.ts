@@ -34,10 +34,8 @@ export const useCashFlowStore = defineStore("cashFlowStore", {
         logo_image_id: 0,
         logoImgUrl: "",
         logoImgFile: undefined,
-        wallet_address: "",
-        chain: "",
-        image_id: 0,
-        crypto: "USDT",
+        crypto_info: { wallet_address: "", chain: "", image_id: 0 },
+        crypto: 1,
         extra_remark: []
       }
     }
