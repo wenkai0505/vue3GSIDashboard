@@ -45,7 +45,13 @@
             <q-btn flat fab-mini color="blue cursor-pointer" @click="onEdit(item)">
               {{ $t("btn.edit") }}
             </q-btn>
-            <q-btn flat fab-mini color="red" @click="onDelete(item)">
+            <q-btn
+              v-if="item.type === FUND_METHOD_TYPE.Enums.MoneyTransfer"
+              flat
+              fab-mini
+              color="red"
+              @click="onDelete(item)"
+            >
               {{ $t("common.delete") }}
             </q-btn>
           </div>

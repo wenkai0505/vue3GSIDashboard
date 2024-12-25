@@ -1554,12 +1554,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "银行转帐",
     "electronic_wallet": "电子钱包",
-    "crypto_wallet_trans": "虚拟货币(转帐)",
+    "crypto_wallet_trans": "虚拟货币转帐",
     "apple_pay": "苹果支付",
     "paypal": "贝宝",
     "third_party_payment": "第三方支付",
     "external_channel_transfer": "额外通道",
-    "crypto_wallet_third": "虚拟货币(三方)"
+    "crypto_wallet_third": "虚拟货币支付"
   },
   "service_type": {
     "deposit_flow": "存款",

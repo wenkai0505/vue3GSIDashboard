@@ -1554,12 +1554,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "銀行轉帳",
     "electronic_wallet": "電子錢包",
-    "crypto_wallet_trans": "虛擬貨幣(轉帳)",
+    "crypto_wallet_trans": "虛擬貨幣轉帳",
     "apple_pay": "蘋果支付",
     "paypal": "貝寶",
     "third_party_payment": "第三方支付",
     "external_channel_transfer": "額外通道",
-    "crypto_wallet_third": "虛擬貨幣(三方)"
+    "crypto_wallet_third": "虛擬貨幣支付"
   },
   "service_type": {
     "deposit_flow": "存款",

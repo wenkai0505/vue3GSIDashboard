@@ -864,7 +864,7 @@ export type GatewayBankInfo = {
   image_id: number
 }
 export type GatewayCryptoInfo = {
-  id?: number
+  id?: string | number
   wallet_address: string
   chain: string
   image_id: number

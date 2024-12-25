@@ -1554,12 +1554,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "銀行振込",
     "electronic_wallet": "電子財布",
-    "crypto_wallet_trans": "暗号通貨ウォレット（送金）",
+    "crypto_wallet_trans": "暗号通貨ウォレット送金",
     "apple_pay": "Apple Pay",
     "paypal": "PayPal",
     "third_party_payment": "第三者支払い",
     "external_channel_transfer": "追加チャンネル",
-    "crypto_wallet_third": "暗号通貨ウォレット（第三者）"
+    "crypto_wallet_third": "仮想通貨決済 (かそうつうかけっさい)"
   },
   "service_type": {
     "deposit_flow": "入金",

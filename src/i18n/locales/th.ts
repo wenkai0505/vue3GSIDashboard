@@ -1554,12 +1554,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "โอนเงินผ่านธนาคาร",
     "electronic_wallet": "กระเป๋าเงินอิเล็กทรอนิกส์",
-    "crypto_wallet_trans": "กระเป๋าเงินคริปโต (โอน)",
+    "crypto_wallet_trans": "กระเป๋าเงินคริปโตโอน",
     "apple_pay": "แอปเปิ้ลเพย์",
     "paypal": "เพย์พาว",
     "third_party_payment": "การชำระเงินของบุคคลที่สาม",
     "external_channel_transfer": "ช่องพิเศษ",
-    "crypto_wallet_third": "กระเป๋าเงินคริปโต (บุคคลที่สาม)"
+    "crypto_wallet_third": "ชำระด้วยคริปโต"
   },
   "service_type": {
     "deposit_flow": "กระแสการฝากเงิน",
@@ -1758,8 +1758,8 @@ export default {
   },
   "website_settings_reg": {
     "account": "บัญชี",
-    "password": "ตัวตรวจสอบสิทธิ์แบบสองปัจจัย",
-    "confirm_password": "การตั้งค่าผลิตภัณฑ์",
+    "password": "รหัสผ่าน",
+    "confirm_password": "ยืนยันรหัสผ่าน",
     "ref_account": "ผู้แนะนำ",
     "fullname": "ชื่อจริง",
     "nickname": "ชื่อเล่น",
@@ -1785,7 +1785,7 @@ export default {
     "account_registration_login": "การลงทะเบียนบัญชี/เข้าสู่ระบบ",
     "mobile_registration_ogin": "การลงทะเบียนและเข้าสู่ระบบโทรศัพท์มือถือ",
     "editable": "แก้ไขได้",
-    "view": "ยืนยันรหัสผ่าน",
+    "view": "แสดง",
     "order": "คำสั่ง",
     "member_level": "ระดับสมาชิก",
     "gender": "เพศ",

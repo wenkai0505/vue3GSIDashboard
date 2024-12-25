@@ -95,7 +95,11 @@ export const getCryptoList = async () => {
 }
 
 export const getGatewayRemark = async (params: { trans_code: string; lang: string }) => {
-  return get<{ content: string[]; image: string[] }>(`payment/remark/${params.trans_code}`, null, {
-    name: "getGatewayRemark"
-  })
+  return get<{ content: { title: string; content: string }; images: string[] }>(
+    `deposit_entry/remark/${params.trans_code}`,
+    params,
+    {
+      name: "getGatewayRemark"
+    }
+  )
 }

@@ -1554,12 +1554,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "Bank Transfer",
     "electronic_wallet": "Electronic Wallet",
-    "crypto_wallet_trans": "Crypto Wallet (Transfer)",
+    "crypto_wallet_trans": "Crypto Wallet Transfer",
     "apple_pay": "Apple Pay",
     "paypal": "Paypal",
     "third_party_payment": "Third Party Payment",
     "external_channel_transfer": "Extra channel",
-    "crypto_wallet_third": "Crypto Wallet (Third-Party)"
+    "crypto_wallet_third": "Crypto Payment"
   },
   "service_type": {
     "deposit_flow": "Deposit Flow",
