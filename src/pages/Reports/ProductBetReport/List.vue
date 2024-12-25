@@ -13,7 +13,7 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="product_code" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
+              <q-td key="product_code" :props="props" class="cursor-pointer" @click="onAction(props.row)">
                 {{ props.row.product_title }}
               </q-td>
               <q-td key="currency" :props="props">
@@ -22,9 +22,9 @@
               <q-td key="wallet_type" :props="props">
                 {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
               </q-td>
-              <q-td key="player_count" :props="props">
+              <!-- <q-td key="player_count" :props="props">
                 {{ props.row.player_count || "" }}
-              </q-td>
+              </q-td> -->
               <q-td key="bet_count" :props="props">
                 {{ moneyFormat(props.row.bet_count, 2) || "" }}
               </q-td>
@@ -86,6 +86,7 @@
   import { usePermission } from "@/hook/usePermission"
   import { BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useExport } from "@/hook/useExport"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
 
   const { permission } = usePermission()
 
@@ -93,6 +94,7 @@
   const route = useRoute()
   const router = useRouter()
   const queryStore = useQueryStore()
+  const { walletSwitch } = useWalletBouns()
   const { isAdminMode, isGeneralAgentMode, isAgentMode } = useEnv()
 
   const queryConfigs = computed<IQueryConfig>(() => {
@@ -100,7 +102,6 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
-      useWalletType: true,
       useExport: permission.value.export
     }
     // 區分環境
@@ -111,12 +112,14 @@
       baseConfig.useAdminAgentAccount = true
     }
     baseConfig.useCurrency = true
-    baseConfig.useWalletType = true
+    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+      baseConfig.useWalletType = true
+    }
     baseConfig.useGameType = true
     baseConfig.useGameCode = true
     baseConfig.useDatePicker = true
-    baseConfig.useTimePicker = true
-    baseConfig.useMultiBetReportDateType = true
+    baseConfig.useTimePicker = false
+    baseConfig.useMultiBetReportDateType = false
     return baseConfig
   })
 
@@ -130,7 +133,7 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const { currency } = route.query
-    return [
+    const baseColumns: CustomQTableProps["columns"] = [
       {
         name: "product_code",
         label: t("table_header.product"),
@@ -154,14 +157,14 @@
         sortable: false,
         align: "center"
       },
-      {
-        name: "player_count",
-        label: t("table_header.bet_quantity"),
-        field: "player_count",
-        sortable: false,
-        align: "center",
-        totalColumn: "player_count"
-      },
+      // {
+      //   name: "player_count",
+      //   label: t("table_header.bet_quantity"),
+      //   field: "player_count",
+      //   sortable: false,
+      //   align: "center",
+      //   totalColumn: "player_count"
+      // },
       {
         name: "bet_count",
         label: t("table_header.order_amount"),
@@ -244,8 +247,13 @@
         totalColumn: currency ? "bonus" : ""
       }
     ]
+
+    return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
   })
+
   function onAction(row: GetProductBetReportList) {
+    // 投注報表、產品投注報表暫不提供點進第二層明細
+    return
     const { start, end, game_type, code } = route.query
     router.push({
       name: "ProductBetReportDetail",

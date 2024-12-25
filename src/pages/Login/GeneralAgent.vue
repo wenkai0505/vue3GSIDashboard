@@ -4,8 +4,9 @@
       <q-form class="items-center justify-center">
         <div class="row q-col-gutter-md">
           <div class="col-12">
-            <div class="q-mx-auto text-center q-pa-lg logoWrapper">
-              <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" />
+            <div class="q-mx-auto text-center q-pa-lg logoWrapper" v-if="!siteLoading">
+              <q-img class="logo" :src="loginLogoImg(envData().VITE_APP_MODE)" v-if="webSiteLogo === ''" />
+              <q-img class="logo" :src="webSiteLogo" v-else />
             </div>
 
             <div class="row items-center justify-center q-mx-auto" style="width: 17.375rem">
@@ -84,10 +85,10 @@
               </div>
 
               <p class="text-center q-mb-none text-grey-6 copyright">
-                Copyright &copy;{{ nowYear }} GamingSoft. All rights reserved.
+                Copyright &copy;{{ nowYear }} {{ webSiteTitle }}. All rights reserved.
               </p>
               <p class="text-center q-mb-xl text-grey-6 copyright">
-                {{ $t("common.copy_right") }} &copy;{{ nowYear }} GamingSoft.
+                {{ $t("common.copy_right") }} &copy;{{ nowYear }} {{ webSiteTitle }}.
               </p>
             </div>
           </div>
@@ -106,8 +107,11 @@
   import { useUserInfo } from "src/hook/useUserInfo"
   import { useImage } from "@/hook/useImage"
   import { login, LoginData } from "@/api/login"
+  import { getSiteLogo } from "@/api/common"
   import { useI18n } from "vue-i18n"
   import { useRule } from "src/hook/useRule"
+  import { useSiteStore } from "src/stores/siteStore"
+  import { useFavicon } from "@vueuse/core"
 
   const { t } = useI18n()
   const rules = useRule()
@@ -115,6 +119,7 @@
   const { userInfo } = useUserInfo()
   const $q = useQuasar()
   const router = useRouter()
+  const siteStore = useSiteStore()
 
   const nowYear = computed(() => genTimeFormat(new Date(), "yyyy"))
 
@@ -138,6 +143,8 @@
   const passwordRef = ref()
   const recaptchaRef = ref()
 
+  const webSiteTitle = ref("")
+  const webSiteLogo = ref("")
   const { envData } = useEnv()
 
   const formData = reactive({
@@ -150,6 +157,7 @@
   const { loginLogoImg } = useImage()
 
   const loading = ref(false)
+  const siteLoading = ref(true)
 
   const onSubmit = async () => {
     // const userInfoStore = useUserInfoStore()
@@ -184,6 +192,7 @@
     loading.value = true
 
     const res = await login(sendData)
+    loading.value = false
     if (res.code === 0) {
       sessionStorage.setItem("publicToken", res.data.accessToken)
       sessionStorage.setItem("account", formData.account)
@@ -212,7 +221,23 @@
     recaptchaRef.value.resetValidation()
   }
 
-  onMounted(() => {})
+  onMounted(async () => {
+    const res = await getSiteLogo()
+    if (res.code === 0) {
+      const { bo_logo, bo_ico, title, updated_time } = res.data
+      if (bo_logo !== "") {
+        webSiteLogo.value = `${envData().VITE_APP_BASE_API}/${bo_logo}?updateTime=${updated_time}`
+      }
+      if (bo_ico !== "") {
+        useFavicon(`/${bo_ico}?updateTime=${updated_time}`, {
+          baseUrl: envData().VITE_APP_BASE_API,
+          rel: "icon"
+        })
+      }
+      webSiteTitle.value = title
+      siteLoading.value = false
+    }
+  })
 </script>
 
 <style lang="scss" scoped>

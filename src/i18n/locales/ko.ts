@@ -72,7 +72,18 @@ export default {
   "kyc_type": {},
   "kyc_status": {},
   "kyc_common": {},
-  "website_settings_reg": {},
+  "website_settings_reg": {
+    "middle_name": "중간 이름",
+    "last_name": "성",
+    "city": "도시",
+    "country_name": "국가",
+    "region": "지역",
+    "province": "주/도",
+    "area": "구역",
+    "postal_code": "우편번호",
+    "job_type_details": "직업 유형 세부사항",
+    "income_source_details": "소득원 세부사항"
+  },
   "member_customize_column": {
     "male": "남성",
     "female": "여성",
@@ -81,6 +92,17 @@ export default {
     "business": "비즈니스",
     "inheritance": "상속",
     "investment": "투자",
-    "pension": "연금"
+    "pension": "연금",
+    "savings": "저축",
+    "dividends": "배당금",
+    "others": "기타",
+    "venue_1": "장소 일",
+    "venue_2": "장소 이",
+    "venue_3": "장소 삼",
+    "venue_4": "장소 사",
+    "venue_5": "장소 오",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
   }
 };

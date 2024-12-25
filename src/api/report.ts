@@ -1,5 +1,5 @@
 import * as fakeData from "@/api/fakeData/dayReportDetail"
-import { get } from "@/utils/request"
+import { get, put } from "@/utils/request"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
 import { ERROR_CODE, CURRENCY_TYPE, DATE_TYPE, BET_REPORT_DATE_TYPE } from "@/utils/constants"
@@ -704,6 +704,83 @@ export const getMemberBetReportExport = async (params: Request.GetMemberBetRepor
   }
   const response = await get<any>("/bet/report/member/list/export", payload, {
     name: "getMemberBetReportExport",
+    responseType: "blob"
+  })
+  return response
+}
+
+export const getPromotionExport = async (params: Request.GetPromotionList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    title: params.title,
+    type: params.type,
+    currency_id: params.currency_id,
+    status: params.status,
+    offset: params.offset,
+    size: params.size,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false)
+  }
+  const response = await get<any>("/promotions/review/list/export", payload, {
+    name: "getPromotionExport"
+  })
+
+  return response
+}
+
+export const getDailyOverviewtFieldsAvailable = async () => {
+  const response = await get<string[]>("/report/daily-overview/fields/available", null, {
+    name: "getDailyOverviewtFieldsAvailable"
+  })
+
+  return response
+}
+
+export const getDailyOverviewtSetting = async () => {
+  const response = await get<Response.DailyOverviewtSetting>("/report/daily-overview/settings", null, {
+    name: "getDailyOverviewtSetting"
+  })
+  return response
+}
+
+export const updateDailyOverviewtSetting = async (params: Response.DailyOverviewtSetting) => {
+  return put("/report/daily-overview/settings", params, { name: "updateDailyOverviewtSetting" })
+}
+
+export const getDailyOverviewtReportList = async (params: Request.GetDailyOverviewtReportList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
+    offset: params.offset,
+    size: params.size
+  }
+
+  const response = await get<Response.BaseList<Response.GetDailyOverviewtReportList>>(
+    "/report/daily-overview",
+    payload,
+    {
+      name: "getDailyOverviewtReportList"
+    }
+  )
+
+  return response
+}
+
+export const getDailyOverviewtReportExport = async (params: Request.GetDailyOverviewtReportExport) => {
+  const { genTimeFormat } = useCommon()
+
+  const payload = {
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd", false),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd", false),
+    offset: params.offset,
+    size: params.size
+  }
+
+  const response = await get<Blob>("/report/daily-overview/export", payload, {
+    name: "getDailyOverviewtReportExport",
     responseType: "blob"
   })
   return response

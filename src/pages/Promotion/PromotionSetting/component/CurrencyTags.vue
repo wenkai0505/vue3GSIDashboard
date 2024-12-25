@@ -71,13 +71,17 @@
     const rewardCurrencyValueList = form.value.reward
       .map((e) => CURRENCY_TYPE.Enums[e.currency as keyof typeof CURRENCY_TYPE.Enums])
       .filter((currency) => currency !== undefined)
+
     form.value.filteredGatewayList = gatewayList.value.filter((item) => rewardCurrencyValueList.includes(item.currency))
   }
   watch(
     checkCurreny,
     (newValue) => {
       if (newValue.list.length === 0) {
+        //如果沒有選任何幣種
         form.value.reward = []
+        form.value.filteredGatewayList = []
+        form.value.payment_gateway = []
         return
       }
       const rewardCurrencyList = form.value.reward.map((e) => e.currency)

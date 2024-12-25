@@ -159,8 +159,9 @@
     <!-- menu -->
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered class="bg-main-light-color" :width="270">
       <q-item class="divLogo">
-        <div class="logo-style logo-custom">
-          <img :src="logoImg()" />
+        <div class="logo-style logo-custom" v-if="isLoading">
+          <img :src="logoImg()" v-if="webSiteLogo === ''" />
+          <img :src="webSiteLogo" v-else />
         </div>
       </q-item>
       <q-list class="menu-style menu-list">
@@ -222,7 +223,9 @@
   import { REPORT_TIMEZONE_TYPE, PERMISSION, LANGUAGE_TYPE } from "src/utils/constants"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
   import { authWhiteIp } from "@/api/systemSettings"
+  import { getSiteLogo } from "@/api/common"
   import { useLanguage } from "src/composables/useLanguage"
+  import { useFavicon } from "@vueuse/core"
 
   export default defineComponent({
     name: "MainLayout",
@@ -266,9 +269,24 @@
         selectedLanguage.value = newLanguage
         languageStore.setLanguage(newLanguage)
       }
+      const webSiteLogo = ref("")
       const isLoading = ref(false)
       onMounted(async () => {
-        await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting()])
+        await Promise.all([permissionStore.fetchPermissionList(), getAgentSetting(), getSiteLogo()])
+          .then(([permissionListRes, agentSettingRes, siteLogoRes]) => {
+            if (siteLogoRes.code === 0) {
+              const { bo_logo, bo_ico, updated_time } = siteLogoRes.data
+              if (bo_logo !== "") {
+                webSiteLogo.value = `${envData().VITE_APP_BASE_API}/${bo_logo}?updateTime=${updated_time}`
+              }
+              if (bo_ico !== "") {
+                useFavicon(`/${bo_ico}?updateTime=${updated_time}`, {
+                  baseUrl: envData().VITE_APP_BASE_API,
+                  rel: "icon"
+                })
+              }
+            }
+          })
           .catch((error) => {
             console.log(error)
           })
@@ -493,7 +511,9 @@
         isAgentMode,
         isLoading,
         availableLanguages,
-        LANGUAGE_TYPE
+        LANGUAGE_TYPE,
+        siteStore,
+        webSiteLogo
       }
     }
   })
@@ -560,14 +580,10 @@
   }
 
   .logo-style {
-    width: 100%;
     display: flex;
-    justify-content: center;
-    align-items: center;
-
+    height: 50%;
     > img {
-      width: 13.6875rem;
-      height: 4.4375rem;
+      width: 100%;
     }
   }
 

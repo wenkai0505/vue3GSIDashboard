@@ -45,7 +45,9 @@
       })
       return false
     }
-
+    form.value.reward = form.value.reward.filter(
+      (item, index, self) => index === self.findIndex((t) => t.currency === item.currency)
+    )
     nextPrevStep(true)
   }
 </script>

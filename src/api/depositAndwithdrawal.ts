@@ -20,7 +20,7 @@ export const getDepositList = (params: Request.GetDepositAndWithdrawalList) => {
     operator: params.operator,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
-    date_type: 0,
+    date_type: params.dateType ? params.dateType : 1,
     offset: params.offset,
     size: params.size
   }
@@ -28,10 +28,10 @@ export const getDepositList = (params: Request.GetDepositAndWithdrawalList) => {
   if (params.firstDeposit !== undefined && params.firstDeposit !== null) {
     payload.is_first = (params.firstDeposit as any) === 1
   }
-
+  /*
   if (params.dateType !== undefined && params.dateType !== null) {
-    payload.date_type = params.dateType === 0 ? 1 : 2
-  }
+    payload.date_type = params.dateType
+  }*/
 
   return get<Response.GetDepositAndWithdrawalList>("/deposit_entry/list", payload, {
     name: "getDepositList"
@@ -83,7 +83,7 @@ export const getDepositDetail = (params: Request.GetDepositAndWithdrawalDetail) 
   )
 
 export const getWithdrawDetail = (params: Request.GetDepositAndWithdrawalDetail) =>
-  get<Response.GetDepositAndWithdrawalList>(
+  get<Response.DepositAndWithdrawalDetailItem>(
     `/withdraw_entry/${params.id}`,
     {},
     {
@@ -135,6 +135,7 @@ export const exportWithdrawalList = async (params: Request.GetDepositAndWithdraw
     currency_id: params.currency,
     is_first: params.firstDeposit,
     status: params.saveStatus,
+    failure_message: params.remark,
     operator: params.operator,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),

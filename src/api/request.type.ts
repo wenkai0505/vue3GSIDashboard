@@ -13,6 +13,7 @@ import {
   GIFT_TYPE,
   RECEIVE_STATUS,
   GAME_TYPE,
+  CUSTOMER_SERVICES,
   CMS_TYPE,
   CMS_ARRANGEMENT,
   CMS_ENTRANCE_SORT,
@@ -145,6 +146,7 @@ export type GetDepositAndWithdrawalList = BaseRequest & {
   end: number
   dateType: number
   selfExclusionStatus: string
+  remark?: string
 }
 export type GetDepositAndWithdrawalDetail = {
   id?: number
@@ -457,6 +459,24 @@ export type GetMemberBetReportList = BaseRequest & {
   memberTag?: number
   not_label?: number
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  start?: string
+  start_date: string
+  end?: string
+  end_date: string
+}
+
+export type GetDailyOverviewtReportList = BaseRequest & {
+  currency?: number
+  currency_id: number
+  start?: string
+  start_date: string
+  end?: string
+  end_date: string
+}
+
+export type GetDailyOverviewtReportExport = BaseRequest & {
+  currency?: number
+  currency_id: number
   start?: string
   start_date: string
   end?: string
@@ -913,6 +933,7 @@ export type GetPromotionList = BaseRequest & {
   wallet_type?: BONUS_WALLET_TYPE.Enums
   start?: number
   end?: number
+  status?: string
 }
 
 export type PromotionInfo = {
@@ -965,6 +986,7 @@ export type AddPromotionItem = {
   show_component: boolean
   bankCardTags?: number[]
   electronicWallet?: number[]
+  ExternalChannelTags?: number[]
   thirdPayment?: number[]
   filteredGatewayList?: promotionGatewayItem[]
   payment_gateway?: number[]
@@ -989,6 +1011,7 @@ export type GetPromotionReviewList = BaseRequest & {
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  memberAccount: string
   start?: number
   end?: number
 }
@@ -1483,9 +1506,13 @@ export type PutSettings = {
   // require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
   customer_services: {
-    "Unus Live Chat": {
+    [CUSTOMER_SERVICES.Enums.Unus]: {
       appID: string
       compID: string
+      enable: boolean
+    }
+    [CUSTOMER_SERVICES.Enums.TextLiveChat]: {
+      appID: string
       enable: boolean
     }
   }
