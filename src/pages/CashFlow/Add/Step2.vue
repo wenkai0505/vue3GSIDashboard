@@ -31,7 +31,7 @@
     </q-card-section>
     <q-card-section>
       <div class="row q-col-gutter-md">
-        <div class="items-center col-6 p_select q-flex">
+        <div class="items-center col-5 p_select q-flex">
           <span>{{ $t("edit_form.deposit_limit") }}</span>
           <q-number
             v-model="form.deposit_min"
@@ -39,12 +39,26 @@
             dense
             square
             borderless
-            class="edit-input q-ml-md"
+            class="edit-input q-ml-md input-w"
           />
           <span class="q-mx-sm">~</span>
-          <q-number v-model="form.deposit_max" :options="generalOptions" dense square borderless class="edit-input" />
+          <q-number
+            v-model="form.deposit_max"
+            :options="generalOptions"
+            dense
+            square
+            borderless
+            class="edit-input input-w"
+          />
         </div>
-        <div v-if="form.type !== FUND_METHOD_TYPE.Enums.MoneyTransfer" class="row items-center col-6 p_select">
+        <div
+          v-if="
+            form.type !== FUND_METHOD_TYPE.Enums.MoneyTransfer &&
+            form.type !== FUND_METHOD_TYPE.Enums.CryptoWallet &&
+            form.type !== FUND_METHOD_TYPE.Enums.CryptoWalletThird
+          "
+          class="items-center col-5 p_select q-flex"
+        >
           <span>{{ $t("edit_form.withdrawal_limit") }}</span>
           <q-number
             v-model="form.withdraw_min"
@@ -52,7 +66,7 @@
             dense
             square
             borderless
-            class="edit-input q-ml-md"
+            class="edit-input q-ml-md input-w"
           />
           <span class="q-mx-sm">~</span>
           <q-number
@@ -61,11 +75,12 @@
             dense
             square
             borderless
-            class="edit-input q-ml-md"
+            class="edit-input q-ml-md input-w"
           />
         </div>
       </div>
     </q-card-section>
+
     <q-card-section>
       <div class="row custom">
         <div class="row items-center col-5 p_select">
@@ -508,5 +523,8 @@
     .custom-span {
       line-height: 1.8rem;
     }
+  }
+  .input-w {
+    width: 100px;
   }
 </style>
