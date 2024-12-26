@@ -38,7 +38,7 @@
                 {{ getDynamicLangValue(props.row.level_name) }}
               </q-td>
               <q-td key="payment_type" :props="props">
-                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums]) }}
+                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="payment_gateway_name" :props="props">
                 {{ props.row.payment_gateway_name }}
@@ -66,7 +66,7 @@
                 <span v-else> N </span>
               </q-td>
               <q-td key="status" :props="props">
-                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums]) }}
+                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <!-- 失敗訊息 -->
               <q-td key="remark" :props="props">
@@ -363,6 +363,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useDepositNumber: true,
+    useRefTransCode: true,
     useMemberAccount: true,
     usePaymentType: true,
     useTierWhenDepositing: true,

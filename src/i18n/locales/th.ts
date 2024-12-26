@@ -311,6 +311,14 @@ export default {
     "self_excluded": "ไม่รวม",
     "self_active": "คล่องแคล่ว",
     "self_inactive": "ไม่ได้ใช้งาน",
+    "deposit_message": "ข้อความฝาก",
+    "detailed_upload": "อัพโหลดแบบละเอียด",
+    "pointing_location": "ตำแหน่งที่ชี้ไป",
+    "expired": "หมดอายุแล้ว",
+    "adding": "กำลังเพิ่ม",
+    "in_use": "กำลังใช้งาน",
+    "expiration_time": "เวลาหมดอายุ",
+    "add_domain": "เพิ่มโดเมนใหม่",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -474,7 +482,8 @@ export default {
     "websiteInformation": "การตั้งค่าข้อมูลเว็บไซต์",
     "getMoney": "รับเงินของขวัญ",
     "kyc": "KYC",
-    "news": "NEWS"
+    "news": "NEWS",
+    "collaborationDomain": "การจัดการโดเมนพันธมิตร"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -691,7 +700,9 @@ export default {
     "post_change_level": "ระดับสมาชิกหลังการเปลี่ยนแปลง",
     "exclude_member_level": "ไม่รวมระดับสมาชิก",
     "wallet_type": "ประเภทกระเป๋าสตางค์",
-    "self_exclusion_status": "สถานะการยกเว้นตนเอง"
+    "self_exclusion_status": "สถานะการยกเว้นตนเอง",
+    "collaboration_domain": "ชื่อโดเมน",
+    "ref_trans_code": "รหัสชำระเงิน"
   },
   "table_header": {
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
@@ -1063,7 +1074,9 @@ export default {
     "unique_logins": "การเข้าสู่ระบบที่ไม่ซ้ำกัน",
     "unique_bets": "จำนวนการเดิมพันที่ไม่ซ้ำกัน",
     "field_settings": "การตั้งค่าช่องข้อมูล",
-    "value_multiplier": "ตัวคูณค่า"
+    "value_multiplier": "ตัวคูณค่า",
+    "domain_name": "ชื่อโดเมน",
+    "domain": "โดเมน"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1292,6 +1305,7 @@ export default {
     "please_enter_date": "กรุณากรอกวันที่",
     "lower_than_the_previous_level": "จำนวนเงินเกณฑ์ต้องไม่ต่ำกว่าระดับก่อนหน้า",
     "bonus_cannot_be_0": "Tiền thưởng không thể bằng 0",
+    "amount_cannot_be_0": "จำนวนต้องไม่เป็น 0",
     "query_time_cannot_two_months": "เวลาในการสืบค้นต้องไม่เกินสองเดือน",
     "please_select_permission_level": "โปรดเลือกระดับการอนุญาต",
     "Please_enter_the_quota_amount ": "กรุณากรอกจำนวนเงินและจำนวนเงินต้องมากกว่า 0",
@@ -1439,7 +1453,9 @@ export default {
     "recommended_square": "ขอแนะนำให้ใช้อัตราส่วนสี่เหลี่ยมจัตุรัสสำหรับรูปภาพทางเข้า",
     "image_file_size": "ขนาดไฟล์ต่ำกว่า {limit}",
     "px": "พิกเซล",
-    "gift_money": "เงินของขวัญ"
+    "gift_money": "เงินของขวัญ",
+    "deposit_remarks": "หมายเหตุการฝากเงิน",
+    "protocol": "โปรโตคอล"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -1549,11 +1565,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "โอนเงินผ่านธนาคาร",
     "electronic_wallet": "กระเป๋าเงินอิเล็กทรอนิกส์",
-    "crypto_wallet": "กระเป๋าเงินคริปโต",
+    "crypto_wallet_trans": "กระเป๋าเงินคริปโตโอน",
     "apple_pay": "แอปเปิ้ลเพย์",
     "paypal": "เพย์พาว",
     "third_party_payment": "การชำระเงินของบุคคลที่สาม",
-    "external_channel_transfer": "ช่องพิเศษ"
+    "external_channel_transfer": "ช่องพิเศษ",
+    "crypto_wallet_third": "ชำระด้วยคริปโต"
   },
   "service_type": {
     "deposit_flow": "กระแสการฝากเงิน",
@@ -1752,8 +1769,8 @@ export default {
   },
   "website_settings_reg": {
     "account": "บัญชี",
-    "password": "ตัวตรวจสอบสิทธิ์แบบสองปัจจัย",
-    "confirm_password": "การตั้งค่าผลิตภัณฑ์",
+    "password": "รหัสผ่าน",
+    "confirm_password": "ยืนยันรหัสผ่าน",
     "ref_account": "ผู้แนะนำ",
     "fullname": "ชื่อจริง",
     "nickname": "ชื่อเล่น",
@@ -1779,7 +1796,7 @@ export default {
     "account_registration_login": "การลงทะเบียนบัญชี/เข้าสู่ระบบ",
     "mobile_registration_ogin": "การลงทะเบียนและเข้าสู่ระบบโทรศัพท์มือถือ",
     "editable": "แก้ไขได้",
-    "view": "ยืนยันรหัสผ่าน",
+    "view": "แสดง",
     "order": "คำสั่ง",
     "member_level": "ระดับสมาชิก",
     "gender": "เพศ",
