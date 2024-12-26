@@ -340,7 +340,7 @@
             {{ $t("common.deposit_message") }}
           </div>
           <div class="q-mb-md">
-            <p v-for="(item, index) in dialogData.remark.content">{{ item.title }} : {{ item.content }}</p>
+            <p v-for="(item, index) in dialogData.remark.contents">{{ item.title }} : {{ item.content }}</p>
           </div>
         </div>
         <div class="col-12">
@@ -348,7 +348,7 @@
             {{ $t("common.detailed_upload") }}
           </div>
           <div class="q-mb-md">
-            <img v-for="(item, index) in dialogData.remark.image" :src="item" />
+            <img v-for="(item, index) in dialogData.remark.images" :src="item" />
           </div>
         </div>
       </div>
@@ -392,11 +392,11 @@
   import memberTagOption from "@/components/forms/memberTagOption.vue"
   import { useLanguageStore } from "src/stores/languageStore"
   import { usePermission } from "@/hook/usePermission"
-  import { useSiteStore } from "src/stores/siteStore"
+  import { useEnv } from "src/hook/useEnv"
 
   const { permission } = usePermission()
-  const siteStore = useSiteStore()
-
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   const { t } = useI18n()
   const $q = useQuasar()
   const queryConfigs = reactive<IQueryConfig>({
@@ -628,7 +628,7 @@
   const dialogData = reactive({
     detail: {} as DepositAndWithdrawalItem,
     edit: {},
-    remark: {} as { trans_code: string; content: { title: string; content: string }[]; image: string[] }
+    remark: {} as { trans_code: string; contents: { title: string; content: string }; images: string[] }
   })
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
@@ -705,18 +705,20 @@
   }
   //取得該筆存款詳細內容
   const getRemark = async (trans_code: string) => {
-    /* const sendData = {
+    const sendData = {
       trans_code: trans_code,
-      lang: siteStore.boDefaultLang
+      lang: languageStore.currentLanguage
     }
     const { data } = await getGatewayRemark(sendData)
-    if(data){
-    dialogData.remark.content = data.content
-    dialogData.remark.image = data.image
-    dialogData.remark.trans_code = trans_code
-  }
-    console.log(data)*/
-    dialogData.remark.trans_code = trans_code
+    if (data) {
+      dialogData.remark.contents = data.content
+      dialogData.remark.images = data.images.map((image) => {
+        return `${VITE_APP_BASE_API}/${image}`
+      })
+      dialogData.remark.trans_code = trans_code
+    }
+
+    /* dialogData.remark.trans_code = trans_code
     dialogData.remark.content = [
       {
         title: "存款資訊",
@@ -731,7 +733,7 @@
       "https://i4.disp.cc/imgur_b/CU/Xk7id9Ib.jpeg",
       "https://i4.disp.cc/imgur_b/CU/Xk7id9Ib.jpeg",
       "https://i4.disp.cc/imgur_b/CU/Xk7id9Ib.jpeg"
-    ]
+    ]*/
   }
 
   //存款備註 end
