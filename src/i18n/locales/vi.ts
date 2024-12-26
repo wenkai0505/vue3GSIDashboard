@@ -311,6 +311,14 @@ export default {
     "self_excluded": "Đã loại trừ",
     "self_active": "Tích cực",
     "self_inactive": "Không tích cực",
+    "deposit_message": "Tin nhắn gửi tiền",
+    "detailed_upload": "Tải lên chi tiết",
+    "pointing_location": "Vị trí trỏ đến",
+    "expired": "Đã hết hạn",
+    "adding": "Đang thêm",
+    "in_use": "Đang sử dụng",
+    "expiration_time": "Thời gian hết hạn",
+    "add_domain": "Thêm miền mới",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -474,7 +482,8 @@ export default {
     "websiteInformation": "Thông tin trang web",
     "getMoney": "Nhận tiền quà",
     "kyc": "KYC",
-    "news": "TIN TỨC"
+    "news": "TIN TỨC",
+    "collaborationDomain": "Quản lý miền liên kết"
   },
   "btn": {
     "query": "thông số",
@@ -691,7 +700,9 @@ export default {
     "post_change_level": "Cấp độ thành viên sau khi thay đổi",
     "exclude_member_level": "Loại trừ cấp độ thành viên",
     "wallet_type": "Loại ví",
-    "self_exclusion_status": "Trạng thái tự loại trừ"
+    "self_exclusion_status": "Trạng thái tự loại trừ",
+    "collaboration_domain": "Tên miền",
+    "ref_trans_code": "Mã thanh toán"
   },
   "table_header": {
     "before_after_login": "Trước/sau khi đăng nhập",
@@ -1063,7 +1074,9 @@ export default {
     "unique_logins": "Số lượt đăng nhập duy nhất",
     "unique_bets": "Số cược duy nhất",
     "field_settings": "Cài đặt trường",
-    "value_multiplier": "Hệ số nhân giá trị"
+    "value_multiplier": "Hệ số nhân giá trị",
+    "domain_name": "Tên miền",
+    "domain": "Miền"
   },
   "message": {
     "success": "Thành công",
@@ -1292,6 +1305,7 @@ export default {
     "please_enter_date": "Vui lòng nhập ngày",
     "lower_than_the_previous_level": "Số ngưỡng không thể thấp hơn mức trước đó",
     "bonus_cannot_be_0": "Tiền thưởng không thể bằng 0",
+    "amount_cannot_be_0": "Số tiền không thể bằng 0",
     "query_time_cannot_two_months": "Thời gian truy vấn không thể vượt quá hai tháng",
     "please_select_permission_level": "Vui lòng chọn cấp độ quyền",
     "Please_enter_the_quota_amount ": "Vui lòng nhập số tiền và số tiền phải lớn hơn 0",
@@ -1439,7 +1453,9 @@ export default {
     "recommended_square": "Nên sử dụng tỷ lệ hình vuông cho hình ảnh lối vào",
     "image_file_size": "Kích thước tệp dưới {limit}",
     "px": "px",
-    "gift_money": "tiền quà tặng"
+    "gift_money": "tiền quà tặng",
+    "deposit_remarks": "nhận xét gửi tiền",
+    "protocol": "Giao thức"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -1549,11 +1565,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "Chuyển khoản ngân hàng",
     "electronic_wallet": "Ví điện tử",
-    "crypto_wallet": "Ví tiền điện tử",
+    "crypto_wallet_trans": "Ví tiền điện tử Chuyển khoản",
     "apple_pay": "Apple Pay",
     "paypal": "Paypal",
     "third_party_payment": "Thanh toán của bên thứ ba",
-    "external_channel_transfer": "kênh phụ"
+    "external_channel_transfer": "kênh phụ",
+    "crypto_wallet_third": "Thanh toán Crypto"
   },
   "service_type": {
     "deposit_flow": "Dòng tiền gửi",

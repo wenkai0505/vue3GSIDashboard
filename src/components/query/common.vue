@@ -438,6 +438,7 @@
     useExcludeMemberLevel: "not_level",
     useDepositNumber: "depositNumber",
     useWithdrawNumber: "withdrawNumber",
+    useRefTransCode: "ref_trans_code",
     useCurrency: "currency",
     useProduct: "product",
     useGameType: "game_type",
