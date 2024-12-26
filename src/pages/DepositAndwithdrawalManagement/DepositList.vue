@@ -21,14 +21,17 @@
           <template #body="props">
             <q-tr>
               <q-td key="id" :props="props">
+                <span :style="{ color: catchQueryForm.ref_trans_code !== undefined ? 'orange' : 'black' }">
+                  {{ props.row.trans_code }}
+                </span>
                 <!-- <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.id }}</q-btn> -->
-                {{ props.row.trans_code }}
               </q-td>
               <!-- <q-td key="member_account" :props="props" @click="onOpenDetail(props.row)"> -->
               <q-td key="member_account" :props="props">
                 <!-- <q-btn flat fab-mini color="blue">
                   {{ props.row.member_account }}
                 </q-btn> -->
+
                 {{ props.row.member_account }}
               </q-td>
               <q-td key="member_name" :props="props">
