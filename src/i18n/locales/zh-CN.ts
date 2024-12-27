@@ -313,6 +313,12 @@ export default {
     "self_inactive": "不活跃",
     "deposit_message": "存款讯息",
     "detailed_upload": "明细上传",
+    "pointing_location": "指向位置",
+    "expired": "已到期",
+    "adding": "添加中",
+    "in_use": "使用中",
+    "expiration_time": "到期时间",
+    "add_domain": "新增网域",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -476,7 +482,8 @@ export default {
     "websiteInformation": "网站资讯",
     "getMoney": "领取礼金",
     "kyc": "了解你的客户审核",
-    "news": "最新消息"
+    "news": "最新消息",
+    "collaborationDomain": "合营推广网域管理"
   },
   "btn": {
     "query": "筛选",
@@ -693,7 +700,9 @@ export default {
     "post_change_level": "异动后层级",
     "exclude_member_level": "排除会员层级",
     "wallet_type": "钱包类型",
-    "self_exclusion_status": "自我排除状态"
+    "self_exclusion_status": "自我排除状态",
+    "collaboration_domain": "网域名称",
+    "ref_trans_code": "支付商编号"
   },
   "table_header": {
     "before_after_login": "登入前/后",
@@ -1065,7 +1074,9 @@ export default {
     "unique_logins": "独立登录次数",
     "unique_bets": "独立投注数",
     "field_settings": "栏位设定",
-    "value_multiplier": "数值倍率"
+    "value_multiplier": "数值倍率",
+    "domain_name": "网域名称",
+    "domain": "网域"
   },
   "message": {
     "success": "成功",

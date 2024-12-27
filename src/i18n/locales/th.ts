@@ -313,6 +313,12 @@ export default {
     "self_inactive": "ไม่ได้ใช้งาน",
     "deposit_message": "ข้อความฝาก",
     "detailed_upload": "อัพโหลดแบบละเอียด",
+    "pointing_location": "ตำแหน่งที่ชี้ไป",
+    "expired": "หมดอายุแล้ว",
+    "adding": "กำลังเพิ่ม",
+    "in_use": "กำลังใช้งาน",
+    "expiration_time": "เวลาหมดอายุ",
+    "add_domain": "เพิ่มโดเมนใหม่",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -476,7 +482,8 @@ export default {
     "websiteInformation": "การตั้งค่าข้อมูลเว็บไซต์",
     "getMoney": "รับเงินของขวัญ",
     "kyc": "KYC",
-    "news": "NEWS"
+    "news": "NEWS",
+    "collaborationDomain": "การจัดการโดเมนพันธมิตร"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -693,7 +700,9 @@ export default {
     "post_change_level": "ระดับสมาชิกหลังการเปลี่ยนแปลง",
     "exclude_member_level": "ไม่รวมระดับสมาชิก",
     "wallet_type": "ประเภทกระเป๋าสตางค์",
-    "self_exclusion_status": "สถานะการยกเว้นตนเอง"
+    "self_exclusion_status": "สถานะการยกเว้นตนเอง",
+    "collaboration_domain": "ชื่อโดเมน",
+    "ref_trans_code": "รหัสชำระเงิน"
   },
   "table_header": {
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
@@ -1065,7 +1074,9 @@ export default {
     "unique_logins": "การเข้าสู่ระบบที่ไม่ซ้ำกัน",
     "unique_bets": "จำนวนการเดิมพันที่ไม่ซ้ำกัน",
     "field_settings": "การตั้งค่าช่องข้อมูล",
-    "value_multiplier": "ตัวคูณค่า"
+    "value_multiplier": "ตัวคูณค่า",
+    "domain_name": "ชื่อโดเมน",
+    "domain": "โดเมน"
   },
   "message": {
     "success": "ความสำเร็จ",

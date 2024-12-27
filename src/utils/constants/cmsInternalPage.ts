@@ -60,7 +60,10 @@ export enum Enums {
   KYC = 20,
 
   /** NEWS */
-  NEWS = 21
+  NEWS = 21,
+
+  /** 聯絡我們 */
+  CONTACT_US = 22
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -84,5 +87,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.WEBSITE_INFORMATION]: "menu.websiteInformation",
   [Enums.RECEIVE_BONUS]: "menu.getMoney",
   [Enums.KYC]: "menu.kyc",
-  [Enums.NEWS]: "menu.news"
+  [Enums.NEWS]: "menu.news",
+  [Enums.CONTACT_US]: "menu.contactUs"
 }

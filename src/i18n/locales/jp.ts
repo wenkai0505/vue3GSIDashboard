@@ -313,6 +313,12 @@ export default {
     "self_inactive": "非アクティブ",
     "deposit_message": "デポジットメッセージ",
     "detailed_upload": "詳細なアップロード",
+    "pointing_location": "指定位置",
+    "expired": "期限切れ",
+    "adding": "追加中 ",
+    "in_use": "使用中",
+    "expiration_time": "有効期限",
+    "add_domain": "ドメイン追加",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -476,7 +482,8 @@ export default {
     "websiteInformation": "ウェブサイト情報",
     "getMoney": "ギフトお金を手に入れる",
     "kyc": "KYC",
-    "news": "NEWS"
+    "news": "NEWS",
+    "collaborationDomain": "アフィリエイトドメイン管理"
   },
   "btn": {
     "query": "フィルター",
@@ -693,7 +700,9 @@ export default {
     "post_change_level": "変更後層級",
     "exclude_member_level": "メンバーシップ層を除外する",
     "wallet_type": "財布の種類",
-    "self_exclusion_status": "自己排除ステータス"
+    "self_exclusion_status": "自己排除ステータス",
+    "collaboration_domain": "ドメイン名 ",
+    "ref_trans_code": "決済事業者番号"
   },
   "table_header": {
     "before_after_login": "ログイン前/後",
@@ -1065,7 +1074,9 @@ export default {
     "unique_logins": "ユニークログイン数",
     "unique_bets": "ユニークベット数",
     "field_settings": "フィールド設定",
-    "value_multiplier": "数値倍率"
+    "value_multiplier": "数値倍率",
+    "domain_name": "ドメイン名 (どめいんめい)",
+    "domain": "ドメイン"
   },
   "message": {
     "success": "成功",

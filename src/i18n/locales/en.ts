@@ -1,14 +1,14 @@
 export default {
   "common": {
     "agent": "Agent Account",
-    "general_agent": "General Agent Account",
-    "money_report": "Money Report",
+    "general_agent": "Master Account",
+    "money_report": "Cash Report",
     "user_report": "User Report",
     "member_settings": "Member Settings",
     "no_data": "No Data",
     "unknow": "Unknow",
     "all": "All",
-    "normal_deposit": "General deposit",
+    "normal_deposit": "Deposit",
     "fast_deposit": "Quick deposit",
     "bet_flow_type": "Bet",
     "commission_flow_type": "Commission",
@@ -19,9 +19,9 @@ export default {
     "disable": "Disable",
     "frozen": "Frozen",
     "un_frozen": "not frozen",
-    "send_success": "Distributed",
-    "send_pending": "Not distributed",
-    "first_last_and_total": "Showing {first} - {last} of {total} items",
+    "send_success": "Success",
+    "send_pending": "Reject",
+    "first_last_and_total": "From {first} to {last} of {total} items",
     "perpage_and_page": "{perPage} item / page",
     "modify_date": "Modified date",
     "reward_range": "Distribution cycle",
@@ -32,12 +32,12 @@ export default {
     "settle_date": "Settle Date",
     "apply_date": "Apply Date",
     "review_date": "Review Date",
-    "auto_deposit": "Automatic deposit",
-    "auto_withdraw": "Automatic withdrawal",
+    "auto_deposit": "Auto deposit",
+    "auto_withdraw": "Auto withdrawal",
     "promotion": "Promotions",
     "rebate": "rebate",
-    "abnormal_deduct": "Abnormal deduction from quota",
-    "abnormal_compensation": "Abnormal replenishment of quota",
+    "abnormal_deduct": "Abnormal deduction",
+    "abnormal_compensation": "Abnormal compensation",
     "delete": "Delete",
     "unlock": "Unlock",
     "lock": "Lock",
@@ -58,19 +58,19 @@ export default {
     "yesterday": "Yesterday",
     "today": "Today",
     "num_day": "Days {num}",
-    "these_two_days": "These Two Days",
-    "these_three_days": "These Three Days",
+    "these_two_days": "2 Days",
+    "these_three_days": "3 Days",
     "this_week": "This Week",
     "last_week": "Last Week",
     "this_month": "This Month",
     "last_month": "Last Month",
     "every_week": "Every Week",
-    "available_to_view": "Available To View",
+    "available_to_view": "View",
     "not_viewable": "Not Viewable",
     "editable": "Editable",
     "not_editable": "Not Editable",
-    "can_be_remitted": "Can Be Remitted",
-    "not_remittable": "Not Remittable",
+    "can_be_remitted": "Export",
+    "not_remittable": "Not export",
     "edit_member_account": "Edit member account",
     "member_info": "Member infos",
     "account_info": "Account infos",
@@ -86,8 +86,8 @@ export default {
     "binding": "Binding",
     "permission_information": "Permission Information",
     "check": "Check",
-    "edit_general_agency_management": "Edit General Agency",
-    "general_agent_information": "General Agent Information",
+    "edit_general_agency_management": "Edit Master",
+    "general_agent_information": "Master Information",
     "contact_person": "Contact Person",
     "not_bound": "Not bound",
     "available_currencies": "Available Currencies",
@@ -313,6 +313,13 @@ export default {
     "self_inactive": "Inactive",
     "deposit_message": "Deposit message",
     "detailed_upload": "Detailed upload",
+    "pointing_location": "Pointing Location",
+    "expired": "Expired",
+    "adding": "Adding",
+    "in_use": "In Use",
+    "expiration_time": "Expiration Time",
+    "add_domain": "Add Domain",
+
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -476,7 +483,8 @@ export default {
     "websiteInformation": "Website Information",
     "getMoney": "Get gift money",
     "kyc": "KYC",
-    "news": "NEWS"
+    "news": "NEWS",
+    "collaborationDomain": "Affiliate Domain Management"
   },
   "btn": {
     "query": "params",
@@ -693,7 +701,9 @@ export default {
     "post_change_level": "Membership Level After Change",
     "exclude_member_level": "Exclude membership tiers",
     "wallet_type": "Wallet Type",
-    "self_exclusion_status": "Self-Exclusion Status"
+    "self_exclusion_status": "Self-Exclusion Status",
+    "collaboration_domain": "Domain Name",
+    "ref_trans_code": "Merchant ID"
   },
   "table_header": {
     "before_after_login": "Before/after login",
@@ -1065,7 +1075,9 @@ export default {
     "unique_logins": "Unique Log Ins",
     "unique_bets": "Unique Bets",
     "field_settings": "Field Settings",
-    "value_multiplier": "Value Multiplier"
+    "value_multiplier": "Value Multiplier",
+    "domain_name": "Domain Name",
+    "domain": "Domain Name"
   },
   "message": {
     "success": "Success",
@@ -1253,22 +1265,22 @@ export default {
     "ZMW": "ZMW"
   },
   "statistics_label": {
-    "today_betting": "Betting today",
-    "today_winloss": "Win/loss today",
+    "today_betting": "Betting",
+    "today_winloss": "Win/loss",
     "yesterday_betting": "Yesterday's betting",
     "yesterday_winloss": "Yesterday's win/loss",
     "today_viewer": "Number of visitors",
     "today_login": "Number of logged in",
-    "betting_number": "Number of bettors",
+    "betting_number": "Number of player",
     "deposit": "Deposit",
     "withdraw": "Withdraw",
-    "winlose": "Net entry and exit"
+    "winlose": "Net"
   },
   "settlement_type": {
-    "un_settlement": "BET",
-    "tip": "TIP",
-    "settled": "SETTLED",
-    "void": "VOID"
+    "un_settlement": "Bet",
+    "tip": "in progress",
+    "settled": "Settled",
+    "void": "Cancelled"
   },
   "error_msg": {
     "date_type_is_required": "Please select at least one time type",
@@ -1311,9 +1323,9 @@ export default {
     "default_language_error": "The default language must be an open language with a check mark selected"
   },
   "page_log_type": {
-    "general_agent_management": "General agent account management",
+    "general_agent_management": "Master account management",
     "agent_management": "Agent account management",
-    "cash_report": "cash statement",
+    "cash_report": "Cash report",
     "member_management": "Member management"
   },
   "permission_level": {

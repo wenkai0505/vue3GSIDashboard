@@ -313,6 +313,12 @@ export default {
     "self_inactive": "不活躍",
     "deposit_message": "存款訊息",
     "detailed_upload": "明細上傳",
+    "pointing_location": "指向位置",
+    "expired": "已到期",
+    "adding": "添加中",
+    "in_use": "使用中",
+    "expiration_time": "到期時間",
+    "add_domain": "新增網域",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -476,7 +482,8 @@ export default {
     "websiteInformation": "網站資訊",
     "getMoney": "領取禮金",
     "kyc": "了解你的客戶審核",
-    "news": "最新消息"
+    "news": "最新消息",
+    "collaborationDomain": "合營推廣網域管理"
   },
   "btn": {
     "query": "篩選",
@@ -693,7 +700,9 @@ export default {
     "post_change_level": "異動後層級",
     "exclude_member_level": "排除會員層級",
     "wallet_type": "錢包類型",
-    "self_exclusion_status": "自我排除狀態"
+    "self_exclusion_status": "自我排除狀態",
+    "collaboration_domain": "網域名稱",
+    "ref_trans_code": "支付商編號"
   },
   "table_header": {
     "before_after_login": "登入前/後",
@@ -1065,7 +1074,9 @@ export default {
     "unique_logins": "獨立登入次數",
     "unique_bets": "獨立投注數",
     "field_settings": "欄位設定",
-    "value_multiplier": "數值倍率"
+    "value_multiplier": "數值倍率",
+    "domain_name": "網域名稱",
+    "domain": "網域"
   },
   "message": {
     "success": "成功",

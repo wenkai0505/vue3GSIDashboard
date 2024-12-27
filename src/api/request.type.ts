@@ -147,6 +147,7 @@ export type GetDepositAndWithdrawalList = BaseRequest & {
   dateType: number
   selfExclusionStatus: string
   remark?: string
+  ref_trans_code?: string
 }
 export type GetDepositAndWithdrawalDetail = {
   id?: number
@@ -459,6 +460,24 @@ export type GetMemberBetReportList = BaseRequest & {
   memberTag?: number
   not_label?: number
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  start?: string
+  start_date: string
+  end?: string
+  end_date: string
+}
+
+export type GetDailyOverviewtReportList = BaseRequest & {
+  currency?: number
+  currency_id: number
+  start?: string
+  start_date: string
+  end?: string
+  end_date: string
+}
+
+export type GetDailyOverviewtReportExport = BaseRequest & {
+  currency?: number
+  currency_id: number
   start?: string
   start_date: string
   end?: string
@@ -1014,6 +1033,7 @@ export type GetPromotionReviewList = BaseRequest & {
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  memberAccount: string
   start?: number
   end?: number
 }

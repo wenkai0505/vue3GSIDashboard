@@ -164,7 +164,7 @@ export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
 
 export const getPromotionReviewList = async (params: Request.GetPromotionReviewList) => {
   const { genTimeFormat } = useCommon()
-  const payload: Request.GetPromotionReviewList = {
+  const payload = {
     title: params.title,
     type: params.type,
     currency_id: params.currency,
@@ -172,6 +172,7 @@ export const getPromotionReviewList = async (params: Request.GetPromotionReviewL
     start_date: genTimeFormat(params.start as number, "yyyy-MM-dd"),
     end_date: genTimeFormat(params.end as number, "yyyy-MM-dd"),
     wallet_type: params.wallet_type,
+    account: params.memberAccount,
     offset: params.offset,
     size: params.size
   }

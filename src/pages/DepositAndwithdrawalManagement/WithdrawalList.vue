@@ -21,7 +21,18 @@
           <template #body="props">
             <q-tr>
               <q-td key="id" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.trans_code }}</q-btn>
+                <q-btn flat fab-mini color="blue" style="display: block" @click="onOpenDetail(props.row)">
+                  {{ props.row.trans_code }}
+                </q-btn>
+                <q-btn
+                  flat
+                  fab-mini
+                  color="orange"
+                  @click="onOpenDetail(props.row)"
+                  v-if="props.row.ref_trans_code !== ''"
+                >
+                  {{ props.row.ref_trans_code }}
+                </q-btn>
               </q-td>
               <q-td key="member_account" :props="props">
                 {{ props.row.member_account }}
@@ -33,7 +44,7 @@
                 {{ getDynamicLangValue(props.row.level_name) }}
               </q-td>
               <q-td key="payment_type" :props="props">
-                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums]) }}
+                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="payment_gateway_name" :props="props">
                 {{ props.row.payment_gateway_name }}
@@ -389,6 +400,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useWithdrawalNumber: true,
+    useRefTransCode: true,
     useMemberAccount: true,
     usePaymentType: true,
     useTierWhenWithdrawal: true,

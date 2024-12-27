@@ -171,6 +171,7 @@
       baseConfig.useWalletType = true
     }
     baseConfig.useDistributionStatus = true
+    baseConfig.useMemberAccount = true
     baseConfig.useDatePicker = true
 
     return baseConfig

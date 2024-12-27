@@ -2031,6 +2031,24 @@ export const routes: RouteRecordRaw[] = [
               menuShow: ["agent", "anibetAgent", "amusevip"],
               permission: [PERMISSION.Enums.A_F_MEMBER_BET_REPORT]
             }
+          },
+          {
+            path: "/Report/DailyOverviewtReport",
+            name: "DailyOverviewtReport",
+            component: () => import("pages/Reports/DailyOverviewtReport.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "每日綜合報表",
+                  i18nKey: "menu.daily_comprehensive_report",
+                  link: "/Report/DailyOverviewtReport"
+                }
+              ],
+              icon: "account_balance_wallet",
+              // TODO: menuShow、permission
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_OVERVIEW_REPORT]
+            }
           }
           /*{
             path: "/Report/DayReport/list",
