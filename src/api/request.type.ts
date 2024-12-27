@@ -1554,3 +1554,9 @@ export type webSiteRegSetting = BaseRequest & {
   relational_id: number
   sort: number
 }
+
+export type GetCollaborationDomain = BaseRequest & {
+  title: string
+  offset: number
+  size: number
+}

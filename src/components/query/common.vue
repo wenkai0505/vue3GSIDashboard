@@ -498,7 +498,8 @@
     useMemberLevelAfterChange: "memberLevel",
     useWalletType: "wallet_type",
     useSelfExclusionStatus: "selfExclusionStatus",
-    useActiveStatus: "activeStatus"
+    useActiveStatus: "activeStatus",
+    useCollaborationDomain: "title"
   }
 
   const resetFields = Object.keys(configToNameMap)

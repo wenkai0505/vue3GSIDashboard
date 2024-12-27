@@ -267,6 +267,9 @@ export type IQueryConfig = {
   /*啟用帳號停用 SelfExclude */
   useSelfExclusionStatus?: boolean
 
+  /*啟用合營網域名稱 */
+  useCollaborationDomain?: boolean
+
   [key: string]: boolean | string | undefined // 添加索引签名
 }
 
@@ -349,7 +352,7 @@ export type IQueryParams = {
   account?: string
   walletType?: number
   selfExclusionStatus?: CONSTANTS.SELF_EXCLUSION_STATUS.Enums
-
+  collaborationDomain?: string
   [key: string]:
     | string
     | number

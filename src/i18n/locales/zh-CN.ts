@@ -311,6 +311,14 @@ export default {
     "self_excluded": "已排除",
     "self_active": "活跃",
     "self_inactive": "不活跃",
+    "deposit_message": "存款讯息",
+    "detailed_upload": "明细上传",
+    "pointing_location": "指向位置",
+    "expired": "已到期",
+    "adding": "添加中",
+    "in_use": "使用中",
+    "expiration_time": "到期时间",
+    "add_domain": "新增网域",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -474,7 +482,8 @@ export default {
     "websiteInformation": "网站资讯",
     "getMoney": "领取礼金",
     "kyc": "了解你的客户审核",
-    "news": "最新消息"
+    "news": "最新消息",
+    "collaborationDomain": "合营推广网域管理"
   },
   "btn": {
     "query": "筛选",
@@ -691,7 +700,9 @@ export default {
     "post_change_level": "异动后层级",
     "exclude_member_level": "排除会员层级",
     "wallet_type": "钱包类型",
-    "self_exclusion_status": "自我排除状态"
+    "self_exclusion_status": "自我排除状态",
+    "collaboration_domain": "网域名称",
+    "ref_trans_code": "支付商编号"
   },
   "table_header": {
     "before_after_login": "登入前/后",
@@ -1063,7 +1074,9 @@ export default {
     "unique_logins": "独立登录次数",
     "unique_bets": "独立投注数",
     "field_settings": "栏位设定",
-    "value_multiplier": "数值倍率"
+    "value_multiplier": "数值倍率",
+    "domain_name": "网域名称",
+    "domain": "网域"
   },
   "message": {
     "success": "成功",
@@ -1292,6 +1305,7 @@ export default {
     "please_enter_date": "请输入日期",
     "lower_than_the_previous_level": "门槛金额不可低于上一级",
     "bonus_cannot_be_0": "奖金不可为0",
+    "amount_cannot_be_0": "金额不可为0",
     "query_time_cannot_two_months": "查询时间不可超过两个月",
     "please_select_permission_level": "请选择权限等级",
     "Please_enter_the_quota_amount ": "请输入额度和额度需大于0",
@@ -1305,7 +1319,9 @@ export default {
     "please_enter_event_name": "请输入活动名称",
     "please_enter_content": "请输入内容",
     "open_lan_must_item": "开放语系必须选择1项",
-    "default_language_error": "预设语系必须是选择有勾选的开放语系"
+    "default_language_error": "预设语系必须是选择有勾选的开放语系",
+    "please_enter_domain_name": "请输入网域名称",
+    "please_enter_domain": "请输入网域"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1439,7 +1455,9 @@ export default {
     "recommended_square": "建议使用正方形比例的入口图",
     "image_file_size": "文件大小在{limit}以内",
     "px": "像素",
-    "gift_money": "礼金"
+    "gift_money": "礼金",
+    "deposit_remarks": "存款备注",
+    "protocol": "协议"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1549,11 +1567,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "银行转帐",
     "electronic_wallet": "电子钱包",
-    "crypto_wallet": "虚拟货币钱包",
+    "crypto_wallet_trans": "虚拟货币转帐",
     "apple_pay": "苹果支付",
     "paypal": "贝宝",
     "third_party_payment": "第三方支付",
-    "external_channel_transfer": "额外通道"
+    "external_channel_transfer": "额外通道",
+    "crypto_wallet_third": "虚拟货币支付"
   },
   "service_type": {
     "deposit_flow": "存款",

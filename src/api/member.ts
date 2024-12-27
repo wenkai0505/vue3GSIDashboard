@@ -950,3 +950,26 @@ export const delMemberPrivateMessage = async (params: privateMessage) => {
     }
   )
 }
+
+export const getCollaborationDomainList = (params: Request.GetCollaborationDomain) => {
+  const payload = {
+    title: params.title,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.GetMemberList>("/collaboration/domains", payload, {
+    name: "getCollaborationDomainList",
+    needToken: true
+  })
+}
+export const addCollaborationDomain = async (params: { title: string; name: string }) => {
+  return await post<Response.GetMemberList>(`/collaboration/domains`, params, {
+    name: "addCollaborationDomain"
+  })
+}
+
+export const updateCollaborationDomain = async (params: { id: number }) => {
+  return await put<Response.GetMemberList>(`/collaboration/${params.id}/domains`, params, {
+    name: "updateCollaborationDomain"
+  })
+}

@@ -311,6 +311,14 @@ export default {
     "self_excluded": "除外される",
     "self_active": "アクティブ",
     "self_inactive": "非アクティブ",
+    "deposit_message": "デポジットメッセージ",
+    "detailed_upload": "詳細なアップロード",
+    "pointing_location": "指定位置",
+    "expired": "期限切れ",
+    "adding": "追加中 ",
+    "in_use": "使用中",
+    "expiration_time": "有効期限",
+    "add_domain": "ドメイン追加",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -474,7 +482,8 @@ export default {
     "websiteInformation": "ウェブサイト情報",
     "getMoney": "ギフトお金を手に入れる",
     "kyc": "KYC",
-    "news": "NEWS"
+    "news": "NEWS",
+    "collaborationDomain": "アフィリエイトドメイン管理"
   },
   "btn": {
     "query": "フィルター",
@@ -691,7 +700,9 @@ export default {
     "post_change_level": "変更後層級",
     "exclude_member_level": "メンバーシップ層を除外する",
     "wallet_type": "財布の種類",
-    "self_exclusion_status": "自己排除ステータス"
+    "self_exclusion_status": "自己排除ステータス",
+    "collaboration_domain": "ドメイン名 ",
+    "ref_trans_code": "決済事業者番号"
   },
   "table_header": {
     "before_after_login": "ログイン前/後",
@@ -1063,7 +1074,9 @@ export default {
     "unique_logins": "ユニークログイン数",
     "unique_bets": "ユニークベット数",
     "field_settings": "フィールド設定",
-    "value_multiplier": "数値倍率"
+    "value_multiplier": "数値倍率",
+    "domain_name": "ドメイン名 (どめいんめい)",
+    "domain": "ドメイン"
   },
   "message": {
     "success": "成功",
@@ -1292,6 +1305,7 @@ export default {
     "please_enter_date": "日付を入力してください",
     "lower_than_the_previous_level": "閾値金額は前のレベルより低くすることはできません",
     "bonus_cannot_be_0": "ボーナスを0にすることはできません",
+    "amount_cannot_be_0": "金額を0にすることはできません",
     "query_time_cannot_two_months": "クエリの期間は2か月を超えることはできません",
     "please_select_permission_level": "権限レベルを選択してください",
     "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません",
@@ -1305,7 +1319,9 @@ export default {
     "please_enter_event_name": "イベント名を入力してください",
     "please_enter_content": "内容を入力",
     "open_lan_must_item": "オープン言語では 1 つの項目を選択する必要があります",
-    "default_language_error": "デフォルトの言語は、チェック マークがオンになっているオープン言語である必要があります。"
+    "default_language_error": "デフォルトの言語は、チェック マークがオンになっているオープン言語である必要があります。",
+    "please_enter_domain_name": "ドメイン名を入力してください",
+    "please_enter_domain": "ドメインを入力してください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1439,7 +1455,9 @@ export default {
     "recommended_square": "入口画像は正方形の比率を使用することをお勧めします",
     "image_file_size": "ファイルサイズは{limit}以内",
     "px": "ピクセル",
-    "gift_money": "ボーナス"
+    "gift_money": "ボーナス",
+    "deposit_remarks": "デポジットの備考",
+    "protocol": "プロトコル"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1549,11 +1567,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "銀行振込",
     "electronic_wallet": "電子財布",
-    "crypto_wallet": "暗号通貨財布",
+    "crypto_wallet_trans": "暗号通貨ウォレット送金",
     "apple_pay": "Apple Pay",
     "paypal": "PayPal",
     "third_party_payment": "第三者支払い",
-    "external_channel_transfer": "追加チャンネル"
+    "external_channel_transfer": "追加チャンネル",
+    "crypto_wallet_third": "仮想通貨決済 (かそうつうかけっさい)"
   },
   "service_type": {
     "deposit_flow": "入金",

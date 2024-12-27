@@ -311,6 +311,14 @@ export default {
     "self_excluded": "已排除",
     "self_active": "活躍",
     "self_inactive": "不活躍",
+    "deposit_message": "存款訊息",
+    "detailed_upload": "明細上傳",
+    "pointing_location": "指向位置",
+    "expired": "已到期",
+    "adding": "添加中",
+    "in_use": "使用中",
+    "expiration_time": "到期時間",
+    "add_domain": "新增網域",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -474,7 +482,8 @@ export default {
     "websiteInformation": "網站資訊",
     "getMoney": "領取禮金",
     "kyc": "了解你的客戶審核",
-    "news": "最新消息"
+    "news": "最新消息",
+    "collaborationDomain": "合營推廣網域管理"
   },
   "btn": {
     "query": "篩選",
@@ -691,7 +700,9 @@ export default {
     "post_change_level": "異動後層級",
     "exclude_member_level": "排除會員層級",
     "wallet_type": "錢包類型",
-    "self_exclusion_status": "自我排除狀態"
+    "self_exclusion_status": "自我排除狀態",
+    "collaboration_domain": "網域名稱",
+    "ref_trans_code": "支付商編號"
   },
   "table_header": {
     "before_after_login": "登入前/後",
@@ -1063,7 +1074,9 @@ export default {
     "unique_logins": "獨立登入次數",
     "unique_bets": "獨立投注數",
     "field_settings": "欄位設定",
-    "value_multiplier": "數值倍率"
+    "value_multiplier": "數值倍率",
+    "domain_name": "網域名稱",
+    "domain": "網域"
   },
   "message": {
     "success": "成功",
@@ -1292,6 +1305,7 @@ export default {
     "please_enter_date": "請輸入日期",
     "lower_than_the_previous_level": "門檻金額不可低於上一級",
     "bonus_cannot_be_0": "獎金不可為0",
+    "amount_cannot_be_0": "金額不可為0",
     "query_time_cannot_two_months": "查詢時間不可超過兩個月",
     "please_select_permission_level": "請選擇權限等級",
     "Please_enter_the_quota_amount ": "請輸入額度和額度需大於0",
@@ -1305,7 +1319,9 @@ export default {
     "please_enter_event_name": "請輸入活动名称",
     "please_enter_content": "請輸入內容",
     "open_lan_must_item": "開放語系必須選擇1項",
-    "default_language_error": "預設語系必須是選擇有勾選的開放語系"
+    "default_language_error": "預設語系必須是選擇有勾選的開放語系",
+    "please_enter_domain_name": "請輸入網域名稱",
+    "please_enter_domain": "請輸入網域"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1439,7 +1455,9 @@ export default {
     "recommended_square": "建議使用正方形比例的入口圖",
     "image_file_size": "檔案大小{limit}內",
     "px": "像素",
-    "gift_money": "禮金"
+    "gift_money": "禮金",
+    "deposit_remarks": "存款備註",
+    "protocol": "協議"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1549,11 +1567,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "銀行轉帳",
     "electronic_wallet": "電子錢包",
-    "crypto_wallet": "虛擬貨幣錢包",
+    "crypto_wallet_trans": "虛擬貨幣轉帳",
     "apple_pay": "蘋果支付",
     "paypal": "貝寶",
     "third_party_payment": "第三方支付",
-    "external_channel_transfer": "額外通道"
+    "external_channel_transfer": "額外通道",
+    "crypto_wallet_third": "虛擬貨幣支付"
   },
   "service_type": {
     "deposit_flow": "存款",
