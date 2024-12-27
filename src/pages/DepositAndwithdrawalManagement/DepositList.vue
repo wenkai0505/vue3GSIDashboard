@@ -21,8 +21,11 @@
           <template #body="props">
             <q-tr>
               <q-td key="id" :props="props">
-                <span :style="{ color: catchQueryForm.ref_trans_code !== undefined ? 'orange' : 'black' }">
+                <span style="display: block">
                   {{ props.row.trans_code }}
+                </span>
+                <span style="color: orange" v-if="props.row.ref_trans_code !== ''">
+                  {{ props.row.ref_trans_code }}
                 </span>
                 <!-- <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.id }}</q-btn> -->
               </q-td>
