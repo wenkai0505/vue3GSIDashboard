@@ -67,6 +67,15 @@
               <q-td key="actual_amount" :props="props">
                 {{ moneyFormat(props.row.actual_amount, 2) }}
               </q-td>
+              <q-td key="crypto" :props="props">
+                {{ props.row.crypto }}
+              </q-td>
+              <q-td key="crypto_amount" :props="props">
+                {{ props.row.crypto_amount }}
+              </q-td>
+              <q-td key="crypto_rate" :props="props">
+                {{ props.row.crypto_rate }}
+              </q-td>
               <q-td key="is_first" :props="props">
                 <span v-if="props.row.is_first"> Y </span>
                 <span v-else> N </span>
@@ -518,6 +527,27 @@
         name: "actual_amount",
         label: t("table_header.actual_deposit"),
         field: "actual_amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "crypto",
+        label: t("table_header.crypto"),
+        field: "crypto",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "crypto_amount",
+        label: t("table_header.amount"),
+        field: "crypto_amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "crypto_rate",
+        label: t("table_header.exchange_rate"),
+        field: "crypto_rate",
         sortable: false,
         align: "center"
       },

@@ -851,6 +851,8 @@ export default {
     "sequence": "排序",
     "deposit_status": "存入狀態",
     "real_deposit_amount": "實際存入",
+    "crypto": "虛擬幣",
+    "exchange_rate": "匯率",
     "display_target": "顯示對象",
     "title": "標題",
     "content2": "內文",
@@ -1319,7 +1321,9 @@ export default {
     "please_enter_event_name": "請輸入活动名称",
     "please_enter_content": "請輸入內容",
     "open_lan_must_item": "開放語系必須選擇1項",
-    "default_language_error": "預設語系必須是選擇有勾選的開放語系"
+    "default_language_error": "預設語系必須是選擇有勾選的開放語系",
+    "please_enter_domain_name": "請輸入網域名稱",
+    "please_enter_domain": "請輸入網域"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
