@@ -536,7 +536,7 @@
         })
         return false
       }
-      if (!bankInfo.image_id && !bankInfo.qrcodeImgFile) {
+      /*if (!bankInfo.image_id && !bankInfo.qrcodeImgFile) {
         $q.notify({
           type: "negative",
           message: t("error_msg.qrcode_image_is_required"),
@@ -544,7 +544,7 @@
           timeout: 1000
         })
         return false
-      }
+      }*/
     }
 
     return true
@@ -554,6 +554,7 @@
     if (!canSendApi()) {
       return
     }
+
     if (bankInfo.qrcodeImgFile) {
       const payload: Request.UploadPaymentImage = {
         image: bankInfo.qrcodeImgFile

@@ -687,15 +687,29 @@
       tableData.value.length = 0
       cloneTableData.value.length = 0
       if (data && Array.isArray(data) && data.length > 0) {
-        cloneTableData.value = data.map((item) => {
+        //把沒有的語系加上去
+        const updatedData = data.map((item) => {
+          siteStore.langList.forEach(({ label }) => {
+            if (!item.image_json[label]) {
+              item.image_json[label] = ""
+            }
+          })
+          return item
+        })
+        cloneTableData.value = updatedData.map((item) => {
           // 使用 reduce 函数为每个项目的 image_json 创建独立的 imgPath 映射
           const imgPath = Object.keys(item.image_json).reduce((acc: Record<string, string>, key) => {
             const relativePath = item.image_json[key]
             /*const absolutePath = relativeToAbsoluteResource(relativePath)
-            acc[key] = absolutePath["href"]*/
-            acc[key] = `${VITE_APP_BASE_API}/${relativePath}?updateTime=${item.updated_time}`
+              acc[key] = absolutePath["href"]*/
+            if (relativePath === "") {
+              acc[key] = ""
+            } else {
+              acc[key] = `${VITE_APP_BASE_API}/${relativePath}?updateTime=${item.updated_time}`
+            }
             return acc
           }, {})
+
           // 返回更新后的对象，包括独立的 imgPath
           return {
             ...item,

@@ -105,22 +105,10 @@
             </q-card-actions>
           </q-card>
 
-          <q-card class="my-card col-3 q-mr-xl q-mt-sm bg-transparent">
+          <q-card class="my-card col-3 q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("query_params.account_status") }}</div>
+              <div>{{ $t("table_header.active_status") }} ： {{ $t(ACTIVE_STATUS_TYPE.I18nKeys[activeStatus]) }}</div>
             </q-card-section>
-
-            <q-card-actions align="left">
-              <q-btn-toggle
-                v-model="formData.is_ban"
-                toggle-color="main-color"
-                map-options
-                :options="[
-                  { label: t('common.un_frozen'), value: false },
-                  { label: t('common.frozen'), value: true }
-                ]"
-              />
-            </q-card-actions>
           </q-card>
 
           <q-card class="my-card q-mr-xl q-mt-sm bg-transparent">
@@ -534,7 +522,14 @@
     getMemberQuotaMemberSearch,
     updateMemberRestWithdrawalPw
   } from "@/api/member"
-  import { GENDER, COUNTRY_PHONE_CODE, KYC_TYPE, KYC_STATUS_CODE, BONUS_WALLET_TYPE } from "@/utils/constants"
+  import {
+    GENDER,
+    COUNTRY_PHONE_CODE,
+    KYC_TYPE,
+    KYC_STATUS_CODE,
+    BONUS_WALLET_TYPE,
+    ACTIVE_STATUS_TYPE
+  } from "@/utils/constants"
   import { QTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
 
@@ -551,7 +546,7 @@
   import VueEasyLightbox from "vue-easy-lightbox"
   import { useEnv } from "src/hook/useEnv"
   import { useSiteStore } from "@/stores/siteStore"
-
+  import { useWalletBouns } from "@/hook/useWalletBouns"
   import { useDialog } from "src/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
@@ -573,6 +568,7 @@
   const labelLoaded = ref(false)
   const store = useQueryStore()
   const siteStore = useSiteStore()
+  const { walletSwitch } = useWalletBouns()
 
   interface IDropdownItem<T> {
     label: string
@@ -592,6 +588,7 @@
   const elementWidth = ref<number>(0)
   const observedElement = ref<any>(null)
   let resizeObserver: ResizeObserver | null = null
+  const activeStatus = ref<ACTIVE_STATUS_TYPE.Enums>(ACTIVE_STATUS_TYPE.Enums.Active)
 
   const form = reactive<GetMemberInformation>([
     {
@@ -703,6 +700,7 @@
           goBack()
         }
         let data = tableData.value
+        activeStatus.value = data.active_status
         formData.account = data.account
         formData.ref_id = data.ref_id
         formData.member_level = data.member_level
@@ -756,23 +754,25 @@
               // 將該幣別標記為已添加
               addedCurrencies.add(wallet.currency)
             }
-            if (!currency.value[wallet.wallet_type]) {
-              currency.value[wallet.wallet_type] = {
-                wallet_type:
-                  t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
-                  "common.unknow"
+            if (wallet.wallet_type !== BONUS_WALLET_TYPE.Enums.BONUS || walletSwitch.value) {
+              if (!currency.value[wallet.wallet_type]) {
+                currency.value[wallet.wallet_type] = {
+                  wallet_type:
+                    t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
+                    "common.unknow"
+                }
               }
-            }
-            if (!currentAuditcurrency.value[wallet.wallet_type]) {
-              currentAuditcurrency.value[wallet.wallet_type] = {
-                wallet_type:
-                  t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
-                  "common.unknow"
+              if (!currentAuditcurrency.value[wallet.wallet_type]) {
+                currentAuditcurrency.value[wallet.wallet_type] = {
+                  wallet_type:
+                    t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
+                    "common.unknow"
+                }
               }
+              // 將當前錢包的 balance 值寫入對應的貨幣
+              currency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
+              currentAuditcurrency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_turnover)
             }
-            // 將當前錢包的 balance 值寫入對應的貨幣
-            currency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
-            currentAuditcurrency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_turnover)
           }
         )
 
@@ -781,10 +781,13 @@
         formData.approval_status = data.approval_status
 
         //圖片相關
-        formData.img = data.imgs.map((item: ImageItem) => ({
-          ...item,
-          img: `${VITE_APP_BASE_API}/${item.img}`
-        }))
+        formData.img =
+          data.imgs && data.imgs.length
+            ? data.imgs.map((item: ImageItem) => ({
+                ...item,
+                img: `${VITE_APP_BASE_API}/${item.img}`
+              }))
+            : []
 
         if (formData.img.length < 5) {
           formData.img.push({
@@ -797,6 +800,7 @@
         }
       })
       .catch((e: any) => {
+        console.log(e)
         // 取得資料失敗則踢回上一頁
         goBack()
       })
@@ -1153,7 +1157,7 @@
 
   // 自主停用狀態時間
   const formattedDate = computed<string>(() => {
-    return formData.self_exclusion_at ? date.formatDate(formData.self_exclusion_at * 1000, "YYYY/MM/DD") : ""
+    return formData.self_exclusion_at ? date.formatDate(formData.self_exclusion_at * 1000, "YYYY-MM-DD") : ""
   })
 
   const updateSelfExclusionAtToUnix = (newDate: string) => {

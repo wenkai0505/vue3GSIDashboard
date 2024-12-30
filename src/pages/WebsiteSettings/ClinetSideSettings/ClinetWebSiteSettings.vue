@@ -41,37 +41,47 @@
               <div v-for="service in Object.keys(form.customer_services)" :key="service" class="link-row">
                 <div class="title">{{ service }}</div>
                 <!-- 不同的客服連結，欄位不同 -->
-                <template v-if="service === CUSTOMER_SERVICES.StringKeys[CUSTOMER_SERVICES.Enums.Unus]">
+                <template v-if="service === CUSTOMER_SERVICES.Enums.Unus">
                   <div class="column q-gutter-md no-wrap q-pt-xs">
                     <div class="enable">
                       <q-toggle
-                        v-model="form.customer_services[service as  ServiceKey].enable"
-                        :color="form.customer_services[service as  ServiceKey].enable ? 'positive' : 'negative'"
+                        v-model="form.customer_services[service].enable"
+                        :color="form.customer_services[service].enable ? 'positive' : 'negative'"
                         :false-value="false"
                         :true-value="true"
                         stack-label
                         size="lg"
-                        :label="form.customer_services[service as  ServiceKey].enable ? $t('common.enable') : $t('common.disable')"
+                        :label="form.customer_services[service].enable ? $t('common.enable') : $t('common.disable')"
                       />
                     </div>
-                    <q-input
-                      v-model="form.customer_services[service as  ServiceKey].appID"
-                      dense
-                      outlined
-                      class="input-url"
-                    >
+                    <q-input v-model="form.customer_services[service].appID" dense outlined class="input-url">
                       <template v-slot:before>
                         <span class="text-subtitle2 text-black q-pl-sm"> appID </span>
                       </template>
                     </q-input>
-                    <q-input
-                      v-model="form.customer_services[service as  ServiceKey].compID"
-                      dense
-                      outlined
-                      class="input-url"
-                    >
+                    <q-input v-model="form.customer_services[service].compID" dense outlined class="input-url">
                       <template v-slot:before>
                         <span class="text-subtitle2 text-black q-pl-sm q-mr-lg"> compID </span>
+                      </template>
+                    </q-input>
+                  </div>
+                </template>
+                <template v-if="service === CUSTOMER_SERVICES.Enums.TextLiveChat">
+                  <div class="column q-gutter-md no-wrap q-pt-xs">
+                    <div class="enable">
+                      <q-toggle
+                        v-model="form.customer_services[service].enable"
+                        :color="form.customer_services[service].enable ? 'positive' : 'negative'"
+                        :false-value="false"
+                        :true-value="true"
+                        stack-label
+                        size="lg"
+                        :label="form.customer_services[service].enable ? $t('common.enable') : $t('common.disable')"
+                      />
+                    </div>
+                    <q-input v-model="form.customer_services[service].appID" dense outlined class="input-url">
+                      <template v-slot:before>
+                        <span class="text-subtitle2 text-black q-pl-sm"> appID </span>
                       </template>
                     </q-input>
                   </div>
@@ -199,7 +209,6 @@
   } from "src/utils/constants"
   import { usePermission } from "@/hook/usePermission"
 
-  type ServiceKey = keyof Request.PutSettings["customer_services"]
   const $q = useQuasar()
   const { t } = useI18n()
   const { langList } = useSiteStore()
@@ -242,9 +251,13 @@
     // require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums.Require,
     open_lobby_mode: OPEN_LOBBY_MODE.Enums.NEW_TAB,
     customer_services: {
-      "Unus Live Chat": {
+      [CUSTOMER_SERVICES.Enums.Unus]: {
         appID: "",
         compID: "",
+        enable: false
+      },
+      [CUSTOMER_SERVICES.Enums.TextLiveChat]: {
+        appID: "",
         enable: false
       }
     },
@@ -259,7 +272,7 @@
     await search(form)
     isLoading.value = false
 
-    if (status) {
+    if (status.value) {
       $q.notify({
         type: "positive",
         message: t("message.edit_success"),
@@ -301,7 +314,7 @@
       if ("customer_services" in result) {
         const services = JSON.parse(result.customer_services)
         Object.keys(services).forEach((service) => {
-          const serviceKey = service as ServiceKey
+          const serviceKey = service as CUSTOMER_SERVICES.Enums
           form.customer_services[serviceKey] = services[serviceKey]
         })
       }

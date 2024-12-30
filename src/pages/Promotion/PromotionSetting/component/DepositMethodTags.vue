@@ -18,6 +18,15 @@
       :selectAllLabel="$t('table_header.electronic_wallet')"
       :itemButtonStyle="itemButtonStyle"
     />
+    <SelectAllOptionGroup
+      v-if="ExternalChannelTags.length"
+      :parentValue="form.ExternalChannelTags"
+      :group-options="ExternalChannelTags"
+      @update:parentValue="handelExternalChannelTags"
+      :selectAllLabel="$t('fund_method_type.external_channel_transfer')"
+      :itemButtonStyle="itemButtonStyle"
+    />
+
     <!-- <SelectAllOptionGroup
       :parentValue="form.thirdPayment"
       :group-options="thirdPaymentTags"
@@ -61,6 +70,8 @@
 
   const electronicWalletTags = computed(() => mapFilteredGatewayList(FUND_METHOD_TYPE.Enums.ThirdPartyPayment))
 
+  const ExternalChannelTags = computed(() => mapFilteredGatewayList(FUND_METHOD_TYPE.Enums.ExternalChannelTransfer))
+
   const handelBankCardTags = (value: number[]) => {
     form.value.bankCardTags = value
     handelMergeTags()
@@ -70,22 +81,27 @@
     form.value.electronicWallet = value
     handelMergeTags()
   }
+
+  const handelExternalChannelTags = (value: number[]) => {
+    form.value.ExternalChannelTags = value
+    handelMergeTags()
+  }
   //把勾選的合併起來
   const handelMergeTags = () => {
     const bankCardTags = Array.isArray(form.value.bankCardTags) ? form.value.bankCardTags : []
     const electronicWallet = Array.isArray(form.value.electronicWallet) ? form.value.electronicWallet : []
+    const ExternalChannelTags = Array.isArray(form.value.ExternalChannelTags) ? form.value.ExternalChannelTags : []
 
-    const mergedTags = [...bankCardTags, ...electronicWallet]
+    const mergedTags = [...bankCardTags, ...electronicWallet, ...ExternalChannelTags]
     form.value.payment_gateway = mergedTags
   }
 
   // 初始化已選擇的標籤
   const initializeTags = () => {
-    if (
-      Array.isArray(form.value.payment_gateway) &&
-      form.value.payment_gateway.length &&
-      Array.isArray(form.value.filteredGatewayList)
-    ) {
+    if (Array.isArray(form.value.payment_gateway) && Array.isArray(form.value.filteredGatewayList)) {
+      form.value.bankCardTags = []
+      form.value.electronicWallet = []
+      form.value.ExternalChannelTags = []
       form.value.payment_gateway.forEach((id: number) => {
         if (Array.isArray(form.value.filteredGatewayList)) {
           const tag = form.value.filteredGatewayList.find((item: Request.promotionGatewayItem) => item.id === id)
@@ -98,6 +114,10 @@
               if (Array.isArray(form.value.electronicWallet)) {
                 form.value.electronicWallet.push(id)
               }
+            } else if (tag.type === FUND_METHOD_TYPE.Enums.ExternalChannelTransfer) {
+              if (Array.isArray(form.value.ExternalChannelTags)) {
+                form.value.ExternalChannelTags.push(id)
+              }
             }
           }
         }
@@ -108,11 +128,10 @@
   watch(
     () => form.value.filteredGatewayList,
     (newValue) => {
-      if (Array.isArray(newValue) && newValue.length) {
-        initializeTags()
-      }
-    },
-    { immediate: true }
+      // if (Array.isArray(newValue) && newValue.length) {
+      initializeTags()
+      // }
+    }
   )
 
   onMounted(() => {

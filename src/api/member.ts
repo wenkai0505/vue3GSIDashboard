@@ -33,7 +33,8 @@ export const getMemberList = (params: Request.GetMemberList) => {
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     offset: params.offset,
     size: params.size,
-    self_exclusion_status: params.selfExclusionStatus
+    self_exclusion_status: params.selfExclusionStatus,
+    active_status: params.activeStatus
   }
   return get<Response.GetMemberList>("/member/list", payload, {
     name: "getMemberList",
@@ -66,7 +67,8 @@ export const getMemberListExport = async (params: Request.GetMemberList) => {
     not_level: params.not_level,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
-    self_exclusion_status: params.selfExclusionStatus
+    self_exclusion_status: params.selfExclusionStatus,
+    active_status: params.activeStatus
   }
   return get<Response.exportItem>("/member/list/export", payload, {
     name: "getMemberListExport",

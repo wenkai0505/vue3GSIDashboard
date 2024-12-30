@@ -62,10 +62,10 @@
           routerName: "EditMemberInfo",
           i18nKey: "menu.member_info"
         },
-        {
+        /*{
           routerName: "EditMemberLevel",
           i18nKey: "menu.member_level"
-        },
+        },*/
         {
           routerName: "EditWithdrawSetting",
           i18nKey: "menu.withdraw_setting"

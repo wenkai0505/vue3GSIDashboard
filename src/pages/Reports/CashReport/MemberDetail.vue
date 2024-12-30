@@ -35,9 +35,7 @@
                 {{ $t(currencyName(props.row.currency_id)) }}
               </q-td>
               <q-td key="action_type" :props="props">
-                {{
-                  t(TRADING_ACTION_TYPE.I18nKeys[props.row.action_type as TRADING_ACTION_TYPE.Enums] || "common.unknow")
-                }}
+                {{ t(ACCOUNT_FLOW_TYPE.I18nKeys[props.row.action_type as ACCOUNT_FLOW_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="payment_gateway_name" :props="props">
                 {{ props.row.payment_gateway_name || "-" }}
@@ -100,7 +98,7 @@
   import { useCommon } from "@/hook/useCommon"
   import SubPage from "layouts/SubPage/Index.vue"
   import { useQueryStore } from "@/stores/queryStore"
-  import { FUND_METHOD_TYPE, TRADING_ACTION_TYPE, ACCOUNT_FLOW_TYPE, QUOTA_TYPE } from "@/utils/constants"
+  import { FUND_METHOD_TYPE, ACCOUNT_FLOW_TYPE, QUOTA_TYPE } from "@/utils/constants"
 
   const transCodeTypes = [
     ACCOUNT_FLOW_TYPE.Enums.DEPOSIT,

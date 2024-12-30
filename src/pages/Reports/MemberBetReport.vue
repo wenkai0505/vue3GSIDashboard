@@ -34,6 +34,9 @@
               <q-td key="valid_bet_amount" :props="props">
                 {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
+              <q-td key="payout" :props="props">
+                {{ moneyFormat(props.row.payout, 2) }}
+              </q-td>
               <q-td key="profit" :props="props">
                 {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
@@ -77,27 +80,34 @@
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { usePermission } from "@/hook/usePermission"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
   import { BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useExport } from "@/hook/useExport"
 
   const { permission } = usePermission()
-
+  const { walletSwitch } = useWalletBouns()
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useMemberAccount: true,
-    useCurrency: true,
-    useDatePicker: true,
-    useTimePicker: true,
-    useMemberTag: true,
-    useExcludeMemberTag: true,
-    useExport: permission.value.export,
-    useWalletType: true
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true,
+      useMemberAccount: true,
+      useCurrency: true,
+      useDatePicker: true,
+      useTimePicker: true,
+      useMemberTag: true,
+      useExcludeMemberTag: true,
+      useExport: permission.value.export
+    }
+
+    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+      baseConfig.useWalletType = true
+    }
+    return baseConfig
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMemberBetReportList)
@@ -107,11 +117,9 @@
   async function onSubmit(queryForm: Resquest.GetMemberBetReportList) {
     await search(queryForm)
   }
-
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const { currency } = route.query
-
-    const result: CustomQTableProps["columns"] = [
+    const baseColumns: CustomQTableProps["columns"] = [
       {
         name: "member_account",
         label: t("table_header.member_account"),
@@ -176,6 +184,16 @@
         totalColumn: currency ? "valid_bet_amount" : ""
       },
       {
+        name: "payout",
+        label: t("table_header.payout"),
+        field: "payout",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: currency ? true : false,
+        subTotalColumn: currency ? "payout" : "",
+        totalColumn: currency ? "payout" : ""
+      },
+      {
         name: "profit",
         label: t("table_header.winlose_amount"),
         field: "profit",
@@ -208,7 +226,7 @@
       }
     ]
 
-    return result
+    return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
   })
 
   function onAction(row: Response.MemberBetReportItem) {

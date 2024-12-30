@@ -94,7 +94,9 @@
             </div>
             <!-- 查詢 -->
             <div class="col-6 col-sm-3 col-md-3 col-lg-1">
-              <q-btn color="success" class="full-width full-height" @click="onSubmit()">{{ $t("btn.search") }}</q-btn>
+              <q-btn color="success" class="full-width full-height" @click="onSubmit()" :loading="spinShow">{{
+                $t("btn.search")
+              }}</q-btn>
             </div>
           </div>
         </q-slide-transition>
@@ -195,6 +197,10 @@
   const emit = defineEmits(["queryUpdate", "queryExport", "queryCatchForm"])
 
   const queryForm = reactive<Partial<IQueryParams>>({})
+
+  defineExpose({
+    queryForm
+  })
 
   function standoutColor(c) {
     switch (c) {
@@ -408,7 +414,8 @@
     "excludeMemberTag",
     "excludeMemberLevel",
     "walletType",
-    "selfExclusionStatus"
+    "selfExclusionStatus",
+    "activeStatus"
   ]
 
   // 映射配置和相應的name值
@@ -431,6 +438,7 @@
     useExcludeMemberLevel: "not_level",
     useDepositNumber: "depositNumber",
     useWithdrawNumber: "withdrawNumber",
+    useRefTransCode: "ref_trans_code",
     useCurrency: "currency",
     useProduct: "product",
     useGameType: "game_type",
@@ -490,13 +498,14 @@
     useAccount: "account",
     useMemberLevelAfterChange: "memberLevel",
     useWalletType: "wallet_type",
-    useSelfExclusionStatus: "selfExclusionStatus"
+    useSelfExclusionStatus: "selfExclusionStatus",
+    useActiveStatus: "activeStatus"
   }
 
   const resetFields = Object.keys(configToNameMap)
 
   function onReset() {
-    const nowDate = genTimeFormat(new Date(), "yyyy/MM/dd")
+    const nowDate = genTimeFormat(new Date(), "yyyy-MM-dd")
     const resetValues: Record<string, string | undefined> = {
       from: nowDate,
       fromHms: "00:00:00",
@@ -547,7 +556,7 @@
   }
 
   const initialEveryColumnClass = ref("col-12 col-sm-3 col-md-3 col-lg-2")
-  const { visible } = storeToRefs(store)
+  const { visible, spinShow } = storeToRefs(store)
 
   // 初始化元件
   onMounted(async () => {
@@ -609,9 +618,10 @@
       sevenDaysAgo.setDate(now.getDate() - 7)
       if (route.query.start) {
         try {
-          dateTimeSelector.from = genTimeFormat(parseInt(route.query.start as string), "yyyy/MM/dd", false)
+          dateTimeSelector.from = genTimeFormat(parseInt(route.query.start as string), "yyyy-MM-dd", false)
+          console.log(dateTimeSelector.from)
         } catch (e: any) {
-          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy/MM/dd")
+          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy-MM-dd")
         }
 
         if (props.configs.useTimePicker) {
@@ -626,7 +636,7 @@
           // 若時間篩選條件非必填，則預設值為 undefined
           dateTimeSelector.from = undefined
         } else {
-          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy/MM/dd")
+          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy-MM-dd")
 
           if (props.configs.useTimePicker) {
             dateTimeSelector.fromHms = "00:00:00"
@@ -636,9 +646,9 @@
 
       if (route.query.end) {
         try {
-          dateTimeSelector.to = genTimeFormat(parseInt(route.query.end as string), "yyyy/MM/dd", false)
+          dateTimeSelector.to = genTimeFormat(parseInt(route.query.end as string), "yyyy-MM-dd", false)
         } catch (e: any) {
-          dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd")
+          dateTimeSelector.to = genTimeFormat(now, "yyyy-MM-dd")
         }
         if (props.configs.useTimePicker) {
           try {
@@ -652,7 +662,7 @@
           // 若時間篩選條件非必填，則預設值為 undefined
           dateTimeSelector.to = undefined
         } else {
-          dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd", false)
+          dateTimeSelector.to = genTimeFormat(now, "yyyy-MM-dd", false)
 
           if (props.configs.useTimePicker) {
             dateTimeSelector.toHms = "23:59:59"

@@ -34,7 +34,8 @@ import {
   WITHDRAWAL_PASSWORD,
   KYC_TYPE,
   KYC_STATUS_CODE,
-  BONUS_WALLET_TYPE
+  BONUS_WALLET_TYPE,
+  ACTIVE_STATUS_TYPE
 } from "@/utils/constants"
 
 export type BaseList<T> = {
@@ -79,6 +80,7 @@ export type GetSettings = {
   kyc_setting: string
   wallet_type_bonus_flag: boolean
   wallet_type_order: BONUS_WALLET_TYPE.Enums
+  age_confirmation: number
 }
 
 export type GetLanSettings = {
@@ -196,6 +198,7 @@ export type MemberItem = {
   member_tag: number
   enable_or_disable: number
   account_frozen: boolean
+  active_status: ACTIVE_STATUS_TYPE.Enums
   wallets: { currency: string; turnover: number; audit_turnover: number }
   has_withdrawal_pass: boolean
 }
@@ -320,7 +323,7 @@ export type DepositAndWithdrawalItem = {
   operator: string
   trans_code: string
   remark_template: number
-  remark: string
+  remark: string | number
 }
 
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
@@ -344,6 +347,13 @@ export type DepositAndWithdrawalDetailItem = {
   review_date: string
   operator: string
   trans_code: string
+  bank_detail: {
+    bank_account: string | number
+  }
+  remark: {
+    id: number
+    desc: string
+  }
 }
 
 export type MemberLevelModifyItem = {
@@ -645,6 +655,7 @@ export type productBetReportItem = {
   jackpot_amount: number
   bet_amount: number
   valid_bet_amount: number
+  payout: number
   winlose_amount: number
   winrate_count: string
   event_amount: number
@@ -665,6 +676,7 @@ export type GetProductBetReportList = {
       win_count: string
       bet_amount: string
       valid_bet_amount: string
+      payout: string
       profit: string
       profit_rate: string
       bonus: string
@@ -675,6 +687,7 @@ export type GetProductBetReportList = {
       win_count: string
       bet_amount: string
       valid_bet_amount: string
+      payout: string
       profit: string
       profit_rate: string
       bonus: string
@@ -691,6 +704,7 @@ export type productBetReportDetailItem = {
   profit: number
   profit_rate: number
   valid_bet_amount: number
+  payout: number
   win_count: number
 }
 export type GetProductBetReportDetail = {
@@ -708,6 +722,7 @@ export type GetProductBetReportDetail = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      payout: string
       win_count: number
     }
     total: {
@@ -717,6 +732,7 @@ export type GetProductBetReportDetail = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      payout: string
       win_count: number
     }
   }
@@ -736,6 +752,7 @@ export type ProductDetail = {
   profit: string
   profit_rate: string
   valid_bet_amount: string
+  payout: string
   win_count: number
 }
 
@@ -751,11 +768,13 @@ export type GetBetReportProductDetail = {
       bet_count: number
       player_count: number
       win_count: number
+      payout: number
     }
     total: {
       bet_count: number
       player_count: number
       win_count: number
+      payout: number
     }
   }
 }
@@ -788,6 +807,7 @@ export type GetMemberBetReportDetail = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      prize_amount: string
       win_count: number
     }
     total: {
@@ -797,6 +817,7 @@ export type GetMemberBetReportDetail = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      prize_amount: string
       win_count: number
     }
   }
@@ -811,6 +832,7 @@ export type betReportItem = {
   win_count: number
   bet_amount: number
   valid_bet_amount: number
+  payout: number
   profit: number
   profit_rate: string
   bonus: number
@@ -832,6 +854,7 @@ export type GetBetReportList = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      payout: string
       win_count: number
     }
     total: {
@@ -841,6 +864,7 @@ export type GetBetReportList = {
       profit: string
       profit_rate: string
       valid_bet_amount: string
+      payout: string
       win_count: number
     }
   }
@@ -906,6 +930,7 @@ export type MemberBetReportItem = {
   win_count: number
   bet_amount: string
   valid_bet_amount: string
+  payout: string
   profit: string
   profit_rate: string
   bonus: string
@@ -924,6 +949,7 @@ export type GetMemberBetReportList = {
       win_count: number
       bet_amount: string
       valid_bet_amount: string
+      payout: string
       profit: string
       profit_rate: string
       bonus: string
@@ -933,12 +959,52 @@ export type GetMemberBetReportList = {
       win_count: number
       bet_amount: string
       valid_bet_amount: string
+      payout: string
       profit: string
       profit_rate: string
       bonus: string
     }
   }
 }
+
+export type DailyOverviewtSetting = {
+  multiplier: number
+  fields: string[]
+}
+
+export type DailyOverviewtReportItem = {
+  date: string
+  new_users: number
+  first_depositors_count: number
+  first_deposit_amount: number
+  avg_first_deposit_amount: number
+  retained_deposit_users: number
+  depositors_count: number
+  deposit_count: number
+  deposit_amount: number
+  avg_deposit_amount: number
+  avg_deposit_count: number
+  withdrawers_count: number
+  withdrawal_count: number
+  withdrawal_amount: number
+  avg_withdrawal_amount: number
+  avg_withdrawal_count: number
+  turnover: number
+  bettors_amount: number
+  bet_count: number
+  bet_amount: number
+  avg_betting_amount: number
+  avg_betting_count: number
+  payout_amount: number
+  ggr: number
+  promo_spend: number
+  net_ggr: number
+  d_ggr: number
+  unique_logins: number
+  unique_bets: number
+}
+
+export type GetDailyOverviewtReportList = DailyOverviewtReportItem[]
 
 export type adminAccountItem = {
   id: number
@@ -1156,9 +1222,11 @@ export type betRecordItem = {
   games: string
   bet_amount: string
   valid_bet_amount: string
+  payout: string
   winrate_count: string
   winlose_amount: string
   event_amount: string
+  game_site: string
 }
 
 export type GetBetRecordList = betRecordItem[]

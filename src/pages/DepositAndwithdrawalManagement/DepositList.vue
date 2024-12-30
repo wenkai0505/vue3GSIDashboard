@@ -21,14 +21,20 @@
           <template #body="props">
             <q-tr>
               <q-td key="id" :props="props">
+                <span style="display: block">
+                  {{ props.row.trans_code }}
+                </span>
+                <span style="color: orange" v-if="props.row.ref_trans_code !== ''">
+                  {{ props.row.ref_trans_code }}
+                </span>
                 <!-- <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.id }}</q-btn> -->
-                {{ props.row.trans_code }}
               </q-td>
               <!-- <q-td key="member_account" :props="props" @click="onOpenDetail(props.row)"> -->
               <q-td key="member_account" :props="props">
                 <!-- <q-btn flat fab-mini color="blue">
                   {{ props.row.member_account }}
                 </q-btn> -->
+
                 {{ props.row.member_account }}
               </q-td>
               <q-td key="member_name" :props="props">
@@ -38,7 +44,7 @@
                 {{ getDynamicLangValue(props.row.level_name) }}
               </q-td>
               <q-td key="payment_type" :props="props">
-                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums]) }}
+                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="payment_gateway_name" :props="props">
                 {{ props.row.payment_gateway_name }}
@@ -66,7 +72,11 @@
                 <span v-else> N </span>
               </q-td>
               <q-td key="status" :props="props">
-                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums]) }}
+                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}
+              </q-td>
+              <!-- 失敗訊息 -->
+              <q-td key="remark" :props="props">
+                {{ props.row.remark }}
               </q-td>
               <q-td key="label_count" :props="props">
                 {{ props.row.label_count }}
@@ -359,6 +369,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useDepositNumber: true,
+    useRefTransCode: true,
     useMemberAccount: true,
     usePaymentType: true,
     useTierWhenDepositing: true,
@@ -497,6 +508,13 @@
         name: "status",
         label: t("table_header.save_status"),
         field: "status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "remark",
+        label: t("table_header.failure_message"),
+        field: "remark",
         sortable: false,
         align: "center"
       },
@@ -881,6 +899,9 @@
 
   const onExport = async () => {
     const params: GetDepositAndWithdrawalList = catchQueryForm
+
+    // 匯出所有搜尋結果
+    params.size = totalSize.value
 
     const response: any = await exportDepositList(params)
     if (!response?.status) {

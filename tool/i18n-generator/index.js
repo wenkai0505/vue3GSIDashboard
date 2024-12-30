@@ -15,7 +15,7 @@ const sheets = google.sheets({
 
 // Google 表单 ID 和数据范围
 const spreadsheetId = '10F1pG6n5JJOcOqiP5qrh2Lllqc7dYIb9f8JPcK5VYHs';
-const range = 'Sheet1!A1:Z1784';
+const range = 'Sheet1!A1:Z6784';
 
 // 下载数据
 sheets.spreadsheets.values.get(

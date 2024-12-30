@@ -32,7 +32,13 @@
                 <div v-html="truncatedHtmlContent(props.row.mail_body)" class="centered-content"></div>
               </q-td>
               <q-td key="send_at" :props="props">
-                {{ formatDateString(props.row.send_at) }}
+                {{ genTimeFormat(props.row.send_at, "yyyy-MM-dd HH:mm") }}
+              </q-td>
+              <q-td key="created_at" :props="props">
+                {{ genTimeFormat(props.row.created_at, "yyyy-MM-dd HH:mm") }}
+              </q-td>
+              <q-td key="updated_at" :props="props">
+                {{ genTimeFormat(props.row.updated_at, "yyyy-MM-dd HH:mm") }}
               </q-td>
               <q-td key="status" :props="props">
                 <span v-if="props.row.status === 1">{{ $t("common.unread") }}</span>
@@ -322,6 +328,20 @@
       name: "send_at",
       label: t("table_header.send_time"),
       field: "send_at",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "created_at",
+      label: t("table_header.created_date"),
+      field: "created_at",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "updated_at",
+      label: t("table_header.edit_time"),
+      field: "updated_at",
       sortable: false,
       align: "center"
     },

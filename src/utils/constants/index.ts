@@ -1,5 +1,6 @@
 export * as ACCOUNT_FLOW_TYPE from "@/utils/constants/accountFlowType"
 export * as ACTION_TYPE from "@/utils/constants/actionType"
+export * as ACTIVE_STATUS_TYPE from "@/utils/constants/activeStatusType"
 export * as ANNOUNCEMENT_OBJECT from "@/utils/constants/announcementObject"
 export * as ANNOUNCEMENT_TYPE from "@/utils/constants/announcementType"
 export * as BLOCK_TAG from "@/utils/constants/blockTag"

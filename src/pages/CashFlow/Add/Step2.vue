@@ -271,11 +271,11 @@
       showErrorMsg(msg)
       return false
     }
-    if (!form.value.qrcode_image_id && !form.value.qrcodeImgFile) {
+    /* if (!form.value.qrcode_image_id && !form.value.qrcodeImgFile) {
       const msg = t("error_msg.qrcode_image_is_required")
       showErrorMsg(msg)
       return false
-    }
+    }*/
     return true
   }
 
@@ -283,7 +283,6 @@
     if (!canSendApi()) {
       return
     }
-
     if (form.value.qrcodeImgFile) {
       const payload: Request.UploadPaymentImage = {
         image: form.value.qrcodeImgFile

@@ -145,7 +145,7 @@
           />
         </div>
         <!--錢包類型-->
-        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
+        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus && walletSwitch" class="col-2">
           <div class="q-pb-xs">{{ $t("table_header.wallet_type") }}</div>
           <q-select
             v-model="form.wallet_type"
@@ -320,6 +320,7 @@
   import { useImage } from "@/hook/useImage"
   import { useDecimal } from "@/hook/useDecimal"
   import { useCommon } from "@/hook/useCommon"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { getPromotionList, getPromotionDetail } from "@/api/promotion"
@@ -348,6 +349,7 @@
   const siteStore = useSiteStore()
   const languageStore = useLanguageStore()
   const promotionStore = usePromotionStore()
+  const { walletSwitch } = useWalletBouns()
   const { promotionItem: form } = storeToRefs(promotionStore)
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
@@ -412,7 +414,8 @@
       form.value.allow_same_ip = data.allow_same_ip
       form.value.auto_payout = data.auto_payout
       form.value.audit_rate = parseFloat(data.audit_rate)
-      form.value.wallet_type = data.wallet_type || BONUS_WALLET_TYPE.Enums.GENERALLY
+
+      form.value.wallet_type = walletSwitch.value ? data.wallet_type : BONUS_WALLET_TYPE.Enums.GENERALLY
       /*form.value.info.forEach(async (e) => {
           if (e.image.includes("uploads")) {
             await getInfoImage(e)
@@ -448,12 +451,13 @@
 
       if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
         form.value.reward = data.reward.map((e) => {
+          form.value.rewardType = e.type
           return {
             currency: CURRENCY_TYPE.Enums[e.currency_id],
             condition: parseFloat(e.condition),
             type: e.type,
             amount: parseFloat(e.amount),
-            limit: parseFloat(e.limit)
+            limit: e.limit === "0" ? "" : e.limit
           }
         })
       } else {
@@ -464,6 +468,9 @@
         form.value.product_code = JSON.parse(data.product_code_json)
         form.value.reward = data.reward
       }
+
+      formatReward(form.value)
+
       form.value.show_component = true
       $q.notify({
         type: "positive",
@@ -682,10 +689,27 @@
     form.value.start_date = newValue.from || ""
     form.value.end_date = newValue.to || ""
   })
+  /*watch(
+    reward,
+    (newValue) => {
+      if (form.value.type !== EVENT_TYPE.Enums.BetBonus && form.value.mode !== "edit") {
+        const rewardItem: Request.PromotionRewardItem = {
+          currency: newValue.currency,
+          amount: parseFloat(newValue.amount),
+          type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
+          condition: 0,
+          limit: ""
+        }
+        form.value.reward[0] = rewardItem
+      }
+    },
+    { deep: true }
+  )*/
+  //註冊優惠
   watch(
     reward,
     (newValue) => {
-      if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
+      if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && form.value.mode !== "edit") {
         const rewardItem: Request.PromotionRewardItem = {
           currency: newValue.currency,
           amount: parseFloat(newValue.amount),
