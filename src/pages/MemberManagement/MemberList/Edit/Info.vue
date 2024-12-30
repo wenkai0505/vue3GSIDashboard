@@ -295,7 +295,7 @@
 
       <q-card-section class="q-pb-xs">
         <div class="row">
-          <div class="text-h5 text-bold q-mr-md">{{ $t("kyc_common.member_kyc_review") }}</div>
+          <div class="text-h6 text-bold q-mr-md">{{ $t("kyc_common.member_kyc_review") }}</div>
         </div>
         <div class="row items-center q-mt-md">
           <div class="text-subtitle1 text-bold q-mr-md">{{ $t("kyc_common.approve_status") }}</div>
