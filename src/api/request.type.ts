@@ -1009,6 +1009,8 @@ export type AddPromotionItem = {
   bankCardTags?: number[]
   electronicWallet?: number[]
   ExternalChannelTags?: number[]
+  cryptoWalletTags?: number[]
+  cryptoWalletThirdTags?: number[]
   thirdPayment?: number[]
   filteredGatewayList?: promotionGatewayItem[]
   payment_gateway?: number[]

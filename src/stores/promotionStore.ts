@@ -44,6 +44,8 @@ export const usePromotionStore = defineStore("promotionStore", {
         bankCardTags: [],
         electronicWallet: [],
         ExternalChannelTags: [],
+        cryptoWalletTags: [],
+        cryptoWalletThirdTags: [],
         thirdPayment: [],
         filteredGatewayList: [],
         payment_gateway: [],
