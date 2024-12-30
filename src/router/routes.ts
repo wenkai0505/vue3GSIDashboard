@@ -1323,20 +1323,20 @@ export const routes: RouteRecordRaw[] = [
           ]
         },
         children: [
-          {
-            path: "/Product/ProductSwitch",
-            component: () => import("pages/Product/ProductSwitch.vue"),
-            meta: {
-              breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
-              icon: "toggle_on",
-              menuShow: ["generalAgent"], // 總控隱藏
-              permission: [
-                PERMISSION.Enums.S_F_PRODUCT_SWITCH,
-                PERMISSION.Enums.M_F_PRODUCT_SWITCH,
-                PERMISSION.Enums.A_F_PRODUCT_SWITCH
-              ]
-            }
-          },
+          // {
+          //   path: "/Product/ProductSwitch",
+          //   component: () => import("pages/Product/ProductSwitch.vue"),
+          //   meta: {
+          //     breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
+          //     icon: "toggle_on",
+          //     menuShow: ["generalAgent"], // 總控隱藏
+          //     permission: [
+          //       PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+          //       PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+          //       PERMISSION.Enums.A_F_PRODUCT_SWITCH
+          //     ]
+          //   }
+          // },
           // {
           //   path: "/Product/GameEntranceSettings",
           //   component: () => import("pages/Product/GameEntranceSettings.vue"),

@@ -34,10 +34,13 @@ export enum Enums {
   A_PAGE_PROMOTIONS_REVIEW = 31002,
 
   // Banner設置
-  A_PAGE_BANNERS = 31601
+  A_PAGE_BANNERS = 31601,
+
+  // CMS
+  A_PAGE_CMS = 31101
 }
 
-export const I18nKeys: Record<Enums | 0, string> = {
+export const I18nKeys: Record<Enums, string> = {
   [Enums.A_PAGE_LOGIN]: "menu.login_page",
   [Enums.PAGE_AGENT_DASHBOARD]: "menu.dashBoard",
   [Enums.PAGE_AGENT_SUB_ACCOUNT]: "menu.account_management",
@@ -49,5 +52,6 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_PAGE_GIFTS]: "menu.gift_details",
   [Enums.A_PAGE_PROMOTIONS]: "menu.promotion",
   [Enums.A_PAGE_PROMOTIONS_REVIEW]: "menu.promotion_review",
-  [Enums.A_PAGE_BANNERS]: "menu.banner_settings"
+  [Enums.A_PAGE_BANNERS]: "menu.banner_settings",
+  [Enums.A_PAGE_CMS]: "menu.cms"
 }
