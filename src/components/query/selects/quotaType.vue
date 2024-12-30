@@ -46,10 +46,12 @@
 
   onMounted(() => {
     numberEnumToArray(QUOTA_TYPE.Enums).forEach((item) => {
-      dropdownData.list.push({
-        label: QUOTA_TYPE.I18nKeys[item as keyof typeof QUOTA_TYPE.I18nKeys] || "common.unknow",
-        value: item as number
-      })
+      if (item !== QUOTA_TYPE.Enums.AutoDeposit && item !== QUOTA_TYPE.Enums.AutoWithdraw) {
+        dropdownData.list.push({
+          label: QUOTA_TYPE.I18nKeys[item as keyof typeof QUOTA_TYPE.I18nKeys] || "common.unknow",
+          value: item as number
+        })
+      }
     })
   })
 </script>
