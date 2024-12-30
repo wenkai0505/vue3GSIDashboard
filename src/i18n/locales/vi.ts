@@ -1191,6 +1191,7 @@ export default {
     "adjusment_deposit": "Gửi tiền thủ công",
     "adjusment_withdrawal": "Rút tiền thủ công",
     "transfer": "Giao dịch trò chơi",
+    "betting_records": "BETTING_RECORDS",
     "withdrawal_rejected": "Rút tiền bị từ chối"
   },
   "currency": {
@@ -1739,6 +1740,7 @@ export default {
     "adjusment_deposit": "Tiền gửi điều chỉnh",
     "adjusment_withdrawal": "Rút tiền điều chỉnh",
     "api_transfer": "Cược/Thanh toán",
+    "betting_records": "Lịch sử cược",
     "withdrawal_rejected": "Rút tiền bị hủy",
     "promoton_bonus": "Khuyến mãi",
     "rebate": "Hạ giá",

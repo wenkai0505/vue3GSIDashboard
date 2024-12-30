@@ -1191,6 +1191,7 @@ export default {
     "adjusment_deposit": "Manual Deposit",
     "adjusment_withdrawal": "Manual Withdrawal",
     "transfer": "Game Trading",
+    "betting_records": "BETTING_RECORDS",
     "withdrawal_rejected": "Withdrawal Refused"
   },
   "currency": {
@@ -1739,6 +1740,7 @@ export default {
     "adjusment_deposit": "Adjusment Deposit",
     "adjusment_withdrawal": "Adjusment Withdrawal",
     "api_transfer": "Betting/Payout",
+    "betting_records": "Betting Record",
     "withdrawal_rejected": "Withdrawal canceled",
     "promoton_bonus": "Promotions",
     "rebate": "Rebate",
