@@ -851,6 +851,8 @@ export default {
     "sequence": "排序",
     "deposit_status": "存入状态",
     "real_deposit_amount": "实际存入",
+    "crypto": "虚拟币",
+    "exchange_rate": "汇率",
     "display_target": "显示对象",
     "title": "标题",
     "content2": "内文",
@@ -1319,7 +1321,9 @@ export default {
     "please_enter_event_name": "请输入活动名称",
     "please_enter_content": "请输入内容",
     "open_lan_must_item": "开放语系必须选择1项",
-    "default_language_error": "预设语系必须是选择有勾选的开放语系"
+    "default_language_error": "预设语系必须是选择有勾选的开放语系",
+    "please_enter_domain_name": "请输入网域名称",
+    "please_enter_domain": "请输入网域"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1765,7 +1769,9 @@ export default {
     "verified": "已验证",
     "unverified": "未验证",
     "frontend_display": "将在前台显示",
-    "frontend_hidden": "在前台隐藏"
+    "frontend_hidden": "在前台隐藏",
+    "member_kyc_review": "会员KYC审核",
+    "backend_kyc_upload": "后台KYC上传"
   },
   "website_settings_reg": {
     "account": "帐号",
