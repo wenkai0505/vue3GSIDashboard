@@ -689,7 +689,7 @@
         label: t("table_header.modify_amount"),
         field: "amount",
         sortable: false,
-        align: "right"
+        align: "center"
       },
       {
         name: "audit_amount",
