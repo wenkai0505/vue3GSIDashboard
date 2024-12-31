@@ -61,11 +61,7 @@
       }
     })
 
-    const excludedValues = [
-      FUND_METHOD_TYPE.Enums.ThirdPartyPayment,
-      FUND_METHOD_TYPE.Enums.ApplePay,
-      FUND_METHOD_TYPE.Enums.Paypal
-    ]
+    const excludedValues = [FUND_METHOD_TYPE.Enums.ApplePay, FUND_METHOD_TYPE.Enums.Paypal]
 
     const filteredData = tempList.filter((item) => !excludedValues.includes(item.value))
 

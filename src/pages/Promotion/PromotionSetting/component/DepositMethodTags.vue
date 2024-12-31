@@ -15,7 +15,7 @@
       :parentValue="form.electronicWallet"
       :group-options="electronicWalletTags"
       @update:parentValue="handelElectronicWalletTags"
-      :selectAllLabel="$t('table_header.electronic_wallet')"
+      :selectAllLabel="$t('table_header.third_party_payment')"
       :itemButtonStyle="itemButtonStyle"
     />
     <SelectAllOptionGroup
