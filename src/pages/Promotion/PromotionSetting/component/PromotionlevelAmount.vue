@@ -3,7 +3,7 @@
   <q-card-section class="q-pb-xs">
     <div class="text-subtitle2 text-bold">{{ $t("step_tip.betting_thresholds_and_bonuses") }}</div>
 
-    <q-markup-table square separator="none">
+    <q-markup-table square separator="none" 　class="no-hover">
       <thead class="bg-success">
         <tr>
           <th width="80px"></th>
@@ -33,9 +33,9 @@
                 dense
                 borderless
                 square
-                :options="generalOptions"
+                :options="optionsLimit"
                 :disable="!isAmountEnabled(item.condition, lvKey, index, 'amount')"
-                @update:model-value="handleInput(lvKey, index, 'amount')"
+                @focus="clearIfZero(lvKey, index, 'amount')"
               />
             </div>
           </td>
@@ -61,13 +61,8 @@
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
-  const generalOptions = {
-    min: 0,
-    minimumFractionDigits: "2",
-    nullValue: 0
-  }
+
   const optionsLimit = {
-    min: 0,
     minimumFractionDigits: "2",
     nullValue: ""
   }
@@ -171,8 +166,15 @@
       form.value.levelData.pop() // 刪除最後一個 lv 對象
     }
   }
+  type CurrencyField = "currency" | "currency_id" | "condition" | "amount"
 
-  const handleInput = (lvKey: number, index: number, field: string) => {
+  const clearIfZero = (lvKey: number, index: number, field: CurrencyField) => {
+    let inputValue = form.value.levelData[lvKey].currency[index][field] as number
+    if (inputValue <= 0) {
+      form.value.levelData[lvKey].currency[index][field] = ""
+    }
+  }
+  const handleInput = (lvKey: number, index: number, field: CurrencyField) => {
     const inputValue = form.value.levelData[lvKey].currency[index][field]
     if (inputValue.trim() !== "") {
       // 遍歷所有等級
@@ -182,7 +184,11 @@
           const otherCondition = form.value.levelData[i].currency[index].condition
 
           // 比較當前等級的 condition 值與其他等級的 condition 值
-          if ((lvKey > i && inputValue < otherCondition) || (lvKey < i && inputValue > otherCondition)) {
+          if (
+            (lvKey > i && inputValue < otherCondition) ||
+            (lvKey < i && inputValue > otherCondition && otherCondition !== "")
+          ) {
+            console.log(lvKey + ":" + inputValue + ":" + otherCondition)
             $q.notify({
               color: "green",
               message: t("error_msg.lower_than_the_previous_level"),
@@ -216,21 +222,18 @@
           border: none !important;
           text-align: end;
           padding: 0;
-          padding-right: 5px;
+          padding-right: 18px !important;
         }
       }
     }
 
     tbody {
       tr {
-        &:hover {
-          background-color: #fff !important;
-        }
-        background-color: #fff !important;
         td {
           padding: 0 !important;
           border-right: none !important;
           border-bottom: 1px solid #666 !important;
+          background-color: #fff !important;
 
           ::v-deep(.q-field__control) {
             &::before {
@@ -248,5 +251,14 @@
   .threshold {
     display: flex;
     align-items: center;
+    ::v-deep(.q-field) {
+      width: 100%;
+      padding-right: 12px;
+    }
+  }
+  ::v-deep(.q-markup-table td:hover),
+  ::v-deep(.q-markup-table th:hover) {
+    background-color: transparent !important;
+    transition: none !important;
   }
 </style>
