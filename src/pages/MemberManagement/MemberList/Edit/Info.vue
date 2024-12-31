@@ -293,9 +293,9 @@
         </div>
       </q-card-section>
 
-      <q-card-section class="q-pb-xs" v-if="false">
+      <q-card-section class="q-pb-xs">
         <div class="row">
-          <div class="text-h5 text-bold q-mr-md">KYC</div>
+          <div class="text-h6 text-bold q-mr-md">{{ $t("kyc_common.member_kyc_review") }}</div>
         </div>
         <div class="row items-center q-mt-md">
           <div class="text-subtitle1 text-bold q-mr-md">{{ $t("kyc_common.approve_status") }}</div>
@@ -313,7 +313,7 @@
         </div>
       </q-card-section>
 
-      <q-card-section v-if="false">
+      <q-card-section>
         <div class="row q-col-gutter-md">
           <KycCard
             v-for="kycSetting in kycSettings"
@@ -325,7 +325,7 @@
       </q-card-section>
 
       <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold" v-if="formData.img.length > 0">KYC</div>
+        <div class="text-h6 text-bold">{{ $t("kyc_common.backend_kyc_upload") }}</div>
       </q-card-section>
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">

@@ -711,7 +711,7 @@ export default {
     "account_flow_time": "Thời gian",
     "account_flow_type": "Kiểu",
     "account_flow_object": "Sự miêu tả",
-    "amount": "Số lượng",
+    "amount": "Số tiền",
     "account_flow_before_amount": "Trước số dư",
     "account_flow_after_amount": "Sau khi cân bằng",
     "recommender": "người giới thiệu",
@@ -851,6 +851,8 @@ export default {
     "sequence": "Sự liên tiếp",
     "deposit_status": "Trạng thái tiền gửi",
     "real_deposit_amount": "Số tiền gửi thực tế",
+    "crypto": "Tiền điện tử",
+    "exchange_rate": "Tỷ giá hối đoái",
     "display_target": "Mục tiêu hiển thị",
     "title": "Tiêu đề",
     "content2": "Nội dung",
@@ -1320,7 +1322,9 @@ export default {
     "please_enter_event_name": "Vui lòng nhập tên sự kiện",
     "please_enter_content": "Vui lòng nhập nội dung",
     "open_lan_must_item": "Ngôn ngữ mở phải chọn 1 mục",
-    "default_language_error": "Ngôn ngữ mặc định phải là ngôn ngữ mở có dấu kiểm được chọn"
+    "default_language_error": "Ngôn ngữ mặc định phải là ngôn ngữ mở có dấu kiểm được chọn",
+    "please_enter_domain_name": "Vui lòng nhập tên miền",
+    "please_enter_domain": "Vui lòng nhập miền"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1767,7 +1771,9 @@ export default {
     "verified": "Đã xác minh",
     "unverified": "Chưa được xác minh",
     "frontend_display": "Hiển thị trên giao diện người dùng",
-    "frontend_hidden": "Ẩn trên giao diện người dùng"
+    "frontend_hidden": "Ẩn trên giao diện người dùng",
+    "member_kyc_review": "Member KYC Review",
+    "backend_kyc_upload": "Backend KYC Upload"
   },
   "website_settings_reg": {
     "account": "Tài khoản",

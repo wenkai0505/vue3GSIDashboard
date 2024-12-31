@@ -711,7 +711,7 @@ export default {
     "account_flow_time": "เวลา",
     "account_flow_type": "พิมพ์",
     "account_flow_object": "คำอธิบาย",
-    "amount": "จำนวน",
+    "amount": "จำนวนเงิน",
     "account_flow_before_amount": "ก่อนยอดคงเหลือ",
     "account_flow_after_amount": "หลังจากยอดคงเหลือ",
     "recommender": "ผู้แนะนำ",
@@ -851,6 +851,8 @@ export default {
     "sequence": "ลำดับ",
     "deposit_status": "สถานะการฝากเงิน",
     "real_deposit_amount": "จำนวนเงินฝากจริง",
+    "crypto": "สกุลเงินดิจิทัล",
+    "exchange_rate": "อัตราแลกเปลี่ยน",
     "display_target": "แสดงเป้าหมาย",
     "title": "ชื่อ",
     "content2": "เนื้อหา",
@@ -1320,7 +1322,9 @@ export default {
     "please_enter_event_name": "กรุณากรอกชื่อกิจกรรม",
     "please_enter_content": "กรุณากรอกเนื้อหา",
     "open_lan_must_item": "ภาษาที่เปิดต้องเลือก 1 รายการ",
-    "default_language_error": "ภาษาเริ่มต้นจะต้องเป็นภาษาเปิดโดยเลือกเครื่องหมายถูกไว้"
+    "default_language_error": "ภาษาเริ่มต้นจะต้องเป็นภาษาเปิดโดยเลือกเครื่องหมายถูกไว้",
+    "please_enter_domain_name": "กรุณากรอกชื่อโดเมน",
+    "please_enter_domain": "กรุณากรอกโดเมน"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1767,7 +1771,9 @@ export default {
     "verified": "ยืนยันแล้ว",
     "unverified": "ยังไม่ได้ยืนยัน",
     "frontend_display": "แสดงในหน้าเว็บ",
-    "frontend_hidden": "ซ่อนในหน้าเว็บ"
+    "frontend_hidden": "ซ่อนในหน้าเว็บ",
+    "member_kyc_review": "การตรวจสอบ KYC ของสมาชิก",
+    "backend_kyc_upload": "การอัปโหลด KYC ในระบบหลังบ้าน"
   },
   "website_settings_reg": {
     "account": "บัญชี",

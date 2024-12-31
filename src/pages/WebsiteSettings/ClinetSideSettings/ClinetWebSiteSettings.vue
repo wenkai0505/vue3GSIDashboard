@@ -90,7 +90,7 @@
             </div>
           </q-card-section>
           <!-- KYC -->
-          <q-card-section class="q-pa-none q-mt-lg" v-if="false">
+          <q-card-section class="q-pa-none q-mt-lg">
             <div>{{ $t("website_settings.kyc_setting") }}</div>
             <div class="q-mt-xs row kyc">
               <template v-for="(kycSetting, i) in form.kyc_setting" :key="kycSetting">
@@ -197,6 +197,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { useSiteStore } from "src/stores/siteStore"
   import { getSettings, putSettings } from "src/api/common"
+  import { useLanguage } from "@/composables/useLanguage"
   import * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
   import {
@@ -211,6 +212,7 @@
   const $q = useQuasar()
   const { t } = useI18n()
   const { langList } = useSiteStore()
+
   const { stringEnumToArray, numberEnumToArray } = useCommon()
 
   // 活動類型

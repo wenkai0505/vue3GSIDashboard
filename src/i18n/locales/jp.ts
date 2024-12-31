@@ -851,6 +851,8 @@ export default {
     "sequence": "並べ替え",
     "deposit_status": "入金状態",
     "real_deposit_amount": "実際の入金額",
+    "crypto": "仮想通貨",
+    "exchange_rate": "為替レート",
     "display_target": "表示対象",
     "title": "タイトル",
     "content2": "本文",
@@ -1320,7 +1322,9 @@ export default {
     "please_enter_event_name": "イベント名を入力してください",
     "please_enter_content": "内容を入力",
     "open_lan_must_item": "オープン言語では 1 つの項目を選択する必要があります",
-    "default_language_error": "デフォルトの言語は、チェック マークがオンになっているオープン言語である必要があります。"
+    "default_language_error": "デフォルトの言語は、チェック マークがオンになっているオープン言語である必要があります。",
+    "please_enter_domain_name": "ドメイン名を入力してください",
+    "please_enter_domain": "ドメインを入力してください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1767,7 +1771,9 @@ export default {
     "verified": "確認済み",
     "unverified": "未確認",
     "frontend_display": "フロントエンドに表示",
-    "frontend_hidden": "フロントエンドで非表示"
+    "frontend_hidden": "フロントエンドで非表示",
+    "member_kyc_review": "会員KYC審査",
+    "backend_kyc_upload": "管理画面KYCアップロード"
   },
   "website_settings_reg": {
     "account": "アカウント",
