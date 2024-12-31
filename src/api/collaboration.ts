@@ -1,0 +1,182 @@
+import { get, post, put, deleteData } from "@/utils/request"
+import type * as Request from "@/api/request.type"
+import type * as Response from "@/api/response.type"
+import { ERROR_CODE, CURRENCY_TYPE, PROMOTION_REWARD_TYPE, EVENT_TYPE } from "@/utils/constants"
+import { useCommon } from "@/hook/useCommon"
+import { usePromotionStore } from "@/stores/promotionStore"
+import { useLanguageStore } from "src/stores/languageStore"
+import type { I18nTab } from "@/api/response.type"
+import { format } from "date-fns"
+
+type i18nKeys = keyof I18nTab<undefined>
+const store = usePromotionStore()
+const languageStore = useLanguageStore()
+const currentLanguageKey = languageStore.currentLanguageOption.i18nKey as i18nKeys
+
+export const getCollaborationSetting = async (id: number) => {
+  return get<Response.GetPromotionDetail>(`collaboration/settings`, null, { name: "getCollaborationSetting" })
+}
+
+export const updateCollaborationSetting = async (params: Request.UpdateCollaborationItem) => {
+  /*const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
+  const endDate = format(new Date(params.end_date), "yyyy-MM-dd")
+  const payload: Request.UpdatePromotionItem = {
+    type: params.type,
+    category: params.category,
+    offer_type: params.offer_type,
+    show: params.show,
+    start_date: startDate,
+    end_date: endDate,
+    allow_same_ip: params.allow_same_ip,
+    auto_payout: params.auto_payout,
+    audit_rate: parseFloat(params.audit_rate as any as string),
+    info: params.info,
+    block_label_ids: params.block_label_ids,
+    member_levels: params.member_levels,
+    reward: params.reward,
+    payment_gateway: params.payment_gateway,
+    wallet_type: params.wallet_type
+  }
+  if (params.type !== EVENT_TYPE.Enums.BetBonus) {
+    payload.reward = params.reward.map((e) => {
+      const rewardObj: Request.PromotionRewardItem = {
+        currency: e.currency,
+        amount: parseFloat(e.amount as any as string),
+        condition: parseFloat(e.condition as any as string),
+        type: params.rewardType as PROMOTION_REWARD_TYPE.Enums
+      }
+      if (e.limit !== "") {
+        rewardObj.limit = parseFloat(e.limit as any as string)
+      }
+      return rewardObj
+    })
+  } else {
+    if (params.choice_game_type === 1) {
+      payload.game_type = params.game_type
+      payload.product_code = []
+    } else {
+      payload.product_code = params.product_code
+      payload.game_type = []
+    }
+    payload.settlement_type = params.settlement_type
+    payload.settlement_week = params.settlement_week
+    payload.reward = []
+    params.levelData.forEach((item) => {
+      item.currency.forEach((currency: any) => {
+        if (currency.condition !== "" || currency.amount !== "") {
+          const rewardItem = {
+            currency: currency.currency,
+            condition: currency.condition !== "" ? parseFloat(currency.condition) : 0,
+            amount: currency.amount !== "" ? parseFloat(currency.amount) : 0,
+            level: item.level
+          }
+          payload.reward.push(
+            rewardItem as {
+              currency: string
+              condition: number | string
+              type: PROMOTION_REWARD_TYPE.Enums
+              amount: number | string
+              limit?: string | number | undefined
+              level: number
+            }
+          )
+        }
+      })
+    })
+  }*/
+
+  return put(`promotions/${params.id}`, payload, { name: "updatePromotionItem" })
+}
+
+export const deletePromotionItem = async (id: number) => {
+  return deleteData(`promotions/${id}`, null, { name: "deletePromotionItem" })
+}
+
+export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
+  const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
+  const endDate = format(new Date(params.end_date), "yyyy-MM-dd")
+  const payload: Request.AddPromotionItem = {
+    type: params.type,
+    category: params.category,
+    offer_type: params.offer_type,
+    show: params.show,
+    start_date: startDate,
+    end_date: endDate,
+    allow_same_ip: params.allow_same_ip,
+    auto_payout: params.auto_payout,
+    audit_rate: parseFloat(params.audit_rate as any as string),
+    info: params.info,
+    block_label_ids: params.block_label_ids,
+    member_levels: params.member_levels,
+    reward: params.reward,
+    payment_gateway: params.payment_gateway,
+    wallet_type: params.wallet_type
+  }
+  if (params.type !== EVENT_TYPE.Enums.BetBonus) {
+    payload.reward = params.reward.map((e) => {
+      const rewardObj: Request.PromotionRewardItem = {
+        currency: e.currency,
+        amount: parseFloat(e.amount as any as string),
+        condition: parseFloat(e.condition as any as string),
+        type: params.rewardType as PROMOTION_REWARD_TYPE.Enums
+      }
+      if (e.limit !== "") {
+        rewardObj.limit = parseFloat(e.limit as any as string)
+      }
+      return rewardObj
+    })
+  } else {
+    if (params.choice_game_type === 1) {
+      payload.game_type = params.game_type
+      payload.product_code = []
+    } else {
+      payload.product_code = params.product_code
+      payload.game_type = []
+    }
+    payload.settlement_type = params.settlement_type
+    payload.settlement_week = params.settlement_week
+  }
+  return post(`promotions`, payload, { name: "AddPromotionItem" })
+}
+
+export const getCollaborationReviewList = async (params: Request.GetCollaborationReviewList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    title: params.title,
+    type: params.type,
+    currency_id: params.currency,
+    status: params.status,
+    start_date: genTimeFormat(params.start as number, "yyyy-MM-dd"),
+    end_date: genTimeFormat(params.end as number, "yyyy-MM-dd"),
+    wallet_type: params.wallet_type,
+    account: params.memberAccount,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.BaseList<Response.GetCollaborationReviewList>>("collaboration/settlements", payload, {
+    name: "getCollaborationReviewList"
+  })
+}
+
+export const rejectPromotionReviewItem = async (id: number) => {
+  return put(`promotions/review/${id}/reject`, undefined, { name: "rejectPromotionReviewItem" })
+}
+
+export const passPromotionReviewItem = async (id: number) => {
+  return put(`promotions/review/${id}/pass`, undefined, { name: "passPromotionReviewItem" })
+}
+
+export const passPromotionReviewItemAll = async (id: number) => {
+  //return put(`promotions/review/${id}/pass`, undefined, { name: "passPromotionReviewItem" })
+}
+
+// /v1/agent/promotions/review/1/reject
+// /v1/agent/promotions/review/1/pass
+
+export const getGatewayList = async (params: Request.GetPromotionGatewayList) => {
+  const payload = {
+    display: params.display
+  }
+
+  return get<Response.BaseList<Response.GetGatewayList>>("payment/gateway/list", payload, { name: "getGatewayList" })
+}

@@ -963,6 +963,7 @@ export interface promotionGatewayItem {
 }
 
 export type AddPromotionItem = {
+  content_setting: PromotionInfo[]
   mode: string
   type: EVENT_TYPE.Enums
   category: CATEGORY_TYPE.Enums
@@ -1019,6 +1020,42 @@ export type GetPromotionReviewList = BaseRequest & {
 
 export type GetPromotionGatewayList = BaseRequest & {
   display: boolean
+}
+
+export type CollaborationContent = {
+  lang: LANGUAGE_TYPE.Enums
+  title: string
+  detail: string
+  image: string
+}
+export type CollaborationBasic = {
+  started_at: string
+  ended_at: string
+  auto_payout: number
+  reward_type: number
+  show: number
+  settlement_type?: SETTLEMENT_CYCLE.Enums
+  settlement_week?: number
+  audit_rate: number
+  rebate: number
+  calculation_type: number
+}
+export type CurrencySetting = {
+  currency_id: number
+  currecy_code: string
+  deposit_amount: number
+  valid_bet_amount: number
+}
+
+export type AddCollaborationItem = {
+  mode: string
+  content_setting: CollaborationContent[]
+  basic_setting: CollaborationBasic
+  active_member_settings: CurrencySetting[]
+}
+
+export type UpdateCollaborationItem = AddCollaborationItem & {
+  id?: number
 }
 
 export type GetMonitoringSettingList = BaseRequest & {

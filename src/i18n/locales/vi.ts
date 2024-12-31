@@ -319,6 +319,7 @@ export default {
     "in_use": "Đang sử dụng",
     "expiration_time": "Thời gian hết hạn",
     "add_domain": "Thêm miền mới",
+    "cash": "tiền mặt",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -483,7 +484,11 @@ export default {
     "getMoney": "Nhận tiền quà",
     "kyc": "KYC",
     "news": "TIN TỨC",
-    "collaborationDomain": "Quản lý miền liên kết"
+    "collaborationDomain": "Quản lý miền liên kết",
+    "collaboration_management": "Đại lý liên kết",
+    "collaboration_setting": "Thiết lập chương trình liên kết",
+    "collaboration_review": "Xét duyệt chương trình liên kết",
+    "collaboration_detail": "Chi tiết chương trình liên kết"
   },
   "btn": {
     "query": "thông số",
@@ -1193,7 +1198,6 @@ export default {
     "adjusment_deposit": "Gửi tiền thủ công",
     "adjusment_withdrawal": "Rút tiền thủ công",
     "transfer": "Giao dịch trò chơi",
-    "betting_records": "BETTING_RECORDS",
     "withdrawal_rejected": "Rút tiền bị từ chối"
   },
   "currency": {
@@ -1460,7 +1464,11 @@ export default {
     "px": "px",
     "gift_money": "tiền quà tặng",
     "deposit_remarks": "nhận xét gửi tiền",
-    "protocol": "Giao thức"
+    "protocol": "Giao thức",
+    "rebate_stats": "Thống kê hoàn tiền",
+    "include": "Thống kê",
+    "exclude": "Không thống kê",
+    "reward_type": "Loại phần thưởng"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -1744,7 +1752,6 @@ export default {
     "adjusment_deposit": "Tiền gửi điều chỉnh",
     "adjusment_withdrawal": "Rút tiền điều chỉnh",
     "api_transfer": "Cược/Thanh toán",
-    "betting_records": "Lịch sử cược",
     "withdrawal_rejected": "Rút tiền bị hủy",
     "promoton_bonus": "Khuyến mãi",
     "rebate": "Hạ giá",

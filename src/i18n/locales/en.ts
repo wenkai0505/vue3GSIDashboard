@@ -319,6 +319,7 @@ export default {
     "in_use": "In Use",
     "expiration_time": "Expiration Time",
     "add_domain": "Add Domain",
+    "cash": "Cash",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -483,7 +484,11 @@ export default {
     "getMoney": "Get gift money",
     "kyc": "KYC",
     "news": "NEWS",
-    "collaborationDomain": "Affiliate Domain Management"
+    "collaborationDomain": "Affiliate Domain Management",
+    "collaboration_management": "Affiliate Agent",
+    "collaboration_setting": "Affiliate Program Setup",
+    "collaboration_review": "Affiliate Program Review",
+    "collaboration_detail": "Affiliate Program Details"
   },
   "btn": {
     "query": "params",
@@ -1193,7 +1198,6 @@ export default {
     "adjusment_deposit": "Manual Deposit",
     "adjusment_withdrawal": "Manual Withdrawal",
     "transfer": "Game Trading",
-    "betting_records": "BETTING_RECORDS",
     "withdrawal_rejected": "Withdrawal Refused"
   },
   "currency": {
@@ -1460,7 +1464,16 @@ export default {
     "px": "px",
     "gift_money": "gift money",
     "deposit_remarks": "Deposit remarks",
-    "protocol": "Protocol"
+    "protocol": "Protocol",
+    "rebate_stats": "Rebate Stats",
+    "include": "Include",
+    "exclude": "Exclude",
+    "reward_type": "Reward Type",
+    "active_member_condition_settings": "Active Member Condition Settings",
+    "new_member_deposit_amount": "New Member Deposit Amount Condition",
+    "cumulative": "Cumulative",
+    "single_transaction": "Single Transaction",
+    "new_member_valid_bet_amount": "New Member Valid Bet Amount Condition"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -1744,7 +1757,6 @@ export default {
     "adjusment_deposit": "Adjusment Deposit",
     "adjusment_withdrawal": "Adjusment Withdrawal",
     "api_transfer": "Betting/Payout",
-    "betting_records": "Betting Record",
     "withdrawal_rejected": "Withdrawal canceled",
     "promoton_bonus": "Promotions",
     "rebate": "Rebate",

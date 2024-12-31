@@ -319,6 +319,7 @@ export default {
     "in_use": "使用中",
     "expiration_time": "到期時間",
     "add_domain": "新增網域",
+    "cash": "現金",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -483,7 +484,11 @@ export default {
     "getMoney": "領取禮金",
     "kyc": "了解你的客戶審核",
     "news": "最新消息",
-    "collaborationDomain": "合營推廣網域管理"
+    "collaborationDomain": "合營推廣網域管理",
+    "collaboration_management": "合營代理",
+    "collaboration_setting": "合營計畫設定",
+    "collaboration_review": "合營計畫審核",
+    "collaboration_detail": "合營計畫明細"
   },
   "btn": {
     "query": "篩選",
@@ -1193,7 +1198,6 @@ export default {
     "adjusment_deposit": "人工存款",
     "adjusment_withdrawal": "人工扣款",
     "transfer": "遊戲交易",
-    "betting_records": "投注紀錄",
     "withdrawal_rejected": "出款拒絕"
   },
   "currency": {
@@ -1460,7 +1464,16 @@ export default {
     "px": "像素",
     "gift_money": "禮金",
     "deposit_remarks": "存款備註",
-    "protocol": "協議"
+    "protocol": "協議",
+    "rebate_stats": "反佣統計",
+    "include": "統計",
+    "exclude": "不統計",
+    "reward_type": "獎勵類型",
+    "active_member_condition_settings": "活躍會員條件設定",
+    "new_member_deposit_amount": "新會員存款金額條件",
+    "cumulative": "累計",
+    "single_transaction": "單次",
+    "new_member_valid_bet_amount": "新會員有效投注額條件"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1744,7 +1757,6 @@ export default {
     "adjusment_deposit": "人工入款",
     "adjusment_withdrawal": "人工出款",
     "api_transfer": "投注/派彩",
-    "betting_records": "投注紀錄",
     "withdrawal_rejected": "出款取消",
     "promoton_bonus": "优惠活动",
     "rebate": "返水",

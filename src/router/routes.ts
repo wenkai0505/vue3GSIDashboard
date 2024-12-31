@@ -2284,6 +2284,67 @@ export const routes: RouteRecordRaw[] = [
             ]
           }
         ]
+      },
+      {
+        path: "/Collaboration",
+        redirect: "/Collaboration/Setting",
+        meta: {
+          breadcrumb: [{ name: "合營代理", i18nKey: "menu.collaboration_management", link: "/" }],
+          icon: "member manage",
+          menuShow: ["agent", "anibetAgent"],
+          permission: [PERMISSION.Enums.A_M_PROMOTION_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/Collaboration/Setting",
+            component: () => import("pages/Collaboration/CollaborationSetting/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "合營計畫設定", i18nKey: "menu.collaboration_setting", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_PROMOTION_SETTINGS]
+            },
+            children: [
+              {
+                path: "",
+                name: "CollaborationSettingEdit",
+                component: () => import("pages/Collaboration/CollaborationSetting/Edit.vue"),
+                meta: {}
+              }
+              /*{
+                path: "Edit/:id",
+                name: "CollaborationSettingEdit",
+                components: {
+                  layout: () => import("layouts/SubPage/Index.vue"),
+                  default: () => import("pages/Collaboration/CollaborationSetting/Edit.vue")
+                },
+                meta: {}
+              },*/
+            ]
+          },
+
+          {
+            path: "/Collaboration/Review",
+            component: () => import("pages/Collaboration/CollaborationReview.vue"),
+            meta: {
+              breadcrumb: [{ name: "合營計畫審核", i18nKey: "menu.collaboration_review", link: "/" }],
+              icon: "article",
+              menuShow: ["agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_PROMOTION_VERIFY]
+            }
+          },
+
+          {
+            path: "/Collaboration/Detail",
+            component: () => import("pages/Collaboration/CollaborationReview.vue"),
+            meta: {
+              breadcrumb: [{ name: "合營計畫明細", i18nKey: "menu.collaboration_detail", link: "/" }],
+              icon: "article",
+              menuShow: ["agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_PROMOTION_VERIFY]
+            }
+          }
+        ]
       }
     ]
   },

@@ -1,0 +1,41 @@
+import {
+  EVENT_TYPE,
+  CATEGORY_TYPE,
+  PROMO_TIME,
+  LANGUAGE_TYPE,
+  PROMOTION_REWARD_TYPE,
+  SETTLEMENT_CYCLE,
+  BONUS_WALLET_TYPE
+} from "@/utils/constants"
+import { defineStore } from "pinia"
+import type * as Request from "@/api/request.type"
+
+export const useCollaborationStore = defineStore("collaborationStore", {
+  state: () => {
+    return {
+      collaborationItem: {} as Request.UpdateCollaborationItem
+    }
+  },
+  actions: {
+    initCollaborationItem() {
+      this.collaborationItem = {
+        mode: "",
+        content_setting: [],
+        basic_setting: {
+          started_at: "",
+          ended_at: "",
+          auto_payout: 0,
+          reward_type: 1,
+          show: 0,
+          settlement_type: SETTLEMENT_CYCLE.Enums.Daily,
+          settlement_week: 1,
+          audit_rate: 0,
+          rebate: 0,
+          calculation_type: 1
+        },
+        active_member_settings: []
+      }
+    }
+  },
+  persist: true
+})
