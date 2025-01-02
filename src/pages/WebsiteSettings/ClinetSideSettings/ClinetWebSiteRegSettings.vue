@@ -567,7 +567,13 @@
           } else {
             // 非帳號註冊：針對 SMS_OTP 欄位進行特殊處理
             const isSmsOtpField = item.column_name === MEMBER_COLUMN_NAME.Enums.SMS_OTP
-            item[field] = isSmsOtpField && (isPlayerCenterField || isAgentCenterField) ? false : value
+            //密碼後台不可強制flase
+            const isPwField = item.column_name === MEMBER_COLUMN_NAME.Enums.PASSWORD
+            if (isPwField && isAgentPasswordCenter) {
+              //....預留
+            } else {
+              item[field] = isSmsOtpField && (isPlayerCenterField || isAgentCenterField) ? false : value
+            }
           }
         }
       })
