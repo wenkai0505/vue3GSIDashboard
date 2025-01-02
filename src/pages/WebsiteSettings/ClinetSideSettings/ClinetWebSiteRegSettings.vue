@@ -607,7 +607,7 @@
     })
 
     if (settingForm.value.register_method === REGISTER_METHOD.Enums.Sms) {
-      const phoneColmn = form.value.find((e) => e.column_name === "phone")
+      const phoneColmn = form.value.find((e) => e.column_name === MEMBER_COLUMN_NAME.Enums.PHONE)
       if (phoneColmn) {
         phoneColmn.player_center_edit = false
         phoneColmn.player_center_required = false
