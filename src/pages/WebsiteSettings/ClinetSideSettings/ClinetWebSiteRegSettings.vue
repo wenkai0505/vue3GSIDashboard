@@ -361,7 +361,7 @@
   import { getWebSiteRegSetting, updateWebSiteRegSetting } from "src/api/webSiteSetting"
   import * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
-  import { REGMETHOD, MEMBER_COLUMN_NAME, LANGUAGE_TYPE } from "src/utils/constants"
+  import { REGMETHOD, MEMBER_COLUMN_NAME, LANGUAGE_TYPE, REGISTER_METHOD } from "src/utils/constants"
   import { usePermission } from "@/hook/usePermission"
   import { storeToRefs } from "pinia"
   import { VueDraggableNext } from "vue-draggable-next"
@@ -605,6 +605,16 @@
         }
       }
     })
+
+    if (settingForm.value.register_method === REGISTER_METHOD.Enums.Sms) {
+      const phoneColmn = form.value.find((e) => e.column_name === "phone")
+      if (phoneColmn) {
+        phoneColmn.player_center_edit = false
+        phoneColmn.player_center_required = false
+        phoneColmn.agent_edit_edit = false
+        phoneColmn.agent_edit_required = false
+      }
+    }
   }
 </script>
 
