@@ -1046,12 +1046,31 @@ export type CurrencySetting = {
   deposit_amount: number
   valid_bet_amount: number
 }
-
+export type CollaborationLevelItem = {
+  active_members: number
+  commission_rate: number
+  net_profit: {
+    currency_id: number
+    currency: string
+    amount: string | number
+  }[]
+  platform_fee: {
+    currency_id: number
+    currency: string
+    amount: string | number
+  }[]
+}
 export type AddCollaborationItem = {
   mode: string
   content_setting: CollaborationContent[]
   basic_setting: CollaborationBasic
   active_member_settings: CurrencySetting[]
+  levelData: CollaborationLevelItem[]
+  rebate_settings: CollaborationLevelItem[]
+  game_type: number[]
+  product_code: number[]
+  choice_game_type: number
+  label_settings: number[]
 }
 
 export type UpdateCollaborationItem = AddCollaborationItem & {

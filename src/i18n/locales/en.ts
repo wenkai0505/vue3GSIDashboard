@@ -1198,6 +1198,7 @@ export default {
     "adjusment_deposit": "Manual Deposit",
     "adjusment_withdrawal": "Manual Withdrawal",
     "transfer": "Game Trading",
+    "betting_records": "Betting Records",
     "withdrawal_rejected": "Withdrawal Refused"
   },
   "currency": {
@@ -1473,7 +1474,13 @@ export default {
     "new_member_deposit_amount": "New Member Deposit Amount Condition",
     "cumulative": "Cumulative",
     "single_transaction": "Single Transaction",
-    "new_member_valid_bet_amount": "New Member Valid Bet Amount Condition"
+    "new_member_valid_bet_amount": "New Member Valid Bet Amount Condition",
+    "level": "Level",
+    "commission_rate": "Commission Rate",
+    "net_profit": "Net Profit",
+    "platform_management_fee": "Platform Management Fee",
+    "rebate_settings": "Rebate Settings",
+    "active_member_count": "Active Member Count"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -1757,6 +1764,7 @@ export default {
     "adjusment_deposit": "Adjusment Deposit",
     "adjusment_withdrawal": "Adjusment Withdrawal",
     "api_transfer": "Betting/Payout",
+    "betting_records": "Betting Records",
     "withdrawal_rejected": "Withdrawal canceled",
     "promoton_bonus": "Promotions",
     "rebate": "Rebate",

@@ -1198,6 +1198,7 @@ export default {
     "adjusment_deposit": "手動入金",
     "adjusment_withdrawal": "手動引き落とし",
     "transfer": "ゲームトランザクション",
+    "betting_records": "ベット記録",
     "withdrawal_rejected": "出金拒否"
   },
   "currency": {
@@ -1468,7 +1469,18 @@ export default {
     "rebate_stats": "リベート統計",
     "include": "統計する",
     "exclude": "統計しない",
-    "reward_type": "報酬タイプ"
+    "reward_type": "報酬タイプ",
+    "active_member_condition_settings": "活動会員条件設定",
+    "new_member_deposit_amount": "新規会員の入金額条件",
+    "cumulative": "累積",
+    "single_transaction": "一回の取引",
+    "new_member_valid_bet_amount": "新規会員の有効ベット額条件",
+    "level": "レベル",
+    "commission_rate": "手数料率",
+    "net_profit": "純利益",
+    "platform_management_fee": "プラットフォーム管理費",
+    "rebate_settings": "リベート設定",
+    "active_member_count": "活動会員数"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1752,6 +1764,7 @@ export default {
     "adjusment_deposit": "人工入金",
     "adjusment_withdrawal": "人工出金",
     "api_transfer": "ベット/ペイアウト",
+    "betting_records": "ベット記録",
     "withdrawal_rejected": "出金キャンセル",
     "promoton_bonus": "プロモーション",
     "rebate": "キャッシュバック",

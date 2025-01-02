@@ -1198,6 +1198,7 @@ export default {
     "adjusment_deposit": "人工存款",
     "adjusment_withdrawal": "人工扣款",
     "transfer": "游戏交易",
+    "betting_records": "投注纪录",
     "withdrawal_rejected": "出款拒绝"
   },
   "currency": {
@@ -1473,7 +1474,13 @@ export default {
     "new_member_deposit_amount": "新会员存款金额条件",
     "cumulative": "累计",
     "single_transaction": "单次",
-    "new_member_valid_bet_amount": "新会员有效投注额条件"
+    "new_member_valid_bet_amount": "新会员有效投注额条件",
+    "level": "层级",
+    "commission_rate": "佣金比例",
+    "net_profit": "净盈利",
+    "platform_management_fee": "平台管理费",
+    "rebate_settings": "返佣设置",
+    "active_member_count": "活跃会员人數"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1757,6 +1764,7 @@ export default {
     "adjusment_deposit": "人工入款",
     "adjusment_withdrawal": "人工出款",
     "api_transfer": "投注/派彩",
+    "betting_records": "投注纪录",
     "withdrawal_rejected": "出款取消",
     "promoton_bonus": "優惠活動",
     "rebate": "返水",

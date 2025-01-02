@@ -18,125 +18,33 @@ export const getCollaborationSetting = async (id: number) => {
 }
 
 export const updateCollaborationSetting = async (params: Request.UpdateCollaborationItem) => {
-  /*const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
-  const endDate = format(new Date(params.end_date), "yyyy-MM-dd")
-  const payload: Request.UpdatePromotionItem = {
-    type: params.type,
-    category: params.category,
-    offer_type: params.offer_type,
-    show: params.show,
-    start_date: startDate,
-    end_date: endDate,
-    allow_same_ip: params.allow_same_ip,
-    auto_payout: params.auto_payout,
-    audit_rate: parseFloat(params.audit_rate as any as string),
-    info: params.info,
-    block_label_ids: params.block_label_ids,
-    member_levels: params.member_levels,
-    reward: params.reward,
-    payment_gateway: params.payment_gateway,
-    wallet_type: params.wallet_type
-  }
-  if (params.type !== EVENT_TYPE.Enums.BetBonus) {
-    payload.reward = params.reward.map((e) => {
-      const rewardObj: Request.PromotionRewardItem = {
-        currency: e.currency,
-        amount: parseFloat(e.amount as any as string),
-        condition: parseFloat(e.condition as any as string),
-        type: params.rewardType as PROMOTION_REWARD_TYPE.Enums
-      }
-      if (e.limit !== "") {
-        rewardObj.limit = parseFloat(e.limit as any as string)
-      }
-      return rewardObj
-    })
-  } else {
-    if (params.choice_game_type === 1) {
-      payload.game_type = params.game_type
-      payload.product_code = []
-    } else {
-      payload.product_code = params.product_code
-      payload.game_type = []
-    }
-    payload.settlement_type = params.settlement_type
-    payload.settlement_week = params.settlement_week
-    payload.reward = []
-    params.levelData.forEach((item) => {
-      item.currency.forEach((currency: any) => {
-        if (currency.condition !== "" || currency.amount !== "") {
-          const rewardItem = {
-            currency: currency.currency,
-            condition: currency.condition !== "" ? parseFloat(currency.condition) : 0,
-            amount: currency.amount !== "" ? parseFloat(currency.amount) : 0,
-            level: item.level
-          }
-          payload.reward.push(
-            rewardItem as {
-              currency: string
-              condition: number | string
-              type: PROMOTION_REWARD_TYPE.Enums
-              amount: number | string
-              limit?: string | number | undefined
-              level: number
-            }
-          )
-        }
-      })
-    })
-  }*/
+  /* const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
+  const endDate = format(new Date(params.end_date), "yyyy-MM-dd")*/
 
-  return put(`promotions/${params.id}`, payload, { name: "updatePromotionItem" })
-}
-
-export const deletePromotionItem = async (id: number) => {
-  return deleteData(`promotions/${id}`, null, { name: "deletePromotionItem" })
-}
-
-export const AddPromotionItem = async (params: Request.AddPromotionItem) => {
-  const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
-  const endDate = format(new Date(params.end_date), "yyyy-MM-dd")
-  const payload: Request.AddPromotionItem = {
-    type: params.type,
-    category: params.category,
-    offer_type: params.offer_type,
-    show: params.show,
-    start_date: startDate,
-    end_date: endDate,
-    allow_same_ip: params.allow_same_ip,
-    auto_payout: params.auto_payout,
-    audit_rate: parseFloat(params.audit_rate as any as string),
-    info: params.info,
-    block_label_ids: params.block_label_ids,
-    member_levels: params.member_levels,
-    reward: params.reward,
-    payment_gateway: params.payment_gateway,
-    wallet_type: params.wallet_type
+  const payload: Request.AddCollaborationItem = {
+    content_setting: params.content_setting,
+    basic_setting: {
+      started_at: format(new Date(params.basic_setting.started_at), "yyyy-MM-dd HH:mm:ss").replace(" ", "T") + "Z",
+      ended_at: format(new Date(params.basic_setting.ended_at), "yyyy-MM-dd HH:mm:ss").replace(" ", "T") + "Z",
+      auto_payout: params.basic_setting.auto_payout,
+      reward_type: params.basic_setting.reward_type,
+      show: params.basic_setting.show,
+      settlement_type: params.basic_setting.settlement_type,
+      settlement_week: params.basic_setting.settlement_week,
+      audit_rate: params.basic_setting.audit_rate,
+      rebate: params.basic_setting.rebate,
+      calculation_type: params.basic_setting.calculation_type
+    },
+    active_member_settings: params.active_member_settings,
+    rebate_settings: params.levelData,
+    product_settings: {
+      game_type: params.game_type,
+      product_ids: params.product_code
+    },
+    label_settings: params.label_settings
   }
-  if (params.type !== EVENT_TYPE.Enums.BetBonus) {
-    payload.reward = params.reward.map((e) => {
-      const rewardObj: Request.PromotionRewardItem = {
-        currency: e.currency,
-        amount: parseFloat(e.amount as any as string),
-        condition: parseFloat(e.condition as any as string),
-        type: params.rewardType as PROMOTION_REWARD_TYPE.Enums
-      }
-      if (e.limit !== "") {
-        rewardObj.limit = parseFloat(e.limit as any as string)
-      }
-      return rewardObj
-    })
-  } else {
-    if (params.choice_game_type === 1) {
-      payload.game_type = params.game_type
-      payload.product_code = []
-    } else {
-      payload.product_code = params.product_code
-      payload.game_type = []
-    }
-    payload.settlement_type = params.settlement_type
-    payload.settlement_week = params.settlement_week
-  }
-  return post(`promotions`, payload, { name: "AddPromotionItem" })
+
+  return post(`collaboration/settings`, payload, { name: "updatePromotionItem" })
 }
 
 export const getCollaborationReviewList = async (params: Request.GetCollaborationReviewList) => {

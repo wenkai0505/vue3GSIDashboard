@@ -10,21 +10,10 @@
         <q-separator class="q-my-md" />
 
         <DepositAmount />
-
-        <!-- TODO:各種優惠不同介面，自行引入模塊 -->
-        <!--<div v-if="form.type === EVENT_TYPE.Enums.DepositBonus && form.show_component">
-          <BlockTags />
-          <MemberLevelTags />
-          <CurrencyTags />
-          <DepositMethodTags />
-
-          <PromotionAmount />
-        </div>
-        <div v-if="form.type === EVENT_TYPE.Enums.BetBonus && form.show_component">
-          <BlockTags />
-          <PromotionlevelAmount />
-          <Product />
-        </div>-->
+        <BetAmount />
+        <Product />
+        <LevelAmount />
+        <BlockTags />
 
         <q-card-actions class="q-mt-xl q-py-md" align="center">
           <!--<q-btn outline color="main-color" class="btnCancel q-mr-md col-3" size="20px" @click="onCancel">
@@ -56,11 +45,10 @@
   import EventInfo from "./component/EventInfo.vue"
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
-  import CurrencyTags from "./component/CurrencyTags.vue"
   import DepositMethodTags from "./component/DepositMethodTags.vue"
+  import BetAmount from "./component/BetAmount.vue"
   import DepositAmount from "./component/DepositAmount.vue"
-  import PromotionAmount from "./component/PromotionAmount.vue"
-  import PromotionlevelAmount from "./component/PromotionlevelAmount.vue"
+  import LevelAmount from "./component/LevelAmount.vue"
   import Product from "./component/Product.vue"
   import { useEnv } from "src/hook/useEnv"
   import { getCurrencyList } from "@/api/common"
@@ -147,28 +135,10 @@
           Object.keys(currency.data).includes(setting.currecy_code)
         )
 
-        /* form.value.block_label_ids = tableData.value.block_lebel.map((e: Response.PromotionBlockLebel) => e.label_id)
-        form.value.member_levels = tableData.value.member_level.map((e: Response.PromotionMemberLevel) => e.level_id)
-        form.value.payment_gateway = tableData.value.payment_gateway
-        if (form.value.type !== EVENT_TYPE.Enums.BetBonus) {
-          form.value.reward = tableData.value.reward.map((e: Response.PromotionRewardItem) => {
-            form.value.rewardType = e.type
-            return {
-              currency: CURRENCY_TYPE.Enums[e.currency_id],
-              condition: parseFloat(e.condition),
-              type: e.type,
-              amount: parseFloat(e.amount),
-              limit: e.limit === "0" ? "" : e.limit
-            }
-          })
-        } else {
-          //投注優惠
-          form.value.mode = "edit"
-          form.value.reward = tableData.value.reward
-
-          form.value.game_type = JSON.parse(tableData.value.game_type_json)
-          form.value.product_code = JSON.parse(tableData.value.product_code_json)
-        }*/
+        form.value.rebate_settings = tableData.value.rebate_settings
+        form.value.game_type = tableData.value.product_settings.game_type
+        form.value.product_code = tableData.value.product_settings.product_ids
+        form.value.label_settings = tableData.value.label_settings
 
         showComponent.value = true
       })
@@ -181,7 +151,7 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
-  function checkInfoValidity(info: Request.PromotionInfo[]): boolean {
+  function checkInfoValidity(info: Request.CollaborationContent[]): boolean {
     for (let obj of info) {
       if (obj.title === "") {
         $q.notify({
@@ -191,7 +161,7 @@
           timeout: 1000
         })
         return false
-      } else if (obj.content === "") {
+      } else if (obj.detail === "") {
         $q.notify({
           type: "negative",
           message: `${t("error_msg.please_enter_content")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
@@ -254,10 +224,10 @@
     return true
   }*/
   async function onSubmit() {
-    /*if (!checkInfoValidity(form.value.info)) {
+    /* if (!checkInfoValidity(form.value.content_setting)) {
       return false
-    }
-
+    }*/
+    /*
     //投注優惠
     if (form.value.type === EVENT_TYPE.Enums.BetBonus) {
       if (!checkLevelDataValidity()) {
@@ -271,8 +241,10 @@
       }
     }
   */
+    console.log(form.value)
+
     isLoading.value = true
-    const { code, msg } = await updatePromotionItem(form.value)
+    const { code, msg } = await updateCollaborationSetting(form.value)
     if (code !== 0) {
       $q.notify({
         type: "negative",
@@ -291,7 +263,6 @@
     }
 
     setTimeout(() => {
-      router.push({ name: "PromotionSettingList" })
       isLoading.value = false
     }, 500)
   }

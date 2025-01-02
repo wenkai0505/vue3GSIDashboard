@@ -42,15 +42,15 @@
 
 <script lang="ts" setup>
   import { computed, onMounted, reactive, watch, ref } from "vue"
-  import { usePromotionStore } from "@/stores/promotionStore"
+  import { useCollaborationStore } from "@/stores/collaborationStore"
   import { storeToRefs } from "pinia"
   import { getMemberTags } from "@/api/member"
   import type * as Response from "@/api/response.type"
   import { MEMBER_TAG_TYPE } from "@/utils/constants"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
 
-  const promotionStore = usePromotionStore()
-  const { promotionItem: form } = storeToRefs(promotionStore)
+  const promotionStore = useCollaborationStore()
+  const { collaborationItem: form } = storeToRefs(promotionStore)
 
   const checkTags = reactive<{
     deposit: number[]
@@ -145,7 +145,7 @@
   watch(
     checkTags,
     (newValue) => {
-      form.value.block_label_ids = newValue.deposit.concat(
+      form.value.label_settings = newValue.deposit.concat(
         newValue.withdrawal,
         newValue.promotion,
         newValue.bet,
@@ -169,7 +169,7 @@
     const enableTags = data.list.filter((e) => e.enabled === true)
     memberTags.list = enableTags
     enableTags.forEach((tag) => {
-      if (form.value.block_label_ids.includes(tag.id)) {
+      if (form.value.label_settings.includes(tag.id)) {
         if (tag.type === MEMBER_TAG_TYPE.Enums.Deposit) {
           checkTags.deposit.push(tag.id)
         }

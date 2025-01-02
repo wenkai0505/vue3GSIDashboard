@@ -1198,6 +1198,7 @@ export default {
     "adjusment_deposit": "การฝากเงินด้วยตนเอง",
     "adjusment_withdrawal": "การถอนด้วยตนเอง",
     "transfer": "การซื้อขายเกม",
+    "betting_records": "ประวัติการเดิมพัน",
     "withdrawal_rejected": "การถอนเงินถูกปฏิเสธ"
   },
   "currency": {
@@ -1468,7 +1469,18 @@ export default {
     "rebate_stats": "สถิติคืนเงิน",
     "include": "รวม",
     "exclude": "ไม่รวม",
-    "reward_type": "ประเภทของรางวัล"
+    "reward_type": "ประเภทของรางวัล",
+    "active_member_condition_settings": "การตั้งค่าข้อกำหนดสมาชิกที่ใช้งาน",
+    "new_member_deposit_amount": "ข้อกำหนดจำนวนเงินฝากสมาชิกใหม่",
+    "cumulative": "สะสม",
+    "single_transaction": "การทำรายการครั้งเดียว",
+    "new_member_valid_bet_amount": "ข้อกำหนดจำนวนเงินเดิมพันที่ถูกต้องของสมาชิกใหม่",
+    "level": "ระดับ",
+    "commission_rate": "อัตราค่าคอมมิชชั่น",
+    "net_profit": "กำไรสุทธิ",
+    "platform_management_fee": "ค่าธรรมเนียมการจัดการแพลตฟอร์ม",
+    "rebate_settings": "การตั้งค่าค่าคอมมิชชั่น",
+    "active_member_count": "จำนวนสมาชิกที่ใช้งาน"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -1752,6 +1764,7 @@ export default {
     "adjusment_deposit": "ปรับเงินมัดจำ",
     "adjusment_withdrawal": "การปรับการถอนเงิน",
     "api_transfer": "การเดิมพัน/การจ่ายเงิน",
+    "betting_records": "ประวัติการเดิมพัน",
     "withdrawal_rejected": "ยกเลิกการถอนเงินแล้ว",
     "promoton_bonus": "โปรโมชั่น",
     "rebate": "ส่วนลด",

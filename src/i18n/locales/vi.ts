@@ -1198,6 +1198,7 @@ export default {
     "adjusment_deposit": "Gửi tiền thủ công",
     "adjusment_withdrawal": "Rút tiền thủ công",
     "transfer": "Giao dịch trò chơi",
+    "betting_records": "Lịch sử cược",
     "withdrawal_rejected": "Rút tiền bị từ chối"
   },
   "currency": {
@@ -1468,7 +1469,18 @@ export default {
     "rebate_stats": "Thống kê hoàn tiền",
     "include": "Thống kê",
     "exclude": "Không thống kê",
-    "reward_type": "Loại phần thưởng"
+    "reward_type": "Loại phần thưởng",
+    "active_member_condition_settings": "Cài đặt tiêu chí thành viên hoạt động",
+    "new_member_deposit_amount": "Điều kiện số tiền gửi của thành viên mới",
+    "cumulative": "Tích lũy",
+    "single_transaction": "Giao dịch đơn",
+    "new_member_valid_bet_amount": "Điều kiện số tiền cược hợp lệ của thành viên mới",
+    "level": "Cấp độ",
+    "commission_rate": "Tỷ lệ hoa hồng",
+    "net_profit": "Lợi nhuận ròng",
+    "platform_management_fee": "Phí quản lý nền tảng",
+    "rebate_settings": "Cài đặt hoàn tiền",
+    "active_member_count": "Số lượng thành viên hoạt động"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -1752,6 +1764,7 @@ export default {
     "adjusment_deposit": "Tiền gửi điều chỉnh",
     "adjusment_withdrawal": "Rút tiền điều chỉnh",
     "api_transfer": "Cược/Thanh toán",
+    "betting_records": "Lịch sử cược",
     "withdrawal_rejected": "Rút tiền bị hủy",
     "promoton_bonus": "Khuyến mãi",
     "rebate": "Hạ giá",

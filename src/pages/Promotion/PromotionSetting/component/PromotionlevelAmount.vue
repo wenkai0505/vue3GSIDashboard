@@ -160,6 +160,7 @@
       level: form.value.levelData.length + 1,
       currency: currencies
     })
+    console.log(form.value.levelData)
   }
   const minusLv = () => {
     if (form.value.levelData.length > 0) {

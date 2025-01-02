@@ -80,11 +80,12 @@
         <!-- 活動日期 -->
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("edit_form.event_date") }}</div>
+
           <DateTimePicker
             class="edit-input"
-            label=""
             :date-time-model="dateTimeSelector"
             :on-update-date-time="onUpdateDateTime"
+            :use-time-picker="true"
             :with-outlined="false"
             :with-borderless="true"
           />
@@ -108,7 +109,7 @@
         <div class="col-4">
           <div class="q-pb-xs">{{ $t("edit_form.rebate_stats") }}</div>
           <q-btn-toggle
-            v-model="form.basic_setting.show"
+            v-model="form.basic_setting.rebate"
             toggle-color="primary"
             text-color="primary"
             size="16px"
@@ -160,10 +161,10 @@
         </div>
         <!-- 獎勵類型 -->
         <div class="col-4">
-          <div>{{ $t("query_params.distribution_type") }}</div>
+          <div>{{ $t("query_params.reward_type") }}</div>
           <div class="q-pt-sm">
             <q-option-group
-              v-model="form.basic_setting.auto_payout"
+              v-model="form.basic_setting.reward_type"
               :options="rewardTypeOptions"
               color="primary"
               inline
@@ -245,18 +246,18 @@
   })
 
   /*const getInfoImage = (item: Response.PromotionDetail) => {
-    fetch(relativeToAbsoluteResource(item.image).href, { mode: "no-cors" })
-      .then((response) => response.blob())
-      .then((blob) => {
-        var reader = new FileReader()
-        reader.onload = function () {
-          var base64data = reader.result
-          item.image = base64data as string
-        }
-        reader.readAsDataURL(blob)
-      })
-      .catch((error) => console.error("发生错误:", error))
-  }*/
+     fetch(relativeToAbsoluteResource(item.image).href, { mode: "no-cors" })
+       .then((response) => response.blob())
+       .then((blob) => {
+         var reader = new FileReader()
+         reader.onload = function () {
+           var base64data = reader.result
+           item.image = base64data as string
+         }
+         reader.readAsDataURL(blob)
+       })
+       .catch((error) => console.error("发生错误:", error))
+   }*/
 
   // 多語系（套用）
   const languageList = computed(() => {
@@ -300,17 +301,13 @@
     }
   }
 
-  const formatDateTimeSelector = (data: Request.AddCollaborationItem) => {
-    dateTimeSelector.from = data.basic_setting.started_at
-    dateTimeSelector.to = data.basic_setting.ended_at
-  }
   /*const formatReward = (data: Request.AddCollaborationItem) => {
-    if (form.value.reward.length > 0) {
-      reward.currency = data.reward[0].currency
-      reward.amount = `${data.reward[0].amount}`
-    }
+     if (form.value.reward.length > 0) {
+       reward.currency = data.reward[0].currency
+       reward.amount = `${data.reward[0].amount}`
+     }
 
-  }*/
+   }*/
 
   // 上傳圖片
   const { promotionEventBanner } = useImage()
@@ -326,18 +323,24 @@
   }
 
   // 活動日期
-  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
+  const dateTimeSelector = reactive<{ from?: string; to?: string; fromHms?: string; toHms?: string }>({
     from: undefined,
-    to: undefined
+    to: undefined,
+    fromHms: undefined,
+    toHms: undefined
   })
-  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
+  const onUpdateDateTime = (newValue: { from: string; to: string; fromHms?: string; toHms?: string }) => {
     if (!newValue) {
       dateTimeSelector.from = undefined
       dateTimeSelector.to = undefined
+      dateTimeSelector.fromHms = undefined
+      dateTimeSelector.toHms = undefined
       return
     }
     dateTimeSelector.from = newValue.from
     dateTimeSelector.to = newValue.to
+    dateTimeSelector.fromHms = newValue.fromHms
+    dateTimeSelector.toHms = newValue.toHms
   }
 
   // 自動派發
@@ -415,92 +418,93 @@
       }
     }
   )
-  watch(
-    form,
-    (newValue) => {
-      formatDateTimeSelector(newValue)
-    },
-    { deep: true }
-  )
+  /* watch(
+     form,
+     (newValue) => {
+       formatDateTimeSelector(newValue)
+     },
+     { deep: true }
+   )*/
   watch(dateTimeSelector, (newValue) => {
-    form.value.basic_setting.started_at = newValue.from || ""
-    form.value.basic_setting.ended_at = newValue.to || ""
+    form.value.basic_setting.started_at = newValue.from + " " + newValue.fromHms || ""
+    form.value.basic_setting.ended_at = newValue.to + " " + newValue.toHms || ""
   })
+
   /*watch(
-    reward,
-    (newValue) => {
-      if (form.value.type !== EVENT_TYPE.Enums.BetBonus && form.value.mode !== "edit") {
-        const rewardItem: Request.PromotionRewardItem = {
-          currency: newValue.currency,
-          amount: parseFloat(newValue.amount),
-          type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
-          condition: 0,
-          limit: ""
-        }
-        form.value.reward[0] = rewardItem
-      }
-    },
-    { deep: true }
-  )*/
+     reward,
+     (newValue) => {
+       if (form.value.type !== EVENT_TYPE.Enums.BetBonus && form.value.mode !== "edit") {
+         const rewardItem: Request.PromotionRewardItem = {
+           currency: newValue.currency,
+           amount: parseFloat(newValue.amount),
+           type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
+           condition: 0,
+           limit: ""
+         }
+         form.value.reward[0] = rewardItem
+       }
+     },
+     { deep: true }
+   )*/
   //註冊優惠
   /*watch(
-    reward,
-    (newValue) => {
-      if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && form.value.mode !== "edit") {
-        const rewardItem: Request.PromotionRewardItem = {
-          currency: newValue.currency,
-          amount: parseFloat(newValue.amount),
-          type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
-          condition: 0,
-          limit: ""
-        }
-        form.value.reward[0] = rewardItem
-      }
-    },
-    { deep: true }
-  )*/
+     reward,
+     (newValue) => {
+       if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && form.value.mode !== "edit") {
+         const rewardItem: Request.PromotionRewardItem = {
+           currency: newValue.currency,
+           amount: parseFloat(newValue.amount),
+           type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
+           condition: 0,
+           limit: ""
+         }
+         form.value.reward[0] = rewardItem
+       }
+     },
+     { deep: true }
+   )*/
   watch(languageList, (newValue) => {
     language.current = newValue[0].label
     language.apply = newValue[0].value
   })
 
   /*watchEffect(async () => {
-    // 沿用設定
-    const payload = {
-      type: form.value.type
-    }
+     // 沿用設定
+     const payload = {
+       type: form.value.type
+     }
 
-    const { code, data } = await getPromotionList(payload)
-    if (code === 0) {
-      promotionList.value = [...data.list]
-      if (data.list.length > 0) {
-        inheritEventId.value = data.list[0].id
-        console.log("watchEffect triggered:", {
-          promotionList: promotionList.value,
-          inheritEventId: inheritEventId.value
-        })
-      } else {
-        inheritEventId.value = 0
-      }
-    }
+     const { code, data } = await getPromotionList(payload)
+     if (code === 0) {
+       promotionList.value = [...data.list]
+       if (data.list.length > 0) {
+         inheritEventId.value = data.list[0].id
+         console.log("watchEffect triggered:", {
+           promotionList: promotionList.value,
+           inheritEventId: inheritEventId.value
+         })
+       } else {
+         inheritEventId.value = 0
+       }
+     }
 
-    if (inheritEventId.value) {
-      const { code, data } = await getPromotionDetail(inheritEventId.value)
-      if (code === 0) {
-        promotionDetail.value = [...data.details]
-        console.log("Promotion details updated:", promotionDetail.value)
+     if (inheritEventId.value) {
+       const { code, data } = await getPromotionDetail(inheritEventId.value)
+       if (code === 0) {
+         promotionDetail.value = [...data.details]
+         console.log("Promotion details updated:", promotionDetail.value)
 
-        if (data.details.length > 0) {
-          inheritEventId.value = data.id
-        } else {
-          inheritEventId.value = 0
-        }
-      }
-    }
-  })*/
+         if (data.details.length > 0) {
+           inheritEventId.value = data.id
+         } else {
+           inheritEventId.value = 0
+         }
+       }
+     }
+   })*/
 
   onMounted(async () => {
-    formatDateTimeSelector(form.value)
+    //formatDateTimeSelector(form.value)
     await getCurrencyDropdown()
     // formatReward(form.value)
   })

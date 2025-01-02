@@ -35,9 +35,9 @@
 
 <script lang="ts" setup>
   import { useQuasar } from "quasar"
+  import { useCollaborationStore } from "@/stores/collaborationStore"
 
   import { onMounted, reactive, ref, watch } from "vue"
-  import { usePromotionStore } from "@/stores/promotionStore"
   import { useStepper } from "@/hook/useStepper"
   import { storeToRefs } from "pinia"
 
@@ -45,8 +45,8 @@
 
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
 
-  const store = usePromotionStore()
-  const { promotionItem: form } = storeToRefs(store)
+  const store = useCollaborationStore()
+  const { collaborationItem: form } = storeToRefs(store)
   const isLoading = ref(false)
   const { nextPrevStep } = useStepper()
   interface GameType {

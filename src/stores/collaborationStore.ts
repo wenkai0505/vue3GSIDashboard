@@ -33,7 +33,13 @@ export const useCollaborationStore = defineStore("collaborationStore", {
           rebate: 0,
           calculation_type: 1
         },
-        active_member_settings: []
+        active_member_settings: [],
+        levelData: [],
+        rebate_settings: [],
+        game_type: [],
+        product_code: [],
+        choice_game_type: 1,
+        label_settings: []
       }
     }
   },
