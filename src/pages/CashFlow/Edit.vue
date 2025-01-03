@@ -195,7 +195,11 @@
               </div>
               <div
                 class="col-6 row q-col-gutter-md items-center"
-                v-if="form.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment"
+                v-if="
+                  (form.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment ||
+                    form.type === FUND_METHOD_TYPE.Enums.CryptoWalletThird) &&
+                  form.withdraw
+                "
               >
                 <div>{{ $t("common.withdrawal_limit") }}</div>
                 <div class="col-4">
