@@ -125,7 +125,7 @@
         </div>
       </div>
     </q-card-section>
-    <q-card-section>
+    <q-card-section v-if="form.type === 3 || form.type === 7">
       <div class="row">
         <div class="row items-center col-6 p_select">
           <span>{{ $t("edit_form.usdt_rate") }}</span>
@@ -504,6 +504,11 @@
     delete payload.qrcodeImgFile
     delete payload.logoImgUrl
     delete payload.logoImgFile
+
+    if (form.value.type !== 3 && form.value.type !== 7) {
+      delete payload.crypto
+      delete payload.usdt_rate
+    }
 
     const { code, msg } = await addGatewayItem(payload)
     if (code !== 0) {

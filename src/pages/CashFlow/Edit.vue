@@ -262,7 +262,7 @@
                   </div>
                 </div>
               </div>
-              <div v-if="customizePayment || virtualCurrencyPayment" class="col-6 row q-col-gutter-md items-center">
+              <div v-if="virtualCurrencyPayment" class="col-6 row q-col-gutter-md items-center">
                 <div class="q-mr-sm">{{ $t("edit_form.usdt_rate") }}</div>
                 <div>
                   <q-number
@@ -830,7 +830,10 @@
         payload.currency = form.currency
         payload.remark = form.remark
         payload.logo_image_id = form.logo_image_id
-        payload.crypto = form.crypto
+        if (virtualCurrencyPayment) {
+          //虛擬幣才需要給crypto
+          payload.crypto = form.crypto
+        }
         payload.crypto_info = {
           id: virtualCurrencyPayment.value ? form.id : "",
           wallet_address: crypto_info.wallet_address,
@@ -839,6 +842,7 @@
         }
         payload.extra_remark = form.extra_remark
       } else if (virtualCurrencyPayment.value && !customizePayment.value) {
+        //type是虛擬幣(三方)的時候
         payload.remark = form.remark
         payload.logo_image_id = form.logo_image_id
         payload.crypto = form.crypto
@@ -878,6 +882,10 @@
         fee_amount: config.fee_amount,
         fee_rate: config.fee_rate,
         usdt_rate: config.usdt_rate
+      }
+      if (virtualCurrencyPayment) {
+        //虛擬幣才需要給usdt_rate
+        delete payload.usdt_rate
       }
       tasks.push(setGatewayConfig(payload))
     }

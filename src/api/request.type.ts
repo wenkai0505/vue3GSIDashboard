@@ -898,7 +898,7 @@ export type GatewayConfig = {
   fee_type: number
   fee_amount: string
   fee_rate: string
-  usdt_rate: string
+  usdt_rate?: string
 }
 
 export type GatewayExtraContent = {
@@ -927,7 +927,7 @@ export type GatewayItemDetail = GatewayConfig & {
   logoImgUrl?: string
   logoImgFile?: File
   crypto_info: { wallet_address: string; chain: string; image_id: number }
-  crypto: number
+  crypto?: number
   extra_remark: GatewayExtraItem[]
 }
 
