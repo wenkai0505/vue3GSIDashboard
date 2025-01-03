@@ -67,6 +67,24 @@
               <q-td key="actual_amount" :props="props">
                 {{ moneyFormat(props.row.actual_amount, 2) }}
               </q-td>
+              <q-td key="crypto" :props="props">
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto }}
+                </template>
+              </q-td>
+              <q-td key="crypto_amount" :props="props">
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto_amount }}
+                </template>
+              </q-td>
+              <q-td key="crypto_rate" :props="props">
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto_rate }}
+                </template>
+              </q-td>
               <q-td key="is_first" :props="props">
                 <span v-if="props.row.is_first"> Y </span>
                 <span v-else> N </span>
@@ -522,6 +540,27 @@
         align: "center"
       },
       {
+        name: "crypto",
+        label: t("table_header.crypto"),
+        field: "crypto",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "crypto_amount",
+        label: t("table_header.amount"),
+        field: "crypto_amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "crypto_rate",
+        label: t("table_header.exchange_rate"),
+        field: "crypto_rate",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "is_first",
         label: t("table_header.first_withdrawal"),
         field: "is_first",
@@ -956,7 +995,7 @@
   .q-table {
     tbody {
       td {
-        text-align: left;
+        /*text-align: left;*/
       }
     }
   }

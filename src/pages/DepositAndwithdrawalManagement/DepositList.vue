@@ -67,6 +67,24 @@
               <q-td key="actual_amount" :props="props">
                 {{ moneyFormat(props.row.actual_amount, 2) }}
               </q-td>
+              <q-td key="crypto" :props="props">
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto }}
+                </template>
+              </q-td>
+              <q-td key="crypto_amount" :props="props">
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto_amount }}
+                </template>
+              </q-td>
+              <q-td key="crypto_rate" :props="props">
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto_rate }}
+                </template>
+              </q-td>
               <q-td key="is_first" :props="props">
                 <span v-if="props.row.is_first"> Y </span>
                 <span v-else> N </span>
@@ -328,6 +346,46 @@
       </div>
     </template>
   </dialog-comp>
+
+  <!-- 彈窗 -->
+  <dialog-comp v-model="remarkDialog" :configs="dialogConfigs.remark">
+    <template #mainContent>
+      <div class="row q-col-gutter-md">
+        <div class="col-12 q-mb-sm">
+          <div class="q-pb-md q-pt-md">
+            {{ $t("table_header.deposit_number") }}
+            <span class="text-blue">{{ dialogData.remark.trans_code }}</span>
+          </div>
+          <q-card-section style="padding: 0">
+            <q-separator />
+          </q-card-section>
+        </div>
+        <div class="col-12">
+          <div class="q-mb-md">
+            {{ $t("common.deposit_message") }}
+          </div>
+          <div class="q-mb-md">
+            <p v-for="(item, index) in dialogData.remark.contents">{{ item.title }} : {{ item.content }}</p>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="q-mb-md">
+            {{ $t("common.detailed_upload") }}
+          </div>
+          <div class="q-mb-md">
+            <img v-for="(item, index) in dialogData.remark.images" :src="item" />
+          </div>
+        </div>
+      </div>
+      <div class="row q-col-gutter-sm">
+        <div class="col-12 q-mt-lg" style="justify-content: end; display: flex">
+          <q-btn outline color="primary" @click="closeremarkDialog">
+            {{ $t("btn.cancel") }}
+          </q-btn>
+        </div>
+      </div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -354,14 +412,16 @@
   import type { GetDepositAndWithdrawalList } from "@/api/request.type"
   import type { DepositAndWithdrawalItem } from "@/api/response.type"
   import DialogComp from "@/components/dialogs/index.vue"
-
+  import { getGatewayRemark } from "@/api/paymentGateway"
   import { getMemberDetail, getMemberTagList } from "@/api/member"
   import memberTagOption from "@/components/forms/memberTagOption.vue"
   import { useLanguageStore } from "src/stores/languageStore"
   import { usePermission } from "@/hook/usePermission"
+  import { useEnv } from "src/hook/useEnv"
 
   const { permission } = usePermission()
-
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   const { t } = useI18n()
   const $q = useQuasar()
   const queryConfigs = reactive<IQueryConfig>({
@@ -498,6 +558,27 @@
         align: "center"
       },
       {
+        name: "crypto",
+        label: t("table_header.crypto"),
+        field: "crypto",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "crypto_amount",
+        label: t("table_header.amount"),
+        field: "crypto_amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "crypto_rate",
+        label: t("table_header.exchange_rate"),
+        field: "crypto_rate",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "is_first",
         label: t("table_header.first_deposit"),
         field: "is_first",
@@ -593,7 +674,8 @@
   ])
   const dialogData = reactive({
     detail: {} as DepositAndWithdrawalItem,
-    edit: {}
+    edit: {},
+    remark: {} as { trans_code: string; contents: { title: string; content: string }; images: string[] }
   })
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
@@ -609,6 +691,10 @@
       type: DialogType.EDIT,
       useActions: true,
       submitFunction: handleEdit
+    },
+    remark: {
+      dialogLabelI18nKey: "",
+      type: DialogType.ADD
     }
   })
   const {
@@ -649,6 +735,55 @@
     console.log("openEditDialog")
     openEditDialog()
   }
+  //存款備註
+  const {
+    dialog: remarkDialog,
+    openDialog: openremarkDialog,
+    loading: remarkLoading,
+    openLoading: openremarkLoading,
+    closeLoading: closeremarkLoading,
+    closeDialog: closeremarkDialog
+  } = useDialog()
+
+  function onOpenRemark(row: DepositAndWithdrawalItem) {
+    getRemark(row.trans_code)
+
+    openremarkDialog()
+  }
+  //取得該筆存款詳細內容
+  const getRemark = async (trans_code: string) => {
+    const sendData = {
+      trans_code: trans_code,
+      lang: languageStore.currentLanguage
+    }
+    const { data } = await getGatewayRemark(sendData)
+    if (data) {
+      dialogData.remark.contents = data.content
+      dialogData.remark.images = data.images.map((image) => {
+        return `${VITE_APP_BASE_API}/${image}`
+      })
+      dialogData.remark.trans_code = trans_code
+    }
+
+    /* dialogData.remark.trans_code = trans_code
+    dialogData.remark.content = [
+      {
+        title: "存款資訊",
+        content: "66666"
+      },
+      {
+        title: "存款資訊",
+        content: "66666s"
+      }
+    ]
+    dialogData.remark.image = [
+      "https://i4.disp.cc/imgur_b/CU/Xk7id9Ib.jpeg",
+      "https://i4.disp.cc/imgur_b/CU/Xk7id9Ib.jpeg",
+      "https://i4.disp.cc/imgur_b/CU/Xk7id9Ib.jpeg"
+    ]*/
+  }
+
+  //存款備註 end
 
   const {
     dialog: detailDialog,
@@ -703,7 +838,7 @@
 
     //彈窗-金流明細
     /* const currencyLabel = currencyList?.find((item) => item.value === parseInt(data.currency))
-    console.log(data.currency)*/
+      console.log(data.currency)*/
     dialogBankData[0].currency = data.currency
     dialogBankData[0].payment_type = t(FUND_METHOD_TYPE.I18nKeys[data.payment_type as Enums])
     dialogBankData[0].payment_gateway_name = data.payment_gateway_name
@@ -829,10 +964,10 @@
   const onConfirm = async (row: DepositAndWithdrawalItem) => {
     //取得該會員的標籤
     /*await getMemberInfo(row.member_id)
-    //核對是否有彈窗設定的標籤 有的話要跳出警告
-    const memberTags = checkLabel.filter((tag) => memberTagIds.includes(tag.id))
-    if (memberTags.length > 0) {
-    }*/
+      //核對是否有彈窗設定的標籤 有的話要跳出警告
+      const memberTags = checkLabel.filter((tag) => memberTagIds.includes(tag.id))
+      if (memberTags.length > 0) {
+      }*/
 
     let sendData = {
       id: row.id

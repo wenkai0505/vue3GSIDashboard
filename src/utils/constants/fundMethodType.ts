@@ -5,7 +5,7 @@ export enum Enums {
   /** 第三方支付 */
   ThirdPartyPayment = 2,
 
-  /** 虛擬貨幣錢包 */
+  /** 虛擬貨幣錢包(轉帳) */
   CryptoWallet = 3,
 
   /** ApplePay */
@@ -15,7 +15,10 @@ export enum Enums {
   Paypal = 5,
 
   /** 其他通道 */
-  ExternalChannelTransfer = 6
+  ExternalChannelTransfer = 6,
+
+  /** 虛擬貨幣錢包(三方) */
+  CryptoWalletThird = 7
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {
@@ -26,5 +29,6 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.CryptoWallet]: "fund_method_type.crypto_wallet_trans",
   [Enums.ApplePay]: "fund_method_type.apple_pay",
   [Enums.Paypal]: "fund_method_type.paypal",
-  [Enums.ExternalChannelTransfer]: "fund_method_type.external_channel_transfer"
+  [Enums.ExternalChannelTransfer]: "fund_method_type.external_channel_transfer",
+  [Enums.CryptoWalletThird]: "fund_method_type.crypto_wallet_third"
 }

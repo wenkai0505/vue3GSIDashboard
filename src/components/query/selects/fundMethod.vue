@@ -61,7 +61,10 @@
       }
     })
 
-    // 因後端暫時無法只取已開放金流類型 所以先前端判斷只取前兩個元素
-    dropdownData.list.push(...tempList.slice(0, 2))
+    const excludedValues = [FUND_METHOD_TYPE.Enums.ApplePay, FUND_METHOD_TYPE.Enums.Paypal]
+
+    const filteredData = tempList.filter((item) => !excludedValues.includes(item.value))
+
+    dropdownData.list.push(...filteredData)
   })
 </script>
