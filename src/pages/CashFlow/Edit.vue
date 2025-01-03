@@ -834,7 +834,7 @@
         payload.currency = form.currency
         payload.remark = form.remark
         payload.logo_image_id = form.logo_image_id
-        if (virtualCurrencyPayment) {
+        if (virtualCurrencyPayment.value) {
           //虛擬幣才需要給crypto
           payload.crypto = form.crypto
         }
@@ -887,13 +887,12 @@
         fee_rate: config.fee_rate,
         usdt_rate: config.usdt_rate
       }
-      if (!virtualCurrencyPayment) {
+      if (!virtualCurrencyPayment.value) {
         //虛擬幣才需要給usdt_rate
         delete payload.usdt_rate
       }
       tasks.push(setGatewayConfig(payload))
     }
-
     if (!virtualCurrencyPayment.value) {
       const bankInfoColumn: bankInfoKeys[] = ["name", "account", "image_id"]
       const checkBankInfoEdit = bankInfoColumn.map((e) => bankInfo[e] !== tableData.value.bank_info[e]).includes(true)
