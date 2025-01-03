@@ -68,13 +68,22 @@
                 {{ moneyFormat(props.row.actual_amount, 2) }}
               </q-td>
               <q-td key="crypto" :props="props">
-                {{ props.row.crypto }}
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto }}
+                </template>
               </q-td>
               <q-td key="crypto_amount" :props="props">
-                {{ props.row.crypto_amount }}
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto_amount }}
+                </template>
               </q-td>
               <q-td key="crypto_rate" :props="props">
-                {{ props.row.crypto_rate }}
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto_rate }}
+                </template>
               </q-td>
               <q-td key="is_first" :props="props">
                 <span v-if="props.row.is_first"> Y </span>
