@@ -887,7 +887,7 @@
         fee_rate: config.fee_rate,
         usdt_rate: config.usdt_rate
       }
-      if (virtualCurrencyPayment) {
+      if (!virtualCurrencyPayment) {
         //虛擬幣才需要給usdt_rate
         delete payload.usdt_rate
       }
