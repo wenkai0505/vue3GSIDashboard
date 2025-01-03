@@ -312,7 +312,7 @@
             </div>
           </div>
           <!--錢包-->
-          <div class="text-bold row items-baseline q-mt-lg" v-if="walletSwitch">
+          <div class="text-bold row items-baseline q-mt-lg">
             <div class="col-3 col-sm-1">{{ $t("table_header.wallet_type") }}</div>
             <div class="col">
               <div class="q-mt-xs row items-center no-wrap" style="max-width: 10rem">
@@ -565,7 +565,6 @@
   import memberTagOption from "@/components/forms/memberTagOption.vue"
   import { usePermission } from "@/hook/usePermission"
   import { useSiteStore } from "@/stores/siteStore"
-  import { useWalletBouns } from "@/hook/useWalletBouns"
 
   const siteStore = useSiteStore()
   const { t } = useI18n()
@@ -576,7 +575,6 @@
   const languageStore = useLanguageStore()
   const store = useQueryStore()
   const { permission } = usePermission()
-  const { walletSwitch } = useWalletBouns()
 
   const allowEdit = ref(false)
   const levelSettings = reactive({
