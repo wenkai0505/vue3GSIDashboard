@@ -211,13 +211,13 @@
                     <q-td key="valid_betting">
                       <q-number
                         v-model="form.promotion_bonus[item.value]"
-                        :options="generalOptions"
+                        :options="optionsLimit"
                         outlined
                         dense
                         hide-bottom-space
                         outline
                         borderless
-                        :placeholder="$t('common.please_enter_content')"
+                        :placeholder="$t('common.no_statistics')"
                       />
                     </q-td>
 
@@ -225,13 +225,13 @@
                     <q-td key="deposit_amount">
                       <q-number
                         v-model="form.birthday_bonus[item.value]"
-                        :options="generalOptions"
+                        :options="optionsLimit"
                         outlined
                         dense
                         hide-bottom-space
                         outline
                         borderless
-                        :placeholder="$t('common.please_enter_content')"
+                        :placeholder="$t('common.no_statistics')"
                       />
                     </q-td>
                   </tr>
@@ -334,6 +334,9 @@
     min: 0,
     precision: "0",
     nullValue: "0"
+  }
+  const optionsLimit = {
+    nullValue: ""
   }
 
   // 多語系（套用）
@@ -523,9 +526,9 @@
       //判斷輸入金額
       if (!isDefault.value) {
         const isValid = validateAmounts(payload.condition)
-        const isValid2 = validateRewardAmount(payload.reward)
+        //const isValid2 = validateRewardAmount(payload.reward)
 
-        if (!isValid || !isValid2) {
+        if (!isValid) {
           return
         }
       }

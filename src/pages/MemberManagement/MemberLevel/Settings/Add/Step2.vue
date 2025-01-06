@@ -85,7 +85,7 @@
                 <q-td key="level_up_reward">
                   <q-number
                     v-model="form.promotion_bonus[ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums]]"
-                    :options="generalOptions"
+                    :options="optionsLimit"
                     outlined
                     dense
                     hide-bottom-space
@@ -99,7 +99,7 @@
                 <q-td key="birthday_reward">
                   <q-number
                     v-model="form.birthday_bonus[ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums]]"
-                    :options="generalOptions"
+                    :options="optionsLimit"
                     outlined
                     dense
                     hide-bottom-space
@@ -189,6 +189,9 @@
     min: 0,
     precision: "0",
     nullValue: "0"
+  }
+  const optionsLimit = {
+    nullValue: ""
   }
 
   const levelUpTags = computed(() =>
