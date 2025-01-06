@@ -218,12 +218,7 @@ export const routes: RouteRecordRaw[] = [
                       i18nKey: "menu.member_info"
                     }
                   },
-                  {
-                    path: "Level",
-                    name: "EditMemberLevel",
-                    component: () => import("pages/MemberManagement/MemberList/Edit/Level.vue"),
-                    meta: { menuShow: ["agent", "amusevip"], i18nKey: "menu.member_level" }
-                  },
+
                   {
                     path: "WithdrawSetting",
                     name: "EditWithdrawSetting",
@@ -1168,6 +1163,12 @@ export const routes: RouteRecordRaw[] = [
                     meta: {}
                   }
                 ]
+              },
+              {
+                path: "PopManagement",
+                name: "CmsPpopManagement",
+                component: () => import("pages/WebsiteSettings/Cms/PopManagement.vue"),
+                meta: {}
               }
             ]
           },
@@ -1322,20 +1323,20 @@ export const routes: RouteRecordRaw[] = [
           ]
         },
         children: [
-          {
-            path: "/Product/ProductSwitch",
-            component: () => import("pages/Product/ProductSwitch.vue"),
-            meta: {
-              breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
-              icon: "toggle_on",
-              menuShow: ["generalAgent"], // 總控隱藏
-              permission: [
-                PERMISSION.Enums.S_F_PRODUCT_SWITCH,
-                PERMISSION.Enums.M_F_PRODUCT_SWITCH,
-                PERMISSION.Enums.A_F_PRODUCT_SWITCH
-              ]
-            }
-          },
+          // {
+          //   path: "/Product/ProductSwitch",
+          //   component: () => import("pages/Product/ProductSwitch.vue"),
+          //   meta: {
+          //     breadcrumb: [{ name: "產品開關", i18nKey: "menu.product_switch", link: "/Product/ProductSwitch" }],
+          //     icon: "toggle_on",
+          //     menuShow: ["generalAgent"], // 總控隱藏
+          //     permission: [
+          //       PERMISSION.Enums.S_F_PRODUCT_SWITCH,
+          //       PERMISSION.Enums.M_F_PRODUCT_SWITCH,
+          //       PERMISSION.Enums.A_F_PRODUCT_SWITCH
+          //     ]
+          //   }
+          // },
           // {
           //   path: "/Product/GameEntranceSettings",
           //   component: () => import("pages/Product/GameEntranceSettings.vue"),
@@ -2029,6 +2030,24 @@ export const routes: RouteRecordRaw[] = [
               icon: "credit_card",
               menuShow: ["agent", "anibetAgent", "amusevip"],
               permission: [PERMISSION.Enums.A_F_MEMBER_BET_REPORT]
+            }
+          },
+          {
+            path: "/Report/DailyOverviewtReport",
+            name: "DailyOverviewtReport",
+            component: () => import("pages/Reports/DailyOverviewtReport.vue"),
+            meta: {
+              breadcrumb: [
+                {
+                  name: "每日綜合報表",
+                  i18nKey: "menu.daily_comprehensive_report",
+                  link: "/Report/DailyOverviewtReport"
+                }
+              ],
+              icon: "account_balance_wallet",
+              // TODO: menuShow、permission
+              menuShow: ["agent", "anibetAgent", "amusevip"],
+              permission: [PERMISSION.Enums.A_F_OVERVIEW_REPORT]
             }
           }
           /*{

@@ -78,6 +78,7 @@
   import { VueDraggableNext } from "vue-draggable-next"
   import { usePromotionStore } from "@/stores/promotionStore"
   import { useLanguageStore } from "@/stores/languageStore"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -92,7 +93,7 @@
 
   const { permission } = usePermission()
   const siteStore = useSiteStore()
-
+  const { walletSwitch } = useWalletBouns()
   const router = useRouter()
   const { t } = useI18n()
   const $q = useQuasar()
@@ -184,18 +185,24 @@
     return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
   })
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useEventName: true,
-    useEventType: true,
-    useWalletType: true,
-    useEnableStatus: true,
-    useDatePicker: true,
-    customDateTimeLabelI18nKey: "query_params.event_time",
-    dateTimeIsUnnecessary: true
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true,
+      useEventName: true,
+      useEventType: true,
+      useEnableStatus: true,
+      customDateTimeLabelI18nKey: "query_params.event_time",
+      dateTimeIsUnnecessary: true
+    }
+    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+      baseConfig.useWalletType = true
+    }
+    baseConfig.useDatePicker = true
+    return baseConfig
   })
+
   let { search, tableData, totalSize } = useSearch(getPromotionList)
   let catchQueryForm: Request.GetPromotionList
   async function onSubmit(queryForm: Request.GetPromotionList) {

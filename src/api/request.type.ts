@@ -146,6 +146,8 @@ export type GetDepositAndWithdrawalList = BaseRequest & {
   end: number
   dateType: number
   selfExclusionStatus: string
+  remark?: string
+  ref_trans_code?: string
 }
 export type GetDepositAndWithdrawalDetail = {
   id?: number
@@ -458,6 +460,24 @@ export type GetMemberBetReportList = BaseRequest & {
   memberTag?: number
   not_label?: number
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  start?: string
+  start_date: string
+  end?: string
+  end_date: string
+}
+
+export type GetDailyOverviewtReportList = BaseRequest & {
+  currency?: number
+  currency_id: number
+  start?: string
+  start_date: string
+  end?: string
+  end_date: string
+}
+
+export type GetDailyOverviewtReportExport = BaseRequest & {
+  currency?: number
+  currency_id: number
   start?: string
   start_date: string
   end?: string
@@ -839,6 +859,9 @@ export type SetAgentGatewayInfo = {
   display?: boolean
   remark?: string
   logo_image_id?: number
+  crypto?: number
+  crypto_info?: GatewayCryptoInfo
+  extra_remark?: GatewayExtraItem[]
 }
 
 export type SetGatewayMasterIds = {
@@ -859,6 +882,12 @@ export type GatewayBankInfo = {
   account: string
   image_id: number
 }
+export type GatewayCryptoInfo = {
+  id?: string | number
+  wallet_address: string
+  chain: string
+  image_id: number
+}
 export type GatewayConfig = {
   id?: number
   deposit_min: string
@@ -869,9 +898,18 @@ export type GatewayConfig = {
   fee_type: number
   fee_amount: string
   fee_rate: string
-  usdt_rate: string
+  usdt_rate?: string
 }
 
+export type GatewayExtraContent = {
+  lang: string // 表示语言代码，如 "en", "cn"
+  title: string // 表示该语言下的标题内容
+}
+
+export type GatewayExtraItem = {
+  type: number
+  titles: GatewayExtraContent[]
+}
 export type GatewayItemDetail = GatewayConfig & {
   name: string
   type: number
@@ -888,6 +926,9 @@ export type GatewayItemDetail = GatewayConfig & {
   logo_image_id?: number
   logoImgUrl?: string
   logoImgFile?: File
+  crypto_info: { wallet_address: string; chain: string; image_id: number }
+  crypto?: number
+  extra_remark: GatewayExtraItem[]
 }
 
 export type cashFlowItem = {
@@ -914,6 +955,7 @@ export type GetPromotionList = BaseRequest & {
   wallet_type?: BONUS_WALLET_TYPE.Enums
   start?: number
   end?: number
+  status?: string
 }
 
 export type PromotionInfo = {
@@ -966,6 +1008,9 @@ export type AddPromotionItem = {
   show_component: boolean
   bankCardTags?: number[]
   electronicWallet?: number[]
+  ExternalChannelTags?: number[]
+  cryptoWalletTags?: number[]
+  cryptoWalletThirdTags?: number[]
   thirdPayment?: number[]
   filteredGatewayList?: promotionGatewayItem[]
   payment_gateway?: number[]
@@ -990,6 +1035,7 @@ export type GetPromotionReviewList = BaseRequest & {
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  memberAccount: string
   start?: number
   end?: number
 }

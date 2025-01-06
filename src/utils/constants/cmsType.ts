@@ -24,7 +24,10 @@ export enum Enums {
   CONTACT_US = 8,
 
   /** 首頁形象圖設置 */
-  INDEXPAGEIMAGE = 9
+  INDEXPAGEIMAGE = 9,
+
+  /** 彈窗管理 */
+  POPMANAGEMENT = 10
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -36,7 +39,8 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.FOOTER_SETTINGS]: "menu.footerSetting",
   [Enums.FLOATING_ICON]: "menu.floatingIcon",
   [Enums.CONTACT_US]: "menu.contactUs",
-  [Enums.INDEXPAGEIMAGE]: "menu.indexPageImage"
+  [Enums.INDEXPAGEIMAGE]: "menu.indexPageImage",
+  [Enums.POPMANAGEMENT]: "menu.popManagement"
 }
 
 export const RouterName: Record<Enums, string> = {
@@ -48,5 +52,6 @@ export const RouterName: Record<Enums, string> = {
   [Enums.FOOTER_SETTINGS]: "CmsFooterSetting",
   [Enums.FLOATING_ICON]: "CmsFloatingIcon",
   [Enums.CONTACT_US]: "CmsContactUs",
-  [Enums.INDEXPAGEIMAGE]: "CmsIndexPageImage"
+  [Enums.INDEXPAGEIMAGE]: "CmsIndexPageImage",
+  [Enums.POPMANAGEMENT]: "CmsPpopManagement"
 }

@@ -311,6 +311,14 @@ export default {
     "self_excluded": "Đã loại trừ",
     "self_active": "Tích cực",
     "self_inactive": "Không tích cực",
+    "deposit_message": "Tin nhắn gửi tiền",
+    "detailed_upload": "Tải lên chi tiết",
+    "pointing_location": "Vị trí trỏ đến",
+    "expired": "Đã hết hạn",
+    "adding": "Đang thêm",
+    "in_use": "Đang sử dụng",
+    "expiration_time": "Thời gian hết hạn",
+    "add_domain": "Thêm miền mới",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -388,6 +396,7 @@ export default {
     "bet_record_inquiry": "Yêu cầu hồ sơ cá cược",
     "user_report": "Báo cáo người dùng",
     "day_report": "Báo cáo ngày",
+    "daily_comprehensive_report": "Báo cáo tổng hợp hàng ngày",
     "document_download": "Tải xuống tài liệu",
     "member_management": "Quản lý thành viên",
     "member_list": "Danh sách thành viên",
@@ -458,6 +467,7 @@ export default {
     "footerSetting": "Cài đặt chân trang",
     "floatingIcon": "Biểu tượng nổi",
     "contactUs": "Liên hệ với chúng tôi",
+    "popManagement": "Quản lý cửa sổ bật lên",
     "indexPageImage": "Hình ảnh trang chủ",
     "register": "Trang đăng ký",
     "forgetPassword": "Quên mật khẩu",
@@ -472,7 +482,8 @@ export default {
     "websiteInformation": "Thông tin trang web",
     "getMoney": "Nhận tiền quà",
     "kyc": "KYC",
-    "news": "TIN TỨC"
+    "news": "TIN TỨC",
+    "collaborationDomain": "Quản lý miền liên kết"
   },
   "btn": {
     "query": "thông số",
@@ -505,9 +516,12 @@ export default {
     "batch_close": "Đóng hàng loạt",
     "select_all": "Chọn tất cả",
     "cancel_all": "Hủy bỏ tất cả",
+    "select_all2": "Chọn tất cả",
+    "cancel_all2": "Hủy bỏ tất cả",
     "back_page": "Quay lại",
     "cancel": "Hủy bỏ",
     "check": "Nộp",
+    "confirm": "Xác nhận",
     "distribute": "phân phát",
     "show": "Trình diễn",
     "hide": "Trốn",
@@ -686,7 +700,9 @@ export default {
     "post_change_level": "Cấp độ thành viên sau khi thay đổi",
     "exclude_member_level": "Loại trừ cấp độ thành viên",
     "wallet_type": "Loại ví",
-    "self_exclusion_status": "Trạng thái tự loại trừ"
+    "self_exclusion_status": "Trạng thái tự loại trừ",
+    "collaboration_domain": "Tên miền",
+    "ref_trans_code": "Mã thanh toán"
   },
   "table_header": {
     "before_after_login": "Trước/sau khi đăng nhập",
@@ -695,7 +711,7 @@ export default {
     "account_flow_time": "Thời gian",
     "account_flow_type": "Kiểu",
     "account_flow_object": "Sự miêu tả",
-    "amount": "Số lượng",
+    "amount": "Số tiền",
     "account_flow_before_amount": "Trước số dư",
     "account_flow_after_amount": "Sau khi cân bằng",
     "recommender": "người giới thiệu",
@@ -788,7 +804,7 @@ export default {
     "bet_quantity": "Số lượng người chơi",
     "deposit": "Tiền gửi",
     "net_deposit": "Tiền gửi ròng",
-    "bet_amount": "Số tiền đặt cược",
+    "bet_amount": "Số tiền cược",
     "winlose": "Số tiền thắng/thua",
     "product": "Sản phẩm",
     "product_code": "Mã sản phẩm",
@@ -826,7 +842,7 @@ export default {
     "frontend_URL": "URL giao diện người dùng",
     "frontend_active_disable": "Giao diện người dùng Kích hoạt/Tắt",
     "bo_active_disable": "BO Kích hoạt / Vô hiệu hóa",
-    "withdrawal_amount": "Tổng số tiền rút",
+    "withdrawal_amount": "Số tiền rút",
     "total_amount": "GGR",
     "master_agent": "Đại lý chính",
     "agent": "Đại lý",
@@ -835,6 +851,8 @@ export default {
     "sequence": "Sự liên tiếp",
     "deposit_status": "Trạng thái tiền gửi",
     "real_deposit_amount": "Số tiền gửi thực tế",
+    "crypto": "Tiền điện tử",
+    "exchange_rate": "Tỷ giá hối đoái",
     "display_target": "Mục tiêu hiển thị",
     "title": "Tiêu đề",
     "content2": "Nội dung",
@@ -1030,7 +1048,37 @@ export default {
     "member_level_id": "ID cấp thành viên",
     "hot": "Nóng",
     "new": "Mới",
-    "wallet_type": "Loại ví"
+    "wallet_type": "Loại ví",
+    "failure_message": "Thông báo thất bại",
+    "new_users": "Người dùng mới",
+    "first_depositors_count": "Số người gửi tiền lần đầu",
+    "first_deposit_amount": "Số tiền gửi lần đầu",
+    "avg_first_deposit_amount": "Số tiền gửi lần đầu trung bình mỗi người chơi",
+    "retained_deposit_users": "Người dùng giữ lại tiền gửi",
+    "depositors_count": "Số người gửi tiền",
+    "deposit_count": "Số lần gửi tiền",
+    "avg_deposit_amount": "Số tiền gửi trung bình mỗi người chơi",
+    "avg_deposit_count": "Số lần gửi tiền trung bình mỗi người dùng",
+    "withdrawers_count": "Số người rút tiền",
+    "withdrawal_count": "Số lần rút tiền",
+    "avg_withdrawal_amount": "Số tiền rút trung bình mỗi người chơi",
+    "avg_withdrawal_count": "Số lần rút tiền trung bình mỗi người dùng",
+    "turnover": "Doanh thu (Cược / Gửi tiền)",
+    "bettors_amount": "Số người đặt cược",
+    "bet_count": "Số lần cược",
+    "avg_betting_amount": "Số tiền cược trung bình mỗi người chơi",
+    "avg_betting_count": "Số lần cược trung bình mỗi người chơi",
+    "payout_amount": "Số tiền trả",
+    "ggr": "Tổng doanh thu trò chơi (GGR)",
+    "promo_spend": "Chi tiêu khuyến mãi",
+    "net_ggr": "GGR ròng",
+    "d_ggr": "D - GGR % (Khuyến mãi / GGR)",
+    "unique_logins": "Số lượt đăng nhập duy nhất",
+    "unique_bets": "Số cược duy nhất",
+    "field_settings": "Cài đặt trường",
+    "value_multiplier": "Hệ số nhân giá trị",
+    "domain_name": "Tên miền",
+    "domain": "Miền"
   },
   "message": {
     "success": "Thành công",
@@ -1130,7 +1178,14 @@ export default {
     "privacy_policy": "Chính sách bảo mật",
     "responsible_gaming": "Chơi game có trách nhiệm",
     "contact_information": "Thông tin liên hệ",
-    "member_language_department": "Phòng ngôn ngữ thành viên"
+    "member_language_department": "Phòng ngôn ngữ thành viên",
+    "batchCheck": "Tùy chọn kiểm tra hàng loạt",
+    "popContent": "Nội dung bật lên",
+    "playerAgreesButton": "Người chơi đồng ý với nội dung nút",
+    "playerRejectButton": "Nội dung nút từ chối người chơi",
+    "popImgUpload": "Tải lên hình ảnh bật lên",
+    "popWindowTitle": "Tiêu đề cửa sổ bật lên",
+    "view_all": "hiển thị xem tất cả"
   },
   "action_type": {
     "deposit": "tiền gửi",
@@ -1138,6 +1193,7 @@ export default {
     "adjusment_deposit": "Gửi tiền thủ công",
     "adjusment_withdrawal": "Rút tiền thủ công",
     "transfer": "Giao dịch trò chơi",
+    "betting_records": "BETTING_RECORDS",
     "withdrawal_rejected": "Rút tiền bị từ chối"
   },
   "currency": {
@@ -1251,6 +1307,8 @@ export default {
     "pictures_not_uploaded": "Có hình ảnh chưa được tải lên",
     "please_enter_date": "Vui lòng nhập ngày",
     "lower_than_the_previous_level": "Số ngưỡng không thể thấp hơn mức trước đó",
+    "bonus_cannot_be_0": "Tiền thưởng không thể bằng 0",
+    "amount_cannot_be_0": "Số tiền không thể bằng 0",
     "query_time_cannot_two_months": "Thời gian truy vấn không thể vượt quá hai tháng",
     "please_select_permission_level": "Vui lòng chọn cấp độ quyền",
     "Please_enter_the_quota_amount ": "Vui lòng nhập số tiền và số tiền phải lớn hơn 0",
@@ -1264,7 +1322,9 @@ export default {
     "please_enter_event_name": "Vui lòng nhập tên sự kiện",
     "please_enter_content": "Vui lòng nhập nội dung",
     "open_lan_must_item": "Ngôn ngữ mở phải chọn 1 mục",
-    "default_language_error": "Ngôn ngữ mặc định phải là ngôn ngữ mở có dấu kiểm được chọn"
+    "default_language_error": "Ngôn ngữ mặc định phải là ngôn ngữ mở có dấu kiểm được chọn",
+    "please_enter_domain_name": "Vui lòng nhập tên miền",
+    "please_enter_domain": "Vui lòng nhập miền"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1398,7 +1458,9 @@ export default {
     "recommended_square": "Nên sử dụng tỷ lệ hình vuông cho hình ảnh lối vào",
     "image_file_size": "Kích thước tệp dưới {limit}",
     "px": "px",
-    "gift_money": "tiền quà tặng"
+    "gift_money": "tiền quà tặng",
+    "deposit_remarks": "nhận xét gửi tiền",
+    "protocol": "Giao thức"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -1508,10 +1570,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "Chuyển khoản ngân hàng",
     "electronic_wallet": "Ví điện tử",
-    "crypto_wallet": "Ví tiền điện tử",
+    "crypto_wallet_trans": "Ví tiền điện tử Chuyển khoản",
     "apple_pay": "Apple Pay",
     "paypal": "Paypal",
-    "third_party_payment": "Thanh toán của bên thứ ba"
+    "third_party_payment": "Thanh toán của bên thứ ba",
+    "external_channel_transfer": "kênh phụ",
+    "crypto_wallet_third": "Thanh toán Crypto"
   },
   "service_type": {
     "deposit_flow": "Dòng tiền gửi",
@@ -1680,6 +1744,7 @@ export default {
     "adjusment_deposit": "Tiền gửi điều chỉnh",
     "adjusment_withdrawal": "Rút tiền điều chỉnh",
     "api_transfer": "Cược/Thanh toán",
+    "betting_records": "Lịch sử cược",
     "withdrawal_rejected": "Rút tiền bị hủy",
     "promoton_bonus": "Khuyến mãi",
     "rebate": "Hạ giá",
@@ -1706,7 +1771,9 @@ export default {
     "verified": "Đã xác minh",
     "unverified": "Chưa được xác minh",
     "frontend_display": "Hiển thị trên giao diện người dùng",
-    "frontend_hidden": "Ẩn trên giao diện người dùng"
+    "frontend_hidden": "Ẩn trên giao diện người dùng",
+    "member_kyc_review": "Member KYC Review",
+    "backend_kyc_upload": "Backend KYC Upload"
   },
   "website_settings_reg": {
     "account": "Tài khoản",
@@ -1743,7 +1810,17 @@ export default {
     "gender": "Giới tính",
     "country": "Mã nước",
     "bank_card_cannot_edited": "Thẻ ngân hàng không thể chỉnh sửa được",
-    "sms_otp": "OTP"
+    "sms_otp": "OTP",
+    "middle_name": "Tên đệm",
+    "last_name": "Họ",
+    "city": "Thành phố",
+    "country_name": "Quốc gia",
+    "region": "Khu vực",
+    "province": "Tỉnh",
+    "area": "Khu vực",
+    "postal_code": "Mã bưu điện",
+    "job_type_details": "Chi tiết loại công việc",
+    "income_source_details": "Chi tiết nguồn thu nhập"
   },
   "member_customize_column": {
     "male": "giới",
@@ -1753,6 +1830,17 @@ export default {
     "business": "Kinh doanh",
     "inheritance": "Thừa kế",
     "investment": "Đầu tư",
-    "pension": "Lương hưu"
+    "pension": "Lương hưu",
+    "savings": "Tiết kiệm",
+    "dividends": "Cổ tức",
+    "others": "Khác",
+    "venue_1": "Địa điểm Một",
+    "venue_2": "Địa điểm Hai",
+    "venue_3": "Địa điểm Ba",
+    "venue_4": "Địa điểm Bốn",
+    "venue_5": "Địa điểm Năm",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
   }
 };

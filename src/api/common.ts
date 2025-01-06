@@ -1,6 +1,7 @@
 import { get, put, post } from "@/utils/request"
 import * as Request from "@/api/request.type"
 import * as Response from "@/api/response.type"
+import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
 
 export const getCurrencyList = () =>
   get<Response.GetCurrencyList>("/payment/currency", undefined, {
@@ -96,6 +97,22 @@ export const getExportExcel = async (params: { uuid: string }) => {
     {},
     {
       name: "getExportExcel"
+    }
+  )
+}
+
+/*代理取得後台LOGO*/
+export const getSiteLogo = async () => {
+  const { envData } = useEnv()
+  let api = "/user/master/white_label_settings"
+  if (envData().VITE_APP_MODE !== ENV_MODE_ENUM.AGENT) {
+    api = "/white_label_settings"
+  }
+  return await get<{ bo_logo: string; bo_ico: string; title: string; updated_time: string }>(
+    api,
+    {},
+    {
+      name: "getAgentLogo"
     }
   )
 }

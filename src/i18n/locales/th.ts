@@ -311,6 +311,14 @@ export default {
     "self_excluded": "ไม่รวม",
     "self_active": "คล่องแคล่ว",
     "self_inactive": "ไม่ได้ใช้งาน",
+    "deposit_message": "ข้อความฝาก",
+    "detailed_upload": "อัพโหลดแบบละเอียด",
+    "pointing_location": "ตำแหน่งที่ชี้ไป",
+    "expired": "หมดอายุแล้ว",
+    "adding": "กำลังเพิ่ม",
+    "in_use": "กำลังใช้งาน",
+    "expiration_time": "เวลาหมดอายุ",
+    "add_domain": "เพิ่มโดเมนใหม่",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -388,6 +396,7 @@ export default {
     "bet_record_inquiry": "สอบถามบันทึกการเดิมพัน",
     "user_report": "รายงานผู้ใช้",
     "day_report": "รายงานประจำวัน",
+    "daily_comprehensive_report": "รายงานสรุปรายวัน",
     "document_download": "ดาวน์โหลดเอกสาร",
     "member_management": "การจัดการสมาชิก",
     "member_list": "รายชื่อสมาชิก",
@@ -458,6 +467,7 @@ export default {
     "footerSetting": "การตั้งค่าส่วนท้าย",
     "floatingIcon": "ไอคอนลอย",
     "contactUs": "ติดต่อเรา",
+    "popManagement": "การจัดการหน้าต่างป๊อปอัป",
     "indexPageImage": "รูปภาพหน้าแรก",
     "register": "หน้าลงทะเบียน",
     "forgetPassword": "ลืมรหัสผ่าน",
@@ -472,7 +482,8 @@ export default {
     "websiteInformation": "การตั้งค่าข้อมูลเว็บไซต์",
     "getMoney": "รับเงินของขวัญ",
     "kyc": "KYC",
-    "news": "NEWS"
+    "news": "NEWS",
+    "collaborationDomain": "การจัดการโดเมนพันธมิตร"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -505,9 +516,12 @@ export default {
     "batch_close": "ปิดแบทช์",
     "select_all": "เลือกทั้งหมด",
     "cancel_all": "ยกเลิกทั้งหมด",
+    "select_all2": "เลือกทั้งหมด",
+    "cancel_all2": "ยกเลิกทั้งหมด",
     "back_page": "กลับไป",
     "cancel": "ยกเลิก",
     "check": "ส่ง",
+    "confirm": "ยืนยัน",
     "distribute": "แจกจ่าย",
     "show": "แสดง",
     "hide": "ซ่อน",
@@ -686,7 +700,9 @@ export default {
     "post_change_level": "ระดับสมาชิกหลังการเปลี่ยนแปลง",
     "exclude_member_level": "ไม่รวมระดับสมาชิก",
     "wallet_type": "ประเภทกระเป๋าสตางค์",
-    "self_exclusion_status": "สถานะการยกเว้นตนเอง"
+    "self_exclusion_status": "สถานะการยกเว้นตนเอง",
+    "collaboration_domain": "ชื่อโดเมน",
+    "ref_trans_code": "รหัสชำระเงิน"
   },
   "table_header": {
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
@@ -695,7 +711,7 @@ export default {
     "account_flow_time": "เวลา",
     "account_flow_type": "พิมพ์",
     "account_flow_object": "คำอธิบาย",
-    "amount": "จำนวน",
+    "amount": "จำนวนเงิน",
     "account_flow_before_amount": "ก่อนยอดคงเหลือ",
     "account_flow_after_amount": "หลังจากยอดคงเหลือ",
     "recommender": "ผู้แนะนำ",
@@ -826,7 +842,7 @@ export default {
     "frontend_URL": "URL ส่วนหน้า",
     "frontend_active_disable": "ส่วนหน้าใช้งานอยู่ / ปิดการใช้งาน",
     "bo_active_disable": "BO ใช้งานอยู่ / ปิดการใช้งาน",
-    "withdrawal_amount": "การถอนเงินทั้งหมด",
+    "withdrawal_amount": "จำนวนเงินที่ถอน",
     "total_amount": "จีจีอาร์",
     "master_agent": "ตัวแทนหลัก",
     "agent": "ตัวแทน",
@@ -835,6 +851,8 @@ export default {
     "sequence": "ลำดับ",
     "deposit_status": "สถานะการฝากเงิน",
     "real_deposit_amount": "จำนวนเงินฝากจริง",
+    "crypto": "สกุลเงินดิจิทัล",
+    "exchange_rate": "อัตราแลกเปลี่ยน",
     "display_target": "แสดงเป้าหมาย",
     "title": "ชื่อ",
     "content2": "เนื้อหา",
@@ -1030,7 +1048,37 @@ export default {
     "member_level_id": "รหัสระดับสมาชิก",
     "hot": "ร้อน",
     "new": "ใหม่",
-    "wallet_type": "ประเภทกระเป๋าสตางค์"
+    "wallet_type": "ประเภทกระเป๋าสตางค์",
+    "failure_message": "ข้อความล้มเหลว",
+    "new_users": "ผู้ใช้ใหม่",
+    "first_depositors_count": "จำนวนผู้ฝากเงินครั้งแรก",
+    "first_deposit_amount": "จำนวนเงินฝากครั้งแรก",
+    "avg_first_deposit_amount": "จำนวนเงินฝากครั้งแรกเฉลี่ยต่อผู้เล่น",
+    "retained_deposit_users": "ผู้ใช้ที่ฝากเงินซ้ำ",
+    "depositors_count": "จำนวนผู้ฝากเงิน",
+    "deposit_count": "จำนวนการฝากเงิน",
+    "avg_deposit_amount": "จำนวนเงินฝากเฉลี่ยต่อผู้เล่น",
+    "avg_deposit_count": "จำนวนการฝากเงินเฉลี่ยต่อผู้ใช้",
+    "withdrawers_count": "จำนวนผู้ถอนเงิน",
+    "withdrawal_count": "จำนวนการถอนเงิน",
+    "avg_withdrawal_amount": "จำนวนเงินถอนเฉลี่ยต่อผู้เล่น",
+    "avg_withdrawal_count": "จำนวนการถอนเงินเฉลี่ยต่อผู้ใช้",
+    "turnover": "การหมุนเวียน (เดิมพัน / ฝากเงิน)",
+    "bettors_amount": "จำนวนผู้เดิมพัน",
+    "bet_count": "จำนวนการวางเดิมพัน",
+    "avg_betting_amount": "จำนวนเงินเดิมพันเฉลี่ยต่อผู้เล่น",
+    "avg_betting_count": "จำนวนการวางเดิมพันเฉลี่ยต่อผู้เล่น",
+    "payout_amount": "จำนวนเงินจ่าย",
+    "ggr": "รายได้จากเกมรวม (GGR)",
+    "promo_spend": "การใช้จ่ายโปรโมชัน",
+    "net_ggr": "GGR ที่เป็นเน็ต",
+    "d_ggr": "D - GGR % (โปรโมชัน / GGR)",
+    "unique_logins": "การเข้าสู่ระบบที่ไม่ซ้ำกัน",
+    "unique_bets": "จำนวนการเดิมพันที่ไม่ซ้ำกัน",
+    "field_settings": "การตั้งค่าช่องข้อมูล",
+    "value_multiplier": "ตัวคูณค่า",
+    "domain_name": "ชื่อโดเมน",
+    "domain": "โดเมน"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1130,7 +1178,14 @@ export default {
     "privacy_policy": "นโยบายความเป็นส่วนตัว",
     "responsible_gaming": "การเล่นเกมอย่างมีความรับผิดชอบ",
     "contact_information": "ข้อมูลการติดต่อ",
-    "member_language_department": "แผนกภาษาสมาชิก"
+    "member_language_department": "แผนกภาษาสมาชิก",
+    "batchCheck": "ตัวเลือกการตรวจสอบแบทช์",
+    "popContent": "เนื้อหาป๊อปอัป",
+    "playerAgreesButton": "ผู้เล่นตกลงที่จะเนื้อหาปุ่ม",
+    "playerRejectButton": "เนื้อหาปุ่มปฏิเสธของผู้เล่น",
+    "popImgUpload": "การอัพโหลดภาพป๊อปอัป",
+    "popWindowTitle": "ชื่อหน้าต่างป๊อปอัป",
+    "view_all": "แสดง ดูทั้งหมด"
   },
   "action_type": {
     "deposit": "เงินฝาก",
@@ -1138,6 +1193,7 @@ export default {
     "adjusment_deposit": "การฝากเงินด้วยตนเอง",
     "adjusment_withdrawal": "การถอนด้วยตนเอง",
     "transfer": "การซื้อขายเกม",
+    "betting_records": "BETTING_RECORDS",
     "withdrawal_rejected": "การถอนเงินถูกปฏิเสธ"
   },
   "currency": {
@@ -1251,6 +1307,8 @@ export default {
     "pictures_not_uploaded": "มีรูปภาพที่ไม่ได้อัพโหลด",
     "please_enter_date": "กรุณากรอกวันที่",
     "lower_than_the_previous_level": "จำนวนเงินเกณฑ์ต้องไม่ต่ำกว่าระดับก่อนหน้า",
+    "bonus_cannot_be_0": "Tiền thưởng không thể bằng 0",
+    "amount_cannot_be_0": "จำนวนต้องไม่เป็น 0",
     "query_time_cannot_two_months": "เวลาในการสืบค้นต้องไม่เกินสองเดือน",
     "please_select_permission_level": "โปรดเลือกระดับการอนุญาต",
     "Please_enter_the_quota_amount ": "กรุณากรอกจำนวนเงินและจำนวนเงินต้องมากกว่า 0",
@@ -1264,7 +1322,9 @@ export default {
     "please_enter_event_name": "กรุณากรอกชื่อกิจกรรม",
     "please_enter_content": "กรุณากรอกเนื้อหา",
     "open_lan_must_item": "ภาษาที่เปิดต้องเลือก 1 รายการ",
-    "default_language_error": "ภาษาเริ่มต้นจะต้องเป็นภาษาเปิดโดยเลือกเครื่องหมายถูกไว้"
+    "default_language_error": "ภาษาเริ่มต้นจะต้องเป็นภาษาเปิดโดยเลือกเครื่องหมายถูกไว้",
+    "please_enter_domain_name": "กรุณากรอกชื่อโดเมน",
+    "please_enter_domain": "กรุณากรอกโดเมน"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1398,7 +1458,9 @@ export default {
     "recommended_square": "ขอแนะนำให้ใช้อัตราส่วนสี่เหลี่ยมจัตุรัสสำหรับรูปภาพทางเข้า",
     "image_file_size": "ขนาดไฟล์ต่ำกว่า {limit}",
     "px": "พิกเซล",
-    "gift_money": "เงินของขวัญ"
+    "gift_money": "เงินของขวัญ",
+    "deposit_remarks": "หมายเหตุการฝากเงิน",
+    "protocol": "โปรโตคอล"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -1508,10 +1570,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "โอนเงินผ่านธนาคาร",
     "electronic_wallet": "กระเป๋าเงินอิเล็กทรอนิกส์",
-    "crypto_wallet": "กระเป๋าเงินคริปโต",
+    "crypto_wallet_trans": "กระเป๋าเงินคริปโตโอน",
     "apple_pay": "แอปเปิ้ลเพย์",
     "paypal": "เพย์พาว",
-    "third_party_payment": "การชำระเงินของบุคคลที่สาม"
+    "third_party_payment": "การชำระเงินของบุคคลที่สาม",
+    "external_channel_transfer": "ช่องพิเศษ",
+    "crypto_wallet_third": "ชำระด้วยคริปโต"
   },
   "service_type": {
     "deposit_flow": "กระแสการฝากเงิน",
@@ -1680,6 +1744,7 @@ export default {
     "adjusment_deposit": "ปรับเงินมัดจำ",
     "adjusment_withdrawal": "การปรับการถอนเงิน",
     "api_transfer": "การเดิมพัน/การจ่ายเงิน",
+    "betting_records": "ประวัติการเดิมพัน",
     "withdrawal_rejected": "ยกเลิกการถอนเงินแล้ว",
     "promoton_bonus": "โปรโมชั่น",
     "rebate": "ส่วนลด",
@@ -1706,12 +1771,14 @@ export default {
     "verified": "ยืนยันแล้ว",
     "unverified": "ยังไม่ได้ยืนยัน",
     "frontend_display": "แสดงในหน้าเว็บ",
-    "frontend_hidden": "ซ่อนในหน้าเว็บ"
+    "frontend_hidden": "ซ่อนในหน้าเว็บ",
+    "member_kyc_review": "การตรวจสอบ KYC ของสมาชิก",
+    "backend_kyc_upload": "การอัปโหลด KYC ในระบบหลังบ้าน"
   },
   "website_settings_reg": {
     "account": "บัญชี",
-    "password": "ตัวตรวจสอบสิทธิ์แบบสองปัจจัย",
-    "confirm_password": "การตั้งค่าผลิตภัณฑ์",
+    "password": "รหัสผ่าน",
+    "confirm_password": "ยืนยันรหัสผ่าน",
     "ref_account": "ผู้แนะนำ",
     "fullname": "ชื่อจริง",
     "nickname": "ชื่อเล่น",
@@ -1737,13 +1804,23 @@ export default {
     "account_registration_login": "การลงทะเบียนบัญชี/เข้าสู่ระบบ",
     "mobile_registration_ogin": "การลงทะเบียนและเข้าสู่ระบบโทรศัพท์มือถือ",
     "editable": "แก้ไขได้",
-    "view": "ยืนยันรหัสผ่าน",
+    "view": "แสดง",
     "order": "คำสั่ง",
     "member_level": "ระดับสมาชิก",
     "gender": "เพศ",
     "country": "รหัสประเทศ",
     "bank_card_cannot_edited": "บัตรเครดิตธนาคารไม่สามารถแก้ไขได้",
-    "sms_otp": "OTP"
+    "sms_otp": "OTP",
+    "middle_name": "ชื่อกลาง",
+    "last_name": "นามสกุล",
+    "city": "เมือง",
+    "country_name": "ประเทศ",
+    "region": "ภูมิภาค",
+    "province": "จังหวัด",
+    "area": "พื้นที่",
+    "postal_code": "รหัสไปรษณีย์",
+    "job_type_details": "รายละเอียดประเภทงาน",
+    "income_source_details": "รายละเอียดแหล่งรายได้"
   },
   "member_customize_column": {
     "male": "ชาย",
@@ -1753,6 +1830,17 @@ export default {
     "business": "ธุรกิจ",
     "inheritance": "มรดก",
     "investment": "การลงทุน",
-    "pension": "บำนาญ"
+    "pension": "บำนาญ",
+    "savings": "การออม",
+    "dividends": "เงินปันผล",
+    "others": "อื่น ๆ",
+    "venue_1": "สถานที่ หนึ่ง",
+    "venue_2": "สถานที่ สอง",
+    "venue_3": "สถานที่ สาม",
+    "venue_4": "สถานที่ สี่",
+    "venue_5": "สถานที่ ห้า",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
   }
 };

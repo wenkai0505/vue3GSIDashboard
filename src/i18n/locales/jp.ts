@@ -311,6 +311,14 @@ export default {
     "self_excluded": "除外される",
     "self_active": "アクティブ",
     "self_inactive": "非アクティブ",
+    "deposit_message": "デポジットメッセージ",
+    "detailed_upload": "詳細なアップロード",
+    "pointing_location": "指定位置",
+    "expired": "期限切れ",
+    "adding": "追加中 ",
+    "in_use": "使用中",
+    "expiration_time": "有効期限",
+    "add_domain": "ドメイン追加",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -388,6 +396,7 @@ export default {
     "bet_record_inquiry": "ベット記録検索",
     "user_report": "ユーザーレポート",
     "day_report": "日次レポート",
+    "daily_comprehensive_report": "毎日総合報告書",
     "document_download": "文書ダウンロード",
     "member_management": "会員管理",
     "member_list": "会員リスト",
@@ -458,6 +467,7 @@ export default {
     "footerSetting": "フッター設定",
     "floatingIcon": "フローティングアイコン",
     "contactUs": "お問い合わせ",
+    "popManagement": "ポップアップウィンドウの管理",
     "indexPageImage": "ホームページの画像",
     "register": "登録ページ",
     "forgetPassword": "パスワードを忘れる",
@@ -472,7 +482,8 @@ export default {
     "websiteInformation": "ウェブサイト情報",
     "getMoney": "ギフトお金を手に入れる",
     "kyc": "KYC",
-    "news": "NEWS"
+    "news": "NEWS",
+    "collaborationDomain": "アフィリエイトドメイン管理"
   },
   "btn": {
     "query": "フィルター",
@@ -505,9 +516,12 @@ export default {
     "batch_close": "批量關閉",
     "select_all": "全選",
     "cancel_all": "全取消",
+    "select_all2": "すべて選択",
+    "cancel_all2": "すべてキャンセル",
     "back_page": "返回上一頁",
     "cancel": "取消",
     "check": "確認",
+    "confirm": "確定",
     "distribute": "派發",
     "show": "顯示",
     "hide": "隱藏",
@@ -686,7 +700,9 @@ export default {
     "post_change_level": "変更後層級",
     "exclude_member_level": "メンバーシップ層を除外する",
     "wallet_type": "財布の種類",
-    "self_exclusion_status": "自己排除ステータス"
+    "self_exclusion_status": "自己排除ステータス",
+    "collaboration_domain": "ドメイン名 ",
+    "ref_trans_code": "決済事業者番号"
   },
   "table_header": {
     "before_after_login": "ログイン前/後",
@@ -738,7 +754,7 @@ export default {
     "level_name": "レベル名",
     "level_up_condition": "昇格条件",
     "validate_bet": "有効ベット額",
-    "deposit_amount": "入金金額",
+    "deposit_amount": "入金額",
     "level_up_offer": "昇格特典",
     "level_up_reward": "昇格ボーナス",
     "birthday_reward": "誕生日",
@@ -788,7 +804,7 @@ export default {
     "bet_quantity": "賭け人数",
     "deposit": "預金",
     "net_deposit": "純入出金額",
-    "bet_amount": "ベット金額",
+    "bet_amount": "ベット額",
     "winlose": "損益",
     "product": "製品",
     "product_code": "製品コード ",
@@ -826,7 +842,7 @@ export default {
     "frontend_URL": "フロントエンドURL",
     "frontend_active_disable": "フロントエンドのオン/オフ",
     "bo_active_disable": "代理ポータルのオン/オフ",
-    "withdrawal_amount": "出金総額",
+    "withdrawal_amount": "出金額",
     "total_amount": "純入出金額",
     "master_agent": "総代",
     "agent": "代理",
@@ -835,6 +851,8 @@ export default {
     "sequence": "並べ替え",
     "deposit_status": "入金状態",
     "real_deposit_amount": "実際の入金額",
+    "crypto": "仮想通貨",
+    "exchange_rate": "為替レート",
     "display_target": "表示対象",
     "title": "タイトル",
     "content2": "本文",
@@ -1030,7 +1048,37 @@ export default {
     "member_level_id": "メンバーレベルID",
     "hot": "人気",
     "new": "新しい",
-    "wallet_type": "財布の種類"
+    "wallet_type": "財布の種類",
+    "failure_message": "失敗メッセージ",
+    "new_users": "新規ユーザー数",
+    "first_depositors_count": "初回入金者数",
+    "first_deposit_amount": "初回入金額",
+    "avg_first_deposit_amount": "プレイヤーごとの平均初回入金額",
+    "retained_deposit_users": "継続的に入金するユーザー数",
+    "depositors_count": "入金者数",
+    "deposit_count": "入金回数",
+    "avg_deposit_amount": "プレイヤーごとの平均入金額",
+    "avg_deposit_count": "ユーザーごとの平均入金回数",
+    "withdrawers_count": "出金者数",
+    "withdrawal_count": "出金回数",
+    "avg_withdrawal_amount": "プレイヤーごとの平均出金額",
+    "avg_withdrawal_count": "ユーザーごとの平均出金回数",
+    "turnover": "売上高（ベット／入金）",
+    "bettors_amount": "ベッター数",
+    "bet_count": "ベット回数",
+    "avg_betting_amount": "プレイヤーごとの平均ベット額",
+    "avg_betting_count": "プレイヤーごとの平均ベット回数",
+    "payout_amount": "支払額",
+    "ggr": "総ゲーム収益（GGR）",
+    "promo_spend": "プロモーション支出",
+    "net_ggr": "純GGR",
+    "d_ggr": "D - GGR %（プロモーション / GGR）",
+    "unique_logins": "ユニークログイン数",
+    "unique_bets": "ユニークベット数",
+    "field_settings": "フィールド設定",
+    "value_multiplier": "数値倍率",
+    "domain_name": "ドメイン名 (どめいんめい)",
+    "domain": "ドメイン"
   },
   "message": {
     "success": "成功",
@@ -1130,7 +1178,14 @@ export default {
     "privacy_policy": "プライバシーポリシー",
     "responsible_gaming": "責任あるゲーミング",
     "contact_information": "連絡先",
-    "member_language_department": "メンバー言語部門"
+    "member_language_department": "メンバー言語部門",
+    "batchCheck": "バッチチェックオプション",
+    "popContent": "ポップアップコンテンツ",
+    "playerAgreesButton": "プレーヤーはボタンの内容に同意します",
+    "playerRejectButton": "プレーヤー拒否ボタンの内容",
+    "popImgUpload": "ポップアップ画像のアップロード",
+    "popWindowTitle": "ポップアップウィンドウのタイトル",
+    "view_all": "すべて表示する"
   },
   "action_type": {
     "deposit": "入金",
@@ -1138,6 +1193,7 @@ export default {
     "adjusment_deposit": "手動入金",
     "adjusment_withdrawal": "手動引き落とし",
     "transfer": "ゲームトランザクション",
+    "betting_records": "BETTING_RECORDS",
     "withdrawal_rejected": "出金拒否"
   },
   "currency": {
@@ -1251,6 +1307,8 @@ export default {
     "pictures_not_uploaded": "画像がアップロードされていない項目があります",
     "please_enter_date": "日付を入力してください",
     "lower_than_the_previous_level": "閾値金額は前のレベルより低くすることはできません",
+    "bonus_cannot_be_0": "ボーナスを0にすることはできません",
+    "amount_cannot_be_0": "金額を0にすることはできません",
     "query_time_cannot_two_months": "クエリの期間は2か月を超えることはできません",
     "please_select_permission_level": "権限レベルを選択してください",
     "Please_enter_the_quota_amount ": "金額を入力してください。金額は 0 より大きくなければなりません",
@@ -1264,7 +1322,9 @@ export default {
     "please_enter_event_name": "イベント名を入力してください",
     "please_enter_content": "内容を入力",
     "open_lan_must_item": "オープン言語では 1 つの項目を選択する必要があります",
-    "default_language_error": "デフォルトの言語は、チェック マークがオンになっているオープン言語である必要があります。"
+    "default_language_error": "デフォルトの言語は、チェック マークがオンになっているオープン言語である必要があります。",
+    "please_enter_domain_name": "ドメイン名を入力してください",
+    "please_enter_domain": "ドメインを入力してください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1398,7 +1458,9 @@ export default {
     "recommended_square": "入口画像は正方形の比率を使用することをお勧めします",
     "image_file_size": "ファイルサイズは{limit}以内",
     "px": "ピクセル",
-    "gift_money": "ボーナス"
+    "gift_money": "ボーナス",
+    "deposit_remarks": "デポジットの備考",
+    "protocol": "プロトコル"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1508,10 +1570,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "銀行振込",
     "electronic_wallet": "電子財布",
-    "crypto_wallet": "暗号通貨財布",
+    "crypto_wallet_trans": "暗号通貨ウォレット送金",
     "apple_pay": "Apple Pay",
     "paypal": "PayPal",
-    "third_party_payment": "第三者支払い"
+    "third_party_payment": "第三者支払い",
+    "external_channel_transfer": "追加チャンネル",
+    "crypto_wallet_third": "仮想通貨決済 (かそうつうかけっさい)"
   },
   "service_type": {
     "deposit_flow": "入金",
@@ -1680,6 +1744,7 @@ export default {
     "adjusment_deposit": "人工入金",
     "adjusment_withdrawal": "人工出金",
     "api_transfer": "ベット/ペイアウト",
+    "betting_records": "ベット履歴",
     "withdrawal_rejected": "出金キャンセル",
     "promoton_bonus": "プロモーション",
     "rebate": "キャッシュバック",
@@ -1690,7 +1755,7 @@ export default {
     "driver_license": "運転免許証",
     "selfie": "自分撮り",
     "insurance": "保険",
-    "payslip": ""
+    "payslip": "給与明細"
   },
   "kyc_status": {
     "reviewing": "レビュー中",
@@ -1706,7 +1771,9 @@ export default {
     "verified": "確認済み",
     "unverified": "未確認",
     "frontend_display": "フロントエンドに表示",
-    "frontend_hidden": "フロントエンドで非表示"
+    "frontend_hidden": "フロントエンドで非表示",
+    "member_kyc_review": "会員KYC審査",
+    "backend_kyc_upload": "管理画面KYCアップロード"
   },
   "website_settings_reg": {
     "account": "アカウント",
@@ -1717,7 +1784,7 @@ export default {
     "nickname": "ニックネーム",
     "dob": "誕生日",
     "phone": "電話番号",
-    "email": "Email",
+    "email": "E-mail",
     "sns_account_1": "なまえ",
     "sns_account_2": "SNSアカウント",
     "nationality": "国籍",
@@ -1743,7 +1810,17 @@ export default {
     "gender": "性別",
     "country": "国コード",
     "bank_card_cannot_edited": "銀行カードは編集できません",
-    "sms_otp": "OTP"
+    "sms_otp": "OTP",
+    "middle_name": "ミドルネーム",
+    "last_name": "姓",
+    "city": "市",
+    "country_name": "国",
+    "region": "地域",
+    "province": "州／県",
+    "area": "エリア",
+    "postal_code": "郵便番号",
+    "job_type_details": "職種の詳細",
+    "income_source_details": "収入源の詳細"
   },
   "member_customize_column": {
     "male": "だんせい",
@@ -1753,6 +1830,17 @@ export default {
     "business": "ビジネス",
     "inheritance": "相続",
     "investment": "とうし",
-    "pension": "年金"
+    "pension": "年金",
+    "savings": "貯金",
+    "dividends": "配当金",
+    "others": "ほかの",
+    "venue_1": "会場 一",
+    "venue_2": "会場 二",
+    "venue_3": "会場 三",
+    "venue_4": "会場 四",
+    "venue_5": "会場 五",
+    "+86": "+86",
+    "+886": "+886",
+    "+81": "+81"
   }
 };

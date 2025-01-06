@@ -80,6 +80,7 @@ export type GetSettings = {
   kyc_setting: string
   wallet_type_bonus_flag: boolean
   wallet_type_order: BONUS_WALLET_TYPE.Enums
+  age_confirmation: number
 }
 
 export type GetLanSettings = {
@@ -322,7 +323,7 @@ export type DepositAndWithdrawalItem = {
   operator: string
   trans_code: string
   remark_template: number
-  remark: string
+  remark: string | number
 }
 
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
@@ -346,6 +347,13 @@ export type DepositAndWithdrawalDetailItem = {
   review_date: string
   operator: string
   trans_code: string
+  bank_detail: {
+    bank_account: string | number
+  }
+  remark: {
+    id: number
+    desc: string
+  }
 }
 
 export type MemberLevelModifyItem = {
@@ -958,6 +966,45 @@ export type GetMemberBetReportList = {
     }
   }
 }
+
+export type DailyOverviewtSetting = {
+  multiplier: number
+  fields: string[]
+}
+
+export type DailyOverviewtReportItem = {
+  date: string
+  new_users: number
+  first_depositors_count: number
+  first_deposit_amount: number
+  avg_first_deposit_amount: number
+  retained_deposit_users: number
+  depositors_count: number
+  deposit_count: number
+  deposit_amount: number
+  avg_deposit_amount: number
+  avg_deposit_count: number
+  withdrawers_count: number
+  withdrawal_count: number
+  withdrawal_amount: number
+  avg_withdrawal_amount: number
+  avg_withdrawal_count: number
+  turnover: number
+  bettors_amount: number
+  bet_count: number
+  bet_amount: number
+  avg_betting_amount: number
+  avg_betting_count: number
+  payout_amount: number
+  ggr: number
+  promo_spend: number
+  net_ggr: number
+  d_ggr: number
+  unique_logins: number
+  unique_bets: number
+}
+
+export type GetDailyOverviewtReportList = DailyOverviewtReportItem[]
 
 export type adminAccountItem = {
   id: number
