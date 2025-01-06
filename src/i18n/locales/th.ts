@@ -319,6 +319,8 @@ export default {
     "in_use": "กำลังใช้งาน",
     "expiration_time": "เวลาหมดอายุ",
     "add_domain": "เพิ่มโดเมนใหม่",
+    "cash": "เงินสด",
+    "get_currency": "รับสกุลเงิน",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -483,7 +485,11 @@ export default {
     "getMoney": "รับเงินของขวัญ",
     "kyc": "KYC",
     "news": "NEWS",
-    "collaborationDomain": "การจัดการโดเมนพันธมิตร"
+    "collaborationDomain": "การจัดการโดเมนพันธมิตร",
+    "collaboration_management": "ตัวแทนพันธมิตร",
+    "collaboration_setting": "การตั้งค่าแผนพันธมิตร",
+    "collaboration_review": "การตรวจสอบแผนพันธมิตร",
+    "collaboration_detail": "รายละเอียดแผนพันธมิตร"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -1119,7 +1125,9 @@ export default {
   },
   "reward_status": {
     "done": "กระจาย",
-    "pending": "รอดำเนินการ"
+    "pending": "รอดำเนินการ",
+    "pendings": "รอดำเนินการ",
+    "inactive": "ยังไม่ได้เปิดใช้งาน"
   },
   "commission_group": {
     "default": "ค่าคอมมิชชั่นเริ่มต้น",
@@ -1193,7 +1201,7 @@ export default {
     "adjusment_deposit": "การฝากเงินด้วยตนเอง",
     "adjusment_withdrawal": "การถอนด้วยตนเอง",
     "transfer": "การซื้อขายเกม",
-    "betting_records": "BETTING_RECORDS",
+    "betting_records": "ประวัติการเดิมพัน",
     "withdrawal_rejected": "การถอนเงินถูกปฏิเสธ"
   },
   "currency": {
@@ -1460,7 +1468,25 @@ export default {
     "px": "พิกเซล",
     "gift_money": "เงินของขวัญ",
     "deposit_remarks": "หมายเหตุการฝากเงิน",
-    "protocol": "โปรโตคอล"
+    "protocol": "โปรโตคอล",
+    "rebate_stats": "สถิติคืนเงิน",
+    "include": "รวม",
+    "exclude": "ไม่รวม",
+    "reward_type": "ประเภทของรางวัล",
+    "active_member_condition_settings": "การตั้งค่าข้อกำหนดสมาชิกที่ใช้งาน",
+    "new_member_deposit_amount": "ข้อกำหนดจำนวนเงินฝากสมาชิกใหม่",
+    "cumulative": "สะสม",
+    "single_transaction": "การทำรายการครั้งเดียว",
+    "new_member_valid_bet_amount": "ข้อกำหนดจำนวนเงินเดิมพันที่ถูกต้องของสมาชิกใหม่",
+    "level": "ระดับ",
+    "commission_rate": "อัตราค่าคอมมิชชั่น",
+    "net_profit": "กำไรสุทธิ",
+    "platform_management_fee": "ค่าธรรมเนียมการจัดการแพลตฟอร์ม",
+    "rebate_settings": "การตั้งค่าค่าคอมมิชชั่น",
+    "active_member_count": "จำนวนสมาชิกที่ใช้งาน",
+    "copy_setting": "ตั้งค่าข้อความ",
+    "member_title": "หัวข้อสมาชิก",
+    "agent_rebate_promo": "โปรโมชันคืนค่าคอม"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

@@ -17,7 +17,7 @@
 <script lang="ts" setup>
   import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
   import querySelect from "@/components/query/selects/base.vue"
-  import { RECEIVE_STATUS } from "@/utils/constants"
+  import { GIFT_RECEIVE_STATUS } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
 
   const props = defineProps({
@@ -45,9 +45,9 @@
   const { numberEnumToArray } = useCommon()
 
   onMounted(() => {
-    numberEnumToArray(RECEIVE_STATUS.Enums).forEach((item) => {
+    numberEnumToArray(GIFT_RECEIVE_STATUS.Enums).forEach((item) => {
       dropdownData.list.push({
-        label: RECEIVE_STATUS.I18nKeys[item as keyof typeof RECEIVE_STATUS.I18nKeys] || "common.unknow",
+        label: GIFT_RECEIVE_STATUS.I18nKeys[item as keyof typeof GIFT_RECEIVE_STATUS.I18nKeys] || "common.unknow",
         value: item as number
       })
     })

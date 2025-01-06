@@ -319,6 +319,8 @@ export default {
     "in_use": "使用中",
     "expiration_time": "有効期限",
     "add_domain": "ドメイン追加",
+    "cash": "現金",
+    "get_currency": "通貨を取得する",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -483,7 +485,11 @@ export default {
     "getMoney": "ギフトお金を手に入れる",
     "kyc": "KYC",
     "news": "NEWS",
-    "collaborationDomain": "アフィリエイトドメイン管理"
+    "collaborationDomain": "アフィリエイトドメイン管理",
+    "collaboration_management": "合作代理店",
+    "collaboration_setting": "合作プログラム設定",
+    "collaboration_review": "合作プログラム審査",
+    "collaboration_detail": "合作プログラム明細"
   },
   "btn": {
     "query": "フィルター",
@@ -1119,7 +1125,9 @@ export default {
   },
   "reward_status": {
     "done": "派遣済み",
-    "pending": "未派遣"
+    "pending": "未派遣",
+    "pendings": "処理待ち",
+    "inactive": "未有効"
   },
   "commission_group": {
     "default": "デフォルトの手数料",
@@ -1193,7 +1201,7 @@ export default {
     "adjusment_deposit": "手動入金",
     "adjusment_withdrawal": "手動引き落とし",
     "transfer": "ゲームトランザクション",
-    "betting_records": "BETTING_RECORDS",
+    "betting_records": "ベット記録",
     "withdrawal_rejected": "出金拒否"
   },
   "currency": {
@@ -1460,7 +1468,25 @@ export default {
     "px": "ピクセル",
     "gift_money": "ボーナス",
     "deposit_remarks": "デポジットの備考",
-    "protocol": "プロトコル"
+    "protocol": "プロトコル",
+    "rebate_stats": "リベート統計",
+    "include": "統計する",
+    "exclude": "統計しない",
+    "reward_type": "報酬タイプ",
+    "active_member_condition_settings": "活動会員条件設定",
+    "new_member_deposit_amount": "新規会員の入金額条件",
+    "cumulative": "累積",
+    "single_transaction": "一回の取引",
+    "new_member_valid_bet_amount": "新規会員の有効ベット額条件",
+    "level": "レベル",
+    "commission_rate": "手数料率",
+    "net_profit": "純利益",
+    "platform_management_fee": "プラットフォーム管理費",
+    "rebate_settings": "リベート設定",
+    "active_member_count": "活動会員数",
+    "copy_setting": "文案設定",
+    "member_title": "会員タイトル",
+    "agent_rebate_promo": "リベート代理プロモ"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1744,7 +1770,7 @@ export default {
     "adjusment_deposit": "人工入金",
     "adjusment_withdrawal": "人工出金",
     "api_transfer": "ベット/ペイアウト",
-    "betting_records": "ベット履歴",
+    "betting_records": "ベット記録",
     "withdrawal_rejected": "出金キャンセル",
     "promoton_bonus": "プロモーション",
     "rebate": "キャッシュバック",
