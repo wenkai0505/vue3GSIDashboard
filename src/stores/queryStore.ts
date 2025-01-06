@@ -163,7 +163,7 @@ export const useQueryStore = defineStore("queryStore", {
         this.memberLevel = []
       }
       this.memberLevel = data.map((e) => {
-        const label = this.getDynamicLangValue(e.lang)
+        const label = this.getDynamicLangValue(e.titles)
         const value = e.id
         return {
           label,

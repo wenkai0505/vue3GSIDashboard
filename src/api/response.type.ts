@@ -281,13 +281,13 @@ export type MemberLevelItem = {
   agent_id: number
   img: string
   remark: string
-  lang: MemberLevelLangTitle
+  titles: MemberLevelLangTitle
   promotion_valid_bet: CurrencyValue
   promotion_deposit: CurrencyValue
   valid_bet_amount: CurrencyValue
   deposit_amount: CurrencyValue
   promotion_bonus: CurrencyValue
-  promotion_birthday_bonus: CurrencyValue
+  birthday_bonus: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue
   withdraw_count: number
@@ -297,8 +297,22 @@ export type MemberLevelItem = {
   condition: CurrencyValue
   reward: CurrencyValue
   img_base64: string
+  promotion_type: number
 }
 export type GetMemberLevelList = MemberLevelItem[]
+
+export type MemberLevelSettingItem = {
+  settlement_type: SETTLEMENT_CYCLE.Enums.Daily
+  settlement_week: number
+  auto_payout: boolean
+  is_repeat: boolean
+  can_skip: boolean
+  promotion_condition: number
+  audit_rate: number
+  block_lebel: number[]
+  wallet_type: number
+}
+export type GetMemberLevelSetting = MemberLevelSettingItem
 
 export type DepositAndWithdrawalItem = {
   id: number
@@ -2054,7 +2068,7 @@ export type MemberInfoLevelItem = {
   reward: CurrencyValue
   valid_bet_amount: CurrencyValue
   promotion_bonus: CurrencyValue
-  promotion_birthday_bonus: CurrencyValue
+  birthday_bonus: CurrencyValue
   deposit_amount: CurrencyValue
   deposit_bank_card: CurrencyValue
   deposit_electronic_wallet: CurrencyValue

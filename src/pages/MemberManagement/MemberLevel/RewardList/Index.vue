@@ -1,19 +1,9 @@
 <template>
-  <div class="q-pa-md">
-    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" :class="{ isDetail: isDetail }">
-      <template #mainContent>
-        <template v-if="!isDetail">
-          <!-- 主單表格 -->
-          <component :is="listComp" :table-data="tableData" @change-id="changeId" />
-          <Pagination v-bind="pagination.list" />
-        </template>
-        <template v-else>
-          <!-- 詳細資訊 -->
-          <component :is="detailsComp" :table-data="detailTableData" @change-id="changeId" />
-          <Pagination v-bind="pagination.details" />
-        </template>
-      </template>
-    </query>
+  <div class="q-pa-md" v-if="!isDetail">
+    <component :is="listComp" @change-id="changeId" />
+  </div>
+  <div class="q-pa-md" v-else>
+    <component :is="detailsComp" @change-id="changeId" :id="selector.id" />
   </div>
 </template>
 
@@ -46,61 +36,18 @@
 
   const isDetail = computed(() => selector.id > 0)
 
-  const listComp = defineAsyncComponent(() => import("./ListTable.vue"))
-  const detailsComp = defineAsyncComponent(() => import("./DetailsTable.vue"))
+  const listComp = defineAsyncComponent(() => import("./List.vue"))
+  const detailsComp = defineAsyncComponent(() => import("./Detail.vue"))
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
-    usePagination: false,
+    usePagination: true,
     useMemberAccount: true,
     everyColumnsClass: "col-12 col-sm-6 col-md-6 col-lg-2",
     useDatePicker: true,
     customDateTimeLabelI18nKey: "common.reward_range"
   })
-
-  // 分頁資料
-  const pagination = reactive<{
-    list: IPaginationSettings
-    details: IPaginationSettings
-  }>({
-    list: {
-      page: 1,
-      perPage: 10,
-      total: 0,
-      offset: 0,
-      onPagination: onListPagination
-    },
-    details: {
-      page: 1,
-      perPage: 10,
-      total: 0,
-      offset: 0,
-      onPagination: onDetailsPagination
-    }
-  })
-
-  async function onListPagination(result: IPaginationResults) {
-    pagination.list.page = result.page
-    pagination.list.perPage = result.perPage
-
-    const location = {
-      query: Object.assign({}, null, {
-        ...cacheQuery,
-        page: pagination.list.page,
-        perPage: pagination.list.perPage
-      })
-    }
-
-    router.push(location).then(async () => {
-      await search({
-        ...cacheQuery,
-        page: pagination.list.page,
-        perPage: pagination.list.perPage
-      })
-      pagination.list.total = totalSize.value
-    })
-  }
 
   const { search, tableData, totalSize } = useSearch(getMemberLevelRewardList)
 
@@ -108,32 +55,13 @@
   async function onSubmit(queryForm: GetMemberLevelRewardDetails) {
     selector.id = 0
     cacheQuery = queryForm
-    await search({ ...queryForm, ...pagination.list })
-    pagination.list.total = totalSize.value
+    await search({ ...queryForm })
   }
 
   async function changeId(id?: number) {
-    console.log(id, "id")
-    if (!id) {
-      // id為0時，搜尋主單
-      pagination.list.page = 1
-      selector.id = 0
-      await search({
-        ...cacheQuery,
-        page: pagination.list.page,
-        perPage: pagination.list.perPage
-      })
-      return
+    if (id !== 0) {
     }
-
-    // 帶有id時，搜尋詳細資訊
     selector.id = id
-    pagination.details.page = 1
-    await onDetailsPagination({
-      ...cacheQuery,
-      page: pagination.details.page,
-      perPage: pagination.details.perPage
-    })
   }
 
   /**

@@ -104,12 +104,12 @@
   }
   function filterClass(item: MemberLevelRewardDetailsItem): IFilterStatus {
     switch (item.status) {
-      case REWARD_STATUS.Enums.Done:
+      case 2:
         return {
           classList: "text-blue",
           i18nKey: "common.send_success"
         }
-      case REWARD_STATUS.Enums.Pending:
+      case 1:
         return {
           classList: "text-negative",
           i18nKey: "common.send_pending"
