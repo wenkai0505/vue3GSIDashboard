@@ -16,7 +16,7 @@
       <thead class="bg-success">
         <tr>
           <th v-for="item in form.active_member_settings" :key="item.currency_id">
-            {{ item.currecy_code }}
+            {{ item.currency_code }}
           </th>
         </tr>
       </thead>

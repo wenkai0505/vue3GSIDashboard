@@ -1124,7 +1124,9 @@ export default {
   },
   "reward_status": {
     "done": "已派發",
-    "pending": "未派發"
+    "pending": "未派發",
+    "pendings": "待處理",
+    "inactive": "未啟用"
   },
   "commission_group": {
     "default": "預設佣金",
@@ -1480,7 +1482,10 @@ export default {
     "net_profit": "淨盈利",
     "platform_management_fee": "平台管理費",
     "rebate_settings": "反佣設定",
-    "active_member_count": "活躍會員人數"
+    "active_member_count": "活躍會員人數",
+    "copy_setting": "文案設定",
+    "member_title": "會員端顯示標題",
+    "agent_rebate_promo": "反佣代理廣宣"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

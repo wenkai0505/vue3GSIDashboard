@@ -37,12 +37,12 @@
         </div>
       </div>
       <q-tab-panels v-model="language.current" animated class="q-mt-md">
-        <q-tab-panel v-for="item in form.content_setting" :name="item.lang" class="q-px-none">
+        <q-tab-panel v-for="item in form.content_settings" :name="item.lang" class="q-px-none">
           <div class="row q-col-gutter-xl">
             <div class="col-6">
-              <div>{{ $t("query_params.event_name") }}</div>
+              <div>{{ $t("edit_form.member_title") }}</div>
               <q-input v-model="item.title" square borderless dense class="edit-input" />
-              <div class="q-mt-lg q-mb-xs">{{ $t("edit_form.promotion_event_banner") }}</div>
+              <div class="q-mt-lg q-mb-xs">{{ $t("edit_form.agent_rebate_promo") }}</div>
               <div class="row no-wrap">
                 <div class="col-9 q-pt-xs">
                   <PreviewImage
@@ -161,7 +161,7 @@
         </div>
         <!-- 獎勵類型 -->
         <div class="col-4">
-          <div>{{ $t("query_params.reward_type") }}</div>
+          <div>{{ $t("edit_form.reward_type") }}</div>
           <div class="q-pt-sm">
             <q-option-group
               v-model="form.basic_setting.reward_type"
@@ -284,13 +284,13 @@
     const toLanguage = languageList.value[applyValue].label
 
     if (fromLanguage !== toLanguage) {
-      const fromIndex = form.value.content_setting?.findIndex((e) => e.lang === fromLanguage) as number
-      const toIndex = form.value.content_setting?.findIndex((e) => e.lang === toLanguage) as number
+      const fromIndex = form.value.content_settings?.findIndex((e) => e.lang === fromLanguage) as number
+      const toIndex = form.value.content_settings?.findIndex((e) => e.lang === toLanguage) as number
 
-      if (form.value.content_setting) {
-        form.value.content_setting[toIndex].title = form.value.content_setting[fromIndex].title
-        form.value.content_setting[toIndex].detail = form.value.content_setting[fromIndex].detail
-        form.value.content_setting[toIndex].image = form.value.content_setting[fromIndex].image
+      if (form.value.content_settings) {
+        form.value.content_settings[toIndex].title = form.value.content_settings[fromIndex].title
+        form.value.content_settings[toIndex].detail = form.value.content_settings[fromIndex].detail
+        form.value.content_settings[toIndex].image = form.value.content_settings[fromIndex].image
       }
       $q.notify({
         type: "positive",
@@ -506,6 +506,10 @@
   onMounted(async () => {
     //formatDateTimeSelector(form.value)
     await getCurrencyDropdown()
+    dateTimeSelector.from = format(new Date(form.value.basic_setting.started_at), "yyyy-MM-dd")
+    dateTimeSelector.to = format(new Date(form.value.basic_setting.ended_at), "yyyy-MM-dd")
+    dateTimeSelector.fromHms = format(form.value.basic_setting.started_at, "HH:mm:ss")
+    dateTimeSelector.toHms = format(form.value.basic_setting.ended_at, "HH:mm:ss")
     // formatReward(form.value)
   })
 </script>

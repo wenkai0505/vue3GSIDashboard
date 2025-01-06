@@ -1124,7 +1124,9 @@ export default {
   },
   "reward_status": {
     "done": "กระจาย",
-    "pending": "รอดำเนินการ"
+    "pending": "รอดำเนินการ",
+    "pendings": "รอดำเนินการ",
+    "inactive": "ยังไม่ได้เปิดใช้งาน"
   },
   "commission_group": {
     "default": "ค่าคอมมิชชั่นเริ่มต้น",
@@ -1480,7 +1482,10 @@ export default {
     "net_profit": "กำไรสุทธิ",
     "platform_management_fee": "ค่าธรรมเนียมการจัดการแพลตฟอร์ม",
     "rebate_settings": "การตั้งค่าค่าคอมมิชชั่น",
-    "active_member_count": "จำนวนสมาชิกที่ใช้งาน"
+    "active_member_count": "จำนวนสมาชิกที่ใช้งาน",
+    "copy_setting": "ตั้งค่าข้อความ",
+    "member_title": "หัวข้อสมาชิก",
+    "agent_rebate_promo": "โปรโมชันคืนค่าคอม"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

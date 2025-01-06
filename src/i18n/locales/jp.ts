@@ -1124,7 +1124,9 @@ export default {
   },
   "reward_status": {
     "done": "派遣済み",
-    "pending": "未派遣"
+    "pending": "未派遣",
+    "pendings": "処理待ち",
+    "inactive": "未有効"
   },
   "commission_group": {
     "default": "デフォルトの手数料",
@@ -1480,7 +1482,10 @@ export default {
     "net_profit": "純利益",
     "platform_management_fee": "プラットフォーム管理費",
     "rebate_settings": "リベート設定",
-    "active_member_count": "活動会員数"
+    "active_member_count": "活動会員数",
+    "copy_setting": "文案設定",
+    "member_title": "会員タイトル",
+    "agent_rebate_promo": "リベート代理プロモ"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

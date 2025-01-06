@@ -1124,7 +1124,9 @@ export default {
   },
   "reward_status": {
     "done": "Distributed",
-    "pending": "Pending"
+    "pending": "Pending",
+    "pendings": "Pending",
+    "inactive": "Inactive"
   },
   "commission_group": {
     "default": "Default commission",
@@ -1480,7 +1482,10 @@ export default {
     "net_profit": "Net Profit",
     "platform_management_fee": "Platform Management Fee",
     "rebate_settings": "Rebate Settings",
-    "active_member_count": "Active Member Count"
+    "active_member_count": "Active Member Count",
+    "copy_setting": "Copy Setting",
+    "member_title": "Member Title",
+    "agent_rebate_promo": "Agent Rebate Promo"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

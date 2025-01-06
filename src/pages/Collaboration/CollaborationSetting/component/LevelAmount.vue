@@ -15,7 +15,7 @@
         <div class="first_row">Lv{{ lvKey + 1 }}</div>
         <div class="first_row">
           <q-number
-            v-model="lvData.active_members"
+            v-model.number="lvData.active_members"
             dense
             borderless
             square
@@ -236,7 +236,7 @@
     console.log(form.value.levelData)
   }
   const minusLv = () => {
-    if (form.value.levelData.length > 0) {
+    if (form.value.levelData.length > 1) {
       form.value.levelData.pop() // 刪除最後一個 lv 對象
     }
   }

@@ -1124,7 +1124,9 @@ export default {
   },
   "reward_status": {
     "done": "phân phối",
-    "pending": "Chưa giải quyết"
+    "pending": "Chưa giải quyết",
+    "pendings": "Đang xử lý",
+    "inactive": "Chưa kích hoạt"
   },
   "commission_group": {
     "default": "Hoa hồng mặc định",
@@ -1480,7 +1482,10 @@ export default {
     "net_profit": "Lợi nhuận ròng",
     "platform_management_fee": "Phí quản lý nền tảng",
     "rebate_settings": "Cài đặt hoàn tiền",
-    "active_member_count": "Số lượng thành viên hoạt động"
+    "active_member_count": "Số lượng thành viên hoạt động",
+    "copy_setting": "Cài đặt nội dung",
+    "member_title": "Tiêu đề thành viên",
+    "agent_rebate_promo": "Khuyến mãi hoàn hoa hồng"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

@@ -20,9 +20,8 @@ export const getCollaborationSetting = async (id: number) => {
 export const updateCollaborationSetting = async (params: Request.UpdateCollaborationItem) => {
   /* const startDate = format(new Date(params.start_date), "yyyy-MM-dd")
   const endDate = format(new Date(params.end_date), "yyyy-MM-dd")*/
-
   const payload: Request.AddCollaborationItem = {
-    content_setting: params.content_setting,
+    content_settings: params.content_settings,
     basic_setting: {
       started_at: format(new Date(params.basic_setting.started_at), "yyyy-MM-dd HH:mm:ss").replace(" ", "T") + "Z",
       ended_at: format(new Date(params.basic_setting.ended_at), "yyyy-MM-dd HH:mm:ss").replace(" ", "T") + "Z",
@@ -38,8 +37,8 @@ export const updateCollaborationSetting = async (params: Request.UpdateCollabora
     active_member_settings: params.active_member_settings,
     rebate_settings: params.levelData,
     product_settings: {
-      game_type: params.game_type,
-      product_ids: params.product_code
+      game_type: params.game_type.filter((item) => item !== 0),
+      product_ids: params.product_code.filter((item) => item !== 0)
     },
     label_settings: params.label_settings
   }

@@ -1042,7 +1042,7 @@ export type CollaborationBasic = {
 }
 export type CurrencySetting = {
   currency_id: number
-  currecy_code: string
+  currency_code: string
   deposit_amount: number
   valid_bet_amount: number
 }
@@ -1062,7 +1062,7 @@ export type CollaborationLevelItem = {
 }
 export type AddCollaborationItem = {
   mode: string
-  content_setting: CollaborationContent[]
+  content_settings: CollaborationContent[]
   basic_setting: CollaborationBasic
   active_member_settings: CurrencySetting[]
   levelData: CollaborationLevelItem[]

@@ -20,7 +20,7 @@ export const useCollaborationStore = defineStore("collaborationStore", {
     initCollaborationItem() {
       this.collaborationItem = {
         mode: "",
-        content_setting: [],
+        content_settings: [],
         basic_setting: {
           started_at: "",
           ended_at: "",

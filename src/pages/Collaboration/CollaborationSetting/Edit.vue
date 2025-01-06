@@ -4,7 +4,7 @@
       <q-form>
         <EventInfo>
           <template #title>
-            <div class="text-h5 text-bold text-dark">{{ $t("edit_form.promotion_edit_title") }}</div>
+            <div class="text-h5 text-bold text-dark">{{ $t("edit_form.copy_setting") }}</div>
           </template>
         </EventInfo>
         <q-separator class="q-my-md" />
@@ -79,14 +79,14 @@
         if (!isSuccess.value) {
           goBack()
         }
-        console.log(currency)
         form.value.basic_setting.started_at = tableData.value.basic_setting.started_at
-          ? format(new Date(tableData.value.basic_setting.started_at), "yyyy-MM-dd")
+          ? format(new Date(tableData.value.basic_setting.started_at), "yyyy-MM-dd HH:mm:ss")
           : ""
         form.value.basic_setting.ended_at = tableData.value.basic_setting.ended_at
-          ? format(new Date(tableData.value.basic_setting.ended_at), "yyyy-MM-dd")
+          ? format(new Date(tableData.value.basic_setting.ended_at), "yyyy-MM-dd HH:mm:ss")
           : ""
-
+        form.value.basic_setting.rebate = tableData.value.basic_setting.rebate
+        form.value.basic_setting.reward_type = tableData.value.basic_setting.reward_type
         form.value.basic_setting.auto_payout = tableData.value.basic_setting.auto_payout
         form.value.basic_setting.show = tableData.value.basic_setting.show
         form.value.basic_setting.settlement_type =
@@ -112,32 +112,43 @@
             }
           })
         filtered = [...filtered, ...newEntries]
-        form.value.content_setting = filtered.map((e: Request.CollaborationContent) => {
+        form.value.content_settings = filtered.map((e: Request.CollaborationContent) => {
           if (e.image.includes("uploads")) {
             e.image = `${VITE_APP_BASE_API}/${e.image}`
           }
           return e
         })
         form.value.active_member_settings = tableData.value.active_member_settings
+
         // 補齊 currency 資料中缺少的幣種
         for (const [currencyCode, currencyId] of Object.entries(currency.data)) {
-          if (!form.value.active_member_settings.some((setting) => setting.currecy_code === currencyCode)) {
+          if (!form.value.active_member_settings.some((setting) => setting.currency_id === currencyId)) {
             form.value.active_member_settings.push({
               currency_id: currencyId,
-              currecy_code: currencyCode,
+              currency_code: currencyCode,
               deposit_amount: 0,
               valid_bet_amount: 0
             })
           }
         }
+
+        form.value.active_member_settings.forEach((setting) => {
+          const matchedCurrency = Object.entries(currency.data).find(
+            ([currencyCode, currencyId]) => currencyId === setting.currency_id
+          )
+          if (matchedCurrency) {
+            setting.currency_code = matchedCurrency[0]
+          }
+        })
+
         // 刪除 currency 資料中不存在的幣種
         form.value.active_member_settings = form.value.active_member_settings.filter((setting) =>
-          Object.keys(currency.data).includes(setting.currecy_code)
+          Object.keys(currency.data).includes(setting.currency_code)
         )
 
         form.value.rebate_settings = tableData.value.rebate_settings
-        form.value.game_type = tableData.value.product_settings.game_type
-        form.value.product_code = tableData.value.product_settings.product_ids
+        form.value.game_type = tableData.value.product_settings.game_type.filter((item: number) => item !== 0)
+        form.value.product_code = tableData.value.product_settings.product_ids.filter((item: number) => item !== 0)
         form.value.label_settings = tableData.value.label_settings
 
         showComponent.value = true
@@ -182,50 +193,45 @@
     return true
   }
 
-  //投注優惠金額有設定門檻時獎金是否為０
-  /*function checkLevelDataValidity() {
-    for (const levelItem of form.value.levelData) {
-      const level = levelItem.level
+  function checkCurrencyDataValidity(rebateSettings: Request.CollaborationLevelItem[], level: number) {
+    // rebateSettings 的每一层
+    const rebateLevel = rebateSettings[level]
 
-      for (const currencyItem of levelItem.currency) {
-        const { currency, condition, amount } = currencyItem
+    // 遍历该层的所有字段
+    for (const key in rebateLevel) {
+      const dataToCheck = rebateLevel[key]
 
-        if (condition !== "" && (Math.round(amount) === 0 || amount === "")) {
-          $q.notify({
-            color: "green",
-            message: `LV${level} 的 ${currency} ${t("error_msg.bonus_cannot_be_0")}`,
-            position: "top",
-            timeout: 1000
-          })
-          return false
+      // 确保 dataToCheck 是一个数组（可以迭代的对象）
+      if (Array.isArray(dataToCheck)) {
+        // 遍历每个 currency 项
+        for (const item of dataToCheck) {
+          const { currency, amount } = item
+
+          // 检查 amount 是否为 0 或为空
+          if (Number(amount) === 0 || amount === "" || amount === 0.0) {
+            $q.notify({
+              color: "red",
+              message: `LV${level} 的 ${key} 中 ${currency} 的金额不可为 0`,
+              position: "top",
+              timeout: 1000
+            })
+            return false
+          }
         }
+      } else {
+        console.warn(`数据字段 ${key} 在 LV${level} 不是一个数组，跳过检查`)
       }
     }
-
     return true
   }
-  //存款優惠金額獎金是否為０
-  function checkCurrencyDataValidity() {
-    for (const currencyItem of form.value.reward) {
-      const { currency, condition, amount } = currencyItem
-
-      // 檢查 condition 為 0 或 amount 等於 0
-      if (Number(condition) === 0 || condition === "" || Number(amount) === 0 || amount === "") {
-        $q.notify({
-          color: "green",
-          message: `${currency} ${t("error_msg.amount_cannot_be_0")}`,
-          position: "top",
-          timeout: 1000
-        })
-        return false
-      }
-    }
-
-    return true
-  }*/
   async function onSubmit() {
-    /* if (!checkInfoValidity(form.value.content_setting)) {
+    if (!checkInfoValidity(form.value.content_settings)) {
       return false
+    }
+    /* for (let level = 0; level < form.value.rebate_settings.length; level++) {
+      if (!checkCurrencyDataValidity(form.value.rebate_settings, level)) {
+        return false //
+      }
     }*/
     /*
     //投注優惠
@@ -252,7 +258,6 @@
         position: "top",
         timeout: 1000
       })
-      return
     } else {
       $q.notify({
         type: "positive",
