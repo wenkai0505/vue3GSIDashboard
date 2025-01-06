@@ -319,6 +319,8 @@ export default {
     "in_use": "使用中",
     "expiration_time": "到期時間",
     "add_domain": "新增網域",
+    "cash": "現金",
+    "get_currency": "領取幣別",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -483,7 +485,11 @@ export default {
     "getMoney": "領取禮金",
     "kyc": "了解你的客戶審核",
     "news": "最新消息",
-    "collaborationDomain": "合營推廣網域管理"
+    "collaborationDomain": "合營推廣網域管理",
+    "collaboration_management": "合營代理",
+    "collaboration_setting": "合營計畫設定",
+    "collaboration_review": "合營計畫審核",
+    "collaboration_detail": "合營計畫明細"
   },
   "btn": {
     "query": "篩選",
@@ -1119,7 +1125,9 @@ export default {
   },
   "reward_status": {
     "done": "已派發",
-    "pending": "未派發"
+    "pending": "未派發",
+    "pendings": "待處理",
+    "inactive": "未啟用"
   },
   "commission_group": {
     "default": "預設佣金",
@@ -1460,7 +1468,25 @@ export default {
     "px": "像素",
     "gift_money": "禮金",
     "deposit_remarks": "存款備註",
-    "protocol": "協議"
+    "protocol": "協議",
+    "rebate_stats": "反佣統計",
+    "include": "統計",
+    "exclude": "不統計",
+    "reward_type": "獎勵類型",
+    "active_member_condition_settings": "活躍會員條件設定",
+    "new_member_deposit_amount": "新會員存款金額條件",
+    "cumulative": "累計",
+    "single_transaction": "單次",
+    "new_member_valid_bet_amount": "新會員有效投注額條件",
+    "level": "層級",
+    "commission_rate": "佣金比例",
+    "net_profit": "淨盈利",
+    "platform_management_fee": "平台管理費",
+    "rebate_settings": "反佣設定",
+    "active_member_count": "活躍會員人數",
+    "copy_setting": "文案設定",
+    "member_title": "會員端顯示標題",
+    "agent_rebate_promo": "反佣代理廣宣"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

@@ -319,6 +319,8 @@ export default {
     "in_use": "Đang sử dụng",
     "expiration_time": "Thời gian hết hạn",
     "add_domain": "Thêm miền mới",
+    "cash": "tiền mặt",
+    "get_currency": "Nhận tiền tệ",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -483,7 +485,11 @@ export default {
     "getMoney": "Nhận tiền quà",
     "kyc": "KYC",
     "news": "TIN TỨC",
-    "collaborationDomain": "Quản lý miền liên kết"
+    "collaborationDomain": "Quản lý miền liên kết",
+    "collaboration_management": "Đại lý liên kết",
+    "collaboration_setting": "Thiết lập chương trình liên kết",
+    "collaboration_review": "Xét duyệt chương trình liên kết",
+    "collaboration_detail": "Chi tiết chương trình liên kết"
   },
   "btn": {
     "query": "thông số",
@@ -1119,7 +1125,9 @@ export default {
   },
   "reward_status": {
     "done": "phân phối",
-    "pending": "Chưa giải quyết"
+    "pending": "Chưa giải quyết",
+    "pendings": "Đang xử lý",
+    "inactive": "Chưa kích hoạt"
   },
   "commission_group": {
     "default": "Hoa hồng mặc định",
@@ -1193,7 +1201,7 @@ export default {
     "adjusment_deposit": "Gửi tiền thủ công",
     "adjusment_withdrawal": "Rút tiền thủ công",
     "transfer": "Giao dịch trò chơi",
-    "betting_records": "BETTING_RECORDS",
+    "betting_records": "Lịch sử cược",
     "withdrawal_rejected": "Rút tiền bị từ chối"
   },
   "currency": {
@@ -1460,7 +1468,25 @@ export default {
     "px": "px",
     "gift_money": "tiền quà tặng",
     "deposit_remarks": "nhận xét gửi tiền",
-    "protocol": "Giao thức"
+    "protocol": "Giao thức",
+    "rebate_stats": "Thống kê hoàn tiền",
+    "include": "Thống kê",
+    "exclude": "Không thống kê",
+    "reward_type": "Loại phần thưởng",
+    "active_member_condition_settings": "Cài đặt tiêu chí thành viên hoạt động",
+    "new_member_deposit_amount": "Điều kiện số tiền gửi của thành viên mới",
+    "cumulative": "Tích lũy",
+    "single_transaction": "Giao dịch đơn",
+    "new_member_valid_bet_amount": "Điều kiện số tiền cược hợp lệ của thành viên mới",
+    "level": "Cấp độ",
+    "commission_rate": "Tỷ lệ hoa hồng",
+    "net_profit": "Lợi nhuận ròng",
+    "platform_management_fee": "Phí quản lý nền tảng",
+    "rebate_settings": "Cài đặt hoàn tiền",
+    "active_member_count": "Số lượng thành viên hoạt động",
+    "copy_setting": "Cài đặt nội dung",
+    "member_title": "Tiêu đề thành viên",
+    "agent_rebate_promo": "Khuyến mãi hoàn hoa hồng"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

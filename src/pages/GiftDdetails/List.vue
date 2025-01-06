@@ -68,6 +68,10 @@
         <div class="col-12 col-sm-8">
           <p>{{ dialogData.view.currency }}</p>
         </div>
+        <div class="col-12 col-sm-3" v-if="dialogData.view.status === 2">{{ $t("common.get_currency") }} :</div>
+        <div class="col-12 col-sm-8" v-if="dialogData.view.status === 2">
+          <p>{{ dialogData.view.recive_currency }}</p>
+        </div>
         <div class="col-12 col-sm-3">{{ $t("table_header.amount") }} :</div>
         <div class="col-12 col-sm-8">
           <p>{{ dialogData.view.amount }}</p>
@@ -195,6 +199,9 @@
       type: number
       amount: number
       currency: string
+      recive_currency: string
+      recive_amount: number
+      status: number
     }
     remove: {
       id: number
@@ -205,7 +212,10 @@
       member_account: "",
       type: 0,
       amount: 0,
-      currency: ""
+      currency: "",
+      recive_currency: "",
+      recive_amount: 0,
+      status: 0
     },
     remove: { id: 0 }
   })
@@ -216,13 +226,23 @@
     dialogData.view.id = row.id
     dialogData.view.member_account = row.member_account
     dialogData.view.type = row.type
-    dialogData.view.amount = row.options.amount[0]
 
     const currency_id = row.options.currency
     const currency_labels = store.currencyList
       .filter((item) => currency_id.includes(item.value))
       .map((item) => t(item.label))
     dialogData.view.currency = currency_labels.join("/")
+
+    dialogData.view.status = row.status
+    if (row.status === 2) {
+      const rcurrency = store.currencyList.filter((item) => item.value === row.recevied.currency_id) // 找到符合的物件
+
+      dialogData.view.recive_currency = t(rcurrency[0].label)
+      dialogData.view.amount = row.recevied.amount
+    } else {
+      dialogData.view.amount = row.options.amount[0]
+    }
+
     openViewDialog()
   }
 
