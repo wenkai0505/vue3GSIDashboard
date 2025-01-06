@@ -91,7 +91,7 @@
                     hide-bottom-space
                     outline
                     borderless
-                    :placeholder="$t('common.please_enter_content')"
+                    :placeholder="$t('common.no_statistics')"
                   />
                 </q-td>
 
@@ -105,7 +105,7 @@
                     hide-bottom-space
                     outline
                     borderless
-                    :placeholder="$t('common.please_enter_content')"
+                    :placeholder="$t('common.no_statistics')"
                   />
                 </q-td>
               </tr>
@@ -271,8 +271,9 @@
       })
       //判斷輸入金額
       const isValid = validateAmounts(payload.condition)
-      const isValid2 = validateRewardAmount(payload.reward)
-      if (!isValid || !isValid2) {
+      //const isValid2 = validateRewardAmount(payload.reward)
+      //if (!isValid || !isValid2) {
+      if (!isValid) {
         return
       }
     } else {
