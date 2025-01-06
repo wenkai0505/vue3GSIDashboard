@@ -839,8 +839,8 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               }
             ]
-          },
-          {
+          }
+          /*{
             path: "/Collaboration/Review",
             component: () => import("pages/Collaboration/CollaborationReview/Index.vue"),
             meta: {
@@ -867,7 +867,7 @@ export const routes: RouteRecordRaw[] = [
                 }
               }
             ]
-          }
+          }*/
 
           /*{
             path: "/Collaboration/Detail",
