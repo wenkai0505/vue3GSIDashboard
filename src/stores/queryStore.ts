@@ -89,6 +89,7 @@ export const useQueryStore = defineStore("queryStore", {
   state: () => {
     return {
       visible: true,
+      spinShow: false,
       dateType: [] as Constants.DATE_TYPE.Enums[],
       depositStatus: [] as Constants.DEPOSIT_STATUS.Enums[],
       withdrawStatus: [] as Constants.WITHDRAW_STATUS.Enums[],
@@ -126,6 +127,9 @@ export const useQueryStore = defineStore("queryStore", {
     toggleVisible() {
       this.visible = !this.visible
     },
+    toggleSpinner() {
+      this.spinShow = !this.spinShow
+    },
     async getMemberTag() {
       if (this.memberTags.length) {
         return
@@ -160,7 +164,7 @@ export const useQueryStore = defineStore("queryStore", {
         this.memberLevel = []
       }
       this.memberLevel = data.map((e) => {
-        const label = this.getDynamicLangValue(e.lang)
+        const label = this.getDynamicLangValue(e.titles)
         const value = e.id
         return {
           label,

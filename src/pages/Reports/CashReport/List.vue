@@ -16,7 +16,7 @@
               <q-td key="date" :props="props" class="text-blue cursor-pointer" @click="goDetail(props.row)">
                 {{ genTimeFormat(props.row.date, "yyyy-MM-dd") }}
               </q-td>
-              <q-td key="wallet_type" :props="props">
+              <q-td key="wallet_type" :props="props" v-if="walletSwitch">
                 {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
               </q-td>
               <q-td key="currency" :props="props">
@@ -57,7 +57,7 @@
 
 <script lang="ts" setup>
   import { CustomQTableProps, Notify } from "quasar"
-  import { computed, reactive } from "vue"
+  import { computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
   import { getCurrencyList } from "@/api/common"
@@ -71,9 +71,11 @@
   import { useSearch } from "@/hook/useSearch"
   import { useEnv } from "src/hook/useEnv"
   import { usePermission } from "@/hook/usePermission"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
   import { BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useExport } from "@/hook/useExport"
   const { permission } = usePermission()
+  const { walletSwitch } = useWalletBouns()
 
   const { isAdminMode, isGeneralAgentMode } = useEnv()
   const store = useQueryStore()
@@ -89,8 +91,11 @@
       submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
-      useWalletType: true,
       useExport: !isAdminMode && permission.value.export ? true : false
+    }
+
+    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+      baseConfig.useWalletType = true
     }
     // 區分環境
     if (isGeneralAgentMode) {
@@ -100,11 +105,12 @@
       baseConfig.useAdminAgentAccount = true
     }
     baseConfig.useCurrency = true
-    baseConfig.useWalletType = true
 
     baseConfig.useDatePicker = true
     return baseConfig
   })
+
+  console.log(queryConfigs)
   const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getCashReportList)
 
   const { genTimeFormat, moneyFormat } = useCommon()
@@ -113,59 +119,63 @@
     await search(queryForm)
   }
 
-  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    {
-      name: "date",
-      label: t("table_header.date"),
-      field: "date",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "wallet_type",
-      label: t("table_header.wallet_type"),
-      field: "wallet_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "currency",
-      label: t("table_header.currency"),
-      field: "currency",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "deposit",
-      label: t("table_header.total_deposit"),
-      field: "deposit",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "deposit",
-      totalColumn: "deposit"
-    },
-    {
-      name: "withdraw",
-      label: t("table_header.withdrawal_amount"),
-      field: "withdraw",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "withdraw",
-      totalColumn: "withdraw"
-    },
-    {
-      name: "net",
-      label: t("table_header.total_amount"),
-      field: "net",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "net",
-      totalColumn: "net"
-    }
-  ])
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const baseColumns: CustomQTableProps["columns"] = [
+      {
+        name: "date",
+        label: t("table_header.date"),
+        field: "date",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "wallet_type",
+        label: t("table_header.wallet_type"),
+        field: "wallet_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "currency",
+        label: t("table_header.currency"),
+        field: "currency",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "deposit",
+        label: t("table_header.total_deposit"),
+        field: "deposit",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "deposit",
+        totalColumn: "deposit"
+      },
+      {
+        name: "withdraw",
+        label: t("table_header.withdrawal_amount"),
+        field: "withdraw",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "withdraw",
+        totalColumn: "withdraw"
+      },
+      {
+        name: "net",
+        label: t("table_header.total_amount"),
+        field: "net",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "net",
+        totalColumn: "net"
+      }
+    ]
+
+    return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
+  })
 
   const goDetail = async (item: cashReportItemDetail) => {
     store.getCurrencyList()

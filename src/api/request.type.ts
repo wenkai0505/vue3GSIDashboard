@@ -13,6 +13,7 @@ import {
   GIFT_TYPE,
   RECEIVE_STATUS,
   GAME_TYPE,
+  CUSTOMER_SERVICES,
   CMS_TYPE,
   CMS_ARRANGEMENT,
   CMS_ENTRANCE_SORT,
@@ -76,12 +77,12 @@ export type SingleWithdrawLimit = {
 
 export type AddMemberLevel = {
   img: string
-  lang: MemberLevelLangTitle
+  titles: MemberLevelLangTitle
   promotion_valid_bet: CurrencyValue
   promotion_deposit: CurrencyValue
   valid_bet_amount: CurrencyValue
   promotion_bonus: CurrencyValue
-  promotion_birthday_bonus: CurrencyValue
+  birthday_bonus: CurrencyValue
   deposit_amount: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue
@@ -117,7 +118,7 @@ export type updateMemberLevel = AddMemberLevel & {
   promotion_deposit: CurrencyValue
   valid_bet_amount: CurrencyValue
   promotion_bonus: CurrencyValue
-  promotion_birthday_bonus: CurrencyValue
+  birthday_bonus: CurrencyValue
   deposit_amount: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue
@@ -146,6 +147,8 @@ export type GetDepositAndWithdrawalList = BaseRequest & {
   end: number
   dateType: number
   selfExclusionStatus: string
+  remark?: string
+  ref_trans_code?: string
 }
 export type GetDepositAndWithdrawalDetail = {
   id?: number
@@ -467,6 +470,24 @@ export type GetMemberBetReportList = BaseRequest & {
   memberTag?: number
   not_label?: number
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  start?: string
+  start_date: string
+  end?: string
+  end_date: string
+}
+
+export type GetDailyOverviewtReportList = BaseRequest & {
+  currency?: number
+  currency_id: number
+  start?: string
+  start_date: string
+  end?: string
+  end_date: string
+}
+
+export type GetDailyOverviewtReportExport = BaseRequest & {
+  currency?: number
+  currency_id: number
   start?: string
   start_date: string
   end?: string
@@ -848,6 +869,9 @@ export type SetAgentGatewayInfo = {
   display?: boolean
   remark?: string
   logo_image_id?: number
+  crypto?: number
+  crypto_info?: GatewayCryptoInfo
+  extra_remark?: GatewayExtraItem[]
 }
 
 export type SetGatewayMasterIds = {
@@ -868,6 +892,12 @@ export type GatewayBankInfo = {
   account: string
   image_id: number
 }
+export type GatewayCryptoInfo = {
+  id?: string | number
+  wallet_address: string
+  chain: string
+  image_id: number
+}
 export type GatewayConfig = {
   id?: number
   deposit_min: string
@@ -878,9 +908,18 @@ export type GatewayConfig = {
   fee_type: number
   fee_amount: string
   fee_rate: string
-  usdt_rate: string
+  usdt_rate?: string
 }
 
+export type GatewayExtraContent = {
+  lang: string // 表示语言代码，如 "en", "cn"
+  title: string // 表示该语言下的标题内容
+}
+
+export type GatewayExtraItem = {
+  type: number
+  titles: GatewayExtraContent[]
+}
 export type GatewayItemDetail = GatewayConfig & {
   name: string
   type: number
@@ -897,6 +936,9 @@ export type GatewayItemDetail = GatewayConfig & {
   logo_image_id?: number
   logoImgUrl?: string
   logoImgFile?: File
+  crypto_info: { wallet_address: string; chain: string; image_id: number }
+  crypto?: number
+  extra_remark: GatewayExtraItem[]
 }
 
 export type cashFlowItem = {
@@ -923,6 +965,7 @@ export type GetPromotionList = BaseRequest & {
   wallet_type?: BONUS_WALLET_TYPE.Enums
   start?: number
   end?: number
+  status?: string
 }
 
 export type PromotionInfo = {
@@ -975,6 +1018,9 @@ export type AddPromotionItem = {
   show_component: boolean
   bankCardTags?: number[]
   electronicWallet?: number[]
+  ExternalChannelTags?: number[]
+  cryptoWalletTags?: number[]
+  cryptoWalletThirdTags?: number[]
   thirdPayment?: number[]
   filteredGatewayList?: promotionGatewayItem[]
   payment_gateway?: number[]
@@ -999,6 +1045,7 @@ export type GetPromotionReviewList = BaseRequest & {
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  memberAccount: string
   start?: number
   end?: number
 }
@@ -1493,9 +1540,13 @@ export type PutSettings = {
   // require_withdrawal_password: WITHDRAWAL_PASSWORD.Enums
   open_lobby_mode: OPEN_LOBBY_MODE.Enums
   customer_services: {
-    "Unus Live Chat": {
+    [CUSTOMER_SERVICES.Enums.Unus]: {
       appID: string
       compID: string
+      enable: boolean
+    }
+    [CUSTOMER_SERVICES.Enums.TextLiveChat]: {
+      appID: string
       enable: boolean
     }
   }

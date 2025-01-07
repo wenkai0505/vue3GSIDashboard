@@ -82,6 +82,7 @@ export type GetSettings = {
   kyc_setting: string
   wallet_type_bonus_flag: boolean
   wallet_type_order: BONUS_WALLET_TYPE.Enums
+  age_confirmation: number
 }
 
 export type GetLanSettings = {
@@ -271,13 +272,13 @@ export type MemberLevelItem = {
   agent_id: number
   img: string
   remark: string
-  lang: MemberLevelLangTitle
+  titles: MemberLevelLangTitle
   promotion_valid_bet: CurrencyValue
   promotion_deposit: CurrencyValue
   valid_bet_amount: CurrencyValue
   deposit_amount: CurrencyValue
   promotion_bonus: CurrencyValue
-  promotion_birthday_bonus: CurrencyValue
+  birthday_bonus: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue
   withdraw_count: number
@@ -287,8 +288,22 @@ export type MemberLevelItem = {
   condition: CurrencyValue
   reward: CurrencyValue
   img_base64: string
+  promotion_type: number
 }
 export type GetMemberLevelList = MemberLevelItem[]
+
+export type MemberLevelSettingItem = {
+  settlement_type: SETTLEMENT_CYCLE.Enums.Daily
+  settlement_week: number
+  auto_payout: boolean
+  is_repeat: boolean
+  can_skip: boolean
+  promotion_condition: number
+  audit_rate: number
+  block_lebel: number[]
+  wallet_type: number
+}
+export type GetMemberLevelSetting = MemberLevelSettingItem
 
 export type DepositAndWithdrawalItem = {
   id: number
@@ -313,7 +328,7 @@ export type DepositAndWithdrawalItem = {
   operator: string
   trans_code: string
   remark_template: number
-  remark: string
+  remark: string | number
 }
 
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
@@ -337,6 +352,13 @@ export type DepositAndWithdrawalDetailItem = {
   review_date: string
   operator: string
   trans_code: string
+  bank_detail: {
+    bank_account: string | number
+  }
+  remark: {
+    id: number
+    desc: string
+  }
 }
 
 export type MemberLevelModifyItem = {
@@ -949,6 +971,45 @@ export type GetMemberBetReportList = {
     }
   }
 }
+
+export type DailyOverviewtSetting = {
+  multiplier: number
+  fields: string[]
+}
+
+export type DailyOverviewtReportItem = {
+  date: string
+  new_users: number
+  first_depositors_count: number
+  first_deposit_amount: number
+  avg_first_deposit_amount: number
+  retained_deposit_users: number
+  depositors_count: number
+  deposit_count: number
+  deposit_amount: number
+  avg_deposit_amount: number
+  avg_deposit_count: number
+  withdrawers_count: number
+  withdrawal_count: number
+  withdrawal_amount: number
+  avg_withdrawal_amount: number
+  avg_withdrawal_count: number
+  turnover: number
+  bettors_amount: number
+  bet_count: number
+  bet_amount: number
+  avg_betting_amount: number
+  avg_betting_count: number
+  payout_amount: number
+  ggr: number
+  promo_spend: number
+  net_ggr: number
+  d_ggr: number
+  unique_logins: number
+  unique_bets: number
+}
+
+export type GetDailyOverviewtReportList = DailyOverviewtReportItem[]
 
 export type adminAccountItem = {
   id: number
@@ -2022,7 +2083,7 @@ export type MemberInfoLevelItem = {
   reward: CurrencyValue
   valid_bet_amount: CurrencyValue
   promotion_bonus: CurrencyValue
-  promotion_birthday_bonus: CurrencyValue
+  birthday_bonus: CurrencyValue
   deposit_amount: CurrencyValue
   deposit_bank_card: CurrencyValue
   deposit_electronic_wallet: CurrencyValue
@@ -2089,6 +2150,10 @@ export type giftDetailItem = {
   created_at: string
   received_at: string
   wallet_type: BONUS_WALLET_TYPE.Enums
+  recevied: {
+    amount: number
+    currency_id: number
+  }
 }
 
 export type GetGiftDetailList = giftDetailItem[]

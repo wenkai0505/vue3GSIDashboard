@@ -92,24 +92,34 @@
   import { useI18n } from "vue-i18n"
   import { useRoute, useRouter } from "vue-router"
   import { CURRENCY_TYPE, FUND_METHOD_TYPE, ACTION_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
 
   const { t } = useI18n()
   const store = useQueryStore()
   const route = useRoute()
   const router = useRouter()
+  const { walletSwitch } = useWalletBouns()
+
   const isLoading = ref(false)
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useCurrency: true,
-    useTradingActionType: true,
-    usePaymentType: true,
-    useWalletType: true,
-    useDatePicker: true,
-    useDateType: true,
-    useTransactionNumber: true,
-    useVisibleBtn: false
+
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true,
+      useCurrency: true,
+      useTradingActionType: true,
+      usePaymentType: true
+    }
+
+    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+      baseConfig.useWalletType = true
+    }
+    baseConfig.useDatePicker = true
+    baseConfig.useDateType = true
+    baseConfig.useTransactionNumber = true
+    baseConfig.useVisibleBtn = true
+    return baseConfig
   })
 
   const { search, tableData, totalSize, tableTotal, tableSubTotal, isSuccess } = useSearch(getMemberTransactionReport)
@@ -123,91 +133,95 @@
     await search({ ...queryForm, ...{ id: parseInt(id) } })
   }
 
-  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    {
-      name: "trans_code",
-      label: t("table_header.deposit_and_withdrawal_number"),
-      field: "trans_code",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "created_at",
-      label: t("table_header.application_time"),
-      field: "created_at",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "currency_id",
-      label: t("table_header.currency"),
-      field: "currency_id",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "action_type",
-      label: t("table_header.motion"),
-      field: "action_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "payment_gateway_name",
-      label: t("table_header.payment_provider"),
-      field: "payment_gateway_name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "payment_type",
-      label: t("table_header.fund_method"),
-      field: "payment_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "wallet_type",
-      label: t("table_header.wallet_type"),
-      field: "wallet_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "deposit_amount",
-      label: t("table_header.total_deposit"),
-      field: "deposit_amount",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "total_deposit",
-      totalColumn: "total_deposit"
-    },
-    {
-      name: "withdraw_amount",
-      label: t("table_header.withdrawal_amount"),
-      field: "withdraw_amount",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      subTotalColumn: "total_withdraw",
-      totalColumn: "total_withdraw"
-    },
-    {
-      name: "verified_date",
-      label: t("table_header.approval_time"),
-      field: "verified_date",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "operator",
-      label: t("table_header.auditors"),
-      field: "operator",
-      sortable: false,
-      align: "center"
-    }
-  ])
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const baseColumns: CustomQTableProps["columns"] = [
+      {
+        name: "trans_code",
+        label: t("table_header.deposit_and_withdrawal_number"),
+        field: "trans_code",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "created_at",
+        label: t("table_header.application_time"),
+        field: "created_at",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "currency_id",
+        label: t("table_header.currency"),
+        field: "currency_id",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "action_type",
+        label: t("table_header.motion"),
+        field: "action_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "payment_gateway_name",
+        label: t("table_header.payment_provider"),
+        field: "payment_gateway_name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "payment_type",
+        label: t("table_header.fund_method"),
+        field: "payment_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "wallet_type",
+        label: t("table_header.wallet_type"),
+        field: "wallet_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "deposit_amount",
+        label: t("table_header.total_deposit"),
+        field: "deposit_amount",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "total_deposit",
+        totalColumn: "total_deposit"
+      },
+      {
+        name: "withdraw_amount",
+        label: t("table_header.withdrawal_amount"),
+        field: "withdraw_amount",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "total_withdraw",
+        totalColumn: "total_withdraw"
+      },
+      {
+        name: "verified_date",
+        label: t("table_header.approval_time"),
+        field: "verified_date",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "operator",
+        label: t("table_header.auditors"),
+        field: "operator",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
+  })
 
   const dropdownData = reactive<{
     currencyList: {

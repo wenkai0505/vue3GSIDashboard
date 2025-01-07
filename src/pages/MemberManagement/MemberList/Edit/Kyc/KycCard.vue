@@ -153,7 +153,7 @@
     if (langItem) {
       return langItem.title
     } else {
-      return "-"
+      return props.kycSetting.lang[0].title
     }
   })
 

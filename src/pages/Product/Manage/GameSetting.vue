@@ -255,7 +255,7 @@
     await search(queryForm)
     const searchResult = tableData.value as Response.GetProductGameSetting
     tableList.value = searchResult.map((e) => {
-      e.origin_sort = e.origin_sort
+      e.origin_sort = e.sort
       return e
     })
   }

@@ -162,10 +162,9 @@
         <q-separator />
       </q-card-section>
 
-      <!-- KYC -->
-      <q-card-section class="q-pb-xs" v-if="false">
+      <q-card-section class="q-pb-xs">
         <div class="row">
-          <div class="text-h5 text-bold q-mr-md">KYC</div>
+          <div class="text-h6 text-bold q-mr-md">{{ $t("kyc_common.member_kyc_review") }}</div>
         </div>
         <div class="row items-center q-mt-md">
           <div class="text-subtitle1 text-bold q-mr-md">{{ $t("kyc_common.approve_status") }}</div>
@@ -182,7 +181,8 @@
           </div>
         </div>
       </q-card-section>
-      <q-card-section v-if="false">
+
+      <q-card-section>
         <div class="row q-col-gutter-md">
           <KycCard
             v-for="kycSetting in kycSettings"
@@ -193,7 +193,7 @@
         </div>
       </q-card-section>
       <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold" v-if="formData.img.length > 0">KYC</div>
+        <div class="text-h6 text-bold">{{ $t("kyc_common.backend_kyc_upload") }}</div>
       </q-card-section>
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
@@ -412,7 +412,7 @@
   import VueEasyLightbox from "vue-easy-lightbox"
   import { useEnv } from "src/hook/useEnv"
   import { useSiteStore } from "@/stores/siteStore"
-
+  import { useWalletBouns } from "@/hook/useWalletBouns"
   import { useDialog } from "src/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
@@ -442,6 +442,7 @@
   const labelLoaded = ref(false)
   const store = useQueryStore()
   const siteStore = useSiteStore()
+  const { walletSwitch } = useWalletBouns()
 
   interface IDropdownItem<T> {
     label: string
@@ -609,23 +610,25 @@
               // 將該幣別標記為已添加
               addedCurrencies.add(wallet.currency)
             }
-            if (!currency.value[wallet.wallet_type]) {
-              currency.value[wallet.wallet_type] = {
-                wallet_type:
-                  t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
-                  "common.unknow"
+            if (wallet.wallet_type !== BONUS_WALLET_TYPE.Enums.BONUS || walletSwitch.value) {
+              if (!currency.value[wallet.wallet_type]) {
+                currency.value[wallet.wallet_type] = {
+                  wallet_type:
+                    t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
+                    "common.unknow"
+                }
               }
-            }
-            if (!currentAuditcurrency.value[wallet.wallet_type]) {
-              currentAuditcurrency.value[wallet.wallet_type] = {
-                wallet_type:
-                  t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
-                  "common.unknow"
+              if (!currentAuditcurrency.value[wallet.wallet_type]) {
+                currentAuditcurrency.value[wallet.wallet_type] = {
+                  wallet_type:
+                    t(BONUS_WALLET_TYPE.I18nKeys[wallet.wallet_type as keyof typeof BONUS_WALLET_TYPE.I18nKeys]) ||
+                    "common.unknow"
+                }
               }
+              // 將當前錢包的 balance 值寫入對應的貨幣
+              currency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
+              currentAuditcurrency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_turnover)
             }
-            // 將當前錢包的 balance 值寫入對應的貨幣
-            currency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.balance)
-            currentAuditcurrency.value[wallet.wallet_type][wallet.currency] = parseFloat(wallet.remaining_turnover)
           }
         )
 
@@ -634,10 +637,13 @@
         formData.approval_status = data.approval_status
 
         //圖片相關
-        formData.img = data.imgs.map((item: ImageItem) => ({
-          ...item,
-          img: `${VITE_APP_BASE_API}/${item.img}`
-        }))
+        formData.img =
+          data.imgs && data.imgs.length
+            ? data.imgs.map((item: ImageItem) => ({
+                ...item,
+                img: `${VITE_APP_BASE_API}/${item.img}`
+              }))
+            : []
 
         if (formData.img.length < 5) {
           formData.img.push({
@@ -650,6 +656,7 @@
         }
       })
       .catch((e: any) => {
+        console.log(e)
         // 取得資料失敗則踢回上一頁
         goBack()
       })
@@ -934,7 +941,7 @@
 
   // 自主停用狀態時間
   const formattedDate = computed<string>(() => {
-    return formData.self_exclusion_at ? date.formatDate(formData.self_exclusion_at * 1000, "YYYY/MM/DD") : ""
+    return formData.self_exclusion_at ? date.formatDate(formData.self_exclusion_at * 1000, "YYYY-MM-DD") : ""
   })
 
   const updateSelfExclusionAtToUnix = (newDate: string) => {

@@ -40,10 +40,10 @@
 
   const tabs = reactive({
     list: [
-      {
+      /*{
         routerName: "ClinetWebSiteLanguageSettings",
         i18nKey: "menu.language_settings"
-      },
+      },*/
       {
         routerName: "ClinetWebSiteSettings",
         i18nKey: "menu.website_settings"

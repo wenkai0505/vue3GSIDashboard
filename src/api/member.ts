@@ -344,25 +344,30 @@ export const getMemberLevelRewardDetails = async (params: Request.GetMemberLevel
   )
 }
 // 會員層級 - 派發清單 全部強制派發
-export const updateMemberRewardListDistributionAll = (params: Request.MemberRewardListDistribution) =>
-  put<Response.GetMemberTagList>(
-    `/levels/review/${params.id}/pass`,
+
+export const updateMemberRewardListDistributionAll = (id: number) => {
+  return put<Response.GetMemberQuota>(
+    `/levels/review/${id}/pass`,
     {},
     {
-      name: "updateMemberRewardListDistributionAll"
+      name: "updateMemberRewardListDistributionAll",
+      needToken: true
     }
   )
+}
 
 // 會員層級 - 派發清單 強制派發
-export const updateMemberRewardListDistribution = (params: Request.MemberRewardListDistribution) =>
-  put<Response.GetMemberTagList>(
-    `/levels/review/detail/${params.id}/pass`,
+
+export const updateMemberRewardListDistribution = (id: number) => {
+  return put<Response.GetMemberQuota>(
+    `/levels/review/detail/${id}/pass`,
     {},
     {
-      name: "updateMemberRewardListDistribution"
+      name: "updateMemberRewardListDistribution",
+      needToken: true
     }
   )
-
+}
 //會員額度調整
 
 export const getMemberQuotaList = (params: Request.MemberQuotaList) => {
