@@ -21,7 +21,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="id" :props="props">
-                <span style="display: block">
+                <span style="display: block; color: #2196f3; cursor: pointer" @click="onOpenRemark(props.row)">
                   {{ props.row.trans_code }}
                 </span>
                 <span style="color: orange" v-if="props.row.ref_trans_code !== ''">
@@ -373,7 +373,7 @@
             {{ $t("common.detailed_upload") }}
           </div>
           <div class="q-mb-md">
-            <img v-for="(item, index) in dialogData.remark.images" :src="item" />
+            <img v-for="(item, index) in dialogData.remark.images" :src="item" style="width: 100%" />
           </div>
         </div>
       </div>
@@ -675,7 +675,7 @@
   const dialogData = reactive({
     detail: {} as DepositAndWithdrawalItem,
     edit: {},
-    remark: {} as { trans_code: string; contents: { title: string; content: string }; images: string[] }
+    remark: {} as { trans_code: string; contents: { title: string; content: string }[]; images: string[] }
   })
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
