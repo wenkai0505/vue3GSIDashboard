@@ -210,6 +210,11 @@ export default {
     "this_offer_blocked_tip2": "阻擋派發，請問是否仍要派發",
     "sure_to_distribute_all_tip": "有阻擋標籤的會員不會派發",
     "sure_to_distribute_event": "請問確認派發此活動獎勵？",
+    "confirm_distribution": "確認派發嗎?",
+    "confirm_reject_distribution": "確認拒絕派發嗎?",
+    "confirm_batch_distribution": "確認批次派發嗎?",
+    "confirm_batch_reject_distribution": "確認批次拒絕派發嗎? ",
+    "confirm_distribution_of_all": "確認全部派發嗎?",
     "distributed_cannot_cancel": "＊派發後無法取消",
     "suto_to_reject_event": "請問確認拒絕派發此活動獎勵？",
     "sure_to_delete_commission": "請問確認刪除此傭金設定嗎?",
@@ -313,6 +318,14 @@ export default {
     "self_inactive": "不活躍",
     "deposit_message": "存款訊息",
     "detailed_upload": "明細上傳",
+    "pointing_location": "指向位置",
+    "expired": "已到期",
+    "adding": "添加中",
+    "in_use": "使用中",
+    "expiration_time": "到期時間",
+    "add_domain": "新增網域",
+    "cash": "現金",
+    "get_currency": "領取幣別",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -476,7 +489,12 @@ export default {
     "websiteInformation": "網站資訊",
     "getMoney": "領取禮金",
     "kyc": "了解你的客戶審核",
-    "news": "最新消息"
+    "news": "最新消息",
+    "collaborationDomain": "合營推廣網域管理",
+    "collaboration_management": "合營代理",
+    "collaboration_setting": "合營計畫設定",
+    "collaboration_review": "合營計畫審核",
+    "collaboration_detail": "合營計畫明細"
   },
   "btn": {
     "query": "篩選",
@@ -531,6 +549,8 @@ export default {
     "game_settings": "遊戲設定",
     "entrance_image": "入口圖",
     "distribute_all": "全部派發",
+    "batch_distribute": "批次派發",
+    "batch_reject": "批次拒絕",
     "view_details": "詳細資料",
     "add_banner": "新增橫幅",
     "placement_indication": "版位示意",
@@ -693,7 +713,9 @@ export default {
     "post_change_level": "異動後層級",
     "exclude_member_level": "排除會員層級",
     "wallet_type": "錢包類型",
-    "self_exclusion_status": "自我排除狀態"
+    "self_exclusion_status": "自我排除狀態",
+    "collaboration_domain": "網域名稱",
+    "ref_trans_code": "支付商編號"
   },
   "table_header": {
     "before_after_login": "登入前/後",
@@ -842,6 +864,8 @@ export default {
     "sequence": "排序",
     "deposit_status": "存入狀態",
     "real_deposit_amount": "實際存入",
+    "crypto": "虛擬幣",
+    "exchange_rate": "匯率",
     "display_target": "顯示對象",
     "title": "標題",
     "content2": "內文",
@@ -1065,7 +1089,11 @@ export default {
     "unique_logins": "獨立登入次數",
     "unique_bets": "獨立投注數",
     "field_settings": "欄位設定",
-    "value_multiplier": "數值倍率"
+    "value_multiplier": "數值倍率",
+    "domain_name": "網域名稱",
+    "domain": "網域",
+    "rebate_levels": "返佣層級",
+    "rebate_amount": "返佣金額"
   },
   "message": {
     "success": "成功",
@@ -1106,7 +1134,9 @@ export default {
   },
   "reward_status": {
     "done": "已派發",
-    "pending": "未派發"
+    "pending": "未派發",
+    "pendings": "待處理",
+    "inactive": "未啟用"
   },
   "commission_group": {
     "default": "預設佣金",
@@ -1180,6 +1210,7 @@ export default {
     "adjusment_deposit": "人工存款",
     "adjusment_withdrawal": "人工扣款",
     "transfer": "遊戲交易",
+    "betting_records": "投注紀錄",
     "withdrawal_rejected": "出款拒絕"
   },
   "currency": {
@@ -1308,7 +1339,9 @@ export default {
     "please_enter_event_name": "請輸入活动名称",
     "please_enter_content": "請輸入內容",
     "open_lan_must_item": "開放語系必須選擇1項",
-    "default_language_error": "預設語系必須是選擇有勾選的開放語系"
+    "default_language_error": "預設語系必須是選擇有勾選的開放語系",
+    "please_enter_domain_name": "請輸入網域名稱",
+    "please_enter_domain": "請輸入網域"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1444,7 +1477,25 @@ export default {
     "px": "像素",
     "gift_money": "禮金",
     "deposit_remarks": "存款備註",
-    "protocol": "協議"
+    "protocol": "協議",
+    "rebate_stats": "反佣統計",
+    "include": "統計",
+    "exclude": "不統計",
+    "reward_type": "獎勵類型",
+    "active_member_condition_settings": "活躍會員條件設定",
+    "new_member_deposit_amount": "新會員存款金額條件",
+    "cumulative": "累計",
+    "single_transaction": "單次",
+    "new_member_valid_bet_amount": "新會員有效投注額條件",
+    "level": "層級",
+    "commission_rate": "佣金比例",
+    "net_profit": "淨盈利",
+    "platform_management_fee": "平台管理費",
+    "rebate_settings": "反佣設定",
+    "active_member_count": "活躍會員人數",
+    "copy_setting": "文案設定",
+    "member_title": "會員端顯示標題",
+    "agent_rebate_promo": "反佣代理廣宣"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1554,12 +1605,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "銀行轉帳",
     "electronic_wallet": "電子錢包",
-    "crypto_wallet_trans": "虛擬貨幣(轉帳)",
+    "crypto_wallet_trans": "虛擬貨幣轉帳",
     "apple_pay": "蘋果支付",
     "paypal": "貝寶",
     "third_party_payment": "第三方支付",
     "external_channel_transfer": "額外通道",
-    "crypto_wallet_third": "虛擬貨幣(三方)"
+    "crypto_wallet_third": "虛擬貨幣支付"
   },
   "service_type": {
     "deposit_flow": "存款",
@@ -1728,6 +1779,7 @@ export default {
     "adjusment_deposit": "人工入款",
     "adjusment_withdrawal": "人工出款",
     "api_transfer": "投注/派彩",
+    "betting_records": "投注紀錄",
     "withdrawal_rejected": "出款取消",
     "promoton_bonus": "优惠活动",
     "rebate": "返水",
@@ -1754,7 +1806,9 @@ export default {
     "verified": "已驗證",
     "unverified": "未驗證",
     "frontend_display": "將在前台顯示",
-    "frontend_hidden": "在前台隱藏"
+    "frontend_hidden": "在前台隱藏",
+    "member_kyc_review": "會員KYC審核",
+    "backend_kyc_upload": "後台KYC上傳"
   },
   "website_settings_reg": {
     "account": "帳號",

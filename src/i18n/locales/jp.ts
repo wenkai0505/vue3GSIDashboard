@@ -210,6 +210,11 @@ export default {
     "this_offer_blocked_tip2": "ディスパッチをブロックするので、それでも送信しますか？",
     "sure_to_distribute_all_tip": "ブロックタグを持つメンバーには送信されません",
     "sure_to_distribute_event": "このプロモーションの報酬を送信しますか？",
+    "confirm_distribution": "配布を確認しますか？",
+    "confirm_reject_distribution": "配布の拒否を確認しますか？",
+    "confirm_batch_distribution": "一括配布を確認しますか？",
+    "confirm_batch_reject_distribution": "一括配布の拒否を確認しますか？",
+    "confirm_distribution_of_all": "すべての配布を確認しますか？",
     "distributed_cannot_cancel": "発行後は取り消せません",
     "suto_to_reject_event": "このプロモーションのリワード発行を拒否しますか？",
     "sure_to_delete_commission": "このコミッション設定を削除しますか？",
@@ -313,6 +318,14 @@ export default {
     "self_inactive": "非アクティブ",
     "deposit_message": "デポジットメッセージ",
     "detailed_upload": "詳細なアップロード",
+    "pointing_location": "指定位置",
+    "expired": "期限切れ",
+    "adding": "追加中 ",
+    "in_use": "使用中",
+    "expiration_time": "有効期限",
+    "add_domain": "ドメイン追加",
+    "cash": "現金",
+    "get_currency": "通貨を取得する",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -476,7 +489,12 @@ export default {
     "websiteInformation": "ウェブサイト情報",
     "getMoney": "ギフトお金を手に入れる",
     "kyc": "KYC",
-    "news": "NEWS"
+    "news": "NEWS",
+    "collaborationDomain": "アフィリエイトドメイン管理",
+    "collaboration_management": "合作代理店",
+    "collaboration_setting": "合作プログラム設定",
+    "collaboration_review": "合作プログラム審査",
+    "collaboration_detail": "合作プログラム明細"
   },
   "btn": {
     "query": "フィルター",
@@ -531,6 +549,8 @@ export default {
     "game_settings": "ゲーム設定",
     "entrance_image": "入口画像",
     "distribute_all": "全部派發",
+    "batch_distribute": "一括配布",
+    "batch_reject": "一括拒否",
     "view_details": "詳細資料",
     "add_banner": "新增橫幅廣告",
     "placement_indication": "版位示意圖",
@@ -693,7 +713,9 @@ export default {
     "post_change_level": "変更後層級",
     "exclude_member_level": "メンバーシップ層を除外する",
     "wallet_type": "財布の種類",
-    "self_exclusion_status": "自己排除ステータス"
+    "self_exclusion_status": "自己排除ステータス",
+    "collaboration_domain": "ドメイン名 ",
+    "ref_trans_code": "決済事業者番号"
   },
   "table_header": {
     "before_after_login": "ログイン前/後",
@@ -842,6 +864,8 @@ export default {
     "sequence": "並べ替え",
     "deposit_status": "入金状態",
     "real_deposit_amount": "実際の入金額",
+    "crypto": "仮想通貨",
+    "exchange_rate": "為替レート",
     "display_target": "表示対象",
     "title": "タイトル",
     "content2": "本文",
@@ -1065,7 +1089,11 @@ export default {
     "unique_logins": "ユニークログイン数",
     "unique_bets": "ユニークベット数",
     "field_settings": "フィールド設定",
-    "value_multiplier": "数値倍率"
+    "value_multiplier": "数値倍率",
+    "domain_name": "ドメイン名 (どめいんめい)",
+    "domain": "ドメイン",
+    "rebate_levels": "リベートレベル",
+    "rebate_amount": "リベート金額"
   },
   "message": {
     "success": "成功",
@@ -1106,7 +1134,9 @@ export default {
   },
   "reward_status": {
     "done": "派遣済み",
-    "pending": "未派遣"
+    "pending": "未派遣",
+    "pendings": "処理待ち",
+    "inactive": "未有効"
   },
   "commission_group": {
     "default": "デフォルトの手数料",
@@ -1180,6 +1210,7 @@ export default {
     "adjusment_deposit": "手動入金",
     "adjusment_withdrawal": "手動引き落とし",
     "transfer": "ゲームトランザクション",
+    "betting_records": "ベット記録",
     "withdrawal_rejected": "出金拒否"
   },
   "currency": {
@@ -1308,7 +1339,9 @@ export default {
     "please_enter_event_name": "イベント名を入力してください",
     "please_enter_content": "内容を入力",
     "open_lan_must_item": "オープン言語では 1 つの項目を選択する必要があります",
-    "default_language_error": "デフォルトの言語は、チェック マークがオンになっているオープン言語である必要があります。"
+    "default_language_error": "デフォルトの言語は、チェック マークがオンになっているオープン言語である必要があります。",
+    "please_enter_domain_name": "ドメイン名を入力してください",
+    "please_enter_domain": "ドメインを入力してください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1444,7 +1477,25 @@ export default {
     "px": "ピクセル",
     "gift_money": "ボーナス",
     "deposit_remarks": "デポジットの備考",
-    "protocol": "プロトコル"
+    "protocol": "プロトコル",
+    "rebate_stats": "リベート統計",
+    "include": "統計する",
+    "exclude": "統計しない",
+    "reward_type": "報酬タイプ",
+    "active_member_condition_settings": "活動会員条件設定",
+    "new_member_deposit_amount": "新規会員の入金額条件",
+    "cumulative": "累積",
+    "single_transaction": "一回の取引",
+    "new_member_valid_bet_amount": "新規会員の有効ベット額条件",
+    "level": "レベル",
+    "commission_rate": "手数料率",
+    "net_profit": "純利益",
+    "platform_management_fee": "プラットフォーム管理費",
+    "rebate_settings": "リベート設定",
+    "active_member_count": "活動会員数",
+    "copy_setting": "文案設定",
+    "member_title": "会員タイトル",
+    "agent_rebate_promo": "リベート代理プロモ"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1554,12 +1605,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "銀行振込",
     "electronic_wallet": "電子財布",
-    "crypto_wallet_trans": "暗号通貨ウォレット（送金）",
+    "crypto_wallet_trans": "暗号通貨ウォレット送金",
     "apple_pay": "Apple Pay",
     "paypal": "PayPal",
     "third_party_payment": "第三者支払い",
     "external_channel_transfer": "追加チャンネル",
-    "crypto_wallet_third": "暗号通貨ウォレット（第三者）"
+    "crypto_wallet_third": "仮想通貨決済 (かそうつうかけっさい)"
   },
   "service_type": {
     "deposit_flow": "入金",
@@ -1728,6 +1779,7 @@ export default {
     "adjusment_deposit": "人工入金",
     "adjusment_withdrawal": "人工出金",
     "api_transfer": "ベット/ペイアウト",
+    "betting_records": "ベット記録",
     "withdrawal_rejected": "出金キャンセル",
     "promoton_bonus": "プロモーション",
     "rebate": "キャッシュバック",
@@ -1754,7 +1806,9 @@ export default {
     "verified": "確認済み",
     "unverified": "未確認",
     "frontend_display": "フロントエンドに表示",
-    "frontend_hidden": "フロントエンドで非表示"
+    "frontend_hidden": "フロントエンドで非表示",
+    "member_kyc_review": "会員KYC審査",
+    "backend_kyc_upload": "管理画面KYCアップロード"
   },
   "website_settings_reg": {
     "account": "アカウント",

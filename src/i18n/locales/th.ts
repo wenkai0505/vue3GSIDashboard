@@ -210,6 +210,11 @@ export default {
     "this_offer_blocked_tip2": "ยังอยากแจกอยู่มั้ย?",
     "sure_to_distribute_all_tip": "สมาชิกที่มีแท็กบล็อกจะไม่ถูกแจกจ่าย",
     "sure_to_distribute_event": "คุณช่วยยืนยันการแจกของรางวัลสำหรับกิจกรรมนี้ได้ไหม?",
+    "confirm_distribution": "ยืนยันการแจกจ่าย?",
+    "confirm_reject_distribution": "ยืนยันการปฏิเสธการแจกจ่าย?",
+    "confirm_batch_distribution": "ยืนยันการแจกจ่ายเป็นชุด?",
+    "confirm_batch_reject_distribution": "ยืนยันการปฏิเสธการแจกจ่ายเป็นชุด?",
+    "confirm_distribution_of_all": "ยืนยันการแจกจ่ายทั้งหมด?",
     "distributed_cannot_cancel": "＊ไม่สามารถยกเลิกได้หลังการจำหน่าย",
     "suto_to_reject_event": "โปรดยืนยันว่าคุณปฏิเสธที่จะแจกจ่ายรางวัลสำหรับกิจกรรมนี้หรือไม่?",
     "sure_to_delete_commission": "คุณแน่ใจหรือว่าจะลบการตั้งค่าคอมมิชชั่นนี้?",
@@ -313,6 +318,14 @@ export default {
     "self_inactive": "ไม่ได้ใช้งาน",
     "deposit_message": "ข้อความฝาก",
     "detailed_upload": "อัพโหลดแบบละเอียด",
+    "pointing_location": "ตำแหน่งที่ชี้ไป",
+    "expired": "หมดอายุแล้ว",
+    "adding": "กำลังเพิ่ม",
+    "in_use": "กำลังใช้งาน",
+    "expiration_time": "เวลาหมดอายุ",
+    "add_domain": "เพิ่มโดเมนใหม่",
+    "cash": "เงินสด",
+    "get_currency": "รับสกุลเงิน",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -476,7 +489,12 @@ export default {
     "websiteInformation": "การตั้งค่าข้อมูลเว็บไซต์",
     "getMoney": "รับเงินของขวัญ",
     "kyc": "KYC",
-    "news": "NEWS"
+    "news": "NEWS",
+    "collaborationDomain": "การจัดการโดเมนพันธมิตร",
+    "collaboration_management": "ตัวแทนพันธมิตร",
+    "collaboration_setting": "การตั้งค่าแผนพันธมิตร",
+    "collaboration_review": "การตรวจสอบแผนพันธมิตร",
+    "collaboration_detail": "รายละเอียดแผนพันธมิตร"
   },
   "btn": {
     "query": "พารามิเตอร์",
@@ -531,6 +549,8 @@ export default {
     "game_settings": "การตั้งค่าเกม",
     "entrance_image": "รูปภาพทางเข้า",
     "distribute_all": "แจกจ่ายทั้งหมด",
+    "batch_distribute": "แจกจ่ายเป็นชุด",
+    "batch_reject": "ปฏิเสธเป็นชุด",
     "view_details": "รายละเอียด",
     "add_banner": "เพิ่มแบนเนอร์",
     "placement_indication": "บ่งชี้ตำแหน่ง",
@@ -693,7 +713,9 @@ export default {
     "post_change_level": "ระดับสมาชิกหลังการเปลี่ยนแปลง",
     "exclude_member_level": "ไม่รวมระดับสมาชิก",
     "wallet_type": "ประเภทกระเป๋าสตางค์",
-    "self_exclusion_status": "สถานะการยกเว้นตนเอง"
+    "self_exclusion_status": "สถานะการยกเว้นตนเอง",
+    "collaboration_domain": "ชื่อโดเมน",
+    "ref_trans_code": "รหัสชำระเงิน"
   },
   "table_header": {
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
@@ -702,7 +724,7 @@ export default {
     "account_flow_time": "เวลา",
     "account_flow_type": "พิมพ์",
     "account_flow_object": "คำอธิบาย",
-    "amount": "จำนวน",
+    "amount": "จำนวนเงิน",
     "account_flow_before_amount": "ก่อนยอดคงเหลือ",
     "account_flow_after_amount": "หลังจากยอดคงเหลือ",
     "recommender": "ผู้แนะนำ",
@@ -842,6 +864,8 @@ export default {
     "sequence": "ลำดับ",
     "deposit_status": "สถานะการฝากเงิน",
     "real_deposit_amount": "จำนวนเงินฝากจริง",
+    "crypto": "สกุลเงินดิจิทัล",
+    "exchange_rate": "อัตราแลกเปลี่ยน",
     "display_target": "แสดงเป้าหมาย",
     "title": "ชื่อ",
     "content2": "เนื้อหา",
@@ -1065,7 +1089,11 @@ export default {
     "unique_logins": "การเข้าสู่ระบบที่ไม่ซ้ำกัน",
     "unique_bets": "จำนวนการเดิมพันที่ไม่ซ้ำกัน",
     "field_settings": "การตั้งค่าช่องข้อมูล",
-    "value_multiplier": "ตัวคูณค่า"
+    "value_multiplier": "ตัวคูณค่า",
+    "domain_name": "ชื่อโดเมน",
+    "domain": "โดเมน",
+    "rebate_levels": "ระดับค่าคอมมิชชั่น",
+    "rebate_amount": "จำนวนเงินค่าคอมมิชชั่น"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1106,7 +1134,9 @@ export default {
   },
   "reward_status": {
     "done": "กระจาย",
-    "pending": "รอดำเนินการ"
+    "pending": "รอดำเนินการ",
+    "pendings": "รอดำเนินการ",
+    "inactive": "ยังไม่ได้เปิดใช้งาน"
   },
   "commission_group": {
     "default": "ค่าคอมมิชชั่นเริ่มต้น",
@@ -1180,6 +1210,7 @@ export default {
     "adjusment_deposit": "การฝากเงินด้วยตนเอง",
     "adjusment_withdrawal": "การถอนด้วยตนเอง",
     "transfer": "การซื้อขายเกม",
+    "betting_records": "ประวัติการเดิมพัน",
     "withdrawal_rejected": "การถอนเงินถูกปฏิเสธ"
   },
   "currency": {
@@ -1308,7 +1339,9 @@ export default {
     "please_enter_event_name": "กรุณากรอกชื่อกิจกรรม",
     "please_enter_content": "กรุณากรอกเนื้อหา",
     "open_lan_must_item": "ภาษาที่เปิดต้องเลือก 1 รายการ",
-    "default_language_error": "ภาษาเริ่มต้นจะต้องเป็นภาษาเปิดโดยเลือกเครื่องหมายถูกไว้"
+    "default_language_error": "ภาษาเริ่มต้นจะต้องเป็นภาษาเปิดโดยเลือกเครื่องหมายถูกไว้",
+    "please_enter_domain_name": "กรุณากรอกชื่อโดเมน",
+    "please_enter_domain": "กรุณากรอกโดเมน"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1444,7 +1477,25 @@ export default {
     "px": "พิกเซล",
     "gift_money": "เงินของขวัญ",
     "deposit_remarks": "หมายเหตุการฝากเงิน",
-    "protocol": "โปรโตคอล"
+    "protocol": "โปรโตคอล",
+    "rebate_stats": "สถิติคืนเงิน",
+    "include": "รวม",
+    "exclude": "ไม่รวม",
+    "reward_type": "ประเภทของรางวัล",
+    "active_member_condition_settings": "การตั้งค่าข้อกำหนดสมาชิกที่ใช้งาน",
+    "new_member_deposit_amount": "ข้อกำหนดจำนวนเงินฝากสมาชิกใหม่",
+    "cumulative": "สะสม",
+    "single_transaction": "การทำรายการครั้งเดียว",
+    "new_member_valid_bet_amount": "ข้อกำหนดจำนวนเงินเดิมพันที่ถูกต้องของสมาชิกใหม่",
+    "level": "ระดับ",
+    "commission_rate": "อัตราค่าคอมมิชชั่น",
+    "net_profit": "กำไรสุทธิ",
+    "platform_management_fee": "ค่าธรรมเนียมการจัดการแพลตฟอร์ม",
+    "rebate_settings": "การตั้งค่าค่าคอมมิชชั่น",
+    "active_member_count": "จำนวนสมาชิกที่ใช้งาน",
+    "copy_setting": "ตั้งค่าข้อความ",
+    "member_title": "หัวข้อสมาชิก",
+    "agent_rebate_promo": "โปรโมชันคืนค่าคอม"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -1554,12 +1605,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "โอนเงินผ่านธนาคาร",
     "electronic_wallet": "กระเป๋าเงินอิเล็กทรอนิกส์",
-    "crypto_wallet_trans": "กระเป๋าเงินคริปโต (โอน)",
+    "crypto_wallet_trans": "กระเป๋าเงินคริปโตโอน",
     "apple_pay": "แอปเปิ้ลเพย์",
     "paypal": "เพย์พาว",
     "third_party_payment": "การชำระเงินของบุคคลที่สาม",
     "external_channel_transfer": "ช่องพิเศษ",
-    "crypto_wallet_third": "กระเป๋าเงินคริปโต (บุคคลที่สาม)"
+    "crypto_wallet_third": "ชำระด้วยคริปโต"
   },
   "service_type": {
     "deposit_flow": "กระแสการฝากเงิน",
@@ -1728,6 +1779,7 @@ export default {
     "adjusment_deposit": "ปรับเงินมัดจำ",
     "adjusment_withdrawal": "การปรับการถอนเงิน",
     "api_transfer": "การเดิมพัน/การจ่ายเงิน",
+    "betting_records": "ประวัติการเดิมพัน",
     "withdrawal_rejected": "ยกเลิกการถอนเงินแล้ว",
     "promoton_bonus": "โปรโมชั่น",
     "rebate": "ส่วนลด",
@@ -1754,7 +1806,9 @@ export default {
     "verified": "ยืนยันแล้ว",
     "unverified": "ยังไม่ได้ยืนยัน",
     "frontend_display": "แสดงในหน้าเว็บ",
-    "frontend_hidden": "ซ่อนในหน้าเว็บ"
+    "frontend_hidden": "ซ่อนในหน้าเว็บ",
+    "member_kyc_review": "การตรวจสอบ KYC ของสมาชิก",
+    "backend_kyc_upload": "การอัปโหลด KYC ในระบบหลังบ้าน"
   },
   "website_settings_reg": {
     "account": "บัญชี",
