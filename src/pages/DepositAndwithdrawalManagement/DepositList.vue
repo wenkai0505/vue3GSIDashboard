@@ -21,7 +21,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="id" :props="props">
-                <span style="display: block">
+                <span style="display: block; color: #2196f3; cursor: pointer" @click="onOpenRemark(props.row)">
                   {{ props.row.trans_code }}
                 </span>
                 <span style="color: orange" v-if="props.row.ref_trans_code !== ''">
