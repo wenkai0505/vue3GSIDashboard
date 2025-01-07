@@ -210,6 +210,11 @@ export default {
     "this_offer_blocked_tip2": "阻挡派发，请问是否仍要派发",
     "sure_to_distribute_all_tip": "有阻挡标签的会员不会派发",
     "sure_to_distribute_event": "请问确认派发此活动奖励？",
+    "confirm_distribution": "确认派发吗?",
+    "confirm_reject_distribution": "确认拒绝派发吗?",
+    "confirm_batch_distribution": "确认批次派发吗?",
+    "confirm_batch_reject_distribution": "确认批次拒绝派发吗?",
+    "confirm_distribution_of_all": "确认全部派发吗?",
     "distributed_cannot_cancel": "＊派发后无法取消",
     "suto_to_reject_event": "请问确认拒绝派发此活动奖励？",
     "sure_to_delete_commission": "请问确认删除此佣金设定吗?",
@@ -311,6 +316,16 @@ export default {
     "self_excluded": "已排除",
     "self_active": "活跃",
     "self_inactive": "不活跃",
+    "deposit_message": "存款讯息",
+    "detailed_upload": "明细上传",
+    "pointing_location": "指向位置",
+    "expired": "已到期",
+    "adding": "添加中",
+    "in_use": "使用中",
+    "expiration_time": "到期时间",
+    "add_domain": "新增网域",
+    "cash": "现金",
+    "get_currency": "领取币别",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -474,7 +489,12 @@ export default {
     "websiteInformation": "网站资讯",
     "getMoney": "领取礼金",
     "kyc": "了解你的客户审核",
-    "news": "最新消息"
+    "news": "最新消息",
+    "collaborationDomain": "合营推广网域管理",
+    "collaboration_management": "合营代理",
+    "collaboration_setting": "合营计划设置",
+    "collaboration_review": "合营计划审核",
+    "collaboration_detail": "合营计划明细"
   },
   "btn": {
     "query": "筛选",
@@ -529,6 +549,8 @@ export default {
     "game_settings": "游戏设定",
     "entrance_image": "入口图",
     "distribute_all": "全部派发",
+    "batch_distribute": "批次派发",
+    "batch_reject": "批次拒绝",
     "view_details": "详细资料",
     "add_banner": "新增橫幅",
     "placement_indication": "版位示意",
@@ -691,7 +713,9 @@ export default {
     "post_change_level": "异动后层级",
     "exclude_member_level": "排除会员层级",
     "wallet_type": "钱包类型",
-    "self_exclusion_status": "自我排除状态"
+    "self_exclusion_status": "自我排除状态",
+    "collaboration_domain": "网域名称",
+    "ref_trans_code": "支付商编号"
   },
   "table_header": {
     "before_after_login": "登入前/后",
@@ -840,6 +864,8 @@ export default {
     "sequence": "排序",
     "deposit_status": "存入状态",
     "real_deposit_amount": "实际存入",
+    "crypto": "虚拟币",
+    "exchange_rate": "汇率",
     "display_target": "显示对象",
     "title": "标题",
     "content2": "内文",
@@ -1063,7 +1089,14 @@ export default {
     "unique_logins": "独立登录次数",
     "unique_bets": "独立投注数",
     "field_settings": "栏位设定",
-    "value_multiplier": "数值倍率"
+    "value_multiplier": "数值倍率",
+    "domain_name": "网域名称",
+    "domain": "网域",
+    "rebate_levels": "返佣层级",
+    "rebate_amount": "返佣金额",
+    "active_member_accounts": "活跃会员帐号",
+    "total_deposit_amounts": "累计存款金额",
+    "valid_bet_amount": "有效投注额"
   },
   "message": {
     "success": "成功",
@@ -1104,7 +1137,9 @@ export default {
   },
   "reward_status": {
     "done": "已派发",
-    "pending": "未派发"
+    "pending": "未派发",
+    "pendings": "待处理",
+    "inactive": "未启用"
   },
   "commission_group": {
     "default": "预设佣金",
@@ -1178,6 +1213,7 @@ export default {
     "adjusment_deposit": "人工存款",
     "adjusment_withdrawal": "人工扣款",
     "transfer": "游戏交易",
+    "betting_records": "投注纪录",
     "withdrawal_rejected": "出款拒绝"
   },
   "currency": {
@@ -1292,6 +1328,7 @@ export default {
     "please_enter_date": "请输入日期",
     "lower_than_the_previous_level": "门槛金额不可低于上一级",
     "bonus_cannot_be_0": "奖金不可为0",
+    "amount_cannot_be_0": "金额不可为0",
     "query_time_cannot_two_months": "查询时间不可超过两个月",
     "please_select_permission_level": "请选择权限等级",
     "Please_enter_the_quota_amount ": "请输入额度和额度需大于0",
@@ -1305,7 +1342,9 @@ export default {
     "please_enter_event_name": "请输入活动名称",
     "please_enter_content": "请输入内容",
     "open_lan_must_item": "开放语系必须选择1项",
-    "default_language_error": "预设语系必须是选择有勾选的开放语系"
+    "default_language_error": "预设语系必须是选择有勾选的开放语系",
+    "please_enter_domain_name": "请输入网域名称",
+    "please_enter_domain": "请输入网域"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1439,7 +1478,28 @@ export default {
     "recommended_square": "建议使用正方形比例的入口图",
     "image_file_size": "文件大小在{limit}以内",
     "px": "像素",
-    "gift_money": "礼金"
+    "gift_money": "礼金",
+    "deposit_remarks": "存款备注",
+    "protocol": "协议",
+    "rebate_stats": "反佣统计",
+    "include": "统计",
+    "exclude": "不统计",
+    "reward_type": "奖励类型",
+    "active_member_condition_settings": "活跃会员条件设置",
+    "new_member_deposit_amount": "新会员存款金额条件",
+    "cumulative": "累计",
+    "single_transaction": "单次",
+    "new_member_valid_bet_amount": "新会员有效投注额条件",
+    "level": "层级",
+    "commission_rate": "佣金比例",
+    "net_profit": "净盈利",
+    "platform_management_fee": "平台管理费",
+    "rebate_settings": "返佣设置",
+    "active_member_count": "活跃会员人數",
+    "copy_setting": "文案设置",
+    "member_title": "会员端显示标题",
+    "agent_rebate_promo": "反佣代理广宣",
+    "automatic_time": "自动派发时间"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1549,11 +1609,12 @@ export default {
   "fund_method_type": {
     "money_transfer": "银行转帐",
     "electronic_wallet": "电子钱包",
-    "crypto_wallet": "虚拟货币钱包",
+    "crypto_wallet_trans": "虚拟货币转帐",
     "apple_pay": "苹果支付",
     "paypal": "贝宝",
     "third_party_payment": "第三方支付",
-    "external_channel_transfer": "额外通道"
+    "external_channel_transfer": "额外通道",
+    "crypto_wallet_third": "虚拟货币支付"
   },
   "service_type": {
     "deposit_flow": "存款",
@@ -1722,10 +1783,13 @@ export default {
     "adjusment_deposit": "人工入款",
     "adjusment_withdrawal": "人工出款",
     "api_transfer": "投注/派彩",
+    "betting_records": "投注纪录",
     "withdrawal_rejected": "出款取消",
     "promoton_bonus": "優惠活動",
     "rebate": "返水",
-    "commission": "代理"
+    "commission": "代理",
+    "vip_bonus": "VIP奖励",
+    "birthday_bonus": "生日奖励"
   },
   "kyc_type": {
     "id": "身分证",
@@ -1748,7 +1812,9 @@ export default {
     "verified": "已验证",
     "unverified": "未验证",
     "frontend_display": "将在前台显示",
-    "frontend_hidden": "在前台隐藏"
+    "frontend_hidden": "在前台隐藏",
+    "member_kyc_review": "会员KYC审核",
+    "backend_kyc_upload": "后台KYC上传"
   },
   "website_settings_reg": {
     "account": "帐号",
