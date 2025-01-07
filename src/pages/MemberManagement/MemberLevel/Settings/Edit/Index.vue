@@ -516,8 +516,8 @@
         let val = queryStore.currencyList.find((c) => c.value?.toString() == currency)?.value
         if (val) {
           payload.reward[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] = {
-            promotion_bonus: form.value.promotion_bonus[val] || 0,
-            birthday_bonus: form.value.birthday_bonus[val] || 0
+            promotion_bonus: form.value.promotion_bonus[val] === "" ? -1 : form.value.promotion_bonus[val],
+            birthday_bonus: form.value.birthday_bonus[val] === "" ? -1 : form.value.birthday_bonus[val]
           }
         } else {
           console.warn(`No label found for currency: ${CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]}`)
@@ -601,8 +601,8 @@
     })
 
     data.reward.forEach((item: any) => {
-      form.value.promotion_bonus[item.currency_id] = item.promotion_bonus
-      form.value.birthday_bonus[item.currency_id] = item.birthday_bonus
+      form.value.promotion_bonus[item.currency_id] = item.promotion_bonus === "-1" ? "" : item.promotion_bonus
+      form.value.birthday_bonus[item.currency_id] = item.birthday_bonus === "-1" ? "" : item.birthday_bonus
     })
 
     form.value.withdraw_count = data.withdraw_count

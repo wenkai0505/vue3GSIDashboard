@@ -268,8 +268,10 @@
       // 晉級設置
       Object.keys(form.value.promotion_bonus).forEach((currency) => {
         payload.reward[currency] = {
-          promotion_bonus: parseInt(form.value.promotion_bonus[currency] as string) || 0,
-          birthday_bonus: parseInt(form.value.birthday_bonus[currency] as string) || 0
+          promotion_bonus:
+            form.value.promotion_bonus[currency] === "" ? -1 : parseInt(form.value.promotion_bonus[currency] as string),
+          birthday_bonus:
+            form.value.birthday_bonus[currency] === "" ? -1 : parseInt(form.value.birthday_bonus[currency] as string)
         }
       })
       //判斷輸入金額

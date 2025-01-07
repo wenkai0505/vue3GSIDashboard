@@ -429,10 +429,14 @@
           <q-td>{{ getCurrencyValue(props.row.condition, "deposit_amount") }}</q-td>
 
           <!-- 晉級禮金 -->
-          <q-td>{{ getCurrencyValue(props.row.reward, "promotion_bonus") }}</q-td>
+          <q-td>
+            {{ getCurrencyValue(props.row.reward, "promotion_bonus") }}
+          </q-td>
 
           <!-- 生日禮金 -->
-          <q-td>{{ getCurrencyValue(props.row.reward, "birthday_bonus") }}</q-td>
+          <q-td>
+            {{ getCurrencyValue(props.row.reward, "birthday_bonus") }}
+          </q-td>
           <!-- 取款限額 -->
           <!-- <q-td>{{
             `${moneyFormat(getDynamicCurrencySingleWithdraw(props.row.single_withdraw_limit).min)} - ${moneyFormat(
@@ -799,6 +803,11 @@
 
   function getCurrencyValue(dataList: Array<any>, key: string): string {
     const currencyData = dataList.find((item) => item.currency_id === levelSettings.currentCurrency)
+
+    if (["promotion_bonus", "birthday_bonus"].includes(key) && currencyData[key] === "-1") {
+      return ""
+    }
+
     return currencyData ? currencyData[key] : ""
   }
 
