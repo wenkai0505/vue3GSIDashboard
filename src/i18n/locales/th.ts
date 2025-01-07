@@ -1093,7 +1093,10 @@ export default {
     "domain_name": "ชื่อโดเมน",
     "domain": "โดเมน",
     "rebate_levels": "ระดับค่าคอมมิชชั่น",
-    "rebate_amount": "จำนวนเงินค่าคอมมิชชั่น"
+    "rebate_amount": "จำนวนเงินค่าคอมมิชชั่น",
+    "active_member_accounts": "บัญชีสมาชิกที่ใช้งานอยู่",
+    "total_deposit_amounts": "ยอดเงินฝากสะสม",
+    "valid_bet_amount": "ยอดเดิมพันที่ใช้ได้"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1495,7 +1498,8 @@ export default {
     "active_member_count": "จำนวนสมาชิกที่ใช้งาน",
     "copy_setting": "ตั้งค่าข้อความ",
     "member_title": "หัวข้อสมาชิก",
-    "agent_rebate_promo": "โปรโมชันคืนค่าคอม"
+    "agent_rebate_promo": "โปรโมชันคืนค่าคอม",
+    "automatic_time": "เวลาส่งอัตโนมัติ"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -1783,7 +1787,9 @@ export default {
     "withdrawal_rejected": "ยกเลิกการถอนเงินแล้ว",
     "promoton_bonus": "โปรโมชั่น",
     "rebate": "ส่วนลด",
-    "commission": "คอมมิชชั่น"
+    "commission": "คอมมิชชั่น",
+    "vip_bonus": "รางวัล VIP",
+    "birthday_bonus": "รางวัลวันเกิด"
   },
   "kyc_type": {
     "id": "บัตรประจำตัวประชาชน",
@@ -1876,6 +1882,8 @@ export default {
     "venue_5": "สถานที่ ห้า",
     "+86": "+86",
     "+886": "+886",
-    "+81": "+81"
+    "+81": "+81",
+    "+63": "+63",
+    "+66": "+66"
   }
 };

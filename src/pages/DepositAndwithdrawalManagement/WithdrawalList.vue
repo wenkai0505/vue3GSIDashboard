@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start q-gutter-xs" v-if="permission.edit">
+        <div class="row q-mb-md justify-start q-gutter-xs">
           <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="file_upload" />

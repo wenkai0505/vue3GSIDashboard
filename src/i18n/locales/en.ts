@@ -1093,7 +1093,10 @@ export default {
     "domain_name": "Domain Name",
     "domain": "Domain Name",
     "rebate_levels": "Rebate Level",
-    "rebate_amount": "Rebate Amount"
+    "rebate_amount": "Rebate Amount",
+    "active_member_accounts": "Active Member Accounts",
+    "total_deposit_amounts": "Total Deposit Amount",
+    "valid_bet_amount": "Valid Bet Amount"
   },
   "message": {
     "success": "Success",
@@ -1495,7 +1498,8 @@ export default {
     "active_member_count": "Active Member Count",
     "copy_setting": "Copy Setting",
     "member_title": "Member Title",
-    "agent_rebate_promo": "Agent Rebate Promo"
+    "agent_rebate_promo": "Agent Rebate Promo",
+    "automatic_time": "Automatic Dispatch Time"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -1783,7 +1787,9 @@ export default {
     "withdrawal_rejected": "Withdrawal canceled",
     "promoton_bonus": "Promotions",
     "rebate": "Rebate",
-    "commission": "Commission"
+    "commission": "Commission",
+    "vip_bonus": "VIP Bonus",
+    "birthday_bonus": "Birthday Bonus"
   },
   "kyc_type": {
     "id": "ID card",
@@ -1876,6 +1882,8 @@ export default {
     "venue_5": "VENUE 5",
     "+86": "+86",
     "+886": "+886",
-    "+81": "+81"
+    "+81": "+81",
+    "+63": "+63",
+    "+66": "+66"
   }
 };

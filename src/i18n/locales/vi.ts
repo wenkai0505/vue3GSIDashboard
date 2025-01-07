@@ -1093,7 +1093,10 @@ export default {
     "domain_name": "Tên miền",
     "domain": "Miền",
     "rebate_levels": "Cấp bậc hoa hồng",
-    "rebate_amount": "Số tiền hoa hồng"
+    "rebate_amount": "Số tiền hoa hồng",
+    "active_member_accounts": "Tài khoản thành viên hoạt động",
+    "total_deposit_amounts": "Tổng số tiền gửi tích lũy",
+    "valid_bet_amount": "Số tiền cược hợp lệ"
   },
   "message": {
     "success": "Thành công",
@@ -1495,7 +1498,8 @@ export default {
     "active_member_count": "Số lượng thành viên hoạt động",
     "copy_setting": "Cài đặt nội dung",
     "member_title": "Tiêu đề thành viên",
-    "agent_rebate_promo": "Khuyến mãi hoàn hoa hồng"
+    "agent_rebate_promo": "Khuyến mãi hoàn hoa hồng",
+    "automatic_time": "Thời gian phát tự động"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -1783,7 +1787,9 @@ export default {
     "withdrawal_rejected": "Rút tiền bị hủy",
     "promoton_bonus": "Khuyến mãi",
     "rebate": "Hạ giá",
-    "commission": "Nhiệm vụ"
+    "commission": "Nhiệm vụ",
+    "vip_bonus": "Phần thưởng VIP",
+    "birthday_bonus": "Phần thưởng sinh nhật"
   },
   "kyc_type": {
     "id": "CMND",
@@ -1876,6 +1882,8 @@ export default {
     "venue_5": "Địa điểm Năm",
     "+86": "+86",
     "+886": "+886",
-    "+81": "+81"
+    "+81": "+81",
+    "+63": "+63",
+    "+66": "+66"
   }
 };
