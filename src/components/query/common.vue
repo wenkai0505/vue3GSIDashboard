@@ -415,7 +415,8 @@
     "excludeMemberLevel",
     "walletType",
     "selfExclusionStatus",
-    "activeStatus"
+    "activeStatus",
+    "gamingSite"
   ]
 
   // 映射配置和相應的name值
@@ -499,7 +500,8 @@
     useMemberLevelAfterChange: "memberLevel",
     useWalletType: "wallet_type",
     useSelfExclusionStatus: "selfExclusionStatus",
-    useActiveStatus: "activeStatus"
+    useActiveStatus: "activeStatus",
+    useGamingSite: "gaming_site"
   }
 
   const resetFields = Object.keys(configToNameMap)

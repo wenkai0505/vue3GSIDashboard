@@ -54,6 +54,7 @@ export type GetMemberList = BaseRequest & {
   end: number
   selfExclusionStatus: string
   activeStatus: ACTIVE_STATUS_TYPE.Enums
+  gaming_site: number
 }
 
 export type GetMemberLevelSettings = BaseRequest
@@ -237,6 +238,15 @@ export type ImageItem = {
   created_at: string
   created_by: number
 }
+
+export type AddMemberAccount = {
+  // 前端寫死
+  [key: string]: any
+  enabled: boolean
+  block: boolean
+  label: number[]
+}
+
 export type GetMemberDetail = {
   id?: number
   account?: string
@@ -1577,4 +1587,5 @@ export type webSiteRegSetting = BaseRequest & {
   agent_edit_edit: boolean
   relational_id: number
   sort: number
+  disable: boolean
 }

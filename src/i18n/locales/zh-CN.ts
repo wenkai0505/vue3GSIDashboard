@@ -210,6 +210,11 @@ export default {
     "this_offer_blocked_tip2": "阻挡派发，请问是否仍要派发",
     "sure_to_distribute_all_tip": "有阻挡标签的会员不会派发",
     "sure_to_distribute_event": "请问确认派发此活动奖励？",
+    "confirm_distribution": "确认派发吗?",
+    "confirm_reject_distribution": "确认拒绝派发吗?",
+    "confirm_batch_distribution": "确认批次派发吗?",
+    "confirm_batch_reject_distribution": "确认批次拒绝派发吗?",
+    "confirm_distribution_of_all": "确认全部派发吗?",
     "distributed_cannot_cancel": "＊派发后无法取消",
     "suto_to_reject_event": "请问确认拒绝派发此活动奖励？",
     "sure_to_delete_commission": "请问确认删除此佣金设定吗?",
@@ -544,6 +549,8 @@ export default {
     "game_settings": "游戏设定",
     "entrance_image": "入口图",
     "distribute_all": "全部派发",
+    "batch_distribute": "批次派发",
+    "batch_reject": "批次拒绝",
     "view_details": "详细资料",
     "add_banner": "新增橫幅",
     "placement_indication": "版位示意",
@@ -1084,7 +1091,9 @@ export default {
     "field_settings": "栏位设定",
     "value_multiplier": "数值倍率",
     "domain_name": "网域名称",
-    "domain": "网域"
+    "domain": "网域",
+    "rebate_levels": "返佣层级",
+    "rebate_amount": "返佣金额"
   },
   "message": {
     "success": "成功",

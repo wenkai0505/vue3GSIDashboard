@@ -210,6 +210,11 @@ export default {
     "this_offer_blocked_tip2": "ディスパッチをブロックするので、それでも送信しますか？",
     "sure_to_distribute_all_tip": "ブロックタグを持つメンバーには送信されません",
     "sure_to_distribute_event": "このプロモーションの報酬を送信しますか？",
+    "confirm_distribution": "配布を確認しますか？",
+    "confirm_reject_distribution": "配布の拒否を確認しますか？",
+    "confirm_batch_distribution": "一括配布を確認しますか？",
+    "confirm_batch_reject_distribution": "一括配布の拒否を確認しますか？",
+    "confirm_distribution_of_all": "すべての配布を確認しますか？",
     "distributed_cannot_cancel": "発行後は取り消せません",
     "suto_to_reject_event": "このプロモーションのリワード発行を拒否しますか？",
     "sure_to_delete_commission": "このコミッション設定を削除しますか？",
@@ -544,6 +549,8 @@ export default {
     "game_settings": "ゲーム設定",
     "entrance_image": "入口画像",
     "distribute_all": "全部派發",
+    "batch_distribute": "一括配布",
+    "batch_reject": "一括拒否",
     "view_details": "詳細資料",
     "add_banner": "新增橫幅廣告",
     "placement_indication": "版位示意圖",
@@ -1084,7 +1091,9 @@ export default {
     "field_settings": "フィールド設定",
     "value_multiplier": "数値倍率",
     "domain_name": "ドメイン名 (どめいんめい)",
-    "domain": "ドメイン"
+    "domain": "ドメイン",
+    "rebate_levels": "リベートレベル",
+    "rebate_amount": "リベート金額"
   },
   "message": {
     "success": "成功",
