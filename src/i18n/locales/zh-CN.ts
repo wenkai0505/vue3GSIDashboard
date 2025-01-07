@@ -1093,7 +1093,10 @@ export default {
     "domain_name": "网域名称",
     "domain": "网域",
     "rebate_levels": "返佣层级",
-    "rebate_amount": "返佣金额"
+    "rebate_amount": "返佣金额",
+    "active_member_accounts": "活跃会员帐号",
+    "total_deposit_amounts": "累计存款金额",
+    "valid_bet_amount": "有效投注额"
   },
   "message": {
     "success": "成功",
@@ -1495,7 +1498,8 @@ export default {
     "active_member_count": "活跃会员人數",
     "copy_setting": "文案设置",
     "member_title": "会员端显示标题",
-    "agent_rebate_promo": "反佣代理广宣"
+    "agent_rebate_promo": "反佣代理广宣",
+    "automatic_time": "自动派发时间"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1783,7 +1787,9 @@ export default {
     "withdrawal_rejected": "出款取消",
     "promoton_bonus": "優惠活動",
     "rebate": "返水",
-    "commission": "代理"
+    "commission": "代理",
+    "vip_bonus": "VIP奖励",
+    "birthday_bonus": "生日奖励"
   },
   "kyc_type": {
     "id": "身分证",
@@ -1876,6 +1882,8 @@ export default {
     "venue_5": "场地 五",
     "+86": "+86",
     "+886": "+886",
-    "+81": "+81"
+    "+81": "+81",
+    "+63": "+63",
+    "+66": "+66"
   }
 };

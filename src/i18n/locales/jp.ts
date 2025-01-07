@@ -1093,7 +1093,10 @@ export default {
     "domain_name": "ドメイン名 (どめいんめい)",
     "domain": "ドメイン",
     "rebate_levels": "リベートレベル",
-    "rebate_amount": "リベート金額"
+    "rebate_amount": "リベート金額",
+    "active_member_accounts": "アクティブ会員アカウント",
+    "total_deposit_amounts": "累計預金金額",
+    "valid_bet_amount": "有効ベット額"
   },
   "message": {
     "success": "成功",
@@ -1495,7 +1498,8 @@ export default {
     "active_member_count": "活動会員数",
     "copy_setting": "文案設定",
     "member_title": "会員タイトル",
-    "agent_rebate_promo": "リベート代理プロモ"
+    "agent_rebate_promo": "リベート代理プロモ",
+    "automatic_time": "自動配信時間"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1783,7 +1787,9 @@ export default {
     "withdrawal_rejected": "出金キャンセル",
     "promoton_bonus": "プロモーション",
     "rebate": "キャッシュバック",
-    "commission": "代理"
+    "commission": "代理",
+    "vip_bonus": "VIP特典",
+    "birthday_bonus": "誕生日特典"
   },
   "kyc_type": {
     "id": "IDカード",
@@ -1876,6 +1882,8 @@ export default {
     "venue_5": "会場 五",
     "+86": "+86",
     "+886": "+886",
-    "+81": "+81"
+    "+81": "+81",
+    "+63": "+63",
+    "+66": "+66"
   }
 };
