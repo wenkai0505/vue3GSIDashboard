@@ -35,8 +35,10 @@ import {
   KYC_TYPE,
   KYC_STATUS_CODE,
   BONUS_WALLET_TYPE,
-  ACTIVE_STATUS_TYPE
+  ACTIVE_STATUS_TYPE,
+  INPUT_TYPE
 } from "@/utils/constants"
+import type * as Request from "src/api/request.type"
 
 export type BaseList<T> = {
   list: T
@@ -104,6 +106,7 @@ export type GetRegSettings = {
   agent_edit_edit: boolean
   relational_id: number
   sort: number
+  disable: boolean
 }
 
 export type ChartItem = {
@@ -225,10 +228,7 @@ export type ImageItem = {
 }
 export type MemberInformationItem = {
   id: number
-  account: string
-  password: string
-  ref_id: number
-  member_level: number
+  [key: string]: any
   enabled: boolean
   is_ban: boolean
   last_login_time: string
@@ -237,16 +237,7 @@ export type MemberInformationItem = {
   last_ip: string
   last_deposit_time: string
   last_withdrawal_time: string
-  country: string
   referral_code: string
-  real_name?: string
-  nick_name?: string
-  birthDay?: string
-  gender?: GENDER.Enums
-  phone?: string
-  email?: string
-  communicationSoftware1?: string
-  communicationSoftware2?: string
   label: number[]
   blockDepositTags: number[]
   blockWithdrawalTags: number[]
@@ -2019,6 +2010,30 @@ export type MemberPrivateMessageItem = {
 
 export type GetMemberPrivateMessage = MemberPrivateMessageItem[]
 
+export interface Values {
+  label: string
+  value: number | string
+}
+
+export interface GetGameSiteList {
+  title: string
+  value: number
+}
+
+export type BaseMemberColumn = Record<string, string>
+
+export interface MemberColumn {
+  column_name: string
+  customize: boolean
+  lang: CmsLangTitle
+  required: boolean
+  edit: boolean
+  type: INPUT_TYPE.Enums
+  values: Values[]
+}
+
+export type MemberColumnList = MemberColumn[]
+
 export type adminAgentItem = {
   id?: number
   agent_code?: string
@@ -2135,6 +2150,10 @@ export type giftDetailItem = {
   created_at: string
   received_at: string
   wallet_type: BONUS_WALLET_TYPE.Enums
+  recevied: {
+    amount: number
+    currency_id: number
+  }
 }
 
 export type GetGiftDetailList = giftDetailItem[]

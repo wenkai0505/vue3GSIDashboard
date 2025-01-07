@@ -12,7 +12,10 @@ export const enum Enums {
   ADJUSMENT_WITHDRAWAL = 4,
 
   /** 投注/派彩 */
-  API_TRANSFER = 5,
+  // API_TRANSFER = 5,
+
+  /** 投注紀錄 */
+  BETTING_RECORDS = 5,
 
   /** 出款取消 */
   WITHDRAWAL_REJECTED = 6,
@@ -39,7 +42,8 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.WITHDRAWAL]: "account_flow_type.withdrawal",
   [Enums.ADJUSMENT_DEPOSIT]: "account_flow_type.adjusment_deposit",
   [Enums.ADJUSMENT_WITHDRAWAL]: "account_flow_type.adjusment_withdrawal",
-  [Enums.API_TRANSFER]: "account_flow_type.api_transfer",
+  // [Enums.API_TRANSFER]: "account_flow_type.api_transfer",
+  [Enums.BETTING_RECORDS]: "account_flow_type.betting_records",
   [Enums.WITHDRAWAL_REJECTED]: "account_flow_type.withdrawal_rejected",
   [Enums.PROMOTON_BONUS]: "account_flow_type.promoton_bonus",
   [Enums.REBATE]: "account_flow_type.rebate",

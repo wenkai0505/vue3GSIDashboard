@@ -38,7 +38,7 @@
               </q-td>
               <!-- 1/2/3/4/6: type + trans_code 5: product name +  + game code + wager_code 7: promotion name 8/9: type -->
               <q-td key="member_name" :props="props">
-                <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.API_TRANSFER">
+                <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.BETTING_RECORDS">
                   <div>
                     {{ store.productCodeMap[props.row.product_code]?.product_name }}
                     {{ gameNameFormat(props.row.product_code, props.row.game_code) }}

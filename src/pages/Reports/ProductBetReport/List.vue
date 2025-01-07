@@ -26,26 +26,26 @@
                 {{ props.row.player_count || "" }}
               </q-td> -->
               <q-td key="bet_count" :props="props">
-                {{ moneyFormat(props.row.bet_count, 2) || "" }}
+                {{ moneyFormat(props.row.bet_count, 2) }}
               </q-td>
               <q-td key="win_count" :props="props">
-                {{ moneyFormat(props.row.win_count, 2) || "" }}
+                {{ moneyFormat(props.row.win_count, 2) }}
               </q-td>
               <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount, 2) || "" }}
+                {{ moneyFormat(props.row.bet_amount, 2) }}
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount, 2) || "" }}
+                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
               <q-td key="payout" :props="props">
-                {{ moneyFormat(props.row.payout, 2) || "" }}
+                {{ moneyFormat(props.row.payout, 2) }}
               </q-td>
               <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit, 2) || "" }}
+                {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
-              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) || "" }}% </q-td>
+              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
               <q-td key="bonus" :props="props">
-                {{ moneyFormat(props.row.bonus, 2) || "" }}
+                {{ moneyFormat(props.row.bonus, 2) }}
               </q-td>
             </q-tr>
           </template>

@@ -19,6 +19,7 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { QUOTA_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
+  import { useSiteStore } from "@/stores/siteStore"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -43,13 +44,16 @@
   })
 
   const { numberEnumToArray } = useCommon()
+  const siteStore = useSiteStore()
 
   onMounted(() => {
     numberEnumToArray(QUOTA_TYPE.Enums).forEach((item) => {
-      dropdownData.list.push({
-        label: QUOTA_TYPE.I18nKeys[item as keyof typeof QUOTA_TYPE.I18nKeys] || "common.unknow",
-        value: item as number
-      })
+      if (siteStore.isCredit || (item !== QUOTA_TYPE.Enums.AutoDeposit && item !== QUOTA_TYPE.Enums.AutoWithdraw)) {
+        dropdownData.list.push({
+          label: QUOTA_TYPE.I18nKeys[item as keyof typeof QUOTA_TYPE.I18nKeys] || "common.unknow",
+          value: item as number
+        })
+      }
     })
   })
 </script>

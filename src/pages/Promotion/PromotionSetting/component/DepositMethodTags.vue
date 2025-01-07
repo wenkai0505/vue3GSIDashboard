@@ -15,7 +15,7 @@
       :parentValue="form.electronicWallet"
       :group-options="electronicWalletTags"
       @update:parentValue="handelElectronicWalletTags"
-      :selectAllLabel="$t('table_header.electronic_wallet')"
+      :selectAllLabel="$t('table_header.third_party_payment')"
       :itemButtonStyle="itemButtonStyle"
     />
     <SelectAllOptionGroup
@@ -24,6 +24,24 @@
       :group-options="ExternalChannelTags"
       @update:parentValue="handelExternalChannelTags"
       :selectAllLabel="$t('fund_method_type.external_channel_transfer')"
+      :itemButtonStyle="itemButtonStyle"
+    />
+
+    <SelectAllOptionGroup
+      v-if="cryptoWalletTags.length"
+      :parentValue="form.cryptoWalletTags"
+      :group-options="cryptoWalletTags"
+      @update:parentValue="handelCryptoWalletTags"
+      :selectAllLabel="$t('fund_method_type.crypto_wallet_trans')"
+      :itemButtonStyle="itemButtonStyle"
+    />
+
+    <SelectAllOptionGroup
+      v-if="cryptoWalletThirdTags.length"
+      :parentValue="form.cryptoWalletThirdTags"
+      :group-options="cryptoWalletThirdTags"
+      @update:parentValue="handelCryptoWalletThirdTags"
+      :selectAllLabel="$t('fund_method_type.crypto_wallet_third')"
       :itemButtonStyle="itemButtonStyle"
     />
 
@@ -72,6 +90,10 @@
 
   const ExternalChannelTags = computed(() => mapFilteredGatewayList(FUND_METHOD_TYPE.Enums.ExternalChannelTransfer))
 
+  const cryptoWalletTags = computed(() => mapFilteredGatewayList(FUND_METHOD_TYPE.Enums.CryptoWallet))
+
+  const cryptoWalletThirdTags = computed(() => mapFilteredGatewayList(FUND_METHOD_TYPE.Enums.CryptoWalletThird))
+
   const handelBankCardTags = (value: number[]) => {
     form.value.bankCardTags = value
     handelMergeTags()
@@ -86,13 +108,33 @@
     form.value.ExternalChannelTags = value
     handelMergeTags()
   }
+
+  const handelCryptoWalletTags = (value: number[]) => {
+    form.value.cryptoWalletTags = value
+    handelMergeTags()
+  }
+
+  const handelCryptoWalletThirdTags = (value: number[]) => {
+    form.value.cryptoWalletThirdTags = value
+    handelMergeTags()
+  }
   //把勾選的合併起來
   const handelMergeTags = () => {
     const bankCardTags = Array.isArray(form.value.bankCardTags) ? form.value.bankCardTags : []
     const electronicWallet = Array.isArray(form.value.electronicWallet) ? form.value.electronicWallet : []
     const ExternalChannelTags = Array.isArray(form.value.ExternalChannelTags) ? form.value.ExternalChannelTags : []
+    const cryptoWalletTags = Array.isArray(form.value.cryptoWalletTags) ? form.value.cryptoWalletTags : []
+    const cryptoWalletThirdTags = Array.isArray(form.value.cryptoWalletThirdTags)
+      ? form.value.cryptoWalletThirdTags
+      : []
 
-    const mergedTags = [...bankCardTags, ...electronicWallet, ...ExternalChannelTags]
+    const mergedTags = [
+      ...bankCardTags,
+      ...electronicWallet,
+      ...ExternalChannelTags,
+      ...cryptoWalletTags,
+      ...cryptoWalletThirdTags
+    ]
     form.value.payment_gateway = mergedTags
   }
 
@@ -102,6 +144,8 @@
       form.value.bankCardTags = []
       form.value.electronicWallet = []
       form.value.ExternalChannelTags = []
+      form.value.cryptoWalletTags = []
+      form.value.cryptoWalletThirdTags = []
       form.value.payment_gateway.forEach((id: number) => {
         if (Array.isArray(form.value.filteredGatewayList)) {
           const tag = form.value.filteredGatewayList.find((item: Request.promotionGatewayItem) => item.id === id)
@@ -117,6 +161,14 @@
             } else if (tag.type === FUND_METHOD_TYPE.Enums.ExternalChannelTransfer) {
               if (Array.isArray(form.value.ExternalChannelTags)) {
                 form.value.ExternalChannelTags.push(id)
+              }
+            } else if (tag.type === FUND_METHOD_TYPE.Enums.CryptoWallet) {
+              if (Array.isArray(form.value.cryptoWalletTags)) {
+                form.value.cryptoWalletTags.push(id)
+              }
+            } else if (tag.type === FUND_METHOD_TYPE.Enums.CryptoWalletThird) {
+              if (Array.isArray(form.value.cryptoWalletThirdTags)) {
+                form.value.cryptoWalletThirdTags.push(id)
               }
             }
           }

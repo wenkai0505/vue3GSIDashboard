@@ -1,4 +1,4 @@
-import { format, addMinutes, subMinutes, addHours, parse, startOfDay, endOfDay, parseISO } from "date-fns"
+import { format, addMinutes, subMinutes, addHours, parse, isValid, startOfDay, endOfDay, parseISO } from "date-fns"
 import { useTimeZoneStore } from "@/stores/timezoneStore"
 
 export function useCommon() {
@@ -313,6 +313,11 @@ export function useCommon() {
     return Math.floor(adjustedDate.getTime())
   }
 
+  function isValidDateFormat(dateString: string) {
+    const parsedDate = parse(dateString, "yyyy-MM-dd", new Date())
+    return isValid(parsedDate) && dateString === format(parsedDate, "yyyy-MM-dd")
+  }
+
   return {
     arrMove,
     enumToArray,
@@ -332,6 +337,7 @@ export function useCommon() {
     copyToClipboard,
     genSevenDay,
     objectFilterEmptyValues,
-    convertToTimestamp
+    convertToTimestamp,
+    isValidDateFormat
   }
 }
