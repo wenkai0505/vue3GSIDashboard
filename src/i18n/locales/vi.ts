@@ -210,6 +210,11 @@ export default {
     "this_offer_blocked_tip2": "Bạn vẫn muốn phân phối nó?",
     "sure_to_distribute_all_tip": "Thành viên có thẻ chặn sẽ không được phân phối",
     "sure_to_distribute_event": "Bạn có thể vui lòng xác nhận việc phân phối phần thưởng cho hoạt động này?",
+    "confirm_distribution": "Xác nhận phân phối?",
+    "confirm_reject_distribution": "Xác nhận từ chối phân phối?",
+    "confirm_batch_distribution": "Xác nhận phân phối theo lô?",
+    "confirm_batch_reject_distribution": "Xác nhận từ chối phân phối theo lô?",
+    "confirm_distribution_of_all": "Xác nhận phân phối tất cả?",
     "distributed_cannot_cancel": "＊Không thể hủy sau khi phân phối",
     "suto_to_reject_event": "Vui lòng xác nhận việc bạn từ chối phân phối phần thưởng cho hoạt động này?",
     "sure_to_delete_commission": "Bạn có chắc chắn xóa cài đặt hoa hồng này không?",
@@ -320,6 +325,7 @@ export default {
     "expiration_time": "Thời gian hết hạn",
     "add_domain": "Thêm miền mới",
     "cash": "tiền mặt",
+    "get_currency": "Nhận tiền tệ",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -543,6 +549,8 @@ export default {
     "game_settings": "Cài đặt trò chơi",
     "entrance_image": "Hình ảnh lối vào",
     "distribute_all": "Phân phối tất cả",
+    "batch_distribute": "Phân phối theo lô",
+    "batch_reject": "Từ chối theo lô",
     "view_details": "Chi tiết",
     "add_banner": "Thêm biểu ngữ",
     "placement_indication": "Chỉ định vị trí",
@@ -1083,7 +1091,12 @@ export default {
     "field_settings": "Cài đặt trường",
     "value_multiplier": "Hệ số nhân giá trị",
     "domain_name": "Tên miền",
-    "domain": "Miền"
+    "domain": "Miền",
+    "rebate_levels": "Cấp bậc hoa hồng",
+    "rebate_amount": "Số tiền hoa hồng",
+    "active_member_accounts": "Tài khoản thành viên hoạt động",
+    "total_deposit_amounts": "Tổng số tiền gửi tích lũy",
+    "valid_bet_amount": "Số tiền cược hợp lệ"
   },
   "message": {
     "success": "Thành công",
@@ -1485,7 +1498,8 @@ export default {
     "active_member_count": "Số lượng thành viên hoạt động",
     "copy_setting": "Cài đặt nội dung",
     "member_title": "Tiêu đề thành viên",
-    "agent_rebate_promo": "Khuyến mãi hoàn hoa hồng"
+    "agent_rebate_promo": "Khuyến mãi hoàn hoa hồng",
+    "automatic_time": "Thời gian phát tự động"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

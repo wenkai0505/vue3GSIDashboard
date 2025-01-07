@@ -12,6 +12,7 @@ import {
   SETTLEMENT_CYCLE,
   GIFT_TYPE,
   RECEIVE_STATUS,
+  COLLABORATION_REWARD_TYPE,
   GAME_TYPE,
   CUSTOMER_SERVICES,
   CMS_TYPE,
@@ -1039,6 +1040,8 @@ export type CollaborationBasic = {
   audit_rate: number
   rebate: number
   calculation_type: number
+  dispatched_time: string
+  dispatched_week: number
 }
 export type CurrencySetting = {
   currency_id: number
@@ -1075,6 +1078,28 @@ export type AddCollaborationItem = {
 
 export type UpdateCollaborationItem = AddCollaborationItem & {
   id?: number
+}
+
+export type CollaborationReviewItem = {
+  id: number
+  start: number
+  end: number
+  member_id: number
+  member_account: string
+  level: number
+  active_member_count: number
+  currency_id: number
+  currency: number
+  net_profit: number
+  rebate_amount: number
+  rewardType: number
+  label_count: number
+  reason: string
+  status: number | string
+  operator_name: string
+  updated_at: string
+  offset: number
+  size: number
 }
 
 export type GetMonitoringSettingList = BaseRequest & {

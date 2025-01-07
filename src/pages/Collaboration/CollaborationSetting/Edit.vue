@@ -151,6 +151,8 @@
         form.value.product_code = tableData.value.product_settings.product_ids.filter((item: number) => item !== 0)
         form.value.label_settings = tableData.value.label_settings
 
+        form.value.basic_setting.dispatched_time = tableData.value.basic_setting.dispatched_time
+        form.value.basic_setting.dispatched_week = tableData.value.basic_setting.dispatched_week
         showComponent.value = true
       })
       .catch((e: any) => {

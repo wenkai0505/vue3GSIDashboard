@@ -171,6 +171,52 @@
             />
           </div>
         </div>
+
+        <!-- 自動派發時間 -->
+        <div class="col-4">
+          <div class="q-pb-xs">{{ $t("edit_form.automatic_time") }}</div>
+          <div>
+            <div class="row items-center">
+              <div class="q-ml-md row items-center" style="width: 100%">
+                <span class="">{{ $t("common.every_week") }}</span>
+                <q-select
+                  v-model="form.basic_setting.dispatched_week"
+                  :options="weekDropdownList"
+                  class="edit-input q-ml-md"
+                  borderless
+                  dense
+                  emit-value
+                  map-options
+                  standout="bg-white text-black"
+                  rounded
+                />
+                <q-input
+                  ref="inputElement"
+                  borderless
+                  dense
+                  class="edit-input q-ml-md"
+                  v-model="form.basic_setting.dispatched_time"
+                  mask="fulltime"
+                  :rules="['fulltime']"
+                  style="height: 40px"
+                  @click="openDateTimePicker"
+                >
+                  <template v-slot:append>
+                    <q-icon name="access_time" class="cursor-pointer" style="height: 40px">
+                      <q-popup-proxy ref="proxyPopup" cover transition-show="scale" transition-hide="scale">
+                        <q-time v-model="form.basic_setting.dispatched_time" with-seconds format24h>
+                          <div class="row items-center justify-end">
+                            <q-btn v-close-popup label="Close" color="primary" flat />
+                          </div>
+                        </q-time>
+                      </q-popup-proxy>
+                    </q-icon>
+                  </template>
+                </q-input>
+              </div>
+            </div>
+          </div>
+        </div>
         <!-- 稽核倍數 -->
         <div class="col-2">
           <div>{{ $t("edit_form.audit_multiple") }}</div>
@@ -216,6 +262,7 @@
   import PreviewImage from "@/components/forms/PreviewImage.vue"
   import { useSiteStore } from "@/stores/siteStore"
   import { useEnv } from "src/hook/useEnv"
+  import { QPopupProxy, QInput } from "quasar"
 
   const slots = useSlots()
   const { t } = useI18n()
@@ -512,6 +559,16 @@
     dateTimeSelector.toHms = format(form.value.basic_setting.ended_at, "HH:mm:ss")
     // formatReward(form.value)
   })
+  const inputElement = ref() as Ref<QInput>
+  const proxyPopup = ref() as Ref<QPopupProxy>
+  const isProxyShow = ref(false)
+  const openDateTimePicker = () => {
+    if (!isProxyShow.value) {
+      proxyPopup.value.show()
+    } else {
+      inputElement.value.blur()
+    }
+  }
 </script>
 
 <style lang="scss" scoped>
@@ -532,6 +589,9 @@
     border: 0.0625rem solid #c2c2ca;
     border-radius: 0.25rem;
     padding: 0.0313rem 0.625rem;
+    ::v-deep(.q-field__control) {
+      box-shadow: none;
+    }
   }
   .preview-image {
     aspect-ratio: 236/132;
@@ -548,8 +608,10 @@
   ::v-deep(.q-field__control) {
     background-color: transparent !important;
   }
+
   .audit-multiple-container {
     border: 0.0625rem solid #999;
+    width: 200px;
     .q-btn {
       height: 1.25rem;
       background-color: #f3f4ff;

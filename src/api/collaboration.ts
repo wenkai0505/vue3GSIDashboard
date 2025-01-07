@@ -32,7 +32,9 @@ export const updateCollaborationSetting = async (params: Request.UpdateCollabora
       settlement_week: params.basic_setting.settlement_week,
       audit_rate: params.basic_setting.audit_rate,
       rebate: params.basic_setting.rebate,
-      calculation_type: params.basic_setting.calculation_type
+      calculation_type: params.basic_setting.calculation_type,
+      dispatched_time: params.basic_setting.dispatched_time,
+      dispatched_week: params.basic_setting.dispatched_week
     },
     active_member_settings: params.active_member_settings,
     rebate_settings: params.levelData,
@@ -46,39 +48,76 @@ export const updateCollaborationSetting = async (params: Request.UpdateCollabora
   return post(`collaboration/settings`, payload, { name: "updatePromotionItem" })
 }
 
-export const getCollaborationReviewList = async (params: Request.GetCollaborationReviewList) => {
+export const getCollaborationReviewList = async (params: Request.CollaborationReviewItem) => {
   const { genTimeFormat } = useCommon()
+
+  //因候端API格式跟其他API不統一 特別處理
+  let status = 0
+  let auto_payout = 0
+  console.log(params.status)
+  //0-未派發, 1-已派發, 2-拒絕
+  if (params.status === 1) {
+    status = 0
+  } else if (params.status === 2) {
+    status = 2
+  } else if (params.status === 3) {
+    status = 1
+  } else {
+    status = params.status
+  }
+  //0-手動, 1-自動
+  if (params.rewardType === 2) {
+    auto_payout = 0
+  } else if (params.rewardType === 1) {
+    auto_payout = 1
+  } else {
+    auto_payout = params.rewardType
+  }
+
   const payload = {
-    title: params.title,
-    type: params.type,
     currency_id: params.currency,
-    status: params.status,
-    start_date: genTimeFormat(params.start as number, "yyyy-MM-dd"),
-    end_date: genTimeFormat(params.end as number, "yyyy-MM-dd"),
-    wallet_type: params.wallet_type,
-    account: params.memberAccount,
+    started_at: genTimeFormat(params.start as number, "yyyy-MM-dd"),
+    ended_at: genTimeFormat(params.end as number, "yyyy-MM-dd"),
+    status: status,
+    auto_payout: auto_payout,
     offset: params.offset,
     size: params.size
   }
-  return get<Response.BaseList<Response.GetCollaborationReviewList>>("collaboration/settlements", payload, {
+  return get<Response.BaseList<Request.CollaborationReviewItem>>("collaboration/settlements", payload, {
     name: "getCollaborationReviewList"
   })
 }
 
-export const rejectPromotionReviewItem = async (id: number) => {
-  return put(`promotions/review/${id}/reject`, undefined, { name: "rejectPromotionReviewItem" })
+export const rejectCollaborationReview = async (id: number) => {
+  return put(`collaboration/settlements/${id}/reject`, undefined, { name: "rejectCollaborationReview" })
 }
 
-export const passPromotionReviewItem = async (id: number) => {
-  return put(`promotions/review/${id}/pass`, undefined, { name: "passPromotionReviewItem" })
+export const passCollaborationReview = async (params: { id: number; amount: number; currency_id: number }) => {
+  const payload = {
+    params: [params]
+  }
+  return put(`collaboration/settlements/${params.id}/confirm`, payload, { name: "passCollaborationReview" })
 }
 
-export const passPromotionReviewItemAll = async (id: number) => {
-  //return put(`promotions/review/${id}/pass`, undefined, { name: "passPromotionReviewItem" })
+export const passCollaborationBatch = async (params: { id: number; amount: number; currency_id: number }[]) => {
+  const payload = {
+    params: params
+  }
+  return put(`collaboration/settlements/confirm/batch`, payload, { name: "passCollaborationBatch" })
 }
-
-// /v1/agent/promotions/review/1/reject
-// /v1/agent/promotions/review/1/pass
+export const rejectCollaborationBatch = async (ids: number[]) => {
+  const payload = {
+    ids: ids
+  }
+  return put(`collaboration/settlements/reject/batch`, payload, { name: "rejectCollaborationBatch" })
+}
+//全部派發
+export const passCollaborationAll = async () => {
+  return put(`collaboration/settlements/confirm/all`, {}, { name: "passCollaborationAll" })
+}
+export const CollaborationReviewDetail = async (params: { id: number }) => {
+  return get(`collaboration/settlements/${params.id}/details`, undefined, { name: "CollaborationReviewDetail" })
+}
 
 export const getGatewayList = async (params: Request.GetPromotionGatewayList) => {
   const payload = {

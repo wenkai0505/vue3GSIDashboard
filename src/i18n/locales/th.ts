@@ -210,6 +210,11 @@ export default {
     "this_offer_blocked_tip2": "ยังอยากแจกอยู่มั้ย?",
     "sure_to_distribute_all_tip": "สมาชิกที่มีแท็กบล็อกจะไม่ถูกแจกจ่าย",
     "sure_to_distribute_event": "คุณช่วยยืนยันการแจกของรางวัลสำหรับกิจกรรมนี้ได้ไหม?",
+    "confirm_distribution": "ยืนยันการแจกจ่าย?",
+    "confirm_reject_distribution": "ยืนยันการปฏิเสธการแจกจ่าย?",
+    "confirm_batch_distribution": "ยืนยันการแจกจ่ายเป็นชุด?",
+    "confirm_batch_reject_distribution": "ยืนยันการปฏิเสธการแจกจ่ายเป็นชุด?",
+    "confirm_distribution_of_all": "ยืนยันการแจกจ่ายทั้งหมด?",
     "distributed_cannot_cancel": "＊ไม่สามารถยกเลิกได้หลังการจำหน่าย",
     "suto_to_reject_event": "โปรดยืนยันว่าคุณปฏิเสธที่จะแจกจ่ายรางวัลสำหรับกิจกรรมนี้หรือไม่?",
     "sure_to_delete_commission": "คุณแน่ใจหรือว่าจะลบการตั้งค่าคอมมิชชั่นนี้?",
@@ -320,6 +325,7 @@ export default {
     "expiration_time": "เวลาหมดอายุ",
     "add_domain": "เพิ่มโดเมนใหม่",
     "cash": "เงินสด",
+    "get_currency": "รับสกุลเงิน",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -543,6 +549,8 @@ export default {
     "game_settings": "การตั้งค่าเกม",
     "entrance_image": "รูปภาพทางเข้า",
     "distribute_all": "แจกจ่ายทั้งหมด",
+    "batch_distribute": "แจกจ่ายเป็นชุด",
+    "batch_reject": "ปฏิเสธเป็นชุด",
     "view_details": "รายละเอียด",
     "add_banner": "เพิ่มแบนเนอร์",
     "placement_indication": "บ่งชี้ตำแหน่ง",
@@ -1083,7 +1091,12 @@ export default {
     "field_settings": "การตั้งค่าช่องข้อมูล",
     "value_multiplier": "ตัวคูณค่า",
     "domain_name": "ชื่อโดเมน",
-    "domain": "โดเมน"
+    "domain": "โดเมน",
+    "rebate_levels": "ระดับค่าคอมมิชชั่น",
+    "rebate_amount": "จำนวนเงินค่าคอมมิชชั่น",
+    "active_member_accounts": "บัญชีสมาชิกที่ใช้งานอยู่",
+    "total_deposit_amounts": "ยอดเงินฝากสะสม",
+    "valid_bet_amount": "ยอดเดิมพันที่ใช้ได้"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1485,7 +1498,8 @@ export default {
     "active_member_count": "จำนวนสมาชิกที่ใช้งาน",
     "copy_setting": "ตั้งค่าข้อความ",
     "member_title": "หัวข้อสมาชิก",
-    "agent_rebate_promo": "โปรโมชันคืนค่าคอม"
+    "agent_rebate_promo": "โปรโมชันคืนค่าคอม",
+    "automatic_time": "เวลาส่งอัตโนมัติ"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

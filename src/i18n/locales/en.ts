@@ -210,6 +210,11 @@ export default {
     "this_offer_blocked_tip2": "Do you still want to distribute it?",
     "sure_to_distribute_all_tip": "Members with blocking tags will not be distributed",
     "sure_to_distribute_event": "Could you please confirm the distribution of rewards for this event?",
+    "confirm_distribution": "Confirm distribution?",
+    "confirm_reject_distribution": "Confirm rejection of distribution?",
+    "confirm_batch_distribution": "Confirm batch distribution?",
+    "confirm_batch_reject_distribution": "Confirm batch rejection of distribution?",
+    "confirm_distribution_of_all": "Confirm distribution of all?",
     "distributed_cannot_cancel": "＊Cannot be canceled after distribution",
     "suto_to_reject_event": "Please confirm your refusal to distribute rewards for this event?",
     "sure_to_delete_commission": "Are you sure to delete this commission setting?",
@@ -320,6 +325,7 @@ export default {
     "expiration_time": "Expiration Time",
     "add_domain": "Add Domain",
     "cash": "Cash",
+    "get_currency": "Get currency",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -543,6 +549,8 @@ export default {
     "game_settings": "Game Settings",
     "entrance_image": "Entrance Image",
     "distribute_all": "All Approved",
+    "batch_distribute": "Batch Distribute",
+    "batch_reject": "Batch Reject",
     "view_details": "Details",
     "add_banner": "Add Banner",
     "placement_indication": "Placemement Indication",
@@ -1083,7 +1091,12 @@ export default {
     "field_settings": "Field Settings",
     "value_multiplier": "Value Multiplier",
     "domain_name": "Domain Name",
-    "domain": "Domain Name"
+    "domain": "Domain Name",
+    "rebate_levels": "Rebate Level",
+    "rebate_amount": "Rebate Amount",
+    "active_member_accounts": "Active Member Accounts",
+    "total_deposit_amounts": "Total Deposit Amount",
+    "valid_bet_amount": "Valid Bet Amount"
   },
   "message": {
     "success": "Success",
@@ -1485,7 +1498,8 @@ export default {
     "active_member_count": "Active Member Count",
     "copy_setting": "Copy Setting",
     "member_title": "Member Title",
-    "agent_rebate_promo": "Agent Rebate Promo"
+    "agent_rebate_promo": "Agent Rebate Promo",
+    "automatic_time": "Automatic Dispatch Time"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",

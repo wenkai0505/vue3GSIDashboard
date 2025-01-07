@@ -31,7 +31,9 @@ export const useCollaborationStore = defineStore("collaborationStore", {
           settlement_week: 1,
           audit_rate: 0,
           rebate: 0,
-          calculation_type: 1
+          calculation_type: 1,
+          dispatched_time: "",
+          dispatched_week: 1
         },
         active_member_settings: [],
         levelData: [],
