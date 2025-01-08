@@ -61,11 +61,11 @@
   const cumulativeOptions = computed(() => [
     {
       label: t("edit_form.cumulative"),
-      value: 1
+      value: 2
     },
     {
       label: t("edit_form.single_transaction"),
-      value: 2
+      value: 1
     }
   ])
 </script>

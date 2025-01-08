@@ -93,9 +93,10 @@
           tableData.value.basic_setting.settlement_type === 0 ? 1 : tableData.value.basic_setting.settlement_type
         form.value.basic_setting.settlement_week =
           tableData.value.basic_setting.settlement_week === 0 ? 1 : tableData.value.basic_setting.settlement_week
+
         form.value.basic_setting.audit_rate = tableData.value.basic_setting.audit_rate
-        form.value.basic_setting.calculation_type =
-          tableData.value.basic_setting.calculation_type === 0 ? 1 : tableData.value.basic_setting.settlement_week
+
+        form.value.basic_setting.calculation_type = tableData.value.basic_setting.calculation_type
 
         //API來的資料把沒有的語系資料過濾掉
         const validLangs = siteStore.langList.map((item) => item.label)
@@ -272,6 +273,7 @@
 
     setTimeout(() => {
       isLoading.value = false
+      location.reload()
     }, 500)
   }
 </script>
