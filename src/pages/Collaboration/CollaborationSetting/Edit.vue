@@ -152,8 +152,7 @@
         form.value.label_settings = tableData.value.label_settings
 
         form.value.basic_setting.dispatched_time = tableData.value.basic_setting.dispatched_time
-          ? format(new Date(tableData.value.basic_setting.dispatched_time), "yyyy-MM-dd HH:mm:ss")
-          : ""
+
         form.value.basic_setting.dispatched_week = tableData.value.basic_setting.dispatched_week
         showComponent.value = true
       })
