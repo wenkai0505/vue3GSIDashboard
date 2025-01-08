@@ -1096,7 +1096,8 @@ export default {
     "rebate_amount": "リベート金額",
     "active_member_accounts": "アクティブ会員アカウント",
     "total_deposit_amounts": "累計預金金額",
-    "valid_bet_amount": "有効ベット額"
+    "valid_bet_amount": "有効ベット額",
+    "last_operation_time": "最終操作時間"
   },
   "message": {
     "success": "成功",

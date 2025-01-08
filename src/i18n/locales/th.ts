@@ -1096,7 +1096,8 @@ export default {
     "rebate_amount": "จำนวนเงินค่าคอมมิชชั่น",
     "active_member_accounts": "บัญชีสมาชิกที่ใช้งานอยู่",
     "total_deposit_amounts": "ยอดเงินฝากสะสม",
-    "valid_bet_amount": "ยอดเดิมพันที่ใช้ได้"
+    "valid_bet_amount": "ยอดเดิมพันที่ใช้ได้",
+    "last_operation_time": "เวลาทำงานล่าสุด"
   },
   "message": {
     "success": "ความสำเร็จ",

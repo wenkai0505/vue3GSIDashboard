@@ -751,7 +751,7 @@ export default {
     "expense_deductions": "扣除費用",
     "discount": "優惠",
     "audit": "稽核",
-    "actual_deposit": "實際存入",
+    "actual_deposit": "實際存款金額",
     "first_deposit": "首存",
     "save_status": "存入狀態",
     "actions": "功能",
@@ -760,8 +760,8 @@ export default {
     "operator": "操作人",
     "withdrawal_number": "出款編號",
     "tier_when_withdrawal": "出款時層級",
-    "withdrawal_amounts": "出款金額",
-    "actual_withdrawal": "實際出款",
+    "withdrawal_amounts": "申請出款金額",
+    "actual_withdrawal": "實際出款金額",
     "first_withdrawal": "首出",
     "save_withdrawal_status": "出款狀態",
     "level_name": "層級名稱",
@@ -1096,7 +1096,8 @@ export default {
     "rebate_amount": "返佣金額",
     "active_member_accounts": "活躍會員帳號",
     "total_deposit_amounts": "累計存款金額",
-    "valid_bet_amount": "有效投注額"
+    "valid_bet_amount": "有效投注額",
+    "last_operation_time": "最後操作時間"
   },
   "message": {
     "success": "成功",

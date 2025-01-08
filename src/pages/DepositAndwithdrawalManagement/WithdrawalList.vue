@@ -506,7 +506,7 @@
       },
       {
         name: "amount",
-        label: t("table_header.withdrawal_currency"),
+        label: t("table_header.withdrawal_amounts"),
         field: "amount",
         sortable: false,
         align: "center"
@@ -534,7 +534,7 @@
       },
       {
         name: "actual_amount",
-        label: t("table_header.actual_deposit"),
+        label: t("table_header.actual_withdrawal"),
         field: "actual_amount",
         sortable: false,
         align: "center"
