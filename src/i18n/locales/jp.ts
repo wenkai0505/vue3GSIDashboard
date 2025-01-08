@@ -1096,7 +1096,8 @@ export default {
     "rebate_amount": "リベート金額",
     "active_member_accounts": "アクティブ会員アカウント",
     "total_deposit_amounts": "累計預金金額",
-    "valid_bet_amount": "有効ベット額"
+    "valid_bet_amount": "有効ベット額",
+    "last_operation_time": "最終操作時間"
   },
   "message": {
     "success": "成功",
@@ -1787,7 +1788,9 @@ export default {
     "withdrawal_rejected": "出金キャンセル",
     "promoton_bonus": "プロモーション",
     "rebate": "キャッシュバック",
-    "commission": "代理"
+    "commission": "代理",
+    "vip_bonus": "VIP特典",
+    "birthday_bonus": "誕生日特典"
   },
   "kyc_type": {
     "id": "IDカード",
@@ -1880,6 +1883,8 @@ export default {
     "venue_5": "会場 五",
     "+86": "+86",
     "+886": "+886",
-    "+81": "+81"
+    "+81": "+81",
+    "+63": "+63",
+    "+66": "+66"
   }
 };

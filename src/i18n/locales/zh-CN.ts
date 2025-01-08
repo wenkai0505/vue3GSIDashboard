@@ -1096,7 +1096,8 @@ export default {
     "rebate_amount": "返佣金额",
     "active_member_accounts": "活跃会员帐号",
     "total_deposit_amounts": "累计存款金额",
-    "valid_bet_amount": "有效投注额"
+    "valid_bet_amount": "有效投注额",
+    "last_operation_time": "最后操作时间"
   },
   "message": {
     "success": "成功",
@@ -1787,7 +1788,9 @@ export default {
     "withdrawal_rejected": "出款取消",
     "promoton_bonus": "優惠活動",
     "rebate": "返水",
-    "commission": "代理"
+    "commission": "代理",
+    "vip_bonus": "VIP奖励",
+    "birthday_bonus": "生日奖励"
   },
   "kyc_type": {
     "id": "身分证",
@@ -1880,6 +1883,8 @@ export default {
     "venue_5": "场地 五",
     "+86": "+86",
     "+886": "+886",
-    "+81": "+81"
+    "+81": "+81",
+    "+63": "+63",
+    "+66": "+66"
   }
 };

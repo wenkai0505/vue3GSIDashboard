@@ -177,7 +177,7 @@
           <div class="q-pb-xs">{{ $t("edit_form.automatic_time") }}</div>
           <div>
             <div class="row items-center">
-              <div class="q-ml-md row items-center" style="width: 100%">
+              <div class="row items-center" style="width: 100%">
                 <span class="">{{ $t("common.every_week") }}</span>
                 <q-select
                   v-model="form.basic_setting.dispatched_week"
@@ -197,7 +197,6 @@
                   class="edit-input q-ml-md"
                   v-model="form.basic_setting.dispatched_time"
                   mask="fulltime"
-                  :rules="['fulltime']"
                   style="height: 40px"
                   @click="openDateTimePicker"
                 >

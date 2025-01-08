@@ -1096,7 +1096,8 @@ export default {
     "rebate_amount": "จำนวนเงินค่าคอมมิชชั่น",
     "active_member_accounts": "บัญชีสมาชิกที่ใช้งานอยู่",
     "total_deposit_amounts": "ยอดเงินฝากสะสม",
-    "valid_bet_amount": "ยอดเดิมพันที่ใช้ได้"
+    "valid_bet_amount": "ยอดเดิมพันที่ใช้ได้",
+    "last_operation_time": "เวลาทำงานล่าสุด"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1787,7 +1788,9 @@ export default {
     "withdrawal_rejected": "ยกเลิกการถอนเงินแล้ว",
     "promoton_bonus": "โปรโมชั่น",
     "rebate": "ส่วนลด",
-    "commission": "คอมมิชชั่น"
+    "commission": "คอมมิชชั่น",
+    "vip_bonus": "รางวัล VIP",
+    "birthday_bonus": "รางวัลวันเกิด"
   },
   "kyc_type": {
     "id": "บัตรประจำตัวประชาชน",
@@ -1880,6 +1883,8 @@ export default {
     "venue_5": "สถานที่ ห้า",
     "+86": "+86",
     "+886": "+886",
-    "+81": "+81"
+    "+81": "+81",
+    "+63": "+63",
+    "+66": "+66"
   }
 };

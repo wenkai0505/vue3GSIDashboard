@@ -73,13 +73,13 @@ export const getCollaborationReviewList = async (params: Request.CollaborationRe
   } else {
     auto_payout = params.rewardType
   }
-
   const payload = {
     currency_id: params.currency,
     started_at: genTimeFormat(params.start as number, "yyyy-MM-dd"),
     ended_at: genTimeFormat(params.end as number, "yyyy-MM-dd"),
     status: status,
     auto_payout: auto_payout,
+    member_account: params.memberAccount,
     offset: params.offset,
     size: params.size
   }

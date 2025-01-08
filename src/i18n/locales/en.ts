@@ -1096,7 +1096,8 @@ export default {
     "rebate_amount": "Rebate Amount",
     "active_member_accounts": "Active Member Accounts",
     "total_deposit_amounts": "Total Deposit Amount",
-    "valid_bet_amount": "Valid Bet Amount"
+    "valid_bet_amount": "Valid Bet Amount",
+    "last_operation_time": "Last Operation Time"
   },
   "message": {
     "success": "Success",
@@ -1787,7 +1788,9 @@ export default {
     "withdrawal_rejected": "Withdrawal canceled",
     "promoton_bonus": "Promotions",
     "rebate": "Rebate",
-    "commission": "Commission"
+    "commission": "Commission",
+    "vip_bonus": "VIP Bonus",
+    "birthday_bonus": "Birthday Bonus"
   },
   "kyc_type": {
     "id": "ID card",
@@ -1880,6 +1883,8 @@ export default {
     "venue_5": "VENUE 5",
     "+86": "+86",
     "+886": "+886",
-    "+81": "+81"
+    "+81": "+81",
+    "+63": "+63",
+    "+66": "+66"
   }
 };

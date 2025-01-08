@@ -1096,7 +1096,8 @@ export default {
     "rebate_amount": "Số tiền hoa hồng",
     "active_member_accounts": "Tài khoản thành viên hoạt động",
     "total_deposit_amounts": "Tổng số tiền gửi tích lũy",
-    "valid_bet_amount": "Số tiền cược hợp lệ"
+    "valid_bet_amount": "Số tiền cược hợp lệ",
+    "last_operation_time": "Thời gian hoạt động cuối cùng"
   },
   "message": {
     "success": "Thành công",
@@ -1787,7 +1788,9 @@ export default {
     "withdrawal_rejected": "Rút tiền bị hủy",
     "promoton_bonus": "Khuyến mãi",
     "rebate": "Hạ giá",
-    "commission": "Nhiệm vụ"
+    "commission": "Nhiệm vụ",
+    "vip_bonus": "Phần thưởng VIP",
+    "birthday_bonus": "Phần thưởng sinh nhật"
   },
   "kyc_type": {
     "id": "CMND",
@@ -1880,6 +1883,8 @@ export default {
     "venue_5": "Địa điểm Năm",
     "+86": "+86",
     "+886": "+886",
-    "+81": "+81"
+    "+81": "+81",
+    "+63": "+63",
+    "+66": "+66"
   }
 };

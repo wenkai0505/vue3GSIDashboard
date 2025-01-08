@@ -25,14 +25,14 @@
         >
           <!-- 勾選框 -->
           <template #header-cell-checkbox v-if="permission.edit">
-            <q-th class="text-center">
+            <q-th>
               <q-checkbox v-model="isSelectedAll" dense dark />
             </q-th>
           </template>
           <template #body="props">
             <q-tr>
               <!-- 勾選框 -->
-              <q-td v-if="permission.edit">
+              <q-td v-if="permission.edit" class="text-center">
                 <q-checkbox v-model="selection.list" :val="props.row" dense color="main-color" />
               </q-td>
               <!-- 結算週期 -->
@@ -532,5 +532,8 @@
     .q-field__control {
       height: 2.5rem;
     }
+  }
+  .text-center {
+    text-align: center;
   }
 </style>

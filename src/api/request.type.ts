@@ -1085,7 +1085,7 @@ export type CollaborationReviewItem = {
   start: number
   end: number
   member_id: number
-  member_account: string
+  memberAccount: string
   level: number
   active_member_count: number
   currency_id: number
