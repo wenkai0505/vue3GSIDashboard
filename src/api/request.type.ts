@@ -1591,6 +1591,7 @@ export type webSiteRegSetting = BaseRequest & {
 }
 
 export type GetCollaborationDomain = BaseRequest & {
+  member_id: number
   title: string
   offset: number
   size: number

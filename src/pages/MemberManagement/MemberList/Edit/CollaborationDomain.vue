@@ -147,7 +147,7 @@
   async function onSubmit(queryForm: GetCollaborationDomain) {
     const id = route.params.id as string
     catchQueryForm = queryForm
-    await search({ ...queryForm, ...{ id: parseInt(id) } })
+    await search({ ...queryForm, ...{ member_id: parseInt(id) } })
     console.log(tableData.value)
   }
 
@@ -220,11 +220,11 @@
   const dialogData = reactive<{
     edit: {}
     remove: {}
-    add: { pointingLocation: string; title: string; name: string }
+    add: { pointingLocation: string; title: string; name: string; member_id: number }
   }>({
     edit: {},
     remove: {},
-    add: { pointingLocation: "", title: "", name: "" }
+    add: { pointingLocation: "", title: "", name: "", member_id: 0 }
   })
   /*
   function onRemove(row: MemberRemarkItem) {
@@ -291,11 +291,12 @@
   } = useDialog()
 
   async function onAdd() {
+    const id = route.params.id as string
     dialogData.add.title = ""
     dialogData.add.name = ""
+    dialogData.add.member_id = parseInt(id)
     if (dialogData.add.pointingLocation === "") {
-      const id = route.params.id as string
-      const res = await getCollaborationDomainList({ ...catchQueryForm, ...{ id: parseInt(id) } })
+      const res = await getCollaborationDomainList({ ...catchQueryForm, ...{ member_id: parseInt(id) } })
       if (res.code === 0) {
         dialogData.add.pointingLocation = res.data.domain
       }

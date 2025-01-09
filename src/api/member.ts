@@ -965,6 +965,7 @@ export const delMemberPrivateMessage = async (params: privateMessage) => {
 
 export const getCollaborationDomainList = (params: Request.GetCollaborationDomain) => {
   const payload = {
+    member_id: params.member_id,
     title: params.title,
     offset: params.offset,
     size: params.size
