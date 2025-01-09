@@ -99,6 +99,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.NEWS]: "menu.news",
   [Enums.CONTACT_US]: "menu.contactUs",
   [Enums.AGENT_COLLABORATION_STRATEGY]: "menu.collaboration_management",
-  [Enums.MEMBER_STRATEGY]: "menu.affiliate_management",
+  [Enums.MEMBER_STRATEGY]: "permission_menu.affiliate_management",
   [Enums.STRATEGY_DETAIL]: "menu.agentDetails"
 }
