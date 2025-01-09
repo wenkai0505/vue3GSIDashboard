@@ -2,7 +2,9 @@
   <div class="q-pa-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-card-section>
-        <div class="text-h5 text-bold text-dark">{{ $t("common.edit_member_account") }}</div>
+        <div class="text-h5 text-bold text-dark">
+          {{ $t("common.edit_member_account") }} <span style="color: blue">({{ memberAccount }})</span>
+        </div>
 
         <q-splitter v-model="splitterModel" horizontal separator-class="hidden">
           <template #before>
@@ -43,7 +45,8 @@
   import { routes } from "src/router/routes"
   import { useUserInfo } from "src/hook/useUserInfo"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
-
+  import { useSearch } from "@/hook/useSearch"
+  import { getMemberDetail } from "@/api/member"
   const { isAnibetAgent } = useUserInfo()
   const { envData } = useEnv()
 
@@ -118,7 +121,14 @@
 
   const route = useRoute()
   const router = useRouter()
+  const { search, spinShow, isSuccess, tableData } = useSearch(getMemberDetail)
+  const memberAccount = ref("")
   onMounted(() => {
+    Promise.all([search({ id: route.params.id })]).then(() => {
+      let data = tableData.value
+      memberAccount.value = data.account
+    })
+
     if (route.name === "MemberListEdit") {
       router
         .push({

@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start q-gutter-xs" v-if="permission.edit">
+        <div class="row q-mb-md justify-start q-gutter-xs">
           <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="file_upload" />
@@ -21,7 +21,18 @@
           <template #body="props">
             <q-tr>
               <q-td key="id" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.trans_code }}</q-btn>
+                <q-btn flat fab-mini color="blue" style="display: block" @click="onOpenDetail(props.row)">
+                  {{ props.row.trans_code }}
+                </q-btn>
+                <q-btn
+                  flat
+                  fab-mini
+                  color="orange"
+                  @click="onOpenDetail(props.row)"
+                  v-if="props.row.ref_trans_code !== ''"
+                >
+                  {{ props.row.ref_trans_code }}
+                </q-btn>
               </q-td>
               <q-td key="member_account" :props="props">
                 {{ props.row.member_account }}
@@ -33,7 +44,7 @@
                 {{ getDynamicLangValue(props.row.level_name) }}
               </q-td>
               <q-td key="payment_type" :props="props">
-                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums]) }}
+                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="payment_gateway_name" :props="props">
                 {{ props.row.payment_gateway_name }}
@@ -55,6 +66,24 @@
               </q-td>
               <q-td key="actual_amount" :props="props">
                 {{ moneyFormat(props.row.actual_amount, 2) }}
+              </q-td>
+              <q-td key="crypto" :props="props">
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto }}
+                </template>
+              </q-td>
+              <q-td key="crypto_amount" :props="props">
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto_amount }}
+                </template>
+              </q-td>
+              <q-td key="crypto_rate" :props="props">
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto_rate }}
+                </template>
               </q-td>
               <q-td key="is_first" :props="props">
                 <span v-if="props.row.is_first"> Y </span>
@@ -389,6 +418,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useWithdrawalNumber: true,
+    useRefTransCode: true,
     useMemberAccount: true,
     usePaymentType: true,
     useTierWhenWithdrawal: true,
@@ -506,6 +536,27 @@
         name: "actual_amount",
         label: t("table_header.actual_deposit"),
         field: "actual_amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "crypto",
+        label: t("table_header.crypto"),
+        field: "crypto",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "crypto_amount",
+        label: t("table_header.amount"),
+        field: "crypto_amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "crypto_rate",
+        label: t("table_header.exchange_rate"),
+        field: "crypto_rate",
         sortable: false,
         align: "center"
       },
@@ -944,7 +995,7 @@
   .q-table {
     tbody {
       td {
-        text-align: left;
+        /*text-align: left;*/
       }
     }
   }

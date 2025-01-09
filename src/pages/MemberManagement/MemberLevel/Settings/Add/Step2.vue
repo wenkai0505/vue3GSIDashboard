@@ -98,7 +98,7 @@
                 <!-- 生日禮金 -->
                 <q-td key="birthday_reward">
                   <q-number
-                    v-model="form.promotion_birthday_bonus[ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums]]"
+                    v-model="form.birthday_bonus[ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums]]"
                     :options="generalOptions"
                     outlined
                     dense
@@ -221,11 +221,31 @@
     }
     return true
   }
-
+  const validateRewardAmount = (payload: {
+    [key: string]: {
+      promotion_bonus?: string | number
+      birthday_bonus?: string | number
+    }
+  }): boolean => {
+    for (const [currency, values] of Object.entries(payload)) {
+      for (const [key, value] of Object.entries(values)) {
+        if (Number(value) === 0) {
+          $q.notify({
+            type: "negative",
+            message: `${t("error_msg.the_amount_greater_than_0")} (${currency})`,
+            position: "top",
+            timeout: 1000
+          })
+          return false
+        }
+      }
+    }
+    return true
+  }
   async function onSubmit() {
     let payload: Request.AddMemberLevel = {
       img: form.value.img,
-      lang: objectFilterEmptyValues(form.value.lang) as any,
+      titles: objectFilterEmptyValues(form.value.titles) as any,
       remark: form.value.remark,
       // 晉級計算方式
       promotion_type: form.value.promotion_type,
@@ -246,9 +266,15 @@
       Object.keys(form.value.promotion_bonus).forEach((currency) => {
         payload.reward[currency] = {
           promotion_bonus: parseInt(form.value.promotion_bonus[currency] as string) || 0,
-          promotion_birthday_bonus: parseInt(form.value.promotion_birthday_bonus[currency] as string) || 0
+          birthday_bonus: parseInt(form.value.birthday_bonus[currency] as string) || 0
         }
       })
+      //判斷輸入金額
+      const isValid = validateAmounts(payload.condition)
+      const isValid2 = validateRewardAmount(payload.reward)
+      if (!isValid || !isValid2) {
+        return
+      }
     } else {
       //信用版
       Object.keys(form.value.valid_bet_amount).forEach((currency) => {
@@ -257,13 +283,15 @@
           valid_bet_amount: parseInt(form.value.valid_bet_amount[currency] as string) || 0
         }
       })
+      //判斷輸入金額
+      const isValid = validateAmounts(payload.condition)
+
+      if (!isValid) {
+        return
+      }
     }
 
-    //判斷輸入金額
-    const isValid = validateAmounts(payload.condition)
-    if (!isValid) {
-      return
-    }
+    console.log(payload)
 
     // 輸出結果
     const { code, msg } = await addMemberLevelSettings(payload)

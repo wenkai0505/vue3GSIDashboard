@@ -87,6 +87,9 @@ export type IQueryConfig = {
   /** 是否啟用「取款編號」 */
   useWithdrawNumber?: boolean
 
+  /** 支付商編號 */
+  useRefTransCode?: boolean
+
   /** 是否啟用「幣別」 */
   useCurrency?: boolean
 
@@ -297,6 +300,7 @@ export type IQueryParams = {
   excludeMemberLevel?: number
   depositNumber?: string
   withdrawNumber?: string
+  refTransCode?: string
   start?: number
   end?: number
   types?: number[]

@@ -10,7 +10,7 @@ import { getMemberLevelList } from "@/api/memberLevel"
 import { useLanguageStore } from "@/stores/languageStore"
 import { getAdminAccountPermissionList } from "@/api/adminAccount"
 import { getAccountFlowType } from "@/api/report"
-import { getMemberTags } from "@/api/member"
+import { getMemberTags, getGameSiteList } from "@/api/member"
 import { getCmsList, getCmsInternalList, getCmsWebIntroductionList } from "@/api/cms"
 /**
  * 暫時用來產假 enum 資料
@@ -117,6 +117,7 @@ export const useQueryStore = defineStore("queryStore", {
       productCodeMap: {} as ProductDropdownMap,
       gameDropdown: [] as GameDropdownType[],
       gameIdMap: {} as GameDropdownMap,
+      gameSiteDropdown: [] as DropdownType[],
       permissionList: {} as PermissionList,
       accountFlowType: [] as Array<{ label: string; value: number }>,
       memberTags: [] as Response.MemberTags[]
@@ -163,7 +164,7 @@ export const useQueryStore = defineStore("queryStore", {
         this.memberLevel = []
       }
       this.memberLevel = data.map((e) => {
-        const label = this.getDynamicLangValue(e.lang)
+        const label = this.getDynamicLangValue(e.titles)
         const value = e.id
         return {
           label,
@@ -512,6 +513,25 @@ export const useQueryStore = defineStore("queryStore", {
       this.accountFlowType = data.map((e) => {
         const label = e.wallet_trans_type
         const value = e.id
+        return {
+          label,
+          value
+        }
+      })
+    },
+    async getGameSiteDropdown() {
+      if (this.gameSiteDropdown.length) {
+        return
+      }
+      const { data } = await getGameSiteList()
+      if (!data || !data.length) {
+        this.gameSiteDropdown.length = 0
+        return
+      }
+
+      this.gameSiteDropdown = data.map((e) => {
+        const label = e.title
+        const value = e.value
         return {
           label,
           value

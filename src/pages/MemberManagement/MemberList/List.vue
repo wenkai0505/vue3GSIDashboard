@@ -271,6 +271,7 @@
     useExcludeMemberLevel: true,
     useSelfExclusionStatus: true,
     useActiveStatus: true,
+    useGamingSite: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "table_header.registration_time",
     dateTimeIsUnnecessary: true
