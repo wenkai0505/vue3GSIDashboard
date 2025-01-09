@@ -221,12 +221,13 @@
           <div>{{ $t("edit_form.audit_multiple") }}</div>
           <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
             <q-btn size="md" square flat @click="subStep">-</q-btn>
-            <q-number
+            <q-input
               v-model="form.basic_setting.audit_rate"
-              :options="generalOptions"
               dense
               borderless
               square
+              @input="limitDecimals"
+              @update:modelValue="limitDecimals"
               class="audit-multiple"
             />
             <q-btn size="md" square flat @click="addStep">+</q-btn>
@@ -329,12 +330,12 @@
   }
 
   /*const formatReward = (data: Request.AddCollaborationItem) => {
-     if (form.value.reward.length > 0) {
-       reward.currency = data.reward[0].currency
-       reward.amount = `${data.reward[0].amount}`
-     }
+       if (form.value.reward.length > 0) {
+         reward.currency = data.reward[0].currency
+         reward.amount = `${data.reward[0].amount}`
+       }
 
-   }*/
+     }*/
 
   // 上傳圖片
   const { promotionEventBanner } = useImage()
@@ -401,6 +402,27 @@
     precision: "2",
     nullValue: 0
   }
+  /*
+    const limitDecimals = (inputValue: string, decimals: number) => {
+      console.log("xxxx")
+      const regex = new RegExp(`^\\d+(\\.\\d{0,${decimals}})?$`)
+      if (!regex.test(inputValue)) {
+        // 如果不匹配正则，则重设为之前合法的值
+        form.value.basic_setting.audit_rate = value.value
+      } else {
+        // 更新合法值
+        value.value = inputValue
+        form.value.basic_setting.audit_rate = inputValue // 确保与 v-model 同步
+      }
+    }*/
+
+  const limitDecimals = (value) => {
+    console.log(value)
+    // 正则匹配两位小数
+    const validValue = value.match(/^\d*(\.\d{0,2})?/)?.[0] || ""
+    form.value.basic_setting.audit_rate = validValue
+  }
+
   function addStep() {
     form.value.basic_setting.audit_rate = preciseAdd(form.value.basic_setting.audit_rate, auditMultipleStep)
   }
@@ -446,12 +468,12 @@
     }
   )
   /* watch(
-     form,
-     (newValue) => {
-       formatDateTimeSelector(newValue)
-     },
-     { deep: true }
-   )*/
+       form,
+       (newValue) => {
+         formatDateTimeSelector(newValue)
+       },
+       { deep: true }
+     )*/
   watch(dateTimeSelector, (newValue) => {
     form.value.basic_setting.started_at = newValue.from + " " + newValue.fromHms || ""
     form.value.basic_setting.ended_at = newValue.to + " " + newValue.toHms || ""
@@ -533,6 +555,9 @@
       border-left: 0.0625rem solid #999;
       border-right: 0.0625rem solid #999;
       ::v-deep(input.q-field__input) {
+        text-align: center;
+      }
+      ::v-deep(.q-field__native) {
         text-align: center;
       }
     }
