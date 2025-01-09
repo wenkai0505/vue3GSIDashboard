@@ -298,6 +298,7 @@
         position: "top",
         timeout: 1000
       })
+      isLoading.value = false
     } else {
       $q.notify({
         type: "positive",
@@ -305,12 +306,11 @@
         position: "top",
         timeout: 1000
       })
+      setTimeout(() => {
+        isLoading.value = false
+        location.reload()
+      }, 500)
     }
-
-    setTimeout(() => {
-      isLoading.value = false
-      location.reload()
-    }, 500)
   }
 </script>
 

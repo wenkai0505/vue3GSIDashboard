@@ -226,7 +226,6 @@
               dense
               borderless
               square
-              @input="limitDecimals"
               @update:modelValue="limitDecimals"
               class="audit-multiple"
             />
@@ -239,7 +238,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed, useSlots, watch, onMounted, watchEffect, Ref } from "vue"
+  import { reactive, ref, computed, useSlots, watch, onMounted, watchEffect, Ref, nextTick } from "vue"
   import { useCollaborationStore } from "@/stores/collaborationStore"
 
   import { storeToRefs } from "pinia"

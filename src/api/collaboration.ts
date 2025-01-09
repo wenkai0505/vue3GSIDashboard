@@ -30,7 +30,7 @@ export const updateCollaborationSetting = async (params: Request.UpdateCollabora
       show: params.basic_setting.show,
       settlement_type: params.basic_setting.settlement_type,
       settlement_week: params.basic_setting.settlement_week,
-      audit_rate: params.basic_setting.audit_rate,
+      audit_rate: params.basic_setting.audit_rate === "" ? 0 : params.basic_setting.audit_rate,
       rebate: params.basic_setting.rebate,
       calculation_type: params.basic_setting.calculation_type,
       dispatched_time: params.basic_setting.dispatched_time,
