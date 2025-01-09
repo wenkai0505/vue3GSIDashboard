@@ -211,7 +211,6 @@
       }
     })*/
     form.value.levelData = result
-    console.log(form.value.levelData)
   })
 
   const addLv = () => {
@@ -248,36 +247,137 @@
     }
   }
   const handleInput = (lvKey: number, field: CurrencyField) => {
-    //const inputValue = form.value.levelData[lvKey][field]
+    for (let i = 1; i < form.value.levelData.length; i++) {
+      const currentLevel = form.value.levelData[i]
+      const previousLevel = form.value.levelData[i - 1]
+
+      // 檢查 commission_rate
+      if (parseFloat(currentLevel.commission_rate) < parseFloat(previousLevel.commission_rate)) {
+        /*console.error(
+          `Error: Level ${i}'s commission_rate (${currentLevel.commission_rate}) is lower than Level ${i - 1} (${
+            previousLevel.commission_rate
+          }).`
+        )*/
+        $q.notify({
+          color: "red",
+          message: `LV${i + 1}  ${t("edit_form.commission_rate")}${t("error_msg.cannot_less_than")}  LV${i}`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+      // 檢查 active_members
+      if (currentLevel.active_members < previousLevel.active_members) {
+        /*console.error(
+          `Error: Level ${i}'s active_members (${currentLevel.active_members}) is lower than Level ${i - 1} (${
+            previousLevel.active_members
+          }).`
+        )*/
+        $q.notify({
+          color: "red",
+          message: `LV${i + 1}  ${t("edit_form.active_member_count")}${t("error_msg.cannot_less_than")}  LV${i}`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+    }
+
+    return true
   }
 
   const handleInput2 = (lvKey: number, index: number, field: CurrencyField) => {
-    // const inputValue = form.value.levelData[lvKey].currency[index][field]
-    /* if (inputValue.trim() !== "") {
-      // 遍歷所有等級
-      for (let i = 0; i < form.value.levelData.length; i++) {
-        if (i !== lvKey) {
-          // 比較其他等級的 condition
-          const otherCondition = form.value.levelData[i].currency[index].condition
+    for (let i = 1; i < form.value.levelData.length; i++) {
+      const currentLevel = form.value.levelData[i]
+      const previousLevel = form.value.levelData[i - 1]
 
-          // 比較當前等級的 condition 值與其他等級的 condition 值
-          if (
-            (lvKey > i && inputValue < otherCondition) ||
-            (lvKey < i && inputValue > otherCondition && otherCondition !== "")
-          ) {
-            console.log(lvKey + ":" + inputValue + ":" + otherCondition)
-            $q.notify({
-              color: "green",
-              message: t("error_msg.lower_than_the_previous_level"),
-              position: "top",
-              timeout: 1000
-            })
-            return // 結束函數執行，防止其他代碼繼續執行
-          }
+      // 檢查 net_profit
+      const currentNetProfit = currentLevel.net_profit
+      const previousNetProfit = previousLevel.net_profit
+
+      for (let prevProfit of previousNetProfit) {
+        const currProfit = currentNetProfit.find((p) => p.currency_id === prevProfit.currency_id)
+        if (!currProfit || parseFloat(currProfit.amount) < parseFloat(prevProfit.amount)) {
+          /*console.error(
+            `Error: Level ${i}'s net_profit for currency_id ${prevProfit.currency_id} (${
+              currProfit ? currProfit.amount : "undefined"
+            }) is lower than Level ${i - 1} (${prevProfit.amount}).`
+          )*/
+          $q.notify({
+            color: "red",
+            message: `LV${i + 1}  ${t("edit_form.net_profit")}${t("error_msg.cannot_less_than")}  LV${i}`,
+            position: "top",
+            timeout: 1000
+          })
+          return false
         }
       }
-    } else {
-    }*/
+      // 檢查 platform_fee (如需檢查，這裡可加入類似的邏輯)
+    }
+
+    return true
+  }
+  function validateLevels() {
+    for (let i = 1; i < form.value.levelData.length; i++) {
+      const currentLevel = form.value.levelData[i]
+      const previousLevel = form.value.levelData[i - 1]
+
+      // 檢查 commission_rate
+      if (parseFloat(currentLevel.commission_rate) < parseFloat(previousLevel.commission_rate)) {
+        /*console.error(
+          `Error: Level ${i}'s commission_rate (${currentLevel.commission_rate}) is lower than Level ${i - 1} (${
+            previousLevel.commission_rate
+          }).`
+        )*/
+        $q.notify({
+          color: "red",
+          message: `LV${i + 1}  ${t("edit_form.commission_rate")}${t("error_msg.cannot_less_than")}  LV${i}`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+      // 檢查 active_members
+      if (currentLevel.active_members < previousLevel.active_members) {
+        /*console.error(
+          `Error: Level ${i}'s active_members (${currentLevel.active_members}) is lower than Level ${i - 1} (${
+            previousLevel.active_members
+          }).`
+        )*/
+        $q.notify({
+          color: "red",
+          message: `LV${i + 1}  ${t("edit_form.active_member_count")}${t("error_msg.cannot_less_than")}  LV${i}`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+
+      // 檢查 net_profit
+      const currentNetProfit = currentLevel.net_profit
+      const previousNetProfit = previousLevel.net_profit
+
+      for (let prevProfit of previousNetProfit) {
+        const currProfit = currentNetProfit.find((p) => p.currency_id === prevProfit.currency_id)
+        if (!currProfit || parseFloat(currProfit.amount) < parseFloat(prevProfit.amount)) {
+          /*console.error(
+            `Error: Level ${i}'s net_profit for currency_id ${prevProfit.currency_id} (${
+              currProfit ? currProfit.amount : "undefined"
+            }) is lower than Level ${i - 1} (${prevProfit.amount}).`
+          )*/
+          $q.notify({
+            color: "red",
+            message: `LV${i + 1}  ${t("edit_form.net_profit")}${t("error_msg.cannot_less_than")}  LV${i}`,
+            position: "top",
+            timeout: 1000
+          })
+          return false
+        }
+      }
+      // 檢查 platform_fee (如需檢查，這裡可加入類似的邏輯)
+    }
+
+    return true
   }
 </script>
 

@@ -197,41 +197,77 @@
     return true
   }
 
-  function checkCurrencyDataValidity(rebateSettings: Request.CollaborationLevelItem[], level: number) {
-    // rebateSettings 的每一层
-    const rebateLevel = rebateSettings[level]
+  function validateLevels() {
+    for (let i = 1; i < form.value.levelData.length; i++) {
+      const currentLevel = form.value.levelData[i]
+      const previousLevel = form.value.levelData[i - 1]
 
-    // 遍历该层的所有字段
-    for (const key in rebateLevel) {
-      const dataToCheck = rebateLevel[key]
-
-      // 确保 dataToCheck 是一个数组（可以迭代的对象）
-      if (Array.isArray(dataToCheck)) {
-        // 遍历每个 currency 项
-        for (const item of dataToCheck) {
-          const { currency, amount } = item
-
-          // 检查 amount 是否为 0 或为空
-          if (Number(amount) === 0 || amount === "" || amount === 0.0) {
-            $q.notify({
-              color: "red",
-              message: `LV${level} 的 ${key} 中 ${currency} 的金额不可为 0`,
-              position: "top",
-              timeout: 1000
-            })
-            return false
-          }
-        }
-      } else {
-        console.warn(`数据字段 ${key} 在 LV${level} 不是一个数组，跳过检查`)
+      // 檢查 commission_rate
+      if (parseFloat(currentLevel.commission_rate) < parseFloat(previousLevel.commission_rate)) {
+        /*console.error(
+          `Error: Level ${i}'s commission_rate (${currentLevel.commission_rate}) is lower than Level ${i - 1} (${
+            previousLevel.commission_rate
+          }).`
+        )*/
+        $q.notify({
+          color: "red",
+          message: `LV${i + 1}  ${t("edit_form.commission_rate")}${t("error_msg.cannot_less_than")}  LV${i}`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
       }
+      // 檢查 active_members
+      if (currentLevel.active_members < previousLevel.active_members) {
+        /*console.error(
+          `Error: Level ${i}'s active_members (${currentLevel.active_members}) is lower than Level ${i - 1} (${
+            previousLevel.active_members
+          }).`
+        )*/
+        $q.notify({
+          color: "red",
+          message: `LV${i + 1}  ${t("edit_form.active_member_count")}${t("error_msg.cannot_less_than")}  LV${i}`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+
+      // 檢查 net_profit
+      const currentNetProfit = currentLevel.net_profit
+      const previousNetProfit = previousLevel.net_profit
+
+      for (let prevProfit of previousNetProfit) {
+        const currProfit = currentNetProfit.find((p) => p.currency_id === prevProfit.currency_id)
+        if (!currProfit || parseFloat(currProfit.amount) < parseFloat(prevProfit.amount)) {
+          /*console.error(
+            `Error: Level ${i}'s net_profit for currency_id ${prevProfit.currency_id} (${
+              currProfit ? currProfit.amount : "undefined"
+            }) is lower than Level ${i - 1} (${prevProfit.amount}).`
+          )*/
+          $q.notify({
+            color: "red",
+            message: `LV${i + 1}  ${t("edit_form.net_profit")}${t("error_msg.cannot_less_than")}  LV${i}`,
+            position: "top",
+            timeout: 1000
+          })
+          return false
+        }
+      }
+      // 檢查 platform_fee (如需檢查，這裡可加入類似的邏輯)
     }
+
     return true
   }
   async function onSubmit() {
     if (!checkInfoValidity(form.value.content_settings)) {
       return false
     }
+
+    if (!validateLevels()) {
+      return false
+    }
+
     /* for (let level = 0; level < form.value.rebate_settings.length; level++) {
       if (!checkCurrencyDataValidity(form.value.rebate_settings, level)) {
         return false //
