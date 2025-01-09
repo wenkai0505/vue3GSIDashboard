@@ -210,6 +210,11 @@ export default {
     "this_offer_blocked_tip2": "Do you still want to distribute it?",
     "sure_to_distribute_all_tip": "Members with blocking tags will not be distributed",
     "sure_to_distribute_event": "Could you please confirm the distribution of rewards for this event?",
+    "confirm_distribution": "Confirm distribution?",
+    "confirm_reject_distribution": "Confirm rejection of distribution?",
+    "confirm_batch_distribution": "Confirm batch distribution?",
+    "confirm_batch_reject_distribution": "Confirm batch rejection of distribution?",
+    "confirm_distribution_of_all": "Confirm distribution of all?",
     "distributed_cannot_cancel": "＊Cannot be canceled after distribution",
     "suto_to_reject_event": "Please confirm your refusal to distribute rewards for this event?",
     "sure_to_delete_commission": "Are you sure to delete this commission setting?",
@@ -319,6 +324,8 @@ export default {
     "in_use": "In Use",
     "expiration_time": "Expiration Time",
     "add_domain": "Add Domain",
+    "cash": "Cash",
+    "get_currency": "Get currency",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -483,7 +490,11 @@ export default {
     "getMoney": "Get gift money",
     "kyc": "KYC",
     "news": "NEWS",
-    "collaborationDomain": "Affiliate Domain Management"
+    "collaborationDomain": "Affiliate Domain Management",
+    "collaboration_management": "Affiliate Agent",
+    "collaboration_setting": "Affiliate Program Setup",
+    "collaboration_review": "Affiliate Program Review",
+    "collaboration_detail": "Affiliate Program Details"
   },
   "btn": {
     "query": "params",
@@ -538,6 +549,8 @@ export default {
     "game_settings": "Game Settings",
     "entrance_image": "Entrance Image",
     "distribute_all": "All Approved",
+    "batch_distribute": "Batch Distribute",
+    "batch_reject": "Batch Reject",
     "view_details": "Details",
     "add_banner": "Add Banner",
     "placement_indication": "Placemement Indication",
@@ -678,7 +691,7 @@ export default {
     "services": "Services",
     "commission_name": "Commission Name",
     "payment_types": "Payment Types",
-    "save_status": "Save Status",
+    "save_status": "Deposit Status",
     "first_deposit": "First Deposit",
     "tier_when_depositing": "Tier When Depositing",
     "payer": "Payment Provider",
@@ -734,23 +747,23 @@ export default {
     "fund_method": "Transaction Type",
     "payment_provider": "Payment Provider",
     "currency": "Currency",
-    "deposit_currency": "Deposit Currency",
+    "deposit_currency": "Requested Deposit Amount",
     "expense_deductions": "Expense Deductions",
     "discount": "Discount",
     "audit": "Audit",
-    "actual_deposit": "Actual Deposit",
+    "actual_deposit": "Actual Deposit Amount",
     "first_deposit": "First Deposit",
-    "save_status": "Save Status",
+    "save_status": "Deposit Status",
     "actions": "Actions",
     "review_date": "Review Date",
     "date_of_application": "Date Of Application",
     "operator": "Operator",
     "withdrawal_number": "Withdrawal Number",
     "tier_when_withdrawal": "Tier When Withdrawal",
-    "withdrawal_amounts": "Withdrawal Amount",
-    "actual_withdrawal": "Actual Withdrawal",
+    "withdrawal_amounts": "Requested Withdrawal Amount",
+    "actual_withdrawal": "Actual Withdrawal Amount",
     "first_withdrawal": "First Withdrawal",
-    "save_withdrawal_status": "Save Withdrawal Status",
+    "save_withdrawal_status": "Withdrawal Status",
     "level_name": "Level name",
     "level_up_condition": "Condition",
     "validate_bet": "Valid Bet",
@@ -849,8 +862,10 @@ export default {
     "payment_method": "Payment method",
     "deposit_method": "Deposit method",
     "sequence": "Sequence",
-    "deposit_status": "Deposit status",
-    "real_deposit_amount": "Real deposit amount",
+    "deposit_status": "Deposit Status",
+    "real_deposit_amount": "Actual Withdrawal Amount",
+    "crypto": "Crypto",
+    "exchange_rate": "Exchange rate",
     "display_target": "Display Target",
     "title": "Title",
     "content2": "Content",
@@ -861,9 +876,9 @@ export default {
     "payer_name": "Player Name",
     "services": "Services",
     "activate_master_agent": "Activate Master Agent",
-    "approval_status": "Approval status",
+    "approval_status": "Deposit Status",
     "real_withdrawal_amount": "Real withdrawal amount",
-    "withdrawal_status": "Withdrawal status",
+    "withdrawal_status": "Withdrawal Status",
     "withdrawal_method": "Withdrawal method",
     "register_quantity": "Registrations Amount",
     "pc_login": "PC Logins",
@@ -1076,7 +1091,13 @@ export default {
     "field_settings": "Field Settings",
     "value_multiplier": "Value Multiplier",
     "domain_name": "Domain Name",
-    "domain": "Domain Name"
+    "domain": "Domain",
+    "rebate_levels": "Rebate Level",
+    "rebate_amount": "Rebate Amount",
+    "active_member_accounts": "Active Member Accounts",
+    "total_deposit_amounts": "Total Deposit Amount",
+    "valid_bet_amount": "Valid Bet Amount",
+    "last_operation_time": "Last Operation Time"
   },
   "message": {
     "success": "Success",
@@ -1117,7 +1138,9 @@ export default {
   },
   "reward_status": {
     "done": "Distributed",
-    "pending": "Pending"
+    "pending": "Pending",
+    "pendings": "Pending",
+    "inactive": "Inactive"
   },
   "commission_group": {
     "default": "Default commission",
@@ -1191,6 +1214,7 @@ export default {
     "adjusment_deposit": "Manual Deposit",
     "adjusment_withdrawal": "Manual Withdrawal",
     "transfer": "Game Trading",
+    "betting_records": "Betting Records",
     "withdrawal_rejected": "Withdrawal Refused"
   },
   "currency": {
@@ -1457,7 +1481,26 @@ export default {
     "px": "px",
     "gift_money": "gift money",
     "deposit_remarks": "Deposit remarks",
-    "protocol": "Protocol"
+    "protocol": "Protocol",
+    "rebate_stats": "Rebate Stats",
+    "include": "Include",
+    "exclude": "Exclude",
+    "reward_type": "Reward Type",
+    "active_member_condition_settings": "Active Member Condition Settings",
+    "new_member_deposit_amount": "New Member Deposit Amount Condition",
+    "cumulative": "Cumulative",
+    "single_transaction": "Single Transaction",
+    "new_member_valid_bet_amount": "New Member Valid Bet Amount Condition",
+    "level": "Level",
+    "commission_rate": "Commission Rate",
+    "net_profit": "Net Profit",
+    "platform_management_fee": "Platform Management Fee",
+    "rebate_settings": "Rebate Settings",
+    "active_member_count": "Active Member Count",
+    "copy_setting": "Copy Setting",
+    "member_title": "Member Title",
+    "agent_rebate_promo": "Agent Rebate Promo",
+    "automatic_time": "Automatic Dispatch Time"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -1741,10 +1784,13 @@ export default {
     "adjusment_deposit": "Adjusment Deposit",
     "adjusment_withdrawal": "Adjusment Withdrawal",
     "api_transfer": "Betting/Payout",
+    "betting_records": "Betting Records",
     "withdrawal_rejected": "Withdrawal canceled",
     "promoton_bonus": "Promotions",
     "rebate": "Rebate",
-    "commission": "Commission"
+    "commission": "Commission",
+    "vip_bonus": "VIP Bonus",
+    "birthday_bonus": "Birthday Bonus"
   },
   "kyc_type": {
     "id": "ID card",
@@ -1767,7 +1813,9 @@ export default {
     "verified": "Verified",
     "unverified": "Unverified",
     "frontend_display": "Display on the frontend",
-    "frontend_hidden": "Hide on the frontend"
+    "frontend_hidden": "Hide on the frontend",
+    "member_kyc_review": "Member KYC Review",
+    "backend_kyc_upload": "Backend KYC Upload"
   },
   "website_settings_reg": {
     "account": "Account",
@@ -1835,6 +1883,11 @@ export default {
     "venue_5": "VENUE 5",
     "+86": "+86",
     "+886": "+886",
-    "+81": "+81"
+    "+81": "+81",
+    "+63": "+63",
+    "+66": "+66"
+  },
+  "promotion": {
+    "promotion_guide": "Promotion Setting Guide"
   }
 };

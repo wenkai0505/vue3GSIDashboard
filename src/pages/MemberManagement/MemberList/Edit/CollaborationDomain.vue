@@ -340,6 +340,7 @@
         position: "top",
         timeout: 300
       })
+      closeAddLoading()
     }
   }
 

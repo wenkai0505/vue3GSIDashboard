@@ -210,6 +210,11 @@ export default {
     "this_offer_blocked_tip2": "ディスパッチをブロックするので、それでも送信しますか？",
     "sure_to_distribute_all_tip": "ブロックタグを持つメンバーには送信されません",
     "sure_to_distribute_event": "このプロモーションの報酬を送信しますか？",
+    "confirm_distribution": "配布を確認しますか？",
+    "confirm_reject_distribution": "配布の拒否を確認しますか？",
+    "confirm_batch_distribution": "一括配布を確認しますか？",
+    "confirm_batch_reject_distribution": "一括配布の拒否を確認しますか？",
+    "confirm_distribution_of_all": "すべての配布を確認しますか？",
     "distributed_cannot_cancel": "発行後は取り消せません",
     "suto_to_reject_event": "このプロモーションのリワード発行を拒否しますか？",
     "sure_to_delete_commission": "このコミッション設定を削除しますか？",
@@ -319,6 +324,8 @@ export default {
     "in_use": "使用中",
     "expiration_time": "有効期限",
     "add_domain": "ドメイン追加",
+    "cash": "現金",
+    "get_currency": "通貨を取得する",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -483,7 +490,11 @@ export default {
     "getMoney": "ギフトお金を手に入れる",
     "kyc": "KYC",
     "news": "NEWS",
-    "collaborationDomain": "アフィリエイトドメイン管理"
+    "collaborationDomain": "アフィリエイトドメイン管理",
+    "collaboration_management": "合作代理店",
+    "collaboration_setting": "合作プログラム設定",
+    "collaboration_review": "合作プログラム審査",
+    "collaboration_detail": "合作プログラム明細"
   },
   "btn": {
     "query": "フィルター",
@@ -538,6 +549,8 @@ export default {
     "game_settings": "ゲーム設定",
     "entrance_image": "入口画像",
     "distribute_all": "全部派發",
+    "batch_distribute": "一括配布",
+    "batch_reject": "一括拒否",
     "view_details": "詳細資料",
     "add_banner": "新增橫幅廣告",
     "placement_indication": "版位示意圖",
@@ -851,6 +864,8 @@ export default {
     "sequence": "並べ替え",
     "deposit_status": "入金状態",
     "real_deposit_amount": "実際の入金額",
+    "crypto": "仮想通貨",
+    "exchange_rate": "為替レート",
     "display_target": "表示対象",
     "title": "タイトル",
     "content2": "本文",
@@ -1076,7 +1091,13 @@ export default {
     "field_settings": "フィールド設定",
     "value_multiplier": "数値倍率",
     "domain_name": "ドメイン名 (どめいんめい)",
-    "domain": "ドメイン"
+    "domain": "ドメイン",
+    "rebate_levels": "リベートレベル",
+    "rebate_amount": "リベート金額",
+    "active_member_accounts": "アクティブ会員アカウント",
+    "total_deposit_amounts": "累計預金金額",
+    "valid_bet_amount": "有効ベット額",
+    "last_operation_time": "最終操作時間"
   },
   "message": {
     "success": "成功",
@@ -1117,7 +1138,9 @@ export default {
   },
   "reward_status": {
     "done": "派遣済み",
-    "pending": "未派遣"
+    "pending": "未派遣",
+    "pendings": "処理待ち",
+    "inactive": "未有効"
   },
   "commission_group": {
     "default": "デフォルトの手数料",
@@ -1191,6 +1214,7 @@ export default {
     "adjusment_deposit": "手動入金",
     "adjusment_withdrawal": "手動引き落とし",
     "transfer": "ゲームトランザクション",
+    "betting_records": "ベット記録",
     "withdrawal_rejected": "出金拒否"
   },
   "currency": {
@@ -1457,7 +1481,26 @@ export default {
     "px": "ピクセル",
     "gift_money": "ボーナス",
     "deposit_remarks": "デポジットの備考",
-    "protocol": "プロトコル"
+    "protocol": "プロトコル",
+    "rebate_stats": "リベート統計",
+    "include": "統計する",
+    "exclude": "統計しない",
+    "reward_type": "報酬タイプ",
+    "active_member_condition_settings": "活動会員条件設定",
+    "new_member_deposit_amount": "新規会員の入金額条件",
+    "cumulative": "累積",
+    "single_transaction": "一回の取引",
+    "new_member_valid_bet_amount": "新規会員の有効ベット額条件",
+    "level": "レベル",
+    "commission_rate": "手数料率",
+    "net_profit": "純利益",
+    "platform_management_fee": "プラットフォーム管理費",
+    "rebate_settings": "リベート設定",
+    "active_member_count": "活動会員数",
+    "copy_setting": "文案設定",
+    "member_title": "会員タイトル",
+    "agent_rebate_promo": "リベート代理プロモ",
+    "automatic_time": "自動配信時間"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1741,10 +1784,13 @@ export default {
     "adjusment_deposit": "人工入金",
     "adjusment_withdrawal": "人工出金",
     "api_transfer": "ベット/ペイアウト",
+    "betting_records": "ベット記録",
     "withdrawal_rejected": "出金キャンセル",
     "promoton_bonus": "プロモーション",
     "rebate": "キャッシュバック",
-    "commission": "代理"
+    "commission": "代理",
+    "vip_bonus": "VIP特典",
+    "birthday_bonus": "誕生日特典"
   },
   "kyc_type": {
     "id": "IDカード",
@@ -1767,7 +1813,9 @@ export default {
     "verified": "確認済み",
     "unverified": "未確認",
     "frontend_display": "フロントエンドに表示",
-    "frontend_hidden": "フロントエンドで非表示"
+    "frontend_hidden": "フロントエンドで非表示",
+    "member_kyc_review": "会員KYC審査",
+    "backend_kyc_upload": "管理画面KYCアップロード"
   },
   "website_settings_reg": {
     "account": "アカウント",
@@ -1835,6 +1883,11 @@ export default {
     "venue_5": "会場 五",
     "+86": "+86",
     "+886": "+886",
-    "+81": "+81"
+    "+81": "+81",
+    "+63": "+63",
+    "+66": "+66"
+  },
+  "promotion": {
+    "promotion_guide": "プロモーション設定ガイド"
   }
 };
