@@ -6,6 +6,9 @@
           <q-icon name="arrow_back" size="sm" class="q-mr-sm" />
           <div>{{ $t((breadcrumbList[0] && breadcrumbList[0].name) || "btn.back_page") }}</div>
         </q-btn>
+        <q-btn flat color="blue" size="sm" @click="openDialog" v-if="dialogBtn">
+          <q-icon name="help" size="sm" />
+        </q-btn>
       </div>
       <div class="col self-center q-px-md">
         <q-breadcrumbs gutter="sm" class="text-grey-8 breadcrumbWrapper" active-color="blue-7" align="right">
@@ -40,6 +43,11 @@
       type: [String],
       required: false,
       default: () => ""
+    },
+    dialogBtn: {
+      type: [Boolean],
+      required: false,
+      default: () => false
     }
   })
 
@@ -79,6 +87,11 @@
       return
     }
     router.push(backRoute.value.name ? { name: backRoute.value.name } : { path: backRoute.value.path })
+  }
+  //打開彈窗
+  const emit = defineEmits(["update:openDialog"])
+  function openDialog() {
+    emit("update:openDialog")
   }
 </script>
 

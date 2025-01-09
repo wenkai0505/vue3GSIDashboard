@@ -1,4 +1,7 @@
 <template>
+  <div class="q-pl-md q-pt-md q-pr-md">
+    <SubPage action-label-i18n-key="btn.add" :dialog-btn="true" @update:openDialog="openDialog" />
+  </div>
   <div v-if="showComponent" class="q-pa-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-form>
@@ -34,6 +37,7 @@
       </q-form>
     </q-card>
   </div>
+  <PromotionGuild :open-dialog="dialog" />
 </template>
 
 <script lang="ts" setup>
@@ -59,7 +63,9 @@
   import PromotionAmount from "./component/PromotionAmount.vue"
   import PromotionlevelAmount from "./component/PromotionlevelAmount.vue"
   import Product from "./component/Product.vue"
+  import PromotionGuild from "./component/PromotionGuild.vue"
   import { useEnv } from "src/hook/useEnv"
+  import SubPage from "layouts/SubPage/Index.vue"
 
   const promotionStore = usePromotionStore()
   promotionStore.initPromotionItem()
@@ -221,6 +227,10 @@
       router.push({ name: "PromotionSettingList" })
       isLoading.value = false
     }, 500)
+  }
+  const dialog = ref(false)
+  function openDialog() {
+    dialog.value = !dialog.value
   }
 </script>
 
