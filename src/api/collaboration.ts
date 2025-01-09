@@ -44,6 +44,9 @@ export const updateCollaborationSetting = async (params: Request.UpdateCollabora
     },
     label_settings: params.label_settings
   }
+  if (params.basic_setting.auto_payout === 0) {
+    payload.basic_setting.dispatched_time = ""
+  }
 
   return post(`collaboration/settings`, payload, { name: "updatePromotionItem" })
 }

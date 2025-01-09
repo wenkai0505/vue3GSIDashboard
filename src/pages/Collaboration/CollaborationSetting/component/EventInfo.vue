@@ -173,7 +173,7 @@
         </div>
 
         <!-- 自動派發時間 -->
-        <div class="col-4">
+        <div class="col-4" v-if="form.basic_setting.auto_payout === 0">
           <div class="q-pb-xs">{{ $t("edit_form.automatic_time") }}</div>
           <div>
             <div class="row items-center">
@@ -238,7 +238,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { reactive, ref, computed, useSlots, watch, onMounted, watchEffect } from "vue"
+  import { reactive, ref, computed, useSlots, watch, onMounted, watchEffect, Ref } from "vue"
   import { useCollaborationStore } from "@/stores/collaborationStore"
 
   import { storeToRefs } from "pinia"
@@ -252,7 +252,6 @@
   import { useWalletBouns } from "@/hook/useWalletBouns"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
-  import { getPromotionList, getPromotionDetail } from "@/api/promotion"
   import { getCurrencyList } from "@/api/common"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { LANGUAGE_TYPE, CURRENCY_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
@@ -275,10 +274,6 @@
   const { collaborationItem: form } = storeToRefs(collaborationStore)
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
-  // 沿用設定
-  const inheritEventId = ref(0)
-  const promotionList = ref<Response.GetPromotionList>([])
-  const promotionDetail = ref<Response.PromotionDetail[]>([])
 
   const weekDropdownList = computed(() => {
     const weeks = genWeeks()
@@ -290,20 +285,6 @@
       }
     })
   })
-
-  /*const getInfoImage = (item: Response.PromotionDetail) => {
-     fetch(relativeToAbsoluteResource(item.image).href, { mode: "no-cors" })
-       .then((response) => response.blob())
-       .then((blob) => {
-         var reader = new FileReader()
-         reader.onload = function () {
-           var base64data = reader.result
-           item.image = base64data as string
-         }
-         reader.readAsDataURL(blob)
-       })
-       .catch((error) => console.error("发生错误:", error))
-   }*/
 
   // 多語系（套用）
   const languageList = computed(() => {
@@ -476,78 +457,10 @@
     form.value.basic_setting.ended_at = newValue.to + " " + newValue.toHms || ""
   })
 
-  /*watch(
-     reward,
-     (newValue) => {
-       if (form.value.type !== EVENT_TYPE.Enums.BetBonus && form.value.mode !== "edit") {
-         const rewardItem: Request.PromotionRewardItem = {
-           currency: newValue.currency,
-           amount: parseFloat(newValue.amount),
-           type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
-           condition: 0,
-           limit: ""
-         }
-         form.value.reward[0] = rewardItem
-       }
-     },
-     { deep: true }
-   )*/
-  //註冊優惠
-  /*watch(
-     reward,
-     (newValue) => {
-       if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && form.value.mode !== "edit") {
-         const rewardItem: Request.PromotionRewardItem = {
-           currency: newValue.currency,
-           amount: parseFloat(newValue.amount),
-           type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
-           condition: 0,
-           limit: ""
-         }
-         form.value.reward[0] = rewardItem
-       }
-     },
-     { deep: true }
-   )*/
   watch(languageList, (newValue) => {
     language.current = newValue[0].label
     language.apply = newValue[0].value
   })
-
-  /*watchEffect(async () => {
-     // 沿用設定
-     const payload = {
-       type: form.value.type
-     }
-
-     const { code, data } = await getPromotionList(payload)
-     if (code === 0) {
-       promotionList.value = [...data.list]
-       if (data.list.length > 0) {
-         inheritEventId.value = data.list[0].id
-         console.log("watchEffect triggered:", {
-           promotionList: promotionList.value,
-           inheritEventId: inheritEventId.value
-         })
-       } else {
-         inheritEventId.value = 0
-       }
-     }
-
-     if (inheritEventId.value) {
-       const { code, data } = await getPromotionDetail(inheritEventId.value)
-       if (code === 0) {
-         promotionDetail.value = [...data.details]
-         console.log("Promotion details updated:", promotionDetail.value)
-
-         if (data.details.length > 0) {
-           inheritEventId.value = data.id
-         } else {
-           inheritEventId.value = 0
-         }
-       }
-     }
-   })*/
 
   onMounted(async () => {
     //formatDateTimeSelector(form.value)
