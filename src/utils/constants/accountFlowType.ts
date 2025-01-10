@@ -26,14 +26,17 @@ export const enum Enums {
   /** 返水 */
   REBATE = 8,
 
-  /** 代理 */
-  COMMISSION = 9,
+  /** 贈金轉帳 */
+  BONUS_WALLET_TRANSFER = 9,
 
   /*VIP獎勵 */
   VIP_BONUS = 10,
 
   /*生日獎勵 */
-  BIRTHDAY_BONUS = 11
+  BIRTHDAY_BONUS = 11,
+
+  // 代理佣金
+  COMMISSION = 12
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -47,7 +50,8 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.WITHDRAWAL_REJECTED]: "account_flow_type.withdrawal_rejected",
   [Enums.PROMOTON_BONUS]: "account_flow_type.promoton_bonus",
   [Enums.REBATE]: "account_flow_type.rebate",
-  [Enums.COMMISSION]: "account_flow_type.commission",
+  [Enums.BONUS_WALLET_TRANSFER]: "account_flow_type.bonus_wallet_trans",
   [Enums.VIP_BONUS]: "account_flow_type.vip_bonus",
-  [Enums.BIRTHDAY_BONUS]: "account_flow_type.birthday_bonus"
+  [Enums.BIRTHDAY_BONUS]: "account_flow_type.birthday_bonus",
+  [Enums.COMMISSION]: "account_flow_type.commission"
 }
