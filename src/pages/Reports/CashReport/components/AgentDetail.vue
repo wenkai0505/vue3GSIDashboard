@@ -71,6 +71,7 @@
   import { useSearch } from "@/hook/useSearch"
   import SubPage from "layouts/SubPage/Index.vue"
   import { useCommon } from "@/hook/useCommon"
+  import { useExport } from "@/hook/useExport"
 
   const { t } = useI18n()
   const route = useRoute()
@@ -146,9 +147,12 @@
   }
 
   // 匯出
+  const { getExportPath } = useExport()
   const onExport = async () => {
     const response: any = await getAgentCashReportAgentExport(catchQueryForm)
-    if (!response?.status) {
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
       Notify.create({
         type: "negative",
         position: "top",
