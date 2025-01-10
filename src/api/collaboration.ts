@@ -44,7 +44,7 @@ export const updateCollaborationSetting = async (params: Request.UpdateCollabora
     },
     label_settings: params.label_settings
   }
-  if (params.basic_setting.auto_payout === 0) {
+  if (params.basic_setting.auto_payout === 1) {
     payload.basic_setting.dispatched_time = ""
   }
 
