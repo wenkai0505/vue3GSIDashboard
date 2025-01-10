@@ -151,7 +151,7 @@
   const router = useRouter()
   const onAction = (row: CollaborationReviewItem) => {
     router.push({
-      name: "CollaborationReviewDetail",
+      name: "CollaborationDetail",
       params: {
         id: row.id
       }
