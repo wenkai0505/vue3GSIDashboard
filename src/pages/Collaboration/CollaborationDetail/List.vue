@@ -60,7 +60,9 @@
                 {{ props.row.label_count }}
               </q-td>
               <!-- 原因 -->
-              <q-td key="reason" :props="props"> {{ props.row.reason }} </q-td>
+              <q-td key="reason" :props="props">
+                {{ $t(AUTO_PAYOUT_REASON.I18nKeys[props.row.reason as AUTO_PAYOUT_REASON.Enums]) }}
+              </q-td>
               <!-- 狀態 -->
               <q-td key="status" :props="props">
                 {{
@@ -125,7 +127,12 @@
   import { computed, reactive, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useRouter } from "vue-router"
-  import { COLLABORATION_REWARD_TYPE, CURRENCY_TYPE, COLLABORATION_DISTRIBUTION_STATUS } from "@/utils/constants"
+  import {
+    COLLABORATION_REWARD_TYPE,
+    CURRENCY_TYPE,
+    COLLABORATION_DISTRIBUTION_STATUS,
+    AUTO_PAYOUT_REASON
+  } from "@/utils/constants"
   import {
     getCollaborationReviewList,
     rejectCollaborationBatch,
