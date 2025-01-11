@@ -61,7 +61,7 @@
               </q-td>
               <!-- 原因 -->
               <q-td key="reason" :props="props">
-                {{ $t(AUTO_PAYOUT_REASON.I18nKeys[props.row.reason as AUTO_PAYOUT_REASON.Enums]) }}
+                {{ $t(AUTO_PAYOUT_REASON.I18nKeys[props.row.reason as AUTO_PAYOUT_REASON.Enums] || "") }}
               </q-td>
               <!-- 狀態 -->
               <q-td key="status" :props="props">
