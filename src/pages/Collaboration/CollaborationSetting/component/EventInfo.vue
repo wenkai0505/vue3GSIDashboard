@@ -100,8 +100,8 @@
             text-color="primary"
             size="16px"
             :options="[
-              { label: $t('edit_form.show'), value: 0 },
-              { label: $t('edit_form.do_not_show'), value: 1 }
+              { label: $t('edit_form.show'), value: 1 },
+              { label: $t('edit_form.do_not_show'), value: 0 }
             ]"
           />
         </div>
@@ -114,8 +114,8 @@
             text-color="primary"
             size="16px"
             :options="[
-              { label: $t('edit_form.include'), value: 0 },
-              { label: $t('edit_form.exclude'), value: 1 }
+              { label: $t('edit_form.include'), value: 1 },
+              { label: $t('edit_form.exclude'), value: 0 }
             ]"
           />
         </div>
@@ -173,7 +173,7 @@
         </div>
 
         <!-- 自動派發時間 -->
-        <div class="col-4" v-if="form.basic_setting.auto_payout === 0">
+        <div class="col-4" v-if="form.basic_setting.auto_payout === 1">
           <div class="q-pb-xs">{{ $t("edit_form.automatic_time") }}</div>
           <div>
             <div class="row items-center">
@@ -374,11 +374,11 @@
   const autoPayoutOptions = computed(() => [
     {
       label: t("reward_type.auto"),
-      value: 0
+      value: 1
     },
     {
       label: t("reward_type.manual"),
-      value: 1
+      value: 0
     }
   ])
 

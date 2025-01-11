@@ -44,7 +44,7 @@ export const updateCollaborationSetting = async (params: Request.UpdateCollabora
     },
     label_settings: params.label_settings
   }
-  if (params.basic_setting.auto_payout === 1) {
+  if (params.basic_setting.auto_payout === 0) {
     payload.basic_setting.dispatched_time = ""
   }
 
@@ -70,12 +70,13 @@ export const getCollaborationReviewList = async (params: Request.CollaborationRe
   }
   //0-手動, 1-自動
   if (params.rewardType === 2) {
-    auto_payout = 1
-  } else if (params.rewardType === 1) {
     auto_payout = 0
+  } else if (params.rewardType === 1) {
+    auto_payout = 1
   } else {
     auto_payout = params.rewardType
   }
+
   const payload = {
     currency_id: params.currency,
     started_at: genTimeFormat(params.start as number, "yyyy-MM-dd"),
