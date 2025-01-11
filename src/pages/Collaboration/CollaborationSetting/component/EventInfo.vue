@@ -488,13 +488,17 @@
     await getCurrencyDropdown()
 
     if (form.value.basic_setting.started_at !== "") {
-      dateTimeSelector.from = form.value.basic_setting.started_at
-      dateTimeSelector.fromHms = format(form.value.basic_setting.started_at, "HH:mm:ss")
+      dateTimeSelector.from = format(new Date(form.value.basic_setting.started_at), "yyyy-MM-dd")
+      dateTimeSelector.to = format(new Date(form.value.basic_setting.ended_at), "yyyy-MM-dd")
     }
     if (form.value.basic_setting.ended_at !== "") {
-      dateTimeSelector.to = form.value.basic_setting.ended_at
+      dateTimeSelector.fromHms = format(form.value.basic_setting.started_at, "HH:mm:ss")
       dateTimeSelector.toHms = format(form.value.basic_setting.ended_at, "HH:mm:ss")
     }
+    /* dateTimeSelector.from = format(new Date(form.value.basic_setting.started_at), "yyyy-MM-dd")
+    dateTimeSelector.to = format(new Date(form.value.basic_setting.ended_at), "yyyy-MM-dd")
+    dateTimeSelector.fromHms = format(form.value.basic_setting.started_at, "HH:mm:ss")
+    dateTimeSelector.toHms = format(form.value.basic_setting.ended_at, "HH:mm:ss")*/
     // formatReward(form.value)
   })
   const inputElement = ref() as Ref<QInput>
