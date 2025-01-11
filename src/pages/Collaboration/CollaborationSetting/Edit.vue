@@ -263,6 +263,15 @@
     if (!checkInfoValidity(form.value.content_settings)) {
       return false
     }
+    if (form.value.basic_setting.started_at === "") {
+      $q.notify({
+        color: "red",
+        message: t("error_msg.please_enter_date"),
+        position: "top",
+        timeout: 1000
+      })
+      return false
+    }
 
     if (!validateLevels()) {
       return false
