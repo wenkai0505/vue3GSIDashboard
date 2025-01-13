@@ -101,16 +101,101 @@
               </q-td>
               <!-- 編輯 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn
-                  color="green"
-                  :disable="props.row.status !== 1"
-                  class="q-mr-xs"
-                  @click="onConfirm(props.row.id)"
-                  >{{ $t("btn.pass") }}</q-btn
+                <template
+                  v-if="
+                    props.row.payment_type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment ||
+                    props.row.payment_type === FUND_METHOD_TYPE.Enums.CryptoWalletThird
+                  "
                 >
-                <q-btn color="red" :disable="props.row.status !== 1" @click="onReject(props.row.id)">{{
-                  $t("btn.reject")
-                }}</q-btn>
+                  <q-btn
+                    color="green"
+                    :disable="props.row.status !== 1"
+                    class="q-mr-xs"
+                    @click="onConfirm(props.row.id)"
+                    >{{ $t("btn.pass") }}</q-btn
+                  >
+                  <q-btn color="red" :disable="props.row.status !== 1" @click="onReject(props.row.id)">{{
+                    $t("btn.reject")
+                  }}</q-btn>
+                </template>
+
+                <template
+                  v-else-if="
+                    props.row.payment_type === FUND_METHOD_TYPE.Enums.MoneyTransfer ||
+                    props.row.payment_type === FUND_METHOD_TYPE.Enums.CryptoWallet
+                  "
+                >
+                  <!--如果已通過或取消或標籤拒絕-->
+                  <template
+                    v-if="
+                      props.row.status === SAVE_STATUS_TYPE.Enums.Success ||
+                      props.row.status === SAVE_STATUS_TYPE.Enums.Fail ||
+                      props.row.status === SAVE_STATUS_TYPE.Enums.FailedTagBlocking
+                    "
+                  >
+                    <q-btn
+                      color="green"
+                      :disable="props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                      class="q-mr-xs"
+                      @click="onConfirm(props.row.id)"
+                    >
+                      {{ $t("btn.pass") }}
+                    </q-btn>
+                    <q-btn
+                      color="red"
+                      :disable="props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                      @click="onReject(props.row.id)"
+                    >
+                      {{ $t("btn.reject") }}
+                    </q-btn>
+                  </template>
+                  <!-- 鎖單且當前操作者等於之前操作者 -->
+                  <template
+                    v-else-if="
+                      props.row.status === SAVE_STATUS_TYPE.Enums.ORDERLOCKET &&
+                      props.row.operator?.toLowerCase() === username?.toLowerCase()
+                    "
+                  >
+                    <q-btn
+                      color="green"
+                      :disable="
+                        props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview &&
+                        props.row.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET
+                      "
+                      class="q-mr-xs"
+                      @click="onConfirm(props.row.id)"
+                    >
+                      {{ $t("btn.pass") }}
+                    </q-btn>
+                    <q-btn
+                      color="red"
+                      :disable="
+                        props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview &&
+                        props.row.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET
+                      "
+                      @click="onReject(props.row.id)"
+                    >
+                      {{ $t("btn.reject") }}
+                    </q-btn>
+                  </template>
+                  <!-- 已鎖單且之前操作者不等於當前操作者 -->
+                  <template
+                    v-else-if="
+                      props.row.status === SAVE_STATUS_TYPE.Enums.ORDERLOCKET &&
+                      props.row.operator?.toLowerCase() !== username?.toLowerCase()
+                    "
+                  >
+                    <q-btn color="orange" class="q-mr-xs" @click="openCheckLocked(props.row.id)">
+                      {{ $t("btn.has_locked") }}
+                    </q-btn>
+                  </template>
+                  <!-- 非鎖單狀態且還未通過跟拒絕 -->
+                  <template v-else-if="props.row.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET">
+                    <q-btn color="orange" class="q-mr-xs" @click="onLocked(props.row.id)">
+                      {{ $t("btn.locked") }}
+                    </q-btn>
+                  </template>
+                </template>
               </q-td>
               <!-- 審核日期 -->
               <q-td key="verified_date" :props="props">
@@ -118,6 +203,20 @@
               </q-td>
               <q-td key="submit_date" :props="props">
                 {{ genTimeFormat(props.row.submit_date) }}
+              </q-td>
+              <!--供應商狀況-->
+              <q-td key="third_party_status" :props="props">
+                {{
+                  props.row.third_party_status === 0
+                    ? ""
+                    : $t(
+                        SAVE_STATUS_TYPE.I18nKeys[props.row.third_party_status as SAVE_STATUS_TYPE.Enums] ||
+                          "common.unknow"
+                      )
+                }}
+              </q-td>
+              <q-td key="third_party_updated_date" :props="props">
+                {{ props.row.third_party_updated_date ? genTimeFormat(props.row.third_party_updated_date) : "" }}
               </q-td>
               <q-td key="operator" :props="props">
                 {{ props.row.operator }}
@@ -377,6 +476,12 @@
       </div>
     </template>
   </dialog-comp>
+  <!-- lock彈窗 -->
+  <dialog-comp v-model="lockedDialog" :configs="dialogConfigs.locked" :loading="lockedLoading">
+    <template #mainContent>
+      <div>{{ $t("common.sure_to_lock") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -401,7 +506,8 @@
     withdrawReject,
     getCheckTag,
     updateCheckTag,
-    exportWithdrawalList
+    exportWithdrawalList,
+    WithdrawLlocked
   } from "@/api/depositAndwithdrawal"
 
   import { getMemberDetail, getMemberTagList } from "@/api/member"
@@ -410,6 +516,7 @@
   import { usePermission } from "@/hook/usePermission"
 
   const { permission } = usePermission()
+  const username = sessionStorage.getItem("account")
 
   const { t } = useI18n()
   const $q = useQuasar()
@@ -610,6 +717,20 @@
         align: "center"
       },
       {
+        name: "third_party_status",
+        label: t("table_header.supplier_status"),
+        field: "third_party_status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "third_party_updated_date",
+        label: t("table_header.supplier_update_time"),
+        field: "third_party_updated_date",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "operator",
         label: t("table_header.operator"),
         field: "operator",
@@ -656,7 +777,8 @@
   ])
   const dialogData = reactive({
     detail: {} as DepositAndWithdrawalItem,
-    edit: {}
+    edit: {},
+    locked: {}
   })
   const dialogConfigs = reactive<{
     [key: string]: IDialogConfig
@@ -672,6 +794,12 @@
       type: DialogType.EDIT,
       useActions: true,
       submitFunction: handleEdit
+    },
+    locked: {
+      dialogLabelI18nKey: "btn.locked",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handleLocked
     }
   })
   const {
@@ -988,6 +1116,51 @@
         timeout: 300
       })
     }
+  }
+
+  //鎖單
+  const {
+    dialog: lockedDialog,
+    openDialog: openlockedDialog,
+    closeDialog: closlockedDialog,
+    loading: lockedLoading,
+    openLoading: openlockedLoading,
+    closeLoading: closelockedLoading
+  } = useDialog()
+  const lockId = ref(0)
+  function openCheckLocked(id: number) {
+    lockId.value = id
+    openlockedDialog()
+  }
+
+  async function handleLocked() {
+    onLocked(lockId.value)
+    openlockedDialog()
+  }
+
+  async function onLocked(id: number) {
+    let sendData = {
+      id: id
+    }
+    const res = await WithdrawLlocked(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+      onSubmit(catchQueryForm)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+    closelockedLoading()
+    closlockedDialog()
   }
 </script>
 

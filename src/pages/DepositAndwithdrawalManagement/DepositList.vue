@@ -115,6 +115,20 @@
               <q-td key="submit_date" :props="props">
                 {{ genTimeFormat(props.row.submit_date) }}
               </q-td>
+              <!--供應商狀況-->
+              <q-td key="third_party_status" :props="props">
+                {{
+                  props.row.third_party_status === 0
+                    ? ""
+                    : $t(
+                        SAVE_STATUS_TYPE.I18nKeys[props.row.third_party_status as SAVE_STATUS_TYPE.Enums] ||
+                          "common.unknow"
+                      )
+                }}
+              </q-td>
+              <q-td key="third_party_updated_date" :props="props">
+                {{ props.row.third_party_updated_date ? genTimeFormat(props.row.third_party_updated_date) : "" }}
+              </q-td>
               <q-td key="operator" :props="props">
                 {{ props.row.operator }}
               </q-td>
@@ -628,6 +642,20 @@
         align: "center"
       },
       {
+        name: "third_party_status",
+        label: t("table_header.supplier_status"),
+        field: "third_party_status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "third_party_updated_date",
+        label: t("table_header.supplier_update_time"),
+        field: "third_party_updated_date",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "operator",
         label: t("table_header.operator"),
         field: "operator",
@@ -982,9 +1010,13 @@
       })
       onSubmit(catchQueryForm)
     } else {
+      let errorMsg = res.msg
+      if (res.code === 400) {
+        errorMsg = t("error_msg.cannot_be_approved")
+      }
       $q.notify({
         type: "negative",
-        message: res.msg,
+        message: errorMsg,
         position: "top",
         timeout: 300
       })
@@ -1004,9 +1036,13 @@
       })
       onSubmit(catchQueryForm)
     } else {
+      let errorMsg = res.msg
+      if (res.code === 400) {
+        errorMsg = t("error_msg.cannot_be_rejected")
+      }
       $q.notify({
         type: "negative",
-        message: res.msg,
+        message: errorMsg,
         position: "top",
         timeout: 300
       })

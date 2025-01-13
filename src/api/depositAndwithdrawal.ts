@@ -92,6 +92,15 @@ export const getWithdrawDetail = (params: Request.GetDepositAndWithdrawalDetail)
       name: "getWithdrawDetail"
     }
   )
+/*鎖單*/
+export const WithdrawLlocked = (params: Request.GetDepositAndWithdrawalDetail) =>
+  put<Response.DepositAndWithdrawalDetailItem>(
+    `/withdraw_entry/${params.id}/seize`,
+    {},
+    {
+      name: "WithdrawLlocked"
+    }
+  )
 
 export const getWithdrawsList = (params: Request.GetDepositAndWithdrawalList) => {
   const { genTimeFormat } = useCommon()
