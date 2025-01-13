@@ -171,6 +171,7 @@ export default {
     "sure_to_force_send_reward": "确认要强制派发吗",
     "sure_to_delete_commission_settings": "确定要删除佣金设定吗",
     "sure_to_delete_ip_address": "确定要删此IP吗",
+    "sure_to_lock": "此订单已被其他操作员锁定，是否更换锁单操作员？",
     "edit_member_level": "编辑层级",
     "vip_avatar": "VIP头像",
     "vip_avatar_tip_1": "图片尺寸150*150px",
@@ -560,7 +561,9 @@ export default {
     "batch_disable": "批次停用",
     "single_adjustment": "单笔调整",
     "batch_adjustment": "批次调整",
-    "please_select_file": "请选择档案"
+    "please_select_file": "请选择档案",
+    "locked": "锁定",
+    "has_locked": "已被锁定"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -1097,7 +1100,9 @@ export default {
     "active_member_accounts": "活跃会员帐号",
     "total_deposit_amounts": "累计存款金额",
     "valid_bet_amount": "有效投注额",
-    "last_operation_time": "最后操作时间"
+    "last_operation_time": "最后操作时间",
+    "supplier_update_time": "供应商更新时间",
+    "supplier_status": "供应商状态"
   },
   "message": {
     "success": "成功",
@@ -1346,7 +1351,9 @@ export default {
     "default_language_error": "预设语系必须是选择有勾选的开放语系",
     "please_enter_domain_name": "请输入网域名称",
     "please_enter_domain": "请输入网域",
-    "cannot_less_than": "不可小于"
+    "cannot_less_than": "不可小于",
+    "cannot_be_approved": "此订单已由玩家取消，无法通过",
+    "cannot_be_rejected": "此订单已由玩家取消，无法拒绝"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1636,7 +1643,9 @@ export default {
     "success": "成功",
     "under_review": "审核中",
     "fail": "失败",
-    "failed_tag_blocking": "失败-标签阻挡"
+    "failed_tag_blocking": "失败-标签阻挡",
+    "order_locked": "锁单",
+    "membership_cancelled": "会员取消"
   },
   "first_deposit_type": {
     "yes": "是",
@@ -1789,9 +1798,11 @@ export default {
     "withdrawal_rejected": "出款取消",
     "promoton_bonus": "優惠活動",
     "rebate": "返水",
-    "commission": "代理",
+    "commission": "代理佣金",
     "vip_bonus": "VIP奖励",
-    "birthday_bonus": "生日奖励"
+    "birthday_bonus": "生日奖励",
+    "bonus_wallet_trans": "赠金转账",
+    "affiliate_agent_rebate": "合营代理返佣"
   },
   "kyc_type": {
     "id": "身分证",

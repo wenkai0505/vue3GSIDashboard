@@ -171,6 +171,7 @@ export default {
     "sure_to_force_send_reward": "確認要強制派發嗎",
     "sure_to_delete_commission_settings": "確定要刪除佣金設定嗎",
     "sure_to_delete_ip_address": "確定要刪此IP嗎",
+    "sure_to_lock": "此訂單已被其他操作員鎖定，是否更換鎖單操作員?",
     "edit_member_level": "編輯層級",
     "vip_avatar": "VIP頭像",
     "vip_avatar_tip_1": "圖片尺寸150*150px",
@@ -560,7 +561,9 @@ export default {
     "batch_disable": "批次停用",
     "single_adjustment": "單筆調整",
     "batch_adjustment": "批次調整",
-    "please_select_file": "請選擇檔案"
+    "please_select_file": "請選擇檔案",
+    "locked": "鎖定",
+    "has_locked": "已被鎖定"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1097,7 +1100,9 @@ export default {
     "active_member_accounts": "活躍會員帳號",
     "total_deposit_amounts": "累計存款金額",
     "valid_bet_amount": "有效投注額",
-    "last_operation_time": "最後操作時間"
+    "last_operation_time": "最後操作時間",
+    "supplier_update_time": "供應商更新時間",
+    "supplier_status": "供應商狀態"
   },
   "message": {
     "success": "成功",
@@ -1346,7 +1351,9 @@ export default {
     "default_language_error": "預設語系必須是選擇有勾選的開放語系",
     "please_enter_domain_name": "請輸入網域名稱",
     "please_enter_domain": "請輸入網域",
-    "cannot_less_than": "不可小於"
+    "cannot_less_than": "不可小於",
+    "cannot_be_approved": "此訂單已由玩家取消，無法通過",
+    "cannot_be_rejected": "此訂單已由玩家取消，無法拒絕"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1636,7 +1643,9 @@ export default {
     "success": "成功",
     "under_review": "審核中",
     "fail": "失敗",
-    "failed_tag_blocking": "失敗-標籤阻擋"
+    "failed_tag_blocking": "失敗-標籤阻擋",
+    "order_locked": "鎖單",
+    "membership_cancelled": "會員取消"
   },
   "first_deposit_type": {
     "yes": "是",
@@ -1789,9 +1798,11 @@ export default {
     "withdrawal_rejected": "出款取消",
     "promoton_bonus": "优惠活动",
     "rebate": "返水",
-    "commission": "代理",
+    "commission": "代理佣金",
     "vip_bonus": "VIP獎勵",
-    "birthday_bonus": "生日獎勵"
+    "birthday_bonus": "生日獎勵",
+    "bonus_wallet_trans": "贈金轉帳",
+    "affiliate_agent_rebate": "合營代理返佣"
   },
   "kyc_type": {
     "id": "身分證",

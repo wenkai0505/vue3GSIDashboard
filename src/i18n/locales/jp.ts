@@ -171,6 +171,7 @@ export default {
     "sure_to_force_send_reward": "強制的に支払いますか？",
     "sure_to_delete_commission_settings": "この手数料設定を削除しますか？",
     "sure_to_delete_ip_address": "このIPを削除しますか？",
+    "sure_to_lock": "この注文は他のオペレーターによってロックされています。ロックオペレーターを変更しますか？",
     "edit_member_level": "レベルを編集する",
     "vip_avatar": "VIPアイコン",
     "vip_avatar_tip_1": "画像サイズ150150ピクセル",
@@ -560,7 +561,9 @@ export default {
     "batch_disable": "バッチ非アクティブ化",
     "single_adjustment": "単一調整",
     "batch_adjustment": "一括調整",
-    "please_select_file": "ファイルを選択してください"
+    "please_select_file": "ファイルを選択してください",
+    "locked": "ロック",
+    "has_locked": "ロックされています"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1097,7 +1100,9 @@ export default {
     "active_member_accounts": "アクティブ会員アカウント",
     "total_deposit_amounts": "累計預金金額",
     "valid_bet_amount": "有効ベット額",
-    "last_operation_time": "最終操作時間"
+    "last_operation_time": "最終操作時間",
+    "supplier_update_time": "サプライヤー更新時間",
+    "supplier_status": "サプライヤーの状態"
   },
   "message": {
     "success": "成功",
@@ -1346,7 +1351,9 @@ export default {
     "default_language_error": "デフォルトの言語は、チェック マークがオンになっているオープン言語である必要があります。",
     "please_enter_domain_name": "ドメイン名を入力してください",
     "please_enter_domain": "ドメインを入力してください",
-    "cannot_less_than": "より小さくすることはできません"
+    "cannot_less_than": "より小さくすることはできません",
+    "cannot_be_approved": "この注文はプレイヤーによってキャンセルされ、承認できません。",
+    "cannot_be_rejected": "この注文はプレイヤーによってキャンセルされ、拒否できません。"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1636,7 +1643,9 @@ export default {
     "success": "成功",
     "under_review": "審査中",
     "fail": "失敗",
-    "failed_tag_blocking": "失敗 - ラベルブロック"
+    "failed_tag_blocking": "失敗 - ラベルブロック",
+    "order_locked": "注文ロック",
+    "membership_cancelled": "会員キャンセル"
   },
   "first_deposit_type": {
     "yes": "はい",
@@ -1791,7 +1800,9 @@ export default {
     "rebate": "キャッシュバック",
     "commission": "代理",
     "vip_bonus": "VIP特典",
-    "birthday_bonus": "誕生日特典"
+    "birthday_bonus": "誕生日特典",
+    "bonus_wallet_trans": "ボーナス送金",
+    "affiliate_agent_rebate": "提携代理手数料"
   },
   "kyc_type": {
     "id": "IDカード",

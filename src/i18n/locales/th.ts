@@ -171,6 +171,7 @@ export default {
     "sure_to_force_send_reward": "คุณแน่ใจหรือไม่ว่าต้องการบังคับใช้การกระจาย",
     "sure_to_delete_commission_settings": "คุณแน่ใจหรือไม่ว่าต้องการลบการตั้งค่าคอมมิชชั่น?",
     "sure_to_delete_ip_address": "คุณแน่ใจหรือไม่ว่าต้องการลบที่อยู่ IP",
+    "sure_to_lock": "คำสั่งซื้อนี้ถูกล็อกโดยผู้ปฏิบัติงานคนอื่น คุณต้องการเปลี่ยนผู้ล็อกคำสั่งหรือไม่?",
     "edit_member_level": "แก้ไขระดับสมาชิกแล้ว",
     "vip_avatar": "อวตารวีไอพี",
     "vip_avatar_tip_1": "ขนาดรูปภาพ 150*150px",
@@ -560,7 +561,9 @@ export default {
     "batch_disable": "ปิดการใช้งานแบทช์",
     "single_adjustment": "การปรับเดี่ยว",
     "batch_adjustment": "การปรับแบทช์",
-    "please_select_file": "กรุณาเลือกไฟล์"
+    "please_select_file": "กรุณาเลือกไฟล์",
+    "locked": "ล็อก",
+    "has_locked": "ถูกล็อกแล้ว"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -1097,7 +1100,9 @@ export default {
     "active_member_accounts": "บัญชีสมาชิกที่ใช้งานอยู่",
     "total_deposit_amounts": "ยอดเงินฝากสะสม",
     "valid_bet_amount": "ยอดเดิมพันที่ใช้ได้",
-    "last_operation_time": "เวลาทำงานล่าสุด"
+    "last_operation_time": "เวลาทำงานล่าสุด",
+    "supplier_update_time": "เวลาการอัปเดตของซัพพลายเออร์ ",
+    "supplier_status": "สถานะของซัพพลายเออร์"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1346,7 +1351,9 @@ export default {
     "default_language_error": "ภาษาเริ่มต้นจะต้องเป็นภาษาเปิดโดยเลือกเครื่องหมายถูกไว้",
     "please_enter_domain_name": "กรุณากรอกชื่อโดเมน",
     "please_enter_domain": "กรุณากรอกโดเมน",
-    "cannot_less_than": "ไม่สามารถน้อยกว่าได้"
+    "cannot_less_than": "ไม่สามารถน้อยกว่าได้",
+    "cannot_be_approved": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถอนุมัติได้",
+    "cannot_be_rejected": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถปฏิเสธได้"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1636,7 +1643,9 @@ export default {
     "success": "ความสำเร็จ",
     "under_review": "อยู่ระหว่างการตรวจสอบ",
     "fail": "ล้มเหลว",
-    "failed_tag_blocking": "การบล็อกแท็กล้มเหลว"
+    "failed_tag_blocking": "การบล็อกแท็กล้มเหลว",
+    "order_locked": "ล็อกคำสั่งซื้อ",
+    "membership_cancelled": "ยกเลิกสมาชิก"
   },
   "first_deposit_type": {
     "yes": "ย",
@@ -1791,7 +1800,9 @@ export default {
     "rebate": "ส่วนลด",
     "commission": "คอมมิชชั่น",
     "vip_bonus": "รางวัล VIP",
-    "birthday_bonus": "รางวัลวันเกิด"
+    "birthday_bonus": "รางวัลวันเกิด",
+    "bonus_wallet_trans": "การโอนโบนัส",
+    "affiliate_agent_rebate": "ค่าคอมมิชชั่นตัวแทนพันธมิตร"
   },
   "kyc_type": {
     "id": "บัตรประจำตัวประชาชน",

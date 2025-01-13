@@ -73,5 +73,6 @@ export default {
   "kyc_status": {},
   "kyc_common": {},
   "website_settings_reg": {},
-  "member_customize_column": {}
+  "member_customize_column": {},
+  "promotion": {}
 };

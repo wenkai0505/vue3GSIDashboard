@@ -171,6 +171,7 @@ export default {
     "sure_to_force_send_reward": "Bạn có chắc chắn muốn buộc gửi không?",
     "sure_to_delete_commission_settings": "Bạn có chắc chắn muốn xóa cài đặt hoa hồng không?",
     "sure_to_delete_ip_address": "Bạn có chắc chắn muốn xóa địa chỉ IP?",
+    "sure_to_lock": "Đơn hàng này đã bị khóa bởi một người vận hành khác. Bạn có muốn thay đổi người khóa đơn hàng không?",
     "edit_member_level": "chỉnh sửa cấp bậc",
     "vip_avatar": "Hình đại diện VIP",
     "vip_avatar_tip_1": "Kích thước hình ảnh 150*150px",
@@ -560,7 +561,9 @@ export default {
     "batch_disable": "Vô hiệu hóa hàng loạt",
     "single_adjustment": "Điều chỉnh đơn",
     "batch_adjustment": "Điều chỉnh hàng loạt",
-    "please_select_file": "Vui lòng chọn một tập tin"
+    "please_select_file": "Vui lòng chọn một tập tin",
+    "locked": "Khóa",
+    "has_locked": "Đã Bị Khóa"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1097,7 +1100,9 @@ export default {
     "active_member_accounts": "Tài khoản thành viên hoạt động",
     "total_deposit_amounts": "Tổng số tiền gửi tích lũy",
     "valid_bet_amount": "Số tiền cược hợp lệ",
-    "last_operation_time": "Thời gian hoạt động cuối cùng"
+    "last_operation_time": "Thời gian hoạt động cuối cùng",
+    "supplier_update_time": "Thời gian cập nhật nhà cung cấp",
+    "supplier_status": "Trạng thái nhà cung cấp"
   },
   "message": {
     "success": "Thành công",
@@ -1346,7 +1351,9 @@ export default {
     "default_language_error": "Ngôn ngữ mặc định phải là ngôn ngữ mở có dấu kiểm được chọn",
     "please_enter_domain_name": "Vui lòng nhập tên miền",
     "please_enter_domain": "Vui lòng nhập miền",
-    "cannot_less_than": "Không thể ít hơn"
+    "cannot_less_than": "Không thể ít hơn",
+    "cannot_be_approved": "Đơn hàng này đã bị hủy bởi người chơi, không thể chấp thuận.",
+    "cannot_be_rejected": "Đơn hàng này đã bị hủy bởi người chơi, không thể từ chối."
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1636,7 +1643,9 @@ export default {
     "success": "Thành công",
     "under_review": "Đang được xem xét",
     "fail": "Thất bại",
-    "failed_tag_blocking": "Chặn thẻ không thành công"
+    "failed_tag_blocking": "Chặn thẻ không thành công",
+    "order_locked": "Khóa Đơn Hàng",
+    "membership_cancelled": "Hủy Thành Viên"
   },
   "first_deposit_type": {
     "yes": "Y",
@@ -1791,7 +1800,9 @@ export default {
     "rebate": "Hạ giá",
     "commission": "Nhiệm vụ",
     "vip_bonus": "Phần thưởng VIP",
-    "birthday_bonus": "Phần thưởng sinh nhật"
+    "birthday_bonus": "Phần thưởng sinh nhật",
+    "bonus_wallet_trans": "Chuyển tiền thưởng",
+    "affiliate_agent_rebate": "Hoa hồng đại lý liên kết"
   },
   "kyc_type": {
     "id": "CMND",

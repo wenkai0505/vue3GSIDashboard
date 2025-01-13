@@ -171,6 +171,7 @@ export default {
     "sure_to_force_send_reward": "Are you sure you want to force distribution?",
     "sure_to_delete_commission_settings": "Are you sure you want to delete commission settings?",
     "sure_to_delete_ip_address": "Are you sure you want to delete IP address?",
+    "sure_to_lock": "This order has been locked by another operator. Do you want to change the lock operator?",
     "edit_member_level": "Edited member level",
     "vip_avatar": "VIP avatar",
     "vip_avatar_tip_1": "Image size 150*150px",
@@ -560,7 +561,9 @@ export default {
     "batch_disable": "Batch Disable",
     "single_adjustment": "Single Adjustment",
     "batch_adjustment": "Batch Adjustment",
-    "please_select_file": "Please select a file"
+    "please_select_file": "Please select a file",
+    "locked": "Locked",
+    "has_locked": "Has Been Locked"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1097,7 +1100,9 @@ export default {
     "active_member_accounts": "Active Member Accounts",
     "total_deposit_amounts": "Total Deposit Amount",
     "valid_bet_amount": "Valid Bet Amount",
-    "last_operation_time": "Last Operation Time"
+    "last_operation_time": "Last Operation Time",
+    "supplier_update_time": "Supplier Update Time",
+    "supplier_status": "Supplier Status"
   },
   "message": {
     "success": "Success",
@@ -1346,7 +1351,9 @@ export default {
     "default_language_error": "The default language must be an open language with a check mark selected",
     "please_enter_domain_name": "Please enter the domain name",
     "please_enter_domain": "Please enter the domain",
-    "cannot_less_than": "Cannot be less than"
+    "cannot_less_than": "Cannot be less than",
+    "cannot_be_approved": "This order has been canceled by the player and cannot be approved.",
+    "cannot_be_rejected": "This order has been canceled by the player and cannot be rejected."
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1636,7 +1643,9 @@ export default {
     "success": "Success",
     "under_review": "Under Review",
     "fail": "Fail",
-    "failed_tag_blocking": "Failed  Tag Blocking"
+    "failed_tag_blocking": "Failed  Tag Blocking",
+    "order_locked": "Order Locked",
+    "membership_cancelled": "Membership Cancelled"
   },
   "first_deposit_type": {
     "yes": "Y",
@@ -1789,9 +1798,11 @@ export default {
     "withdrawal_rejected": "Withdrawal canceled",
     "promoton_bonus": "Promotions",
     "rebate": "Rebate",
-    "commission": "Commission",
+    "commission": "Agent Commission",
     "vip_bonus": "VIP Bonus",
-    "birthday_bonus": "Birthday Bonus"
+    "birthday_bonus": "Birthday Bonus",
+    "bonus_wallet_trans": "Bonus Transfer",
+    "affiliate_agent_rebate": "Affiliate Agent Rebate"
   },
   "kyc_type": {
     "id": "ID card",
