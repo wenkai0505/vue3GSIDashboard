@@ -588,7 +588,7 @@
 
     form.value.remark = data.remark
     form.value.img = data.img_base64
-    form.value.titles = data.titles
+    form.value.titles = data.titles ? data.titles : []
 
     form.value.valid_bet_amount = {}
     form.value.deposit_amount = {}
