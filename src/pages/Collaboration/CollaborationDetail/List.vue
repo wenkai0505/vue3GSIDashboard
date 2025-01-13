@@ -14,8 +14,8 @@
             <q-tr>
               <!-- 結算週期 -->
               <q-td key="started_at" :props="props">
-                {{ genTimeFormat(props.row.started_at, "yyyy-MM-dd HH:mm") }}~{{
-                  genTimeFormat(props.row.ended_at, "yyyy-MM-dd HH:mm")
+                {{ genTimeFormat(props.row.started_at, "yyyy-MM-dd") }}~{{
+                  genTimeFormat(props.row.ended_at, "yyyy-MM-dd")
                 }}
               </q-td>
               <!-- 會員帳號 -->

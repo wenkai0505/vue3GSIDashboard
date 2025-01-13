@@ -33,12 +33,18 @@
             <q-tr>
               <!-- 勾選框 -->
               <q-td v-if="permission.edit" class="text-center">
-                <q-checkbox v-model="selection.list" :val="props.row" dense color="main-color" />
+                <q-checkbox
+                  v-model="selection.list"
+                  :val="props.row"
+                  dense
+                  color="main-color"
+                  :disable="props.row.status !== COLLABORATION_DISTRIBUTION_STATUS.Enums.NotDistributed"
+                />
               </q-td>
               <!-- 結算週期 -->
               <q-td key="started_at" :props="props">
-                {{ genTimeFormat(props.row.started_at, "yyyy-MM-dd HH:mm") }}~{{
-                  genTimeFormat(props.row.ended_at, "yyyy-MM-dd HH:mm")
+                {{ genTimeFormat(props.row.started_at, "yyyy-MM-dd") }}~{{
+                  genTimeFormat(props.row.ended_at, "yyyy-MM-dd")
                 }}
               </q-td>
               <!-- 會員帳號 -->
@@ -208,7 +214,12 @@
         selection.list = []
         return
       }
-      selection.list = tableData.value.map((item: CollaborationReviewItem) => item)
+      selection.list = tableData.value
+        .filter(
+          (item: CollaborationReviewItem) => item.status === COLLABORATION_DISTRIBUTION_STATUS.Enums.NotDistributed
+        )
+        .map((item: CollaborationReviewItem) => item)
+      console.log(selection.list)
     }
   })
 
@@ -416,6 +427,7 @@
       })
 
       closeDistributeDialog()
+      closeDistributeLoading()
     } catch (error) {
       // used for error handling and avoid keep loading issue
       console.error("Error during distribution:", error)
@@ -453,6 +465,7 @@
         position: "top",
         timeout: 1000
       })
+      closeRejectLoading()
       return
     }
     onSubmit(catchQueryForm)

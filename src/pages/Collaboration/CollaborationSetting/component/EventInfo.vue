@@ -138,7 +138,12 @@
           <div class="q-pb-xs">{{ $t("table_header.settle_cycle") }}</div>
           <div class="q-pt-sm">
             <div class="row items-center col-12">
-              <q-radio v-model="form.basic_setting.settlement_type" :val="1" :label="$t('settlement_cycle.weekly')" />
+              <q-radio
+                v-model="form.basic_setting.settlement_type"
+                :val="1"
+                :label="$t('settlement_cycle.weekly')"
+                :disable="checkSettleCycle"
+              />
               <div class="q-ml-md row items-center">
                 <span class="">{{ $t("common.every_week") }}</span>
                 <q-select
@@ -151,11 +156,17 @@
                   map-options
                   standout="bg-white text-black"
                   rounded
+                  :disable="checkSettleCycle"
                 />
               </div>
             </div>
             <div class="row items-center col-12">
-              <q-radio v-model="form.basic_setting.settlement_type" :val="2" :label="$t('settlement_cycle.monthly')" />
+              <q-radio
+                v-model="form.basic_setting.settlement_type"
+                :val="2"
+                :label="$t('settlement_cycle.monthly')"
+                :disable="checkSettleCycle"
+              />
             </div>
           </div>
         </div>
@@ -274,7 +285,7 @@
   const { collaborationItem: form } = storeToRefs(collaborationStore)
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
-
+  const checkSettleCycle = ref(true)
   const weekDropdownList = computed(() => {
     const weeks = genWeeks()
     return weeks.map((e) => {
@@ -490,17 +501,21 @@
     if (form.value.basic_setting.started_at !== "") {
       dateTimeSelector.from = format(new Date(form.value.basic_setting.started_at), "yyyy-MM-dd")
       dateTimeSelector.to = format(new Date(form.value.basic_setting.ended_at), "yyyy-MM-dd")
+    } else {
+      checkSettleCycle.value = false
     }
     if (form.value.basic_setting.ended_at !== "") {
       dateTimeSelector.fromHms = format(form.value.basic_setting.started_at, "HH:mm:ss")
       dateTimeSelector.toHms = format(form.value.basic_setting.ended_at, "HH:mm:ss")
     }
+
     /* dateTimeSelector.from = format(new Date(form.value.basic_setting.started_at), "yyyy-MM-dd")
     dateTimeSelector.to = format(new Date(form.value.basic_setting.ended_at), "yyyy-MM-dd")
     dateTimeSelector.fromHms = format(form.value.basic_setting.started_at, "HH:mm:ss")
     dateTimeSelector.toHms = format(form.value.basic_setting.ended_at, "HH:mm:ss")*/
     // formatReward(form.value)
   })
+
   const inputElement = ref() as Ref<QInput>
   const proxyPopup = ref() as Ref<QPopupProxy>
   const isProxyShow = ref(false)
