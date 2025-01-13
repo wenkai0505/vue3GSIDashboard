@@ -233,7 +233,6 @@
                             :disable="item.disable"
                             v-if="
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="(value) => updateRequireStatus(item.id, 'agent_create_display', value)"
@@ -250,7 +249,6 @@
                             :disable="item.disable"
                             v-if="
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="

@@ -2,7 +2,7 @@
   <q-select
     v-model="model"
     outlined
-    :options="props.item.values"
+    :options="SelectOptions"
     map-options
     emit-value
     :hide-selected="!model"
@@ -13,10 +13,12 @@
 </template>
 
 <script setup lang="ts">
-  import { computed } from "vue"
+  import { computed, onMounted, reactive } from "vue"
   import { INPUT_TYPE } from "src/utils/constants"
   import { useRule } from "src/hook/useRule"
   import type * as Response from "src/api/response.type"
+  import { LANGUAGE_TYPE, MEMBER_COLUMN_NAME } from "src/utils/constants"
+  import { useLanguageStore } from "@/stores/languageStore"
 
   interface Props {
     modelValue: any // 欄位為動態, 無法預先定義
@@ -54,7 +56,49 @@
     }
   })
 
+  const SelectOptions = computed(() => {
+    return props.item.column_name === MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL
+      ? dropdownData.memberLevel
+      : props.item.values
+  })
+
   const Rules = useRule()
+  const languageStore = useLanguageStore()
+
+  function getDynamicLangValue(data: any): string {
+    if (!data) return ""
+    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
+    if (nowLang in data) {
+      return data[nowLang]
+    } else {
+      for (const key in data) {
+        return data[key as LANGUAGE_TYPE.Enums]
+      }
+    }
+    return ""
+  }
+  const dropdownData = reactive<{
+    memberLevel: {
+      label: string
+      value: number
+    }[]
+  }>({
+    memberLevel: []
+  })
+
+  onMounted(() => {
+    if (props.item.column_name === MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL) {
+      dropdownData.memberLevel = props.item.values.map((e) => {
+        const label = getDynamicLangValue(e.label)
+        const value = typeof e.value === "number" ? e.value : parseFloat(e.value)
+        return {
+          label,
+          value
+        }
+      })
+      model.value = dropdownData.memberLevel[0].value
+    }
+  })
 </script>
 
 <style scoped lang="scss"></style>
