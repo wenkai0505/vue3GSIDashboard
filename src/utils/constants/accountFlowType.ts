@@ -39,7 +39,7 @@ export const enum Enums {
   COMMISSION = 12,
 
   // 合營代理返佣
-  AFFILIATE_AGENT_REBATE = 14
+  AFFILIATE_AGENT_REBATE = 13
 }
 
 export const I18nKeys: Record<Enums, string> = {
