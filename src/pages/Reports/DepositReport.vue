@@ -99,7 +99,7 @@
   const { t } = useI18n()
 
   const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
+    submitOnLoaded: false,
     allowSameSubmit: true,
     usePagination: true,
     useCurrency: true,

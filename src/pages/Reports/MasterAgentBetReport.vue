@@ -80,7 +80,7 @@
   const { permission } = usePermission()
 
   const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
+    submitOnLoaded: false,
     allowSameSubmit: true,
     usePagination: true,
     useAdminAgentAccount: true,
