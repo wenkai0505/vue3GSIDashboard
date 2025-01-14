@@ -492,7 +492,7 @@ export default {
     "kyc": "KYC",
     "news": "TIN TỨC",
     "collaborationDomain": "Quản lý miền liên kết",
-    "collaboration_management": "Đại lý liên kết",
+    "collaboration_management": "Chiến lược hợp tác đại lý",
     "collaboration_setting": "Thiết lập chương trình liên kết",
     "collaboration_review": "Xét duyệt chương trình liên kết",
     "collaboration_detail": "Chi tiết chương trình liên kết"
@@ -1802,7 +1802,7 @@ export default {
     "vip_bonus": "Phần thưởng VIP",
     "birthday_bonus": "Phần thưởng sinh nhật",
     "bonus_wallet_trans": "Chuyển tiền thưởng",
-    "affiliate_agent_rebate": "Hoa hồng đại lý liên kết"
+    "affiliate_agent_rebate": "Hoa hồng hợp tác đại lý"
   },
   "kyc_type": {
     "id": "CMND",

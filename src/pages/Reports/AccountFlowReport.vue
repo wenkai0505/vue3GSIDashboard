@@ -64,6 +64,10 @@
                     ]
                   </div>
                 </div>
+                <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.AFFILIATE_AGENT_REBATE">
+                  <!--合營反佣-->
+                  {{ $t("menu.collaboration_management") }}
+                </div>
               </q-td>
               <q-td key="amount" :props="props">
                 {{ moneyFormat(props.row.amount, 2) }}

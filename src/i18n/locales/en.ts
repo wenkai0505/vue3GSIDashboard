@@ -492,7 +492,7 @@ export default {
     "kyc": "KYC",
     "news": "NEWS",
     "collaborationDomain": "Affiliate Domain Management",
-    "collaboration_management": "Affiliate Agent",
+    "collaboration_management": "Agent Collaboration Strategy",
     "collaboration_setting": "Affiliate Program Setup",
     "collaboration_review": "Affiliate Program Review",
     "collaboration_detail": "Affiliate Program Details"
@@ -1802,7 +1802,7 @@ export default {
     "vip_bonus": "VIP Bonus",
     "birthday_bonus": "Birthday Bonus",
     "bonus_wallet_trans": "Bonus Transfer",
-    "affiliate_agent_rebate": "Affiliate Agent Rebate"
+    "affiliate_agent_rebate": "Agent Collaboration Commission"
   },
   "kyc_type": {
     "id": "ID card",

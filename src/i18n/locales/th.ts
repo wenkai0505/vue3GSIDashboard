@@ -492,7 +492,7 @@ export default {
     "kyc": "KYC",
     "news": "NEWS",
     "collaborationDomain": "การจัดการโดเมนพันธมิตร",
-    "collaboration_management": "ตัวแทนพันธมิตร",
+    "collaboration_management": "กลยุทธ์ความร่วมมือของตัวแทน",
     "collaboration_setting": "การตั้งค่าแผนพันธมิตร",
     "collaboration_review": "การตรวจสอบแผนพันธมิตร",
     "collaboration_detail": "รายละเอียดแผนพันธมิตร"
@@ -1802,7 +1802,7 @@ export default {
     "vip_bonus": "รางวัล VIP",
     "birthday_bonus": "รางวัลวันเกิด",
     "bonus_wallet_trans": "การโอนโบนัส",
-    "affiliate_agent_rebate": "ค่าคอมมิชชั่นตัวแทนพันธมิตร"
+    "affiliate_agent_rebate": "ค่าคอมมิชชั่นความร่วมมือของตัวแทน"
   },
   "kyc_type": {
     "id": "บัตรประจำตัวประชาชน",
