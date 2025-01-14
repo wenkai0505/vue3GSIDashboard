@@ -90,7 +90,7 @@
                 <span v-else> N </span>
               </q-td>
               <q-td key="status" :props="props">
-                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums]) }}
+                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <!-- 失敗訊息 -->
               <q-td key="remark" :props="props">
