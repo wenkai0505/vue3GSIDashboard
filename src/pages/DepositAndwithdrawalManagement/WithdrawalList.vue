@@ -811,10 +811,9 @@
 
     dialogBankData[0].bank_account = data.bank_detail.bank_account ? (data.bank_detail.bank_account as string) : ""
 
-    dialogBankData[0].crypto = data.crypto_detail.crypto
-    dialogBankData[0].chain = data.crypto_detail.chain
-    dialogBankData[0].wallet_address = data.crypto_detail.wallet_address
-
+    dialogBankData[0].crypto = data.crypto_detail?.crypto || ""
+    dialogBankData[0].chain = data.crypto_detail?.chain || ""
+    dialogBankData[0].wallet_address = data.crypto_detail?.wallet_address || ""
     /*虛擬幣相關*/
 
     //彈窗存款明細
