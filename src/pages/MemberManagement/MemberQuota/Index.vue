@@ -1,5 +1,6 @@
 <template>
   <div class="q-pa-md">
+    {{ queryConfigs }}
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template v-slot:mainContent>
         <div class="row q-mb-md justify-end">
