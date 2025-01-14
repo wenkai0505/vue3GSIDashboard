@@ -18,6 +18,8 @@
             class="q-ml-md"
             style="min-width: 4.6875rem"
             :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
+            @update:model-value="handleCurrency"
+            :loading="spinShow"
           />
           <q-btn
             outline
@@ -50,6 +52,14 @@
           row-key="id"
           table-header-class="bg-success"
         >
+          <template v-slot:header="props">
+            <table-header-sort
+              :columns="props.cols"
+              :orderType="orderType"
+              :sortType="sortType"
+              @sort-update="handleSortClick"
+            />
+          </template>
           <template #body="props">
             <q-tr>
               <!-- 會員帳號 -->
@@ -163,6 +173,9 @@
 
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { useSiteStore } from "@/stores/siteStore"
+  import { useTableSort } from "@/hook/useTableSort"
+  import TableHeaderSort from "@/components/tables/TableHeaderSort.vue"
 
   const $q = useQuasar()
   const { envData } = useEnv()
@@ -274,13 +287,39 @@
   const currentCurrency = ref(0)
 
   const languageStore = useLanguageStore()
-  const { search, tableData, totalSize } = useSearch(getMemberList)
+  const { search, tableData, totalSize, spinShow } = useSearch(getMemberList)
   const { genTimeFormat, moneyFormat } = useCommon()
+  const siteStore = useSiteStore()
+  const { orderType, sortType, handleSort } = useTableSort()
+
   let catchQueryForm: GetMemberList
   async function onSubmit(queryForm: GetMemberList) {
     catchQueryForm = queryForm
     await search(queryForm)
   }
+
+  function handleCurrency(currency_id: number) {
+    router.replace({
+      query: {
+        ...route.query,
+        currency_id
+      }
+    })
+    const queryForm: GetMemberList = { ...catchQueryForm }
+    queryForm.currency_id = currency_id
+    onSubmit(queryForm)
+  }
+
+  function handleSortClick(field: string) {
+    if (spinShow.value) return
+
+    handleSort(field)
+    const queryForm: GetMemberList = { ...catchQueryForm }
+    queryForm.order_type = orderType.value
+    queryForm.sort_type = sortType.value
+    onSubmit(queryForm)
+  }
+
   /*
   const catchQueryForms = (params: GetMemberList) => {
     catchQueryForm = params
@@ -327,7 +366,7 @@
         name: "balance",
         label: t("common.balance"),
         field: "balance",
-        sortable: false,
+        sortable: siteStore.isCredit,
         align: "center"
       },
       {
@@ -364,6 +403,7 @@
   })
 
   const router = useRouter()
+  const route = useRoute()
   const onAction = (row: MemberItem) => {
     router.push({
       name: "MemberListEdit",
@@ -384,8 +424,21 @@
   onMounted(async () => {
     await queryStore.getMemberLevel()
     await queryStore.getCurrencyList()
+
+    if (route.query.currency_id) {
+      currentCurrency.value = parseInt(route.query.currency_id as string)
+      return
+    }
+
     if (queryStore.currencyList.length > 0) {
       currentCurrency.value = queryStore.currencyList[0].value
+      const currency_id = currentCurrency.value
+      router.replace({
+        query: {
+          ...route.query,
+          currency_id
+        }
+      })
     }
   })
   function getLevel(memberLevel: number) {

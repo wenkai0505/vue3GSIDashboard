@@ -55,6 +55,9 @@ export type GetMemberList = BaseRequest & {
   selfExclusionStatus: string
   activeStatus: ACTIVE_STATUS_TYPE.Enums
   gaming_site: number
+  order_type?: string
+  sort_type?: number
+  currency_id?: number
 }
 
 export type GetMemberLevelSettings = BaseRequest

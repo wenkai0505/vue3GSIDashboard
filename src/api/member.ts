@@ -36,7 +36,10 @@ export const getMemberList = (params: Request.GetMemberList) => {
     size: params.size,
     self_exclusion_status: params.selfExclusionStatus,
     active_status: params.activeStatus,
-    gaming_site: params.gaming_site
+    gaming_site: params.gaming_site,
+    order_type: params.order_type,
+    sort_type: params.sort_type ? parseInt(params.sort_type as any as string) : 0,
+    currency_id: params.currency_id ? parseInt(params.currency_id as any as string) : undefined
   }
   return get<Response.GetMemberList>("/member/list", payload, {
     name: "getMemberList",
