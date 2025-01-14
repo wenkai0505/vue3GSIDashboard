@@ -104,19 +104,23 @@
                 <template
                   v-if="
                     props.row.payment_type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment ||
-                    props.row.payment_type === FUND_METHOD_TYPE.Enums.CryptoWalletThird
+                    props.row.payment_type === FUND_METHOD_TYPE.Enums.CryptoWalletThird ||
+                    props.row.payment_type === FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
                   "
                 >
                   <q-btn
                     color="green"
-                    :disable="props.row.status !== 1"
+                    :disable="props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
                     class="q-mr-xs"
                     @click="onConfirm(props.row.id)"
                     >{{ $t("btn.pass") }}</q-btn
                   >
-                  <q-btn color="red" :disable="props.row.status !== 1" @click="onReject(props.row.id)">{{
-                    $t("btn.reject")
-                  }}</q-btn>
+                  <q-btn
+                    color="red"
+                    :disable="props.row.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                    @click="onReject(props.row.id)"
+                    >{{ $t("btn.reject") }}</q-btn
+                  >
                 </template>
 
                 <template
