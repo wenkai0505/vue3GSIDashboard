@@ -168,7 +168,7 @@
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const { genTimeFormat, genSevenDay } = useCommon()
+  const { genTimeFormat, genDate } = useCommon()
   const store = useQueryStore()
   const eventbus = injectStrict(EventBusKey)
   const timezoneStore = useTimeZoneStore()
@@ -616,14 +616,19 @@
       props.configs.useMultiDateType
     ) {
       const now = new Date()
-      const sevenDaysAgo = new Date(now)
-      sevenDaysAgo.setDate(now.getDate() - 7)
+      const daysAgo = new Date(now)
+      daysAgo.setDate(
+        now.getDate() -
+          (props.configs.initialDateRange === undefined || props.configs.initialDateRange === null
+            ? 7
+            : props.configs.initialDateRange)
+      )
       if (route.query.start) {
         try {
           dateTimeSelector.from = genTimeFormat(parseInt(route.query.start as string), "yyyy-MM-dd", false)
           console.log(dateTimeSelector.from)
         } catch (e: any) {
-          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy-MM-dd")
+          dateTimeSelector.from = genDate(daysAgo, "yyyy-MM-dd")
         }
 
         if (props.configs.useTimePicker) {
@@ -638,7 +643,7 @@
           // 若時間篩選條件非必填，則預設值為 undefined
           dateTimeSelector.from = undefined
         } else {
-          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy-MM-dd")
+          dateTimeSelector.from = genDate(daysAgo, "yyyy-MM-dd")
 
           if (props.configs.useTimePicker) {
             dateTimeSelector.fromHms = "00:00:00"

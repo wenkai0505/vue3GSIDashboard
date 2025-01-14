@@ -121,6 +121,7 @@
       useGameCode: true,
       useDatePicker: true,
       useTimePicker: true,
+      initialDateRange: 0,
       useMultiBetReportDateType: true
     }
 

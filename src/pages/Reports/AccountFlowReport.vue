@@ -132,7 +132,8 @@
       useMemberAccount: true,
       useCurrency: true,
       useDatePicker: true,
-      useTimePicker: true
+      useTimePicker: true,
+      initialDateRange: 0
     }
 
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {

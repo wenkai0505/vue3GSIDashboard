@@ -36,6 +36,9 @@ export type IQueryConfig = {
   /** 是否啟用「時間選擇器」 */
   useTimePicker?: boolean
 
+  /** 初始的時間區間天數間隔(0:代表當天) */
+  initialDateRange?: number
+
   /** 日期時間選擇器的 label 名稱(i18n key) */
   customDateTimeLabelI18nKey?: string
 
@@ -270,7 +273,7 @@ export type IQueryConfig = {
   /*啟用帳號停用 SelfExclude */
   useSelfExclusionStatus?: boolean
 
-  [key: string]: boolean | string | undefined // 添加索引签名
+  [key: string]: boolean | string | undefined | number // 添加索引签名
 }
 
 export type IQueryParams = {
