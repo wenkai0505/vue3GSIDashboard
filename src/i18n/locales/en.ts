@@ -753,7 +753,7 @@ export default {
     "deposit_currency": "Requested Deposit Amount",
     "deposit": "Deposit",
     "expense_deductions": "Expense Deductions",
-    "handle_fee": "handling fee",
+    "handle_fee": "Handle fee",
     "discount": "Discount",
     "promotion": "Promotion",
     "audit": "Audit",
