@@ -295,6 +295,11 @@
   let catchQueryForm: GetMemberList
   async function onSubmit(queryForm: GetMemberList) {
     catchQueryForm = queryForm
+    if (currentCurrency.value) {
+      catchQueryForm.currency_id = currentCurrency.value
+    }
+    catchQueryForm.order_type = orderType.value
+    catchQueryForm.sort_type = sortType.value
     await search(queryForm)
   }
 
@@ -305,19 +310,14 @@
         currency_id
       }
     })
-    const queryForm: GetMemberList = { ...catchQueryForm }
-    queryForm.currency_id = currency_id
-    onSubmit(queryForm)
+    onSubmit(catchQueryForm)
   }
 
   function handleSortClick(field: string) {
     if (spinShow.value) return
 
     handleSort(field)
-    const queryForm: GetMemberList = { ...catchQueryForm }
-    queryForm.order_type = orderType.value
-    queryForm.sort_type = sortType.value
-    onSubmit(queryForm)
+    onSubmit(catchQueryForm)
   }
 
   /*
@@ -427,6 +427,7 @@
 
     if (route.query.currency_id) {
       currentCurrency.value = parseInt(route.query.currency_id as string)
+      catchQueryForm.currency_id = currentCurrency.value
       return
     }
 
@@ -439,6 +440,7 @@
           currency_id
         }
       })
+      catchQueryForm.currency_id = currentCurrency.value
     }
   })
   function getLevel(memberLevel: number) {

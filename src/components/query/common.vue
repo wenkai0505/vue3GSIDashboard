@@ -322,17 +322,15 @@
         }
       : undefined
 
-    const location = {
-      query: Object.assign({}, null, {
-        ...cacheQuery,
-        ..._pagination
-      })
-    }
+    const query = Object.assign({}, null, {
+      ...route.query,
+      ...cacheQuery,
+      ..._pagination
+    })
+
+    const location = { query }
     router.push(location).then(async () => {
-      emit("queryUpdate", {
-        ...cacheQuery,
-        ..._pagination
-      })
+      emit("queryUpdate", query)
     })
   }
 
