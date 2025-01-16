@@ -1,5 +1,3 @@
-edi
-
 <template>
   <div class="q-pa-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
@@ -694,7 +692,6 @@ edi
 
   const formatGameTableColumn = computed((): CustomColumn[] => {
     const providerName = "provider_name"
-
     const gameColumns = currencyDropdownList.map((currency) => {
       return {
         name: currency.value ? currency.value : "",
@@ -708,7 +705,7 @@ edi
     // 在開頭插入 providerName
     gameColumns.unshift({
       name: providerName,
-      label: providerName,
+      label: t("query_params.product_name"),
       field: providerName,
       sortable: false,
       align: "center"
@@ -718,6 +715,14 @@ edi
   })
   function goBack() {
     router.back()
+  }
+
+  function mapCurrency(productCurrency: string | undefined) {
+    // 找到對應的物件
+    const mappedCurrency = currencyDropdownList.find((item) => productCurrency === item.label)
+
+    // 如果找到則返回物件，否則返回 false
+    return mappedCurrency || false
   }
 
   interface productItem {
@@ -845,17 +850,26 @@ edi
             .map((currencyColumn) => {
               if (currencyColumn.name === "provider_name") return null // 跳过 provider_name 列
 
-              const matchingProduct = filteredItems.find(
-                (item) => item.currency === currencyColumn.label && item.product_name === product.product_name
-              )
-              return {
+              const mapC = mapCurrency(product.currency)
+              const defaultData = {
                 currencyId: Number(currencyColumn.name),
                 currency_name: currencyColumn.label,
                 rate: 0,
                 game_type: gameType.value,
-                product_code: matchingProduct ? matchingProduct.product_code : -1,
-                product_name: product.product_name
+                product_name: product.product_name,
+                product_code: -1
               }
+              //如果幣別mapiing不到那就所有幣別可以輸入 例如IDR2
+              if (!mapC) {
+                const matchingProductMapping = filteredItems.find((item) => item.product_name === product.product_name)
+                defaultData.product_code = matchingProductMapping?.product_code ?? -1
+              } else {
+                const matchingProduct = filteredItems.find(
+                  (item) => item.currency === currencyColumn.label && item.product_name === product.product_name
+                )
+                defaultData.product_code = matchingProduct ? matchingProduct.product_code : -1
+              }
+              return defaultData
             })
             .filter(Boolean) // 过滤掉 null 值
 
@@ -1147,5 +1161,9 @@ edi
   }
   ::v-deep(.q-tab__indicator) {
     display: none;
+  }
+
+  ::v-deep(.languageTab) {
+    justify-content: left !important;
   }
 </style>
