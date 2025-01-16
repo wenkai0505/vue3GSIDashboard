@@ -13,7 +13,10 @@ export default {
   "step_tip": {},
   "step_input_tip": {},
   "query_params": {},
-  "table_header": {},
+  "table_header": {
+    "handle_fee": "taxa de serviço",
+    "promotion": "promoção"
+  },
   "message": {},
   "member_level": {},
   "reward_type": {},
@@ -73,5 +76,6 @@ export default {
   "kyc_status": {},
   "kyc_common": {},
   "website_settings_reg": {},
-  "member_customize_column": {}
+  "member_customize_column": {},
+  "promotion": {}
 };
