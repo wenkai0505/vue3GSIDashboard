@@ -408,7 +408,7 @@
         e.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT || e.column_name === MEMBER_COLUMN_NAME.Enums.INVITE_CODE
     )
 
-    if (tempForm.length >= 2) {
+    if (tempForm.length === 2) {
       const hasTrueInFirst = Object.values(tempForm[0]).some((value) => typeof value === "boolean" && value === true)
 
       if (hasTrueInFirst) {
