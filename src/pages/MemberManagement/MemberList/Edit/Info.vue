@@ -1,47 +1,51 @@
 <template>
   <q-card ref="observedElement" class="q-py-xl no-shadow editWrapper">
-    <q-form>
+    <q-form @submit="onSubmit" @reset="onCancel">
+      <q-card-section class="q-pb-xs">
+        <div class="text-h6 text-bold">{{ $t("common.account_info") }}</div>
+      </q-card-section>
       <q-card-section class="q-pt-xs">
         <div class="row q-col-gutter-md">
-          <div class="col-3">
-            <q-input v-model="formData.account" outlined readonly stack-label :label="$t('table_header.account')" />
-          </div>
-          <div class="col-3">
-            <q-input
-              v-model="formData.password"
-              outlined
-              type="password"
-              stack-label
-              :loading="spinShow"
-              :label="$t('table_header.password')"
-            />
-          </div>
-          <div class="col-3">
-            <q-select
-              v-model="formData.member_level"
-              outlined
-              :options="dropdownData.memberLevelList"
-              disable
-              map-options
-              emit-value
-              :label="$t('table_header.member_level')"
-            />
-          </div>
-          <div class="col-3">
-            <q-select
-              v-model="formData.ref_id"
-              :options="accountOption"
-              use-input
-              hide-selected
-              fill-input
-              map-options
-              input-debounce="0"
-              @filter="filterAccount"
-              :label="`* ${$t('table_header.recommender')}`"
-              outlined
-              disable
-            />
-          </div>
+          <template v-for="item in memberColumnList" :key="item.column_name">
+            <template
+              v-if="
+                needCountryCodePhone &&
+                (item.column_name === MEMBER_COLUMN_NAME.Enums.COUNTRY ||
+                  item.column_name === MEMBER_COLUMN_NAME.Enums.PHONE)
+              "
+            >
+              <template v-if="item.column_name === MEMBER_COLUMN_NAME.Enums.PHONE">
+                <div class="col-3 row justify-between no-wrap">
+                  <SelectColumn
+                    v-if="columnCountryCode"
+                    v-model="accountInfoForm[columnCountryCode.column_name]"
+                    :item="columnCountryCode"
+                    class="col-4"
+                  />
+                  <InputColumn v-model="accountInfoForm[item.column_name]" :item="item" class="col-7" />
+                </div>
+              </template>
+            </template>
+            <div v-else-if="item.column_name === MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL" class="col-3">
+              <MemberLevel v-model="accountInfoForm[item.column_name]" :item="item" />
+            </div>
+            <div v-else-if="item.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT" class="col-3">
+              <RefAccountColumn v-model="accountInfoForm[item.column_name]" :item="item" />
+            </div>
+            <div v-else-if="item.type === INPUT_TYPE.Enums.INPUT" class="col-3">
+              <InputColumn v-model="accountInfoForm[item.column_name]" :item="item" />
+            </div>
+            <div v-else-if="item.type === INPUT_TYPE.Enums.SELECT" class="col-3">
+              <SelectColumn v-model="accountInfoForm[item.column_name]" :item="item" />
+            </div>
+            <div v-else-if="item.type === INPUT_TYPE.Enums.DATE" class="col-3">
+              <DateColumn v-model="accountInfoForm[item.column_name]" :item="item" />
+            </div>
+          </template>
+
+          <div class="col-12"></div>
+
+          <!-- 出款密碼 -->
           <q-card class="my-card col-3 q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
               <div>{{ $t("website_settings.withdrawal_password") }}</div>
@@ -56,6 +60,29 @@
               </q-btn>
             </q-card-actions>
           </q-card>
+
+          <!-- 啟停用 -->
+          <q-card class="my-card col-3 q-mt-sm bg-transparent">
+            <q-card-section class="text-black q-pa-sm">
+              <div>{{ $t("table_header.status") }}</div>
+            </q-card-section>
+            <q-card-actions align="left">
+              <div class="enable">
+                <q-toggle
+                  v-model="formData.enabled"
+                  :color="formData.enabled ? 'positive' : 'negative'"
+                  :false-value="false"
+                  :true-value="true"
+                  stack-label
+                  map-options
+                  :loading="spinShow"
+                  :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
+                />
+              </div>
+            </q-card-actions>
+          </q-card>
+
+          <!-- 凍結 -->
           <q-card class="my-card col-3 q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
               <div>{{ $t("query_params.account_status") }}</div>
@@ -73,37 +100,6 @@
               />
             </q-card-actions>
           </q-card>
-          <q-card class="my-card col-3 q-mt-sm bg-transparent">
-            <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("table_header.status") }}</div>
-            </q-card-section>
-
-            <q-card-actions align="left">
-              <!--<q-btn-toggle
-                  v-model="formData.enabled"
-                  toggle-color="main-color"
-                  :options="[
-                    {
-                      label: t('common.enable'),
-                      value: 0
-                    },
-                    { label: t('common.disable'), value: 1 }
-                  ]"
-                />-->
-              <div class="enable">
-                <q-toggle
-                  v-model="formData.enabled"
-                  :color="formData.enabled ? 'positive' : 'negative'"
-                  :false-value="false"
-                  :true-value="true"
-                  stack-label
-                  map-options
-                  :loading="spinShow"
-                  :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
-                />
-              </div>
-            </q-card-actions>
-          </q-card>
 
           <q-card class="my-card col-3 q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
@@ -111,6 +107,7 @@
             </q-card-section>
           </q-card>
 
+          <!-- 自我排除 -->
           <q-card class="my-card q-mr-xl q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
               <div>{{ $t("query_params.self_exclusion_status") }}</div>
@@ -145,25 +142,14 @@
               </div>
             </q-card-actions>
           </q-card>
-
-          <!-- <div class="col-6 col-md-3 col-lg-auto">
-              <q-toggle
-                v-model="formData.enabled"
-                :color="formData.enabled ? 'positive' : 'negative'"
-                :false-value="0"
-                :true-value="1"
-
-                stack-label
-                :loading="spinShow"
-                :label="formData.enabled ? $t('common.enable') : $t('common.disable')"
-              />
-            </div>-->
         </div>
       </q-card-section>
 
       <q-card-section>
         <q-separator />
       </q-card-section>
+
+      <!-- 會員標籤 -->
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("table_header.member_tag") }}</div>
       </q-card-section>
@@ -174,123 +160,6 @@
       </q-card-section>
       <q-card-section>
         <q-separator />
-      </q-card-section>
-      <q-card-section class="q-pb-xs">
-        <div class="text-h6 text-bold">{{ $t("common.account_info") }}</div>
-      </q-card-section>
-      <q-card-section class="q-pt-xs">
-        <div class="row q-col-gutter-md">
-          <div class="col-3">
-            <q-input v-model="formData.real_name" outlined stack-label :label="$t('table_header.real_name')" />
-          </div>
-          <div class="col-3">
-            <q-input
-              v-model="formData.nick_name"
-              outlined
-              stack-label
-              :loading="spinShow"
-              :label="$t('table_header.nick_name')"
-            />
-          </div>
-          <div class="col-3">
-            <q-input v-model="formData.birthDay" outlined stack-label :label="$t('table_header.birthday')">
-              <template #prepend>
-                <q-icon name="event" class="cursor-pointer">
-                  <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                    <q-date v-model="formData.birthDay" mask="YYYY-MM-DD">
-                      <div class="row items-center justify-end">
-                        <q-btn v-close-popup label="Close" color="primary" flat />
-                      </div>
-                    </q-date>
-                  </q-popup-proxy>
-                </q-icon>
-              </template>
-            </q-input>
-          </div>
-          <div class="col-3">
-            <q-select
-              v-model="formData.gender"
-              :label="$t('table_header.gender')"
-              outlined
-              stack-label
-              :options="genderList"
-              map-options
-            />
-          </div>
-          <div class="col-3 q-flex">
-            <q-select
-              v-model="formData.country"
-              :label="$t('common.country_code')"
-              outlined
-              stack-label
-              :options="countryCode"
-              style="width: 40%"
-              class="q-mr-xs"
-            >
-              <!--- <template #append>
-                <q-btn flat fab-mini color="blue" class="opt" @click.stop="openOptDialog()">
-                  {{ $t("btn.opt") }}
-                </q-btn>
-              </template>-->
-            </q-select>
-
-            <q-input
-              v-model="formData.phone"
-              bottom-slots
-              outlined
-              stack-label
-              :label="$t('table_header.phone_number')"
-              style="width: 60%"
-              class="q-mr-xs"
-            >
-              <!--<template #append>
-                <span class="verified">{{ $t("common.verified") }}</span>
-              </template>-->
-            </q-input>
-
-            <!--<q-btn outline color="main-color" style="height: 54px">
-              {{ $t("btn.lift") }}
-            </q-btn>-->
-          </div>
-          <div class="col-3 q-flex">
-            <q-input
-              v-model="formData.email"
-              bottom-slots
-              outlined
-              stack-label
-              :label="$t('table_header.email')"
-              style="width: 100%"
-              class="q-mr-xs"
-            >
-              <!--<template #append>
-                <span class="verified">{{ $t("common.verified") }}</span>
-              </template>-->
-            </q-input>
-
-            <!--<q-btn outline color="main-color" style="height: 54px">
-              {{ $t("btn.verify") }}
-            </q-btn>-->
-          </div>
-
-          <div class="col-3">
-            <q-input
-              v-model="formData.communicationSoftware1"
-              outlined
-              stack-label
-              :loading="spinShow"
-              :label="`${$t('table_header.communication_software1')}`"
-            />
-          </div>
-          <div class="col-3">
-            <q-input
-              v-model="formData.communicationSoftware2"
-              outlined
-              stack-label
-              :loading="spinShow"
-              :label="`${$t('table_header.communication_software2')}`"
-            />
-          </div>
-        </div>
       </q-card-section>
 
       <q-card-section class="q-pb-xs">
@@ -323,7 +192,6 @@
           />
         </div>
       </q-card-section>
-
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("kyc_common.backend_kyc_upload") }}</div>
       </q-card-section>
@@ -361,6 +229,7 @@
         </div>
       </q-card-section>
 
+      <!-- 帳戶狀態表單 -->
       <q-table
         square
         hide-pagination
@@ -416,6 +285,7 @@
         </template>
       </q-table>
 
+      <!-- 當前餘額 -->
       <q-card-section class="q-pb-xs">
         <div class="text-h6 text-bold">{{ $t("common.current_balance") }}</div>
       </q-card-section>
@@ -437,6 +307,7 @@
         </template>
       </q-table>
 
+      <!-- 當前稽核 -->
       <q-card-section class="q-pb-xs" v-if="!siteStore.isCredit">
         <div class="text-h6 text-bold">{{ $t("common.current_audit") }}</div>
       </q-card-section>
@@ -458,12 +329,12 @@
           </q-tr>
         </template>
       </q-table>
-      <!-- :style="width: elementWidth+'px'" -->
+
       <q-card-actions class="action-btns" :style="{ width: elementWidth + 'px' }" align="center">
-        <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onCancel">
+        <q-btn outline color="main-color" class="btnCancel q-mr-md" type="reset">
           {{ $t("btn.cancel") }}
         </q-btn>
-        <q-btn color="main-color" class="btnSubmit" :loading="isLoading" @click="onSubmit">{{ $t("btn.check") }}</q-btn>
+        <q-btn color="main-color" class="btnSubmit" :loading="isLoading" type="submit">{{ $t("btn.check") }}</q-btn>
       </q-card-actions>
     </q-form>
   </q-card>
@@ -517,12 +388,6 @@
 
   import { useSearch } from "@/hook/useSearch"
   import {
-    getMemberDetail,
-    updateMemberInfo,
-    getMemberQuotaMemberSearch,
-    updateMemberRestWithdrawalPw
-  } from "@/api/member"
-  import {
     GENDER,
     COUNTRY_PHONE_CODE,
     KYC_TYPE,
@@ -530,6 +395,7 @@
     BONUS_WALLET_TYPE,
     ACTIVE_STATUS_TYPE
   } from "@/utils/constants"
+  import { getMemberDetail, updateMemberInfo, updateMemberRestWithdrawalPw } from "@/api/member"
   import { QTableProps } from "quasar"
   import { useCommon } from "@/hook/useCommon"
 
@@ -554,17 +420,25 @@
   import { getSettings } from "src/api/common"
   import KycCard from "./Kyc/KycCard.vue"
 
+  import { useMember } from "src/composables/useMember"
+  import { MEMBER_COLUMN_TYPE, MEMBER_COLUMN_NAME, INPUT_TYPE } from "src/utils/constants"
+  import InputColumn from "src/pages/MemberManagement/MemberList/components/InputColumn.vue"
+  import SelectColumn from "src/pages/MemberManagement/MemberList/components/SelectColumn.vue"
+  import DateColumn from "src/pages/MemberManagement/MemberList/components/DateColumn.vue"
+  import RefAccountColumn from "src/pages/MemberManagement/MemberList/components/RefAccountColumn.vue"
+  import MemberLevel from "src/pages/MemberManagement/MemberList/components/MemberLevel.vue"
+
   type CurrencyBalances = {
     [key: string]: number
   }
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
-
+  const { memberColumnList, needCountryCodePhone, columnCountryCode, handleGetMemberColumn } = useMember()
   const { addKycDefault } = useImage()
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const { genTimeFormat, moneyFormat } = useCommon()
+  const { genTimeFormat, moneyFormat, isValidDateFormat } = useCommon()
   const labelLoaded = ref(false)
   const store = useQueryStore()
   const siteStore = useSiteStore()
@@ -593,10 +467,6 @@
   const form = reactive<GetMemberInformation>([
     {
       id: 0,
-      account: "",
-      password: "",
-      ref_id: 0,
-      member_level: 0,
       enabled: false,
       is_ban: false,
       last_login_time: "",
@@ -605,16 +475,7 @@
       last_ip: "",
       last_deposit_time: "",
       last_withdrawal_time: "",
-      country: COUNTRY_PHONE_CODE.Enums.JAPAN,
       referral_code: "",
-      real_name: "",
-      nick_name: "",
-      birthDay: "",
-      gender: GENDER.Enums.Unknow,
-      phone: "",
-      email: "",
-      communicationSoftware1: "",
-      communicationSoftware2: "",
       label: [],
       blockDepositTags: [],
       blockWithdrawalTags: [],
@@ -627,6 +488,8 @@
       approval_status: 0
     }
   ])
+
+  const accountInfoForm = reactive<{ [key: string]: any }>({})
   //刪除跟更換圖片都要寫入delImgId 給後端
   const delImgId: number[] = []
   const updateListImgUrl = (value: string, index: number) => {
@@ -637,8 +500,8 @@
       if (imgData.id !== -1) {
         delImgId.push(imgData.id)
       } /*else {
-        imgData.id = 0
-      }*/
+          imgData.id = 0
+        }*/
     }
     //如果是最後一張圖上傳再開啟下一個
     if (formData.img.length < 5 && imgData.id == -1 && value.includes("base64,")) {
@@ -680,15 +543,15 @@
   const [formData] = form
 
   onMounted(async () => {
-    await store.getMemberLevel()
-    store.memberLevel.forEach((level) => {
-      dropdownData.memberLevelList.push({
-        label: level.label,
-        value: level.value
-      })
-    })
-    //搜尋會員
-    getMember("")
+    await handleGetMemberColumn(MEMBER_COLUMN_TYPE.Enums.MANAGE)
+    // await store.getMemberLevel()
+    // store.memberLevel.forEach((level) => {
+    //   dropdownData.memberLevelList.push({
+    //     label: level.label,
+    //     value: level.value
+    //   })
+    // })
+
     await parseKycSetting()
 
     const id = route.params.id as string
@@ -700,26 +563,19 @@
           goBack()
         }
         let data = tableData.value
+
         activeStatus.value = data.active_status
-        formData.account = data.account
-        formData.ref_id = data.ref_id
-        formData.member_level = data.member_level
+
+        memberColumnList.value.forEach((e) => {
+          accountInfoForm[e.column_name] = data[e.column_name]
+        })
 
         formData.last_login_time = data.last_login ? format(new Date(data.last_login), "yyyy-MM-dd HH:mm:ss") : ""
         formData.registration_time = data.created_at ? format(new Date(data.created_at), "yyyy-MM-dd HH:mm:ss") : ""
 
         formData.enabled = data.enabled
         formData.is_ban = data.block
-        formData.real_name = data.real_name
-        formData.nick_name = data.nickname
-        formData.birthDay = data.date_of_birth ? format(new Date(data.date_of_birth), "yyyy-MM-dd") : ""
 
-        formData.gender = data.gender
-        formData.phone = data.phone
-        formData.email = data.email
-        formData.communicationSoftware1 = data.contacts.contact1
-        formData.communicationSoftware2 = data.contacts.contact2
-        formData.country = data.country
         formData.way_to_register = data.way_to_register
         formData.last_ip = data.last_ip.String
 
@@ -837,22 +693,6 @@
     console.log(formData.label)
   }
 
-  const genderList = ref([
-    {
-      label: "",
-      value: 0
-    },
-    {
-      label: t("common.man"),
-      value: 1
-    },
-    {
-      label: t("common.woman"),
-      value: 2
-    }
-  ])
-  const countryCode = ref(COUNTRY_PHONE_CODE.countryPhoneCodes)
-
   const balanceTableColumn = ref<QTableProps["columns"]>([
     {
       name: "wallet_type",
@@ -943,21 +783,8 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
-  //8~20字內，至少包含1個大寫字母，1個小寫字母和1個號碼
-  const passwordReg = /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)[A-Za-z\d]{8,20}$/
   const onSubmit = async () => {
     isLoading.value = true
-
-    if (formData.password && !passwordReg.test(formData.password)) {
-      $q.notify({
-        type: "negative",
-        message: t("error_msg.enter_member_pw_forbidden_error"),
-        position: "top",
-        timeout: 1000
-      })
-      isLoading.value = false
-      return
-    }
 
     const id = route.params.id as string
     //只傳base64給後端
@@ -965,27 +792,17 @@
     //只刪除或更新的id
     const filteredDelArr = delImgId.filter((num) => num !== 0 && num !== -1)
 
+    if (accountInfoForm.dob && !isValidDateFormat(accountInfoForm.dob)) {
+      accountInfoForm.dob = ""
+    }
+
     const sendData = {
       id: parseInt(id),
-      account: formData.account,
-      password: formData.password,
-      ref_id: (formData.ref_id as unknown as { label: string; value: number }).value,
-      member_level: formData.member_level,
+      ...accountInfoForm,
       enabled: formData.enabled,
       block: formData.is_ban,
-      fullname: formData.real_name,
-      nickname: formData.nick_name,
       //待後端修復
-      dob: formData.birthDay,
-      gender: (formData.gender as unknown as { label: string; value: number }).value,
-      phone: formData.phone,
-      email: formData.email,
-      contacts: {
-        contact1: formData.communicationSoftware1 || "",
-        contact2: formData.communicationSoftware2 || ""
-      },
       label: formData.label,
-      country: formData.country,
       imgs: base64Imgs,
       del_img_ids: filteredDelArr,
       kycs: formData.kycs,
@@ -994,8 +811,8 @@
     }
     //如果生日是空的就不要傳給後端
     /* if (sendData.dob === "") {
-      delete sendData.dob
-    }*/
+        delete sendData.dob
+      }*/
 
     const res = await updateMemberInfo(sendData)
     if (res.code === 0) {
@@ -1038,39 +855,6 @@
         console.error(err)
       }
     }
-  }
-  const accountOption = ref([])
-  const filterAccount = (val: string, update: Function, abort: Function) => {
-    update(() => {
-      const needle = val.toLowerCase()
-      if (needle === "") {
-        formData.ref_id = 0
-      }
-      getMember(needle)
-      //accountOption.value = stringOptions.value.filter((v) => v.toLowerCase().indexOf(needle) > -1)
-    })
-  }
-  //搜尋會員
-  const getMember = async (name: string | "") => {
-    const sendData = {
-      account: name + "%",
-      offset: 0,
-      size: 100
-    }
-    const { data } = await getMemberQuotaMemberSearch(sendData)
-    if (!data || !Object.keys(data).length) {
-      accountOption.value.length = 0
-      return
-    }
-    accountOption.value.length = 0
-    data.list.forEach((item: any) => {
-      const newItem = {
-        label: item.account,
-        value: item.id
-      }
-      // 将新对象添加到 accountOption 数组中
-      accountOption.value.push(newItem as never)
-    })
   }
 
   //移除取款密碼
@@ -1117,13 +901,13 @@
   const openOptDialog = async () => {
     openViewDialog()
     /* const sendData = {
-      id: id
-    }
-   const res = await getAdminAccountPermissionDetail(sendData)
-    if (res.code === 0) {
-      dialogData.view.permissionList = res.data.parent_permission
-      openViewDialog()
-    }*/
+        id: id
+      }
+     const res = await getAdminAccountPermissionDetail(sendData)
+      if (res.code === 0) {
+        dialogData.view.permissionList = res.data.parent_permission
+        openViewDialog()
+      }*/
   }
 
   // KYC相關

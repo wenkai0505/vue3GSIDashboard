@@ -16,6 +16,7 @@
                 outlined
                 emit-value
                 map-options
+                @update:modelValue="updateRegisterMethod"
               />
             </div>
           </q-card-section>
@@ -49,7 +50,7 @@
           <q-card-section class="row q-gutter-xl q-pa-none" style="overflow-x: auto; width: 100%">
             <div class="col-12 row q-col-gutter-md">
               <div class="col-12 col-sm q-mt-md">
-                <q-card-section class="q-pt-xs" style="width: 101.625rem">
+                <q-card-section class="q-pt-xs" style="width: 120.625rem">
                   <div class="row q-col-gutter-md" style="flex-wrap: nowrap">
                     <div class="custom-box q-mr-md">
                       <div class="custom-top c-flex">
@@ -106,8 +107,8 @@
                             :false-value="false"
                             :true-value="true"
                             keep-color
-                            :disable="!permission.edit"
-                            v-if="item.column_name !== 'member_level'"
+                            :disable="item.disable"
+                            v-if="item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL"
                             @update:model-value="
                               (value) => updateRequireStatus(item.id, 'player_register_display', value)
                             "
@@ -121,8 +122,8 @@
                             :false-value="false"
                             :true-value="true"
                             keep-color
-                            :disable="!permission.edit"
-                            v-if="item.column_name !== 'member_level'"
+                            :disable="item.disable"
+                            v-if="item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL"
                             @update:model-value="
                               (value) =>
                                 updateDisplayStatus(item.id, 'player_register_required', value, item.column_name)
@@ -153,13 +154,14 @@
                             :false-value="false"
                             :true-value="true"
                             keep-color
-                            :disable="!permission.edit"
+                            :disable="item.disable"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'password' &&
-                              item.column_name !== 'affiliate' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="
                               (value) => updateRequireStatus(item.id, 'player_center_display', value)
@@ -174,12 +176,13 @@
                             :false-value="false"
                             :true-value="true"
                             keep-color
-                            :disable="!permission.edit"
+                            :disable="item.disable"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'password' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="
                               (value) => updateDisplayStatus(item.id, 'player_center_required', value, item.column_name)
@@ -194,13 +197,14 @@
                             :false-value="false"
                             :true-value="true"
                             keep-color
-                            :disable="!permission.edit"
+                            :disable="item.disable"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'password' &&
-                              item.column_name !== 'affiliate' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                           />
                           <span v-else>-</span>
@@ -226,11 +230,11 @@
                             :false-value="false"
                             :true-value="true"
                             keep-color
-                            :disable="!permission.edit"
+                            :disable="item.disable"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="(value) => updateRequireStatus(item.id, 'agent_create_display', value)"
                           />
@@ -243,11 +247,11 @@
                             :false-value="false"
                             :true-value="true"
                             keep-color
-                            :disable="!permission.edit"
+                            :disable="item.disable"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="
                               (value) => updateDisplayStatus(item.id, 'agent_create_required', value, item.column_name)
@@ -279,12 +283,13 @@
                             :false-value="false"
                             :true-value="true"
                             keep-color
-                            :disable="!permission.edit"
+                            :disable="item.disable && item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'affiliate' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="(value) => updateRequireStatus(item.id, 'agent_edit_display', value)"
                           />
@@ -297,8 +302,12 @@
                             :false-value="false"
                             :true-value="true"
                             keep-color
-                            :disable="!permission.edit"
-                            v-if="item.column_name !== 'account' && item.column_name !== 'confirm_password'"
+                            :disable="item.disable && item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD"
+                            v-if="
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
+                            "
                             @update:model-value="
                               (value) => updateDisplayStatus(item.id, 'agent_edit_required', value, item.column_name)
                             "
@@ -312,12 +321,13 @@
                             :false-value="false"
                             :true-value="true"
                             keep-color
-                            :disable="!permission.edit"
+                            :disable="item.disable && item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD"
                             v-if="
-                              item.column_name !== 'account' &&
-                              item.column_name !== 'confirm_password' &&
-                              item.column_name !== 'affiliate' &&
-                              item.column_name !== 'member_level'
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                           />
                           <span v-else>-</span>
@@ -351,7 +361,7 @@
   import { getWebSiteRegSetting, updateWebSiteRegSetting } from "src/api/webSiteSetting"
   import * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
-  import { REGMETHOD } from "src/utils/constants"
+  import { REGMETHOD, MEMBER_COLUMN_NAME, LANGUAGE_TYPE, REGISTER_METHOD } from "src/utils/constants"
   import { usePermission } from "@/hook/usePermission"
   import { storeToRefs } from "pinia"
   import { VueDraggableNext } from "vue-draggable-next"
@@ -387,7 +397,6 @@
   })
   async function setSettings() {
     console.log(form.value)
-
     Promise.all([
       putSettings(settingForm.value as any),
       updateWebSiteRegSetting(form.value as Request.webSiteRegSetting[])
@@ -427,31 +436,43 @@
       .then(([regData, settingData]) => {
         console.log(regData.data)
         form.value = regData.data
+
+        const validLanguagesSet = new Set(langList.value.map((item) => item.label))
+
         form.value = form.value.map((item) => {
-          // 確保 lang 物件存在
           item.lang = item.lang || {}
 
-          langList.value.forEach((lang) => {
-            // 如果 lang 中沒有該語言標籤，則補上空字串
-            if (!(lang.label in item.lang)) {
-              item.lang[lang.label] = ""
+          const orderedLang: { [key in LANGUAGE_TYPE.Enums]: string } = {} as { [key in LANGUAGE_TYPE.Enums]: string }
+
+          // 先處理語言標籤，若 lang 中沒有該語言標籤，則補上空字串
+          langList.value.forEach((lang: { label: LANGUAGE_TYPE.Enums }) => {
+            // 如果原始 lang 中有這個語言，則保留其值，否則設為空字串
+            orderedLang[lang.label] = item.lang[lang.label] || ""
+          })
+
+          // 更新 item 的 lang 屬性為新的排序後的 lang 物件
+          item.lang = orderedLang
+
+          // 過濾掉無效語言標籤
+          Object.keys(item.lang).forEach((langKey) => {
+            if (!validLanguagesSet.has(langKey as LANGUAGE_TYPE.Enums)) {
+              delete item.lang[langKey as LANGUAGE_TYPE.Enums]
             }
           })
 
           return item
         })
         form.value = form.value.sort((a, b) => a.sort - b.sort)
-        const langOrder = Object.keys(form.value[0].lang)
-        langListSort.value = langList.value.slice().sort((a, b) => {
-          return langOrder.indexOf(a.label) - langOrder.indexOf(b.label)
-        })
 
-        console.log(form.value)
-        console.log(langList.value)
+        const langOrder = Object.keys(form.value[0].lang)
+        langListSort.value = langOrder
+          .map((key) => langList.value.find((item) => item.label === key))
+          .filter((item) => item !== undefined)
 
         settingForm.value.register_method = settingData.data.register_method
         settingForm.value.member_bank_register = settingData.data.member_bank_register
         settingForm.value.member_bank_edit = settingData.data.member_bank_edit
+        updateRegisterMethod()
 
         isLoading.value = false
       })
@@ -486,9 +507,9 @@
   }
   function updateDisplayStatus(id: number, field: keyof webSiteRegSetting, value: boolean, column_name: string) {
     if (
-      (column_name === "affiliate" && field === "player_center_required") ||
-      (column_name === "affiliate" && field === "agent_edit_required") ||
-      (column_name === "member_level" && field === "agent_edit_required")
+      (column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT && field === "player_center_required") ||
+      (column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT && field === "agent_edit_required") ||
+      (column_name === MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL && field === "agent_edit_required")
     ) {
       return
     }
@@ -499,6 +520,101 @@
         }
       }
     })
+  }
+
+  //帳號/手機註冊
+  function updateRegisterMethod() {
+    const fieldsToUpdate: (keyof webSiteRegSetting)[] = [
+      "player_register_required",
+      "player_register_display",
+      "player_center_required",
+      "player_center_display",
+      "player_center_edit",
+      "agent_create_required",
+      "agent_create_display",
+      "agent_edit_required",
+      "agent_edit_display",
+      "agent_edit_edit"
+    ]
+
+    const updateFields = (item: any, value: boolean, disable?: boolean) => {
+      const { register_method } = settingForm.value
+      fieldsToUpdate.forEach((field) => {
+        if (field in item) {
+          const isPlayerCenterField =
+            field === "player_center_required" || field === "player_center_display" || field === "player_center_edit"
+          const isAgentCenterField =
+            field === "agent_create_required" ||
+            field === "agent_create_display" ||
+            field === "agent_edit_required" ||
+            field === "agent_edit_display" ||
+            field === "agent_edit_edit"
+
+          const isAgentPasswordCenter =
+            field === "agent_edit_required" || field === "agent_edit_display" || field === "agent_edit_edit"
+
+          if (register_method === 0) {
+            //後臺編輯-密碼不要強制
+            if (isAgentPasswordCenter && item["column_name"] === MEMBER_COLUMN_NAME.Enums.PASSWORD) {
+              //....預留
+            } else if (isAgentCenterField && item["column_name"] === MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD) {
+              //確認密碼預設false
+              item[field] = isAgentCenterField ? false : value
+            } else {
+              // 帳號註冊：會員中心相關欄位強制為 false
+              item[field] = isPlayerCenterField ? false : value
+            }
+          } else {
+            // 非帳號註冊：針對 SMS_OTP 欄位進行特殊處理
+            const isSmsOtpField = item.column_name === MEMBER_COLUMN_NAME.Enums.SMS_OTP
+            //密碼後台不可強制flase
+            const isPwField = item.column_name === MEMBER_COLUMN_NAME.Enums.PASSWORD
+            if (isPwField && isAgentPasswordCenter) {
+              //....預留
+            } else {
+              item[field] = isSmsOtpField && (isPlayerCenterField || isAgentCenterField) ? false : value
+            }
+          }
+        }
+      })
+      if (disable !== undefined) {
+        item["disable"] = disable
+      }
+    }
+
+    form.value.forEach((item) => {
+      const { column_name } = item
+      const { register_method } = settingForm.value
+      // 預設 disable 狀態
+      item["disable"] =
+        column_name === MEMBER_COLUMN_NAME.Enums.ACCOUNT ||
+        column_name === MEMBER_COLUMN_NAME.Enums.PASSWORD ||
+        column_name === MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD
+
+      if (register_method === 0) {
+        // 帳號登入模式
+        if (item["disable"]) {
+          updateFields(item, true)
+        }
+      } else {
+        // 號碼註冊模式
+        if (item["disable"]) {
+          updateFields(item, false)
+        } else if (column_name === MEMBER_COLUMN_NAME.Enums.PHONE || column_name === MEMBER_COLUMN_NAME.Enums.SMS_OTP) {
+          updateFields(item, true, true)
+        }
+      }
+    })
+
+    if (settingForm.value.register_method === REGISTER_METHOD.Enums.Sms) {
+      const phoneColmn = form.value.find((e) => e.column_name === MEMBER_COLUMN_NAME.Enums.PHONE)
+      if (phoneColmn) {
+        phoneColmn.player_center_edit = false
+        phoneColmn.player_center_required = false
+        phoneColmn.agent_edit_edit = false
+        phoneColmn.agent_edit_required = false
+      }
+    }
   }
 </script>
 
@@ -586,7 +702,7 @@
         .title {
           display: flex;
           justify-content: center;
-          line-height: 41px;
+
           align-items: center;
           span {
             margin-left: 8px;

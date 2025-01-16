@@ -414,9 +414,9 @@
               menushow = foundViewPermission
 
               //現金版隱藏會員層級
-              if (!siteStore.isCredit && permissionNames[0] === PERMISSION.Enums.A_F_MEMBER_LEVEL) {
+              /* if (!siteStore.isCredit && permissionNames[0] === PERMISSION.Enums.A_F_MEMBER_LEVEL) {
                 menushow = false
-              }
+              }*/
               //暫時等候端好
               //menushow = true
             }

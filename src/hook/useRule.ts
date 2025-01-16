@@ -66,8 +66,12 @@ export function useRule() {
   return {
     noRule: () => true,
     /** 必填 */
-    required: (customMessage?: string) => (val: string) =>
-      (!!val && val.length > 0) || customMessage || t("common.validate.mustNotBeEmpty"),
+    required: (customMessage?: string) => (val: string | number) => {
+      if (typeof val === "string") {
+        return (!!val && val.length > 0) || customMessage || t("common.validate.mustNotBeEmpty")
+      }
+      return !!val || customMessage || t("common.validate.mustNotBeEmpty")
+    },
     requiredInt: (val: string) => !!val || t("common.validate.mustNotBeEmpty"),
     requiredGender: (val: GENDER.Enums) => {
       if (!Object.values(GENDER.Enums).includes(val)) {

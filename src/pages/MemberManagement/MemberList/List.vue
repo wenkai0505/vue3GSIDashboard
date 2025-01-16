@@ -1,11 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <query
-      v-model:total="totalSize"
-      :configs="queryConfigs"
-      @query-update="onSubmit"
-      @query-catchForm="catchQueryForms"
-    >
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
           <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
@@ -271,6 +266,7 @@
     useExcludeMemberLevel: true,
     useSelfExclusionStatus: true,
     useActiveStatus: true,
+    useGamingSite: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "table_header.registration_time",
     dateTimeIsUnnecessary: true
@@ -285,11 +281,11 @@
     catchQueryForm = queryForm
     await search(queryForm)
   }
-
+  /*
   const catchQueryForms = (params: GetMemberList) => {
     catchQueryForm = params
   }
-
+*/
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const columns: QTableProps["columns"] = [
       {
