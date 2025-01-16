@@ -819,7 +819,7 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "合營代理", i18nKey: "menu.collaboration_management", link: "/" }],
           icon: "member manage",
           menuShow: ["agent"],
-          permission: [PERMISSION.Enums.A_M_PROMOTION_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_COLLABORATION]
         },
         children: [
           {
@@ -829,7 +829,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "合營計畫設定", i18nKey: "menu.collaboration_setting", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_PROMOTION_SETTINGS]
+              permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTING]
             },
             children: [
               {
@@ -847,7 +847,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "合營計畫審核", i18nKey: "menu.collaboration_review", link: "/" }],
               icon: "description",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_AFFILIATE_REPORT]
+              permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTLEMENT]
             },
             children: [
               {
@@ -875,7 +875,7 @@ export const routes: RouteRecordRaw[] = [
               breadcrumb: [{ name: "合營計畫明細", i18nKey: "menu.collaboration_detail", link: "/" }],
               icon: "description",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_AFFILIATE_REPORT]
+              permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTLEMENT_DETAIL]
             },
             children: [
               {
