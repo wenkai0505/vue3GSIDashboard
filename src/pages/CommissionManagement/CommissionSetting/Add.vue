@@ -746,9 +746,10 @@
                 rate: 0,
                 game_type: gameType.value,
                 product_name: product.product_name,
-                product_code: -1
+                //product_code: -1
+                product_code: product.product_code
               }
-              //如果幣別mapiing不到那就所有幣別可以輸入 例如IDR2
+              /*//如果幣別mapiing不到那就所有幣別可以輸入 例如IDR2 先保留
               if (!mapC) {
                 const matchingProductMapping = filteredItems.find((item) => item.product_name === product.product_name)
                 defaultData.product_code = matchingProductMapping?.product_code ?? -1
@@ -757,7 +758,7 @@
                   (item) => item.currency === currencyColumn.label && item.product_name === product.product_name
                 )
                 defaultData.product_code = matchingProduct ? matchingProduct.product_code : -1
-              }
+              }*/
               return defaultData
             })
             .filter(Boolean) // 过滤掉 null 值
