@@ -1,5 +1,7 @@
 <template>
   <q-card-section class="q-pb-xs">
+    <div v-if="showTitle" class="text-subtitle2 text-bold">{{ $t("common.block_send_tag") }}</div>
+
     <!-- 阻擋派發標籤 -->
     <SelectAllOptionGroup
       v-if="depositTags.length > 0"
@@ -40,23 +42,41 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, onMounted, reactive, watch, ref } from "vue"
-  import { getMemberTags } from "@/api/member"
-  import type * as Response from "@/api/response.type"
-  import { MEMBER_TAG_TYPE } from "@/utils/constants"
+  import { watch, ref, toRefs, defineEmits, onMounted } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { getMemberTagOptionList } from "@/api/member"
   import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
 
   const props = defineProps({
     parentValue: {
-      type: Array<any>,
+      type: Array as () => number[],
       required: true,
-      default: () => ({})
+      default: () => []
+    },
+    showTitle: {
+      type: Boolean,
+      required: false,
+      default: false
     }
   })
+  interface TagItem {
+    type: number
+    name: string
+    id: number
+  }
+  const { parentValue } = toRefs(props)
+  //const groupValue = ref(parentValue.value)
 
-  const memberTags = reactive<{
-    list: Response.MemberTags[]
-  }>({ list: [] })
+  interface Tag {
+    label: string
+    value: number
+  }
+  const { t } = useI18n()
+  const depositTags = ref<Tag[]>([])
+  const withdrawalTags = ref<Tag[]>([])
+  const promotionTags = ref<Tag[]>([])
+  const betTags = ref<Tag[]>([])
+  const otherTags = ref<Tag[]>([])
 
   //記錄勾選的tag
   const blockDepositTags = ref<number[]>([])
@@ -64,65 +84,71 @@
   const blockPromotionTags = ref<number[]>([])
   const blockBetTags = ref<number[]>([])
   const blockOtherTags = ref<number[]>([])
+  onMounted(() => {
+    //取得會員標籤
+    getTagList()
+  })
+  /*watch(parentValue, (newValue) => {
+    groupValue.value = newValue
+  })*/
 
-  const depositTags = computed(() => {
-    const tags = memberTags.list.filter((e) => e.type === MEMBER_TAG_TYPE.Enums.Deposit)
-    return tags.map((e) => {
-      const label = e.name
-      const value = e.id
-      return {
-        label,
-        value
+  //會員標籤
+  const getTagList = async () => {
+    const { data } = await getMemberTagOptionList()
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+    data.forEach((tagItem: { type: number; name: string; id: number }) => {
+      switch (tagItem.type) {
+        case 1:
+          depositTags.value.push({ label: tagItem.name, value: tagItem.id })
+          break
+        case 2:
+          withdrawalTags.value.push({ label: tagItem.name, value: tagItem.id })
+          break
+        case 3:
+          promotionTags.value.push({ label: tagItem.name, value: tagItem.id })
+          break
+        case 4:
+          betTags.value.push({ label: tagItem.name, value: tagItem.id })
+          break
+        case 5:
+          otherTags.value.push({ label: tagItem.name, value: tagItem.id })
+          break
+        default:
+          break
       }
     })
-  })
-  const withdrawalTags = computed(() => {
-    const tags = memberTags.list.filter((e) => e.type === MEMBER_TAG_TYPE.Enums.Withdraw)
-    return tags.map((e) => {
-      const label = e.name
-      const value = e.id
-      return {
-        label,
-        value
-      }
-    })
-  })
-  const promotionTags = computed(() => {
-    const tags = memberTags.list.filter((e) => e.type === MEMBER_TAG_TYPE.Enums.Promotion)
-    return tags.map((e) => {
-      const label = e.name
-      const value = e.id
-      return {
-        label,
-        value
-      }
-    })
-  })
-  const betTags = computed(() => {
-    const tags = memberTags.list.filter((e) => e.type === MEMBER_TAG_TYPE.Enums.Betting)
-    return tags.map((e) => {
-      const label = e.name
-      const value = e.id
-      return {
-        label,
-        value
-      }
-    })
-  })
 
-  const otherTags = computed(() => {
-    const tags = memberTags.list.filter((e) => e.type === MEMBER_TAG_TYPE.Enums.Other)
-    return tags.map((e) => {
-      const label = e.name
-      const value = e.id
-      return {
-        label,
-        value
+    parentValue.value.forEach((labelValue: any) => {
+      const matchedTag = data.find(
+        (tagItem: { type: number; name: string; id: number }) => tagItem.id === (labelValue as number)
+      )
+      if (matchedTag) {
+        switch (matchedTag.type) {
+          case 1:
+            blockDepositTags.value.push(labelValue)
+            break
+          case 2:
+            blockWithdrawalTags.value.push(labelValue)
+            break
+          case 3:
+            blockPromotionTags.value.push(labelValue)
+            break
+          case 4:
+            blockBetTags.value.push(labelValue)
+            break
+          case 5:
+            blockOtherTags.value.push(labelValue)
+            break
+          default:
+            break
+        }
       }
     })
-  })
+  }
+  const emit = defineEmits(["update:labelValue"])
 
-  const emit = defineEmits(["update:parentValue"])
   const handelBlockDepositTags = (value: []) => {
     blockDepositTags.value = value
     handelMergeTags()
@@ -152,63 +178,17 @@
       ...blockBetTags.value,
       ...blockOtherTags.value
     ]
-    emit("update:parentValue", mergedTags)
+    emit("update:labelValue", mergedTags)
   }
-
-  const initializeTags = (enableTags) => {
-    if (props.parentValue.length > 0) {
-      enableTags.forEach((tag: Response.MemberTags) => {
-        if (props.parentValue.includes(tag.id)) {
-          switch (tag.type) {
-            case MEMBER_TAG_TYPE.Enums.Deposit:
-              blockDepositTags.value.push(tag.id)
-              break
-            case MEMBER_TAG_TYPE.Enums.Withdraw:
-              blockWithdrawalTags.value.push(tag.id)
-              break
-            case MEMBER_TAG_TYPE.Enums.Promotion:
-              blockPromotionTags.value.push(tag.id)
-              break
-            case MEMBER_TAG_TYPE.Enums.Betting:
-              blockBetTags.value.push(tag.id)
-              break
-            case MEMBER_TAG_TYPE.Enums.Other:
-              blockOtherTags.value.push(tag.id)
-              break
-            default:
-              break
-          }
-        }
-      })
-    }
-  }
-
-  onMounted(async () => {
-    const payload = {
-      enableStatus: true,
-      offset: 0,
-      size: 10000
-    }
-    const { data } = await getMemberTags(payload)
-
-    if (!data || !data.list.length) {
-      memberTags.list.length = 0
-      return
-    }
-    const enableTags = data.list.filter((e) => e.enabled === true)
-    memberTags.list = enableTags
-    initializeTags(enableTags)
-  })
-  watch(
-    () => props.parentValue,
-    (newValue) => {
-      if (newValue.length > 0) {
-        const enableTags = memberTags.list.filter((e) => e.enabled === true)
-        initializeTags(enableTags)
-      }
-    },
-    { immediate: true }
-  )
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+  .text-bold {
+    font-weight: bold;
+  }
+  .text-subtitle2 {
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+    letter-spacing: 0.00714em;
+  }
+</style>

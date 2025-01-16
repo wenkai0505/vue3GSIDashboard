@@ -13,8 +13,14 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="commission_name" :props="props" @click="onAction(props.row)">
-                {{ props.row.commission_name }}
+              <q-td key="commission_name" :props="props">
+                <span
+                  v-if="props.row.next_level_member_count > 0"
+                  class="text-blue cursor-pointer"
+                  @click="onAction(props.row)"
+                  >{{ props.row.commission_name }}</span
+                >
+                <span v-else>{{ props.row.commission_name }}</span>
               </q-td>
               <q-td key="next_level_member_count" :props="props">
                 {{ props.row.next_level_member_count }}
@@ -22,8 +28,8 @@
               <q-td key="limit" :props="props">
                 {{ props.row.limit }}
               </q-td>
-              <q-td key="currency" :props="props">
-                {{ props.row.currency }}
+              <q-td key="currency_id" :props="props">
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}
               </q-td>
               <q-td key="next_level_total_bet" :props="props">
                 {{ props.row.next_level_total_bet }}
@@ -74,6 +80,7 @@
   import { GetAgentMemberCommissionReport } from "@/api/agentMemberManagements"
   import type * as Request from "@/api/request.type"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
+  import { CURRENCY_TYPE } from "@/utils/constants"
 
   const { t } = useI18n()
   const route = useRoute()
@@ -87,19 +94,22 @@
     useCurrency: true,
     useDatePicker: true
   })
+  const { start, end } = route.query
+  let catchQueryForm: Request.GetAgentMemberCommissionReport
 
   let { search, tableData, totalSize, tableTotal } = useSearch(GetAgentMemberCommissionReport)
 
   async function onSubmit(queryForm: Request.GetAgentMemberCommissionReport) {
-    const { start, end } = route.query
+    catchQueryForm = queryForm
     if (queryForm.memberAccount) {
       router.push({
-        name: "AgentMemberCommissionReportSearchDetail",
+        name: "AgentMemberCommissioReportDetail",
         params: {
-          account: queryForm.memberAccount,
-          currency_id: queryForm.currency
+          commission_id: queryForm.memberAccount,
+          currency_id: -1
         },
         query: {
+          commission_name: "",
           start,
           end
         }
@@ -132,9 +142,9 @@
       align: "center"
     },
     {
-      name: "currency",
+      name: "currency_id",
       label: t("table_header.currency"),
-      field: "currency",
+      field: "currency_id",
       sortable: false,
       align: "center"
     },
@@ -188,13 +198,16 @@
       align: "center"
     }
   ])
-  function onAction(row: Request.GetAgentMemberCommissionReport) {
+  function onAction(row: { commission_id: number; commission_name: string }) {
     router.push({
       name: "AgentMemberCommissioReportDetail",
       params: {
-        currency_id: row.currency_id,
-        commission_id: row.commission_id,
-        date: row.date
+        commission_id: row.commission_id
+      },
+      query: {
+        commission_name: row.commission_name,
+        start: catchQueryForm.start,
+        end: catchQueryForm.end
       }
     })
   }

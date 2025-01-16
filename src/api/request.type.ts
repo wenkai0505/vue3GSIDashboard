@@ -1249,6 +1249,7 @@ export type GetAgentMemberCommissionReport = BaseRequest & {
   id: number
   commissionName: string
   memberAccount: string
+  member_id: number
   currency_id: number
   currency: number
   commission_id: number
@@ -1256,9 +1257,21 @@ export type GetAgentMemberCommissionReport = BaseRequest & {
   account: string
   date: string
   grand_parent_account: string
+  parent_account: string
   start: number
   end: number
 }
+
+export type GetAgentMemberCommissionReportNested = BaseRequest & {
+  commission_id: number
+  grand_parent_account: string
+  currency_id: number
+  member_id: number
+  date: string
+  start: number
+  end: number
+}
+
 export type GetAgentMemberCommissionReportDetail = BaseRequest & {
   id: number
   account: string
@@ -1342,7 +1355,7 @@ export type GetMemberPrivateMessage = BaseRequest & {
 }
 
 export type GetCommissionDetailList = BaseRequest & {
-  group_name?: string
+  groupName?: string
   currency?: string
   rewardType?: number
   wallet_type: BONUS_WALLET_TYPE.Enums
@@ -1375,7 +1388,7 @@ export type GetCommissionSetting = BaseRequest & {
   id?: number
 }
 export type GetCommissionSettingList = BaseRequest & {
-  id?: number
+  id?: number | string
   groupName?: string
   rewardType?: number
   period_type?: number
@@ -1383,12 +1396,12 @@ export type GetCommissionSettingList = BaseRequest & {
   dispatch_type?: number
   days_of_week?: number
   enable?: boolean
-  titles: string[]
-  distribution_threshold: string[]
-  dispatch_amount_limit: string[]
-  level_ids: string[]
-  label_ids: string[]
-  rebate_rate_config: string[]
+  titles: { label: LANGUAGE_TYPE.Enums; value: number }[]
+  dispatch_threshold: { currency_id: number; threshold: number }[]
+  dispatch_amount_limit: { currency_id: number; amount: string }[]
+  level_ids: number[]
+  label_ids: number[]
+  rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
   start_at?: string
   end_at?: string
   wallet_type: BONUS_WALLET_TYPE.Enums
