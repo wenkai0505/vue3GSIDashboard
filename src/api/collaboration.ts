@@ -23,30 +23,30 @@ export const updateCollaborationSetting = async (params: Request.UpdateCollabora
   const payload: Request.AddCollaborationItem = {
     content_settings: params.content_settings,
     basic_setting: {
-      started_at: format(new Date(params.basic_setting.started_at), "yyyy-MM-dd HH:mm:ss").replace(" ", "T") + "Z",
-      ended_at: format(new Date(params.basic_setting.ended_at), "yyyy-MM-dd HH:mm:ss").replace(" ", "T") + "Z",
-      auto_payout: params.basic_setting.auto_payout,
-      reward_type: params.basic_setting.reward_type,
+      // started_at: format(new Date(params.basic_setting.started_at), "yyyy-MM-dd HH:mm:ss").replace(" ", "T") + "Z",
+      // ended_at: format(new Date(params.basic_setting.ended_at), "yyyy-MM-dd HH:mm:ss").replace(" ", "T") + "Z",
+      // auto_payout: params.basic_setting.auto_payout,
+      // reward_type: params.basic_setting.reward_type,
       show: params.basic_setting.show,
       settlement_type: params.basic_setting.settlement_type,
       settlement_week: params.basic_setting.settlement_week,
-      audit_rate: params.basic_setting.audit_rate === "" ? 0 : params.basic_setting.audit_rate,
+      // audit_rate: params.basic_setting.audit_rate === "" ? 0 : params.basic_setting.audit_rate,
       rebate: params.basic_setting.rebate,
-      calculation_type: params.basic_setting.calculation_type,
-      dispatched_time: params.basic_setting.dispatched_time,
-      dispatched_week: params.basic_setting.dispatched_week
+      calculation_type: params.basic_setting.calculation_type
+      // dispatched_time: params.basic_setting.dispatched_time,
+      // dispatched_week: params.basic_setting.dispatched_week
     },
     active_member_settings: params.active_member_settings,
-    rebate_settings: params.levelData,
-    product_settings: {
-      game_type: params.game_type.filter((item) => item !== 0),
-      product_ids: params.product_code.filter((item) => item !== 0)
-    },
-    label_settings: params.label_settings
+    rebate_settings: params.levelData
+    // product_settings: {
+    //   game_type: params.game_type.filter((item) => item !== 0),
+    //   product_ids: params.product_code.filter((item) => item !== 0)
+    // },
+    // label_settings: params.label_settings
   }
-  if (params.basic_setting.auto_payout === 0) {
-    payload.basic_setting.dispatched_time = ""
-  }
+  // if (params.basic_setting.auto_payout === 0) {
+  //   payload.basic_setting.dispatched_time = ""
+  // }
 
   return post(`collaboration/settings`, payload, { name: "updatePromotionItem" })
 }

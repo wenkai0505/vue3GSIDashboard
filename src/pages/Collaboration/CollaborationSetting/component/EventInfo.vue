@@ -78,7 +78,7 @@
     <q-card-section class="q-pt-s">
       <div class="row q-col-gutter-md">
         <!-- 活動日期 -->
-        <div class="col-4">
+        <!-- <div class="col-4">
           <div class="q-pb-xs">{{ $t("edit_form.event_date") }}</div>
 
           <DateTimePicker
@@ -89,7 +89,7 @@
             :with-outlined="false"
             :with-borderless="true"
           />
-        </div>
+        </div> -->
 
         <!-- 前端顯示 - 存款優惠 -->
         <div class="col-4">
@@ -118,20 +118,6 @@
               { label: $t('edit_form.exclude'), value: 0 }
             ]"
           />
-        </div>
-      </div>
-      <div class="row q-col-gutter-md q-mt-md">
-        <!-- 派發方式 -->
-        <div class="col-4">
-          <div>{{ $t("query_params.distribution_type") }}</div>
-          <div class="q-pt-sm">
-            <q-option-group
-              v-model="form.basic_setting.auto_payout"
-              :options="autoPayoutOptions"
-              color="primary"
-              inline
-            />
-          </div>
         </div>
         <!-- 結算週期 -->
         <div class="col-4">
@@ -170,8 +156,23 @@
             </div>
           </div>
         </div>
+      </div>
+      <div class="row q-col-gutter-md q-mt-md">
+        <!-- 派發方式 -->
+        <!-- <div class="col-4">
+          <div>{{ $t("query_params.distribution_type") }}</div>
+          <div class="q-pt-sm">
+            <q-option-group
+              v-model="form.basic_setting.auto_payout"
+              :options="autoPayoutOptions"
+              color="primary"
+              inline
+            />
+          </div>
+        </div> -->
+
         <!-- 獎勵類型 -->
-        <div class="col-4">
+        <!-- <div class="col-4">
           <div>{{ $t("edit_form.reward_type") }}</div>
           <div class="q-pt-sm">
             <q-option-group
@@ -181,10 +182,10 @@
               inline
             />
           </div>
-        </div>
+        </div> -->
 
         <!-- 自動派發時間 -->
-        <div class="col-4" v-if="form.basic_setting.auto_payout === 1">
+        <!-- <div class="col-4" v-if="form.basic_setting.auto_payout === 1">
           <div class="q-pb-xs">{{ $t("edit_form.automatic_time") }}</div>
           <div>
             <div class="row items-center">
@@ -226,9 +227,9 @@
               </div>
             </div>
           </div>
-        </div>
+        </div> -->
         <!-- 稽核倍數 -->
-        <div class="col-2">
+        <!-- <div class="col-2">
           <div>{{ $t("edit_form.audit_multiple") }}</div>
           <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
             <q-btn size="md" square flat @click="subStep">-</q-btn>
@@ -242,7 +243,7 @@
             />
             <q-btn size="md" square flat @click="addStep">+</q-btn>
           </div>
-        </div>
+        </div> -->
       </div>
     </q-card-section>
   </div>
@@ -426,21 +427,21 @@
       }
     }*/
 
-  const limitDecimals = (value) => {
-    console.log(value)
-    // 正则匹配两位小数
-    const validValue = value.match(/^\d*(\.\d{0,2})?/)?.[0] || ""
-    form.value.basic_setting.audit_rate = validValue
-  }
+  // const limitDecimals = (value) => {
+  //   console.log(value)
+  //   // 正则匹配两位小数
+  //   const validValue = value.match(/^\d*(\.\d{0,2})?/)?.[0] || ""
+  //   form.value.basic_setting.audit_rate = validValue
+  // }
 
-  function addStep() {
-    form.value.basic_setting.audit_rate = preciseAdd(form.value.basic_setting.audit_rate, auditMultipleStep)
-  }
-  function subStep() {
-    if (form.value.basic_setting.audit_rate) {
-      form.value.basic_setting.audit_rate = preciseSubtract(form.value.basic_setting.audit_rate, auditMultipleStep)
-    }
-  }
+  // function addStep() {
+  //   form.value.basic_setting.audit_rate = preciseAdd(form.value.basic_setting.audit_rate, auditMultipleStep)
+  // }
+  // function subStep() {
+  //   if (form.value.basic_setting.audit_rate) {
+  //     form.value.basic_setting.audit_rate = preciseSubtract(form.value.basic_setting.audit_rate, auditMultipleStep)
+  //   }
+  // }
   // 派發金額
   const reward = reactive<{
     currency: string
@@ -484,10 +485,10 @@
        },
        { deep: true }
      )*/
-  watch(dateTimeSelector, (newValue) => {
-    form.value.basic_setting.started_at = newValue.from + " " + newValue.fromHms || ""
-    form.value.basic_setting.ended_at = newValue.to + " " + newValue.toHms || ""
-  })
+  // watch(dateTimeSelector, (newValue) => {
+  //   form.value.basic_setting.started_at = newValue.from + " " + newValue.fromHms || ""
+  //   form.value.basic_setting.ended_at = newValue.to + " " + newValue.toHms || ""
+  // })
 
   watch(languageList, (newValue) => {
     language.current = newValue[0].label
@@ -498,16 +499,16 @@
     //formatDateTimeSelector(form.value)
     await getCurrencyDropdown()
 
-    if (form.value.basic_setting.started_at !== "") {
-      dateTimeSelector.from = format(new Date(form.value.basic_setting.started_at), "yyyy-MM-dd")
-      dateTimeSelector.to = format(new Date(form.value.basic_setting.ended_at), "yyyy-MM-dd")
-    } else {
-      checkSettleCycle.value = false
-    }
-    if (form.value.basic_setting.ended_at !== "") {
-      dateTimeSelector.fromHms = format(form.value.basic_setting.started_at, "HH:mm:ss")
-      dateTimeSelector.toHms = format(form.value.basic_setting.ended_at, "HH:mm:ss")
-    }
+    // if (form.value.basic_setting.started_at !== "") {
+    //   dateTimeSelector.from = format(new Date(form.value.basic_setting.started_at), "yyyy-MM-dd")
+    //   dateTimeSelector.to = format(new Date(form.value.basic_setting.ended_at), "yyyy-MM-dd")
+    // } else {
+    //   checkSettleCycle.value = false
+    // }
+    // if (form.value.basic_setting.ended_at !== "") {
+    //   dateTimeSelector.fromHms = format(form.value.basic_setting.started_at, "HH:mm:ss")
+    //   dateTimeSelector.toHms = format(form.value.basic_setting.ended_at, "HH:mm:ss")
+    // }
 
     /* dateTimeSelector.from = format(new Date(form.value.basic_setting.started_at), "yyyy-MM-dd")
     dateTimeSelector.to = format(new Date(form.value.basic_setting.ended_at), "yyyy-MM-dd")

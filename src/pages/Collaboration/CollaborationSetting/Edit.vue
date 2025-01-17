@@ -11,9 +11,9 @@
 
         <DepositAmount />
         <BetAmount />
-        <Product />
+        <!-- <Product /> -->
         <LevelAmount />
-        <BlockTags />
+        <!-- <BlockTags /> -->
 
         <q-card-actions class="q-mt-xl q-py-md" align="center">
           <!--<q-btn outline color="main-color" class="btnCancel q-mr-md col-3" size="20px" @click="onCancel">
@@ -79,22 +79,22 @@
         if (!isSuccess.value) {
           goBack()
         }
-        form.value.basic_setting.started_at = tableData.value.basic_setting.started_at
-          ? format(new Date(tableData.value.basic_setting.started_at), "yyyy-MM-dd HH:mm:ss")
-          : ""
-        form.value.basic_setting.ended_at = tableData.value.basic_setting.ended_at
-          ? format(new Date(tableData.value.basic_setting.ended_at), "yyyy-MM-dd HH:mm:ss")
-          : ""
+        // form.value.basic_setting.started_at = tableData.value.basic_setting.started_at
+        //   ? format(new Date(tableData.value.basic_setting.started_at), "yyyy-MM-dd HH:mm:ss")
+        //   : ""
+        // form.value.basic_setting.ended_at = tableData.value.basic_setting.ended_at
+        //   ? format(new Date(tableData.value.basic_setting.ended_at), "yyyy-MM-dd HH:mm:ss")
+        //   : ""
         form.value.basic_setting.rebate = tableData.value.basic_setting.rebate
-        form.value.basic_setting.reward_type = tableData.value.basic_setting.reward_type
-        form.value.basic_setting.auto_payout = tableData.value.basic_setting.auto_payout
+        // form.value.basic_setting.reward_type = tableData.value.basic_setting.reward_type
+        // form.value.basic_setting.auto_payout = tableData.value.basic_setting.auto_payout
         form.value.basic_setting.show = tableData.value.basic_setting.show
         form.value.basic_setting.settlement_type =
           tableData.value.basic_setting.settlement_type === 0 ? 1 : tableData.value.basic_setting.settlement_type
         form.value.basic_setting.settlement_week =
           tableData.value.basic_setting.settlement_week === 0 ? 1 : tableData.value.basic_setting.settlement_week
 
-        form.value.basic_setting.audit_rate = tableData.value.basic_setting.audit_rate
+        // form.value.basic_setting.audit_rate = tableData.value.basic_setting.audit_rate
 
         form.value.basic_setting.calculation_type = tableData.value.basic_setting.calculation_type
 
@@ -148,13 +148,13 @@
         )
 
         form.value.rebate_settings = tableData.value.rebate_settings
-        form.value.game_type = tableData.value.product_settings.game_type.filter((item: number) => item !== 0)
-        form.value.product_code = tableData.value.product_settings.product_ids.filter((item: number) => item !== 0)
-        form.value.label_settings = tableData.value.label_settings
+        // form.value.game_type = tableData.value.product_settings.game_type.filter((item: number) => item !== 0)
+        // form.value.product_code = tableData.value.product_settings.product_ids.filter((item: number) => item !== 0)
+        // form.value.label_settings = tableData.value.label_settings
 
-        form.value.basic_setting.dispatched_time = tableData.value.basic_setting.dispatched_time
+        // form.value.basic_setting.dispatched_time = tableData.value.basic_setting.dispatched_time
 
-        form.value.basic_setting.dispatched_week = tableData.value.basic_setting.dispatched_week
+        // form.value.basic_setting.dispatched_week = tableData.value.basic_setting.dispatched_week
         showComponent.value = true
       })
       .catch((e: any) => {
@@ -263,15 +263,15 @@
     if (!checkInfoValidity(form.value.content_settings)) {
       return false
     }
-    if (form.value.basic_setting.started_at === "") {
-      $q.notify({
-        color: "red",
-        message: t("error_msg.please_enter_date"),
-        position: "top",
-        timeout: 1000
-      })
-      return false
-    }
+    // if (form.value.basic_setting.started_at === "") {
+    //   $q.notify({
+    //     color: "red",
+    //     message: t("error_msg.please_enter_date"),
+    //     position: "top",
+    //     timeout: 1000
+    //   })
+    //   return false
+    // }
 
     if (!validateLevels()) {
       return false

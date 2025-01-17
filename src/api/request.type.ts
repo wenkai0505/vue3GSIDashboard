@@ -1063,18 +1063,18 @@ export type CollaborationContent = {
   image: string
 }
 export type CollaborationBasic = {
-  started_at: string
-  ended_at: string
-  auto_payout: number
-  reward_type: number
+  // started_at: string
+  // ended_at: string
+  // auto_payout: number
+  // reward_type: number
   show: number
   settlement_type?: SETTLEMENT_CYCLE.Enums
   settlement_week?: number
-  audit_rate: number
+  // audit_rate: number
   rebate: number
   calculation_type: number
-  dispatched_time: string
-  dispatched_week: number
+  // dispatched_time: string
+  // dispatched_week: number
 }
 export type CurrencySetting = {
   currency_id: number
@@ -1103,10 +1103,10 @@ export type AddCollaborationItem = {
   active_member_settings: CurrencySetting[]
   levelData: CollaborationLevelItem[]
   rebate_settings: CollaborationLevelItem[]
-  game_type: number[]
-  product_code: number[]
-  choice_game_type: number
-  label_settings: number[]
+  // game_type: number[]
+  // product_code: number[]
+  // choice_game_type: number
+  // label_settings: number[]
 }
 
 export type UpdateCollaborationItem = AddCollaborationItem & {

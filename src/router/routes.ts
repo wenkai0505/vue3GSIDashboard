@@ -844,7 +844,7 @@ export const routes: RouteRecordRaw[] = [
             path: "/Collaboration/Review",
             component: () => import("pages/Collaboration/CollaborationReview/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "合營計畫審核", i18nKey: "menu.collaboration_review", link: "/" }],
+              breadcrumb: [{ name: "合營計畫審核", i18nKey: "menu.collaboration_detail", link: "/" }],
               icon: "description",
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTLEMENT]
@@ -867,35 +867,36 @@ export const routes: RouteRecordRaw[] = [
                 }
               }
             ]
-          },
-          {
-            path: "/Collaboration/Detail",
-            component: () => import("pages/Collaboration/CollaborationDetail/Index.vue"),
-            meta: {
-              breadcrumb: [{ name: "合營計畫明細", i18nKey: "menu.collaboration_detail", link: "/" }],
-              icon: "description",
-              menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTLEMENT_DETAIL]
-            },
-            children: [
-              {
-                path: "",
-                name: "CollaborationDetailList",
-                component: () => import("pages/Collaboration/CollaborationDetail/List.vue"),
-                meta: {}
-              },
-
-              {
-                path: "Detail/:id",
-                name: "CollaborationDetail",
-                component: () => import("pages/Collaboration/CollaborationDetail/Detail.vue"),
-                meta: {
-                  backRouteName: "CollaborationDetail",
-                  disableTabs: true
-                }
-              }
-            ]
           }
+          // 隱藏派發後的明細
+          // {
+          //   path: "/Collaboration/Detail",
+          //   component: () => import("pages/Collaboration/CollaborationDetail/Index.vue"),
+          //   meta: {
+          //     breadcrumb: [{ name: "合營計畫明細", i18nKey: "menu.collaboration_detail", link: "/" }],
+          //     icon: "description",
+          //     menuShow: ["agent"],
+          //     permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTLEMENT_DETAIL]
+          //   },
+          //   children: [
+          //     {
+          //       path: "",
+          //       name: "CollaborationDetailList",
+          //       component: () => import("pages/Collaboration/CollaborationDetail/List.vue"),
+          //       meta: {}
+          //     },
+
+          //     {
+          //       path: "Detail/:id",
+          //       name: "CollaborationDetail",
+          //       component: () => import("pages/Collaboration/CollaborationDetail/Detail.vue"),
+          //       meta: {
+          //         backRouteName: "CollaborationDetail",
+          //         disableTabs: true
+          //       }
+          //     }
+          //   ]
+          // }
           /*{
             path: "/Collaboration/Detail",
             component: () => import("pages/Collaboration/CollaborationReview.vue"),
