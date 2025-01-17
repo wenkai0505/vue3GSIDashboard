@@ -13,7 +13,10 @@ export default {
   "step_tip": {},
   "step_input_tip": {},
   "query_params": {},
-  "table_header": {},
+  "table_header": {
+    "handle_fee": "taxa de serviço",
+    "promotion": "promoção"
+  },
   "message": {},
   "member_level": {},
   "reward_type": {},

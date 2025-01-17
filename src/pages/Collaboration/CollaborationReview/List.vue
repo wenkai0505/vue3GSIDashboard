@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start">
+        <!-- <div class="row q-mb-md justify-start">
           <q-btn outline color="green" class="q-mr-md" @click="onDistributeAll('confirm')">
             {{ $t("btn.batch_distribute") }}
           </q-btn>
@@ -13,7 +13,7 @@
             {{ $t("btn.distribute_all") }}
           </q-btn>
           <span style="align-items: center" class="q-flex"> {{ $t("common.sure_to_distribute_all_tip") }}</span>
-        </div>
+        </div> -->
 
         <q-table
           square
@@ -24,15 +24,15 @@
           row-key="id"
         >
           <!-- 勾選框 -->
-          <template #header-cell-checkbox v-if="permission.edit">
+          <!-- <template #header-cell-checkbox v-if="permission.edit">
             <q-th>
               <q-checkbox v-model="isSelectedAll" dense dark />
             </q-th>
-          </template>
+          </template> -->
           <template #body="props">
             <q-tr>
               <!-- 勾選框 -->
-              <q-td v-if="permission.edit" class="text-center">
+              <!-- <q-td v-if="permission.edit" class="text-center">
                 <q-checkbox
                   v-model="selection.list"
                   :val="props.row"
@@ -40,7 +40,7 @@
                   color="main-color"
                   :disable="props.row.status !== COLLABORATION_DISTRIBUTION_STATUS.Enums.NotDistributed"
                 />
-              </q-td>
+              </q-td> -->
               <!-- 結算週期 -->
               <q-td key="started_at" :props="props">
                 {{ genTimeFormat(props.row.started_at, "yyyy-MM-dd") }}~{{
@@ -71,10 +71,28 @@
               </q-td>
               <!-- 淨利 -->
               <q-td key="net_profit" :props="props">
-                {{ props.row.net_profit }}
+                {{ moneyFormat(props.row.net_profit, 2) }}
+              </q-td>
+              <!-- 獲得返水 -->
+              <q-td key="rebate_amount" :props="props">
+                {{ moneyFormat(props.row.rebate_amount, 2) }}
+              </q-td>
+              <!-- 獲得優惠贈金 -->
+              <q-td key="promotion_amount" :props="props">
+                {{ moneyFormat(props.row.promotion_amount, 2) }}
+              </q-td>
+              <!-- 金流手續費 -->
+              <q-td key="payment_fee_amount" :props="props">
+                {{ moneyFormat(props.row.payment_fee_amount, 2) }}
+              </q-td>
+              <!-- 管理費 -->
+              <q-td key="platform_fee_amount" :props="props">
+                {{ moneyFormat(props.row.platform_fee_amount, 2) }}
               </q-td>
               <!-- 返佣 -->
-              <q-td key="rebate_amount" :props="props"> {{ props.row.rebate_amount }} </q-td>
+              <q-td key="collab_rebate_amount" :props="props">
+                {{ moneyFormat(props.row.collab_rebate_amount, 2) }}
+              </q-td>
               <!-- 派發方式 -->
               <q-td key="auto_payout" :props="props">
                 {{
@@ -228,14 +246,14 @@
     allowSameSubmit: true,
     useCurrency: true,
     useDatePicker: true,
-    useDistributionStatus: true,
-    useRewardType: true,
+    // useDistributionStatus: true,
+    // useRewardType: true,
     usePagination: true
   })
 
   let { search, tableData, totalSize, tableTotal } = useSearch(getCollaborationReviewList)
 
-  const { genTimeFormat } = useCommon()
+  const { genTimeFormat, moneyFormat } = useCommon()
   let catchQueryForm: CollaborationReviewItem
 
   async function onSubmit(queryForm: CollaborationReviewItem) {
@@ -246,13 +264,13 @@
 
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const columns: QTableProps["columns"] = [
-      {
-        name: "checkbox",
-        label: "",
-        field: "checkbox",
-        sortable: false,
-        align: "center"
-      },
+      // {
+      //   name: "checkbox",
+      //   label: "",
+      //   field: "checkbox",
+      //   sortable: false,
+      //   align: "center"
+      // },
       {
         name: "started_at",
         label: t("table_header.settle_cycle"),
@@ -303,40 +321,68 @@
         align: "center"
       },
       {
-        name: "auto_payout",
-        label: t("query_params.distribution_type"),
-        field: "auto_payout",
+        name: "promotion_amount",
+        label: t("table_header.promotion_amount"),
+        field: "promotion_amount",
         sortable: false,
         align: "center"
       },
       {
-        name: "label_count",
-        label: t("table_header.tag"),
-        field: "label_count",
+        name: "payment_fee_amount",
+        label: t("table_header.payment_fee_amount"),
+        field: "payment_fee_amount",
         sortable: false,
         align: "center"
       },
       {
-        name: "reason",
-        label: t("table_header.no_distribute_reason"),
-        field: "reason",
+        name: "platform_fee_amount",
+        label: t("table_header.platform_fee_amount"),
+        field: "platform_fee_amount",
         sortable: false,
         align: "center"
       },
       {
-        name: "status",
-        label: t("table_header.status"),
-        field: "status",
-        sortable: false,
-        align: "center"
-      },
-      {
-        name: "actions",
-        label: t("table_header.function"),
-        field: "actions",
+        name: "collab_rebate_amount",
+        label: t("table_header.collab_rebate_amount"),
+        field: "collab_rebate_amount",
         sortable: false,
         align: "center"
       }
+      // {
+      //   name: "auto_payout",
+      //   label: t("query_params.distribution_type"),
+      //   field: "auto_payout",
+      //   sortable: false,
+      //   align: "center"
+      // },
+      // {
+      //   name: "label_count",
+      //   label: t("table_header.tag"),
+      //   field: "label_count",
+      //   sortable: false,
+      //   align: "center"
+      // },
+      // {
+      //   name: "reason",
+      //   label: t("table_header.no_distribute_reason"),
+      //   field: "reason",
+      //   sortable: false,
+      //   align: "center"
+      // },
+      // {
+      //   name: "status",
+      //   label: t("table_header.status"),
+      //   field: "status",
+      //   sortable: false,
+      //   align: "center"
+      // },
+      // {
+      //   name: "actions",
+      //   label: t("table_header.function"),
+      //   field: "actions",
+      //   sortable: false,
+      //   align: "center"
+      // }
     ]
     // 如果無編輯權限 就把 action+checkbox 移除
     return permission.value.edit

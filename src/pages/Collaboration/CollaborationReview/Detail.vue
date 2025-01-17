@@ -28,13 +28,25 @@
               <q-td key="currency_id" :props="props">
                 {{ props.row.currency_code }}
               </q-td>
-              <!-- 投注金額 -->
+              <!-- 累計存款金額 -->
               <q-td key="deposit_amount" :props="props">
-                {{ props.row.deposit_amount }}
+                {{ moneyFormat(props.row.deposit_amount, 2) }}
               </q-td>
               <!-- 有效投注金額 -->
               <q-td key="valid_bet_amount" :props="props">
-                {{ props.row.valid_bet_amount }} {{ props.row.currency_code }}
+                {{ moneyFormat(props.row.valid_bet_amount, 2) }} {{ props.row.currency_code }}
+              </q-td>
+              <!-- 獲得返水 -->
+              <q-td key="rebate_amount" :props="props">
+                {{ moneyFormat(props.row.rebate_amount, 2) }}
+              </q-td>
+              <!-- 獲得優惠贈金 -->
+              <q-td key="promotion_amount" :props="props">
+                {{ moneyFormat(props.row.promotion_amount, 2) }}
+              </q-td>
+              <!-- 金流手續費 -->
+              <q-td key="payment_fee_amount" :props="props">
+                {{ moneyFormat(props.row.payment_fee_amount, 2) }}
               </q-td>
             </q-tr>
           </template>
@@ -63,7 +75,7 @@
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const { genTimeFormat } = useCommon()
+  const { genTimeFormat, moneyFormat } = useCommon()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -110,6 +122,27 @@
       name: "valid_bet_amount",
       label: t("table_header.valid_bet_amount"),
       field: "valid_bet_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "rebate_amount",
+      label: t("table_header.rebate_amount"),
+      field: "rebate_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "promotion_amount",
+      label: t("table_header.promotion_amount"),
+      field: "promotion_amount",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "payment_fee_amount",
+      label: t("table_header.payment_fee_amount"),
+      field: "payment_fee_amount",
       sortable: false,
       align: "center"
     }

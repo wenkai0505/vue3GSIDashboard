@@ -253,7 +253,7 @@
       },
       {
         name: "rebate_amount",
-        label: t("table_header.rebate_amount"),
+        label: t("table_header.collab_rebate_amount"),
         field: "rebate_amount",
         sortable: false,
         align: "center"
