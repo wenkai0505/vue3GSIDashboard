@@ -195,7 +195,12 @@
                   </template>
                   <!-- 非鎖單狀態且還未通過跟拒絕 -->
                   <template v-else-if="props.row.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET">
-                    <q-btn color="orange" class="q-mr-xs" @click="onLocked(props.row.id)">
+                    <q-btn
+                      color="orange"
+                      class="q-mr-xs"
+                      @click="onLocked(props.row.id)"
+                      :disable="props.row.status === SAVE_STATUS_TYPE.Enums.MEMBERCANCELL"
+                    >
                       {{ $t("btn.locked") }}
                     </q-btn>
                   </template>
@@ -458,22 +463,116 @@
               <q-btn outline color="primary" @click="closeDetailDialog">
                 {{ $t("btn.cancel") }}
               </q-btn>
-              <q-btn
-                color="green"
-                :disable="dialogData.detail.status !== 1"
-                @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
-                class="q-ml-sm"
+              <template
+                v-if="
+                  dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.ThirdPartyPayment ||
+                  dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.CryptoWalletThird ||
+                  dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.ExternalChannelTransfer
+                "
               >
-                {{ $t("btn.pass") }}
-              </q-btn>
-              <q-btn
-                color="red"
-                :disable="dialogData.detail.status !== 1"
-                @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
-                class="q-ml-sm"
+                <q-btn
+                  color="green"
+                  :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                  @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
+                  class="q-ml-sm"
+                >
+                  {{ $t("btn.pass") }}
+                </q-btn>
+                <q-btn
+                  color="red"
+                  :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                  @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
+                  class="q-ml-sm"
+                >
+                  {{ $t("btn.reject") }}
+                </q-btn>
+              </template>
+              <template
+                v-else-if="
+                  dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.MoneyTransfer ||
+                  dialogData.detail.payment_type_id === FUND_METHOD_TYPE.Enums.CryptoWallet
+                "
               >
-                {{ $t("btn.reject") }}
-              </q-btn>
+                <!--如果已通過或取消或標籤拒絕-->
+                <template
+                  v-if="
+                    dialogData.detail.status === SAVE_STATUS_TYPE.Enums.Success ||
+                    dialogData.detail.status === SAVE_STATUS_TYPE.Enums.Fail ||
+                    dialogData.detail.status === SAVE_STATUS_TYPE.Enums.FailedTagBlocking
+                  "
+                >
+                  <q-btn
+                    color="green"
+                    :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                    @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
+                    class="q-ml-sm"
+                  >
+                    {{ $t("btn.pass") }}
+                  </q-btn>
+                  <q-btn
+                    color="red"
+                    :disable="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.UnderReview"
+                    @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
+                    class="q-ml-sm"
+                  >
+                    {{ $t("btn.reject") }}
+                  </q-btn>
+                </template>
+                <!-- 鎖單且當前操作者等於之前操作者 -->
+                <template
+                  v-else-if="
+                    dialogData.detail.status === SAVE_STATUS_TYPE.Enums.ORDERLOCKET &&
+                    dialogData.detail.operator?.toLowerCase() === username?.toLowerCase()
+                  "
+                >
+                  <q-btn
+                    color="green"
+                    :disable="
+                      ![SAVE_STATUS_TYPE.Enums.UnderReview, SAVE_STATUS_TYPE.Enums.ORDERLOCKET].includes(
+                        dialogData.detail.status
+                      )
+                    "
+                    @click="onConfirm(dialogData.detail.id, dialogData.detail.remark)"
+                    class="q-ml-sm"
+                  >
+                    {{ $t("btn.pass") }}
+                  </q-btn>
+                  <q-btn
+                    color="red"
+                    :disable="
+                      ![SAVE_STATUS_TYPE.Enums.UnderReview, SAVE_STATUS_TYPE.Enums.ORDERLOCKET].includes(
+                        dialogData.detail.status
+                      )
+                    "
+                    @click="onReject(dialogData.detail.id, dialogData.detail.remark)"
+                    class="q-ml-sm"
+                  >
+                    {{ $t("btn.reject") }}
+                  </q-btn>
+                </template>
+                <!-- 已鎖單且之前操作者不等於當前操作者 -->
+                <template
+                  v-else-if="
+                    dialogData.detail.status === SAVE_STATUS_TYPE.Enums.ORDERLOCKET &&
+                    dialogData.detail.operator?.toLowerCase() !== username?.toLowerCase()
+                  "
+                >
+                  <q-btn color="orange" class="q-ml-sm" @click="openCheckLocked(dialogData.detail.id)">
+                    {{ $t("btn.has_locked") }}
+                  </q-btn>
+                </template>
+                <!-- 非鎖單狀態且還未通過跟拒絕 -->
+                <template v-else-if="dialogData.detail.status !== SAVE_STATUS_TYPE.Enums.ORDERLOCKET">
+                  <q-btn
+                    color="orange"
+                    class="q-ml-sm"
+                    @click="onLocked(dialogData.detail.id)"
+                    :disable="dialogData.detail.status === SAVE_STATUS_TYPE.Enums.MEMBERCANCELL"
+                  >
+                    {{ $t("btn.locked") }}
+                  </q-btn>
+                </template>
+              </template>
             </div>
           </div>
         </div>
@@ -853,11 +952,10 @@
     closeDialog: closeDetailDialog
   } = useDialog()
 
-  function onOpenDetail(row: DepositAndWithdrawalItem) {
+  async function onOpenDetail(row: DepositAndWithdrawalItem) {
     dialogData.detail.id = row.id
     dialogData.detail.member_id = 0
-
-    getWithdrawInfo(row.id)
+    await getWithdrawInfo(row.id)
 
     openDetailDialog()
   }
@@ -893,7 +991,8 @@
 
     dialogData.detail.status = data.status
     dialogData.detail.remark = data.status === 1 ? "" : data.remark
-
+    dialogData.detail.payment_type_id = data.payment_type
+    dialogData.detail.operator = data.operator
     //紀錄存款時的層級
     dialogMemberData[0].member_level = data.level_id
 
@@ -1155,6 +1254,9 @@
         timeout: 300
       })
       onSubmit(catchQueryForm)
+      if (dialogData.detail.id) {
+        getWithdrawInfo(dialogData.detail.id)
+      }
     } else {
       $q.notify({
         type: "negative",

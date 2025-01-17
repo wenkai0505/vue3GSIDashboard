@@ -329,6 +329,7 @@ export type DepositAndWithdrawalItem = {
   trans_code: string
   remark_template: number
   remark: string | number
+  payment_type_id: number
 }
 
 export type GetDepositAndWithdrawalList = DepositAndWithdrawalItem[]
