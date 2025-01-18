@@ -863,7 +863,7 @@ export default {
     "deposit_method": "存款方式",
     "sequence": "排序",
     "deposit_status": "存款状态",
-    "real_deposit_amount": "实际存款金额",
+    "real_deposit_amount": "实际出款金额",
     "crypto": "虚拟币",
     "exchange_rate": "汇率",
     "display_target": "显示对象",
