@@ -819,6 +819,103 @@ export const routes: RouteRecordRaw[] = [
         ]
       },
       {
+        path: "/Collaboration",
+        redirect: "/Collaboration/Setting",
+        meta: {
+          breadcrumb: [{ name: "合營代理", i18nKey: "menu.collaboration_management", link: "/" }],
+          icon: "member manage",
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_COLLABORATION]
+        },
+        children: [
+          {
+            path: "/Collaboration/Setting",
+            component: () => import("pages/Collaboration/CollaborationSetting/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "合營計畫設定", i18nKey: "menu.collaboration_setting", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTING]
+            },
+            children: [
+              {
+                path: "",
+                name: "CollaborationSettingEdit",
+                component: () => import("pages/Collaboration/CollaborationSetting/Edit.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/Collaboration/Review",
+            component: () => import("pages/Collaboration/CollaborationReview/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "合營計畫審核", i18nKey: "menu.collaboration_detail", link: "/" }],
+              icon: "description",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTLEMENT]
+            },
+            children: [
+              {
+                path: "",
+                name: "CollaborationReviewList",
+                component: () => import("pages/Collaboration/CollaborationReview/List.vue"),
+                meta: {}
+              },
+
+              {
+                path: "Detail/:id",
+                name: "CollaborationReviewDetail",
+                component: () => import("pages/Collaboration/CollaborationReview/Detail.vue"),
+                meta: {
+                  backRouteName: "CollaborationReviewDetail",
+                  disableTabs: true
+                }
+              }
+            ]
+          }
+          // 隱藏派發後的明細
+          // {
+          //   path: "/Collaboration/Detail",
+          //   component: () => import("pages/Collaboration/CollaborationDetail/Index.vue"),
+          //   meta: {
+          //     breadcrumb: [{ name: "合營計畫明細", i18nKey: "menu.collaboration_detail", link: "/" }],
+          //     icon: "description",
+          //     menuShow: ["agent"],
+          //     permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTLEMENT_DETAIL]
+          //   },
+          //   children: [
+          //     {
+          //       path: "",
+          //       name: "CollaborationDetailList",
+          //       component: () => import("pages/Collaboration/CollaborationDetail/List.vue"),
+          //       meta: {}
+          //     },
+
+          //     {
+          //       path: "Detail/:id",
+          //       name: "CollaborationDetail",
+          //       component: () => import("pages/Collaboration/CollaborationDetail/Detail.vue"),
+          //       meta: {
+          //         backRouteName: "CollaborationDetail",
+          //         disableTabs: true
+          //       }
+          //     }
+          //   ]
+          // }
+          /*{
+            path: "/Collaboration/Detail",
+            component: () => import("pages/Collaboration/CollaborationReview.vue"),
+            meta: {
+              breadcrumb: [{ name: "合營計畫明細", i18nKey: "menu.collaboration_detail", link: "/" }],
+              icon: "article",
+              menuShow: ["agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_PROMOTION_VERIFY]
+            }
+          }*/
+        ]
+      },
+      {
         path: "/SystemSettings",
         redirect: "/SystemSettings/NoteSettings",
         meta: {
