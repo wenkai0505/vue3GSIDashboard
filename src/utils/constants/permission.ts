@@ -415,7 +415,17 @@ export const enum Enums {
   A_M_FILE_MANAGEMENT = 3050000,
   A_F_DOCUMENT_DOWNLOAD = 3050100,
   A_A_DOCUMENT_DOWNLOAD_VIEW = 3050101,
-  A_A_DOCUMENT_DOWNLOAD_EDIT = 3050102
+  A_A_DOCUMENT_DOWNLOAD_EDIT = 3050102,
+
+  A_M_COLLABORATION = 3180000, // Menu 合營代理
+  A_F_COLLABORATION_SETTING = 3180100,
+  A_A_COLLABORATION_SETTING_VIEW = 3180101, // Action 合營代理設定_VIEW
+  A_A_COLLABORATION_SETTING_EDIT = 3180102, // Action 合營代理設定_EDIT
+  A_F_COLLABORATION_SETTLEMENT = 3180200, // Fuction 合營代理審核
+  A_A_COLLABORATION_SETTLEMENT_VIEW = 3180201, // Action 合營代理審核_VIEW
+  A_A_COLLABORATION_SETTLEMENT_EDIT = 3180202, // Action 合營代理審核_EDIT
+  A_F_COLLABORATION_SETTLEMENT_DETAIL = 3180300, // Fuction 合營代理明細
+  A_A_COLLABORATION_SETTLEMENT_DETAIL_VIEW = 3180301 // Action 合營代理明細_VIEW
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {
@@ -538,5 +548,10 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.M_M_FILE_MANAGEMENT]: "account_management.file_management",
   [Enums.M_F_DOCUMENT_DOWNLOAD]: "account_management.file_management",
   [Enums.A_M_FILE_MANAGEMENT]: "account_management.file_management",
-  [Enums.A_F_DOCUMENT_DOWNLOAD]: "account_management.file_management"
+  [Enums.A_F_DOCUMENT_DOWNLOAD]: "account_management.file_management",
+
+  [Enums.A_F_COLLABORATION_SETTING]: "menu.collaboration_setting",
+  [Enums.A_F_COLLABORATION_SETTLEMENT]: "menu.collaboration_review",
+  [Enums.A_F_COLLABORATION_SETTLEMENT_DETAIL]: "menu.collaboration_detail",
+  [Enums.A_M_COLLABORATION]: "menu.collaboration_management"
 }

@@ -1098,7 +1098,11 @@ export default {
     "domain_name": "網域名稱",
     "domain": "網域",
     "rebate_levels": "返佣層級",
-    "rebate_amount": "返佣金額",
+    "rebate_amount": "獲得返水",
+    "promotion_amount": "獲得優惠贈金",
+    "payment_fee_amount": "金流手續費",
+    "platform_fee_amount": "管理費",
+    "collab_rebate_amount": "返佣金額",
     "active_member_accounts": "活躍會員帳號",
     "total_deposit_amounts": "累計存款金額",
     "valid_bet_amount": "有效投注額",
@@ -1119,7 +1123,8 @@ export default {
     "distributed_success": "派發成功",
     "distributed_failed": "派發失敗",
     "download_successful": "下載成功",
-    "agent_id_exists": "代理ID已存在"
+    "agent_id_exists": "代理ID已存在",
+    "level_id_cannot_be_empty": "等級 ID 不能為空"
   },
   "member_level": {
     "modify_by_single": "單筆異動",

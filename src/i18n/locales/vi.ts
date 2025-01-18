@@ -1098,7 +1098,11 @@ export default {
     "domain_name": "Tên miền",
     "domain": "Miền",
     "rebate_levels": "Cấp bậc hoa hồng",
-    "rebate_amount": "Số tiền hoa hồng",
+    "rebate_amount": "Nhận hoàn tiền",
+    "promotion_amount": "Nhận tiền thưởng khuyến mãi",
+    "payment_fee_amount": "Phí giao dịch",
+    "platform_fee_amount": "Phí quản lý",
+    "collab_rebate_amount": "Số tiền hoa hồng",
     "active_member_accounts": "Tài khoản thành viên hoạt động",
     "total_deposit_amounts": "Tổng số tiền gửi tích lũy",
     "valid_bet_amount": "Số tiền cược hợp lệ",
@@ -1119,7 +1123,8 @@ export default {
     "distributed_success": "Phân phối thành công",
     "distributed_failed": "Phân phối không thành công",
     "download_successful": "tải về thành công",
-    "agent_id_exists": "ID đại lý tồn tại"
+    "agent_id_exists": "ID đại lý tồn tại",
+    "level_id_cannot_be_empty": "ID cấp không được để trống"
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",

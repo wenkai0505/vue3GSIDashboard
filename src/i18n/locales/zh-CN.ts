@@ -1098,7 +1098,11 @@ export default {
     "domain_name": "网域名称",
     "domain": "网域",
     "rebate_levels": "返佣层级",
-    "rebate_amount": "返佣金额",
+    "rebate_amount": "获得返水",
+    "promotion_amount": "获得优惠赠金",
+    "payment_fee_amount": "金流手续费",
+    "platform_fee_amount": "管理费",
+    "collab_rebate_amount": "返佣金额",
     "active_member_accounts": "活跃会员帐号",
     "total_deposit_amounts": "累计存款金额",
     "valid_bet_amount": "有效投注额",
@@ -1119,7 +1123,8 @@ export default {
     "distributed_success": "派发成功",
     "distributed_failed": "派发失败",
     "download_successful": "下载成功",
-    "agent_id_exists": "代理ID已存在"
+    "agent_id_exists": "代理ID已存在",
+    "level_id_cannot_be_empty": "级别 ID 不能为空"
   },
   "member_level": {
     "modify_by_single": "单笔异动",

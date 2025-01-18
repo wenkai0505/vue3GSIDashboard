@@ -1098,7 +1098,11 @@ export default {
     "domain_name": "ドメイン名 (どめいんめい)",
     "domain": "ドメイン",
     "rebate_levels": "リベートレベル",
-    "rebate_amount": "リベート金額",
+    "rebate_amount": "キャッシュバックを獲得する",
+    "promotion_amount": "ボーナスを受け取る",
+    "payment_fee_amount": "手数料",
+    "platform_fee_amount": "管理費",
+    "collab_rebate_amount": "リベート金額",
     "active_member_accounts": "アクティブ会員アカウント",
     "total_deposit_amounts": "累計預金金額",
     "valid_bet_amount": "有効ベット額",
@@ -1119,7 +1123,8 @@ export default {
     "distributed_success": "派遣が成功しました",
     "distributed_failed": "派遣が失敗しました",
     "download_successful": "ダウンロードが成功しました",
-    "agent_id_exists": "エージェントIDが既に存在します"
+    "agent_id_exists": "エージェントIDが既に存在します",
+    "level_id_cannot_be_empty": "レベルIDは空にできません"
   },
   "member_level": {
     "modify_by_single": "単一の変更",

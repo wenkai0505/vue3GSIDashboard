@@ -1098,7 +1098,11 @@ export default {
     "domain_name": "ชื่อโดเมน",
     "domain": "โดเมน",
     "rebate_levels": "ระดับค่าคอมมิชชั่น",
-    "rebate_amount": "จำนวนเงินค่าคอมมิชชั่น",
+    "rebate_amount": "รับเงินคืน",
+    "promotion_amount": "รับโบนัสพิเศษ",
+    "payment_fee_amount": "ค่าธรรมเนียมธุรกรรม",
+    "platform_fee_amount": "ค่าธรรมเนียมการจัดการ",
+    "collab_rebate_amount": "จำนวนเงินค่าคอมมิชชั่น",
     "active_member_accounts": "บัญชีสมาชิกที่ใช้งานอยู่",
     "total_deposit_amounts": "ยอดเงินฝากสะสม",
     "valid_bet_amount": "ยอดเดิมพันที่ใช้ได้",
@@ -1119,7 +1123,8 @@ export default {
     "distributed_success": "เผยแพร่เรียบร้อยแล้ว",
     "distributed_failed": "การแจกจ่ายล้มเหลว",
     "download_successful": "ดาวน์โหลดสำเร็จ",
-    "agent_id_exists": "มีรหัสตัวแทนอยู่"
+    "agent_id_exists": "มีรหัสตัวแทนอยู่",
+    "level_id_cannot_be_empty": "ระดับ ID ห้ามว่าง"
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",

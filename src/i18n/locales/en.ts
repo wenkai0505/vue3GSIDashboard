@@ -1098,7 +1098,11 @@ export default {
     "domain_name": "Domain Name",
     "domain": "Domain",
     "rebate_levels": "Rebate Level",
-    "rebate_amount": "Rebate Amount",
+    "rebate_amount": "Receive Rebate",
+    "promotion_amount": "Receive Bonus Credit",
+    "payment_fee_amount": "Transaction Fee",
+    "platform_fee_amount": "Management Fee",
+    "collab_rebate_amount": "Rebate Amount",
     "active_member_accounts": "Active Member Accounts",
     "total_deposit_amounts": "Total Deposit Amount",
     "valid_bet_amount": "Valid Bet Amount",
@@ -1119,7 +1123,8 @@ export default {
     "distributed_success": "Distributed successfully",
     "distributed_failed": "Distribution failed",
     "download_successful": "download successful",
-    "agent_id_exists": "Agent ID Exists"
+    "agent_id_exists": "Agent ID Exists",
+    "level_id_cannot_be_empty": "Level ID cannot be empty"
   },
   "member_level": {
     "modify_by_single": "Single change",

@@ -17,7 +17,9 @@ export default {
     "handle_fee": "taxa de serviço",
     "promotion": "promoção"
   },
-  "message": {},
+  "message": {
+    "level_id_cannot_be_empty": "O ID de nível não pode estar vazio"
+  },
   "member_level": {},
   "reward_type": {},
   "reward_status": {},
