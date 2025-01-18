@@ -501,6 +501,7 @@
     useWalletType: "wallet_type",
     useSelfExclusionStatus: "selfExclusionStatus",
     useActiveStatus: "activeStatus",
+    useCollaborationDomain: "title",
     useGamingSite: "gaming_site"
   }
 

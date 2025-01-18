@@ -1589,3 +1589,10 @@ export type webSiteRegSetting = BaseRequest & {
   sort: number
   disable: boolean
 }
+
+export type GetCollaborationDomain = BaseRequest & {
+  member_id: number
+  title: string
+  offset: number
+  size: number
+}

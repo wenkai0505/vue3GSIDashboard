@@ -278,6 +278,12 @@ export const routes: RouteRecordRaw[] = [
                     name: "EditRemark",
                     component: () => import("pages/MemberManagement/MemberList/Edit/Remark.vue"),
                     meta: { menuShow: ["agent", "amusevip"], i18nKey: "menu.private_remark" }
+                  },
+                  {
+                    path: "CollaborationDomain",
+                    name: "EditCollaborationDomain",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/CollaborationDomain.vue"),
+                    meta: { menuShow: ["agent"], i18nKey: "menu.collaborationDomain" }
                   }
                 ]
               }
