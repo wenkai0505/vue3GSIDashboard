@@ -96,6 +96,10 @@
         {
           routerName: "EditRemark",
           i18nKey: "menu.private_remark"
+        },
+        {
+          routerName: "EditCollaborationDomain",
+          i18nKey: "menu.collaborationDomain"
         }
       ]
     }
