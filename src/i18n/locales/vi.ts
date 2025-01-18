@@ -1123,7 +1123,8 @@ export default {
     "distributed_success": "Phân phối thành công",
     "distributed_failed": "Phân phối không thành công",
     "download_successful": "tải về thành công",
-    "agent_id_exists": "ID đại lý tồn tại"
+    "agent_id_exists": "ID đại lý tồn tại",
+    "level_id_cannot_be_empty": "ID cấp không được để trống"
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",
@@ -1357,13 +1358,9 @@ export default {
     "default_language_error": "Ngôn ngữ mặc định phải là ngôn ngữ mở có dấu kiểm được chọn",
     "please_enter_domain_name": "Vui lòng nhập tên miền",
     "please_enter_domain": "Vui lòng nhập miền",
-<<<<<<< HEAD
     "cannot_less_than": "Không thể ít hơn",
     "cannot_be_approved": "Đơn hàng này đã bị hủy bởi người chơi, không thể chấp thuận.",
     "cannot_be_rejected": "Đơn hàng này đã bị hủy bởi người chơi, không thể từ chối."
-=======
-    "cannot_less_than": "Không thể ít hơn"
->>>>>>> main
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1913,7 +1910,6 @@ export default {
   "promotion": {
     "promotion_guide": "Hướng dẫn cài đặt khuyến mãi",
     "deposit1": "Mô tả khuyến mãi gửi tiền",
-<<<<<<< HEAD
     "deposit2": "Có ba loại ưu đãi gửi tiền:",
     "deposit3": "Khuyến mãi một lần mà thành viên có thể áp dụng mỗi lần gửi tiền. Thành viên có thể chọn hoạt động này trên trang gửi tiền.",
     "deposit4": "Chỉ dành cho khoản tiền gửi đầu tiên:",
@@ -1934,28 +1930,6 @@ export default {
     "deposit19": "Trong quá trình phân phối tự động, nếu thành viên đạt bất kỳ tiêu chuẩn nào, hệ thống sẽ không phân phối số tiền chiết khấu.",
     "deposit20": "Cấp độ thành viên ràng buộc: Tùy chọn giảm giá này sẽ chỉ xuất hiện trên trang gửi tiền nếu thành viên ở cấp độ này",
     "deposit21": "Tiền gửi có thể bị hạn chế: tùy chọn giảm giá này sẽ chỉ xuất hiện nếu thành viên đáp ứng được loại tiền gửi trong hoạt động",
-=======
-    "deposit2": "Có ba loại tiền thưởng khi gửi tiền:",
-    "deposit3": "Mỗi lần bạn gửi tiền, bạn có thể chọn hoạt động này trên trang gửi tiền của thành viên",
-    "deposit4": "Chỉ dành cho khoản tiền gửi đầu tiên:",
-    "deposit5": "Nếu thành viên đã hoàn tất khoản tiền gửi đầu tiên, hệ thống sẽ tự động ẩn tùy chọn khuyến mại này ở phía thành viên",
-    "deposit6": "Trong chức năng tra cứu nạp tiền và rút tiền, hệ thống sẽ kiểm tra trạng thái nạp tiền lần đầu của thành viên khi tra cứu biên lai nạp tiền. Nếu thành viên chưa tạo biên lai gửi tiền lần đầu, hệ thống sẽ phân phối chiết khấu; nếu thành viên đã tạo biên lai gửi tiền lần đầu, hệ thống sẽ không phân phối chiết khấu ngay cả khi biên lai gửi tiền được chấp thuận.",
-    "deposit7": "Việc xác định đủ điều kiện gửi tiền đầu tiên không bị hạn chế bởi loại tiền tệ. Miễn là thành viên hoàn tất khoản tiền gửi đầu tiên bằng bất kỳ loại tiền tệ nào, thì được coi là đủ điều kiện gửi tiền đầu tiên đã được sử dụng.",
-    "deposit8": "Chỉ một lần thôi:",
-    "deposit9": "Nếu biên lai gửi tiền ở trạng thái đã thỏa thuận có hoạt động này, thiết bị đầu cuối thành viên sẽ ẩn tùy chọn hoạt động này",
-    "deposit10": "Trong chức năng xem lại lệnh gửi tiền và rút tiền, khi xem lại biên lai gửi tiền và nhấp vào \"Đồng ý\", hãy kiểm tra xem có biên lai gửi tiền ở trạng thái đã đồng ý và hoạt động này tồn tại hay không và có ghi chép thêm thủ công hoạt động này không. Nếu có là, nó sẽ không nhập ngay cả khi biên lai gửi tiền được chấp thuận. Phân phối",
-    "deposit11": "Hướng dẫn thiết lập:",
-    "deposit12": "Thiết bị đầu cuối thành viên của hoạt động khuyến mại ở trạng thái bị vô hiệu hóa sẽ hủy hiển thị, tạm dừng thanh toán, tạm dừng phán quyết và tạm dừng phân phối",
-    "deposit13": "Phương pháp phân phối: Sau khi thanh toán, các thành viên đáp ứng điều kiện hoạt động sẽ xuất hiện trên trang [Xem xét giảm giá]. Đại lý có thể lựa chọn phân phối giảm giá thủ công hoặc tự động.",
-    "deposit14": "Phân phối tự động: Nếu đáp ứng đủ điều kiện, số tiền chiết khấu sẽ tự động được thêm vào ví thành viên. Không thể phân phối khi nhãn bị chặn.",
-    "deposit15": "Phân phối thủ công: Các đại lý cần phải nhấp thủ công vào phân phối trên trang đánh giá giảm giá",
-    "deposit16": "Kiểm toán bội số: Mỗi khoản tiền thưởng được phân phối phải được nhân với bội số này và được cộng vào số tiền rút của thành viên",
-    "deposit17": "Chặn các thẻ phân phối:",
-    "deposit18": "Khi thanh toán đạt ngưỡng chiết khấu, nếu thành viên có nhãn chặn việc phân phối, phần thưởng sẽ không được phân phối và nhãn chặn sẽ được ghi chú trong [Danh sách xem xét chiết khấu/Lý do không phân phối]",
-    "deposit19": "Trong quá trình phân phối tự động, nếu thành viên đạt bất kỳ tiêu chuẩn nào, hệ thống sẽ không phân phối số tiền chiết khấu.",
-    "deposit20": "Cấp độ thành viên ràng buộc: Tùy chọn giảm giá này sẽ chỉ xuất hiện trên trang gửi tiền nếu thành viên ở cấp độ này",
-    "deposit21": "Tiền tệ khả dụng: Ưu đãi này sẽ chỉ xuất hiện nếu tiền tệ mà thành viên chọn để gửi tiền là nhất quán",
->>>>>>> main
     "deposit22": "Phương thức gửi tiền: Khuyến mãi sẽ được hiển thị dựa trên nhà cung cấp dịch vụ thanh toán do thành viên lựa chọn. Tùy chọn này bị giới hạn đối với các nhà cung cấp thanh toán đã được thiết lập trong [Quản lý luồng thanh toán] của tác nhân, bao gồm các loại nhà cung cấp thanh toán mà tác nhân đã tự thiết lập",
     "deposit23": "Ngưỡng gửi tiền đơn lẻ: Hệ thống sẽ ngay lập tức xác minh xem số tiền gửi có đạt ngưỡng tối thiểu yêu cầu trên trang gửi tiền của thành viên hay không. Nếu số tiền đầu vào thấp hơn ngưỡng đã đặt, tùy chọn giảm giá có liên quan sẽ tự động không khả dụng để lựa chọn",
     "deposit24": "Thiết lập số tiền khuyến mại: Số tiền khuyến mại này có thể được thiết lập là một số tiền cố định hoặc được tính theo tỷ lệ phần trăm của số tiền gửi. Bạn cần chọn một trong các tùy chọn",
@@ -1966,11 +1940,7 @@ export default {
     "reg5": "Phương pháp phân phối: Sau khi thanh toán, các thành viên đáp ứng điều kiện hoạt động sẽ xuất hiện trên trang [Xem xét giảm giá]. Đại lý có thể lựa chọn phân phối giảm giá thủ công hoặc tự động.",
     "reg6": "Phân phối tự động: Nếu đáp ứng đủ điều kiện, số tiền chiết khấu sẽ tự động được thêm vào ví thành viên. Không thể phân phối khi nhãn bị chặn.",
     "reg7": "Phân phối thủ công: Các đại lý cần phải nhấp thủ công vào phân phối trên trang đánh giá giảm giá",
-<<<<<<< HEAD
     "reg8": "Kiểm toán bội số: Mỗi khoản tiền thưởng được phân phối phải được nhân với bội số này và được cộng vào bội số doanh thu rút tiền của thành viên.",
-=======
-    "reg8": "Kiểm toán bội số: Mỗi khoản tiền thưởng được phân phối phải được nhân với bội số này và được cộng vào số tiền rút của thành viên",
->>>>>>> main
     "reg9": "Lượng phân phối:",
     "reg10": "Chọn loại tiền tệ và số tiền thưởng khi đăng ký này",
     "reg11": "Chiến dịch tiền thưởng đăng ký chỉ có thể được thiết lập bằng một loại tiền tệ duy nhất",
