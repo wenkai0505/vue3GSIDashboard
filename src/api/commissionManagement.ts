@@ -7,7 +7,7 @@ import { useCommon } from "@/hook/useCommon"
 export const getCommissionDetailList = async (params: Request.GetCommissionDetailList) => {
   const { genTimeFormat } = useCommon()
   const payload = {
-    group_name: params.group_name,
+    group_name: params.groupName,
     currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
@@ -38,19 +38,23 @@ export const getCommssionDetailDetail = async (params: Request.GetCommissionDeta
 
 // 全部派發
 export const postCommssionDetailDistributeAll = async (params: Request.postCommssionDistributeAll) => {
-  const payload = {
+  /*const payload = {
     currency_id: params.currency_id,
     dispatch_type: Number(params.dispatch_type)
-  }
-  return post(`/rebate/event/${params.id}/dispatch/batch`, payload, {
-    name: "postCommssionDetailDistributeAll"
-  })
+  }*/
+  return post(
+    `/rebate/event/${params.id}/dispatch/batch`,
+    {},
+    {
+      name: "postCommssionDetailDistributeAll"
+    }
+  )
 }
 
 // 強制派發
 export const postCommssionDetailMandatoryDistribution = async (params: Request.postCommssionMandatoryDistribution) => {
   return post(
-    `/rebate/event/${params.event_id}/entry/${params.entry_id}`,
+    `/rebate/event/${params.event_id}/entry/${params.entry_id}/dispatch`,
     {},
     {
       name: "postCommssionDetailMandatoryDistribution"
@@ -89,6 +93,12 @@ export const getCommssionSettingSingleList = async (params: Request.GetCommissio
 }
 
 export const updateCommssionSetting = async (params: Request.GetCommissionSettingList) => {
+  return await put<Response.GetCommissionSettingList>(`/rebate/group/${params.id}`, params, {
+    name: "updateCommssionSetting"
+  })
+}
+
+export const updateCommssionSettingStatue = async (params: { id: number; enable: boolean }) => {
   return await put<Response.GetCommissionSettingList>(`/rebate/group/${params.id}`, params, {
     name: "updateCommssionSetting"
   })

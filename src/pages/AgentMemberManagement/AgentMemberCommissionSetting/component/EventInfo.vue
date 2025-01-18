@@ -113,7 +113,7 @@
             </div>-->
           </div>
         </div>
-        <div class="col-4">
+        <div class="col-4" v-if="walletSwitch">
           <div class="q-pb-xs">{{ $t("table_header.wallet_type") }}</div>
           <div class="row q-mt-md">
             <q-select
@@ -143,6 +143,7 @@
   import { format } from "date-fns"
   import { useQuasar } from "quasar"
   import { useCommon } from "@/hook/useCommon"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { getMemberLevel0Search } from "@/api/agentMemberManagements"
@@ -161,6 +162,7 @@
   const slots = useSlots()
   const { t } = useI18n()
   const $q = useQuasar()
+  const { walletSwitch } = useWalletBouns()
   const { genWeeksStartSun, numberEnumToArray } = useCommon()
 
   const languageStore = useLanguageStore()

@@ -647,22 +647,25 @@ export const routes: RouteRecordRaw[] = [
                 component: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/List.vue"),
                 meta: {}
               },
+
               {
                 path: "Detail/:commission_id",
-                name: "AgentMemberCommissionSettingLevel0Detail",
-                components: {
-                  default: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Level0Detail.vue")
-                },
-                meta: {}
+                name: "AgentMemberCommissionSettingDetail",
+                component: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Detail/Index.vue"),
+                meta: {
+                  backRouteName: "AgentMemberCommissionSettingList",
+                  disableTabs: true
+                }
               },
               {
-                path: "SubordinateDetail/:commission_id/:account",
-                name: "AgentMemberCommissionSettingSubordinateDetail",
-                components: {
-                  default: () =>
-                    import("pages/AgentMemberManagement/AgentMemberCommissionSetting/SubordinateDetail.vue")
-                },
-                meta: {}
+                path: "NestedDetail/:commission_id/:account",
+                name: "AgentMemberCommissionSettingNestedDetail",
+                component: () =>
+                  import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Detail/NestedDetail.vue"),
+                meta: {
+                  backRouteName: "AgentMemberCommissionSettingList",
+                  disableTabs: true
+                }
               },
               {
                 path: "Edit/:id",
@@ -737,20 +740,10 @@ export const routes: RouteRecordRaw[] = [
                 }
               },
               {
-                path: "Detail/:statement_id/:account",
+                path: "NestedDetail/:statement_id/:account",
                 name: "AgentMemberCommissioDetailNestedDetail",
                 component: () =>
                   import("pages/AgentMemberManagement/AgentMemberCommissioDetail/Detail/NestedDetail.vue"),
-                meta: {
-                  backRouteName: "AgentMemberCommissioDetailList",
-                  disableTabs: true
-                }
-              },
-              {
-                path: "SearchDetail/:account",
-                name: "AgentMemberCommissioDetailSearchDetail",
-                component: () =>
-                  import("pages/AgentMemberManagement/AgentMemberCommissioDetail/SearchDetail/Index.vue"),
                 meta: {
                   backRouteName: "AgentMemberCommissioDetailList",
                   disableTabs: true
@@ -775,7 +768,7 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               },
               {
-                path: "Detail/:commission_id/:date/:currency_id",
+                path: "Detail/:commission_id",
                 name: "AgentMemberCommissioReportDetail",
                 component: () => import("pages/AgentMemberManagement/AgentMemberCommissioReport/Detail/Index.vue"),
                 meta: {
@@ -784,20 +777,10 @@ export const routes: RouteRecordRaw[] = [
                 }
               },
               {
-                path: "Detail/:commission_id/:date/:currency_id/:grand_parent_account",
-                name: "AgentMemberCommissioReportNestedDetailDetail",
+                path: "NestedDetail/:commission_id/:member_id",
+                name: "AgentMemberCommissioReportNestedDetail",
                 component: () =>
                   import("pages/AgentMemberManagement/AgentMemberCommissioReport/Detail/NestedDetail.vue"),
-                meta: {
-                  backRouteName: "AgentMemberCommissioReportList",
-                  disableTabs: true
-                }
-              },
-              {
-                path: "SearchDetail/:account",
-                name: "AgentMemberCommissionReportSearchDetail",
-                component: () =>
-                  import("pages/AgentMemberManagement/AgentMemberCommissioReport/SearchDetail/Index.vue"),
                 meta: {
                   backRouteName: "AgentMemberCommissioReportList",
                   disableTabs: true
