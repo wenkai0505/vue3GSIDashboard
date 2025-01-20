@@ -23,10 +23,17 @@ export function useMember() {
     const cloneMemberColumn = cloneDeep(memberColumn.value)
     return cloneMemberColumn.map((column) => {
       if (column.type === INPUT_TYPE.Enums.SELECT) {
-        column.values = column.values.map((val) => {
-          val.label = t(`member_customize_column.${val.label}`)
-          return val
-        })
+        if (column.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL) {
+          column.values = column.values.map((val) => {
+            val.label = t(`member_customize_column.${val.label}`)
+            return val
+          })
+        } else {
+          column.values = column.values.map((val) => {
+            val.label = val.label
+            return val
+          })
+        }
       }
       return column
     })
