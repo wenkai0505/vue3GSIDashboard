@@ -359,6 +359,11 @@ export type DepositAndWithdrawalDetailItem = {
     id: number
     desc: string
   }
+  crypto_detail: {
+    crypto: string
+    chain: string
+    wallet_address: string
+  }
 }
 
 export type MemberLevelModifyItem = {
