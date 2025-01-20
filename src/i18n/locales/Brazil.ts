@@ -81,3 +81,4 @@ export default {
   "member_customize_column": {},
   "promotion": {}
 };
+
