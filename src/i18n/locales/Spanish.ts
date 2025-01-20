@@ -17,7 +17,9 @@ export default {
     "handle_fee": "comisión",
     "promotion": "promoción"
   },
-  "message": {},
+  "message": {
+    "level_id_cannot_be_empty": "El ID de nivel no puede estar vacío"
+  },
   "member_level": {},
   "reward_type": {},
   "reward_status": {},

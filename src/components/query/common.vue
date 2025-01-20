@@ -240,13 +240,13 @@
     pagination.total = props.total
   })
 
-  watch(
+  /*watch(
     () => queryForm,
     () => {
       onQueryForm()
     },
     { deep: true }
-  )
+  )*/
   let cacheQuery = {}
 
   function onSubmit() {
@@ -348,14 +348,14 @@
       dateTimeSelector.fromHms = undefined
       dateTimeSelector.to = undefined
       dateTimeSelector.toHms = undefined
-      onQueryForm()
+      //onQueryForm()
       return
     }
     dateTimeSelector.from = newValue.from
     dateTimeSelector.fromHms = newValue.fromHms
     dateTimeSelector.to = newValue.to
     dateTimeSelector.toHms = newValue.toHms
-    onQueryForm()
+    //onQueryForm()
   }
 
   function getComponentName(cname: string) {
@@ -501,6 +501,7 @@
     useWalletType: "wallet_type",
     useSelfExclusionStatus: "selfExclusionStatus",
     useActiveStatus: "activeStatus",
+    useCollaborationDomain: "title",
     useGamingSite: "gaming_site"
   }
 
@@ -718,7 +719,7 @@
     return list.slice(0, 2)
   })
 
-  function onQueryForm() {
+  /*function onQueryForm() {
     // 過濾掉 undefined、空字串、null，或是空陣列 的參數
     const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
       (filteredQuery, [key, value]) => {
@@ -748,7 +749,7 @@
     }
 
     emit("queryCatchForm", filterQueryForm)
-  }
+  }*/
 
   onUnmounted(() => {
     eventbus.off("toggleVisibles")

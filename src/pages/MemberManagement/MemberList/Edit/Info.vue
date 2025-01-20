@@ -592,6 +592,7 @@
 
         //formData.referral_code = window.location.hostname + "#/Register?Referral=" + data.account
 
+        formData.referral_code = data?.referral_code ?? ""
         formData.label = data.labels ? data.labels : []
 
         const addedCurrencies = new Set<string>()

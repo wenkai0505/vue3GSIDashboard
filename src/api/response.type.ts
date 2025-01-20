@@ -1071,6 +1071,7 @@ export type ProductDropdown = {
   product_name: string
   game_type: string
   currency: string
+  game_type_id: number
 }
 export type ProductDropdownList = ProductDropdown[]
 
@@ -2098,14 +2099,24 @@ export type MemberInfoLevelItem = {
 }
 
 export type commissionDetailListItem = {
-  id: number
-  event_id: number
-  period: string
-  group_id: number
-  group_name: string
-  dispatch_count: number
-  block_count: number
-  active: number
+  id: number | string
+  name: string
+  valid_time: string
+  reward_type: number
+  level_names: string
+  member_count: number
+  block_label_count: number
+  enable: boolean
+  days_of_week?: number
+  titles: { label: LANGUAGE_TYPE.Enums; value: number }[]
+  dispatch_threshold: { currency_id: number; threshold: number }[]
+  dispatch_amount_limit: { currency_id: number; amount: string }[]
+  level_ids: string[]
+  label_ids: string[]
+  rebate_rate_config: { game_type: string; product_id: number; currency_id: number; rate: string }[]
+  start_at?: string
+  end_at?: string
+  wallet_type: number
 }
 
 export type GetCommissionDetailList = {
@@ -2118,7 +2129,7 @@ export type GetCommissionDetailList = {
 }
 
 export type commissionSettingListItem = {
-  id: number
+  id: number | string
   name: string
   valid_time: string
   reward_type: number
@@ -2126,6 +2137,16 @@ export type commissionSettingListItem = {
   member_count: number
   block_label_count: number
   enable: boolean
+  days_of_week?: number
+  titles: { label: LANGUAGE_TYPE.Enums; value: number }[]
+  dispatch_threshold: { currency_id: number; threshold: number }[]
+  dispatch_amount_limit: { currency_id: number; amount: string }[]
+  level_ids: string[]
+  label_ids: string[]
+  rebate_rate_config: { game_type: string; product_id: number; currency_id: number; rate: string }[]
+  start_at?: string
+  end_at?: string
+  wallet_type: number
 }
 
 export type GetCommissionSettingList = {

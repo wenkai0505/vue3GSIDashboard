@@ -10,7 +10,14 @@
       <tbody>
         <tr>
           <td v-for="item in form.reward" :key="item.currency">
-            <q-number v-model="item.condition" :options="generalOptions" dense borderless square />
+            <q-number
+              v-model="item.condition"
+              :options="generalOptions"
+              dense
+              borderless
+              square
+              @focus="clearIfZero(item)"
+            />
           </td>
         </tr>
       </tbody>
@@ -27,7 +34,13 @@
 
   const generalOptions = {
     min: 0,
-    minimumFractionDigits: "2"
+    minimumFractionDigits: "2",
+    nullValue: ""
+  }
+  const clearIfZero = (item: any) => {
+    if (item.condition <= 0) {
+      item.condition = ""
+    }
   }
 </script>
 
