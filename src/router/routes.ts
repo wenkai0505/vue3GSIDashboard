@@ -592,10 +592,12 @@ export const routes: RouteRecordRaw[] = [
                 path: "Edit/:id",
                 name: "PromotionSettingEdit",
                 components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/Promotion/PromotionSetting/Edit.vue")
                 },
-                meta: {}
+                meta: {
+                  backRouteName: "PromotionSettingList",
+                  disableTabs: true
+                }
               },
               {
                 path: "Add",
