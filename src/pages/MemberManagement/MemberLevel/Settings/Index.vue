@@ -804,7 +804,7 @@
   function getCurrencyValue(dataList: Array<any>, key: string): string {
     const currencyData = dataList.find((item) => item.currency_id === levelSettings.currentCurrency)
 
-    if (["promotion_bonus", "birthday_bonus"].includes(key) && currencyData[key] === "-1") {
+    if (currencyData?.[key] === "-1" && ["promotion_bonus", "birthday_bonus"].includes(key)) {
       return ""
     }
 
