@@ -1515,7 +1515,8 @@ export default {
     "copy_setting": "文案設定",
     "member_title": "会員タイトル",
     "agent_rebate_promo": "リベート代理プロモ",
-    "automatic_time": "自動配信時間"
+    "automatic_time": "自動配信時間",
+    "rebate_switch": "リベートスイッチ"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1809,7 +1810,8 @@ export default {
     "vip_bonus": "VIP特典",
     "birthday_bonus": "誕生日特典",
     "bonus_wallet_trans": "ボーナス送金",
-    "affiliate_agent_rebate": "エージェント協業コミッション"
+    "affiliate_agent_rebate": "エージェント協業コミッション",
+    "referral_rebate": "紹介手数料"
   },
   "kyc_type": {
     "id": "IDカード",

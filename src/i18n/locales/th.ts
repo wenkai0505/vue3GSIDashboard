@@ -1515,7 +1515,8 @@ export default {
     "copy_setting": "ตั้งค่าข้อความ",
     "member_title": "หัวข้อสมาชิก",
     "agent_rebate_promo": "โปรโมชันคืนค่าคอม",
-    "automatic_time": "เวลาส่งอัตโนมัติ"
+    "automatic_time": "เวลาส่งอัตโนมัติ",
+    "rebate_switch": "สวิตช์คืนเงิน"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -1809,7 +1810,8 @@ export default {
     "vip_bonus": "รางวัล VIP",
     "birthday_bonus": "รางวัลวันเกิด",
     "bonus_wallet_trans": "การโอนโบนัส",
-    "affiliate_agent_rebate": "ค่าคอมมิชชั่นความร่วมมือของตัวแทน"
+    "affiliate_agent_rebate": "ค่าคอมมิชชั่นความร่วมมือของตัวแทน",
+    "referral_rebate": "ค่าคอมมิชชั่นแนะนำ"
   },
   "kyc_type": {
     "id": "บัตรประจำตัวประชาชน",

@@ -73,7 +73,9 @@ export default {
   "repeat_distribution_type": {},
   "level_up_type": {},
   "receive_status": {},
-  "account_flow_type": {},
+  "account_flow_type": {
+    "referral_rebate": "추천 리베이트"
+  },
   "kyc_type": {},
   "kyc_status": {},
   "kyc_common": {},

@@ -1515,7 +1515,8 @@ export default {
     "copy_setting": "Cài đặt nội dung",
     "member_title": "Tiêu đề thành viên",
     "agent_rebate_promo": "Khuyến mãi hoàn hoa hồng",
-    "automatic_time": "Thời gian phát tự động"
+    "automatic_time": "Thời gian phát tự động",
+    "rebate_switch": "Công tắc hoàn tiền"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -1809,7 +1810,8 @@ export default {
     "vip_bonus": "Phần thưởng VIP",
     "birthday_bonus": "Phần thưởng sinh nhật",
     "bonus_wallet_trans": "Chuyển tiền thưởng",
-    "affiliate_agent_rebate": "Hoa hồng hợp tác đại lý"
+    "affiliate_agent_rebate": "Hoa hồng hợp tác đại lý",
+    "referral_rebate": "Hoa hồng giới thiệu"
   },
   "kyc_type": {
     "id": "CMND",

@@ -1515,7 +1515,8 @@ export default {
     "copy_setting": "文案設定",
     "member_title": "會員端顯示標題",
     "agent_rebate_promo": "反佣代理廣宣",
-    "automatic_time": "自動派發時間"
+    "automatic_time": "自動派發時間",
+    "rebate_switch": "返佣開關"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1809,7 +1810,8 @@ export default {
     "vip_bonus": "VIP獎勵",
     "birthday_bonus": "生日獎勵",
     "bonus_wallet_trans": "贈金轉帳",
-    "affiliate_agent_rebate": "合營代理返佣"
+    "affiliate_agent_rebate": "合營代理返佣",
+    "referral_rebate": "上級返佣"
   },
   "kyc_type": {
     "id": "身分證",

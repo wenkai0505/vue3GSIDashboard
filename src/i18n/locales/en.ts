@@ -1515,7 +1515,8 @@ export default {
     "copy_setting": "Copy Setting",
     "member_title": "Member Title",
     "agent_rebate_promo": "Agent Rebate Promo",
-    "automatic_time": "Automatic Dispatch Time"
+    "automatic_time": "Automatic Dispatch Time",
+    "rebate_switch": "Rebate Switch"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -1809,7 +1810,8 @@ export default {
     "vip_bonus": "VIP Bonus",
     "birthday_bonus": "Birthday Bonus",
     "bonus_wallet_trans": "Bonus Transfer",
-    "affiliate_agent_rebate": "Agent Collaboration Commission"
+    "affiliate_agent_rebate": "Agent Collaboration Commission",
+    "referral_rebate": "Referral Commission"
   },
   "kyc_type": {
     "id": "ID card",
