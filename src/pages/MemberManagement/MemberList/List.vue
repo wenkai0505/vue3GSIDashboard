@@ -300,7 +300,7 @@
     }
     catchQueryForm.order_type = orderType.value
     catchQueryForm.sort_type = sortType.value
-    await search(queryForm)
+    await search(catchQueryForm)
   }
 
   function handleCurrency(currency_id: number) {
