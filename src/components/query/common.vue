@@ -553,20 +553,17 @@
     pagination.page = result.page
     pagination.perPage = result.perPage
 
-    const location = {
-      query: Object.assign({}, null, {
-        ...cacheQuery,
-        offset: (pagination.page - 1) * pagination.perPage,
-        size: pagination.perPage
-      })
-    }
+    const query = Object.assign({}, null, {
+      ...cacheQuery,
+      offset: (pagination.page - 1) * pagination.perPage,
+      size: pagination.perPage
+    })
+    hardCodeQuery(query)
+
+    const location = { query }
 
     router.push(location).then(async () => {
-      emit("queryUpdate", {
-        ...cacheQuery,
-        offset: (pagination.page - 1) * pagination.perPage,
-        size: pagination.perPage
-      })
+      emit("queryUpdate", query)
     })
   }
 
