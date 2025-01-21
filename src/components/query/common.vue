@@ -249,6 +249,19 @@
   )*/
   let cacheQuery = {}
 
+  function hardCodeQuery(query: any) {
+    const routeQuery = route.query
+
+    // currency_id為memberlist頁的特規篩選條件
+    const hardCodeColumns = ["order_type", "sort_type", "currency_id"]
+
+    for (const key in routeQuery) {
+      if (hardCodeColumns.includes(key)) {
+        query[key] = routeQuery[key]
+      }
+    }
+  }
+
   function onSubmit() {
     if (props.configs.usePagination) {
       // 重新搜尋時，預設頁碼回到第1頁
@@ -323,10 +336,11 @@
       : undefined
 
     const query = Object.assign({}, null, {
-      ...route.query,
       ...cacheQuery,
       ..._pagination
     })
+
+    hardCodeQuery(query)
 
     const location = { query }
     router.push(location).then(async () => {
