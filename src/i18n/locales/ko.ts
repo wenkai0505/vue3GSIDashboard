@@ -15,7 +15,8 @@ export default {
   "query_params": {},
   "table_header": {
     "handle_fee": "수수료",
-    "promotion": "프로모션"
+    "promotion": "프로모션",
+    "bet_player_count": "베팅 플레이어 수"
   },
   "message": {
     "level_id_cannot_be_empty": "레벨 ID는 비어 있을 수 없습니다"

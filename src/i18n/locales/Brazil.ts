@@ -15,7 +15,8 @@ export default {
   "query_params": {},
   "table_header": {
     "handle_fee": "taxa de serviço",
-    "promotion": "promoção"
+    "promotion": "promoção",
+    "bet_player_count": "Contagem de apostadores"
   },
   "message": {
     "level_id_cannot_be_empty": "O ID de nível não pode estar vazio"
@@ -81,4 +82,3 @@ export default {
   "member_customize_column": {},
   "promotion": {}
 };
-
