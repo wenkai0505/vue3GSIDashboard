@@ -31,6 +31,9 @@
               <q-td key="win_count" :props="props">
                 {{ moneyFormat(props.row.win_count, 2) }}
               </q-td>
+              <q-td key="player_count" :props="props">
+                {{ moneyFormat(props.row.player_count, 2) }}
+              </q-td>
               <q-td key="bet_amount" :props="props">
                 {{ moneyFormat(props.row.bet_amount, 2) }}
               </q-td>
