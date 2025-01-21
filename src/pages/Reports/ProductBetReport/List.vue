@@ -186,6 +186,16 @@
         totalColumn: "win_count"
       },
       {
+        name: "player_count",
+        label: t("table_header.bet_player_count"),
+        field: "player_count",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "player_count",
+        totalColumn: "player_count"
+      },
+      {
         name: "bet_amount",
         label: t("table_header.bet_amount"),
         field: "bet_amount",

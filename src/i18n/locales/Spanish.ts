@@ -15,7 +15,8 @@ export default {
   "query_params": {},
   "table_header": {
     "handle_fee": "comisión",
-    "promotion": "promoción"
+    "promotion": "promoción",
+    "bet_player_count": "Cantidad de apostadores"
   },
   "message": {
     "level_id_cannot_be_empty": "El ID de nivel no puede estar vacío"
