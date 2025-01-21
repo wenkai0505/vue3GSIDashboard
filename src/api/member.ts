@@ -10,7 +10,8 @@ import {
   REWARD_TYPE,
   SITE_MESSAGE_TYPE,
   FUND_METHOD_TYPE,
-  MEMBER_COLUMN_TYPE
+  MEMBER_COLUMN_TYPE,
+  TABLE_SORT_TYPE
 } from "@/utils/constants"
 
 import * as fakeData from "@/api/fakeData/member"
@@ -38,7 +39,7 @@ export const getMemberList = (params: Request.GetMemberList) => {
     active_status: params.activeStatus,
     gaming_site: params.gaming_site,
     order_type: params.order_type,
-    sort_type: params.sort_type ? parseInt(params.sort_type as any as string) : 0,
+    sort_type: params.sort_type ? parseInt(params.sort_type as any as string) : TABLE_SORT_TYPE.Enums.ASC,
     currency_id: params.currency_id ? parseInt(params.currency_id as any as string) : undefined
   }
   return get<Response.GetMemberList>("/member/list", payload, {

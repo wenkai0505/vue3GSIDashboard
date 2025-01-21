@@ -11,6 +11,16 @@
           table-header-class="bg-success"
           row-key="id"
         >
+          <template v-slot:header="props">
+            <table-header-sort
+              :columns="props.cols"
+              :orderType="orderType"
+              :sortType="sortType"
+              :show-sort-icon="!!catchQueryForm?.currency"
+              @sort-update="handleSortClick"
+            />
+          </template>
+
           <template #body="props">
             <q-tr>
               <q-td key="member_account" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
@@ -83,12 +93,15 @@
   import { useWalletBouns } from "@/hook/useWalletBouns"
   import { BONUS_WALLET_TYPE } from "@/utils/constants"
   import { useExport } from "@/hook/useExport"
+  import { useTableSort } from "@/hook/useTableSort"
+  import TableHeaderSort from "@/components/tables/TableHeaderSort.vue"
 
   const { permission } = usePermission()
   const { walletSwitch } = useWalletBouns()
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
+  const { orderType, sortType, handleSort, resetSort } = useTableSort()
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
@@ -110,13 +123,30 @@
     return baseConfig
   })
 
-  const { search, tableData, totalSize, tableTotal, tableSubTotal } = useSearch(getMemberBetReportList)
+  const { search, tableData, totalSize, tableTotal, tableSubTotal, spinShow } = useSearch(getMemberBetReportList)
 
   const { moneyFormat } = useCommon()
 
+  let catchQueryForm: Resquest.GetMemberBetReportList
   async function onSubmit(queryForm: Resquest.GetMemberBetReportList) {
-    await search(queryForm)
+    catchQueryForm = queryForm
+
+    if (!catchQueryForm.currency && orderType.value) {
+      resetSort()
+    }
+
+    catchQueryForm.order_type = orderType.value
+    catchQueryForm.sort_type = sortType.value
+    await search(catchQueryForm)
   }
+
+  function handleSortClick(field: string) {
+    if (spinShow.value) return
+
+    handleSort(field)
+    onSubmit(catchQueryForm)
+  }
+
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const { currency } = route.query
     const baseColumns: CustomQTableProps["columns"] = [
@@ -197,7 +227,7 @@
         name: "profit",
         label: t("table_header.winlose_amount"),
         field: "profit",
-        sortable: false,
+        sortable: true,
         align: "center",
         useSubTotalColumn: currency ? true : false,
         subTotalColumn: currency ? "profit" : "",
