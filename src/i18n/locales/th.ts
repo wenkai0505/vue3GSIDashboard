@@ -421,6 +421,9 @@ export default {
     "commission_management": "ส่วนลด",
     "commission_setup": "การตั้งค่าส่วนลด",
     "commission_detail": "รายละเอียดส่วนลด",
+    "referral_commission_management": "ค่าคอมมิชชั่นคืนจากระดับบน",
+    "referral_commission_setup": "การตั้งค่าคืนเงินระดับบน",
+    "referral_commission_detail": "รายละเอียดคืนเงินระดับบน",
     "promotion": "โปรโมชั่น",
     "promotion_setting": "การตั้งค่าโปรโมชั่น",
     "promotion_review": "รีวิวโปรโมชั่น",
@@ -798,6 +801,7 @@ export default {
     "tag_type": "ประเภทแท็ก",
     "tag_name": "ชื่อแท็ก",
     "settle_cycle": "วงจรการชำระบัญชี",
+    "settlement_status": "สถานะการชำระเงิน",
     "level_up_count": "จำนวนเลเวลอัพ",
     "birthday_count": "หมายเลขวันเกิด",
     "reward_count": "จำนวนคน",
@@ -893,6 +897,7 @@ export default {
     "h5_login": "การเข้าสู่ระบบ H5",
     "order_amount": "นับเดิมพัน",
     "jackpot_amount": "นับชัยชนะ",
+    "bet_player_count": "จำนวนผู้เล่นที่เดิมพัน",
     "wager_number": "หมายเลขเดิมพัน",
     "winlose_amount": "จำนวนเงินชนะ/แพ้",
     "bet_date": "เวลาเดิมพัน",
@@ -1315,7 +1320,9 @@ export default {
     "un_settlement": "เดิมพัน",
     "tip": "เคล็ดลับ",
     "settled": "ตัดสินแล้ว",
-    "void": "เป็นโมฆะ"
+    "void": "เป็นโมฆะ",
+    "pause_settlement": "หยุดพักการชำระเงิน",
+    "unprocessed": "ยังไม่ได้ดำเนินการ"
   },
   "error_msg": {
     "date_type_is_required": "โปรดเลือกประเภทเวลาอย่างน้อยหนึ่งครั้ง",
@@ -1515,7 +1522,8 @@ export default {
     "copy_setting": "ตั้งค่าข้อความ",
     "member_title": "หัวข้อสมาชิก",
     "agent_rebate_promo": "โปรโมชันคืนค่าคอม",
-    "automatic_time": "เวลาส่งอัตโนมัติ"
+    "automatic_time": "เวลาส่งอัตโนมัติ",
+    "rebate_switch": "สวิตช์คืนเงิน"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -1809,7 +1817,8 @@ export default {
     "vip_bonus": "รางวัล VIP",
     "birthday_bonus": "รางวัลวันเกิด",
     "bonus_wallet_trans": "การโอนโบนัส",
-    "affiliate_agent_rebate": "ค่าคอมมิชชั่นความร่วมมือของตัวแทน"
+    "affiliate_agent_rebate": "ค่าคอมมิชชั่นความร่วมมือของตัวแทน",
+    "referral_rebate": "ค่าคอมมิชชั่นแนะนำ"
   },
   "kyc_type": {
     "id": "บัตรประจำตัวประชาชน",

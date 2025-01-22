@@ -421,6 +421,9 @@ export default {
     "commission_management": "返水",
     "commission_setup": "佣金設定",
     "commission_detail": "佣金明細",
+    "referral_commission_management": "上级返佣",
+    "referral_commission_setup": "上级返佣設定",
+    "referral_commission_detail": "上级返佣明細",
     "promotion": "优惠管理",
     "promotion_setting": "优惠设定",
     "promotion_review": "优惠审核",
@@ -798,6 +801,7 @@ export default {
     "tag_type": "标签类型",
     "tag_name": "标签名称",
     "settle_cycle": "结算周期",
+    "settlement_status": "结算状态",
     "level_up_count": "晋级礼金人数",
     "birthday_count": "生日礼金人数",
     "reward_count": "派发人数",
@@ -893,6 +897,7 @@ export default {
     "h5_login": "H5登录",
     "order_amount": "单量",
     "jackpot_amount": "中奖数",
+    "bet_player_count": "投注人数",
     "wager_number": "注单编号",
     "winlose_amount": "盈亏",
     "bet_date": "投注时间",
@@ -1315,7 +1320,9 @@ export default {
     "un_settlement": "未结算",
     "tip": "派彩中",
     "settled": "已结算",
-    "void": "已撤销"
+    "void": "已撤销",
+    "pause_settlement": "暂停结算",
+    "unprocessed": "未处理"
   },
   "error_msg": {
     "date_type_is_required": "请至少选择一个时间类型",
@@ -1515,7 +1522,8 @@ export default {
     "copy_setting": "文案设置",
     "member_title": "会员端显示标题",
     "agent_rebate_promo": "反佣代理广宣",
-    "automatic_time": "自动派发时间"
+    "automatic_time": "自动派发时间",
+    "rebate_switch": "返佣开关"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1809,7 +1817,8 @@ export default {
     "vip_bonus": "VIP奖励",
     "birthday_bonus": "生日奖励",
     "bonus_wallet_trans": "赠金转账",
-    "affiliate_agent_rebate": "合营代理返佣"
+    "affiliate_agent_rebate": "合营代理返佣",
+    "referral_rebate": "上级返佣"
   },
   "kyc_type": {
     "id": "身分证",

@@ -99,9 +99,9 @@
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import {
-    getCommssionDetailDetail,
-    postCommssionDetailDistributeAll,
-    postCommssionDetailMandatoryDistribution
+    getReferralCommssionDetail,
+    postReferralCommssionDetailDistAll,
+    postReferralCommssionDetailMandatoryDist
   } from "@/api/commissionManagement"
   import type {
     postCommssionDistributeAll,
@@ -128,7 +128,7 @@
     usePagination: true
   })
 
-  let { search, tableData, totalSize } = useSearch(getCommssionDetailDetail)
+  let { search, tableData, totalSize } = useSearch(getReferralCommssionDetail)
   const { genTimeFormat, moneyFormat } = useCommon()
 
   let catchQueryForm: GetCommissionDetailDetail
@@ -216,16 +216,26 @@
       id: firstEventId
     }
     try {
-      await postCommssionDetailDistributeAll(payload)
-      $q.notify({
-        type: "positive",
-        message: t("message.distributed_success"),
-        position: "top",
-        timeout: 300
-      })
-      onSubmit(catchQueryForm)
-      closebatchLoading()
-      closebatch()
+      const response = await postReferralCommssionDetailDistAll(payload)
+
+      if (response?.code === 0) {
+        $q.notify({
+          type: "positive",
+          message: t("message.distributed_success"),
+          position: "top",
+          timeout: 300
+        })
+        onSubmit(catchQueryForm)
+        closebatchLoading()
+        closebatch()
+      } else {
+        $q.notify({
+          type: "negative",
+          message: response.msg,
+          position: "top",
+          timeout: 300
+        })
+      }
     } catch {
       $q.notify({
         type: "negative",
@@ -241,14 +251,24 @@
       entry_id: row.id
     }
     try {
-      await postCommssionDetailMandatoryDistribution(payload)
-      $q.notify({
-        type: "positive",
-        message: t("message.distributed_success"),
-        position: "top",
-        timeout: 300
-      })
-      onSubmit(catchQueryForm)
+      const response = await postReferralCommssionDetailMandatoryDist(payload)
+
+      if (response?.code === 0) {
+        $q.notify({
+          type: "positive",
+          message: t("message.distributed_success"),
+          position: "top",
+          timeout: 300
+        })
+        onSubmit(catchQueryForm)
+      } else {
+        $q.notify({
+          type: "negative",
+          message: response.msg,
+          position: "top",
+          timeout: 300
+        })
+      }
     } catch {
       $q.notify({
         type: "negative",
@@ -261,7 +281,7 @@
   function onBackTo() {
     const { start, end } = route.query
     router.push({
-      name: "CommissionDetailList",
+      name: "ReferralCommissionDetailList",
       query: {
         start,
         end

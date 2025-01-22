@@ -421,6 +421,9 @@ export default {
     "commission_management": "Rebate",
     "commission_setup": "Rebate Setup",
     "commission_detail": "Rebate Detail",
+    "referral_commission_management": "Referral Commission Rebate",
+    "referral_commission_setup": "Referral Rebate Settings",
+    "referral_commission_detail": "Referral Rebate Details",
     "promotion": "Promotions",
     "promotion_setting": "Promotions Setting",
     "promotion_review": "Promotions Review",
@@ -798,6 +801,7 @@ export default {
     "tag_type": "Tag type",
     "tag_name": "Tag name",
     "settle_cycle": "Settle cycle",
+    "settlement_status": "Settlement Status",
     "level_up_count": "Number of Level up",
     "birthday_count": "Number of birthday",
     "reward_count": "Number of people",
@@ -893,6 +897,7 @@ export default {
     "h5_login": "H5 Logins",
     "order_amount": "Bet Count",
     "jackpot_amount": "Win count",
+    "bet_player_count": "Bet player count",
     "wager_number": "Wager Number",
     "winlose_amount": "Win/Lose amount",
     "bet_date": "Bet Time",
@@ -1315,7 +1320,9 @@ export default {
     "un_settlement": "Bet",
     "tip": "in progress",
     "settled": "Settled",
-    "void": "Cancelled"
+    "void": "Cancelled",
+    "pause_settlement": "Pause Settlement",
+    "unprocessed": "Unprocessed"
   },
   "error_msg": {
     "date_type_is_required": "Please select at least one time type",
@@ -1515,7 +1522,8 @@ export default {
     "copy_setting": "Copy Setting",
     "member_title": "Member Title",
     "agent_rebate_promo": "Agent Rebate Promo",
-    "automatic_time": "Automatic Dispatch Time"
+    "automatic_time": "Automatic Dispatch Time",
+    "rebate_switch": "Rebate Switch"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -1809,7 +1817,8 @@ export default {
     "vip_bonus": "VIP Bonus",
     "birthday_bonus": "Birthday Bonus",
     "bonus_wallet_trans": "Bonus Transfer",
-    "affiliate_agent_rebate": "Agent Collaboration Commission"
+    "affiliate_agent_rebate": "Agent Collaboration Commission",
+    "referral_rebate": "Referral Commission"
   },
   "kyc_type": {
     "id": "ID card",

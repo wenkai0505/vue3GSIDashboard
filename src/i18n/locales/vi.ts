@@ -421,6 +421,9 @@ export default {
     "commission_management": "Hạ giá",
     "commission_setup": "Thiết lập giảm giá",
     "commission_detail": "Chi tiết giảm giá",
+    "referral_commission_management": "Hoa hồng hoàn trả từ cấp trên",
+    "referral_commission_setup": "Cài đặt hoàn tiền cấp trên",
+    "referral_commission_detail": "Chi tiết hoàn tiền cấp trên",
     "promotion": "Khuyến mãi",
     "promotion_setting": "Cài đặt khuyến mãi",
     "promotion_review": "Đánh giá khuyến mãi",
@@ -798,6 +801,7 @@ export default {
     "tag_type": "Loại thẻ",
     "tag_name": "Tên thẻ",
     "settle_cycle": "Chu kỳ giải quyết",
+    "settlement_status": "Trạng thái thanh toán",
     "level_up_count": "Số lần lên cấp",
     "birthday_count": "Số ngày sinh nhật",
     "reward_count": "Số người",
@@ -893,6 +897,7 @@ export default {
     "h5_login": "Đăng nhập H5",
     "order_amount": "Số lần đặt cược",
     "jackpot_amount": "Số trận thắng",
+    "bet_player_count": "Số lượng người chơi đặt cược",
     "wager_number": "Số cược",
     "winlose_amount": "Số tiền thắng/thua",
     "bet_date": "Thời gian đặt cược",
@@ -1315,7 +1320,9 @@ export default {
     "un_settlement": "CƯỢC",
     "tip": "MẸO",
     "settled": "ĐÃ GIẢI QUYẾT",
-    "void": "VÔ HIỆU"
+    "void": "VÔ HIỆU",
+    "pause_settlement": "Tạm dừng thanh toán",
+    "unprocessed": "Chưa xử lý"
   },
   "error_msg": {
     "date_type_is_required": "Vui lòng chọn ít nhất một loại thời gian",
@@ -1515,7 +1522,8 @@ export default {
     "copy_setting": "Cài đặt nội dung",
     "member_title": "Tiêu đề thành viên",
     "agent_rebate_promo": "Khuyến mãi hoàn hoa hồng",
-    "automatic_time": "Thời gian phát tự động"
+    "automatic_time": "Thời gian phát tự động",
+    "rebate_switch": "Công tắc hoàn tiền"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -1809,7 +1817,8 @@ export default {
     "vip_bonus": "Phần thưởng VIP",
     "birthday_bonus": "Phần thưởng sinh nhật",
     "bonus_wallet_trans": "Chuyển tiền thưởng",
-    "affiliate_agent_rebate": "Hoa hồng hợp tác đại lý"
+    "affiliate_agent_rebate": "Hoa hồng hợp tác đại lý",
+    "referral_rebate": "Hoa hồng giới thiệu"
   },
   "kyc_type": {
     "id": "CMND",

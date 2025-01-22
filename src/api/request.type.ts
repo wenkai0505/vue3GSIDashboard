@@ -1488,6 +1488,20 @@ export type GetCommissionSettingList = BaseRequest & {
   wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
+export type GetReferralCommissionSettingList = BaseRequest & {
+  groupName?: string
+  rewardType?: number
+  period_type?: number
+  audit_rate?: number
+  dispatch_type?: number
+  days_of_week?: number
+  enabled?: boolean
+  dispatch_threshold: { currency_id: number; threshold: number }[]
+  dispatch_amount_limit: { currency_id: number; amount: string }[]
+  label_ids: number[]
+  rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
+}
+
 export type TypeNewBannerForm = {
   title: string
   start_date: string

@@ -569,40 +569,23 @@ export const routes: RouteRecordRaw[] = [
           breadcrumb: [{ name: "上級返佣", i18nKey: "menu.referral_commission_management", link: "/" }],
           icon: "money management",
           menuShow: ["agent"],
-          permission: [PERMISSION.Enums.A_M_REBATE_MANAGEMENT]
+          permission: [PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT]
         },
         children: [
           {
             path: "/ReferralCommissionManagement/CommissionSetting",
             component: () => import("pages/ReferralCommissionManagement/CommissionSetting/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "上級返佣設定", i18nKey: "menu.commission_setup", link: "/" }],
+              breadcrumb: [{ name: "上級返佣設定", i18nKey: "menu.referral_commission_setup", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_REBATE_SETUP]
+              permission: [PERMISSION.Enums.A_F_REFERRAL_REBATE_SETUP]
             },
             children: [
               {
                 path: "",
-                name: "CommissionSettingList",
-                component: () => import("pages/ReferralCommissionManagement/CommissionSetting/List.vue"),
-                meta: {}
-              },
-              {
-                path: "Add",
-                name: "CommissionSettingAdd",
-                component: () => import("pages/ReferralCommissionManagement/CommissionSetting/Add.vue"),
-                meta: {
-                  backRouteName: "CommissionSettingList"
-                }
-              },
-              {
-                path: "Edit/:id",
-                name: "CommissionSettingEdit",
-                components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
-                  default: () => import("pages/ReferralCommissionManagement/CommissionSetting/Edit.vue")
-                },
+                name: "ReferralCommissionSettingEdit",
+                component: () => import("pages/ReferralCommissionManagement/CommissionSetting/Edit.vue"),
                 meta: {}
               }
             ]
@@ -611,24 +594,24 @@ export const routes: RouteRecordRaw[] = [
             path: "/ReferralCommissionManagement/CommissionDetail",
             component: () => import("pages/ReferralCommissionManagement/CommissionDetail/Index.vue"),
             meta: {
-              breadcrumb: [{ name: "上級佣金明细", i18nKey: "menu.commission_detail", link: "/" }],
+              breadcrumb: [{ name: "上級佣金明细", i18nKey: "menu.referral_commission_detail", link: "/" }],
               icon: "insert_chart",
               menuShow: ["agent"],
-              permission: [PERMISSION.Enums.A_F_REBATE_DETAIL]
+              permission: [PERMISSION.Enums.A_F_REFERRAL_REBATE_DETAIL]
             },
             children: [
               {
                 path: "",
-                name: "CommissionDetailList",
+                name: "ReferralCommissionDetailList",
                 component: () => import("pages/ReferralCommissionManagement/CommissionDetail/List.vue"),
                 meta: {}
               },
               {
                 path: "Detail/:id",
-                name: "CommissionDetail",
+                name: "ReferralCommissionDetail",
                 component: () => import("pages/ReferralCommissionManagement/CommissionDetail/Detail.vue"),
                 meta: {
-                  backRouteName: "CommissionDetail",
+                  backRouteName: "ReferralCommissionDetail",
                   disableTabs: true
                 }
               }

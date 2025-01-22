@@ -17,11 +17,9 @@
                 {{ props.row.period }}
               </q-td>
               <q-td key="settled_at" :props="props">
-                {{ genTimeFormat(props.row.settled_at) }}
+                {{ genTimeFormat(props.row.settled_at, "yyyy-MM-dd") }}
               </q-td>
-              <q-td key="group_name" :props="props">
-                {{ getDynamicLangValue(props.row.group_name) }}
-              </q-td>
+
               <!-- 派發人數 -->
               <q-td key="dispatch_count" :props="props">
                 {{ moneyFormat(props.row.dispatch_count) }}
@@ -36,11 +34,14 @@
               <q-td key="dispatch_type" :props="props">
                 {{ $t(SEND_TYPE.I18nKeys[props.row.dispatch_type as SEND_TYPE.Enums] || "common.unknow") }}
               </q-td>
-              <q-td key="wallet_type" :props="props">
+
+              <!-- 結算狀態-->
+              <q-td key="status" :props="props">
                 {{
-                  props.row.wallet_type
-                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
-                    : "-"
+                  $t(
+                    REFERRAL_COMMISSION_STATUS.I18nKeys[props.row.status as REFERRAL_COMMISSION_STATUS.Enums] ||
+                      "common.unknow"
+                  )
                 }}
               </q-td>
 
@@ -66,14 +67,12 @@
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps } from "quasar"
   import { useRoute, useRouter } from "vue-router"
-  import { SEND_TYPE, BONUS_WALLET_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
-  import { useLanguageStore } from "@/stores/languageStore"
-  import type * as Response from "@/api/response.type"
+  import { SEND_TYPE, REFERRAL_COMMISSION_STATUS, LANGUAGE_TYPE } from "@/utils/constants"
 
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getCommissionDetailList } from "@/api/commissionManagement"
+  import { getReferralCommissionDetailList } from "@/api/commissionManagement"
 
   const { t, locale } = useI18n()
 
@@ -82,13 +81,10 @@
     allowSameSubmit: true,
     usePagination: true,
     useCurrency: true,
-    useWalletType: true,
-    useDatePicker: true,
     useRewardType: true,
-    useGroupName: true
+    useDatePicker: true
   })
-  const languageStore = useLanguageStore()
-  let { search, tableData, totalSize } = useSearch(getCommissionDetailList)
+  let { search, tableData, totalSize } = useSearch(getReferralCommissionDetailList)
   const { genTimeFormat, moneyFormat } = useCommon()
   const status = ref({
     currency: "",
@@ -115,13 +111,7 @@
       sortable: false,
       align: "center"
     },
-    {
-      name: "group_name",
-      label: t("table_header.group_name"),
-      field: "group_name",
-      sortable: false,
-      align: "center"
-    },
+
     {
       name: "dispatch_count",
       label: t("table_header.reward_count"),
@@ -144,9 +134,9 @@
       align: "center"
     },
     {
-      name: "wallet_type",
-      label: t("table_header.wallet_type"),
-      field: "wallet_type",
+      name: "status",
+      label: t("table_header.settlement_status"),
+      field: "status",
       sortable: false,
       align: "center"
     },
@@ -167,7 +157,7 @@
     //const currency = row.currency
     const dispatch_type = row.dispatch_type
     router.push({
-      name: "CommissionDetail",
+      name: "ReferralCommissionDetail",
       params: {
         id: row.id
       },
@@ -178,19 +168,6 @@
         end
       }
     })
-  }
-  function getDynamicLangValue(data: Response.PromotionLangTitle): string {
-    if (!data) return ""
-    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
-    if (nowLang in data) {
-      return data[nowLang]
-    } else {
-      // 没有 MYR 的值，则取第一个值
-      for (const key in data) {
-        return data[key as LANGUAGE_TYPE.Enums]
-      }
-    }
-    return ""
   }
 </script>
 
