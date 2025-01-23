@@ -894,6 +894,7 @@ export default {
     "h5_login": "H5ログイン",
     "order_amount": "単位",
     "jackpot_amount": "当選数",
+    "bet_player_count": "賭け人数",
     "wager_number": "注文番号",
     "winlose_amount": "収支",
     "bet_date": "投注時間",

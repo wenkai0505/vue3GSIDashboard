@@ -894,6 +894,7 @@ export default {
     "h5_login": "H5登錄",
     "order_amount": "單量",
     "jackpot_amount": "中獎數",
+    "bet_player_count": "投注人數",
     "wager_number": "註單編號",
     "winlose_amount": "盈虧",
     "bet_date": "投注時間",

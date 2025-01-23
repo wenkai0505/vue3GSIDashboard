@@ -119,7 +119,7 @@
                       <template v-slot:label-2="opt">
                         <div class="row items-center text-left">
                           <div class="text-weight-bold">{{ opt.label }}</div>
-                          <div class="col row items-center q-ml-md">
+                          <!-- <div class="col row items-center q-ml-md">
                             {{ $t("common.every_month") }}
                             {{ cycleSettings.month }}
                             <q-select
@@ -134,7 +134,7 @@
                               class="q-mx-sm"
                             />
                             {{ $t("common.day") }}
-                          </div>
+                          </div>-->
                         </div>
                       </template>
                     </q-option-group>
@@ -144,7 +144,11 @@
                       <!-- 有效时间 -->
                       <label>{{ $t("common.effective_time") }}</label>
                       <div class="d-flex">
-                        <DateTimePicker :date-time-model="dateTimeSelector" :on-update-date-time="onUpdateDateTime" />
+                        <DateTimePicker
+                          :date-time-model="dateTimeSelector"
+                          :on-update-date-time="onUpdateDateTime"
+                          :use-time-picker="true"
+                        />
                       </div>
                       <!-- 派發方式 -->
                       <div class="q-pt-md">
@@ -162,7 +166,7 @@
                       </div>
                     </div>
                   </div>
-                  <div class="col-2">
+                  <div class="col-2" v-if="walletSwitch">
                     <div class="q-pt-sm">
                       <div class="col-3 col-sm-1">{{ $t("table_header.wallet_type") }}</div>
                       <div class="text-bold row items-baseline q-mb-md">
@@ -187,13 +191,7 @@
                       <label>{{ $t("edit_form.audit_multiple") }}</label>
 
                       <div class="q-mt-xs row items-center no-wrap audit-multiple-container">
-                        <q-btn
-                          size="md"
-                          square
-                          flat
-                          @click="formData.audit_rate ? (formData.audit_rate -= auditMultipleStep) : 0"
-                          >-</q-btn
-                        >
+                        <q-btn size="md" square flat @click="subStep">-</q-btn>
                         <q-number
                           v-model="formData.audit_rate"
                           :options="generalOptions"
@@ -202,7 +200,7 @@
                           square
                           class="audit-multiple"
                         />
-                        <q-btn size="md" square flat @click="formData.audit_rate += auditMultipleStep">+</q-btn>
+                        <q-btn size="md" square flat @click="addStep">+</q-btn>
                       </div>
                     </div>
                   </div>
@@ -220,7 +218,7 @@
             <template #step2>
               <q-card-section>
                 <MemberLevelTags :parent-value="formData.level_ids" @update:parentValue="handelMemberLevelTags" />
-                <BlockTags :parent-value="formData.label_ids" @update:parentValue="handelMergeTags" />
+                <BlockTags :parent-value="formData.label_ids" :show-title="true" @update:labelValue="handelMergeTags" />
               </q-card-section>
 
               <q-card-section align="center">
@@ -318,9 +316,7 @@
                       >
                         {{ item.label }}
                       </q-btn>
-                      <q-btn size="md" square flat @click="categoryPercent ? (categoryPercent -= auditMultipleStep) : 0"
-                        >-</q-btn
-                      >
+                      <q-btn size="md" square flat @click="categorySubStep('categoryPercent')">-</q-btn>
                       <q-number
                         v-model="categoryPercent"
                         :options="generalOptions"
@@ -331,7 +327,7 @@
                       >
                         <template v-slot:append> % </template>
                       </q-number>
-                      <q-btn size="md" square flat @click="categoryPercent += auditMultipleStep">+</q-btn>
+                      <q-btn size="md" square flat @click="categoryAddStep('categoryPercent')">+</q-btn>
                       <q-btn color="main-color" class="q-mr-md" @click="onSettingCategory">
                         {{ $t("btn.settings") }}
                       </q-btn>
@@ -352,13 +348,7 @@
                       </q-btn>
                       <div class="q-pt-md">
                         <div class="row items-center no-wrap audit-multiple-container">
-                          <q-btn
-                            size="md"
-                            square
-                            flat
-                            @click="categoryCurrency ? (categoryCurrency -= auditMultipleStep) : 0"
-                            >-</q-btn
-                          >
+                          <q-btn size="md" square flat @click="categorySubStep('categoryCurrency')">-</q-btn>
                           <q-number
                             v-model="categoryCurrency"
                             :options="generalOptions"
@@ -369,7 +359,7 @@
                           >
                             <template v-slot:append> % </template>
                           </q-number>
-                          <q-btn size="md" square flat @click="categoryCurrency += auditMultipleStep">+</q-btn>
+                          <q-btn size="md" square flat @click="categoryAddStep('categoryCurrency')">+</q-btn>
                         </div>
                       </div>
                       <q-btn color="main-color" class="q-mr-md" @click="onSettingCurrency">
@@ -412,6 +402,10 @@
                             row-key="id"
                             hide-pagination
                             flat
+                            :pagination="{
+                              rowsPerPage: 100,
+                              page: 1
+                            }"
                           >
                             <template v-slot:body="props">
                               <q-tr>
@@ -430,8 +424,18 @@
                                     outlined
                                     stack-label
                                     :min="0"
+                                    v-if="props.row.currencyRate[idx].product_code !== -1"
                                   >
                                     <template v-slot:append> % </template>
+                                  </q-input>
+
+                                  <q-input
+                                    type="number"
+                                    v-model.number="props.row.currencyRate[idx].rate"
+                                    class="col-6"
+                                    style="visibility: hidden"
+                                    v-else
+                                  >
                                   </q-input>
                                 </q-td>
                               </q-tr>
@@ -461,6 +465,7 @@
   import { useRoute, useRouter } from "vue-router"
   import { useQuasar, CustomColumn } from "quasar"
   import { useI18n } from "vue-i18n"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
   import { postCommssionSetting } from "@/api/commissionManagement"
   import {
     CURRENCY_TYPE,
@@ -475,6 +480,7 @@
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
   import { useCommon } from "@/hook/useCommon"
+  import { useDecimal } from "@/hook/useDecimal"
   import { useSiteStore } from "@/stores/siteStore"
   import { getCurrencyList } from "@/api/common"
   import StepperComp from "@/components/stepper/Index.vue"
@@ -485,11 +491,25 @@
   import { storeToRefs } from "pinia"
   import { useQueryStore } from "@/stores/queryStore"
   import type { GetCommissionSettingList } from "@/api/request.type"
+  import { format } from "date-fns"
+  import { getProductDropdown } from "@/api/product"
+
   const queryStore = useQueryStore()
+  const { preciseAdd, preciseSubtract } = useDecimal()
+
   const commissionStore = useCommissionStore()
-  commissionStore.initCommissionItem()
+  const { walletSwitch } = useWalletBouns()
+
   const { commissionItem: formData } = storeToRefs(commissionStore)
 
+  interface productItem {
+    product_code: number
+    product_name: string
+    game_type_id: number
+    currency: string
+  }
+
+  const ProductDropdown = ref<productItem[]>([])
   // 步驟標頭
   const stepLabelsI18nKey = [
     "step_label.add_commission_group",
@@ -589,6 +609,7 @@
   type CurrencyRate = {
     rate: number
     currencyId: number
+    product_code: number
   }
   type ResultItem = {
     currencyRate: CurrencyRate[]
@@ -598,10 +619,15 @@
     result: ResultItem[]
   }
   type DistributionThreshold = {
-    thresholdValue: number
+    currency_id: string // 根据你的需求调整类型
+    currency_name: string // 根据你的需求调整类型
+    threshold: number
   }
+
   type DispatchAmountLimit = {
-    limitValue: number
+    currency_id: string // 根据你的需求调整类型
+    currency_name: string // 根据你的需求调整类型
+    amount: number | string
   }
   const formatTableData = reactive({
     distributionThresholdList: [] as DistributionThreshold[],
@@ -614,6 +640,13 @@
     value?: number
   }
   const currencyDropdownList = reactive<newItemType[]>([])
+
+  interface FormatResultItem {
+    game_type: string
+    product_code: number
+    currency_id: number
+    rate: string
+  }
 
   const getCurrency = async () => {
     const { data } = await getCurrencyList()
@@ -661,7 +694,7 @@
     // 在開頭插入 providerName
     gameColumns.unshift({
       name: providerName,
-      label: providerName,
+      label: t("query_params.product_name"),
       field: providerName,
       sortable: false,
       align: "center"
@@ -669,101 +702,203 @@
 
     return gameColumns.sort((a, b) => Number(a.name) - Number(b.name))
   })
-  let productList = ref<string[]>([])
+
+  function mapCurrency(productCurrency: string | undefined) {
+    // 找到對應的物件
+    const mappedCurrency = currencyDropdownList.find((item) => productCurrency === item.label)
+
+    // 如果找到則返回物件，否則返回 false
+    return mappedCurrency || false
+  }
+
+  let productList = ref<{ gameType: string; label: string; value: string }[]>([])
   onMounted(async () => {
     await getCurrency()
-    await queryStore.getProductDropdownList()
-    productList.value = queryStore.productDropdown.map((product) => product.label)
+    /* await queryStore.getProductDropdownList()
+      productList.value = queryStore.productDropdown.map((product) => product.label)
+      console.log(queryStore.productDropdown)
+      console.log("xx")
+  */
+    const { data }: { data: productItem[] } = await getProductDropdown()
+    ProductDropdown.value = data
+
     initTable()
   })
   const initTable = () => {
     isLoading.value = true
-    // 派發门槛（有效投注）
-    formatTableData.distributionThresholdList = formatTableColumn.value.map((column) => {
-      const currency_id = column.name
-      const currency_name = column.label
-      const threshold = 0
-      return {
-        currency_id,
-        currency_name: currency_name,
-        threshold: threshold
-      }
-    })
-    // 單次結算派發上限
-    formatTableData.dispatchAmountLimitList = formatTableColumn.value.map((column) => {
-      const currency_id = column.name
-      const currency_name = column.label
-      const amount = "0"
-      return {
-        currency_id,
-        currency_name: currency_name,
-        amount: amount
-      }
-    })
-    // 佣金比例設定
+
+    // 初始化設定所有產品佣金比例
     if (formatGameTableColumn.value.length !== 0) {
-      formatTableData.rebateRateConfigList = filteredGameType.list.map((item) => {
-        let result = []
+      const filteredResult = filteredGameType.list.map((gameType) => {
+        // 筛选出符合当前 gameType 的数据
+        const filteredItems = ProductDropdown.value.filter((item) => item.game_type_id === gameType.value)
 
-        formatGameTableColumn.value.forEach((column) => {
-          const currency_id = column.name
-          const currency_name = column.label
+        const result = filteredItems.map((product) => {
+          const currencyRate = formatGameTableColumn.value
+            .map((currencyColumn) => {
+              if (currencyColumn.name === "provider_name") return null // 跳过 provider_name 列
 
-          Object.values(productList.value).forEach((product, idx) => {
-            const game_type = item.value
-            const product_id = idx + 1
-            const rate = 0
+              const mapC = mapCurrency(product.currency)
 
-            const index = result.findIndex((res) => res.product_name === product)
+              const defaultData = {
+                currencyId: Number(currencyColumn.name),
+                currency_name: currencyColumn.label,
+                rate: 0,
+                game_type: gameType.value,
+                product_name: product.product_name,
+                //product_code: -1
+                product_code: product.product_code
+              }
+              /*//如果幣別mapiing不到那就所有幣別可以輸入 例如IDR2 先保留
+              if (!mapC) {
+                const matchingProductMapping = filteredItems.find((item) => item.product_name === product.product_name)
+                defaultData.product_code = matchingProductMapping?.product_code ?? -1
+              } else {
+                const matchingProduct = filteredItems.find(
+                  (item) => item.currency === currencyColumn.label && item.product_name === product.product_name
+                )
+                defaultData.product_code = matchingProduct ? matchingProduct.product_code : -1
+              }*/
+              return defaultData
+            })
+            .filter(Boolean) // 过滤掉 null 值
 
-            if (index !== -1) {
-              result[index].currencyRate.push({
-                currencyId: currency_id,
-                currency_name,
-                rate,
-                game_type,
-                product_id,
-                product_name: product
-              })
-            } else {
-              result.push({
-                game_type: game_type || 0,
-                product_name: product,
-                product_id: product_id || idx + 1,
-                currencyRate: [
-                  {
-                    currencyId: currency_id,
-                    currency_name,
-                    rate,
-                    game_type,
-                    product_id,
-                    product_name: product
-                  }
-                ]
-              })
-            }
-          })
-        })
-
-        const formatDeepResult = JSON.parse(JSON.stringify(result))
-        const formatResult = formatDeepResult.map((res) => {
-          const clonedResult = { ...res }
-          if (clonedResult.currencyRate.length > 0) {
-            clonedResult.currencyRate = clonedResult.currencyRate.slice(1)
+          return {
+            game_type: gameType.value,
+            product_name: product.product_name,
+            product_code: product.product_code,
+            currencyRate
           }
-          return clonedResult
         })
 
         return {
-          ...item,
-          result: formatResult
+          ...gameType,
+          result
         }
       })
+
+      formatTableData.rebateRateConfigList = filteredResult
+    }
+
+    if (formData.value.id === 0) {
+      // 派發门槛（有效投注）
+      formatTableData.distributionThresholdList = formatTableColumn.value.map((column) => {
+        const currency_id = column.name
+        const currency_name = column.label
+        const threshold = 0
+        return {
+          currency_id,
+          currency_name: currency_name,
+          threshold: threshold
+        } as DistributionThreshold
+      })
+      // 單次結算派發上限
+      formatTableData.dispatchAmountLimitList = formatTableColumn.value.map((column) => {
+        const currency_id = column.name
+        const currency_name = column.label
+        const amount = "0"
+        return {
+          currency_id,
+          currency_name: currency_name,
+          amount: amount
+        } as DispatchAmountLimit
+      })
+    } else {
+      formatTableData.distributionThresholdList = formatTableColumn.value.map((column) => {
+        const currency_id = column.name
+        const distributionItem = formData.value.dispatch_threshold.find(
+          (item) => item.currency_id.toString() === currency_id.toString()
+        )
+        const currency_name = column.label
+        const threshold = distributionItem ? parseFloat(distributionItem.threshold.toString()) : 0
+        return {
+          currency_id,
+          currency_name,
+          threshold
+        }
+      })
+
+      // 沒有資料的話給預設
+      if (!formData.value.dispatch_threshold || formData.value.dispatch_threshold.length === 0) {
+        formatTableData.distributionThresholdList = formatTableColumn.value.map((column) => ({
+          currency_id: column.name,
+          currency_name: column.label,
+          threshold: 0
+        }))
+      }
+
+      // 單次結算派發上限
+      formatTableData.dispatchAmountLimitList = formatTableColumn.value.map((column) => {
+        const currency_id = column.name
+        const distributionItem = formData.value.dispatch_amount_limit.find(
+          (item: { currency_id: number; amount: string }) => item.currency_id === Number(currency_id)
+        )
+        const currency_name = column.label
+        const amount = distributionItem ? parseFloat(distributionItem.amount) : 0
+        return {
+          currency_id,
+          currency_name: currency_name,
+          amount: amount
+        }
+      })
+
+      // 沒有資料的話給預設
+      if (!formData.value.dispatch_amount_limit || formData.value.dispatch_amount_limit.length === 0) {
+        formatTableData.dispatchAmountLimitList = formatTableColumn.value.map((column) => ({
+          currency_id: column.name,
+          currency_name: column.label,
+          amount: 0
+        }))
+      }
+      // 佣金比例設定
+      if (formatGameTableColumn.value.length !== 0) {
+        const rateMap = new Map()
+        formData.value.rebate_rate_config.forEach(
+          (item: { game_type: string; product_code: number; currency_id: number; rate: string }) => {
+            rateMap.set(`${item.product_code}-${item.currency_id}`, item.rate)
+          }
+        )
+
+        // 更新 formatTableData.rebateRateConfigList
+        formatTableData.rebateRateConfigList.forEach((gameType) => {
+          gameType.result.forEach(
+            (product: { currencyRate: { product_code: number; rate: number; currencyId: number }[] }) => {
+              product.currencyRate.forEach((currency: { product_code: number; currencyId: number; rate: number }) => {
+                // 生成匹配键
+                const key = `${currency.product_code}-${currency.currencyId}`
+                if (rateMap.has(key)) {
+                  // 更新 rate
+                  currency.rate = rateMap.get(key)
+                }
+              })
+            }
+          )
+        })
+      } //if end
     }
     // 語系設定
     const result = siteStore.langList
-    formData.value.titles = result
-    cycleSettings.week = dropdownData.weeks[0].value
+
+    if (formData.value.id === 0) {
+      formData.value.titles = result
+      cycleSettings.week = dropdownData.weeks[0].value
+    } else {
+      //複製
+      const mergedResult = result.map((item: any) => ({
+        ...item,
+        name: formData.value.titles[item.label]
+      }))
+      formData.value.titles = mergedResult
+      cycleSettings.week = formData.value.days_of_week as number
+      const start = new Date(formData.value.start_at as string)
+      const end = new Date(formData.value.end_at as string)
+      dateTimeSelector.from = genTimeFormat(start.toISOString().replace("Z", "") as any, "yyyy-MM-dd", false) || ""
+      dateTimeSelector.to = genTimeFormat(end.toISOString().replace("Z", ""), "yyyy-MM-dd", false) || ""
+
+      dateTimeSelector.fromHms = genTimeFormat(start.toISOString().replace("Z", ""), "HH:mm:ss", false)
+      dateTimeSelector.toHms = genTimeFormat(end.toISOString().replace("Z", ""), "HH:mm:ss", false)
+    }
+
     cycleSettings.month = dropdownData.months[0].value
   }
   const setCurrency = (value: any) => {
@@ -787,39 +922,58 @@
   }
 
   const onSubmit = async () => {
-    formData.value.distribution_threshold = formatTableData.distributionThresholdList.map((item) => {
+    formData.value.dispatch_threshold = formatTableData.distributionThresholdList.map((item: any) => {
       return {
         currency_id: item.currency_id,
         threshold: item.threshold
       }
     })
-    formData.value.dispatch_amount_limit = formatTableData.dispatchAmountLimitList.map((item) => {
+    formData.value.dispatch_amount_limit = formatTableData.dispatchAmountLimitList.map((item: any) => {
       return {
         currency_id: item.currency_id,
         amount: item.amount.toString()
       }
     })
-    const result = formData.value.titles.reduce((acc, current) => {
+
+    const result = formData.value.titles.reduce((acc: any, current: any) => {
       acc[current.label] = current.name
       return acc
     }, {})
     formData.value.titles = result
     // 0~6, 0表示星期日
-    formData.value.days_of_week = cycleSettings.week - 1
+    formData.value.days_of_week = cycleSettings.week === 7 ? 0 : cycleSettings.week
     formData.value.id = route.params.id as string
-
-    const formatResult = formatTableData.rebateRateConfigList.map((res) => {
-      return res.result.flatMap((rateItem) => {
-        return rateItem.currencyRate.map((item) => {
-          const { game_type, product_id, currencyId, rate } = item
-          return { game_type, product_id, currencyId, rate: rate.toString() }
+    /*
+      const formatResult = formatTableData.rebateRateConfigList.map((res) => {
+        return res.result.flatMap((rateItem) => {
+          return rateItem.currencyRate.map((item) => {
+            const { game_type, product_code, currencyId, rate } = item
+            return { game_type, product_code, currencyId, rate: rate.toString() }
+          })
+        })
+      })*/
+    let formatResult: any[] = []
+    formatTableData.rebateRateConfigList.forEach((item) => {
+      item.result.forEach((product: any) => {
+        product.currencyRate.forEach((pitem: { rate: number; currencyId: number; product_code: number }) => {
+          if (pitem.rate !== 0 && pitem.product_code !== -1) {
+            formatResult.push({
+              game_type: product.game_type,
+              product_code: pitem.product_code,
+              currency_id: pitem.currencyId,
+              rate: pitem.rate.toString()
+            })
+          }
         })
       })
     })
-    formData.value.rebate_rate_config = formatResult.flat()
+
+    formData.value.rebate_rate_config = formatResult
+
     if (dateTimeSelector.from !== undefined && dateTimeSelector.to !== undefined) {
-      formData.value.start_at = genTimeFormat(dateTimeSelector.from as any, "yyyy-MM-dd HH:mm:ss") || ""
-      formData.value.end_at = genTimeFormat(dateTimeSelector.to as any, "yyyy-MM-dd HH:mm:ss") || ""
+      formData.value.start_at =
+        format(new Date(dateTimeSelector.from), "yyyy-MM-dd") + " " + dateTimeSelector.fromHms || ""
+      formData.value.end_at = format(new Date(dateTimeSelector.to), "yyyy-MM-dd") + " " + dateTimeSelector.toHms || ""
     }
     await post(formData.value)
   }
@@ -832,7 +986,23 @@
     })
   }
 
+  const validateLanguages = (array: { label: string; value: number; name?: string }[]) => {
+    const missingItem = array.find((item: { label: string; value: number; name?: string }) => !item.name)
+    if (missingItem) {
+      $q.notify({
+        type: "negative",
+        message: `${t("common.please_enter_title")} (${missingItem.label})`,
+        position: "top",
+        timeout: 1000
+      })
+      return false
+    }
+    return true
+  }
   const stepOne = () => {
+    nextPrevStep(true)
+
+    if (!validateLanguages(formData.value.titles)) return
     if (dateTimeSelector.from === undefined || dateTimeSelector.to === undefined) {
       errorMsg("error_msg.please_enter_date")
       return
@@ -840,8 +1010,8 @@
       nextPrevStep(true)
     }
   }
-  const post = async (formData: GetCommissionSettingList) => {
-    const { code, msg } = await postCommssionSetting(formData)
+  const post = async (formDatas: GetCommissionSettingList) => {
+    const { code, msg } = await postCommssionSetting(formDatas)
     if (code === 0) {
       $q.notify({
         type: "positive",
@@ -849,6 +1019,10 @@
         position: "top",
         timeout: 1000
       })
+      setTimeout(() => {
+        router.push({ name: "CommissionSettingList" })
+        isLoading.value = false
+      }, 500)
     } else {
       $q.notify({
         type: "negative",
@@ -857,11 +1031,6 @@
         timeout: 1000
       })
     }
-
-    setTimeout(() => {
-      router.push({ name: "CommissionSettingList" })
-      isLoading.value = false
-    }, 500)
   }
   const onSettingCurrency = () => {
     formatTableData.rebateRateConfigList.forEach((item) => {
@@ -888,24 +1057,70 @@
       }
     })
   }
-  const dateTimeSelector = reactive<{ from?: string; to?: string }>({
+  const dateTimeSelector = reactive<{ from?: string; to?: string; fromHms?: string; toHms?: string }>({
     from: undefined,
-    to: undefined
+    to: undefined,
+    fromHms: undefined,
+    toHms: undefined
   })
-  const onUpdateDateTime = (newValue: { from: string; to: string }) => {
+  const onUpdateDateTime = (newValue: { from: string; to: string; fromHms?: string; toHms?: string }) => {
     if (!newValue) {
       dateTimeSelector.from = undefined
       dateTimeSelector.to = undefined
+      dateTimeSelector.fromHms = undefined
+      dateTimeSelector.toHms = undefined
       return
     }
     dateTimeSelector.from = newValue.from
     dateTimeSelector.to = newValue.to
+    dateTimeSelector.fromHms = newValue.fromHms
+    dateTimeSelector.toHms = newValue.toHms
+  }
+
+  function addStep() {
+    formData.value.audit_rate =
+      typeof formData.value.audit_rate === "string" ? parseFloat(formData.value.audit_rate) : formData.value.audit_rate
+    if (typeof formData.value.audit_rate !== "number" || isNaN(formData.value.audit_rate)) {
+      formData.value.audit_rate = 0
+    }
+    formData.value.audit_rate = preciseAdd(formData.value.audit_rate as number, auditMultipleStep)
+  }
+  function subStep() {
+    formData.value.audit_rate =
+      typeof formData.value.audit_rate === "string" ? parseFloat(formData.value.audit_rate) : formData.value.audit_rate
+    if (typeof formData.value.audit_rate !== "number" || isNaN(formData.value.audit_rate)) {
+      formData.value.audit_rate = 0
+    }
+    if (formData.value.audit_rate) {
+      formData.value.audit_rate = preciseSubtract(formData.value.audit_rate, auditMultipleStep)
+    }
+  }
+
+  function updateCategoryValue(category: string, operation: (a: number, b: number) => number) {
+    let target = category === "categoryPercent" ? categoryPercent : categoryCurrency
+
+    target.value = typeof target.value === "string" ? parseFloat(target.value) : target.value
+
+    if (typeof target.value !== "number" || isNaN(target.value)) {
+      target.value = 0
+    }
+    target.value = operation(target.value as number, auditMultipleStep)
+    if (target.value <= 0) {
+      target.value = 0
+    }
+  }
+
+  function categoryAddStep(category: string) {
+    updateCategoryValue(category, preciseAdd)
+  }
+  function categorySubStep(category: string) {
+    updateCategoryValue(category, preciseSubtract)
   }
 </script>
 
 <style scoped>
   .editWrapper {
-    width: 900px;
+    width: 1040px;
     margin: 0 auto;
   }
   .radio-group {
@@ -980,5 +1195,8 @@
   }
   .audit-multiple ::v-deep(.q-field__native) input {
     text-align: right;
+  }
+  ::v-deep(.q-tab__indicator) {
+    display: none;
   }
 </style>

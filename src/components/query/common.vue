@@ -240,14 +240,27 @@
     pagination.total = props.total
   })
 
-  watch(
+  /*watch(
     () => queryForm,
     () => {
       onQueryForm()
     },
     { deep: true }
-  )
+  )*/
   let cacheQuery = {}
+
+  function hardCodeQuery(query: any) {
+    const routeQuery = route.query
+
+    // currency_id為memberlist頁的特規篩選條件
+    const hardCodeColumns = ["order_type", "sort_type", "currency_id"]
+
+    for (const key in routeQuery) {
+      if (hardCodeColumns.includes(key)) {
+        query[key] = routeQuery[key]
+      }
+    }
+  }
 
   function onSubmit() {
     if (props.configs.usePagination) {
@@ -322,17 +335,16 @@
         }
       : undefined
 
-    const location = {
-      query: Object.assign({}, null, {
-        ...cacheQuery,
-        ..._pagination
-      })
-    }
+    const query = Object.assign({}, null, {
+      ...cacheQuery,
+      ..._pagination
+    })
+
+    hardCodeQuery(query)
+
+    const location = { query }
     router.push(location).then(async () => {
-      emit("queryUpdate", {
-        ...cacheQuery,
-        ..._pagination
-      })
+      emit("queryUpdate", query)
     })
   }
 
@@ -348,14 +360,14 @@
       dateTimeSelector.fromHms = undefined
       dateTimeSelector.to = undefined
       dateTimeSelector.toHms = undefined
-      onQueryForm()
+      //onQueryForm()
       return
     }
     dateTimeSelector.from = newValue.from
     dateTimeSelector.fromHms = newValue.fromHms
     dateTimeSelector.to = newValue.to
     dateTimeSelector.toHms = newValue.toHms
-    onQueryForm()
+    //onQueryForm()
   }
 
   function getComponentName(cname: string) {
@@ -501,6 +513,7 @@
     useWalletType: "wallet_type",
     useSelfExclusionStatus: "selfExclusionStatus",
     useActiveStatus: "activeStatus",
+    useCollaborationDomain: "title",
     useGamingSite: "gaming_site"
   }
 
@@ -540,20 +553,17 @@
     pagination.page = result.page
     pagination.perPage = result.perPage
 
-    const location = {
-      query: Object.assign({}, null, {
-        ...cacheQuery,
-        offset: (pagination.page - 1) * pagination.perPage,
-        size: pagination.perPage
-      })
-    }
+    const query = Object.assign({}, null, {
+      ...cacheQuery,
+      offset: (pagination.page - 1) * pagination.perPage,
+      size: pagination.perPage
+    })
+    hardCodeQuery(query)
+
+    const location = { query }
 
     router.push(location).then(async () => {
-      emit("queryUpdate", {
-        ...cacheQuery,
-        offset: (pagination.page - 1) * pagination.perPage,
-        size: pagination.perPage
-      })
+      emit("queryUpdate", query)
     })
   }
 
@@ -718,7 +728,7 @@
     return list.slice(0, 2)
   })
 
-  function onQueryForm() {
+  /*function onQueryForm() {
     // 過濾掉 undefined、空字串、null，或是空陣列 的參數
     const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
       (filteredQuery, [key, value]) => {
@@ -748,7 +758,7 @@
     }
 
     emit("queryCatchForm", filterQueryForm)
-  }
+  }*/
 
   onUnmounted(() => {
     eventbus.off("toggleVisibles")

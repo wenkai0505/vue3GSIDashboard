@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start q-gutter-xs" v-if="permission.edit">
+        <div class="row q-mb-md justify-start q-gutter-xs">
           <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="file_upload" />
@@ -90,7 +90,7 @@
                 <span v-else> N </span>
               </q-td>
               <q-td key="status" :props="props">
-                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums]) }}
+                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <!-- 失敗訊息 -->
               <q-td key="remark" :props="props">
@@ -267,6 +267,40 @@
                     flat
                     dense
                     @click="copyToClipboard(props.row.bank_account)"
+                  />
+                </q-td>
+              </q-tr>
+              <q-tr
+                ><!--虛擬幣-->
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("table_header.virtual_currency") }}
+                </q-td>
+                <q-td key="content" :props="props">
+                  {{ props.row.crypto }}
+                </q-td>
+              </q-tr>
+              <q-tr>
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("edit_form.protocol") }}
+                </q-td>
+                <q-td key="content" :props="props">
+                  {{ props.row.chain }}
+                </q-td>
+              </q-tr>
+              <q-tr>
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("table_header.wallet_address") }}
+                </q-td>
+                <q-td key="content" :props="props">
+                  {{ props.row.wallet_address }}
+                  <q-btn
+                    v-if="props.row.wallet_address"
+                    icon="content_copy"
+                    size="sm"
+                    color="primary"
+                    flat
+                    dense
+                    @click="copyToClipboard(props.row.wallet_address)"
                   />
                 </q-td>
               </q-tr>
@@ -506,7 +540,7 @@
       },
       {
         name: "amount",
-        label: t("table_header.withdrawal_currency"),
+        label: t("table_header.withdrawal_amounts"),
         field: "amount",
         sortable: false,
         align: "center"
@@ -534,7 +568,7 @@
       },
       {
         name: "actual_amount",
-        label: t("table_header.actual_deposit"),
+        label: t("table_header.actual_withdrawal"),
         field: "actual_amount",
         sortable: false,
         align: "center"
@@ -735,7 +769,10 @@
       currency: "",
       payment_type: "",
       payment_gateway_name: "",
-      bank_account: ""
+      bank_account: "",
+      crypto: "",
+      chain: "",
+      wallet_address: ""
     }
   ])
 
@@ -769,10 +806,15 @@
     /* const currencyLabel = currencyList?.find((item) => item.value === parseInt(data.currency))
       console.log(data.currency)*/
     dialogBankData[0].currency = data.currency
-    dialogBankData[0].payment_type = t(FUND_METHOD_TYPE.I18nKeys[data.payment_type as Enums])
+    dialogBankData[0].payment_type = t(FUND_METHOD_TYPE.I18nKeys[data.payment_type as FUND_METHOD_TYPE.Enums])
     dialogBankData[0].payment_gateway_name = data.payment_gateway_name
 
     dialogBankData[0].bank_account = data.bank_detail.bank_account ? (data.bank_detail.bank_account as string) : ""
+
+    dialogBankData[0].crypto = data.crypto_detail?.crypto || ""
+    dialogBankData[0].chain = data.crypto_detail?.chain || ""
+    dialogBankData[0].wallet_address = data.crypto_detail?.wallet_address || ""
+    /*虛擬幣相關*/
 
     //彈窗存款明細
     dialogAmountData[0].amount = data.amount

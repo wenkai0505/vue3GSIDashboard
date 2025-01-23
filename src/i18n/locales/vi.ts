@@ -894,6 +894,7 @@ export default {
     "h5_login": "Đăng nhập H5",
     "order_amount": "Số lần đặt cược",
     "jackpot_amount": "Số trận thắng",
+    "bet_player_count": "Số lượng người chơi đặt cược",
     "wager_number": "Số cược",
     "winlose_amount": "Số tiền thắng/thua",
     "bet_date": "Thời gian đặt cược",

@@ -26,9 +26,7 @@
                 </div>
               </template>
             </template>
-            <div v-else-if="item.column_name === MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL" class="col-3">
-              <MemberLevel v-model="accountInfoForm[item.column_name]" :item="item" />
-            </div>
+
             <div v-else-if="item.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT" class="col-3">
               <RefAccountColumn v-model="accountInfoForm[item.column_name]" :item="item" />
             </div>
@@ -592,6 +590,7 @@
 
         //formData.referral_code = window.location.hostname + "#/Register?Referral=" + data.account
 
+        formData.referral_code = data?.referral_code ?? ""
         formData.label = data.labels ? data.labels : []
 
         const addedCurrencies = new Set<string>()

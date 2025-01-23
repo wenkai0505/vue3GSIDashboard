@@ -12,6 +12,7 @@ import {
   SETTLEMENT_CYCLE,
   GIFT_TYPE,
   RECEIVE_STATUS,
+  COLLABORATION_REWARD_TYPE,
   GAME_TYPE,
   CUSTOMER_SERVICES,
   CMS_TYPE,
@@ -55,6 +56,9 @@ export type GetMemberList = BaseRequest & {
   selfExclusionStatus: string
   activeStatus: ACTIVE_STATUS_TYPE.Enums
   gaming_site: number
+  order_type?: string
+  sort_type?: number
+  currency_id?: number
 }
 
 export type GetMemberLevelSettings = BaseRequest
@@ -994,6 +998,7 @@ export interface promotionGatewayItem {
 }
 
 export type AddPromotionItem = {
+  content_setting: PromotionInfo[]
   mode: string
   type: EVENT_TYPE.Enums
   category: CATEGORY_TYPE.Enums
@@ -1052,6 +1057,85 @@ export type GetPromotionReviewList = BaseRequest & {
 
 export type GetPromotionGatewayList = BaseRequest & {
   display: boolean
+}
+
+export type CollaborationContent = {
+  lang: LANGUAGE_TYPE.Enums
+  title: string
+  detail: string
+  image: string
+}
+export type CollaborationBasic = {
+  // started_at: string
+  // ended_at: string
+  // auto_payout: number
+  // reward_type: number
+  show: number
+  settlement_type?: SETTLEMENT_CYCLE.Enums
+  settlement_week?: number
+  // audit_rate: number
+  rebate: number
+  calculation_type: number
+  // dispatched_time: string
+  // dispatched_week: number
+}
+export type CurrencySetting = {
+  currency_id: number
+  currency_code: string
+  deposit_amount: number
+  valid_bet_amount: number
+}
+export type CollaborationLevelItem = {
+  active_members: number
+  commission_rate: number
+  net_profit: {
+    currency_id: number
+    currency: string
+    amount: string | number
+  }[]
+  platform_fee: {
+    currency_id: number
+    currency: string
+    amount: string | number
+  }[]
+}
+export type AddCollaborationItem = {
+  mode: string
+  content_settings: CollaborationContent[]
+  basic_setting: CollaborationBasic
+  active_member_settings: CurrencySetting[]
+  levelData: CollaborationLevelItem[]
+  rebate_settings: CollaborationLevelItem[]
+  // game_type: number[]
+  // product_code: number[]
+  // choice_game_type: number
+  // label_settings: number[]
+}
+
+export type UpdateCollaborationItem = AddCollaborationItem & {
+  id?: number
+}
+
+export type CollaborationReviewItem = {
+  id: number
+  start: number
+  end: number
+  member_id: number
+  memberAccount: string
+  level: number
+  active_member_count: number
+  currency_id: number
+  currency: number
+  net_profit: number
+  rebate_amount: number
+  rewardType: number
+  label_count: number
+  reason: string
+  status: number | string
+  operator_name: string
+  updated_at: string
+  offset: number
+  size: number
 }
 
 export type GetMonitoringSettingList = BaseRequest & {
@@ -1249,6 +1333,7 @@ export type GetAgentMemberCommissionReport = BaseRequest & {
   id: number
   commissionName: string
   memberAccount: string
+  member_id: number
   currency_id: number
   currency: number
   commission_id: number
@@ -1256,9 +1341,21 @@ export type GetAgentMemberCommissionReport = BaseRequest & {
   account: string
   date: string
   grand_parent_account: string
+  parent_account: string
   start: number
   end: number
 }
+
+export type GetAgentMemberCommissionReportNested = BaseRequest & {
+  commission_id: number
+  grand_parent_account: string
+  currency_id: number
+  member_id: number
+  date: string
+  start: number
+  end: number
+}
+
 export type GetAgentMemberCommissionReportDetail = BaseRequest & {
   id: number
   account: string
@@ -1342,7 +1439,7 @@ export type GetMemberPrivateMessage = BaseRequest & {
 }
 
 export type GetCommissionDetailList = BaseRequest & {
-  group_name?: string
+  groupName?: string
   currency?: string
   rewardType?: number
   wallet_type: BONUS_WALLET_TYPE.Enums
@@ -1375,7 +1472,7 @@ export type GetCommissionSetting = BaseRequest & {
   id?: number
 }
 export type GetCommissionSettingList = BaseRequest & {
-  id?: number
+  id?: number | string
   groupName?: string
   rewardType?: number
   period_type?: number
@@ -1383,12 +1480,12 @@ export type GetCommissionSettingList = BaseRequest & {
   dispatch_type?: number
   days_of_week?: number
   enable?: boolean
-  titles: string[]
-  distribution_threshold: string[]
-  dispatch_amount_limit: string[]
-  level_ids: string[]
-  label_ids: string[]
-  rebate_rate_config: string[]
+  titles: { label: LANGUAGE_TYPE.Enums; value: number }[]
+  dispatch_threshold: { currency_id: number; threshold: number }[]
+  dispatch_amount_limit: { currency_id: number; amount: string }[]
+  level_ids: number[]
+  label_ids: number[]
+  rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
   start_at?: string
   end_at?: string
   wallet_type: BONUS_WALLET_TYPE.Enums
@@ -1588,4 +1685,11 @@ export type webSiteRegSetting = BaseRequest & {
   relational_id: number
   sort: number
   disable: boolean
+}
+
+export type GetCollaborationDomain = BaseRequest & {
+  member_id: number
+  title: string
+  offset: number
+  size: number
 }

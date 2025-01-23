@@ -278,6 +278,12 @@ export const routes: RouteRecordRaw[] = [
                     name: "EditRemark",
                     component: () => import("pages/MemberManagement/MemberList/Edit/Remark.vue"),
                     meta: { menuShow: ["agent", "amusevip"], i18nKey: "menu.private_remark" }
+                  },
+                  {
+                    path: "CollaborationDomain",
+                    name: "EditCollaborationDomain",
+                    component: () => import("pages/MemberManagement/MemberList/Edit/CollaborationDomain.vue"),
+                    meta: { menuShow: ["agent"], i18nKey: "menu.collaborationDomain" }
                   }
                 ]
               }
@@ -586,10 +592,12 @@ export const routes: RouteRecordRaw[] = [
                 path: "Edit/:id",
                 name: "PromotionSettingEdit",
                 components: {
-                  layout: () => import("layouts/SubPage/Index.vue"),
                   default: () => import("pages/Promotion/PromotionSetting/Edit.vue")
                 },
-                meta: {}
+                meta: {
+                  backRouteName: "PromotionSettingList",
+                  disableTabs: true
+                }
               },
               {
                 path: "Add",
@@ -641,22 +649,25 @@ export const routes: RouteRecordRaw[] = [
                 component: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/List.vue"),
                 meta: {}
               },
+
               {
                 path: "Detail/:commission_id",
-                name: "AgentMemberCommissionSettingLevel0Detail",
-                components: {
-                  default: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Level0Detail.vue")
-                },
-                meta: {}
+                name: "AgentMemberCommissionSettingDetail",
+                component: () => import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Detail/Index.vue"),
+                meta: {
+                  backRouteName: "AgentMemberCommissionSettingList",
+                  disableTabs: true
+                }
               },
               {
-                path: "SubordinateDetail/:commission_id/:account",
-                name: "AgentMemberCommissionSettingSubordinateDetail",
-                components: {
-                  default: () =>
-                    import("pages/AgentMemberManagement/AgentMemberCommissionSetting/SubordinateDetail.vue")
-                },
-                meta: {}
+                path: "NestedDetail/:commission_id/:account",
+                name: "AgentMemberCommissionSettingNestedDetail",
+                component: () =>
+                  import("pages/AgentMemberManagement/AgentMemberCommissionSetting/Detail/NestedDetail.vue"),
+                meta: {
+                  backRouteName: "AgentMemberCommissionSettingList",
+                  disableTabs: true
+                }
               },
               {
                 path: "Edit/:id",
@@ -731,20 +742,10 @@ export const routes: RouteRecordRaw[] = [
                 }
               },
               {
-                path: "Detail/:statement_id/:account",
+                path: "NestedDetail/:statement_id/:account",
                 name: "AgentMemberCommissioDetailNestedDetail",
                 component: () =>
                   import("pages/AgentMemberManagement/AgentMemberCommissioDetail/Detail/NestedDetail.vue"),
-                meta: {
-                  backRouteName: "AgentMemberCommissioDetailList",
-                  disableTabs: true
-                }
-              },
-              {
-                path: "SearchDetail/:account",
-                name: "AgentMemberCommissioDetailSearchDetail",
-                component: () =>
-                  import("pages/AgentMemberManagement/AgentMemberCommissioDetail/SearchDetail/Index.vue"),
                 meta: {
                   backRouteName: "AgentMemberCommissioDetailList",
                   disableTabs: true
@@ -769,7 +770,7 @@ export const routes: RouteRecordRaw[] = [
                 meta: {}
               },
               {
-                path: "Detail/:commission_id/:date/:currency_id",
+                path: "Detail/:commission_id",
                 name: "AgentMemberCommissioReportDetail",
                 component: () => import("pages/AgentMemberManagement/AgentMemberCommissioReport/Detail/Index.vue"),
                 meta: {
@@ -778,20 +779,10 @@ export const routes: RouteRecordRaw[] = [
                 }
               },
               {
-                path: "Detail/:commission_id/:date/:currency_id/:grand_parent_account",
-                name: "AgentMemberCommissioReportNestedDetailDetail",
+                path: "NestedDetail/:commission_id/:member_id",
+                name: "AgentMemberCommissioReportNestedDetail",
                 component: () =>
                   import("pages/AgentMemberManagement/AgentMemberCommissioReport/Detail/NestedDetail.vue"),
-                meta: {
-                  backRouteName: "AgentMemberCommissioReportList",
-                  disableTabs: true
-                }
-              },
-              {
-                path: "SearchDetail/:account",
-                name: "AgentMemberCommissionReportSearchDetail",
-                component: () =>
-                  import("pages/AgentMemberManagement/AgentMemberCommissioReport/SearchDetail/Index.vue"),
                 meta: {
                   backRouteName: "AgentMemberCommissioReportList",
                   disableTabs: true
@@ -810,6 +801,103 @@ export const routes: RouteRecordRaw[] = [
           //    menuShow: ["agent"]
           //  }
           //}
+        ]
+      },
+      {
+        path: "/Collaboration",
+        redirect: "/Collaboration/Setting",
+        meta: {
+          breadcrumb: [{ name: "合營代理", i18nKey: "menu.collaboration_management", link: "/" }],
+          icon: "member manage",
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_COLLABORATION]
+        },
+        children: [
+          {
+            path: "/Collaboration/Setting",
+            component: () => import("pages/Collaboration/CollaborationSetting/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "合營計畫設定", i18nKey: "menu.collaboration_setting", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTING]
+            },
+            children: [
+              {
+                path: "",
+                name: "CollaborationSettingEdit",
+                component: () => import("pages/Collaboration/CollaborationSetting/Edit.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/Collaboration/Review",
+            component: () => import("pages/Collaboration/CollaborationReview/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "合營計畫審核", i18nKey: "menu.collaboration_detail", link: "/" }],
+              icon: "description",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTLEMENT]
+            },
+            children: [
+              {
+                path: "",
+                name: "CollaborationReviewList",
+                component: () => import("pages/Collaboration/CollaborationReview/List.vue"),
+                meta: {}
+              },
+
+              {
+                path: "Detail/:id",
+                name: "CollaborationReviewDetail",
+                component: () => import("pages/Collaboration/CollaborationReview/Detail.vue"),
+                meta: {
+                  backRouteName: "CollaborationReviewDetail",
+                  disableTabs: true
+                }
+              }
+            ]
+          }
+          // 隱藏派發後的明細
+          // {
+          //   path: "/Collaboration/Detail",
+          //   component: () => import("pages/Collaboration/CollaborationDetail/Index.vue"),
+          //   meta: {
+          //     breadcrumb: [{ name: "合營計畫明細", i18nKey: "menu.collaboration_detail", link: "/" }],
+          //     icon: "description",
+          //     menuShow: ["agent"],
+          //     permission: [PERMISSION.Enums.A_F_COLLABORATION_SETTLEMENT_DETAIL]
+          //   },
+          //   children: [
+          //     {
+          //       path: "",
+          //       name: "CollaborationDetailList",
+          //       component: () => import("pages/Collaboration/CollaborationDetail/List.vue"),
+          //       meta: {}
+          //     },
+
+          //     {
+          //       path: "Detail/:id",
+          //       name: "CollaborationDetail",
+          //       component: () => import("pages/Collaboration/CollaborationDetail/Detail.vue"),
+          //       meta: {
+          //         backRouteName: "CollaborationDetail",
+          //         disableTabs: true
+          //       }
+          //     }
+          //   ]
+          // }
+          /*{
+            path: "/Collaboration/Detail",
+            component: () => import("pages/Collaboration/CollaborationReview.vue"),
+            meta: {
+              breadcrumb: [{ name: "合營計畫明細", i18nKey: "menu.collaboration_detail", link: "/" }],
+              icon: "article",
+              menuShow: ["agent", "anibetAgent"],
+              permission: [PERMISSION.Enums.A_F_PROMOTION_VERIFY]
+            }
+          }*/
         ]
       },
       {

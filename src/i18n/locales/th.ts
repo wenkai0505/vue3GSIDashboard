@@ -894,6 +894,7 @@ export default {
     "h5_login": "การเข้าสู่ระบบ H5",
     "order_amount": "นับเดิมพัน",
     "jackpot_amount": "นับชัยชนะ",
+    "bet_player_count": "จำนวนผู้เล่นที่เดิมพัน",
     "wager_number": "หมายเลขเดิมพัน",
     "winlose_amount": "จำนวนเงินชนะ/แพ้",
     "bet_date": "เวลาเดิมพัน",

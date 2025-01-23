@@ -1,6 +1,6 @@
 <template>
   <div class="q-pl-md q-pt-md q-pr-md">
-    <SubPage action-label-i18n-key="btn.add" />
+    <SubPage action-label-i18n-key="btn.add" :dialog-btn="true" @update:openDialog="openDialog" />
   </div>
 
   <q-card class="q-pa-md no-shadow bg-transparent addWrapper">
@@ -65,10 +65,11 @@
       </StepperComp>
     </q-card-section>
   </q-card>
+  <PromotionGuild :open-dialog="dialog" />
 </template>
 
 <script lang="ts" setup>
-  import { computed } from "vue"
+  import { computed, ref } from "vue"
   import { useRouter } from "vue-router"
   import { usePromotionStore } from "@/stores/promotionStore"
   import { EVENT_TYPE } from "@/utils/constants"
@@ -81,6 +82,7 @@
   import StepProduct from "./StepProduct.vue"
 
   import DoneComp from "@/components/stepper/Done.vue"
+  import PromotionGuild from "../component/PromotionGuild.vue"
 
   const router = useRouter()
   const promotionStore = usePromotionStore()
@@ -138,6 +140,10 @@
     router.push({
       name: "PromotionSettingList"
     })
+  }
+  const dialog = ref(false)
+  function openDialog() {
+    dialog.value = !dialog.value
   }
 </script>
 

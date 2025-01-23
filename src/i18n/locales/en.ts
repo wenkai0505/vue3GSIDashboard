@@ -894,6 +894,7 @@ export default {
     "h5_login": "H5 Logins",
     "order_amount": "Bet Count",
     "jackpot_amount": "Win count",
+    "bet_player_count": "Bet player count",
     "wager_number": "Wager Number",
     "winlose_amount": "Win/Lose amount",
     "bet_date": "Bet Time",

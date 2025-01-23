@@ -141,6 +141,7 @@
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
   import { useCommon } from "@/hook/useCommon"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { LANGUAGE_TYPE, CURRENCY_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
@@ -161,6 +162,7 @@
   const slots = useSlots()
   const { t } = useI18n()
   const $q = useQuasar()
+  const { walletSwitch } = useWalletBouns()
   const { genWeeksStartSun, numberEnumToArray } = useCommon()
 
   const languageStore = useLanguageStore()

@@ -20,7 +20,7 @@
           <template #body="props">
             <q-tr>
               <q-td key="name" :props="props">
-                {{ props.row.name?.[locale.toLocaleLowerCase()] }}
+                {{ getDynamicLangValue(props.row.name) }}
               </q-td>
               <q-td key="period_type" :props="props">
                 {{ $t(SETTLEMENT_CYCLE.I18nKeys[props.row.period_type as SETTLEMENT_CYCLE.Enums] || "common.unknow") }}
@@ -52,13 +52,13 @@
               </q-td>
 
               <q-td key="enable" :props="props">
-                <q-toggle v-model="props.row.enable" color="green" />
+                <q-toggle v-model="props.row.enable" color="green" @update:model-value="updateStatus(props.row)" />
               </q-td>
 
               <!-- 編輯 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
                 <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("btn.edit") }}</q-btn>
-                <q-btn color="secondary" class="q-mr-xs" @click="onAdd">{{ $t("btn.copy") }}</q-btn>
+                <q-btn color="secondary" class="q-mr-xs" @click="onCopy(props.row)">{{ $t("btn.copy") }}</q-btn>
                 <q-btn color="red" class="q-mr-xs" @click="onDelete(props.row)">{{ $t("common.delete") }}</q-btn>
               </q-td>
             </q-tr>
@@ -81,12 +81,21 @@
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useRouter } from "vue-router"
-  import { SEND_TYPE, SETTLEMENT_CYCLE, BONUS_WALLET_TYPE } from "@/utils/constants"
+  import { SEND_TYPE, SETTLEMENT_CYCLE, BONUS_WALLET_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import query, { IQueryConfig } from "@/components/query/common.vue"
-  import { getCommssionSettingList, deleteCommssionSetting } from "@/api/commissionManagement"
+  import type * as Request from "@/api/request.type"
+  import type * as Response from "@/api/response.type"
+  import { useCommissionStore } from "@/stores/commissionStore"
+  import { useLanguageStore } from "@/stores/languageStore"
+  import {
+    getCommssionSettingList,
+    deleteCommssionSetting,
+    getCommssionSettingSingleList,
+    updateCommssionSettingStatue
+  } from "@/api/commissionManagement"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useQueryStore } from "@/stores/queryStore"
@@ -106,11 +115,15 @@
     useEnableStatus: true,
     useDatePicker: true
   })
+  const commissionStore = useCommissionStore()
+  const languageStore = useLanguageStore()
   // 暫時用測試中 api
   let { search, tableData, totalSize } = useSearch(getCommssionSettingList)
   const { genTimeFormat, moneyFormat } = useCommon()
+  let catchQueryForm: Request.GetCommissionSettingList
 
   async function onSubmit(queryForm: any) {
+    catchQueryForm = queryForm
     await search(queryForm)
   }
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
@@ -202,6 +215,7 @@
   }
 
   function onAdd() {
+    commissionStore.initCommissionItem()
     router.push({
       name: "CommissionSettingAdd"
     })
@@ -233,7 +247,6 @@
   }
   async function handleDelete() {
     openDeleteLoading()
-    console.log(dialogData, "dialogData")
     let params = {
       id: dialogData.delete.id as number
     }
@@ -245,6 +258,7 @@
         position: "top",
         timeout: 300
       })
+      onSubmit(catchQueryForm)
     } else {
       $q.notify({
         type: "negative",
@@ -274,6 +288,68 @@
   onMounted(() => {
     store.getMemberLevel()
   })
+
+  async function onCopy(item: Request.GetCommissionSettingList) {
+    $q.loading.show()
+    try {
+      const { code, data, msg } = await getCommssionSettingSingleList({ id: parseInt(item.id) })
+      if (code === 0) {
+        await commissionStore.copyCommissionItem(data)
+        router.push({
+          name: "CommissionSettingAdd"
+        })
+        $q.loading.hide()
+      } else {
+        $q.notify({
+          type: "negative",
+          message: msg,
+          position: "top",
+          timeout: 1000
+        })
+        $q.loading.hide()
+      }
+    } catch (error) {
+      $q.loading.hide()
+    }
+  }
+  function getDynamicLangValue(data: Response.PromotionLangTitle): string {
+    if (!data) return ""
+    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
+    if (nowLang in data) {
+      return data[nowLang]
+    } else {
+      // 没有 MYR 的值，则取第一个值
+      for (const key in data) {
+        return data[key as LANGUAGE_TYPE.Enums]
+      }
+    }
+    return ""
+  }
+
+  const updateStatus = async (row: { id: number; enable: boolean }) => {
+    let sendData = {
+      id: row.id,
+      enable: row.enable
+    }
+
+    const res = await updateCommssionSettingStatue(sendData)
+    if (res.code === 0) {
+      $q.notify({
+        type: "positive",
+        message: t("message.edit_success"),
+        position: "top",
+        timeout: 300
+      })
+    } else {
+      onSubmit(catchQueryForm)
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 1000
+      })
+    }
+  }
 </script>
 
 <style lang="scss" scoped>

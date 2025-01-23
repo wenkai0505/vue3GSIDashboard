@@ -12,7 +12,6 @@
     :label="$t('query_params.payment_types')"
     :list="dropdownData.list"
   />
-  
 </template>
 
 <script lang="ts" setup>
@@ -20,6 +19,7 @@
   import querySelect from "@/components/query/selects/base.vue"
   import { FUND_METHOD_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
+  import { getPaymentTypeList } from "@/api/common"
 
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
@@ -43,14 +43,20 @@
     list: []
   })
 
-  const { numberEnumToArray } = useCommon()
+  onMounted(async () => {
+    const { data } = await getPaymentTypeList()
 
-  onMounted(() => {
-    numberEnumToArray(FUND_METHOD_TYPE.Enums).forEach((item) => {
-      dropdownData.list.push({
-        label: FUND_METHOD_TYPE.I18nKeys[item as keyof typeof FUND_METHOD_TYPE.I18nKeys] || "common.unknow",
-        value: item as number
-      })
+    if (!data || !Object.keys(data).length) {
+      dropdownData.list = []
+      return
+    }
+
+    dropdownData.list = Object.entries(data).map(([key]) => {
+      const paymentKey = Number(key)
+      return {
+        label: FUND_METHOD_TYPE.I18nKeys[paymentKey as keyof typeof FUND_METHOD_TYPE.I18nKeys] ?? key,
+        value: paymentKey
+      }
     })
   })
 </script>

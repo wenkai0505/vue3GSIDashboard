@@ -31,6 +31,9 @@
               <q-td key="win_count" :props="props">
                 {{ moneyFormat(props.row.win_count, 2) }}
               </q-td>
+              <q-td key="player_count" :props="props">
+                {{ moneyFormat(props.row.player_count, 2) }}
+              </q-td>
               <q-td key="bet_amount" :props="props">
                 {{ moneyFormat(props.row.bet_amount, 2) }}
               </q-td>
@@ -184,6 +187,16 @@
         useSubTotalColumn: true,
         subTotalColumn: "win_count",
         totalColumn: "win_count"
+      },
+      {
+        name: "player_count",
+        label: t("table_header.bet_player_count"),
+        field: "player_count",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "player_count",
+        totalColumn: "player_count"
       },
       {
         name: "bet_amount",

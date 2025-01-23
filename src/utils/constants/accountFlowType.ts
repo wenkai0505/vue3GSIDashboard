@@ -36,7 +36,10 @@ export const enum Enums {
   BIRTHDAY_BONUS = 11,
 
   // 代理佣金
-  COMMISSION = 12
+  COMMISSION = 12,
+
+  // 合營代理返佣
+  AFFILIATE_AGENT_REBATE = 13
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -53,5 +56,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.BONUS_WALLET_TRANSFER]: "account_flow_type.bonus_wallet_trans",
   [Enums.VIP_BONUS]: "account_flow_type.vip_bonus",
   [Enums.BIRTHDAY_BONUS]: "account_flow_type.birthday_bonus",
-  [Enums.COMMISSION]: "account_flow_type.commission"
+  [Enums.COMMISSION]: "account_flow_type.commission",
+  [Enums.AFFILIATE_AGENT_REBATE]: "account_flow_type.affiliate_agent_rebate"
 }

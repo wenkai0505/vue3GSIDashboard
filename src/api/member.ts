@@ -36,7 +36,10 @@ export const getMemberList = (params: Request.GetMemberList) => {
     size: params.size,
     self_exclusion_status: params.selfExclusionStatus,
     active_status: params.activeStatus,
-    gaming_site: params.gaming_site
+    gaming_site: params.gaming_site,
+    order_type: params.order_type,
+    sort_type: params.sort_type ? parseInt(params.sort_type as any as string) : 0,
+    currency_id: params.currency_id ? parseInt(params.currency_id as any as string) : undefined
   }
   return get<Response.GetMemberList>("/member/list", payload, {
     name: "getMemberList",
@@ -961,6 +964,30 @@ export const delMemberPrivateMessage = async (params: privateMessage) => {
       name: "delMemberPrivateMessage"
     }
   )
+}
+
+export const getCollaborationDomainList = (params: Request.GetCollaborationDomain) => {
+  const payload = {
+    member_id: params.member_id,
+    title: params.title,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.GetMemberList>("/collaboration/domains", payload, {
+    name: "getCollaborationDomainList",
+    needToken: true
+  })
+}
+export const addCollaborationDomain = async (params: { title: string; name: string }) => {
+  return await post<Response.GetMemberList>(`/collaboration/domains`, params, {
+    name: "addCollaborationDomain"
+  })
+}
+
+export const updateCollaborationDomain = async (params: { id: number }) => {
+  return await put<Response.GetMemberList>(`/collaboration/${params.id}/domains`, params, {
+    name: "updateCollaborationDomain"
+  })
 }
 
 export const getMemberColumn = async (type: MEMBER_COLUMN_TYPE.Enums) => {
