@@ -389,7 +389,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { getReferralCommssionSetting, updateReferralCommssionSetting } from "@/api/commissionManagement"
 
-  import { getProductDropdown } from "@/api/product"
+  import { getProductGameType } from "@/api/product"
   import { CURRENCY_TYPE, GAME_TYPE, LANGUAGE_TYPE, SETTLEMENT_CYCLE, SEND_TYPE } from "@/utils/constants"
   import { genEnumToDropdown } from "@/stores/queryStore"
   import { Enums } from "@/utils/constants/gameType"
@@ -461,13 +461,20 @@
         value: item
       }))
   )
-  const gameTypeDropdownList = genEnumToDropdown(Enums, GAME_TYPE.I18nKeys).map((e) => {
-    e.label = t(e.label)
-    return e
-  })
+  interface productItem {
+    id: number
+    game_type: string
+  }
+  const ProductDropdown = ref<productItem[]>([])
+
   const filteredGameTypeDropdownList = computed(() => {
-    console.log(gameTypeDropdownList)
-    return gameTypeDropdownList.filter((item) => item.value !== 0)
+    return ProductDropdown.value.map((item) => {
+      const label = t(GAME_TYPE.I18nKeys[item.id as keyof typeof GAME_TYPE.I18nKeys] || "")
+      return {
+        label,
+        value: item.id
+      }
+    })
   })
 
   const languageList = computed(() => {
@@ -487,8 +494,7 @@
   })
 
   const filteredGameType = reactive({
-    list: filteredGameTypeDropdownList,
-    current: filteredGameTypeDropdownList.value[0].value
+    list: filteredGameTypeDropdownList
   })
 
   // Watcher to log the selected filteredGameType and formatTableData
@@ -599,30 +605,12 @@
     router.back()
   }
 
-  function mapCurrency(productCurrency: string | undefined) {
-    // 找到對應的物件
-    const mappedCurrency = currencyDropdownList.find((item) => productCurrency === item.label)
-
-    // 如果找到則返回物件，否則返回 false
-    return mappedCurrency || false
-  }
-
-  interface productItem {
-    product_code: number
-    product_name: string
-    game_type_id: number
-    currency: string
-  }
-
-  const ProductDropdown = ref<productItem[]>([])
-
   const { search, spinShow, isSuccess, tableData } = useSearch(getReferralCommssionSetting)
-  let productList = ref<string[]>([])
+
   onMounted(async () => {
     await getCurrency()
-    const { data }: { data: productItem[] } = await getProductDropdown()
+    const { data }: { data: productItem[] } = await getProductGameType()
     ProductDropdown.value = data
-    const id = route.params.id as string
     Promise.all([search()])
       .then(() => {
         // 查無資料則踢回上一頁
