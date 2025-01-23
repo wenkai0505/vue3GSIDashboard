@@ -7,6 +7,7 @@
       :outlined="withOutlined"
       :borderless="withBorderless"
       :label="label ? $t(label) : ''"
+      :disable="disable"
       @click="openDateTimePicker"
     >
       <template #prepend>
@@ -141,6 +142,11 @@
       default: false
     },
     useTimePicker: {
+      type: Boolean,
+      required: false,
+      default: () => false
+    },
+    disable: {
       type: Boolean,
       required: false,
       default: () => false

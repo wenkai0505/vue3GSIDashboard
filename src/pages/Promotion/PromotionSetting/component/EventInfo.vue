@@ -184,6 +184,7 @@
             :on-update-date-time="onUpdateDateTime"
             :with-outlined="false"
             :with-borderless="true"
+            :disable="form.mode === 'edit'"
           />
         </div>
         <!-- 優惠次數 -->
