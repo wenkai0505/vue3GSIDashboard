@@ -15,11 +15,13 @@
 </template>
 
 <script lang="ts" setup>
-  import { defineProps, defineModel, useAttrs, reactive, onMounted } from "vue"
+  import { defineProps, defineModel, useAttrs, reactive, onMounted, watch } from "vue"
+  import * as CONSTANTS from "@/utils/constants"
   import querySelect from "@/components/query/selects/base.vue"
   import { useQueryStore } from "@/stores/queryStore"
-  import { ACCOUNT_FLOW_TYPE } from "@/utils/constants"
+  import { useI18n } from "vue-i18n"
 
+  const { t, locale } = useI18n()
   const props = defineProps({
     /** 欄位名稱 (必須與 v-model 欄位名稱一致才能匹配上 route.query) */
     name: {
@@ -43,14 +45,24 @@
   })
   const store = useQueryStore()
 
-  onMounted(async () => {
-    await store.getAccountFlowType()
-
+  // 將更新下拉選單的邏輯抽出成函數
+  const updateDropdownList = () => {
+    dropdownData.list = []
     store.accountFlowType.forEach((item) => {
       dropdownData.list.push({
-        label: ACCOUNT_FLOW_TYPE.I18nKeys[item.value as keyof typeof ACCOUNT_FLOW_TYPE.I18nKeys] || "common.unknow",
+        label: t((CONSTANTS.ACCOUNT_FLOW_TYPE.I18nKeys as any)[item.value] || "common.unknow"),
         value: item.value
       })
     })
+  }
+
+  // 監聽 locale 變化
+  watch(locale, () => {
+    updateDropdownList()
+  })
+
+  onMounted(async () => {
+    await store.getAccountFlowType()
+    updateDropdownList()
   })
 </script>
