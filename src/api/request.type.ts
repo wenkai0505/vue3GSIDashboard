@@ -1646,6 +1646,11 @@ export type PutSettings = {
       appID: string
       enable: boolean
     }
+    [CUSTOMER_SERVICES.Enums.Tawk]: {
+      appID: string
+      compID: string
+      enable: boolean
+    }
   }
   kyc_setting: KycSetting[]
   wallet_type_bonus_flag: boolean
