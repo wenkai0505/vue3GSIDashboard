@@ -425,7 +425,15 @@ export const enum Enums {
   A_A_COLLABORATION_SETTLEMENT_VIEW = 3180201, // Action 合營代理審核_VIEW
   A_A_COLLABORATION_SETTLEMENT_EDIT = 3180202, // Action 合營代理審核_EDIT
   A_F_COLLABORATION_SETTLEMENT_DETAIL = 3180300, // Fuction 合營代理明細
-  A_A_COLLABORATION_SETTLEMENT_DETAIL_VIEW = 3180301 // Action 合營代理明細_VIEW
+  A_A_COLLABORATION_SETTLEMENT_DETAIL_VIEW = 3180301, // Action 合營代理明細_VIEW
+
+  A_M_REFERRAL_REBATE_MANAGEMENT = 3190000, // Menu 上級佣金管理
+  A_F_REFERRAL_REBATE_SETUP = 3190100, // Function 上級佣金設定
+  A_A_REFERRAL_REBATE_SETUP_VIEW = 3190101, // Action 上級佣金設定_VIEW
+  A_A_REFERRAL_REBATE_SETUP_EDIT = 3190102, // Action 上級佣金設定_EDIT
+  A_F_REFERRAL_REBATE_DETAIL = 3190200, // Function 上級佣金明細
+  A_A_REFERRAL_REBATE_DETAIL_VIEW = 3190201, // Action 上級佣金明細_VIEW
+  A_A_REFERRAL_REBATE_DETAIL_EDIT = 3190202 // Action 上級佣金明細_EDIT
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {
@@ -553,5 +561,9 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_COLLABORATION_SETTING]: "menu.collaboration_setting",
   [Enums.A_F_COLLABORATION_SETTLEMENT]: "menu.collaboration_review",
   [Enums.A_F_COLLABORATION_SETTLEMENT_DETAIL]: "menu.collaboration_detail",
-  [Enums.A_M_COLLABORATION]: "menu.collaboration_management"
+  [Enums.A_M_COLLABORATION]: "menu.collaboration_management",
+
+  [Enums.A_M_REFERRAL_REBATE_MANAGEMENT]: "menu.referral_commission_management",
+  [Enums.A_F_REFERRAL_REBATE_SETUP]: "menu.referral_commission_setup",
+  [Enums.A_F_REFERRAL_REBATE_DETAIL]: "menu.referral_commission_detail"
 }
