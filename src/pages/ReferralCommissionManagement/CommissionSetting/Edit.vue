@@ -215,16 +215,16 @@
             <template v-slot:body="props">
               <q-tr :key="props.row.currency_id">
                 <q-td v-for="col in formatTableData.distributionThresholdList" :key="col.currency_name">
-                  <q-input
-                    type="number"
-                    v-model.number="col.threshold"
+                  <q-number
+                    v-model="col.threshold"
                     class="col-6"
                     outlined
                     stack-label
                     input-class="text-right"
-                    :min="0"
+                    :options="optionsLimit"
+                    :placeholder="$t('common.no_statistics')"
                   >
-                  </q-input>
+                  </q-number>
                 </q-td>
               </q-tr>
             </template>
@@ -246,16 +246,17 @@
             <template v-slot:body="props">
               <q-tr :key="props.row.id">
                 <q-td v-for="col in formatTableData.dispatchAmountLimitList" :key="col.name">
-                  <q-input
+                  <q-number
                     type="number"
-                    v-model.number="col.amount"
+                    v-model="col.amount"
                     class="col-6"
                     outlined
                     stack-label
                     input-class="text-right"
-                    :min="0"
+                    :options="optionsLimit"
+                    :placeholder="$t('edit_form.max_input_placeholder')"
                   >
-                  </q-input>
+                  </q-number>
                 </q-td>
               </q-tr>
             </template>
@@ -434,6 +435,11 @@
       rebate_rate_config: []
     }
   ])
+
+  const optionsLimit = {
+    nullValue: ""
+  }
+
   const { genWeeks, genMonths, genTimeFormat, numberEnumToArray } = useCommon()
   const dropdownData = reactive({
     weeks: genWeeks(),
@@ -523,7 +529,7 @@
   type DistributionThreshold = {
     currency_id: string // 根据你的需求调整类型
     currency_name: string // 根据你的需求调整类型
-    threshold: number
+    threshold: number | string
   }
 
   type DispatchAmountLimit = {
@@ -659,7 +665,8 @@
         (item) => item.currency_id.toString() === currency_id.toString()
       )
       const currency_name = column.label
-      const threshold = distributionItem ? parseFloat(distributionItem.threshold.toString()) : 0
+      const threshold =
+        distributionItem && distributionItem.threshold !== "0" ? parseFloat(distributionItem.threshold.toString()) : ""
       return {
         currency_id,
         currency_name,
@@ -672,7 +679,7 @@
       formatTableData.distributionThresholdList = formatTableColumn.value.map((column) => ({
         currency_id: column.name,
         currency_name: column.label,
-        threshold: 0
+        threshold: ""
       }))
     }
 
@@ -680,10 +687,11 @@
     formatTableData.dispatchAmountLimitList = formatTableColumn.value.map((column) => {
       const currency_id = column.name
       const distributionItem = form[0].dispatch_amount_limit.find(
-        (item: { currency_id: number; amount: number | string }) => item.currency_id === Number(currency_id)
+        (item: { currency_id: number; amount: string | number }) => item.currency_id === Number(currency_id)
       )
       const currency_name = column.label
-      const amount = distributionItem ? parseFloat(distributionItem.amount.toString()) : 0
+      const amount =
+        distributionItem && distributionItem.amount !== "0" ? parseFloat(distributionItem.amount.toString()) : ""
       return {
         currency_id,
         currency_name: currency_name,
@@ -696,7 +704,7 @@
       formatTableData.dispatchAmountLimitList = formatTableColumn.value.map((column) => ({
         currency_id: column.name,
         currency_name: column.label,
-        amount: 0
+        amount: ""
       }))
     }
 
