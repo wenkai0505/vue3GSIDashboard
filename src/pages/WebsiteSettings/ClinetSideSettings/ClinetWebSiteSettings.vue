@@ -86,6 +86,31 @@
                     </q-input>
                   </div>
                 </template>
+                <template v-if="service === CUSTOMER_SERVICES.Enums.Tawk">
+                  <div class="column q-gutter-md no-wrap q-pt-xs">
+                    <div class="enable">
+                      <q-toggle
+                        v-model="form.customer_services[service].enable"
+                        :color="form.customer_services[service].enable ? 'positive' : 'negative'"
+                        :false-value="false"
+                        :true-value="true"
+                        stack-label
+                        size="lg"
+                        :label="form.customer_services[service].enable ? $t('common.enable') : $t('common.disable')"
+                      />
+                    </div>
+                    <q-input v-model="form.customer_services[service].appID" dense outlined class="input-url">
+                      <template v-slot:before>
+                        <span class="text-subtitle2 text-black q-pl-sm"> appID </span>
+                      </template>
+                    </q-input>
+                    <q-input v-model="form.customer_services[service].compID" dense outlined class="input-url">
+                      <template v-slot:before>
+                        <span class="text-subtitle2 text-black q-pl-sm q-mr-lg"> compID </span>
+                      </template>
+                    </q-input>
+                  </div>
+                </template>
               </div>
             </div>
           </q-card-section>
