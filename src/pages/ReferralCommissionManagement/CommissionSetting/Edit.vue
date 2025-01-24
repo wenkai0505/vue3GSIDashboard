@@ -666,7 +666,7 @@
       )
       const currency_name = column.label
       const threshold =
-        distributionItem && distributionItem.threshold !== "0" ? parseFloat(distributionItem.threshold.toString()) : ""
+        distributionItem && distributionItem.threshold !== "-1" ? parseFloat(distributionItem.threshold.toString()) : ""
       return {
         currency_id,
         currency_name,
@@ -691,7 +691,7 @@
       )
       const currency_name = column.label
       const amount =
-        distributionItem && distributionItem.amount !== "0" ? parseFloat(distributionItem.amount.toString()) : ""
+        distributionItem && distributionItem.amount !== "-1" ? parseFloat(distributionItem.amount.toString()) : ""
       return {
         currency_id,
         currency_name: currency_name,
@@ -768,13 +768,13 @@
     // Ensure dispatch_threshold is correctly structured
     formData.dispatch_threshold = formatTableData.distributionThresholdList.map((item: any) => ({
       currency_id: item.currency_id,
-      threshold: item.threshold === "" ? 0 : parseFloat(item.threshold).toFixed(4)
+      threshold: item.threshold === "" ? -1 : parseFloat(item.threshold).toFixed(4)
     }))
 
     // Ensure dispatch_amount_limit is correctly structured
     formData.dispatch_amount_limit = formatTableData.dispatchAmountLimitList.map((item: any) => ({
       currency_id: item.currency_id,
-      amount: item.amount === "" ? 0 : parseFloat(item.amount).toFixed(4)
+      amount: item.amount === "" ? -1 : parseFloat(item.amount).toFixed(4)
     }))
 
     // Set the day of week to match the required format (0 for Sunday, 6 for Saturday)
