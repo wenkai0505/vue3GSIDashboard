@@ -62,8 +62,8 @@
               <!-- 功能 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
                 <q-btn
-                  :color="props.row.status !== 0 ? 'grey' : 'success'"
-                  :disable="props.row.status !== 0"
+                  :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'success'"
+                  :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
                   class="q-mr-md"
                   @click="onMandatoryDistribution(props.row)"
                 >
