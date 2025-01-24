@@ -6,6 +6,7 @@ import zhCN from "src/i18n/locales/zh-CN"
 import zhTW from "src/i18n/locales/zh-TW"
 import jp from "src/i18n/locales/jp"
 import th from "src/i18n/locales/th"
+import vi from "src/i18n/locales/vi"
 import { useLanguageStore } from "src/stores/languageStore" // import the language store
 import { watch } from "vue"
 
@@ -14,7 +15,8 @@ const messages: any = {
   "zh-cn": zhCN,
   "zh-tw": zhTW,
   jp,
-  th
+  th,
+  vi
   // other locales...
 }
 
