@@ -58,14 +58,19 @@
               <q-td key="deduction_fee" :props="props">
                 {{ props.row.deduction_fee }}
               </q-td>
-              <q-td key="promotion_amount" :props="props">
-                {{ props.row.promotion_amount }}
+              <q-td key="actual_amount" :props="props">
+                {{ moneyFormat(props.row.actual_amount, 2) }}
               </q-td>
               <q-td key="audit_amount" :props="props">
                 {{ props.row.audit_amount }}
               </q-td>
-              <q-td key="actual_amount" :props="props">
-                {{ moneyFormat(props.row.actual_amount, 2) }}
+              <q-td key="promotion_amount" :props="props">
+                <span style="display: block;">
+                  {{ props.row.promotion_amount }}
+                </span>
+                <span>
+                  {{ props.row.promotion_title || 'N/A' }}
+                </span>
               </q-td>
               <q-td key="crypto" :props="props">
                 <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
@@ -455,7 +460,7 @@
     id: number
   }
   //標籤 後端尚未提供
-  let tagLabel: Tag[] = reactive([])
+  let tagLabel: number[] = reactive([])
   let checkLabel: Tag[] = reactive([])
 
   onMounted(() => {
@@ -524,22 +529,22 @@
       },
       {
         name: "amount",
-        label: t("table_header.deposit_currency"),
+        label: t("table_header.deposit"),
         field: "amount",
         sortable: false,
         align: "center"
       },
       {
         name: "deduction_fee",
-        label: t("table_header.expense_deductions"),
+        label: t("table_header.handle_fee"),
         field: "deduction_fee",
         sortable: false,
         align: "center"
       },
       {
-        name: "promotion_amount",
-        label: t("table_header.discount"),
-        field: "promotion_amount",
+        name: "actual_amount",
+        label: t("table_header.actual_deposit"),
+        field: "actual_amount",
         sortable: false,
         align: "center"
       },
@@ -551,9 +556,9 @@
         align: "center"
       },
       {
-        name: "actual_amount",
-        label: t("table_header.actual_deposit"),
-        field: "actual_amount",
+        name: "promotion_amount",
+        label: t("table_header.promotion"),
+        field: "promotion_amount",
         sortable: false,
         align: "center"
       },
@@ -958,7 +963,7 @@
     }
   }
 
-  const handelBlockTags = (value: []) => {
+  const handelBlockTags = (value: number[]) => {
     tagLabel = value
   }
   const onConfirm = async (row: DepositAndWithdrawalItem) => {
