@@ -148,8 +148,8 @@
             </div>
           </q-card-section>
 
-          <!-- 贈金錢包 -->
-          <q-card-section class="q-pa-none q-mt-lg">
+          <!-- 贈金錢包  暫時隱藏-->
+          <!--<q-card-section class="q-pa-none q-mt-lg">
             <div>{{ $t("website_settings.gift_wallet_settings") }}</div>
             <div class="q-mt-xs link-container">
               <div class="row items-center q-gutter-md">
@@ -178,7 +178,7 @@
                 />
               </div>
             </div>
-          </q-card-section>
+          </q-card-section>-->
 
           <q-card-section class="q-pa-none q-mt-xl row justify-end">
             <q-btn color="primary" class="submit-btn" type="submit" :loading="isLoading">{{ $t("btn.save") }}</q-btn>
@@ -269,6 +269,7 @@
   async function setSettings() {
     const { search, status } = useSearch(putSettings)
     isLoading.value = true
+
     await search(form)
     isLoading.value = false
 
