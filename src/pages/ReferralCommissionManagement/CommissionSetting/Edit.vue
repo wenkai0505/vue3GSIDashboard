@@ -680,10 +680,10 @@
     formatTableData.dispatchAmountLimitList = formatTableColumn.value.map((column) => {
       const currency_id = column.name
       const distributionItem = form[0].dispatch_amount_limit.find(
-        (item: { currency_id: number; amount: string }) => item.currency_id === Number(currency_id)
+        (item: { currency_id: number; amount: number | string }) => item.currency_id === Number(currency_id)
       )
       const currency_name = column.label
-      const amount = distributionItem ? parseFloat(distributionItem.amount) : 0
+      const amount = distributionItem ? parseFloat(distributionItem.amount.toString()) : 0
       return {
         currency_id,
         currency_name: currency_name,
@@ -760,13 +760,13 @@
     // Ensure dispatch_threshold is correctly structured
     formData.dispatch_threshold = formatTableData.distributionThresholdList.map((item: any) => ({
       currency_id: item.currency_id,
-      threshold: item.threshold.toFixed(4) // Ensure threshold is formatted as string with 4 decimal places
+      threshold: item.threshold === "" ? 0 : parseFloat(item.threshold).toFixed(4)
     }))
 
     // Ensure dispatch_amount_limit is correctly structured
     formData.dispatch_amount_limit = formatTableData.dispatchAmountLimitList.map((item: any) => ({
       currency_id: item.currency_id,
-      amount: item.amount.toFixed(4) // Ensure amount is formatted as string with 4 decimal places
+      amount: item.amount === "" ? 0 : parseFloat(item.amount).toFixed(4)
     }))
 
     // Set the day of week to match the required format (0 for Sunday, 6 for Saturday)

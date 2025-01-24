@@ -1496,8 +1496,8 @@ export type GetReferralCommissionSettingList = BaseRequest & {
   dispatch_type?: number
   days_of_week?: number
   enabled?: boolean
-  dispatch_threshold: { currency_id: number; threshold: number }[]
-  dispatch_amount_limit: { currency_id: number; amount: string }[]
+  dispatch_threshold: { currency_id: number; threshold: number | string }[]
+  dispatch_amount_limit: { currency_id: number; amount: number | string }[]
   label_ids: number[]
   rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
 }
