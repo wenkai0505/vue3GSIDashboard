@@ -86,7 +86,7 @@
                   :standout="standoutColor(camelToSnake(config.substring(3)))"
                   rounded
                   :rules="configs[config + 'Rules'] ? configs[config + 'Rules'] : []"
-                  lazy-rules="ondemand"
+                  lazy-rules="blur"
                 />
               </div>
             </template>
@@ -540,6 +540,8 @@
         queryForm[fieldName] = resetValues[fieldName] !== undefined ? resetValues[fieldName] : undefined
       }
     })
+
+    formRef.value?.resetValidation()
   }
 
   function onExport() {
