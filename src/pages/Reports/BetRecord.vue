@@ -111,7 +111,7 @@
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       useExport: permission.value.export,
-      submitOnLoaded: false,
+      submitOnLoaded: true,
       allowSameSubmit: true,
       usePagination: true,
       useCurrency: true,
