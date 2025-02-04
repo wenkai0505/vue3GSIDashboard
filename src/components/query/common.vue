@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="row q-mb-md custom-hide">
-      <q-form class="col queryForm">
+      <q-form ref="formRef" class="col queryForm">
         <q-slide-transition>
           <div v-if="visible" class="row q-col-gutter-md">
             <template v-for="config in Object.keys(configs)">
@@ -85,6 +85,8 @@
                   :label="config === 'useIp' ? 'IP' : $t('query_params.' + camelToSnake(config.substring(3)))"
                   :standout="standoutColor(camelToSnake(config.substring(3)))"
                   rounded
+                  :rules="configs[config + 'Rules'] ? configs[config + 'Rules'] : []"
+                  lazy-rules="ondemand"
                 />
               </div>
             </template>
@@ -141,7 +143,7 @@
   import * as CONSTANTS from "@/utils/constants"
   import { injectStrict } from "@/utils/injectTyped"
   import { storeToRefs } from "pinia"
-  import { useQuasar } from "quasar"
+  import { useQuasar, type QForm } from "quasar"
   import { equals } from "ramda"
   import {
     PropType,
@@ -196,6 +198,7 @@
 
   const emit = defineEmits(["queryUpdate", "queryExport", "queryCatchForm"])
 
+  const formRef = ref<QForm | null>(null)
   const queryForm = reactive<Partial<IQueryParams>>({})
 
   defineExpose({
@@ -272,6 +275,9 @@
   }
 
   async function handleSubmit() {
+    const formValidate = await formRef.value?.validate()
+    if (!formValidate) return
+
     if (
       props.configs.useDatePicker ||
       props.configs.useDateType ||
