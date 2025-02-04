@@ -92,7 +92,10 @@
               <q-td key="labels" :props="props">
                 {{ props.row.labels }}
               </q-td>
-
+              <!-- 遊戲場地 -->
+              <q-td key="game_site" :props="props">
+                {{ props.row.game_site }}
+              </q-td>
               <!-- 啟/停用 -->
               <q-td key="enabled" :props="props">
                 <q-toggle
@@ -377,6 +380,13 @@
         align: "center"
       },
       {
+        name: "game_site",
+        label: t("table_header.game_site"),
+        field: "game_site",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "enabled",
         label: t("table_header.enable_or_disable"),
         field: "enabled",
@@ -424,6 +434,7 @@
   onMounted(async () => {
     await queryStore.getMemberLevel()
     await queryStore.getCurrencyList()
+    await queryStore.getGameSiteDropdown()
 
     if (route.query.currency_id) {
       currentCurrency.value = parseInt(route.query.currency_id as string)
@@ -454,6 +465,15 @@
   function getBalance(wallets: Wallet[]) {
     const format = wallets?.find((item) => item.currency_id === currentCurrency.value)
     return moneyFormat(format?.balance) || ""
+  }
+
+  function getGameSite(gameSiteId: number) {
+    for (const item of queryStore.gameSiteDropdown) {
+      if (item.value === gameSiteId) {
+        return t(`member_customize_column.${item.label}`)
+      }
+    }
+    return ""
   }
 
   const onExport = async () => {

@@ -119,6 +119,7 @@
       useMemberAccount: true,
       useGameType: true,
       useGameCode: true,
+      useGamingSite: true,
       useDatePicker: true,
       useTimePicker: true,
       useMultiBetReportDateType: true

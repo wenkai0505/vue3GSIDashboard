@@ -865,7 +865,7 @@ export default {
     "frontend_active_disable": "Frontend Active / Disable",
     "bo_active_disable": "BO Active / Disable",
     "withdrawal_amount": "Withdrawal Amount",
-    "total_amount": "GGR",
+    "total_amount": "Deposit/Withdrawal Difference",
     "master_agent": "Master Agent",
     "agent": "Agent",
     "payment_method": "Payment method",
