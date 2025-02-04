@@ -739,6 +739,7 @@ export default {
     "new_rigister": "New Rigister",
     "active_player": "Active Player",
     "active_status": "Active Status",
+    "active_account_status": "Account Status",
     "last_login_time": "Recently logged in",
     "registration_time": "Registration time",
     "member_level": "Membership level",

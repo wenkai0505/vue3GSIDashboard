@@ -67,6 +67,11 @@
                 {{ props.row.account }}
               </q-td>
 
+              <!-- 活躍狀態 -->
+              <q-td key="active_status" :props="props">
+                {{ t(ACTIVE_STATUS_TYPE.I18nKeys[props.row.active_status as ACTIVE_STATUS_TYPE.Enums]) }}
+              </q-td>
+
               <!-- 推薦人 -->
               <q-td key="ref_account" :props="props">
                 {{ props.row.ref_account || "-" }}
@@ -107,6 +112,11 @@
                   :disable="!permission.edit"
                   @update:model-value="updateStatus(props.row)"
                 />
+              </q-td>
+
+              <!-- 排除會員標籤 -->
+              <q-td key="self_exclusion_status" :props="props">
+                {{ props.row.self_exclusion_status }}
               </q-td>
 
               <!-- 帳號凍結 -->
@@ -159,7 +169,7 @@
   import { QTableProps, useQuasar, Notify } from "quasar"
   import { useRouter, useRoute } from "vue-router"
 
-  import { ERROR_CODE } from "@/utils/constants"
+  import { ERROR_CODE, ACTIVE_STATUS_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -338,6 +348,13 @@
         align: "center"
       },
       {
+        name: "active_status",
+        label: t("table_header.active_account_status"),
+        field: "active_status",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "ref_account",
         label: t("table_header.recommender"),
         field: "ref_account",
@@ -390,6 +407,13 @@
         name: "enabled",
         label: t("table_header.enable_or_disable"),
         field: "enabled",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "self_exclusion_status",
+        label: t("query_params.self_exclusion_status"),
+        field: "self_exclusion_status",
         sortable: false,
         align: "center"
       },
