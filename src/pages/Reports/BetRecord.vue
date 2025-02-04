@@ -117,7 +117,7 @@
       useCurrency: true,
       useBetNumber: true,
       useMemberAccount: true,
-      useMemberAccountRules: [(val: string) => !!val || "required"],
+      // useMemberAccountRules: [(val: string) => !!val || "required"],
       useGameType: true,
       useGameCode: true,
       useDatePicker: true,
