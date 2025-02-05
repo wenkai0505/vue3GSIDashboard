@@ -279,7 +279,7 @@ export type IQueryConfig = {
   /*啟用合營網域名稱 */
   useCollaborationDomain?: boolean
 
-  [key: string]: boolean | string | string[] | undefined | Array<(val: string) => string | boolean>
+  [key: string]: boolean | string | string[] | undefined | number | Array<(val: string) => string | boolean>
 }
 
 export type IQueryParams = {
