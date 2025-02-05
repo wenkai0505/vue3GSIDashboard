@@ -111,18 +111,19 @@
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       useExport: permission.value.export,
-      submitOnLoaded: true,
+      submitOnLoaded: false,
       allowSameSubmit: true,
       usePagination: true,
       useCurrency: true,
       useBetNumber: true,
       useMemberAccount: true,
-      // useMemberAccountRules: [(val: string) => !!val || "required"],
+      useMemberAccountRules: [(val: string) => !!val || "required"],
       useGameType: true,
       useGameCode: true,
       useDatePicker: true,
       useTimePicker: true,
-      useMultiBetReportDateType: true
+      useMultiBetReportDateType: true,
+      initialDateRange: 7
     }
 
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
