@@ -138,9 +138,11 @@
       allowSameSubmit: true,
       usePagination: true,
       useMemberAccount: true,
+      useMemberAccountRules: [(val: string) => !!val || "required"],
       useCurrency: true,
       useDatePicker: true,
-      useTimePicker: true
+      useTimePicker: true,
+      initialDateRange: 7
     }
 
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
