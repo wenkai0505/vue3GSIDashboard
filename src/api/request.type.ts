@@ -59,6 +59,7 @@ export type GetMemberList = BaseRequest & {
   order_type?: string
   sort_type?: number
   currency_id?: number
+  phone?: string
 }
 
 export type GetMemberLevelSettings = BaseRequest
