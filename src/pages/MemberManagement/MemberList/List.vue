@@ -349,7 +349,7 @@
       },
       {
         name: "active_status",
-        label: t("table_header.active_account_status"),
+        label: t("table_header.active_status"),
         field: "active_status",
         sortable: false,
         align: "center"

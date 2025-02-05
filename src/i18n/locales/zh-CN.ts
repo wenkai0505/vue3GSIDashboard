@@ -739,7 +739,6 @@ export default {
     "new_rigister": "新注册",
     "active_player": "活跃玩家",
     "active_status": "活跃状态",
-    "active_account_status": "活跃状态",
     "last_login_time": "最近登入",
     "registration_time": "注册时间",
     "member_level": "会员层级",

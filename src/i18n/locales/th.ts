@@ -739,7 +739,6 @@ export default {
     "new_rigister": "ใหม่ ริกเตอร์",
     "active_player": "ผู้เล่นที่ใช้งานอยู่",
     "active_status": "สถานะการใช้งาน",
-    "active_account_status": "สถานะการใช้งาน",
     "last_login_time": "เพิ่งเข้าสู่ระบบ",
     "registration_time": "เวลาลงทะเบียน",
     "member_level": "ระดับสมาชิก",

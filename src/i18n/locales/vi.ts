@@ -739,7 +739,6 @@ export default {
     "new_rigister": "Người bảo vệ mới",
     "active_player": "Người chơi đang hoạt động",
     "active_status": "Trạng thái hoạt động",
-    "active_account_status": "Trạng thái hoạt động",
     "last_login_time": "Đăng nhập gần đây",
     "registration_time": "Thời gian đăng ký",
     "member_level": "Cấp độ thành viên",
