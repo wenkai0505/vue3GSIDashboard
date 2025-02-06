@@ -98,8 +98,8 @@
                 {{ props.row.labels }}
               </q-td>
               <!-- 遊戲場地 -->
-              <q-td key="game_site" :props="props">
-                {{ props.row.game_site }}
+              <q-td key="gaming_site" :props="props">
+                {{ getGameSite(props.row.gaming_site) }}
               </q-td>
               <!-- 啟/停用 -->
               <q-td key="enabled" :props="props">
@@ -399,9 +399,9 @@
         align: "center"
       },
       {
-        name: "game_site",
+        name: "gaming_site",
         label: t("table_header.game_site"),
-        field: "game_site",
+        field: "gaming_site",
         sortable: false,
         align: "center"
       },
@@ -499,7 +499,7 @@
         return t(`member_customize_column.${item.label}`)
       }
     }
-    return ""
+    return "-"
   }
 
   const onExport = async () => {
