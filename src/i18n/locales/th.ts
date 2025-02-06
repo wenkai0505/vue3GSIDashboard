@@ -1367,7 +1367,8 @@ export default {
     "please_enter_domain": "กรุณากรอกโดเมน",
     "cannot_less_than": "ไม่สามารถน้อยกว่าได้",
     "cannot_be_approved": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถอนุมัติได้",
-    "cannot_be_rejected": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถปฏิเสธได้"
+    "cannot_be_rejected": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถปฏิเสธได้",
+    "date_range_limit": "ช่วงวันที่ต้องไม่เกิน {dateRangeLimit} วัน"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",

@@ -123,7 +123,8 @@
       useDatePicker: true,
       useTimePicker: true,
       useMultiBetReportDateType: true,
-      initialDateRange: 7
+      initialDateRange: 7,
+      dateRangeLimit: 30
     }
 
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {

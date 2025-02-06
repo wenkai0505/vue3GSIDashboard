@@ -39,6 +39,9 @@ export type IQueryConfig = {
   /** 初始的時間區間天數間隔(0:代表當天) */
   initialDateRange?: number
 
+  /*日期選擇限制區間*/
+  dateRangeLimit?: number
+
   /** 日期時間選擇器的 label 名稱(i18n key) */
   customDateTimeLabelI18nKey?: string
 

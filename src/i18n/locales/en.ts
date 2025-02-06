@@ -738,7 +738,7 @@ export default {
     "betting_count": "Number of bettors",
     "new_rigister": "New Rigister",
     "active_player": "Active Player",
-    "active_status": "Active Status",
+    "active_status": "Account Status",
     "last_login_time": "Recently logged in",
     "registration_time": "Registration time",
     "member_level": "Membership level",
@@ -865,7 +865,7 @@ export default {
     "frontend_active_disable": "Frontend Active / Disable",
     "bo_active_disable": "BO Active / Disable",
     "withdrawal_amount": "Withdrawal Amount",
-    "total_amount": "GGR",
+    "total_amount": "Deposit/Withdrawal Difference",
     "master_agent": "Master Agent",
     "agent": "Agent",
     "payment_method": "Payment method",
@@ -1367,7 +1367,8 @@ export default {
     "please_enter_domain": "Please enter the domain",
     "cannot_less_than": "Cannot be less than",
     "cannot_be_approved": "This order has been canceled by the player and cannot be approved.",
-    "cannot_be_rejected": "This order has been canceled by the player and cannot be rejected."
+    "cannot_be_rejected": "This order has been canceled by the player and cannot be rejected.",
+    "date_range_limit": "The date range cannot exceed {dateRangeLimit} days"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",

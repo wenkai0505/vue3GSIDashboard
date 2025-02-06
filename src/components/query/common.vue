@@ -33,6 +33,7 @@
                   :date-time-model="dateTimeSelector"
                   :on-update-date-time="onUpdateDateTime"
                   :use-time-picker="configs.useTimePicker"
+                  :date-range-limit="configs.dateRangeLimit"
                 />
               </div>
               <!-- 日期類型(申請日期/核准日期) -->
@@ -96,9 +97,14 @@
             </div>
             <!-- 查詢 -->
             <div class="col-6 col-sm-3 col-md-3 col-lg-1">
-              <q-btn color="success" class="full-width full-height" @click="onSubmit()" :loading="spinShow">{{
-                $t("btn.search")
-              }}</q-btn>
+              <q-btn
+                color="success"
+                class="full-width full-height"
+                style="max-height: 2.5rem"
+                @click="onSubmit()"
+                :loading="spinShow"
+                >{{ $t("btn.search") }}</q-btn
+              >
             </div>
           </div>
         </q-slide-transition>
