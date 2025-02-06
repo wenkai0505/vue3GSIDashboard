@@ -116,7 +116,9 @@
 
               <!-- 排除會員標籤 -->
               <q-td key="self_exclusion_status" :props="props">
-                {{ props.row.self_exclusion_status }}
+                {{
+                  props.row.self_exclusion_status === "Active" ? $t("common.self_active") : $t("common.self_excluded")
+                }}
               </q-td>
 
               <!-- 帳號凍結 -->
