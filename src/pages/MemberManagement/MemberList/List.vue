@@ -98,9 +98,9 @@
                 {{ props.row.labels }}
               </q-td>
               <!-- 遊戲場地 -->
-              <!--<q-td key="gaming_site" :props="props">
+              <q-td key="gaming_site" :props="props">
                 {{ getGameSite(props.row.gaming_site) }}
-              </q-td>-->
+              </q-td>
               <!-- 啟/停用 -->
               <q-td key="enabled" :props="props">
                 <q-toggle
@@ -398,13 +398,13 @@
         sortable: false,
         align: "center"
       },
-      /*{
+      {
         name: "gaming_site",
         label: t("table_header.game_site"),
         field: "gaming_site",
         sortable: false,
         align: "center"
-      },*/
+      },
       {
         name: "enabled",
         label: t("table_header.enable_or_disable"),

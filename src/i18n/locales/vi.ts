@@ -1367,7 +1367,8 @@ export default {
     "please_enter_domain": "Vui lòng nhập miền",
     "cannot_less_than": "Không thể ít hơn",
     "cannot_be_approved": "Đơn hàng này đã bị hủy bởi người chơi, không thể chấp thuận.",
-    "cannot_be_rejected": "Đơn hàng này đã bị hủy bởi người chơi, không thể từ chối."
+    "cannot_be_rejected": "Đơn hàng này đã bị hủy bởi người chơi, không thể từ chối.",
+    "date_range_limit": "Khoảng thời gian không được vượt quá {dateRangeLimit} ngày"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",

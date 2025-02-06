@@ -1367,7 +1367,8 @@ export default {
     "please_enter_domain": "ドメインを入力してください",
     "cannot_less_than": "より小さくすることはできません",
     "cannot_be_approved": "この注文はプレイヤーによってキャンセルされ、承認できません。",
-    "cannot_be_rejected": "この注文はプレイヤーによってキャンセルされ、拒否できません。"
+    "cannot_be_rejected": "この注文はプレイヤーによってキャンセルされ、拒否できません。",
+    "date_range_limit": "日付範囲は {dateRangeLimit} 日を超えることはできません"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
