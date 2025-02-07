@@ -8,7 +8,13 @@
       :borderless="withBorderless"
       :readonly="readonly"
       :label="label ? $t(label) : ''"
+<<<<<<< Updated upstream
       @click="!readonly && openDateTimePicker"
+=======
+      :disable="disable"
+      :rules="[(value) => isWithinLimit || $t('error_msg.date_range_limit', { dateRangeLimit: dateRangeLimit })]"
+      @click="openDateTimePicker"
+>>>>>>> Stashed changes
     >
       <template #prepend>
         <q-icon name="event" :class="{ 'cursor-pointer': !readonly }" />
@@ -302,6 +308,7 @@
   const proxyPopup = ref() as Ref<QPopupProxy>
   const isProxyShow = ref(false)
   const openDateTimePicker = () => {
+    if ( props.readonly ) return
     if (!isProxyShow.value) {
       proxyPopup.value.show()
     } else {
