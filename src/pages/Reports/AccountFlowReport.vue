@@ -125,6 +125,8 @@
   import { useWalletBouns } from "@/hook/useWalletBouns"
 
   import { BONUS_WALLET_TYPE } from "@/utils/constants"
+  import { useSiteStore } from "src/stores/siteStore"
+
   const { permission } = usePermission()
   const { walletSwitch } = useWalletBouns()
 
@@ -132,18 +134,23 @@
   const store = useQueryStore()
   const languageStore = useLanguageStore()
   const isShow = ref(false)
+  const siteStore = useSiteStore()
+
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       submitOnLoaded: false,
       allowSameSubmit: true,
       usePagination: true,
       useMemberAccount: true,
-      useMemberAccountRules: [(val: string) => !!val || "required"],
       useCurrency: true,
       useDatePicker: true,
       useTimePicker: true,
       initialDateRange: 7,
       dateRangeLimit: 30
+    }
+
+    if (siteStore.is_bulk_data === 1) {
+      baseConfig.useMemberAccountRules = [(val: string) => !!val || "required"]
     }
 
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
