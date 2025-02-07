@@ -8,13 +8,7 @@
       :borderless="withBorderless"
       :readonly="readonly"
       :label="label ? $t(label) : ''"
-<<<<<<< Updated upstream
-      @click="!readonly && openDateTimePicker"
-=======
-      :disable="disable"
-      :rules="[(value) => isWithinLimit || $t('error_msg.date_range_limit', { dateRangeLimit: dateRangeLimit })]"
       @click="openDateTimePicker"
->>>>>>> Stashed changes
     >
       <template #prepend>
         <q-icon name="event" :class="{ 'cursor-pointer': !readonly }" />
