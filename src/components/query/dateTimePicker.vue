@@ -6,11 +6,12 @@
       dense
       :outlined="withOutlined"
       :borderless="withBorderless"
+      :readonly="readonly"
       :label="label ? $t(label) : ''"
-      @click="openDateTimePicker"
+      @click="!readonly && openDateTimePicker"
     >
       <template #prepend>
-        <q-icon name="event" class="cursor-pointer" />
+        <q-icon name="event" :class="{ 'cursor-pointer': !readonly }" />
         <q-popup-proxy
           ref="proxyPopup"
           cover
@@ -18,6 +19,7 @@
           transition-hide="scale"
           @show="isProxyShow = true"
           @hide="isProxyShow = false"
+          v-if="!readonly"
         >
           <q-date v-model="bindDateRange" range mask="YYYY-MM-DD" minimal>
             <template v-if="bindDateRange && useTimePicker" #default>
@@ -35,6 +37,7 @@
                       inline
                       dense
                       options-dense
+                      @update:model-value="updateDateTime"
                     ></q-select>
                     <span class="dots">：</span>
                     <q-select
@@ -44,6 +47,7 @@
                       inline
                       dense
                       options-dense
+                      @update:model-value="updateDateTime"
                     ></q-select>
                     <span class="dots">：</span>
                     <q-select
@@ -53,6 +57,7 @@
                       inline
                       dense
                       options-dense
+                      @update:model-value="updateDateTime"
                     ></q-select>
                   </q-card-section>
 
@@ -144,6 +149,11 @@
       type: Boolean,
       required: false,
       default: () => false
+    },
+    readonly: {
+      type: Boolean,
+      required: false,
+      default: false
     }
   })
 
@@ -297,6 +307,14 @@
     } else {
       inputElement.value.blur()
     }
+  }
+
+  const updateDateTime = () => {
+    props.onUpdateDateTime({
+      ...dateRange.value,
+      fromHms: `${bindFromHh.value}:${bindFromMm.value}:${bindFromSs.value}`,
+      toHms: `${bindToHh.value}:${bindToMm.value}:${bindToSs.value}`
+    })
   }
 </script>
 

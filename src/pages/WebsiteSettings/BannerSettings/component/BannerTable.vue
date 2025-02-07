@@ -24,24 +24,15 @@
           <q-input v-model="newBannerForm.title" outlined :label="$t('common.home_page_new_banner_title')" />
         </td>
         <td key="time" class="main-date-field">
-          <q-input :model-value="newBannerdateTimeRange" outlined :label="$t('table_header.display_time')">
-            <template #append>
-              <q-icon name="event" class="cursor-pointer">
-                <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                  <q-date
-                    v-model="newBannerForm.date"
-                    range
-                    mask="YYYY-MM-DD"
-                    @update:model-value="onNewBannerDateChange"
-                  >
-                    <div class="row items-center justify-end">
-                      <q-btn v-close-popup label="Close" color="primary" flat />
-                    </div>
-                  </q-date>
-                </q-popup-proxy>
-              </q-icon>
-            </template>
-          </q-input>
+          <DateTimePicker
+            :date-time-model="newBannerForm.dateRange"
+            class="edit-input"
+            :label="$t('table_header.display_time')"
+            :with-outlined="true"
+            :with-borderless="false"
+            :useTimePicker="true"
+            :on-update-date-time="onNewBannerDateChange"
+          />
         </td>
         <td key="image_preview" class="image-preview_expanded_row">
           <div v-for="item in newBannerForm.images" :key="item.lang" class="row no-wrap">
@@ -124,26 +115,16 @@
               />
             </td>
             <td key="time" class="main-date-field">
-              <q-input
-                :model-value="`${item.date.from} - ${item.date.to}`"
-                outlined
+              <DateTimePicker
+                :date-time-model="item.dateRange"
+                class="edit-input"
                 :label="$t('table_header.display_time')"
-                readonly
+                :with-outlined="true"
+                :with-borderless="false"
+                :useTimePicker="true"
+                :readonly="true"
                 @click="showEdit(item.id)"
-              >
-                <!--<template #append>
-                  <q-icon name="event" class="cursor-pointer">
-                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                      <q-date v-model="item.date" range mask="YYYY-MM-DD" disabled>
-                        <div class="row items-center justify-end">
-                          <q-btn v-close-popup label="Close" color="primary" flat />
-                        </div>
-                      </q-date>
-                    </q-popup-proxy>
-                  </q-icon>
-                </template>-->
-              </q-input>
-              <!--<span v-if="item.launched" class="reminder-text">{{ $t("common.launched") }}</span>-->
+              />
             </td>
 
             <td key="image_preview" class="image-preview_expanded_row">
@@ -194,28 +175,15 @@
               <q-input v-model="item.title" outlined :label="$t('common.home_page_new_banner_title')" />
             </td>
             <td key="time">
-              <q-input
-                :model-value="`${item.dateRange.from} - ${item.dateRange.to}`"
-                outlined
+              <DateTimePicker
+                :date-time-model="item.dateRange"
+                class="edit-input"
                 :label="$t('table_header.display_time')"
-              >
-                <template #append>
-                  <q-icon name="event" class="cursor-pointer">
-                    <q-popup-proxy cover transition-show="scale" transition-hide="scale">
-                      <q-date
-                        v-model="item.date"
-                        range
-                        mask="YYYY-MM-DD"
-                        @update:model-value="(value) => onDateChange(value, index)"
-                      >
-                        <div class="row items-center justify-end">
-                          <q-btn v-close-popup label="Close" color="primary" flat />
-                        </div>
-                      </q-date>
-                    </q-popup-proxy>
-                  </q-icon>
-                </template>
-              </q-input>
+                :with-outlined="true"
+                :with-borderless="false"
+                :useTimePicker="true"
+                :on-update-date-time="(value) => onDateChange(value, index)"
+              />
             </td>
             <td key="image_preview" class="image-preview_expanded_row">
               <div v-for="(imgitem, key) in item.imgPath" :key="imgitem" class="row no-wrap">
@@ -483,7 +451,12 @@
   const newBannerForm = ref<{
     title: string
     date: TypeDate
-    dateRange: TypeDate
+    dateRange: {
+      from: string
+      to: string
+      fromHms: string
+      toHms: string
+    }
     images: Array<{
       lang: string
       image: string
@@ -493,7 +466,12 @@
   }>({
     title: "",
     date: { from: nowDate, to: nowDate },
-    dateRange: { from: nowDate, to: nowDate },
+    dateRange: {
+      from: nowDate,
+      to: nowDate,
+      fromHms: "00:00:00",
+      toHms: "23:59:59"
+    },
     images: [],
     link: "",
     opening_method: 0
@@ -620,6 +598,8 @@
     dateRange: {
       from: string
       to: string
+      fromHms: string
+      toHms: string
     }
     link: string
     opening_method: number
@@ -715,12 +695,15 @@
             ...item,
             imgPath,
             date: {
-              from: format(new Date(item.start_date), "yyyy-MM-dd"),
-              to: genTimeFormat(item.end_date, "yyyy-MM-dd")
+              from: format(new Date(item.start_date), "yyyy-MM-dd HH:mm:ss"),
+              to: genTimeFormat(item.end_date, "yyyy-MM-dd HH:mm:ss")
             },
             dateRange: {
               from: format(new Date(item.start_date), "yyyy-MM-dd"),
-              to: format(new Date(item.end_date), "yyyy-MM-dd")
+              to: format(new Date(item.end_date), "yyyy-MM-dd"),
+              fromHms: format(new Date(item.start_date), "HH:mm:ss"),
+              toHms: format(new Date(item.end_date), "HH:mm:ss")
+
             },
             expand: false
           }
@@ -757,6 +740,7 @@
     })
   }
   const onSave = async () => {
+    console.log(newBannerForm.value)
     console.log(newBannerForm.value.opening_method)
     if (newBannerForm.value.title === "") {
       errorMsg("common.please_enter_title")
@@ -785,8 +769,16 @@
 
     const sendData: TypeNewBannerForm = {
       title: newBannerForm.value.title,
-      start_date: genTimeFormat(new Date(newBannerForm.value.dateRange.from || ""), "yyyy-MM-dd 00:00:00") || "",
-      end_date: genTimeFormat(new Date(newBannerForm.value.dateRange.to || ""), "yyyy-MM-dd 23:59:59") || "",
+      start_date:
+        genTimeFormat(
+          new Date(`${newBannerForm.value.dateRange.from} ${newBannerForm.value.dateRange.fromHms}` || ""),
+          "yyyy-MM-dd HH:mm:ss"
+        ) || "",
+      end_date:
+        genTimeFormat(
+          new Date(`${newBannerForm.value.dateRange.to} ${newBannerForm.value.dateRange.toHms}` || ""),
+          "yyyy-MM-dd HH:mm:ss"
+        ) || "",
       link: newBannerForm.value.link,
       opening_method: newBannerForm.value.opening_method,
       images
@@ -888,8 +880,10 @@
       const sendData = {
         id: id,
         title: row.title,
-        start_date: genTimeFormat(new Date(row.dateRange.from || ""), "yyyy-MM-dd 00:00:00") || "",
-        end_date: genTimeFormat(new Date(row.dateRange.to || ""), "yyyy-MM-dd 23:59:59") || "",
+        start_date:
+          genTimeFormat(new Date(`${row.dateRange.from} ${row.dateRange.fromHms}` || ""), "yyyy-MM-dd HH:mm:ss") || "",
+        end_date:
+          genTimeFormat(new Date(`${row.dateRange.to} ${row.dateRange.toHms}` || ""), "yyyy-MM-dd HH:mm:ss") || "",
         position: 1,
         link: row.link,
         opening_method: row.opening_method,
@@ -972,7 +966,8 @@
     })
   }
 
-  function onNewBannerDateChange(value: { from?: string; to?: string } | string) {
+  function onNewBannerDateChange(value: { from?: string; to?: string; fromHms?: string; toHms?: string } | string) {
+    console.log(value)
     if (value !== null) {
       if (typeof value === "string") {
         newBannerForm.value.dateRange.from = value
@@ -980,15 +975,21 @@
       } else {
         newBannerForm.value.dateRange.from = value.from
         newBannerForm.value.dateRange.to = value.to
+        newBannerForm.value.dateRange.fromHms = value.fromHms || "00:00:00"
+        newBannerForm.value.dateRange.toHms = value.toHms || "23:59:59"
       }
-      newBannerdateTimeRange.value = `${newBannerForm.value.dateRange.from}  ~ ${newBannerForm.value.dateRange.to}`
     } else {
       newBannerForm.value.dateRange.from = ""
       newBannerForm.value.dateRange.to = ""
-      newBannerdateTimeRange.value = `${newBannerForm.value.dateRange.from}  ~ ${newBannerForm.value.dateRange.to}`
+      newBannerForm.value.dateRange.fromHms = "00:00:00"
+      newBannerForm.value.dateRange.toHms = "23:59:59"
     }
   }
-  function onDateChange(value: { from?: string; to?: string } | string, index: number) {
+  function onDateChange(
+    value: { from?: string; to?: string; fromHms?: string; toHms?: string } | string,
+    index: number
+  ) {
+    console.log(tableData.value[index])
     if (value !== null) {
       if (typeof value === "string") {
         tableData.value[index].dateRange.from = value
@@ -996,10 +997,14 @@
       } else {
         tableData.value[index].dateRange.from = value.from || ""
         tableData.value[index].dateRange.to = value.to || ""
+        tableData.value[index].dateRange.fromHms = value.fromHms || "00:00:00"
+        tableData.value[index].dateRange.toHms = value.toHms || "23:59:59"
       }
     } else {
       tableData.value[index].dateRange.from = ""
       tableData.value[index].dateRange.to = ""
+      tableData.value[index].dateRange.fromHms = "00:00:00"
+      tableData.value[index].dateRange.toHms = "23:59:59"
     }
   }
 </script>
