@@ -422,6 +422,8 @@ export default {
     "commission_setup": "手数料設定",
     "commission_detail": "手数料詳細",
     "referral_commission_management": "上級リベート",
+    "referral_commission_setup": "上級リベート設定",
+    "referral_commission_detail": "上級リベート明細",
     "promotion": "特典管理",
     "promotion_setting": "特典設定",
     "promotion_review": "特典審査",
@@ -799,6 +801,7 @@ export default {
     "tag_type": "タグタイプ",
     "tag_name": "タグ名",
     "settle_cycle": "精算周期",
+    "settlement_status": "決済状況",
     "level_up_count": "昇格ボーナス人数",
     "birthday_count": "誕生日ボーナス人数",
     "reward_count": "派発人数",
@@ -1317,7 +1320,9 @@ export default {
     "un_settlement": "未決済",
     "tip": "ペイアウト",
     "settled": "決済済み",
-    "void": "取り消し済み"
+    "void": "取り消し済み",
+    "pause_settlement": "決済を一時停止",
+    "unprocessed": "未処理"
   },
   "error_msg": {
     "date_type_is_required": "少なくとも1つの時間タイプを選択してください",
@@ -1517,7 +1522,8 @@ export default {
     "copy_setting": "文案設定",
     "member_title": "会員タイトル",
     "agent_rebate_promo": "リベート代理プロモ",
-    "automatic_time": "自動配信時間"
+    "automatic_time": "自動配信時間",
+    "rebate_switch": "リベートスイッチ"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1811,7 +1817,8 @@ export default {
     "vip_bonus": "VIP特典",
     "birthday_bonus": "誕生日特典",
     "bonus_wallet_trans": "ボーナス送金",
-    "affiliate_agent_rebate": "エージェント協業コミッション"
+    "affiliate_agent_rebate": "エージェント協業コミッション",
+    "referral_rebate": "紹介手数料"
   },
   "kyc_type": {
     "id": "IDカード",
