@@ -47,6 +47,7 @@ export default {
     "maintenance": "Maintenance",
     "slot": "Slots",
     "casino": "Casino",
+    "casino premium": "Casino Premium",
     "poker": "Poker",
     "fishing": "Fishing",
     "sport": "Sport",

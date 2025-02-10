@@ -47,6 +47,7 @@ export default {
     "maintenance": "维护中",
     "slot": "老虎机",
     "casino": "视讯",
+    "casino premium": "尊荣视讯",
     "poker": "棋牌",
     "fishing": "捕鱼机",
     "sport": "体育",

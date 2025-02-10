@@ -47,6 +47,7 @@ export default {
     "maintenance": "メンテナンス中",
     "slot": "スロット",
     "casino": "ライブ",
+    "casino premium": "カジノプレミアム",
     "poker": "カードゲーム",
     "fishing": "シューティングゲーム",
     "sport": "スポーツ",

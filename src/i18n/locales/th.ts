@@ -47,6 +47,7 @@ export default {
     "maintenance": "ปรับปรุงระบบ",
     "slot": "slot",
     "casino": "คาสิโน",
+    "casino premium": "คาสิโนพรีเมียม",
     "poker": "โป้กเก้อร์",
     "fishing": "ตกปลา",
     "sport": "กีฬา",
