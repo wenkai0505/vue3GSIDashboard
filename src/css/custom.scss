@@ -520,3 +520,36 @@ div:has(.side-menu-icon) {
 .pre-wrap {
   white-space: pre-wrap;
 }
+
+/*
+.sticky-header-table {
+  height: 37.5rem;
+
+  .q-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}
+*/
+.table-container {
+  overflow: auto;
+}
+
+.sticky-header-table {
+  height: 100%;
+  /* 確保表格高度與容器一致 */
+
+  .q-table {
+    min-height: 100%;
+    /* 避免表格縮小導致滾動無效 */
+  }
+
+  .q-table thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: white;
+    /* 設置表頭背景色避免透明 */
+  }
+}

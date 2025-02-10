@@ -2,103 +2,106 @@
   <div class="q-pa-md" v-if="isShow">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="id" :props="props"> {{ formatId(props.row) }} </q-td>
-              <q-td key="member_account" :props="props">
-                <q-btn
-                  @click="onAction('member_account', props.row)"
-                  flat
-                  text
-                  :ripple="false"
-                  color="blue"
-                  :label="props.row.member_account"
-                />
-              </q-td>
-              <q-td key="updated_at" :props="props">
-                {{ genTimeFormat(props.row.updated_at) }}
-              </q-td>
-              <q-td key="currency" :props="props">
-                {{ $t(currencyFormat(props.row.currency_id)) }}
-              </q-td>
-              <q-td key="wallet_type" :props="props">
-                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
-              </q-td>
-              <q-td key="wallet_trans_type_id" :props="props">
-                {{ accountFlowTypeFormat(props.row.wallet_trans_type_id) }}
-              </q-td>
-              <!-- 1/2/3/4/6: type + trans_code 5: product name +  + game code + wager_code 7: promotion name 8/9: type -->
-              <q-td key="member_name" :props="props">
-                <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.BETTING_RECORDS">
-                  <div>
-                    {{ store.productCodeMap[props.row.product_code]?.product_name }}
-                    {{ gameNameFormat(props.row.product_code, props.row.game_code) }}
-                  </div>
-                  [
-                  <span @click="onAction('member_name', props.row)" class="text-blue cursor-pointer">{{
-                    props.row.wager_code
-                  }}</span>
-                  ]
-                </div>
-                <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.PROMOTON_BONUS">
-                  {{ promotionTitleFormat(props.row.promotion_id) }}
-                </div>
-                <div v-if="transactionTypes.includes(props.row.wallet_trans_type_id)">
-                  <div>
-                    {{ accountFlowTypeFormat(props.row.wallet_trans_type_id) }}
-                  </div>
-                  <div v-if="transCodeTypes.includes(props.row.wallet_trans_type_id)">
+        <div :style="{ height: tableHeight }" class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+            class="sticky-header-table"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="id" :props="props"> {{ formatId(props.row) }} </q-td>
+                <q-td key="member_account" :props="props">
+                  <q-btn
+                    @click="onAction('member_account', props.row)"
+                    flat
+                    text
+                    :ripple="false"
+                    color="blue"
+                    :label="props.row.member_account"
+                  />
+                </q-td>
+                <q-td key="updated_at" :props="props">
+                  {{ genTimeFormat(props.row.updated_at) }}
+                </q-td>
+                <q-td key="currency" :props="props">
+                  {{ $t(currencyFormat(props.row.currency_id)) }}
+                </q-td>
+                <q-td key="wallet_type" :props="props">
+                  {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+                </q-td>
+                <q-td key="wallet_trans_type_id" :props="props">
+                  {{ accountFlowTypeFormat(props.row.wallet_trans_type_id) }}
+                </q-td>
+                <!-- 1/2/3/4/6: type + trans_code 5: product name +  + game code + wager_code 7: promotion name 8/9: type -->
+                <q-td key="member_name" :props="props">
+                  <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.BETTING_RECORDS">
+                    <div>
+                      {{ store.productCodeMap[props.row.product_code]?.product_name }}
+                      {{ gameNameFormat(props.row.product_code, props.row.game_code) }}
+                    </div>
                     [
-                    <span class="text-blue cursor-pointer" @click="onAction('member_trans_type', props.row)">{{
-                      props.row.trans_code
+                    <span @click="onAction('member_name', props.row)" class="text-blue cursor-pointer">{{
+                      props.row.wager_code
                     }}</span>
                     ]
                   </div>
-                </div>
-                <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.AFFILIATE_AGENT_REBATE">
-                  <!--合營反佣-->
-                  {{ $t("menu.collaboration_management") }}
-                </div>
-                <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.REFERRAL_REBATE">
-                  <!--上級返佣-->
-                  {{ $t("account_flow_type.referral_rebate") }}
-                </div>
-              </q-td>
-              <q-td key="amount" :props="props">
-                {{ moneyFormat(props.row.amount, 2) }}
-              </q-td>
-              <q-td key="before_balance" :props="props">
-                {{ moneyFormat(props.row.before_balance, 2) }}
-              </q-td>
-              <q-td key="after_balance" :props="props">
-                {{ moneyFormat(props.row.after_balance, 2) }}
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp
-              v-if="tableData.length"
-              :columns="props.cols"
-              :table-data="tableData"
-              :total-data="tableTotal"
-              :sub-total-data="tableSubTotal"
-            />
-          </template>
-        </q-table>
+                  <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.PROMOTON_BONUS">
+                    {{ promotionTitleFormat(props.row.promotion_id) }}
+                  </div>
+                  <div v-if="transactionTypes.includes(props.row.wallet_trans_type_id)">
+                    <div>
+                      {{ accountFlowTypeFormat(props.row.wallet_trans_type_id) }}
+                    </div>
+                    <div v-if="transCodeTypes.includes(props.row.wallet_trans_type_id)">
+                      [
+                      <span class="text-blue cursor-pointer" @click="onAction('member_trans_type', props.row)">{{
+                        props.row.trans_code
+                      }}</span>
+                      ]
+                    </div>
+                  </div>
+                  <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.AFFILIATE_AGENT_REBATE">
+                    <!--合營反佣-->
+                    {{ $t("menu.collaboration_management") }}
+                  </div>
+                  <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.REFERRAL_REBATE">
+                    <!--上級返佣-->
+                    {{ $t("account_flow_type.referral_rebate") }}
+                  </div>
+                </q-td>
+                <q-td key="amount" :props="props">
+                  {{ moneyFormat(props.row.amount, 2) }}
+                </q-td>
+                <q-td key="before_balance" :props="props">
+                  {{ moneyFormat(props.row.before_balance, 2) }}
+                </q-td>
+                <q-td key="after_balance" :props="props">
+                  {{ moneyFormat(props.row.after_balance, 2) }}
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <table-total-comp
+                v-if="tableData.length"
+                :columns="props.cols"
+                :table-data="tableData"
+                :total-data="tableTotal"
+                :sub-total-data="tableSubTotal"
+              />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -379,6 +382,19 @@
       promotionList.value = [...data.list]
     }
     isShow.value = true
+  })
+
+  const tableHeight = computed(() => {
+    const rowHeight = 48
+    const headerHeight = 40
+    const maxHeight = 600
+    const rowCount = tableData.value.length
+    if (rowCount === 0 || rowCount <= 10) {
+      return "auto"
+    }
+
+    const contentHeight = rowCount * rowHeight + headerHeight
+    return `${Math.min(contentHeight, maxHeight)}px`
   })
 </script>
 
