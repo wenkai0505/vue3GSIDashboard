@@ -180,6 +180,11 @@ export type GetDashboard = {
   product_rank: ProductRankItem[]
 }
 
+export type GetPendingTransactions = {
+  pending_deposit_count: number
+  pending_withdraw_count: number
+}
+
 export type GetPaymentTypeList = {
   [key: string]: string
 }
