@@ -41,6 +41,10 @@
 
   const cancel = () => {
     clearInterval(audioTiimer)
+
+    try {
+      audioRef.value.pause()
+    } catch (error) {}
   }
 
   const getNotification = async () => {
