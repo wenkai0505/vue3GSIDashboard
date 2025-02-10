@@ -85,6 +85,10 @@
                   {{ props.row.crypto_rate }}
                 </template>
               </q-td>
+              <q-td key="approval_status" :props="props">
+                <span v-if="props.row.approval_status"> {{ t("kyc_common.verified") }} </span>
+                <span v-else> {{ t("kyc_common.unverified") }} </span>
+              </q-td>
               <q-td key="is_first" :props="props">
                 <span v-if="props.row.is_first"> Y </span>
                 <span v-else> N </span>
@@ -591,6 +595,13 @@
         name: "crypto_rate",
         label: t("table_header.exchange_rate"),
         field: "crypto_rate",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "approval_status",
+        label: t("table_header.kyc_status"),
+        field: "approval_status",
         sortable: false,
         align: "center"
       },
