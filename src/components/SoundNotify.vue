@@ -35,6 +35,7 @@
   }
 
   const start = () => {
+    getNotification()
     audioTiimer = setInterval(getNotification, timerSec)
   }
 
