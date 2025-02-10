@@ -740,8 +740,6 @@
     })
   }
   const onSave = async () => {
-    console.log(newBannerForm.value)
-    console.log(newBannerForm.value.opening_method)
     if (newBannerForm.value.title === "") {
       errorMsg("common.please_enter_title")
       return
@@ -810,6 +808,7 @@
       })
       tableData.value.length = 0
       cloneTableData.value.length = 0
+
       getBannerList()
       onCancel()
       resetNewBanner()
@@ -849,6 +848,12 @@
         image: ""
       })
     })
+    newBannerForm.value.dateRange = {
+      from: nowDate || "",
+      to: nowDate || "",
+      fromHms: "00:00:00",
+      toHms: "23:59:59"
+    }
     newBannerForm.value.link = ""
     newBannerForm.value.opening_method = 0
   }
