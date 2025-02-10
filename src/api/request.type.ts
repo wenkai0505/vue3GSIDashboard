@@ -12,6 +12,7 @@ import {
   SETTLEMENT_CYCLE,
   GIFT_TYPE,
   RECEIVE_STATUS,
+  COLLABORATION_REWARD_TYPE,
   GAME_TYPE,
   CUSTOMER_SERVICES,
   CMS_TYPE,
@@ -54,6 +55,10 @@ export type GetMemberList = BaseRequest & {
   end: number
   selfExclusionStatus: string
   activeStatus: ACTIVE_STATUS_TYPE.Enums
+  gaming_site: number
+  order_type?: string
+  sort_type?: number
+  currency_id?: number
 }
 
 export type GetMemberLevelSettings = BaseRequest
@@ -76,12 +81,12 @@ export type SingleWithdrawLimit = {
 
 export type AddMemberLevel = {
   img: string
-  lang: MemberLevelLangTitle
+  titles: MemberLevelLangTitle
   promotion_valid_bet: CurrencyValue
   promotion_deposit: CurrencyValue
   valid_bet_amount: CurrencyValue
   promotion_bonus: CurrencyValue
-  promotion_birthday_bonus: CurrencyValue
+  birthday_bonus: CurrencyValue
   deposit_amount: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue
@@ -117,7 +122,7 @@ export type updateMemberLevel = AddMemberLevel & {
   promotion_deposit: CurrencyValue
   valid_bet_amount: CurrencyValue
   promotion_bonus: CurrencyValue
-  promotion_birthday_bonus: CurrencyValue
+  birthday_bonus: CurrencyValue
   deposit_amount: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue
@@ -146,6 +151,8 @@ export type GetDepositAndWithdrawalList = BaseRequest & {
   end: number
   dateType: number
   selfExclusionStatus: string
+  remark?: string
+  ref_trans_code?: string
 }
 export type GetDepositAndWithdrawalDetail = {
   id?: number
@@ -235,6 +242,15 @@ export type ImageItem = {
   created_at: string
   created_by: number
 }
+
+export type AddMemberAccount = {
+  // 前端寫死
+  [key: string]: any
+  enabled: boolean
+  block: boolean
+  label: number[]
+}
+
 export type GetMemberDetail = {
   id?: number
   account?: string
@@ -458,6 +474,24 @@ export type GetMemberBetReportList = BaseRequest & {
   memberTag?: number
   not_label?: number
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  start?: string
+  start_date: string
+  end?: string
+  end_date: string
+}
+
+export type GetDailyOverviewtReportList = BaseRequest & {
+  currency?: number
+  currency_id: number
+  start?: string
+  start_date: string
+  end?: string
+  end_date: string
+}
+
+export type GetDailyOverviewtReportExport = BaseRequest & {
+  currency?: number
+  currency_id: number
   start?: string
   start_date: string
   end?: string
@@ -839,6 +873,9 @@ export type SetAgentGatewayInfo = {
   display?: boolean
   remark?: string
   logo_image_id?: number
+  crypto?: number
+  crypto_info?: GatewayCryptoInfo
+  extra_remark?: GatewayExtraItem[]
 }
 
 export type SetGatewayMasterIds = {
@@ -859,6 +896,12 @@ export type GatewayBankInfo = {
   account: string
   image_id: number
 }
+export type GatewayCryptoInfo = {
+  id?: string | number
+  wallet_address: string
+  chain: string
+  image_id: number
+}
 export type GatewayConfig = {
   id?: number
   deposit_min: string
@@ -869,9 +912,18 @@ export type GatewayConfig = {
   fee_type: number
   fee_amount: string
   fee_rate: string
-  usdt_rate: string
+  usdt_rate?: string
 }
 
+export type GatewayExtraContent = {
+  lang: string // 表示语言代码，如 "en", "cn"
+  title: string // 表示该语言下的标题内容
+}
+
+export type GatewayExtraItem = {
+  type: number
+  titles: GatewayExtraContent[]
+}
 export type GatewayItemDetail = GatewayConfig & {
   name: string
   type: number
@@ -888,6 +940,9 @@ export type GatewayItemDetail = GatewayConfig & {
   logo_image_id?: number
   logoImgUrl?: string
   logoImgFile?: File
+  crypto_info: { wallet_address: string; chain: string; image_id: number }
+  crypto?: number
+  extra_remark: GatewayExtraItem[]
 }
 
 export type cashFlowItem = {
@@ -914,6 +969,7 @@ export type GetPromotionList = BaseRequest & {
   wallet_type?: BONUS_WALLET_TYPE.Enums
   start?: number
   end?: number
+  status?: string
 }
 
 export type PromotionInfo = {
@@ -942,6 +998,7 @@ export interface promotionGatewayItem {
 }
 
 export type AddPromotionItem = {
+  content_setting: PromotionInfo[]
   mode: string
   type: EVENT_TYPE.Enums
   category: CATEGORY_TYPE.Enums
@@ -966,6 +1023,9 @@ export type AddPromotionItem = {
   show_component: boolean
   bankCardTags?: number[]
   electronicWallet?: number[]
+  ExternalChannelTags?: number[]
+  cryptoWalletTags?: number[]
+  cryptoWalletThirdTags?: number[]
   thirdPayment?: number[]
   filteredGatewayList?: promotionGatewayItem[]
   payment_gateway?: number[]
@@ -990,12 +1050,92 @@ export type GetPromotionReviewList = BaseRequest & {
   end_date?: string
   currency?: CURRENCY_TYPE.Enums
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  memberAccount: string
   start?: number
   end?: number
 }
 
 export type GetPromotionGatewayList = BaseRequest & {
   display: boolean
+}
+
+export type CollaborationContent = {
+  lang: LANGUAGE_TYPE.Enums
+  title: string
+  detail: string
+  image: string
+}
+export type CollaborationBasic = {
+  // started_at: string
+  // ended_at: string
+  // auto_payout: number
+  // reward_type: number
+  show: number
+  settlement_type?: SETTLEMENT_CYCLE.Enums
+  settlement_week?: number
+  // audit_rate: number
+  rebate: number
+  calculation_type: number
+  // dispatched_time: string
+  // dispatched_week: number
+}
+export type CurrencySetting = {
+  currency_id: number
+  currency_code: string
+  deposit_amount: number
+  valid_bet_amount: number
+}
+export type CollaborationLevelItem = {
+  active_members: number
+  commission_rate: number
+  net_profit: {
+    currency_id: number
+    currency: string
+    amount: string | number
+  }[]
+  platform_fee: {
+    currency_id: number
+    currency: string
+    amount: string | number
+  }[]
+}
+export type AddCollaborationItem = {
+  mode: string
+  content_settings: CollaborationContent[]
+  basic_setting: CollaborationBasic
+  active_member_settings: CurrencySetting[]
+  levelData: CollaborationLevelItem[]
+  rebate_settings: CollaborationLevelItem[]
+  // game_type: number[]
+  // product_code: number[]
+  // choice_game_type: number
+  // label_settings: number[]
+}
+
+export type UpdateCollaborationItem = AddCollaborationItem & {
+  id?: number
+}
+
+export type CollaborationReviewItem = {
+  id: number
+  start: number
+  end: number
+  member_id: number
+  memberAccount: string
+  level: number
+  active_member_count: number
+  currency_id: number
+  currency: number
+  net_profit: number
+  rebate_amount: number
+  rewardType: number
+  label_count: number
+  reason: string
+  status: number | string
+  operator_name: string
+  updated_at: string
+  offset: number
+  size: number
 }
 
 export type GetMonitoringSettingList = BaseRequest & {
@@ -1193,6 +1333,7 @@ export type GetAgentMemberCommissionReport = BaseRequest & {
   id: number
   commissionName: string
   memberAccount: string
+  member_id: number
   currency_id: number
   currency: number
   commission_id: number
@@ -1200,9 +1341,21 @@ export type GetAgentMemberCommissionReport = BaseRequest & {
   account: string
   date: string
   grand_parent_account: string
+  parent_account: string
   start: number
   end: number
 }
+
+export type GetAgentMemberCommissionReportNested = BaseRequest & {
+  commission_id: number
+  grand_parent_account: string
+  currency_id: number
+  member_id: number
+  date: string
+  start: number
+  end: number
+}
+
 export type GetAgentMemberCommissionReportDetail = BaseRequest & {
   id: number
   account: string
@@ -1286,7 +1439,7 @@ export type GetMemberPrivateMessage = BaseRequest & {
 }
 
 export type GetCommissionDetailList = BaseRequest & {
-  group_name?: string
+  groupName?: string
   currency?: string
   rewardType?: number
   wallet_type: BONUS_WALLET_TYPE.Enums
@@ -1319,7 +1472,7 @@ export type GetCommissionSetting = BaseRequest & {
   id?: number
 }
 export type GetCommissionSettingList = BaseRequest & {
-  id?: number
+  id?: number | string
   groupName?: string
   rewardType?: number
   period_type?: number
@@ -1327,15 +1480,29 @@ export type GetCommissionSettingList = BaseRequest & {
   dispatch_type?: number
   days_of_week?: number
   enable?: boolean
-  titles: string[]
-  distribution_threshold: string[]
-  dispatch_amount_limit: string[]
-  level_ids: string[]
-  label_ids: string[]
-  rebate_rate_config: string[]
+  titles: { label: LANGUAGE_TYPE.Enums; value: number }[]
+  dispatch_threshold: { currency_id: number; threshold: number }[]
+  dispatch_amount_limit: { currency_id: number; amount: string }[]
+  level_ids: number[]
+  label_ids: number[]
+  rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
   start_at?: string
   end_at?: string
   wallet_type: BONUS_WALLET_TYPE.Enums
+}
+
+export type GetReferralCommissionSettingList = BaseRequest & {
+  groupName?: string
+  rewardType?: number
+  period_type?: number
+  audit_rate?: number
+  dispatch_type?: number
+  days_of_week?: number
+  enabled?: boolean
+  dispatch_threshold: { currency_id: number; threshold: number | string }[]
+  dispatch_amount_limit: { currency_id: number; amount: number | string }[]
+  label_ids: number[]
+  rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
 }
 
 export type TypeNewBannerForm = {
@@ -1496,6 +1663,11 @@ export type PutSettings = {
       appID: string
       enable: boolean
     }
+    [CUSTOMER_SERVICES.Enums.Tawk]: {
+      appID: string
+      compID: string
+      enable: boolean
+    }
   }
   kyc_setting: KycSetting[]
   wallet_type_bonus_flag: boolean
@@ -1534,4 +1706,12 @@ export type webSiteRegSetting = BaseRequest & {
   agent_edit_edit: boolean
   relational_id: number
   sort: number
+  disable: boolean
+}
+
+export type GetCollaborationDomain = BaseRequest & {
+  member_id: number
+  title: string
+  offset: number
+  size: number
 }

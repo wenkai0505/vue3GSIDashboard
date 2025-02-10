@@ -1,4 +1,7 @@
 <template>
+  <div class="q-pl-md q-pt-md q-pr-md">
+    <SubPage action-label-i18n-key="btn.add" :dialog-btn="true" @update:openDialog="openDialog" />
+  </div>
   <div v-if="showComponent" class="q-pa-md">
     <q-card class="q-mx-auto editWrapper q-px-lg q-py-md">
       <q-form>
@@ -34,6 +37,7 @@
       </q-form>
     </q-card>
   </div>
+  <PromotionGuild :open-dialog="dialog" />
 </template>
 
 <script lang="ts" setup>
@@ -48,7 +52,8 @@
   import { useSiteStore } from "@/stores/siteStore"
   import { getPromotionDetail, updatePromotionItem } from "@/api/promotion"
   import type * as Response from "@/api/response.type"
-  import { CURRENCY_TYPE, EVENT_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
+  import type * as Request from "@/api/request.type"
+  import { CURRENCY_TYPE, EVENT_TYPE, BONUS_WALLET_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
   import EventInfo from "./component/EventInfo.vue"
   import BlockTags from "./component/BlockTags.vue"
   import MemberLevelTags from "./component/MemberLevelTags.vue"
@@ -58,7 +63,9 @@
   import PromotionAmount from "./component/PromotionAmount.vue"
   import PromotionlevelAmount from "./component/PromotionlevelAmount.vue"
   import Product from "./component/Product.vue"
+  import PromotionGuild from "./component/PromotionGuild.vue"
   import { useEnv } from "src/hook/useEnv"
+  import SubPage from "layouts/SubPage/Index.vue"
 
   const promotionStore = usePromotionStore()
   promotionStore.initPromotionItem()
@@ -162,9 +169,97 @@
 
   const $q = useQuasar()
   const isLoading = ref(false)
+  function checkInfoValidity(info: Request.PromotionInfo[]): boolean {
+    for (let obj of info) {
+      if (obj.title === "") {
+        $q.notify({
+          type: "negative",
+          message: `${t("error_msg.please_enter_event_name")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      } else if (obj.content === "") {
+        $q.notify({
+          type: "negative",
+          message: `${t("error_msg.please_enter_content")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      } else if (obj.image === "") {
+        $q.notify({
+          type: "negative",
+          message: `${t("error_msg.pictures_not_uploaded")} (${t(LANGUAGE_TYPE.I18nKeys[obj.lang])})`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+    }
+    return true
+  }
+
+  //投注優惠金額有設定門檻時獎金是否為０
+  function checkLevelDataValidity() {
+    for (const levelItem of form.value.levelData) {
+      const level = levelItem.level
+
+      for (const currencyItem of levelItem.currency) {
+        const { currency, condition, amount } = currencyItem
+
+        if (condition !== "" && (Math.round(amount) === 0 || amount === "")) {
+          $q.notify({
+            color: "green",
+            message: `LV${level} 的 ${currency} ${t("error_msg.bonus_cannot_be_0")}`,
+            position: "top",
+            timeout: 1000
+          })
+          return false
+        }
+      }
+    }
+
+    return true
+  }
+  //存款優惠金額獎金是否為０
+  function checkCurrencyDataValidity() {
+    for (const currencyItem of form.value.reward) {
+      const { currency, condition, amount } = currencyItem
+
+      // 檢查 condition 為 0 或 amount 等於 0
+      if (Number(condition) === 0 || condition === "" || Number(amount) === 0 || amount === "") {
+        $q.notify({
+          color: "green",
+          message: `${currency} ${t("error_msg.amount_cannot_be_0")}`,
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+    }
+
+    return true
+  }
   async function onSubmit() {
+    if (!checkInfoValidity(form.value.info)) {
+      return false
+    }
+
+    //投注優惠
+    if (form.value.type === EVENT_TYPE.Enums.BetBonus) {
+      if (!checkLevelDataValidity()) {
+        return false
+      }
+    }
+    //存款優惠
+    if (form.value.type === EVENT_TYPE.Enums.DepositBonus) {
+      if (!checkCurrencyDataValidity()) {
+        return false
+      }
+    }
+
     isLoading.value = true
-    console.log(form.value, "form.value")
     const { code, msg } = await updatePromotionItem(form.value)
     if (code !== 0) {
       $q.notify({
@@ -187,6 +282,10 @@
       router.push({ name: "PromotionSettingList" })
       isLoading.value = false
     }, 500)
+  }
+  const dialog = ref(false)
+  function openDialog() {
+    dialog.value = !dialog.value
   }
 </script>
 

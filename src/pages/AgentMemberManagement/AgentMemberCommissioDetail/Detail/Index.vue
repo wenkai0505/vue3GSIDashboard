@@ -1,183 +1,224 @@
 <template>
-  <SubPage :action-label-i18n-key="route.params.id" />
-  <div class="q-pa-md">
-    <q-card class="q-pa-md">
-      <q-table
-        square
-        hide-pagination
-        :rows-per-page-options="[0]"
-        :rows="tableData"
-        row-key="id"
-        table-header-class="bg-success"
-      >
-        <template #header="props">
-          <q-tr :props="props">
-            <q-th rowspan="2">{{ $t("table_header.member_account") }}</q-th>
-            <q-th rowspan="2">{{ $t("table_header.subordinate_members") }}</q-th>
-            <q-th colspan="2" v-for="(item, index) in store.currencyList" :key="index">
-              {{ item }}
-            </q-th>
-          </q-tr>
-          <q-tr>
-            <template v-for="(currency, index) in store.currencyList" :key="index">
-              <q-th>{{ $t("table_header.ratio") }}</q-th>
-              <q-th>{{ $t("table_header.amount") }}</q-th>
-            </template>
-          </q-tr>
-        </template>
-        <template #body="props">
-          <q-tr>
-            <q-td key="account" :props="props" @click="onAction(props.row)">
-              {{ props.row.account }}
-            </q-td>
-            <q-td key="next_level_count" :props="props">
-              {{ props.row.next_level_count }}
-            </q-td>
-            <template v-for="(item, amountIndex) in props.row.amounts" :key="amountIndex">
-              <q-td>
-                {{ item.limit }}
+  <div class="q-pa-md" v-if="showTable">
+    <SubPage :action-label-i18n-key="message" :custom-back-func="onBackTo" class="q-mb-md" />
+    <query :configs="queryConfigs">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          row-key="id"
+          table-header-class="bg-success"
+        >
+          <template #header="props">
+            <q-tr :props="props">
+              <q-th rowspan="2">{{ $t("table_header.member_account") }}</q-th>
+              <q-th rowspan="2">{{ $t("table_header.subordinate_members") }}</q-th>
+              <q-th colspan="2" v-for="(item, index) in store.currencyList" :key="index">
+                {{ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums] }}
+              </q-th>
+            </q-tr>
+            <q-tr>
+              <template v-for="(currency, index) in store.currencyList" :key="index">
+                <q-th>{{ $t("table_header.ratio") }}</q-th>
+                <q-th>{{ $t("table_header.amount") }}</q-th>
+              </template>
+            </q-tr>
+          </template>
+          <template #body="props">
+            <q-tr>
+              <q-td key="account" :props="props">
+                <span
+                  v-if="props.row.next_level_count > 0"
+                  class="text-blue cursor-pointer"
+                  @click="onAction(props.row)"
+                  >{{ props.row.account }}</span
+                >
+                <span v-else>{{ props.row.account }}</span>
               </q-td>
-              <q-td>{{ item.amount }}</q-td>
-            </template>
-          </q-tr>
-        </template>
-        <template #no-data>
-          <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-        </template>
-      </q-table>
-    </q-card>
+              <q-td key="next_level_count" :props="props">
+                {{ props.row.next_level_count }}
+              </q-td>
+              <template v-for="(item, index) in props.row.amounts" :key="index">
+                <q-td class="text-center"> {{ item.limit }}% </q-td>
+                <q-td class="text-center">{{ item.amount }}</q-td>
+              </template>
+            </q-tr>
+          </template>
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
+      </template>
+    </query>
   </div>
 </template>
 
 <script lang="ts" setup>
-  import SubPage from "layouts/SubPage/Index.vue"
-  import { onMounted } from "vue"
-  import { useRoute, useRouter } from "vue-router"
+  import { CustomQTableProps } from "quasar"
+  import { computed, reactive, onMounted, ref } from "vue"
   import { useI18n } from "vue-i18n"
+  import { useRouter, useRoute } from "vue-router"
+
+  import {
+    GetAgentMemberCommissionDetailDetail,
+    GetAgentMemberCommissionDetailDetailAccount,
+    getAgentMemberCommissionSettingListSubordinateDetail
+  } from "@/api/agentMemberManagements"
+
+  import type { GetCommissionSettingList } from "@/api/request.type"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
-  import { GetAgentMemberCommissionDetailDetail } from "@/api/agentMemberManagements"
+  import { useCommon } from "@/hook/useCommon"
+  import SubPage from "layouts/SubPage/Index.vue"
   import { useQueryStore } from "@/stores/queryStore"
-  const store = useQueryStore()
+
+  import { CURRENCY_TYPE } from "@/utils/constants"
+
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
+  const queryConfigs = reactive<IQueryConfig>({
+    usePagination: false
+  })
+  const level0Detail = ref(true)
+  const message = computed(() => {
+    return commission.value
+  })
+  const store = useQueryStore()
+  const commission = ref("")
+  const showTable = ref(false)
 
-  let { search, tableData } = useSearch(GetAgentMemberCommissionDetailDetail)
-  onMounted(() => {
-    store.getCurrencyList()
-    let payload = {
-      id: route.params.id as string
+  let detailApi
+  let id = route.params.commission_id as string
+
+  if (!isNaN(Number(route.params.commission_id))) {
+    detailApi = GetAgentMemberCommissionDetailDetail
+  } else {
+    detailApi = GetAgentMemberCommissionDetailDetailAccount
+  }
+
+  const { search, spinShow, isSuccess, tableData } = useSearch(detailApi)
+  interface levelDetail {
+    member_id: number
+    account: string
+    next_level_count: number
+    currency_limit: { currency_id: number; limit: number }[]
+  }
+
+  const currencyTable = ref<{ currency_id: string | number; limit: number }[]>([])
+  let originalColumns = ref([
+    {
+      name: "account",
+      label: t("table_header.account"),
+      field: "account",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "next_level_count",
+      label: t("table_header.number_of_subordinate_members"),
+      field: "next_level_count",
+      sortable: false,
+      align: "center"
     }
-    Promise.all([search(payload)])
+  ])
+  let tableColumn = computed(() => originalColumns.value)
+  const { start, end } = route.query
+
+  onMounted(async () => {
+    await store.getCurrencyList()
+
+    const { statement_id, commission_id } = route.params
+    let payload = {}
+    if (!isNaN(Number(route.params.commission_id))) {
+      payload = {
+        statement_id: statement_id,
+        commission_id: commission_id
+      }
+    } else {
+      payload = {
+        member_account: route.query.account
+      }
+    }
+    console.log(payload)
+    Promise.all([search(payload)]).then(() => {
+      if (tableData.value.length <= 0) {
+        showTable.value = true
+        return
+      }
+
+      console.log(tableData.value)
+      tableData.value.forEach((data: any) => {
+        const limitMap = Object.fromEntries(
+          data.amounts.map((item: { currency_id: number; limit: number; amount: number }) => [
+            item.currency_id,
+            { limit: item.limit, amount: item.amount }
+          ])
+        )
+
+        // 构建结果数组，每个对象包含 currency_id、limit 和 amount
+        const result = store.currencyList.map((item: { value: number }) => ({
+          currency_id: item.value,
+          limit: limitMap[item.value]?.limit || 0,
+          amount: limitMap[item.value]?.amount || 0
+        }))
+
+        data.amounts = result
+      })
+
+      if (!isNaN(Number(route.params.commission_id))) {
+        commission.value = route.query.commission_name as string
+      } else {
+        commission.value = tableData.value[0].name
+      }
+
+      showTable.value = true
+    })
   })
 
   function onAction(row: any) {
-    const { commission_name } = route.query
+    const { statement_id } = route.params
+
     router.push({
       name: "AgentMemberCommissioDetailNestedDetail",
       params: {
-        statement_id: row.statement_id,
+        statement_id: statement_id,
         account: row.account
       },
       query: {
-        commission_name: commission_name
+        commission_name: commission.value,
+        start,
+        end
+      }
+    })
+  }
+  function onBackTo() {
+    router.push({
+      name: "AgentMemberCommissioDetailList",
+      query: {
+        start,
+        end
       }
     })
   }
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep(.q-tab) {
-    width: 8%;
-    flex: 0 0 auto;
-  }
-
-  .q-tab-panel {
-    padding: 0 0 0 0;
-  }
-
-  :deep(.editLevelWrapper) {
-    .label {
-      line-height: 2.25rem;
-    }
-
-    .languageTabsWrapper {
-      max-width: 30rem;
-
-      .languageTab {
-        flex: 0.5 1 auto;
-
-        .languageTabItem {
-          min-width: 1rem;
-        }
-      }
-    }
-
-    .avatarWrapper {
-      flex: auto;
-
-      .avatarImg {
-        border-radius: 0.3125rem;
-        font-size: 1.6875rem;
-        width: 3.25rem;
-        background: #eee;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        aspect-ratio: 1/1;
-      }
-
-      .avatarTips {
-        font-size: 0.75rem;
-      }
+  .button-area {
+    span {
+      padding-top: 0.2rem;
     }
   }
-  .q-align-center {
-    align-items: center;
+  ::v-deep(.q-table__sort-icon) {
+    opacity: 1;
   }
-
-  .q-radio-w {
-    /*width: 45%;*/
+  ::v-deep(.custom-hide) {
+    display: none;
   }
-  .radio-group {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .radio-group > div {
-    display: flex;
-    margin-bottom: 0.8em;
-  }
-
-  .d-flex {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .direction {
-    flex-direction: row !important;
-    align-items: center !important;
-  }
-
-  .d-center {
-    display: flex;
-    justify-content: flex-start;
-  }
-  .audit-multiple-container {
-    width: 50%;
-    border: 1px solid #999;
-    .q-btn {
-      height: 40px;
-      background-color: #f3f4ff;
-    }
-    .audit-multiple {
-      border-left: 1px solid #999;
-      border-right: 1px solid #999;
-      ::v-deep(input.q-field__input) {
-        text-align: center;
-      }
-    }
+  ::v-deep(.q-table--horizontal-separator thead th) {
+    border-bottom-width: 1px !important;
+    border-color: white;
   }
 </style>

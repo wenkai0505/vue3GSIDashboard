@@ -3,10 +3,14 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start m-12-t" v-if="permission.edit">
-          <q-btn outline color="main-color" @click="onDistributeAll">
+        <div
+          class="row q-mb-md justify-start m-12-t"
+          v-if="permission.edit && dispatch_type === SEND_TYPE.Enums.Auto.toString()"
+        >
+          <q-btn outline color="main-color" @click="onBatch">
             {{ $t("btn.distribute_all") }}
           </q-btn>
+          <span class="q-pt-sm q-ml-md">{{ $t("common.sure_to_distribute_all_tip") }}</span>
         </div>
         <q-table
           square
@@ -35,9 +39,9 @@
               </q-td>
 
               <!-- 比例 -->
-              <q-td key="rebate_rate" :props="props">
+              <!--<q-td key="rebate_rate" :props="props">
                 {{ props.row.rebate_rate }}
-              </q-td>
+              </q-td>-->
               <!-- 佣金金額 -->
               <q-td key="amount" :props="props">
                 {{ moneyFormat(props.row.amount) }}
@@ -49,15 +53,20 @@
               </q-td>
 
               <q-td key="dispatch_at" :props="props">
-                {{ genTimeFormat(props.row.dispatch_at, "yyyy-MM-dd HH:mm") }}
+                {{ props.row.dispatch_at ? genTimeFormat(props.row.dispatch_at, "yyyy-MM-dd HH:mm") : "-" }}
               </q-td>
               <!-- 狀態 -->
               <q-td key="status" :props="props">
-                {{ $t(REWARD_STATUS.I18nKeys[props.row.status as REWARD_STATUS.Enums] || "common.unknow") }}
+                {{ $t(REWARD_STATUS.I18nKeys[props.row.status as REWARD_STATUS.Enums] || $t("reward_status.pending")) }}
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
-                <q-btn color="success" class="q-mr-md" @click="onMandatoryDistribution(props.row)">
+                <q-btn
+                  :color="props.row.status !== 0 ? 'grey' : 'success'"
+                  :disable="props.row.status !== 0"
+                  class="q-mr-md"
+                  @click="onMandatoryDistribution(props.row)"
+                >
                   {{ $t("btn.force_send") }}
                 </q-btn>
               </q-td>
@@ -72,6 +81,12 @@
       </template>
     </query>
   </div>
+  <!-- 確認彈窗 -->
+  <dialog-comp v-model="batchDialog" :configs="dialogConfigs.batch" :loading="batchLoading">
+    <template #mainContent>
+      <div>{{ $t("common.sure_to_force_all_send_reward") }}</div>
+    </template>
+  </dialog-comp>
 </template>
 
 <script lang="ts" setup>
@@ -94,16 +109,19 @@
     GetCommissionDetailDetail
   } from "@/api/request.type"
   import type { GetCommissionDetailList } from "@/api/response.type"
-  import { REWARD_STATUS } from "@/utils/constants"
+  import { REWARD_STATUS, SEND_TYPE } from "@/utils/constants"
   import SubPage from "layouts/SubPage/Index.vue"
   import { usePermission } from "@/hook/usePermission"
+  import DialogComp from "@/components/dialogs/index.vue"
+  import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { useDialog } from "src/hook/useDialog"
 
   const { permission } = usePermission()
   const $q = useQuasar()
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-
+  const { dispatch_type } = route.query
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -113,8 +131,11 @@
   let { search, tableData, totalSize } = useSearch(getCommssionDetailDetail)
   const { genTimeFormat, moneyFormat } = useCommon()
 
+  let catchQueryForm: GetCommissionDetailDetail
+
   async function onSubmit(queryForm: GetCommissionDetailDetail) {
     queryForm.id = Number(route.params.id as string)
+    catchQueryForm = queryForm
     await search(queryForm)
   }
 
@@ -141,13 +162,13 @@
         sortable: false,
         align: "center"
       },
-      {
+      /*{
         name: "rebate_rate",
         label: t("table_header.ratio"),
         field: "rebate_rate",
         sortable: false,
         align: "center"
-      },
+      },*/
       {
         name: "amount",
         label: t("table_header.commission_amount"),
@@ -189,11 +210,10 @@
     return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
   })
 
-  async function onDistributeAll() {
+  async function handlebatch() {
+    const firstEventId = tableData.value.length > 0 ? tableData.value[0].event_id : null
     const payload: postCommssionDistributeAll = {
-      id: route.params.id as string,
-      currency_id: route.query.currency as string,
-      dispatch_type: route.query.rewardType as string
+      id: firstEventId
     }
     try {
       await postCommssionDetailDistributeAll(payload)
@@ -203,6 +223,9 @@
         position: "top",
         timeout: 300
       })
+      onSubmit(catchQueryForm)
+      closebatchLoading()
+      closebatch()
     } catch {
       $q.notify({
         type: "negative",
@@ -225,6 +248,7 @@
         position: "top",
         timeout: 300
       })
+      onSubmit(catchQueryForm)
     } catch {
       $q.notify({
         type: "negative",
@@ -243,6 +267,36 @@
         end
       }
     })
+  }
+  const dialogConfigs = reactive<{
+    [key: string]: IDialogConfig
+  }>({
+    batch: {
+      dialogLabelI18nKey: "btn.tip",
+      type: DialogType.EDIT,
+      useActions: true,
+      submitFunction: handlebatch
+    }
+  })
+
+  const dialogData = reactive<{
+    batch: {
+      id?: number
+    }
+  }>({
+    batch: { id: 0 }
+  })
+  const {
+    dialog: batchDialog,
+    openDialog: openbatchDialog,
+    loading: batchLoading,
+    openLoading: openbatchLoading,
+    closeLoading: closebatchLoading,
+    closeDialog: closebatch
+  } = useDialog()
+
+  function onBatch() {
+    openbatchDialog()
   }
 </script>
 

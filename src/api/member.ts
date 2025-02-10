@@ -9,7 +9,8 @@ import {
   REWARD_STATUS,
   REWARD_TYPE,
   SITE_MESSAGE_TYPE,
-  FUND_METHOD_TYPE
+  FUND_METHOD_TYPE,
+  MEMBER_COLUMN_TYPE
 } from "@/utils/constants"
 
 import * as fakeData from "@/api/fakeData/member"
@@ -34,7 +35,11 @@ export const getMemberList = (params: Request.GetMemberList) => {
     offset: params.offset,
     size: params.size,
     self_exclusion_status: params.selfExclusionStatus,
-    active_status: params.activeStatus
+    active_status: params.activeStatus,
+    gaming_site: params.gaming_site,
+    order_type: params.order_type,
+    sort_type: params.sort_type ? parseInt(params.sort_type as any as string) : 0,
+    currency_id: params.currency_id ? parseInt(params.currency_id as any as string) : undefined
   }
   return get<Response.GetMemberList>("/member/list", payload, {
     name: "getMemberList",
@@ -68,7 +73,8 @@ export const getMemberListExport = async (params: Request.GetMemberList) => {
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss", false),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss", false),
     self_exclusion_status: params.selfExclusionStatus,
-    active_status: params.activeStatus
+    active_status: params.activeStatus,
+    gaming_site: params.gaming_site
   }
   return get<Response.exportItem>("/member/list/export", payload, {
     name: "getMemberListExport",
@@ -103,7 +109,7 @@ export const updateMemberRestWithdrawalPw = (id: number) =>
     }
   )
 
-export const addMemberAccount = (params: Request.GetMemberDetail) => {
+export const addMemberAccount = (params: Request.AddMemberAccount) => {
   return post<Response.GetMemberList>("/member", params, {
     name: "addMemberAccount"
   })
@@ -341,25 +347,30 @@ export const getMemberLevelRewardDetails = async (params: Request.GetMemberLevel
   )
 }
 // 會員層級 - 派發清單 全部強制派發
-export const updateMemberRewardListDistributionAll = (params: Request.MemberRewardListDistribution) =>
-  put<Response.GetMemberTagList>(
-    `/levels/review/${params.id}/pass`,
+
+export const updateMemberRewardListDistributionAll = (id: number) => {
+  return put<Response.GetMemberQuota>(
+    `/levels/review/${id}/pass`,
     {},
     {
-      name: "updateMemberRewardListDistributionAll"
+      name: "updateMemberRewardListDistributionAll",
+      needToken: true
     }
   )
+}
 
 // 會員層級 - 派發清單 強制派發
-export const updateMemberRewardListDistribution = (params: Request.MemberRewardListDistribution) =>
-  put<Response.GetMemberTagList>(
-    `/levels/review/detail/${params.id}/pass`,
+
+export const updateMemberRewardListDistribution = (id: number) => {
+  return put<Response.GetMemberQuota>(
+    `/levels/review/detail/${id}/pass`,
     {},
     {
-      name: "updateMemberRewardListDistribution"
+      name: "updateMemberRewardListDistribution",
+      needToken: true
     }
   )
-
+}
 //會員額度調整
 
 export const getMemberQuotaList = (params: Request.MemberQuotaList) => {
@@ -406,8 +417,12 @@ export type GetMemberSearch = {
   offset: number
   size: number
 }
+export type MemberSearch = {
+  id: number
+  account: string
+}
 export const getMemberQuotaMemberSearch = (params: GetMemberSearch) =>
-  get<GetMemberSearch & { list: object[] }>("/member_adjustment/member/account/search", params, {
+  get<Response.BaseList<MemberSearch[]>>("/member_adjustment/member/account/search", params, {
     name: "getMemberQuotaMemberSearch",
     needToken: true
   })
@@ -949,4 +964,45 @@ export const delMemberPrivateMessage = async (params: privateMessage) => {
       name: "delMemberPrivateMessage"
     }
   )
+}
+
+export const getCollaborationDomainList = (params: Request.GetCollaborationDomain) => {
+  const payload = {
+    member_id: params.member_id,
+    title: params.title,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.GetMemberList>("/collaboration/domains", payload, {
+    name: "getCollaborationDomainList",
+    needToken: true
+  })
+}
+export const addCollaborationDomain = async (params: { title: string; name: string }) => {
+  return await post<Response.GetMemberList>(`/collaboration/domains`, params, {
+    name: "addCollaborationDomain"
+  })
+}
+
+export const updateCollaborationDomain = async (params: { id: number }) => {
+  return await put<Response.GetMemberList>(`/collaboration/${params.id}/domains`, params, {
+    name: "updateCollaborationDomain"
+  })
+}
+
+export const getMemberColumn = async (type: MEMBER_COLUMN_TYPE.Enums) => {
+  return await get<Response.MemberColumnList>(
+    "/member/customize_column/list",
+    { type },
+    {
+      name: "getMemberColumn"
+    }
+  )
+}
+
+export const getGameSiteList = () => {
+  return get<Response.GetGameSiteList[]>("/member/gaming_site/dropdown", null, {
+    name: "getGameSiteList",
+    needToken: true
+  })
 }

@@ -186,6 +186,9 @@ i.q-icon.notranslate.material-icons.q-expansion-item__toggle-icon.q-expansion-it
   height: 136px;
   width: 100%;
   padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .q-item-no-link-highlighting {

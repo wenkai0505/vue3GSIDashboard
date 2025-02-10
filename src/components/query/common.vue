@@ -198,6 +198,10 @@
 
   const queryForm = reactive<Partial<IQueryParams>>({})
 
+  defineExpose({
+    queryForm
+  })
+
   function standoutColor(c) {
     switch (c) {
       case "member_account":
@@ -236,14 +240,27 @@
     pagination.total = props.total
   })
 
-  watch(
+  /*watch(
     () => queryForm,
     () => {
       onQueryForm()
     },
     { deep: true }
-  )
+  )*/
   let cacheQuery = {}
+
+  function hardCodeQuery(query: any) {
+    const routeQuery = route.query
+
+    // currency_id為memberlist頁的特規篩選條件
+    const hardCodeColumns = ["order_type", "sort_type", "currency_id"]
+
+    for (const key in routeQuery) {
+      if (hardCodeColumns.includes(key)) {
+        query[key] = routeQuery[key]
+      }
+    }
+  }
 
   function onSubmit() {
     if (props.configs.usePagination) {
@@ -318,17 +335,16 @@
         }
       : undefined
 
-    const location = {
-      query: Object.assign({}, null, {
-        ...cacheQuery,
-        ..._pagination
-      })
-    }
+    const query = Object.assign({}, null, {
+      ...cacheQuery,
+      ..._pagination
+    })
+
+    hardCodeQuery(query)
+
+    const location = { query }
     router.push(location).then(async () => {
-      emit("queryUpdate", {
-        ...cacheQuery,
-        ..._pagination
-      })
+      emit("queryUpdate", query)
     })
   }
 
@@ -344,14 +360,14 @@
       dateTimeSelector.fromHms = undefined
       dateTimeSelector.to = undefined
       dateTimeSelector.toHms = undefined
-      onQueryForm()
+      //onQueryForm()
       return
     }
     dateTimeSelector.from = newValue.from
     dateTimeSelector.fromHms = newValue.fromHms
     dateTimeSelector.to = newValue.to
     dateTimeSelector.toHms = newValue.toHms
-    onQueryForm()
+    //onQueryForm()
   }
 
   function getComponentName(cname: string) {
@@ -411,7 +427,8 @@
     "excludeMemberLevel",
     "walletType",
     "selfExclusionStatus",
-    "activeStatus"
+    "activeStatus",
+    "gamingSite"
   ]
 
   // 映射配置和相應的name值
@@ -434,6 +451,7 @@
     useExcludeMemberLevel: "not_level",
     useDepositNumber: "depositNumber",
     useWithdrawNumber: "withdrawNumber",
+    useRefTransCode: "ref_trans_code",
     useCurrency: "currency",
     useProduct: "product",
     useGameType: "game_type",
@@ -494,13 +512,15 @@
     useMemberLevelAfterChange: "memberLevel",
     useWalletType: "wallet_type",
     useSelfExclusionStatus: "selfExclusionStatus",
-    useActiveStatus: "activeStatus"
+    useActiveStatus: "activeStatus",
+    useCollaborationDomain: "title",
+    useGamingSite: "gaming_site"
   }
 
   const resetFields = Object.keys(configToNameMap)
 
   function onReset() {
-    const nowDate = genTimeFormat(new Date(), "yyyy/MM/dd")
+    const nowDate = genTimeFormat(new Date(), "yyyy-MM-dd")
     const resetValues: Record<string, string | undefined> = {
       from: nowDate,
       fromHms: "00:00:00",
@@ -533,20 +553,17 @@
     pagination.page = result.page
     pagination.perPage = result.perPage
 
-    const location = {
-      query: Object.assign({}, null, {
-        ...cacheQuery,
-        offset: (pagination.page - 1) * pagination.perPage,
-        size: pagination.perPage
-      })
-    }
+    const query = Object.assign({}, null, {
+      ...cacheQuery,
+      offset: (pagination.page - 1) * pagination.perPage,
+      size: pagination.perPage
+    })
+    hardCodeQuery(query)
+
+    const location = { query }
 
     router.push(location).then(async () => {
-      emit("queryUpdate", {
-        ...cacheQuery,
-        offset: (pagination.page - 1) * pagination.perPage,
-        size: pagination.perPage
-      })
+      emit("queryUpdate", query)
     })
   }
 
@@ -613,9 +630,10 @@
       sevenDaysAgo.setDate(now.getDate() - 7)
       if (route.query.start) {
         try {
-          dateTimeSelector.from = genTimeFormat(parseInt(route.query.start as string), "yyyy/MM/dd", false)
+          dateTimeSelector.from = genTimeFormat(parseInt(route.query.start as string), "yyyy-MM-dd", false)
+          console.log(dateTimeSelector.from)
         } catch (e: any) {
-          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy/MM/dd")
+          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy-MM-dd")
         }
 
         if (props.configs.useTimePicker) {
@@ -630,7 +648,7 @@
           // 若時間篩選條件非必填，則預設值為 undefined
           dateTimeSelector.from = undefined
         } else {
-          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy/MM/dd")
+          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy-MM-dd")
 
           if (props.configs.useTimePicker) {
             dateTimeSelector.fromHms = "00:00:00"
@@ -640,9 +658,9 @@
 
       if (route.query.end) {
         try {
-          dateTimeSelector.to = genTimeFormat(parseInt(route.query.end as string), "yyyy/MM/dd", false)
+          dateTimeSelector.to = genTimeFormat(parseInt(route.query.end as string), "yyyy-MM-dd", false)
         } catch (e: any) {
-          dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd")
+          dateTimeSelector.to = genTimeFormat(now, "yyyy-MM-dd")
         }
         if (props.configs.useTimePicker) {
           try {
@@ -656,7 +674,7 @@
           // 若時間篩選條件非必填，則預設值為 undefined
           dateTimeSelector.to = undefined
         } else {
-          dateTimeSelector.to = genTimeFormat(now, "yyyy/MM/dd", false)
+          dateTimeSelector.to = genTimeFormat(now, "yyyy-MM-dd", false)
 
           if (props.configs.useTimePicker) {
             dateTimeSelector.toHms = "23:59:59"
@@ -710,7 +728,7 @@
     return list.slice(0, 2)
   })
 
-  function onQueryForm() {
+  /*function onQueryForm() {
     // 過濾掉 undefined、空字串、null，或是空陣列 的參數
     const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
       (filteredQuery, [key, value]) => {
@@ -740,7 +758,7 @@
     }
 
     emit("queryCatchForm", filterQueryForm)
-  }
+  }*/
 
   onUnmounted(() => {
     eventbus.off("toggleVisibles")

@@ -87,6 +87,9 @@ export type IQueryConfig = {
   /** 是否啟用「取款編號」 */
   useWithdrawNumber?: boolean
 
+  /** 支付商編號 */
+  useRefTransCode?: boolean
+
   /** 是否啟用「幣別」 */
   useCurrency?: boolean
 
@@ -267,6 +270,9 @@ export type IQueryConfig = {
   /*啟用帳號停用 SelfExclude */
   useSelfExclusionStatus?: boolean
 
+  /*啟用合營網域名稱 */
+  useCollaborationDomain?: boolean
+
   [key: string]: boolean | string | undefined // 添加索引签名
 }
 
@@ -294,6 +300,7 @@ export type IQueryParams = {
   excludeMemberLevel?: number
   depositNumber?: string
   withdrawNumber?: string
+  refTransCode?: string
   start?: number
   end?: number
   types?: number[]
@@ -349,7 +356,7 @@ export type IQueryParams = {
   account?: string
   walletType?: number
   selfExclusionStatus?: CONSTANTS.SELF_EXCLUSION_STATUS.Enums
-
+  collaborationDomain?: string
   [key: string]:
     | string
     | number

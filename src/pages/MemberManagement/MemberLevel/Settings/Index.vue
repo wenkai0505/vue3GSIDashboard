@@ -78,69 +78,6 @@
                     </div>
                   </div>
                 </template>
-
-                <!-- 月結算 -->
-                <!-- <template v-slot:label-2="opt">
-                  <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
-                    <div class="col row items-center q-ml-xl">
-                      {{ $t("common.every_month") }}
-                      <q-select
-                        v-model="cycleSettings.month"
-                        :options="dropdownData.months"
-                        outlined
-                        dense
-                        emit-value
-                        map-options
-                        color="primary"
-                        class="q-mx-sm"
-                      />
-                      {{ $t("common.day") }}
-                    </div>
-                  </div>
-                </template> -->
-
-                <!-- 季結算 -->
-                <!-- <template v-slot:label-3="opt">
-                  <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold" style="width: 4em">{{ opt.label }}</div>
-                    <div class="col row items-center q-ml-xl">
-                      {{ $t("common.every_season_tip") }}
-                      <q-select
-                        v-model="cycleSettings.season"
-                        :options="dropdownData.months"
-                        outlined
-                        dense
-                        emit-value
-                        map-options
-                        color="primary"
-                        class="q-mx-sm"
-                      />
-                      {{ $t("common.day") }}
-                    </div>
-                  </div>
-                </template> -->
-
-                <!-- 半年結算 -->
-                <!-- <template v-slot:label-4="opt">
-                  <div class="row items-center text-left" style="min-width: 15rem">
-                    <div class="text-weight-bold">{{ opt.label }}</div>
-                    <div class="col row items-center q-ml-xl">
-                      {{ $t("common.every_half_tip") }}
-                      <q-select
-                        v-model="cycleSettings.halfYear"
-                        :options="dropdownData.months"
-                        outlined
-                        dense
-                        emit-value
-                        map-options
-                        color="primary"
-                        class="q-mx-sm"
-                      />
-                      {{ $t("common.day") }}
-                    </div>
-                  </div>
-                </template> -->
               </q-option-group>
             </div>
           </div>
@@ -151,17 +88,29 @@
             <div class="col">
               <!-- 有效投注 -->
               <div>
-                <q-checkbox
-                  v-model="isValidBettingChecked"
+                <!--<q-checkbox
+                  :model-value="levelSettings.promotion_condition === 1"
+                  @update:model-value="(val) => (levelSettings.promotion_condition = val ? 1 : 0)"
                   :label="$t('table_header.validate_bet')"
                   :disable="!allowEdit"
-                  @update:model-value="updatePromotionCondition(1, $event)"
                 />
                 <q-checkbox
-                  v-model="isWithdrawAmountChecked"
+                  :model-value="levelSettings.promotion_condition === 2"
+                  @update:model-value="(val) => (levelSettings.promotion_condition = val ? 2 : 0)"
                   :label="$t('table_header.deposit_amount')"
                   :disable="!allowEdit"
-                  @update:model-value="updatePromotionCondition(2, $event)"
+                />-->
+                <q-checkbox
+                  :model-value="promotionCondition.includes(1)"
+                  @update:model-value="(val) => updatePromotionConditions(1, val)"
+                  :label="$t('table_header.validate_bet')"
+                  :disable="!allowEdit"
+                />
+                <q-checkbox
+                  :model-value="promotionCondition.includes(2)"
+                  @update:model-value="(val) => updatePromotionConditions(2, val)"
+                  :label="$t('table_header.deposit_amount')"
+                  :disable="!allowEdit"
                 />
               </div>
 
@@ -345,7 +294,7 @@
           </div>
         -->
           <!-- 稽核倍率 -->
-          <div class="text-bold row items-baseline q-mb-md">
+          <div class="text-bold row items-baseline">
             <div class="col-3 col-sm-1">{{ $t("common.audit_ratio") }}</div>
             <div class="col">
               <div class="q-mt-xs row items-center no-wrap audit-multiple-container" style="max-width: 10rem">
@@ -363,7 +312,7 @@
             </div>
           </div>
           <!--錢包-->
-          <div class="text-bold row items-baseline q-mb-md">
+          <div class="text-bold row items-baseline q-mt-lg">
             <div class="col-3 col-sm-1">{{ $t("table_header.wallet_type") }}</div>
             <div class="col">
               <div class="q-mt-xs row items-center no-wrap" style="max-width: 10rem">
@@ -382,7 +331,7 @@
           </div>
 
           <!-- 阻擋派發標籤 -->
-          <div class="text-bold row items-baseline q-mb-md">
+          <div class="text-bold row items-baseline q-mb-md" v-if="!loading">
             <div class="col-3 col-sm-1">{{ $t("common.block_send_tag") }}</div>
             <div class="col">
               <memberTagOption :parent-value="levelSettings.block_lebel" @update:labelValue="handelBlockTags" />
@@ -433,7 +382,6 @@
         map-options
         color="primary"
         style="max-width: 10rem"
-        @update:modelValue="onCurrentCurrencyList"
         v-if="!siteStore.isCredit"
       />
       <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
@@ -472,19 +420,19 @@
           <!-- 派發等級 -->
           <q-td>{{ props.row.level }}</q-td>
           <!-- 層級名稱 -->
-          <q-td>{{ getDynamicLangValue(props.row.lang) }}</q-td>
+          <q-td>{{ getDynamicLangValue(props.row.titles) }}</q-td>
 
           <!-- 有效投注 -->
-          <q-td>{{ moneyFormat(props.row.condition[0]?.valid_bet_amount) }}</q-td>
+          <q-td>{{ getCurrencyValue(props.row.condition, "valid_bet_amount") }}</q-td>
 
           <!-- 存款金額 -->
-          <q-td>{{ moneyFormat(props.row.condition[0]?.deposit_amount) }}</q-td>
+          <q-td>{{ getCurrencyValue(props.row.condition, "deposit_amount") }}</q-td>
 
           <!-- 晉級禮金 -->
-          <q-td>{{ moneyFormat(props.row.reward[0]?.promotion_bonus) }}</q-td>
+          <q-td>{{ getCurrencyValue(props.row.reward, "promotion_bonus") }}</q-td>
 
           <!-- 生日禮金 -->
-          <q-td>{{ moneyFormat(props.row.reward[0]?.birthday_bonus) }}</q-td>
+          <q-td>{{ getCurrencyValue(props.row.reward, "birthday_bonus") }}</q-td>
           <!-- 取款限額 -->
           <!-- <q-td>{{
             `${moneyFormat(getDynamicCurrencySingleWithdraw(props.row.single_withdraw_limit).min)} - ${moneyFormat(
@@ -545,7 +493,7 @@
           <!-- 派發等級 -->
           <q-td>{{ props.row.level }}</q-td>
           <!-- 層級名稱 -->
-          <q-td>{{ getDynamicLangValue(props.row.lang) }}</q-td>
+          <q-td>{{ getDynamicLangValue(props.row.titles) }}</q-td>
 
           <!-- 有效投注 -->
           <q-td>{{ moneyFormat(props.row.condition[0]?.valid_bet_amount) }}</q-td>
@@ -587,12 +535,14 @@
   import { clone } from "ramda"
   import { useMemberLevelStore } from "@/stores/memberLevel"
   import { useLanguageStore } from "@/stores/languageStore"
+  import { useQueryStore } from "@/stores/queryStore"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import {
+    CURRENCY_TYPE,
     SETTLEMENT_CYCLE,
     SEND_TYPE,
     LEVEL_UP_CONDITION_SINCE,
@@ -604,10 +554,10 @@
   } from "@/utils/constants"
   import {
     getLevelSettings,
-    getMemberLevelSettings,
+    getCashLevelSettings,
     getMemberLevelSingleDetail,
-    updateCashMemberLevelSettings,
-    getCashMemberLevelSettings,
+    updateMemberLevelDefaultSettings,
+    getMemberLevelDefaultSettings,
     deleteMemberLevelSettings
   } from "@/api/memberLevel"
   import type * as Response from "@/api/response.type"
@@ -623,53 +573,24 @@
   const $q = useQuasar()
   const memberLevetStore = useMemberLevelStore()
   const languageStore = useLanguageStore()
-
+  const store = useQueryStore()
   const { permission } = usePermission()
-
-  const { search, tableData, totalSize } = useSearch(getLevelSettings)
 
   const allowEdit = ref(false)
   const levelSettings = reactive({
     settlement_type: SETTLEMENT_CYCLE.Enums.Daily,
-    settlement_week: 0,
-    auto_payout: false,
-    promotion_condition: 1,
-    is_repeat: false,
-    can_skip: false,
-    audit_rate: 0,
-    period: 0,
-    block_lebel: [],
-    /*blockSendTags: {
-      withdraw: {
-        status: true,
-        list: [BLOCK_TAG.Enums.Deposit]
-      },
-      deposit: {
-        status: true,
-        list: [BLOCK_TAG.Enums.Deposit]
-      },
-      promotion: {
-        status: true,
-        list: [BLOCK_TAG.Enums.Deposit]
-      }
-    },
-    blockLevelUpTags: {
-      withdraw: {
-        status: true,
-        list: [BLOCK_TAG.Enums.Deposit]
-      },
-      deposit: {
-        status: true,
-        list: [BLOCK_TAG.Enums.Deposit]
-      },
-      promotion: {
-        status: true,
-        list: [BLOCK_TAG.Enums.Deposit]
-      }
-    },*/
-    currentCurrency: 2,
+    settlement_week: 1,
+    auto_payout: true,
+    is_repeat: true,
+    can_skip: true,
+    promotion_condition: [1],
+    audit_rate: 0 as number,
+    block_lebel: [] as number[],
+    currentCurrency: 0,
     wallet_type: BONUS_WALLET_TYPE.Enums.GENERALLY
   })
+
+  const { search, tableData, totalSize } = useSearch(getLevelSettings)
 
   interface newItemType {
     label?: string
@@ -698,8 +619,8 @@
     }
   }
   const currencyTags = computed(() =>
-    currencyList.map((e) => {
-      const label = e.label
+    store.currencyList.map((e) => {
+      const label = CURRENCY_TYPE.Enums[e.value as CURRENCY_TYPE.Enums]
       const value = e.value
       return { label, value }
     })
@@ -716,21 +637,17 @@
   )
 
   const sendTypeList = computed(() =>
-    Object.values(SEND_TYPE.Enums)
-      .filter((v) => !isNaN(Number(v)))
-      .map((item) => ({
-        label: t(SEND_TYPE.I18nKeys[item as keyof typeof SEND_TYPE.I18nKeys]),
-        value: item === SEND_TYPE.Enums.Auto // 将 value 设置为 true 或 false
-      }))
+    [true, false].map((item) => ({
+      label: item ? t("send_type.auto") : t("send_type.manual"),
+      value: item
+    }))
   )
 
   const repeatDistributionTypeList = computed(() =>
-    Object.values(REPEAT_DISTRIBUTION_TYPE.Enums)
-      .filter((v) => !isNaN(Number(v)))
-      .map((item) => ({
-        label: t(REPEAT_DISTRIBUTION_TYPE.I18nKeys[item as keyof typeof REPEAT_DISTRIBUTION_TYPE.I18nKeys]),
-        value: item === REPEAT_DISTRIBUTION_TYPE.Enums.repeat // 将 value 设置为 true 或 false
-      }))
+    [true, false].map((item) => ({
+      label: item ? t("repeat_distribution_type.repeat") : t("repeat_distribution_type.not_repeating"),
+      value: item
+    }))
   )
 
   const levelUpConditionSinceList = computed(() =>
@@ -783,18 +700,14 @@
     halfYear: 0
   })
 
-  const { genWeeks, genMonths } = useCommon()
+  const { genWeeksStartSun, genMonths } = useCommon()
   const dropdownData = reactive({
-    weeks: genWeeks(),
+    weeks: genWeeksStartSun(),
     months: genMonths()
   })
 
   function addRatio(num: number) {
     levelSettings.audit_rate = roundTo((levelSettings.audit_rate += num), 2)
-  }
-
-  function addPeriod(num: number) {
-    levelSettings.period = roundTo((levelSettings.period += num), 2)
   }
 
   let cacheLevelSettings: Partial<typeof levelSettings> = {}
@@ -811,38 +724,50 @@
   }
 
   const loading = ref(false)
+  /*
   const isValidBettingChecked = computed(() => {
     return levelSettings.promotion_condition === 1
   })
 
   const isWithdrawAmountChecked = computed(() => {
     return levelSettings.promotion_condition === 2
-  })
+  })*/
   const updatePromotionCondition = (value: number, isChecked: boolean) => {
     /*if (isChecked) {
-      if (!levelSettings.promotion_condition.includes(value)) {
-        levelSettings.promotion_condition.push(value)
-      }
-    } else {
-      levelSettings.promotion_condition = levelSettings.promotion_condition.filter((item) => item !== value)
-    }*/
-    if (value === 1) {
+        if (!levelSettings.promotion_condition.includes(value)) {
+          levelSettings.promotion_condition.push(value)
+        }
+      } else {
+        levelSettings.promotion_condition = levelSettings.promotion_condition.filter((item) => item !== value)
+      }*/
+    /*if (value === 1) {
       levelSettings.promotion_condition = isChecked ? 1 : 0
     } else if (value === 2) {
       levelSettings.promotion_condition = isChecked ? 2 : 0 // 如果需要更新为 2
+    }*/
+  }
+
+  const adjustPromotionCondition = (promotionCondition: number[]) => {
+    if (Array.isArray(promotionCondition)) {
+      // 如果包含 1 和 2，改成 [3]
+      if (promotionCondition.includes(1) && promotionCondition.includes(2)) {
+        return 3
+      }
+      // 否則維持原本的排序
+      return parseInt(promotionCondition.sort().join(","))
     }
+    return promotionCondition // 非陣列時直接返回原值（防呆）
   }
   async function onSave() {
     loading.value = true
-    levelSettings.settlement_week = cycleSettings.week
+    //levelSettings.settlement_week = cycleSettings.week
     const payload = {
       ...levelSettings
     }
-
-    console.log("Payload:", levelSettings)
+    payload.promotion_condition = adjustPromotionCondition(payload.promotion_condition)
 
     try {
-      const { code, msg } = await updateCashMemberLevelSettings(payload)
+      const { code, msg } = await updateMemberLevelDefaultSettings(payload)
       if (code === 0) {
         $q.notify({
           type: "positive",
@@ -850,7 +775,7 @@
           position: "top",
           timeout: 300
         })
-        await search()
+        getLevelSettingsList()
         allowEdit.value = false
       } else {
         $q.notify({
@@ -872,9 +797,9 @@
     }
   }
 
-  async function onCurrentCurrencyList() {
-    console.log(levelSettings.currentCurrency, "num,")
-    await search()
+  function getCurrencyValue(dataList: Array<any>, key: string): string {
+    const currencyData = dataList.find((item) => item.currency_id === levelSettings.currentCurrency)
+    return currencyData ? currencyData[key] : ""
   }
 
   watchEffect(() => {
@@ -882,31 +807,100 @@
       levelSettings.audit_rate = 0
     }
   })
+  // 防呆處理函數
+  const processPromotionCondition = (condition: string | number) => {
+    if (condition === 3) {
+      return [1, 2]
+    }
+    if (typeof condition === "string") {
+      // 將逗號分隔的字串轉換為數字陣列
+      return condition
+        .split(",")
+        .map((item) => parseInt(item.trim(), 10)) // 去除空格並轉換為數字
+        .filter((item) => !isNaN(item)) // 過濾掉非數字的值
+    } else if (typeof condition === "number") {
+      // 如果是數字，直接包裝為陣列
+      return [condition]
+    }
+    // 預設為空陣列
+    return []
+  }
+  //取得層級設定
+  async function getLevelDefaultSettings() {
+    loading.value = true
+    const res = await getMemberLevelDefaultSettings()
+
+    if (res?.code === 0) {
+      console.log(res.data)
+
+      levelSettings.settlement_type = res.data.settlement_type
+      levelSettings.settlement_week = res.data.settlement_week === 0 ? 1 : res.data.settlement_week
+      levelSettings.can_skip = res.data.can_skip
+      levelSettings.auto_payout = res.data.auto_payout
+      levelSettings.is_repeat = res.data.is_repeat
+      levelSettings.audit_rate = res.data.audit_rate ? parseFloat(res.data.audit_rate) : 0
+      levelSettings.wallet_type = res.data.wallet_type
+      levelSettings.promotion_condition = processPromotionCondition(res.data.promotion_condition)
+      levelSettings.block_lebel = res.data.block_lebel
+      loading.value = false
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
+  //取得列表
+  async function getLevelSettingsList() {
+    //現金版
+    if (!siteStore.isCredit) {
+      const res = await getCashLevelSettings({ currency_id: levelSettings.currentCurrency })
+      if (res?.code === 0) {
+        tableData.value = res.data
+      } else {
+        $q.notify({
+          type: "negative",
+          message: res.msg,
+          position: "top",
+          timeout: 300
+        })
+      }
+    } else {
+      await search()
+    }
+  }
 
   onMounted(async () => {
-    console.log("on settings")
-    getCurrency()
-
-    await search()
-
+    await store.getCurrencyList()
+    levelSettings.currentCurrency = store.currencyList[0].value
+    //取得上方的層級編輯資料
     if (!siteStore.isCredit) {
-      const { data } = await getCashMemberLevelSettings()
-      levelSettings.settlement_type = data.settlement_type
-      levelSettings.settlement_week = data.settlement_week
-      levelSettings.can_skip = data.can_skip
-      levelSettings.auto_payout = data.auto_payout
-      levelSettings.is_repeat = data.is_repeat
-      levelSettings.promotion_condition = data.promotion_condition
-      console.log(levelSettings)
-      console.log(settlementCycleList)
+      getLevelDefaultSettings()
     }
-
-    cycleSettings.week = dropdownData.weeks[0].value
-    cycleSettings.month = dropdownData.months[0].value
-    cycleSettings.season = dropdownData.months[0].value
-    cycleSettings.halfYear = dropdownData.months[0].value
+    getLevelSettingsList()
   })
 
+  // 更新多選邏輯
+  const updatePromotionConditions = (condition: number, isChecked: boolean) => {
+    if (isChecked) {
+      if (!levelSettings.promotion_condition.includes(condition)) {
+        levelSettings.promotion_condition.push(condition)
+      }
+    } else {
+      levelSettings.promotion_condition = levelSettings.promotion_condition.filter((item) => item !== condition)
+    }
+  }
+
+  // 用 computed 轉換為後端所需格式 (逗號分隔字串)
+  const promotionCondition = computed({
+    get: () => levelSettings.promotion_condition,
+    set: (value: number[]) => {
+      levelSettings.promotion_condition = value
+    }
+  })
   function onAdd() {
     memberLevetStore.initMemberLevelItem()
     router.push({
@@ -919,6 +913,7 @@
     try {
       const { code, data, msg } = await getMemberLevelSingleDetail(item.id)
       if (code === 0) {
+        memberLevetStore.initMemberLevelItem()
         await memberLevetStore.copyMemberLevelItem(data)
         router.push({
           name: "AddMemberLevelSetting"
@@ -979,7 +974,7 @@
     const { code, msg } = await deleteMemberLevelSettings(dialogData.delete.id)
 
     if (code === 0) {
-      await search()
+      getLevelSettingsList()
       $q.notify({
         type: "positive",
         message: t("message.delete_success"),

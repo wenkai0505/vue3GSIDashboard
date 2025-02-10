@@ -210,7 +210,7 @@
       color: "deep-pink",
       quota: "0",
       percentage: undefined,
-      prependString: "$"
+      prependString: undefined
     },
     [STATISTICS.Enums.TodayWinloss]: {
       label: "statistics_label.today_winloss",
@@ -219,7 +219,7 @@
       color: "green-8",
       quota: "0",
       percentage: undefined,
-      prependString: "$"
+      prependString: undefined
     },
     [STATISTICS.Enums.YesterdayBetting]: {
       label: "statistics_label.yesterday_betting",
@@ -228,7 +228,7 @@
       color: "deep-purple-6",
       quota: "0",
       percentage: undefined,
-      prependString: "$"
+      prependString: undefined
     },
     [STATISTICS.Enums.YesterdayWinloss]: {
       label: "statistics_label.yesterday_winloss",
@@ -237,7 +237,7 @@
       color: "teal-5",
       quota: "0",
       percentage: undefined,
-      prependString: "$"
+      prependString: undefined
     }
   })
 
@@ -288,7 +288,7 @@
           color: "#F32B57"
         },
         axisLabel: {
-          formatter: "$ {value}"
+          formatter: "{value}"
         }
       },
       {
@@ -315,7 +315,7 @@
         },
         tooltip: {
           valueFormatter: function (value: number) {
-            return "$ " + value
+            return value
           }
         },
         data: [] as number[]
@@ -331,7 +331,7 @@
         },
         tooltip: {
           valueFormatter: function (value: number) {
-            return "$ " + value
+            return value
           }
         },
         data: [] as number[]
@@ -755,7 +755,7 @@
       color: "deep-purple-6",
       quota: 0,
       percentage: undefined,
-      prependString: "$"
+      prependString: undefined
     },
     [STATISTICS.Enums.TodayWithdraw]: {
       label: "statistics_label.withdraw",
@@ -764,7 +764,7 @@
       color: "green-8",
       quota: 0,
       percentage: undefined,
-      prependString: "$"
+      prependString: undefined
     },
     [STATISTICS.Enums.TodayWinlose]: {
       label: "statistics_label.winlose",
@@ -773,7 +773,7 @@
       color: "deep-orange-7",
       quota: 0,
       percentage: undefined,
-      prependString: "$"
+      prependString: undefined
     }
   })
 

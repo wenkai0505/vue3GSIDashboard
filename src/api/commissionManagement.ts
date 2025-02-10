@@ -7,7 +7,7 @@ import { useCommon } from "@/hook/useCommon"
 export const getCommissionDetailList = async (params: Request.GetCommissionDetailList) => {
   const { genTimeFormat } = useCommon()
   const payload = {
-    group_name: params.group_name,
+    group_name: params.groupName,
     currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
     end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
@@ -38,19 +38,23 @@ export const getCommssionDetailDetail = async (params: Request.GetCommissionDeta
 
 // 全部派發
 export const postCommssionDetailDistributeAll = async (params: Request.postCommssionDistributeAll) => {
-  const payload = {
+  /*const payload = {
     currency_id: params.currency_id,
     dispatch_type: Number(params.dispatch_type)
-  }
-  return post(`/rebate/event/${params.id}/dispatch/batch`, payload, {
-    name: "postCommssionDetailDistributeAll"
-  })
+  }*/
+  return post(
+    `/rebate/event/${params.id}/dispatch/batch`,
+    {},
+    {
+      name: "postCommssionDetailDistributeAll"
+    }
+  )
 }
 
 // 強制派發
 export const postCommssionDetailMandatoryDistribution = async (params: Request.postCommssionMandatoryDistribution) => {
   return post(
-    `/rebate/event/${params.event_id}/entry/${params.entry_id}`,
+    `/rebate/event/${params.event_id}/entry/${params.entry_id}/dispatch`,
     {},
     {
       name: "postCommssionDetailMandatoryDistribution"
@@ -94,6 +98,12 @@ export const updateCommssionSetting = async (params: Request.GetCommissionSettin
   })
 }
 
+export const updateCommssionSettingStatue = async (params: { id: number; enable: boolean }) => {
+  return await put<Response.GetCommissionSettingList>(`/rebate/group/${params.id}`, params, {
+    name: "updateCommssionSetting"
+  })
+}
+
 export const deleteCommssionSetting = async (params: Request.GetCommissionSetting) => {
   return await deleteData<Response.GetCommissionSettingList>(
     `/rebate/group/${params.id}`,
@@ -108,4 +118,83 @@ export const postCommssionSetting = async (params: Request.GetCommissionSettingL
   return await post<Response.GetCommissionSettingList>(`/rebate/group`, params, {
     name: "postCommssionSetting"
   })
+}
+
+//上級返佣設定
+
+export const getReferralCommssionSetting = async () => {
+  return await get<Response.GetCommissionSettingList>(
+    `/referral_rebate/groups`,
+    {},
+    {
+      name: "getReferralCommssionSetting"
+    }
+  )
+}
+
+export const updateReferralCommssionSetting = async (params: Request.GetReferralCommissionSettingList) => {
+  return await put<Response.GetCommissionSettingList>(`/referral_rebate/groups`, params, {
+    name: "updateReferralCommssionSetting"
+  })
+}
+
+// 上級返佣明細
+export const getReferralCommissionDetailList = async (params: Request.GetCommissionDetailList) => {
+  const { genTimeFormat } = useCommon()
+  const payload = {
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    dispatch_type: params.rewardType,
+    offset: params.offset,
+    size: params.size
+  }
+  return await get<Response.GetCommissionDetailList>("/referral_rebate/events", payload, {
+    name: "getReferralCommissionDetailList"
+  })
+}
+
+export const getReferralCommssionDetail = async (params: Request.GetCommissionDetailDetail) => {
+  const { genTimeFormat } = useCommon()
+  /* const payload = {
+    group_name: params.group_name,
+    currency_id: params.currency,
+    start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    offset: params.offset,
+    size: params.size
+  }*/
+  return await get<Response.GetCommissionDetailList>(
+    `/referral_rebate/events/${params.id}/entries`,
+    {},
+    {
+      name: "getReferralCommssionDetail"
+    }
+  )
+}
+
+// 全部派發
+export const postReferralCommssionDetailDistAll = async (params: Request.postCommssionDistributeAll) => {
+  /*const payload = {
+    currency_id: params.currency_id,
+    dispatch_type: Number(params.dispatch_type)
+  }*/
+  return post(
+    `/referral_rebate/events/${params.id}/dispatch/batch`,
+    {},
+    {
+      name: "postReferralCommssionDetailDistAll"
+    }
+  )
+}
+
+// 強制派發
+export const postReferralCommssionDetailMandatoryDist = async (params: Request.postCommssionMandatoryDistribution) => {
+  return post(
+    `/referral_rebate/events/${params.event_id}/entries/${params.entry_id}/dispatch`,
+    {},
+    {
+      name: "postReferralCommssionDetailMandatoryDist"
+    }
+  )
 }

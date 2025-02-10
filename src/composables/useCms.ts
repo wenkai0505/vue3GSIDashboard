@@ -397,15 +397,18 @@ export function useCms() {
       })
     })
     //聯繫多語
-    cmsForm.value.setting.contact_img_lang = item.setting.contact_img_lang
-    Object.keys(cmsForm.value.setting.contact_img_lang).forEach((key) => {
-      const imgLangKey = key as keyof typeof cmsForm.value.setting.contact_img_lang
+    if (Object.keys(item.setting.contact_img_lang).length) {
+      // 因為拔掉上傳限制，可能會缺少語系
+      // cmsForm.value.setting.contact_img_lang = item.setting.contact_img_lang
+      Object.keys(item.setting.contact_img_lang).forEach((key) => {
+        const imgLangKey = key as keyof typeof item.setting.contact_img_lang
 
-      cmsForm.value.setting.contact_img_lang[imgLangKey] = formatImg({
-        path: cmsForm.value.setting.contact_img_lang[imgLangKey] as string,
-        updatedTime: Date.now()
+        cmsForm.value.setting.contact_img_lang[imgLangKey] = formatImg({
+          path: item.setting.contact_img_lang[imgLangKey] as string,
+          updatedTime: Date.now()
+        })
       })
-    })
+    }
 
     cmsForm.value.page = item.page
   }

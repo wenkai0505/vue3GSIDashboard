@@ -27,6 +27,8 @@
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
   import { useCommon } from "@/hook/useCommon"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
+  import { BONUS_WALLET_TYPE } from "@/utils/constants"
   import {
     getAgentMemberCommissionSettingDetail,
     updateAgentMemberCommissionSetting
@@ -35,7 +37,7 @@
   import { storeToRefs } from "pinia"
   import EventInfo from "./component/EventInfo1.vue"
   import RebateRatio from "./component/RebateRatio.vue"
-
+  const { walletSwitch } = useWalletBouns()
   const { t } = useI18n()
   //const { search, tableData } = useSearch(getMemberLevelDetail)
   const $q = useQuasar()
@@ -75,6 +77,7 @@
         form.value.name = tableData.value.name
         form.value.billing_type = tableData.value.billing_type
         form.value.wallet_type = tableData.value.wallet_type
+
         accountOption.value = tableData.value.members
 
         if (form.value.billing_type === "daily") {

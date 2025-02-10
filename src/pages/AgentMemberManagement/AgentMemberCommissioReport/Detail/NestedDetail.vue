@@ -1,114 +1,153 @@
 <template>
-  <SubPage :action-label-i18n-key="route.params.id" />
   <div class="q-pa-md">
-    <q-card class="q-pa-md editLevelWrapper">
-      <q-table
-        square
-        hide-pagination
-        :rows-per-page-options="[0]"
-        :rows="tableData"
-        :columns="tableColumn"
-        row-key="id"
-        table-header-class="bg-success"
-      >
-        <template #body="props">
-          <q-tr>
-            <q-td key="commission_name" :props="props" @click="onAction(props.row)">
-              {{ props.row.commission_name }}
-            </q-td>
-            <q-td key="next_level_member_count" :props="props">
-              {{ props.row.next_level_member_count }}
-            </q-td>
-            <q-td key="limit" :props="props">
-              {{ props.row.limit }}
-            </q-td>
-            <q-td key="currency" :props="props">
-              {{ props.row.currency }}
-            </q-td>
-            <q-td key="next_level_total_bet" :props="props">
-              {{ props.row.next_level_total_bet }}
-            </q-td>
-            <q-td key="next_level_total_valid_bet" :props="props">
-              {{ props.row.next_level_total_valid_bet }}
-            </q-td>
-            <q-td key="next_level_total_profit" :props="props">
-              {{ props.row.next_level_total_profit }}
-            </q-td>
-            <q-td key="total_member_count" :props="props">
-              {{ props.row.total_member_count }}
-            </q-td>
-            <q-td key="total_bet" :props="props">
-              {{ props.row.total_bet }}
-            </q-td>
-            <q-td key="total_valid_bet" :props="props">
-              {{ props.row.total_valid_bet }}
-            </q-td>
-            <q-td key="total_profit" :props="props">
-              {{ props.row.total_profit }}
-            </q-td>
-          </q-tr>
-        </template>
+    <SubPage :action-label-i18n-key="message" :custom-back-func="onBackTo" class="q-mb-md" />
+    <query :configs="queryConfigs">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          row-key="id"
+          table-header-class="bg-success"
+        >
+          <template #body="props">
+            <q-tr>
+              <q-td
+                key="parent_account"
+                :props="props"
+                v-if="props.row.next_level_member_count > 0"
+                class="text-blue cursor-pointer"
+                @click="onAction(props.row)"
+              >
+                {{ props.row.member_account }}
+              </q-td>
+              <q-td key="next_level_member_count" :props="props">
+                {{ props.row.next_level_member_count }}
+              </q-td>
+              <q-td key="limit" :props="props">
+                {{ props.row.limit }}
+              </q-td>
+              <q-td key="currency_id" :props="props">
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}
+              </q-td>
+              <q-td key="next_level_total_bet" :props="props">
+                {{ props.row.next_level_total_bet }}
+              </q-td>
+              <q-td key="next_level_total_valid_bet" :props="props">
+                {{ props.row.next_level_total_valid_bet }}
+              </q-td>
+              <q-td key="next_level_total_profit" :props="props">
+                {{ props.row.next_level_total_profit }}
+              </q-td>
+              <q-td key="total_member_count" :props="props">
+                {{ props.row.total_member_count }}
+              </q-td>
+              <q-td key="total_bet" :props="props">
+                {{ props.row.total_bet }}
+              </q-td>
+              <q-td key="total_valid_bet" :props="props">
+                {{ props.row.total_valid_bet }}
+              </q-td>
+              <q-td key="total_profit" :props="props">
+                {{ props.row.total_profit }}
+              </q-td>
+            </q-tr>
+          </template>
 
-        <!-- 查無資料 -->
-        <template #no-data>
-          <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-        </template>
-
-        <!-- 本頁總計/搜尋結果總計 -->
-        <template #bottom-row="props">
-          <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
-        </template>
-      </q-table>
-    </q-card>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
+      </template>
+    </query>
   </div>
 </template>
 
 <script lang="ts" setup>
   import SubPage from "layouts/SubPage/Index.vue"
-  import { onMounted, computed } from "vue"
+  import { onMounted, computed, reactive, ref, watch } from "vue"
   import { CustomQTableProps } from "quasar"
   import { useRoute, useRouter } from "vue-router"
   import { useI18n } from "vue-i18n"
   import { useSearch } from "@/hook/useSearch"
-  import { GetAgentMemberCommissioReportDetail } from "@/api/agentMemberManagements"
+  import { GetAgentMemberCommissioReportNestedDetail } from "@/api/agentMemberManagements"
+  import { CURRENCY_TYPE } from "@/utils/constants"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
+  import type { GetAgentMemberCommissionReport } from "@/api/request.type"
 
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
-  let { search, tableData, tableTotal } = useSearch(GetAgentMemberCommissioReportDetail)
-  onMounted(() => {
-    const { commission_id, currency_id, date, grand_parent_account } = route.params
-    let payload = {
-      commission_id,
-      currency_id,
-      date,
-      grand_parent_account
-    }
-    Promise.all([search(payload)])
+  const queryConfigs = reactive<IQueryConfig>({
+    usePagination: false
   })
 
-  function onAction(row: any) {
-    const { commission_name } = route.query
+  let { search, tableData, tableTotal, isSuccess } = useSearch(GetAgentMemberCommissioReportNestedDetail)
+  onMounted(() => {
+    submit()
+  })
+  const commission = ref("")
+  const message = computed(() => {
+    return commission.value
+  })
+
+  function onAction(row: GetAgentMemberCommissionReport) {
+    const { commission_id, date } = route.params
+    const { commission_name, account } = route.query
+    const { start, end } = route.query
     router.push({
-      name: "AgentMemberCommissioReportNestedDetailDetail",
+      name: "AgentMemberCommissioReportNestedDetail",
       params: {
-        commission_id: row.commission_id,
-        date: row.date,
-        grand_parent_account: row.grand_parent_account,
-        currency_id: row.currency_id
+        commission_id: commission_id,
+        member_id: row.member_id
+        //grand_parent_account: row.parent_account,
       },
       query: {
-        commission_name: commission_name
+        commission_name: commission_name,
+        account: row.parent_account,
+        member_id: row.member_id,
+        start,
+        end
       }
+    })
+    //submit()
+    //location.reload()
+  }
+  function submit() {
+    const { commission_id, grand_parent_account } = route.params
+    const { start, end, member_id } = route.query
+    let payload = {
+      commission_id: commission_id,
+      member_id: member_id,
+      //grand_parent_account: grand_parent_account,
+      start: start,
+      end: end
+    }
+    Promise.all([search(payload)]).then(() => {
+      commission.value = (commission.value as string) || (route.query.commission_name as string)
+
+      /*if (!commission.value.includes(grand_parent_account as string)) {
+        commission.value += " / " + grand_parent_account
+      }*/
+
+      //showTable.value = true
     })
   }
 
+  function onBackTo() {
+    const { grand_parent_account } = route.params
+    commission.value = commission.value.replace(new RegExp(` / ${grand_parent_account}$`), "").trim()
+    router.back()
+  }
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "commission_name",
+      name: "parent_account",
       label: t("table_header.member_account"),
-      field: "commission_name",
+      field: "parent_account",
       sortable: false,
       align: "center"
     },
@@ -127,9 +166,9 @@
       align: "center"
     },
     {
-      name: "currency",
+      name: "currency_id",
       label: t("table_header.currency"),
-      field: "currency",
+      field: "currency_id",
       sortable: false,
       align: "center"
     },
@@ -183,6 +222,24 @@
       align: "center"
     }
   ])
+  /*watch(
+    () => route.params.grand_parent_account,
+    (newAccount, oldAccount) => {
+      console.log("newAccount=" + newAccount)
+      console.log("oldAccount=" + oldAccount)
+
+      if (newAccount !== oldAccount && route.name === "AgentMemberCommissioReportNestedDetail") {
+        console.log("xxx")
+        submit()
+      }
+    }
+  )*/
+  watch(
+    () => route.query,
+    (newAccount, oldAccount) => {
+      submit()
+    }
+  )
 </script>
 
 <style lang="scss" scoped>
@@ -278,5 +335,20 @@
         text-align: center;
       }
     }
+  }
+  .button-area {
+    span {
+      padding-top: 0.2rem;
+    }
+  }
+  ::v-deep(.q-table__sort-icon) {
+    opacity: 1;
+  }
+  ::v-deep(.custom-hide) {
+    display: none;
+  }
+  ::v-deep(.q-table--horizontal-separator thead th) {
+    border-bottom-width: 1px !important;
+    border-color: white;
   }
 </style>

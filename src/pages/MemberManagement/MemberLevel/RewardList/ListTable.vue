@@ -4,8 +4,9 @@
       <q-tr>
         <!-- 結算週期 -->
         <q-td key="settle_cycle" :props="props">
-          {{ genTimeFormat(props.row.start_date, "yyyy-MM-dd HH:mm") }}
-          <span v-if="props.row.settle_cycle_end"> ~{{ genTimeFormat(props.row.end_date, "yyyy-MM-dd HH:mm") }} </span>
+          {{ genTimeFormat(props.row.start_date, "yyyy-MM-dd HH:mm") }}~{{
+            genTimeFormat(props.row.end_date, "yyyy-MM-dd HH:mm")
+          }}
         </q-td>
 
         <!-- 層級名稱 -->
@@ -31,8 +32,8 @@
         </q-td>
 
         <!-- 派發方式 -->
-        <q-td key="auto_payout" :props="props" :class="props.row.auto_payout ? 'text-blue' : 'text-negative'">
-          {{ props.row.auto_payout ? $t("reward_status.done") : $t("reward_status.pending") }}
+        <q-td key="auto_payout" :props="props" class="text-blue">
+          {{ props.row.auto_payout ? $t("reward_type.auto") : $t("reward_type.manual") }}
         </q-td>
 
         <!-- 明細 -->

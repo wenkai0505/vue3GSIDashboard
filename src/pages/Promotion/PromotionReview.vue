@@ -3,6 +3,10 @@
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start" v-if="permission.edit">
+          <q-btn outline color="main-color" class="q-mr-md" @click="onExport">
+            {{ $t("btn.export") }}
+            <q-icon class="q-ml-xs" size="xs" name="archive" />
+          </q-btn>
           <q-btn outline color="main-color" class="btnCancel q-mr-md" @click="onDistributeAll()">
             {{ $t("btn.distribute_all") }}
           </q-btn>
@@ -117,7 +121,7 @@
 <script lang="ts" setup>
   import { reactive, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
-  import { CustomQTableProps, useQuasar } from "quasar"
+  import { CustomQTableProps, useQuasar, Notify } from "quasar"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -141,23 +145,36 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { usePermission } from "@/hook/usePermission"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
+  import { getPromotionExport } from "@/api/report"
+  import { useExport } from "@/hook/useExport"
+  import type * as Resquest from "@/api/request.type"
 
   const { permission } = usePermission()
+  const { walletSwitch } = useWalletBouns()
   const { t } = useI18n()
   const $q = useQuasar()
   const store = usePromotionStore()
 
-  const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useEventName: true,
-    useEventType: true,
-    useCurrency: true,
-    useWalletType: true,
-    useDistributionStatus: true,
-    useDatePicker: true,
-    customDateTimeLabelI18nKey: "query_params.query_scope"
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      submitOnLoaded: true,
+      allowSameSubmit: true,
+      usePagination: true,
+      useEventName: true,
+      useEventType: true,
+      useCurrency: true,
+      customDateTimeLabelI18nKey: "query_params.query_scope"
+    }
+
+    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+      baseConfig.useWalletType = true
+    }
+    baseConfig.useDistributionStatus = true
+    baseConfig.useMemberAccount = true
+    baseConfig.useDatePicker = true
+
+    return baseConfig
   })
 
   let { search, tableData, totalSize } = useSearch(getPromotionReviewList)
@@ -170,7 +187,7 @@
   }
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
-    const columns: CustomQTableProps["columns"] = [
+    const baseColumns: CustomQTableProps["columns"] = [
       {
         name: "settle_cycle",
         label: t("table_header.settle_cycle"),
@@ -257,8 +274,7 @@
       }
     ]
 
-    // 如果無編輯權限 actions 移除
-    return permission.value.edit ? columns : columns.filter((column) => column.name !== "operate")
+    return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
   })
 
   const dialogConfigs = reactive<{
@@ -403,6 +419,28 @@
 
   function onDistributeAll() {
     openDistributeAllDialog()
+  }
+
+  // 匯出
+  const { getExportPath } = useExport()
+  const onExport = async () => {
+    const params: GetPromotionList = catchQueryForm
+
+    // 匯出所有搜尋結果
+    params.size = totalSize.value
+
+    const response: any = await getPromotionExport(params)
+    if (response?.code === 0) {
+      getExportPath(response.data.export_uuid)
+    } else {
+      Notify.create({
+        type: "negative",
+        position: "top",
+        message: `${response.msg}${response.code ? " (" + response.code + ")" : ""}`,
+        icon: "warning",
+        timeout: 1000
+      })
+    }
   }
 
   async function handleDistributeAll() {
