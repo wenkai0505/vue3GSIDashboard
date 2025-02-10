@@ -62,7 +62,7 @@
           <!-- 啟停用 -->
           <q-card class="my-card col-3 q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("table_header.status") }}</div>
+              <div>{{ $t("query_params.status") }}</div>
             </q-card-section>
             <q-card-actions align="left">
               <div class="enable">
@@ -83,7 +83,7 @@
           <!-- 凍結 -->
           <q-card class="my-card col-3 q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("query_params.account_status") }}</div>
+              <div>{{ $t("query_params.member_frozen_status") }}</div>
             </q-card-section>
 
             <q-card-actions align="left">
