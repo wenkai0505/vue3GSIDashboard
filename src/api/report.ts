@@ -409,6 +409,7 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
     member_account: params.memberAccount,
     game_type: params.game_type,
     product_code: params.code,
+    gaming_site: params.gaming_site,
     wallet_type: params.wallet_type,
     date_type: BET_REPORT_DATE_TYPE.Enums.Bet,
     start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),

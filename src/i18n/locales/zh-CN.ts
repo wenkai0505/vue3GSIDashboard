@@ -833,7 +833,7 @@ export default {
     "bettors_quantity": "投注人数",
     "valid_bet": "有效投注",
     "payout": "派彩",
-    "game_site": "游戏网站",
+    "game_site": "游戏场地",
     "product_type": "产品类型",
     "game_code": "游戏代码",
     "add_edit_account": "新增/编辑账号",
@@ -1367,7 +1367,8 @@ export default {
     "please_enter_domain": "请输入网域",
     "cannot_less_than": "不可小于",
     "cannot_be_approved": "此订单已由玩家取消，无法通过",
-    "cannot_be_rejected": "此订单已由玩家取消，无法拒绝"
+    "cannot_be_rejected": "此订单已由玩家取消，无法拒绝",
+    "date_range_limit": "日期区间不可超过 {dateRangeLimit} 天"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",

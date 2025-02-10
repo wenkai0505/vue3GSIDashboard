@@ -756,6 +756,7 @@ export type GetBetRecordList = BaseRequest & {
   betNumber?: string
   multiDateType?: number[]
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  gaming_site: number
 }
 
 export type GetUserReportGeneralAgentExport = {
