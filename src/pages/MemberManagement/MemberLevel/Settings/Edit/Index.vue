@@ -211,13 +211,13 @@
                     <q-td key="valid_betting">
                       <q-number
                         v-model="form.promotion_bonus[item.value]"
-                        :options="generalOptions"
+                        :options="optionsLimit"
                         outlined
                         dense
                         hide-bottom-space
                         outline
                         borderless
-                        :placeholder="$t('common.please_enter_content')"
+                        :placeholder="$t('common.no_statistics')"
                       />
                     </q-td>
 
@@ -225,13 +225,13 @@
                     <q-td key="deposit_amount">
                       <q-number
                         v-model="form.birthday_bonus[item.value]"
-                        :options="generalOptions"
+                        :options="optionsLimit"
                         outlined
                         dense
                         hide-bottom-space
                         outline
                         borderless
-                        :placeholder="$t('common.please_enter_content')"
+                        :placeholder="$t('common.no_statistics')"
                       />
                     </q-td>
                   </tr>
@@ -334,6 +334,9 @@
     min: 0,
     precision: "0",
     nullValue: "0"
+  }
+  const optionsLimit = {
+    nullValue: ""
   }
 
   // 多語系（套用）
@@ -513,8 +516,8 @@
         let val = queryStore.currencyList.find((c) => c.value?.toString() == currency)?.value
         if (val) {
           payload.reward[CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]] = {
-            promotion_bonus: form.value.promotion_bonus[val] || 0,
-            birthday_bonus: form.value.birthday_bonus[val] || 0
+            promotion_bonus: form.value.promotion_bonus[val] === "" ? -1 : form.value.promotion_bonus[val],
+            birthday_bonus: form.value.birthday_bonus[val] === "" ? -1 : form.value.birthday_bonus[val]
           }
         } else {
           console.warn(`No label found for currency: ${CURRENCY_TYPE.Enums[val as CURRENCY_TYPE.Enums]}`)
@@ -523,9 +526,9 @@
       //判斷輸入金額
       if (!isDefault.value) {
         const isValid = validateAmounts(payload.condition)
-        const isValid2 = validateRewardAmount(payload.reward)
+        //const isValid2 = validateRewardAmount(payload.reward)
 
-        if (!isValid || !isValid2) {
+        if (!isValid) {
           return
         }
       }
@@ -585,7 +588,7 @@
 
     form.value.remark = data.remark
     form.value.img = data.img_base64
-    form.value.titles = data.titles
+    form.value.titles = data.titles ? data.titles : []
 
     form.value.valid_bet_amount = {}
     form.value.deposit_amount = {}
@@ -598,8 +601,8 @@
     })
 
     data.reward.forEach((item: any) => {
-      form.value.promotion_bonus[item.currency_id] = item.promotion_bonus
-      form.value.birthday_bonus[item.currency_id] = item.birthday_bonus
+      form.value.promotion_bonus[item.currency_id] = item.promotion_bonus === "-1" ? "" : item.promotion_bonus
+      form.value.birthday_bonus[item.currency_id] = item.birthday_bonus === "-1" ? "" : item.birthday_bonus
     })
 
     form.value.withdraw_count = data.withdraw_count

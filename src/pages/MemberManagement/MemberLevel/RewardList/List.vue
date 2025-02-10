@@ -77,6 +77,7 @@
   import { useRoute, useRouter } from "vue-router"
   import { useLanguageStore } from "src/stores/languageStore"
   import type { MemberLevelRewardListItem } from "@/api/response.type"
+  import { LANGUAGE_TYPE } from "@/utils/constants"
 
   const { t } = useI18n()
   const route = useRoute()
@@ -155,15 +156,24 @@
   ])
   const languageStore = useLanguageStore()
 
-  function getDynamicLangValue(data: any) {
-    if (data === null || data === "") {
+  function getDynamicLangValue(data: any): string {
+    if (!data || typeof data !== "object") {
+      console.error("Invalid data format:", data) // Log error
       return ""
     }
-    const currentLang = languageStore.currentLanguage
 
-    const langValue = data[currentLang.toLowerCase()]
-
-    return langValue || ""
+    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
+    if (nowLang in data) {
+      return data[nowLang]
+    } else {
+      // Log to check the available keys
+      console.log("Available keys in data:", Object.keys(data))
+      // If the specific language key is not found, return the first value
+      for (const key in data) {
+        return data[key as LANGUAGE_TYPE.Enums]
+      }
+    }
+    return "N/A" // Default value if no valid key found
   }
 
   const onAction = (row: MemberLevelRewardListItem) => {

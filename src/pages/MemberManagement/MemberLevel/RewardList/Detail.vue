@@ -221,8 +221,8 @@
     closeDialog: closeForceSendDialog
   } = useDialog()
 
-  function onMandatoryDistribution(item: { member_id: number }) {
-    dialogData.forceSend.id = item.member_id
+  function onMandatoryDistribution(item: { detail_id: number }) {
+    dialogData.forceSend.id = item.detail_id
     openForceSendDialog()
   }
 

@@ -70,7 +70,7 @@
       return
     }
     memberLevels.list = data.map((e) => {
-      const label = getDynamicLangValue(e.lang)
+      const label = getDynamicLangValue(e.titles)
       const value = e.id
       return {
         label,

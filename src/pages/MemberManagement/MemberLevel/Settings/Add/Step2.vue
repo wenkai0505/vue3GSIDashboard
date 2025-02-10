@@ -85,13 +85,13 @@
                 <q-td key="level_up_reward">
                   <q-number
                     v-model="form.promotion_bonus[ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums]]"
-                    :options="generalOptions"
+                    :options="optionsLimit"
                     outlined
                     dense
                     hide-bottom-space
                     outline
                     borderless
-                    :placeholder="$t('common.please_enter_content')"
+                    :placeholder="$t('common.no_statistics')"
                   />
                 </q-td>
 
@@ -99,13 +99,13 @@
                 <q-td key="birthday_reward">
                   <q-number
                     v-model="form.birthday_bonus[ CURRENCY_TYPE.Enums[item.value as CURRENCY_TYPE.Enums]]"
-                    :options="generalOptions"
+                    :options="optionsLimit"
                     outlined
                     dense
                     hide-bottom-space
                     outline
                     borderless
-                    :placeholder="$t('common.please_enter_content')"
+                    :placeholder="$t('common.no_statistics')"
                   />
                 </q-td>
               </tr>
@@ -190,6 +190,9 @@
     precision: "0",
     nullValue: "0"
   }
+  const optionsLimit = {
+    nullValue: ""
+  }
 
   const levelUpTags = computed(() =>
     Object.values(LEVEL_UP_TYPE.Enums)
@@ -265,14 +268,17 @@
       // 晉級設置
       Object.keys(form.value.promotion_bonus).forEach((currency) => {
         payload.reward[currency] = {
-          promotion_bonus: parseInt(form.value.promotion_bonus[currency] as string) || 0,
-          birthday_bonus: parseInt(form.value.birthday_bonus[currency] as string) || 0
+          promotion_bonus:
+            form.value.promotion_bonus[currency] === "" ? -1 : parseInt(form.value.promotion_bonus[currency] as string),
+          birthday_bonus:
+            form.value.birthday_bonus[currency] === "" ? -1 : parseInt(form.value.birthday_bonus[currency] as string)
         }
       })
       //判斷輸入金額
       const isValid = validateAmounts(payload.condition)
-      const isValid2 = validateRewardAmount(payload.reward)
-      if (!isValid || !isValid2) {
+      //const isValid2 = validateRewardAmount(payload.reward)
+      //if (!isValid || !isValid2) {
+      if (!isValid) {
         return
       }
     } else {
