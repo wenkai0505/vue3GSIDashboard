@@ -1,8 +1,8 @@
 <template>
   <div>
     <q-btn @click="toggleNotification" :ripple="false" round flat color="grey">
-      <q-icon v-if="notificationStatus" name="notifications" size="sm" />
-      <q-icon v-else name="notifications_off" size="sm" />
+      <q-icon v-if="notificationStatus" name="volume_up" size="sm" />
+      <q-icon v-else name="volume_off" size="sm" />
     </q-btn>
     <audio ref="audioRef" :src="getAudioSrc()"></audio>
   </div>
@@ -21,8 +21,7 @@
   const notificationStatus = ref(true)
   const languageStore = useLanguageStore()
   let audioTiimer: any
-  // const timerSec = 5 * 60 * 1000
-  const timerSec = 5000
+  const timerSec = 5 * 60 * 1000
 
   const toggleNotification = () => {
     notificationStatus.value = !notificationStatus.value
