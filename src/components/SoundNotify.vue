@@ -19,8 +19,7 @@
   const notificationStatus = ref(true)
   const languageStore = useLanguageStore()
   let audioTiimer: any
-  // const timerSec = 5 * 60 * 1000
-  const timerSec = 3 * 1000
+  const timerSec = 5 * 60 * 1000
 
   const toggleNotification = () => {
     notificationStatus.value = !notificationStatus.value
