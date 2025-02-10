@@ -206,7 +206,10 @@ export function useCms() {
       logo_sort: [],
       img_lang: clone(titleLangObj.value),
       icon_lang: clone(titleLangObj.value),
-      contact_img_lang: clone(titleLangObj.value)
+      contact_img_lang: clone(titleLangObj.value),
+      pop_up_img: [],
+      comfirm_button_lang: clone(titleLangObj.value),
+      reject_button_lang: clone(titleLangObj.value)
     },
     entrance: [],
     page: langList.value.map((e) => {
@@ -238,7 +241,10 @@ export function useCms() {
         logo_sort: [],
         img_lang: clone(titleLangObj.value),
         icon_lang: clone(titleLangObj.value),
-        contact_img_lang: clone(titleLangObj.value)
+        contact_img_lang: clone(titleLangObj.value),
+        pop_up_img: [],
+        comfirm_button_lang: clone(titleLangObj.value),
+        reject_button_lang: clone(titleLangObj.value)
       },
       entrance: [],
       page: langList.value.map((e) => {
@@ -330,6 +336,16 @@ export function useCms() {
       path: item.setting.selected_icon_path,
       updatedTime: item.setting.updated_time
     })
+    cmsForm.value.setting.pop_up_img[0] = formatImg({
+      base64: "",
+      path: item.setting.pop_up_img[0],
+      updatedTime: item.setting.updated_time
+    })
+    cmsForm.value.setting.pop_up_img[1] = formatImg({
+      base64: "",
+      path: item.setting.pop_up_img[1],
+      updatedTime: item.setting.updated_time
+    })
 
     cmsForm.value.setting.arrangement = item.setting.payload.arrangement
     cmsForm.value.setting.entrance_sort = item.setting.payload.entrance_sort
@@ -339,6 +355,9 @@ export function useCms() {
     cmsForm.value.setting.row_show_pc = item.setting.payload.row_show_pc ?? 0
     cmsForm.value.setting.row_show_mob = item.setting.payload.row_show_mob ?? 0
     cmsForm.value.setting.logo_sort = item.setting.logo_sort
+    cmsForm.value.setting.comfirm_button_lang = item.setting.comfirm_button_lang
+    cmsForm.value.setting.reject_button_lang = item.setting.reject_button_lang
+
     cmsForm.value.entrance = item.entrance.map((e) => {
       if (!e.payload) {
         e.payload = {}

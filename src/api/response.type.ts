@@ -2273,6 +2273,9 @@ export type CmsSettingItem = {
   }
   logo_sort: string[]
   updated_time: number
+  pop_up_img: string[]
+  comfirm_button_lang: CmsLangTitle
+  reject_button_lang: CmsLangTitle
 }
 
 export type CmsEntranceItem = {
