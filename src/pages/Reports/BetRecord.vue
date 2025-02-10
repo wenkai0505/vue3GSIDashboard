@@ -16,7 +16,7 @@
               <q-td key="code" :props="props">
                 {{ props.row.code }}
               </q-td>
-              <q-td key="game_site" :props="props">
+              <q-td key="gaming_site" :props="props">
                 {{ getGameSite(props.row.gaming_site) }}
               </q-td>
               <q-td key="member_account" :props="props">
