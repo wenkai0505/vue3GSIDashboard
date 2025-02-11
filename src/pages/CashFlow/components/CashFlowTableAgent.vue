@@ -29,8 +29,13 @@
           {{ $t(transferServiceType(item)) }}
         </td>
         <td>
-          <span v-if="item.operational_status">{{ $t("table_header.active") }}</span>
-          <span v-else>{{ $t("table_header.inactive") }}</span>
+          <span v-if="item.operational_status && item.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment">{{
+            $t("table_header.active")
+          }}</span>
+          <span v-else-if="item.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment">{{
+            $t("table_header.inactive")
+          }}</span>
+          <span v-else>-</span>
         </td>
         <td>
           <q-toggle

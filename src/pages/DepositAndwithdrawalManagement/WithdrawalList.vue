@@ -307,7 +307,7 @@
             </template>
           </q-table>
           <div class="q-my-md">
-            {{ $t("table_header.deposit_details") }}
+            {{ $t("table_header.withdrawal_details") }}
           </div>
           <q-table
             square
