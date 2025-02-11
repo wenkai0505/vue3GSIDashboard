@@ -74,7 +74,9 @@ export default {
   "repeat_distribution_type": {},
   "level_up_type": {},
   "receive_status": {},
-  "account_flow_type": {},
+  "account_flow_type": {
+    "referral_rebate": "Comisión de referencia"
+  },
   "kyc_type": {},
   "kyc_status": {},
   "kyc_common": {},

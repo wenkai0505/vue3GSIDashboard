@@ -68,6 +68,10 @@
                   <!--合營反佣-->
                   {{ $t("menu.collaboration_management") }}
                 </div>
+                <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.REFERRAL_REBATE">
+                  <!--上級返佣-->
+                  {{ $t("account_flow_type.referral_rebate") }}
+                </div>
               </q-td>
               <q-td key="amount" :props="props">
                 {{ moneyFormat(props.row.amount, 2) }}
