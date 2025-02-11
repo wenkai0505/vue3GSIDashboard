@@ -47,6 +47,7 @@ export default {
     "maintenance": "Maintenance",
     "slot": "Slots",
     "casino": "Casino",
+    "casino_premium": "Casino Premium",
     "poker": "Poker",
     "fishing": "Fishing",
     "sport": "Sport",
@@ -1113,7 +1114,8 @@ export default {
     "valid_bet_amount": "Valid Bet Amount",
     "last_operation_time": "Last Operation Time",
     "supplier_update_time": "Supplier Update Time",
-    "supplier_status": "Supplier Status"
+    "supplier_status": "Supplier Status",
+    "kyc_status": "KYC Status"
   },
   "message": {
     "success": "Success",

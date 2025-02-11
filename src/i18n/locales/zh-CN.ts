@@ -47,6 +47,7 @@ export default {
     "maintenance": "维护中",
     "slot": "老虎机",
     "casino": "视讯",
+    "casino_premium": "尊荣视讯",
     "poker": "棋牌",
     "fishing": "捕鱼机",
     "sport": "体育",
@@ -1113,7 +1114,8 @@ export default {
     "valid_bet_amount": "有效投注额",
     "last_operation_time": "最后操作时间",
     "supplier_update_time": "供应商更新时间",
-    "supplier_status": "供应商状态"
+    "supplier_status": "供应商状态",
+    "kyc_status": "KYC状态"
   },
   "message": {
     "success": "成功",

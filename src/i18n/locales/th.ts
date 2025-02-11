@@ -47,6 +47,7 @@ export default {
     "maintenance": "ปรับปรุงระบบ",
     "slot": "slot",
     "casino": "คาสิโน",
+    "casino_premium": "คาสิโนพรีเมียม",
     "poker": "โป้กเก้อร์",
     "fishing": "ตกปลา",
     "sport": "กีฬา",
@@ -1113,7 +1114,8 @@ export default {
     "valid_bet_amount": "ยอดเดิมพันที่ใช้ได้",
     "last_operation_time": "เวลาทำงานล่าสุด",
     "supplier_update_time": "เวลาการอัปเดตของซัพพลายเออร์ ",
-    "supplier_status": "สถานะของซัพพลายเออร์"
+    "supplier_status": "สถานะของซัพพลายเออร์",
+    "kyc_status": "สถานะ KYC"
   },
   "message": {
     "success": "ความสำเร็จ",

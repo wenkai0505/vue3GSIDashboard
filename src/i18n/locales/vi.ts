@@ -47,6 +47,7 @@ export default {
     "maintenance": "đang bảo trì",
     "slot": "slots",
     "casino": "casino",
+    "casino_premium": "Casino Premium",
     "poker": "poker",
     "fishing": "máy bắn cá",
     "sport": "Thể thao",
@@ -1113,7 +1114,8 @@ export default {
     "valid_bet_amount": "Số tiền cược hợp lệ",
     "last_operation_time": "Thời gian hoạt động cuối cùng",
     "supplier_update_time": "Thời gian cập nhật nhà cung cấp",
-    "supplier_status": "Trạng thái nhà cung cấp"
+    "supplier_status": "Trạng thái nhà cung cấp",
+    "kyc_status": "Trạng thái KYC"
   },
   "message": {
     "success": "Thành công",
