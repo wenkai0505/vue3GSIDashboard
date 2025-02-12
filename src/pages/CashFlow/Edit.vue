@@ -25,6 +25,7 @@
                 :parentImage="form.logoImgUrl"
                 :defaultImage="addPaymentLogoDefault()"
                 :aspectRatio="'0/0'"
+                :imgWidth="'unset'"
                 @update:modelValue="updateLogoImgUrl"
                 @update:imgFile="updateLogoImgFile"
                 :maxFileSize="10240000"
