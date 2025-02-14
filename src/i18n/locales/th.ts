@@ -1526,7 +1526,8 @@ export default {
     "member_title": "หัวข้อสมาชิก",
     "agent_rebate_promo": "โปรโมชันคืนค่าคอม",
     "automatic_time": "เวลาส่งอัตโนมัติ",
-    "rebate_switch": "สวิตช์คืนเงิน"
+    "rebate_switch": "สวิตช์คืนเงิน",
+    "gateway": "ช่องทาง"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -1598,7 +1599,9 @@ export default {
     "default_language": "ภาษาเริ่มต้น",
     "open_language": "ภาษาเปิด",
     "agent_language": "ภาษาตัวแทน",
-    "Field name": "ชื่อฟิลด์ (ค่าเริ่มต้น)"
+    "Field name": "ชื่อฟิลด์ (ค่าเริ่มต้น)",
+    "kyc_withdrawal_verification_settings": "สวิตช์ยืนยันการถอน KYC",
+    "enable_kyc_verification": "เปิดใช้งานการยืนยันตัวตน KYC"
   },
   "site_operation_type": {
     "in_operation": "ในการดำเนินงาน",

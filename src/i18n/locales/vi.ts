@@ -1526,7 +1526,8 @@ export default {
     "member_title": "Tiêu đề thành viên",
     "agent_rebate_promo": "Khuyến mãi hoàn hoa hồng",
     "automatic_time": "Thời gian phát tự động",
-    "rebate_switch": "Công tắc hoàn tiền"
+    "rebate_switch": "Công tắc hoàn tiền",
+    "gateway": "kênh rút"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -1598,7 +1599,9 @@ export default {
     "default_language": "Ngôn ngữ mặc định",
     "open_language": "Ngôn ngữ mở",
     "agent_language": "Ngôn ngữ đại lý",
-    "Field name": "Tên trường"
+    "Field name": "Tên trường",
+    "kyc_withdrawal_verification_settings": "Công tắc xác minh rút tiền KYC",
+    "enable_kyc_verification": "Bật xác minh KYC"
   },
   "site_operation_type": {
     "in_operation": "Đang hoạt động",

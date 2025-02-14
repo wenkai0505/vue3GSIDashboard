@@ -205,6 +205,27 @@
             </div>
           </q-card-section>-->
 
+          <!-- 提款驗證KYC-->
+          <q-card-section class="q-pa-none q-mt-lg">
+            <div>{{ $t("website_settings.kyc_withdrawal_verification_settings") }}</div>
+            <div class="q-mt-xs link-container">
+              <div class="row items-center q-gutter-md">
+                <div>{{ $t("website_settings.enable_kyc_verification") }}：</div>
+                <div class="enable">
+                  <q-toggle
+                    v-model="form.withdraw_kyc_verify"
+                    :color="form.withdraw_kyc_verify ? 'positive' : 'negative'"
+                    stack-label
+                    size="lg"
+                    :false-value="0"
+                    :true-value="1"
+                    :label="form.withdraw_kyc_verify ? $t('common.enable') : $t('common.disable')"
+                  />
+                </div>
+              </div>
+            </div>
+          </q-card-section>
+
           <q-card-section class="q-pa-none q-mt-xl row justify-end">
             <q-btn color="primary" class="submit-btn" type="submit" :loading="isLoading">{{ $t("btn.save") }}</q-btn>
           </q-card-section>
@@ -288,7 +309,8 @@
     },
     kyc_setting: [],
     wallet_type_bonus_flag: false,
-    wallet_type_order: BONUS_WALLET_TYPE.Enums.GENERALLY
+    wallet_type_order: BONUS_WALLET_TYPE.Enums.GENERALLY,
+    withdraw_kyc_verify: 0
   })
 
   async function setSettings() {
@@ -355,6 +377,10 @@
 
       if ("wallet_type_order" in result) {
         form.wallet_type_order = result.wallet_type_order
+      }
+
+      if ("withdraw_kyc_verify" in result) {
+        form.withdraw_kyc_verify = result.withdraw_kyc_verify
       }
     }
   })

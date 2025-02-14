@@ -1526,7 +1526,8 @@ export default {
     "member_title": "Member Title",
     "agent_rebate_promo": "Agent Rebate Promo",
     "automatic_time": "Automatic Dispatch Time",
-    "rebate_switch": "Rebate Switch"
+    "rebate_switch": "Rebate Switch",
+    "gateway": "Gateway"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -1598,7 +1599,9 @@ export default {
     "default_language": "Default Language",
     "open_language": "Open Language",
     "agent_language": "Agent Language",
-    "Field name": "Field name"
+    "Field name": "Field name",
+    "kyc_withdrawal_verification_settings": "Require KYC Verification for Withdrawals",
+    "enable_kyc_verification": "Enable KYC Verification"
   },
   "site_operation_type": {
     "in_operation": "In Operation",
