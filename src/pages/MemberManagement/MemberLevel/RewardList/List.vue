@@ -15,8 +15,8 @@
             <q-tr>
               <!-- 結算週期 -->
               <q-td key="settle_cycle" :props="props">
-                {{ genTimeFormat(props.row.start_date, "yyyy-MM-dd HH:mm") }}~{{
-                  genTimeFormat(props.row.end_date, "yyyy-MM-dd HH:mm")
+                {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm") }}~{{
+                  genTimeFormat(props.row.end_time, "yyyy-MM-dd HH:mm")
                 }}
               </q-td>
 
@@ -166,9 +166,6 @@
     if (nowLang in data) {
       return data[nowLang]
     } else {
-      // Log to check the available keys
-      console.log("Available keys in data:", Object.keys(data))
-      // If the specific language key is not found, return the first value
       for (const key in data) {
         return data[key as LANGUAGE_TYPE.Enums]
       }
