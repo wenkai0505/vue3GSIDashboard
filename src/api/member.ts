@@ -324,8 +324,8 @@ export const getMemberLevelRewardList = async (params: Request.GetMemberLevelRew
   const payload = {
     account: params.memberAccount,
     currency_id: params.currency,
-    start_date: format(Number(params.start), "yyyy-MM-dd HH:mm:ss"),
-    end_date: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
+    start_time: format(Number(params.start), "yyyy-MM-dd HH:mm:ss"),
+    end_time: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
     offset: params.offset,
     size: params.size
   }
