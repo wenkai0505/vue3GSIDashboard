@@ -29,12 +29,13 @@
           {{ $t(transferServiceType(item)) }}
         </td>
         <td>
-          <span v-if="item.operational_status && item.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment">{{
-            $t("table_header.active")
-          }}</span>
-          <span v-else-if="item.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment">{{
-            $t("table_header.inactive")
-          }}</span>
+          <span
+            v-if="
+              [FUND_METHOD_TYPE.Enums.ThirdPartyPayment, FUND_METHOD_TYPE.Enums.CryptoWalletThird].includes(item.type)
+            "
+          >
+            {{ $t(item.operational_status ? "table_header.active" : "table_header.inactive") }}
+          </span>
           <span v-else>-</span>
         </td>
         <td>
