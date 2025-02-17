@@ -644,6 +644,24 @@ export type SetGameCustomImage = {
   custom_image: string
 }
 
+export type SetGameTypeForm = {
+  game_type: string
+  use_pc_image: number
+  use_h5_image: number
+  pc_image: string
+  h5_image: string
+  position: number
+}
+
+export type SetGameType = {
+  game_type?: string
+  use_pc_image?: boolean
+  use_h5_image?: boolean
+  pc_image?: string
+  h5_image?: string
+  position?: number
+}
+
 export type GetProductGameSetting = BaseRequest & {
   id?: number
   product_type?: string
