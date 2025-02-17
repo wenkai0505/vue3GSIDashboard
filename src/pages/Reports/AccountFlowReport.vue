@@ -65,6 +65,11 @@
                       }}</span>
                       ]
                     </div>
+                    <div v-if="transCodeShow.includes(props.row.wallet_trans_type_id)">
+                      [
+                      <span>{{ props.row.trans_code }}</span>
+                      ]
+                    </div>
                   </div>
                   <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.AFFILIATE_AGENT_REBATE">
                     <!--合營反佣-->
@@ -252,7 +257,10 @@
     ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_WITHDRAWAL,
     ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL_REJECTED,
     ACCOUNT_FLOW_TYPE.Enums.REBATE,
-    ACCOUNT_FLOW_TYPE.Enums.COMMISSION
+    ACCOUNT_FLOW_TYPE.Enums.COMMISSION,
+    ACCOUNT_FLOW_TYPE.Enums.BONUS_WALLET_TRANSFER,
+    ACCOUNT_FLOW_TYPE.Enums.VIP_BONUS,
+    ACCOUNT_FLOW_TYPE.Enums.BIRTHDAY_BONUS
   ]
   const transCodeTypes = [
     ACCOUNT_FLOW_TYPE.Enums.DEPOSIT,
@@ -260,6 +268,12 @@
     ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_DEPOSIT,
     ACCOUNT_FLOW_TYPE.Enums.ADJUSMENT_WITHDRAWAL,
     ACCOUNT_FLOW_TYPE.Enums.WITHDRAWAL_REJECTED
+  ]
+  //顯示trans_code
+  const transCodeShow = [
+    ACCOUNT_FLOW_TYPE.Enums.BONUS_WALLET_TRANSFER,
+    ACCOUNT_FLOW_TYPE.Enums.VIP_BONUS,
+    ACCOUNT_FLOW_TYPE.Enums.BIRTHDAY_BONUS
   ]
 
   const selectedLanguage = ref(languageStore.currentLanguage)
@@ -336,11 +350,11 @@
     return currencyFormat ? currencyFormat.label : ""
   }
   const accountFlowTypeFormat = (id: number) => {
-    const accountFlowTypeFormat: columnFormat | undefined = store.accountFlowType.find((type) => type.value === id)
-    return accountFlowTypeFormat
-      ? t(ACCOUNT_FLOW_TYPE.I18nKeys[accountFlowTypeFormat.value as ACCOUNT_FLOW_TYPE.Enums])
+    return ACCOUNT_FLOW_TYPE.I18nKeys[id as ACCOUNT_FLOW_TYPE.Enums]
+      ? t(ACCOUNT_FLOW_TYPE.I18nKeys[id as ACCOUNT_FLOW_TYPE.Enums])
       : ""
   }
+
   interface Promotion {
     id: number
     title: Record<string, string>

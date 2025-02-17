@@ -18,8 +18,8 @@
                 <q-td key="code" :props="props">
                   {{ props.row.code }}
                 </q-td>
-                <q-td key="game_site" :props="props">
-                  {{ props.row.game_site }}
+                <q-td key="gaming_site" :props="props">
+                  {{ getGameSite(props.row.gaming_site) }}
                 </q-td>
                 <q-td key="member_account" :props="props">
                   {{ props.row.member_account }}
@@ -93,7 +93,7 @@
 
 <script lang="ts" setup>
   import { CustomQTableProps, Notify } from "quasar"
-  import { computed, reactive } from "vue"
+  import { computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
 
   import { getBetRecordList, getBetRecordListExport } from "@/api/report"
@@ -106,10 +106,12 @@
   import { usePermission } from "@/hook/usePermission"
   import { useExport } from "@/hook/useExport"
   import { useWalletBouns } from "@/hook/useWalletBouns"
+  import { useQueryStore } from "@/stores/queryStore"
 
   const { permission } = usePermission()
   const { walletSwitch } = useWalletBouns()
   const { t } = useI18n()
+  const queryStore = useQueryStore()
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
@@ -122,6 +124,7 @@
       useMemberAccount: true,
       useGameType: true,
       useGameCode: true,
+      useGamingSite: true,
       useDatePicker: true,
       useTimePicker: true,
       useMultiBetReportDateType: true
@@ -140,6 +143,9 @@
   async function onSubmit(queryForm: GetBetRecordList) {
     await search(queryForm)
   }
+  onMounted(async () => {
+    await queryStore.getGameSiteDropdown()
+  })
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     const baseColumns: CustomQTableProps["columns"] = [
@@ -151,9 +157,9 @@
         align: "center"
       },
       {
-        name: "game_site",
+        name: "gaming_site",
         label: t("table_header.game_site"),
-        field: "game_site",
+        field: "gaming_site",
         sortable: false,
         align: "center"
       },
@@ -265,6 +271,14 @@
     return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
   })
 
+  function getGameSite(gameSiteId: number) {
+    for (const item of queryStore.gameSiteDropdown) {
+      if (item.value === gameSiteId) {
+        return t(`member_customize_column.${item.label}`)
+      }
+    }
+    return "-"
+  }
   // TODO: 待確認如何實作點擊展示明細
   function handleDetails() {
     console.log("details")

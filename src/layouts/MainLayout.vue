@@ -25,19 +25,7 @@
           </q-btn>
 
           <!-- notification(alert) -->
-          <!--<q-btn :ripple="false" round flat color="grey" icon="notifications">
-            <q-badge color="red" text-color="white" floating> 5 </q-badge>
-            <q-menu class="dropdownWrapper">
-              <q-list>
-                <q-item v-close-popup clickable>
-                  <q-item-section avatar>
-                    <q-icon size="md" name="read_more" />
-                  </q-item-section>
-                  <q-item-section @click="">{{ "View All" }}</q-item-section>
-                </q-item>
-              </q-list>
-            </q-menu>
-          </q-btn>-->
+          <SoundNotify />
 
           <!-- settings -->
           <q-btn :ripple="false" round flat color="grey" icon="settings">
@@ -200,6 +188,7 @@
 <script lang="ts">
   // import EssentialLink from 'components/EssentialLink.vue'
   // import Messages from './Messages.vue';
+  import SoundNotify from "@/components/SoundNotify.vue"
   import Clock from "@/components/clocks/Index.vue"
   import BreadcrumbBar from "components/BreadcrumbBar.vue"
   import { useI18n } from "vue-i18n"
@@ -233,7 +222,8 @@
     components: {
       BreadcrumbBar,
       Clock,
-      ChangePassword
+      ChangePassword,
+      SoundNotify
       // EssentialLink,
       // Messages
     },
