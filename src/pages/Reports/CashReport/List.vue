@@ -88,7 +88,7 @@
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
-      submitOnLoaded: true,
+      submitOnLoaded: false,
       allowSameSubmit: true,
       usePagination: true,
       useExport: !isAdminMode && permission.value.export ? true : false

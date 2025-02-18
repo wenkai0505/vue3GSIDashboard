@@ -30,6 +30,10 @@ export function useTableSort() {
     }
   }
 
+  const resetSort = () => {
+    handleSort("")
+  }
+
   onMounted(() => {
     if (route.query.order_type) {
       orderType.value = route.query.order_type as string
@@ -49,6 +53,9 @@ export function useTableSort() {
     sortType,
 
     /** 設定排序 */
-    handleSort
+    handleSort,
+
+    /** 重設排序 */
+    resetSort
   }
 }

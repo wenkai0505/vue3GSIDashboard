@@ -2,87 +2,90 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="code" :props="props">
-                {{ props.row.code }}
-              </q-td>
-              <q-td key="gaming_site" :props="props">
-                {{ getGameSite(props.row.gaming_site) }}
-              </q-td>
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
-              </q-td>
-              <q-td key="created_at" :props="props">
-                {{ genTimeFormat(props.row.created_at) }}
-              </q-td>
-              <q-td key="settled_at" :props="props">
-                {{ genTimeFormat(props.row.settled_at) }}
-              </q-td>
-              <q-td key="status_title" :props="props">
-                <!-- {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status]) }} -->
-                {{ props.row.status_title }}
-              </q-td>
-              <q-td key="currency_id" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="wallet_type" :props="props">
-                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
-              </q-td>
-              <q-td key="product_title" :props="props">
-                {{ props.row.product_title }}
-              </q-td>
-              <q-td key="game_title" :props="props">
-                {{ props.row.game_title }}
-              </q-td>
-              <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount, 2) }}
-              </q-td>
-              <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
-              </q-td>
-              <q-td key="payout" :props="props">
-                {{ moneyFormat(props.row.payout, 2) }}
-              </q-td>
-              <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit, 2) }}
-              </q-td>
-              <q-td key="event_amount" :props="props">
-                {{ moneyFormat(props.row.event_amount, 2) || "-" }}
-              </q-td>
-              <!-- <q-td key="detail" :props="props">
+        <div :style="{ height: tableHeight }" class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+            class="sticky-header-table"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="code" :props="props">
+                  {{ props.row.code }}
+                </q-td>
+                <q-td key="gaming_site" :props="props">
+                  {{ getGameSite(props.row.gaming_site) }}
+                </q-td>
+                <q-td key="member_account" :props="props">
+                  {{ props.row.member_account }}
+                </q-td>
+                <q-td key="created_at" :props="props">
+                  {{ genTimeFormat(props.row.created_at) }}
+                </q-td>
+                <q-td key="settled_at" :props="props">
+                  {{ genTimeFormat(props.row.settled_at) }}
+                </q-td>
+                <q-td key="status_title" :props="props">
+                  <!-- {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status]) }} -->
+                  {{ props.row.status_title }}
+                </q-td>
+                <q-td key="currency_id" :props="props">
+                  {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
+                </q-td>
+                <q-td key="wallet_type" :props="props">
+                  {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+                </q-td>
+                <q-td key="product_title" :props="props">
+                  {{ props.row.product_title }}
+                </q-td>
+                <q-td key="game_title" :props="props">
+                  {{ props.row.game_title }}
+                </q-td>
+                <q-td key="bet_amount" :props="props">
+                  {{ moneyFormat(props.row.bet_amount, 2) }}
+                </q-td>
+                <q-td key="valid_bet_amount" :props="props">
+                  {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+                </q-td>
+                <q-td key="payout" :props="props">
+                  {{ moneyFormat(props.row.payout, 2) }}
+                </q-td>
+                <q-td key="profit" :props="props">
+                  {{ moneyFormat(props.row.profit, 2) }}
+                </q-td>
+                <q-td key="event_amount" :props="props">
+                  {{ moneyFormat(props.row.event_amount, 2) || "-" }}
+                </q-td>
+                <!-- <q-td key="detail" :props="props">
                 <q-btn color="primary" @click="handleDetails()">
                   <span>{{ $t("common.detail") }}</span>
                 </q-btn>
               </q-td> -->
-            </q-tr>
-          </template>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
 
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp
-              v-if="tableData.length"
-              :columns="props.cols"
-              :table-data="tableData"
-              :total-data="tableTotal"
-              :sub-total-data="tableSubTotal"
-            />
-          </template>
-        </q-table>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <table-total-comp
+                v-if="tableData.length"
+                :columns="props.cols"
+                :table-data="tableData"
+                :total-data="tableTotal"
+                :sub-total-data="tableSubTotal"
+              />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -103,18 +106,20 @@
   import { usePermission } from "@/hook/usePermission"
   import { useExport } from "@/hook/useExport"
   import { useWalletBouns } from "@/hook/useWalletBouns"
+  import { useSiteStore } from "src/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
 
   const { permission } = usePermission()
   const { walletSwitch } = useWalletBouns()
   const { t } = useI18n()
+  const siteStore = useSiteStore()
   const queryStore = useQueryStore()
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       useExport: permission.value.export,
-      submitOnLoaded: true,
       allowSameSubmit: true,
+      submitOnLoaded: false,
       usePagination: true,
       useCurrency: true,
       useBetNumber: true,
@@ -124,7 +129,13 @@
       useGamingSite: true,
       useDatePicker: true,
       useTimePicker: true,
-      useMultiBetReportDateType: true
+      useMultiBetReportDateType: true,
+      initialDateRange: 7,
+      dateRangeLimit: 30
+    }
+
+    if (siteStore.is_bulk_data === 1) {
+      baseConfig.useMemberAccountRules = [(val: string) => !!val || "required"]
     }
 
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
@@ -296,4 +307,16 @@
       })
     }
   }
+  const tableHeight = computed(() => {
+    const rowHeight = 48
+    const headerHeight = 40
+    const maxHeight = 600
+    const rowCount = tableData.value.length
+    if (rowCount === 0 || rowCount <= 10) {
+      return "auto"
+    }
+
+    const contentHeight = rowCount * rowHeight + headerHeight
+    return `${Math.min(contentHeight, maxHeight)}px`
+  })
 </script>
