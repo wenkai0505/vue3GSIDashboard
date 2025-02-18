@@ -106,18 +106,20 @@
   import { usePermission } from "@/hook/usePermission"
   import { useExport } from "@/hook/useExport"
   import { useWalletBouns } from "@/hook/useWalletBouns"
+  import { useSiteStore } from "src/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
 
   const { permission } = usePermission()
   const { walletSwitch } = useWalletBouns()
   const { t } = useI18n()
+  const siteStore = useSiteStore()
   const queryStore = useQueryStore()
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
       useExport: permission.value.export,
-      submitOnLoaded: true,
       allowSameSubmit: true,
+      submitOnLoaded: false,
       usePagination: true,
       useCurrency: true,
       useBetNumber: true,
@@ -127,7 +129,13 @@
       useGamingSite: true,
       useDatePicker: true,
       useTimePicker: true,
-      useMultiBetReportDateType: true
+      useMultiBetReportDateType: true,
+      initialDateRange: 7,
+      dateRangeLimit: 30
+    }
+
+    if (siteStore.is_bulk_data === 1) {
+      baseConfig.useMemberAccountRules = [(val: string) => !!val || "required"]
     }
 
     if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
