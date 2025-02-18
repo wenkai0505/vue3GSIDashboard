@@ -83,7 +83,7 @@
   const { moneyFormat } = useCommon()
 
   const queryConfigs = reactive<IQueryConfig>({
-    submitOnLoaded: false,
+    submitOnLoaded: true,
     allowSameSubmit: true,
     usePagination: true,
     useAgentAccount: true,
