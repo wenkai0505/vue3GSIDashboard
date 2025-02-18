@@ -100,11 +100,11 @@ export function useCommon() {
   }
 
   /**
-   * 七天內時間
+   * 指定時間
    * @params date: 欲轉換的時間戳或時間
    * @params syntax: 轉換的格式
    */
-  function genSevenDay(date: Date, format: string): string | undefined {
+  function genDate(date: Date, format: string): string | undefined {
     const year = date.getFullYear()
     const month = String(date.getMonth() + 1).padStart(2, "0")
     const day = String(date.getDate()).padStart(2, "0")
@@ -335,7 +335,7 @@ export function useCommon() {
     genWeeksStartSun,
     genMonths,
     copyToClipboard,
-    genSevenDay,
+    genDate,
     objectFilterEmptyValues,
     convertToTimestamp,
     isValidDateFormat

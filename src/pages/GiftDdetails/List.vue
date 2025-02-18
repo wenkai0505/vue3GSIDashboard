@@ -29,12 +29,12 @@
                 {{ $t(GIFT_RECEIVE_STATUS.I18nKeys[props.row.status as GIFT_RECEIVE_STATUS.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="created_at" :props="props">
-                {{ format(new Date(props.row.created_at), "yyyy-MM-dd HH:MM:SS") }}
+                {{ genTimeFormat(props.row.created_at) }}
               </q-td>
               <q-td key="received_at" :props="props">
                 <span v-if="props.row.status === 2">
-                  {{ format(new Date(props.row.received_at), "yyyy-MM-dd HH:MM:SS") }}</span
-                >
+                  {{ genTimeFormat(props.row.received_at) }}
+                </span>
                 <span v-else>-</span>
               </q-td>
               <!-- 功能 -->
@@ -250,9 +250,7 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useQueryStore } from "@/stores/queryStore"
-  import { format } from "date-fns"
   import { usePermission } from "@/hook/usePermission"
-
   import { useWalletBouns } from "@/hook/useWalletBouns"
   import Papa from "papaparse"
 

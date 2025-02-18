@@ -478,6 +478,8 @@ export type GetMemberBetReportList = BaseRequest & {
   start_date: string
   end?: string
   end_date: string
+  order_type?: string
+  sort_type?: number
 }
 
 export type GetDailyOverviewtReportList = BaseRequest & {
@@ -1673,6 +1675,7 @@ export type PutSettings = {
   kyc_setting: KycSetting[]
   wallet_type_bonus_flag: boolean
   wallet_type_order: BONUS_WALLET_TYPE.Enums
+  withdraw_kyc_verify: number
 }
 export type ProductManage = BaseRequest & {
   game_type: GAME_TYPE.Enums

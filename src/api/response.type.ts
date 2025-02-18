@@ -83,6 +83,8 @@ export type GetSettings = {
   wallet_type_bonus_flag: boolean
   wallet_type_order: BONUS_WALLET_TYPE.Enums
   age_confirmation: number
+  withdraw_kyc_verify: number
+  is_bulk_data: number
 }
 
 export type GetLanSettings = {
