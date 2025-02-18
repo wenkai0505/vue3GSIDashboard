@@ -13,6 +13,16 @@
             row-key="id"
             class="sticky-header-table"
           >
+            <template v-slot:header="props">
+              <table-header-sort
+                :columns="props.cols"
+                :orderType="orderType"
+                :sortType="sortType"
+                :show-sort-icon="!!catchQueryForm?.currency"
+                @sort-update="handleSortClick"
+              />
+            </template>
+
             <template #body="props">
               <q-tr>
                 <q-td key="member_account" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
