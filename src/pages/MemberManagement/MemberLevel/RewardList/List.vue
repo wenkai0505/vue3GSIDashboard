@@ -15,8 +15,8 @@
             <q-tr>
               <!-- 結算週期 -->
               <q-td key="settle_cycle" :props="props">
-                {{ genTimeFormat(props.row.start_date, "yyyy-MM-dd HH:mm") }}~{{
-                  genTimeFormat(props.row.end_date, "yyyy-MM-dd HH:mm")
+                {{ genTimeFormat(props.row.start_time, "yyyy-MM-dd HH:mm") }}~{{
+                  genTimeFormat(props.row.end_time, "yyyy-MM-dd HH:mm")
                 }}
               </q-td>
 
@@ -77,6 +77,7 @@
   import { useRoute, useRouter } from "vue-router"
   import { useLanguageStore } from "src/stores/languageStore"
   import type { MemberLevelRewardListItem } from "@/api/response.type"
+  import { LANGUAGE_TYPE } from "@/utils/constants"
 
   const { t } = useI18n()
   const route = useRoute()
@@ -155,15 +156,21 @@
   ])
   const languageStore = useLanguageStore()
 
-  function getDynamicLangValue(data: any) {
-    if (data === null || data === "") {
+  function getDynamicLangValue(data: any): string {
+    if (!data || typeof data !== "object") {
+      console.error("Invalid data format:", data) // Log error
       return ""
     }
-    const currentLang = languageStore.currentLanguage
 
-    const langValue = data[currentLang.toLowerCase()]
-
-    return langValue || ""
+    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
+    if (nowLang in data) {
+      return data[nowLang]
+    } else {
+      for (const key in data) {
+        return data[key as LANGUAGE_TYPE.Enums]
+      }
+    }
+    return "N/A" // Default value if no valid key found
   }
 
   const onAction = (row: MemberLevelRewardListItem) => {

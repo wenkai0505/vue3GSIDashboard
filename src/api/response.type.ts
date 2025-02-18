@@ -181,6 +181,11 @@ export type GetDashboard = {
   product_rank: ProductRankItem[]
 }
 
+export type GetPendingTransactions = {
+  pending_deposit_count: number
+  pending_withdraw_count: number
+}
+
 export type GetPaymentTypeList = {
   [key: string]: string
 }
@@ -2269,6 +2274,9 @@ export type CmsSettingItem = {
   }
   logo_sort: string[]
   updated_time: number
+  pop_up_img: string[]
+  comfirm_button_lang: CmsLangTitle
+  reject_button_lang: CmsLangTitle
 }
 
 export type CmsEntranceItem = {

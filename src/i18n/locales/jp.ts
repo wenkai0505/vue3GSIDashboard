@@ -47,6 +47,7 @@ export default {
     "maintenance": "メンテナンス中",
     "slot": "スロット",
     "casino": "ライブ",
+    "casino_premium": "カジノプレミアム",
     "poker": "カードゲーム",
     "fishing": "シューティングゲーム",
     "sport": "スポーツ",
@@ -1113,7 +1114,8 @@ export default {
     "valid_bet_amount": "有効ベット額",
     "last_operation_time": "最終操作時間",
     "supplier_update_time": "サプライヤー更新時間",
-    "supplier_status": "サプライヤーの状態"
+    "supplier_status": "サプライヤーの状態",
+    "kyc_status": "KYCステータス"
   },
   "message": {
     "success": "成功",

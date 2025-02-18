@@ -47,6 +47,7 @@ export default {
     "maintenance": "維護中",
     "slot": "老虎機",
     "casino": "視訊",
+    "casino_premium": "尊榮視訊",
     "poker": "棋牌",
     "fishing": "捕魚機",
     "sport": "體育",
@@ -833,7 +834,7 @@ export default {
     "bettors_quantity": "投注人數",
     "valid_bet": "有效投注",
     "payout": "派彩",
-    "game_site": "遊戲網站",
+    "game_site": "遊戲場地",
     "product_type": "產品類型",
     "game_code": "遊戲代碼",
     "add_edit_account": "新增/编辑账号",
@@ -1113,7 +1114,8 @@ export default {
     "valid_bet_amount": "有效投注額",
     "last_operation_time": "最後操作時間",
     "supplier_update_time": "供應商更新時間",
-    "supplier_status": "供應商狀態"
+    "supplier_status": "供應商狀態",
+    "kyc_status": "KYC狀態"
   },
   "message": {
     "success": "成功",

@@ -103,8 +103,8 @@ export const useMemberLevelStore = defineStore("memberLevelStore", {
             reward = item.reward.find((c) => c.currency_id === e.value)
           }
           if (reward) {
-            this.memberLevelItem.promotion_bonus[key] = reward.promotion_bonus
-            this.memberLevelItem.birthday_bonus[key] = reward.birthday_bonus
+            this.memberLevelItem.promotion_bonus[key] = reward.promotion_bonus === "-1" ? "" : reward.promotion_bonus
+            this.memberLevelItem.birthday_bonus[key] = reward.birthday_bonus === "-1" ? "" : reward.promotion_bonus
           }
         })
 
