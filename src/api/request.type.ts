@@ -478,6 +478,8 @@ export type GetMemberBetReportList = BaseRequest & {
   start_date: string
   end?: string
   end_date: string
+  order_type?: string
+  sort_type?: number
 }
 
 export type GetDailyOverviewtReportList = BaseRequest & {
