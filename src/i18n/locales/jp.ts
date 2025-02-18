@@ -34,6 +34,10 @@ export default {
     "review_date": "承認日",
     "auto_deposit": "自動入金",
     "auto_withdraw": "自動出金",
+    "created_on": "作成時間",
+    "collection_time": "受取時間",
+    "distribution_time": "配布時間",
+    "overdue_time": "延滞時間",
     "promotion": "特典活動",
     "rebate": "リベート",
     "abnormal_deduct": "クレジット異常控除",
@@ -328,6 +332,7 @@ export default {
     "add_domain": "ドメイン追加",
     "cash": "現金",
     "get_currency": "通貨を取得する",
+    "cash_gift_distribution": "ご祝儀配布",
     "validate": {
       "noDataAvailable": "データはありません",
       "mustNotBeEmpty": "必須項目",
@@ -1526,7 +1531,8 @@ export default {
     "member_title": "会員タイトル",
     "agent_rebate_promo": "リベート代理プロモ",
     "automatic_time": "自動配信時間",
-    "rebate_switch": "リベートスイッチ"
+    "rebate_switch": "リベートスイッチ",
+    "gateway": "チャネル"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1598,7 +1604,9 @@ export default {
     "default_language": "デフォルトの言語",
     "open_language": "オープンランゲージ",
     "agent_language": "エージェント言語",
-    "Field name": "フィールド名 (デフォルト)"
+    "Field name": "フィールド名 (デフォルト)",
+    "kyc_withdrawal_verification_settings": "KYC出金認証スイッチ",
+    "enable_kyc_verification": "KYC認証を有効にする"
   },
   "site_operation_type": {
     "in_operation": "運営中",
@@ -1804,7 +1812,8 @@ export default {
   "receive_status": {
     "received": "受領済み",
     "unaccalimed": "未受領",
-    "cancel": "取消"
+    "cancel": "取消",
+    "overdue": "延滞"
   },
   "account_flow_type": {
     "deposit": "入金",

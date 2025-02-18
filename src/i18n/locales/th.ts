@@ -34,6 +34,10 @@ export default {
     "review_date": "วันที่รีวิว",
     "auto_deposit": "ฝากอัตโนมัติ",
     "auto_withdraw": "ถอนอัตโนมัติ",
+    "created_on": "สร้างเมื่อ",
+    "collection_time": "คอลเลคชันไอเอ็ม",
+    "distribution_time": "เวลาจัดส่ง",
+    "overdue_time": "เวลาที่เกินกำหนด",
     "promotion": "โปรโมชั่น",
     "rebate": "เงินคืน/ส่วนลด",
     "abnormal_deduct": "ปรับยอดถอนชดเชย",
@@ -328,6 +332,7 @@ export default {
     "add_domain": "เพิ่มโดเมนใหม่",
     "cash": "เงินสด",
     "get_currency": "รับสกุลเงิน",
+    "cash_gift_distribution": "การแจกจ่ายเงินของขวัญ",
     "validate": {
       "noDataAvailable": "ไม่มีข้อมูลที่สามารถใช้ได้",
       "mustNotBeEmpty": "ต้องไม่ว่างเปล่า",
@@ -1526,7 +1531,8 @@ export default {
     "member_title": "หัวข้อสมาชิก",
     "agent_rebate_promo": "โปรโมชันคืนค่าคอม",
     "automatic_time": "เวลาส่งอัตโนมัติ",
-    "rebate_switch": "สวิตช์คืนเงิน"
+    "rebate_switch": "สวิตช์คืนเงิน",
+    "gateway": "ช่องทาง"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",
@@ -1598,7 +1604,9 @@ export default {
     "default_language": "ภาษาเริ่มต้น",
     "open_language": "ภาษาเปิด",
     "agent_language": "ภาษาตัวแทน",
-    "Field name": "ชื่อฟิลด์ (ค่าเริ่มต้น)"
+    "Field name": "ชื่อฟิลด์ (ค่าเริ่มต้น)",
+    "kyc_withdrawal_verification_settings": "สวิตช์ยืนยันการถอน KYC",
+    "enable_kyc_verification": "เปิดใช้งานการยืนยันตัวตน KYC"
   },
   "site_operation_type": {
     "in_operation": "ในการดำเนินงาน",
@@ -1804,7 +1812,8 @@ export default {
   "receive_status": {
     "received": "ได้รับ",
     "unaccalimed": "ไม่คุ้นเคย",
-    "cancel": "ยกเลิก"
+    "cancel": "ยกเลิก",
+    "overdue": "เกินกำหนด"
   },
   "account_flow_type": {
     "deposit": "เงินฝาก",

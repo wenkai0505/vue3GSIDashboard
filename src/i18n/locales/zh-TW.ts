@@ -34,6 +34,10 @@ export default {
     "review_date": "核准日期",
     "auto_deposit": "自動存款",
     "auto_withdraw": "自動提現",
+    "created_on": "建立時間",
+    "collection_time": "領取時間",
+    "distribution_time": "派發時間",
+    "overdue_time": "逾期時間",
     "promotion": "優惠活動",
     "rebate": "返水",
     "abnormal_deduct": "額度異常扣除",
@@ -328,6 +332,7 @@ export default {
     "add_domain": "新增網域",
     "cash": "現金",
     "get_currency": "領取幣別",
+    "cash_gift_distribution": "禮金派發",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得為空",
@@ -1526,7 +1531,8 @@ export default {
     "member_title": "會員端顯示標題",
     "agent_rebate_promo": "反佣代理廣宣",
     "automatic_time": "自動派發時間",
-    "rebate_switch": "返佣開關"
+    "rebate_switch": "返佣開關",
+    "gateway": "渠道"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1598,7 +1604,9 @@ export default {
     "default_language": "預設語系",
     "open_language": "開放語系",
     "agent_language": "代理端語系",
-    "Field name": "欄位名稱(預設)"
+    "Field name": "欄位名稱(預設)",
+    "kyc_withdrawal_verification_settings": "KYC 提款驗證開關",
+    "enable_kyc_verification": "啟用KYC驗證"
   },
   "site_operation_type": {
     "in_operation": "營運中",
@@ -1804,7 +1812,8 @@ export default {
   "receive_status": {
     "received": "已領取",
     "unaccalimed": "未領取",
-    "cancel": "取消"
+    "cancel": "取消",
+    "overdue": "逾期"
   },
   "account_flow_type": {
     "deposit": "存款",

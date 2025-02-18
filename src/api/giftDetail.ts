@@ -30,3 +30,23 @@ export const updateGiftDetailStatus = (id: number) =>
       name: "updateGiftDetailStatus"
     }
   )
+
+//檢查會員是否存在
+export const MemberCheckAccount = (params: { member_account_list: [] }) =>
+  post<Response.GiftQuota>("/gifts/members/exists", params, {
+    name: "MemberCheckAccount"
+  })
+
+//單次派發
+export const GiftDispatch = (params: Response.GiftQuota) =>
+  post<Response.GiftQuota>("/gifts/events/dispatch", params, {
+    name: "GiftDispatch",
+    needToken: true
+  })
+
+//批次派發
+export const GiftDispatchBatch = (params: Response.GiftQuota) =>
+  post<Response.GiftQuota>("/gifts/events/dispatch/batch", params, {
+    name: "GiftDispatchBatch",
+    needToken: true
+  })

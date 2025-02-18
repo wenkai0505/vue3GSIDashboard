@@ -34,6 +34,10 @@ export default {
     "review_date": "Review Date",
     "auto_deposit": "Auto deposit",
     "auto_withdraw": "Auto withdrawal",
+    "created_on": "Created On",
+    "collection_time": "Collection Time",
+    "distribution_time": "Distribution Time",
+    "overdue_time": "Overdue Time",
     "promotion": "Promotions",
     "rebate": "rebate",
     "abnormal_deduct": "Abnormal deduction",
@@ -328,6 +332,7 @@ export default {
     "add_domain": "Add Domain",
     "cash": "Cash",
     "get_currency": "Get currency",
+    "cash_gift_distribution": "Cash Gift Distribution",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -1526,7 +1531,8 @@ export default {
     "member_title": "Member Title",
     "agent_rebate_promo": "Agent Rebate Promo",
     "automatic_time": "Automatic Dispatch Time",
-    "rebate_switch": "Rebate Switch"
+    "rebate_switch": "Rebate Switch",
+    "gateway": "Gateway"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -1598,7 +1604,9 @@ export default {
     "default_language": "Default Language",
     "open_language": "Open Language",
     "agent_language": "Agent Language",
-    "Field name": "Field name"
+    "Field name": "Field name",
+    "kyc_withdrawal_verification_settings": "Require KYC Verification for Withdrawals",
+    "enable_kyc_verification": "Enable KYC Verification"
   },
   "site_operation_type": {
     "in_operation": "In Operation",
@@ -1804,7 +1812,8 @@ export default {
   "receive_status": {
     "received": "Received",
     "unaccalimed": "Unaccalimed",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "overdue": "Overdue"
   },
   "account_flow_type": {
     "deposit": "Deposit",

@@ -2330,3 +2330,19 @@ export type exportItem = {
   export_uuid: string
   path: string
 }
+
+export type GiftQuota = {
+  id: number
+  list: {
+    id?: number
+    account?: string
+    amount?: number
+  }
+  currency_id: number
+  wallet_type: number
+  name: string
+  rate: number
+  dispatched_at: string
+  expired_at: string
+  member_account_list: Object[]
+}

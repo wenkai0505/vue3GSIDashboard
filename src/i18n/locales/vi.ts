@@ -34,6 +34,10 @@ export default {
     "review_date": "Ngày xem xét",
     "auto_deposit": "nạp tiền tự động",
     "auto_withdraw": "Rút tiền tự động",
+    "created_on": "Được tạo vào ngày",
+    "collection_time": "Bộ sưu tập ime",
+    "distribution_time": "Thời gian phân phát",
+    "overdue_time": "Thời gian quá hạn",
     "promotion": "hoạt động khuyến mãi",
     "rebate": "trả huê hồng",
     "abnormal_deduct": "Khấu trừ bất thường từ hạn ngạch",
@@ -328,6 +332,7 @@ export default {
     "add_domain": "Thêm miền mới",
     "cash": "tiền mặt",
     "get_currency": "Nhận tiền tệ",
+    "cash_gift_distribution": "Phát tiền mừng",
     "validate": {
       "noDataAvailable": "Không có dữ liệu",
       "mustNotBeEmpty": "Không được để trống",
@@ -1526,7 +1531,8 @@ export default {
     "member_title": "Tiêu đề thành viên",
     "agent_rebate_promo": "Khuyến mãi hoàn hoa hồng",
     "automatic_time": "Thời gian phát tự động",
-    "rebate_switch": "Công tắc hoàn tiền"
+    "rebate_switch": "Công tắc hoàn tiền",
+    "gateway": "kênh rút"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",
@@ -1598,7 +1604,9 @@ export default {
     "default_language": "Ngôn ngữ mặc định",
     "open_language": "Ngôn ngữ mở",
     "agent_language": "Ngôn ngữ đại lý",
-    "Field name": "Tên trường"
+    "Field name": "Tên trường",
+    "kyc_withdrawal_verification_settings": "Công tắc xác minh rút tiền KYC",
+    "enable_kyc_verification": "Bật xác minh KYC"
   },
   "site_operation_type": {
     "in_operation": "Đang hoạt động",
@@ -1804,7 +1812,8 @@ export default {
   "receive_status": {
     "received": "Đã nhận",
     "unaccalimed": "Không được đánh giá",
-    "cancel": "Hủy bỏ"
+    "cancel": "Hủy bỏ",
+    "overdue": "Quá hạn"
   },
   "account_flow_type": {
     "deposit": "Tiền gửi",
