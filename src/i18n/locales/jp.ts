@@ -1526,7 +1526,8 @@ export default {
     "member_title": "会員タイトル",
     "agent_rebate_promo": "リベート代理プロモ",
     "automatic_time": "自動配信時間",
-    "rebate_switch": "リベートスイッチ"
+    "rebate_switch": "リベートスイッチ",
+    "gateway": "チャネル"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1598,7 +1599,9 @@ export default {
     "default_language": "デフォルトの言語",
     "open_language": "オープンランゲージ",
     "agent_language": "エージェント言語",
-    "Field name": "フィールド名 (デフォルト)"
+    "Field name": "フィールド名 (デフォルト)",
+    "kyc_withdrawal_verification_settings": "KYC出金認証スイッチ",
+    "enable_kyc_verification": "KYC認証を有効にする"
   },
   "site_operation_type": {
     "in_operation": "運営中",

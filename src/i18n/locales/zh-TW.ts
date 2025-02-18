@@ -1526,7 +1526,8 @@ export default {
     "member_title": "會員端顯示標題",
     "agent_rebate_promo": "反佣代理廣宣",
     "automatic_time": "自動派發時間",
-    "rebate_switch": "返佣開關"
+    "rebate_switch": "返佣開關",
+    "gateway": "渠道"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
@@ -1598,7 +1599,9 @@ export default {
     "default_language": "預設語系",
     "open_language": "開放語系",
     "agent_language": "代理端語系",
-    "Field name": "欄位名稱(預設)"
+    "Field name": "欄位名稱(預設)",
+    "kyc_withdrawal_verification_settings": "KYC 提款驗證開關",
+    "enable_kyc_verification": "啟用KYC驗證"
   },
   "site_operation_type": {
     "in_operation": "營運中",
