@@ -2,7 +2,7 @@ import * as fakeData from "@/api/fakeData/dayReportDetail"
 import { get, put } from "@/utils/request"
 import type * as Request from "@/api/request.type"
 import type * as Response from "@/api/response.type"
-import { ERROR_CODE, CURRENCY_TYPE, DATE_TYPE, BET_REPORT_DATE_TYPE } from "@/utils/constants"
+import { ERROR_CODE, CURRENCY_TYPE, DATE_TYPE, BET_REPORT_DATE_TYPE, TABLE_SORT_TYPE } from "@/utils/constants"
 import { useCommon } from "@/hook/useCommon"
 import { format, startOfDay, endOfDay } from "date-fns"
 import { useQueryStore } from "@/stores/queryStore"
@@ -409,6 +409,7 @@ export const getBetRecordList = async (params: Request.GetBetRecordList) => {
     member_account: params.memberAccount,
     game_type: params.game_type,
     product_code: params.code,
+    gaming_site: params.gaming_site,
     wallet_type: params.wallet_type,
     date_type: BET_REPORT_DATE_TYPE.Enums.Bet,
     start_date: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
@@ -684,7 +685,9 @@ export const getMemberBetReportList = async (params: Request.GetMemberBetReportL
     not_label: params.not_label,
     wallet_type: params.wallet_type,
     offset: params.offset,
-    size: params.size
+    size: params.size,
+    order_type: params.order_type,
+    sort_type: params.sort_type ? parseInt(params.sort_type as any as string) : TABLE_SORT_TYPE.Enums.ASC
   }
 
   return await get<Response.GetMemberBetReportList>("/bet/report/member/list", payload, {

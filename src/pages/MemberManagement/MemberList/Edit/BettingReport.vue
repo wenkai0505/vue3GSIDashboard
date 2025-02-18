@@ -47,6 +47,9 @@
               <q-td key="valid_bet_amount" :props="props">
                 {{ moneyFormat(props.row.valid_bet_amount, 2) }}
               </q-td>
+              <q-td key="prize_amount" :props="props">
+                {{ moneyFormat(props.row.prize_amount, 2) }}
+              </q-td>
               <q-td key="profit" :props="props">
                 {{ moneyFormat(props.row.profit, 2) }}
               </q-td>
@@ -107,7 +110,7 @@
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
-      submitOnLoaded: true,
+      submitOnLoaded: false,
       allowSameSubmit: true,
       usePagination: true,
       useCurrency: true,
@@ -216,6 +219,16 @@
         useSubTotalColumn: true,
         totalColumn: "valid_bet_amount",
         subTotalColumn: "valid_bet_amount"
+      },
+      {
+        name: "prize_amount",
+        label: t("table_header.payout"),
+        field: "prize_amount",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        totalColumn: "prize_amount",
+        subTotalColumn: "prize_amount"
       },
       {
         name: "profit",

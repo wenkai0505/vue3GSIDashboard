@@ -36,11 +36,20 @@ export type IQueryConfig = {
   /** 是否啟用「時間選擇器」 */
   useTimePicker?: boolean
 
+  /** 初始的時間區間天數間隔(0:代表當天) */
+  initialDateRange?: number
+
+  /*日期選擇限制區間*/
+  dateRangeLimit?: number
+
   /** 日期時間選擇器的 label 名稱(i18n key) */
   customDateTimeLabelI18nKey?: string
 
   /** 是否啟用「會員帳號」 */
   useMemberAccount?: boolean
+
+  /** 「會員帳號」的規則 */
+  useMemberAccountRules?: Array<(val: string) => string | boolean>
 
   /** 是否啟用「IP」 */
   useIp?: boolean
@@ -273,7 +282,7 @@ export type IQueryConfig = {
   /*啟用合營網域名稱 */
   useCollaborationDomain?: boolean
 
-  [key: string]: boolean | string | undefined // 添加索引签名
+  [key: string]: boolean | string | string[] | undefined | number | Array<(val: string) => string | boolean>
 }
 
 export type IQueryParams = {
@@ -353,12 +362,12 @@ export type IQueryParams = {
   tradingActionType?: CONSTANTS.TRADING_ACTION_TYPE.Enums
   giftType?: CONSTANTS.GIFT_TYPE.Enums
   receiveStatus?: CONSTANTS.RECEIVE_STATUS.Enums
-  account?: string
   walletType?: number
   selfExclusionStatus?: CONSTANTS.SELF_EXCLUSION_STATUS.Enums
   collaborationDomain?: string
   [key: string]:
     | string
+    | string[]
     | number
     | CONSTANTS.SORT_BY.Enums
     | CONSTANTS.DATE_TYPE.Enums[]

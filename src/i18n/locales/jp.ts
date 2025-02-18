@@ -47,6 +47,7 @@ export default {
     "maintenance": "メンテナンス中",
     "slot": "スロット",
     "casino": "ライブ",
+    "casino_premium": "カジノプレミアム",
     "poker": "カードゲーム",
     "fishing": "シューティングゲーム",
     "sport": "スポーツ",
@@ -1113,7 +1114,8 @@ export default {
     "valid_bet_amount": "有効ベット額",
     "last_operation_time": "最終操作時間",
     "supplier_update_time": "サプライヤー更新時間",
-    "supplier_status": "サプライヤーの状態"
+    "supplier_status": "サプライヤーの状態",
+    "kyc_status": "KYCステータス"
   },
   "message": {
     "success": "成功",
@@ -1367,7 +1369,8 @@ export default {
     "please_enter_domain": "ドメインを入力してください",
     "cannot_less_than": "より小さくすることはできません",
     "cannot_be_approved": "この注文はプレイヤーによってキャンセルされ、承認できません。",
-    "cannot_be_rejected": "この注文はプレイヤーによってキャンセルされ、拒否できません。"
+    "cannot_be_rejected": "この注文はプレイヤーによってキャンセルされ、拒否できません。",
+    "date_range_limit": "日付範囲は {dateRangeLimit} 日を超えることはできません"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",

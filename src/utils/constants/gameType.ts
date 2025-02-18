@@ -19,7 +19,9 @@ export enum Enums {
   // 電競
   ESPORT = 11,
   // 撲克
-  POKER = 12
+  POKER = 12,
+  // 尊荣视讯
+  CASINOPREMIUM = 13
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -34,5 +36,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.OTHER]: "common.other",
   [Enums.COCKFIGHTHING]: "common.cockFighthing",
   [Enums.ESPORT]: "common.esport",
-  [Enums.POKER]: "common.poker"
+  [Enums.POKER]: "common.poker",
+  [Enums.CASINOPREMIUM]: "common.casino_premium"
 }

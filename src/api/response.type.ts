@@ -83,6 +83,7 @@ export type GetSettings = {
   wallet_type_bonus_flag: boolean
   wallet_type_order: BONUS_WALLET_TYPE.Enums
   age_confirmation: number
+  is_bulk_data: number
 }
 
 export type GetLanSettings = {
@@ -178,6 +179,11 @@ export type GetDashboard = {
   cash_rank: CashRankItem[]
   bet_rank: BetRankItem[]
   product_rank: ProductRankItem[]
+}
+
+export type GetPendingTransactions = {
+  pending_deposit_count: number
+  pending_withdraw_count: number
 }
 
 export type GetPaymentTypeList = {
@@ -2268,6 +2274,9 @@ export type CmsSettingItem = {
   }
   logo_sort: string[]
   updated_time: number
+  pop_up_img: string[]
+  comfirm_button_lang: CmsLangTitle
+  reject_button_lang: CmsLangTitle
 }
 
 export type CmsEntranceItem = {

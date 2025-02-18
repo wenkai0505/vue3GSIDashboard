@@ -47,6 +47,7 @@ export default {
     "maintenance": "ปรับปรุงระบบ",
     "slot": "slot",
     "casino": "คาสิโน",
+    "casino_premium": "คาสิโนพรีเมียม",
     "poker": "โป้กเก้อร์",
     "fishing": "ตกปลา",
     "sport": "กีฬา",
@@ -1113,7 +1114,8 @@ export default {
     "valid_bet_amount": "ยอดเดิมพันที่ใช้ได้",
     "last_operation_time": "เวลาทำงานล่าสุด",
     "supplier_update_time": "เวลาการอัปเดตของซัพพลายเออร์ ",
-    "supplier_status": "สถานะของซัพพลายเออร์"
+    "supplier_status": "สถานะของซัพพลายเออร์",
+    "kyc_status": "สถานะ KYC"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1367,7 +1369,8 @@ export default {
     "please_enter_domain": "กรุณากรอกโดเมน",
     "cannot_less_than": "ไม่สามารถน้อยกว่าได้",
     "cannot_be_approved": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถอนุมัติได้",
-    "cannot_be_rejected": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถปฏิเสธได้"
+    "cannot_be_rejected": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถปฏิเสธได้",
+    "date_range_limit": "ช่วงวันที่ต้องไม่เกิน {dateRangeLimit} วัน"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",

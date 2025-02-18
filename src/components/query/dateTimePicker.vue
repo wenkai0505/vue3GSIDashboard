@@ -9,6 +9,7 @@
       :readonly="readonly"
       :label="label ? $t(label) : ''"
       @click="openDateTimePicker"
+      :rules="[(value) => isWithinLimit || $t('error_msg.date_range_limit', { dateRangeLimit: dateRangeLimit })]"
     >
       <template #prepend>
         <q-icon name="event" :class="{ 'cursor-pointer': !readonly }" />
@@ -107,7 +108,7 @@
   import { PropType, ref, reactive, computed, watchEffect, Ref, onMounted } from "vue"
   import { useCommon } from "@/hook/useCommon"
   import { QPopupProxy, QInput } from "quasar"
-
+  import { differenceInCalendarDays } from "date-fns"
   const { genTimeFormat } = useCommon()
 
   const props = defineProps({
@@ -154,6 +155,11 @@
       type: Boolean,
       required: false,
       default: false
+    },
+    dateRangeLimit: {
+      type: Number,
+      required: false,
+      default: () => 0
     }
   })
 
@@ -317,6 +323,16 @@
       toHms: `${bindToHh.value}:${bindToMm.value}:${bindToSs.value}`
     })
   }
+  // 計算日期區間不可超過dateRangeLimit
+  const isWithinLimit = computed(() => {
+    if (props.dateRangeLimit === 0) return true // 如果 dateRangeLimit 為 0，不做限制
+    if (dateRange.value.from && dateRange.value.to) {
+      const fromDate = new Date(dateRange.value.from)
+      const toDate = new Date(dateRange.value.to)
+      return differenceInCalendarDays(toDate, fromDate) < props.dateRangeLimit
+    }
+    return true
+  })
 </script>
 
 <style lang="scss" scoped>
