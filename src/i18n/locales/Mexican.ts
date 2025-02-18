@@ -15,7 +15,8 @@ export default {
   "query_params": {},
   "table_header": {
     "handle_fee": "comisión",
-    "promotion": "promoción"
+    "promotion": "promoción",
+    "bet_player_count": "Cantidad de apostadores"
   },
   "message": {
     "level_id_cannot_be_empty": "El ID de nivel no puede estar vacío"
@@ -73,7 +74,9 @@ export default {
   "repeat_distribution_type": {},
   "level_up_type": {},
   "receive_status": {},
-  "account_flow_type": {},
+  "account_flow_type": {
+    "referral_rebate": "Comisión de referencia"
+  },
   "kyc_type": {},
   "kyc_status": {},
   "kyc_common": {},

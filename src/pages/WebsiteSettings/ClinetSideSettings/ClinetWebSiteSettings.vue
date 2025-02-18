@@ -86,6 +86,31 @@
                     </q-input>
                   </div>
                 </template>
+                <template v-if="service === CUSTOMER_SERVICES.Enums.Tawk">
+                  <div class="column q-gutter-md no-wrap q-pt-xs">
+                    <div class="enable">
+                      <q-toggle
+                        v-model="form.customer_services[service].enable"
+                        :color="form.customer_services[service].enable ? 'positive' : 'negative'"
+                        :false-value="false"
+                        :true-value="true"
+                        stack-label
+                        size="lg"
+                        :label="form.customer_services[service].enable ? $t('common.enable') : $t('common.disable')"
+                      />
+                    </div>
+                    <q-input v-model="form.customer_services[service].appID" dense outlined class="input-url">
+                      <template v-slot:before>
+                        <span class="text-subtitle2 text-black q-pl-sm"> appID </span>
+                      </template>
+                    </q-input>
+                    <q-input v-model="form.customer_services[service].compID" dense outlined class="input-url">
+                      <template v-slot:before>
+                        <span class="text-subtitle2 text-black q-pl-sm q-mr-lg"> compID </span>
+                      </template>
+                    </q-input>
+                  </div>
+                </template>
               </div>
             </div>
           </q-card-section>
@@ -148,8 +173,8 @@
             </div>
           </q-card-section>
 
-          <!-- 贈金錢包 -->
-          <q-card-section class="q-pa-none q-mt-lg">
+          <!-- 贈金錢包  暫時隱藏-->
+          <!--<q-card-section class="q-pa-none q-mt-lg">
             <div>{{ $t("website_settings.gift_wallet_settings") }}</div>
             <div class="q-mt-xs link-container">
               <div class="row items-center q-gutter-md">
@@ -178,7 +203,7 @@
                 />
               </div>
             </div>
-          </q-card-section>
+          </q-card-section>-->
 
           <q-card-section class="q-pa-none q-mt-xl row justify-end">
             <q-btn color="primary" class="submit-btn" type="submit" :loading="isLoading">{{ $t("btn.save") }}</q-btn>
@@ -269,6 +294,7 @@
   async function setSettings() {
     const { search, status } = useSearch(putSettings)
     isLoading.value = true
+
     await search(form)
     isLoading.value = false
 

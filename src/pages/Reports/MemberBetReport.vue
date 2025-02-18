@@ -2,76 +2,69 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template v-slot:mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template v-slot:header="props">
-            <table-header-sort
-              :columns="props.cols"
-              :orderType="orderType"
-              :sortType="sortType"
-              :show-sort-icon="!!catchQueryForm?.currency"
-              @sort-update="handleSortClick"
-            />
-          </template>
+        <div :style="{ height: tableHeight }" class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+            class="sticky-header-table"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="member_account" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
+                  {{ props.row.member_account }}
+                </q-td>
+                <q-td key="currency" :props="props">
+                  {{ props.row.currency || $t("common.unknow") }}
+                </q-td>
+                <q-td key="wallet_type" :props="props">
+                  {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+                </q-td>
+                <q-td key="bet_count" :props="props">
+                  {{ moneyFormat(props.row.bet_count, 2) }}
+                </q-td>
+                <q-td key="win_count" :props="props">
+                  {{ moneyFormat(props.row.win_count, 2) }}
+                </q-td>
+                <q-td key="bet_amount" :props="props">
+                  {{ moneyFormat(props.row.bet_amount, 2) }}
+                </q-td>
+                <q-td key="valid_bet_amount" :props="props">
+                  {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+                </q-td>
+                <q-td key="payout" :props="props">
+                  {{ moneyFormat(props.row.payout, 2) }}
+                </q-td>
+                <q-td key="profit" :props="props">
+                  {{ moneyFormat(props.row.profit, 2) }}
+                </q-td>
+                <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
+                <q-td key="bonus" :props="props">
+                  {{ moneyFormat(props.row.bonus, 2) }}
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
 
-          <template #body="props">
-            <q-tr>
-              <q-td key="member_account" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
-                {{ props.row.member_account }}
-              </q-td>
-              <q-td key="currency" :props="props">
-                {{ props.row.currency || $t("common.unknow") }}
-              </q-td>
-              <q-td key="wallet_type" :props="props">
-                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
-              </q-td>
-              <q-td key="bet_count" :props="props">
-                {{ moneyFormat(props.row.bet_count, 2) }}
-              </q-td>
-              <q-td key="win_count" :props="props">
-                {{ moneyFormat(props.row.win_count, 2) }}
-              </q-td>
-              <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount, 2) }}
-              </q-td>
-              <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
-              </q-td>
-              <q-td key="payout" :props="props">
-                {{ moneyFormat(props.row.payout, 2) }}
-              </q-td>
-              <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit, 2) }}
-              </q-td>
-              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
-              <q-td key="bonus" :props="props">
-                {{ moneyFormat(props.row.bonus, 2) }}
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
-
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp
-              v-if="tableData.length"
-              :columns="props.cols"
-              :table-data="tableData"
-              :total-data="tableTotal"
-              :sub-total-data="tableSubTotal"
-            />
-          </template>
-        </q-table>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <table-total-comp
+                v-if="tableData.length"
+                :columns="props.cols"
+                :table-data="tableData"
+                :total-data="tableTotal"
+                :sub-total-data="tableSubTotal"
+              />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -289,6 +282,18 @@
       })
     }
   }
+  const tableHeight = computed(() => {
+    const rowHeight = 48
+    const headerHeight = 40
+    const maxHeight = 600
+    const rowCount = tableData.value.length
+    if (rowCount === 0 || rowCount <= 10) {
+      return "auto"
+    }
+
+    const contentHeight = rowCount * rowHeight + headerHeight
+    return `${Math.min(contentHeight, maxHeight)}px`
+  })
 </script>
 
 <style lang="scss" scoped>

@@ -758,6 +758,7 @@ export type GetBetRecordList = BaseRequest & {
   betNumber?: string
   multiDateType?: number[]
   wallet_type?: BONUS_WALLET_TYPE.Enums
+  gaming_site: number
 }
 
 export type GetUserReportGeneralAgentExport = {
@@ -1493,6 +1494,20 @@ export type GetCommissionSettingList = BaseRequest & {
   wallet_type: BONUS_WALLET_TYPE.Enums
 }
 
+export type GetReferralCommissionSettingList = BaseRequest & {
+  groupName?: string
+  rewardType?: number
+  period_type?: number
+  audit_rate?: number
+  dispatch_type?: number
+  days_of_week?: number
+  enabled?: boolean
+  dispatch_threshold: { currency_id: number; threshold: number | string }[]
+  dispatch_amount_limit: { currency_id: number; amount: number | string }[]
+  label_ids: number[]
+  rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
+}
+
 export type TypeNewBannerForm = {
   title: string
   start_date: string
@@ -1589,6 +1604,9 @@ export type CmsSettingItem = {
   img_lang: CmsLangTitle
   icon_lang: CmsLangTitle
   contact_img_lang: CmsLangTitle
+  pop_up_img: string[]
+  comfirm_button_lang: CmsLangTitle
+  reject_button_lang: CmsLangTitle
 }
 
 export type CmsEntranceItem = {
@@ -1646,6 +1664,11 @@ export type PutSettings = {
     }
     [CUSTOMER_SERVICES.Enums.TextLiveChat]: {
       appID: string
+      enable: boolean
+    }
+    [CUSTOMER_SERVICES.Enums.Tawk]: {
+      appID: string
+      compID: string
       enable: boolean
     }
   }

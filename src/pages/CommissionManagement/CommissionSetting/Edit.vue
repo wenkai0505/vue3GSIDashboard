@@ -844,7 +844,6 @@
       const filteredResult = filteredGameType.list.map((gameType) => {
         // 筛选出符合当前 gameType 的数据
         const filteredItems = ProductDropdown.value.filter((item) => item.game_type_id === gameType.value)
-
         const result = filteredItems.map((product) => {
           const currencyRate = formatGameTableColumn.value
             .map((currencyColumn) => {
@@ -889,10 +888,11 @@
       })
 
       formatTableData.rebateRateConfigList = filteredResult
+
       const rateMap = new Map()
       formData.rebate_rate_config.forEach(
         (item: { game_type: string; product_code: number; currency_id: number; rate: string }) => {
-          rateMap.set(`${item.product_code}-${item.currency_id}`, item.rate)
+          rateMap.set(`${item.product_code}-${item.currency_id}-${item.game_type}`, item.rate)
         }
       )
 
@@ -900,14 +900,16 @@
       formatTableData.rebateRateConfigList.forEach((gameType) => {
         gameType.result.forEach(
           (product: { currencyRate: { product_code: number; rate: number; currencyId: number }[] }) => {
-            product.currencyRate.forEach((currency: { product_code: number; currencyId: number; rate: number }) => {
-              // 生成匹配键
-              const key = `${currency.product_code}-${currency.currencyId}`
-              if (rateMap.has(key)) {
-                // 更新 rate
-                currency.rate = rateMap.get(key)
+            product.currencyRate.forEach(
+              (currency: { product_code: number; currencyId: number; rate: number; game_type: number }) => {
+                // 生成匹配键
+                const key = `${currency.product_code}-${currency.currencyId}-${currency.game_type}`
+                if (rateMap.has(key)) {
+                  // 更新 rate
+                  currency.rate = rateMap.get(key)
+                }
               }
-            })
+            )
           }
         )
       })

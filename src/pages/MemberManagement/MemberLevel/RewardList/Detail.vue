@@ -69,13 +69,13 @@
   import { useQuasar } from "quasar"
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps } from "quasar"
-
+  import type * as Response from "@/api/response.type"
   import SubPage from "layouts/SubPage/Index.vue"
   import { useCommon } from "@/hook/useCommon"
   import { useDialog } from "@/hook/useDialog"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import DialogComp from "@/components/dialogs/index.vue"
-  import { GIFT_TYPE, REWARD_STATUS } from "@/utils/constants"
+  import { GIFT_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
   import type { MemberLevelRewardDetailsItem } from "@/api/response.type"
   import { updateMemberRewardListDistributionAll, updateMemberRewardListDistribution } from "@/api/member"
   import { useLanguageStore } from "src/stores/languageStore"
@@ -221,8 +221,8 @@
     closeDialog: closeForceSendDialog
   } = useDialog()
 
-  function onMandatoryDistribution(item: { member_id: number }) {
-    dialogData.forceSend.id = item.member_id
+  function onMandatoryDistribution(item: { detail_id: number }) {
+    dialogData.forceSend.id = item.detail_id
     openForceSendDialog()
   }
 
@@ -287,14 +287,16 @@
     }
   }
   const languageStore = useLanguageStore()
-  function getDynamicLangValue(data: any) {
-    if (data === null || data === "") {
-      return ""
+  function getDynamicLangValue(data: Response.PromotionLangTitle): string {
+    if (!data) return ""
+    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
+    if (nowLang in data) {
+      return data[nowLang]
+    } else {
+      for (const key in data) {
+        return data[key as LANGUAGE_TYPE.Enums]
+      }
     }
-    const currentLang = languageStore.currentLanguage
-
-    const langValue = data[currentLang.toLowerCase()]
-
-    return langValue || ""
+    return ""
   }
 </script>

@@ -563,6 +563,63 @@ export const routes: RouteRecordRaw[] = [
         ]
       },
       {
+        path: "/ReferralCommissionManagement",
+        redirect: "/ReferralCommissionManagement/CommissionSetting",
+        meta: {
+          breadcrumb: [{ name: "上級返佣", i18nKey: "menu.referral_commission_management", link: "/" }],
+          icon: "money management",
+          menuShow: ["agent"],
+          permission: [PERMISSION.Enums.A_M_REFERRAL_REBATE_MANAGEMENT]
+        },
+        children: [
+          {
+            path: "/ReferralCommissionManagement/CommissionSetting",
+            component: () => import("pages/ReferralCommissionManagement/CommissionSetting/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "上級返佣設定", i18nKey: "menu.referral_commission_setup", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_REFERRAL_REBATE_SETUP]
+            },
+            children: [
+              {
+                path: "",
+                name: "ReferralCommissionSettingEdit",
+                component: () => import("pages/ReferralCommissionManagement/CommissionSetting/Edit.vue"),
+                meta: {}
+              }
+            ]
+          },
+          {
+            path: "/ReferralCommissionManagement/CommissionDetail",
+            component: () => import("pages/ReferralCommissionManagement/CommissionDetail/Index.vue"),
+            meta: {
+              breadcrumb: [{ name: "上級佣金明细", i18nKey: "menu.referral_commission_detail", link: "/" }],
+              icon: "insert_chart",
+              menuShow: ["agent"],
+              permission: [PERMISSION.Enums.A_F_REFERRAL_REBATE_DETAIL]
+            },
+            children: [
+              {
+                path: "",
+                name: "ReferralCommissionDetailList",
+                component: () => import("pages/ReferralCommissionManagement/CommissionDetail/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Detail/:id",
+                name: "ReferralCommissionDetail",
+                component: () => import("pages/ReferralCommissionManagement/CommissionDetail/Detail.vue"),
+                meta: {
+                  backRouteName: "ReferralCommissionDetail",
+                  disableTabs: true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
         path: "/Promotion",
         redirect: "/Promotion/Setting",
         meta: {
@@ -1255,8 +1312,29 @@ export const routes: RouteRecordRaw[] = [
               {
                 path: "PopManagement",
                 name: "CmsPpopManagement",
-                component: () => import("pages/WebsiteSettings/Cms/PopManagement.vue"),
-                meta: {}
+                component: () => import("pages/WebsiteSettings/Cms/PopManagement/Index.vue"),
+                redirect: "/WebsiteSettings/Cms/PopManagement/List",
+                meta: {},
+                children: [
+                  {
+                    path: "List",
+                    component: () => import("pages/WebsiteSettings/Cms/PopManagement/List.vue"),
+                    name: "CmsPopList",
+                    meta: {}
+                  },
+                  {
+                    path: "Add/:mode/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/PopManagement/AddEdit.vue"),
+                    name: "CmsPopAdd",
+                    meta: {}
+                  },
+                  {
+                    path: "Edit/:mode/:id",
+                    component: () => import("pages/WebsiteSettings/Cms/PopManagement/AddEdit.vue"),
+                    name: "CmsPopEdit",
+                    meta: {}
+                  }
+                ]
               }
             ]
           },

@@ -180,6 +180,11 @@ export type GetDashboard = {
   product_rank: ProductRankItem[]
 }
 
+export type GetPendingTransactions = {
+  pending_deposit_count: number
+  pending_withdraw_count: number
+}
+
 export type GetPaymentTypeList = {
   [key: string]: string
 }
@@ -2163,6 +2168,33 @@ export type GetCommissionSettingList = {
   }
 }
 
+export type ReferralCommissionSettingListItem = {
+  id: number | string
+  name: string
+  valid_time: string
+  reward_type: number
+  level_names: string
+  member_count: number
+  block_label_count: number
+  enabled: boolean
+  days_of_week?: number
+  titles: { label: LANGUAGE_TYPE.Enums; value: number }[]
+  dispatch_threshold: { currency_id: number; threshold: number }[]
+  dispatch_amount_limit: { currency_id: number; amount: string }[]
+  level_ids: string[]
+  label_ids: string[]
+  rebate_rate_config: { game_type: string; product_id: number; currency_id: number; rate: string }[]
+}
+
+export type GetReferralCommissionSettingList = {
+  list: ReferralCommissionSettingListItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+}
+
 export type giftDetailItem = {
   id: number
   member_id: number
@@ -2241,6 +2273,9 @@ export type CmsSettingItem = {
   }
   logo_sort: string[]
   updated_time: number
+  pop_up_img: string[]
+  comfirm_button_lang: CmsLangTitle
+  reject_button_lang: CmsLangTitle
 }
 
 export type CmsEntranceItem = {
