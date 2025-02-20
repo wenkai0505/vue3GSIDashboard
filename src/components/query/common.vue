@@ -526,7 +526,7 @@
     useTradingActionType: "tradingActionType",
     useGroupName: "groupName",
     useGiftType: "giftType",
-    useGiftName: "giftType",
+    useGiftName: "giftName",
     useReceiveStatus: "receiveStatus",
     useUsername: "username",
     useAccount: "account",

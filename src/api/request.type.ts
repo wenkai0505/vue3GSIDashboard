@@ -1561,8 +1561,10 @@ export type agentCommissionInfo = {
 export type GetGiftDetailList = BaseRequest & {
   memberAccount?: string
   currency?: CURRENCY_TYPE.Enums
-  giftType?: GIFT_TYPE.Enums
+  giftName?: GIFT_TYPE.Enums
   receiveStatus?: RECEIVE_STATUS.Enums
+  dateType?: number
+  event_id?: number
   start_date?: string
   end_date?: string
   start?: number

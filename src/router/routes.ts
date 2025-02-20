@@ -423,14 +423,30 @@ export const routes: RouteRecordRaw[] = [
         children: [
           {
             path: "/GiftDdetails/List",
-            name: "GiftDdetailsList",
-            component: () => import("pages/GiftDdetails/List.vue"),
+            component: () => import("pages/GiftDdetails/Index.vue"),
             meta: {
               breadcrumb: [{ name: "禮金明細", i18nKey: "menu.gift_details", link: "/" }],
-              icon: "description",
+              icon: "insert_chart",
               menuShow: ["agent"],
               permission: [PERMISSION.Enums.A_F_GIFT_DETAIL]
-            }
+            },
+            children: [
+              {
+                path: "",
+                name: "GiftDdetailsList",
+                component: () => import("pages/GiftDdetails/List.vue"),
+                meta: {}
+              },
+              {
+                path: "Detail/:id",
+                name: "GiftDdetails",
+                component: () => import("pages/GiftDdetails/Detail.vue"),
+                meta: {
+                  backRouteName: "GiftDdetails",
+                  disableTabs: true
+                }
+              }
+            ]
           }
         ]
       },

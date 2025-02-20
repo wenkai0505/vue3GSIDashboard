@@ -280,6 +280,7 @@ export default {
     "have_read": "既読",
     "unread": "未読",
     "sure_to_force_all_send_reward": "すべて配布しますか？",
+    "sure_to_cancel": "すべてキャンセルしてもよろしいですか？",
     "add_and_edit_withdrawal_method": "新規作成/編集出金方法",
     "delete_withdrawal settings": "この操作は出金設定を永久に削除しますが、続行しますか？",
     "Image2mb": "画像ファイルは2MB以内",
@@ -572,7 +573,8 @@ export default {
     "batch_adjustment": "一括調整",
     "please_select_file": "ファイルを選択してください",
     "locked": "ロック",
-    "has_locked": "ロックされています"
+    "has_locked": "ロックされています",
+    "add_gift_money": "ギフトマネーを追加"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -703,7 +705,7 @@ export default {
     "services": "サービス",
     "commission_name": "コミッション名",
     "payment_types": "支払タイプ",
-    "save_status": "入金状態",
+    "save_status": "状態",
     "first_deposit": "初回入金",
     "tier_when_depositing": "入金時層級",
     "payer": "支払業者",
@@ -727,7 +729,8 @@ export default {
     "wallet_type": "財布の種類",
     "self_exclusion_status": "自己排除ステータス",
     "collaboration_domain": "ドメイン名 ",
-    "ref_trans_code": "決済事業者番号"
+    "ref_trans_code": "決済事業者番号",
+    "gift_name": "プロモーション名"
   },
   "table_header": {
     "before_after_login": "ログイン前/後",
@@ -1120,7 +1123,10 @@ export default {
     "last_operation_time": "最終操作時間",
     "supplier_update_time": "サプライヤー更新時間",
     "supplier_status": "サプライヤーの状態",
-    "kyc_status": "KYCステータス"
+    "kyc_status": "KYCステータス",
+    "distribution_amount": "配布金額",
+    "currency_distribution": "通貨配布",
+    "claim_amount": "受取金額"
   },
   "message": {
     "success": "成功",
@@ -1136,7 +1142,9 @@ export default {
     "distributed_failed": "派遣が失敗しました",
     "download_successful": "ダウンロードが成功しました",
     "agent_id_exists": "エージェントIDが既に存在します",
-    "level_id_cannot_be_empty": "レベルIDは空にできません"
+    "level_id_cannot_be_empty": "レベルIDは空にできません",
+    "cancellation_successful": "キャンセル成功",
+    "cancellation_failed": "キャンセル失敗"
   },
   "member_level": {
     "modify_by_single": "単一の変更",
@@ -1375,7 +1383,11 @@ export default {
     "cannot_less_than": "より小さくすることはできません",
     "cannot_be_approved": "この注文はプレイヤーによってキャンセルされ、承認できません。",
     "cannot_be_rejected": "この注文はプレイヤーによってキャンセルされ、拒否できません。",
-    "date_range_limit": "日付範囲は {dateRangeLimit} 日を超えることはできません"
+    "date_range_limit": "日付範囲は {dateRangeLimit} 日を超えることはできません",
+    "please_enter_amount_name": "ギフト名を入力してください",
+    "please_enter_audit_multiplier": "監査倍率を入力するか、0にすることはできません",
+    "please_enter_the_distribution_time": "配布時間を入力してください",
+    "please_upload_file": "ファイルをアップロードしてください"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1532,7 +1544,8 @@ export default {
     "agent_rebate_promo": "リベート代理プロモ",
     "automatic_time": "自動配信時間",
     "rebate_switch": "リベートスイッチ",
-    "gateway": "チャネル"
+    "gateway": "チャネル",
+    "sample_download": "サンプルダウンロード"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",

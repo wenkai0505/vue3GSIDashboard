@@ -4,35 +4,60 @@ import { RECEIVE_STATUS, GIFT_TYPE } from "@/utils/constants"
 import { get, post, put, deleteData } from "@/utils/request"
 import { format } from "date-fns"
 
-//列表
-export const getGiftDetailList = (params: Request.GetGiftDetailList) => {
+//禮金事件列表
+export const getGiftEventlList = (params: Request.GetGiftDetailList) => {
   const payload = {
     member_account: params.memberAccount,
     currency_id: params.currency,
-    type: params.giftType,
+    name: params.giftName,
     status: params.receiveStatus,
-    created_at_start: format(Number(params.start), "yyyy-MM-dd"),
-    created_at_end: format(Number(params.end), "yyyy-MM-dd"),
+    start_time: format(Number(params.start), "yyyy-MM-dd"),
+    end_time: format(Number(params.end), "yyyy-MM-dd"),
+    time_type: params.dateType,
     offset: params.offset,
     size: params.size
   }
-  return get<Response.GetGiftDetailList>("/gifts/list", payload, {
+  return get<Response.GetGiftDetailList>("/gifts/events/list", payload, {
+    name: "getGiftEventlList"
+  })
+}
+//禮金明細列表
+
+export const getGiftDetailList = async (params: Request.GetGiftDetailList) => {
+  const payload = {
+    member_account: params.memberAccount,
+    currency_id: params.currency,
+    //name: params.giftName,
+    status: params.receiveStatus,
+    start_time: format(Number(params.start), "yyyy-MM-dd"),
+    end_time: format(Number(params.end), "yyyy-MM-dd"),
+    time_type: params.dateType
+  }
+  return await get<Response.GetGiftDetailList>(`/gifts/events/${params.event_id}/details/list`, payload, {
     name: "getGiftDetailList"
   })
 }
-
 //取消
-export const updateGiftDetailStatus = (id: number) =>
+export const updateGiftDetailStatus = (gift_id: number) =>
   put<Response.GetGiftDetailList>(
-    `/gifts/${id}`,
+    `/gifts/${gift_id}`,
     {},
     {
       name: "updateGiftDetailStatus"
     }
   )
+//全部
+export const updateGiftDetailStatusBatch = (event_id: number) =>
+  put<Response.GetGiftDetailList>(
+    `/gifts/events/${event_id}/details/cancel`,
+    {},
+    {
+      name: "updateGiftDetailBatch"
+    }
+  )
 
 //檢查會員是否存在
-export const MemberCheckAccount = (params: { member_account_list: [] }) =>
+export const MemberCheckAccount = (params: { list: [] }) =>
   post<Response.GiftQuota>("/gifts/members/exists", params, {
     name: "MemberCheckAccount"
   })
@@ -50,3 +75,29 @@ export const GiftDispatchBatch = (params: Response.GiftQuota) =>
     name: "GiftDispatchBatch",
     needToken: true
   })
+
+//匯出
+export const giftDetailExport = async (event_id: number, params: Request.GetGiftDetailList) => {
+  const payload = {
+    member_account: params.memberAccount,
+    currency_id: params.currency,
+    //name: params.giftName,
+    status: params.receiveStatus,
+    start_time: format(Number(params.start), "yyyy-MM-dd"),
+    end_time: format(Number(params.end), "yyyy-MM-dd"),
+    time_type: params.dateType
+  }
+  const response = await get<any>(`/gifts/events/${event_id}/details/list/export`, payload, {
+    name: "giftDetailExport",
+    responseType: "blob"
+  })
+  return response
+}
+export const getMemberDetail = (id: number) =>
+  get<Response.GetMemberList>(
+    "/member/" + id + "/info",
+    {},
+    {
+      name: "getMemberDetail"
+    }
+  )

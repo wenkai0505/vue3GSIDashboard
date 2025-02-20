@@ -4,7 +4,7 @@
       <template #mainContent>
         <div class="row q-mb-md justify-end">
           <q-btn outline color="amber-9" class="q-ml-md" @click="onAdd()" v-if="permission.edit">
-            {{ $t("btn.manual_deposit") }}
+            {{ $t("btn.add_gift_money") }}
             <q-icon class="q-ml-xs" size="xs" name="savings" />
           </q-btn>
         </div>
@@ -19,24 +19,41 @@
         >
           <template #body="props">
             <q-tr>
-              <q-td key="type" :props="props">
-                {{ $t(GIFT_TYPE.I18nKeys[props.row.type as GIFT_TYPE.Enums] || "common.unknow") }}
+              <q-td key="name" :props="props">
+                {{ props.row.name }}
               </q-td>
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
+              <q-td key="wallet_type" :props="props">
+                {{
+                  props.row.wallet_type
+                    ? $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums])
+                    : "-"
+                }}
               </q-td>
+              <q-td key="currency_ids" :props="props">
+                <template v-if="props.row.currency_ids.length">
+                  <div v-for="(id, index) in props.row.currency_ids" :key="id">
+                    {{ $t(CURRENCY_TYPE.I18nKeys[id as CURRENCY_TYPE.Enums]) || "" }}
+                  </div>
+                </template>
+                <template v-else>-</template>
+              </q-td>
+
+              <q-td key="amounts" :props="props">
+                <template v-if="props.row.amounts.length">
+                  <div v-for="(amt, index) in props.row.amounts" :key="index">
+                    {{ moneyFormat(amt) }}
+                  </div>
+                </template>
+                <template v-else>-</template>
+              </q-td>
+              <!--
               <q-td key="status" :props="props">
                 {{ $t(GIFT_RECEIVE_STATUS.I18nKeys[props.row.status as GIFT_RECEIVE_STATUS.Enums] || "common.unknow") }}
-              </q-td>
+              </q-td>-->
               <q-td key="created_at" :props="props">
                 {{ genTimeFormat(props.row.created_at) }}
               </q-td>
-              <q-td key="received_at" :props="props">
-                <span v-if="props.row.status === 2">
-                  {{ genTimeFormat(props.row.received_at) }}
-                </span>
-                <span v-else>-</span>
-              </q-td>
+
               <!-- 功能 -->
               <q-td key="actions" :props="props">
                 <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
@@ -85,6 +102,7 @@
               <q-btn round dense flat icon="add" @click="triggerFileUpload" />
             </template>
           </q-file>
+          <q-btn :label="$t('edit_form.sample_download')" icon="cloud_download" @click="downloadCsv" color="primary" />
         </div>
         <div
           class="col-12"
@@ -163,7 +181,7 @@
           </q-table>
         </div>
         <!--錢包類型-->
-        <div class="col-12">
+        <div class="col-12" v-if="walletSwitch">
           <q-select
             v-model="dialogData.add.wallet_type"
             :options="dropdownData.walletList"
@@ -186,9 +204,9 @@
             :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
             @update:model-value="getMemberBalance(dialogData.add.id, dialogData.add.currency_id)"
           />
-          <div class="q-mt-md q-ml-xs" v-if="quotaModes === 'single'">
+          <!--<div class="q-mt-md q-ml-xs" v-if="quotaModes === 'single'">
             {{ $t("common.current_balance") }} : {{ balance }}
-          </div>
+          </div>-->
         </div>
         <!-- 名稱 -->
         <div class="col-12">
@@ -220,6 +238,28 @@
             :label="`* ${$t('edit_form.audit_multiple')}`"
           />
         </div>
+        <div class="col-12">
+          <DateTimePickerSingle
+            :date-time-model="dialogData.add.dispatched_at"
+            class="edit-input"
+            :label="`* ${$t('common.distribution_time')}`"
+            :with-outlined="true"
+            :with-borderless="false"
+            :useTimePicker="true"
+            :on-update-date-time="(value:any) => onDateChange(value,'dispatched_at')"
+          />
+        </div>
+        <div class="col-12">
+          <DateTimePickerSingle
+            :date-time-model="dialogData.add.expired_at"
+            class="edit-input"
+            :label="`${$t('common.overdue_time')}`"
+            :with-outlined="true"
+            :with-borderless="false"
+            :useTimePicker="true"
+            :on-update-date-time="(value:any) => onDateChange(value,'expired_at')"
+          />
+        </div>
       </div>
     </template>
   </dialog-comp>
@@ -230,17 +270,18 @@
   import { reactive, onMounted, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
+  import { useRouter, useRoute } from "vue-router"
 
-  import { getGiftDetailList, MemberCheckAccount, GiftDispatch, GiftDispatchBatch } from "@/api/giftDetail"
   import {
-    getMemberQuotaMemberSearch,
-    getMemberQuotaBalance,
-    getMemberDetail,
-    getMemberTagList,
-    MemberQuotaCheckAccount
-  } from "@/api/member"
+    getGiftEventlList,
+    MemberCheckAccount,
+    GiftDispatch,
+    GiftDispatchBatch,
+    getMemberDetail
+  } from "@/api/giftDetail"
+  import { getMemberQuotaMemberSearch, getMemberQuotaBalance, getMemberTagList } from "@/api/member"
   import type { GetGiftDetailList } from "@/api/request.type"
-  import type { giftDetailItem, EditQuota, GiftQuota } from "@/api/response.type"
+  import type { GiftQuota } from "@/api/response.type"
   import { GIFT_TYPE, GIFT_RECEIVE_STATUS, CURRENCY_TYPE, BONUS_WALLET_TYPE, ERROR_CODE } from "@/utils/constants"
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
@@ -253,6 +294,7 @@
   import { usePermission } from "@/hook/usePermission"
   import { useWalletBouns } from "@/hook/useWalletBouns"
   import Papa from "papaparse"
+  import DateTimePickerSingle from "@/components/query/dateTimePickerSingle.vue"
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -308,7 +350,7 @@
     })
   })
 
-  let { search, tableData, totalSize, tableTotal } = useSearch(getGiftDetailList)
+  let { search, tableData, totalSize, tableTotal } = useSearch(getGiftEventlList)
   let catchQueryForm: GetGiftDetailList
 
   async function onSubmit(queryForm: GetGiftDetailList) {
@@ -318,37 +360,38 @@
 
   const tableColumn: QTableProps["columns"] = [
     {
-      name: "type",
+      name: "name",
       label: t("table_header.gift_type_name"),
-      field: "type",
+      field: "name",
       sortable: false,
       align: "center"
     },
     {
-      name: "member_account",
-      label: t("table_header.account"),
-      field: "member_account",
+      name: "wallet_type",
+      label: t("table_header.wallet_type"),
+      field: "wallet_type",
       sortable: false,
       align: "center"
     },
     {
-      name: "status",
-      label: t("table_header.status"),
-      field: "status",
+      name: "currency_ids",
+      label: t("table_header.currency_distribution"),
+      field: "currency_ids",
       sortable: false,
       align: "center"
     },
+    {
+      name: "amounts",
+      label: t("table_header.distribution_amount"),
+      field: "amounts",
+      sortable: false,
+      align: "center"
+    },
+
     {
       name: "created_at",
       label: t("table_header.created_on"),
       field: "created_at",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "received_at",
-      label: t("table_header.collection_time"),
-      field: "received_at",
       sortable: false,
       align: "center"
     },
@@ -437,8 +480,13 @@
   })
 
   const dialogData = reactive({
-    add: {} as GiftQuota,
-    edit: {} as EditQuota
+    add: {
+      id: 0,
+      amount: 0,
+      dispatched_at: { from: "", fromHms: "00:00:00", dateTime: "" },
+      expired_at: { from: "", fromHms: "00:00:00", dateTime: "" }
+    } as GiftQuota,
+    edit: {} as GiftQuota
   })
   const {
     dialog: addDialog,
@@ -451,15 +499,17 @@
 
   function onAdd() {
     dialogData.add.id = 0
-    // dialogData.add.currency_id = 0
+    //dialogData.add.currency_id = 0
     dialogData.add.amount = 0
-    dialogData.add.member_account_list = []
     dialogData.add.wallet_type = BONUS_WALLET_TYPE.Enums.GENERALLY
     dialogData.add.rate = 1
     dialogData.add.name = ""
-    dialogData.add.dispatched_at = ""
-    dialogData.add.expired_at = ""
-
+    dialogData.add.dispatched_at.from = ""
+    dialogData.add.dispatched_at.fromHms = "00:00:00"
+    dialogData.add.dispatched_at.dateTime = ""
+    dialogData.add.expired_at.from = ""
+    dialogData.add.expired_at.fromHms = "00:00:00"
+    dialogData.add.expired_at.dateTime = ""
     //會員詳細
     dialogMemberData[0].id = 0
 
@@ -475,8 +525,6 @@
   }
 
   async function handleAdd() {
-    openAddLoading()
-
     const sendData = {
       id: dialogData.add.id,
       currency_id: dialogData.add.currency_id,
@@ -484,22 +532,40 @@
       name: dialogData.add.name,
       amount: dialogData.add.amount,
       rate: dialogData.add.rate,
-      dispatched_at: dialogData.add.dispatched_at,
-      expired_at: dialogData.add.expired_at,
+      dispatched_at: dialogData.add.dispatched_at.dateTime,
+      expired_at: dialogData.add.expired_at.dateTime,
       list: csvResultData.value
-        .filter((item: { member_account: string; results: number }) => item.results !== 0)
-        .map((item: { member_account: string; results: number }) => item.member_account)
+        .filter((item: { results: number }) => item.results === 1)
+        .map(({ id, member_account, amount }) => ({
+          id,
+          account: member_account,
+          amount: Number(amount)
+        }))
     }
-    /*console.log(auditRate)
-    return*/
-
+    if (quotaModes.value !== "single" && sendData.list.length <= 0) {
+      errorMsg("error_msg.please_upload_file")
+      return
+    }
     if (!sendData.id && quotaModes.value === "single") {
       errorMsg("error_msg.please_select_member_account")
       return
-    } else if (sendData.amount <= 0) {
+    } else if (!sendData.currency_id && sendData.currency_id !== null) {
+      errorMsg("error_msg.please_select_currency")
+      return
+    } else if (sendData.name === "") {
+      errorMsg("error_msg.please_enter_amount_name")
+      return
+    } else if (sendData.amount <= 0 && quotaModes.value === "single") {
       errorMsg("error_msg.the_amount_greater_than_0")
       return
+    } else if (sendData.rate === 0 || sendData.rate === "") {
+      errorMsg("error_msg.please_enter_audit_multiplier")
+      return
+    } else if (sendData.dispatched_at === "") {
+      errorMsg("error_msg.please_enter_the_distribution_time")
+      return
     }
+    openAddLoading()
     let res
     if (quotaModes.value === "single") {
       res = await GiftDispatch(sendData)
@@ -559,22 +625,25 @@
   }
   const handleParsedData = async (result: Papa.ParseResult<unknown>) => {
     const sendData = {
-      member_account_list: result.data.map((item: {}) => Object.values(item)[0])
+      list: result.data.map((item: {}) => Object.values(item)[0])
     }
 
-    const res = await MemberQuotaCheckAccount(sendData)
+    const res = await MemberCheckAccount(sendData)
     openAddLoading()
     if (res?.code === 0) {
-      const members = res.data as GiftQuota
+      const members = res.data.list as { id: number; account: string }[]
 
       csvResultData.value = result.data.map((member: { account: string; amount: number }) => {
-        const account = member.account
+        const foundMember = members.find((m) => m.account === member.account)
         return {
-          member_account: account,
-          results: members.includes(account) ? 0 : 1,
-          amount: member.amount
+          member_account: member.account,
+          results: foundMember ? 1 : 0, // 有匹配到則為 1，否則為 0
+          amount: member.amount,
+          id: foundMember ? foundMember.id : 0
         }
       })
+      console.log(csvResultData.value)
+      closeAddLoading()
     } else {
       $q.notify({
         type: "negative",
@@ -637,14 +706,9 @@
     const member = accountOption.value.find((item: { label: string; value: number }) => item.label === value)
     if (member !== undefined) {
       getMemberBalance(member["value"], dialogData.add.currency_id)
-      const sendData = {
-        id: member["value"]
-      }
 
-      const res = await getMemberDetail(sendData)
+      const res = await getMemberDetail(member["value"])
       Object.assign(memberData, res.data)
-      console.log(memberData)
-      console.log(dialogData.add.currency_id)
 
       dialogMemberData[0].id = memberData.id
       dialogMemberData[0].member_level = memberData.member_level
@@ -687,10 +751,8 @@
     } else if (mode === "edit") {
       id = dialogData.edit.id
     }
-    const sendData = {
-      id: id
-    }
-    const res = await getMemberDetail(sendData)
+
+    const res = await getMemberDetail(id)
     Object.assign(memberData, res.data)
     dialogMemberData[0].id = memberData.id
     dialogMemberData[0].member_level = memberData.member_level
@@ -724,5 +786,41 @@
       }
     }
     return ""
+  }
+
+  function onDateChange(value: { from: string; fromHms: string }, key: "dispatched_at" | "expired_at") {
+    if (!dialogData.add[key]) {
+      dialogData.add[key] = { from: "", fromHms: "", dateTime: "" } // 確保它是物件
+    }
+    dialogData.add[key].dateTime = `${value.from} ${value.fromHms}`
+  }
+
+  const router = useRouter()
+  const route = useRoute()
+  const onAction = (row: any) => {
+    const { memberAccount, start, end, dateType, receiveStatus, currency } = route.query
+    router.push({
+      name: "GiftDdetails",
+      params: {
+        id: row.id
+      },
+      query: {
+        memberAccount,
+        start,
+        end,
+        dateType,
+        receiveStatus,
+        currency
+      }
+    })
+  }
+  const downloadCsv = () => {
+    const csvUrl = () => new URL(`/src/assets/csv/csvDemo.csv`, import.meta.url).href
+    const link = document.createElement("a")
+    link.href = csvUrl()
+    link.download = "csvDemo.csv"
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
   }
 </script>

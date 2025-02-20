@@ -280,6 +280,7 @@ export default {
     "have_read": "Đã đọc",
     "unread": "Chưa đọc",
     "sure_to_force_all_send_reward": "Bạn có chắc chắn muốn phân phối tất cả không?",
+    "sure_to_cancel": "Bạn có chắc chắn muốn hủy tất cả không?",
     "add_and_edit_withdrawal_method": "Thêm/chỉnh sửa phương thức rút tiền",
     "delete_withdrawal settings": "Thao tác này sẽ xóa vĩnh viễn cài đặt rút tiền. Bạn có muốn tiếp tục không?",
     "Image2mb": "Tệp hình ảnh không được vượt quá 2MB",
@@ -572,7 +573,8 @@ export default {
     "batch_adjustment": "Điều chỉnh hàng loạt",
     "please_select_file": "Vui lòng chọn một tập tin",
     "locked": "Khóa",
-    "has_locked": "Đã Bị Khóa"
+    "has_locked": "Đã Bị Khóa",
+    "add_gift_money": "Thêm tiền quà tặng"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -703,7 +705,7 @@ export default {
     "services": "Dịch vụ",
     "commission_name": "Tên hoa hồng",
     "payment_types": "Các loại thanh toán",
-    "save_status": "Lưu trạng thái",
+    "save_status": "Trạng thái",
     "first_deposit": "Khoản tiền gửi đầu tiên",
     "tier_when_depositing": "Cấp độ khi gửi tiền",
     "payer": "Nhà cung cấp thanh toán",
@@ -727,7 +729,8 @@ export default {
     "wallet_type": "Loại ví",
     "self_exclusion_status": "Trạng thái tự loại trừ",
     "collaboration_domain": "Tên miền",
-    "ref_trans_code": "Mã thanh toán"
+    "ref_trans_code": "Mã thanh toán",
+    "gift_name": "Tên quà tặng"
   },
   "table_header": {
     "before_after_login": "Trước/sau khi đăng nhập",
@@ -1120,7 +1123,10 @@ export default {
     "last_operation_time": "Thời gian hoạt động cuối cùng",
     "supplier_update_time": "Thời gian cập nhật nhà cung cấp",
     "supplier_status": "Trạng thái nhà cung cấp",
-    "kyc_status": "Trạng thái KYC"
+    "kyc_status": "Trạng thái KYC",
+    "distribution_amount": "Số tiền phân phối",
+    "currency_distribution": "Phân phối tiền tệ",
+    "claim_amount": "Nhận số tiền"
   },
   "message": {
     "success": "Thành công",
@@ -1136,7 +1142,9 @@ export default {
     "distributed_failed": "Phân phối không thành công",
     "download_successful": "tải về thành công",
     "agent_id_exists": "ID đại lý tồn tại",
-    "level_id_cannot_be_empty": "ID cấp không được để trống"
+    "level_id_cannot_be_empty": "ID cấp không được để trống",
+    "cancellation_successful": "Hủy thành công",
+    "cancellation_failed": "Hủy thất bại"
   },
   "member_level": {
     "modify_by_single": "Thay đổi duy nhất",
@@ -1375,7 +1383,11 @@ export default {
     "cannot_less_than": "Không thể ít hơn",
     "cannot_be_approved": "Đơn hàng này đã bị hủy bởi người chơi, không thể chấp thuận.",
     "cannot_be_rejected": "Đơn hàng này đã bị hủy bởi người chơi, không thể từ chối.",
-    "date_range_limit": "Khoảng thời gian không được vượt quá {dateRangeLimit} ngày"
+    "date_range_limit": "Khoảng thời gian không được vượt quá {dateRangeLimit} ngày",
+    "please_enter_amount_name": "Vui lòng nhập tên tiền thưởng.",
+    "please_enter_audit_multiplier": "Vui lòng nhập hệ số kiểm toán hoặc không thể là 0.",
+    "please_enter_the_distribution_time": "Vui lòng nhập thời gian phát thưởng.",
+    "please_upload_file": "Vui lòng tải lên tệp tin"
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
@@ -1532,7 +1544,8 @@ export default {
     "agent_rebate_promo": "Khuyến mãi hoàn hoa hồng",
     "automatic_time": "Thời gian phát tự động",
     "rebate_switch": "Công tắc hoàn tiền",
-    "gateway": "kênh rút"
+    "gateway": "kênh rút",
+    "sample_download": "Tải xuống mẫu"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Cấm gửi tiền",

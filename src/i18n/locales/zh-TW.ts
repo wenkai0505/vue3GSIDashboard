@@ -280,6 +280,7 @@ export default {
     "have_read": "已讀",
     "unread": "未讀",
     "sure_to_force_all_send_reward": "確認要全部派發嗎",
+    "sure_to_cancel": "確認要全部取消嗎",
     "add_and_edit_withdrawal_method": "新增/编辑取款方式",
     "delete_withdrawal settings": "此操作將永久刪除取款設定，是否繼續？",
     "Image2mb": "圖片檔案不超過2MB",
@@ -572,7 +573,8 @@ export default {
     "batch_adjustment": "批次調整",
     "please_select_file": "請選擇檔案",
     "locked": "鎖定",
-    "has_locked": "已被鎖定"
+    "has_locked": "已被鎖定",
+    "add_gift_money": "新增禮金"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -703,7 +705,7 @@ export default {
     "services": "服務",
     "commission_name": "佣金名稱",
     "payment_types": "支付類型",
-    "save_status": "存入狀態",
+    "save_status": "狀態",
     "first_deposit": "首存",
     "tier_when_depositing": "存款時層級",
     "payer": "支付商",
@@ -727,7 +729,8 @@ export default {
     "wallet_type": "錢包類型",
     "self_exclusion_status": "自我排除狀態",
     "collaboration_domain": "網域名稱",
-    "ref_trans_code": "支付商編號"
+    "ref_trans_code": "支付商編號",
+    "gift_name": "禮金名稱"
   },
   "table_header": {
     "before_after_login": "登入前/後",
@@ -1120,7 +1123,10 @@ export default {
     "last_operation_time": "最後操作時間",
     "supplier_update_time": "供應商更新時間",
     "supplier_status": "供應商狀態",
-    "kyc_status": "KYC狀態"
+    "kyc_status": "KYC狀態",
+    "distribution_amount": "派發金額",
+    "currency_distribution": "派發幣別",
+    "claim_amount": "領取金額"
   },
   "message": {
     "success": "成功",
@@ -1136,7 +1142,9 @@ export default {
     "distributed_failed": "派發失敗",
     "download_successful": "下載成功",
     "agent_id_exists": "代理ID已存在",
-    "level_id_cannot_be_empty": "等級 ID 不能為空"
+    "level_id_cannot_be_empty": "等級 ID 不能為空",
+    "cancellation_successful": "取消成功",
+    "cancellation_failed": "取消失敗"
   },
   "member_level": {
     "modify_by_single": "單筆異動",
@@ -1375,7 +1383,11 @@ export default {
     "cannot_less_than": "不可小於",
     "cannot_be_approved": "此訂單已由玩家取消，無法通過",
     "cannot_be_rejected": "此訂單已由玩家取消，無法拒絕",
-    "date_range_limit": "日期區間不可超過 {dateRangeLimit} 天"
+    "date_range_limit": "日期區間不可超過 {dateRangeLimit} 天",
+    "please_enter_amount_name": "請輸入禮金名稱",
+    "please_enter_audit_multiplier": "請輸入稽核倍數或不可為0",
+    "please_enter_the_distribution_time": "請輸入派發時間",
+    "please_upload_file": "請匯入檔案"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",
@@ -1532,7 +1544,8 @@ export default {
     "agent_rebate_promo": "反佣代理廣宣",
     "automatic_time": "自動派發時間",
     "rebate_switch": "返佣開關",
-    "gateway": "渠道"
+    "gateway": "渠道",
+    "sample_download": "範例下載"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

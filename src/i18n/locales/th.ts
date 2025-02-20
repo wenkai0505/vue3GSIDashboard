@@ -280,6 +280,7 @@ export default {
     "have_read": "ได้อ่าน",
     "unread": "ยังไม่ได้อ่าน",
     "sure_to_force_all_send_reward": "คุณแน่ใจหรือไม่ว่าต้องการบังคับใช้การกระจายทั้งหมด",
+    "sure_to_cancel": "คุณแน่ใจหรือไม่ว่าต้องการยกเลิกทั้งหมด?",
     "add_and_edit_withdrawal_method": "เพิ่ม/แก้ไขวิธีการถอนเงิน",
     "delete_withdrawal settings": "การดำเนินการนี้จะลบการตั้งค่าการถอนออกอย่างถาวร คุณต้องการดำเนินการต่อหรือไม่?",
     "Image2mb": "ไฟล์ภาพไม่ควรเกิน 2MB",
@@ -572,7 +573,8 @@ export default {
     "batch_adjustment": "การปรับแบทช์",
     "please_select_file": "กรุณาเลือกไฟล์",
     "locked": "ล็อก",
-    "has_locked": "ถูกล็อกแล้ว"
+    "has_locked": "ถูกล็อกแล้ว",
+    "add_gift_money": "เพิ่มเงินของขวัญ"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -703,7 +705,7 @@ export default {
     "services": "บริการ",
     "commission_name": "ชื่อคอมมิชชั่น",
     "payment_types": "ประเภทการชำระเงิน",
-    "save_status": "บันทึกสถานะ",
+    "save_status": "สถานะ",
     "first_deposit": "ฝากครั้งแรก",
     "tier_when_depositing": "ระดับเมื่อทำการฝากเงิน",
     "payer": "ผู้ให้บริการชำระเงิน",
@@ -727,7 +729,8 @@ export default {
     "wallet_type": "ประเภทกระเป๋าสตางค์",
     "self_exclusion_status": "สถานะการยกเว้นตนเอง",
     "collaboration_domain": "ชื่อโดเมน",
-    "ref_trans_code": "รหัสชำระเงิน"
+    "ref_trans_code": "รหัสชำระเงิน",
+    "gift_name": "ชื่อของขวัญ"
   },
   "table_header": {
     "before_after_login": "ก่อน/หลังการเข้าสู่ระบบ",
@@ -1120,7 +1123,10 @@ export default {
     "last_operation_time": "เวลาทำงานล่าสุด",
     "supplier_update_time": "เวลาการอัปเดตของซัพพลายเออร์ ",
     "supplier_status": "สถานะของซัพพลายเออร์",
-    "kyc_status": "สถานะ KYC"
+    "kyc_status": "สถานะ KYC",
+    "distribution_amount": "จำนวนการจำหน่าย",
+    "currency_distribution": "การแจกจ่ายสกุลเงิน",
+    "claim_amount": "รับจำนวนเงิน"
   },
   "message": {
     "success": "ความสำเร็จ",
@@ -1136,7 +1142,9 @@ export default {
     "distributed_failed": "การแจกจ่ายล้มเหลว",
     "download_successful": "ดาวน์โหลดสำเร็จ",
     "agent_id_exists": "มีรหัสตัวแทนอยู่",
-    "level_id_cannot_be_empty": "ระดับ ID ห้ามว่าง"
+    "level_id_cannot_be_empty": "ระดับ ID ห้ามว่าง",
+    "cancellation_successful": "ยกเลิกสำเร็จ",
+    "cancellation_failed": "ยกเลิกไม่สำเร็จ"
   },
   "member_level": {
     "modify_by_single": "การเปลี่ยนแปลงเพียงครั้งเดียว",
@@ -1375,7 +1383,11 @@ export default {
     "cannot_less_than": "ไม่สามารถน้อยกว่าได้",
     "cannot_be_approved": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถอนุมัติได้",
     "cannot_be_rejected": "คำสั่งซื้อนี้ถูกยกเลิกโดยผู้เล่น ไม่สามารถปฏิเสธได้",
-    "date_range_limit": "ช่วงวันที่ต้องไม่เกิน {dateRangeLimit} วัน"
+    "date_range_limit": "ช่วงวันที่ต้องไม่เกิน {dateRangeLimit} วัน",
+    "please_enter_amount_name": "กรุณากรอกชื่อของขวัญ",
+    "please_enter_audit_multiplier": "กรุณากรอกตัวคูณการตรวจสอบหรือไม่สามารถเป็น 0 ได้",
+    "please_enter_the_distribution_time": "กรุณากรอกเวลาการแจกจ่าย",
+    "please_upload_file": "กรุณาอัปโหลดไฟล์"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",
@@ -1532,7 +1544,8 @@ export default {
     "agent_rebate_promo": "โปรโมชันคืนค่าคอม",
     "automatic_time": "เวลาส่งอัตโนมัติ",
     "rebate_switch": "สวิตช์คืนเงิน",
-    "gateway": "ช่องทาง"
+    "gateway": "ช่องทาง",
+    "sample_download": "ดาวน์โหลดตัวอย่าง"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "ห้ามฝากเงิน",

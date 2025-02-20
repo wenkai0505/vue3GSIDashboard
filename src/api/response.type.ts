@@ -2343,8 +2343,18 @@ export type GiftQuota = {
   currency_id: number
   wallet_type: number
   name: string
-  rate: number
-  dispatched_at: string
-  expired_at: string
-  member_account_list: Object[]
+  amount: number
+  rate: number | string
+
+  dispatched_at: {
+    from: string
+    fromHms: string
+    dateTime: string
+  }
+
+  expired_at: {
+    from: string
+    fromHms: string
+    dateTime: string
+  }
 }
