@@ -108,12 +108,14 @@
   import { useWalletBouns } from "@/hook/useWalletBouns"
   import { useSiteStore } from "src/stores/siteStore"
   import { useQueryStore } from "@/stores/queryStore"
+  import { useUserInfo } from "@/hook/useUserInfo"
 
   const { permission } = usePermission()
   const { walletSwitch } = useWalletBouns()
   const { t } = useI18n()
   const siteStore = useSiteStore()
   const queryStore = useQueryStore()
+  const { isAnibetAgent } = useUserInfo()
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
@@ -259,7 +261,7 @@
       },
       {
         name: "profit",
-        label: t("table_header.winlose_amount"),
+        label: isAnibetAgent.value ? t("table_header.ggr_amount") : t("table_header.winlose"),
         field: "profit",
         sortable: false,
         align: "center",

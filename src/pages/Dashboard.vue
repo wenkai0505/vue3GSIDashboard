@@ -180,14 +180,24 @@
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
   import * as Response from "@/api/response.type"
   import { useTimeZoneStore } from "@/stores/timezoneStore"
+  import { useUserInfo } from "@/hook/useUserInfo"
 
   const { moneyFormat, roundDown } = useCommon()
   const timezoneStore = useTimeZoneStore()
+  const { isAnibetAgent } = useUserInfo()
   const { t } = useI18n()
   enum ChartColumn {
     Betting = "total_betting",
     Winloss = "total_winloss",
     Trend = "total_trend"
+  }
+
+  function getChartColumnTitle(i18nKey: string) {
+    if (isAnibetAgent.value && i18nKey === ChartColumn.Winloss) {
+      return t("table_header.ggr")
+    }
+
+    return t(`chart_header.${i18nKey}`)
   }
 
   const { statisticsImg } = useImage()
@@ -213,7 +223,7 @@
       prependString: undefined
     },
     [STATISTICS.Enums.TodayWinloss]: {
-      label: "statistics_label.today_winloss",
+      label: isAnibetAgent.value ? "table_header.ggr" : "statistics_label.today_winloss",
       icon: STATISTICS.Enums.TodayWinloss,
       bgColor: "green-2",
       color: "green-8",
@@ -231,7 +241,7 @@
       prependString: undefined
     },
     [STATISTICS.Enums.YesterdayWinloss]: {
-      label: "statistics_label.yesterday_winloss",
+      label: isAnibetAgent.value ? "table_header.yesterday_ggr" : "statistics_label.yesterday_winloss",
       icon: STATISTICS.Enums.YesterdayWinloss,
       bgColor: "teal-2",
       color: "teal-5",
@@ -265,9 +275,9 @@
     },
     legend: {
       data: [
-        t(`chart_header.${ChartColumn.Betting}`),
-        t(`chart_header.${ChartColumn.Winloss}`),
-        t(`chart_header.${ChartColumn.Trend}`)
+        getChartColumnTitle(ChartColumn.Betting),
+        getChartColumnTitle(ChartColumn.Winloss),
+        getChartColumnTitle(ChartColumn.Trend)
       ]
     },
     xAxis: [
@@ -281,9 +291,9 @@
     ],
     yAxis: [
       {
-        id: t(`chart_header.${ChartColumn.Betting}`),
+        id: getChartColumnTitle(ChartColumn.Betting),
         type: "value",
-        name: t(`chart_header.${ChartColumn.Betting}`),
+        name: getChartColumnTitle(ChartColumn.Betting),
         nameTextStyle: {
           color: "#F32B57"
         },
@@ -292,9 +302,9 @@
         }
       },
       {
-        id: t(`chart_header.${ChartColumn.Winloss}`),
+        id: getChartColumnTitle(ChartColumn.Winloss),
         type: "value",
-        name: t(`chart_header.${ChartColumn.Winloss}`),
+        name: getChartColumnTitle(ChartColumn.Winloss),
         nameTextStyle: {
           color: "#17B039"
         },
@@ -305,8 +315,8 @@
     ],
     series: [
       {
-        id: t(`chart_header.${ChartColumn.Betting}`),
-        name: t(`chart_header.${ChartColumn.Betting}`),
+        id: getChartColumnTitle(ChartColumn.Betting),
+        name: getChartColumnTitle(ChartColumn.Betting),
         type: "bar",
         barWidth: "16",
         itemStyle: {
@@ -321,8 +331,8 @@
         data: [] as number[]
       },
       {
-        id: t(`chart_header.${ChartColumn.Winloss}`),
-        name: t(`chart_header.${ChartColumn.Winloss}`),
+        id: getChartColumnTitle(ChartColumn.Winloss),
+        name: getChartColumnTitle(ChartColumn.Winloss),
         type: "bar",
         barWidth: "16",
         itemStyle: {
@@ -337,8 +347,8 @@
         data: [] as number[]
       },
       {
-        id: t(`chart_header.${ChartColumn.Trend}`),
-        name: t(`chart_header.${ChartColumn.Trend}`),
+        id: getChartColumnTitle(ChartColumn.Trend),
+        name: getChartColumnTitle(ChartColumn.Trend),
         type: "line",
         yAxisIndex: 1,
         symbol: "emptyCircle",
@@ -600,17 +610,17 @@
     chart?.dispose()
   })
 
-  // 重置資料
+  //TODO: 重置資料
   function resetChartOptions() {
     const currentXAxisIndex = chartOptions.xAxis.findIndex((xAxisItem) => xAxisItem.type === "category")
     const currentSeriesBettingIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Betting}`)
+      (seriesItem) => seriesItem.id === getChartColumnTitle(ChartColumn.Betting)
     )
     const currentSeriesWinlossIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Winloss}`)
+      (seriesItem) => seriesItem.id === getChartColumnTitle(ChartColumn.Winloss)
     )
     const currentSeriesTrendIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Trend}`)
+      (seriesItem) => seriesItem.id === getChartColumnTitle(ChartColumn.Trend)
     )
 
     chartOptions.xAxis[currentXAxisIndex].data.length = 0
@@ -623,13 +633,13 @@
   function genDataToChartOptions() {
     const currentXAxisIndex = chartOptions.xAxis.findIndex((xAxisItem) => xAxisItem.type === "category")
     const currentSeriesBettingIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Betting}`)
+      (seriesItem) => seriesItem.id === getChartColumnTitle(ChartColumn.Betting)
     )
     const currentSeriesWinlossIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Winloss}`)
+      (seriesItem) => seriesItem.id === getChartColumnTitle(ChartColumn.Winloss)
     )
     const currentSeriesTrendIndex = chartOptions.series.findIndex(
-      (seriesItem) => seriesItem.id === t(`chart_header.${ChartColumn.Trend}`)
+      (seriesItem) => seriesItem.id === getChartColumnTitle(ChartColumn.Trend)
     )
 
     // 塞資料
