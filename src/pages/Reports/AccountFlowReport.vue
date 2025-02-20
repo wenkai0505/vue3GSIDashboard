@@ -79,6 +79,10 @@
                     <!--上級返佣-->
                     {{ $t("account_flow_type.referral_rebate") }}
                   </div>
+                  <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.BONUS_GIFT">
+                    <!--禮金-->
+                    {{ props.row.metadata.gift_event_name }}
+                  </div>
                 </q-td>
                 <q-td key="amount" :props="props">
                   {{ moneyFormat(props.row.amount, 2) }}
@@ -270,8 +274,7 @@
     ACCOUNT_FLOW_TYPE.Enums.COMMISSION,
     ACCOUNT_FLOW_TYPE.Enums.BONUS_WALLET_TRANSFER,
     ACCOUNT_FLOW_TYPE.Enums.VIP_BONUS,
-    ACCOUNT_FLOW_TYPE.Enums.BIRTHDAY_BONUS,
-    ACCOUNT_FLOW_TYPE.Enums.BONUS_GIFT
+    ACCOUNT_FLOW_TYPE.Enums.BIRTHDAY_BONUS
   ]
   const transCodeTypes = [
     ACCOUNT_FLOW_TYPE.Enums.DEPOSIT,
@@ -284,8 +287,7 @@
   const transCodeShow = [
     ACCOUNT_FLOW_TYPE.Enums.BONUS_WALLET_TRANSFER,
     ACCOUNT_FLOW_TYPE.Enums.VIP_BONUS,
-    ACCOUNT_FLOW_TYPE.Enums.BIRTHDAY_BONUS,
-    ACCOUNT_FLOW_TYPE.Enums.BONUS_GIFT
+    ACCOUNT_FLOW_TYPE.Enums.BIRTHDAY_BONUS
   ]
 
   const selectedLanguage = ref(languageStore.currentLanguage)

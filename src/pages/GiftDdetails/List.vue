@@ -816,12 +816,19 @@
     })
   }
   const downloadCsv = () => {
-    const csvUrl = () => new URL(`/src/assets/csv/csvDemo.csv`, import.meta.url).href
-    console.log(csvUrl())
-    console.log(csvUrl)
+    const data = [
+      ["account", "amount"],
+      ["test1", 100],
+      ["test2", 200],
+      ["sjtest05g", 200]
+    ]
+
+    let csvContent = "data:text/csv;charset=utf-8," + data.map((row) => row.join(",")).join("\n")
+
+    const encodedUri = encodeURI(csvContent)
     const link = document.createElement("a")
-    link.href = csvUrl()
-    link.download = "csvDemo.csv"
+    link.setAttribute("href", encodedUri)
+    link.setAttribute("download", "csvDemo.csv")
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
