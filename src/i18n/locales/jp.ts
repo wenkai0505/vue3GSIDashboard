@@ -1102,6 +1102,9 @@ export default {
     "avg_betting_count": "プレイヤーごとの平均ベット回数",
     "payout_amount": "支払額",
     "ggr": "総ゲーム収益（GGR）",
+    "yesterday_ggr": "昨日の総ゲーム収益（GGR）",
+    "ggr_amount": " GGR 金額",
+    "ggr_ratio": "GGR 比率",
     "promo_spend": "プロモーション支出",
     "net_ggr": "純GGR",
     "d_ggr": "D - GGR %（プロモーション / GGR）",
@@ -1843,7 +1846,8 @@ export default {
     "birthday_bonus": "誕生日特典",
     "bonus_wallet_trans": "ボーナス送金",
     "affiliate_agent_rebate": "エージェント協業コミッション",
-    "referral_rebate": "紹介手数料"
+    "referral_rebate": "紹介手数料",
+    "bouns_gift": "贈与金"
   },
   "kyc_type": {
     "id": "IDカード",

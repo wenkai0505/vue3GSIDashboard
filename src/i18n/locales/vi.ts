@@ -1102,6 +1102,9 @@ export default {
     "avg_betting_count": "Số lần cược trung bình mỗi người chơi",
     "payout_amount": "Số tiền trả",
     "ggr": "Tổng doanh thu trò chơi (GGR)",
+    "yesterday_ggr": "Tổng doanh thu game (GGR) ngày hôm qua",
+    "ggr_amount": "Số tiền GGR",
+    "ggr_ratio": "Tỷ lệ GGR",
     "promo_spend": "Chi tiêu khuyến mãi",
     "net_ggr": "GGR ròng",
     "d_ggr": "D - GGR % (Khuyến mãi / GGR)",
@@ -1843,7 +1846,8 @@ export default {
     "birthday_bonus": "Phần thưởng sinh nhật",
     "bonus_wallet_trans": "Chuyển tiền thưởng",
     "affiliate_agent_rebate": "Hoa hồng hợp tác đại lý",
-    "referral_rebate": "Hoa hồng giới thiệu"
+    "referral_rebate": "Hoa hồng giới thiệu",
+    "bouns_gift": "Tiền mừng"
   },
   "kyc_type": {
     "id": "CMND",

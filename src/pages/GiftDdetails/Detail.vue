@@ -46,7 +46,7 @@
                 <template v-else>-</template>
               </q-td>
               <q-td key="received" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.received?.currency_id as CURRENCY_TYPE.Enums] || "") }}
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.received?.currency_id as CURRENCY_TYPE.Enums] || "-") }}
               </q-td>
               <q-td key="received" :props="props">
                 {{ moneyFormat(props.row.received.amount) }}
@@ -377,7 +377,6 @@
     }
     const res = await getExportExcel(sendData)
     if (res?.code === 0) {
-      console.log(VITE_APP_BASE_API)
       const fileUrl = `${VITE_APP_BASE_API}/${res.data.path}`
       // 生成一個隱藏的 <a> 標籤
       const a = document.createElement("a")

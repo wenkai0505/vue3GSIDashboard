@@ -1102,6 +1102,9 @@ export default {
     "avg_betting_count": "人均投注次數",
     "payout_amount": "派彩金額",
     "ggr": "總遊戲毛收入 (GGR)",
+    "yesterday_ggr": "昨日總遊戲毛收入 (GGR)",
+    "ggr_amount": "GGR 金額",
+    "ggr_ratio": "GGR 比率",
     "promo_spend": "優惠金額",
     "net_ggr": "淨遊戲毛收入(Net GGR)",
     "d_ggr": "優惠佔GGR比例(D-GGR % Promo/GGR)",
@@ -1843,7 +1846,8 @@ export default {
     "birthday_bonus": "生日獎勵",
     "bonus_wallet_trans": "贈金轉帳",
     "affiliate_agent_rebate": "合營代理返佣",
-    "referral_rebate": "上級返佣"
+    "referral_rebate": "上級返佣",
+    "bouns_gift": "禮金"
   },
   "kyc_type": {
     "id": "身分證",

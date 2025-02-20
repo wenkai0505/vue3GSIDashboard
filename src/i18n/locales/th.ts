@@ -1102,6 +1102,9 @@ export default {
     "avg_betting_count": "จำนวนการวางเดิมพันเฉลี่ยต่อผู้เล่น",
     "payout_amount": "จำนวนเงินจ่าย",
     "ggr": "รายได้จากเกมรวม (GGR)",
+    "yesterday_ggr": "รายได้รวมจากเกม (GGR) เมื่อวานนี้",
+    "ggr_amount": "จำนวนเงิน GGR",
+    "ggr_ratio": "อัตราส่วน GGR",
     "promo_spend": "การใช้จ่ายโปรโมชัน",
     "net_ggr": "GGR ที่เป็นเน็ต",
     "d_ggr": "D - GGR % (โปรโมชัน / GGR)",
@@ -1843,7 +1846,8 @@ export default {
     "birthday_bonus": "รางวัลวันเกิด",
     "bonus_wallet_trans": "การโอนโบนัส",
     "affiliate_agent_rebate": "ค่าคอมมิชชั่นความร่วมมือของตัวแทน",
-    "referral_rebate": "ค่าคอมมิชชั่นแนะนำ"
+    "referral_rebate": "ค่าคอมมิชชั่นแนะนำ",
+    "bouns_gift": "เงินของขวัญ"
   },
   "kyc_type": {
     "id": "บัตรประจำตัวประชาชน",

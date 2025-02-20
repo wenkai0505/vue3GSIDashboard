@@ -1102,6 +1102,9 @@ export default {
     "avg_betting_count": "Average Betting Count per Player",
     "payout_amount": "Payout Amount",
     "ggr": "GGR",
+    "yesterday_ggr": "Yesterday's GGR",
+    "ggr_amount": "GGR Amount",
+    "ggr_ratio": "GGR Ratio",
     "promo_spend": "Promo Spend",
     "net_ggr": "Net GGR",
     "d_ggr": "D - GGR % (Promo / GGR)",
@@ -1843,7 +1846,8 @@ export default {
     "birthday_bonus": "Birthday Bonus",
     "bonus_wallet_trans": "Bonus Transfer",
     "affiliate_agent_rebate": "Agent Collaboration Commission",
-    "referral_rebate": "Referral Commission"
+    "referral_rebate": "Referral Commission",
+    "bouns_gift": "Bouns Gift"
   },
   "kyc_type": {
     "id": "ID card",
