@@ -3,6 +3,9 @@ import type * as Response from "@/api/response.type"
 import { RECEIVE_STATUS, GIFT_TYPE } from "@/utils/constants"
 import { get, post, put, deleteData } from "@/utils/request"
 import { format } from "date-fns"
+import { useCommon } from "@/hook/useCommon"
+
+const { genTimeFormat } = useCommon()
 
 //禮金事件列表
 export const getGiftEventlList = (params: Request.GetGiftDetailList) => {
@@ -11,8 +14,8 @@ export const getGiftEventlList = (params: Request.GetGiftDetailList) => {
     currency_id: params.currency,
     name: params.giftName,
     status: params.receiveStatus,
-    start_time: format(Number(params.start), "yyyy-MM-dd"),
-    end_time: format(Number(params.end), "yyyy-MM-dd"),
+    start_time: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
+    end_time: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
     time_type: params.dateType,
     offset: params.offset,
     size: params.size
@@ -29,8 +32,8 @@ export const getGiftDetailList = async (params: Request.GetGiftDetailList) => {
     currency_id: params.currency,
     //name: params.giftName,
     status: params.receiveStatus,
-    start_time: format(Number(params.start), "yyyy-MM-dd"),
-    end_time: format(Number(params.end), "yyyy-MM-dd"),
+    start_time: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
+    end_time: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
     time_type: params.dateType
   }
   return await get<Response.GetGiftDetailList>(`/gifts/events/${params.event_id}/details/list`, payload, {
@@ -83,8 +86,8 @@ export const giftDetailExport = async (event_id: number, params: Request.GetGift
     currency_id: params.currency,
     //name: params.giftName,
     status: params.receiveStatus,
-    start_time: format(Number(params.start), "yyyy-MM-dd"),
-    end_time: format(Number(params.end), "yyyy-MM-dd"),
+    start_time: genTimeFormat(Number(params.start), "yyyy-MM-dd HH:mm:ss", false),
+    end_time: genTimeFormat(Number(params.end), "yyyy-MM-dd HH:mm:ss", false),
     time_type: params.dateType
   }
   const response = await get<any>(`/gifts/events/${event_id}/details/list/export`, payload, {

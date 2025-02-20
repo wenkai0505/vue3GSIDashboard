@@ -1,12 +1,12 @@
 export enum Enums {
   /**建立時間 */
-  Created = 0,
+  Created = 1,
   /** 派發時間 */
-  Distribution = 1,
+  Distribution = 2,
   /** 領取 */
-  Collection = 2,
+  Collection = 3,
   /** 逾期 */
-  Overdue = 3
+  Overdue = 4
 }
 
 export const I18nKeys: Record<Enums, string> = {

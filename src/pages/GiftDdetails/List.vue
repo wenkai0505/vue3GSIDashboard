@@ -305,6 +305,7 @@
     useGiftName: true,
     useReceiveStatus: true,
     useDatePicker: true,
+    useTimePicker: true,
     useReceiveDateType: true
   })
 
@@ -816,6 +817,8 @@
   }
   const downloadCsv = () => {
     const csvUrl = () => new URL(`/src/assets/csv/csvDemo.csv`, import.meta.url).href
+    console.log(csvUrl())
+    console.log(csvUrl)
     const link = document.createElement("a")
     link.href = csvUrl()
     link.download = "csvDemo.csv"

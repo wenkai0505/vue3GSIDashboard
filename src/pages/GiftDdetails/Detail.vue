@@ -109,7 +109,7 @@
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps, useQuasar } from "quasar"
   import { useRoute, useRouter } from "vue-router"
-  import { GIFT_RECEIVE_STATUS, CURRENCY_TYPE } from "@/utils/constants"
+  import { GIFT_RECEIVE_STATUS, CURRENCY_TYPE, ERROR_CODE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
@@ -119,12 +119,14 @@
     updateGiftDetailStatusBatch,
     giftDetailExport
   } from "@/api/giftDetail"
+  import { getExportExcel } from "@/api/common"
   import type * as Request from "@/api/request.type"
   import SubPage from "layouts/SubPage/Index.vue"
   import { usePermission } from "@/hook/usePermission"
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useDialog } from "src/hook/useDialog"
+  import { useEnv } from "src/hook/useEnv"
 
   const { permission } = usePermission()
   const $q = useQuasar()
@@ -132,6 +134,8 @@
   const router = useRouter()
   const { t } = useI18n()
   const Loading = ref(false)
+  const { envData } = useEnv()
+  const { VITE_APP_BASE_API } = envData()
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -320,7 +324,7 @@
   function onBatch() {
     openbatchDialog()
   }
-
+  /*
   const onExport = async () => {
     const sendData = {
       memberAccount: memberAccount,
@@ -340,6 +344,58 @@
         position: "top",
         icon: "warning",
         timeout: 1000
+      })
+    }
+  }*/
+
+  const onExport = async () => {
+    const sendData = {
+      memberAccount: memberAccount,
+      currency: currency,
+      //name: giftName,
+      receiveStatus: receiveStatus,
+      start: start,
+      end: end,
+      dateType: dateType
+    }
+    const res = await giftDetailExport(event_id, sendData)
+
+    if (res?.code === 0) {
+      getExport(res.data.export_uuid)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+  const getExport = async (uuid: string) => {
+    const sendData = {
+      uuid: uuid
+    }
+    const res = await getExportExcel(sendData)
+    if (res?.code === 0) {
+      console.log(VITE_APP_BASE_API)
+      const fileUrl = `${VITE_APP_BASE_API}/${res.data.path}`
+      // 生成一個隱藏的 <a> 標籤
+      const a = document.createElement("a")
+      a.href = fileUrl
+      a.style.display = "none"
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+    } else if (res?.code === ERROR_CODE.Enums.PROCESSING) {
+      setTimeout(() => {
+        getExport(uuid)
+      }, 3000)
+    } else {
+      $q.notify({
+        type: "negative",
+        message: res.msg,
+        position: "top",
+        timeout: 300
       })
     }
   }

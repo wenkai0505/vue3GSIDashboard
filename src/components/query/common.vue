@@ -239,7 +239,7 @@
   let dropdownData = reactive({
     dateTypeList: [] as IDropdownItem<CONSTANTS.DATE_TYPE.Enums>[],
     betDateTypeList: [] as IDropdownItem<CONSTANTS.BET_REPORT_DATE_TYPE.Enums>[],
-    ReceiveDateTypeList: [] as IDropdownItem<CONSTANTS.GIFT_DATE_TYPE.Enums>[]
+    ReceiveDateTypeList: [] as IDropdownItem<CONSTANTS.RECEIVE_DATE_TYPE.Enums>[]
   })
 
   // 分頁資料
