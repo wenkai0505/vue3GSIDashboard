@@ -574,7 +574,9 @@ export default {
     "please_select_file": "ファイルを選択してください",
     "locked": "ロック",
     "has_locked": "ロックされています",
-    "add_gift_money": "ギフトマネーを追加"
+    "add_gift_money": "ギフトマネーを追加",
+    "single_distribution": "単一配信",
+    "batch_distribution": "バッチ配信"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1390,7 +1392,9 @@ export default {
     "please_enter_amount_name": "ギフト名を入力してください",
     "please_enter_audit_multiplier": "監査倍率を入力するか、0にすることはできません",
     "please_enter_the_distribution_time": "配布時間を入力してください",
-    "please_upload_file": "ファイルをアップロードしてください"
+    "please_upload_file": "ファイルをアップロードしてください",
+    "date_error_dispatch": "配信時間は現在の時間より早くすることはできません",
+    "date_error_expiration": "期限時間は配信時間より早くすることはできません"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",

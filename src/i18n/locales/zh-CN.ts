@@ -574,7 +574,9 @@ export default {
     "please_select_file": "请选择档案",
     "locked": "锁定",
     "has_locked": "已被锁定",
-    "add_gift_money": "新增礼金"
+    "add_gift_money": "新增礼金",
+    "single_distribution": "单笔派发",
+    "batch_distribution": "批次派发"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -1390,7 +1392,9 @@ export default {
     "please_enter_amount_name": "请输入礼金名称",
     "please_enter_audit_multiplier": "请输入稽核倍数或不可为0",
     "please_enter_the_distribution_time": "请输入派发时间",
-    "please_upload_file": "请上传文件"
+    "please_upload_file": "请上传文件",
+    "date_error_dispatch": "派发时间不可早于当前时间",
+    "date_error_expiration": "逾期时间不可早于派发时间"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",

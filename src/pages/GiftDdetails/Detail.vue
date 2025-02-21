@@ -67,18 +67,8 @@
               <q-td key="actions" :props="props" v-if="permission.edit">
                 <q-btn
                   :loading="Loading"
-                  :color="
-                    props.row.status === GIFT_RECEIVE_STATUS.Enums.unaccalimed ||
-                    props.row.status === GIFT_RECEIVE_STATUS.Enums.overdue
-                      ? 'success'
-                      : 'grey'
-                  "
-                  :disable="
-                    !(
-                      props.row.status === GIFT_RECEIVE_STATUS.Enums.unaccalimed ||
-                      props.row.status === GIFT_RECEIVE_STATUS.Enums.overdue
-                    )
-                  "
+                  :color="props.row.status === GIFT_RECEIVE_STATUS.Enums.unaccalimed ? 'success' : 'grey'"
+                  :disable="!(props.row.status === GIFT_RECEIVE_STATUS.Enums.unaccalimed)"
                   class="q-mr-md"
                   @click="onMandatoryDistribution(props.row)"
                 >

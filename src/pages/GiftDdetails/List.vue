@@ -80,10 +80,10 @@
         </div>
         <div class="col-12">
           <q-btn :outline="quotaModes !== 'single'" color="amber-9" @click="changeMode('single')">
-            {{ $t("btn.single_adjustment") }}
+            {{ $t("btn.single_distribution") }}
           </q-btn>
           <q-btn :outline="quotaModes !== 'batch'" color="amber-9" class="q-ml-md" @click="changeMode('batch')">
-            {{ $t("btn.batch_adjustment") }}
+            {{ $t("btn.batch_distribution") }}
           </q-btn>
         </div>
         <!--上傳檔案-->
@@ -267,6 +267,7 @@
 
 <script lang="ts" setup>
   import { QTableProps } from "quasar"
+  import { CustomQTableProps } from "quasar"
   import { reactive, onMounted, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
   import { useQuasar } from "quasar"
@@ -358,52 +359,56 @@
     catchQueryForm = queryForm
     await search(queryForm)
   }
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const baseColumns: CustomQTableProps["columns"] = [
+      {
+        name: "name",
+        label: t("table_header.gift_type_name"),
+        field: "name",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "wallet_type",
+        label: t("table_header.wallet_type"),
+        field: "wallet_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "currency_ids",
+        label: t("table_header.currency_distribution"),
+        field: "currency_ids",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "amounts",
+        label: t("table_header.distribution_amount"),
+        field: "amounts",
+        sortable: false,
+        align: "center"
+      },
 
-  const tableColumn: QTableProps["columns"] = [
-    {
-      name: "name",
-      label: t("table_header.gift_type_name"),
-      field: "name",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "wallet_type",
-      label: t("table_header.wallet_type"),
-      field: "wallet_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "currency_ids",
-      label: t("table_header.currency_distribution"),
-      field: "currency_ids",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "amounts",
-      label: t("table_header.distribution_amount"),
-      field: "amounts",
-      sortable: false,
-      align: "center"
-    },
+      {
+        name: "created_at",
+        label: t("table_header.created_on"),
+        field: "created_at",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "actions",
+        label: t("table_header.function"),
+        field: "actions",
+        sortable: false,
+        align: "center"
+      }
+    ]
 
-    {
-      name: "created_at",
-      label: t("table_header.created_on"),
-      field: "created_at",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "actions",
-      label: t("table_header.function"),
-      field: "actions",
-      sortable: false,
-      align: "center"
-    }
-  ]
+    return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
+  })
+
   const dialogAccountColumn = computed<QTableProps["columns"]>(() => [
     {
       name: "member_level",
@@ -543,6 +548,7 @@
           amount: Number(amount)
         }))
     }
+
     if (quotaModes.value !== "single" && sendData.list.length <= 0) {
       errorMsg("error_msg.please_upload_file")
       return
@@ -565,6 +571,19 @@
     } else if (sendData.dispatched_at === "") {
       errorMsg("error_msg.please_enter_the_distribution_time")
       return
+    }
+    const dispatchedAt = new Date(sendData.dispatched_at)
+    const expiredAt = new Date(sendData.expired_at)
+    const now = new Date()
+    if (dispatchedAt < now) {
+      errorMsg("error_msg.date_error_dispatch")
+      return
+    }
+    if (sendData.expired_at !== "") {
+      if (expiredAt < dispatchedAt) {
+        errorMsg("error_msg.date_error_expiration")
+        return
+      }
     }
     openAddLoading()
     let res

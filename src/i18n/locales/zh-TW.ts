@@ -574,7 +574,9 @@ export default {
     "please_select_file": "請選擇檔案",
     "locked": "鎖定",
     "has_locked": "已被鎖定",
-    "add_gift_money": "新增禮金"
+    "add_gift_money": "新增禮金",
+    "single_distribution": "單筆派發",
+    "batch_distribution": "批次派發"
   },
   "game": {
     "bingoKitty": "喵喵賓果",
@@ -1390,7 +1392,9 @@ export default {
     "please_enter_amount_name": "請輸入禮金名稱",
     "please_enter_audit_multiplier": "請輸入稽核倍數或不可為0",
     "please_enter_the_distribution_time": "請輸入派發時間",
-    "please_upload_file": "請匯入檔案"
+    "please_upload_file": "請匯入檔案",
+    "date_error_dispatch": "派發時間不可早於目前時間",
+    "date_error_expiration": "逾期時間不可早於派發時間"
   },
   "page_log_type": {
     "general_agent_management": "總代帳號管理",

@@ -574,7 +574,9 @@ export default {
     "please_select_file": "กรุณาเลือกไฟล์",
     "locked": "ล็อก",
     "has_locked": "ถูกล็อกแล้ว",
-    "add_gift_money": "เพิ่มเงินของขวัญ"
+    "add_gift_money": "เพิ่มเงินของขวัญ",
+    "single_distribution": "การแจกจ่ายเดี่ยว",
+    "batch_distribution": "การแจกจ่ายเป็นชุด"
   },
   "game": {
     "bingoKitty": "คิตตี้บิงโก",
@@ -1390,7 +1392,9 @@ export default {
     "please_enter_amount_name": "กรุณากรอกชื่อของขวัญ",
     "please_enter_audit_multiplier": "กรุณากรอกตัวคูณการตรวจสอบหรือไม่สามารถเป็น 0 ได้",
     "please_enter_the_distribution_time": "กรุณากรอกเวลาการแจกจ่าย",
-    "please_upload_file": "กรุณาอัปโหลดไฟล์"
+    "please_upload_file": "กรุณาอัปโหลดไฟล์",
+    "date_error_dispatch": "เวลาส่งไม่สามารถก่อนเวลาปัจจุบันได้",
+    "date_error_expiration": "เวลาหมดอายุไม่สามารถก่อนเวลาส่งได้"
   },
   "page_log_type": {
     "general_agent_management": "การจัดการบัญชีตัวแทนทั่วไป",

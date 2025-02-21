@@ -574,7 +574,9 @@ export default {
     "please_select_file": "Please select a file",
     "locked": "Locked",
     "has_locked": "Has Been Locked",
-    "add_gift_money": "Add gift money"
+    "add_gift_money": "Add gift money",
+    "single_distribution": "Single distribution",
+    "batch_distribution": "Batch distribution"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1390,7 +1392,9 @@ export default {
     "please_enter_amount_name": "Please enter the gift amount name.",
     "please_enter_audit_multiplier": "Please enter the audit multiplier or it cannot be 0.",
     "please_enter_the_distribution_time": "Please enter the distribution time.",
-    "please_upload_file": "Please upload the file"
+    "please_upload_file": "Please upload the file",
+    "date_error_dispatch": "The dispatch time cannot be earlier than the current time",
+    "date_error_expiration": "The expiration time cannot be earlier than the dispatch time"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",

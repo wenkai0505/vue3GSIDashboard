@@ -574,7 +574,9 @@ export default {
     "please_select_file": "Vui lòng chọn một tập tin",
     "locked": "Khóa",
     "has_locked": "Đã Bị Khóa",
-    "add_gift_money": "Thêm tiền quà tặng"
+    "add_gift_money": "Thêm tiền quà tặng",
+    "single_distribution": "Phân phối đơn lẻ",
+    "batch_distribution": "Phân phối theo lô"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -1390,7 +1392,9 @@ export default {
     "please_enter_amount_name": "Vui lòng nhập tên tiền thưởng.",
     "please_enter_audit_multiplier": "Vui lòng nhập hệ số kiểm toán hoặc không thể là 0.",
     "please_enter_the_distribution_time": "Vui lòng nhập thời gian phát thưởng.",
-    "please_upload_file": "Vui lòng tải lên tệp tin"
+    "please_upload_file": "Vui lòng tải lên tệp tin",
+    "date_error_dispatch": "Thời gian phát không được sớm hơn thời gian hiện tại",
+    "date_error_expiration": "Thời gian hết hạn không được sớm hơn thời gian phát."
   },
   "page_log_type": {
     "general_agent_management": "Quản lý tài khoản tổng đại lý",
