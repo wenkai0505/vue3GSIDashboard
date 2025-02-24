@@ -373,7 +373,7 @@ export default {
       "new_password": "New Password",
       "confirm_new_password": "Confirm the new password",
       "enter_dynamic_code": "Enter dynamic code",
-      "password_rule_tip": "8-20 alphanumeric characters"
+      "password_rule_tip": "8-50 alphanumeric characters"
     }
   },
   "menu": {
