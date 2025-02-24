@@ -47,6 +47,7 @@ export default {
     "maintenance": "メンテナンス中",
     "slot": "スロット",
     "casino": "ライブ",
+    "casino_premium": "カジノプレミアム",
     "poker": "カードゲーム",
     "fishing": "シューティングゲーム",
     "sport": "スポーツ",
@@ -421,6 +422,9 @@ export default {
     "commission_management": "リベート",
     "commission_setup": "手数料設定",
     "commission_detail": "手数料詳細",
+    "referral_commission_management": "上級リベート",
+    "referral_commission_setup": "上級リベート設定",
+    "referral_commission_detail": "上級リベート明細",
     "promotion": "特典管理",
     "promotion_setting": "特典設定",
     "promotion_review": "特典審査",
@@ -798,6 +802,7 @@ export default {
     "tag_type": "タグタイプ",
     "tag_name": "タグ名",
     "settle_cycle": "精算周期",
+    "settlement_status": "決済状況",
     "level_up_count": "昇格ボーナス人数",
     "birthday_count": "誕生日ボーナス人数",
     "reward_count": "派発人数",
@@ -893,6 +898,7 @@ export default {
     "h5_login": "H5ログイン",
     "order_amount": "単位",
     "jackpot_amount": "当選数",
+    "bet_player_count": "賭け人数",
     "wager_number": "注文番号",
     "winlose_amount": "収支",
     "bet_date": "投注時間",
@@ -1108,7 +1114,8 @@ export default {
     "valid_bet_amount": "有効ベット額",
     "last_operation_time": "最終操作時間",
     "supplier_update_time": "サプライヤー更新時間",
-    "supplier_status": "サプライヤーの状態"
+    "supplier_status": "サプライヤーの状態",
+    "kyc_status": "KYCステータス"
   },
   "message": {
     "success": "成功",
@@ -1315,7 +1322,9 @@ export default {
     "un_settlement": "未決済",
     "tip": "ペイアウト",
     "settled": "決済済み",
-    "void": "取り消し済み"
+    "void": "取り消し済み",
+    "pause_settlement": "決済を一時停止",
+    "unprocessed": "未処理"
   },
   "error_msg": {
     "date_type_is_required": "少なくとも1つの時間タイプを選択してください",
@@ -1360,7 +1369,8 @@ export default {
     "please_enter_domain": "ドメインを入力してください",
     "cannot_less_than": "より小さくすることはできません",
     "cannot_be_approved": "この注文はプレイヤーによってキャンセルされ、承認できません。",
-    "cannot_be_rejected": "この注文はプレイヤーによってキャンセルされ、拒否できません。"
+    "cannot_be_rejected": "この注文はプレイヤーによってキャンセルされ、拒否できません。",
+    "date_range_limit": "日付範囲は {dateRangeLimit} 日を超えることはできません"
   },
   "page_log_type": {
     "general_agent_management": "総代理アカウント管理",
@@ -1515,7 +1525,9 @@ export default {
     "copy_setting": "文案設定",
     "member_title": "会員タイトル",
     "agent_rebate_promo": "リベート代理プロモ",
-    "automatic_time": "自動配信時間"
+    "automatic_time": "自動配信時間",
+    "rebate_switch": "リベートスイッチ",
+    "gateway": "チャネル"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "入金禁止",
@@ -1587,7 +1599,9 @@ export default {
     "default_language": "デフォルトの言語",
     "open_language": "オープンランゲージ",
     "agent_language": "エージェント言語",
-    "Field name": "フィールド名 (デフォルト)"
+    "Field name": "フィールド名 (デフォルト)",
+    "kyc_withdrawal_verification_settings": "KYC出金認証スイッチ",
+    "enable_kyc_verification": "KYC認証を有効にする"
   },
   "site_operation_type": {
     "in_operation": "運営中",
@@ -1809,7 +1823,8 @@ export default {
     "vip_bonus": "VIP特典",
     "birthday_bonus": "誕生日特典",
     "bonus_wallet_trans": "ボーナス送金",
-    "affiliate_agent_rebate": "エージェント協業コミッション"
+    "affiliate_agent_rebate": "エージェント協業コミッション",
+    "referral_rebate": "紹介手数料"
   },
   "kyc_type": {
     "id": "IDカード",

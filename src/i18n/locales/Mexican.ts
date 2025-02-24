@@ -13,8 +13,14 @@ export default {
   "step_tip": {},
   "step_input_tip": {},
   "query_params": {},
-  "table_header": {},
-  "message": {},
+  "table_header": {
+    "handle_fee": "comisión",
+    "promotion": "promoción",
+    "bet_player_count": "Cantidad de apostadores"
+  },
+  "message": {
+    "level_id_cannot_be_empty": "El ID de nivel no puede estar vacío"
+  },
   "member_level": {},
   "reward_type": {},
   "reward_status": {},
@@ -68,10 +74,13 @@ export default {
   "repeat_distribution_type": {},
   "level_up_type": {},
   "receive_status": {},
-  "account_flow_type": {},
+  "account_flow_type": {
+    "referral_rebate": "Comisión de referencia"
+  },
   "kyc_type": {},
   "kyc_status": {},
   "kyc_common": {},
   "website_settings_reg": {},
-  "member_customize_column": {}
+  "member_customize_column": {},
+  "promotion": {}
 };

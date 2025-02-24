@@ -48,6 +48,7 @@
 
   onMounted(() => {
     numberEnumToArray(QUOTA_TYPE.Enums).forEach((item) => {
+      console.log(item)
       if (siteStore.isCredit || (item !== QUOTA_TYPE.Enums.AutoDeposit && item !== QUOTA_TYPE.Enums.AutoWithdraw)) {
         dropdownData.list.push({
           label: QUOTA_TYPE.I18nKeys[item as keyof typeof QUOTA_TYPE.I18nKeys] || "common.unknow",

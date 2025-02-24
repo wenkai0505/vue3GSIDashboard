@@ -3,6 +3,7 @@ export enum Enums {
   PASSWORD = "password",
   CONFIRM_PASSWORD = "confirm_password",
   REF_ACCOUNT = "ref_account",
+  INVITE_CODE = "invite_code",
   FULLNAME = "fullname",
   NICKNAME = "nickname",
   DOB = "dob",

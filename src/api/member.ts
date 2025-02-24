@@ -10,7 +10,8 @@ import {
   REWARD_TYPE,
   SITE_MESSAGE_TYPE,
   FUND_METHOD_TYPE,
-  MEMBER_COLUMN_TYPE
+  MEMBER_COLUMN_TYPE,
+  TABLE_SORT_TYPE
 } from "@/utils/constants"
 
 import * as fakeData from "@/api/fakeData/member"
@@ -36,7 +37,10 @@ export const getMemberList = (params: Request.GetMemberList) => {
     size: params.size,
     self_exclusion_status: params.selfExclusionStatus,
     active_status: params.activeStatus,
-    gaming_site: params.gaming_site
+    gaming_site: params.gaming_site,
+    order_type: params.order_type,
+    sort_type: params.sort_type ? parseInt(params.sort_type as any as string) : TABLE_SORT_TYPE.Enums.ASC,
+    currency_id: params.currency_id ? parseInt(params.currency_id as any as string) : undefined
   }
   return get<Response.GetMemberList>("/member/list", payload, {
     name: "getMemberList",
@@ -321,8 +325,8 @@ export const getMemberLevelRewardList = async (params: Request.GetMemberLevelRew
   const payload = {
     account: params.memberAccount,
     currency_id: params.currency,
-    start: format(Number(params.start), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
-    end: format(Number(params.end), "yyyy-MM-dd'T'HH:mm:ss'Z'"),
+    start_time: format(Number(params.start), "yyyy-MM-dd HH:mm:ss"),
+    end_time: format(Number(params.end), "yyyy-MM-dd HH:mm:ss"),
     offset: params.offset,
     size: params.size
   }
@@ -961,6 +965,30 @@ export const delMemberPrivateMessage = async (params: privateMessage) => {
       name: "delMemberPrivateMessage"
     }
   )
+}
+
+export const getCollaborationDomainList = (params: Request.GetCollaborationDomain) => {
+  const payload = {
+    member_id: params.member_id,
+    title: params.title,
+    offset: params.offset,
+    size: params.size
+  }
+  return get<Response.GetMemberList>("/collaboration/domains", payload, {
+    name: "getCollaborationDomainList",
+    needToken: true
+  })
+}
+export const addCollaborationDomain = async (params: { title: string; name: string }) => {
+  return await post<Response.GetMemberList>(`/collaboration/domains`, params, {
+    name: "addCollaborationDomain"
+  })
+}
+
+export const updateCollaborationDomain = async (params: { id: number }) => {
+  return await put<Response.GetMemberList>(`/collaboration/${params.id}/domains`, params, {
+    name: "updateCollaborationDomain"
+  })
 }
 
 export const getMemberColumn = async (type: MEMBER_COLUMN_TYPE.Enums) => {

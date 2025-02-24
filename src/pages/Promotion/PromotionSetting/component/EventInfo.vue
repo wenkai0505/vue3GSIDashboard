@@ -113,6 +113,7 @@
             map-options
             standout="bg-white text-black"
             square
+            :disable="form.mode === 'edit'"
           />
         </div>
         <!-- 會員端分類 -->
@@ -198,6 +199,7 @@
             map-options
             standout="bg-white text-black"
             rounded
+            :disable="form.mode === 'edit'"
           />
         </div>
         <!-- 派發金額 -->
@@ -215,10 +217,19 @@
                 map-options
                 standout="bg-white text-black"
                 rounded
+                :disable="form.mode === 'edit'"
               />
             </div>
             <div class="col-6">
-              <q-input v-model="reward.amount" :options="generalOptions" dense square borderless class="edit-input" />
+              <q-input
+                v-model="reward.amount"
+                :options="generalOptions"
+                dense
+                square
+                borderless
+                class="edit-input"
+                :disable="form.mode === 'edit'"
+              />
             </div>
           </div>
         </div>
@@ -260,6 +271,7 @@
                   map-options
                   standout="bg-white text-black"
                   rounded
+                  :disable="form.mode === 'edit'"
                 />
               </div>
             </div>

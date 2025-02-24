@@ -13,8 +13,14 @@ export default {
   "step_tip": {},
   "step_input_tip": {},
   "query_params": {},
-  "table_header": {},
-  "message": {},
+  "table_header": {
+    "handle_fee": "수수료",
+    "promotion": "프로모션",
+    "bet_player_count": "베팅 플레이어 수"
+  },
+  "message": {
+    "level_id_cannot_be_empty": "레벨 ID는 비어 있을 수 없습니다"
+  },
   "member_level": {},
   "reward_type": {},
   "reward_status": {},
@@ -68,7 +74,9 @@ export default {
   "repeat_distribution_type": {},
   "level_up_type": {},
   "receive_status": {},
-  "account_flow_type": {},
+  "account_flow_type": {
+    "referral_rebate": "추천 리베이트"
+  },
   "kyc_type": {},
   "kyc_status": {},
   "kyc_common": {},
@@ -106,5 +114,6 @@ export default {
     "+81": "+81",
     "+63": "+63",
     "+66": "+66"
-  }
+  },
+  "promotion": {}
 };

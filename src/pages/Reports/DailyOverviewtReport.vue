@@ -324,13 +324,6 @@
       align: "center"
     },
     {
-      name: "turnover",
-      label: t("table_header.turnover"),
-      field: "turnover",
-      sortable: false,
-      align: "center"
-    },
-    {
       name: "bettors_amount",
       label: t("table_header.bettors_amount"),
       field: "bettors_amount",

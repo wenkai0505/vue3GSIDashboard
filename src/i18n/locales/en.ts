@@ -17,8 +17,8 @@ export default {
     "payout_flow_type": "Payout",
     "enable": "Enable",
     "disable": "Disable",
-    "frozen": "Frozen",
-    "un_frozen": "not frozen",
+    "frozen": "Banned",
+    "un_frozen": "Normal",
     "send_success": "Success",
     "send_pending": "Reject",
     "first_last_and_total": "From {first} to {last} of {total} items",
@@ -47,6 +47,7 @@ export default {
     "maintenance": "Maintenance",
     "slot": "Slots",
     "casino": "Casino",
+    "casino_premium": "Casino Premium",
     "poker": "Poker",
     "fishing": "Fishing",
     "sport": "Sport",
@@ -421,6 +422,9 @@ export default {
     "commission_management": "Rebate",
     "commission_setup": "Rebate Setup",
     "commission_detail": "Rebate Detail",
+    "referral_commission_management": "Referral Commission Rebate",
+    "referral_commission_setup": "Referral Rebate Settings",
+    "referral_commission_detail": "Referral Rebate Details",
     "promotion": "Promotions",
     "promotion_setting": "Promotions Setting",
     "promotion_review": "Promotions Review",
@@ -644,14 +648,14 @@ export default {
     "general_agent_account": "General agent account",
     "agent_account": "Agent Account",
     "account_flow_type": "Account Flow Type",
-    "status": "Enable/Disable",
+    "status": "Game access",
     "deposit_status": "Deposit status",
     "withdraw_status": "Withdraw status",
     "product_name": "Product",
     "product_type": "Product Type",
     "deposit_number": "Deposit Number",
     "withdraw_number": "Withdraw Number",
-    "member_frozen_status": "Status",
+    "member_frozen_status": "Admin Ban",
     "recommender": "Recommender",
     "email": "Email",
     "member_tag": "Member tag",
@@ -735,14 +739,14 @@ export default {
     "betting_count": "Number of bettors",
     "new_rigister": "New Rigister",
     "active_player": "Active Player",
-    "active_status": "Active Status",
+    "active_status": "Account Status",
     "last_login_time": "Recently logged in",
     "registration_time": "Registration time",
     "member_level": "Membership level",
     "member_new_level": "Modified membership level",
     "member_tag": "member tag",
-    "enable_or_disable": "Enable/disable",
-    "account_frozen": "Account frozen",
+    "enable_or_disable": "Game access",
+    "account_frozen": "Admin Ban",
     "function": "Function",
     "deposit_number": "Deposit Number",
     "member_name": "Member Name",
@@ -798,6 +802,7 @@ export default {
     "tag_type": "Tag type",
     "tag_name": "Tag name",
     "settle_cycle": "Settle cycle",
+    "settlement_status": "Settlement Status",
     "level_up_count": "Number of Level up",
     "birthday_count": "Number of birthday",
     "reward_count": "Number of people",
@@ -861,7 +866,7 @@ export default {
     "frontend_active_disable": "Frontend Active / Disable",
     "bo_active_disable": "BO Active / Disable",
     "withdrawal_amount": "Withdrawal Amount",
-    "total_amount": "GGR",
+    "total_amount": "Deposit/Withdrawal Difference",
     "master_agent": "Master Agent",
     "agent": "Agent",
     "payment_method": "Payment method",
@@ -893,6 +898,7 @@ export default {
     "h5_login": "H5 Logins",
     "order_amount": "Bet Count",
     "jackpot_amount": "Win count",
+    "bet_player_count": "Bet player count",
     "wager_number": "Wager Number",
     "winlose_amount": "Win/Lose amount",
     "bet_date": "Bet Time",
@@ -1108,7 +1114,8 @@ export default {
     "valid_bet_amount": "Valid Bet Amount",
     "last_operation_time": "Last Operation Time",
     "supplier_update_time": "Supplier Update Time",
-    "supplier_status": "Supplier Status"
+    "supplier_status": "Supplier Status",
+    "kyc_status": "KYC Status"
   },
   "message": {
     "success": "Success",
@@ -1315,7 +1322,9 @@ export default {
     "un_settlement": "Bet",
     "tip": "in progress",
     "settled": "Settled",
-    "void": "Cancelled"
+    "void": "Cancelled",
+    "pause_settlement": "Pause Settlement",
+    "unprocessed": "Unprocessed"
   },
   "error_msg": {
     "date_type_is_required": "Please select at least one time type",
@@ -1360,7 +1369,8 @@ export default {
     "please_enter_domain": "Please enter the domain",
     "cannot_less_than": "Cannot be less than",
     "cannot_be_approved": "This order has been canceled by the player and cannot be approved.",
-    "cannot_be_rejected": "This order has been canceled by the player and cannot be rejected."
+    "cannot_be_rejected": "This order has been canceled by the player and cannot be rejected.",
+    "date_range_limit": "The date range cannot exceed {dateRangeLimit} days"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1515,7 +1525,9 @@ export default {
     "copy_setting": "Copy Setting",
     "member_title": "Member Title",
     "agent_rebate_promo": "Agent Rebate Promo",
-    "automatic_time": "Automatic Dispatch Time"
+    "automatic_time": "Automatic Dispatch Time",
+    "rebate_switch": "Rebate Switch",
+    "gateway": "Gateway"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "Deposit Prohibited",
@@ -1587,7 +1599,9 @@ export default {
     "default_language": "Default Language",
     "open_language": "Open Language",
     "agent_language": "Agent Language",
-    "Field name": "Field name"
+    "Field name": "Field name",
+    "kyc_withdrawal_verification_settings": "Require KYC Verification for Withdrawals",
+    "enable_kyc_verification": "Enable KYC Verification"
   },
   "site_operation_type": {
     "in_operation": "In Operation",
@@ -1809,7 +1823,8 @@ export default {
     "vip_bonus": "VIP Bonus",
     "birthday_bonus": "Birthday Bonus",
     "bonus_wallet_trans": "Bonus Transfer",
-    "affiliate_agent_rebate": "Agent Collaboration Commission"
+    "affiliate_agent_rebate": "Agent Collaboration Commission",
+    "referral_rebate": "Referral Commission"
   },
   "kyc_type": {
     "id": "ID card",

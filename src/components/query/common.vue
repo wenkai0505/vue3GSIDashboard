@@ -1,7 +1,7 @@
 <template>
   <div>
     <div class="row q-mb-md custom-hide">
-      <q-form class="col queryForm">
+      <q-form ref="formRef" class="col queryForm">
         <q-slide-transition>
           <div v-if="visible" class="row q-col-gutter-md">
             <template v-for="config in Object.keys(configs)">
@@ -33,6 +33,7 @@
                   :date-time-model="dateTimeSelector"
                   :on-update-date-time="onUpdateDateTime"
                   :use-time-picker="configs.useTimePicker"
+                  :date-range-limit="configs.dateRangeLimit"
                 />
               </div>
               <!-- 日期類型(申請日期/核准日期) -->
@@ -85,6 +86,8 @@
                   :label="config === 'useIp' ? 'IP' : $t('query_params.' + camelToSnake(config.substring(3)))"
                   :standout="standoutColor(camelToSnake(config.substring(3)))"
                   rounded
+                  :rules="configs[config + 'Rules'] ? configs[config + 'Rules'] : []"
+                  lazy-rules="blur"
                 />
               </div>
             </template>
@@ -94,9 +97,14 @@
             </div>
             <!-- 查詢 -->
             <div class="col-6 col-sm-3 col-md-3 col-lg-1">
-              <q-btn color="success" class="full-width full-height" @click="onSubmit()" :loading="spinShow">{{
-                $t("btn.search")
-              }}</q-btn>
+              <q-btn
+                color="success"
+                class="full-width full-height"
+                style="max-height: 2.5rem"
+                @click="onSubmit()"
+                :loading="spinShow"
+                >{{ $t("btn.search") }}</q-btn
+              >
             </div>
           </div>
         </q-slide-transition>
@@ -141,7 +149,7 @@
   import * as CONSTANTS from "@/utils/constants"
   import { injectStrict } from "@/utils/injectTyped"
   import { storeToRefs } from "pinia"
-  import { useQuasar } from "quasar"
+  import { useQuasar, type QForm } from "quasar"
   import { equals } from "ramda"
   import {
     PropType,
@@ -168,7 +176,7 @@
   const route = useRoute()
   const router = useRouter()
   const { t } = useI18n()
-  const { genTimeFormat, genSevenDay } = useCommon()
+  const { genTimeFormat, genDate } = useCommon()
   const store = useQueryStore()
   const eventbus = injectStrict(EventBusKey)
   const timezoneStore = useTimeZoneStore()
@@ -196,6 +204,7 @@
 
   const emit = defineEmits(["queryUpdate", "queryExport", "queryCatchForm"])
 
+  const formRef = ref<QForm | null>(null)
   const queryForm = reactive<Partial<IQueryParams>>({})
 
   defineExpose({
@@ -240,14 +249,27 @@
     pagination.total = props.total
   })
 
-  watch(
+  /*watch(
     () => queryForm,
     () => {
       onQueryForm()
     },
     { deep: true }
-  )
+  )*/
   let cacheQuery = {}
+
+  function hardCodeQuery(query: any) {
+    const routeQuery = route.query
+
+    // currency_id為memberlist頁的特規篩選條件
+    const hardCodeColumns = ["order_type", "sort_type", "currency_id"]
+
+    for (const key in routeQuery) {
+      if (hardCodeColumns.includes(key)) {
+        query[key] = routeQuery[key]
+      }
+    }
+  }
 
   function onSubmit() {
     if (props.configs.usePagination) {
@@ -259,6 +281,9 @@
   }
 
   async function handleSubmit() {
+    const formValidate = await formRef.value?.validate()
+    if (!formValidate) return
+
     if (
       props.configs.useDatePicker ||
       props.configs.useDateType ||
@@ -322,17 +347,16 @@
         }
       : undefined
 
-    const location = {
-      query: Object.assign({}, null, {
-        ...cacheQuery,
-        ..._pagination
-      })
-    }
+    const query = Object.assign({}, null, {
+      ...cacheQuery,
+      ..._pagination
+    })
+
+    hardCodeQuery(query)
+
+    const location = { query }
     router.push(location).then(async () => {
-      emit("queryUpdate", {
-        ...cacheQuery,
-        ..._pagination
-      })
+      emit("queryUpdate", query)
     })
   }
 
@@ -348,14 +372,14 @@
       dateTimeSelector.fromHms = undefined
       dateTimeSelector.to = undefined
       dateTimeSelector.toHms = undefined
-      onQueryForm()
+      //onQueryForm()
       return
     }
     dateTimeSelector.from = newValue.from
     dateTimeSelector.fromHms = newValue.fromHms
     dateTimeSelector.to = newValue.to
     dateTimeSelector.toHms = newValue.toHms
-    onQueryForm()
+    //onQueryForm()
   }
 
   function getComponentName(cname: string) {
@@ -501,6 +525,7 @@
     useWalletType: "wallet_type",
     useSelfExclusionStatus: "selfExclusionStatus",
     useActiveStatus: "activeStatus",
+    useCollaborationDomain: "title",
     useGamingSite: "gaming_site"
   }
 
@@ -521,6 +546,8 @@
         queryForm[fieldName] = resetValues[fieldName] !== undefined ? resetValues[fieldName] : undefined
       }
     })
+
+    formRef.value?.resetValidation()
   }
 
   function onExport() {
@@ -540,20 +567,17 @@
     pagination.page = result.page
     pagination.perPage = result.perPage
 
-    const location = {
-      query: Object.assign({}, null, {
-        ...cacheQuery,
-        offset: (pagination.page - 1) * pagination.perPage,
-        size: pagination.perPage
-      })
-    }
+    const query = Object.assign({}, null, {
+      ...cacheQuery,
+      offset: (pagination.page - 1) * pagination.perPage,
+      size: pagination.perPage
+    })
+    hardCodeQuery(query)
+
+    const location = { query }
 
     router.push(location).then(async () => {
-      emit("queryUpdate", {
-        ...cacheQuery,
-        offset: (pagination.page - 1) * pagination.perPage,
-        size: pagination.perPage
-      })
+      emit("queryUpdate", query)
     })
   }
 
@@ -616,14 +640,19 @@
       props.configs.useMultiDateType
     ) {
       const now = new Date()
-      const sevenDaysAgo = new Date(now)
-      sevenDaysAgo.setDate(now.getDate() - 7)
+      const daysAgo = new Date(now)
+      daysAgo.setDate(
+        now.getDate() -
+          (props.configs.initialDateRange === undefined || props.configs.initialDateRange === null
+            ? 7
+            : props.configs.initialDateRange)
+      )
       if (route.query.start) {
         try {
           dateTimeSelector.from = genTimeFormat(parseInt(route.query.start as string), "yyyy-MM-dd", false)
           console.log(dateTimeSelector.from)
         } catch (e: any) {
-          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy-MM-dd")
+          dateTimeSelector.from = genDate(daysAgo, "yyyy-MM-dd")
         }
 
         if (props.configs.useTimePicker) {
@@ -638,7 +667,7 @@
           // 若時間篩選條件非必填，則預設值為 undefined
           dateTimeSelector.from = undefined
         } else {
-          dateTimeSelector.from = genSevenDay(sevenDaysAgo, "yyyy-MM-dd")
+          dateTimeSelector.from = genDate(daysAgo, "yyyy-MM-dd")
 
           if (props.configs.useTimePicker) {
             dateTimeSelector.fromHms = "00:00:00"
@@ -718,7 +747,7 @@
     return list.slice(0, 2)
   })
 
-  function onQueryForm() {
+  /*function onQueryForm() {
     // 過濾掉 undefined、空字串、null，或是空陣列 的參數
     const filterQueryForm = Object.entries(queryForm).reduce<Record<string, string | number | boolean | null | any[]>>(
       (filteredQuery, [key, value]) => {
@@ -748,7 +777,7 @@
     }
 
     emit("queryCatchForm", filterQueryForm)
-  }
+  }*/
 
   onUnmounted(() => {
     eventbus.off("toggleVisibles")

@@ -6,11 +6,13 @@
       dense
       :outlined="withOutlined"
       :borderless="withBorderless"
+      :readonly="readonly"
       :label="label ? $t(label) : ''"
       @click="openDateTimePicker"
+      :rules="[(value) => isWithinLimit || $t('error_msg.date_range_limit', { dateRangeLimit: dateRangeLimit })]"
     >
       <template #prepend>
-        <q-icon name="event" class="cursor-pointer" />
+        <q-icon name="event" :class="{ 'cursor-pointer': !readonly }" />
         <q-popup-proxy
           ref="proxyPopup"
           cover
@@ -18,6 +20,7 @@
           transition-hide="scale"
           @show="isProxyShow = true"
           @hide="isProxyShow = false"
+          v-if="!readonly"
         >
           <q-date v-model="bindDateRange" range mask="YYYY-MM-DD" minimal>
             <template v-if="bindDateRange && useTimePicker" #default>
@@ -35,6 +38,7 @@
                       inline
                       dense
                       options-dense
+                      @update:model-value="updateDateTime"
                     ></q-select>
                     <span class="dots">：</span>
                     <q-select
@@ -44,6 +48,7 @@
                       inline
                       dense
                       options-dense
+                      @update:model-value="updateDateTime"
                     ></q-select>
                     <span class="dots">：</span>
                     <q-select
@@ -53,6 +58,7 @@
                       inline
                       dense
                       options-dense
+                      @update:model-value="updateDateTime"
                     ></q-select>
                   </q-card-section>
 
@@ -102,7 +108,7 @@
   import { PropType, ref, reactive, computed, watchEffect, Ref, onMounted } from "vue"
   import { useCommon } from "@/hook/useCommon"
   import { QPopupProxy, QInput } from "quasar"
-
+  import { differenceInCalendarDays } from "date-fns"
   const { genTimeFormat } = useCommon()
 
   const props = defineProps({
@@ -144,6 +150,16 @@
       type: Boolean,
       required: false,
       default: () => false
+    },
+    readonly: {
+      type: Boolean,
+      required: false,
+      default: false
+    },
+    dateRangeLimit: {
+      type: Number,
+      required: false,
+      default: () => 0
     }
   })
 
@@ -292,12 +308,31 @@
   const proxyPopup = ref() as Ref<QPopupProxy>
   const isProxyShow = ref(false)
   const openDateTimePicker = () => {
+    if ( props.readonly ) return
     if (!isProxyShow.value) {
       proxyPopup.value.show()
     } else {
       inputElement.value.blur()
     }
   }
+
+  const updateDateTime = () => {
+    props.onUpdateDateTime({
+      ...dateRange.value,
+      fromHms: `${bindFromHh.value}:${bindFromMm.value}:${bindFromSs.value}`,
+      toHms: `${bindToHh.value}:${bindToMm.value}:${bindToSs.value}`
+    })
+  }
+  // 計算日期區間不可超過dateRangeLimit
+  const isWithinLimit = computed(() => {
+    if (props.dateRangeLimit === 0) return true // 如果 dateRangeLimit 為 0，不做限制
+    if (dateRange.value.from && dateRange.value.to) {
+      const fromDate = new Date(dateRange.value.from)
+      const toDate = new Date(dateRange.value.to)
+      return differenceInCalendarDays(toDate, fromDate) < props.dateRangeLimit
+    }
+    return true
+  })
 </script>
 
 <style lang="scss" scoped>

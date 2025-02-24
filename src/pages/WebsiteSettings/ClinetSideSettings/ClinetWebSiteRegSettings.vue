@@ -159,6 +159,7 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
@@ -202,6 +203,7 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
@@ -233,7 +235,6 @@
                             :disable="item.disable"
                             v-if="
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="(value) => updateRequireStatus(item.id, 'agent_create_display', value)"
@@ -250,7 +251,6 @@
                             :disable="item.disable"
                             v-if="
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
-                              item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
                             @update:model-value="
@@ -288,6 +288,7 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
@@ -326,6 +327,7 @@
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.ACCOUNT &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.CONFIRM_PASSWORD &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT &&
+                              item.column_name !== MEMBER_COLUMN_NAME.Enums.INVITE_CODE &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL &&
                               item.column_name !== MEMBER_COLUMN_NAME.Enums.SMS_OTP
                             "
@@ -397,6 +399,27 @@
   })
   async function setSettings() {
     console.log(form.value)
+
+    // 推薦人、推薦碼只能打開一個
+    const tempForm = form.value.filter(
+      (e) =>
+        e.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT || e.column_name === MEMBER_COLUMN_NAME.Enums.INVITE_CODE
+    )
+
+    if (tempForm.length === 2) {
+      const hasTrueInFirst = Object.values(tempForm[0]).some((value) => typeof value === "boolean" && value === true)
+
+      if (hasTrueInFirst) {
+        const secondObj = tempForm[1]
+        for (const key in secondObj) {
+          const k = key as keyof Response.GetRegSettings
+          if (typeof secondObj[k] === "boolean") {
+            ;(secondObj[k] as boolean) = false
+          }
+        }
+      }
+    }
+
     Promise.all([
       putSettings(settingForm.value as any),
       updateWebSiteRegSetting(form.value as Request.webSiteRegSetting[])

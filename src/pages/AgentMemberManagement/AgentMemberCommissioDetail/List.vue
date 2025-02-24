@@ -19,11 +19,22 @@
               <q-td key="billing_date" :props="props">
                 {{ props.row.billing_date }}
               </q-td>
-              <q-td key="billing_cycle" :props="props">
-                {{ props.row.billing_cycle }}
+              <q-td key="billing_cyle" :props="props">
+                {{ formatBillingCycle(props.row.billing_cyle) }}
               </q-td>
               <q-td key="billing_type" :props="props">
-                {{ props.row.billing_type }}
+                <span v-if="props.row.billing_type === 'daily'">{{ $t("settlement_cycle.daily") }}</span>
+                <span v-else>{{ $t("settlement_cycle.weekly") }}</span>
+              </q-td>
+              <!-- 狀態 -->
+              <q-td key="status" :props="props">
+                {{
+                  $t(
+                    AGENT_MEMBER_COMMISSION_REWARD_STATUS.I18nKeys[
+                      props.row.status as AGENT_MEMBER_COMMISSION_REWARD_STATUS.Enums
+                    ] || ""
+                  )
+                }}
               </q-td>
               <q-td key="cashback_count" :props="props">
                 {{ props.row.cashback_count }}
@@ -57,6 +68,10 @@
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { GetAgentMemberCommissionDetailList } from "@/api/agentMemberManagements"
   import type { GetAgentMemberCommissionDetailDetail } from "@/api/request.type"
+  import { useCommon } from "@/hook/useCommon"
+  import { AGENT_MEMBER_COMMISSION_REWARD_STATUS } from "@/utils/constants"
+
+  const { genTimeFormat } = useCommon()
 
   const { t } = useI18n()
   const route = useRoute()
@@ -76,11 +91,14 @@
     const { start, end } = route.query
     if (queryForm.memberAccount) {
       router.push({
-        name: "AgentMemberCommissioDetailSearchDetail",
+        name: "AgentMemberCommissioDetailDetail",
         params: {
-          account: queryForm.memberAccount
+          statement_id: "N/A",
+          commission_id: queryForm.memberAccount
         },
         query: {
+          commission_name: "",
+          account: queryForm.memberAccount,
           start,
           end
         }
@@ -106,9 +124,9 @@
       align: "center"
     },
     {
-      name: "billing_cycle",
+      name: "billing_cyle",
       label: t("table_header.settlement_scope"),
-      field: "billing_cycle",
+      field: "billing_cyle",
       sortable: false,
       align: "center"
     },
@@ -116,6 +134,13 @@
       name: "billing_type",
       label: t("table_header.settle_cycle"),
       field: "billing_type",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "status",
+      label: t("table_header.status"),
+      field: "status",
       sortable: false,
       align: "center"
     },
@@ -134,13 +159,31 @@
       align: "center"
     }
   ])
-  function onAction(row: GetAgentMemberCommissionDetailDetail) {
+
+  function onAction(row: { statement_id: number; commission_id: number; name: string }) {
+    const { start, end } = route.query
+
     router.push({
       name: "AgentMemberCommissioDetailDetail",
       params: {
         statement_id: row.statement_id,
         commission_id: row.commission_id
+      },
+      query: {
+        commission_name: row.name,
+        account: "",
+        start,
+        end
       }
     })
+  }
+
+  function formatBillingCycle(cycle: string) {
+    console.log(cycle)
+    if (cycle && cycle.includes(" - ")) {
+      const [start, end] = cycle.split(" - ")
+      return `${genTimeFormat(start, "yyyy-MM-dd HH:mm")} ~ ${genTimeFormat(end, "yyyy-MM-dd HH:mm")}`
+    }
+    return ""
   }
 </script>

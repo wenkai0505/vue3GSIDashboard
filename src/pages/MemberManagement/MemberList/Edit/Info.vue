@@ -26,9 +26,7 @@
                 </div>
               </template>
             </template>
-            <div v-else-if="item.column_name === MEMBER_COLUMN_NAME.Enums.MEMBER_LEVEL" class="col-3">
-              <MemberLevel v-model="accountInfoForm[item.column_name]" :item="item" />
-            </div>
+
             <div v-else-if="item.column_name === MEMBER_COLUMN_NAME.Enums.REF_ACCOUNT" class="col-3">
               <RefAccountColumn v-model="accountInfoForm[item.column_name]" :item="item" />
             </div>
@@ -64,7 +62,7 @@
           <!-- 啟停用 -->
           <q-card class="my-card col-3 q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("table_header.status") }}</div>
+              <div>{{ $t("query_params.status") }}</div>
             </q-card-section>
             <q-card-actions align="left">
               <div class="enable">
@@ -85,7 +83,7 @@
           <!-- 凍結 -->
           <q-card class="my-card col-3 q-mt-sm bg-transparent">
             <q-card-section class="text-black q-pa-sm">
-              <div>{{ $t("query_params.account_status") }}</div>
+              <div>{{ $t("query_params.member_frozen_status") }}</div>
             </q-card-section>
 
             <q-card-actions align="left">
@@ -592,6 +590,7 @@
 
         //formData.referral_code = window.location.hostname + "#/Register?Referral=" + data.account
 
+        formData.referral_code = data?.referral_code ?? ""
         formData.label = data.labels ? data.labels : []
 
         const addedCurrencies = new Set<string>()
