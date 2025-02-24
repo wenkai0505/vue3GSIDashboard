@@ -266,7 +266,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { QTableProps } from "quasar"
+  import { QTableProps, QFile } from "quasar"
   import { CustomQTableProps } from "quasar"
   import { reactive, onMounted, computed, ref } from "vue"
   import { useI18n } from "vue-i18n"
@@ -283,7 +283,7 @@
   import { getMemberQuotaMemberSearch, getMemberQuotaBalance, getMemberTagList } from "@/api/member"
   import type { GetGiftDetailList } from "@/api/request.type"
   import type { GiftQuota } from "@/api/response.type"
-  import { GIFT_TYPE, GIFT_RECEIVE_STATUS, CURRENCY_TYPE, BONUS_WALLET_TYPE, ERROR_CODE } from "@/utils/constants"
+  import { CURRENCY_TYPE, BONUS_WALLET_TYPE, ERROR_CODE } from "@/utils/constants"
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
@@ -575,11 +575,12 @@
     const dispatchedAt = new Date(sendData.dispatched_at)
     const expiredAt = new Date(sendData.expired_at)
     const now = new Date()
-    if (dispatchedAt < now) {
-      errorMsg("error_msg.date_error_dispatch")
-      return
-    }
+
     if (sendData.expired_at !== "") {
+      if (expiredAt < now) {
+        errorMsg("error_msg.date_error_dispatch")
+        return
+      }
       if (expiredAt < dispatchedAt) {
         errorMsg("error_msg.date_error_expiration")
         return
@@ -624,7 +625,7 @@
   }
 
   const quotaModes = ref("single")
-  const fileInput = ref(null)
+  const fileInput = ref<InstanceType<typeof QFile> | null>(null)
   const memberListCsv = ref(null)
   const csvResultData = ref([])
   const changeMode = (modes: string) => {
