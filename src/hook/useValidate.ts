@@ -43,7 +43,7 @@ export function useValidate() {
     const v$: any = useVuelidate()
 */
   const validatePassword = (value: string) => {
-    const re = /^[a-zA-Z0-9]{6,20}$/
+    const re = /^[a-zA-Z0-9]{6,50}$/
     return re.test(value)
   }
 
