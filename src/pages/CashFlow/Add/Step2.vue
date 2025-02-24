@@ -129,14 +129,7 @@
       <div class="row">
         <div class="row items-center col-6 p_select">
           <span>{{ $t("edit_form.usdt_rate") }}</span>
-          <q-number
-            v-model="form.usdt_rate"
-            :options="generalOptions"
-            dense
-            square
-            borderless
-            class="edit-input q-ml-md"
-          />
+          <q-input type="number" v-model="form.usdt_rate" dense square borderless class="edit-input q-ml-md" />
         </div>
       </div>
     </q-card-section>

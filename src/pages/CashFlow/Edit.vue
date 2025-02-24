@@ -269,14 +269,7 @@
               <div v-if="virtualCurrencyPayment" class="col-6 row q-col-gutter-md items-center">
                 <div class="q-mr-sm">{{ $t("edit_form.usdt_rate") }}</div>
                 <div>
-                  <q-number
-                    v-model="config.usdt_rate"
-                    :options="generalOptions"
-                    dense
-                    square
-                    borderless
-                    class="edit-input"
-                  />
+                  <q-input type="number" v-model="config.usdt_rate" dense square borderless class="edit-input" />
                 </div>
               </div>
             </div>
