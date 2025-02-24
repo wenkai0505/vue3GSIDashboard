@@ -11,7 +11,8 @@ export const useSiteStore = defineStore("siteStore", {
       boDefaultLang: "",
       boLangList: [] as Array<{ label: LANGUAGE_TYPE.Enums; value: number }>,
       langList: [] as Array<{ label: LANGUAGE_TYPE.Enums; value: number }>,
-      agentType: Constants.AGENT_TYPE.Enums.Cash
+      agentType: Constants.AGENT_TYPE.Enums.Cash,
+      is_bulk_data: 0
     }
   },
   getters: {
@@ -51,6 +52,8 @@ export const useSiteStore = defineStore("siteStore", {
       // 處理代理制度資料
       this.agentType = data.agent_type
       setUtcOffset(data.utc_offset)
+
+      this.is_bulk_data = data.is_bulk_data ? data.is_bulk_data : 0
     }
   },
   persist: false

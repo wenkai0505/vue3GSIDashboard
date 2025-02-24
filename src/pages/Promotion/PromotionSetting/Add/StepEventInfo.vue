@@ -67,15 +67,30 @@
       })
       return false
     }
-    if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && form.value.reward.length <= 0) {
-      $q.notify({
-        type: "negative",
-        message: t("error_msg.please_select_distribution_amount"),
-        position: "top",
-        timeout: 1000
-      })
-      return false
+
+    if (form.value.type === EVENT_TYPE.Enums.RegisterBonus) {
+      if (!form.value.reward || form.value.reward.length === 0) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.please_select_distribution_amount"),
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
+
+      const rewardAmount = form.value.reward[0]?.amount
+      if (!rewardAmount || Number(rewardAmount) <= 0) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.amount_cannot_be_0"),
+          position: "top",
+          timeout: 1000
+        })
+        return false
+      }
     }
+
     return true
   }
   async function onSubmit() {

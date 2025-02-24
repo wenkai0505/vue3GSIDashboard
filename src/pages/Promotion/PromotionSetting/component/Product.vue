@@ -1,5 +1,5 @@
 <template>
-  <q-card-section class="q-pb-xs">
+  <q-card-section class="q-pb-xs" v-if="isLoading">
     <q-radio v-model="form.choice_game_type" :val="1" :label="$t('common.product_type')" />
 
     <SelectAllOptionGroup
@@ -47,7 +47,7 @@
 
   const store = usePromotionStore()
   const { promotionItem: form } = storeToRefs(store)
-
+  const isLoading = ref(false)
   const { nextPrevStep } = useStepper()
   interface GameType {
     label: string
@@ -58,6 +58,7 @@
   const search = ref("")
   const productType = reactive<GameType[]>([])
   const productCode = reactive<GameType[]>([])
+
   const ProductCodeSearch = reactive<GameType[]>([])
   let fliterProduct = reactive<GameType[]>([])
 
@@ -95,6 +96,7 @@
         } else if (form.value && Array.isArray(form.value.product_code) && form.value.product_code.length > 0) {
           form.value.choice_game_type = 2
         }
+        isLoading.value = true
       })
       .catch((e: any) => {})
   })

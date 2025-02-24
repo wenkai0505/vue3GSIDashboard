@@ -22,7 +22,7 @@
             <q-card-section>
               <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.display_title") }}</h3>
               <div class="row items-center q-gutter-md">
-                <div v-for="item in Object.keys(cmsForm.setting.lang)" :key="item">
+                <div v-for="item in Object.keys(cmsForm.setting.lang).sort()" :key="item">
                   <span>{{ item }}</span>
                   <q-input
                     v-model="cmsForm.setting.lang[item as LANGUAGE_TYPE.Enums]"
@@ -38,7 +38,7 @@
             <!-- icon、排序方式、入口排序 -->
             <q-card-section class="row items-center q-gutter-md">
               <!-- icon -->
-              <div v-for="item in Object.keys(cmsForm.setting.icon_lang)" :key="item">
+              <div v-for="item in Object.keys(cmsForm.setting.icon_lang).sort()" :key="item">
                 <span>{{ item }}</span>
                 <div class="row items-end" style="width: 16.875rem">
                   <PreviewImage
@@ -80,7 +80,7 @@
             <!-- icon、排序方式、入口排序 -->
             <q-card-section class="row items-center q-gutter-md">
               <!-- icon -->
-              <div v-for="item in Object.keys(cmsForm.setting.contact_img_lang)" :key="item">
+              <div v-for="item in Object.keys(cmsForm.setting.contact_img_lang).sort()" :key="item">
                 <span>{{ item }}</span>
                 <div class="row items-end" style="width: 16.875rem">
                   <PreviewImage
@@ -190,18 +190,18 @@
         return false
       }
     }
-    for (const key of Object.keys(cmsForm.value.setting.contact_img_lang)) {
-      const imgLangKey = key as keyof typeof cmsForm.value.setting.contact_img_lang
-      if (cmsForm.value.setting.contact_img_lang[imgLangKey] === "") {
-        $q.notify({
-          type: "negative",
-          message: `${t("error_msg.pictures_not_uploaded")} (${t(LANGUAGE_TYPE.I18nKeys[imgLangKey])})`,
-          position: "top",
-          timeout: 1000
-        })
-        return false
-      }
-    }
+    // for (const key of Object.keys(cmsForm.value.setting.contact_img_lang)) {
+    //   const imgLangKey = key as keyof typeof cmsForm.value.setting.contact_img_lang
+    //   if (cmsForm.value.setting.contact_img_lang[imgLangKey] === "") {
+    //     $q.notify({
+    //       type: "negative",
+    //       message: `${t("error_msg.pictures_not_uploaded")} (${t(LANGUAGE_TYPE.I18nKeys[imgLangKey])})`,
+    //       position: "top",
+    //       timeout: 1000
+    //     })
+    //     return false
+    //   }
+    // }
     if (!cmsForm.value.entrance.length) {
       $q.notify({
         type: "negative",

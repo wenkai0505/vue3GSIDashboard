@@ -60,7 +60,19 @@ export enum Enums {
   KYC = 20,
 
   /** NEWS */
-  NEWS = 21
+  NEWS = 21,
+
+  /** 聯絡我們 */
+  CONTACT_US = 22,
+
+  /** 合營代理 */
+  AGENT_COLLABORATION_STRATEGY = 23,
+
+  /** 會員代理  */
+  MEMBER_STRATEGY = 24,
+
+  /** 代理詳情 */
+  STRATEGY_DETAIL = 25
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -84,5 +96,9 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.WEBSITE_INFORMATION]: "menu.websiteInformation",
   [Enums.RECEIVE_BONUS]: "menu.getMoney",
   [Enums.KYC]: "menu.kyc",
-  [Enums.NEWS]: "menu.news"
+  [Enums.NEWS]: "menu.news",
+  [Enums.CONTACT_US]: "menu.contactUs",
+  [Enums.AGENT_COLLABORATION_STRATEGY]: "menu.collaboration_management",
+  [Enums.MEMBER_STRATEGY]: "permission_menu.affiliate_management",
+  [Enums.STRATEGY_DETAIL]: "menu.agentDetails"
 }

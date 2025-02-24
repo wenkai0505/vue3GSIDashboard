@@ -705,7 +705,7 @@ export default {
     "services": "Services",
     "commission_name": "Commission Name",
     "payment_types": "Payment Types",
-    "save_status": "Status",
+    "save_status": "Deposit Status",
     "first_deposit": "First Deposit",
     "tier_when_depositing": "Tier When Depositing",
     "payer": "Payment Provider",

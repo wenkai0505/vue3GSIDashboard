@@ -86,11 +86,36 @@
                     </q-input>
                   </div>
                 </template>
+                <template v-if="service === CUSTOMER_SERVICES.Enums.Tawk">
+                  <div class="column q-gutter-md no-wrap q-pt-xs">
+                    <div class="enable">
+                      <q-toggle
+                        v-model="form.customer_services[service].enable"
+                        :color="form.customer_services[service].enable ? 'positive' : 'negative'"
+                        :false-value="false"
+                        :true-value="true"
+                        stack-label
+                        size="lg"
+                        :label="form.customer_services[service].enable ? $t('common.enable') : $t('common.disable')"
+                      />
+                    </div>
+                    <q-input v-model="form.customer_services[service].appID" dense outlined class="input-url">
+                      <template v-slot:before>
+                        <span class="text-subtitle2 text-black q-pl-sm"> appID </span>
+                      </template>
+                    </q-input>
+                    <q-input v-model="form.customer_services[service].compID" dense outlined class="input-url">
+                      <template v-slot:before>
+                        <span class="text-subtitle2 text-black q-pl-sm q-mr-lg"> compID </span>
+                      </template>
+                    </q-input>
+                  </div>
+                </template>
               </div>
             </div>
           </q-card-section>
           <!-- KYC -->
-          <q-card-section class="q-pa-none q-mt-lg" v-if="false">
+          <q-card-section class="q-pa-none q-mt-lg">
             <div>{{ $t("website_settings.kyc_setting") }}</div>
             <div class="q-mt-xs row kyc">
               <template v-for="(kycSetting, i) in form.kyc_setting" :key="kycSetting">
@@ -148,8 +173,8 @@
             </div>
           </q-card-section>
 
-          <!-- 贈金錢包 -->
-          <q-card-section class="q-pa-none q-mt-lg">
+          <!-- 贈金錢包  暫時隱藏-->
+          <!--<q-card-section class="q-pa-none q-mt-lg">
             <div>{{ $t("website_settings.gift_wallet_settings") }}</div>
             <div class="q-mt-xs link-container">
               <div class="row items-center q-gutter-md">
@@ -178,6 +203,27 @@
                 />
               </div>
             </div>
+          </q-card-section>-->
+
+          <!-- 提款驗證KYC-->
+          <q-card-section class="q-pa-none q-mt-lg">
+            <div>{{ $t("website_settings.kyc_withdrawal_verification_settings") }}</div>
+            <div class="q-mt-xs link-container">
+              <div class="row items-center q-gutter-md">
+                <div>{{ $t("website_settings.enable_kyc_verification") }}：</div>
+                <div class="enable">
+                  <q-toggle
+                    v-model="form.withdraw_kyc_verify"
+                    :color="form.withdraw_kyc_verify ? 'positive' : 'negative'"
+                    stack-label
+                    size="lg"
+                    :false-value="0"
+                    :true-value="1"
+                    :label="form.withdraw_kyc_verify ? $t('common.enable') : $t('common.disable')"
+                  />
+                </div>
+              </div>
+            </div>
           </q-card-section>
 
           <q-card-section class="q-pa-none q-mt-xl row justify-end">
@@ -197,6 +243,7 @@
   import { useSearch } from "@/hook/useSearch"
   import { useSiteStore } from "src/stores/siteStore"
   import { getSettings, putSettings } from "src/api/common"
+  import { useLanguage } from "@/composables/useLanguage"
   import * as Request from "src/api/request.type"
   import type * as Response from "src/api/response.type"
   import {
@@ -211,6 +258,7 @@
   const $q = useQuasar()
   const { t } = useI18n()
   const { langList } = useSiteStore()
+
   const { stringEnumToArray, numberEnumToArray } = useCommon()
 
   // 活動類型
@@ -261,12 +309,14 @@
     },
     kyc_setting: [],
     wallet_type_bonus_flag: false,
-    wallet_type_order: BONUS_WALLET_TYPE.Enums.GENERALLY
+    wallet_type_order: BONUS_WALLET_TYPE.Enums.GENERALLY,
+    withdraw_kyc_verify: 0
   })
 
   async function setSettings() {
     const { search, status } = useSearch(putSettings)
     isLoading.value = true
+
     await search(form)
     isLoading.value = false
 
@@ -327,6 +377,10 @@
 
       if ("wallet_type_order" in result) {
         form.wallet_type_order = result.wallet_type_order
+      }
+
+      if ("withdraw_kyc_verify" in result) {
+        form.withdraw_kyc_verify = result.withdraw_kyc_verify
       }
     }
   })

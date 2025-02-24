@@ -2,87 +2,90 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template #mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="code" :props="props">
-                {{ props.row.code }}
-              </q-td>
-              <q-td key="game_site" :props="props">
-                {{ props.row.game_site }}
-              </q-td>
-              <q-td key="member_account" :props="props">
-                {{ props.row.member_account }}
-              </q-td>
-              <q-td key="created_at" :props="props">
-                {{ genTimeFormat(props.row.created_at) }}
-              </q-td>
-              <q-td key="settled_at" :props="props">
-                {{ genTimeFormat(props.row.settled_at) }}
-              </q-td>
-              <q-td key="status_title" :props="props">
-                <!-- {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status]) }} -->
-                {{ props.row.status_title }}
-              </q-td>
-              <q-td key="currency_id" :props="props">
-                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
-              </q-td>
-              <q-td key="wallet_type" :props="props">
-                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
-              </q-td>
-              <q-td key="product_title" :props="props">
-                {{ props.row.product_title }}
-              </q-td>
-              <q-td key="game_title" :props="props">
-                {{ props.row.game_title }}
-              </q-td>
-              <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount, 2) }}
-              </q-td>
-              <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount, 2) }}
-              </q-td>
-              <q-td key="payout" :props="props">
-                {{ moneyFormat(props.row.payout, 2) }}
-              </q-td>
-              <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit, 2) }}
-              </q-td>
-              <q-td key="event_amount" :props="props">
-                {{ moneyFormat(props.row.event_amount, 2) || "-" }}
-              </q-td>
-              <!-- <q-td key="detail" :props="props">
+        <div :style="{ height: tableHeight }" class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+            class="sticky-header-table"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="code" :props="props">
+                  {{ props.row.code }}
+                </q-td>
+                <q-td key="gaming_site" :props="props">
+                  {{ getGameSite(props.row.gaming_site) }}
+                </q-td>
+                <q-td key="member_account" :props="props">
+                  {{ props.row.member_account }}
+                </q-td>
+                <q-td key="created_at" :props="props">
+                  {{ genTimeFormat(props.row.created_at) }}
+                </q-td>
+                <q-td key="settled_at" :props="props">
+                  {{ genTimeFormat(props.row.settled_at) }}
+                </q-td>
+                <q-td key="status_title" :props="props">
+                  <!-- {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status]) }} -->
+                  {{ props.row.status_title }}
+                </q-td>
+                <q-td key="currency_id" :props="props">
+                  {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums] || "common.unknow") }}
+                </q-td>
+                <q-td key="wallet_type" :props="props">
+                  {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+                </q-td>
+                <q-td key="product_title" :props="props">
+                  {{ props.row.product_title }}
+                </q-td>
+                <q-td key="game_title" :props="props">
+                  {{ props.row.game_title }}
+                </q-td>
+                <q-td key="bet_amount" :props="props">
+                  {{ moneyFormat(props.row.bet_amount, 2) }}
+                </q-td>
+                <q-td key="valid_bet_amount" :props="props">
+                  {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+                </q-td>
+                <q-td key="payout" :props="props">
+                  {{ moneyFormat(props.row.payout, 2) }}
+                </q-td>
+                <q-td key="profit" :props="props">
+                  {{ moneyFormat(props.row.profit, 2) }}
+                </q-td>
+                <q-td key="event_amount" :props="props">
+                  {{ moneyFormat(props.row.event_amount, 2) || "-" }}
+                </q-td>
+                <!-- <q-td key="detail" :props="props">
                 <q-btn color="primary" @click="handleDetails()">
                   <span>{{ $t("common.detail") }}</span>
                 </q-btn>
               </q-td> -->
-            </q-tr>
-          </template>
+              </q-tr>
+            </template>
 
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
 
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp
-              v-if="tableData.length"
-              :columns="props.cols"
-              :table-data="tableData"
-              :total-data="tableTotal"
-              :sub-total-data="tableSubTotal"
-            />
-          </template>
-        </q-table>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <table-total-comp
+                v-if="tableData.length"
+                :columns="props.cols"
+                :table-data="tableData"
+                :total-data="tableTotal"
+                :sub-total-data="tableSubTotal"
+              />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -90,7 +93,7 @@
 
 <script lang="ts" setup>
   import { CustomQTableProps, Notify } from "quasar"
-  import { computed, reactive } from "vue"
+  import { computed, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
 
   import { getBetRecordList, getBetRecordListExport } from "@/api/report"
@@ -102,25 +105,43 @@
   import { CURRENCY_TYPE, SETTLEMENT_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
   import { usePermission } from "@/hook/usePermission"
   import { useExport } from "@/hook/useExport"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
+  import { useSiteStore } from "src/stores/siteStore"
+  import { useQueryStore } from "@/stores/queryStore"
 
   const { permission } = usePermission()
-
+  const { walletSwitch } = useWalletBouns()
   const { t } = useI18n()
+  const siteStore = useSiteStore()
+  const queryStore = useQueryStore()
 
-  const queryConfigs = reactive<IQueryConfig>({
-    useExport: permission.value.export,
-    submitOnLoaded: true,
-    allowSameSubmit: true,
-    usePagination: true,
-    useCurrency: true,
-    useBetNumber: true,
-    useMemberAccount: true,
-    useGameType: true,
-    useGameCode: true,
-    useDatePicker: true,
-    useTimePicker: true,
-    useMultiBetReportDateType: true,
-    useWalletType: true
+  const queryConfigs = computed<IQueryConfig>(() => {
+    const baseConfig: IQueryConfig = {
+      useExport: permission.value.export,
+      allowSameSubmit: true,
+      submitOnLoaded: false,
+      usePagination: true,
+      useCurrency: true,
+      useBetNumber: true,
+      useMemberAccount: true,
+      useGameType: true,
+      useGameCode: true,
+      useGamingSite: true,
+      useDatePicker: true,
+      useTimePicker: true,
+      useMultiBetReportDateType: true,
+      initialDateRange: 7,
+      dateRangeLimit: 30
+    }
+
+    if (siteStore.is_bulk_data === 1) {
+      baseConfig.useMemberAccountRules = [(val: string) => !!val || "required"]
+    }
+
+    if (Object.keys(walletSwitch.value).length !== 0 || walletSwitch.value) {
+      baseConfig.useWalletType = true
+    }
+    return baseConfig
   })
 
   const { search, tableData, totalSize, tableSubTotal, tableTotal } = useSearch(getBetRecordList)
@@ -130,134 +151,142 @@
   async function onSubmit(queryForm: GetBetRecordList) {
     await search(queryForm)
   }
+  onMounted(async () => {
+    await queryStore.getGameSiteDropdown()
+  })
 
-  const tableColumn = computed<CustomQTableProps["columns"]>(() => [
-    {
-      name: "code",
-      label: t("table_header.bet_number"),
-      field: "code",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "game_site",
-      label: t("table_header.game_site"),
-      field: "game_site",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "member_account",
-      label: t("table_header.member_account"),
-      field: "member_account",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "created_at",
-      label: t("table_header.bet_date"),
-      field: "created_at",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "settled_at",
-      label: t("table_header.end_date"),
-      field: "settled_at",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "status_title",
-      label: t("table_header.status"),
-      field: "status_title",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "currency_id",
-      label: t("table_header.currency"),
-      field: "currency_id",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "wallet_type",
-      label: t("table_header.wallet_type"),
-      field: "wallet_type",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "product_title",
-      label: t("table_header.product"),
-      field: "product_title",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "game_title",
-      label: t("table_header.game"),
-      field: "game_title",
-      sortable: false,
-      align: "center"
-    },
-    {
-      name: "bet_amount",
-      label: t("table_header.bet_amount"),
-      field: "bet_amount",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      totalColumn: "bet_amount",
-      subTotalColumn: "bet_amount"
-    },
-    {
-      name: "valid_bet_amount",
-      label: t("table_header.valid_bet"),
-      field: "valid_bet_amount",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      totalColumn: "valid_bet_amount",
-      subTotalColumn: "valid_bet_amount"
-    },
-    {
-      name: "payout",
-      label: t("table_header.payout"),
-      field: "payout",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      totalColumn: "payout",
-      subTotalColumn: "payout"
-    },
-    {
-      name: "profit",
-      label: t("table_header.winlose_amount"),
-      field: "profit",
-      sortable: false,
-      align: "center",
-      useSubTotalColumn: true,
-      totalColumn: "profit",
-      subTotalColumn: "profit"
-    },
-    {
-      name: "event_amount",
-      label: t("table_header.event_amount"),
-      field: "event_amount",
-      sortable: false,
-      align: "center"
+  const tableColumn = computed<CustomQTableProps["columns"]>(() => {
+    const baseColumns: CustomQTableProps["columns"] = [
+      {
+        name: "code",
+        label: t("table_header.bet_number"),
+        field: "code",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "gaming_site",
+        label: t("table_header.game_site"),
+        field: "gaming_site",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "member_account",
+        label: t("table_header.member_account"),
+        field: "member_account",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "created_at",
+        label: t("table_header.bet_date"),
+        field: "created_at",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "settled_at",
+        label: t("table_header.end_date"),
+        field: "settled_at",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "status_title",
+        label: t("table_header.status"),
+        field: "status_title",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "currency_id",
+        label: t("table_header.currency"),
+        field: "currency_id",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "wallet_type",
+        label: t("table_header.wallet_type"),
+        field: "wallet_type",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "product_title",
+        label: t("table_header.product"),
+        field: "product_title",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "game_title",
+        label: t("table_header.game"),
+        field: "game_title",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "bet_amount",
+        label: t("table_header.bet_amount"),
+        field: "bet_amount",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        totalColumn: "bet_amount",
+        subTotalColumn: "bet_amount"
+      },
+      {
+        name: "valid_bet_amount",
+        label: t("table_header.valid_bet"),
+        field: "valid_bet_amount",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        totalColumn: "valid_bet_amount",
+        subTotalColumn: "valid_bet_amount"
+      },
+      {
+        name: "payout",
+        label: t("table_header.payout"),
+        field: "payout",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        totalColumn: "payout",
+        subTotalColumn: "payout"
+      },
+      {
+        name: "profit",
+        label: t("table_header.winlose_amount"),
+        field: "profit",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        totalColumn: "profit",
+        subTotalColumn: "profit"
+      },
+      {
+        name: "event_amount",
+        label: t("table_header.event_amount"),
+        field: "event_amount",
+        sortable: false,
+        align: "center"
+      }
+    ]
+
+    return walletSwitch.value ? baseColumns : baseColumns.filter((column) => column.name !== "wallet_type")
+  })
+
+  function getGameSite(gameSiteId: number) {
+    for (const item of queryStore.gameSiteDropdown) {
+      if (item.value === gameSiteId) {
+        return t(`member_customize_column.${item.label}`)
+      }
     }
-    // {
-    //   name: "detail",
-    //   label: t("table_header.detail"),
-    //   field: "detail",
-    //   sortable: false,
-    //   align: "center"
-    // }
-  ])
-
+    return "-"
+  }
   // TODO: 待確認如何實作點擊展示明細
   function handleDetails() {
     console.log("details")
@@ -278,4 +307,16 @@
       })
     }
   }
+  const tableHeight = computed(() => {
+    const rowHeight = 48
+    const headerHeight = 40
+    const maxHeight = 600
+    const rowCount = tableData.value.length
+    if (rowCount === 0 || rowCount <= 10) {
+      return "auto"
+    }
+
+    const contentHeight = rowCount * rowHeight + headerHeight
+    return `${Math.min(contentHeight, maxHeight)}px`
+  })
 </script>

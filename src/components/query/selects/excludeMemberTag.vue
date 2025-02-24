@@ -15,8 +15,22 @@
     :option-disable="(item) => item.value === -1"
     map-options
     options-dense
+    multiple
     popup-content-class="membet-tag-select"
   >
+    <template v-slot:option="{ itemProps, opt, selected, toggleOption }">
+      <q-item v-bind="itemProps" v-if="opt.value !== -1">
+        <q-checkbox
+          :model-value="selected"
+          :label="$t(opt.label)"
+          color="primary"
+          @update:model-value="toggleOption(opt)"
+        />
+      </q-item>
+      <q-item v-bind="itemProps" v-else class="q-pt-md">
+        {{ $t(opt.label) }}
+      </q-item>
+    </template>
   </q-select>
 </template>
 
@@ -28,6 +42,11 @@
   import { MEMBER_TAG_TYPE } from "@/utils/constants"
   import { useQueryStore } from "@/stores/queryStore"
   import type * as Response from "@/api/response.type"
+
+  /*function toggleSelection(option) {
+    console.log(model.value)
+    console.log(option)
+  }*/
 
   const { t } = useI18n()
   const queryStore = useQueryStore()
@@ -87,11 +106,12 @@
     // 從 route.query 賦值
     const columnName = props.name
     if (columnName && !!route.query[columnName]) {
-      let selectValue: string | number | undefined = undefined
-      selectValue = parseInt(route.query[columnName] as string)
+      const selectValue = Array.isArray(route.query[columnName])
+        ? (route.query[columnName] as string[]).map(Number) // 如果是數組，轉換為數字數組
+        : [Number(route.query[columnName])]
 
-      if (dropdownData.list && dropdownData.list.find((item) => item.value === selectValue)) {
-        model.value = selectValue
+      if (dropdownData.list && selectValue.every((val) => dropdownData.list.some((item) => item.value == val))) {
+        model.value = selectValue // 直接赋值为数组
       }
       return
     }

@@ -1,0 +1,194 @@
+<template>
+  <q-card-section class="q-pb-xs">
+    <div v-if="showTitle" class="text-subtitle2 text-bold">{{ $t("common.block_send_tag") }}</div>
+
+    <!-- 阻擋派發標籤 -->
+    <SelectAllOptionGroup
+      v-if="depositTags.length > 0"
+      :parent-value="blockDepositTags"
+      :group-options="depositTags"
+      :select-all-label="$t('member_tag_type.deposit')"
+      @update:parentValue="handelBlockDepositTags"
+    />
+    <SelectAllOptionGroup
+      v-if="withdrawalTags.length > 0"
+      :parent-value="blockWithdrawalTags"
+      :group-options="withdrawalTags"
+      :select-all-label="$t('member_tag_type.withdraw')"
+      @update:parentValue="handelBlockWithDrawalTags"
+    />
+    <SelectAllOptionGroup
+      v-if="promotionTags.length > 0"
+      :parent-value="blockPromotionTags"
+      :group-options="promotionTags"
+      :select-all-label="$t('member_tag_type.promotion')"
+      @update:parentValue="handelBlockPromotionTags"
+    />
+    <SelectAllOptionGroup
+      v-if="betTags.length > 0"
+      :parent-value="blockBetTags"
+      :group-options="betTags"
+      :select-all-label="$t('member_tag_type.betting')"
+      @update:parentValue="handelBlockBetTags"
+    />
+    <SelectAllOptionGroup
+      v-if="otherTags.length > 0"
+      :parent-value="blockOtherTags"
+      :group-options="otherTags"
+      :select-all-label="$t('member_tag_type.other')"
+      @update:parentValue="handelBlockOtherTags"
+    />
+  </q-card-section>
+</template>
+
+<script lang="ts" setup>
+  import { watch, ref, toRefs, defineEmits, onMounted } from "vue"
+  import { useI18n } from "vue-i18n"
+  import { getMemberTagOptionList } from "@/api/member"
+  import SelectAllOptionGroup from "@/components/forms/selectAllOptionGroup.vue"
+
+  const props = defineProps({
+    parentValue: {
+      type: Array as () => number[],
+      required: true,
+      default: () => []
+    },
+    showTitle: {
+      type: Boolean,
+      required: false,
+      default: false
+    }
+  })
+  interface TagItem {
+    type: number
+    name: string
+    id: number
+  }
+  const { parentValue } = toRefs(props)
+  //const groupValue = ref(parentValue.value)
+
+  interface Tag {
+    label: string
+    value: number
+  }
+  const { t } = useI18n()
+  const depositTags = ref<Tag[]>([])
+  const withdrawalTags = ref<Tag[]>([])
+  const promotionTags = ref<Tag[]>([])
+  const betTags = ref<Tag[]>([])
+  const otherTags = ref<Tag[]>([])
+
+  //記錄勾選的tag
+  const blockDepositTags = ref<number[]>([])
+  const blockWithdrawalTags = ref<number[]>([])
+  const blockPromotionTags = ref<number[]>([])
+  const blockBetTags = ref<number[]>([])
+  const blockOtherTags = ref<number[]>([])
+  onMounted(() => {
+    //取得會員標籤
+    getTagList()
+  })
+  /*watch(parentValue, (newValue) => {
+    groupValue.value = newValue
+  })*/
+
+  //會員標籤
+  const getTagList = async () => {
+    const { data } = await getMemberTagOptionList()
+    if (!data || !Object.keys(data).length) {
+      return
+    }
+    data.forEach((tagItem: { type: number; name: string; id: number }) => {
+      switch (tagItem.type) {
+        case 1:
+          depositTags.value.push({ label: tagItem.name, value: tagItem.id })
+          break
+        case 2:
+          withdrawalTags.value.push({ label: tagItem.name, value: tagItem.id })
+          break
+        case 3:
+          promotionTags.value.push({ label: tagItem.name, value: tagItem.id })
+          break
+        case 4:
+          betTags.value.push({ label: tagItem.name, value: tagItem.id })
+          break
+        case 5:
+          otherTags.value.push({ label: tagItem.name, value: tagItem.id })
+          break
+        default:
+          break
+      }
+    })
+
+    parentValue.value.forEach((labelValue: any) => {
+      const matchedTag = data.find(
+        (tagItem: { type: number; name: string; id: number }) => tagItem.id === (labelValue as number)
+      )
+      if (matchedTag) {
+        switch (matchedTag.type) {
+          case 1:
+            blockDepositTags.value.push(labelValue)
+            break
+          case 2:
+            blockWithdrawalTags.value.push(labelValue)
+            break
+          case 3:
+            blockPromotionTags.value.push(labelValue)
+            break
+          case 4:
+            blockBetTags.value.push(labelValue)
+            break
+          case 5:
+            blockOtherTags.value.push(labelValue)
+            break
+          default:
+            break
+        }
+      }
+    })
+  }
+  const emit = defineEmits(["update:labelValue"])
+
+  const handelBlockDepositTags = (value: []) => {
+    blockDepositTags.value = value
+    handelMergeTags()
+  }
+  const handelBlockWithDrawalTags = (value: []) => {
+    blockWithdrawalTags.value = value
+    handelMergeTags()
+  }
+  const handelBlockPromotionTags = (value: []) => {
+    blockPromotionTags.value = value
+    handelMergeTags()
+  }
+  const handelBlockBetTags = (value: []) => {
+    blockBetTags.value = value
+    handelMergeTags()
+  }
+  const handelBlockOtherTags = (value: []) => {
+    blockOtherTags.value = value
+    handelMergeTags()
+  }
+  //把勾選的合併起來
+  const handelMergeTags = () => {
+    const mergedTags = [
+      ...blockDepositTags.value,
+      ...blockWithdrawalTags.value,
+      ...blockPromotionTags.value,
+      ...blockBetTags.value,
+      ...blockOtherTags.value
+    ]
+    emit("update:labelValue", mergedTags)
+  }
+</script>
+
+<style lang="scss" scoped>
+  .text-bold {
+    font-weight: bold;
+  }
+  .text-subtitle2 {
+    font-size: 0.875rem;
+    line-height: 1.375rem;
+    letter-spacing: 0.00714em;
+  }
+</style>

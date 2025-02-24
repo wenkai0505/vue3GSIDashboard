@@ -124,11 +124,12 @@
   const { genTimeFormat } = useCommon()
 
   async function onSubmit(queryForm: GetAgentMemberCommissionSetting) {
+    console.log(queryForm)
     if (!queryForm.memberAccount) {
       await search(queryForm)
     } else {
       router.push({
-        name: "AgentMemberCommissionSettingLevel0Detail",
+        name: "AgentMemberCommissionSettingDetail",
         params: {
           commission_id: queryForm.memberAccount
         },
@@ -224,9 +225,9 @@
     })
   }
 
-  function onDetail(row: GetAgentMemberCommissionSetting) {
+  function onDetail(row: { id: number; name: string }) {
     router.push({
-      name: "AgentMemberCommissionSettingLevel0Detail",
+      name: "AgentMemberCommissionSettingDetail",
       params: {
         commission_id: row.id
       },

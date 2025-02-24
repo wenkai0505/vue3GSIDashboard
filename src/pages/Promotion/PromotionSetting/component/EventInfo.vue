@@ -113,6 +113,7 @@
             map-options
             standout="bg-white text-black"
             square
+            :disable="form.mode === 'edit'"
           />
         </div>
         <!-- 會員端分類 -->
@@ -145,7 +146,7 @@
           />
         </div>
         <!--錢包類型-->
-        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus" class="col-2">
+        <div v-if="form.type !== EVENT_TYPE.Enums.CustomizeBonus && walletSwitch" class="col-2">
           <div class="q-pb-xs">{{ $t("table_header.wallet_type") }}</div>
           <q-select
             v-model="form.wallet_type"
@@ -198,6 +199,7 @@
             map-options
             standout="bg-white text-black"
             rounded
+            :disable="form.mode === 'edit'"
           />
         </div>
         <!-- 派發金額 -->
@@ -215,10 +217,19 @@
                 map-options
                 standout="bg-white text-black"
                 rounded
+                :disable="form.mode === 'edit'"
               />
             </div>
             <div class="col-6">
-              <q-input v-model="reward.amount" :options="generalOptions" dense square borderless class="edit-input" />
+              <q-input
+                v-model="reward.amount"
+                :options="generalOptions"
+                dense
+                square
+                borderless
+                class="edit-input"
+                :disable="form.mode === 'edit'"
+              />
             </div>
           </div>
         </div>
@@ -260,6 +271,7 @@
                   map-options
                   standout="bg-white text-black"
                   rounded
+                  :disable="form.mode === 'edit'"
                 />
               </div>
             </div>
@@ -320,6 +332,7 @@
   import { useImage } from "@/hook/useImage"
   import { useDecimal } from "@/hook/useDecimal"
   import { useCommon } from "@/hook/useCommon"
+  import { useWalletBouns } from "@/hook/useWalletBouns"
   import type * as Request from "@/api/request.type"
   import type * as Response from "@/api/response.type"
   import { getPromotionList, getPromotionDetail } from "@/api/promotion"
@@ -348,6 +361,7 @@
   const siteStore = useSiteStore()
   const languageStore = useLanguageStore()
   const promotionStore = usePromotionStore()
+  const { walletSwitch } = useWalletBouns()
   const { promotionItem: form } = storeToRefs(promotionStore)
   const { envData } = useEnv()
   const { VITE_APP_BASE_API } = envData()
@@ -412,7 +426,8 @@
       form.value.allow_same_ip = data.allow_same_ip
       form.value.auto_payout = data.auto_payout
       form.value.audit_rate = parseFloat(data.audit_rate)
-      form.value.wallet_type = data.wallet_type || BONUS_WALLET_TYPE.Enums.GENERALLY
+
+      form.value.wallet_type = walletSwitch.value ? data.wallet_type : BONUS_WALLET_TYPE.Enums.GENERALLY
       /*form.value.info.forEach(async (e) => {
           if (e.image.includes("uploads")) {
             await getInfoImage(e)
@@ -465,6 +480,9 @@
         form.value.product_code = JSON.parse(data.product_code_json)
         form.value.reward = data.reward
       }
+
+      formatReward(form.value)
+
       form.value.show_component = true
       $q.notify({
         type: "positive",
@@ -699,6 +717,23 @@
     },
     { deep: true }
   )*/
+  //註冊優惠
+  watch(
+    reward,
+    (newValue) => {
+      if (form.value.type === EVENT_TYPE.Enums.RegisterBonus && form.value.mode !== "edit") {
+        const rewardItem: Request.PromotionRewardItem = {
+          currency: newValue.currency,
+          amount: parseFloat(newValue.amount),
+          type: PROMOTION_REWARD_TYPE.Enums.FixedAmount,
+          condition: 0,
+          limit: ""
+        }
+        form.value.reward[0] = rewardItem
+      }
+    },
+    { deep: true }
+  )
   watch(languageList, (newValue) => {
     language.current = newValue[0].label
     language.apply = newValue[0].value

@@ -22,7 +22,7 @@
             <q-card-section>
               <h3 class="text-subtitle1 text-weight-bold q-mb-none">{{ $t("cms.display_title") }}</h3>
               <div class="row items-center q-gutter-md">
-                <div v-for="item in Object.keys(cmsForm.setting.lang)" :key="item">
+                <div v-for="item in Object.keys(cmsForm.setting.lang).sort()" :key="item">
                   <span>{{ item }}</span>
                   <q-input
                     v-model="cmsForm.setting.lang[item as LANGUAGE_TYPE.Enums]"
@@ -193,7 +193,7 @@
                       />
                     </div>
                     <EntranceLink v-model="entrance.type" :entrance="entrance" />
-                    <div v-for="lang in Object.keys(entrance.lang)" :key="lang" class="entrance-title-row">
+                    <div v-for="lang in Object.keys(entrance.lang).sort()" :key="lang" class="entrance-title-row">
                       <span>{{ LANGUAGE_TYPE.Abbreviation[lang as LANGUAGE_TYPE.Enums] }}</span>
                       <q-input
                         v-model="entrance.lang[lang as LANGUAGE_TYPE.Enums]"

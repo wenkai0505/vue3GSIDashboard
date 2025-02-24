@@ -705,7 +705,7 @@ export default {
     "services": "服务",
     "commission_name": "佣金名稱",
     "payment_types": "支付类型",
-    "save_status": "状态",
+    "save_status": "存款状态",
     "first_deposit": "首存",
     "tier_when_depositing": "存款时层级",
     "payer": "支付商",

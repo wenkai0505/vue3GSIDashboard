@@ -254,10 +254,10 @@
     const withdrawCount = convertValuesToNumber(form.value.withdraw_count)
     const payload: Request.AddMemberLevel = {
       img: form.value.img,
-      lang: form.value.lang,
+      titles: form.value.titles,
       valid_bet_amount: form.value.valid_bet_amount,
       promotion_bonus: form.value.promotion_bonus,
-      promotion_birthday_bonus: form.value.promotion_birthday_bonus,
+      birthday_bonus: form.value.birthday_bonus,
       deposit_amount: form.value.deposit_amount,
       remark: form.value.remark,
       // 晉級計算方式
@@ -265,7 +265,8 @@
       // 每日取款次數
       withdraw_count: form.value.ratio
     }
-    console.log(payload, "payload")
+    console.log(payload)
+    return
     const { code, msg } = await addMemberLevelSettings(payload)
     if (code === 0) {
       nextPrevStep(true)

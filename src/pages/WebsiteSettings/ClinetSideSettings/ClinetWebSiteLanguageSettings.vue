@@ -205,6 +205,10 @@
         timeout: 300
       })
       isLoading.value = false
+
+      setTimeout(() => {
+        location.reload()
+      }, 800)
     } else {
       $q.notify({
         type: "negative",
