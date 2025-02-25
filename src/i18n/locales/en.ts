@@ -34,6 +34,10 @@ export default {
     "review_date": "Review Date",
     "auto_deposit": "Auto deposit",
     "auto_withdraw": "Auto withdrawal",
+    "created_on": "Created On",
+    "collection_time": "Collection Time",
+    "distribution_time": "Distribution Time",
+    "overdue_time": "Overdue Time",
     "promotion": "Promotions",
     "rebate": "rebate",
     "abnormal_deduct": "Abnormal deduction",
@@ -276,6 +280,7 @@ export default {
     "have_read": "Have read",
     "unread": "Unread",
     "sure_to_force_all_send_reward": "Are you sure you want to force all distribution?",
+    "sure_to_cancel": "Are you sure you want to cancel everything?",
     "add_and_edit_withdrawal_method": "Add/edit withdrawal method",
     "delete_withdrawal settings": "This operation will permanently delete the withdrawal settings. Do you want to continue?",
     "Image2mb": "Image files should not exceed 2MB",
@@ -328,6 +333,7 @@ export default {
     "add_domain": "Add Domain",
     "cash": "Cash",
     "get_currency": "Get currency",
+    "cash_gift_distribution": "Cash Gift Distribution",
     "validate": {
       "noDataAvailable": "No data available",
       "mustNotBeEmpty": "Must not be empty",
@@ -567,7 +573,8 @@ export default {
     "batch_adjustment": "Batch Adjustment",
     "please_select_file": "Please select a file",
     "locked": "Locked",
-    "has_locked": "Has Been Locked"
+    "has_locked": "Has Been Locked",
+    "add_gift_money": "Add gift money"
   },
   "game": {
     "bingoKitty": "Kitty Bingo",
@@ -722,7 +729,8 @@ export default {
     "wallet_type": "Wallet Type",
     "self_exclusion_status": "Self-Exclusion Status",
     "collaboration_domain": "Domain Name",
-    "ref_trans_code": "Merchant ID"
+    "ref_trans_code": "Merchant ID",
+    "gift_name": "Gift Name"
   },
   "table_header": {
     "before_after_login": "Before/after login",
@@ -1115,7 +1123,9 @@ export default {
     "last_operation_time": "Last Operation Time",
     "supplier_update_time": "Supplier Update Time",
     "supplier_status": "Supplier Status",
-    "kyc_status": "KYC Status"
+    "kyc_status": "KYC Status",
+    "distribution_amount": "Bonus",
+    "currency_distribution": "Currency Distribution"
   },
   "message": {
     "success": "Success",
@@ -1131,7 +1141,9 @@ export default {
     "distributed_failed": "Distribution failed",
     "download_successful": "download successful",
     "agent_id_exists": "Agent ID Exists",
-    "level_id_cannot_be_empty": "Level ID cannot be empty"
+    "level_id_cannot_be_empty": "Level ID cannot be empty",
+    "cancellation_successful": "Cancellation successful",
+    "cancellation_failed": "Cancellation failed"
   },
   "member_level": {
     "modify_by_single": "Single change",
@@ -1370,7 +1382,11 @@ export default {
     "cannot_less_than": "Cannot be less than",
     "cannot_be_approved": "This order has been canceled by the player and cannot be approved.",
     "cannot_be_rejected": "This order has been canceled by the player and cannot be rejected.",
-    "date_range_limit": "The date range cannot exceed {dateRangeLimit} days"
+    "date_range_limit": "The date range cannot exceed {dateRangeLimit} days",
+    "please_enter_amount_name": "Please enter the gift amount name.",
+    "please_enter_audit_multiplier": "Please enter the audit multiplier or it cannot be 0.",
+    "please_enter_the_distribution_time": "Please enter the distribution time.",
+    "please_upload_file": "Please upload the file"
   },
   "page_log_type": {
     "general_agent_management": "Master account management",
@@ -1807,7 +1823,8 @@ export default {
   "receive_status": {
     "received": "Received",
     "unaccalimed": "Unaccalimed",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "overdue": "Overdue"
   },
   "account_flow_type": {
     "deposit": "Deposit",

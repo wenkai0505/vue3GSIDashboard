@@ -34,6 +34,10 @@ export default {
     "review_date": "核准日期",
     "auto_deposit": "自动存款",
     "auto_withdraw": "自动提现",
+    "created_on": "建立时间",
+    "collection_time": "领取时间",
+    "distribution_time": "派发时间",
+    "overdue_time": "逾期时间",
     "promotion": "优惠活动",
     "rebate": "返水",
     "abnormal_deduct": "额度异常扣除",
@@ -276,6 +280,7 @@ export default {
     "have_read": "已读",
     "unread": "未读",
     "sure_to_force_all_send_reward": "确认要全部派发吗",
+    "sure_to_cancel": "确认要全部取消吗？",
     "add_and_edit_withdrawal_method": "新增/編輯取款方式",
     "delete_withdrawal settings": "此操作将永久删除取款设定，是否继续？",
     "Image2mb": "图片档案不超过2MB",
@@ -328,6 +333,7 @@ export default {
     "add_domain": "新增网域",
     "cash": "现金",
     "get_currency": "领取币别",
+    "cash_gift_distribution": "礼金派发",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -567,7 +573,8 @@ export default {
     "batch_adjustment": "批次调整",
     "please_select_file": "请选择档案",
     "locked": "锁定",
-    "has_locked": "已被锁定"
+    "has_locked": "已被锁定",
+    "add_gift_money": "新增礼金"
   },
   "game": {
     "bingoKitty": "喵喵宾果",
@@ -722,7 +729,8 @@ export default {
     "wallet_type": "钱包类型",
     "self_exclusion_status": "自我排除状态",
     "collaboration_domain": "网域名称",
-    "ref_trans_code": "支付商编号"
+    "ref_trans_code": "支付商编号",
+    "gift_name": "礼金名称"
   },
   "table_header": {
     "before_after_login": "登入前/后",
@@ -1115,7 +1123,9 @@ export default {
     "last_operation_time": "最后操作时间",
     "supplier_update_time": "供应商更新时间",
     "supplier_status": "供应商状态",
-    "kyc_status": "KYC状态"
+    "kyc_status": "KYC状态",
+    "distribution_amount": "派发金额",
+    "currency_distribution": "派发币别"
   },
   "message": {
     "success": "成功",
@@ -1131,7 +1141,9 @@ export default {
     "distributed_failed": "派发失败",
     "download_successful": "下载成功",
     "agent_id_exists": "代理ID已存在",
-    "level_id_cannot_be_empty": "级别 ID 不能为空"
+    "level_id_cannot_be_empty": "级别 ID 不能为空",
+    "cancellation_successful": "取消成功",
+    "cancellation_failed": "取消失败"
   },
   "member_level": {
     "modify_by_single": "单笔异动",
@@ -1370,7 +1382,11 @@ export default {
     "cannot_less_than": "不可小于",
     "cannot_be_approved": "此订单已由玩家取消，无法通过",
     "cannot_be_rejected": "此订单已由玩家取消，无法拒绝",
-    "date_range_limit": "日期区间不可超过 {dateRangeLimit} 天"
+    "date_range_limit": "日期区间不可超过 {dateRangeLimit} 天",
+    "please_enter_amount_name": "请输入礼金名称",
+    "please_enter_audit_multiplier": "请输入稽核倍数或不可为0",
+    "please_enter_the_distribution_time": "请输入派发时间",
+    "please_upload_file": "请上传文件"
   },
   "page_log_type": {
     "general_agent_management": "总代帐号管理",
@@ -1807,7 +1823,8 @@ export default {
   "receive_status": {
     "received": "已领取",
     "unaccalimed": "未领取",
-    "cancel": "取消"
+    "cancel": "取消",
+    "overdue": "逾期"
   },
   "account_flow_type": {
     "deposit": "存款",
