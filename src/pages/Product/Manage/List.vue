@@ -33,7 +33,7 @@
               </q-td>
               <!--產品-->
               <q-td key="name" :props="props">
-                {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums]) }}
+                {{ $t(GAME_TYPE.I18nKeys[props.row.game_type as GAME_TYPE.Enums] || "") }}
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
