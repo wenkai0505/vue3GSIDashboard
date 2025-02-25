@@ -41,7 +41,7 @@
                   flat
                   fab-mini
                   color="blue"
-                  :to="{ name: 'ProductManageSetting', query: { game_type: props.row.value } }"
+                  :to="{ name: 'ProductManageSetting', query: { game_type: props.row.game_type } }"
                 >
                   {{ $t("btn.settings") }}
                 </q-btn>
