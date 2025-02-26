@@ -336,6 +336,8 @@ export default {
     "cash": "现金",
     "get_currency": "领取币别",
     "cash_gift_distribution": "礼金派发",
+    "level_num": "第{num}层",
+    "rebate_level_configuration": "返水层级配置",
     "validate": {
       "noDataAvailable": "查無資料",
       "mustNotBeEmpty": "不得为空",
@@ -381,7 +383,7 @@ export default {
       "new_password": "新密码",
       "confirm_new_password": "确认新密码",
       "enter_dynamic_code": "输入动态码",
-      "password_rule_tip": "8-20位字母数字"
+      "password_rule_tip": "8-50位字母数字"
     }
   },
   "menu": {
@@ -634,7 +636,7 @@ export default {
     "set_commission_settlement_rules": "设置返水派发规则",
     "set_commission_distribution_rules_1": "设置返水派发规则1",
     "set_commission_distribution_rules_2": "设置返水派发规则2",
-    "set_commission_rates_all_products": "设定所有产品佣金比例",
+    "set_commission_rates_all_products": "设定所有产品返水比例",
     "general_agent_basic_information_settings": "总代理基本资讯设置",
     "set_general_agent_currencies": "设定该总代旗下站点可开放的币别",
     "set_name_setting": "设定名称及服务设定",
@@ -645,7 +647,7 @@ export default {
     "commission_distribution_rules_setting": "设置返水派发规则",
     "commission_distribution_rules_setting_1": "设置返水派发规则1",
     "commission_distribution_rules_setting_2": "设置返水派发规则2",
-    "product_commission_ratio_setting": "设定所有产品佣金比例"
+    "product_commission_ratio_setting": "设定所有产品返水比例"
   },
   "step_input_tip": {
     "account": "请输入ID,小写英数4字内",
@@ -1554,7 +1556,7 @@ export default {
     "automatic_time": "自动派发时间",
     "rebate_switch": "返水开关",
     "gateway": "渠道",
-    "sample_download": "示例下载"
+    "sample_download": "范例下载"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",
