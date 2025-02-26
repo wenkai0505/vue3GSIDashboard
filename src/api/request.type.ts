@@ -1525,6 +1525,7 @@ export type GetReferralCommissionSettingList = BaseRequest & {
   dispatch_amount_limit: { currency_id: number; amount: number | string }[]
   label_ids: number[]
   rebate_rate_config: { game_type: string; product_code: number; currency_id: number; rate: string }[]
+  level: number
 }
 
 export type TypeNewBannerForm = {
