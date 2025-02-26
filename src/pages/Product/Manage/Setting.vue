@@ -201,7 +201,7 @@
   const route = useRoute()
   const router = useRouter()
   const { addProductCustomTabDefault, addProductCustomSquareDefault, addProductCustomWideDefault } = useImage()
-  const { envData } = useEnv()
+  const { envData, isAgentMode } = useEnv()
   const { VITE_APP_BASE_API } = envData()
 
   const queryConfigs = computed<IQueryConfig>(() => {
@@ -217,13 +217,6 @@
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => {
     let result: CustomQTableProps["columns"] = [
-      {
-        name: "sequence",
-        label: t("table_header.sequence"),
-        field: "sequence",
-        sortable: false,
-        align: "center"
-      },
       {
         name: "product_code",
         label: t("table_header.product_code"),
@@ -256,17 +249,27 @@
         field: "status",
         sortable: false,
         align: "center"
-      },
-      {
+      }
+    ]
+
+    result = result.concat(lastColumn)
+
+    if (isAgentMode) {
+      result.unshift({
+        name: "sequence",
+        label: t("table_header.sequence"),
+        field: "sequence",
+        sortable: false,
+        align: "center"
+      })
+      result.push({
         name: "actions",
         label: t("table_header.function"),
         field: "actions",
         sortable: false,
         align: "center"
-      }
-    ]
-
-    result = result.concat(lastColumn)
+      })
+    }
     return result
   })
 
