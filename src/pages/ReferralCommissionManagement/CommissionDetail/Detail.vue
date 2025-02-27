@@ -7,7 +7,7 @@
           class="row q-mb-md justify-start m-12-t"
           v-if="permission.edit && dispatch_type === SEND_TYPE.Enums.Auto.toString()"
         >
-          <q-btn outline color="main-color" @click="onBatch">
+          <q-btn outline color="main-color" @click="onDistribution()">
             {{ $t("btn.distribute_all") }}
           </q-btn>
           <span class="q-pt-sm q-ml-md">{{ $t("common.sure_to_distribute_all_tip") }}</span>
@@ -65,9 +65,17 @@
                   :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'success'"
                   :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
                   class="q-mr-md"
-                  @click="onMandatoryDistribution(props.row)"
+                  @click="onDistribution(props.row.id)"
                 >
                   {{ $t("btn.force_send") }}
+                </q-btn>
+                <q-btn
+                  :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'red'"
+                  :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
+                  class="q-mr-md"
+                  @click="onCancel"
+                >
+                  {{ $t("btn.cancel") }}
                 </q-btn>
               </q-td>
             </q-tr>
@@ -84,7 +92,8 @@
   <!-- 確認彈窗 -->
   <dialog-comp v-model="batchDialog" :configs="dialogConfigs.batch" :loading="batchLoading">
     <template #mainContent>
-      <div>{{ $t("common.sure_to_force_all_send_reward") }}</div>
+      <div v-if="disId === -1">{{ $t("common.sure_to_force_all_send_reward") }}</div>
+      <div v-else>{{ $t("common.sure_to_force_send_reward") }}</div>
     </template>
   </dialog-comp>
 </template>
@@ -122,6 +131,7 @@
   const router = useRouter()
   const { t } = useI18n()
   const { dispatch_type } = route.query
+  const isBatch = ref(false)
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
     allowSameSubmit: true,
@@ -210,6 +220,13 @@
     return permission.value.edit ? columns : columns.filter((column) => column.name !== "actions")
   })
 
+  function handleDistribution() {
+    if (disId.value === -1) {
+      handlebatch()
+    } else {
+      onMandatoryDistribution()
+    }
+  }
   async function handlebatch() {
     const firstEventId = tableData.value.length > 0 ? tableData.value[0].event_id : null
     const payload: postCommssionDistributeAll = {
@@ -245,10 +262,10 @@
       })
     }
   }
-  async function onMandatoryDistribution(row: GetCommissionDetailDetail) {
+  async function onMandatoryDistribution() {
     const payload: postCommssionMandatoryDistribution = {
-      event_id: row.event_id,
-      entry_id: row.id
+      event_id: disEventId.value,
+      entry_id: disId.value
     }
     try {
       const response = await postReferralCommssionDetailMandatoryDist(payload)
@@ -295,7 +312,7 @@
       dialogLabelI18nKey: "btn.tip",
       type: DialogType.EDIT,
       useActions: true,
-      submitFunction: handlebatch
+      submitFunction: handleDistribution
     }
   })
 
@@ -315,7 +332,15 @@
     closeDialog: closebatch
   } = useDialog()
 
-  function onBatch() {
+  const disId = ref(-1)
+  const disEventId = ref(-1)
+  function onDistribution(row?: GetCommissionDetailDetail) {
+    if (row) {
+      disId.value = row.id!
+      disEventId.value = row.event_id!
+    } else {
+      disId.value = -1
+    }
     openbatchDialog()
   }
 </script>
