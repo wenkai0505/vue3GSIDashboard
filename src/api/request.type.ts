@@ -1488,6 +1488,7 @@ export type postCommssionMandatoryDistribution = BaseRequest & {
   id?: number
   event_id?: number
   entry_id?: number
+  force?: boolean
 }
 
 export type GetCommissionSetting = BaseRequest & {

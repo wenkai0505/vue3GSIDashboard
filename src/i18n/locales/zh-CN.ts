@@ -1556,7 +1556,7 @@ export default {
     "automatic_time": "自动派发时间",
     "rebate_switch": "返水开关",
     "gateway": "渠道",
-    "sample_download": "示例下载"
+    "sample_download": "范例下载"
   },
   "block_dispatch_tag": {
     "deposit_prohibited": "禁止入款",

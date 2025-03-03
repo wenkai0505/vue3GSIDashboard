@@ -188,13 +188,23 @@ export const postReferralCommssionDetailDistAll = async (params: Request.postCom
   )
 }
 
-// 強制派發
+// 強制派發+派發
 export const postReferralCommssionDetailMandatoryDist = async (params: Request.postCommssionMandatoryDistribution) => {
+  const payload = {
+    force: params.force
+  }
+  return post(`/referral_rebate/events/${params.event_id}/entries/${params.entry_id}/dispatch`, payload, {
+    name: "postReferralCommssionDetailMandatoryDist"
+  })
+}
+
+// 取消
+export const referralCommssionDetailCancel = async (params: Request.postCommssionMandatoryDistribution) => {
   return post(
-    `/referral_rebate/events/${params.event_id}/entries/${params.entry_id}/dispatch`,
+    `/referral_rebate/events/${params.event_id}/entries/${params.entry_id}/cancel`,
     {},
     {
-      name: "postReferralCommssionDetailMandatoryDist"
+      name: "referralCommssionDetailCancel"
     }
   )
 }

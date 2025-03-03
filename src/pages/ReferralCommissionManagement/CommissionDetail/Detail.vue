@@ -46,7 +46,10 @@
               <q-td key="amount" :props="props">
                 {{ moneyFormat(props.row.amount) }}
               </q-td>
-
+              <!--返佣層級 -->
+              <q-td key="hierarchy_level" :props="props">
+                {{ props.row.hierarchy_level }}
+              </q-td>
               <!-- 阻擋派發標籤 -->
               <q-td key="block_label_count" :props="props">
                 {{ props.row.block_label_count }}
@@ -62,18 +65,28 @@
               <!-- 功能 -->
               <q-td key="actions" :props="props" v-if="permission.edit">
                 <q-btn
+                  v-if="props.row.block_label_count > 0"
                   :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'success'"
                   :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
                   class="q-mr-md"
-                  @click="onDistribution(props.row.id)"
+                  @click="onDistribution(props.row)"
                 >
                   {{ $t("btn.force_send") }}
+                </q-btn>
+                <q-btn
+                  v-else
+                  :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'success'"
+                  :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
+                  class="q-mr-md"
+                  @click="onDistributionSingle(props.row)"
+                >
+                  {{ $t("btn.distribute") }}
                 </q-btn>
                 <q-btn
                   :color="props.row.status !== 0 || Number(props.row.amount) === 0 ? 'grey' : 'red'"
                   :disable="props.row.status !== 0 || Number(props.row.amount) === 0"
                   class="q-mr-md"
-                  @click="onCancel"
+                  @click="onCancel(props.row)"
                 >
                   {{ $t("btn.cancel") }}
                 </q-btn>
@@ -110,7 +123,8 @@
   import {
     getReferralCommssionDetail,
     postReferralCommssionDetailDistAll,
-    postReferralCommssionDetailMandatoryDist
+    postReferralCommssionDetailMandatoryDist,
+    referralCommssionDetailCancel
   } from "@/api/commissionManagement"
   import type {
     postCommssionDistributeAll,
@@ -187,6 +201,14 @@
         align: "center"
       },
       {
+        name: "hierarchy_level",
+        label: t("table_header.rebate_levels"),
+        field: "hierarchy_level",
+        sortable: false,
+        align: "center"
+      },
+
+      {
         name: "block_label_count",
         label: t("common.block_send_tag"),
         field: "block_label_count",
@@ -262,10 +284,13 @@
       })
     }
   }
-  async function onMandatoryDistribution() {
+
+  //一般派發
+  async function onDistributionSingle(row?: GetCommissionDetailDetail) {
     const payload: postCommssionMandatoryDistribution = {
-      event_id: disEventId.value,
-      entry_id: disId.value
+      event_id: row?.id,
+      entry_id: row?.event_id,
+      force: false
     }
     try {
       const response = await postReferralCommssionDetailMandatoryDist(payload)
@@ -295,6 +320,78 @@
       })
     }
   }
+
+  //強制
+  async function onMandatoryDistribution() {
+    const payload: postCommssionMandatoryDistribution = {
+      event_id: disEventId.value,
+      entry_id: disId.value,
+      force: true
+    }
+    try {
+      const response = await postReferralCommssionDetailMandatoryDist(payload)
+
+      if (response?.code === 0) {
+        $q.notify({
+          type: "positive",
+          message: t("message.distributed_success"),
+          position: "top",
+          timeout: 300
+        })
+        onSubmit(catchQueryForm)
+      } else {
+        $q.notify({
+          type: "negative",
+          message: response.msg,
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch {
+      $q.notify({
+        type: "negative",
+        message: t("message.distributed_failed"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
+  //取消
+  async function onCancel(row?: GetCommissionDetailDetail) {
+    const payload: postCommssionMandatoryDistribution = {
+      event_id: row?.id,
+      entry_id: row?.event_id
+    }
+    try {
+      const response = await referralCommssionDetailCancel(payload)
+
+      if (response?.code === 0) {
+        $q.notify({
+          type: "positive",
+          message: t("message.cancellation_successful"),
+          position: "top",
+          timeout: 300
+        })
+        onSubmit(catchQueryForm)
+      } else {
+        $q.notify({
+          type: "negative",
+          message: response.msg,
+          position: "top",
+          timeout: 300
+        })
+      }
+    } catch {
+      $q.notify({
+        type: "negative",
+        message: t("message.cancellation_failed"),
+        position: "top",
+        timeout: 300
+      })
+    }
+  }
+
   function onBackTo() {
     const { start, end } = route.query
     router.push({

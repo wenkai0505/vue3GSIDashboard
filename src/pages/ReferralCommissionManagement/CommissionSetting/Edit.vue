@@ -566,14 +566,14 @@
     currencyRate: CurrencyRate[]
   }
   type DistributionThreshold = {
-    currency_id: string // 根据你的需求调整类型
-    currency_name: string // 根据你的需求调整类型
+    currency_id: string
+    currency_name: string
     threshold: number | string
   }
 
   type DispatchAmountLimit = {
-    currency_id: string // 根据你的需求调整类型
-    currency_name: string // 根据你的需求调整类型
+    currency_id: string
+    currency_name: string
     amount: number | string
   }
   const formatTableData = reactive({
@@ -681,8 +681,6 @@
 
           // 佣金比例設定
           formData.rebate_rate_config = tableData.value.rebate_rate_config
-
-          //這裡藥補level的長度
 
           initTable()
           // 結算週期
