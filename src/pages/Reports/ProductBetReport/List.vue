@@ -2,69 +2,75 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit" @query-export="onExport">
       <template v-slot:mainContent>
-        <q-table
-          square
-          hide-pagination
-          :rows-per-page-options="[0]"
-          :rows="tableData"
-          :columns="tableColumn"
-          table-header-class="bg-success"
-          row-key="id"
-        >
-          <template #body="props">
-            <q-tr>
-              <q-td key="product_code" :props="props" class="text-blue cursor-pointer" @click="onAction(props.row)">
-                {{ props.row.product_title }}
-              </q-td>
-              <q-td key="currency" :props="props">
-                {{ props.row.currency || $t("common.unknow") }}
-              </q-td>
-              <q-td key="wallet_type" :props="props">
-                {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
-              </q-td>
-              <q-td key="player_count" :props="props">
+        <div :style="{ height: tableHeight }" class="table-container">
+          <q-table
+            square
+            hide-pagination
+            :rows-per-page-options="[0]"
+            :rows="tableData"
+            :columns="tableColumn"
+            table-header-class="bg-success"
+            row-key="id"
+            class="sticky-header-table"
+          >
+            <template #body="props">
+              <q-tr>
+                <q-td key="product_code" :props="props" class="cursor-pointer" @click="onAction(props.row)">
+                  {{ props.row.product_title }}
+                </q-td>
+                <q-td key="currency" :props="props">
+                  {{ props.row.currency || $t("common.unknow") }}
+                </q-td>
+                <q-td key="wallet_type" :props="props">
+                  {{ $t(BONUS_WALLET_TYPE.I18nKeys[props.row.wallet_type as BONUS_WALLET_TYPE.Enums]) }}
+                </q-td>
+                <!-- <q-td key="player_count" :props="props">
                 {{ props.row.player_count || "" }}
-              </q-td>
-              <q-td key="bet_count" :props="props">
-                {{ moneyFormat(props.row.bet_count, 2) || "" }}
-              </q-td>
-              <q-td key="win_count" :props="props">
-                {{ moneyFormat(props.row.win_count, 2) || "" }}
-              </q-td>
-              <q-td key="bet_amount" :props="props">
-                {{ moneyFormat(props.row.bet_amount, 2) || "" }}
-              </q-td>
-              <q-td key="valid_bet_amount" :props="props">
-                {{ moneyFormat(props.row.valid_bet_amount, 2) || "" }}
-              </q-td>
-              <q-td key="payout" :props="props">
-                {{ moneyFormat(props.row.payout, 2) || "" }}
-              </q-td>
-              <q-td key="profit" :props="props">
-                {{ moneyFormat(props.row.profit, 2) || "" }}
-              </q-td>
-              <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) || "" }}% </q-td>
-              <q-td key="bonus" :props="props">
-                {{ moneyFormat(props.row.bonus, 2) || "" }}
-              </q-td>
-            </q-tr>
-          </template>
-          <!-- 查無資料 -->
-          <template #no-data>
-            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-          </template>
+              </q-td> -->
+                <q-td key="bet_count" :props="props">
+                  {{ moneyFormat(props.row.bet_count, 2) }}
+                </q-td>
+                <q-td key="win_count" :props="props">
+                  {{ moneyFormat(props.row.win_count, 2) }}
+                </q-td>
+                <q-td key="player_count" :props="props">
+                  {{ moneyFormat(props.row.player_count, 2) }}
+                </q-td>
+                <q-td key="bet_amount" :props="props">
+                  {{ moneyFormat(props.row.bet_amount, 2) }}
+                </q-td>
+                <q-td key="valid_bet_amount" :props="props">
+                  {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+                </q-td>
+                <q-td key="payout" :props="props">
+                  {{ moneyFormat(props.row.payout, 2) }}
+                </q-td>
+                <q-td key="profit" :props="props">
+                  {{ moneyFormat(props.row.profit, 2) }}
+                </q-td>
+                <q-td key="profit_rate" :props="props"> {{ moneyFormat(props.row.profit_rate, 2) }}% </q-td>
+                <q-td key="bonus" :props="props">
+                  {{ moneyFormat(props.row.bonus, 2) }}
+                </q-td>
+              </q-tr>
+            </template>
+            <!-- 查無資料 -->
+            <template #no-data>
+              <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+            </template>
 
-          <!-- 本頁總計/搜尋結果總計 -->
-          <template #bottom-row="props">
-            <table-total-comp
-              v-if="tableData.length"
-              :columns="props.cols"
-              :table-data="tableData"
-              :total-data="tableTotal"
-              :sub-total-data="tableSubTotal"
-            />
-          </template>
-        </q-table>
+            <!-- 本頁總計/搜尋結果總計 -->
+            <template #bottom-row="props">
+              <table-total-comp
+                v-if="tableData.length"
+                :columns="props.cols"
+                :table-data="tableData"
+                :total-data="tableTotal"
+                :sub-total-data="tableSubTotal"
+              />
+            </template>
+          </q-table>
+        </div>
       </template>
     </query>
   </div>
@@ -118,8 +124,8 @@
     baseConfig.useGameType = true
     baseConfig.useGameCode = true
     baseConfig.useDatePicker = true
-    baseConfig.useTimePicker = true
-    baseConfig.useMultiBetReportDateType = true
+    baseConfig.useTimePicker = false
+    baseConfig.useMultiBetReportDateType = false
     return baseConfig
   })
 
@@ -157,14 +163,14 @@
         sortable: false,
         align: "center"
       },
-      {
-        name: "player_count",
-        label: t("table_header.bet_quantity"),
-        field: "player_count",
-        sortable: false,
-        align: "center",
-        totalColumn: "player_count"
-      },
+      // {
+      //   name: "player_count",
+      //   label: t("table_header.bet_quantity"),
+      //   field: "player_count",
+      //   sortable: false,
+      //   align: "center",
+      //   totalColumn: "player_count"
+      // },
       {
         name: "bet_count",
         label: t("table_header.order_amount"),
@@ -184,6 +190,16 @@
         useSubTotalColumn: true,
         subTotalColumn: "win_count",
         totalColumn: "win_count"
+      },
+      {
+        name: "player_count",
+        label: t("table_header.bet_player_count"),
+        field: "player_count",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        subTotalColumn: "player_count",
+        totalColumn: "player_count"
       },
       {
         name: "bet_amount",
@@ -252,6 +268,8 @@
   })
 
   function onAction(row: GetProductBetReportList) {
+    // 投注報表、產品投注報表暫不提供點進第二層明細
+    return
     const { start, end, game_type, code } = route.query
     router.push({
       name: "ProductBetReportDetail",
@@ -288,6 +306,19 @@
   }
   onMounted(async () => {
     await queryStore.getGameTypeList()
+  })
+
+  const tableHeight = computed(() => {
+    const rowHeight = 48
+    const headerHeight = 40
+    const maxHeight = 600
+    const rowCount = tableData.value.length
+    if (rowCount === 0 || rowCount <= 10) {
+      return "auto"
+    }
+
+    const contentHeight = rowCount * rowHeight + headerHeight
+    return `${Math.min(contentHeight, maxHeight)}px`
   })
 </script>
 

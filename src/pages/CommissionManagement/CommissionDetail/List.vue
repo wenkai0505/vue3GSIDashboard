@@ -17,10 +17,10 @@
                 {{ props.row.period }}
               </q-td>
               <q-td key="settled_at" :props="props">
-                {{ props.row.settled_at }}
+                {{ genTimeFormat(props.row.settled_at) }}
               </q-td>
               <q-td key="group_name" :props="props">
-                {{ props.row.group_name?.[locale.toLocaleLowerCase()] }}
+                {{ getDynamicLangValue(props.row.group_name) }}
               </q-td>
               <!-- 派發人數 -->
               <q-td key="dispatch_count" :props="props">
@@ -66,7 +66,10 @@
   import { useI18n } from "vue-i18n"
   import { CustomQTableProps } from "quasar"
   import { useRoute, useRouter } from "vue-router"
-  import { SEND_TYPE, BONUS_WALLET_TYPE } from "@/utils/constants"
+  import { SEND_TYPE, BONUS_WALLET_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
+  import { useLanguageStore } from "@/stores/languageStore"
+  import type * as Response from "@/api/response.type"
+
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import query, { IQueryConfig } from "@/components/query/common.vue"
@@ -84,7 +87,7 @@
     useRewardType: true,
     useGroupName: true
   })
-
+  const languageStore = useLanguageStore()
   let { search, tableData, totalSize } = useSearch(getCommissionDetailList)
   const { genTimeFormat, moneyFormat } = useCommon()
   const status = ref({
@@ -161,6 +164,8 @@
   const onAction = (row: any) => {
     const { start, end } = route.query
     const { currency, rewardType } = status.value
+    //const currency = row.currency
+    const dispatch_type = row.dispatch_type
     router.push({
       name: "CommissionDetail",
       params: {
@@ -168,11 +173,24 @@
       },
       query: {
         currency,
-        rewardType,
+        dispatch_type,
         start,
         end
       }
     })
+  }
+  function getDynamicLangValue(data: Response.PromotionLangTitle): string {
+    if (!data) return ""
+    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
+    if (nowLang in data) {
+      return data[nowLang]
+    } else {
+      // 没有 MYR 的值，则取第一个值
+      for (const key in data) {
+        return data[key as LANGUAGE_TYPE.Enums]
+      }
+    }
+    return ""
   }
 </script>
 

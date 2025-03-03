@@ -1,5 +1,5 @@
 <template>
-  <q-card-section class="q-pb-xs">
+  <q-card-section class="q-pb-xs" v-if="isLoading">
     <!-- 綁定會員層級 -->
     <SelectAllOptionGroup
       :parentValue="form.member_levels"
@@ -11,7 +11,7 @@
 </template>
 
 <script lang="ts" setup>
-  import { computed, onMounted, reactive } from "vue"
+  import { computed, onMounted, reactive, ref } from "vue"
   import { useLanguageStore } from "@/stores/languageStore"
   import { usePromotionStore } from "@/stores/promotionStore"
   import { storeToRefs } from "pinia"
@@ -59,7 +59,7 @@
     }
     return ""
   }
-
+  const isLoading = ref(false)
   onMounted(async () => {
     const { data } = await getMemberLevelList()
     if (!data || !data.length) {
@@ -67,13 +67,14 @@
       return
     }
     memberLevels.list = data.map((e) => {
-      const label = getDynamicLangValue(e.lang)
+      const label = getDynamicLangValue(e.titles)
       const value = e.id
       return {
         label,
         value
       }
     })
+    isLoading.value = true
   })
 </script>
 

@@ -382,6 +382,12 @@ export const enum Enums {
   A_A_MEMBER_BET_REPORT_EDIT = 3040902,
   A_A_MEMBER_BET_REPORT_EXPORT = 3040903,
 
+  /**每日綜合報表 */
+  A_F_OVERVIEW_REPORT = 3041000, // Function 每日綜合報表
+  A_A_OVERVIEW_REPORT_VIEW = 3041001, // Action 每日綜合報表_VIEW
+  A_A_OVERVIEW_REPORT_EDIT = 3041002, // Action 每日綜合報表_EDIT
+  A_A_OVERVIEW_REPORT_EXPORT = 3041003, // Action 每日綜合報表_EXPORT
+
   /** 訊息中心 */
   A_M_MESSAGE_CENTER = 3130000,
   A_F_NEWEST_ANNOUCEMENT = 3130100,
@@ -409,7 +415,25 @@ export const enum Enums {
   A_M_FILE_MANAGEMENT = 3050000,
   A_F_DOCUMENT_DOWNLOAD = 3050100,
   A_A_DOCUMENT_DOWNLOAD_VIEW = 3050101,
-  A_A_DOCUMENT_DOWNLOAD_EDIT = 3050102
+  A_A_DOCUMENT_DOWNLOAD_EDIT = 3050102,
+
+  A_M_COLLABORATION = 3180000, // Menu 合營代理
+  A_F_COLLABORATION_SETTING = 3180100,
+  A_A_COLLABORATION_SETTING_VIEW = 3180101, // Action 合營代理設定_VIEW
+  A_A_COLLABORATION_SETTING_EDIT = 3180102, // Action 合營代理設定_EDIT
+  A_F_COLLABORATION_SETTLEMENT = 3180200, // Fuction 合營代理審核
+  A_A_COLLABORATION_SETTLEMENT_VIEW = 3180201, // Action 合營代理審核_VIEW
+  A_A_COLLABORATION_SETTLEMENT_EDIT = 3180202, // Action 合營代理審核_EDIT
+  A_F_COLLABORATION_SETTLEMENT_DETAIL = 3180300, // Fuction 合營代理明細
+  A_A_COLLABORATION_SETTLEMENT_DETAIL_VIEW = 3180301, // Action 合營代理明細_VIEW
+
+  A_M_REFERRAL_REBATE_MANAGEMENT = 3190000, // Menu 上級佣金管理
+  A_F_REFERRAL_REBATE_SETUP = 3190100, // Function 上級佣金設定
+  A_A_REFERRAL_REBATE_SETUP_VIEW = 3190101, // Action 上級佣金設定_VIEW
+  A_A_REFERRAL_REBATE_SETUP_EDIT = 3190102, // Action 上級佣金設定_EDIT
+  A_F_REFERRAL_REBATE_DETAIL = 3190200, // Function 上級佣金明細
+  A_A_REFERRAL_REBATE_DETAIL_VIEW = 3190201, // Action 上級佣金明細_VIEW
+  A_A_REFERRAL_REBATE_DETAIL_EDIT = 3190202 // Action 上級佣金明細_EDIT
 }
 
 export const I18nKeys: Record<Enums | 0, string> = {
@@ -472,9 +496,9 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.S_M_PRODUCT_MANAGEMENT]: "menu.product",
   [Enums.M_M_PRODUCT_MANAGEMENT]: "menu.product",
   [Enums.A_M_PRODUCT_MANAGEMENT]: "menu.product",
-  [Enums.S_F_PRODUCT_SWITCH]: "menu.product_switch",
-  [Enums.M_F_PRODUCT_SWITCH]: "menu.product_switch",
-  [Enums.A_F_PRODUCT_SWITCH]: "menu.product_switch",
+  [Enums.S_F_PRODUCT_SWITCH]: "menu.product",
+  [Enums.M_F_PRODUCT_SWITCH]: "menu.product",
+  [Enums.A_F_PRODUCT_SWITCH]: "menu.product",
   [Enums.S_F_GAME_ENTRANCE_SETTINGS]: "menu.game_entrance_settings",
   [Enums.A_F_GAME_ENTRANCE_SETTINGS]: "menu.game_entrance_settings",
   [Enums.S_F_PRODUCT_MAINTENANCE_SETTINGS]: "menu.game_entrance_settings",
@@ -519,6 +543,7 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.A_F_BET_REPORT]: "account_management.bet_report",
   [Enums.A_F_BET_RECORD_INQUIRY]: "account_management.bet_record_inquiry",
   [Enums.A_F_MEMBER_BET_REPORT]: "menu.member_bet_report",
+  [Enums.A_F_OVERVIEW_REPORT]: "menu.daily_comprehensive_report",
 
   [Enums.A_M_MESSAGE_CENTER]: "menu.message_center",
   [Enums.A_F_NEWEST_ANNOUCEMENT]: "menu.newest_announcement",
@@ -531,5 +556,14 @@ export const I18nKeys: Record<Enums | 0, string> = {
   [Enums.M_M_FILE_MANAGEMENT]: "account_management.file_management",
   [Enums.M_F_DOCUMENT_DOWNLOAD]: "account_management.file_management",
   [Enums.A_M_FILE_MANAGEMENT]: "account_management.file_management",
-  [Enums.A_F_DOCUMENT_DOWNLOAD]: "account_management.file_management"
+  [Enums.A_F_DOCUMENT_DOWNLOAD]: "account_management.file_management",
+
+  [Enums.A_F_COLLABORATION_SETTING]: "menu.collaboration_setting",
+  [Enums.A_F_COLLABORATION_SETTLEMENT]: "menu.collaboration_review",
+  [Enums.A_F_COLLABORATION_SETTLEMENT_DETAIL]: "menu.collaboration_detail",
+  [Enums.A_M_COLLABORATION]: "menu.collaboration_management",
+
+  [Enums.A_M_REFERRAL_REBATE_MANAGEMENT]: "menu.referral_commission_management",
+  [Enums.A_F_REFERRAL_REBATE_SETUP]: "menu.referral_commission_setup",
+  [Enums.A_F_REFERRAL_REBATE_DETAIL]: "menu.referral_commission_detail"
 }

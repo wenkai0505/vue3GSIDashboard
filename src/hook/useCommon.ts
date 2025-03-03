@@ -1,4 +1,4 @@
-import { format, addMinutes, subMinutes, addHours, parse, startOfDay, endOfDay, parseISO } from "date-fns"
+import { format, addMinutes, subMinutes, addHours, parse, isValid, startOfDay, endOfDay, parseISO } from "date-fns"
 import { useTimeZoneStore } from "@/stores/timezoneStore"
 
 export function useCommon() {
@@ -100,11 +100,11 @@ export function useCommon() {
   }
 
   /**
-   * 七天內時間
+   * 指定時間
    * @params date: 欲轉換的時間戳或時間
    * @params syntax: 轉換的格式
    */
-  function genSevenDay(date: Date, format: string): string | undefined {
+  function genDate(date: Date, format: string): string | undefined {
     const year = date.getFullYear()
     const month = String(date.getMonth() + 1).padStart(2, "0")
     const day = String(date.getDate()).padStart(2, "0")
@@ -313,6 +313,11 @@ export function useCommon() {
     return Math.floor(adjustedDate.getTime())
   }
 
+  function isValidDateFormat(dateString: string) {
+    const parsedDate = parse(dateString, "yyyy-MM-dd", new Date())
+    return isValid(parsedDate) && dateString === format(parsedDate, "yyyy-MM-dd")
+  }
+
   return {
     arrMove,
     enumToArray,
@@ -330,8 +335,9 @@ export function useCommon() {
     genWeeksStartSun,
     genMonths,
     copyToClipboard,
-    genSevenDay,
+    genDate,
     objectFilterEmptyValues,
-    convertToTimestamp
+    convertToTimestamp,
+    isValidDateFormat
   }
 }

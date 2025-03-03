@@ -46,7 +46,9 @@
               {{ $t("btn.edit") }}
             </q-btn>
             <q-btn
-              v-if="item.type === FUND_METHOD_TYPE.Enums.MoneyTransfer"
+              v-if="
+                item.type === FUND_METHOD_TYPE.Enums.MoneyTransfer || item.type === FUND_METHOD_TYPE.Enums.CryptoWallet
+              "
               flat
               fab-mini
               color="red"

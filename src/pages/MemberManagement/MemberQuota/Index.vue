@@ -62,7 +62,11 @@
               </q-td>
               <!-- 異動原因 -->
               <q-td key="reason_id" :props="props">
-                {{ t(QUOTA_MODIFY_REASON.I18nKeys[props.row.reason_id as QUOTA_MODIFY_REASON.Enums]) }}
+                {{
+                  QUOTA_MODIFY_REASON.I18nKeys[props.row.reason_id as QUOTA_MODIFY_REASON.Enums]
+                    ? $t(QUOTA_MODIFY_REASON.I18nKeys[props.row.reason_id as QUOTA_MODIFY_REASON.Enums])
+                    : ""
+                }}
               </q-td>
 
               <!-- 異動金額 -->
@@ -571,7 +575,7 @@
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
-      submitOnLoaded: true,
+      submitOnLoaded: false,
       allowSameSubmit: true,
       usePagination: true,
       useMemberAccount: true,
@@ -685,7 +689,7 @@
         label: t("table_header.modify_amount"),
         field: "amount",
         sortable: false,
-        align: "right"
+        align: "center"
       },
       {
         name: "audit_amount",

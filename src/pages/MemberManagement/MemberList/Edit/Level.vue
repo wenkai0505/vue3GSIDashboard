@@ -198,7 +198,7 @@
 
                   <q-td key="birthday_reward">
                     <q-number
-                      v-model="formData.promotion_birthday_bonus[item.value]"
+                      v-model="formData.birthday_bonus[item.value]"
                       :options="generalOptions"
                       outlined
                       dense
@@ -341,7 +341,7 @@
       valid_bet_amount: {},
       deposit_amount: {},
       promotion_bonus: {},
-      promotion_birthday_bonus: {}
+      birthday_bonus: {}
     }
   ])
 
@@ -503,7 +503,7 @@
         birthday_bonus[item.currency_id] = item.birthday_bonus
       })
       formData.promotion_bonus = promotion_bonus
-      formData.promotion_birthday_bonus = birthday_bonus
+      formData.birthday_bonus = birthday_bonus
 
       formData.level_up_tags = data.promotion_type === 0 ? 1 : data.promotion_type
       spinShow.value = false

@@ -17,10 +17,10 @@
                 {{ props.row.code }}
               </q-td>
               <q-td key="created_at" :props="props">
-                {{ genTimeFormat(props.row.created_at) }}
+                {{ genTimeFormat(props.row.settled_at) }}
               </q-td>
               <q-td key="settled_at" :props="props">
-                {{ genTimeFormat(props.row.settled_at) }}
+                {{ genTimeFormat(props.row.created_at) }}
               </q-td>
               <q-td key="status" :props="props">
                 {{ $t(SETTLEMENT_TYPE.I18nKeys[props.row.status as SETTLEMENT_TYPE.Enums] || "common.unknow") }}
@@ -46,6 +46,9 @@
               </q-td>
               <q-td key="valid_bet_amount" :props="props">
                 {{ moneyFormat(props.row.valid_bet_amount, 2) }}
+              </q-td>
+              <q-td key="prize_amount" :props="props">
+                {{ moneyFormat(props.row.prize_amount, 2) }}
               </q-td>
               <q-td key="profit" :props="props">
                 {{ moneyFormat(props.row.profit, 2) }}
@@ -107,7 +110,7 @@
 
   const queryConfigs = computed<IQueryConfig>(() => {
     const baseConfig: IQueryConfig = {
-      submitOnLoaded: true,
+      submitOnLoaded: false,
       allowSameSubmit: true,
       usePagination: true,
       useCurrency: true,
@@ -216,6 +219,16 @@
         useSubTotalColumn: true,
         totalColumn: "valid_bet_amount",
         subTotalColumn: "valid_bet_amount"
+      },
+      {
+        name: "prize_amount",
+        label: t("table_header.payout"),
+        field: "prize_amount",
+        sortable: false,
+        align: "center",
+        useSubTotalColumn: true,
+        totalColumn: "prize_amount",
+        subTotalColumn: "prize_amount"
       },
       {
         name: "profit",

@@ -16,7 +16,7 @@
                 outside-arrows
               >
                 <q-tab
-                  v-for="(lang, key) in Object.keys(cmsForm.setting.lang)"
+                  v-for="(lang, key) in Object.keys(cmsForm.setting.lang).sort()"
                   :key="key"
                   :name="lang"
                   :label="lang"
@@ -27,7 +27,7 @@
 
               <q-tab-panels v-model="currentLanguage" animated swipeable class="bg-transparent q-mt-md">
                 <q-tab-panel
-                  v-for="(lang, key) in Object.keys(cmsForm.setting.lang)"
+                  v-for="(lang, key) in Object.keys(cmsForm.setting.lang).sort()"
                   :name="lang"
                   :label="lang"
                   class="q-px-none"

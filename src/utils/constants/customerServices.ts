@@ -1,4 +1,5 @@
 export enum Enums {
   Unus = "Unus Live Chat",
-  TextLiveChat = "textLiveChat"
+  TextLiveChat = "textLiveChat",
+  Tawk = "tawk"
 }

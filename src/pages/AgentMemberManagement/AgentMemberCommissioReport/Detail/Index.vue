@@ -1,113 +1,133 @@
 <template>
-  <SubPage :action-label-i18n-key="route.params.id" />
-  <div class="q-pa-md">
-    <q-card class="q-pa-md editLevelWrapper">
-      <q-table
-        square
-        hide-pagination
-        :rows-per-page-options="[0]"
-        :rows="tableData"
-        :columns="tableColumn"
-        row-key="id"
-        table-header-class="bg-success"
-      >
-        <template #body="props">
-          <q-tr>
-            <q-td key="commission_name" :props="props" @click="onAction(props.row)">
-              {{ props.row.commission_name }}
-            </q-td>
-            <q-td key="next_level_member_count" :props="props">
-              {{ props.row.next_level_member_count }}
-            </q-td>
-            <q-td key="limit" :props="props">
-              {{ props.row.limit }}
-            </q-td>
-            <q-td key="currency" :props="props">
-              {{ props.row.currency }}
-            </q-td>
-            <q-td key="next_level_total_bet" :props="props">
-              {{ props.row.next_level_total_bet }}
-            </q-td>
-            <q-td key="next_level_total_valid_bet" :props="props">
-              {{ props.row.next_level_total_valid_bet }}
-            </q-td>
-            <q-td key="next_level_total_profit" :props="props">
-              {{ props.row.next_level_total_profit }}
-            </q-td>
-            <q-td key="total_member_count" :props="props">
-              {{ props.row.total_member_count }}
-            </q-td>
-            <q-td key="total_bet" :props="props">
-              {{ props.row.total_bet }}
-            </q-td>
-            <q-td key="total_valid_bet" :props="props">
-              {{ props.row.total_valid_bet }}
-            </q-td>
-            <q-td key="total_profit" :props="props">
-              {{ props.row.total_profit }}
-            </q-td>
-          </q-tr>
-        </template>
+  <div class="q-pa-md" v-if="showTable">
+    <SubPage :action-label-i18n-key="message" :custom-back-func="onBackTo" class="q-mb-md" />
+    <query :configs="queryConfigs">
+      <template #mainContent>
+        <q-table
+          square
+          hide-pagination
+          :rows-per-page-options="[0]"
+          :rows="tableData"
+          :columns="tableColumn"
+          row-key="id"
+          table-header-class="bg-success"
+        >
+          <template #body="props">
+            <q-tr>
+              <q-td
+                key="parent_account"
+                :props="props"
+                v-if="props.row.next_level_member_count > 0"
+                class="text-blue cursor-pointer"
+                @click="onAction(props.row)"
+              >
+                {{ props.row.member_account }}
+              </q-td>
+              <q-td key="next_level_member_count" :props="props">
+                {{ props.row.next_level_member_count }}
+              </q-td>
+              <q-td key="limit" :props="props">
+                {{ props.row.limit }}
+              </q-td>
+              <q-td key="currency_id" :props="props">
+                {{ $t(CURRENCY_TYPE.I18nKeys[props.row.currency_id as CURRENCY_TYPE.Enums]) || "" }}
+              </q-td>
+              <q-td key="next_level_total_bet" :props="props">
+                {{ props.row.next_level_total_bet }}
+              </q-td>
+              <q-td key="next_level_total_valid_bet" :props="props">
+                {{ props.row.next_level_total_valid_bet }}
+              </q-td>
+              <q-td key="next_level_total_profit" :props="props">
+                {{ props.row.next_level_total_profit }}
+              </q-td>
+              <q-td key="total_member_count" :props="props">
+                {{ props.row.total_member_count }}
+              </q-td>
+              <q-td key="total_bet" :props="props">
+                {{ props.row.total_bet }}
+              </q-td>
+              <q-td key="total_valid_bet" :props="props">
+                {{ props.row.total_valid_bet }}
+              </q-td>
+              <q-td key="total_profit" :props="props">
+                {{ props.row.total_profit }}
+              </q-td>
+            </q-tr>
+          </template>
 
-        <!-- 查無資料 -->
-        <template #no-data>
-          <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
-        </template>
-
-        <!-- 本頁總計/搜尋結果總計 -->
-        <template #bottom-row="props">
-          <table-total-comp :columns="props.cols" :table-data="tableData" :total-data="tableTotal" />
-        </template>
-      </q-table>
-    </q-card>
+          <!-- 查無資料 -->
+          <template #no-data>
+            <div class="full-width row flex-center q-gutter-sm">{{ $t("common.no_data") }}</div>
+          </template>
+        </q-table>
+      </template>
+    </query>
   </div>
 </template>
 
 <script lang="ts" setup>
-  import SubPage from "layouts/SubPage/Index.vue"
-  import { onMounted, computed } from "vue"
   import { CustomQTableProps } from "quasar"
-  import { useRoute, useRouter } from "vue-router"
+  import { computed, reactive, onMounted, ref } from "vue"
   import { useI18n } from "vue-i18n"
+  import { useRouter, useRoute } from "vue-router"
+
+  import {
+    GetAgentMemberCommissioReportDetail,
+    GetAgentMemberCommissioReportDetailAccount
+  } from "@/api/agentMemberManagements"
+
+  import type { GetAgentMemberCommissionReport } from "@/api/request.type"
+  import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useSearch } from "@/hook/useSearch"
-  import { GetAgentMemberCommissioReportDetail } from "@/api/agentMemberManagements"
+  import { useCommon } from "@/hook/useCommon"
+  import SubPage from "layouts/SubPage/Index.vue"
+  import { useQueryStore } from "@/stores/queryStore"
+
+  import { CURRENCY_TYPE } from "@/utils/constants"
   import tableTotalComp from "@/components/tableTotal/Index.vue"
 
   const { t } = useI18n()
   const route = useRoute()
   const router = useRouter()
-  let { search, tableData, tableTotal } = useSearch(GetAgentMemberCommissioReportDetail)
-  onMounted(() => {
-    const { commission_id, currency_id, date } = route.params
-    let payload = {
-      commission_id,
-      currency_id,
-      date
-    }
-    Promise.all([search(payload)])
+  const queryConfigs = reactive<IQueryConfig>({
+    usePagination: false
+  })
+  const level0Detail = ref(true)
+
+  const message = computed(() => {
+    return commission.value
   })
 
-  function onAction(row: any) {
-    const { commission_name } = route.query
-    router.push({
-      name: "AgentMemberCommissioReportNestedDetailDetail",
-      params: {
-        commission_id: row.commission_id,
-        date: row.date,
-        grand_parent_account: row.grand_parent_account,
-        currency_id: row.currency_id
-      },
-      query: {
-        commission_name: commission_name
-      }
-    })
+  const store = useQueryStore()
+  const commission = ref("")
+  let detailApi
+
+  const { start, end } = route.query
+  const { commission_id } = route.params
+
+  if (!isNaN(Number(commission_id))) {
+    detailApi = GetAgentMemberCommissioReportDetail
+  } else {
+    detailApi = GetAgentMemberCommissioReportDetailAccount
   }
+
+  const { search, spinShow, isSuccess, tableData, tableTotal } = useSearch(detailApi)
+  interface levelDetail {
+    member_id: number
+    account: string
+    next_level_count: number
+    currency_limit: { currency_id: number; limit: number }[]
+  }
+
+  const showTable = ref(false)
+  const currencyTable = ref<{ currency_id: string | number; limit: number }[]>([])
 
   const tableColumn = computed<CustomQTableProps["columns"]>(() => [
     {
-      name: "commission_name",
+      name: "parent_account",
       label: t("table_header.member_account"),
-      field: "commission_name",
+      field: "parent_account",
       sortable: false,
       align: "center"
     },
@@ -126,9 +146,9 @@
       align: "center"
     },
     {
-      name: "currency",
+      name: "currency_id",
       label: t("table_header.currency"),
-      field: "currency",
+      field: "currency_id",
       sortable: false,
       align: "center"
     },
@@ -182,100 +202,81 @@
       align: "center"
     }
   ])
+  onMounted(async () => {
+    await store.getCurrencyList()
+
+    let payload = {}
+    //非帳號搜尋
+    if (!isNaN(Number(route.params.commission_id))) {
+      payload = {
+        commission_id: commission_id,
+        start: start,
+        end: end
+      }
+    } else {
+      payload = {
+        account: commission_id,
+        start: start,
+        end: end
+      }
+    }
+    Promise.all([search(payload)]).then(() => {
+      if (tableData.value.length <= 0) {
+        showTable.value = true
+        return
+      }
+      if (!isNaN(Number(route.params.commission_id))) {
+        commission.value = route.query.commission_name as string
+      } else {
+        commission.value = tableData.value[0].commission_name
+      }
+      showTable.value = true
+    })
+  })
+
+  async function onAction(row: GetAgentMemberCommissionReport) {
+    router.push({
+      name: "AgentMemberCommissioReportNestedDetail",
+      params: {
+        commission_id: commission_id,
+        member_id: row.member_id
+        //grand_parent_account: row.parent_account
+      },
+      query: {
+        commission_name: commission.value,
+        account: row.parent_account,
+        member_id: row.member_id,
+        start,
+        end
+      }
+    })
+  }
+
+  function onBackTo() {
+    router.push({
+      name: "AgentMemberCommissioReportList",
+      query: {
+        start,
+        end
+      }
+    })
+  }
 </script>
 
 <style lang="scss" scoped>
-  ::v-deep(.q-tab) {
-    width: 8%;
-    flex: 0 0 auto;
-  }
-
-  .q-tab-panel {
-    padding: 0 0 0 0;
-  }
-
-  :deep(.editLevelWrapper) {
-    .label {
-      line-height: 2.25rem;
-    }
-
-    .languageTabsWrapper {
-      max-width: 30rem;
-
-      .languageTab {
-        flex: 0.5 1 auto;
-
-        .languageTabItem {
-          min-width: 1rem;
-        }
-      }
-    }
-
-    .avatarWrapper {
-      flex: auto;
-
-      .avatarImg {
-        border-radius: 0.3125rem;
-        font-size: 1.6875rem;
-        width: 3.25rem;
-        background: #eee;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        aspect-ratio: 1/1;
-      }
-
-      .avatarTips {
-        font-size: 0.75rem;
-      }
+  .button-area {
+    span {
+      padding-top: 0.2rem;
     }
   }
-  .q-align-center {
-    align-items: center;
+  ::v-deep(.q-table__sort-icon) {
+    opacity: 1;
   }
-
-  .q-radio-w {
-    /*width: 45%;*/
+  ::v-deep(.custom-hide) {
+    display: none;
   }
-  .radio-group {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .radio-group > div {
-    display: flex;
-    margin-bottom: 0.8em;
-  }
-
-  .d-flex {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .direction {
-    flex-direction: row !important;
-    align-items: center !important;
-  }
-
-  .d-center {
-    display: flex;
-    justify-content: flex-start;
-  }
-  .audit-multiple-container {
-    width: 50%;
-    border: 1px solid #999;
-    .q-btn {
-      height: 40px;
-      background-color: #f3f4ff;
-    }
-    .audit-multiple {
-      border-left: 1px solid #999;
-      border-right: 1px solid #999;
-      ::v-deep(input.q-field__input) {
-        text-align: center;
-      }
-    }
+  ::v-deep(.q-table--horizontal-separator thead th) {
+    border-bottom-width: 1px !important;
+    border-color: white;
   }
 </style>

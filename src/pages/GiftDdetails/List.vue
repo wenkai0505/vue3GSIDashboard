@@ -23,18 +23,24 @@
                 {{ $t(GIFT_RECEIVE_STATUS.I18nKeys[props.row.status as GIFT_RECEIVE_STATUS.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="created_at" :props="props">
-                {{ format(new Date(props.row.created_at), "yyyy-MM-dd HH:MM:SS") }}
+                {{ genTimeFormat(props.row.created_at) }}
               </q-td>
               <q-td key="received_at" :props="props">
                 <span v-if="props.row.status === 2">
-                  {{ format(new Date(props.row.received_at), "yyyy-MM-dd HH:MM:SS") }}</span
-                >
-                <span v-else>- -</span>
+                  {{ genTimeFormat(props.row.received_at) }}
+                </span>
+                <span v-else>-</span>
               </q-td>
               <!-- 功能 -->
               <q-td key="actions" :props="props">
                 <q-btn color="green" class="q-mr-xs" @click="onAction(props.row)">{{ $t("common.detail") }}</q-btn>
-                <q-btn color="red" @click="onRemove(props.row)" v-if="permission.edit">{{ $t("btn.cancel") }}</q-btn>
+                <q-btn
+                  color="red"
+                  @click="onRemove(props.row)"
+                  v-if="permission.edit"
+                  :disable="props.row.status !== 1"
+                  >{{ $t("btn.cancel") }}</q-btn
+                >
               </q-td>
             </q-tr>
           </template>
@@ -54,23 +60,19 @@
     <template #mainContent>
       <!-- 內容 -->
       <div class="row q-col-gutter-md items-baseline q-mb-md">
-        <div class="col-12 col-sm-4">{{ $t("table_header.gift_type_name") }} :</div>
+        <div class="col-12 col-sm-3">{{ $t("table_header.gift_type_name") }} :</div>
         <div class="col-12 col-sm-8">
           <p>{{ $t(GIFT_TYPE.I18nKeys[dialogData.view.type as GIFT_TYPE.Enums] || "common.unknow") }}</p>
         </div>
-        <div class="col-12 col-sm-4">{{ $t("common.currency") }} :</div>
+        <div class="col-12 col-sm-3">{{ $t("common.currency") }} :</div>
         <div class="col-12 col-sm-8">
           <p>{{ dialogData.view.currency }}</p>
         </div>
-        <div class="col-12 col-sm-4">{{ $t("table_header.wallet_type") }} :</div>
-        <div class="col-12 col-sm-8">
-          <p>
-            {{
-              $t(BONUS_WALLET_TYPE.I18nKeys[dialogData.view.wallet_type as BONUS_WALLET_TYPE.Enums] || "common.unknow")
-            }}
-          </p>
+        <div class="col-12 col-sm-3" v-if="dialogData.view.status === 2">{{ $t("common.get_currency") }} :</div>
+        <div class="col-12 col-sm-8" v-if="dialogData.view.status === 2">
+          <p>{{ dialogData.view.recive_currency }}</p>
         </div>
-        <div class="col-12 col-sm-4">{{ $t("table_header.amount") }} :</div>
+        <div class="col-12 col-sm-3">{{ $t("table_header.amount") }} :</div>
         <div class="col-12 col-sm-8">
           <p>{{ dialogData.view.amount }}</p>
         </div>
@@ -94,7 +96,7 @@
   import { getGiftDetailList, updateGiftDetailStatus } from "@/api/giftDetail"
   import type { GetGiftDetailList } from "@/api/request.type"
   import type { giftDetailItem } from "@/api/response.type"
-  import { GIFT_TYPE, GIFT_RECEIVE_STATUS } from "@/utils/constants"
+  import { GIFT_TYPE, GIFT_RECEIVE_STATUS, CURRENCY_TYPE } from "@/utils/constants"
 
   import query, { IQueryConfig } from "@/components/query/common.vue"
   import { useCommon } from "@/hook/useCommon"
@@ -103,13 +105,12 @@
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
   import { useQueryStore } from "@/stores/queryStore"
-  import { format } from "date-fns"
   import { usePermission } from "@/hook/usePermission"
-  import { BONUS_WALLET_TYPE } from "@/utils/constants"
 
   const { permission } = usePermission()
   const { t } = useI18n()
   const $q = useQuasar()
+  const { genTimeFormat } = useCommon()
 
   const queryConfigs = reactive<IQueryConfig>({
     submitOnLoaded: true,
@@ -198,7 +199,9 @@
       type: number
       amount: number
       currency: string
-      wallet_type: number
+      recive_currency: string
+      recive_amount: number
+      status: number
     }
     remove: {
       id: number
@@ -210,7 +213,9 @@
       type: 0,
       amount: 0,
       currency: "",
-      wallet_type: BONUS_WALLET_TYPE.Enums.GENERALLY
+      recive_currency: "",
+      recive_amount: 0,
+      status: 0
     },
     remove: { id: 0 }
   })
@@ -221,13 +226,23 @@
     dialogData.view.id = row.id
     dialogData.view.member_account = row.member_account
     dialogData.view.type = row.type
-    dialogData.view.amount = row.options.amount[0]
-    dialogData.view.wallet_type = row.wallet_type
+
     const currency_id = row.options.currency
     const currency_labels = store.currencyList
       .filter((item) => currency_id.includes(item.value))
-      .map((item) => item.label)
+      .map((item) => t(item.label))
     dialogData.view.currency = currency_labels.join("/")
+
+    dialogData.view.status = row.status
+    if (row.status === 2) {
+      const rcurrency = store.currencyList.filter((item) => item.value === row.recevied.currency_id) // 找到符合的物件
+
+      dialogData.view.recive_currency = t(rcurrency[0].label)
+      dialogData.view.amount = row.recevied.amount
+    } else {
+      dialogData.view.amount = row.options.amount[0]
+    }
+
     openViewDialog()
   }
 

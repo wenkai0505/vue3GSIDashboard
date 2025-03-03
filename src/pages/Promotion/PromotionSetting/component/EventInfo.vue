@@ -113,6 +113,7 @@
             map-options
             standout="bg-white text-black"
             square
+            :disable="form.mode === 'edit'"
           />
         </div>
         <!-- 會員端分類 -->
@@ -198,6 +199,7 @@
             map-options
             standout="bg-white text-black"
             rounded
+            :disable="form.mode === 'edit'"
           />
         </div>
         <!-- 派發金額 -->
@@ -215,10 +217,19 @@
                 map-options
                 standout="bg-white text-black"
                 rounded
+                :disable="form.mode === 'edit'"
               />
             </div>
             <div class="col-6">
-              <q-input v-model="reward.amount" :options="generalOptions" dense square borderless class="edit-input" />
+              <q-input
+                v-model="reward.amount"
+                :options="generalOptions"
+                dense
+                square
+                borderless
+                class="edit-input"
+                :disable="form.mode === 'edit'"
+              />
             </div>
           </div>
         </div>
@@ -260,6 +271,7 @@
                   map-options
                   standout="bg-white text-black"
                   rounded
+                  :disable="form.mode === 'edit'"
                 />
               </div>
             </div>
@@ -414,7 +426,8 @@
       form.value.allow_same_ip = data.allow_same_ip
       form.value.auto_payout = data.auto_payout
       form.value.audit_rate = parseFloat(data.audit_rate)
-      form.value.wallet_type = data.wallet_type || BONUS_WALLET_TYPE.Enums.GENERALLY
+
+      form.value.wallet_type = walletSwitch.value ? data.wallet_type : BONUS_WALLET_TYPE.Enums.GENERALLY
       /*form.value.info.forEach(async (e) => {
           if (e.image.includes("uploads")) {
             await getInfoImage(e)
@@ -467,6 +480,9 @@
         form.value.product_code = JSON.parse(data.product_code_json)
         form.value.reward = data.reward
       }
+
+      formatReward(form.value)
+
       form.value.show_component = true
       $q.notify({
         type: "positive",

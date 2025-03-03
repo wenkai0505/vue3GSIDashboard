@@ -1,11 +1,6 @@
 <template>
   <div class="q-pa-md">
-    <query
-      v-model:total="totalSize"
-      :configs="queryConfigs"
-      @query-update="onSubmit"
-      @query-catchForm="catchQueryForms"
-    >
+    <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
         <div class="row q-mb-md justify-start">
           <q-btn outline color="main-color" @click="onAdd" v-if="permission.edit">
@@ -23,6 +18,8 @@
             class="q-ml-md"
             style="min-width: 4.6875rem"
             :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
+            @update:model-value="handleCurrency"
+            :loading="spinShow"
           />
           <q-btn
             outline
@@ -55,11 +52,24 @@
           row-key="id"
           table-header-class="bg-success"
         >
+          <template v-slot:header="props">
+            <table-header-sort
+              :columns="props.cols"
+              :orderType="orderType"
+              :sortType="sortType"
+              @sort-update="handleSortClick"
+            />
+          </template>
           <template #body="props">
             <q-tr>
               <!-- 會員帳號 -->
               <q-td key="account" :props="props">
                 {{ props.row.account }}
+              </q-td>
+
+              <!-- 活躍狀態 -->
+              <q-td key="active_status" :props="props">
+                {{ t(ACTIVE_STATUS_TYPE.I18nKeys[props.row.active_status as ACTIVE_STATUS_TYPE.Enums]) }}
               </q-td>
 
               <!-- 推薦人 -->
@@ -87,7 +97,10 @@
               <q-td key="labels" :props="props">
                 {{ props.row.labels }}
               </q-td>
-
+              <!-- 遊戲場地 -->
+              <q-td key="gaming_site" :props="props">
+                {{ getGameSite(props.row.gaming_site) }}
+              </q-td>
               <!-- 啟/停用 -->
               <q-td key="enabled" :props="props">
                 <q-toggle
@@ -99,6 +112,13 @@
                   :disable="!permission.edit"
                   @update:model-value="updateStatus(props.row)"
                 />
+              </q-td>
+
+              <!-- 排除會員標籤 -->
+              <q-td key="self_exclusion_status" :props="props">
+                {{
+                  props.row.self_exclusion_status === "Active" ? $t("common.self_active") : $t("common.self_excluded")
+                }}
               </q-td>
 
               <!-- 帳號凍結 -->
@@ -151,7 +171,7 @@
   import { QTableProps, useQuasar, Notify } from "quasar"
   import { useRouter, useRoute } from "vue-router"
 
-  import { ERROR_CODE } from "@/utils/constants"
+  import { ERROR_CODE, ACTIVE_STATUS_TYPE } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
   import { useDialog } from "@/hook/useDialog"
@@ -168,6 +188,9 @@
 
   import DialogComp from "@/components/dialogs/index.vue"
   import { IDialogConfig, DialogType } from "@/components/dialogs/types"
+  import { useSiteStore } from "@/stores/siteStore"
+  import { useTableSort } from "@/hook/useTableSort"
+  import TableHeaderSort from "@/components/tables/TableHeaderSort.vue"
 
   const $q = useQuasar()
   const { envData } = useEnv()
@@ -271,31 +294,66 @@
     useExcludeMemberLevel: true,
     useSelfExclusionStatus: true,
     useActiveStatus: true,
+    useGamingSite: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "table_header.registration_time",
-    dateTimeIsUnnecessary: true
+    dateTimeIsUnnecessary: true,
+    usePhone: true
   })
   const currentCurrency = ref(0)
 
   const languageStore = useLanguageStore()
-  const { search, tableData, totalSize } = useSearch(getMemberList)
+  const { search, tableData, totalSize, spinShow } = useSearch(getMemberList)
   const { genTimeFormat, moneyFormat } = useCommon()
+  const siteStore = useSiteStore()
+  const { orderType, sortType, handleSort } = useTableSort()
+
   let catchQueryForm: GetMemberList
   async function onSubmit(queryForm: GetMemberList) {
     catchQueryForm = queryForm
-    await search(queryForm)
+    if (currentCurrency.value) {
+      catchQueryForm.currency_id = currentCurrency.value
+    }
+    catchQueryForm.order_type = orderType.value
+    catchQueryForm.sort_type = sortType.value
+    await search(catchQueryForm)
   }
 
+  function handleCurrency(currency_id: number) {
+    router.replace({
+      query: {
+        ...route.query,
+        currency_id
+      }
+    })
+    onSubmit(catchQueryForm)
+  }
+
+  function handleSortClick(field: string) {
+    if (spinShow.value) return
+
+    handleSort(field)
+    onSubmit(catchQueryForm)
+  }
+
+  /*
   const catchQueryForms = (params: GetMemberList) => {
     catchQueryForm = params
   }
-
+*/
   const tableColumn = computed<QTableProps["columns"]>(() => {
     const columns: QTableProps["columns"] = [
       {
         name: "account",
         label: t("table_header.member_account"),
         field: "account",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "active_status",
+        label: t("table_header.active_status"),
+        field: "active_status",
         sortable: false,
         align: "center"
       },
@@ -331,7 +389,7 @@
         name: "balance",
         label: t("common.balance"),
         field: "balance",
-        sortable: false,
+        sortable: siteStore.isCredit,
         align: "center"
       },
       {
@@ -342,9 +400,23 @@
         align: "center"
       },
       {
+        name: "gaming_site",
+        label: t("table_header.game_site"),
+        field: "gaming_site",
+        sortable: false,
+        align: "center"
+      },
+      {
         name: "enabled",
         label: t("table_header.enable_or_disable"),
         field: "enabled",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "self_exclusion_status",
+        label: t("query_params.self_exclusion_status"),
+        field: "self_exclusion_status",
         sortable: false,
         align: "center"
       },
@@ -368,6 +440,7 @@
   })
 
   const router = useRouter()
+  const route = useRoute()
   const onAction = (row: MemberItem) => {
     router.push({
       name: "MemberListEdit",
@@ -388,8 +461,24 @@
   onMounted(async () => {
     await queryStore.getMemberLevel()
     await queryStore.getCurrencyList()
+    await queryStore.getGameSiteDropdown()
+
+    if (route.query.currency_id) {
+      currentCurrency.value = parseInt(route.query.currency_id as string)
+      catchQueryForm.currency_id = currentCurrency.value
+      return
+    }
+
     if (queryStore.currencyList.length > 0) {
       currentCurrency.value = queryStore.currencyList[0].value
+      const currency_id = currentCurrency.value
+      router.replace({
+        query: {
+          ...route.query,
+          currency_id
+        }
+      })
+      catchQueryForm.currency_id = currentCurrency.value
     }
   })
   function getLevel(memberLevel: number) {
@@ -403,6 +492,15 @@
   function getBalance(wallets: Wallet[]) {
     const format = wallets?.find((item) => item.currency_id === currentCurrency.value)
     return moneyFormat(format?.balance) || ""
+  }
+
+  function getGameSite(gameSiteId: number) {
+    for (const item of queryStore.gameSiteDropdown) {
+      if (item.value === gameSiteId) {
+        return t(`member_customize_column.${item.label}`)
+      }
+    }
+    return "-"
   }
 
   const onExport = async () => {

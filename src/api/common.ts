@@ -117,6 +117,12 @@ export const getSiteLogo = async () => {
   )
 }
 
+/*取得出入款推播*/
+export const getPendingTransactions = () =>
+  get<Response.GetPendingTransactions>("/dashboard/pending_transactions", undefined, {
+    name: "getPendingTransactions"
+  })
+
 // 代理端 dashboard 假資料
 // export const getDashboard = (params: Request.GetDashboard) => ({
 //   code: 0,

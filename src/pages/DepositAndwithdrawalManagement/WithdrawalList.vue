@@ -2,7 +2,7 @@
   <div class="q-pa-md">
     <query v-model:total="totalSize" :configs="queryConfigs" @query-update="onSubmit">
       <template #mainContent>
-        <div class="row q-mb-md justify-start q-gutter-xs" v-if="permission.edit">
+        <div class="row q-mb-md justify-start q-gutter-xs">
           <q-btn outline color="main-color" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="file_upload" />
@@ -21,7 +21,18 @@
           <template #body="props">
             <q-tr>
               <q-td key="id" :props="props">
-                <q-btn flat fab-mini color="blue" @click="onOpenDetail(props.row)">{{ props.row.trans_code }}</q-btn>
+                <q-btn flat fab-mini color="blue" style="display: block" @click="onOpenDetail(props.row)">
+                  {{ props.row.trans_code }}
+                </q-btn>
+                <q-btn
+                  flat
+                  fab-mini
+                  color="orange"
+                  @click="onOpenDetail(props.row)"
+                  v-if="props.row.ref_trans_code !== ''"
+                >
+                  {{ props.row.ref_trans_code }}
+                </q-btn>
               </q-td>
               <q-td key="member_account" :props="props">
                 {{ props.row.member_account }}
@@ -33,7 +44,7 @@
                 {{ getDynamicLangValue(props.row.level_name) }}
               </q-td>
               <q-td key="payment_type" :props="props">
-                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums]) }}
+                {{ $t(FUND_METHOD_TYPE.I18nKeys[props.row.payment_type as FUND_METHOD_TYPE.Enums] || "common.unknow") }}
               </q-td>
               <q-td key="payment_gateway_name" :props="props">
                 {{ props.row.payment_gateway_name }}
@@ -56,12 +67,38 @@
               <q-td key="actual_amount" :props="props">
                 {{ moneyFormat(props.row.actual_amount, 2) }}
               </q-td>
+              <q-td key="crypto" :props="props">
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto }}
+                </template>
+              </q-td>
+              <q-td key="crypto_amount" :props="props">
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto_amount }}
+                </template>
+              </q-td>
+              <q-td key="crypto_rate" :props="props">
+                <template v-if="props.row.payment_type !== 3 && props.row.payment_type !== 7"> - </template>
+                <template v-else>
+                  {{ props.row.crypto_rate }}
+                </template>
+              </q-td>
+              <q-td key="approval_status" :props="props">
+                <span v-if="props.row.approval_status"> {{ t("kyc_common.verified") }} </span>
+                <span v-else> {{ t("kyc_common.unverified") }} </span>
+              </q-td>
               <q-td key="is_first" :props="props">
                 <span v-if="props.row.is_first"> Y </span>
                 <span v-else> N </span>
               </q-td>
               <q-td key="status" :props="props">
-                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums]) }}
+                {{ $t(SAVE_STATUS_TYPE.I18nKeys[props.row.status as SAVE_STATUS_TYPE.Enums] || "common.unknow") }}
+              </q-td>
+              <!-- 失敗訊息 -->
+              <q-td key="remark" :props="props">
+                {{ props.row.remark }}
               </q-td>
               <q-td key="label_count" :props="props">
                 {{ props.row.label_count }}
@@ -158,7 +195,7 @@
                   {{ $t("query_params.tier_when_withdrawal") }}
                 </q-td>
                 <q-td key="content" :props="props">
-                  {{ props.row.member_level }}
+                  {{ getLevel(props.row.member_level) }}
                 </q-td>
               </q-tr>
               <q-tr>
@@ -234,6 +271,40 @@
                     flat
                     dense
                     @click="copyToClipboard(props.row.bank_account)"
+                  />
+                </q-td>
+              </q-tr>
+              <q-tr
+                ><!--虛擬幣-->
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("table_header.virtual_currency") }}
+                </q-td>
+                <q-td key="content" :props="props">
+                  {{ props.row.crypto }}
+                </q-td>
+              </q-tr>
+              <q-tr>
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("edit_form.protocol") }}
+                </q-td>
+                <q-td key="content" :props="props">
+                  {{ props.row.chain }}
+                </q-td>
+              </q-tr>
+              <q-tr>
+                <q-td key="cash_flow_project" :props="props">
+                  {{ $t("table_header.wallet_address") }}
+                </q-td>
+                <q-td key="content" :props="props">
+                  {{ props.row.wallet_address }}
+                  <q-btn
+                    v-if="props.row.wallet_address"
+                    icon="content_copy"
+                    size="sm"
+                    color="primary"
+                    flat
+                    dense
+                    @click="copyToClipboard(props.row.wallet_address)"
                   />
                 </q-td>
               </q-tr>
@@ -350,7 +421,7 @@
   import { reactive, computed, ref, onMounted } from "vue"
   import { useI18n } from "vue-i18n"
   import { QTableProps, useQuasar, Notify } from "quasar"
-  import { FUND_METHOD_TYPE, SAVE_STATUS_TYPE, FIRST_DEPOSIT_TYPE, CURRENCY_TYPE } from "@/utils/constants"
+  import { FUND_METHOD_TYPE, SAVE_STATUS_TYPE, LANGUAGE_TYPE } from "@/utils/constants"
   import { SORT_BY } from "@/utils/constants"
   import { useCommon } from "@/hook/useCommon"
   import { useSearch } from "@/hook/useSearch"
@@ -375,9 +446,10 @@
   import memberTagOption from "@/components/forms/memberTagOption.vue"
   import { useLanguageStore } from "src/stores/languageStore"
   import { usePermission } from "@/hook/usePermission"
+  import { useQueryStore } from "@/stores/queryStore"
 
   const { permission } = usePermission()
-
+  const queryStore = useQueryStore()
   const { t } = useI18n()
   const $q = useQuasar()
   const queryConfigs = reactive<IQueryConfig>({
@@ -385,6 +457,7 @@
     allowSameSubmit: true,
     usePagination: true,
     useWithdrawalNumber: true,
+    useRefTransCode: true,
     useMemberAccount: true,
     usePaymentType: true,
     useTierWhenWithdrawal: true,
@@ -408,7 +481,9 @@
   //標籤 後端尚未提供
   let tagLabel: Tag[] = reactive([])
   let checkLabel: Tag[] = reactive([])
-  onMounted(() => {
+  onMounted(async () => {
+    await queryStore.getMemberLevel()
+
     //取得幣別
     //getCurrency()
     //取得所有標籤
@@ -472,7 +547,7 @@
       },
       {
         name: "amount",
-        label: t("table_header.withdrawal_currency"),
+        label: t("table_header.withdrawal_amounts"),
         field: "amount",
         sortable: false,
         align: "center"
@@ -500,8 +575,36 @@
       },
       {
         name: "actual_amount",
-        label: t("table_header.actual_deposit"),
+        label: t("table_header.actual_withdrawal"),
         field: "actual_amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "crypto",
+        label: t("table_header.crypto"),
+        field: "crypto",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "crypto_amount",
+        label: t("table_header.amount"),
+        field: "crypto_amount",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "crypto_rate",
+        label: t("table_header.exchange_rate"),
+        field: "crypto_rate",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "approval_status",
+        label: t("table_header.kyc_status"),
+        field: "approval_status",
         sortable: false,
         align: "center"
       },
@@ -516,6 +619,13 @@
         name: "status",
         label: t("table_header.save_withdrawal_status"),
         field: "status",
+        sortable: false,
+        align: "center"
+      },
+      {
+        name: "remark",
+        label: t("table_header.failure_message"),
+        field: "remark",
         sortable: false,
         align: "center"
       },
@@ -673,7 +783,10 @@
       currency: "",
       payment_type: "",
       payment_gateway_name: "",
-      bank_account: ""
+      bank_account: "",
+      crypto: "",
+      chain: "",
+      wallet_address: ""
     }
   ])
 
@@ -707,10 +820,15 @@
     /* const currencyLabel = currencyList?.find((item) => item.value === parseInt(data.currency))
       console.log(data.currency)*/
     dialogBankData[0].currency = data.currency
-    dialogBankData[0].payment_type = t(FUND_METHOD_TYPE.I18nKeys[data.payment_type as Enums])
+    dialogBankData[0].payment_type = t(FUND_METHOD_TYPE.I18nKeys[data.payment_type as FUND_METHOD_TYPE.Enums])
     dialogBankData[0].payment_gateway_name = data.payment_gateway_name
 
     dialogBankData[0].bank_account = data.bank_detail.bank_account ? (data.bank_detail.bank_account as string) : ""
+
+    dialogBankData[0].crypto = data.crypto_detail?.crypto || ""
+    dialogBankData[0].chain = data.crypto_detail?.chain || ""
+    dialogBankData[0].wallet_address = data.crypto_detail?.wallet_address || ""
+    /*虛擬幣相關*/
 
     //彈窗存款明細
     dialogAmountData[0].amount = data.amount
@@ -775,14 +893,17 @@
   const languageStore = useLanguageStore()
 
   function getDynamicLangValue(data: any) {
-    if (data === null || data === "") {
-      return ""
+    if (!data) return ""
+    const nowLang = languageStore.currentLanguageOption.backendKey as LANGUAGE_TYPE.Enums
+    if (nowLang in data) {
+      return data[nowLang]
+    } else {
+      // 没有 MYR 的值，则取第一个值
+      for (const key in data) {
+        return data[key as LANGUAGE_TYPE.Enums]
+      }
     }
-    const currentLang = languageStore.currentLanguage
-
-    const langValue = data[currentLang.toLowerCase()]
-
-    return langValue || ""
+    return ""
   }
 
   function handleOpenDetail() {
@@ -897,6 +1018,9 @@
   const onExport = async () => {
     const params: GetDepositAndWithdrawalList = catchQueryForm
 
+    // 匯出所有搜尋結果
+    params.size = totalSize.value
+
     const response: any = await exportWithdrawalList(params)
     if (!response?.status) {
       Notify.create({
@@ -924,13 +1048,21 @@
       })
     }
   }
+  function getLevel(memberLevel: number) {
+    for (const item of queryStore.memberLevel) {
+      if (item.value === memberLevel) {
+        return item.label
+      }
+    }
+    return ""
+  }
 </script>
 
 <style lang="scss" scoped>
   .q-table {
     tbody {
       td {
-        text-align: left;
+        /*text-align: left;*/
       }
     }
   }

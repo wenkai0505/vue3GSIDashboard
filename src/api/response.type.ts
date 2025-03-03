@@ -30,13 +30,16 @@ import {
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
   CMS_TYPE,
+  CMS_VIEW_SHOW,
   OPEN_LOBBY_MODE,
   WITHDRAWAL_PASSWORD,
   KYC_TYPE,
   KYC_STATUS_CODE,
   BONUS_WALLET_TYPE,
-  ACTIVE_STATUS_TYPE
+  ACTIVE_STATUS_TYPE,
+  INPUT_TYPE
 } from "@/utils/constants"
+import type * as Request from "src/api/request.type"
 
 export type BaseList<T> = {
   list: T
@@ -81,6 +84,8 @@ export type GetSettings = {
   wallet_type_bonus_flag: boolean
   wallet_type_order: BONUS_WALLET_TYPE.Enums
   age_confirmation: number
+  withdraw_kyc_verify: number
+  is_bulk_data: number
 }
 
 export type GetLanSettings = {
@@ -104,6 +109,7 @@ export type GetRegSettings = {
   agent_edit_edit: boolean
   relational_id: number
   sort: number
+  disable: boolean
 }
 
 export type ChartItem = {
@@ -177,6 +183,11 @@ export type GetDashboard = {
   product_rank: ProductRankItem[]
 }
 
+export type GetPendingTransactions = {
+  pending_deposit_count: number
+  pending_withdraw_count: number
+}
+
 export type GetPaymentTypeList = {
   [key: string]: string
 }
@@ -225,10 +236,7 @@ export type ImageItem = {
 }
 export type MemberInformationItem = {
   id: number
-  account: string
-  password: string
-  ref_id: number
-  member_level: number
+  [key: string]: any
   enabled: boolean
   is_ban: boolean
   last_login_time: string
@@ -237,16 +245,7 @@ export type MemberInformationItem = {
   last_ip: string
   last_deposit_time: string
   last_withdrawal_time: string
-  country: string
   referral_code: string
-  real_name?: string
-  nick_name?: string
-  birthDay?: string
-  gender?: GENDER.Enums
-  phone?: string
-  email?: string
-  communicationSoftware1?: string
-  communicationSoftware2?: string
   label: number[]
   blockDepositTags: number[]
   blockWithdrawalTags: number[]
@@ -281,13 +280,13 @@ export type MemberLevelItem = {
   agent_id: number
   img: string
   remark: string
-  lang: MemberLevelLangTitle
+  titles: MemberLevelLangTitle
   promotion_valid_bet: CurrencyValue
   promotion_deposit: CurrencyValue
   valid_bet_amount: CurrencyValue
   deposit_amount: CurrencyValue
   promotion_bonus: CurrencyValue
-  promotion_birthday_bonus: CurrencyValue
+  birthday_bonus: CurrencyValue
   single_withdraw_limit: SingleWithdrawLimit
   total_withdraw_limit: CurrencyValue
   withdraw_count: number
@@ -297,8 +296,22 @@ export type MemberLevelItem = {
   condition: CurrencyValue
   reward: CurrencyValue
   img_base64: string
+  promotion_type: number
 }
 export type GetMemberLevelList = MemberLevelItem[]
+
+export type MemberLevelSettingItem = {
+  settlement_type: SETTLEMENT_CYCLE.Enums.Daily
+  settlement_week: number
+  auto_payout: boolean
+  is_repeat: boolean
+  can_skip: boolean
+  promotion_condition: number
+  audit_rate: number
+  block_lebel: number[]
+  wallet_type: number
+}
+export type GetMemberLevelSetting = MemberLevelSettingItem
 
 export type DepositAndWithdrawalItem = {
   id: number
@@ -353,6 +366,11 @@ export type DepositAndWithdrawalDetailItem = {
   remark: {
     id: number
     desc: string
+  }
+  crypto_detail: {
+    crypto: string
+    chain: string
+    wallet_address: string
   }
 }
 
@@ -967,6 +985,45 @@ export type GetMemberBetReportList = {
   }
 }
 
+export type DailyOverviewtSetting = {
+  multiplier: number
+  fields: string[]
+}
+
+export type DailyOverviewtReportItem = {
+  date: string
+  new_users: number
+  first_depositors_count: number
+  first_deposit_amount: number
+  avg_first_deposit_amount: number
+  retained_deposit_users: number
+  depositors_count: number
+  deposit_count: number
+  deposit_amount: number
+  avg_deposit_amount: number
+  avg_deposit_count: number
+  withdrawers_count: number
+  withdrawal_count: number
+  withdrawal_amount: number
+  avg_withdrawal_amount: number
+  avg_withdrawal_count: number
+  turnover: number
+  bettors_amount: number
+  bet_count: number
+  bet_amount: number
+  avg_betting_amount: number
+  avg_betting_count: number
+  payout_amount: number
+  ggr: number
+  promo_spend: number
+  net_ggr: number
+  d_ggr: number
+  unique_logins: number
+  unique_bets: number
+}
+
+export type GetDailyOverviewtReportList = DailyOverviewtReportItem[]
+
 export type adminAccountItem = {
   id: number
   account: string
@@ -1027,10 +1084,10 @@ export type ProductDropdown = {
   product_name: string
   game_type: string
   currency: string
+  game_type_id: number
 }
 export type ProductDropdownList = ProductDropdown[]
 
-// TODO: 待文檔修正（產品入口開關）
 export type ProductItem = {
   id: number
   name: string
@@ -1088,6 +1145,19 @@ export type GameItem = {
 }
 
 export type GameList = GameItem[]
+
+export type GameTypeItem = {
+  game_type: number
+  use_pc_image: boolean
+  use_h5_image: boolean
+  pc_image: string
+  h5_image: string
+  position: number
+  origin_position: number
+  updated_at: number
+}
+
+export type GameTypes = GameTypeItem[]
 
 export type productGameSettingItem = {
   id: number
@@ -1966,6 +2036,30 @@ export type MemberPrivateMessageItem = {
 
 export type GetMemberPrivateMessage = MemberPrivateMessageItem[]
 
+export interface Values {
+  label: string
+  value: number | string
+}
+
+export interface GetGameSiteList {
+  title: string
+  value: number
+}
+
+export type BaseMemberColumn = Record<string, string>
+
+export interface MemberColumn {
+  column_name: string
+  customize: boolean
+  lang: CmsLangTitle
+  required: boolean
+  edit: boolean
+  type: INPUT_TYPE.Enums
+  values: Values[]
+}
+
+export type MemberColumnList = MemberColumn[]
+
 export type adminAgentItem = {
   id?: number
   agent_code?: string
@@ -2015,7 +2109,7 @@ export type MemberInfoLevelItem = {
   reward: CurrencyValue
   valid_bet_amount: CurrencyValue
   promotion_bonus: CurrencyValue
-  promotion_birthday_bonus: CurrencyValue
+  birthday_bonus: CurrencyValue
   deposit_amount: CurrencyValue
   deposit_bank_card: CurrencyValue
   deposit_electronic_wallet: CurrencyValue
@@ -2030,14 +2124,24 @@ export type MemberInfoLevelItem = {
 }
 
 export type commissionDetailListItem = {
-  id: number
-  event_id: number
-  period: string
-  group_id: number
-  group_name: string
-  dispatch_count: number
-  block_count: number
-  active: number
+  id: number | string
+  name: string
+  valid_time: string
+  reward_type: number
+  level_names: string
+  member_count: number
+  block_label_count: number
+  enable: boolean
+  days_of_week?: number
+  titles: { label: LANGUAGE_TYPE.Enums; value: number }[]
+  dispatch_threshold: { currency_id: number; threshold: number }[]
+  dispatch_amount_limit: { currency_id: number; amount: string }[]
+  level_ids: string[]
+  label_ids: string[]
+  rebate_rate_config: { game_type: string; product_id: number; currency_id: number; rate: string }[]
+  start_at?: string
+  end_at?: string
+  wallet_type: number
 }
 
 export type GetCommissionDetailList = {
@@ -2050,7 +2154,7 @@ export type GetCommissionDetailList = {
 }
 
 export type commissionSettingListItem = {
-  id: number
+  id: number | string
   name: string
   valid_time: string
   reward_type: number
@@ -2058,10 +2162,47 @@ export type commissionSettingListItem = {
   member_count: number
   block_label_count: number
   enable: boolean
+  days_of_week?: number
+  titles: { label: LANGUAGE_TYPE.Enums; value: number }[]
+  dispatch_threshold: { currency_id: number; threshold: number }[]
+  dispatch_amount_limit: { currency_id: number; amount: string }[]
+  level_ids: string[]
+  label_ids: string[]
+  rebate_rate_config: { game_type: string; product_id: number; currency_id: number; rate: string }[]
+  start_at?: string
+  end_at?: string
+  wallet_type: number
 }
 
 export type GetCommissionSettingList = {
   list: commissionSettingListItem[]
+  pagination: {
+    size: number
+    offset: number
+    total: number
+  }
+}
+
+export type ReferralCommissionSettingListItem = {
+  id: number | string
+  name: string
+  valid_time: string
+  reward_type: number
+  level_names: string
+  member_count: number
+  block_label_count: number
+  enabled: boolean
+  days_of_week?: number
+  titles: { label: LANGUAGE_TYPE.Enums; value: number }[]
+  dispatch_threshold: { currency_id: number; threshold: number }[]
+  dispatch_amount_limit: { currency_id: number; amount: string }[]
+  level_ids: string[]
+  label_ids: string[]
+  rebate_rate_config: { game_type: string; product_id: number; currency_id: number; rate: string }[]
+}
+
+export type GetReferralCommissionSettingList = {
+  list: ReferralCommissionSettingListItem[]
   pagination: {
     size: number
     offset: number
@@ -2082,6 +2223,10 @@ export type giftDetailItem = {
   created_at: string
   received_at: string
   wallet_type: BONUS_WALLET_TYPE.Enums
+  recevied: {
+    amount: number
+    currency_id: number
+  }
 }
 
 export type GetGiftDetailList = giftDetailItem[]
@@ -2137,12 +2282,16 @@ export type CmsSettingItem = {
     entrance_sort: CMS_ENTRANCE_SORT.Enums
     display_login: CMS_DISPLAY_LOGIN.Enums
     display_device: CMS_DISPLAY_DEVICE.Enums
+    view_all: CMS_VIEW_SHOW.Enums
     opening_method: CMS_OPENING_METHOD.Enums
     row_show_pc: number
     row_show_mob: number
   }
   logo_sort: string[]
   updated_time: number
+  pop_up_img: string[]
+  comfirm_button_lang: CmsLangTitle
+  reject_button_lang: CmsLangTitle
 }
 
 export type CmsEntranceItem = {
