@@ -119,7 +119,7 @@
     const baseConfig: IQueryConfig = {
       useExport: permission.value.export,
       allowSameSubmit: true,
-      submitOnLoaded: false,
+      submitOnLoaded: true,
       usePagination: true,
       useCurrency: true,
       useBetNumber: true,
@@ -130,7 +130,7 @@
       useDatePicker: true,
       useTimePicker: true,
       useMultiBetReportDateType: true,
-      initialDateRange: 7,
+      initialDateRange: 0,
       dateRangeLimit: 30
     }
 
