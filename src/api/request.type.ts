@@ -935,7 +935,7 @@ export type GatewayConfig = {
   fee_type: number
   fee_amount: string
   fee_rate: string
-  usdt_rate?: string
+  usdt_rate?: string | number
 }
 
 export type GatewayExtraContent = {
