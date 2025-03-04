@@ -18,7 +18,7 @@
     <div class="entrance-link">
       <q-select
         v-model="entrance.payload.game_type"
-        :options="queryStore.gameTypeList"
+        :options="gameTypeList"
         dense
         options-dense
         outlined
@@ -118,7 +118,7 @@
     <div class="entrance-link">
       <q-select
         v-model="entrance.payload.game_type"
-        :options="queryStore.gameTypeList"
+        :options="gameTypeList"
         dense
         options-dense
         outlined
@@ -213,7 +213,7 @@
 
   import type * as Request from "src/api/request.type"
 
-  const { entranceTypeList, openingMethodList, handleEntranceType } = useCms()
+  const { entranceTypeList, openingMethodList, handleEntranceType, gameTypeList } = useCms()
   const queryStore = useQueryStore()
   const modelValue = defineModel<CMS_ENTRANCE_TYPE.Enums>()
 
@@ -351,7 +351,6 @@
     initGameLinkPayload()
   })
 </script>
-
 <style scoped lang="scss">
   @import "../../../../css/_variable.sass";
   @import "../../../../css/cms.scss";
