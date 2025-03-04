@@ -379,7 +379,7 @@ export default {
       "new_password": "新密碼",
       "confirm_new_password": "確認新密碼",
       "enter_dynamic_code": "輸入動態碼",
-      "password_rule_tip": "8-20位字母數字"
+      "password_rule_tip": "8-50位字母數字"
     }
   },
   "menu": {

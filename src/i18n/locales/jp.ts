@@ -379,7 +379,7 @@ export default {
       "new_password": "新しいパスワード",
       "confirm_new_password": "新しいパスワードを確認",
       "enter_dynamic_code": "ワンタイムパスコードを入力",
-      "password_rule_tip": "8-20文字の英数字"
+      "password_rule_tip": "8-50文字の英数字"
     }
   },
   "menu": {

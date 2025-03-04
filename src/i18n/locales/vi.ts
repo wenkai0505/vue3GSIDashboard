@@ -379,7 +379,7 @@ export default {
       "new_password": "Mật khẩu mới",
       "confirm_new_password": "Xác nhận mật khẩu mới",
       "enter_dynamic_code": "Nhập mã động",
-      "password_rule_tip": "8-20 ký tự chữ và số"
+      "password_rule_tip": "8-50 ký tự chữ và số"
     }
   },
   "menu": {

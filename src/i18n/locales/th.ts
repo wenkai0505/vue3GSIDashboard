@@ -379,7 +379,7 @@ export default {
       "new_password": "รหัสผ่านใหม่",
       "confirm_new_password": "ยืนยันรหัสผ่านใหม่",
       "enter_dynamic_code": "ป้อนโค้ดแบบไดนามิก",
-      "password_rule_tip": "อักขระตัวอักษรและตัวเลข 8-20 ตัว"
+      "password_rule_tip": "อักขระตัวอักษรและตัวเลข 8-50 ตัว"
     }
   },
   "menu": {
