@@ -156,21 +156,16 @@ export const getReferralCommissionDetailList = async (params: Request.GetCommiss
 
 export const getReferralCommssionDetail = async (params: Request.GetCommissionDetailDetail) => {
   const { genTimeFormat } = useCommon()
-  /* const payload = {
-    group_name: params.group_name,
-    currency_id: params.currency,
+  const payload = {
+    /* currency_id: params.currency,
     start_date: genTimeFormat(parseInt(params.start as any), "yyyy-MM-dd HH:mm:ss"),
-    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),
+    end_date: genTimeFormat(parseInt(params.end as any), "yyyy-MM-dd HH:mm:ss"),*/
     offset: params.offset,
     size: params.size
-  }*/
-  return await get<Response.GetCommissionDetailList>(
-    `/referral_rebate/events/${params.id}/entries`,
-    {},
-    {
-      name: "getReferralCommssionDetail"
-    }
-  )
+  }
+  return await get<Response.GetCommissionDetailList>(`/referral_rebate/events/${params.id}/entries`, payload, {
+    name: "getReferralCommssionDetail"
+  })
 }
 
 // 全部派發

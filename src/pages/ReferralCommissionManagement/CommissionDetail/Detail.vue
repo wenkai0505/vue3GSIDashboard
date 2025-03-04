@@ -288,8 +288,8 @@
   //一般派發
   async function onDistributionSingle(row?: GetCommissionDetailDetail) {
     const payload: postCommssionMandatoryDistribution = {
-      event_id: row?.id,
-      entry_id: row?.event_id,
+      event_id: row?.event_id,
+      entry_id: row?.id,
       force: false
     }
     try {
@@ -360,8 +360,8 @@
   //取消
   async function onCancel(row?: GetCommissionDetailDetail) {
     const payload: postCommssionMandatoryDistribution = {
-      event_id: row?.id,
-      entry_id: row?.event_id
+      event_id: row?.event_id,
+      entry_id: row?.id
     }
     try {
       const response = await referralCommssionDetailCancel(payload)
