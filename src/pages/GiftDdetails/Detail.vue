@@ -7,10 +7,10 @@
           <q-btn outline color="main-color" @click="onBatch" :loading="openbatchLoading">
             {{ $t("btn.cancel_all2") }}
           </q-btn>
-          <q-btn outline color="main-color" class="q-ml-md" @click="onExport">
+          <!--<q-btn outline color="main-color" class="q-ml-md" @click="onExport">
             {{ $t("btn.export") }}
             <q-icon class="q-ml-xs" size="xs" name="archive" />
-          </q-btn>
+          </q-btn>-->
         </div>
 
         <q-table
