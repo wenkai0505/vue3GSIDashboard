@@ -772,7 +772,7 @@
     selectedGameType.value.push(1)
   }
   const removeRow = () => {
-    if (formData.level - 1 >= 1) {
+    if (formatTableData.rebateRateConfigList.length > 1) {
       formatTableData.rebateRateConfigList.pop()
       gameTypePercent.value.pop()
       currencyPercent.value.pop()
@@ -952,7 +952,7 @@
       formData.audit_rate = preciseSubtract(formData.audit_rate, auditMultipleStep)
     }
   }
-
+  /*
   function addLevelStep() {
     formData.level += 1
     reFormatTableData()
@@ -962,7 +962,7 @@
       formData.level -= 1
       reFormatTableData()
     }
-  }
+  }*/
 
   function updateCategoryValue(category: string, operation: (a: number, b: number) => number, index: number) {
     const targetArray = category === "gameTypePercent" ? gameTypePercent.value : currencyPercent.value
