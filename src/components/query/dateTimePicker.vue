@@ -9,6 +9,7 @@
       :readonly="readonly"
       :label="label ? $t(label) : ''"
       @click="openDateTimePicker"
+      hide-bottom-space
       :rules="[(value) => isWithinLimit || $t('error_msg.date_range_limit', { dateRangeLimit: dateRangeLimit })]"
     >
       <template #prepend>
@@ -308,7 +309,7 @@
   const proxyPopup = ref() as Ref<QPopupProxy>
   const isProxyShow = ref(false)
   const openDateTimePicker = () => {
-    if ( props.readonly ) return
+    if (props.readonly) return
     if (!isProxyShow.value) {
       proxyPopup.value.show()
     } else {

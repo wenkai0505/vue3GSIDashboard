@@ -134,7 +134,23 @@
                 >
                 </q-select>
               </div>
+              <!-- view_all -->
+              <div>
+                <span>{{ $t("cms.view_all") }}</span>
+                <q-select
+                  v-model="cmsForm.setting.view_all"
+                  :options="viewAllList"
+                  dense
+                  options-dense
+                  outlined
+                  map-options
+                  emit-value
+                  class="cms-form-input"
+                >
+                </q-select>
+              </div>
             </q-card-section>
+
             <!-- 自訂入口 -->
             <q-card-section>
               <h3 class="text-subtitle1 text-weight-bold">{{ $t("cms.custom_entrance") }}</h3>
@@ -245,6 +261,7 @@
     entranceSortList,
     arrangementList,
     displayDeviceList,
+    viewAllList,
     initCmsForm,
     addCmsFormEntrance,
     handleGetCmsDetail,

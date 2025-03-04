@@ -30,6 +30,7 @@ import {
   CMS_DISPLAY_DEVICE,
   CMS_OPENING_METHOD,
   CMS_TYPE,
+  CMS_VIEW_SHOW,
   OPEN_LOBBY_MODE,
   WITHDRAWAL_PASSWORD,
   KYC_TYPE,
@@ -1087,7 +1088,6 @@ export type ProductDropdown = {
 }
 export type ProductDropdownList = ProductDropdown[]
 
-// TODO: 待文檔修正（產品入口開關）
 export type ProductItem = {
   id: number
   name: string
@@ -1145,6 +1145,19 @@ export type GameItem = {
 }
 
 export type GameList = GameItem[]
+
+export type GameTypeItem = {
+  game_type: number
+  use_pc_image: boolean
+  use_h5_image: boolean
+  pc_image: string
+  h5_image: string
+  position: number
+  origin_position: number
+  updated_at: number
+}
+
+export type GameTypes = GameTypeItem[]
 
 export type productGameSettingItem = {
   id: number
@@ -2269,6 +2282,7 @@ export type CmsSettingItem = {
     entrance_sort: CMS_ENTRANCE_SORT.Enums
     display_login: CMS_DISPLAY_LOGIN.Enums
     display_device: CMS_DISPLAY_DEVICE.Enums
+    view_all: CMS_VIEW_SHOW.Enums
     opening_method: CMS_OPENING_METHOD.Enums
     row_show_pc: number
     row_show_mob: number

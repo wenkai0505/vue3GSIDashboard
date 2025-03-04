@@ -26,7 +26,6 @@
 
   onMounted(async () => {
     await authWhiteIp()
-    console.log("test deploy")
   })
 </script>
 

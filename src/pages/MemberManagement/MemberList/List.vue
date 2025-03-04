@@ -297,7 +297,8 @@
     useGamingSite: true,
     useDatePicker: true,
     customDateTimeLabelI18nKey: "table_header.registration_time",
-    dateTimeIsUnnecessary: true
+    dateTimeIsUnnecessary: true,
+    usePhone: true
   })
   const currentCurrency = ref(0)
 
