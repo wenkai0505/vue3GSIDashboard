@@ -79,6 +79,10 @@
                     <!--上級返佣-->
                     {{ $t("account_flow_type.referral_rebate") }}
                   </div>
+                  <div v-if="props.row.wallet_trans_type_id === ACCOUNT_FLOW_TYPE.Enums.BONUS_GIFT">
+                    <!--禮金-->
+                    {{ props.row.metadata.gift_event_name }}
+                  </div>
                 </q-td>
                 <q-td key="amount" :props="props">
                   {{ moneyFormat(props.row.amount, 2) }}
