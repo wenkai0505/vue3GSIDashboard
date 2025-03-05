@@ -104,7 +104,7 @@
 <script lang="ts" setup>
   import { ref, reactive, onMounted, computed } from "vue"
   import { useCommon } from "@/hook/useCommon"
-  import { useQuasar } from "quasar"
+  import { useQuasar, useMeta } from "quasar"
   import { useRouter } from "vue-router"
   import { useEnv, ENV_MODE_ENUM } from "src/hook/useEnv"
   import { useUserInfo } from "src/hook/useUserInfo"
@@ -250,6 +250,13 @@
       }
       webSiteTitle.value = title
       siteLoading.value = false
+      const metaData = {
+        title: title,
+        meta: {
+          description: { name: "description", content: title }
+        }
+      }
+      useMeta(metaData)
     }
   })
 </script>
