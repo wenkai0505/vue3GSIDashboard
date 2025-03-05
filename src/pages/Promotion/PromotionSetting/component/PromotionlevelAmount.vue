@@ -2,8 +2,19 @@
   <!-- 優惠金額設定 -->
   <q-card-section class="q-pb-xs">
     <div class="text-subtitle2 text-bold">{{ $t("step_tip.betting_thresholds_and_bonuses") }}</div>
-
-    <q-markup-table square separator="none" 　class="no-hover">
+    <!-- 固定獎金 -->
+    <q-radio
+      v-model="form.rewardType"
+      :val="PROMOTION_REWARD_TYPE.Enums.FixedAmount"
+      :label="$t('edit_form.fixed_bonus')"
+    />
+    <!-- 比例獎金 -->
+    <q-radio
+      v-model="form.rewardType"
+      :val="PROMOTION_REWARD_TYPE.Enums.Magnification"
+      :label="$t('edit_form.percentage_bonus')"
+    />
+    <q-markup-table no-hover square separator="none" 　class="no-hover">
       <thead class="bg-success">
         <tr>
           <th width="80px"></th>
@@ -26,7 +37,7 @@
                 @update:model-value="handleInput(lvKey, index, 'condition')"
               />
             </div>
-            <div class="threshold">
+            <div class="threshold" v-if="form.rewardType === PROMOTION_REWARD_TYPE.Enums.FixedAmount">
               {{ $t("common.bonus") }} :
               <q-number
                 v-model="item.amount"
@@ -34,6 +45,18 @@
                 borderless
                 square
                 :options="optionsLimit"
+                :disable="!isAmountEnabled(item.condition, lvKey, index, 'amount')"
+                @focus="clearIfZero(lvKey, index, 'amount')"
+              />
+            </div>
+            <div class="threshold" v-else>
+              % :
+              <q-number
+                v-model="item.amount"
+                dense
+                borderless
+                square
+                :options="optionsParcent"
                 :disable="!isAmountEnabled(item.condition, lvKey, index, 'amount')"
                 @focus="clearIfZero(lvKey, index, 'amount')"
               />
@@ -66,12 +89,13 @@
     minimumFractionDigits: "2",
     nullValue: ""
   }
+
   const optionsParcent = {
     suffix: "%",
     min: 0,
     max: 100,
-    minimumFractionDigits: "2",
-    nullValue: 0
+    minimumFractionDigits: "0",
+    nullValue: "%"
   }
   const $q = useQuasar()
   const { t } = useI18n()
@@ -249,6 +273,7 @@
       }
     }
   }
+
   .threshold {
     display: flex;
     align-items: center;
@@ -257,9 +282,17 @@
       padding-right: 12px;
     }
   }
-  ::v-deep(.q-markup-table td:hover),
-  ::v-deep(.q-markup-table th:hover) {
-    background-color: transparent !important;
-    transition: none !important;
+
+  ::v-deep(.q-markup-table) {
+    tbody {
+      tr {
+        td {
+          &::before {
+            background-color: transparent !important;
+            transition: none !important;
+          }
+        }
+      }
+    }
   }
 </style>
