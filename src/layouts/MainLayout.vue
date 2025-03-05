@@ -214,6 +214,7 @@
   import { authWhiteIp } from "@/api/systemSettings"
   import { getSiteLogo } from "@/api/common"
   import { useLanguage } from "src/composables/useLanguage"
+  import { useMetaData } from "@/hook/useMetaData"
   import { useFavicon } from "@vueuse/core"
 
   export default defineComponent({
@@ -251,6 +252,7 @@
       const languageStore = useLanguageStore()
       const permissionStore = usePermissionStore()
       const timezoneStore = useTimeZoneStore()
+      const { getMetaData } = useMetaData()
 
       const selectedLanguage = ref(languageStore.currentLanguage)
       const { envData, isAgentMode } = useEnv()
@@ -428,6 +430,7 @@
 
       onMounted(async () => {
         await authWhiteIp()
+        await getMetaData()
         tabModel.value = route.path
       })
 
