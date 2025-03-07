@@ -83,6 +83,9 @@
           <q-td key="id" :props="props">
             {{ tableData.crypto_list.indexOf(props.row) + 1 }}
           </q-td>
+          <q-td key="name" :props="props">
+            {{ props.row.name }}
+          </q-td>
           <q-td key="wallet_address" :props="props">
             {{ props.row.wallet_address }}
           </q-td>
@@ -238,6 +241,13 @@
         </div>
         <!-- 電子錢包 -->
         <div v-if="dialogData.edit.type === FUND_METHOD_TYPE.Enums.CryptoWallet">
+          <!-- 卡片名稱 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.cardName") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-input v-model="dialogData.edit.bank" outlined />
+            </div>
+          </div>
           <!-- 錢包位址 -->
           <div class="row q-col-gutter-md items-baseline q-mb-md">
             <div class="col-12 col-sm-3">*{{ $t("table_header.wallet_address") }}</div>
@@ -259,22 +269,86 @@
               <q-input v-model="dialogData.edit.chain" outlined />
             </div>
           </div>
+          <!--出款幣別 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.withdrawal_currency") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-select
+                v-model="dialogData.edit.currency"
+                :options="store.currencyList"
+                outlined
+                dense
+                emit-value
+                map-options
+                color="primary"
+                style="min-width: 4.6875rem"
+                :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
+              />
+            </div>
+          </div>
         </div>
-        <!-- 出款幣別 -->
-        <div class="row q-col-gutter-md items-baseline q-mb-md">
-          <div class="col-12 col-sm-3">*{{ $t("table_header.withdrawal_currency") }}</div>
-          <div class="col-12 col-sm-9">
-            <q-select
-              v-model="dialogData.edit.currency"
-              :options="store.currencyList"
-              outlined
-              dense
-              emit-value
-              map-options
-              color="primary"
-              style="min-width: 4.6875rem"
-              :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
-            />
+        <div v-if="dialogData.edit.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment">
+          <!-- 卡片名稱 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.cardName") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-input v-model="dialogData.edit.bank" outlined />
+            </div>
+          </div>
+          <!-- 幣別 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("common.currency") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-select
+                v-model="dialogData.edit.currency"
+                :options="store.currencyList"
+                outlined
+                dense
+                emit-value
+                map-options
+                color="primary"
+                style="min-width: 4.6875rem"
+                :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
+              />
+            </div>
+          </div>
+          <!-- gateway -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("edit_form.gateway") }}</div>
+            <div class="col-12 col-sm-9">
+              <Gateway
+                :currency="dialogData.edit.currency"
+                :type="FUND_METHOD_TYPE.Enums.ThirdPartyPayment"
+                :selectedOption="dialogData.edit.payment_gateway_id"
+                @update:parentValue="handelEditGatewayTags"
+              />
+            </div>
+          </div>
+          <!-- BankName -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.bankName") }}</div>
+            <div class="col-12 col-sm-9">
+              <BankName
+                :selectedOption="dialogData.edit.bank_id"
+                :gateway="dialogData.edit.payment_gateway_id"
+                @update:parentValue="handelEditBankNameTags"
+              />
+            </div>
+          </div>
+          <!-- 卡號 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("common.card_number") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-input v-model="dialogData.edit.card_no" outlined />
+            </div>
+          </div>
+
+          <!-- 帳戶名稱 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.account_name") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-input v-model="dialogData.edit.account_name" outlined />
+            </div>
           </div>
         </div>
       </template>
@@ -342,6 +416,13 @@
         </div>
         <!-- 虛擬貨幣錢包 -->
         <div v-if="dialogData.add.type === FUND_METHOD_TYPE.Enums.CryptoWallet">
+          <!-- 卡片名稱 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.cardName") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-input v-model="dialogData.add.bank" outlined />
+            </div>
+          </div>
           <!-- 錢包位址 -->
           <div class="row q-col-gutter-md items-baseline q-mb-md">
             <div class="col-12 col-sm-3">*{{ $t("table_header.wallet_address") }}</div>
@@ -383,49 +464,11 @@
         </div>
         <!--第三方-->
         <div v-if="dialogData.add.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment">
-          <!-- 銀行 -->
+          <!-- 卡片名稱 -->
           <div class="row q-col-gutter-md items-baseline q-mb-md">
             <div class="col-12 col-sm-3">*{{ $t("table_header.cardName") }}</div>
             <div class="col-12 col-sm-9">
               <q-input v-model="dialogData.add.bank" outlined />
-            </div>
-          </div>
-          <!-- gateway -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("edit_form.gateway") }}</div>
-            <div class="col-12 col-sm-9">
-              <Gateway
-                :currency="dialogData.add.currency"
-                :type="FUND_METHOD_TYPE.Enums.ThirdPartyPayment"
-                :selectedOption="dialogData.add.payment_gateway_id"
-                @update:parentValue="handelGatewayTags"
-              />
-            </div>
-          </div>
-          <!-- BankName -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("edit_form.gateway") }}</div>
-            <div class="col-12 col-sm-9">
-              <BankName
-                :selectedOption="dialogData.add.bank_id"
-                :gateway="dialogData.add.payment_gateway_id"
-                @update:parentValue="handelBankNameTags"
-              />
-            </div>
-          </div>
-
-          <!-- 分行 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("table_header.bankName") }}</div>
-            <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.branch" outlined />
-            </div>
-          </div>
-          <!-- 卡號 -->
-          <div class="row q-col-gutter-md items-baseline q-mb-md">
-            <div class="col-12 col-sm-3">*{{ $t("common.card_number") }}</div>
-            <div class="col-12 col-sm-9">
-              <q-input v-model="dialogData.add.card_no" outlined />
             </div>
           </div>
           <!-- 幣別 -->
@@ -443,6 +486,37 @@
                 style="min-width: 4.6875rem"
                 :option-label="(item) => (item && item.label ? $t(`${item.label}`) : item.value)"
               />
+            </div>
+          </div>
+          <!-- gateway -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("edit_form.gateway") }}</div>
+            <div class="col-12 col-sm-9">
+              <Gateway
+                :currency="dialogData.add.currency"
+                :type="FUND_METHOD_TYPE.Enums.ThirdPartyPayment"
+                :selectedOption="dialogData.add.payment_gateway_id"
+                @update:parentValue="handelAddGatewayTags"
+              />
+            </div>
+          </div>
+          <!-- BankName -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("table_header.bankName") }}</div>
+            <div class="col-12 col-sm-9">
+              <BankName
+                :selectedOption="dialogData.add.bank_id"
+                :gateway="dialogData.add.payment_gateway_id"
+                @update:parentValue="handelAddBankNameTags"
+              />
+            </div>
+          </div>
+
+          <!-- 卡號 -->
+          <div class="row q-col-gutter-md items-baseline q-mb-md">
+            <div class="col-12 col-sm-3">*{{ $t("common.card_number") }}</div>
+            <div class="col-12 col-sm-9">
+              <q-input v-model="dialogData.add.card_no" outlined />
             </div>
           </div>
 
@@ -573,6 +647,13 @@
       name: "id",
       label: t("table_header.id"),
       field: "id",
+      sortable: false,
+      align: "center"
+    },
+    {
+      name: "name",
+      label: t("table_header.cardName"),
+      field: "name",
       sortable: false,
       align: "center"
     },
@@ -791,10 +872,26 @@
           timeout: 1000
         })
         return
-      } else if (dialogData.add.branch === "") {
+      } else if (dialogData.add.currency === 0) {
         $q.notify({
           type: "negative",
-          message: t("common.please_enter_branch"),
+          message: t("common.please_enter_currency"),
+          position: "top",
+          timeout: 1000
+        })
+        return
+      } else if (dialogData.add.payment_gateway_id === 0) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.please_select_channel"),
+          position: "top",
+          timeout: 1000
+        })
+        return
+      } else if (dialogData.add.bank_id === 0) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.please_select_bank"),
           position: "top",
           timeout: 1000
         })
@@ -811,14 +908,6 @@
         $q.notify({
           type: "negative",
           message: t("common.please_enter_account_name"),
-          position: "top",
-          timeout: 1000
-        })
-        return
-      } else if (dialogData.add.currency === 0) {
-        $q.notify({
-          type: "negative",
-          message: t("common.please_enter_currency"),
           position: "top",
           timeout: 1000
         })
@@ -918,7 +1007,7 @@
 
       dialogData.edit.payment_gateway_id = row.payment_gateway_id
       dialogData.edit.bank_id = row.bank_id
-
+      console.log(dialogData.edit)
       openEditDialog()
       closeeditLoading()
     } else {
@@ -1019,10 +1108,26 @@
           timeout: 1000
         })
         return
-      } else if (dialogData.edit.branch === "") {
+      } else if (dialogData.edit.currency === 0) {
         $q.notify({
           type: "negative",
-          message: t("common.please_enter_branch"),
+          message: t("common.please_enter_currency"),
+          position: "top",
+          timeout: 1000
+        })
+        return
+      } else if (dialogData.edit.payment_gateway_id === 0) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.please_select_channel"),
+          position: "top",
+          timeout: 1000
+        })
+        return
+      } else if (dialogData.edit.bank_id === 0) {
+        $q.notify({
+          type: "negative",
+          message: t("error_msg.please_select_bank"),
           position: "top",
           timeout: 1000
         })
@@ -1043,14 +1148,6 @@
           timeout: 1000
         })
         return
-      } else if (dialogData.edit.currency === 0) {
-        $q.notify({
-          type: "negative",
-          message: t("common.please_enter_currency"),
-          position: "top",
-          timeout: 1000
-        })
-        return
       }
     }
     openeditLoading()
@@ -1066,7 +1163,9 @@
       bank_card_id: dialogData.edit.bank_card_id,
       wallet_address: dialogData.edit.wallet_address,
       currency_brand: dialogData.edit.currency_brand,
-      chain: dialogData.edit.chain
+      chain: dialogData.edit.chain,
+      payment_gateway_id: dialogData.edit.payment_gateway_id,
+      bank_id: dialogData.edit.bank_id
     }
 
     const res = await updateWithdrawSetting(sendData)
@@ -1134,11 +1233,17 @@
     search({ id: parseInt(id) })
   }
 
-  const handelGatewayTags = (value: number) => {
+  const handelAddGatewayTags = (value: number) => {
     dialogData.add.payment_gateway_id = value
   }
-  const handelBankNameTags = (value: number) => {
+  const handelAddBankNameTags = (value: number) => {
     dialogData.add.bank_id = value
+  }
+  const handelEditGatewayTags = (value: number) => {
+    dialogData.edit.payment_gateway_id = value
+  }
+  const handelEditBankNameTags = (value: number) => {
+    dialogData.edit.bank_id = value
   }
 </script>
 
@@ -1148,5 +1253,9 @@
       .q-field--auto-height.q-field--dense .q-field__native
     ) {
     min-height: 60px;
+  }
+
+  ::v-deep(.q-field__append) {
+    height: auto;
   }
 </style>

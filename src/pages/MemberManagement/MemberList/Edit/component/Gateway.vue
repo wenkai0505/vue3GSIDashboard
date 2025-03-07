@@ -54,7 +54,9 @@
 
   const updateFilteredGatewayList = () => {
     filteredGatewayList.value = []
-    filteredGatewayList.value = gatewayList.value.filter((item) => item.currency === props.currency)
+    filteredGatewayList.value = gatewayList.value.filter(
+      (item) => item.currency === props.currency && item.type === FUND_METHOD_TYPE.Enums.ThirdPartyPayment
+    )
   }
   const mapFilteredGatewayList = (type: number) => {
     return (filteredGatewayList.value || [])
@@ -66,7 +68,15 @@
   }
 
   watch(optionDate, (newOptions) => {
-    if (props.selectedOption === 0 && newOptions.length > 0) {
+    console.log(optionDate.value)
+    console.log(newOptions)
+    console.log(props.selectedOption)
+    /*if (props.selectedOption === 0 && newOptions.length > 0) {
+      emit("update:parentValue", newOptions[0].value)
+    } else {
+      emit("update:parentValue", 0)
+    }*/
+    if (newOptions.length > 0) {
       emit("update:parentValue", newOptions[0].value)
     } else {
       emit("update:parentValue", 0)
@@ -75,6 +85,7 @@
   watch(
     () => props.currency,
     (newValue) => {
+      console.log("props.currency" + props.currency)
       updateFilteredGatewayList()
     }
   )
@@ -85,6 +96,7 @@
     const params = { display: true }
     const { data } = await getGatewayList(params)
     if (data.list.length) {
+      console.log("Gateway")
       gatewayList.value = data.list
       updateFilteredGatewayList()
     }

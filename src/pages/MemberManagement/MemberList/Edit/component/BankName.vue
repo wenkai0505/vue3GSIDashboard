@@ -16,7 +16,7 @@
   import { useI18n } from "vue-i18n"
   import { EVENT_TYPE, FUND_METHOD_TYPE } from "@/utils/constants"
   import type * as Request from "@/api/request.type"
-  import { getGatewayDetail } from "@/api/paymentGateway"
+  import { getThirdGatewayList } from "@/api/paymentGateway"
   const test = 0
   const props = defineProps({
     gateway: {
@@ -55,39 +55,37 @@
   const bankList = ref<Request.promotionGatewayItem[]>([])
 
   const updateGateway = async () => {
-    console.log("props.gateway " + props.gateway)
     const params = { id: props.gateway }
-    const { data } = await getGatewayDetail(params)
-    bankList.value = data.support_bank
+    const { data } = await getThirdGatewayList(params)
+    bankList.value = data.list
   }
 
   watch(optionDate, (newOptions) => {
-    if (props.selectedOption === 0 && newOptions.length > 0) {
+    /*if (props.selectedOption === 0 && newOptions.length > 0) {
       emit("update:parentValue", newOptions[0].value)
     } else {
       emit("update:parentValue", 0)
-    }
+    }*/
+    /*if (newOptions.length > 0) {
+      emit("update:parentValue", newOptions[0].value)
+    } else {
+      emit("update:parentValue", 0)
+    }*/
   })
   watch(
     () => props.gateway,
     (newValue) => {
       updateGateway()
+      emit("update:parentValue", 0)
     }
   )
   const emit = defineEmits(["update:parentValue"])
 
   onMounted(async () => {
     if (props.gateway !== 0) {
+      console.log("bank" + props.gateway)
       updateGateway()
     }
-    /*if (data.support_bank.length) {
-      gatewayList.value = data.list
-      updateFilteredGatewayList()
-    }*/
-
-    /*if (Array.isArray(form.value.filteredGatewayList) && form.value.filteredGatewayList.length) {
-      initializeTags()
-    }*/
   })
 </script>
 
