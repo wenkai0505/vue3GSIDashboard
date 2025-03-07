@@ -1005,9 +1005,9 @@
       dialogData.edit.currency_brand = row.currency_brand
       dialogData.edit.chain = row.chain
 
-      dialogData.edit.payment_gateway_id = row.payment_gateway_id
-      dialogData.edit.bank_id = row.bank_id
-      console.log(dialogData.edit)
+      dialogData.edit.payment_gateway_id = res.data.payment_gateway_id
+      dialogData.edit.bank_id = res.data.bank_id
+
       openEditDialog()
       closeeditLoading()
     } else {

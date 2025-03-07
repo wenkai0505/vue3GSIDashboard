@@ -68,16 +68,8 @@
   }
 
   watch(optionDate, (newOptions) => {
-    console.log(optionDate.value)
-    console.log(newOptions)
-    console.log(props.selectedOption)
-    /*if (props.selectedOption === 0 && newOptions.length > 0) {
-      emit("update:parentValue", newOptions[0].value)
-    } else {
-      emit("update:parentValue", 0)
-    }*/
     if (newOptions.length > 0) {
-      emit("update:parentValue", newOptions[0].value)
+      //emit("update:parentValue", newOptions[0].value)
     } else {
       emit("update:parentValue", 0)
     }
@@ -96,7 +88,6 @@
     const params = { display: true }
     const { data } = await getGatewayList(params)
     if (data.list.length) {
-      console.log("Gateway")
       gatewayList.value = data.list
       updateFilteredGatewayList()
     }
