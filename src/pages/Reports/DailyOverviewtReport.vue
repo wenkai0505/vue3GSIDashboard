@@ -133,7 +133,8 @@
       allowSameSubmit: true,
       usePagination: true,
       useCurrency: true,
-      useDatePicker: true
+      useDatePicker: true,
+      initialDateRange: 1
     }
     return baseConfig
   })
