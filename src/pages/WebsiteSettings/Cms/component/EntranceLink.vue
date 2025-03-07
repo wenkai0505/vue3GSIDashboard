@@ -292,7 +292,7 @@
 
     gameList.value = [
       {
-        label: "",
+        label: t("table_header.please_select"),
         value: ""
       },
       ...data.map((e) => ({
