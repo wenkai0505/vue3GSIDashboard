@@ -644,7 +644,7 @@
       daysAgo.setDate(
         now.getDate() -
           (props.configs.initialDateRange === undefined || props.configs.initialDateRange === null
-            ? 7
+            ? 0
             : props.configs.initialDateRange)
       )
       if (route.query.start) {
