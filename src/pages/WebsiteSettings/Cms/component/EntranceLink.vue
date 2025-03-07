@@ -68,13 +68,7 @@
         </template>
       </q-select>
     </div>
-    <div
-      class="entrance-link"
-      v-if="
-        entrance.payload.game_type !== GAME_TYPE.Enums.LIVECASINO &&
-        entrance.payload.game_type !== GAME_TYPE.Enums.VIRTUALSPORT
-      "
-    >
+    <div class="entrance-link" v-if="entrance.payload.game_type !== GAME_TYPE.Enums.VIRTUALSPORT">
       <q-select
         v-model="entrance.payload.game_code"
         :options="filterGameList"
@@ -280,10 +274,7 @@
 
   async function handleProductCode() {
     props.entrance.payload.game_code = ""
-    if (
-      props.entrance.payload.game_type !== GAME_TYPE.Enums.LIVECASINO &&
-      props.entrance.payload.game_type !== GAME_TYPE.Enums.VIRTUALSPORT
-    ) {
+    if (props.entrance.payload.game_type !== GAME_TYPE.Enums.VIRTUALSPORT) {
       await getGameList()
     } else {
       props.entrance.payload.game_code = ""
@@ -298,15 +289,17 @@
       gameList.value.length = 0
       return
     }
-    gameList.value = data.map((e) => {
-      return {
+
+    gameList.value = [
+      {
+        label: "",
+        value: ""
+      },
+      ...data.map((e) => ({
         label: e.game_name,
         value: e.game_code
-      }
-    })
-    if (!props.entrance.payload.game_code) {
-      props.entrance.payload.game_code = data[0].game_code
-    }
+      }))
+    ]
   }
 
   async function updateEntranceType(item: Request.CmsEntranceItem) {
