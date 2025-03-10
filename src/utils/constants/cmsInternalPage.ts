@@ -72,7 +72,10 @@ export enum Enums {
   MEMBER_STRATEGY = 24,
 
   /** 代理詳情 */
-  STRATEGY_DETAIL = 25
+  STRATEGY_DETAIL = 25,
+
+  /** 上級反水 */
+  REFERRAL_REBATE = 26
 }
 
 export const I18nKeys: Record<Enums, string> = {
@@ -100,5 +103,6 @@ export const I18nKeys: Record<Enums, string> = {
   [Enums.CONTACT_US]: "menu.contactUs",
   [Enums.AGENT_COLLABORATION_STRATEGY]: "menu.collaboration_management",
   [Enums.MEMBER_STRATEGY]: "permission_menu.affiliate_management",
-  [Enums.STRATEGY_DETAIL]: "menu.agentDetails"
+  [Enums.STRATEGY_DETAIL]: "menu.agentDetails",
+  [Enums.REFERRAL_REBATE]: "menu.referral_commission_management"
 }
