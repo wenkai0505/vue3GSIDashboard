@@ -256,7 +256,7 @@
 
   async function getProductList() {
     const game_type = props.entrance.payload.game_type
-    const { data } = await getProductDropdown({ game_type, only_actived: true })
+    const { data } = await getProductDropdown({ game_type, only_actived: false })
     if (!data || !data.length) {
       productList.value.length = 0
       return
