@@ -134,7 +134,7 @@
       usePagination: true,
       useCurrency: true,
       useDatePicker: true,
-      initialDateRange: 1
+      initialDateRange: 7
     }
     return baseConfig
   })
