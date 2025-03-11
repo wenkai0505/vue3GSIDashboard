@@ -50,16 +50,17 @@
               />
             </div>
             <div class="threshold" v-else>
-              % :
               <q-number
                 v-model="item.amount"
+                :options="optionsParcent"
                 dense
                 borderless
                 square
-                :options="optionsParcent"
                 :disable="!isAmountEnabled(item.condition, lvKey, index, 'amount')"
                 @focus="clearIfZero(lvKey, index, 'amount')"
-              />
+              >
+                <template v-slot:append>%</template>
+              </q-number>
             </div>
           </td>
         </tr>
@@ -89,14 +90,19 @@
     minimumFractionDigits: "2",
     nullValue: ""
   }
-
   const optionsParcent = {
+    min: 0,
+    max: 100,
+    minimumFractionDigits: 0,
+    nullValue: "0"
+  }
+  /*const optionsParcent = {
     suffix: "%",
     min: 0,
     max: 100,
     minimumFractionDigits: "0",
     nullValue: "%"
-  }
+  }*/
   const $q = useQuasar()
   const { t } = useI18n()
 
